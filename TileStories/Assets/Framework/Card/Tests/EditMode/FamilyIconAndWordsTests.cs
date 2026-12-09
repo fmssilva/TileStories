@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
             {
                 Assert.IsFalse(string.IsNullOrEmpty(family.IconKey), family.Key + ": has an icon");
                 CollectionAssert.Contains(CardIcons.All, family.IconKey, family.Key + ": its icon is one the set has");
-                StringAssert.Contains(".card-icon--" + family.IconKey + " ", uss, family.Key + ": a stylesheet draws " + family.IconKey);
+                DrawnBySetOrKit(family.IconKey, uss, family.Key);
                 StringAssert.StartsWith("--ts-", family.ColorToken ?? "", family.Key + ": its colour is a token");
                 Assert.IsTrue(theme.TryColour(family.ColorToken, out _), family.Key + ": the theme holds " + family.ColorToken);
             }
@@ -134,7 +134,16 @@ namespace TileStories.Editor.Tests
         public void EveryIconOfTheSet_IsDrawnByTheStylesheet()
         {
             string uss = AllStylesheets();
-            foreach (string key in CardIcons.All) StringAssert.Contains(".card-icon--" + key + " ", uss, key + ": the set's stylesheet draws it");
+            foreach (string key in CardIcons.All) DrawnBySetOrKit(key, uss, key);
+        }
+
+        // An icon of the set is drawn by its stylesheet, or -- a kit key (CardIcons.KitKeys: Games' star, U-DC7) -- by the App tab's TsIcon
+        private static void DrawnBySetOrKit(string key, string uss, string who)
+        {
+            if (((System.Collections.Generic.IList<string>)CardIcons.KitKeys).Contains(key))
+                Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(key), who + ": the kit's TsIcon draws " + key);
+            else
+                StringAssert.Contains(".card-icon--" + key + " ", uss, who + ": a stylesheet draws " + key);
         }
 
         [Test]

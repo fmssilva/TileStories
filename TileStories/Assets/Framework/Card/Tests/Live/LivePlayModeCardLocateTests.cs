@@ -62,16 +62,18 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => card.Sheet.IsOpen);
                 var sheet = card.Sheet;
                 sheet.SetStop(SheetStopRule.Stop.Half);
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Locate.IsShown && sheet.Locate.Moving, 30);
-                var fab = sheet.Locate;
-                Assert.IsTrue(fab.IsShown, "precondition: the Locate Button on the shipped wall's card");
-                Assert.AreEqual(CardOptions.LocatePinLabel, fab.Style, "precondition: the default Pin + Label");
-                Assert.IsTrue(fab.Moving, "precondition: Float on, its motion running");
-
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardLocate");
                 _window.SetWindowField("_selectedTab", "card");
                 yield return _window.WaitForRepaint();
+                // - the Locate Button on (off by default since DC-79), through the window's own edit path
+                Pick(() => _window.Config.card_settings.navigation.bar.locate_button = true);
+                yield return _window.WaitForRepaint();
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Locate.IsShown && sheet.Locate.Moving, 30);
+                var fab = sheet.Locate;
+                Assert.IsTrue(fab.IsShown, "precondition: the Locate Button on, on the open card");
+                Assert.AreEqual(CardOptions.LocatePinLabel, fab.Style, "precondition: the default Pin + Label");
+                Assert.IsTrue(fab.Moving, "precondition: Float on, its motion running");
 
                 Pick(() => _window.Config.card_settings.locate.style = CardOptions.LocateGlassPing);
                 yield return _window.WaitForRepaint();
@@ -99,9 +101,11 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => fab.Pin.Tokens.Rim == "--ts-locate-teal-rim");
                 Assert.AreEqual("--ts-locate-teal-rim", fab.Pin.Tokens.Rim, "Ctrl+Z: AR Teal again");
                 yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => fab.Style == CardOptions.LocatePinLabel && fab.LabelShown);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => fab.Style == CardOptions.LocatePinLabel);
                 Assert.AreEqual(CardOptions.LocatePinLabel, fab.Style, "Ctrl+Z: Pin + Label again");
-                Assert.IsTrue(fab.LabelShown, "...its words back (the card was not scrolled)");
+                // - its words: laid out again (not folded: the card was not scrolled); whether they show is LabelFits' call over the hero's
+                //   words, which since DC-02 sit one row lower, across the chip's band on The Painting (PoiCardLocateFabSceneTests' note)
+                Assert.IsFalse(fab.Chip.ClassListContains(LocateFabView.FoldedClass), "...its words back, not folded (the card was not scrolled)");
             }
             finally
             {

@@ -40,10 +40,9 @@ namespace TileStories.Card
             return keys;
         }
 
-        // Whether an entry of the built stack is drawn inside the scrolling part (BlockStackView puts the header, a pinned-top look
-        // and a footer look elsewhere)
+        // Whether an entry of the built stack is drawn inside the scrolling part (BlockStackView puts the header and a footer look elsewhere)
         public static bool IsInScroll(BlockStackBuilder.Entry entry) =>
-            entry.Definition.Key != BuiltInBlocks.HeaderKind && !entry.Definition.IsPinnedTop(entry.Variant) && !entry.Definition.IsFooter(entry.Variant);
+            entry.Definition.Key != BuiltInBlocks.HeaderKind && !entry.Definition.IsFooter(entry.Variant);
 
         // What is wrong with `key` as a target of a field of `holder`, a block of `poi` whose card was built as `built`
         public static Problem Check(string key, BlockInstanceData holder, POIData poi, BlockStackBuilder.Result built, Func<string, bool> isRevealed)

@@ -55,8 +55,8 @@
     {
       "key": "family_play",
       "owner": "",
-      "where": "The words a visitor reads for the Play family, which holds questions, polls and collectables. A navigation element shows it as the name of that section.",
-      "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Jogar"}],
+      "where": "The words a visitor reads for the Play family (Games, DC-16), which holds questions, polls and collectables. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Games"}, {"key": "pt", "value": "Jogos"}],
       "lab": []
     },
     {
@@ -1192,13 +1192,6 @@
       "where": "The chip of the card's menus that switches every chip off again and brings back the whole list.",
       "cells": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}],
       "lab": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}]
-    },
-    {
-      "key": "hero_listen",
-      "owner": "bd:header",
-      "where": "The name a screen reader says for the hero's Listen pill (headphones and a time) at the foot of the card's top picture, with the length of the card's audio guide ({0}, e.g. 3:11).",
-      "cells": [{"key": "en", "value": "Listen, {0}"}, {"key": "pt", "value": "Ouvir, {0}"}],
-      "lab": [{"key": "en", "value": "Listen, {0}"}, {"key": "pt", "value": "Ouvir, {0}"}]
     },
     {
       "key": "facts_category",

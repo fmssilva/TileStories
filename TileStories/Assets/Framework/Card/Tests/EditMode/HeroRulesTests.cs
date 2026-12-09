@@ -202,27 +202,19 @@ namespace TileStories.Editor.Tests
             new(new BlockInstanceData { key = key, kind = kind.Key, variant = variant }, kind, variant, false);
 
         [Test]
-        public void TheHerosActions_AreTheStickyAction_AndThePinnedAudioGuideElseTheFirstOne()
+        public void TheHerosAction_IsTheStickyAction_NeverAPillRowNorAnAudioGuide()
         {
             var entries = new List<BlockStackBuilder.Entry>
             {
                 Entry(BuiltInBlocks.Header, BuiltInBlocks.HeaderImageParallax, "block_1"),
                 Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsPillRow, "block_2"),
                 Entry(BuiltInBlocks.AudioGuide, BuiltInBlocks.AudioGuidePlayer, "block_3"),
-                Entry(BuiltInBlocks.AudioGuide, BuiltInBlocks.AudioGuideHeroChip, "block_4"),
-                Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsStickyCta, "block_5"),
+                Entry(BuiltInBlocks.Actions, BuiltInBlocks.ActionsStickyCta, "block_4"),
             };
-            var picks = HeroActionsRule.Of(entries);
-            Assert.AreEqual(4, picks.Primary, "the sticky action, never a pill row");
-            Assert.AreEqual(3, picks.Listen, "the pinned hero chip wins over an earlier player");
+            Assert.AreEqual(3, HeroActionsRule.Primary(entries), "the sticky action, never a pill row");
             entries.RemoveAt(3);
-            Assert.AreEqual(2, HeroActionsRule.Of(entries).Listen, "no hero chip: the first audio guide in any look");
-            entries.RemoveAt(3);
-            entries.RemoveAt(2);
-            picks = HeroActionsRule.Of(entries);
-            Assert.IsFalse(picks.HasPrimary, "no sticky action: no primary");
-            Assert.IsFalse(picks.HasListen, "no audio guide: no Listen");
-            Assert.IsFalse(HeroActionsRule.Of(null).HasPrimary);
+            Assert.AreEqual(-1, HeroActionsRule.Primary(entries), "no sticky action: none (DC-02: an audio guide is never a hero action)");
+            Assert.AreEqual(-1, HeroActionsRule.Primary(null));
         }
 
         private static CardChromeRule.Input HalfWithHero(float scroll) => new()

@@ -258,48 +258,11 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.Flex, views[0].CaptionLine.resolvedStyle.display);
         }
 
-        // ---------------- the hero chip ----------------
-
         [UnityTest]
-        public IEnumerator TheHeroChip_IsTheHerosListen_ItsLengthInItsWords_AndARealTapPlaysAndPauses()
+        public IEnumerator TwoPlayersOfTheSameClip_AreOneAudio_WhicheverIsTapped_BothShowIt()
         {
-            AudioGuideBlockView chip = null;
-            yield return Show("audio_guide_hero_chip_short", v => chip = v);
-            var stack = _harness.Sheet.Stack;
-            var header = stack.HeaderView;
-            // - _3.3 P4.4a: a hero chip has no slot of its own; it IS the hero's Listen, at the hero's foot
-            Assert.IsNull(stack.SlotOf(chip), "no slot in the stack");
-            Assert.AreSame(header.Actions, chip.Root.parent, "in the hero's action row");
-            Assert.IsTrue(chip.Root.ClassListContains(BlockStackView.HeroListenClass));
-            // - _3.3 P4.4b part 2: a compact pill -- the play mark and the clip's length; the words live in its name
-            Assert.AreEqual("0:12", chip.Title.text, "the clip's length, before it plays");
-            Assert.AreEqual("Listen, 0:12", chip.PlayButton.tooltip, "its name: Listen and the length (_3.3 S4a: hero_listen \"Listen, {0}\")");
-            Assert.AreEqual(DisplayStyle.None, chip.TimeText.resolvedStyle.display, "one time on the pill, never a second line");
-            Assert.AreEqual(DisplayStyle.None, chip.Root.Q<VisualElement>(className: "card-audio__chips").resolvedStyle.display, "no speed chip or captions switch on the chip");
-            Assert.AreEqual(DisplayStyle.None, chip.CaptionLine.resolvedStyle.display, "no caption line either");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.PlayButton.worldBound.width, chip.PlayButton.worldBound.height), "a whole tap target");
-            Rect card = _harness.Sheet.Root.worldBound;
-            Assert.LessOrEqual(chip.Root.worldBound.yMax, card.yMax + 1f, "inside the card at Full");
-
-            yield return Tap(chip.PlayButton);
-            Assert.AreEqual(CardAudioState.Playing, Audio.State, "a tap on the chip at the peek stop plays");
-            Assert.AreEqual(SheetStopRule.Stop.Full, _harness.Sheet.Stop, "the card stays where it was");
-            _harness.AdvanceAudio(6f);
-            Assert.AreEqual("0:06", chip.Title.text, "playing: the running time on the pill");
-            Assert.AreEqual(DisplayStyle.None, chip.TimeText.resolvedStyle.display, "still one time");
-            Assert.AreEqual(0.5f, chip.Scrubber.Fraction, 0.01f, "the progress is kept (the hero hides the line)");
-            Assert.AreEqual(CardIcons.Shape.Pause, chip.PlayGlyph.Kind);
-            yield return CardGalleryChecks.Render("Card_audio_hero_listen_playing");
-            yield return Tap(chip.PlayButton);
-            Assert.AreEqual(CardAudioState.Paused, Audio.State);
-            Assert.AreEqual(CardIcons.Shape.Play, chip.PlayGlyph.Kind);
-        }
-
-        [UnityTest]
-        public IEnumerator AChipAndAPlayerOfTheSameClip_AreOneAudio_WhicheverIsTapped_BothShowIt()
-        {
-            var entry = new CardGalleryDefinitions.Entry(BuiltInBlocks.AudioGuideKind, BuiltInBlocks.AudioGuideHeroChip, "twoblocks",
-                CardGalleryDefinitions.AudioBlock(BuiltInBlocks.AudioGuideHeroChip, "short.mp3", "short.vtt", "Two views"),
+            var entry = new CardGalleryDefinitions.Entry(BuiltInBlocks.AudioGuideKind, BuiltInBlocks.AudioGuidePlayer, "twoblocks",
+                CardGalleryDefinitions.AudioBlock(BuiltInBlocks.AudioGuidePlayer, "short.mp3", "short.vtt", "Two views"),
                 setup: poi =>
                 {
                     var second = CardGalleryDefinitions.AudioBlock(BuiltInBlocks.AudioGuidePlayer, "short.mp3", "short.vtt", "Two views");
@@ -309,17 +272,19 @@ namespace TileStories.Tests
             System.Collections.Generic.List<AudioGuideBlockView> views = null;
             yield return ShowCustom(entry, v => views = v);
             Assert.AreEqual(2, views.Count);
-            var chip = views.Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
-            var player = views.Single(v => v.Variant == BuiltInBlocks.AudioGuidePlayer);
-            _harness.Sheet.Stack.Scroll.ScrollTo(_harness.Sheet.Stack.SlotOf(player));
+            var first = views[0];
+            var player = views[1];
+            _harness.Sheet.Stack.Scroll.ScrollTo(_harness.Sheet.Stack.SlotOf(first));
             yield return CardTestInput.Settle(0.15f);
 
-            yield return Tap(chip.PlayButton);
-            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the chip started it: the player shows it playing");
+            yield return Tap(first.PlayButton);
+            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the first started it: the second shows it playing");
             _harness.AdvanceAudio(4f);
-            Assert.AreEqual(Words(chip), Words(player), "the same time on both");
+            Assert.AreEqual(Words(first), Words(player), "the same time on both");
+            _harness.Sheet.Stack.Scroll.ScrollTo(_harness.Sheet.Stack.SlotOf(player));
+            yield return CardTestInput.Settle(0.15f);
             yield return Tap(player.PlayButton);
-            Assert.AreEqual(CardIcons.Shape.Play, chip.PlayGlyph.Kind, "the player paused it: the chip shows it paused");
+            Assert.AreEqual(CardIcons.Shape.Play, first.PlayGlyph.Kind, "the second paused it: the first shows it paused");
             Assert.AreEqual(1, Output.LoadCount, "one audio, one load");
         }
 
@@ -382,7 +347,7 @@ namespace TileStories.Tests
             Assert.AreEqual("long.mp3", Output.Clip.name, "the fade over: the second sound plays");
             Assert.AreEqual(1f, Output.Volume);
             Assert.AreEqual("0:00 / 10:15", Words(second));
-            Assert.AreEqual(3, _harness.Media.RefCount("long.mp3"), "held by the open card's block and the hero's Listen (their length) and by the playing audio");
+            Assert.AreEqual(2, _harness.Media.RefCount("long.mp3"), "held by the open card's block (its length) and by the playing audio (DC-02: no hero Listen)");
             Assert.AreEqual(0, _harness.Media.RefCount("short.mp3"), "the first block released its own load on unbind, the service its own when the fade ended");
         }
 
@@ -513,7 +478,7 @@ namespace TileStories.Tests
             Assert.AreEqual(2, _harness.Media.HeldCount, "an open card holds its clip (for the length) and its captions");
             yield return Tap(view.PlayButton);
             Assert.AreEqual(2, _harness.Media.HeldCount, "the service shares the clip's one asset: the same load, counted twice");
-            Assert.AreEqual(3, _harness.Media.RefCount("short.mp3"), "the block's load, the hero's Listen's and the service's");
+            Assert.AreEqual(2, _harness.Media.RefCount("short.mp3"), "the block's load and the service's (DC-02: no hero Listen)");
             _harness.Sheet.Hide();
             Assert.AreEqual(1, _harness.Media.RefCount("short.mp3"), "the card closed: only the playing audio holds the clip");
             Assert.AreEqual(0, _harness.Media.RefCount("short.vtt"), "the captions went with the card");

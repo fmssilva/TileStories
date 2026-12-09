@@ -92,14 +92,10 @@
     --ts-text-halo-wide-blur: 18px;
     /* the hero's kicker and its one line (the title is the theme's --ts-size-hero / -narrow) */
     --ts-hero-line-size: 15px;
-    /* Listen on the hero: a small headphones mark and time, no box -- the mark and the words small, the target still a finger's */
-    --ts-hero-listen-icon: 16px;
-    --ts-hero-listen-text: 13px;
-    --ts-hero-listen-target: 44px;
-    /* the gap under the hero's last row (Listen, the actions) and the foot of what the sheet shows: the words sit low, the picture clear */
+    /* the gap under the hero's last row (the actions) and the foot of what the sheet shows: the words sit low, the picture clear */
     --ts-hero-words-inset: 4px;
-    /* the floating chrome (S4a review): the grab row, the slim bar's top and height, the strip's top (the bar's foot + a gap), the fade
-       behind the bars over the hero's picture */
+    /* the floating chrome (S4a review): the grab row, the slim bar's top and height, the strip's top (the bar's foot + a gap), the top
+       strip's height until the row is laid out (TopStripRule then takes it to the buttons' foot) */
     --ts-bar-top: 2px;
     --ts-nav-float-top: 54px;
     --ts-top-shade-height: 150px;

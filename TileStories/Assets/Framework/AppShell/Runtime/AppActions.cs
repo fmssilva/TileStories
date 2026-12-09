@@ -21,6 +21,9 @@ namespace TileStories.AppShell
             Current = Build();
             // - On tap runs its buttons through this registry (a marker tap opens it from now on)
             TileStories.Wall.OnTapHost.Actions = () => Current;
+            // - the card's Guide item and floating Guide button run through it too, their face the Guide's mascot (DC-43, DC-44)
+            PoiCardHost.Actions = () => Current;
+            PoiCardHost.DressGuideFace = face => MascotProfile.Dress(face);
         }
 
         // Every domain's actions, in the registry's order (the Editor's dropdown)

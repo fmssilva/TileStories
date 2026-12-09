@@ -87,6 +87,21 @@
     display: none;
 }
 
+/* a key the parts cannot draw (CardIcons.KitKeys): the App tab's line icon, filling the glyph box in the accent */
+.card-icon__kit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    color: var(--ts-accent);
+}
+
+.card-icon--kit .card-icon__kit {
+    display: flex;
+}
+
 .card-icon__frame {
     left: 0;
     top: 0;

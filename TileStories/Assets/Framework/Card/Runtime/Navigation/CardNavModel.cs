@@ -102,6 +102,12 @@ namespace TileStories.Card
         // Rule 5: what a bar's slots show by themselves, and what its More slot lists (empty when every section fits)
         public readonly IReadOnlyList<Section> BarSections;
         public readonly IReadOnlyList<Section> MoreSections;
+        // The bar's action items before its sections (DC-16, DC-43: the Guide), resolved over the app's actions (ItemListRule, scope Card):
+        // empty with no registry, with the bar off, or when no action is offered
+        public IReadOnlyList<ShownItem> Actions { get; private set; } = Array.Empty<ShownItem>();
+
+        // The bar's action list as the Editor and the card read it: scope Card, two at most
+        public static readonly ItemListSpec ActionSpec = new("Navigation bar actions", ActionScope.Card, 2, "action");
 
         // Where each target sits: its section and its kind inside it
         private readonly Dictionary<string, (int Section, int Kind)> _place;
@@ -129,9 +135,16 @@ namespace TileStories.Card
 
         // The model of the card these stack entries make. `isRevealed` says whether a block's ShowAfterViewed gate has opened
         // (the host passes CardLocalState.Seen for this POI); null = none has, so every such block is still waiting.
+        // `actions` (the app's registry) and `ctx` (the place) resolve the bar's action items; null leaves them out.
         public static CardNavModel Build(IReadOnlyList<BlockStackBuilder.Entry> entries, BlockRegistry registry, CardSettings settings,
-            Func<string, bool> isRevealed = null) =>
-            Build(entries, registry, settings, isRevealed, NavOntologyRule.GroupBy(settings?.navigation));
+            Func<string, bool> isRevealed = null, ActionRegistry actions = null, ActionContext ctx = null)
+        {
+            var model = Build(entries, registry, settings, isRevealed, NavOntologyRule.GroupBy(settings?.navigation));
+            var bar = settings?.navigation?.bar;
+            if (actions != null && NavBarRule.Enabled(settings.navigation))
+                model.Actions = ItemListRule.Resolve(bar.actions, actions, ActionSpec, ctx).Shown;
+            return model;
+        }
 
         // The model with its sections on `groupBy`
         private static CardNavModel Build(IReadOnlyList<BlockStackBuilder.Entry> entries, BlockRegistry registry, CardSettings settings,
@@ -143,13 +156,16 @@ namespace TileStories.Card
             var kindsOf = new Dictionary<string, List<BlockKindDefinition>>();
             var kindTargets = new Dictionary<(string Section, string Kind), List<string>>();
             var targets = new List<string>();
+            // - DC-16: a joined family's targets are its host's section (the audio guide in Media)
+            var hostOf = groupBy == CardOptions.GroupByFamily ? NavBarRule.SectionFamilies(nav, registry) : null;
 
             if (entries != null)
                 foreach (var entry in entries)
                 {
                     if (!NavOntologyRule.IsTarget(entry, registry, isRevealed)) continue;
                     var kind = entry.Definition;
-                    string section = groupBy == CardOptions.GroupByFormat ? kind.Format : kind.Family;
+                    string section = groupBy == CardOptions.GroupByFormat ? kind.Format
+                        : hostOf.TryGetValue(kind.Family, out string host) ? host : kind.Family;
                     if (!targetsOf.TryGetValue(section, out var ofSection))
                     {
                         order.Add(section);

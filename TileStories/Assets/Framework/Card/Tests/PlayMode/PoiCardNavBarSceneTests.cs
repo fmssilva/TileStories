@@ -48,7 +48,9 @@ namespace TileStories.Tests
         private IEnumerator Push(System.Action<CardNavBarSettings> look, System.Action<WallConfigData> wall = null)
         {
             var copy = ConfigCopy();
-            copy.card_settings.navigation.bar = new CardNavBarSettings();
+            // - the groups alone: the bar's Guide item (its action items, DC-97) has its own fixture, PoiCardGuideButtonSceneTests, so an
+            //   item's index here is its group's
+            copy.card_settings.navigation.bar = new CardNavBarSettings { actions = new List<ItemRef>() };
             look?.Invoke(copy.card_settings.navigation.bar);
             wall?.Invoke(copy);
             CardHost.Of(Session).ApplyCardSettings(copy);
@@ -922,8 +924,8 @@ namespace TileStories.Tests
         }
 
         // Sticky Action (_3.3 P3d; its matrix is NavBarRuleTests'): Automatic leaves the old sticky action out under the bottom bar -- no
-        // footer, no action on the hero; Shown brings it back on the golden card's Sticky look, in the hero at the top of the card (ONE row
-        // with Listen, its words whole at 390 pt: the P4.3 / P4.4a findings) and as the pinned footer, saying the Show On Wall block's words
+        // footer, no action on the hero; Shown brings it back on the golden card's Sticky look, in the hero at the top of the card (alone
+        // since DC-02, its words whole at 390 pt: the P4.3 / P4.4a findings) and as the pinned footer, saying the Show On Wall block's words
         // in each language (it has none of its own); a real tap on it shows the point on the wall: the card lowers, the selection stays
         [UnityTest]
         public IEnumerator StickyActionShown_BringsTheStickyActionBack_InTheShowOnWallWords_AndARealTapShowsThePointOnTheWall()
@@ -938,14 +940,10 @@ namespace TileStories.Tests
                 var footer = Stack.BoundViews.OfType<ActionsBlockView>().Single(v => Stack.SlotOf(v).parent == Stack.Footer);
                 Assert.AreEqual(words, footer.Actions.Single().Label.text, language + ": the pinned footer says the action's words");
                 Assert.AreEqual(words, Stack.BoundViews.OfType<ShowOnWallBlockView>().Single().ButtonLabel.text, language + ": the Show On Wall block the same");
-                var primary = (ActionsBlockView)Stack.HeroActionViews[0];
-                var listen = Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single();
+                var primary = (ActionsBlockView)Stack.HeroActionViews.Single();
                 var label = primary.Actions.Single().Label;
-                Assert.AreEqual(words, label.text, language + ": at the top of the card the sticky action is the hero's");
+                Assert.AreEqual(words, label.text, language + ": at the top of the card the sticky action is the hero's, alone (DC-02: no Listen)");
                 Assert.IsTrue(primary.Root.ClassListContains(BlockStackView.HeroPrimaryClass));
-                Assert.AreEqual(primary.Root.worldBound.center.y, listen.Root.worldBound.center.y, OnePixel, language + ": one row with Listen: "
-                    + primary.Root.worldBound + " / " + listen.Root.worldBound);
-                Assert.LessOrEqual(primary.Root.worldBound.xMax, listen.Root.worldBound.xMin + OnePixel, language + ": Listen beside it, never over it");
                 float wants = label.MeasureTextSize(label.text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
                 Assert.LessOrEqual(wants, label.contentRect.width + OnePixel, language + ": its words whole at 390 pt (" + wants + " in " + label.contentRect.width + ")");
                 yield return Save("sticky_action_shown_" + language, "Card/M3");

@@ -73,5 +73,18 @@ namespace TileStories.Tests
         public static string LookOf(BlockInstanceData block) =>
             !string.IsNullOrEmpty(block.variant) ? block.variant
                 : BlockRegistry.Shared.TryGet(block.kind, out var definition) ? definition.DefaultVariant : "";
+
+        // A section of one on a real card: the wall's bar keeps the audio guide in a group of its own (Listen), outside Media (DC-16 joins it
+        // by default), so The Lamp's guide is a family of one -- a wall may still author that table
+        public static WallConfigData WithListenApart(WallConfigData config)
+        {
+            var nav = config.card_settings.navigation;
+            var rows = NavBarRule.DefaultRows(nav, BlockRegistry.Shared);
+            rows.Single(r => r.key == BuiltInFamilies.Media).families.Remove(BuiltInFamilies.Guides);
+            rows.Insert(rows.FindIndex(r => r.key == BuiltInFamilies.Media) + 1,
+                new CardNavBarItem { key = BuiltInFamilies.Guides, families = new List<string> { BuiltInFamilies.Guides } });
+            nav.bar.items = rows;
+            return config;
+        }
     }
 }

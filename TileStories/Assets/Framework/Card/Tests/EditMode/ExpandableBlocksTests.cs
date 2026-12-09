@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
     // media folder (ResourcesMediaSource: every picture, clip and caption file a view loads is counted). The point of the step, proved by
     // COUNTING: a card of expandable rows binds no view and holds no file until a row is opened; opening binds the kind's real view through
     // its own scope, closing unbinds it and gives every file back, and the view goes back to the pool. Plus: which kinds offer it, where a row
-    // is drawn (never for a pinned or footer look), rows kept open over a rebind of the same point, and a playing video paused on close.
+    // is drawn (never for a footer look), rows kept open over a rebind of the same point, and a playing video paused on close.
     // Real taps on the row are Phase A / B's (CardGalleryTests.Expandable, PoiCardExpandableSceneTests): Edit Mode has no panel to tap on.
     [Category("Card")]
     public class ExpandableBlocksTests
@@ -82,13 +82,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void ShowsCompact_OnlyForAnExpandableBlockInTheScroll_NeverAPinnedOrFooterLook()
+        public void ShowsCompact_OnlyForAnExpandableBlockInTheScroll_NeverAFooterLook()
         {
             var entries = Entries(AllAs(CardOptions.DisplayExpandable), Lamp);
             BlockStackBuilder.Entry Of(string key) => entries.Single(e => e.Instance.key == key);
             Assert.IsTrue(BlockDisplayRule.ShowsCompact(Of("block_2")), "a rich text in the scroll");
             Assert.IsTrue(BlockDisplayRule.ShowsCompact(Of("block_55")), "the audio player in the scroll");
-            Assert.IsFalse(BlockDisplayRule.ShowsCompact(Of("block_54")), "the audio hero chip is pinned under the title: drawn whole");
             Assert.IsFalse(BlockDisplayRule.ShowsCompact(Of("block_19")), "the sticky call to action is the footer: drawn whole");
             Assert.IsFalse(BlockDisplayRule.ShowsCompact(Of("block_1")), "the header has no Expandable: it resolves to inline");
 
@@ -112,9 +111,9 @@ namespace TileStories.Editor.Tests
             var wholeSource = new ResourcesMediaSource(folder);
             var whole = Stack();
             whole.Bind(Entries(inline, Lamp), Context(inline, Lamp, wholeSource));
-            // - _3.3 P4.4a: the hero chip is drawn in the hero (HeroActionViews), with the sticky action's second view: 61 + 2
+            // - the hero draws the sticky action's second view (DC-02: no Listen): 61 + 1
             Assert.AreEqual(61, whole.BoundViews.Count, "precondition: drawn whole, the 61 stack views are bound");
-            Assert.AreEqual(2, whole.HeroActionViews.Count, "precondition: and the hero's two");
+            Assert.AreEqual(1, whole.HeroActionViews.Count, "precondition: and the hero's one");
             int wholeFiles = wholeSource.LoadedCount;
             Assert.GreaterOrEqual(wholeFiles, 10, "precondition: The Lamp drawn whole holds many files (" + wholeFiles + ")");
             whole.UnbindAll();
@@ -124,12 +123,12 @@ namespace TileStories.Editor.Tests
             var entries = Entries(expandable, Lamp);
             stack.Bind(entries, Context(expandable, Lamp, source));
             var rows = entries.Where(e => stack.CompactRowOf(e.Instance.key) != null).Select(e => e.Instance.key).ToList();
-            Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row: 62 less the header, the pinned hero chip and the footer CTA");
+            Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row: 61 less the header and the footer CTA");
             CollectionAssert.AreEqual(new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.ActionsKind },
                 stack.BoundViews.Select(v => entries.First(e => stack.ViewOfBlock(e.Instance.key) == v).Definition.Key),
                 "the only stack views bound: the header and the sticky footer");
-            CollectionAssert.AreEqual(new[] { typeof(ActionsBlockView), typeof(AudioGuideBlockView) }, stack.HeroActionViews.Select(v => v.GetType()),
-                "and the hero's: the sticky action and Listen (the hero chip)");
+            CollectionAssert.AreEqual(new[] { typeof(ActionsBlockView) }, stack.HeroActionViews.Select(v => v.GetType()),
+                "and the hero's: the sticky action");
             foreach (string key in rows)
             {
                 Assert.IsNull(stack.ViewOfBlock(key), key + ": a closed row binds no view");
@@ -137,14 +136,14 @@ namespace TileStories.Editor.Tests
             }
             Assert.AreEqual(stack.HeldMedia, source.LoadedCount, "every file the card holds is held by the whole blocks and the hero's actions");
             Assert.Less(source.LoadedCount, wholeFiles, "the rows load nothing of what the whole card loads (" + source.LoadedCount + " of " + wholeFiles + ")");
-            Assert.AreEqual(61, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order (the hero chip: in the hero)");
+            Assert.AreEqual(61, stack.BoundKinds.Count, "every block of the stack is still on the card, in its order");
 
             // - open the picture gallery: its real view, its own files; close it: everything back
             int before = source.LoadedCount;
-            Assert.AreEqual(4, stack.CreatedViewCount, "only the whole blocks built a view: header, footer, the hero's action and Listen");
+            Assert.AreEqual(3, stack.CreatedViewCount, "only the whole blocks built a view: header, footer and the hero's action");
             Assert.IsTrue(stack.Expand("block_29"));
             int created = stack.CreatedViewCount;
-            Assert.AreEqual(5, created, "opening built the gallery's view, the first time only");
+            Assert.AreEqual(4, created, "opening built the gallery's view, the first time only");
             var gallery = stack.ViewOfBlock("block_29");
             Assert.IsInstanceOf<GalleryBlockView>(gallery, "the kind's own view, bound under its row");
             Assert.IsTrue(stack.IsExpanded("block_29"));

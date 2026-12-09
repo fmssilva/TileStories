@@ -11255,6 +11255,16 @@
        "block": "M1"
       },
       {
+       "id": "card.card-controls.navigation-bar-actions",
+       "name": "Navigation bar · Bar Actions",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.card.ctl",
+       "part": "s5",
+       "help": "The bar's items before its groups: an item list of the app's actions (the Guide by default, drawn as its avatar). Navigation Bar > Bar Actions.",
+       "block": "M2"
+      },
+      {
        "id": "card.card-controls.back-breadcrumb-top-bar-page-chrome",
        "name": "Back · Breadcrumb · Top bar · Page chrome",
        "kind": "row",

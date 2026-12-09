@@ -113,13 +113,13 @@ namespace TileStories.Editor.Tests
         }
 
         // The accordion draws every navigation TARGET as a row -- counted with the reveal gate open, so the Show After Reading question is a
-        // (hidden) row too -- and nothing else: the header, the pinned hero chip, the sticky CTA footer, the two sources (meta: no target)
+        // (hidden) row too -- and nothing else: the header, the sticky CTA footer, the two sources (meta: no target)
         [Test]
         public void TheAccordion_DrawsEveryTargetAsARow_TheWaitingQuestionToo_AndNothingElse()
         {
             var config = Shipped();
             var entries = Stack(config, Lamp);
-            Assert.AreEqual(62, entries.Count, "precondition: The Lamp's 62 blocks");
+            Assert.AreEqual(61, entries.Count, "precondition: The Lamp's 61 blocks");
             var scroll = Nav(CardOptions.LayoutScroll);
             Assert.IsFalse(entries.Any(e => CardLayoutRule.ShowsCompact(scroll, e, BlockRegistry.Shared)), "scroll: the shipped blocks are all inline");
 
@@ -129,8 +129,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(57, targets.Count, "precondition: 56 targets, 57 once the question is revealed");
             CollectionAssert.AreEquivalent(targets, rows, "a row for exactly the targets, the waiting question included");
             CollectionAssert.IsSubsetOf(new[] { "block_44" }, rows, "the true / false question that waits for the reading");
-            foreach (string whole in new[] { "block_1", "block_54", "block_19", "block_15", "block_16" })
-                CollectionAssert.DoesNotContain(rows, whole, whole + " stays drawn whole (header, hero chip, sticky CTA, sources)");
+            foreach (string whole in new[] { "block_1", "block_19", "block_15", "block_16" })
+                CollectionAssert.DoesNotContain(rows, whole, whole + " stays drawn whole (header, sticky CTA, sources)");
 
             // - an Expandable block is a row in any layout (its own display)
             var expandable = entries.First(e => e.Instance.key == "block_2");

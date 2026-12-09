@@ -17,8 +17,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // The header's hero on the REAL LivingRoomScene (_3.3 P4.4a, S4a; HeroRule / HeroMotionRule / HeroActionsRule): the hero is the
-    // screen at Full, its words and Listen whole at Half (the hero's sticky action is the Navigation Bar's option: its fixture's); a real
-    // tap on Listen does what the card's own block does; the drift, the zoom, the parallax and the words' rise run on
+    // screen at Full, its words whole at Half (the hero's sticky action is the Navigation Bar's option: its fixture's); the drift, the zoom, the parallax and the words' rise run on
     // the test's clock and stop under Reduce Motion (frame sequences saved for the eye); the glow lies only behind the words, a fade with no
     // edge; and every word keeps 4.5:1 against the picture right about its letters on every hero picture of the wall, EN / PT, light / dark
     [Category("Card")]
@@ -151,14 +150,14 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(counted[2], HeroTitleFitRule.NoticeAtLines, "precondition: a title past the notice's threshold (" + counted[2] + " lines)");
         }
 
-        // ---------------- Full: the whole hero is the screen, Listen at its foot ----------------
+        // ---------------- Full: the whole hero is the screen, its words at its foot ----------------
 
-        // _3.3 S4a review: the hero is the whole sheet at Full (its picture runs up under the floating bars) and its words block -- Listen with
-        // it -- sits at its foot, whatever the stop (so Half shows the picture's top; Full the whole hero); on the default bar
+        // _3.3 S4a review: the hero is the whole sheet at Full (its picture runs up under the floating bars) and its words block
+        // sits at its foot, whatever the stop (so Half shows the picture's top; Full the whole hero); on the default bar
         [UnityTest]
         [TestCase("lamp", "pt", ExpectedResult = null)]
         [TestCase("painting", "en", Category = "Core", ExpectedResult = null)]
-        public IEnumerator AtFull_TheWholeHeroIsTheScreen_WithListenAtItsFoot(string poi, string language)
+        public IEnumerator AtFull_TheWholeHeroIsTheScreen_WithItsWordsAtItsFoot_NoListen(string poi, string language)
         {
             yield return Open(poi, language, SheetStopRule.Stop.Full);
             Header.Clock = () => 0f;
@@ -179,39 +178,12 @@ namespace TileStories.Tests
                 Assert.IsTrue(view.Contains(label.worldBound.min) && view.Contains(label.worldBound.max - Vector2.one * OnePixel), label.name + " wholly in view");
             Assert.IsFalse(Header.BarTitleShown, "the hero carries the title, the bar none");
 
-            var actions = Stack.HeroActionViews;
-            Assert.AreEqual(1, actions.Count, "Listen alone: the default bar leaves the sticky action out");
-            var listen = actions.OfType<AudioGuideBlockView>().Single();
-            Assert.AreEqual(BuiltInBlocks.AudioGuideHeroChip, listen.Variant);
-            // - P4.4b part 2, S4a: the compact pill -- headphones and the guide's length, the words in its name ("Listen, 3:11")
-            StringAssert.IsMatch(@"^\d+:\d\d$", listen.Title.text, "the pill shows the guide's length, m:ss");
-            Assert.AreEqual((language == "en" ? "Listen, " : "Ouvir, ") + listen.Title.text, listen.PlayButton.tooltip, "its name says Listen");
-            Assert.AreEqual(DisplayStyle.Flex, listen.ListenIcon.resolvedStyle.display, "headphones on the pill");
-            Assert.AreEqual(CardIcons.Listen, CardIcons.KeyOf(listen.ListenIcon));
-            Assert.AreEqual(DisplayStyle.None, listen.PlayGlyph.resolvedStyle.display, "...instead of the play mark (it could read as a video)");
-            Assert.IsTrue(view.Contains(listen.PlayButton.worldBound.center), "Listen is on screen");
+            // - DC-02: no Listen pill in the hero (the audio plays in its block); the default bar leaves the sticky action out
+            Assert.AreEqual(0, Stack.HeroActionViews.Count, "no hero action on the default card");
             yield return LookMeasure.Render(Domain, "check", $"full_{poi}_{language}", Sheet.Root);
         }
 
         // ---------------- real taps ----------------
-
-        [UnityTest]
-        public IEnumerator ARealTapOnListen_PlaysTheCardsGuide_AndAgainPausesIt()
-        {
-            yield return Open("painting", "en", SheetStopRule.Stop.Full);
-            var listen = Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single();
-            var player = Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
-            Assert.AreEqual(player.Track.ClipPath, listen.Track.ClipPath, "precondition: Listen is The Painting's own guide (its player's clip)");
-            yield return CardTestInput.Tap(listen.PlayButton.panel, listen.PlayButton.worldBound.center);
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap plays");
-            Assert.IsTrue(_audio.IsCurrent(player.Track), "the card's guide: one audio, drawn by the player too");
-            // - P4.4b part 2: the compact pill shows the running time alone while it plays, and its name becomes Pause
-            Assert.AreEqual(AudioTimeRule.Format(_audio.Position), listen.Title.text, "playing: the running time on the pill");
-            Assert.AreEqual(DisplayStyle.None, listen.TimeText.resolvedStyle.display, "one time, never a second line");
-            Assert.AreEqual("Pause", listen.PlayButton.tooltip, "its name while it plays");
-            yield return CardTestInput.Tap(listen.PlayButton.panel, listen.PlayButton.worldBound.center);
-            Assert.AreEqual(CardAudioState.Paused, _audio.State, "a second tap pauses");
-        }
 
         // ---------------- motion ----------------
 
@@ -304,7 +276,7 @@ namespace TileStories.Tests
                 float y = Scroll.scrollOffset.y;
                 Assert.AreEqual(offsets[i], y, 0.5f, "precondition: the stack scrolls that far");
                 Assert.AreEqual(HeroMotionRule.TextRise(y, false), Header.TextRise, 0.01f, "the words rise at " + y);
-                // - the words block (Listen with it) fades as one, by its place in the view (HeroMotionRule.TextOpacity)
+                // - the words block fades as one, by its place in the view (HeroMotionRule.TextOpacity)
                 Assert.AreEqual(Header.TextOpacity, Header.Foot.resolvedStyle.opacity, 0.01f, "...and fade as one block");
                 if (i == 0) Assert.AreEqual(1f, Header.TextOpacity, 0.01f, "at rest the words, low on the picture, are whole");
                 Assert.AreEqual(HeroMotionRule.Parallax(y, Header.Frame.layout.height, false), Header.ParallaxOffset, 0.01f, "the picture lags");
@@ -903,7 +875,7 @@ namespace TileStories.Tests
             }
         }
 
-        // P2 PART 5 (v6 wordsBottom / shadeBottom): at Half and at Full the hero's words -- eyebrow, title, line, Listen -- sit at the foot of
+        // P2 PART 5 (v6 wordsBottom / shadeBottom): at Half and at Full the hero's words -- eyebrow, title, line -- sit at the foot of
         // what the visitor SEES of the hero (not at the hero's own foot, below the half sheet), above the Navigation Bar floating at the bottom,
         // their shade moving with them; the title reads at 4.5:1 on the real render. Renders in TestEvidence/Premium/P2/.
         [UnityTest]
@@ -958,25 +930,7 @@ namespace TileStories.Tests
             }
         }
 
-        // The hero's Listen is minimal: a small headphones mark and the time, no box -- still a whole touch target
-        [Ignore("redesign: the Listen mark's size and plate on the render; the card onto the global tokens G1-G43, M2b")]
-        [Category("CardSmoke")]
-        [UnityTest]
-        public IEnumerator Listen_IsASmallHeadphonesMarkAndItsTime_NoBox_StillAWholeTouchTarget()
-        {
-            yield return Open("painting", "en", SheetStopRule.Stop.Half);
-            var listen = Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single();
-            Assert.AreEqual(0f, listen.Root.resolvedStyle.backgroundColor.a, 0.001f, "no plate");
-            Assert.AreEqual(0f, listen.Root.resolvedStyle.borderTopWidth, 0.001f, "no outline");
-            var glyph = listen.ListenIcon.Q(className: "card-icon__glyph");
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-hero-listen-icon"), glyph.resolvedStyle.width, 0.01f, "a small mark");
-            Assert.Less(glyph.resolvedStyle.width, CardTestInput.TokenPx("--ts-touch-target") / 2f, "...well under the button it sits in");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(listen.PlayButton.worldBound.width, listen.PlayButton.worldBound.height),
-                "the button is still a whole touch target: " + listen.PlayButton.worldBound);
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-hero-listen-text"), listen.Title.resolvedStyle.fontSize, 0.01f, "the time in small words");
-        }
-
-        // _3.3 P3a review (b): at rest (no scroll) the hero's words -- eyebrow, title, line, Listen -- are WHOLE at Half and at Full, with the
+        // _3.3 P3a review (b): at rest (no scroll) the hero's words -- eyebrow, title, line -- are WHOLE at Half and at Full, with the
         // card's motion ON (Reduce Motion would hide the fade): their resolved opacity (the product up to the sheet) is 1 and the ink the
         // visitor sees (the words' colour at that opacity over the ring's worst ground pixel) reads >= 4.5:1 on the real render; a scroll then
         // fades them exactly as HeroMotionRule says for that offset, never brighter as they climb. Measurements in TestEvidence/Premium/P3b/
@@ -991,7 +945,6 @@ namespace TileStories.Tests
             Header.Animate();
             yield return CardTestInput.UntilStill(Sheet);
             Assert.AreEqual(0f, Scroll.scrollOffset.y, 0.5f, "precondition: no scroll");
-            var listen = Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single();
             var labels = new List<Label> { Header.Eyebrow, Header.HeroTitle, Header.HeroPart.Q<Label>("card-header-subtitle") }
                 .Where(l => l != null && l.resolvedStyle.display == DisplayStyle.Flex && !string.IsNullOrEmpty(l.text)).ToList();
             Assert.GreaterOrEqual(labels.Count, 2, "precondition: the hero's words are drawn");
@@ -1002,8 +955,8 @@ namespace TileStories.Tests
                 return opacity;
             }
             var report = new List<string>();
-            foreach (var e in labels.Cast<VisualElement>().Append(listen.Root))
-                report.Add($"{poi} {stop} at rest: '{(e is Label l ? l.text : "Listen")}' opacity {Seen(e):0.000}");
+            foreach (var e in labels.Cast<VisualElement>())
+                report.Add($"{poi} {stop} at rest: '{(e is Label l ? l.text : e.name)}' opacity {Seen(e):0.000}");
 
             // - the contrast of the ink as SEEN: its colour at its opacity over the ring's worst ground
             float Luminance(Color c) => 0.2126f * c.linear.r + 0.7152f * c.linear.g + 0.0722f * c.linear.b;
@@ -1035,8 +988,8 @@ namespace TileStories.Tests
                 if (under != null) Object.Destroy(under);
             }
             System.IO.File.AppendAllText(TestEvidence.PathFor("Premium/P3b", "hero_words_at_rest.txt"), string.Join("\n", report) + "\n");
-            foreach (var e in labels.Cast<VisualElement>().Append(listen.Root))
-                Assert.AreEqual(1f, Seen(e), 0.001f, $"{poi} {stop}: at rest '{(e is Label l ? l.text : "Listen")}' is whole\n" + string.Join("\n", report));
+            foreach (var e in labels.Cast<VisualElement>())
+                Assert.AreEqual(1f, Seen(e), 0.001f, $"{poi} {stop}: at rest '{(e is Label l ? l.text : e.name)}' is whole\n" + string.Join("\n", report));
             Assert.GreaterOrEqual(worst, HeroWordsMinRatio, $"{poi} {stop}: every word reads >= 4.5:1 as seen\n" + string.Join("\n", report));
 
             // - the scroll fades them, as the rule says for each offset, never brighter as they climb

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -46,12 +47,18 @@ namespace TileStories.Card
         public const string Timeline = "timeline";
         public const string Chat = "chat";
         public const string Chart = "chart";
+        // Games (the play family, DC-16): a star the four parts cannot draw -- the App tab's line icon of that key, drawn in the same box
+        public const string Star = "star";
+
+        // The keys the four parts cannot draw: the App tab's own line icon (UiIcons) of the same key, in the same glyph box and colour
+        public static readonly IReadOnlyList<string> KitKeys = new[] { Star };
+        private const string KitClass = "card-icon--kit";
 
         // Every key the set draws
         public static readonly IReadOnlyList<string> All = new[]
         {
             ShowOnWall, Time, Access, Location, Info, Ticket, Light, OpenBlock, Picture, Listen, Book, Play, People, Sources, More, Menu, Grid,
-            Split, Zoom, Cube, Panorama, Video, Timeline, Chat, Chart,
+            Split, Zoom, Cube, Panorama, Video, Timeline, Chat, Chart, Star,
         };
 
         // A new icon element (no key yet: SetKey picks the drawing)
@@ -67,6 +74,9 @@ namespace TileStories.Card
                 foreach (string c in part.Split(' ')) e.AddToClassList(c);
                 glyph.Add(e);
             }
+            var kit = new TsIcon { name = "kit" };
+            kit.AddToClassList("card-icon__kit");
+            glyph.Add(kit);
             icon.Add(glyph);
             return icon;
         }
@@ -76,6 +86,9 @@ namespace TileStories.Card
         {
             foreach (string known in All)
                 icon.EnableInClassList("card-icon--" + known, known == key);
+            bool kit = key != null && ((IList<string>)KitKeys).Contains(key);
+            icon.EnableInClassList(KitClass, kit);
+            if (icon.Q<TsIcon>("kit") is { } line) line.Key = kit ? key : "";
         }
 
         // The key an icon draws now, or null
@@ -98,6 +111,7 @@ namespace TileStories.Card
                 part.style.borderBottomColor = border;
                 part.style.borderLeftColor = border;
             }
+            if (icon.Q<TsIcon>("kit") is { } kit) kit.style.color = colour.HasValue ? new StyleColor(colour.Value) : new StyleColor(StyleKeyword.Null);
             foreach (string fill in new[] { "card-icon__bar", "card-icon__dot" })
                 foreach (var part in icon.Query(className: fill).ToList())
                     part.style.backgroundColor = colour.HasValue ? new StyleColor(colour.Value) : new StyleColor(StyleKeyword.Null);

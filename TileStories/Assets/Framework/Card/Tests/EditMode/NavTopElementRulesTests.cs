@@ -43,7 +43,9 @@ namespace TileStories.Editor.Tests
                 {
                     BlockRegistry.Shared.TryGet(kind.Key, out var definition);
                     Assert.AreEqual(definition.LabelKey, kind.LabelKey, kind.Key + ": its words");
-                    Assert.AreEqual(family.ColorToken, kind.ColorToken, kind.Key + ": its family's colour");
+                    // - a joined family's kind (AR, the guide in Media; DC-16) keeps its OWN family's colour inside its host's section
+                    BlockRegistry.Shared.TryGetFamily(definition.Family, out var own);
+                    Assert.AreEqual(own.ColorToken, kind.ColorToken, kind.Key + ": its family's colour");
                 }
             }
 

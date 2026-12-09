@@ -15,8 +15,8 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // Phase B of the audio guide (_3.1 step 9A): the REAL LivingRoomScene, its shipped config and the fixture's real clips loaded through the
-    // card's own media source. The Lamp carries a hero chip and a player on the castle's Portuguese narration (with placeholder captions),
-    // Lamp - Military a chip on a 20 s generated tone, Lamp - Economic a player on the long English promotion. Every action is a real
+    // card's own media source. The Lamp carries a player on the castle's Portuguese narration (with placeholder captions),
+    // Lamp - Military a player on a 20 s generated tone, Lamp - Economic a player on the long English promotion. Every action is a real
     // tap or drag on the panel. Only the sound DEVICE is a stand-in (a silent ManualAudioOutput) and the fade's clock a number, so the
     // 200 s narration never costs 200 s of waiting; PoiCardRealAudioTests puts the real AudioSource under the same card.
     [Category("Card")]
@@ -51,9 +51,8 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // - the stack's audio blocks and the hero's Listen (a hero_chip look is drawn only there since _3.3 P4.4a)
-        private List<AudioGuideBlockView> Views => Sheet.Stack.BoundViews.Concat(Sheet.Stack.HeroActionViews).OfType<AudioGuideBlockView>().ToList();
-        private AudioGuideBlockView Chip => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
+        // - the stack's audio blocks (DC-02: the hero has no Listen; the audio guide is a player in the stack)
+        private List<AudioGuideBlockView> Views => Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().ToList();
         private AudioGuideBlockView Player => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuidePlayer);
         private MiniProbe Mini => MiniProbe.Of(Card);
 
@@ -75,8 +74,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // The card at Full: the whole hero is the screen there, its Listen at its foot (_3.3 S4a review: the words block sits fixed at the
-        // hero's foot, below Half's edge; at Peek the hero is below the sheet's edge)
+        // The card at Full, resting: the player is scrolled into a finger's reach by each tap (TapInReach)
         private IEnumerator SelectAtFull(string poiId)
         {
             yield return Select(poiId);
@@ -84,8 +82,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
             // - a tap during the rise lands where the button was: wait for the sheet to rest at Full
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
-            Assert.IsTrue(Sheet.Root.worldBound.Contains(Chip.PlayButton.worldBound.center), "precondition: the hero's Listen is on the card at Full: "
-                + Chip.PlayButton.worldBound + " in " + Sheet.Root.worldBound);
         }
 
         private IEnumerator OpenFull(string poiId)
@@ -98,11 +94,11 @@ namespace TileStories.Tests
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
         }
 
-        // A real tap on the hero's Listen that must start the narration: a missed tap names the setup, not the feature tested after it
+        // A real tap on the player that must start the narration: a missed tap names the setup, not the feature tested after it
         private IEnumerator TapListenAndPlay()
         {
-            yield return Tap(Chip.PlayButton);
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the real tap on the hero's Listen at " + Chip.PlayButton.worldBound
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
+            Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the real tap on the player at " + Player.PlayButton.worldBound
                 + " started the narration (sheet " + Sheet.Root.layout.height + " of Full " + Sheet.Stops.Full + ")");
         }
 
@@ -117,22 +113,16 @@ namespace TileStories.Tests
 
         [Category("CardSmoke")]
         [UnityTest]
-        public IEnumerator TheLamp_HoldsAHeroChipAsItsHerosListen_AndAPlayerInItsStack_OnTheCastlesRealClip()
+        public IEnumerator TheLamp_HoldsOnePlayerInItsStack_OnTheCastlesRealClip_TheHeroHasNoListen()
         {
             // - the framework's Open At, whatever stop the shipped wall opens at (its own choice must not leak in, 40-testing)
             Live.container.open_stop = CardOptions.StopPeek;
             yield return Select("lamp");
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "the card opens at peek (the framework default)");
-            Assert.AreEqual(2, Views.Count, "the chip and the player");
-            var chip = Chip;
-            // - _3.3 P4.4a: the hero_chip block is the hero's Listen, at the foot of the hero (the hero is below the peeking card)
-            Assert.AreSame(Header.Actions, chip.Root.parent, "the chip is the hero's Listen");
-            Assert.IsNull(Sheet.Stack.SlotOf(chip), "with no slot of its own");
+            Assert.AreEqual(1, Views.Count, "one audio guide: the player");
+            // - DC-02: the hero's foot is overtitle, title and category; no Listen
+            Assert.AreEqual(0, Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Count(), "no Listen in the hero");
             Assert.AreSame(Header.PeekPart, Sheet.Stack.PeekPart, "the peek stop is the bar");
-            Assert.AreEqual("2:44", chip.Title.text, "the compact pill: the real length (164.52 s)");
-            Assert.AreEqual("Listen, 2:44", chip.PlayButton.tooltip, "its name: Listen and the length");
-            Assert.IsTrue(chip.ClipAvailable, "the real narration loaded through the wall's Media Folder");
-            Assert.AreEqual("0:00 / 2:44", chip.TimeText.text, "its real length: 164.52 s");
             Assert.AreEqual(CardAudioState.Idle, _audio.State, "opening a card plays nothing by itself");
             Assert.IsFalse(Mini.IsShown, "no mini-player while a card is open");
 
@@ -144,23 +134,22 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.Flex, player.SpeedChip.style.display.value);
             Assert.AreEqual("1x", player.SpeedChip.text);
             Assert.IsFalse(player.CaptionsShown, "captions are off until the visitor switches them on");
-            Assert.AreEqual(chip.Track.ClipPath, player.Track.ClipPath, "one clip: one audio");
+            Assert.IsTrue(player.ClipAvailable, "the real narration loaded through the wall's Media Folder");
+            Assert.AreEqual("0:00 / 2:44", player.TimeText.text, "its real length: 164.52 s");
             Assert.AreEqual(GuidePath, player.Track.ClipPath);
         }
 
         [UnityTest]
-        public IEnumerator TheOtherCards_HoldTheirOwn_TheToneChipOnMilitary_TheLongEnglishPlayerOnEconomic()
+        public IEnumerator TheOtherCards_HoldTheirOwn_TheTonePlayerOnMilitary_TheLongEnglishPlayerOnEconomic()
         {
             yield return Select("lamp_military");
-            var chip = Views.Single();
-            Assert.AreEqual(BuiltInBlocks.AudioGuideHeroChip, chip.Variant);
-            Assert.AreEqual("0:00 / 0:20", chip.TimeText.text, "the 20 s generated tone");
-            Assert.AreEqual(4, chip.Cues.Count, "with its four generated captions");
+            var tone = Views.Single();
+            Assert.AreEqual(BuiltInBlocks.AudioGuidePlayer, tone.Variant);
+            Assert.AreEqual("0:00 / 0:20", tone.TimeText.text, "the 20 s generated tone");
+            Assert.AreEqual(4, tone.Cues.Count, "with its four generated captions");
 
             yield return OpenFull("lamp_economic");
-            // - _3.3 P4.4a: the hero's Listen draws the card's guide too (same clip, one audio)
             var player = Player;
-            Assert.AreEqual(player.Track.ClipPath, Views.Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip).Track.ClipPath, "the hero's Listen is the same guide");
             Assert.AreEqual(BuiltInBlocks.AudioGuidePlayer, player.Variant);
             Assert.AreEqual("0:00 / 3:11", player.TimeText.text, "the other English guide's real length: 191.40 s");
             Assert.AreEqual(0, player.Cues.Count);
@@ -180,20 +169,20 @@ namespace TileStories.Tests
         public IEnumerator ARealTapOnTheHerosListenAtFull_Plays_TheCaptionsFollowTheClipTime_AndARealScrubMovesThemWithIt()
         {
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
-            Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap on the chip started the narration");
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
+            Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap on the player started the narration");
             Assert.AreEqual("lamp", _audio.Current.PoiId);
             Assert.AreEqual(GuidePath, _audio.Current.ClipPath);
             Assert.IsTrue(_out.IsPlaying);
             Assert.AreEqual("guide_castle_en", _out.Clip.name, "the real clip is what the device plays");
-            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card stayed at Full (_3.3 S4a: Listen sits at the hero's foot, in view at Full)");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card stayed at Full");
             Advance(6f);
-            Assert.AreEqual("0:06 / 2:44", Chip.TimeText.text);
+            Assert.AreEqual("0:06 / 2:44", Player.TimeText.text);
             yield return Capture("Lamp_Audio_Half_Playing");
 
             yield return OpenFull("lamp");
             var player = Player;
-            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the player shows what the chip started");
+            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the player shows what it started");
             Assert.AreEqual("0:06 / 2:44", player.TimeText.text);
             yield return CardTestInput.TapInReach(Sheet, player.CaptionsButton);
             Assert.IsTrue(player.CaptionsShown, "a real tap switched the captions on");
@@ -215,7 +204,7 @@ namespace TileStories.Tests
         {
             Assert.IsTrue(Live.container.keep_audio_on_close, "precondition: the shipped setting");
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Advance(8f);
             yield return Tap(Sheet.CloseButton);
             Assert.IsFalse(Sheet.IsOpen, "a real tap on the X closed the card");
@@ -252,8 +241,8 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp", Card.ShownPoiId, "its card is open again");
             Assert.IsTrue(Sheet.IsOpen);
             Assert.IsFalse(Mini.IsShown, "the card holds the player again");
-            Assert.AreEqual(CardIcons.Shape.Pause, Chip.PlayGlyph.Kind, "the reopened card shows the audio that kept playing");
-            Assert.AreEqual("0:10 / 2:44", Chip.TimeText.text, "at the same place: it never restarted");
+            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind, "the reopened card shows the audio that kept playing");
+            Assert.AreEqual("0:10 / 2:44", Player.TimeText.text, "at the same place: it never restarted");
             Assert.AreEqual(1, _out.LoadCount, "one load from the first tap to now");
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
         }
@@ -263,7 +252,7 @@ namespace TileStories.Tests
         {
             Assert.IsTrue(Live.container.keep_audio_on_close, "precondition: the shipped setting");
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Advance(4f);
             yield return Tap(Sheet.CloseButton);
             Assert.IsTrue(Mini.IsShown, "precondition: the mini-player is on the wall");
@@ -302,7 +291,7 @@ namespace TileStories.Tests
         {
             Live.container.keep_audio_on_close = false;
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Advance(3f);
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
             yield return Tap(Sheet.CloseButton);
@@ -313,7 +302,7 @@ namespace TileStories.Tests
 
             // - switching to another point's card stops it too (the audio belongs to the card that started it)
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
             yield return Select("lamp_military");
             Assert.AreEqual(CardAudioState.Idle, _audio.State, "another point's card opened: the Lamp's audio stopped with Keep off");
@@ -326,15 +315,15 @@ namespace TileStories.Tests
         {
             Assert.AreEqual(CardOptions.AudioSwitch, Live.container.audio_when_another_starts, "precondition: the shipped setting is Switch");
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Advance(4f);
 
             yield return Select("lamp_military");
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "opening another card keeps the narration going (Keep Audio Playing)");
             Assert.IsFalse(Mini.IsShown, "a card is open, so no mini-player");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Assert.AreEqual("lamp_military", _audio.Current.PoiId, "the tone is the current audio at once");
-            Assert.AreEqual(CardIcons.Shape.Pause, Chip.PlayGlyph.Kind);
+            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind);
             Assert.AreEqual("guide_castle_en", _out.Clip.name, "the narration is still what plays, fading");
             _now += 0.25f;
             _audio.Tick();
@@ -349,15 +338,15 @@ namespace TileStories.Tests
             // - the same again with the setting on Queue: the tone plays, the Lamp is asked for and waits
             Live.container.audio_when_another_starts = CardOptions.AudioQueue;
             yield return SelectAtFull("lamp");
-            yield return Tap(Chip.PlayButton);
-            Assert.IsTrue(_audio.IsQueued(Chip.Track), "the narration waits for the tone");
-            Assert.AreEqual("Up next", Chip.Note.text, "the chip says so");
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
+            Assert.IsTrue(_audio.IsQueued(Player.Track), "the narration waits for the tone");
+            Assert.AreEqual("Up next", Player.Note.text, "the player says so");
             Assert.AreEqual("lamp_tone", _out.Clip.name, "the tone is not interrupted");
             Advance(30f);
             Assert.AreEqual("lamp", _audio.Current.PoiId, "the tone ended: the narration started by itself");
             Assert.AreEqual("guide_castle_en", _out.Clip.name);
-            Assert.AreEqual(CardIcons.Shape.Pause, Chip.PlayGlyph.Kind);
-            Assert.AreEqual(DisplayStyle.None, Chip.Note.resolvedStyle.display);
+            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind);
+            Assert.AreEqual(DisplayStyle.None, Player.Note.resolvedStyle.display);
             Assert.AreEqual(0, _audio.Queue.Count);
         }
 
@@ -387,8 +376,7 @@ namespace TileStories.Tests
             yield return Push(config =>
             {
                 foreach (var cell in Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BlockKindDefinition.HeadingField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "Hear it";
-                foreach (string variant in new[] { BuiltInBlocks.AudioGuidePlayer, BuiltInBlocks.AudioGuideHeroChip })
-                    foreach (var cell in Block(config, "lamp", variant).fields.Single(f => f.key == BuiltInBlocks.AudioGuideTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "The castle, out loud";
+                foreach (var cell in Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BuiltInBlocks.AudioGuideTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "The castle, out loud";
             });
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card kept its stop");
             Assert.AreEqual("Hear it", Sheet.Stack.HeadingOf(Player).text, "the new heading is on the open card");
@@ -397,7 +385,6 @@ namespace TileStories.Tests
             Assert.AreEqual(position, _audio.Position, 0.01f, "at the same second");
             Assert.AreEqual(loads, _out.LoadCount, "not loaded again");
             Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind, "the rebound player shows it playing");
-            Assert.AreEqual(CardIcons.Shape.Pause, Chip.PlayGlyph.Kind, "so does the rebound chip");
             Assert.IsTrue(_audio.IsCurrent(Player.Track), "a renamed block is still the same audio");
             Advance(2f);
             Assert.AreEqual("0:09 / 2:44", Player.TimeText.text, "and it plays on");
@@ -426,7 +413,6 @@ namespace TileStories.Tests
             var player = Player;
             Assert.AreEqual(EnglishPath, player.Track.ClipPath, "the player now names the English clip");
             Assert.AreEqual(CardIcons.Shape.Play, player.PlayGlyph.Kind, "another clip is another audio: it is not the one playing");
-            Assert.AreEqual(CardIcons.Shape.Pause, Chip.PlayGlyph.Kind, "the chip still names the narration and shows it playing");
             Assert.AreEqual("0:00 / 3:11", player.TimeText.text, "with its own length");
             Assert.AreEqual(GuidePath, _audio.Current.ClipPath, "the narration plays on, untouched");
             Assert.AreEqual(1, _out.LoadCount);
@@ -435,7 +421,7 @@ namespace TileStories.Tests
             Assert.AreEqual(EnglishPath, _audio.Current.ClipPath, "asked for: the English clip is the current audio (Switch)");
             Advance(0.5f);
             Assert.AreEqual("guide_paco_en", _out.Clip.name, "after the fade it is what plays");
-            Assert.AreEqual(CardIcons.Shape.Play, Chip.PlayGlyph.Kind, "and the chip, still naming the narration, now shows it idle");
+            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "and the player shows it playing");
         }
 
         // ---------------- interruptions through the real MonoBehaviour ----------------
@@ -450,7 +436,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None).Count(s => s.GetComponent<PoiCardHost>() != null), "no other audio source belongs to the card");
 
             yield return SelectAtFull("lamp_military");
-            yield return Tap(Chip.PlayButton);
+            yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Advance(5f);
             int changes = 0;
             _audio.Changed += () => changes++;
@@ -480,13 +466,10 @@ namespace TileStories.Tests
         // ---------------- Portuguese ----------------
 
         [UnityTest]
-        public IEnumerator InPortuguese_TheChipThePlayerAndTheMiniPlayerSpeakPortuguese()
+        public IEnumerator InPortuguese_ThePlayerAndTheMiniPlayerSpeakPortuguese()
         {
             Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return Select("lamp");
-            // - the chip is the hero's Listen since _3.3 P4.4a: its words are the card's own (Ouvir + the Portuguese guide's length)
-            Assert.AreEqual("2:08", Chip.Title.text, "the Portuguese narration's length on the pill");
-            Assert.AreEqual("Ouvir, 2:08", Chip.PlayButton.tooltip, "its name in Portuguese (_3.3 S4a: \"Ouvir, {0}\")");
             yield return OpenFull("lamp");
             var player = Player;
             Assert.AreEqual("Ouça", Sheet.Stack.HeadingOf(player).text);

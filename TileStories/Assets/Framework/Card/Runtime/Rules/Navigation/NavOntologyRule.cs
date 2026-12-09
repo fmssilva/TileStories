@@ -16,7 +16,7 @@ namespace TileStories.Card
     //   7. an element that navigates BETWEEN sections (tabs, bars, segments, the family chips) is not drawn with fewer than two: one tab
     //      is not a choice. It is the element's rule, not the model's -- an element that lists BLOCKS (a contents list) still works on
     //      a one-family card, so ShowsNavigation does not read it (rule 6, segmented's Groups, lands with that element at step 6)
-    // Every answer about a block comes from its kind's own definition (IsPinnedTop, IsFooter, ShowAfterViewedField) and its
+    // Every answer about a block comes from its kind's own definition (IsFooter, ShowAfterViewedField) and its
     // registered family (InNav) -- the same members BlockStackView places the block by -- never from a list of look names.
     public static class NavOntologyRule
     {
@@ -29,8 +29,8 @@ namespace TileStories.Card
         {
             var kind = entry.Definition;
             if (kind == null || kind.Key == BuiltInBlocks.HeaderKind) return false;
-            // - pinned under the header / in the footer: always in view, so there is nowhere to jump to
-            if (kind.IsPinnedTop(entry.Variant) || kind.IsFooter(entry.Variant)) return false;
+            // - pinned in the footer: always in view, so there is nowhere to jump to
+            if (kind.IsFooter(entry.Variant)) return false;
             if (WaitsToBeRevealed(entry, isRevealed)) return false;
             return registry != null && registry.TryGetFamily(kind.Family, out var family) && family.InNav;
         }

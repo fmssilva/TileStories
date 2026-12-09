@@ -11,7 +11,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // BlockRefRule (_3.2 step 4) on the SHIPPED LivingRoom wall through the REAL BlockStackBuilder: the blocks a BlockRef can take the
-    // visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its pinned audio hero chip, its sticky footer
+    // visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its sticky footer
     // button and its Show After Reading question (until revealed) are not -- and Check names why a pick leads nowhere. Plus the
     // definition side: BlockRegistry.Validate refuses a broken BlockRef field the way it refuses any other broken field.
     [Category("Card")]
@@ -20,7 +20,6 @@ namespace TileStories.Editor.Tests
         private const string Lamp = "lamp";
         // The Lamp's blocks the card draws OUTSIDE what scrolls, or hides until the card is read (config.json, checked below)
         private const string Header = "block_1";
-        private const string HeroChip = "block_54";
         private const string StickyFooter = "block_19";
         private const string WaitsForReading = "block_44";
 
@@ -35,11 +34,10 @@ namespace TileStories.Editor.Tests
         private static BlockInstanceData Block(WallConfigData config, string key) => LampOf(config).card.blocks.Single(b => b.key == key);
 
         [Test]
-        public void TheLampsFixture_HasTheFourBlocksThisFixtureNames_InTheLooksThatPutThemOutsideTheScroll()
+        public void TheLampsFixture_HasTheThreeBlocksThisFixtureNames_InTheLooksThatPutThemOutsideTheScroll()
         {
             var config = Shipped();
             Assert.AreEqual(BuiltInBlocks.HeaderKind, Block(config, Header).kind);
-            Assert.AreEqual(BuiltInBlocks.AudioGuideHeroChip, Block(config, HeroChip).variant, "the hero chip is a pinned-top look");
             Assert.AreEqual(BuiltInBlocks.ActionsStickyCta, Block(config, StickyFooter).variant, "the sticky call to action is a footer look");
             Assert.IsTrue(new BlockFieldReader(Block(config, WaitsForReading), WordAt.Author).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
                 "the true / false question waits for Show After Reading");
@@ -47,14 +45,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void JumpTargets_AreEveryShownBlockOfTheScroll_ExceptTheHeaderThePinnedChipTheFooterAndAWaitingBlock_UntilItIsRevealed()
+        public void JumpTargets_AreEveryShownBlockOfTheScroll_ExceptTheHeaderTheFooterAndAWaitingBlock_UntilItIsRevealed()
         {
             var built = Built(Shipped());
             var everyKey = built.Entries.Select(e => e.Instance.key).ToList();
             Assert.AreEqual(LampOf(Shipped()).card.blocks.Count, everyKey.Count, "precondition: one entry per authored block");
 
             var before = BlockRefRule.JumpTargets(built.Entries, _ => false);
-            CollectionAssert.AreEquivalent(everyKey.Except(new[] { Header, HeroChip, StickyFooter, WaitsForReading }), before,
+            CollectionAssert.AreEquivalent(everyKey.Except(new[] { Header, StickyFooter, WaitsForReading }), before,
                 "the scrolling, shown blocks -- the Sources blocks included: a jump can reach a block no navigation element lists");
 
             var after = BlockRefRule.JumpTargets(built.Entries, key => key == WaitsForReading);
@@ -81,7 +79,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BlockRefRule.Problem.Missing, BlockRefRule.Check("block_999", holder, poi, built, unread), "deleted");
             Assert.AreEqual(BlockRefRule.Problem.NotShown, BlockRefRule.Check("block_63", holder, poi, built, unread), "left out by the card");
             Assert.AreEqual(BlockStackBuilder.SkipReason.MissingRequired, built.Skipped.Single(s => s.Instance.key == "block_63").Reason, "precondition");
-            foreach (string outside in new[] { Header, HeroChip, StickyFooter })
+            foreach (string outside in new[] { Header, StickyFooter })
                 Assert.AreEqual(BlockRefRule.Problem.NotInScroll, BlockRefRule.Check(outside, holder, poi, built, unread), outside);
             Assert.AreEqual(BlockRefRule.Problem.WaitsForReading, BlockRefRule.Check(WaitsForReading, holder, poi, built, unread));
             Assert.AreEqual(BlockRefRule.Problem.None, BlockRefRule.Check(WaitsForReading, holder, poi, built, key => key == WaitsForReading), "revealed");

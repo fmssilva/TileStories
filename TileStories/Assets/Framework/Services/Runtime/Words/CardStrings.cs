@@ -161,8 +161,7 @@ namespace TileStories.Services
             public const string SettingsAppearance = "settings_appearance";
             public const string ModeLight = "mode_light";
             public const string ModeDark = "mode_dark";
-            // the hero (_3.3 P4.4a): its Listen button ({0} = the guide's length, m:ss) and the Category fact Quick Facts adds when asked
-            public const string HeroListen = "hero_listen";
+            // the hero (_3.3 P4.4a): the Category fact Quick Facts adds when asked
             public const string FactsCategory = "facts_category";
 
             // The words a visitor reads for each family of the card's ontology (_3.2 section 2.2, BuiltInFamilies).
@@ -298,7 +297,7 @@ namespace TileStories.Services
                 AudioPlay, AudioPause, AudioSpeed, AudioCaptions, AudioSeek, AudioQueued, AudioUnavailable, MiniPlayerOpen, WhereScreen, WhereWall, FlowDown, FlowUp,
                 MiniPlayerStop, VideoFullScreen, VideoUnavailable, VideoChapters, Model3DHint, Model3DLoading,
                 Panorama360DragHint, Panorama360GyroHint, Panorama360Loading, PlaceInArButton, PlaceInArRemove, PlaceInArPlaced, PlaceInArNotLocalised,
-                LanguageSwitch, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, HeroListen, FactsCategory,
+                LanguageSwitch, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, FactsCategory,
                 FamilyAbout, FamilyMedia, FamilyGuides, FamilyStories, FamilyAr, FamilyPlay, FamilyVisit, FamilyCommunity, FamilyNavigation, FamilyMeta,
                 FormatRead, FormatLook, FormatWatch, FormatListen, FormatModel, FormatInteract,
                 KindHeader, KindStatus, KindQuickFacts, KindRichText, KindFunFact, KindPullQuote, KindProcessSteps, KindSwatches,

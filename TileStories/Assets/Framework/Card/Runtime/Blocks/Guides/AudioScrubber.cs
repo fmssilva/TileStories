@@ -49,7 +49,7 @@ namespace TileStories.Card
             Knob.style.left = Length.Percent(Fraction * 100f);
         }
 
-        // Whether a press on the bar counts (the hero chip's bar is a progress line only)
+        // Whether a press on the bar counts (off: a progress line only, while no clip is there)
         public void SetInteractive(bool interactive) => Root.pickingMode = interactive ? PickingMode.Position : PickingMode.Ignore;
 
         private void OnPointerDown(PointerDownEvent evt)

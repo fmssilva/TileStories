@@ -151,14 +151,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void BlockOrder_EndFamiliesLast_IsTheDefault_AndMovesEveryAtTheEndFamilyLast_InItsAuthoredOrder()
+        public void BlockOrder_ByFamilyIsTheDefault_EndFamiliesLast_MovesEveryAtTheEndFamilyLast_InItsAuthoredOrder()
         {
-            Assert.AreEqual(CardOptions.BlockOrderEndFamiliesLast, new CardSettings().navigation.block_order, "the default of a wall that never set it");
-            var r = BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), new CardSettings(), RegistryWithMeta());
+            Assert.AreEqual(CardOptions.BlockOrderByFamily, new CardSettings().navigation.block_order, "the default of a wall that never set it (DC-04)");
+            CollectionAssert.AreEqual(Keys(BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), With(CardOptions.BlockOrderByFamily), RegistryWithMeta())),
+                Keys(BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), null, RegistryWithMeta())), "no settings at all = the same default");
+            var r = BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), With(CardOptions.BlockOrderEndFamiliesLast), RegistryWithMeta());
             CollectionAssert.AreEqual(new[] { "block_7", "block_1", "block_3", "block_4", "block_6", "block_2", "block_5" }, Keys(r),
                 "header first, the content in its authored order, then both meta blocks in the order they were written");
-            CollectionAssert.AreEqual(Keys(r), Keys(BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), null, RegistryWithMeta())),
-                "no settings at all = the same default");
         }
 
         [Test]
@@ -242,7 +242,7 @@ namespace TileStories.Editor.Tests
         {
             var plain = Poi(Block("block_1", "fun_fact"), Block("block_2", "rich_text", body: "Text"));
             CollectionAssert.AreEqual(new[] { "", "block_1", "block_2" }, Keys(BlockStackBuilder.Build(plain, new CardSettings(), RegistryWithMeta())));
-            var off = new CardSettings();
+            var off = With(CardOptions.BlockOrderEndFamiliesLast);
             off.kinds.Add(new BlockKindSetting { kind = "sources", enabled = false });
             var r = BlockStackBuilder.Build(PoiWithFamiliesInterleaved(), off, RegistryWithMeta());
             CollectionAssert.AreEqual(new[] { "block_7", "block_1", "block_3", "block_4", "block_6", "block_5" }, Keys(r),

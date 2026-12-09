@@ -75,12 +75,18 @@
    touch target -- the parts' sizes, its bottom and inset are placed by C# (LocateFabRule over the card's tokens), the pin painted from
    the theme (LocatePin); it slides away with the bar under Hide While Scrolling. It floats in its own layer after the sheet (the card
    layer's whole area, no finger of its own): it never takes room in the sheet */
-.poi-card-locate {
+.poi-card-locate,
+.poi-card-guide {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     bottom: 0;
+}
+
+/* The floating Guide button (CardGuideButton, DC-44): placed by the sheet from its tokens, at the bottom left */
+.poi-card-guide__button {
+    position: absolute;
 }
 
 .poi-card__fab,
@@ -200,8 +206,8 @@
     color: var(--ts-on-scrim);
 }
 
-/* The bars over the hero's picture (BlockStackView.BarsOnHeroClass): the marks turn white over a soft dark fade from the sheet's top --
-   the picture under them can be anything, the fade keeps them readable without a box */
+/* The top row over the hero's picture (BlockStackView.BarsOnHeroClass): its protection strip (DC-96) -- the sheet's paper fading from the
+   sheet's top to the buttons' foot; PoiCardSheetView sets its height and tint (TopStripRule), the height below holds until the row is laid out */
 .poi-card__top-shade {
     position: absolute;
     left: 0;
@@ -401,11 +407,8 @@
 }
 
 .poi-card__stack {
-    /* the sheet's ground between the blocks: tinted translucent glass (_3.3 R11, R12.5), clearer at the top -- card_glass.png is the
-       vertical alpha ramp, --ts-glass-ground its tint (light clear, dark smoked); USS 6.3 has no gradients */
-    background-image: url("card_glass.png");
-    -unity-background-image-tint-color: var(--ts-glass-ground);
-    -unity-background-scale-mode: stretch-to-fill;
+    /* the sheet's ground between the blocks (DC-10): the App tab's Sheet glass paper -- Premium's glass, Playful's solid opaque paper */
+    background-color: var(--ts-glass-sheet);
     flex-grow: 1;
     flex-shrink: 1;
     /* the scroll gives up its space first, so a pinned footer stays inside the card at every stop */

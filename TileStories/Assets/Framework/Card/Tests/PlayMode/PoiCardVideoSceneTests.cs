@@ -60,7 +60,16 @@ namespace TileStories.Tests
         private List<VideoBlockView> Videos => Sheet.Stack.BoundViews.OfType<VideoBlockView>().ToList();
         private VideoBlockView Inline => Videos.Single(v => v.Display == CardOptions.DisplayInline);
         private VideoBlockView Teaser => Videos.Single(v => v.Display == CardOptions.DisplayTakeover);
-        private AudioGuideBlockView Chip => Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
+        private AudioGuideBlockView Guide => Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
+
+        // A real tap on the card's audio guide: the card at Full, at rest, the player scrolled into a finger's reach (DC-02: no hero Listen)
+        private IEnumerator TapGuide()
+        {
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.Settle();
+            for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
+            yield return CardTestInput.TapInReach(Sheet, Guide.PlayButton);
+        }
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 
         // Video (and audio) time pass in steps the test chooses: the devices move, the owners take their step
@@ -140,11 +149,7 @@ namespace TileStories.Tests
         public IEnumerator TheAudioGuidePauses_WhenARealTapStartsTheVideo_AndTheVideoPauses_WhenARealTapStartsTheAudio()
         {
             yield return Select("lamp");
-            // - the chip is the hero's Listen: since _3.3 S4a it sits at the hero's foot, in view once the sheet rests at Full
-            Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
-            for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
-            yield return Tap(Chip.PlayButton);
+            yield return TapGuide();
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the audio guide plays");
             Advance(5f);
 
@@ -153,13 +158,9 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Playing, _video.State);
             Assert.AreEqual(CardAudioState.Paused, _audio.State, "the video started: the audio guide paused, not stopped");
             Assert.AreEqual(5f, _audio.Position, 0.01f, "at its place");
-            Assert.AreEqual(CardIcons.Shape.Play, Chip.PlayGlyph.Kind, "the chip offers play again");
+            Assert.AreEqual(CardIcons.Shape.Play, Guide.PlayGlyph.Kind, "the player offers play again");
 
-            // - scrolled far down, the header collapses and hides its pinned chip: back to the top, as a visitor does, and the chip is there
-            Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
-            yield return CardTestInput.Settle(0.2f);
-            Assert.IsTrue(CardTestInput.IsShown(Chip.PlayButton, Sheet.Root), "precondition: the chip is on screen again");
-            yield return Tap(Chip.PlayButton);
+            yield return TapGuide();
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap resumed the audio");
             Assert.AreEqual(CardVideoState.Paused, _video.State, "and the video paused");
             Assert.AreEqual(CardIcons.Shape.Play, Inline.Panel.PlayGlyph.Kind);
@@ -174,18 +175,14 @@ namespace TileStories.Tests
             Assert.AreEqual(CardOptions.AudioSwitch, Live.container.audio_when_another_starts, "precondition: the wall switches audio with a fade");
             Assert.IsTrue(Live.container.keep_audio_on_close, "precondition: an audio plays on when another point's card opens");
             yield return Select("lamp_military");
-            // - the chip is the hero's Listen: since _3.3 S4a it sits at the hero's foot, in view at Full
-            Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
-            for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
-            yield return Tap(Chip.PlayButton);
+            yield return TapGuide();
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: Lamp - Military's narration plays");
             Assert.AreEqual("lamp_tone", _audioOut.Clip.name);
             Advance(3f);
 
             yield return Select("lamp");
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: it plays on under the Lamp's card");
-            yield return Tap(Chip.PlayButton);
+            yield return TapGuide();
             Assert.AreEqual("lamp", _audio.Current.PoiId, "a real tap asked for the Lamp's narration");
             Assert.AreEqual("lamp_tone", _audioOut.Clip.name, "the other narration is fading out: the switch has begun");
 
@@ -200,9 +197,7 @@ namespace TileStories.Tests
             Assert.IsFalse(_audioOut.IsPlaying, "but it does NOT play under the video");
             Assert.AreEqual(CardAudioState.Paused, _audio.State, "the narration ends the fade paused");
             Assert.AreEqual(CardVideoState.Playing, _video.State, "the video plays on");
-            Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
-            yield return CardTestInput.Settle(0.2f);
-            Assert.AreEqual(CardIcons.Shape.Play, Chip.PlayGlyph.Kind, "the chip offers Play: the visitor starts it when they want");
+            Assert.AreEqual(CardIcons.Shape.Play, Guide.PlayGlyph.Kind, "the player offers Play: the visitor starts it when they want");
         }
 
         [UnityTest]

@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
     // BlockStackBuilder, registry and CardNavModel:
     //   - a block's siblings are its section's targets whose kind supports the full view, in the stack's order, itself among them: The Lamp's
     //     Media block_58 (a 3D model) has the 14 Media blocks, block_56 and block_57 (two videos) among them
-    //   - a family of one (The Lamp's Listen: the audio guide alone) has none, nor does a block that is no target (the header, the sources)
+    //   - a family of one (The Lamp's Listen, kept apart by the wall's bar: the audio guide alone) has none, nor does a block that is no target (the header, the sources)
     //   - an app kind that does not list Expandable is no sibling, and opens alone
     //   - Group By = format: the section is the format the card shows, so a video's siblings are the card's other video
     [Category("Card")]
@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
             int media = model.Sections.ToList().FindIndex(s => s.Key == BuiltInFamilies.Media);
             Assert.GreaterOrEqual(media, 0, "precondition: The Lamp has a Media section");
             var targets = model.Sections[media].Targets;
-            Assert.AreEqual(14, targets.Count, "precondition: The Lamp's 14 Media blocks");
+            Assert.AreEqual(18, targets.Count, "precondition: The Lamp's 18 Media targets (media 14, AR 3 and the audio guide: DC-16)");
 
             var siblings = FullViewSiblingRule.Siblings(model, BlockRegistry.Shared, "block_58");
             CollectionAssert.AreEqual(targets, siblings, "every Media target, in the section's (the stack's) order");
@@ -66,7 +66,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_AndABlockThatIsNoTarget_HaveNoSiblings()
         {
-            var config = Shipped();
+            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
+            var config = ReferenceCard.WithListenApart(Shipped());
             var model = Model(config);
             var listen = model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
             Assert.AreEqual(1, listen.Targets.Count, "precondition: Listen holds the audio guide alone");

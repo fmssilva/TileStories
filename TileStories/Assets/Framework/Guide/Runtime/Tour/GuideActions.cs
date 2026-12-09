@@ -23,7 +23,7 @@ namespace TileStories.Guide
             registry.Register(new ActionDef(Here, "The guide on this place (its tour, else the guide's panel)", "spark", "tap_guide",
                 c => GuideHere(c, registry), scopes: new[] { ActionScope.Place }));
             registry.Register(new ActionDef(Panel, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => TogglePanel(),
-                scopes: new[] { ActionScope.App }, opens: Panel));
+                scopes: new[] { ActionScope.App, ActionScope.Card }, opens: Panel));
         }
 
         private static bool TogglePanel()

@@ -63,6 +63,13 @@ namespace TileStories.Card
         // The dev hook (ICardDemo): how a card host gets the developer-only demo card. TileStories.DevTools sets it at load (Editor and
         // development builds only); null in a release build, so no demo card ever opens there.
         public static System.Func<ICardDemo> DemoFactory { get; set; }
+        // The app's action registry (AppActions.Boot sets it, as OnTapHost.Actions): what the card's Guide item and floating Guide button run
+        public static System.Func<ActionRegistry> Actions { get; set; }
+        // Dresses an Avatar button's face with the guide's mascot (AppActions.Boot: the Guide's MascotProfile.Dress); the card never names it
+        public static System.Action<VisualElement> DressGuideFace { get; set; }
+        // Run one of the card's action items (the Guide) for `place`; false with no registry or when the action could not run
+        public static bool RunAction(string key, string place, string from) =>
+            Actions?.Invoke()?.Run(key, new ActionContext { Place = place ?? "", Host = "card", From = from ?? "" }) ?? false;
 
         // This host's demo card (null without the dev hook), made on first use
         private ICardDemo _demo;

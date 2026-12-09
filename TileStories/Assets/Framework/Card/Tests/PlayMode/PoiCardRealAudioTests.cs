@@ -38,14 +38,12 @@ namespace TileStories.Tests
 
             SelectionEventBus.Select("lamp");
             yield return CardTestInput.Settle();
-            // - the chip is the hero's Listen: since _3.3 S4a it sits at the hero's foot, in view at Full
+            // - the Lamp's player, at Full, scrolled into a finger's reach (DC-02: the hero has no Listen)
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
-            var chip = Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
-            Assert.IsTrue(Sheet.Stack.Scroll.contentViewport.worldBound.Contains(chip.PlayButton.worldBound.center), "precondition: Listen is in view: "
-                + chip.PlayButton.worldBound + " in " + Sheet.Stack.Scroll.contentViewport.worldBound);
-            yield return Tap(chip.PlayButton);
+            var player = Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
+            yield return CardTestInput.TapInReach(Sheet, player.PlayButton);
             yield return null;
             Assert.AreEqual(CardAudioState.Playing, Card.Audio.State);
             Assert.IsTrue(source.isPlaying, "Unity's audio engine is playing");
@@ -58,7 +56,7 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(50f, source.time, 1f, "the engine's playhead moved to the sought second");
 
-            yield return Tap(chip.PlayButton);
+            yield return Tap(player.PlayButton);
             yield return null;
             Assert.AreEqual(CardAudioState.Paused, Card.Audio.State);
             Assert.IsFalse(source.isPlaying, "paused in the engine too");
@@ -68,7 +66,7 @@ namespace TileStories.Tests
             Assert.AreEqual(pausedAt, source.time, 0.05f, "a paused clip's playhead stands still");
             Assert.Greater(pausedAt, 49f, "it kept its place");
 
-            yield return Tap(chip.PlayButton);
+            yield return Tap(player.PlayButton);
             yield return null;
             Assert.IsTrue(source.isPlaying, "resumed");
             Assert.Greater(source.time, pausedAt - 0.05f, "from where it was");

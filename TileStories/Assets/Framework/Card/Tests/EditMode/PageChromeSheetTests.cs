@@ -110,7 +110,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void APageAlone_HasNoFoot_ABackThatClosesLeavesNoFootBehind()
         {
-            var wall = Shipped();
+            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
+            var wall = ReferenceCard.WithListenApart(Shipped());
             var sheet = Sheet();
             ShowCard(sheet, wall, "lamp");
             var listen = sheet.Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);

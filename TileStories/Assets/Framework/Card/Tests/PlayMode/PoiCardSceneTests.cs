@@ -362,16 +362,16 @@ namespace TileStories.Tests
             BuiltInBlocks.Register(builtIn);
             CollectionAssert.AreEqual(new[]
             {
+                // - by family (the framework's Block Order since DC-04), the authored order inside each family
                 "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "rich_text", "rich_text", "rich_text", "rich_text",
-                "fun_fact", "fun_fact", "pull_quote", "pull_quote",
-                "process_steps", "swatches", "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "practical_info",
-                "gallery", "gallery", "gallery", "gallery", "before_after", "zoom_image",
-                "hotspot_image", "hotspot_image", "video", "video", "wall_locator", "wall_locator", "today_map", "today_map", "related", "related",
-                "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback", "dialogue", "show_on_wall", "show_on_wall",
-                // - _3.3 P4.4a: the hero_chip audio guide is the hero's Listen (HeroActionViews), only the player is in the stack
-                "audio_guide",
-                "actions", "actions", "sources", "sources",
-                // - the sources were authored before the actions: the card still ends with them (Sources At The End, 15.2.1)
+                "fun_fact", "fun_fact", "pull_quote", "pull_quote", "process_steps", "swatches", "actions", "actions",
+                "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "dialogue",
+                "gallery", "gallery", "gallery", "gallery", "before_after", "zoom_image", "hotspot_image", "hotspot_image", "video", "video",
+                "show_on_wall", "show_on_wall", "audio_guide",
+                "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback",
+                "practical_info", "wall_locator", "wall_locator", "today_map", "today_map", "related", "related",
+                "sources", "sources",
+                // - the sources close the card (meta, last)
                 // - Tier 5 (10A.2b.3 on): the Lamp's own model_3d, panorama_360 and place_in_ar fixtures, excluded from THIS list on purpose
                 //   (its own name says Tiers 1 to 4) rather than folded in as more rows every time a later tier adds one
             }, ShownKinds().Where(k => builtIn.TryGet(k, out _) && k != BuiltInBlocks.Model3DKind && k != BuiltInBlocks.Panorama360Kind
@@ -382,8 +382,7 @@ namespace TileStories.Tests
             var variants = Sheet.Stack.BoundViews.Select(v => v.Root.GetClasses().FirstOrDefault(c => c.Contains("--"))).Where(c => c != null).ToList();
             foreach (string look in new[] { "card-timeline--vertical", "card-timeline--horizontal", "card-person--row", "card-person--card" })
                 CollectionAssert.Contains(variants, look, "each variant on the card");
-            CollectionAssert.AreEqual(new[] { typeof(AudioGuideBlockView) }, Sheet.Stack.HeroActionViews.Select(v => v.GetType()),
-                "the hero holds Listen (the hero chip)");
+            CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "the hero holds no Listen (DC-02) and the default bar no sticky action");
         }
 
         // _3.1 step 6C: every block of The Lamp shows its authored heading above it (a kind with a default heading --
@@ -402,10 +401,9 @@ namespace TileStories.Tests
             // - the card's order, not the authored one: the sources close the card (Sources At The End)
             var built = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Entries;
             Assert.AreEqual(lampConfig.card.blocks.Count, built.Count, "precondition: every authored block is on the card");
-            // - _3.3 P4.4a: a pinned-top look (the hero chip) is the hero's Listen, with no slot or heading of its own; the default bar's Sticky
-            //   Action (Automatic) leaves the footer look out
+            // - the default bar's Sticky Action (Automatic) leaves the footer look out
             bool sticky = NavBarRule.StickyActionShown(LiveSettings.navigation);
-            var stackOrder = built.Where(e => !e.Definition.IsPinnedTop(e.Variant) && (sticky || !e.Definition.IsFooter(e.Variant))).ToList();
+            var stackOrder = built.Where(e => (sticky || !e.Definition.IsFooter(e.Variant))).ToList();
             Assert.AreEqual(stackOrder.Count, views.Count, "precondition: every block shown, in the card's order");
             float gap = -1f;
             int headed = 0;
@@ -481,10 +479,12 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp_military");
             CollectionAssert.AreEqual(
-                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.GalleryKind, BuiltInBlocks.ZoomImageKind },
+                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.GalleryKind, BuiltInBlocks.ZoomImageKind,
+                    BuiltInBlocks.AudioGuideKind },
                 ShownKinds(),
-                "the short card (_3.1 section 9): header, rich_text, quick_facts, gallery, and (step 13) a zoom_image on a Framework default picture");
-            Assert.IsInstanceOf<AudioGuideBlockView>(Sheet.Stack.HeroActionViews.Single(), "(step 9A) its hero chip on the tone is the hero's Listen (_3.3 P4.4a)");
+                "the short card (_3.1 section 9): header, rich_text, quick_facts, gallery, (step 13) a zoom_image on a Framework default picture "
+                + "and (step 9A) its audio player on the tone, in Media (DC-02: no hero Listen)");
+            CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "nothing in the hero's action row");
             Assert.IsTrue(Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Single().Shots.All(s => s.Image.Texture != null), "its pictures load");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "Last refuge", "3 m thick" }, facts.Facts.Select(f => f.Value.text));

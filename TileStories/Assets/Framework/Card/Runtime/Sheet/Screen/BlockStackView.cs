@@ -15,8 +15,7 @@ namespace TileStories.Card
     // (BlockKindDefinition.HeadingField, or the kind's DefaultHeadingKey) above the view's root, and the one block gap
     // (--ts-block-gap) under it -- the stack draws both, so every kind has the same heading look and rhythm. The header's hero
     // (HeaderBlockView.HeroPart: the picture or the plate) opens the scroll, above the first block; the scroll drives its motion, and the
-    // stack binds the card's actions into its foot (HeroActionsRule: a second view of the sticky Actions block and of the first Audio
-    // Guide, hero_chip look). A block pinned to the top (the hero_chip look) gets no slot of its own: the hero's Listen is its place.
+    // stack binds the card's action into its foot (HeroActionsRule: a second view of the sticky Actions block).
     // A block whose display is Expandable (_3.2 step 12, BlockDisplayRule.ShowsCompact) sits in its slot as a COMPACT ROW (CompactRowView,
     // CompactRowRule's words) and holds NO view and no media: its real view is taken from the pool and bound only when the row is opened
     // (Expand), and unbound -- its scope released -- when it is closed again (Collapse). Rows left open survive a rebind of the same
@@ -93,7 +92,7 @@ namespace TileStories.Card
         private readonly Stack<Slot> _slots = new();
         private readonly Stack<Slot> _compactSlots = new();
         private readonly List<Bound> _bound = new();
-        // The views bound into the hero's action row (the sticky action, the Listen button): their kind and media scope, given back on unbind
+        // The views bound into the hero's action row (the sticky action): its kind and media scope, given back on unbind
         private readonly List<(string Kind, IBlockView View, ScopedMediaSource Media)> _heroViews = new();
         // The block keys this binding revealed itself (a card with no CardLocalState still shows them once read)
         private readonly HashSet<string> _revealedHere = new();
@@ -138,7 +137,7 @@ namespace TileStories.Card
         // Whether the pinned bar shows the card's title now (HeroRule.BarShowsTitle: at Peek, or the hero's title scrolled away)
         public bool BarShowsTitle { get; private set; }
 
-        // The views at the foot of the hero, in order (the primary action first, then Listen)
+        // The views at the foot of the hero (the primary action)
         public IReadOnlyList<IBlockView> HeroActionViews
         {
             get
@@ -441,8 +440,6 @@ namespace TileStories.Card
             bool sticky = NavBarRule.StickyActionShown(navigation);
             foreach (var entry in entries)
             {
-                // - a block pinned to the top (the hero_chip look) lives in the hero's action row now (BindHeroActions): no slot
-                if (entry.Definition.IsPinnedTop(entry.Variant)) continue;
                 if (!sticky && entry.Definition.IsFooter(entry.Variant)) continue;
                 bool header = _bound.Count == 0 && entry.Definition.Key == BuiltInBlocks.HeaderKind;
                 bool inScroll = !header && !entry.Definition.IsFooter(entry.Variant);
@@ -487,24 +484,19 @@ namespace TileStories.Card
             RimLight.Update();
         }
 
-        // The card's actions at the foot of the hero (HeroActionsRule): a second view of the sticky Actions block (the primary action, in
-        // its own look) and of the first Audio Guide in the hero_chip look (Listen), each from the pool through a media scope of its own --
-        // the same blocks the footer and the stack draw, so one action and one audio owner, drawn twice
+        // The card's action at the foot of the hero (HeroActionsRule): a second view of the sticky Actions block (the primary action, in its
+        // own look), from the pool through a media scope of its own -- the same block the footer and the stack draw, one action drawn twice
         private void BindHeroActions(IReadOnlyList<BlockStackBuilder.Entry> entries, BlockBindContext context)
         {
             var header = HeaderView;
             if (header == null) return;
-            var picks = HeroActionsRule.Of(entries);
-            if (!NavBarRule.StickyActionShown(context.Settings?.navigation)) picks = new HeroActionsRule.Picks(-1, picks.Listen);
-            if (picks.HasPrimary) BindHeroView(header, entries[picks.Primary], entries[picks.Primary].Variant, HeroPrimaryClass, context);
-            if (picks.HasListen) BindHeroView(header, entries[picks.Listen], BuiltInBlocks.AudioGuideHeroChip, HeroListenClass, context);
+            int primary = NavBarRule.StickyActionShown(context.Settings?.navigation) ? HeroActionsRule.Primary(entries) : -1;
+            if (primary >= 0) BindHeroView(header, entries[primary], entries[primary].Variant, HeroPrimaryClass, context);
             header.Actions.style.display = _heroViews.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            header.Actions.EnableInClassList("card-hero__actions--listen-only", picks.HasListen && !picks.HasPrimary);
         }
 
-        // The roles the hero's two action views wear (Media.uss styles them over the scrim)
+        // The role the hero's action view wears (Media.uss styles it over the scrim)
         public const string HeroPrimaryClass = "card-hero__primary";
-        public const string HeroListenClass = "card-hero__listen";
 
         private void BindHeroView(HeaderBlockView header, BlockStackBuilder.Entry entry, string variant, string role, BlockBindContext context)
         {
@@ -660,7 +652,6 @@ namespace TileStories.Card
                 h.View.Unbind();
                 h.Media?.ReleaseAll();
                 h.View.Root.RemoveFromClassList(HeroPrimaryClass);
-                h.View.Root.RemoveFromClassList(HeroListenClass);
                 h.View.Root.RemoveFromHierarchy();
                 Views.Return(h.Kind, h.View);
             }

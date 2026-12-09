@@ -811,3 +811,11 @@
 .ts-style-balloons .nav-next-up { border-top-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons.ts-mode-light .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel.png#panel"); }
 .ts-style-balloons.ts-mode-dark .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-d.png#panel-d"); }
+
+/* The bar's Guide item (DC-43): the Avatar button in the lit disc's place, centred on it (NavBarView.ShowGuide) */
+.poi-card-nav__guide {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}

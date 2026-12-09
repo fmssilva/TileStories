@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
 {
     // Detail Card > Navigation > Navigation Bar (_3.3 S4 third round, v5) on the REAL window (PoiEditorWindowHost): the component first in
     // the section, ON by default, its rows v5's Tweaks -- same names, same order -- above the Preset, the Elements rows replaced by a notice
-    // (and back when it is turned off); an old config drawn is never rewritten; the Bar Groups table showing the six default groups without
+    // (and back when it is turned off); an old config drawn is never rewritten; the Bar Groups table showing the five default groups without
     // writing, its first real click writing them all as ONE undo step; real clicks moving, hiding, adding and deleting a group, real typing
     // of a group's name; the warnings read from what the window draws, naming things, never keys.
     [Category("PoiEditor")]
@@ -166,7 +166,7 @@ namespace TileStories.Editor.Tests
                 ("Bold Chosen Icon", () => Nav.bar.bold_selected = false, () => !NavBarRule.BoldChosen(Nav.bar)),
                 ("Show", () => Nav.bar.show = CardOptions.NavBarShowAfterHero, () => NavBarRule.Show(Nav.bar) == CardOptions.NavBarShowAfterHero),
                 ("Hide While Scrolling", () => Nav.bar.hide_on_scroll = CardOptions.NavBarHideDown, () => NavBarRule.HidesWhileScrolling(Nav.bar)),
-                ("Locate Button", () => Nav.bar.locate_button = false, () => !NavBarRule.LocateButton(Nav.bar)),
+                ("Locate Button", () => Nav.bar.locate_button = true, () => NavBarRule.LocateButton(Nav.bar)),
                 ("Sticky Action", () => Nav.bar.sticky_action = CardOptions.NavBarStickyShown,
                     () => NavBarRule.StickyAction(Nav.bar) == CardOptions.NavBarStickyShown),
             };
@@ -182,14 +182,14 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheGroupsTable_ShowsTheSixGroups_WithoutWriting_AndTheFirstRealClick_WritesThemAll_OneUndoStep()
+        public IEnumerator TheGroupsTable_ShowsTheFiveGroups_WithoutWriting_AndTheFirstRealClick_WritesThemAll_OneUndoStep()
         {
             OpenNavigation();
             yield return Draw();
             var defaults = NavBarRule.DefaultRows(Nav, BlockRegistry.Shared);
             Assert.AreEqual(0, Nav.bar.items.Count, "drawing the table writes no row");
-            Assert.AreEqual(6, defaults.Count(d => d.families.Any(f => BlockRegistry.Shared.TryGetFamily(f, out var fam) && fam.InNav)),
-                "the framework's six groups");
+            Assert.AreEqual(5, defaults.Count(d => d.families.Any(f => BlockRegistry.Shared.TryGetFamily(f, out var fam) && fam.InNav)),
+                "the framework's five groups (DC-16)");
             Assert.IsFalse(_window.ScreenRects.ContainsKey("Bar group shown#" + defaults.Count), "one row per group, no more");
             for (int i = 0; i < defaults.Count; i++)
                 Assert.IsTrue(_window.ScreenRects.ContainsKey("Bar group shown#" + i), "the default group " + defaults[i].key + " has its row");

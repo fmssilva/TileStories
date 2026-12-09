@@ -150,10 +150,9 @@ namespace TileStories.Editor.Tests
                     if (captionsPath.Length > 0) Assert.IsNotNull(source.Load<TextAsset>(captionsPath), id + ": " + captionsPath + " exists");
                 }
             }
-            Assert.AreEqual(4, total, "lamp: chip + player, military: chip, economic: player");
+            Assert.AreEqual(3, total, "lamp, military and economic: one player each (DC-02: no hero chip)");
             var lampAudio = config.pois.Single(p => p.id == "lamp").card.blocks.Where(b => b.kind == BuiltInBlocks.AudioGuideKind).ToList();
-            CollectionAssert.AreEquivalent(new[] { BuiltInBlocks.AudioGuideHeroChip, BuiltInBlocks.AudioGuidePlayer }, lampAudio.Select(b => b.variant).ToArray(), "both looks on the Lamp");
-            Assert.AreEqual(1, lampAudio.Select(b => new BlockFieldReader(b, new WordAt("en", "expert")).Asset(BuiltInBlocks.AudioGuideClipField)).Distinct().Count(), "the same clip: one audio");
+            CollectionAssert.AreEqual(new[] { BuiltInBlocks.AudioGuidePlayer }, lampAudio.Select(b => b.variant).ToArray(), "the Lamp's one player");
         }
     }
 }

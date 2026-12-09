@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
     // Phase B of P3d's Editor rows (_3.3 P3c review c-d, second pass b, P2 review e): while Play Mode runs on the real wall, edits in the REAL
     // POI Editor window reach the OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier
     // -> CardHost.Of(WallSession).ApplyCardSettings): a REAL drag of Sections > Tint Depth deepens every open section's tint, Replay Once reaches its sections,
-    // Navigation Bar > Locate Button off takes the button away; Ctrl+Z walks each back on the running card
+    // Navigation Bar > Locate Button on brings the button (off by default since DC-79); Ctrl+Z walks each back on the running card
     [Category("Card")]
     public class LivePlayModeCardSectionsTests
     {
@@ -73,7 +73,7 @@ namespace TileStories.Editor.Tests
                 var sections = sheet.Stack.Sheets.All.Where(s => s.Root.ClassListContains(SectionSheets.OpenClass) && s.Open.Edge.style.display.value == UnityEngine.UIElements.DisplayStyle.Flex).ToList();
                 Assert.Greater(sections.Count, 1, "precondition: the card's open sections");
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, sections[1].Open.Style.TintDepth, "precondition: the shipped wall's 120");
-                Assert.IsTrue(sheet.Locate.IsShown, "precondition: the Locate Button on the shipped wall's card");
+                Assert.IsFalse(sheet.Locate.IsShown, "precondition: no Locate Button on the shipped wall's card (DC-79)");
 
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardSections");
@@ -108,20 +108,20 @@ namespace TileStories.Editor.Tests
                 var stops = sections[1].Open.GroundOptions.Stops;
                 Assert.AreEqual(dragged, stops.Last().Offset - stops.First().Offset, 0.5f, "...and their tint fades over it");
 
-                // - Replay Once and Locate Button off, through the window's own edit path
+                // - Replay Once and Locate Button on, through the window's own edit path
                 Pick(() => _window.Config.card_settings.sections.replay = CardOptions.SectionReplayOnce);
                 yield return _window.WaitForRepaint();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once);
                 Assert.IsTrue(sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once, "the open card's sections replay Once");
-                Pick(() => _window.Config.card_settings.navigation.bar.locate_button = false);
+                Pick(() => _window.Config.card_settings.navigation.bar.locate_button = true);
                 yield return _window.WaitForRepaint();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => !sheet.Locate.IsShown);
-                Assert.IsFalse(sheet.Locate.IsShown, "Locate Button off: the open card's button gone");
-
-                // - Ctrl+Z three times: the button back, Every Pass back, 120 back
-                yield return _window.PressUndo();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Locate.IsShown);
-                Assert.IsTrue(sheet.Locate.IsShown, "Ctrl+Z: the button back");
+                Assert.IsTrue(sheet.Locate.IsShown, "Locate Button on: the open card's button there");
+
+                // - Ctrl+Z three times: the button gone, Every Pass back, 120 back
+                yield return _window.PressUndo();
+                yield return PoiEditorWindowHost.UntilPlayShows(() => !sheet.Locate.IsShown);
+                Assert.IsFalse(sheet.Locate.IsShown, "Ctrl+Z: the button gone again");
                 yield return _window.PressUndo();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => !sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once);
                 Assert.IsFalse(sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once, "Ctrl+Z: Every Pass again");

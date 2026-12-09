@@ -192,20 +192,20 @@ namespace TileStories.Tests
             var lamp = FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp");
             int authoredAt = lamp.card.blocks.FindIndex(b => b.kind == "sources");
             Assert.Less(authoredAt, lamp.card.blocks.Count - 3, "precondition: the fixture writes the sources in the middle of the card");
-            Assert.AreEqual(CardOptions.BlockOrderEndFamiliesLast, CardHost.Of(Session).CardSettings.navigation.block_order,
-                "precondition: the shipped wall never set it, so it reads the default");
+            Assert.AreEqual(new CardNavigationSettings().block_order, CardHost.Of(Session).CardSettings.navigation.block_order,
+                "precondition: the shipped wall never set it, so it reads the default (by family since DC-04)");
 
             yield return OpenFull("lamp");
             var views = Sheet.Stack.BoundViews.ToList();
             Assert.AreEqual(2, views.OfType<SourcesBlockView>().Count(), "precondition: both Sources blocks are shown");
-            // - _3.3 P4.4a: the hero chip is the hero's Listen, not a stack view; _3.3 P3d: the sticky call to action is left out under the
-            //   default bottom bar (Sticky Action Automatic), by that rule, not by the ordering
+            // - _3.3 P3d: the sticky call to action is left out under the default bottom bar (Sticky Action Automatic), by that rule, not by
+            //   the ordering
             int leftOut = NavBarRule.StickyActionShown(CardHost.Of(Session).CardSettings.navigation) ? 0
                 : lamp.card.blocks.Count(b => b.kind == BuiltInBlocks.ActionsKind && b.variant == BuiltInBlocks.ActionsStickyCta);
-            Assert.AreEqual(lamp.card.blocks.Count - leftOut, views.Count + Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Count(), "nothing was dropped by ordering them");
+            Assert.AreEqual(lamp.card.blocks.Count - leftOut, views.Count, "nothing was dropped by ordering them");
             Assert.Greater(ShownFamilies().Distinct().Count(), 3, "precondition: the Lamp's card really spans several families");
 
-            // the default behaves exactly as Sources At The End did
+            // the default (by family) closes the card with the Sources too
             Assert.IsTrue(views.Skip(views.Count - 2).All(v => v is SourcesBlockView), "default: the two Sources blocks close the card");
             yield return ScrollToFirstBlockAfterTheRunOf(BuiltInFamilies.About);
             yield return CardGalleryChecks.Render("Card_BlockOrder_default_390");
@@ -215,9 +215,7 @@ namespace TileStories.Tests
             // authored: every block exactly where Card Content wrote it
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderAuthored);
             views = Sheet.Stack.BoundViews.ToList();
-            // - _3.3 P4.4a: a pinned-top block written before it (the hero chip) is the hero's Listen, not a stack view
-            int pinnedBefore = lamp.card.blocks.Take(authoredAt).Count(b => b.kind == BuiltInBlocks.AudioGuideKind && b.variant == BuiltInBlocks.AudioGuideHeroChip);
-            Assert.AreEqual(authoredAt - pinnedBefore, views.FindIndex(v => v is SourcesBlockView), "authored: the first Sources block is back where the config wrote it");
+            Assert.AreEqual(authoredAt, views.FindIndex(v => v is SourcesBlockView), "authored: the first Sources block is back where the config wrote it");
             Assert.IsFalse(views[views.Count - 1] is SourcesBlockView, "authored: the card no longer ends with sources");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the sheet kept its stop");
 
@@ -233,8 +231,8 @@ namespace TileStories.Tests
             // by_family: one contiguous run per family, in the registered family order, Sources last
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderByFamily);
             var families = ShownFamilies();
-            Assert.AreEqual(lamp.card.blocks.Count - leftOut, families.Count + Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Count(),
-                "by_family: still every block, only reordered (the hero chip: the hero's Listen, _3.3 P4.4a; the sticky CTA left out as above)");
+            Assert.AreEqual(lamp.card.blocks.Count - leftOut, families.Count,
+                "by_family: still every block, only reordered (the sticky CTA left out as above)");
             foreach (string family in families.Distinct())
             {
                 var at = PositionsOf(family);
@@ -327,7 +325,7 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
-            // - the peek content (title, chip, the pinned audio hero chip) does not change with the ratio: work out what the new
+            // - the peek content (title, chip) does not change with the ratio: work out what the new
             //   ratio must give directly from the rule itself (SheetStopRule.Compute), rather than a loose "smaller than before"
             //   guess -- with a pinned block this tall, a looser ratio can already be clamped up to peek, so "smaller" is not
             //   always true; "exactly what the formula says" always is (--ts-sheet-top-gap is 48, DraggingUp_GoesToHalf's own check)

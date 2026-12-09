@@ -92,8 +92,8 @@ namespace TileStories.Editor.Tests
                 yield return _window.ScrollTo(nameKey);
                 yield return _window.ReplaceText(nameKey, "Overview");
                 yield return _window.ClickAway();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[0].Label.text == "Overview");
-                Assert.AreEqual("Overview", sheet.Slots.Bar.Drawing.Items[0].Label.text, "the open card's bar shows the typed name");
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text == "Overview");
+                Assert.AreEqual("Overview", sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text, "the open card's bar shows the typed name");
 
                 // - Indicator: Pill, through the window's own edit path: the open card draws a pill, no bump
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
@@ -123,8 +123,8 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.Indicator(sheet.Slots.Bar.Settings) == CardOptions.NavBarIndicatorRaised);
                 Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(sheet.Slots.Bar.Settings), "Ctrl+Z: Raised again");
                 yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[0].Label.text != "Overview");
-                Assert.AreNotEqual("Overview", sheet.Slots.Bar.Drawing.Items[0].Label.text, "Ctrl+Z: the family's own word again");
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text != "Overview");
+                Assert.AreNotEqual("Overview", sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text, "Ctrl+Z: the family's own word again");
             }
             finally
             {

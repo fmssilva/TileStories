@@ -64,10 +64,14 @@ namespace TileStories.Editor
             "On: the bar slides away while the visitor scrolls down to read, and comes back on a move up or at the top or end of the card. "
             + "Off (the default): it stays. (It also replaces the section's own Hide While Scrolling for the card's sticky button.)";
 
+        private const string CardNavBarActionsHelp =
+            "The bar's first items, before its groups: each runs one of the app's actions. By default one item, the guide, drawn as the " +
+            "guide's face and lit; a tap opens the guide's panel. At most two. Turn an item off to hide it, or remove it.";
+
         private const string CardNavBarLocateHelp =
-            "On (the default): every open card shows a round \"Show me where it is\" button at its bottom right, just above the bar, over the " +
+            "Off (the default): no button. On: every open card shows a round \"Show me where it is\" button at its bottom right, just above the bar, over the " +
             "picture and after it, at Half and Full. A tap lowers the card so the point's marker shows on the wall. It slides away with the " +
-            "bar under Hide While Scrolling, and the picture's words leave room for it. Off: no button.";
+            "bar under Hide While Scrolling, and the picture's words leave room for it.";
 
         private const string CardNavBarStickyHelp =
             "The card's sticky action: an Actions block in its Sticky look, drawn on the picture and pinned at the card's foot. Automatic (the " +

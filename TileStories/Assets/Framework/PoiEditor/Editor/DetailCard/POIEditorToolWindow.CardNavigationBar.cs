@@ -3,7 +3,8 @@
 // Partial: Detail Card > Navigation > Navigation Bar (_3.3 S4 third round, v5) -- the FIRST component of the Navigation section: ONE
 // configurable bar of the card's groups (card_settings.navigation.bar, NavBarView). Its rows mirror v5's Tweaks "Navigation Bar" -- same names,
 // same order, same defaults (NavigationBarRows): Enabled, Position, Shape, Fill, Indicator, Chosen Icon, Labels,
-// Icon Colour, Chosen Colour, Bold Chosen Icon, Show, Hide While Scrolling, Locate Button, Sticky Action -- then the Bar Groups table: one folding row per group (Shown, its number and name, ^ / v, delete),
+// Icon Colour, Chosen Colour, Bold Chosen Icon, Show, Hide While Scrolling, Locate Button, Sticky Action -- then Bar Actions (the items
+// before the groups, an item list: the Guide by default, DC-97) and the Bar Groups table: one folding row per group (Shown, its number and name, ^ / v, delete),
 // opened: its Name per language, Icon, Chosen Icon, Colour, Families and Section Style (its sections' Start on an open card, CardSections.cs);
 // "+ Add group", "Reset To The Families", and the warnings (a family
 // in no group, too many groups for a phone)
@@ -31,6 +32,10 @@ namespace TileStories.Editor
             "Bold Chosen Icon", "Show", "Hide While Scrolling", "Locate Button", "Sticky Action",
         };
         internal const string NavigationBarGroupsTitle = "Bar Groups";
+        internal const string NavigationBarActionsTitle = "Bar Actions";
+        // The app's actions a Bar Actions item can run (the composition root's registry, as On tap's rows read it)
+        private static ActionRegistry _barActions;
+        private static ActionRegistry BarActions => _barActions ??= TileStories.AppShell.AppActions.Build();
         // The groups the developer unfolded in the Bar Groups table (by key; a session's view state, never saved)
         private readonly HashSet<string> _openBarGroups = new HashSet<string>();
         // Wider than this many groups, a phone gives each one under 60 points (390 / 7): the words of a group crowd
@@ -78,8 +83,20 @@ namespace TileStories.Editor
             Popup("Sticky Action", NavBarRule.StickyAction(bar), CardOptions.NavBarStickyActions, CardOptions.NavBarStickyActionLabels,
                 CardNavBarStickyHelp, v => bar.sticky_action = v);
 
+            DrawNavigationBarActions(bar);
             DrawNavigationBarSubHeading();
             DrawBarGroupsTable(nav);
+        }
+
+        // Bar Actions: the items before the groups, edited in place (an item list; the Guide's "menu" by default, drawn as its avatar)
+        private void DrawNavigationBarActions(CardNavBarSettings bar)
+        {
+            GUILayout.Space(TableGapBetweenGroups);
+            DrawEditorRow(out float rowWidth, out _, IndentLevel1);
+            GUILayout.Label(NavigationBarActionsTitle, EditorStyles.miniBoldLabel, GUILayout.Width(Mathf.Max(40f, rowWidth - 36f)), GUILayout.ExpandWidth(false));
+            HelpInfoButton.Draw(NavigationBarActionsTitle, CardNavBarActionsHelp);
+            EditorRowEnd();
+            DrawItemListField(bar.actions ??= new List<ItemRef>(), CardNavModel.ActionSpec, BarActions);
         }
 
         // The Bar Groups table's sub-heading

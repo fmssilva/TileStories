@@ -126,8 +126,6 @@
 .card-hero__eyebrow,
 .card-hero__title,
 .card-hero__subtitle,
-.card-hero__listen .card-audio__title,
-.card-hero__listen .card-audio__time,
 .card-hero__primary .card-action__label {
     -unity-text-outline-width: var(--ts-text-halo-close-width);
     -unity-text-outline-color: var(--ts-text-halo);
@@ -137,8 +135,6 @@
 .card-hero--no-halo .card-hero__eyebrow,
 .card-hero--no-halo .card-hero__title,
 .card-hero--no-halo .card-hero__subtitle,
-.card-hero--no-halo .card-hero__listen .card-audio__title,
-.card-hero--no-halo .card-hero__listen .card-audio__time,
 .card-hero--no-halo .card-hero__primary .card-action__label {
     text-shadow: none;
     -unity-text-outline-width: 0;
@@ -240,60 +236,6 @@
     background-color: var(--ts-on-scrim);
 }
 
-.card-hero__listen {
-    flex-shrink: 0;
-    margin: 0;
-    padding: 0 var(--ts-space-2) 0 0;
-    border-width: 0;
-    background-color: var(--ts-clear);
-}
-
-.card-hero__listen .card-audio__listen-icon .card-icon__glyph {
-    width: var(--ts-hero-listen-icon);
-    height: var(--ts-hero-listen-icon);
-}
-
-.card-hero__listen .card-audio__listen-icon .card-icon__frame {
-    border-color: var(--ts-on-scrim);
-}
-
-/* at this small size the ear cups are drawn fuller than the set's (at the set's 24 % they were no wider than the band's stroke: a bare arch) */
-.card-hero__listen .card-audio__listen-icon .card-icon__bar {
-    background-color: var(--ts-on-scrim);
-    top: 46%;
-    width: 32%;
-    height: 50%;
-}
-
-.card-hero__listen .card-audio__play {
-    width: var(--ts-hero-listen-target);
-    background-color: var(--ts-clear);
-}
-
-.card-hero__listen .card-audio__glyph {
-    width: var(--ts-hero-listen-icon);
-    height: var(--ts-hero-listen-icon);
-    color: var(--ts-on-scrim);
-}
-
-.card-hero__listen .card-audio__title,
-.card-hero__listen .card-audio__time {
-    font-size: var(--ts-hero-listen-text);
-    color: var(--ts-on-scrim);
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
-    white-space: nowrap;
-}
-
-.card-hero__listen .card-audio__words {
-    flex-grow: 0;
-    margin-left: 0;
-}
-
-.card-hero__listen .card-audio__scrubber,
-.card-hero__listen .card-audio__note {
-    display: none;
-}
-
 /* the plate (Text Only, Compact, a picture look without its picture): no picture, the words in the card's own ink */
 .card-hero--plate .card-hero__foot {
     padding: var(--ts-space-2) var(--ts-space-4) 0 var(--ts-space-4);
@@ -314,8 +256,6 @@
 .card-hero--plate .card-hero__eyebrow,
 .card-hero--plate .card-hero__title,
 .card-hero--plate .card-hero__subtitle,
-.card-hero--plate .card-hero__listen .card-audio__title,
-.card-hero--plate .card-hero__listen .card-audio__time,
 .card-hero--plate .card-hero__primary .card-action__label {
     text-shadow: none;
     -unity-text-outline-width: 0;
@@ -335,10 +275,6 @@
     color: var(--ts-ink-2);
 }
 
-.card-hero--plate .card-hero__listen {
-    background-color: var(--ts-clear);
-}
-
 /* on the plate the focal action keeps the card's accent fill (a white outline would vanish on the bar's ground) */
 .card-hero--plate .card-hero__primary .card-action {
     border-width: 0;
@@ -356,20 +292,6 @@
 .card-hero--plate .card-hero__primary .card-action .card-icon__bar,
 .card-hero--plate .card-hero__primary .card-action .card-icon__dot {
     background-color: var(--ts-on-accent);
-}
-
-.card-hero--plate .card-hero__listen .card-audio__listen-icon .card-icon__frame {
-    border-color: var(--ts-ink);
-}
-
-.card-hero--plate .card-hero__listen .card-audio__listen-icon .card-icon__bar {
-    background-color: var(--ts-ink);
-}
-
-.card-hero--plate .card-hero__listen .card-audio__glyph,
-.card-hero--plate .card-hero__listen .card-audio__title,
-.card-hero--plate .card-hero__listen .card-audio__time {
-    color: var(--ts-ink);
 }
 
 /* model_turntable: the SAME preview view fills the frame (no block margin, no drag hint), its stage the whole frame */

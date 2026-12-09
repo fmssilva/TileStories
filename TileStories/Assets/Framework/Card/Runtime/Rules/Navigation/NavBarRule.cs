@@ -70,13 +70,29 @@ namespace TileStories.Card
             return items;
         }
 
-        // The families a default group takes in beside its own (the joiner -> the family whose group it joins): six groups, so each keeps
-        // a phone's comfortable width (390 / 6) -- AR's blocks show the point (Media), Community's ask the visitor something (Play)
+        // The families a default group takes in beside its own (the joiner -> the family whose group it joins): five groups and the Guide
+        // item (DC-16), so each keeps a phone's comfortable width -- AR's blocks show the point and the audio guide is heard there (Media,
+        // DC-15: no Listen section), Community's ask the visitor something (Play, read "Games")
         public static readonly IReadOnlyDictionary<string, string> DefaultJoins = new Dictionary<string, string>
         {
             { BuiltInFamilies.Ar, BuiltInFamilies.Media },
+            { BuiltInFamilies.Guides, BuiltInFamilies.Media },
             { BuiltInFamilies.Community, BuiltInFamilies.Play },
         };
+
+        // The family a family's section reads as (DC-16): the first family of the group holding it (its host), else itself -- one map for the
+        // nav model's sections and the scroll's sheets, so a joined family is a part of its host's chapter, never a chapter of its own
+        public static Dictionary<string, string> SectionFamilies(CardNavigationSettings nav, BlockRegistry registry)
+        {
+            var map = new Dictionary<string, string>();
+            foreach (var item in Items(nav, registry))
+            {
+                if (item.Families == null || item.Families.Count == 0) continue;
+                foreach (string family in item.Families)
+                    if (!map.ContainsKey(family)) map[family] = item.Families[0];
+            }
+            return map;
+        }
 
         // The rows a wall with no table of its own reads (and the table's first edit writes): one per navigable family in their order, a
         // joiner (DefaultJoins) inside its host's row when the host is navigable too -- an app's own family gets a row of its own
@@ -195,8 +211,8 @@ namespace TileStories.Card
         public static string Show(CardNavBarSettings bar) => Pick(bar?.show, CardOptions.NavBarShows, CardOptions.NavBarShowAlways);
         public static string HideOnScroll(CardNavBarSettings bar) => Pick(bar?.hide_on_scroll, CardOptions.NavBarHides, CardOptions.NavBarHideNever);
         public static bool HidesWhileScrolling(CardNavBarSettings bar) => HideOnScroll(bar) == CardOptions.NavBarHideDown;
-        // Locate Button: the card's "Show me where it is" button (LocateFabRule), on unless turned off
-        public static bool LocateButton(CardNavBarSettings bar) => bar?.locate_button ?? true;
+        // Locate Button: the card's "Show me where it is" button (LocateFabRule), off unless turned on (DC-79)
+        public static bool LocateButton(CardNavBarSettings bar) => bar?.locate_button ?? false;
         public static string StickyAction(CardNavBarSettings bar) => Pick(bar?.sticky_action, CardOptions.NavBarStickyActions, CardOptions.NavBarStickyAuto);
 
         // Whether the card draws its sticky call to action (an Actions block in its footer look) -- in the hero and in the footer: Shown /

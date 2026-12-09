@@ -25,7 +25,7 @@ namespace TileStories.Editor.Tests
         }
 
         private const string Lamp = "lamp";
-        private const string LampMilitary = "lamp_military";
+        private const string LampResidential = "lamp_residential";
         private const string LampReligious = "lamp_religious";
 
         private static WallConfigData Shipped() => TestWall.Load();
@@ -250,9 +250,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ACardWithNoneOfAFacet_OffersNoChipForIt()
         {
-            var military = CardOf(LampMilitary);
-            Assert.AreEqual(4, military.Targets.Count, "precondition: Lamp - Military's four targets");
-            var chips = Offered(military.All, new NavFacets());
+            // - Lamp - Residential (Lamp - Military carries an audio player since DC-02)
+            var residential = CardOf(LampResidential);
+            Assert.AreEqual(5, residential.Targets.Count, "precondition: Lamp - Residential's five targets");
+            var chips = Offered(residential.All, new NavFacets());
             Assert.IsFalse(chips.Any(c => c.Dimension == NavFacetRule.Dimension.Without), "no audio guide, no placement: no needs chip");
             Assert.IsFalse(chips.Any(c => c.Dimension == NavFacetRule.Dimension.Time), "nothing on it is timed: no time chip");
 

@@ -16,7 +16,8 @@ namespace TileStories.Editor.Tests
     {
         private static CardNavigationSettings Nav(System.Action<CardNavBarSettings> edit = null)
         {
-            var nav = new CardNavigationSettings { bar = new CardNavBarSettings() };
+            // - the Locate Button on (off by default since DC-79)
+            var nav = new CardNavigationSettings { bar = new CardNavBarSettings { locate_button = true } };
             edit?.Invoke(nav.bar);
             return nav;
         }

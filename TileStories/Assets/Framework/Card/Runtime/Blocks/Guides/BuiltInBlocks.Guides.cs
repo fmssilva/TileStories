@@ -3,22 +3,21 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The guides family: what the visitor listens to -- an audio guide, in a full player or as a chip pinned under the header.
+    // The guides family: what the visitor listens to -- an audio guide in a full player (no hero chip, DC-02: the audio plays in its block).
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and
     // field constants first, then the definitions.
     public static partial class BuiltInBlocks
     {
         public const string AudioGuideKind = "audio_guide";
         public const string AudioGuidePlayer = "player";
-        public const string AudioGuideHeroChip = "hero_chip";
         public const string AudioGuideClipField = "clip";
         public const string AudioGuideCaptionsField = "captions";
         public const string AudioGuideTitleField = "title";
         public const string AudioGuideSpeedsField = "speeds";
         public const string AudioGuideCaptionsOnField = "captions_on";
 
-        // Tier 4: one clip the visitor listens to. Both looks drive the card's ONE audio owner, so a player and a chip that name the
-        // same clip show one playing state.
+        // Tier 4: one clip the visitor listens to. Every player drives the card's ONE audio owner, so two players that name the same clip
+        // show one playing state.
         public static readonly BlockKindDefinition AudioGuide = new()
         {
             Key = AudioGuideKind,
@@ -30,15 +29,13 @@ namespace TileStories.Card
             LabelKey = CardStrings.Keys.KindAudioGuide,
             DisplayName = "Audio Guide",
             Help = "A recording the visitor listens to. Player: a play / pause button, a bar to drag to any point, the time, a speed chip and " +
-                   "a captions switch with the caption line of the moment. Hero Chip: a small play / pause chip with the progress, pinned " +
-                   "under the card's title so it plays from the peek stop without scrolling. Two blocks that use the same clip are the " +
+                   "a captions switch with the caption line of the moment. Two blocks that use the same clip are the " +
                    "same audio (one shows what the other does). It keeps playing in a small player on the wall after the card closes " +
                    "(Detail Card > Card Container > Keep Audio Playing). Only one audio plays at a time: what starting another one does " +
                    "is set in Card Container > Audio Overlap.",
-            Variants = new[] { AudioGuidePlayer, AudioGuideHeroChip },
+            Variants = new[] { AudioGuidePlayer },
             DefaultVariant = AudioGuidePlayer,
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
-            PinnedTopVariants = new[] { AudioGuideHeroChip },
             // - a contents list shows the recording's own length: no Reading Time to type
             ClipLengthField = AudioGuideClipField,
             Fields = new[]

@@ -29,7 +29,7 @@ namespace TileStories.Editor.Tests
             _config = TestWall.Load();
             _entries = BlockStackBuilder.Build(_config.pois.Single(p => p.id == Lamp), _config.card_settings, BlockRegistry.Shared, _config.pois).Entries;
             _table = WordKeyChecks.Framework;
-            Assert.AreEqual(62, _entries.Count, "precondition: every one of The Lamp's blocks builds");
+            Assert.AreEqual(61, _entries.Count, "precondition: every one of The Lamp's blocks builds");
         }
 
         private BlockStackBuilder.Entry Entry(string key) => _entries.Single(e => e.Instance.key == key);

@@ -12,7 +12,7 @@ namespace TileStories.Card
     }
 
     // One audio the card can play: which point it belongs to, the clip's path in the wall's media folder and the words a player shows for it.
-    // Two blocks on one card that name the same clip are the SAME audio (PoiId + ClipPath): a hero chip and a player show one playing state.
+    // Two blocks on one card that name the same clip are the SAME audio (PoiId + ClipPath): two players of it show one playing state.
     public sealed class AudioTrack
     {
         public readonly string PoiId;

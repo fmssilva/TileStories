@@ -27,7 +27,7 @@ namespace TileStories.Tests
         {
             BlockRegistry.Shared.TryGet(kind, out var definition);
             foreach (var e in CardGalleryDefinitions.All)
-                if (!e.IsHeader && e.Kind == kind && !definition.IsPinnedTop(e.Variant) && !definition.IsFooter(e.Variant)) return e;
+                if (!e.IsHeader && e.Kind == kind && !definition.IsFooter(e.Variant)) return e;
             var block = new BlockInstanceData { key = "block_2", kind = kind };
             block.fields.Add(new BlockFieldValue
             {

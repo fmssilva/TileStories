@@ -73,6 +73,8 @@ namespace TileStories.Card
         public SheetDrag Drag { get; }
         // The "Show me where it is" button at the sheet's bottom right (_3.3 P3d, LocateFabRule): placed with the chrome (PlaceLocate)
         public LocateFabView Locate { get; }
+        // The floating Guide button at the sheet's bottom left where the card shows no bar (DC-44, CardFlowRule.GuideFloats)
+        public CardGuideButton Guide { get; }
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
 
@@ -141,10 +143,13 @@ namespace TileStories.Card
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
             Root.Add(Handle);
-            // - a soft dark fade at the top while the bars float over the hero's picture, so their white marks read on any picture (no
-            //   finger: the stack under it still scrolls)
+            // - the top row's protection strip while it floats over the hero's picture (DC-96, TopStripRule): the sheet's paper at 36 % at
+            //   the top fading to nothing at the buttons' foot (no finger: the stack under it still scrolls)
             TopShade = new VisualElement { name = "poi-card-top-shade", pickingMode = PickingMode.Ignore };
             TopShade.AddToClassList("poi-card__top-shade");
+            TopShade.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
+            TopShade.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
+            TopShade.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
             Root.Add(TopShade);
             // - after the hero the chrome row sits on ONE dense glass band (no block text through it); over the picture it is clear
             ChromeBand = new VisualElement { name = "poi-card-chrome-band", pickingMode = PickingMode.Ignore };
@@ -187,6 +192,7 @@ namespace TileStories.Card
             CloseButton = new Button(RequestClose) { name = "poi-card-close" };
             CloseButton.AddToClassList("poi-card__close");
             CloseGlyph = AddMark(CloseButton, CardIcons.Shape.Close);
+            CloseButton.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.Add(CloseButton);
 
             // - the card's flow controls on the X's row (WP-110, WP-112): shown only while the host runs the flow
@@ -212,6 +218,8 @@ namespace TileStories.Card
             // - the Locate Button's own layer right after the sheet: drawn over all of it, never clipped by it, taking none of its room;
             //   under the floating slot, an open menu and the full view (added after it)
             Layer.Add(Locate.Layer);
+            Guide = new CardGuideButton();
+            Layer.Add(Guide.Layer);
             Takeover = new TakeoverView(Layer);
             FullView = new BlockFullView(Takeover, Stack.Views);
             FullViewOpener = new CardFullViewOpener(this, registry);
@@ -275,6 +283,7 @@ namespace TileStories.Card
             // - after the stack bound: its own scroll back to the top (a new card) is no scroll of the visitor's. A newly selected point shows
             //   the Locate Button's words again; a rebind of the same point (a live edit, a language) keeps them as the visitor left them
             Locate.Bind(context.Strings, context.Settings?.locate, context.ReduceMotion, context.Poi?.id != _locatePoiId);
+            Guide.Bind(context.Poi?.id, context.ReduceMotion);
             _locatePoiId = context.Poi?.id;
             BindNav();
             Root.style.display = DisplayStyle.Flex;
@@ -290,7 +299,8 @@ namespace TileStories.Card
             if (_context == null || _entries == null) return;
             // - a reveal rebinds every element: a menu or list open over the old ones closes with them
             Overlay.Close();
-            var model = CardNavModel.Build(_entries, _registry, _context.Settings, Stack.IsRevealed);
+            var model = CardNavModel.Build(_entries, _registry, _context.Settings, Stack.IsRevealed, PoiCardHost.Actions?.Invoke(),
+                new ActionContext { Place = _context.Poi?.id ?? "", Host = "card" });
             // - the layout first: the controller's spy reads the section tabs shows
             Layout.Bind(model, _context);
             Pager.Bind(model, _context);
@@ -367,6 +377,9 @@ namespace TileStories.Card
             bool foot = FootPieceShown;
             Locate.Apply(!foot && LocateFabRule.Shown(nav, Stop, false), !foot && LocateFabRule.Shown(nav, Stop, Chrome?.Scroll.BottomHidden ?? false), bottom);
             FollowTheHero();
+            // - the floating Guide button: in the card's flow, where no bar stands (Half; Full on a card with no bar)
+            bool barShown = Slots.BottomKey == NavBarView.ElementKey || Slots.TopKey == NavBarView.ElementKey;
+            Guide.Apply(!foot && Flow.Shown && CardFlowRule.GuideFloats(Stop, barShown), area);
         }
 
         // The Locate Button over the hero as it stands now: its halo on the picture, its chip only clear of the words' ink
@@ -623,6 +636,15 @@ namespace TileStories.Card
         }
     
         // The Top Band's fade in the theme's colour for the mode shown, its solid line and its foot (none under Glass: the band is the glass)
+        // The top strip (DC-96): down to the X row's foot, tinted with the sheet's paper at TopStripRule.TopAlpha
+        private void PlaceTopStrip()
+        {
+            float foot = CloseButton.layout.yMax;
+            if (!float.IsNaN(foot) && foot > 0f) TopShade.style.height = TopStripRule.Height(foot);
+            if (CardTokenColours.TryResolve(TopShade, "--ts-glass-sheet", out Color paper))
+                TopShade.style.unityBackgroundImageTintColor = TopStripRule.Tint(paper);
+        }
+
         private void PaintTopFade()
         {
             float height = ChromeBand.layout.height;

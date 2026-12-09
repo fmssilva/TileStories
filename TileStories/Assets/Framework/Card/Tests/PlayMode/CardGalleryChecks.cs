@@ -116,7 +116,7 @@ namespace TileStories.Tests
         {
             yield return CardTestInput.Settle();
             var views = harness.Sheet.Stack.BoundViews;
-            // - a look pinned to the top (the audio guide's hero_chip) is drawn only in the hero's action row (_3.3 P4.4a): it has no slot
+            // - a look drawn only in the hero's action row (the sticky action, HeroActionsRule) has no slot
             if (views.Count == 1 && harness.Sheet.Stack.HeroActionViews.Count == 1)
             {
                 yield return CardTestInput.Settle(0.15f);
@@ -185,7 +185,7 @@ namespace TileStories.Tests
             var stack = harness.Sheet.Stack;
             var heading = stack.HeadingOf(view);
             var slot = stack.SlotOf(view);
-            // - the hero's Listen (a hero_chip look, _3.3 P4.4a) sits in the hero's action row: no slot, no heading, no gap of its own
+            // - the hero's action (HeroActionsRule) sits in the hero's action row: no slot, no heading, no gap of its own
             if (slot == null)
             {
                 Assert.IsTrue(stack.HeaderView.Actions.Contains(view.Root), entry.Name + ": a block with no slot is one of the hero's actions");

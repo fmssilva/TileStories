@@ -10,7 +10,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Tier 0 of the Navigation Bar (_3.3 S4 third round, NavBarRule): the six default groups (one per navigable family in the families'
+    // Tier 0 of the Navigation Bar (_3.3 S4 third round, NavBarRule): the five default groups (one per navigable family in the families'
     // order, AR inside Media, Community inside Play), a wall's own rows (hidden, merged, their blanks filled from the first family), the groups
     // ONE card shows -- on the SHIPPED Ribeira Palace through the real BlockStackBuilder and CardNavModel -- the group a block belongs to, the
     // words, v5's defaults (an unknown value reads as its default), a pre-v5 config read unchanged, the disc and the over-the-hero rule;
@@ -58,24 +58,23 @@ namespace TileStories.Editor.Tests
             var navigable = BlockRegistry.Shared.Families.Where(f => f.InNav).OrderBy(f => f.Order).Select(f => f.Key).ToList();
             var hosts = navigable.Where(f => !NavBarRule.DefaultJoins.ContainsKey(f)).ToList();
             CollectionAssert.AreEqual(hosts, items.Select(i => i.Key).ToList(), "one per family that joins no other, in order");
-            // - _3.3 P2 review (d): About, Stories, Media, Listen, Play, Visit
-            var builtIn = new[] { BuiltInFamilies.About, BuiltInFamilies.Stories, BuiltInFamilies.Media, BuiltInFamilies.Guides,
-                BuiltInFamilies.Play, BuiltInFamilies.Visit };
-            CollectionAssert.AreEqual(builtIn, items.Select(i => i.Key).ToList(), "the framework's six groups, exactly and in order");
-            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Media, BuiltInFamilies.Ar }, items.Single(i => i.Key == BuiltInFamilies.Media).Families,
-                "AR's blocks show the point: in Media, after it");
+            // - DC-16: About, Stories, Media, Games, Visit (Listen joins Media; Play reads Games)
+            var builtIn = new[] { BuiltInFamilies.About, BuiltInFamilies.Stories, BuiltInFamilies.Media, BuiltInFamilies.Play, BuiltInFamilies.Visit };
+            CollectionAssert.AreEqual(builtIn, items.Select(i => i.Key).ToList(), "the framework's five groups, exactly and in order");
+            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Media, BuiltInFamilies.Ar, BuiltInFamilies.Guides }, items.Single(i => i.Key == BuiltInFamilies.Media).Families,
+                "AR's blocks show the point and the audio guide plays it: in Media, after it");
             CollectionAssert.AreEqual(new[] { BuiltInFamilies.Play, BuiltInFamilies.Community }, items.Single(i => i.Key == BuiltInFamilies.Play).Families,
                 "Community's blocks ask the visitor something: in Play");
             CollectionAssert.DoesNotContain(items.Select(i => i.Key).ToList(), BuiltInFamilies.Navigation, "a nav block family is never a group");
             foreach (string family in navigable)
                 Assert.AreEqual(1, items.Count(i => i.Families.Contains(family)), family + " sits in exactly one default group");
-            BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Guides, out var guides);
-            var listen = items.Single(i => i.Key == BuiltInFamilies.Guides);
-            Assert.AreEqual(guides.IconKey, listen.Icon);
-            Assert.AreEqual(guides.IconKey, listen.SelectedIcon, "no chosen icon of its own: the same icon");
-            Assert.AreEqual(guides.ColorToken, listen.ColorToken);
-            Assert.AreEqual(guides.LabelKey, listen.LabelKey);
-            CollectionAssert.AreEqual(new[] { BuiltInFamilies.Guides }, listen.Families);
+            BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Play, out var play);
+            var games = items.Single(i => i.Key == BuiltInFamilies.Play);
+            Assert.AreEqual(play.IconKey, games.Icon);
+            Assert.AreEqual(CardIcons.Star, games.Icon, "Games wears the kit's star");
+            Assert.AreEqual(play.IconKey, games.SelectedIcon, "no chosen icon of its own: the same icon");
+            Assert.AreEqual(play.ColorToken, games.ColorToken);
+            Assert.AreEqual(play.LabelKey, games.LabelKey);
         }
 
         [Test]
@@ -227,14 +226,15 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "Always", "After The Hero" }, CardOptions.NavBarShowLabels);
         }
 
-        // The Locate Button row: on by default, and a config written before P3d (no locate_button, no sticky_action) loads it on with Sticky
-        // Action Automatic
+        // The Locate Button row: off by default (DC-79: the bar holds the Guide, not Locate), and a config written before P3d (no
+        // locate_button, no sticky_action) loads it off with Sticky Action Automatic
         [Test]
-        public void TheLocateButton_IsOnByDefault_AndAConfigFromBeforeIt_LoadsItOn_WithStickyActionAutomatic()
+        public void TheLocateButton_IsOffByDefault_AndAConfigFromBeforeIt_LoadsItOff_WithStickyActionAutomatic()
         {
-            Assert.IsTrue(NavBarRule.LocateButton(Nav().bar), "on by default");
+            Assert.IsFalse(NavBarRule.LocateButton(Nav().bar), "off by default");
+            Assert.IsTrue(NavBarRule.LocateButton(new CardNavBarSettings { locate_button = true }), "on when the wall turns it on");
             var old = JsonUtility.FromJson<CardNavBarSettings>("{\"position\":\"bottom\"}");
-            Assert.IsTrue(NavBarRule.LocateButton(old), "an old config: on");
+            Assert.IsFalse(NavBarRule.LocateButton(old), "an old config: off");
             Assert.AreEqual(CardOptions.NavBarStickyAuto, NavBarRule.StickyAction(old), "...Sticky Action Automatic");
         }
 

@@ -463,11 +463,12 @@ namespace TileStories.Editor.Tests
             var repeat = RepeatsOf(CardWith(ShowOnWallBlock(), sticky)).Single();
             Assert.AreEqual(BuiltInBlocks.ActionShowOnWall, repeat.Action);
             Assert.AreEqual(2, repeat.Offers.Count);
-            Assert.AreEqual(BuiltInBlocks.ShowOnWallKind, repeat.Offers[0].Definition.Key);
-            Assert.IsFalse(repeat.Offers[0].Pinned);
-            Assert.AreSame(sticky, repeat.Offers[1].Block);
-            Assert.IsTrue(repeat.Offers[1].Pinned, "the sticky look is the footer's button");
-            Assert.AreEqual("See it on the wall", repeat.Offers[1].Words);
+            // - in the stack's order (by family since DC-04): matched by kind, not by place
+            var block = repeat.Offers.Single(o => o.Definition.Key == BuiltInBlocks.ShowOnWallKind);
+            var button = repeat.Offers.Single(o => ReferenceEquals(o.Block, sticky));
+            Assert.IsFalse(block.Pinned);
+            Assert.IsTrue(button.Pinned, "the sticky look is the footer's button");
+            Assert.AreEqual("See it on the wall", button.Words);
         }
 
         [Test]

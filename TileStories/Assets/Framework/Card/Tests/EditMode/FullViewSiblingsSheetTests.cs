@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
     //   - a turn binds the next sibling's second view through the takeover's scope and gives the previous one's back, the breadcrumb and the
     //     chip follow, the card's own views never move; a chip goes straight to its sibling
     //   - Back closes the full view (never the previous sibling): the card where it was
-    //   - a family of one (Listen) has no chips; a block of no section (the sources) has no section in its breadcrumb
+    //   - a family of one (Listen, kept apart by the wall's bar) has no chips; a block of no section (the sources) has no section in its breadcrumb
     //   - a language switch keeps the sibling shown, in the new words
     [Category("Card")]
     public class FullViewSiblingsSheetTests
@@ -113,7 +113,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_HasNoChips_ABlockOfNoSection_NoSectionInItsCrumb_AndALanguageSwitchKeepsTheSiblingShown()
         {
-            var wall = Shipped();
+            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
+            var wall = ReferenceCard.WithListenApart(Shipped());
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var sheet = Sheet();
             var context = ShowCard(sheet, wall, media);

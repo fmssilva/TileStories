@@ -29,17 +29,18 @@ namespace TileStories.Card
         // Register every built-in family into `registry`, before its kinds
         public static void Register(BlockRegistry registry)
         {
-            // - the order a card reads in and its Navigation Bar shows (_3.3 P2 review (d)): About, Stories, Media, Listen, Play, Visit --
-            //   AR right after Media and Community right after Play, the families the bar's default groups take in (NavBarRule.DefaultJoins),
-            //   so a group's blocks stay one run of the scroll
+            // - the order a card reads in and its Navigation Bar shows (DC-04, DC-16): About, Stories, Media, Games, Visit -- AR and the
+            //   audio guide right after Media and Community right after Play, the families the bar's default groups take in
+            //   (NavBarRule.DefaultJoins), so a group's blocks stay one run of the scroll, one section
             registry.RegisterFamily(Family(About, 10, CardStrings.Keys.FamilyAbout, CardIcons.Info));
             registry.RegisterFamily(Family(Stories, 20, CardStrings.Keys.FamilyStories, CardIcons.Book));
             registry.RegisterFamily(Family(Media, 30, CardStrings.Keys.FamilyMedia, CardIcons.Picture));
             // - the AR family's icon is the target the show-on-wall button already wears: "see it there"
             registry.RegisterFamily(Family(Ar, 35, CardStrings.Keys.FamilyAr, CardIcons.ShowOnWall));
-            // - "Listen", not "Guides": its only kind is the audio guide. The KEY stays `guides` (data identity).
+            // - the audio guide's family: no section of its own (DC-15), it joins Media. The KEY stays `guides` (data identity).
             registry.RegisterFamily(Family(Guides, 40, CardStrings.Keys.FamilyGuides, CardIcons.Listen));
-            registry.RegisterFamily(Family(Play, 60, CardStrings.Keys.FamilyPlay, CardIcons.Play));
+                        // - read "Games" (DC-16), the star the Lab's bar wears; the KEY stays `play`
+            registry.RegisterFamily(Family(Play, 60, CardStrings.Keys.FamilyPlay, CardIcons.Star));
             registry.RegisterFamily(Family(Community, 65, CardStrings.Keys.FamilyCommunity, CardIcons.People));
             registry.RegisterFamily(Family(Visit, 70, CardStrings.Keys.FamilyVisit, CardIcons.Location));
             // - the nav blocks (an icon grid, a contents list): in the card's flow, never a target of its navigation

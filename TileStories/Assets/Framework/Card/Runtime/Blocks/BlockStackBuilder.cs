@@ -21,8 +21,8 @@ namespace TileStories.Card
     // The stack always starts with ONE header: the first authored header (moved to the top), else one made from
     // the POI's name and summary -- so a POI with no card still gets a card, with zero authoring. What follows is
     // ordered by the wall's Block Order (_3.2 section 2.3, Detail Card > Navigation), applied after the skip rules:
-    // authored, end_families_last (the default: the At The End families, Sources among them, close the card) or
-    // by_family (each family one contiguous run, by its effective order).
+    // authored, end_families_last (the At The End families, Sources among them, close the card) or by_family (the default, DC-04:
+    // each family one contiguous run, by its effective order -- Sources, last of them, still close the card).
     public static class BlockStackBuilder
     {
         public enum SkipReason { UnknownKind, KindDisabled, NotForThisPoint, MissingRequired, NoCompleteRow, InvalidMedia, ExtraHeader }
@@ -130,12 +130,12 @@ namespace TileStories.Card
         // The body in the wall's Block Order (_3.2 section 2.3), applied AFTER the skip rules so a skipped block
         // can never change the order of the ones that stayed:
         //   authored           -- exactly what Card Content says
-        //   end_families_last  -- authored order, then the blocks of every At The End family (default)
-        //   by_family          -- by the family's effective Order, authored order inside a family
+        //   end_families_last  -- authored order, then the blocks of every At The End family
+        //   by_family          -- by the family's effective Order, authored order inside a family (default, DC-04)
         // Every pass is a STABLE partition / insertion sort, so blocks of one family keep their authored order.
         private static List<Entry> InBlockOrder(List<Entry> body, CardSettings settings, BlockRegistry registry)
         {
-            string order = settings?.navigation?.block_order ?? CardOptions.BlockOrderEndFamiliesLast;
+            string order = settings?.navigation?.block_order ?? CardOptions.BlockOrderByFamily;
             if (order == CardOptions.BlockOrderAuthored) return body;
 
             if (order == CardOptions.BlockOrderByFamily)

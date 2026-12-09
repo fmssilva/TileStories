@@ -99,16 +99,16 @@ namespace TileStories.Card
             var nav = context.Settings?.navigation;
             _groups = NavBarRule.Items(nav, _registry);
             _groupRows = nav?.bar?.items != null && nav.bar.items.Count > 0 ? nav.bar.items : NavBarRule.DefaultRows(nav, _registry);
-            // - open: a run is a GROUP's (its families together); a family no group holds keeps a run of its own. Cards: by family
+            // - a run is a GROUP's (its families together, DC-16: AR and the audio guide inside Media); a family no group holds keeps a run of its own
             var keys = new List<string>(entries.Count);
-            foreach (var entry in entries) keys.Add(IsOpen ? SectionKeyOf(entry.Definition.Family) : entry.Definition.Family);
+            foreach (var entry in entries) keys.Add(SectionKeyOf(entry.Definition.Family));
             _runs.Clear();
             _runs.AddRange(SectionSheetRule.Runs(keys, key => GroupAt(key) >= 0 || !_registry.TryGetFamily(key, out var f) || f.OpensSection));
             foreach (var run in _runs)
             {
                 var sheet = Take();
                 sheet.Run = run;
-                sheet.GroupIndex = IsOpen ? GroupAt(run.Family) : -1;
+                sheet.GroupIndex = GroupAt(run.Family);
                 sheet.Group = sheet.GroupIndex >= 0 ? _groups[sheet.GroupIndex] : default;
                 sheet.Family = null;
                 _registry.TryGetFamily(sheet.GroupIndex >= 0 ? FirstFamily(sheet.Group) : run.Family, out sheet.Family);
@@ -242,7 +242,7 @@ namespace TileStories.Card
             return _dividerImage;
         }
 
-        // The section key of a family on an open card: its group's key (the first row holding it), else the family itself
+        // The section key of a family: its group's key (the first row holding it), else the family itself
         private string SectionKeyOf(string family)
         {
             int at = NavBarRule.ItemOfFamily(_groups, family);

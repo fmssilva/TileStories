@@ -36,13 +36,11 @@ namespace TileStories.Editor.Tests
                 Def(BuiltInBlocks.HeaderKind), "compact", synthesized: true)), "the header made from name + summary neither");
         }
 
-        // The kind's own PinnedTopVariants / FooterVariants decide, per LOOK: the same kind is a target in its other looks
+        // The kind's own FooterVariants decide, per LOOK: the same kind is a target in its other looks
         [Test]
-        public void APinnedTopOrFooterLook_IsNoTarget_WhileTheSameKindsOtherLookIs()
+        public void AFooterLook_IsNoTarget_WhileTheSameKindsOtherLookIs()
         {
-            Assert.IsTrue(Def(BuiltInBlocks.AudioGuideKind).IsPinnedTop(BuiltInBlocks.AudioGuideHeroChip), "precondition: hero_chip is pinned top");
-            Assert.IsFalse(IsTarget(Entry(BuiltInBlocks.AudioGuideKind, BuiltInBlocks.AudioGuideHeroChip)), "pinned under the header");
-            Assert.IsTrue(IsTarget(Entry(BuiltInBlocks.AudioGuideKind, "player")), "the player look scrolls with the card");
+            Assert.IsTrue(IsTarget(Entry(BuiltInBlocks.AudioGuideKind, "player")), "the audio player scrolls with the card (DC-02: no hero chip)");
 
             Assert.IsTrue(Def(BuiltInBlocks.ActionsKind).IsFooter(BuiltInBlocks.ActionsStickyCta), "precondition: sticky_cta is a footer look");
             Assert.IsFalse(IsTarget(Entry(BuiltInBlocks.ActionsKind, BuiltInBlocks.ActionsStickyCta)), "pinned in the footer");

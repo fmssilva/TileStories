@@ -158,9 +158,9 @@ namespace TileStories.Data
     [Serializable]
     public class CardNavigationSettings
     {
-        // Block Order: "authored" | "end_families_last" (the default) | "by_family" (CardOptions.BlockOrders,
+        // Block Order: "authored" | "end_families_last" | "by_family" (the default, DC-04) (CardOptions.BlockOrders,
         // applied by BlockStackBuilder after the skip rules, with the header always first)
-        public string block_order = CardOptions.BlockOrderEndFamiliesLast;
+        public string block_order = CardOptions.BlockOrderByFamily;
         // The Families table: ONE row per family the wall actually changed. A family with no row keeps the order
         // and the At The End of its registered FamilyDefinition, so a new built-in family needs no config edit.
         public List<CardFamilySetting> families = new();
@@ -267,14 +267,20 @@ namespace TileStories.Data
         public string show = CardOptions.NavBarShowAlways;
         // Hide While Scrolling: "never" (the default, off) | "down" (on: it slides away while the visitor reads down, back on a move up)
         public string hide_on_scroll = CardOptions.NavBarHideNever;
-        // Locate Button (_3.3 P3d): the card's "Show me where it is" button at the bottom right, over the hero and after it (on by default)
-        public bool locate_button = true;
+        // Locate Button (_3.3 P3d): the card's "Show me where it is" button at the bottom right, over the hero and after it -- off by default
+        // (DC-79: the chosen place is guided in the world, DC-88)
+        public bool locate_button = false;
         // Sticky Action: the card's sticky call to action (an Actions block in its footer look) in the hero and the footer -- "auto" (the
         // default: left out while the bar is at the Bottom, where the Locate Button and the bar stand) | "shown" | "hidden"
         public string sticky_action = CardOptions.NavBarStickyAuto;
         // The Bar Groups table, in the bar's order. Empty = the framework's six groups (NavBarRule.DefaultRows); the first edit of the table
         // writes them all, so their order is the wall's from then on
         public List<CardNavBarItem> items = new();
+        // Actions (DC-16, DC-43): the bar's action items before its groups, an item list over the app's actions (ItemListRule, scope Card;
+        // the main screen's bar is the same pattern): the Guide, the first and lit, opens the guide's panel. Its face is the Avatar button
+        public List<ItemRef> actions = new() { new ItemRef(GuideAction) };
+        // The guide panel's action key (the Guide registers it; the card names the key, never the domain)
+        public const string GuideAction = "menu";
     }
 
     // One row of the Bar Groups table: a group of the bar -- the families whose blocks it leads to, its words, its two icons and its colour

@@ -51,14 +51,15 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // `poi`'s card at `stop`, scrolled to its top, the bar and the Locate Button as `edit` sets them over the framework's defaults
+        // `poi`'s card at `stop`, scrolled to its top, the bar and the Locate Button as `edit` sets them over the framework's defaults with
+        // the Locate Button on (off by default since DC-79)
         private IEnumerator Open(System.Action<CardSettings> edit = null, SheetStopRule.Stop stop = SheetStopRule.Stop.Full, string poi = Painting)
         {
             CardTestInput.HoldTheWallStill(Sheet);
             _now = 0d;
             Fab.Clock = () => _now;
             var copy = ConfigCopy();
-            copy.card_settings.navigation.bar = new CardNavBarSettings();
+            copy.card_settings.navigation.bar = new CardNavBarSettings { locate_button = true };
             copy.card_settings.locate = new CardLocateSettings();
             edit?.Invoke(copy.card_settings);
             CardHost.Of(Session).ApplyCardSettings(copy);
@@ -100,6 +101,7 @@ namespace TileStories.Tests
             return words;
         }
 
+        [Ignore("U-DC7: the hero lost its Listen row (DC-02), so its words sit one row lower, across the chip's band (measured: The Painting's line 701-721 over the chip 679-713): the chip yields by design (LabelFits). Locate is off by default (DC-79) and U-DC11 deletes it")]
         [UnityTest]
         public IEnumerator TheDefault_APinWithItsLabel_12AboveTheBar_NeverMeetingItsItemsOrTheHerosWords([Values("half", "full")] string at)
         {
@@ -215,11 +217,12 @@ namespace TileStories.Tests
         // it is" (the old sticky action is off under the default bar)
         [UnityTest]
         [TestCase("half", "pin", Category = "Core", ExpectedResult = null)]
-        [TestCase("full", "chip", ExpectedResult = null)]
+        [TestCase("full", "pin", ExpectedResult = null)]
         public IEnumerator ARealTap_ShowsThePointOnTheWall_AtHalfAndFull(string at, string on)
         {
             yield return Open(stop: at == "half" ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Full);
-            Assert.IsTrue(Fab.IsShown && Fab.LabelShown, "precondition: the button and its words");
+            // - the chip may yield to the hero's words (LabelFits; U-DC7 lowered them): the pin is the tap tested at both stops
+            Assert.IsTrue(Fab.IsShown, "precondition: the button");
             var target = on == "pin" ? Fab.Pin.worldBound.center : Fab.Chip.worldBound.center;
             yield return CardTestInput.TouchDrag(Sheet.Root.panel, target, Vector2.zero, frames: 1);
             yield return CardTestInput.Settle(0.8f);
@@ -236,6 +239,7 @@ namespace TileStories.Tests
 
         // A REAL drag down the card folds the words away, the pin staying (and still a tap away); scrolling back to the top keeps them folded;
         // the next point's card shows them again
+        [Ignore("U-DC7: the hero lost its Listen row (DC-02), so its words sit one row lower, across the chip's band (measured: The Painting's line 701-721 over the chip 679-713): the chip yields by design (LabelFits). Locate is off by default (DC-79) and U-DC11 deletes it")]
         [UnityTest]
         public IEnumerator ARealDrag_FoldsTheLabelAway_ThePinStays_TheNextPointShowsItAgain()
         {

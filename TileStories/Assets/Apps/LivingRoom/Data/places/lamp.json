@@ -6233,54 +6233,6 @@
       {
         "fields": [
           {
-            "asset": "audio/guide_castle_en.mp3",
-            "asset_by_language": [
-              {
-                "key": "pt",
-                "value": "audio/guide_castle_pt.mp3"
-              }
-            ],
-            "key": "clip"
-          },
-          {
-            "asset": "audio/guide_castle_en.vtt",
-            "asset_by_language": [
-              {
-                "key": "pt",
-                "value": "audio/guide_castle_pt.vtt"
-              }
-            ],
-            "key": "captions"
-          },
-          {
-            "key": "title",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Guided tour of the castle"
-              },
-              {
-                "key": "en|fun",
-                "value": "Guided tour of the castle"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Visita guiada ao castelo"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Visita guiada ao castelo"
-              }
-            ]
-          }
-        ],
-        "key": "block_54",
-        "kind": "audio_guide",
-        "variant": "hero_chip"
-      },
-      {
-        "fields": [
-          {
             "key": "heading",
             "text": [
               {

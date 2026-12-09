@@ -62,5 +62,15 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(P.Half, CardFlowRule.Entry(CardFlowRule.EntryAbout));
             Assert.AreEqual(P.Tablet, CardFlowRule.Entry(CardFlowRule.EntryGuide));
         }
+
+        // The floating Guide button (U-DC7, Q1): at Half always; at Full only while no bar holds the Guide item (a poor card); never at Peek
+        [TestCase(SheetStopRule.Stop.Half, false, true)]
+        [TestCase(SheetStopRule.Stop.Half, true, true)]
+        [TestCase(SheetStopRule.Stop.Full, false, true)]
+        [TestCase(SheetStopRule.Stop.Full, true, false)]
+        [TestCase(SheetStopRule.Stop.Peek, false, false)]
+        [TestCase(SheetStopRule.Stop.Dismissed, false, false)]
+        public void GuideFloats_AtHalf_AndAtFullWithNoBar(SheetStopRule.Stop stop, bool barShown, bool floats) =>
+            Assert.AreEqual(floats, CardFlowRule.GuideFloats(stop, barShown));
     }
 }

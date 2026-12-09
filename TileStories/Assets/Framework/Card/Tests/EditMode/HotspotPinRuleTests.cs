@@ -18,7 +18,6 @@ namespace TileStories.Editor.Tests
     {
         private const string Lamp = "lamp";
         private const string Header = "block_1";
-        private const string HeroChip = "block_54";
         private const string StickyFooter = "block_19";
         private const string WaitsForReading = "block_44";
 
@@ -41,7 +40,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", HotspotPinRule.JumpTarget("  ", targets), "blank: the same");
             Assert.AreEqual("", HotspotPinRule.JumpTarget(null, targets), "no value at all: the same");
             Assert.AreEqual("", HotspotPinRule.JumpTarget(Header, targets), "the title block is not in the scroll");
-            Assert.AreEqual("", HotspotPinRule.JumpTarget(HeroChip, targets), "a look pinned under the title is not in the scroll");
             Assert.AreEqual("", HotspotPinRule.JumpTarget(StickyFooter, targets), "a footer look is not in the scroll");
             Assert.AreEqual("", HotspotPinRule.JumpTarget(WaitsForReading, targets), "a block waiting for Show After Reading is not there yet");
             Assert.AreEqual("block_44", HotspotPinRule.JumpTarget(WaitsForReading, LampTargets(Shipped(), revealed: true)), "...and is, once the card was read");
