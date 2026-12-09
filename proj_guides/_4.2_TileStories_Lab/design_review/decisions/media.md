@@ -37,3 +37,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-31 · Editor: 3.3.4 = casa do conjunto do lugar; novos 3.2 › Its media e 6.1 › Its media; 4.6 Media viewer e 5.2 The presentation passam para 1.2.12 · rec., por confirmar (muda nós) · MD3
 - [ ] MD-32 · Dados: `app/media.json` (novo) + parede `Data/media.json` (só mudanças); conjuntos no ficheiro do sujeito; um percurso lê a média dos seus lugares, nunca copia · rec. · MD3
 - [ ] MD-33 · Tablet: o visualizador abre num painel central a 60 % de largura com Media glass à volta (ponto de quebra geral, sem esperar sessão) · rec. · MD3
+- [ ] MD-34 · Cartão a meio = faixa da galeria + Sub-row compacta em chips; sem filtros nem Mosaic ‖ Timeline · rec. · MD4
+- [ ] MD-35 · Fechar o visualizador com áudio a tocar → o Mini mostra capa, capítulo, ▶‖ e progresso; um toque reabre no mesmo ponto · rec. · MD4
+- [ ] MD-36 · Da Sub-row do On tap, uma vista (ex.: janela 360) abre por baixo do painel sem sair do On tap; fechar volta ao balão · rec. · MD4
+- [ ] MD-37 · Na parede, o 3D fica de pé e os pinos de média pousam nos azulejos onde cada foto foi tirada; um pino abre o visualizador sobre a câmara · rec. · MD4
+- [ ] MD-38 · Sujeitos planeados (percurso, zona, Timeline da parede inteira) só no Editor e nos dados; usam o kit sem mudança, o sujeito só dá o conjunto · rec. · MD4
+- [ ] MD-39 · Parede inteira × parede (★) = a zona da cidade com todos os pinos de média e um botão «Media · N» · rec. · MD4
