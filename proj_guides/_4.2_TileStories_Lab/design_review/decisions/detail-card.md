@@ -43,6 +43,19 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-34 · Dados: registos `Data/media/<home>.json` (kind picture|video|audio, file, caption, credit, length, chapters[], part) + lista ordenada `places/<id>.json › media[]`; 3D `points[] {part|at, media}`; Audio Guide e vídeo da história migram para registos · rec. · DC2-M
 - [ ] DC-35 · Arquiteto (prints DC2-M): na Sub-row as palavras «Gallery» e «Then & now» tocam-se → espaço mínimo entre palavras; a palavra «Guide» do botão aceso corta-se no fundo da barra; o bloco 360 aparece vazio (cinzento) na maqueta → corrigir na maqueta integrada · Arq. 09 dez · DC2
 
+- [ ] DC-40 · «Start the guide» sai do herói: a linha de cima do painel do guia é a entrada única da visita (▶ aceso + «Tap and I'll show you <lugar>» + minutos); a cabeça do painel sobe por cima do pé do herói e vê-se a meio ecrã; substitui a ação de DC-01 e WP-134 · rec. (🔔 mexe em decisões tomadas) · DC2-G · guide/place-panel.js
+- [ ] DC-41 · Painel do guia no cartão (depois do herói): superfície do painel do guia + estado novo da tab App «Panel › CTA (aceso)» (aro + halo AT-43); cabeça, «Try asking» (até 3), «…or ask me anything», campo + micro; estados a escrever (acima do teclado), a ouvir, resposta no painel com 3 seguimentos, visita a correr (⏸ + tira WP-123); substitui o bloco Guia (DC-07) · rec. · DC2-G
+- [ ] DC-42 · A faixa «Ask Azu» no fim de Sobre (DC-09) sai: as perguntas vivem no painel do guia e nas ofertas · rec. · DC2-G
+- [ ] DC-43 · Botão Guia = 1.º item da barra do cartão, aceso (NB-18), sem deformar; abre o painel do guia a crescer do botão com o cartão parado (AR-11/14); com o painel do cartão à vista só foca o campo; substitui o ✦ flutuante da NB-07 no cartão · rec. · DC2-G
+- [ ] DC-44 · Meio ecrã: a cara do Azu (CTA, 52 pt) flutua em baixo à esquerda, simétrica ao pino, só quando a cabeça do painel sai de vista; toque abre o painel por cima · rec. · DC2-G
+- [ ] DC-45 · Mini (só Mini e tablet + Mini) sem visita: a cara do Azu acesa no lugar da cápsula (WP-20); toque abre o painel por cima do Mini com as perguntas do lugar e «Start the tour · N min»; com visita volta a cápsula · rec. · DC2-G
+- [ ] DC-46 · Contexto ao agente `{screen, stop, place, section, block{id,kind,title}, media{id,kind,caption,year}, tour{on,step}, audience, lens, language}`; o painel mostra «You're looking at / You're reading …»; perguntas: bloco à vista → secção → lugar → 2 genéricas da app · rec. · DC2-G · agent/agent.js
+- [ ] DC-47 · Perguntas por bloco `places/<id>.json › card.blocks[i].asks[]` (Editor 3.3.6 «Questions about it»); do lugar `tour.asks[]` (3.3.7); genéricas `guide.json › ask.generic_asks` · rec. · DC2-G
+- [ ] DC-48 · Ofertas leves: bolha do botão Guia (pergunta-chip + «Not now») sobre o que está à vista, no gestor de ofertas e ritmo 7.4 (1.ª após 3 min, depois 4-8 min, máx. 3 por visita, 3 «Not now» param); nunca com o guia a falar, painel aberto ou duas vezes na mesma secção; some em 8 s · rec. · DC2-G
+- [ ] DC-49 · Lugar pobre: a mesma cabeça com os minutos da visita feita do cartão e as 2 perguntas genéricas · rec. · DC2-G
+- [ ] DC-50 · Editor: 4.3 › The guide on a card: «The guide's panel» (Over the hero's foot · After the hero · Hidden), «Its look» (lit · Ink), «Questions shown» (0-3), «Or ask field»; saem «Guide block» e as linhas da DC-09; 4.6 «The Guide button» + «on a Half card»; 4.1 «Mini › The guide's button with no tour»; 7.5 › App context ganha «onde no cartão» · rec. · DC2-G
+- [ ] DC-51 · Arquiteto: na página única a barra é a mesma nas duas partes (Games com o ícone estrela da DC2-M; Guia da DC2-G), e a Média segue a DC2-M (mosaico), não o carrossel das maquetas DC2-G · Arq. 09 dez · DC2
+
 ## Rejeitado / substituído
 
 ## Conflitos / por confirmar
