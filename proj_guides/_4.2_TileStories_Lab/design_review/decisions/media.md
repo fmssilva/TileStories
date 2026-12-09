@@ -1,5 +1,5 @@
 # Média de um lugar (MD)
-Comentários lidos até 2026-12-09T10:00:48Z (DC2 BqKkzHZhJdzX746DvSdADD).
+Comentários lidos até 2026-12-09T12:18:46Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
 Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 
@@ -34,7 +34,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-28 · Contrato do cliente: o sujeito entrega um `MediaSet {subject, items[], stages, axis}`; o anfitrião entrega origem, apresentações e faixa; nenhum anfitrião desenha peças da Média · rec. · MD3
 - [ ] MD-29 · Matriz: piloto = coluna «um lugar» + parede inteira × parede; percurso, zona e página da parede planeados (Editor e dados) · rec. · MD3
 - [ ] MD-30 · Código: `Framework/Media/Runtime/` (assembly própria entre Geo e Card) + `IMediaPort` em Services (o On tap no Wall abre a Média); migração §11.3; componentes do kit em `Services/Runtime/Ui/Components/Media/` · rec. · MD3 (MD-18 ✅)
-- [ ] MD-31 · Editor: 3.3.4 = casa do conjunto do lugar; novos 3.2 › Its media e 6.1 › Its media; 4.6 Media viewer e 5.2 The presentation passam para 1.2.12 · rec., por confirmar (muda nós) · MD3
+- [ ] MD-31 · (Dev 09 dez ✅ juntar 4.6 + 5.2 no 1.2.12: esqueletos/templates num sítio, clientes instanciam nos seus domínios) Editor: 3.3.4 = casa do conjunto do lugar; novos 3.2 › Its media e 6.1 › Its media; 4.6 Media viewer e 5.2 The presentation passam para 1.2.12 · rec., por confirmar (muda nós) · MD3
 - [ ] MD-32 · Dados: `app/media.json` (novo) + parede `Data/media.json` (só mudanças); conjuntos no ficheiro do sujeito; um percurso lê a média dos seus lugares, nunca copia · rec. · MD3
 - [ ] MD-33 · Tablet: o visualizador abre num painel central a 60 % de largura com Media glass à volta (ponto de quebra geral, sem esperar sessão) · rec. · MD3
 - [ ] MD-34 · Cartão a meio = faixa da galeria + Sub-row compacta em chips; sem filtros nem Mosaic ‖ Timeline · rec. · MD4
@@ -43,3 +43,14 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-37 · Na parede, o 3D fica de pé e os pinos de média pousam nos azulejos onde cada foto foi tirada; um pino abre o visualizador sobre a câmara · rec. · MD4
 - [ ] MD-38 · Sujeitos planeados (percurso, zona, Timeline da parede inteira) só no Editor e nos dados; usam o kit sem mudança, o sujeito só dá o conjunto · rec. · MD4
 - [ ] MD-39 · Parede inteira × parede (★) = a zona da cidade com todos os pinos de média e um botão «Media · N» · rec. · MD4
+- [ ] MD-40 · Cabeça da galeria mais simples: linha de cima = interruptor de vista (Mosaico/«Grid»? ‖ Timeline) + All + botão de filtros (tipos All/Photos/Video/Audio e ordem por tempo lá dentro, abre e colapsa); linha de baixo = barra da timeline com períodos selecionáveis (ex.: 1128 · 1700 · 1755 · 1800 · Today, bem espaçados) e o período de referência da parede a dourado; fazer versões e escolher a mais simples · Dev 09 dez · comentário MD2
+- [ ] MD-41 · Um só modelo de página para todos os visualizadores (foto, vídeo, áudio, antes e agora, 3D, 360): cabeça = a do cartão (✕ fecha tudo e volta à parede sem lugar escolhido · título · «ver na parede» · ‹ recuar em vez de ⌄ nas páginas internas); Botão Guia CTA a flutuar em baixo à esquerda em todas; cada tipo só junta o seu (vídeo: tempo e capítulos) · Dev 09 dez · MD2
+- [ ] MD-42 · Foto: a moldura segue a forma da imagem (larga = largura toda, ao alto = mais alta); zoom cresce a ecrã inteiro com a faixa de miniaturas sempre por cima · Dev 09 dez · MD2
+- [ ] MD-43 · Painel de descrição = «artigo de revista»: pega em cima para mudar a altura, ⌄ para colapsar, rolagem; pontos numerados na imagem ligados ao texto ((1) torre da igreja em estilo X, (2) torre destruída; edifícios identificados) · Dev 09 dez · MD2
+- [ ] MD-44 · Saem os 4 botões do visualizador (On the wall, in time, Where it was, Ask Azu): «ver na parede» vai para a cabeça e fica mais CTA (chama à parede); Ask = Botão Guia flutuante · Dev 09 dez · MD2 (muda MD-08)
+- [ ] MD-45 · «Lay it on the wall» = esqueleto/template como o world container: guia até ao sítio (brilho na borda + seta) + alvo tipo moldura de câmara onde a peça encaixa na parede; usado por imagens, vídeos, antes e agora, 3D, efeitos e jogos · Dev 09 dez · MD2
+- [ ] MD-46 · Tipo de média novo «Efeitos e animações» (edifício ganha vida: janelas, luzes; simulação do terramoto; estilos: moderno, fantasia, banda desenhada): estudar como as apps RA animam murais/graffiti; decidir se aparece sozinho na parede, na Média, no 3D, ou nos três · Dev 09 dez · MD2
+- [ ] MD-47 · 3D sobre a câmara usa o esqueleto «Lay it on the wall» (navegação igual em toda a app) · Dev 09 dez · MD2
+- [ ] MD-48 · 3D «Partes» flexíveis (torres, entrada, claustro, telhado; numa praça = edifícios), nunca «quartos» fixos: sobreposição/filtro dentro da página do 3D que pinta cada parte de uma cor; tocar = descrição; uma parte pode abrir como modelo próprio · Dev 09 dez · MD2 (muda MD-12)
+- [ ] MD-49 · 3D: simulações e versões (três vidas, construção, terramoto, afastar para o contexto, estilos divertidos, jogo) = sobreposição/botão dentro da página do 3D, não página própria; estudo fundo · Dev 09 dez · MD2 (muda MD-13)
+- [ ] MD-50 · Uma página viva por domínio: editar a página MD2 no sítio, sem perder as imagens atuais, juntando estudos e opções novas; MD4 junta-se depois da revisão dele · Dev 09 dez
