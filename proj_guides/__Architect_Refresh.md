@@ -182,7 +182,7 @@ Atualizado: 08 dez.
 
 ### 10.8 Cadência recorrente (com a última vez)
 - **CORE** a cada 4-5 rondas (Unity ≤ 15 min; um EditMode inteiro conta como CORE; Lab ficheiro a ficheiro, lock por ficheiro). **FULL** a cada 12-15 rondas, depois de blocos fundidos (à noite ou com ele fora) e na véspera de uma build para o tablet (≤ 60 min, partes de ≤ 15 min, lock por parte). Um bloco que passe um teto corrige-o no mesmo bloco.
-  - **Unity:** último CORE 08 dez em c6a687c (EditMode 3311, 13 vermelhos → 4 na APPU-2g + 8 IMGUI; PlayMode por correr). Último FULL 05 dez (4211/0); desde então ~15 rondas → FULL devido antes da DeviceBuild.
+  - **Unity:** último CORE 08 dez em c6a687c (EditMode 3311, 13 vermelhos → 4 na APPU-2g + 8 IMGUI; PlayMode por correr). Último FULL 09 dez, noite (EditMode 3455/0; PlayMode 1325, 15 vermelhos reais + 6 flakes de toque → U-RED; Card 1 passa os 15 min → partir em dois).
   - **Lab:** último CORE 05 dez, noite (cópia da 7fecfa2): 22 verdes, 17 vermelhos → passo 0 da V7g; desde então ~8 rondas → CORE devido. FULL do Lab por marcar.
 - **Eficiência do processo**, pelo menos 1× por dia (`__AI_Architect.md` §8): tempo por fase, tokens, testes não pedidos, rondas só de reparação, pistas paradas; uma correção por problema, nas regras e no chat. Última: 06 dez.
 - **Auto-revisão do sistema** a cada 4-5 rondas (`guidelines-review` SELF). Última: 01 dez.
