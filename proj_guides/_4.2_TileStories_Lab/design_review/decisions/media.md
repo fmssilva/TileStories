@@ -1,0 +1,25 @@
+# Média de um lugar (MD)
+Comentários lidos até 2026-12-09T10:00:48Z (DC2 BqKkzHZhJdzX746DvSdADD).
+Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.
+Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
+
+## Decisões
+- [ ] MD-01 · Domínio Média = vistas + visualizadores + Timeline + 3D/360/zona; a organização DC-24..35 mantém-se · rec.
+- [ ] MD-02 · Papel novo da tab App «Media glass» `--ts-glass-media`: Premium claro 40 %, escuro 48 %, Bright light 70 %; Playful = moldura sólida com câmara à volta · rec. · Dev 09 dez
+- [ ] MD-03 · Nenhum visualizador com fundo preto: sai «always dark» (`media.css`, `Media.uss`, model/pano ecrã inteiro); 3D e mapa sobre a câmara; 360 em janela · Dev 09 dez
+- [ ] MD-04 · Palavras só em placas `--ts-glass-over`; Unity sobe o alfa da placa até ≥ 5:1 no pior píxel da câmara (PictureLuminance) · rec.
+- [ ] MD-05 · Galeria com Mosaic ‖ Timeline; filtros Kind (≥ 2 tipos) + When; Timeline com ≥ 3 registos datados · rec.
+- [ ] MD-06 · Uma só Timeline (elemento da tab App) para o bloco Stories, a faixa By date e a Média; fonte = Depicts dos registos; faixas = eixo Years da parede · rec.
+- [ ] MD-07 · Rolar a Timeline move o relógio da parede (TimeState); chip «In <ano> ×» volta a casa · rec.
+- [ ] MD-08 · Visualizador: placa de baixo com Find it on the wall · Ask Azu · Where it was taken; ano → Timeline · rec.
+- [ ] MD-09 · Foto «Lay it on the wall» (fade sobre a câmara no sítio da parede) · rec.
+- [ ] MD-10 · Vídeo: capítulos em segmentos, legendas on, ±10 s, PiP → Mini · rec.
+- [ ] MD-11 · Áudio: transcrição sincronizada (tocar salta) + capítulo com `part` acende a parede · rec.
+- [ ] MD-12 · 3D sobre a câmara; Rooms (dollhouse, pisos) → 360 da divisão com voo + fade · rec. · Dev 09 dez
+- [ ] MD-13 · 3D através do tempo: fases do modelo no relógio da parede (3 lives) · rec.
+- [ ] MD-14 · 360 em janela + giroscópio + mini-planta com cone + hotspots; Step in; planeta pequeno Off · rec.
+- [ ] MD-15 · Zona: afastar do 3D / See the area → prédios OSM, You are here, pinos de média onde foi tirada, planta antiga, relógio · rec. · Dev 09 dez
+- [ ] MD-16 · Mapa não é tipo da Sub-row (Sub-row fica Gallery · Then & now · 3D · 360°) · rec.
+- [ ] MD-17 · Dados novos: registo `spot`, `transcript`; `model_3d.rooms[]`, `phases[]`; `panorama_360.room`, `north`, `links[]` · rec.
+- [ ] MD-18 · Código: casa própria `Framework/Media/Runtime/` (MediaViewer, Timeline, Rooms, Area); blocos ficam em Card, registos em Services, regras do tempo em WallTime · por confirmar (limpeza entre domínios)
+- [ ] MD-19 · Lugar pobre: sem Timeline com < 3 datados; sem Rooms sem divisões; sem See the area sem georreferência · rec.
