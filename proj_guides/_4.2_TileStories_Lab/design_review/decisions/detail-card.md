@@ -107,6 +107,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-98 · Neste domínio não se trabalha Média, Jogos nem Visitar/«Learn more»: só os botões na barra; o resto revê-se nos domínios próprios · pedido dele · DC3
 - [ ] DC-99 · Gravador sobre o véu escuro «Listening»: as placas claras ganham vidro, volume e brilho (Panel glass + luz, não branco chapado) · pedido dele · DC3
 - [ ] DC-100 · Barra de perguntar no painel do guia: fundo branco ou quase, para se destacar do bege do painel, com volume e brilho (ou ar de cavado); o agente escolhe a melhor · pedido dele · DC3
+- [ ] DC-101 · «Gold ink» só nos estilos claros; no escuro as marcas finas usam o dourado puro (9,6:1 Premium, 8,4:1 Playful) · rec. · DC3b
+- [ ] DC-102 · Barra de perguntar levantada e com brilho (DC-100 a) só na Premium; a Playful mantém o seu campo de contorno grosso · rec. · DC3b
+- [ ] DC-103 · Ecrã inteiro: a linha de cima fica por baixo da zona segura, com a margem de todos os painéis (DC-56) · rec. · DC3b
+- [ ] DC-104 · Quando a frase da barra não cabe (Playful), mostrar a curta «Ask me anything», nunca cortada a meio · rec. · DC3b
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
