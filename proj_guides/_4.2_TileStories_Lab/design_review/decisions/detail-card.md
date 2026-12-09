@@ -56,8 +56,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-50 · Editor: 4.3 › The guide on a card: «The guide's panel» (Over the hero's foot · After the hero · Hidden), «Its look» (lit · Ink), «Questions shown» (0-3), «Or ask field»; saem «Guide block» e as linhas da DC-09; 4.6 «The Guide button» + «on a Half card»; 4.1 «Mini › The guide's button with no tour»; 7.5 › App context ganha «onde no cartão» · rec. · DC2-G
 - [ ] DC-51 · Arquiteto: na página única a barra é a mesma nas duas partes (Games com o ícone estrela da DC2-M; Guia da DC2-G), e a Média segue a DC2-M (mosaico), não o carrossel das maquetas DC2-G · Arq. 09 dez · DC2
 
+- [ ] DC-52 · Barra: no item aceso com disco elevado a palavra fica na linha das outras, dentro da barra · rec. · DC2 (página BqKkzHZhJdzX746DvSdADD)
+- [ ] DC-53 · Sub-row: espaço mínimo de 12 px entre tipos; o disco escolhido não se corta · rec. · DC2
+
 ## Rejeitado / substituído
 
 ## Conflitos / por confirmar
+- [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
 - [ ] DC-C1 · Fora do domínio (registado, não corrigido aqui): os marcadores da parede veem-se através da folha no ecrã inteiro (fantasma «The Ribeira Palace» + coroa) → world container / WP-138 · rec. · DC1 · —
 - [ ] DC-C2 · Fora do domínio: no Playful a face à mão de alguns botões e linhas tapa as palavras («Suggest a correction», «Up next») → estilos / L-DC4 · rec. · DC1 · components/frames.js
