@@ -118,6 +118,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-109 · Overlays: Sheet por omissão; Settings = Page; painel do guia = Floating e aceso (Cta) · aplicado U-DC4
 - [x] DC-110 · Até à linha 7.1.1 Character, todos os públicos veem a 1.ª mascote do catálogo (sem campo novo: o guide.schema não aceita extras) · aplicado U-DC5
 - [x] DC-111 · `TsHalo.Sparks`: uma peça que é uma cara (o Botão avatar) desliga os traços dourados da Playful · aplicado U-DC5
+- [x] DC-112 · Véu do gravador: .98 no Unity para dar os 94 % do Lab (mistura linear) · aplicado U-DC6
+- [x] DC-113 · `--ts-field-raised` Premium escuro: .07 no Unity (o .22 do Lab fica cinzento na mistura linear) · aplicado U-DC6
+- [x] DC-114 · Gravador trancado: «Locked: let go» até o dedo sair, depois passa ao modo de toque · aplicado U-DC6
+- [x] DC-115 · Em pausa a gravação inteira fica em tinta; ao ouvir, a parte já tocada pinta-se a dourado · aplicado U-DC6
+- [x] DC-116 · «Lines» (1-3 linhas da barra) é uma linha só de leitura no Editor · aplicado U-DC6
+- [x] DC-117 · Barras da onda: as que couberem (uma por 0,2 do alvo de toque) · aplicado U-DC6
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
