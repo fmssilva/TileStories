@@ -2450,6 +2450,16 @@
          "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
         },
         {
+         "id": "app.design-system.ui-components.voice-recorder",
+         "name": "Voice recorder",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC6)",
+         "help": "Read only: the guide's recorder over its panel. Tap the mic: the panel darkens (\"Listening...\"), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and \"Let go to cancel\". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send.",
+         "unity": "TsVoiceRecorder + VoiceRecorderRule (Services/Ui/Components/Talk); the take through IVoiceCapture (Services/Speech)"
+        },
+        {
          "id": "app.design-system.the-card-only-parts",
          "name": "The card-only parts",
          "kind": "ref",
@@ -2553,6 +2563,16 @@
          "unity": "Services/Runtime/Ui/Components/Fields/FieldView (new): a TextField restyled"
         },
         {
+         "id": "app.design-system.ui-components.field-lines",
+         "name": "Text field and search box › Lines",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC6)",
+         "help": "Read only: 1 · up to 3. A field of up to 3 lines (the guide's ask bar) grows with its words and scrolls inside past the third; Enter is a new line and only Send sends (Ctrl or Cmd + Enter on a physical keyboard); the phone's keyboard is multiline. Its words fall to their short form when the long ones do not fit, never cut. Its tool is the mic while empty and Send (the paper plane) once it holds words. Raised on a lit panel: near white with Premium's glass volume; Playful keeps its outlined field.",
+         "unity": "TsField.Lines, PlaceholderShort, AddAskTools, Lift + FieldLinesRule (Services/Ui/Components/Fields)"
+        },
+        {
          "id": "app.design-system.ui-components.effects",
          "name": "Effects",
          "kind": "pick",
@@ -2602,7 +2622,7 @@
        "sub": "the generic panels: panel, card, sheet, top bar, dialog, toast and banner, the navigation bar",
        "help": "The component registry's panel families, each configured once per style; a domain composes them (the AR panel is 1.4's, On tap's bodies 2.7's).",
        "block": "M2.1",
-       "shown": "planned",
+       "shown": "built",
        "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -17807,16 +17827,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 829,
+  "rows": 831,
   "rowsAddedFromLog": 96,
-  "decided": 725,
+  "decided": 727,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,
   "shown": {
-   "built": 30,
+   "built": 31,
    "built (part)": 22,
-   "planned": 43,
+   "planned": 42,
    "later": 6,
    "LAB": 3
   },

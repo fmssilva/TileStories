@@ -130,3 +130,100 @@
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-left { margin-left: 0; padding-left: var(--ts-bubble-tail); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-right { margin-right: 0; padding-right: var(--ts-bubble-tail); }
 .ts-style-balloons .ts-bubble--secret > .ts-bubble__rough { --hand-r: "--ts-radius-l"; --hand-ink: var(--ts-accent); --hand-lip: "0"; --hand-shine: "none"; }
+
+/* The Voice recorder (TsVoiceRecorder; DC-78, DC-84, DC-92, DC-99): the veil fills its panel, the guide's button and the words in its
+   middle, the plate or the pill at its foot. Recording is the CTA gold (TsHalo on the pause, mic and lock); the dot and the wave in
+   Gold ink (light) or the wall's gold (dark); the time in ink; red only on delete and "Let go to cancel". Plates: Premium the stacked
+   glass with its volume (the light from above, the drop), Playful an opaque hand-drawn plate on its lip. */
+.ts-vrec { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: flex-end; padding: var(--ts-space-3); }
+.ts-vrec__veil {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: var(--ts-veil);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-style-balloons .ts-vrec__veil {
+    border-top-left-radius: var(--ts-radius-xl);
+    border-top-right-radius: var(--ts-radius-xl);
+    border-bottom-left-radius: var(--ts-radius-xl);
+    border-bottom-right-radius: var(--ts-radius-xl);
+}
+.ts-vrec__head { flex-grow: 1; flex-shrink: 1; overflow: hidden; align-items: center; justify-content: center; padding: var(--ts-space-3) 0; }
+.ts-vrec__title { margin: var(--ts-space-3) 0 0 0; padding: 0; font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-on-scrim); -unity-text-align: middle-center; }
+.ts-vrec__hint { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-on-scrim); -unity-text-align: middle-center; }
+
+.ts-vrec__plate, .ts-vrec__pill {
+    flex-shrink: 0;
+    background-color: var(--ts-glass-stack);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-glass-over-edge);
+}
+.ts-vrec__plate {
+    padding: var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-glass-vol .ts-vrec__plate > .ts-volume, .ts-glass-vol .ts-vrec__pill > .ts-volume { display: flex; --vol: "glass"; }
+.ts-vrec__plate-top { flex-direction: row; align-items: center; min-height: var(--ts-touch-target); }
+.ts-vrec__plate-foot { flex-direction: row; align-items: center; justify-content: space-between; margin-top: var(--ts-space-3); }
+.ts-vrec__dot {
+    width: var(--ts-space-4); height: var(--ts-space-4); flex-shrink: 0;
+    margin-right: var(--ts-space-2);
+    background-color: var(--ts-wall-mark);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-gold-ink);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+}
+.ts-vrec__time { margin: 0 var(--ts-space-2) 0 0; padding: 0; flex-shrink: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); }
+.ts-vrec--paused .ts-vrec__plate-top > .ts-vrec__time, .ts-vrec--previewing .ts-vrec__plate-top > .ts-vrec__time { margin: 0 0 0 var(--ts-space-2); }
+.ts-vrec__wave { flex-grow: 1; height: var(--ts-icon-button-m); color: var(--ts-gold-ink); --wave-rest: var(--ts-line); }
+.ts-vrec--paused .ts-vrec__wave, .ts-vrec--previewing .ts-vrec__wave { color: var(--ts-ink); }
+.ts-vrec__play { margin-right: var(--ts-space-2); }
+.ts-vrec__delete > .ts-ibtn__disc > .ts-icon, .ts-vrec__pill--cancel > .ts-vrec__pill-icon { color: var(--ts-danger); }
+
+.ts-vrec__pill {
+    flex-direction: row; align-items: center;
+    min-height: var(--ts-icon-button-main);
+    margin-right: var(--ts-space-6);
+    padding: 0 var(--ts-space-6) 0 var(--ts-space-4);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+}
+.ts-vrec__pill-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: 0 var(--ts-space-1) 0 var(--ts-space-2); color: var(--ts-ink); }
+.ts-vrec__pill-words { margin: 0; padding: 0; flex-shrink: 1; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); }
+.ts-vrec__pill--cancel > .ts-vrec__pill-words { color: var(--ts-danger); }
+.ts-vrec__held { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); }
+.ts-vrec__lock {
+    position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-6);
+    width: var(--ts-icon-button-l);
+    margin-bottom: var(--ts-icon-button-main);
+    padding: var(--ts-space-3) 0;
+    align-items: center; justify-content: space-between;
+    background-color: var(--ts-glass-stack);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+}
+.ts-vrec__lock > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1) 0; color: var(--ts-ink); }
+
+.ts-style-balloons .ts-vrec__plate, .ts-style-balloons .ts-vrec__pill, .ts-style-balloons .ts-vrec__lock { background-color: var(--ts-clear); border-width: 0; }
+.ts-style-balloons .ts-vrec__plate > .ts-frame, .ts-style-balloons .ts-vrec__pill > .ts-frame, .ts-style-balloons .ts-vrec__lock > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-l";
+    --hand-face: var(--ts-sheet-open);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-vrec__pill > .ts-frame, .ts-style-balloons .ts-vrec__lock > .ts-frame { --hand: "pill"; }

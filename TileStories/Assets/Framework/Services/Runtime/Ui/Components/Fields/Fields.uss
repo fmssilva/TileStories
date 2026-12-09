@@ -56,6 +56,18 @@
 .ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }
 
+/* Lines (DC-90): up to three, the words from the top, the tools and the glass at the foot */
+.ts-field--multiline { align-items: flex-end; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+.ts-field--multiline > .ts-field__glass { align-self: flex-start; margin-top: var(--ts-space-3); }
+.ts-field--multiline .ts-field__input > .unity-text-field__input, .ts-field--multiline .ts-field__input .unity-base-text-field__input {
+    -unity-text-align: upper-left;
+    white-space: normal;
+    padding: var(--ts-space-3) 0 var(--ts-space-3) 0;
+}
+/* Raised (DC-100 a, DC-102): near-white off the lit panel with Premium glass's volume; Playful keeps its outlined field */
+.ts-style-glass .ts-field--lift-raised { background-color: var(--ts-field-raised); border-color: var(--ts-glass-over-edge); border-width: var(--ts-line-width); }
+.ts-glass-vol .ts-field--lift-raised > .ts-volume { display: flex; --vol: "glass"; }
+
 .ts-style-balloons .ts-field { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-field > .ts-frame {
     display: flex;
@@ -84,6 +96,9 @@
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn--in-field:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
+/* The ask tools' Send (DC-93): the main disc in the field, Playful's too */
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-clear); }
 .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc { translate: 0 0; }
 .ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); }

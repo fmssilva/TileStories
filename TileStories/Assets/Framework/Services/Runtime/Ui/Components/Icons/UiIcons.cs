@@ -1,7 +1,7 @@
 // The UI icons' drawings, generated from the Lab's UI_ICONS.
 // The UI icons' drawings, GENERATED from the Lab's components/registry.js UI_ICONS (re-export when the Lab's set moves).
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
-// pattern (stroke-dasharray) draws solid here. Send is Unity's ahead of the Lab (DC-93: the paper plane, filled).
+// pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled) and Lock (DC-84).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -101,11 +101,13 @@ namespace TileStories.Services
             ["cameraOff"] = "<path d=\"M8.8 5.2h6.4l1.5 2.5h3a1.5 1.5 0 0 1 1.5 1.5v8.7a1.5 1.5 0 0 1-1.5 1.5H3.8a1.5 1.5 0 0 1-1.5-1.5V9.2a1.5 1.5 0 0 1 1.5-1.5h3z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.7\"/><path d=\"M3.5 3.5l17 17\"/>",
             ["chatOff"] = "<path d=\"M4 5h16v10H9l-5 4z\"/><path d=\"M5 3.5L19 18.5\"/>",
             ["navArrow"] = "<path d=\"M12 3l6.5 15.5L12 15l-6.5 3.5z\"/>",
+            ["trash"] = "<path d=\"M9 3h6l1 2h4v2H4V5h4z\"/><path d=\"M5.5 8.5h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z\"/>",
+            ["lock"] = "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>",
         };
 
-        // The drawings filled, never stroked: Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
+        // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
         // of the Lab's set, keep it when re-exporting)
-        private static readonly HashSet<string> Solid = new HashSet<string> { "send" };
+        private static readonly HashSet<string> Solid = new HashSet<string> { "send", "trash" };
 
         public static bool IsSolid(string key) => key != null && Solid.Contains(key);
 

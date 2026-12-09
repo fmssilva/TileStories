@@ -36,7 +36,7 @@ namespace TileStories.Guide
             Add(_caption);
             _row.AddToClassList(Block + "__row");
             Add(_row);
-            Wave = new GuideVoiceWave { name = WaveName };
+            Wave = new TsVoiceWave { name = WaveName };
             Wave.AddToClassList(Block + "__wave");
             Up = new TsIconButton("up", "glass", "s", () => UpTapped?.Invoke()) { name = UpName };
             Up.AddToClassList(Block + "__up");
@@ -55,7 +55,7 @@ namespace TileStories.Guide
         public VisualElement Row => _row;
         public TsIconButton Back { get; private set; }
         public GuideCapsule Capsule { get; private set; }
-        public GuideVoiceWave Wave { get; }
+        public TsVoiceWave Wave { get; }
         public TsIconButton Pause { get; private set; }
         public TsIconButton Stop { get; private set; }
         public TsIconButton Up { get; }

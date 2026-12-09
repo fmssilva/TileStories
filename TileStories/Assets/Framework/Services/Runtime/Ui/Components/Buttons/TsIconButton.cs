@@ -90,6 +90,8 @@ namespace TileStories.Services
             }
         }
 
+        // The glyph on the disc (a client that fills it: the recorder's pause and play)
+        public TsIcon Glyph => _icon;
         public string Status { get => _dot.Status; set => _dot.Status = value; }
         public TsStatusDot Dot => _dot;
 

@@ -18,12 +18,10 @@
 }
 .guide-strip__row { flex-direction: row; align-items: center; }
 .guide-strip__row > .guide-capsule { margin: 0 var(--ts-space-2) 0 var(--ts-space-2); }
-.guide-strip__wave { flex-grow: 1; height: var(--ts-icon-button-m); margin: 0 var(--ts-space-3) 0 var(--ts-space-3); }
+.guide-strip__wave { color: var(--ts-accent-text); flex-grow: 1; height: var(--ts-icon-button-m); margin: 0 var(--ts-space-3) 0 var(--ts-space-3); }
 .guide-strip__pause { margin-right: var(--ts-space-2); }
 .guide-strip__up { margin-left: var(--ts-space-1); }
 
-/* The voice wave (GuideVoiceWave): the accent ink (Balloons never paint with the raw accent) */
-.guide-wave { color: var(--ts-accent-text); }
 
 /* The guide's options: low, as tall as its rows; the chevron in the top-right corner, the words from the top */
 .guide-options .ts-sheet.ts-sheet--half { height: auto; padding-top: var(--ts-space-3); }

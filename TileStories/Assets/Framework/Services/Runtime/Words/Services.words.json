@@ -219,6 +219,90 @@
       "where": "The Mini's ⌄ while the card is on the wall: the card back to the Mini (round V7f1).",
       "cells": [{"key": "en", "value": "Take it off the wall"}, {"key": "pt", "value": "Tirar da parede"}],
       "lab": [{"key": "en", "value": "Take it off the wall"}, {"key": "pt", "value": "Tirar da parede"}]
+    },
+    {
+      "key": "vrec_listening",
+      "owner": "ap:c:vrec",
+      "where": "The Voice recorder's veil while it records (DC-78).",
+      "cells": [{"key": "en", "value": "Listening…"}, {"key": "pt", "value": "A ouvir…"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_paused",
+      "owner": "ap:c:vrec",
+      "where": "The Voice recorder's veil while its take is paused.",
+      "cells": [{"key": "en", "value": "Paused"}, {"key": "pt", "value": "Em pausa"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_let_go_send",
+      "owner": "ap:c:vrec",
+      "where": "Under the veil's title while the visitor holds the mic: lifting the finger sends.",
+      "cells": [{"key": "en", "value": "Let go to send"}, {"key": "pt", "value": "Larga para enviar"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_slide_cancel",
+      "owner": "ap:c:vrec",
+      "where": "The hold pill: slide the finger left to cancel the take.",
+      "cells": [{"key": "en", "value": "Slide to cancel"}, {"key": "pt", "value": "Desliza para cancelar"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_let_go_cancel",
+      "owner": "ap:c:vrec",
+      "where": "The hold pill once slid past the cancel line: lifting deletes the take (the one red line, DC-92).",
+      "cells": [{"key": "en", "value": "Let go to cancel"}, {"key": "pt", "value": "Larga para cancelar"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_locked",
+      "owner": "ap:c:vrec",
+      "where": "The hold pill once slid up to the lock: lifting leaves it recording.",
+      "cells": [{"key": "en", "value": "Locked: let go"}, {"key": "pt", "value": "Trancado: larga"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_mic",
+      "owner": "ap:c:vrec",
+      "where": "The mic in a field (screen readers): tap to record, hold to talk.",
+      "cells": [{"key": "en", "value": "Record a message"}, {"key": "pt", "value": "Gravar uma mensagem"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_send",
+      "owner": "ap:c:vrec",
+      "where": "The send button (the paper plane) in a field and the recorder (screen readers).",
+      "cells": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_delete",
+      "owner": "ap:c:vrec",
+      "where": "The recorder's delete button (screen readers).",
+      "cells": [{"key": "en", "value": "Delete"}, {"key": "pt", "value": "Apagar"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_pause",
+      "owner": "ap:c:vrec",
+      "where": "The recorder's pause button (screen readers).",
+      "cells": [{"key": "en", "value": "Pause"}, {"key": "pt", "value": "Pausa"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_resume",
+      "owner": "ap:c:vrec",
+      "where": "The recorder's mic while paused: record on (screen readers).",
+      "cells": [{"key": "en", "value": "Record more"}, {"key": "pt", "value": "Gravar mais"}],
+      "lab": []
+    },
+    {
+      "key": "vrec_play",
+      "owner": "ap:c:vrec",
+      "where": "The recorder's play button while paused: hear the take (screen readers).",
+      "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Ouvir"}],
+      "lab": []
     }
   ]
 }

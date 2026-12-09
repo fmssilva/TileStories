@@ -262,6 +262,21 @@ namespace TileStories.Editor
             + AvatarBadgeRule.RingWidth(0f) + "-" + AvatarBadgeRule.RingWidth(1f) + " pt, face up to "
             + UnityEngine.Mathf.RoundToInt(AvatarBadgeRule.FaceVoice * 100f) + " % with the voice";
 
+        [EditorRow("app.design-system.ui-components.voice-recorder")]
+        private static void DrawVoiceRecorder(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, VoiceRecorderLine());
+
+        // "Tap: records . pause . delete . send; Hold (0.25 s): lift sends, slide left cancels, up locks; cues open . wrong . page"
+        public static string VoiceRecorderLine() =>
+            "Tap: records, pause, delete, send; Hold (" + VoiceRecorderRule.HoldS + " s): lift sends, slide left cancels, slide up locks; cues "
+            + VoiceRecorderRule.StartCue + " . " + VoiceRecorderRule.CancelCue + " . " + VoiceRecorderRule.SendCue + "; recording = CTA gold, red only to delete";
+
+        [EditorRow("app.design-system.ui-components.field-lines")]
+        private static void DrawFieldLines(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, FieldLinesLine());
+
+        // "1 . up to 3; Enter = new line; Send sends (Ctrl/Cmd + Enter); short words when the long do not fit"
+        public static string FieldLinesLine() =>
+            FieldLinesRule.One + " . up to " + FieldLinesRule.UpTo + "; Enter = new line; Send sends (Ctrl/Cmd + Enter); short words when the long do not fit";
+
         // ---- 1.2.7 Panels ----
 
         [EditorRow("app.design-system.panels.cta")]

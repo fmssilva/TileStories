@@ -6,7 +6,7 @@ namespace TileStories.Guide
 {
     // The guide capsule (App > 1.3.4 The guide capsule; DC-57): the guide's Avatar button (TsAvatarButton) in the Mini (S) and the card's
     // guide strip (M), dressed with the mascot (MascotProfile). Passive: it holds no tour state; its host sets Progress and Paused each tick
-    // and hears the tap. Talking, the voice moves its ring and face on the wave's own pattern (GuideVoiceWave.Level: a voice, never a meter).
+    // and hears the tap. Talking, the voice moves its ring and face on the wave's own pattern (TsVoiceWave.Level: a voice, never a meter).
     public sealed class GuideCapsule : TsAvatarButton
     {
         public const string Block = "guide-capsule";
@@ -19,7 +19,7 @@ namespace TileStories.Guide
             AddToClassList(Block);
             MascotProfile.Dress(Face);
             State = AvatarState.Talk;
-            schedule.Execute(() => { if (State == AvatarState.Talk) Level = GuideVoiceWave.Level(Time.realtimeSinceStartup); }).Every(FrameMs);
+            schedule.Execute(() => { if (State == AvatarState.Talk) Level = TsVoiceWave.Level(Time.realtimeSinceStartup); }).Every(FrameMs);
         }
 
         public bool Paused

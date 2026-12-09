@@ -2332,6 +2332,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-veil
+        value: {r: 0.10980392, g: 0.101960786, b: 0.09019608, a: 0.98}
+        role: 
+        state: 3
+        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -3671,6 +3676,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-veil
+        value: {r: 0.10980392, g: 0.101960786, b: 0.09019608, a: 0.98}
+        role: 
+        state: 3
+        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -7354,6 +7364,11 @@ MonoBehaviour:
           role: 
           state: 3
           note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a light panel (3:1)'
+        - name: --ts-field-raised
+          value: {r: 0.99215686, g: 0.9882353, b: 0.98039216, a: 1}
+          role: 
+          state: 3
+          note: 'DC-100 a: the ask bar raised off the light lit panel, near white'
         - name: --ts-glass-tint
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 1}
           role: 
@@ -7513,6 +7528,11 @@ MonoBehaviour:
           role: --ts-wall-mark
           state: 3
           note: 
+        - name: --ts-field-raised
+          value: {r: 1, g: 1, b: 1, a: 0.07}
+          role: 
+          state: 3
+          note: 'DC-100 a: the ask bar raised off the dark lit panel (the panel + ~22 % white)'
         - name: --ts-navbar-cta-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark

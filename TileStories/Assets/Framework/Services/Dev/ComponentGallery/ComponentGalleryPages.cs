@@ -36,6 +36,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
                 case ComponentGalleryHarness.Page.States: return States(backdrop);
                 case ComponentGalleryHarness.Page.Avatar: return Avatar(backdrop);
+                case ComponentGalleryHarness.Page.Recorder: return Recorder(backdrop);
                 default: return Kit();
             }
         }
@@ -574,6 +575,75 @@ namespace TileStories.DevTools
                 Field("text", "Your name", "A", "error", "content", "Name on the postcard", "Write at least two letters"),
                 Field("text", "Your name", "", "disabled", "content", "Name on the postcard"),
                 Field("search", "Search the wall", "Paco", "loading", "content")));
+            return page;
+        }
+
+        // ----- Recorder: the Voice recorder's states over the guide's lit panel (DC-78, DC-84, DC-92, DC-99), the ask bar raised on it with
+        // its lines and short words (DC-90, DC-100 a, DC-102, DC-104) and Send in its three places (DC-93) -----
+        public static string AskLong => AppWords.Get("ask_bar_ph");
+        public static string AskShort => AppWords.Get("ask_bar_ph_short");
+        public const string AskTyped = "Was the King's Tower where the ministry is now? And who lived in it, before the earthquake took it? And is any of it left to see today? Could I walk there from here?";
+
+        // A take's levels for the prints: a voice-like spread of loud and quiet
+        public static float[] TakeLevels(int count = 160)
+        {
+            var levels = new float[count];
+            for (int i = 0; i < count; i++) levels[i] = Mathf.Abs(Mathf.Sin(i * 1.7f) * Mathf.Cos(i * 0.31f)) * 0.8f + 0.15f;
+            return levels;
+        }
+
+        public static TsField AskBar(string value = "")
+        {
+            var bar = new TsField("search", AskLong) { PlaceholderShort = AskShort, Lines = FieldLinesRule.UpTo, Lift = "raised", Value = value, name = "ask-bar" };
+            bar.AddAskTools(_ => { });
+            return bar;
+        }
+
+        // The guide's lit panel over the picture: its head, two suggested questions, the ask bar; the recorder over it when given
+        public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, TsVoiceRecorder recorder = null, string width = "")
+        {
+            var shot = Picture(backdrop, width == "narrow" ? "cg-shot cg-shot--rec cg-shot--rec-auto" : "cg-shot cg-shot--rec");
+            var panel = new TsPanel("solid") { Cta = true, name = "guide-panel" };
+            panel.AddToClassList("cg-rec-panel");
+            panel.Add(Row(Avatar("m", AvatarState.Cta), new TsText("Tap and I'll show you the Ribeira Palace", "heading")));
+            panel.Add(new TsText("You're reading", "eyebrow"));
+            panel.Add(new TsText("About \u00b7 Quick facts", "caption"));
+            var chips = Row(new TsChip("What happened in 1755?", "suggestion"), new TsChip("Who lived here?", "suggestion"));
+            panel.Add(chips);
+            panel.Add(bar);
+            if (recorder != null) panel.hierarchy.Add(recorder);
+            shot.Add(width == "narrow" ? El("cg-line cg-line--fill cg-rec-half", panel, El("")) : panel);
+            return shot;
+        }
+
+        public static TsVoiceRecorder PosedRecorder(RecorderMode mode, float seconds = 7f, float played = 1f)
+        {
+            var r = new TsVoiceRecorder { name = "recorder-" + mode.ToString().ToLowerInvariant() };
+            TileStories.Guide.MascotProfile.Dress(r.Avatar.Face);
+            r.Pose(mode, seconds, TakeLevels(), played);
+            return r;
+        }
+
+        private static VisualElement Recorder(Texture2D backdrop)
+        {
+            var page = Page();
+            var search = new TsField("search", "Search the wall") { Value = "tower by the river", Context = "chrome", Material = "glass", name = "search-send" };
+            search.AddAskTools(_ => { });
+            page.Add(Section("Voice recorder",
+                new TsText("Tap: records (dot, time, wave; delete, pause, send)", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Recording)),
+                new TsText("Paused: play it back, record more, send", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Paused, 7f, 0.35f)),
+                new TsText("Playing back (40 %)", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Previewing, 7f, 0.4f)),
+                new TsText("Hold: let go to send, slide to cancel, up to lock", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Holding, 4f)),
+                new TsText("Slid left: let go to cancel", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.HoldCancel, 4f)),
+                new TsText("Slid up: locked", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.HoldLocked, 5f))));
+            page.Add(Section("Ask bar on the guide panel",
+                new TsText("Empty: the long words, the mic", "caption"), GuidePanel(backdrop, AskBar()),
+                new TsText("Three lines typed: Send (Enter = a new line)", "caption"), GuidePanel(backdrop, AskBar(AskTyped)),
+                new TsText("Narrow: the short words", "caption"), GuidePanel(backdrop, AskBar(), null, "narrow")));
+            page.Add(Section("Send in its three places",
+                new TsText("Ask bar", "caption"), AskBar("Who built the King's Tower?"),
+                new TsText("Voice recorder", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Recording)),
+                new TsText("Search", "caption"), search));
             return page;
         }
 

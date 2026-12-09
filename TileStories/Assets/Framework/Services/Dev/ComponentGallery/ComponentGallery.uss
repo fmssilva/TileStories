@@ -74,3 +74,9 @@
 .cg-col-gap > * { margin-bottom: var(--ts-space-2); }
 .cg-material { padding: var(--ts-space-2) var(--ts-space-4); }
 .cg-col-gap > .cg-shot { align-self: stretch; }
+/* The Recorder page: the guide's lit panel over the picture, tall enough for the recorder's veil */
+.cg-shot--rec { height: var(--ts-drawer-max-width); padding: var(--ts-space-6) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); justify-content: flex-end; }
+.cg-shot--rec-auto { height: auto; min-height: var(--ts-drawer-max-width); }
+.cg-rec-panel { flex-grow: 1; padding: var(--ts-space-3); }
+.cg-rec-panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-rec-half { flex-grow: 1; flex-wrap: nowrap; align-items: stretch; }

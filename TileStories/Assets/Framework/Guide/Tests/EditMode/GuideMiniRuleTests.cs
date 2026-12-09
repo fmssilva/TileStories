@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Guide;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -69,10 +70,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWave_StillWhilePaused_MovesWhileSpeaking()
         {
-            Assert.AreEqual(GuideVoiceWave.Share(0, false, false, 0f), GuideVoiceWave.Share(4, false, false, 3f));
-            Assert.AreEqual(GuideVoiceWave.Share(4, true, true, 0f), GuideVoiceWave.Share(4, true, true, 5f), "Reduce motion: still");
-            Assert.AreNotEqual(GuideVoiceWave.Share(4, true, false, 0f), GuideVoiceWave.Share(4, true, false, 0.3f), "speaking: it moves");
-            for (int i = 0; i < GuideVoiceWave.Bars; i++) Assert.That(GuideVoiceWave.Share(i, true, false, i * 0.7f), Is.InRange(0f, 1f));
+            Assert.AreEqual(TsVoiceWave.Share(0, false, false, 0f), TsVoiceWave.Share(4, false, false, 3f));
+            Assert.AreEqual(TsVoiceWave.Share(4, true, true, 0f), TsVoiceWave.Share(4, true, true, 5f), "Reduce motion: still");
+            Assert.AreNotEqual(TsVoiceWave.Share(4, true, false, 0f), TsVoiceWave.Share(4, true, false, 0.3f), "speaking: it moves");
+            for (int i = 0; i < TsVoiceWave.Bars; i++) Assert.That(TsVoiceWave.Share(i, true, false, i * 0.7f), Is.InRange(0f, 1f));
         }
 
         [Test]

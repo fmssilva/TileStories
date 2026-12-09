@@ -1,0 +1,144 @@
+// The voice wave: rounded bars, a voice's pattern while it speaks or a take's levels.
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // The App tab's voice wave, painted with Painter2D in the element's colour (its client's USS picks the ink). Two sources:
+    // - the pattern (the guide speaking: the card's guide strip, WP-22/123): a fixed voice-like pattern that moves while Speaking, low and
+    //   still while not; Reduce motion stands it at its speaking pattern, still. Level is that pattern's loudness for the Avatar button.
+    // - levels (the Voice recorder's take, DC-78/92): one bar per level, newest at the right; Played (0..1) paints the bars before it in
+    //   the ink and the rest in --wave-rest (a paused take played back).
+    public sealed class TsVoiceWave : VisualElement
+    {
+        public const string Block = "ts-wave";
+        public const int Bars = 9;
+        // Each bar's rest share of the height and its own pace (a fixed pattern, so the wave reads as a voice, never a meter)
+        private static readonly float[] Rest = { 0.45f, 0.7f, 0.9f, 0.6f, 1f, 0.75f, 0.55f, 0.85f, 0.5f };
+        private static readonly float[] Pace = { 5.1f, 7.3f, 6.2f, 8.4f, 5.7f, 7.9f, 6.6f, 8.8f, 5.4f };
+        private const float StillShare = 0.28f;
+        // A bar's width as a share of its step
+        private const float BarShare = 0.42f;
+        private const long FrameMs = 60;
+        private static readonly CustomStyleProperty<Color> RestInk = new("--wave-rest");
+
+        private bool _speaking;
+        private float[] _levels;
+        private float _played = 1f;
+        private Color _rest;
+        private readonly IVisualElementScheduledItem _tick;
+
+        public TsVoiceWave()
+        {
+            AddToClassList(Block);
+            pickingMode = PickingMode.Ignore;
+            generateVisualContent += Draw;
+            RegisterCallback<CustomStyleResolvedEvent>(e => { _rest = e.customStyle.TryGetValue(RestInk, out var c) ? c : resolvedStyle.color; MarkDirtyRepaint(); });
+            _tick = schedule.Execute(MarkDirtyRepaint).Every(FrameMs);
+            _tick.Pause();
+        }
+
+        // The voice is heard now (not paused, not between lines)
+        public bool Speaking
+        {
+            get => _speaking;
+            set
+            {
+                if (_speaking == value) return;
+                _speaking = value;
+                EnableInClassList(Block + "--speaking", value);
+                if (value && !ReduceMotion && _levels == null) _tick.Resume(); else _tick.Pause();
+                MarkDirtyRepaint();
+            }
+        }
+
+        // The visitor's Reduce motion (the client passes the app's)
+        public bool ReduceMotion { get; set; }
+
+        // A take's levels (0..1 each), one bar each; null = the speaking pattern
+        public IReadOnlyList<float> Levels
+        {
+            get => _levels;
+            set
+            {
+                _levels = value == null ? null : new List<float>(value).ToArray();
+                if (_levels != null) _tick.Pause();
+                MarkDirtyRepaint();
+            }
+        }
+
+        // The share of a take played back: bars before it in the ink, the rest in --wave-rest
+        public float Played { get => _played; set { _played = Mathf.Clamp01(value); MarkDirtyRepaint(); } }
+
+        // A bar's share of the height now (pure in its inputs: the tests read it)
+        public static float Share(int bar, bool speaking, bool still, float time)
+        {
+            int i = Mathf.Abs(bar) % Bars;
+            if (!speaking) return StillShare;
+            if (still) return Rest[i];
+            return Mathf.Lerp(StillShare, 1f, 0.5f + 0.5f * Mathf.Sin(time * Pace[i] + i)) * Rest[i] + (1f - Rest[i]) * StillShare;
+        }
+
+        // The voice's level now (0..1) on the same pattern: the bars' mean height over their rest, for the Avatar button's ring and face
+        public static float Level(float time)
+        {
+            float sum = 0f;
+            for (int i = 0; i < Bars; i++) sum += Share(i, true, false, time);
+            return Mathf.Clamp01((sum / Bars - StillShare) / (1f - StillShare) * 2f);
+        }
+
+        // A take's level as a bar's share: never under the still share (silence stays a dot row)
+        public static float LevelShare(float level) => Mathf.Lerp(StillShare, 1f, Mathf.Clamp01(level));
+
+        // `count` bars from a take's levels: recording, the last `count` (newest right); the whole take, each bar its stretch's loudest
+        public static float[] Fit(IReadOnlyList<float> levels, int count, bool whole)
+        {
+            var bars = new float[Mathf.Max(0, count)];
+            int n = levels?.Count ?? 0;
+            if (n == 0 || count <= 0) return bars;
+            if (!whole)
+            {
+                for (int b = 0; b < count; b++)
+                {
+                    int i = n - count + b;
+                    bars[b] = i >= 0 ? levels[i] : 0f;
+                }
+                return bars;
+            }
+            for (int b = 0; b < count; b++)
+            {
+                int from = b * n / count, to = Mathf.Max(from + 1, (b + 1) * n / count);
+                float max = 0f;
+                for (int i = from; i < to && i < n; i++) max = Mathf.Max(max, levels[i]);
+                bars[b] = max;
+            }
+            return bars;
+        }
+
+        private void Draw(MeshGenerationContext mgc)
+        {
+            var r = contentRect;
+            if (r.width <= 0f || r.height <= 0f) return;
+            int count = _levels?.Length ?? Bars;
+            if (count == 0) return;
+            float step = r.width / count, width = Mathf.Max(1f, step * BarShare), mid = r.center.y;
+            var p = mgc.painter2D;
+            p.lineWidth = width;
+            p.lineCap = LineCap.Round;
+            float t = Time.realtimeSinceStartup;
+            var rest = _rest.a > 0f ? _rest : resolvedStyle.color;
+            for (int i = 0; i < count; i++)
+            {
+                float share = _levels != null ? LevelShare(_levels[i]) : Share(i, _speaking, ReduceMotion, t);
+                float h = Mathf.Max(width, (r.height - width) * share);
+                float x = r.xMin + step * (i + 0.5f);
+                p.strokeColor = _levels != null && (i + 0.5f) / count > _played ? rest : resolvedStyle.color;
+                p.BeginPath();
+                p.MoveTo(new Vector2(x, mid - h / 2f));
+                p.LineTo(new Vector2(x, mid + h / 2f));
+                p.Stroke();
+            }
+        }
+    }
+}

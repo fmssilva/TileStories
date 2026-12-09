@@ -3656,6 +3656,20 @@
       "where": "The Mini's X (round V1b): it closes the card and stops the guide.",
       "cells": [{"key": "en", "value": "Close (the guide stops)"}, {"key": "pt", "value": "Fechar (o guia para)"}],
       "lab": [{"key": "en", "value": "Close (the guide stops)"}, {"key": "pt", "value": "Fechar (o guia para)"}]
+    },
+    {
+      "key": "ask_bar_ph",
+      "owner": "s7ask",
+      "where": "The ask bar's words inside the field, under the suggested questions (DC-58, DC-68; 7.5).",
+      "cells": [{"key": "en", "value": "…or ask me anything and we'll chat"}, {"key": "pt", "value": "…ou pergunta-me o que quiseres e conversamos"}],
+      "lab": []
+    },
+    {
+      "key": "ask_bar_ph_short",
+      "owner": "s7ask",
+      "where": "The ask bar's short words, shown when the long ones do not fit (DC-104).",
+      "cells": [{"key": "en", "value": "Ask me anything"}, {"key": "pt", "value": "Pergunta-me o que quiseres"}],
+      "lab": []
     }
   ]
 }
