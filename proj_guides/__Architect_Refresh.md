@@ -151,6 +151,7 @@ Atualizado: 09 dez.
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 aberta (LY-01..15 rec.; ficheiros por commitar: o commit do worker foi recusado pelo classificador → ele decide) |
 | Visitar um lugar DC2 · `BqKkzHZhJdzX746DvSdADD` | ✅ comentada → DC2-R/DC2-S; Média → MD2 — substitui a DC1 |
 | Detail card DC1 · `PKSfXwtCE5Snz3Y1Ppqgiz` | comentada → DC2 |
+| Visitar um lugar DC3 · doc final · `7361oVCyjzEMDHnJ2SRe6S` | 👀 aberta = doc vivo do domínio (0afb479; 🔔 DC-92/93/95 + 20 «rec.» antigas; DC-74/88 entre domínios); depois: 3 estilos nos ecrãs principais + plano Unity U-DC0..6 + U-WC |
 | Guia no lugar DC2-S · `Cj8oa4TmUoUZnn7Pfbmp8E` | ✅ aprovada 09 dez (DC-91..94: gravador dourado, avião de papel global, ⌄ da Sub-row à direita) → doc final «Visitar um lugar» |
 | Guia no lugar DC2-R · `Sge1rbJQTUqt6S1FLdVCv8` | ✅ comentada → DC2-S; era: aberta (Botão avatar, uma barra, margens, CTA dourado, botão → ação → painel; DC-64..74) — substitui a parte Guia da DC2 |
 | Média MD4 kit · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não lida por ele; junta-se à MD2 atualizada depois de a MD2 estar consolidada (MD-26..39) |
