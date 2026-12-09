@@ -39,10 +39,13 @@ namespace TileStories.Tests
 
             var neighbours = locators[1];
             Assert.AreEqual("Next to it on the wall", Sheet.Stack.HeadingOf(neighbours).text);
-            Assert.AreEqual("lamp_military", neighbours.LeftPoiId, "its own satellite on the left along the room's wall");
-            Assert.AreEqual("lamp_religious", neighbours.RightPoiId, "...and on the right");
-            var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), neighbours.LeftTitle.text, "named by its card title");
+            // - the nearest running place on each side by the one rule (WallAxisRule; its ties go by id): the running wall decides, never a
+            //   fixed name (the dev test places leave the running wall unless switched on, U-DC2, and turn its axis)
+            var (left, right) = places.NeighboursOf("lamp");
+            Assert.IsNotNull(left, "precondition: The Lamp has a place on its left");
+            Assert.AreEqual(left.id, neighbours.LeftPoiId, "the nearest place on the left along the room's wall");
+            Assert.AreEqual(right?.id, neighbours.RightPoiId, "...and on the right");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(left, new WordAt("en", "expert")), neighbours.LeftTitle.text, "named by its card title");
             yield return CardTestInput.IntoReach(Sheet, neighbours.Left);
 
             var raised = new System.Collections.Generic.List<string>();
@@ -54,11 +57,11 @@ namespace TileStories.Tests
                 yield return CardTestInput.UntilSettled(Sheet);
             }
             finally { SelectionEventBus.OnMarkerSelected -= probe; }
-            CollectionAssert.AreEqual(new[] { "lamp_military" }, raised, "one OnMarkerSelected, the event a marker tap raises");
-            Assert.AreEqual("lamp_military", SelectionEventBus.CurrentPoiId);
-            Assert.AreEqual("lamp_military", Card.ShownPoiId, "the card rebound to the neighbour");
+            CollectionAssert.AreEqual(new[] { left.id }, raised, "one OnMarkerSelected, the event a marker tap raises");
+            Assert.AreEqual(left.id, SelectionEventBus.CurrentPoiId);
+            Assert.AreEqual(left.id, Card.ShownPoiId, "the card rebound to the neighbour");
             Assert.IsTrue(Sheet.IsOpen);
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), Header.TitleText, "its own header");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(left, new WordAt("en", "expert")), Header.TitleText, "its own header");
         }
 
         // What the card would hand to the device (the IUrlOpener seam: nothing leaves Unity)

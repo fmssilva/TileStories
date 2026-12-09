@@ -73,6 +73,8 @@ namespace TileStories.Tests
             Stack.HeaderView.Animate();
             yield return CardTestInput.UntilStill(Sheet);
             yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
+            // - the kit's effects (U-FX3: presses, opens) at their end before anything is measured
+            yield return CardTestInput.EffectsDone();
         }
 
         private static bool Meets(Rect a, Rect b) => a.xMin < b.xMax && b.xMin < a.xMax && a.yMin < b.yMax && b.yMin < a.yMax;
@@ -117,7 +119,10 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, CardLocateSettings.SizeDefault, "precondition: Size's default is the chosen disc itself");
             float icon = CardTestInput.TokenPx("--ts-navbar-disc-raised") * CardLocateSettings.SizeDefault;
             Assert.AreEqual(icon, Fab.Pin.worldBound.height, 0.5f, "the pin: as big as the chosen group's disc (" + icon + ")");
-            Assert.AreEqual(Bar.Drawing.Disc.worldBound.height, Fab.Pin.worldBound.height, 0.5f, "...the disc as drawn");
+            // - the app's card flow shows the section bar at Full only (WP-114): at Half the pin keeps its place over where the bar stands
+            bool barShown = Bar.Root.resolvedStyle.display == DisplayStyle.Flex;
+            Assert.AreEqual(!(Card.FlowOn && stop == SheetStopRule.Stop.Half), barShown, "the section bar shows at " + at + " (WP-114)");
+            if (barShown) Assert.AreEqual(Bar.Drawing.Disc.worldBound.height, Fab.Pin.worldBound.height, 0.5f, "...the disc as drawn");
             Assert.AreEqual(icon * LocateFabRule.PinAspect, Fab.Pin.worldBound.width, 0.5f, "...in the study's proportion");
             var fab = Fab.Root.worldBound;
             float touch = LocateFabRule.Touch(icon, false);
@@ -127,11 +132,17 @@ namespace TileStories.Tests
             AreSame(Theme("--ts-locate-teal-rim"), Fab.Pin.Rim, "AR Teal: the rim's token");
             var sheet = Sheet.Root.worldBound;
             Assert.AreEqual(CardTestInput.TokenPx("--ts-navbar-inset"), sheet.xMax - fab.xMax, OnePixel, "at the right, the bar's own inset from the side");
-            Assert.AreEqual(BarTop - 12f, fab.yMax, OnePixel, "12 above the bar's highest point (" + BarTop + ")");
+            if (barShown) Assert.AreEqual(BarTop - 12f, fab.yMax, OnePixel, "12 above the bar's highest point (" + BarTop + ")");
+            else
+            {
+                float area = Sheet.BottomArea.ClassListContains(CardChromeView.BottomHiddenClass) ? 0f : Sheet.BottomArea.layout.height;
+                Assert.AreEqual(Fab.Layer.worldBound.yMax - LocateFabRule.Bottom(area + Bar.Drawing.HighestAboveFoot, area, Fab.Gap), fab.yMax, OnePixel,
+                    "...12 above the bar's place, as at Full");
+            }
             Assert.Less(Fab.Chip.worldBound.xMax, Fab.Pin.worldBound.xMin, "the chip at the pin's left");
             Assert.AreEqual(Fab.Pin.worldBound.yMin + Fab.Pin.worldBound.height * 23f / 64f, Fab.Chip.worldBound.center.y, 1f, "...level with the pin's disc");
             // - whichever group is chosen: a real tap on each, the disc slid there, never under the button or its chip
-            for (int i = 0; i < Bar.Drawing.Items.Count; i++)
+            for (int i = 0; barShown && i < Bar.Drawing.Items.Count; i++)
             {
                 if (i != Bar.Drawing.ChosenIndex)
                 {

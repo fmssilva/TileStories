@@ -471,6 +471,8 @@ namespace TileStories.Tests
             yield return Tap(_harness.Sheet.CloseButton);
             Assert.IsTrue(mini.IsShown, "precondition: the mini-player took over");
             Assert.AreEqual(CardAudioState.Playing, Audio.State);
+            // - the Mini grows out of the screen's foot (U-FX3 E5): measured at rest
+            yield return CardTestInput.EffectsDone();
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.StopButton.worldBound.width, mini.StopButton.worldBound.height), "the stop button is finger-sized: " + mini.StopButton.worldBound + " shell " + mini.Root.worldBound + " display " + mini.Root.resolvedStyle.display + " parent " + mini.Root.parent?.name);
             Assert.AreEqual("Stop", mini.StopButton.tooltip);
             Assert.AreNotEqual(mini.PlayIcon, "stop", "the play control never turns into the stop control");

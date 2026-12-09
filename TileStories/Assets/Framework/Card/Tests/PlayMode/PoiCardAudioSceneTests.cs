@@ -269,6 +269,8 @@ namespace TileStories.Tests
             Assert.IsTrue(Mini.IsShown, "precondition: the mini-player is on the wall");
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the narration plays on");
             for (int i = 0; i < 90 && Mini.StopButton.worldBound.width <= 0f; i++) yield return null;
+            // - the Mini grows out of the screen's foot (U-FX3 E5): measured at rest
+            yield return CardTestInput.EffectsDone();
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.StopButton.worldBound.width, Mini.StopButton.worldBound.height), "X is finger-sized: " + Mini.StopButton.worldBound + " in " + Mini.Root.parent?.name + " shell " + Mini.Root.worldBound);
             // - the bar is pinned above the zoom strip by its bottom offset, so it can only reach it by growing a second row
             float panelWidth = Mini.Root.panel.visualTree.worldBound.width;

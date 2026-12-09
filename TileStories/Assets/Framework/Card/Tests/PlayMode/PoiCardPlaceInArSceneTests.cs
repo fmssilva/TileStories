@@ -258,6 +258,12 @@ namespace TileStories.Tests
             {
                 Sheet.SetStop(stop);
                 yield return CardTestInput.Settle();
+                // - the app's card flow: the Mini holds the Peek stop and the card draws nothing there (WP-110): no X to reach
+                if (stop == SheetStopRule.Stop.Peek && Card.PeekIsTheMini)
+                {
+                    Assert.AreEqual(DisplayStyle.None, Sheet.Root.resolvedStyle.display, "at Peek the Mini holds the stop: no card drawn");
+                    continue;
+                }
                 Assert.IsTrue(Sheet.Floating.Chip.IsShown, "precondition: the placed-model chip shows at " + stop);
                 foreach (var mark in new VisualElement[] { Sheet.CloseButton })
                 {

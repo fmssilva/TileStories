@@ -109,8 +109,11 @@ namespace TileStories.Tests
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(onColour, ground), UIAccessibility.MinRatioLargeTextOrUIComponent, mode + ": a filled star >= 3:1 on its ground");
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(offColour, ground), UIAccessibility.MinRatioLargeTextOrUIComponent, mode + ": an outlined star's line >= 3:1 on its ground");
                     yield return CardGalleryChecks.PixelExactlyAt(on, StarCentreOf(on), c => AssertColour(onColour, c, mode + ": a filled star is solid at its centre"));
-                    yield return CardGalleryChecks.PixelExactlyAt(off, StarCentreOf(off), c => AssertColour(ground, c,
-                        mode + ": an outlined star's centre is its ground (hollow), " + (Color32)c + " vs ground " + (Color32)ground + " and its line " + (Color32)offColour));
+                    // - the card's sheet is glass (ST-84): its ground as SEEN is read beside the last star, right of its box at its centre's height
+                    Color seen = Color.clear;
+                    yield return CardGalleryChecks.PixelExactlyAt(off, new Vector2(off.worldBound.xMax + 4f, StarCentreOf(off).y), c => seen = c);
+                    yield return CardGalleryChecks.PixelExactlyAt(off, StarCentreOf(off), c => AssertColour(seen, c,
+                        mode + ": an outlined star's centre is its ground (hollow), " + (Color32)c + " vs ground seen " + (Color32)seen + " (sheet " + (Color32)ground + ") and its line " + (Color32)offColour));
                     yield return Render("Card_feedback_stars_voted_" + mode);
                 }
             }

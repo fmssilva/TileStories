@@ -317,7 +317,8 @@ namespace TileStories.Wall
             if (panel == null) return;
             if (OnTapExitRule.AtOnce(!seen, ThemeController.Motion == MotionLevel.Reduced, view != null) || !isActiveAndEnabled)
             {
-                Destroy(panel.gameObject);
+                // - one panel per place (D8): a client the button's action handed the panel to (the card on the wall, Guide) keeps it
+                if (view == null || panel.Content == view.Content) Destroy(panel.gameObject);
                 return;
             }
             view.pickingMode = PickingMode.Ignore;

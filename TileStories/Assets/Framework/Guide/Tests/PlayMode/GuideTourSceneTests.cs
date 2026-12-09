@@ -92,7 +92,12 @@ namespace TileStories.Tests
             Assert.AreEqual(FunLine, _host.Line);
             Assert.AreEqual(10.18f, _output.Length, 0.05f, "the real rendering, about ten seconds");
             Assert.AreEqual(22, _host.Caption.WordLabels.Count);
-            Assert.AreEqual(DisplayStyle.Flex, _host.Caption.resolvedStyle.display);
+            // - the caption is always in the Mini (WP-09, WP-21): the classic strip stays out of sight, the Mini's row says the sentence
+            var mini = Card.Mini.Mini;
+            yield return Until(() => mini.CaptionShown, 1f);
+            Assert.AreEqual(DisplayStyle.None, _host.Caption.resolvedStyle.display, "the classic strip stays out of sight");
+            Assert.IsTrue(mini.CaptionShown, "the Mini's caption row shows");
+            Assert.AreEqual("Hi!", mini.CaptionLabel.text, "...the sentence being said: the line's first");
             CollectionAssert.IsEmpty(Said(), "nothing is said before the clip moves");
         }
 
@@ -252,18 +257,24 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheDevelopmentPanelsStartTheTour_StartsIt_AndClosesThePanel()
         {
-            var document = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).First(d => d.rootVisualElement.Q(GuideTourHost.RootName) != null);
-            var panel = new DevSettingsPanel(new MemorySecretStore());
-            document.rootVisualElement.Add(panel);
-            yield return null;
-            yield return null;
-            // - the panel scrolls: the button is brought into the panel's view, as a finger scrolls to it, then tapped
-            yield return CardTestInput.TapInView(panel.Q<ScrollView>("dev-settings-scroll"), panel.TourButton);
-            yield return Until(() => _host.Voice.Player.Speaking);
-            Assert.IsTrue(_host.Voice.Player.Speaking, "a real tap on Start the tour starts it");
-            Assert.AreEqual((0, FunLine), (_host.Runner.Index, _host.Line), "from its first step");
-            Assert.AreEqual(DisplayStyle.None, panel.resolvedStyle.display, "the panel steps aside for the caption");
-            panel.RemoveFromHierarchy();
+            // - the panel where the device has it: the frame-time read-out's own document, over every screen of the app
+            var readout = new GameObject("DevDeviceTools").AddComponent<FrameTimeReadout>();
+            try
+            {
+                readout.Secrets = new MemorySecretStore();
+                readout.Mount(Object.FindAnyObjectByType<UIDocument>().panelSettings);
+                readout.ToggleSettings();
+                var panel = readout.Settings;
+                yield return null;
+                yield return null;
+                // - the panel scrolls: the button is brought into the panel's view, as a finger scrolls to it, then tapped
+                yield return CardTestInput.TapInView(panel.Q<ScrollView>("dev-settings-scroll"), panel.TourButton);
+                yield return Until(() => _host.Voice.Player.Speaking);
+                Assert.IsTrue(_host.Voice.Player.Speaking, "a real tap on Start the tour starts it");
+                Assert.AreEqual((0, FunLine), (_host.Runner.Index, _host.Line), "from its first step");
+                Assert.AreEqual(DisplayStyle.None, panel.resolvedStyle.display, "the panel steps aside for the caption");
+            }
+            finally { Object.Destroy(readout.gameObject); }
         }
     }
 }

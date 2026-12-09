@@ -13,7 +13,7 @@ namespace TileStories.Tests
     // pushes a Card Container edit (CardHost.Of(WallSession).ApplyCardSettings):
     //   - To The Top (the default): at Full the sheet's top IS the top of the card layer -- the screen's safe area (SafeAreaHelper keeps the
     //     layer inside it); Leave A Camera Strip: the card's --ts-sheet-top-gap of camera above it; Peek and Half never move
-    //   - either way the visitor can still lower it: a real drag down on the grabber (real touch events, the drag's own clock) and the
+    //   - either way the visitor can still lower it: a real drag down on the grab strip (real touch events, the drag's own clock) and the
     //     system Back each take it from Full to Half; the X closes it
     [Category("Card")]
     public class PoiCardFullHeightSceneTests : SearchSceneFixture
@@ -82,22 +82,32 @@ namespace TileStories.Tests
             Assert.AreEqual(layer.yMin, Sheet.Root.worldBound.yMin, OnePixel, "back To The Top, live");
         }
 
-        // The grabber takes a real drag down from Full to Half, the system Back does the same, the X still closes -- at both heights
+        // The grab strip (WP-112: no grabber drawn) takes a real drag down from Full to Half, the system Back does the same, the X still closes -- at both heights
         [UnityTest]
         public IEnumerator AtEitherHeight_ARealDragDownOnTheGrabber_AndBack_LowerItToHalf_AndTheXCloses(
             [Values(CardOptions.FullHeightTop, CardOptions.FullHeightCameraStrip)] string fullHeight)
         {
             yield return OpenAtFull(fullHeight);
-            Assert.IsTrue(Sheet.Layer.worldBound.Contains(Sheet.Handle.worldBound.center), "precondition: the grabber is on the screen at Full");
+            Assert.IsTrue(Sheet.Layer.worldBound.Contains(Sheet.Handle.worldBound.center), "precondition: the grab strip is on the screen at Full");
             _now = 0f;
             Sheet.Drag.Clock = () => _now;
             var panel = Sheet.Root.panel;
-            Vector2 at = Sheet.Handle.worldBound.center;
+            // - the strip carries no grabber (WP-112) and the header's X, Screen | Wall and Down sit on it (WP-110): the finger goes down on
+            //   the strip where none of them is -- the strip or the header over it, the sheet's two drag areas -- the first such spot from
+            //   its left along its middle
+            var strip = Sheet.Handle.worldBound;
+            Vector2 at = new(float.NaN, strip.center.y);
+            for (float x = strip.xMin + 2f; x < strip.xMax && float.IsNaN(at.x); x += 2f)
+            {
+                var picked = panel.Pick(new Vector2(x, strip.center.y));
+                if (picked == Sheet.Handle || picked == Sheet.Stack.HeaderSlot || Sheet.Stack.HeaderSlot.Contains(picked)) at.x = x;
+            }
+            Assert.IsFalse(float.IsNaN(at.x), "the top of the card is open to a finger somewhere along the strip at Full " + strip);
             // - 70 % of the way from Full down to Half, slowly: nearer Half, so the release snaps there
             float down = (Sheet.Stops.Full - Sheet.Stops.Half) * 0.7f;
             CardTestInput.TouchDown(panel, at);
             yield return null;
-            Assert.IsTrue(Sheet.Drag.IsDragging, "the grabber takes the finger at Full");
+            Assert.IsTrue(Sheet.Drag.IsDragging, "the grab strip takes the finger at Full");
             for (int i = 1; i <= 6; i++)
             {
                 _now += SlowStep;

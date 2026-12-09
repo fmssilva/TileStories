@@ -125,8 +125,10 @@ namespace TileStories.Tests
             var header = (HeaderBlockView)Sheet.Stack.BoundViews[0];
             Assert.IsTrue(header.HasHero, "the real config's model_turntable header has a hero");
             var model = header.ModelView;
-            Assert.IsTrue(header.PeekPart.worldBound.height > 0f, "the title part is what the peek stop shows");
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop);
+            // - the app's card flow: the Mini holds the Peek stop and the card draws nothing there (WP-110); the card's own peek shows the title part
+            if (Card.PeekIsTheMini) Assert.AreEqual(DisplayStyle.None, Sheet.Root.resolvedStyle.display, "at Peek the Mini holds the stop: no card drawn");
+            else Assert.IsTrue(header.PeekPart.worldBound.height > 0f, "the title part is what the peek stop shows");
 
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle(0.4f);
