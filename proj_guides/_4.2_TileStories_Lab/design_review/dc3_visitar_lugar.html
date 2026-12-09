@@ -24,8 +24,195 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 code{font-size:12.5px}
 </style></head><body><main>
 <h1>DC3 · Visitar um lugar — doc final</h1>
-<p class="lead">O cartão de um lugar e o Guia IA no lugar, ecrã a ecrã: o que vais construir. Junta DC1 → DC2 → DC2-R → DC2-S → DC3 → <b>DC3b</b> (os teus comentários DC-96..100, os 4 estilos e o Plano Unity no fim). Média, Jogos e Visitar ficam fora (DC-98): daqui só os botões na barra. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças da tab App injetadas numa cópia limpa do Lab. ~12 min.</p>
+<p class="lead">O cartão de um lugar e o Guia IA no lugar, ecrã a ecrã: o que vais construir. Junta DC1 → DC2 → DC2-R → DC2-S → DC3 → <b>DC3b</b> (os teus comentários DC-96..100, os 4 estilos e o Plano Unity no fim). Média, Jogos e Visitar ficam fora (DC-98): daqui só os botões na barra. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças da tab App injetadas numa cópia limpa do Lab. ~12 min. <b>Novo no topo: DC4 · O Guia vivo e o mostrar</b> (contorno verde).</p>
 <div class="legend"><span><span class="t t-new">NOVO</span> contorno verde = ainda não viste, decide agora</span><span><span class="t t-seen">Visto</span> cinzento escuro = decidido</span><span><span class="t t-old">Substituído por …</span> = vencido, fica para explicar</span><span><span class="t t-rec">FINAL</span> = o print a construir</span></div>
+
+
+<section id="dc4" style="border:3px solid #1f9d55;border-radius:16px;padding:6px 18px 18px;margin:18px 0 30px;background:#fbfaf6">
+<h1 style="margin-top:12px">DC4 · O Guia vivo e o mostrar <span class="t t-new">NOVO · decide agora</span></h1>
+<p class="lead">Os teus 3 pedidos de 09 dez: os painéis do Guia IA com vida, o véu do «Listening» com vida e as melhores formas de mostrar uma coisa. Maquetas numa cópia limpa do Lab (peças da tab App), Premium claro, telemóvel ao alto; os 4 estilos onde são o ponto. Movimento em tiras de 4 fotogramas (não GIF: o capturador só tira fotogramas). ~8 min.</p>
+
+<div class="bell"><b>🔔 Por decidir (DC4)</b><ul>
+<li><b>DC-150 · Painel vivo</b>: um estado novo «Live» do Panel na tab App, por cima do CTA, que os painéis do guia declaram (painel no cartão, flutuante/conversa, Mini, bolha da oferta). → <b>Recomendado: sim, as 3 camadas</b> (cometa no contorno + luzes que respiram + brilho da voz).</li>
+<li><b>DC-151 · O contorno</b> → <b>Recomendado: A, um cometa dourado</b> (cabeça nítida, cauda que esvai; 1 volta a cada 9 s). B multicolor fica de fora (DC-61: o guia é sempre dourado); C sem cometa perde a «prontidão».</li>
+<li><b>DC-153 · Os estados</b> → <b>Recomendado</b>: repouso 1 cometa lento · a ouvir = o véu vivo · a pensar 2 cometas, 1 volta / 2,4 s · a falar o brilho respira com a voz · a mostrar o cometa para do lado da coisa · oferta: 1 volta ao entrar e para.</li>
+<li><b>DC-155 · O véu do «Listening»</b> → <b>Recomendado: o vidro do modo</b>: claro fosco (B) nos estilos claros, vidro escuro (A) nos escuros; os dois com o painel desfocado por baixo e a luz dourada a respirar atrás do Azu com a tua voz.</li>
+<li><b>DC-156 · Mostrar</b> → <b>Recomendado: uma só gramática</b> para a visita e para o «mostrar» da conversa: bloco = barra dourada · frase = leitura acesa · parte de imagem = anel · item de galeria = aro · ponto 3D = farol (→ MD) · parede = farol + borda.</li>
+<li><b>DC-157 · O Azu a apontar</b> → <b>Recomendado: não no cartão</b> (tapa a imagem); no Mini a cara olha para a coisa e o cometa para desse lado. O Azu inteiro a apontar fica para a parede RA e para a visita com a figura.</li>
+<li><b>DC-160 · Unity</b> → <b>Recomendado</b>: reusar os dois materiais UI Shader Graph que o cartão já tem (<code>RimSweep</code> = luz no contorno, <code>SectionGlass</code> = luzes que derivam) e passar o seu dono do Cartão para a tab App · ⚠ limpeza entre domínios: precisa do teu OK.</li>
+</ul></div>
+
+<h2>Pesquisa curta · o que fazem os de referência</h2>
+<table><tr><th>Quem</th><th>O que mexe</th><th>O que levamos</th></tr>
+<tr><td>Gemini (<a href="https://design.google/library/gemini-ai-visual-design">Google Design</a>, <a href="https://9to5google.com/2025/11/24/gemini-overlay-fullscreen/">overlay</a>, <a href="https://androidauthority.com/gemini-live-neural-expressive-audio-visualizer-redesign-3728666">Live</a>)</td><td>Gradiente com frente nítida e cauda esvaída; borda animada à volta da caixa; ondas radiais ao ouvir; «o movimento guia, não decora»</td><td>O cometa (frente nítida + cauda) e luzes que respiram; cada animação com início e fim</td></tr>
+<tr><td>Siri iOS 18 (<a href="https://9to5mac.com/2024/11/03/new-apple-intelligence-siri-looks-different-works-the-same/">9to5Mac</a>, <a href="https://www.slashgear.com/1865686/iphone-glowing-around-edges-reason/">SlashGear</a>)</td><td>Luz à volta da borda do ecrã que pulsa com a voz; sobe de baixo quando é a voz; continuas a usar o ecrã</td><td>A luz do véu sobe e respira com a tua voz; o painel por baixo continua lá (desfocado)</td></tr>
+<tr><td>ChatGPT voz (<a href="https://openai.com/index/introducing-gpt-live">OpenAI</a>, <a href="https://engadget.com/2230975/how-to-use-chatgpt-voice-mode">Engadget</a>)</td><td>A esfera azul no centro; hoje a voz corre dentro da conversa</td><td>A voz dentro do painel (DC-77), não um ecrã à parte</td></tr>
+<tr><td>Copilot · Mico (<a href="https://www.techspot.com/news/109994-microsoft-revives-clippy-idea-mico-copilot-expressive-new.html">TechSpot</a>, <a href="https://www.engadget.com/ai/mico-is-microsofts-clippy-for-the-ai-age-174524597.html">Engadget</a>)</td><td>Uma bolha-personagem que muda de forma e reage; críticas «Clippy outra vez»</td><td>A personagem não salta para cima do conteúdo (DC-157)</td></tr>
+<tr><td>Stitch · Pi</td><td colspan="2">Sem fonte publicada sobre o movimento (não encontrado).</td></tr>
+<tr><td>Coach marks (<a href="https://www.nngroup.com/articles/mobile-instructional-overlay/">NN/g</a>)</td><td>Camadas por cima tapam e obrigam a decorar; uma dica de cada vez, no momento certo; parecer anotação, não botão</td><td>Um só sinal de cada vez, preso à frase dita; sem escurecer</td></tr>
+<tr><td>Guia que aponta (<a href="https://arxiv.org/html/2512.05389v1">robô de museu</a>, <a href="https://sreal.ucf.edu/wp-content/uploads/2019/07/Schmidt2019.pdf">olhar do agente</a>)</td><td>Virar a cabeça + um ponto de luz na peça prende mais que só voz; até uma cara abstrata mostra atenção pelo olhar</td><td>O Azu olha para a coisa; a luz está na coisa</td></tr>
+<tr><td>Linhas em RA (<a href="https://arxiv.org/html/2308.13540v3">rótulos</a>, <a href="https://arxiv.org/html/2507.00198v1">estudo</a>)</td><td>Linhas curtas, sem cruzar, rótulos agrupados em cenas cheias</td><td>Linha só na parede, nunca sobre texto</td></tr>
+</table>
+<p class="ids">Nenhuma destas fontes descreve Reduzir movimento: a regra abaixo é nossa.</p>
+
+<h2>Guia vivo · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="dc3/g4_live_panel.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Painel no cartão vivo: cometa dourado no contorno + luzes quentes por trás <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_st_speak.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Conversa a falar: o brilho respira com a voz</figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_live_mini.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Mini a mostrar: o cometa para do lado da coisa (o anel)</figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_live_offer.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Oferta: 1 volta do cometa ao entrar, depois parada</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li><b>Cometa</b>: a luz CTA dourada corre no contorno; o aro dourado fixo fica mais fino (o cometa é o foco).</li>
+<li><b>Luzes que respiram</b>: 3 manchas (dourado, um sopro do acento, luz creme) a derivar e a mudar de forma devagar (24 s); no escuro é a Aurora que já existe.</li>
+<li><b>Voz</b>: o brilho de fora e a largura do cometa seguem o nível da voz (o mesmo nível do Botão avatar, DC-83).</li>
+<li>O texto nunca mexe; contraste medido no pico das luzes: título 15,9:1 · resposta 18,8:1 · Mini 16,9:1 · oferta 18,1:1.</li>
+</ul></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_live_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Live · repouso», 4 fotogramas de uma volta (9 s): o cometa dá a volta e as luzes deslocam-se. Entrada: o cometa nasce no Botão avatar.</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_states.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Os estados (DC-153): repouso · a ouvir (o véu, abaixo) · a pensar (2 cometas mais rápidos) · a falar (brilho = voz). A mostrar = o Mini acima.</figcaption></figure></div>
+
+<h2>Guia vivo · Opções também analisadas</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_rim_opts.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> <b>A · cometa dourado <span class="t t-rec">RECOMENDADO</span></b> · B · multicolor tipo Gemini: lindo mas azul/verde confunde com Selecionado e sai do dourado do guia (DC-61) · C · só as luzes: calmo mas sem «prontidão» · Reduzir movimento: o painel CTA de hoje (aro inteiro) + luzes paradas.</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_looks_panel.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Os 4 estilos. Playful: formas de papel planas, sem desfoque, cometa mais grosso com a ✦ na cabeça; escuro: a Aurora (azul + dourado). Título: Premium escuro 13,1:1 · Playful claro 14,7:1 · Playful escuro 10,7:1.</figcaption></figure></div>
+
+<h2>Véu do «Listening» · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="dc3/g4_veil_b.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> B · vidro claro fosco nos estilos claros: o painel desfocado por baixo, a luz dourada atrás do Azu <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_veil_a.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> A · vidro escuro 70 % (o do modo escuro), aqui no claro: «Listening…» 6,9:1</figcaption></figure>
+<figure class="mk-seen"><img src="dc3/h01_rec.jpg" alt=""><figcaption><span class="t t-old">Substituído por DC-155</span> o véu opaco 94 % (a placa em vidro DC-99 fica)</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Já não é uma página preta: vês o painel por baixo, desfocado, e a luz respira.</li>
+<li>A luz dourada atrás do Azu cresce com a tua voz (o mesmo nível que já desenha a onda).</li>
+<li>O vidro segue o modo: claro nos estilos claros, escuro nos escuros (como os painéis do guia).</li>
+<li>As placas do gravador ficam nítidas, em vidro (DC-99); só o painel por trás desfoca.</li>
+<li>«Listening…»: 14,9:1 no pico da luz (claro) · 14,2:1 (Premium escuro) · 14,0:1 (Playful escuro).</li>
+</ul></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_veil_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Veil · voz», 4 fotogramas: voz baixa → alta → meio → pico; a luz atrás do Azu cresce e deriva.</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g4_veil_looks.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Os 4 estilos: claros = B fosco, escuros = A escuro.</figcaption></figure></div>
+
+<h2>Mostrar · o que o Lab já faz</h2>
+<div class="scr"><div class="pics">
+<figure class="mk-seen"><img src="dc3/g4_lab_tour_bar.jpg" alt=""><figcaption><span class="t t-seen">Lab hoje</span> Visita, passo do desenho de 1662: barra à esquerda (acento azul), o Azu 3D a apontar no canto da imagem, a frase acesa no teleprompter</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li><b>Foco</b> (7.2): «A barra à esquerda» por omissão (pedido teu na ronda 22: «tira o escurecer, estraga a navegação»); Escurecer o resto · Aro suave · Desligado como opções.</li>
+<li><b>Dentro das imagens</b>: zoom lento até ao ponto, ou acender o ponto; os pontos desenham-se no Editor (Guide script).</li>
+<li><b>O Azu aponta</b>: o modelo 3D já tem o gesto <code>point</code> e o olhar (<code>look-at</code>); fica ao nível do bloco e aponta.</li>
+<li><b>A mão</b> (demo-hand): faz os gestos que o visitante faria (tocar, arrastar, rodar).</li>
+<li><b>Leitura acesa</b>: o realce com cauda de cometa, em todos os sítios onde há palavras ditas.</li>
+<li>No Unity (U-DC9): anel dourado num ponto da imagem, ou aro CTA no bloco (DC-130).</li>
+</ul></div>
+
+<h2>Mostrar · Versão recomendada, por tipo de coisa</h2>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="dc3/g4_sh_block_bar.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Bloco: a barra da visita, agora dourada <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_sh_text.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Frase: leitura acesa no próprio texto (9,0:1) <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_live_mini.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Parte de imagem: o anel (DC-130) + o cometa do Mini desse lado <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_sh_gal.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Item de galeria: rola até ele + aro CTA no item <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Uma só gramática para a visita e para o «mostrar» da conversa (<code>show_block</code>/<code>show_media</code>): o mesmo sinal por tipo.</li>
+<li>Um sinal de cada vez, preso à frase dita; sai com a frase seguinte (DC-131).</li>
+<li>Nada escurece, nada tapa: a barra fica na margem, a leitura é no texto, o anel deixa ver o ponto por dentro.</li>
+<li>O Azu fica no Mini: olha para a coisa (o olhar do modelo 3D) e o cometa para desse lado.</li>
+<li>Ponto 3D e parede: ver a matriz (3D → domínio Média; parede → o brilho e a seta na borda que já existem).</li>
+</ul></div>
+
+<h2>Mostrar · Opções também analisadas</h2>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="dc3/g4_sh_block_rim.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Bloco · aro CTA (Unity hoje, DC-130): forte, mas é o terceiro dourado no ecrã (Mini + barra)</figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_sh_block_dim.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Bloco · escurecer o resto: tapa o cartão todo; tiraste-o na ronda 22</figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_sh_img_azu.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Imagem · o Azu vai lá e aponta: tapa ~90×120 pt da imagem que queremos mostrar</figcaption></figure>
+<figure class="mk-new"><img src="dc3/g4_sh_img_teth.jpg" alt=""><figcaption><span class="t t-new">NOVO</span> Imagem · linha do Mini à coisa: cruza o título e o texto</figcaption></figure>
+</div></div>
+<table><tr><th>Tipo \ opção</th><th>Barra lateral (visita)</th><th>(a) anel / aro</th><th>(b) escurecer</th><th>(c) o Azu aponta</th><th>(d) a mão</th><th>(e) leitura acesa</th><th>(f) linha do Mini</th></tr>
+<tr><td><b>Bloco</b></td><td>✅ <b>rec.</b> · tapa nada (4 pt na margem)</td><td>○ aro · tapa nada; 3.º dourado</td><td>✕ escurece o cartão todo</td><td>✕ tapa ~90×120 pt do bloco</td><td>✕ só gestos</td><td>○ se ler o texto do bloco</td><td>✕ cruza texto</td></tr>
+<tr><td><b>Frase / texto</b></td><td>○ marca o bloco, não a frase</td><td>✕ aro largo de mais</td><td>✕</td><td>✕ tapa linhas</td><td>✕</td><td>✅ <b>rec.</b> · tapa nada; ≥ 9:1</td><td>✕</td></tr>
+<tr><td><b>Parte de imagem</b></td><td>○ com o anel</td><td>✅ <b>rec.</b> anel · tapa 3 pt de traço</td><td>○ só na imagem («acender o ponto»)</td><td>✕ no cartão tapa a imagem</td><td>✕</td><td>—</td><td>✕ cruza título e texto</td></tr>
+<tr><td><b>Item de galeria</b></td><td>✕</td><td>✅ <b>rec.</b> rola + aro no item · tapa nada</td><td>✕ apaga os vizinhos</td><td>✕</td><td>○ se for para deslizar</td><td>—</td><td>✕</td></tr>
+<tr><td><b>Ponto no 3D</b> (→ MD)</td><td>—</td><td>✅ <b>rec.</b> o modelo roda até ao ponto + farol (3 pulsos e para)</td><td>✕</td><td>○ ao lado do modelo, nunca à frente</td><td>○ mostra o gesto de rodar</td><td>—</td><td>○ só se o rótulo tapar o modelo</td></tr>
+<tr><td><b>Ponto na parede RA</b></td><td>—</td><td>✅ <b>rec.</b> farol no marcador + brilho e seta na borda (AT-24, existe)</td><td>✕ apaga a parede</td><td>○ o Azu 3D vai ao marcador e aponta (tapa azulejos, não texto)</td><td>✕</td><td>—</td><td>○ curta, nunca a cruzar outras</td></tr>
+</table>
+<p class="ids">✅ recomendado · ○ opção que fica · ✕ não, e o que tapa. A mão fica para mostrar gestos (como se faz), nunca conteúdo.</p>
+
+<h2>DC4 · Efeitos no Unity 6.3 (verificado, sem compilar)</h2>
+<ul>
+<li><b>O UI Toolkit do 6.3 aceita materiais custom? Sim.</b> UI Shader Graph (só URP; o projeto tem URP 17.3 + Shader Graph 17.3): material num elemento por USS <code>-unity-material</code> ou C# <code>style.unityMaterial</code> (<code>IStyle.unityMaterial</code>, refletido); pinta o elemento e os filhos; nós Render Type Branch, Default Solid/Texture/Text, Element Layout UV, Sample Element Texture. <a href="https://docs.unity.com/en-us/engine/6000.3/manual/uitoolkits/uielements/uie-uss/ui-shader-graph/introduction-to">Manual 6.3</a>.</li>
+<li><b>E filtros:</b> USS <code>filter</code> (<code>IStyle.filter</code>, refletido): blur · contrast · grayscale · hue-rotate · invert · opacity · sepia · tint + Custom. Desfoca o próprio elemento e os filhos (desenha-os numa textura), nunca o que está atrás. <a href="https://docs.unity.com/en-us/engine/6000.3/manual/uitoolkits/uielements/uie-uss/uss-filter/built-in-filters">Manual 6.3</a>.</li>
+<li><b>Já existe no projeto:</b> <code>Card/Runtime/Sheet/Screen/Light/</code> · <code>RimSweep.shadergraph</code> (a luz que corre no contorno do bloco lido, 5 s por volta, <code>_Arc</code>, <code>_Clock</code>, <code>_Animate</code>) e <code>SectionGlass.shadergraph</code> (luzes que derivam no vidro), donos <code>CardLight</code> + <code>RimLightView</code>. O Guia vivo reusa-os: nunca um segundo mecanismo.</li>
+</ul>
+<table><tr><th>Efeito</th><th>Como o Unity o faz</th><th>Custo no telemóvel</th><th>Reduzir movimento · Poupança</th></tr>
+<tr><td>Cometa no contorno</td><td><code>RimSweep</code> (UI Shader Graph: ângulo do Element Layout UV + relógio), uma camada irmã atrás do conteúdo; 2 cometas = 2.º pico no mesmo material</td><td>1 quad, GPU barato; relógio a 30 fps (o <code>CardLight</code> já faz 33 ms)</td><td>Parado: aro CTA inteiro (o de hoje) · Poupança/Calm: só nos estados ativos (ouvir, pensar, falar), repouso parado</td></tr>
+<tr><td>Luzes que respiram</td><td><code>SectionGlass</code> (cores do tema por nome, linear), ou 3 sprites radiais (Import) movidos pelo <code>UiEffectDriver</code> (translate/scale/rotate, nunca layout)</td><td>Baixo; 3 quads de sobreposição no painel</td><td>Paradas · Poupança: paradas</td></tr>
+<tr><td>Brilho que segue a voz</td><td><code>TsHalo</code> (força e largura) a partir do nível: <code>TsAvatarButton.Level</code> / <code>GuideVoiceWave.Level</code> (DC-108)</td><td>Painter2D já usado; repinta só quando o nível muda</td><td>Parado na força média · igual</td></tr>
+<tr><td>Véu vivo</td><td>USS <code>filter: blur(6px)</code> no corpo do painel (por baixo do véu) + véu = cor do vidro do modo + a luz atrás do Azu (sprite radial escalado pelo nível)</td><td>1 textura por frame enquanto ouve · <b>spike</b>: medir no tablet; se pesar, desfocar uma vez ao abrir (o painel não muda enquanto ouves)</td><td>Luz parada · Poupança: sem desfoque (vidro mais denso, 90 %)</td></tr>
+<tr><td>✦ Playful na cabeça do cometa</td><td>Um sprite levado ao longo do contorno (o mesmo ângulo do material)</td><td>Ínfimo</td><td>Sem ✦</td></tr>
+<tr><td>Partículas leves</td><td>— não recomendadas: ruído sobre as palavras</td><td>—</td><td>—</td></tr>
+</table>
+
+<h2>DC4 · No Editor</h2>
+<ul>
+<li>O autor não afina o «vivo» por painel: o guia declara os seus painéis «Live» (como hoje declara CTA); a tab App diz como é.</li>
+<li>Uma escolha que vale a pena: a luz viva Cometa (por omissão) · Parada · Desligada, uma vez para a app. Zero cliques para o autor por omissão.</li>
+<li>O Foco da visita passa a ser o «mostrar» de tudo (visita e conversa); a barra fica dourada.</li>
+</ul>
+<div class="tree">0 · Editor tools ▸
+1 · App ▾
+  1.1 Profiles ▸
+  1.2 Styles ▾
+    1.2.1 Tokens ▸ · 1.2.3 Elements ▸ · 1.2.4 Components ▸
+    1.2.7 Panels ▾
+      Panel · States (só leitura): Normal · CTA · <span class="new">Live (o guia declara: cometa + luzes + voz)</span>
+    1.2.9 Effect defaults ▸ · 1.2.8 Page templates ▸
+    1.2.10 Materials ▾
+      <span class="chg">Aurora: On · Off — passa a valer nos dois modos (quente no claro), só nos painéis Live</span>
+      <span class="new">Live light: Comet (por omissão) · Still · Off</span>
+    1.2.5 Effects ▸ · 1.2.11 In the world ▸ · 1.2.6 Lab tools ▸
+  1.3 Screens ▸ · 1.4 Sound and haptics ▸ · 1.5 Policy ▸ · 1.6 ▸ · 1.7 ▸ · 1.8 ▸ · 1.9 ▸
+2 · Marker Config ▸ · 3 · Places ▸ · 4 · Detail Card ▸ · 5 · Library ▸ · 6 · Experiences ▸
+7 · Guide ▾
+  7.0 Media ▸ · 7.1 The mascot ▸
+  7.2 The tour ▾
+    <span class="chg">Focus: The left bar (dourada) · Dim the rest · Soft ring · Off — vale também para o «mostrar» da conversa</span>
+    Into pictures: Slow zoom · Light the spot (fica)
+    <span class="chg">The mascot points: na visita com a figura e na parede; no Mini o Azu olha</span>
+  7.3 ▸ · 7.4 ▸ · 7.5 Ask the mascot ▸ · 7.6 Test ▸
+8 · Languages &amp; Terms ▸ · 9 · Publish ▸</div>
+
+<h2>DC4 · No código</h2>
+<ul>
+<li>O dono das luzes passa do Cartão para a tab App: <code>CardLight</code> → <code>TsLight</code> em <code>Services/…/Surfaces</code>; o cartão (blocos) e o guia (painéis) pedem-lhe a luz (⚠ OK teu).</li>
+<li>Fluxo: <code>GuidePanelView</code> declara Live → <code>TsLight</code> põe a camada (RimSweep + SectionGlass) atrás do conteúdo → cada frame (30 fps) o relógio; o estado do guia (repouso/ouvir/pensar/falar/mostrar) muda período, picos e ângulo de paragem.</li>
+<li>O «mostrar»: <code>CardShowMark</code> ganha a barra (bloco) e a leitura acesa (frase); o anel e o aro ficam.</li>
+<li>O véu: <code>TsVoiceRecorder</code> deixa o véu .98 (DC-112) e usa o vidro do modo + <code>filter</code> no corpo do painel.</li>
+</ul>
+<div class="tree">TileStories/Assets/Framework/
+  AppShell/ ▸ · Album/ ▸ · DevTools/ ▸ · Feedback/ ▸ · Find/ ▸ · Games/ ▸ · Geo/ ▸ · PoiEditor/ ▸ · Routes/ ▸ · SharedPlay/ ▸ · Stories/ ▸ · TestKit/ ▸ · Wall/ ▸ · WallTime/ ▸
+  Card/Runtime/Sheet/Screen/
+    Light/ ▾
+      <span class="del">CardLight.cs</span> → <span class="chg">Services/…/Surfaces/TsLight.cs</span>
+      <span class="chg">RimSweep.shadergraph · SectionGlass.shadergraph (movem-se com o dono; 2.º pico e ângulo de paragem)</span>
+      RimLightView.cs (fica: o bloco lido, cliente do TsLight)
+    <span class="chg">CardShowMark.cs (+ barra dourada, + leitura acesa)</span>
+  Guide/Runtime/Ask/Screen/
+    <span class="chg">GuidePanelView.cs (declara Live; estado → luz)</span> · GuidePanel.uss
+  Services/Runtime/Ui/Components/
+    Surfaces/ ▾ TsHalo.cs (brilho = voz) · <span class="new">TsLight.cs</span>
+    Talk/ ▾ TsVoiceWave.cs · <span class="chg">TsVoiceRecorder.cs (véu vivo)</span>
+proj_guides/_4.2_TileStories_Lab/lab_src/src/guide/
+  <span class="chg">panel-look.js/.css (Live: cometa + luzes nos dois modos)</span> · <span class="chg">focus.js/.css (barra dourada; o «mostrar» usa o Foco)</span> · readalong.js · highlight.js</div>
+
+<h2>DC4 · Nos dados</h2>
+<ul>
+<li><b>Framework</b> (por omissão, só leitura): o estado Live e os períodos (9 s repouso, 2,4 s a pensar) em <code>Services</code> (tema); <b>app</b>: <code>app/design-system</code> › <code>materials.glass.aurora</code> (existe) e <code>materials.glass.liveLight</code> (novo, "comet"); <b>parede / visitante</b>: nada novo (Reduzir movimento e Poupança já existem no perfil).</li>
+<li>O Foco: <code>guide.cue</code> (existe) vale também para o «mostrar»; os pontos das imagens são os da visita (<code>tour.guideSteps[].cues</code>) ou os argumentos do <code>show_media</code> (<code>ActionContext.Args</code>, DC-129).</li>
+</ul>
+
+<h2>DC4 · O que construir (Lab) · Caminho Unity</h2>
+<ul>
+<li><b>Lab</b>: <code>guide/panel-look.*</code> → estado Live (cometa + luzes, os dois modos, Playful plano); <code>guide/focus.*</code> → barra dourada e o «mostrar» da conversa pelo Foco; o véu do gravador (vidro do modo + desfoque); linha «Live light» em 1.2.10.</li>
+<li><b>Unity</b> (bloco novo depois do U-DC11): spike de custo no tablet (RimSweep + SectionGlass num painel + <code>filter</code> blur) → <code>TsLight</code> na tab App → painéis do guia Live → véu vivo → <code>CardShowMark</code> barra + leitura.</li>
+<li>Depois de aprovado: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (1.2.7, 1.2.10, 7.2), <code>PROTOTYPE_STRUCTURE.md</code> e o plano U-DC.</li>
+</ul>
+<p class="ids">IDs: DC-145 · DC-146 · DC-147 → DC-150..161 (no relatório ao Arquiteto)</p>
+</section>
 
 <h2>🔔 Por decidir · as recomendações que ainda não confirmaste</h2>
 <div class="bell"><b>Novas DC3b (prints verdes)</b><ul>
@@ -200,9 +387,9 @@ code{font-size:12.5px}
 
 <h2>10 · Gravador de voz</h2>
 <div class="scr"><div class="pics">
-<figure class="mk-new"><img src="dc3/h01_rec.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Tocar: placa em vidro (luz em cima + sombra); onda 3,2:1, ❚❚ 16,3:1 <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
-<figure class="mk-new"><img src="dc3/h02_paused.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Em pausa: micro CTA 16,3:1</figcaption></figure>
-<figure class="mk-new"><img src="dc3/h03_hold.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Premir e segurar: micro sob o dedo 5,7:1</figcaption></figure>
+<figure class="mk-new"><img src="dc3/h01_rec.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Tocar: placa em vidro (luz em cima + sombra); onda 3,2:1, ❚❚ 16,3:1 · <span class="t t-old">o véu opaco: Substituído por DC-155</span> <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/h02_paused.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Em pausa: micro CTA 16,3:1 · <span class="t t-old">o véu opaco: Substituído por DC-155</span></figcaption></figure>
+<figure class="mk-new"><img src="dc3/h03_hold.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-new">NOVO</span> DC-99 Premir e segurar: micro sob o dedo 5,7:1 · <span class="t t-old">o véu opaco: Substituído por DC-155</span></figcaption></figure>
 <figure class="mk-seen"><img src="dc3/d04_board_mic.jpg" alt=""><figcaption><span class="t t-rec">FINAL</span> <span class="t t-seen">Visto</span> Os estados do quadro 6, sem vermelhos (DC-92); placas → vidro (DC-99)</figcaption></figure>
 <figure class="mk-seen"><img src="dc3/d01_rec.jpg" alt=""><figcaption><span class="t t-old">Substituído por DC-99</span> Tocar · placa branca chapada</figcaption></figure>
 <figure class="mk-seen"><img src="dc3/d02_paused.jpg" alt=""><figcaption><span class="t t-old">Substituído por DC-99</span> Em pausa</figcaption></figure>
@@ -212,7 +399,7 @@ code{font-size:12.5px}
 <figure class="mk-seen"><img src="dc3/s04_mic_hold.jpg" alt=""><figcaption><span class="t t-old">Substituído por DC-92</span></figcaption></figure>
 <figure class="mk-seen"><img src="dc3/r05_listen.jpg" alt=""><figcaption><span class="t t-old">Substituído por DC-78/84</span> «Tap the mic again to stop»</figcaption></figure>
 </div><ul style="flex:1;min-width:260px">
-<li>Elemento novo da tab App «Voice recorder». O painel escurece (véu «Listening…»), o guia a ouvir.</li>
+<li>Elemento novo da tab App «Voice recorder». O painel escurece (véu «Listening…»), o guia a ouvir. <span class="t t-old">O véu: Substituído por DC-155 (véu vivo, DC4 no topo)</span></li>
 <li><b>Tocar</b>: ● tempo + onda · 🗑 · ❚❚ · enviar. <b>❚❚</b>: ▶ ouvir · onda · 🗑 · micro (continuar) · enviar.</li>
 <li><b>Premir e segurar</b>: largar envia; arrastar ‹ cancela; arrastar ⌃ tranca (→ Tocar).</li>
 <li><b>Gravar = dourado CTA</b> (AT-25): ❚❚, micro e cadeado = a face normal acesa pelo dourado; ● e onda dourados. Tempo em tinta.</li>
