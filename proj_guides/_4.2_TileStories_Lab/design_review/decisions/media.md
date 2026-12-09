@@ -60,3 +60,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-54 · «Lay it on the wall» = 3 passos (guiar → alvo → pousado); contrato `{content, anchor, size_cm, snap_tolerance, controls}`; casa na tab App 1.2.11, ao lado do world container · rec. · MD5
 - [ ] MD-55 · Efeito = um tipo de média (parte, clip/shader/anim, estilos, versão calma); toca sempre no mundo; três portas (Galeria, ✦ na parede, Versões do 3D); Reduzir movimento = versão calma · rec. · MD5
 - [ ] MD-56 · 3D `parts[] {nodes, color, text, opens}` e `versions[] {kind, ref}` substituem `rooms[]` e Through time; o 360 de uma divisão passa a ponto ou parte · rec. · MD5
+- [ ] MD-C1 · Nos prints MD5 o Botão Guia ainda é o ✦ azul antigo; deve ser o Botão avatar com luz CTA dourada (DC-57/61/83) · corrigir na próxima volta · MD5
