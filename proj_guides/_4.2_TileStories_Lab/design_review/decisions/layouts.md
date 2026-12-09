@@ -10,7 +10,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY-04 · Entrada: os layouts do Lab ficam (deitado = imagem | palavras em duas colunas; tablet ao alto = coluna de leitura); só ajuste: no tablet deitado o bloco centra-se na vertical; no telemóvel deitado as páginas Estilo/Visita rolam com a rampa do pé (EN-20) · rec. · LY1 §1 · screen/start.css, screen/formats.css
 - [ ] LY-05 · Linha de cima e barra: AR-07 mantém-se (telemóvel deitado = barra em coluna à direita; tablet = linha e barra centradas à largura `--ts-fmt-bar-max` 560) · Dev V1 ✅ (AR-07) · LY1 §2 · screen/formats.css
 - [ ] LY-06 · Painel do guia (AR-11) por formato: tablet (ao alto e deitado) à largura da barra (560), centrado por cima dela; telemóvel deitado = coluna à largura da pesquisa (360) ao lado da coluna da barra, de baixo da linha de cima até ao pé, a crescer do ✦ (AR-14) · rec. · LY1 §2 · world/guide-button.js gbPanelPlace
-- [ ] LY-07 · On tap: como está — telemóvel deitado = peça larga (OT-33) com teto da faixa (WP-63); tablet = peça ao alto a 6 cm (WP-118); L/XL e Guia largo depois da sessão (OT-132) · rec. · LY1 §3 · on-tap-compose.js
+- [ ] LY-07 · On tap: como está — telemóvel deitado = peça larga (OT-33) com teto da faixa (WP-63); tablet = peça ao alto a 6 cm (WP-118); L/XL e Guia largo decididos no doc final (OT-132) · rec. · LY1 §3 · on-tap-compose.js
 - [ ] LY-08 · Cartão no tablet ao alto: folha centrada à largura da coluna de leitura (640), meio ecrã e ecrã inteiro como no telemóvel; o herói nunca passa de 40 % da altura do ecrã · rec. · LY1 §4 · screen/formats.css, card/hero.js heroH
 - [ ] LY-09 · Cartão deitado (telemóvel e tablet): folha lateral à direita, altura toda (CA-07), largura `--ts-fmt-side-sheet` (360 / 440); uma só paragem: o cabeçalho ✕ · Ecrã|Wall (Ecrã escolhido) · ⌄; o ⌄ leva ao Mini; sem meio ecrã · rec. · LY1 §4 · screen/formats.css, phone/sheet.js stopTop
 - [ ] LY-10 · Herói na folha lateral: telemóvel deitado ~55 % da altura (≈200 dp) sem sobretítulo (batia no cabeçalho): título, linha, «Start the guide» e o início do bloco seguinte à vista; tablet deitado fica 300 · rec. · LY1 §4 · card/hero.js heroH
@@ -18,13 +18,13 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY-12 · Guia no cartão (WP-123) e opções do guia (↑, WP-125) ficam dentro da caixa do cartão (folha lateral ou coluna), à largura dela, nunca de lado a lado por cima da parede · rec. · LY1 §6 · guide/dock.js, card/
 - [ ] LY-13 · Polegares: no telemóvel deitado tudo o que se toca fica à direita (coluna, folha, painel do guia); no tablet os controlos ficam ao centro em baixo (AR-07) e a sessão confirma se chegam com as duas mãos · rec. · LY1 · —
 - [ ] LY-14 · Editor: sem linhas novas por formato; os tokens de formato ficam na linha só de leitura 1.2.1 › Formats; falta no índice a linha que o Lab já tem «A phone held sideways» (1.3.4, `D.app.main.landBar`: Rail at the side · Bar at the foot) · rec. · LY1 · editor/app-main.js
-- [ ] LY-15 · Unity: só depois da sessão no tablet; um bloco «Formatos» que liga os tokens que já existem e não são lidos (side-sheet, col, ontap-panel, title/body) e a coluna da barra no telemóvel deitado · rec. · LY1 · —
+- [ ] LY-15 · Unity: ~~só depois da sessão no tablet~~ ❌ Dev 09 dez: nada depende da sessão dele; formatos = pontos de quebra gerais telemóvel/tablet, bom design desde já; um bloco «Formatos» que liga os tokens que já existem e não são lidos (side-sheet, col, ontap-panel, title/body) e a coluna da barra no telemóvel deitado · rec. · LY1 · —
 - [ ] LY-16 · Página LY1 aprovada no geral; as LY-01..15 passam de «rec.» a aceites salvo LY-17..19 · Dev 09 dez (comentários LY1; «parece bem no geral») · —
 - [ ] LY-17 · Entrada, tablet deitado («A tua visita»): cartões das opções mais estreitos, todos numa linha (ou todos numa coluna), bem separados dos botões «Let's go» e «Skip» · Dev 09 dez (comentários LY1; «parece bem no geral») · entry
 - [ ] LY-18 · Tablet ao alto e deitado com o cartão aberto: a barra de pesquisa de cima continua visível (não fica vazio nem sem opções) · Dev 09 dez (comentários LY1; «parece bem no geral») · card, ar-screen
 - [ ] LY-19 · Tablet deitado com o cartão aberto: a barra de navegação principal também fica, como num tablet normal, no espaço ao lado do cartão (cartão à direita) · Dev 09 dez (comentários LY1; «parece bem no geral») · navbar, card
 
-## Verificar na sessão do tablet
+## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m
 - [ ] LY-S2 · Barra e painel do guia ao centro em baixo: chegam os polegares com o tablet nas duas mãos (ao alto e deitado)?
 - [ ] LY-S3 · Folha lateral do tablet deitado (440): lê-se bem à distância de braço? largura certa?

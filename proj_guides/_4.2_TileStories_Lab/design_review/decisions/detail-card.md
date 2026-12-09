@@ -1,5 +1,5 @@
 # Cartão de detalhe — o conteúdo do cartão (DC)
-Comentários lidos até 2026-12-09T07:17:11Z (página DC1 PKSfXwtCE5Snz3Y1Ppqgiz).
+Comentários lidos até 2026-12-09T10:00:48Z (DC1 PKSfXwtCE5Snz3Y1Ppqgiz; DC2 BqKkzHZhJdzX746DvSdADD).
 Limites: o corpo do cartão: herói (imagem, título, parallax e esvair), blocos (texto, média, factos, tempo, «Listen», perguntas sugeridas, ligações), ordem, rolagem, fundo por estilo, estados vazios. Fora: o fluxo do cartão (estados, cabeçalho, barra de secções, Mini, tablet → wall-panel.md WP-110..136), o guia no cartão (GuideCardStrip → WP-116/123..125), a pesquisa. Cartão no ecrã e glossário → card.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_review/dc1_detail_card.html` (prints `dc1/`).
 
@@ -60,6 +60,16 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-53 · Sub-row: espaço mínimo de 12 px entre tipos; o disco escolhido não se corta · rec. · DC2
 
 ## Rejeitado / substituído
+- [ ] DC-54 · «Start the guide» sai do herói e passa a ser a cabeça do painel do guia (uma só entrada); muda DC-01 / WP-134 · Dev 09 dez ✅ · DC2 🔔1 · card/hero.js, guide
+- [ ] DC-55 · «Panel › CTA (aceso)» = estado geral da tab App (aro + halo dourados, AT-43), não só deste painel · Dev 09 dez ✅ · DC2 🔔2 · tab App
+- [ ] DC-56 · Linha de botões de cima de qualquer painel (meio ecrã, flutuante, Mini…): bem junta por cima mas com margem de bom design, como no print 3 (painel inteiro) · Dev 09 dez · comentário DC2 #1/#3 · componentes de painel
+- [ ] DC-57 · Um só «Botão Guia IA» em todo o lado (CTA e controlo): cara da mascote + selo em baixo com a ação ou o estado (▶ começar, ❚❚ pausa, ondas quando fala) + aro que mostra a duração do tour enquanto fala; o mesmo componente na cabeça do painel, na barra, a flutuar no meio ecrã e no Mini, só o tamanho muda; o painel deixa de ter o botão Play à parte · Dev 09 dez · comentários DC2 #2/#15 · elemento novo da tab App «Botão avatar» + Guia
+- [ ] DC-58 · «…or ask me anything and we'll chat» passa a ser o texto por omissão dentro da barra de pesquisa normal (+ micro ao lado); uma só barra · Dev 09 dez · comentário DC2 #3 · barra de pesquisa da tab App
+- [ ] DC-59 · Barra do cartão: composição aprovada; o aspeto vem todo da barra de navegação definida (Deformação, escolhido, NB) · Dev 09 dez ✅ · comentário DC2 #4 · TsNavBar
+- [ ] DC-60 · Sub-row: a linha de cima continua como o rebordo de cima da Sub-row, para a separar do conteúdo · Dev 09 dez · comentário DC2 #6 · Sub-row
+- [ ] DC-61 · Efeitos CTA do guia sempre dourados (AT-25), nunca azuis, para não se confundirem com Selecionado; rever todos os prints do guia · Dev 09 dez · comentário DC2 #6b · tab App
+- [ ] DC-62 · Nenhuma imagem da mascote fixa no código: botões, caras e painéis leem a mascote escolhida no domínio Guia IA (mudar a mascote muda em todo o lado) · Dev 09 dez · comentário DC2 #16 · guide/mascot
+- [ ] DC-63 · Média sai deste domínio para um domínio próprio «Média» (MD): estudo fundo (visualizador por tipo em vidro mais transparente que o normal, Timeline, 3D ↔ 360 por divisões, mapa na parede, grafo de fluxos) · Dev 09 dez · comentários DC2 #7-#10, geral · decisions/media.md
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2

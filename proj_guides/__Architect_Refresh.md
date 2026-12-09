@@ -96,7 +96,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 
 ## 7. Factos fixos (nunca voltar a perguntar)
 - Parede impressa: é a final. Testes no tablet Android dele.
-- Formatos: telemóvel e tablet, ao alto e deitado.
+- Formatos: telemóvel e tablet, ao alto e deitado — pontos de quebra gerais, nunca um aparelho concreto; nada espera pela sessão no tablet.
 - Línguas: PT (por "tu") e EN.
 - Média todos dentro da app.
 - Ficheiros de sessão exportados sem fios.
@@ -169,7 +169,7 @@ Atualizado: 08 dez.
 4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers, On tap a 6× por baixo do símbolo de um vizinho (teste OnTapGuide_OpensTheTablet… vermelho desde U-WC3), pílula «⤢ 2×» fantasma por trás do cartão inteiro).
 5. **Fechar On tap** — decisões OT-126..132 (Dev 08 dez, «tudo recomendado») → U-OT13 ✓ 7edcb63 (lista 94 ✅ / 0 ❌ / 42 N/A): marcador Selecionado, pincel no nome, coração «Saved», traços da Sub-row iguais, arco fora do piloto, 12 testes em falta, ⤢ sobre o sobrolho.
 6. **Visitar um lugar = Detail card + Média + Guia IA no lugar** (Dev 09 dez, comentários DC1 → DC-15..23: Listen sai, áudio e vídeo na Média, Games separador, Sub-row de Média sobre a barra, painel CTA do guia depois do herói, botão Guia na barra/meio ecrã/Mini, painel flutuante com contexto). DC2-M + DC2-G → página única DC2 `BqKkzHZhJdzX746DvSdADD` (👀 ele). Antes: conteúdo do cartão: faixa «Listen», fundo Playful, blocos, «Start the guide» no herói WP-134, perguntas sugeridas por lugar WP-135) — fecha a utilização base. DC1 maquetas Premium claro ✓ 342d32d, página `PKSfXwtCE5Snz3Y1Ppqgiz` → OK dele → doc final → Lab ~50 % → Unity 100 %.
-6b. **Formatos: tablet ao alto/deitado + telemóvel deitado** (Dev 08 dez, antes do 7): estudo Fase 0 LY1 ✓ (página aberta), Premium claro, entrada → On tap → cartão, só os layouts que mudam; prepara a sessão no tablet; Unity só depois da sessão.
+6b. **Formatos: tablet ao alto/deitado + telemóvel deitado** (Dev 08 dez, antes do 7): estudo Fase 0 LY1 ✓ (página aberta), Premium claro, entrada → On tap → cartão, só os layouts que mudam; LY-16..19 ✓ df13873. Formatos = pontos de quebra gerais telemóvel/tablet (Dev 09 dez: nada depende da sessão no tablet dele) → entram no doc final dos formatos e no Unity sem esperar.
 7. **Revisão entrada → On tap → cartão** (prints 4 estilos) + **docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review` à ordem dele. Lab ~50 % em tudo isto → avisá-lo para escolher o domínio seguinte.
 8. **Depois (rec., a confirmar com ele):** Pesquisa (`domains/search-games/`, base de percursos e jogos) → Marcadores/LOD + animações da parede (Vida da parede) → Percursos e jogos → Guia IA (com o sistema consolidado) → Tempo → Avisos RA (AR-C1/C2) → Inquéritos.
 - **Antes da sessão no tablet:** FULL + DeviceBuild na véspera (régua 6 cm, toque real, gestos).
