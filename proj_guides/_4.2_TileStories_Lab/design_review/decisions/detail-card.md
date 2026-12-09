@@ -70,6 +70,17 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-61 · Efeitos CTA do guia sempre dourados (AT-25), nunca azuis, para não se confundirem com Selecionado; rever todos os prints do guia · Dev 09 dez · comentário DC2 #6b · tab App
 - [ ] DC-62 · Nenhuma imagem da mascote fixa no código: botões, caras e painéis leem a mascote escolhida no domínio Guia IA (mudar a mascote muda em todo o lado) · Dev 09 dez · comentário DC2 #16 · guide/mascot
 - [ ] DC-63 · Média sai deste domínio para um domínio próprio «Média» (MD): estudo fundo (visualizador por tipo em vidro mais transparente que o normal, Timeline, 3D ↔ 360 por divisões, mapa na parede, grafo de fluxos) · Dev 09 dez · comentários DC2 #7-#10, geral · decisions/media.md
+- [ ] DC-64 · Tab App 1.2.4 «Botão avatar» (novo; Unity `TsAvatarButton` a partir do `GuideCapsule`): cara da mascote escolhida + aro (tempo do tour) + selo (ação/estado); S 44 · M 52 · L 64; estados CTA · a falar · pausa · a ouvir · a pensar + Selecionado · rec. · DC2-R
+- [ ] DC-65 · Toque: na cabeça do painel o botão age (começar · pausa · retomar); noutros sítios sem tour abre o painel do guia a crescer do botão (DC-43/44/45); com tour pausa/retoma · rec. · DC2-R
+- [ ] DC-66 · Avatar Selecionado = acento por trás da mascote (AT-25); painel aberto = Selecionado; CTA+Selecionado = os dois · rec. · DC2-R
+- [ ] DC-67 · Uma só cabeça do painel do guia em todo o lado: avatar + linha + minutos; flutuante = M + ⌄ no recuo da linha de cima; «You're looking at» passa à 1.ª linha do corpo; sai «Or let me show you» · rec. · DC2-R
+- [ ] DC-68 · Barra de perguntar = caixa de pesquisa da tab App, palavra `ask_bar_ph` (EN · PT) em 7.5; micro dentro, ↑ ao escrever; saem a linha solta e o micro grande · rec. · DC2-R
+- [ ] DC-69 · 1.2.7 Painel › «Recuo da linha de cima» = alvos 48 pt a 0 do topo e `--ts-space-2` dos lados (discos a 6 / 14) em todos os painéis; o Mini fica centrado · rec. · DC2-R
+- [ ] DC-70 · Sub-row subida: linha = rebordo de cima da placa (`--ts-chosen-border`), ⌄ no fim, placa 16 pt acima do botão Guia levantado · rec. · DC2-R
+- [ ] DC-71 · Barra de navegação › Realce = CTA AT-25 (face normal + luz dourada) em toda a app; Lab `nav.css .ts-hi` hoje pintado com o acento (Unity `ts-navbar__hi-face`: ver o halo) · rec. · DC2-R
+- [ ] DC-72 · Assinatura do balão de oferta em tinta com ✦ dourada; botão de texto ganha tipo CTA com a mesma luz · rec. · DC2-R
+- [ ] DC-73 · `MascotProfile` = o leitor único no Unity (id, nome, imagem, modelo; por público; o visitante pode mudar); o `url()` sai de `Mascot.uss`; teste guarda; Lab nome via `mascotName()` · rec. · DC2-R
+- [ ] DC-74 · Estrutura: `ActionDef.Opens` (chave do painel); `OverlayDef` + apresentação por formato + estado CTA; o painel do guia e a ação `"menu"` passam do AppShell para `GuideRegistrations`; item fixo no `CardNavModel` (Guia na barra) · por confirmar (limpeza entre domínios) · DC2-R
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
