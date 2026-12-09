@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DC2 · Visitar um lugar — página única</title>
+<meta name="claude:search" content="Página de decisão em português, única, do domínio Visitar um lugar numa app de histórias sobre azulejos: maqueta integrada de uma visita completa ao cartão de um lugar no telemóvel (herói, painel do guia IA, secções Sobre, Histórias, Média em mosaico com sub-barra, visualizador, modelo 3D com pontos, Jogos, Visitar, botão Guia com painel flutuante e contexto, oferta leve, Mini), decisões da Média e do Guia, e as mudanças no Editor, no código e nos dados.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:14px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:210px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.walk img{width:100%;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:220px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.ex{background:#7a6a4f;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.newel{background:#b5651d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.bad{color:#9b2c1a}.ok{color:#1f6f43}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+.bell{background:#fff7e0;border-left:4px solid #d99a00;border-radius:8px;padding:10px 14px;margin:10px 0}
+</style></head><body><main>
+<h1>DC2 · Visitar um lugar — página única</h1>
+<p class="lead">O cartão de um lugar, a Média e o Guia IA numa só visita. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças reais da tab App injetadas numa cópia limpa do Lab (nada gravado no src). ~10 min.</p>
+
+<h2>O domínio em bullets</h2>
+<ul>
+<li>Uma visita = herói → painel do guia → Sobre → Histórias → Média → Jogos → Visitar.</li>
+<li>Barra do cartão (DC-16): <b>Guide · About · Stories · Media · Games · Visit</b>; Guide 1.º e aceso; Games com estrela; sai Ouvir.</li>
+<li>Uma só entrada para a visita guiada: a cabeça do painel do guia («Tap and I'll show you …», ▶, minutos).</li>
+<li>Um só painel do guia em três sítios: depois do herói, a flutuar sobre o cartão (do botão Guide), por cima do Mini.</li>
+<li>O guia sabe onde estás (secção, bloco, imagem) e sugere perguntas desse sítio.</li>
+<li>Média = mosaico (fotos, vídeos, áudios) → Antes e agora → 3D com a média dentro → 360; Sub-row dos tipos sobe por trás da barra.</li>
+<li>Um só visualizador (imagem · vídeo · áudio).</li>
+<li>Ofertas leves do guia pelo ritmo das ofertas que já existe (máx. 3 por visita).</li>
+</ul>
+
+<div class="bell">🔔 <b>1 · «Start the guide» sai do herói</b> (mexe em DC-01 e WP-134, já decididas)
+<ul><li>O quê: a cabeça do painel do guia passa a ser a entrada única da visita e sobe por cima do pé do herói (vê-se a meio ecrã, print 1).</li>
+<li>Porquê: duas entradas juntas (herói + painel) = duas maneiras de fazer o mesmo.</li>
+<li><b>Recomendado: A · uma só entrada, a cabeça do painel</b>. Alternativa C (herói mantém o Start, painel só com perguntas) — rejeitada.</li></ul></div>
+<div class="bell">🔔 <b>2 · Estado novo na tab App: «Panel › CTA (aceso)»</b>
+<ul><li>O quê: o Painel ganha um estado com o aro e o halo dourados do botão CTA (tokens de brilho AT-43).</li>
+<li>Porquê: o painel do guia é o ponto focal do cartão; sem estado novo seria um estilo solto só do guia.</li>
+<li><b>Recomendado: sim, estado da tab App</b> (1.2.4 Components › Panel), usado aqui e onde mais um painel tenha de chamar.</li></ul></div>
+
+<h1 style="margin-top:36px">Maqueta integrada · uma visita</h1>
+<div class="walk">
+<figure><img src="dc2_visitar_lugar/i01_half.jpg" alt=""><figcaption>1 · Meio ecrã: herói + a cabeça do painel do guia (a entrada da visita)</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i02_full.jpg" alt=""><figcaption>2 · Ecrã inteiro: a cabeça e o início das perguntas, sobre o pé do herói</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i03_panel.jpg" alt=""><figcaption>3 · Painel do guia inteiro: «Try asking», «…or ask me anything», campo + micro; a barra aparece</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i04_about.jpg" alt=""><figcaption>4 · Sobre: factos, linha de vida, «Did you know?» (sem faixa «Ask Azu»)</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i05_stories.jpg" alt=""><figcaption>5 · Histórias: a história + «Stories here»</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i06_media.jpg" alt=""><figcaption>6 · Média: mosaico com filtros; Sub-row dos tipos sobe por trás da barra, «Gallery» marcado</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i07_viewer.jpg" alt=""><figcaption>7 · ▶ no vídeo: o visualizador único, legendas, tempo, faixa de miniaturas</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i08_3d.jpg" alt=""><figcaption>8 · 3D com pontos de média + «Tour the model · 4 stops»; 360 com imagem por baixo</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i09_pin.jpg" alt=""><figcaption>9 · Toca o ponto 2: a câmara voa, o vídeo num painel pequeno (dica e ⤢ saem)</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i10_games.jpg" alt=""><figcaption>10 · Jogos (estrela na barra): o quiz do lugar</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i11_visit.jpg" alt=""><figcaption>11 · Visitar + «Learn more» + «Suggest a correction» (fim do cartão)</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i12_float.jpg" alt=""><figcaption>12 · Guide a meio do cartão: o painel flutua do botão, «You're looking at · Gallery», perguntas desta imagem; o cartão não mexe</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i13_answer.jpg" alt=""><figcaption>13 · Pergunta e resposta ali mesmo, sobre a imagem à vista</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i14_offer.jpg" alt=""><figcaption>14 · Oferta leve: bolha do botão Guide sobre o que está à vista + «Not now»</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i15_mini.jpg" alt=""><figcaption>15 · Mini sem visita: a cara do Azu no lugar da cápsula</figcaption></figure>
+<figure><img src="dc2_visitar_lugar/i16_mini_open.jpg" alt=""><figcaption>16 · Toca: o mesmo painel por cima do Mini, perguntas do lugar + «Start the tour»</figcaption></figure>
+</div>
+<ul style="margin-top:10px">
+<li>Corrigido nesta maqueta: «Gallery» e «Then &amp; now» já não se tocam (espaço mínimo 12 px entre tipos); «Guide» cabe na barra (o item aceso sobe 6 px, a palavra na linha das outras); o 360 mostra a imagem; uma só barra em todos os prints (Games = estrela).</li>
+<li>Movimento: painel flutuante e bolha nascem do botão Guide e voltam a ele; Sub-row «subir» por trás da barra; visualizador cresce a partir da peça; voo da câmara no 3D «suave»; Reduzir movimento = tudo parado.</li>
+</ul>
+
+<h1 style="margin-top:36px">A Média</h1>
+<div class="dec"><b>Decisões</b><ul>
+<li>Organização → <b>Recomendado: A · Mosaico + tipos</b> (Galeria com fotos, vídeos e áudios → Antes e agora → 3D → 360) · DC-24</li>
+<li>Entrada → <b>Recomendado: Sub-row compacta a subir por trás da Média escolhida</b>; tab App 1.2.4 Sub-row ganha «Direction: Down · Up» · DC-25/26</li>
+<li>Vídeo e áudio → <b>Recomendado: um só visualizador</b> (vídeo com legendas; áudio com capítulos em lista) · DC-28/29</li>
+<li>3D → <b>Recomendado: a média dentro do modelo</b> (pontos numerados + «Tour the model», à Prezi) · DC-30</li>
+<li>Lugar pobre → <b>Recomendado: Sub-row só com ≥ 2 tipos</b>; uma foto = a do herói, sem secção · DC-32</li>
+</ul></div>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/05_audio_filter.jpg" alt=""><figcaption>Filtro «Audio»: só os áudios, ▶ toca aqui (o Mini segura-o)</figcaption></figure>
+<figure><img src="dc2_media/07_audio.jpg" alt=""><figcaption>Áudio no visualizador: leitor + capítulos em lista (DC-15)</figcaption></figure>
+<figure><img src="dc2_media/08_closed.jpg" alt=""><figcaption>Sub-row fechada (⌄): fica só a barra</figcaption></figure>
+<figure><img src="dc2_media/m_rise1.jpg" alt=""><figcaption>Movimento: a Sub-row sai de trás da barra (~220 ms)</figcaption></figure>
+<figure><img src="dc2_media/09_poor.jpg" alt=""><figcaption>Lugar só com fotos: mosaico sem filtros, sem Sub-row</figcaption></figure>
+</div><div><ul>
+<li>Galeria = toda a média solta do lugar; mosaico 1 grande + pequenas, «+N», «See all N»; filtros All · Photos · Videos · Audio só com ≥ 2 tipos.</li>
+<li>Sub-row: os tipos presentes (Gallery · Then &amp; now · 3D · 360°, os mesmos do On tap); tocar salta e marca; a marca segue o bloco à vista; fecha com ⌄, ao sair da secção ou noutra secção.</li>
+<li>Com a Sub-row aberta o pino Locate sai do canto (DC-27).</li>
+<li>Parede: cada média pode dizer a sua parte do lugar; no visualizador «Find it on the wall» acende-a.</li>
+<li>Padrões: Airbnb (mosaico), Smartify (▶ no cartão), podcasts (capítulos), Sketchfab/Matterport (pontos no modelo), Prezi/Earth Voyager (tour), Apple Fotos (filtros).</li>
+</ul></div></div>
+<h3>Opções rejeitadas</h3>
+<div class="pics">
+<figure><img src="dc2_media/o_b_blocks.jpg" alt=""><figcaption><span class="ex">B</span> Um bloco por tipo: cartão longo, Sub-row de 6 corta-se</figcaption></figure>
+<figure><img src="dc2_media/o_c_story.jpg" alt=""><figcaption><span class="ex">C</span> História em média: esconde o que há, repete o tour → fica opção «Open as: Story»</figcaption></figure>
+<figure><img src="dc2_media/o_d_stage.jpg" alt=""><figcaption><span class="ex">D</span> Tudo no 3D: só lugares com modelo; áudios sem casa → a ideia fica dentro de A</figcaption></figure>
+</div>
+<ul style="margin-top:8px"><li>Sub-row por baixo / dentro do cartão: longe do polegar, rola com o conteúdo. Radial: tapa o conteúdo e o botão Guide.</li></ul>
+
+<h1 style="margin-top:36px">O Guia no lugar</h1>
+<div class="dec"><b>Decisões</b><ul>
+<li>Painel do guia depois do herói, aceso (Panel › CTA), cabeça sobre o pé do herói → <b>Recomendado: A</b> · DC-40/41 (🔔 1 e 2)</li>
+<li>Faixa «Ask Azu» no fim de Sobre (DC-09) → <b>Recomendado: sai</b> · DC-42</li>
+<li>Botão Guide 1.º na barra, aceso, sem deformar; abre o painel a flutuar, o cartão não mexe → <b>Recomendado</b> · DC-43</li>
+<li>Meio ecrã: a cara do Azu flutua em baixo à esquerda (espelho do pino) quando a cabeça sai de vista → <b>Recomendado: A</b> · DC-44</li>
+<li>Mini sem visita: a cara do Azu no lugar da cápsula → <b>Recomendado</b> · DC-45</li>
+<li>Contexto e perguntas: bloco à vista → secção → lugar → 2 genéricas → <b>Recomendado</b> · DC-46/47</li>
+<li>Ofertas leves: bolha do botão Guide, ritmo das ofertas (1.ª após 3 min, máx. 3, 3 «Not now» param) → <b>Recomendado</b> · DC-48</li>
+</ul></div>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_guia/a_typing.jpg" alt=""><figcaption>A escrever: o painel por cima do teclado; ↑ enviar no lugar do micro</figcaption></figure>
+<figure><img src="dc2_guia/a_listen.jpg" alt=""><figcaption>A ouvir: micro aceso, anel a pulsar, «Tap the mic again to stop»</figcaption></figure>
+<figure><img src="dc2_guia/a_answer.jpg" alt=""><figcaption>Resposta no próprio painel + 3 seguimentos</figcaption></figure>
+<figure><img src="dc2_guia/a_tour.jpg" alt=""><figcaption>Visita a correr: a cabeça passa a ⏸ «Stop 1 of 10»; controlos na tira do pé (WP-123)</figcaption></figure>
+<figure><img src="dc2_guia/h_fab.jpg" alt=""><figcaption>Meio ecrã: a cara do Azu flutua em baixo à esquerda</figcaption></figure>
+<figure><img src="dc2_guia/h_float.jpg" alt=""><figcaption>Toque: o painel com «You're reading · About · Quick facts»</figcaption></figure>
+<figure><img src="dc2_guia/p_full.jpg" alt=""><figcaption>Lugar pobre: a mesma cabeça, «1 min», as 2 perguntas genéricas</figcaption></figure>
+</div><div><ul>
+<li>Prints desta secção são da lane do Guia (barra antiga: Games com ▷ e Média em carrossel); a barra e a Média certas são as da maqueta integrada.</li>
+<li>O painel reusa as peças do dock (perguntas, campo, micro, fio): não há segundo painel.</li>
+<li>Com o painel do cartão à vista, o botão Guide só foca o campo dele: nunca dois painéis.</li>
+<li>Tablet + Mini: o mesmo Mini e o mesmo botão; o painel abre por cima do Mini, nunca sobre o tablet.</li>
+<li>Oferta: nunca com o guia a falar, painel aberto ou duas vezes na mesma secção; some em 8 s; o chip abre o painel já com a pergunta.</li>
+</ul></div></div>
+<h3>Opções rejeitadas</h3>
+<div class="pics">
+<figure><img src="dc2_guia/b_panel.jpg" alt=""><figcaption><span class="ex">B</span> Tinta escura sobre a imagem: deixa de ser o painel do guia, pesa no cartão claro</figcaption></figure>
+<figure><img src="dc2_guia/c_panel.jpg" alt=""><figcaption><span class="ex">C</span> Start no herói + painel só com perguntas: duas entradas</figcaption></figure>
+<figure><img src="dc2_guia/h_hdr.jpg" alt=""><figcaption><span class="ex">B</span> Botão no cabeçalho: aperta o cabeçalho, longe do polegar</figcaption></figure>
+</div>
+
+<h1 style="margin-top:36px">No Editor</h1>
+<ul>
+<li>Sem tab nova. A tab App ganha 2 valores: Panel › estado «CTA (lit)»; Sub-row › Direction Up.</li>
+<li>A média do lugar vive em 3.3.4 (a lista = a ordem do mosaico); as perguntas de um bloco no próprio bloco (3.3.6), as do lugar em 3.3.7.</li>
+<li>O guia no cartão em 4.3 › The guide on a card (substitui Start the guide + Guide block + linhas DC-09).</li>
+<li>Fluxos: um ponto no 3D = 3.3.6 › 3D Model › Media inside › + Point › parte + média (4 cliques); perguntas de um bloco = abrir o lugar › o bloco › escrever (2 cliques).</li>
+</ul>
+<div class="tree">▸ 0 Editor tools   ▸ 2 Marker Config   ▸ 5 Library   ▸ 6 Experiences   ▸ 8 Languages &amp; Terms   ▸ 9 Publish
+▾ 1 App
+  ▾ 1.2 Styles › 1.2.4 Components
+      Panel › <span class="new">State «CTA (lit)»                 aro + halo dourados (tokens AT-43), como o botão CTA</span>
+      Sub-row › <span class="new">Direction                       Down · Up</span>
+▾ 3 Places
+  ▾ 3.3 A POI
+    ▾ 3.3.4 Media                         <span class="chg">a lista da média do lugar: foto · vídeo · áudio (+ capítulos) · parte do lugar</span>
+    ▾ 3.3.6 Card
+      ▾ a block
+          <span class="new">Questions about it               1-3 perguntas (língua · público); vazio = as do lugar</span>
+    ▾ 3.3.7 Guide script
+        Suggested questions               <span class="chg">lidas pelo painel do guia (cartão, flutuante, Mini)</span>
+▾ 4 Detail Card
+  ▾ 4.1 Card
+      <span class="new">Mini player › The guide's button with no tour     CTA (by default) · Hidden</span>
+  ▾ 4.2 Sections
+      The sections (list)                <span class="chg">Guide · About · Stories · Media · Games (star) · Visit</span> · <span class="del">Listen</span>
+  ▾ 4.3 Blocks
+    ▾ The guide on a card                <span class="chg">(era: Start the guide · Guide block)</span>
+        <span class="new">The guide's panel                Over the hero's foot (by default) · After the hero · Hidden</span>
+        <span class="new">Its look                         lit (by default) · Ink over the picture</span>
+        <span class="new">Questions shown                  0-3 (3)</span>
+        <span class="new">«Or ask» field and mic           Shown · Hidden</span>
+        <span class="del">Guide block · Suggested questions on the card · How many</span>
+    ▾ Each block kind
+        Gallery › Look                   <span class="chg">Mosaic por omissão</span>
+        <span class="new">Gallery › Kind filters           Auto (2+ kinds) · Off</span>
+        <span class="new">Gallery › Open as                Viewer · Story</span>
+        <span class="new">3D Model › Media inside          points (part, media)</span>
+        <span class="new">3D Model › Tour                  On · Off</span>
+        Audio Guide                      <span class="chg">deixa de ser bloco do cartão: é um áudio da Galeria</span>
+  ▾ 4.6 Card Controls
+      <span class="new">The Guide button                 Opens the guide's panel over the card (by default) · Goes to the guide's panel</span>
+      <span class="new">The Guide button on a Half card  Floating at the foot (by default) · In the header · Hidden</span>
+      <span class="new">Media Sub-row                    Shown with 2+ kinds · Off</span>
+      Picture viewer · Video player      <span class="chg">→ Media viewer (imagens, vídeos, áudios)</span>
+▾ 7 Guide
+  ▾ 7.4 The mascot speaks up
+      The mascot's offers                <span class="chg">+ «Ask about what you're reading» (usa How often)</span>
+  ▾ 7.5 Ask the mascot
+      Knowledge › App context            <span class="chg">+ onde no cartão: secção, bloco, imagem à vista, paragem, passo da visita</span>
+2 Marker Config › 2.7 On tap: os tipos da Média = os da Sub-row do cartão (um só conjunto)</div>
+
+<h1 style="margin-top:36px">Na estrutura do código</h1>
+<ul>
+<li>Um painel do guia (<code>GuidePanelView</code>), três sítios; reusa as peças do dock.</li>
+<li>Pedir: <code>AskContextRule</code> (pura: ecrã → contexto) e <code>SuggestedAsksRule</code> (pura: contexto → até 3 perguntas); até o Ask chegar (M15), perguntar abre o painel do guia (AR-12).</li>
+<li>Média: uma lista por lugar; <code>PictureViewer</code> → <code>MediaViewer</code>; Sub-row «Up» por trás de <code>NavBarView</code>; pontos do 3D projetados no ecrã a cada frame (spike de UI projetada).</li>
+<li>Ofertas: um registo novo no <code>UnpromptedRegistry</code>; o gestor decide quando.</li>
+</ul>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album · AppShell · DevTools · Feedback · Find · Games · Geo · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime
+▾ Card/Runtime/
+  ▾ Data/CardConfigData.cs                <span class="chg">BlockInstanceData.asks</span>
+  ▾ Blocks/
+    ▾ Media/
+        GalleryBlockView.cs               <span class="chg">mosaico, fotos + vídeos + áudios, filtros</span>
+        ModelTurntableBlockView.cs        <span class="chg">pontos de média + tour</span>
+        <span class="new">ModelPointsRule.cs                pontos → ecrã; ordem do tour</span>
+    ▾ Guides/AudioGuideBlockView.cs       <span class="chg">o leitor fica; o bloco sai do cartão</span>
+    ▾ About/HeaderBlockView.cs            <span class="chg">sem «Start the guide» (vai para a cabeça do painel)</span>
+  ▾ Elements/PictureViewer.cs             <span class="chg">→ MediaViewer.cs (imagem · vídeo · áudio)</span>
+  ▾ Navigation/
+      BuiltInFamilies.cs                  <span class="chg">Guide 1.º; sem Listen; Play → Games</span>
+    ▾ Screen/
+        NavBarView.cs · NavController.cs  <span class="chg">Média abre a Sub-row</span>
+        <span class="new">MediaSubRowSlot.cs                a Sub-row por cima da barra, o tipo à vista</span>
+  ▾ Sheet/Screen/PoiCardSheetView.cs      <span class="chg">o painel do guia depois do herói; botão Guide a meio ecrã</span>
+▾ Guide/Runtime/
+  ▾ Data/GuideDocument.cs · GuideScript.cs   <span class="chg">AskSettings (card_panel, questions_shown, offer_on_card) · asks</span>
+  <span class="new">▾ Ask/
+      AskContext.cs · AskContextRule.cs · SuggestedAsksRule.cs
+    ▾ Screen/GuidePanelView.cs · GuidePanel.uss</span>
+  ▾ Mascot/Screen/GuideCapsule.cs         <span class="chg">rosto CTA sem visita (Mini, meio ecrã)</span>
+  ▾ Tour/Screen/GuideOptionsSheet.cs      <span class="chg">Questions ligado a SuggestedAsksRule</span>
+  GuideRegistrations.cs                   <span class="chg">+ oferta «card.ask»</span>
+▾ Services/Runtime/Ui/Components/
+    Nav/TsNavBar.cs                       <span class="chg">item Guide aceso; o rótulo do item aceso na linha dos outros</span>
+    Nav/SubRowView.cs · Nav.uss           <span class="chg">direção Up</span>
+    <span class="new">Panel › estado CTA (TsHalo)</span>
+
+lab_src/src/
+▾ components/ nav.js <span class="chg">(subRow up; item aceso)</span> · surfaces <span class="chg">(Panel CTA)</span>
+▾ card/       sections.js <span class="chg">(Guide · … · Games · Visit)</span> · controls.js <span class="chg">(Sub-row da Média, Locate sai)</span> · blocks.js <span class="chg">(audio_guide fora)</span> · mini-player.js <span class="chg">(rosto CTA)</span>
+▾ media/      gallery.js <span class="chg">(mosaico, tipos, visualizador vídeo + áudio)</span> · <span class="new">model-points.js</span>
+▾ guide/      <span class="new">place-panel.js · place-panel.css</span> · hero-start.js <span class="chg">(vai para a cabeça)</span> · dock.js <span class="chg">(peças reusadas)</span> · tour.js <span class="del">(bloco Guia)</span>
+▾ agent/      agent.js <span class="chg">(agContext: onde no cartão)</span>
+▾ world/      guide-button.js <span class="chg">(botão a meio ecrã)</span></div>
+
+<h1 style="margin-top:36px">Nos dados</h1>
+<ul>
+<li><b>Framework</b>: Gallery <code>mosaic</code>, filtros <code>auto</code>, Sub-row <code>min_kinds 2</code>, tour <code>on</code>; famílias Guide 1.º, sem <code>listen</code>, <code>play</code> = Games; guia: painel <code>over_hero</code>, 3 perguntas, campo, botão a meio ecrã <code>floating</code>, Mini CTA; 2 perguntas genéricas nas palavras do Guia.</li>
+<li><b>App</b>: <code>card.json › navigation.sections</code>; <code>guide.json › ask.generic_asks</code> (opcional).</li>
+<li><b>Parede</b>: <code>places/&lt;id&gt;.json › media[]</code> (ids, por ordem) · <code>card.blocks[model_3d].points[] {part|at, media}</code> · <code>card.blocks[i].asks[]</code> · <code>tour.asks[]</code>; registos <code>Data/media/&lt;home&gt;.json</code> <code>{id, kind: picture|video|audio, file, caption, credit, length, chapters[], part}</code>; ficheiros em <code>Content/Media/&lt;home&gt;/</code>.</li>
+<li><b>Visitante</b>: nada novo (progresso do áudio = Mini; ritmo das ofertas = gestor da visita).</li>
+<li><b>Enviado ao agente</b> (nada gravado): <code>{screen, stop, place, section, block{id,kind,title}, media{id,kind,caption,year}, tour{on,step}, audience, lens, language}</code>.</li>
+<li>Migração: Audio Guide de cada lugar → registo de áudio com capítulos; vídeo da história → registo de vídeo.</li>
+</ul>
+<div class="tree">Assets/
+▾ Framework/
+    Card/Runtime/… CardOptions           gallery.look <span class="chg">mosaic</span> · gallery.filters <span class="new">auto</span> · nav.media_subrow.min_kinds <span class="new">2</span> · model_3d.tour <span class="new">on</span>
+    Guide/Runtime/Data/GuideDocument.cs  ask.<span class="new">card_panel "over_hero" · questions_shown 3 · field true · half_button "floating" · mini_cta true</span>
+    Guide/Runtime/Words/Guide.words.json <span class="new">ask_generic_1 · ask_generic_2 · ask_cta_line «Tap and I'll show you {place}»</span>
+▾ Apps/LivingRoom/
+  ▾ Data/
+      card.json                          navigation.sections <span class="chg">(Guide 1.º; sem listen; play = Games)</span>
+      <span class="new">guide.json                         ask.generic_asks[] (opcional)</span>
+    ▾ places/
+        painting.json                    <span class="new">media[]</span> · card.blocks[model_3d].<span class="new">points[]</span> · card.blocks[i].<span class="new">asks[]</span> · tour.asks[]
+    ▾ <span class="new">media/painting.json               { id, kind, file, caption, credit, length, chapters[], part }</span>
+  ▾ Content/Media/<span class="new">painting/</span>            os ficheiros</div>
+
+<h1 style="margin-top:36px">O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Lab: <code>guide/place-panel.js</code> (painel no cartão, flutuante, Mini); Guide 1.º na barra; Galeria em mosaico + visualizador vídeo/áudio; Sub-row Up + Locate a sair; pontos e tour no 3D; Listen fora, Games; oferta no gestor; sai o bloco Guia e o Start do herói.</li>
+<li>Unity: <code>Guide/Runtime/Ask/</code> (regras puras + testes EditMode) + <code>GuidePanelView</code>; <code>MediaViewer</code>; <code>GalleryBlockView</code> mosaico; <code>MediaSubRowSlot</code> + <code>SubRowView</code> Up; <code>ModelPointsRule</code> (spike); <code>TsNavBar</code> item Guide; Panel CTA; dados <code>Data/media/</code> + <code>asks</code>.</li>
+<li>Depois da aprovação: <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, plano Unity.</li>
+</ul>
+
+<h2>Verificação de design (Premium claro, prints da maqueta)</h2>
+<table><tr><th>#</th><th>Verificação</th><th>Medido</th></tr>
+<tr><td>1</td><td>Contraste ≥ 4,5:1 nos chips e legendas (píxeis reais do print)</td><td class="ok">medido nos píxeis dos prints (fundo = a cor mais comum na caixa da palavra): chips do painel e do flutuante 10,1 · «Try asking» / «…or ask» / «3 min · Azu» 11,5 · «You're looking at» 9,9 · palavras da Sub-row 14,5-17,9 · filtros 13,4-16,7 · etiqueta «Video · 0:55» 14,6 · «Audio · 3:11» 5,5 (o mais baixo) · barra 6,8 (Media escolhida) a 9,6 · legenda do vídeo 19,8 · oferta 18,0 / chip 10,1 · painel do ponto 11,5. Os 5 valores &lt; 4,5 do script eram palavras tapadas (atrás do painel ou da bolha) ou o 3.º chip fora do ecrã, não legíveis por desenho</td></tr>
+<tr><td>2</td><td>Alvos ≥ 44 pt</td><td class="ok">tipos da Sub-row 48 × 56 · pontos do 3D 44 · ▶ 44 · micro 52 · chips 44 · cara do Azu 52 / 44 (Mini)</td></tr>
+<tr><td>3</td><td>Nada tapado</td><td class="chg">nada desta maqueta (o painel flutuante e o ponto do 3D afastam o pino, a dica e o ⤢). Visto de outro domínio (fluxo do cartão, I6 em <code>card/chrome.js › cardFoot</code>): com o pino Locate por cima da barra, a faixa do pé sobe até ao pino e deixa ~80 px vazios por cima da barra (prints 4, 5, 10, 11, 14) → rec.: pino ao lado da barra ou a faixa só por trás da barra · ainda: a ecrã inteiro no topo a barra só aparece depois do herói (print 2), e o nome do marcador atravessa a folha no Mini (DC-C1)</td></tr>
+<tr><td>4</td><td>Só peças da tab App</td><td class="ok">navBar, subRow, iconButton, media, badge, chip, chipRow, openRow, progress, panel, field, bubble, a cápsula · <b class="newel">NOVO</b> Panel › CTA (aceso); Sub-row › Direction Up</td></tr>
+<tr><td>5</td><td>Uma só maneira</td><td class="ok">uma entrada para a visita; um painel do guia; um visualizador; uma barra</td></tr>
+</table>
+</main></body></html>
