@@ -124,8 +124,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-115 · Em pausa a gravação inteira fica em tinta; ao ouvir, a parte já tocada pinta-se a dourado · aplicado U-DC6
 - [x] DC-116 · «Lines» (1-3 linhas da barra) é uma linha só de leitura no Editor · aplicado U-DC6
 - [x] DC-117 · Barras da onda: as que couberem (uma por 0,2 do alvo de toque) · aplicado U-DC6
+- [ ] DC-119 · O guarda UiKit dá ao `TsAvatarButton.cs` uma tolerância de 1 (a escala da cara vem da voz em cada frame, como o `UiEffectDriver`) · rec. · U-DC7
+- [ ] DC-120 · Apagar `card_glass.png` (+ .meta): nada o usa desde o DC-10 · rec. · próxima limpeza
+- [ ] DC-121 · Tolerância do `CardTokens.uss` desce de 97 para 94 · rec. · U-DC7
+- [ ] DC-122 · 3 testes da etiqueta do Locate ficam ignorados (Locate desligado por omissão); saem com o Locate no U-DC11 · rec.
+- [ ] DC-123 · Teste de janela real da linha «Bar Actions» no U-DC8 · rec.
+- [ ] DC-124 · `CardGalleryTests` muito lentos (~27 min) → próxima revisão de testes · rec.
 
 ## Conflitos / por confirmar
+- [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
 - [ ] DC-C1 · Fora do domínio (registado, não corrigido aqui): os marcadores da parede veem-se através da folha no ecrã inteiro (fantasma «The Ribeira Palace» + coroa) → world container / WP-138 · rec. · DC1 · —
 - [ ] DC-C2 · Fora do domínio: no Playful a face à mão de alguns botões e linhas tapa as palavras («Suggest a correction», «Up next») → estilos / L-DC4 · rec. · DC1 · components/frames.js
