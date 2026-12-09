@@ -191,6 +191,32 @@ namespace TileStories.Tests
             Assert.IsFalse(Panels.ShowsMini);
         }
 
+        // U-DC10 cleanup: the bar slides out after a show, and its lit Guide item (raised above the bar) goes with it -- never an arc left
+        // over the guide's Mini
+        [UnityTest]
+        public IEnumerator AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet([Values(390, 820)] int width)
+        {
+            using (new CardTestInput.FixedGameViewSize(width, width == 390 ? 844 : 1180))
+            {
+                yield return Frames(4);
+                yield return Open(Painting, SheetStopRule.Stop.Full);
+                yield return OpenThePanel();
+                Assert.IsTrue(Run(CardShowActions.ShowMedia, Painting, Gallery, "0", "0.3,0.35", Says));
+                yield return UntilShown();
+                string tag = (width == 390 ? "phone" : "tablet");
+                yield return Print("bar_after_show_" + tag);
+                var hi = Sheet.Slots.Bar.Drawing.Hi;
+                Assert.IsTrue(Panels.ShowsMini, "precondition: the guide's Mini stands where the bar was");
+                Assert.AreEqual(Visibility.Hidden, hi.resolvedStyle.visibility, "the bar's lit Guide item goes with the bar: no arc over the Mini");
+                Assert.IsFalse(Sheet.Guide.IsShown && Sheet.Guide.Button.worldBound.Overlaps(Panels.Floating.worldBound), "nor the floating Guide button");
+                // - Up brings the chat back, and the bar with its lit item
+                yield return Tap(Panels.Floating.Up);
+                yield return CardTestInput.EffectsDone();
+                Assert.AreNotEqual(Visibility.Hidden, Sheet.Slots.Bar.Root.resolvedStyle.visibility, "the bar is back when the Mini goes");
+                SelectionEventBus.Clear();
+            }
+        }
+
         // ---- the visual walk (prints only; behaviour is the tests above) ----
 
         private static string Look(string style, string mode)

@@ -78,7 +78,18 @@ namespace TileStories.Card
         // The host's say whether the floating Guide may show at all (4.6 > The Guide button on a Half card: Floating | Hidden; DC-50)
         public Func<bool> GuideButtonOn { get; set; }
         // The guide's own control stands at the card's foot (the guide's Mini while it shows, DC-85): the floating Guide steps aside
-        public bool GuideHeld { get => _guideHeld; set { if (_guideHeld == value) return; _guideHeld = value; PlaceLocate(); } }
+        public bool GuideHeld
+        {
+            get => _guideHeld;
+            set
+            {
+                if (_guideHeld == value) return;
+                _guideHeld = value;
+                // - the guide's Mini stands where the bar was: the bar goes with its raised, lit Guide item (it peeked above the Mini as an arc)
+                if (Slots.Bar?.Root != null) Slots.Bar.Root.style.visibility = value ? Visibility.Hidden : StyleKeyword.Null;
+                PlaceLocate();
+            }
+        }
         private bool _guideHeld;
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }

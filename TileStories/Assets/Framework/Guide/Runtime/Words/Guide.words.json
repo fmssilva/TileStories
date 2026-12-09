@@ -3735,6 +3735,27 @@
       "lab": []
     },
     {
+      "key": "ask_offer_lead_1",
+      "owner": "n:guideon",
+      "where": "The offer over the Guide button: the guide's warm line over the question (DC-48); a section takes one of the two lines.",
+      "cells": [{"key": "en", "value": "Curious about this? Ask me."}, {"key": "pt", "value": "Tens curiosidade? Pergunta-me."}],
+      "lab": []
+    },
+    {
+      "key": "ask_offer_lead_2",
+      "owner": "n:guideon",
+      "where": "The offer over the Guide button: the guide's other warm line over the question (DC-48).",
+      "cells": [{"key": "en", "value": "Something caught your eye? Ask me."}, {"key": "pt", "value": "Alguma coisa te chamou a atenção? Pergunta-me."}],
+      "lab": []
+    },
+    {
+      "key": "ask_offer_notnow",
+      "owner": "n:guideon",
+      "where": "The offer over the Guide button: the text button that sends it away (DC-48).",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": []
+    },
+    {
       "key": "ask_generic_1",
       "owner": "s7ask",
       "where": "A generic suggested question every place may offer last (DC-46, DC-49); the app's own list replaces both.",

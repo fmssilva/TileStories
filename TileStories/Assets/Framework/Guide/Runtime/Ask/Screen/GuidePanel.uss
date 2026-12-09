@@ -38,3 +38,8 @@
 
 /* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */
 .guide-panel--collapsed > .guide-panel__head { margin-bottom: 0; }
+
+/* The question over the Guide button (U-DC10; DC-48, DC-72): the guide's signature in ink with a gold star; the question's chip on its own row */
+.ts-bubble.ask-offer .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }
+.ts-bubble.ask-offer .ts-bubble__who { color: var(--ts-ink); }
+.ts-bubble.ask-offer .ts-bubble__acts { flex-direction: column; align-items: flex-start; }

@@ -47,6 +47,8 @@ namespace TileStories.AppShell
         public GuidePanelView Main { get; }
         public GuidePanelView OnCard { get; }
         public GuidePanelView Floating => _floating;
+        // The question over the Guide button (U-DC10)
+        public CardAskOfferView Offer { get; } = new CardAskOfferView();
         // Folded into the guide's Mini while it shows (GuideShowRule)
         public bool ShowsMini => _mini;
 
@@ -80,6 +82,16 @@ namespace TileStories.AppShell
                 if (on) OnCard.Show(StateFor(card.ShownPoiId, true));
             }
             SyncFloating((panelOpen || _mini) && CardUp, sheet);
+            // - DC-48: the question over the Guide button; a tapped one waits for the panel it opened
+            if (sheet != null && card != null)
+            {
+                var player = Tour?.Voice?.Player;
+                bool speaking = (player != null && player.Speaking) || Tour?.Runner?.Playing == true;
+                // - a card with no section in view yet is one section: the place
+                string section = CardUp && card.ShownPoiId != null ? card.WhatIsInView().Section ?? card.ShownPoiId : "";
+                Offer.Sync(sheet, AppUnprompted.Host, () => StateFor(card.ShownPoiId, true), section, CardUp, speaking, panelOpen, _mini);
+                if (_floating != null) Offer.PutPending(_floating);
+            }
             if (sheet != null) sheet.GuideHeld = _mini && CardUp;
             if (mainShown) Main.Show(StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false));
         }

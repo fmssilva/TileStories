@@ -497,8 +497,8 @@
     },
     {
       "key": "family_play",
-      "en": "Play",
-      "pt": "Jogar"
+      "en": "Games",
+      "pt": "Jogos"
     },
     {
       "key": "family_visit",
@@ -854,11 +854,6 @@
       "key": "nav_facet_clear",
       "en": "Clear",
       "pt": "Limpar"
-    },
-    {
-      "key": "hero_listen",
-      "en": "Listen, {0}",
-      "pt": "Ouvir, {0}"
     },
     {
       "key": "facts_category",
