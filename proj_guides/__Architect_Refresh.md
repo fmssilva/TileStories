@@ -147,7 +147,8 @@ Atualizado: 08 dez.
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 aberta (LY-01..15 rec.; ficheiros por commitar: o commit do worker foi recusado pelo classificador → ele decide) |
 | Visitar um lugar DC2 · `BqKkzHZhJdzX746DvSdADD` | 👀 aberta (cartão + Média + Guia, DC-15..53; 2 🔔) — substitui a DC1 |
 | Detail card DC1 · `PKSfXwtCE5Snz3Y1Ppqgiz` | comentada → DC2 |
-| Guia no lugar DC2-R · `Sge1rbJQTUqt6S1FLdVCv8` | 👀 aberta (Botão avatar, uma barra, margens, CTA dourado, botão → ação → painel; DC-64..74) — substitui a parte Guia da DC2 |
+| Guia no lugar DC2-S · `Cj8oa4TmUoUZnn7Pfbmp8E` | 👀 aberta (micro tocar/segurar, conversa → Mini, meio ecrã sem barra, Sub-row padrão, Enter, marcador sempre guiado; DC-83..90) |
+| Guia no lugar DC2-R · `Sge1rbJQTUqt6S1FLdVCv8` | ✅ comentada → DC2-S; era: aberta (Botão avatar, uma barra, margens, CTA dourado, botão → ação → painel; DC-64..74) — substitui a parte Guia da DC2 |
 | Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 aberta (16 maquetas sobre a câmara 07d57e7; estudo MD1 9d1e50e; MD-01..23) |
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
 | Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
