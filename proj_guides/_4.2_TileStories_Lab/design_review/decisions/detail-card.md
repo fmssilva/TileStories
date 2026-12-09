@@ -1,4 +1,5 @@
 # Cartão de detalhe — o conteúdo do cartão (DC)
+Comentários lidos até 2026-12-09T07:17:11Z (página DC1 PKSfXwtCE5Snz3Y1Ppqgiz).
 Limites: o corpo do cartão: herói (imagem, título, parallax e esvair), blocos (texto, média, factos, tempo, «Listen», perguntas sugeridas, ligações), ordem, rolagem, fundo por estilo, estados vazios. Fora: o fluxo do cartão (estados, cabeçalho, barra de secções, Mini, tablet → wall-panel.md WP-110..136), o guia no cartão (GuideCardStrip → WP-116/123..125), a pesquisa. Cartão no ecrã e glossário → card.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_review/dc1_detail_card.html` (prints `dc1/`).
 
@@ -17,6 +18,17 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-12 · Tempo no cartão: a linha de vida dentro dos Factos (built · lost · today; cada ponto leva a parede a esse ano); o bloco Linha do tempo só quando o lugar o tem · rec. (mantido) · DC1 · quick_facts.o.life
 - [ ] DC-13 · Estados vazios: secção sem blocos não aparece; a barra de secções só com ≥ 2 secções com conteúdo e ≥ `min_blocks`; lugar pobre (texto + 1 foto) = herói + Sobre + prateleira de histórias (se houver) + pé, sem barra · rec. · DC1 · card/sections.js barAfterHero
 - [ ] DC-14 · Fim do cartão = o pé «Learn more» (ligações do lugar, 3.3.6 › Learn more) + «Suggest a correction» · «Add something»; sai o «You have reached the end» (vinha do Next Up) · rec. · DC1 · feedback foot
+
+### Comentários DC1 (09 dez) — o domínio passa a «Visitar um lugar»: cartão + Média + Guia no lugar
+- [ ] DC-15 · «Listen» sai do herói e deixa de ser secção de 1.º nível; o áudio vai para dentro da Média (ver DC-17); capítulos em lista como hoje · Dev 09 dez (comentários DC1) · card/hero.js, card/blocks
+- [ ] DC-16 · Secções do cartão: Guia · Sobre · Histórias · Média · Jogos · Visitar (sai Ouvir; «Play» = jogos; vídeos e áudios = Média) · Dev 09 dez (comentários DC1) · card, nav
+- [ ] DC-17 · Média junta imagens, vídeos, áudios, antes/depois, galeria, 3D e 360; maqueta com opções de organização interessante e interativa (ex.: fotos e vídeos dentro do modelo 3D, tipo apresentação Prezi; ideias de outras apps) · Dev 09 dez (comentários DC1) · card/media
+- [ ] DC-18 · Barra de navegação do cartão: Média escolhida e subida abre uma Sub-row compacta para cima da barra com os tipos de Média; «Games» pode ser separador da barra · Dev 09 dez (comentários DC1) · nav (NB), Sub-row (tab App 1.2.4)
+- [ ] DC-19 · Painel CTA do guia logo depois do herói, o cartão mais atrativo: Azu + linha «toca para o guia te levar a conhecer <lugar>» (tocável), exemplos de perguntas, «ou pergunta e conversa», barra de escrita + micro · Dev 09 dez (comentários DC1) · guide, card
+- [ ] DC-20 · Botão Guia na barra do cartão (ecrã inteiro), flutuante no meio ecrã, no Mini (tablet + Mini ou só Mini) também quando o tour não corre (= CTA); tocar a meio do cartão abre o painel do guia a flutuar a partir do botão, sem levar o cartão para o painel CTA (o visitante não perde o sítio) · Dev 09 dez (comentários DC1) · guide, nav, Mini
+- [ ] DC-21 · O guia sabe onde o visitante está na app (secção, imagem à vista) e manda esse contexto ao agente; sugestões de perguntas orientadas a esse sítio (ver o que o Unity Guide já faz) · Dev 09 dez (comentários DC1) · guide/ask
+- [ ] DC-22 · Ao longo da leitura o CTA do guia é oferecido de forma simples, clara e wow · Dev 09 dez (comentários DC1) · card, guide
+- [ ] DC-23 · Confirmar no Unity a barra de navegação a deformar conforme a tab App · Dev 09 dez (comentários DC1) · NB (Unity)
 
 ## Rejeitado / substituído
 
