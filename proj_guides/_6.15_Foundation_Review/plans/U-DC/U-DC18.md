@@ -80,3 +80,6 @@ Azu is in one place at a time; every other place of his shows the empty slot (th
 
 ## Report
 round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC18/` + XML.
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-01 one Azu on every card screen: the bar Guide item and the Mini face show ✦ when Azu is elsewhere (MascotPresence clients).

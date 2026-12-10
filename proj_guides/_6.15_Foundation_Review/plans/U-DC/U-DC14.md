@@ -77,3 +77,6 @@ One component lights the sentence being said in any text: a continuous band per 
 
 ## Report
 round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC14/` + XML + the API spike's finding.
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-07 dark: head band ~28 % (done in ReadAlongBandRule, a5fe80d); check the Playful-dark tail (34 %, 4.44:1) on real pixels; 30 % if it fails.

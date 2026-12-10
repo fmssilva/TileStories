@@ -32,13 +32,14 @@ Lei: `design_review/decisions/detail-card.md` (DC-01..229, aceites 10 dez). Dese
 | U-DC20 · O Azu no cartão | [U-DC20](U-DC/U-DC20.md) | L | motor + pele | U-DC15, 18, 19 (17 para o Premium olhar) | motor já · pele após LY2 |
 | U-DC11 · Marcador sempre guiado + moldura no mundo | [U-DC11](U-DC/U-DC11.md) | M | motor + pele | U-DC15 (17 para `world_move`) | motor já · pele após LY2 |
 | U-DC21 · O Azu na parede | [U-DC21](U-DC/U-DC21.md) | L | motor + pele | U-DC11, 18, 19, 20 | motor já · pele após LY2 |
+| U-DC22 · Acertos LY2 do cartão + formatos do domínio | (LY2-03/04/05/13/14/17, `decisions/layouts.md`) | S | pele | U-DC13, 15 | após LY2b · com o bloco Formatos (LY-15) |
 
 ## Ordem, paralelo e portas
 - Ordem (DC-228): U-DC12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 11 → 21. O spike não trava nada (DC-227): U-DC13 nasce com o interruptor Calmo/poupança; os números do tablet só mudam omissões.
 - U-DC15 é a base de U-DC16/17/20/11/21 e do M15 (agente). U-DC18 antes de U-DC20 (o Azu sai do botão). U-DC19 antes de U-DC20 (poses).
 - **Um dono do Unity de cada vez** (um bloco a construir; um só processo pesado). Ao lado podem correr: leituras, estudos, prints do Lab, revisão de pacotes. U-DC19 (só dados + regra pura + Editor) pode trocar de lugar com U-DC16/17 se um deles esperar.
 - **Porta motor:** dados, regras puras, ligações, linhas do Editor e testes podem começar já (todos os pacotes).
-- **Porta pele:** a pele (tokens, cores, formas, prints finais) só depois de ele validar os prints de confirmação LY2 (Premium/Playful × claro/escuro × telemóvel/tablet × ao alto/deitado; plano preparado por outro agente). Cada pacote com pele diz: «Look source = os prints LY2 validados, quando existirem; até lá, as imagens DC3».
+- **Porta pele (10 dez):** LY2 validada no geral (LY2-12); as notas LY2-13..18 vão para a LY2b (maqueta) e para os pacotes (secção «LY2 notes»); ecrãs sem notas já são fonte do look. Antes: a pele (tokens, cores, formas, prints finais) só depois de ele validar os prints de confirmação LY2 (Premium/Playful × claro/escuro × telemóvel/tablet × ao alto/deitado; plano preparado por outro agente). Cada pacote com pele diz: «Look source = os prints LY2 validados, quando existirem; até lá, as imagens DC3».
 - A referência é a maqueta aprovada (prints do doc DC3, depois LY2), nunca o Lab (decisão dele, 10 dez). Tokens novos (Live, leitura, moldura) entram como tokens «Unity à frente» com o ID DC (`ThemeTableImport.UnityAdds` + `design_review/unity_ahead_tokens.md`); nenhum trabalho no Lab.
 
 ## Fora daqui (entregas a outros domínios)

@@ -88,3 +88,6 @@ Playful: when the guide shows a picture's detail, Azu leaves his button, sits on
 
 ## Report
 round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC20/` + XML + the gestures-list question.
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-06 AzuPlacement: header and nav bar are obstacles; no free place → standing beside the picture (DC-195).

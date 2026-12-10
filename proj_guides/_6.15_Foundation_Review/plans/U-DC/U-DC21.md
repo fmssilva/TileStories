@@ -74,3 +74,6 @@ On the AR wall the guide leaves home and walks on the wall's plane to beside the
 
 ## Report
 round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC21/` + XML.
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-08 Azu in the world: on-screen height ≥ 56 pt (world scale only raises it).

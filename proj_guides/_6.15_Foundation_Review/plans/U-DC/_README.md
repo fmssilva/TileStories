@@ -57,3 +57,6 @@ Read this first, then your block's packet, end to end. Master plan (order, gates
 
 ## Nav bar (LY2-15, dev 10 dez)
 - The card's nav bar is the one Unity already has (it deforms around the selected item, the item rises). Never restyle it from a mockup; only the AI/Guide item changes (DC-118, DC-192).
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- Every skin block compares its prints with the LY2 prints, screen by screen and look by look (LY2-09); LY2-15 nav bar note above.

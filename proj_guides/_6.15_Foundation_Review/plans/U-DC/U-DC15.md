@@ -111,3 +111,7 @@ Everything showable gets one address (a text path), one registry of resolvers (e
 
 ## Report
 round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC15/` + XML + the path grammar as built (one line per prefix).
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-16 gold bar 8 pt from the content (done in ShowFrameRule.BarGap, da7551e).
+- LY2-04 phone landscape: «Showing you» moves to the foot-left (the Mini's place, LY-11); the sheet is all for the picture.

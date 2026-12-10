@@ -113,3 +113,8 @@ round-close + the ID checklist (each ID → the print or test that shows it) + t
 - Veil blur frozen by default: blur once on open (2nd PanelSettings → RenderTexture, disable, show in an Image); live only if content under the veil moves; saving = no blur, denser glass.
 - Saving: `DeviceTier.Low` or Calm → no rest comet, lights stopped (comets only in active states, DC-154); Reduce Motion = today's CTA rim, lights stopped.
 - A code-built material layer needs a background, or UITK makes no mesh and the material paints nothing.
+
+## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
+- LY2-02 Playful: ask bar falls back to the short phrase «Ask me anything» when it does not fit (DC-104); a test measures the box.
+- LY2-17 little height (phone landscape): thread keeps ≥ ~85 pt (3 cm); drop the suggested-questions row first, then the status row; only the Azu button (left) and ⌄ (right) stay, no solid bar over the chat.
+- LY2-18 Playful chat panel (dark + light): lighter, fewer lines, more space; suggested questions must not look like message cards. Look = LY2b recommended version (skin waits for it).
