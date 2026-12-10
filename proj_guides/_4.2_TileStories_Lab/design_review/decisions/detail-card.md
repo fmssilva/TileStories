@@ -124,7 +124,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-115 · Em pausa a gravação inteira fica em tinta; ao ouvir, a parte já tocada pinta-se a dourado · aplicado U-DC6
 - [x] DC-116 · «Lines» (1-3 linhas da barra) é uma linha só de leitura no Editor · aplicado U-DC6
 - [x] DC-117 · Barras da onda: as que couberem (uma por 0,2 do alvo de toque) · aplicado U-DC6
-- [ ] DC-119 · O guarda UiKit dá ao `TsAvatarButton.cs` uma tolerância de 1 (a escala da cara vem da voz em cada frame, como o `UiEffectDriver`) · rec. · U-DC7
+- [x] DC-119 · O guarda UiKit dá ao `TsAvatarButton.cs` uma tolerância de 1 (a escala da cara vem da voz em cada frame, como o `UiEffectDriver`) · rec. · U-DC7 · OK dele 10 dez
 - [ ] DC-120 · Apagar `card_glass.png` (+ .meta): nada o usa desde o DC-10 · rec. · próxima limpeza
 - [ ] DC-121 · Tolerância do `CardTokens.uss` desce de 97 para 94 · rec. · U-DC7
 - [ ] DC-122 · 3 testes da etiqueta do Locate ficam ignorados (Locate desligado por omissão); saem com o Locate no U-DC11 · rec.
@@ -162,11 +162,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-157 · O Azu não sai a andar por cima do cartão (tapava ~90×120 pt); no Mini olha para a coisa e o cometa para desse lado; a figura a apontar fica para a parede RA e a visita com figura · rec. · DC4
 - [ ] DC-158 · Escurecer o resto fica fora do mostrar (ele tirou-o na ronda 22); continua opção da visita · rec. · DC4
 - [ ] DC-159 · A mão só para gestos; a linha do Mini até à coisa fica fora no cartão (cruza texto), só na parede · rec. · DC4
-- [ ] DC-160 · Unity: reusar os materiais UI Shader Graph `RimSweep` e `SectionGlass` (hoje do `CardLight`, Card); o dono passa à tab App (`TsLight`) — limpeza entre domínios, precisa do OK dele; véu com `filter: blur`; primeiro um spike de custo no tablet · rec. · DC4
+- [x] DC-160 · Unity: reusar os materiais UI Shader Graph `RimSweep` e `SectionGlass` (hoje do `CardLight`, Card); o dono passa à tab App (`TsLight`) — limpeza entre domínios, precisa do OK dele; véu com `filter: blur`; primeiro um spike de custo no tablet · rec. · DC4 · OK dele 10 dez (spike de custo no tablet primeiro)
 - [ ] DC-161 · Editor: 1.2.7 Panel estados Normal · CTA · Live; 1.2.10 Aurora nos dois modos + linha «Live light» (Comet · Still · Off); 7.2 Focus também no mostrar do chat, barra dourada; «a mascote aponta» no Mini → «olha» · rec. · DC4
+- [x] DC-118 · Ecrã inteiro com secção escolhida: fica a barra do Unity tal como está (o disco levantado que deforma a barra) · decisão dele 10 dez
+- [ ] DC-162 · Faixa da linha de cima (DC-96): opção B, mas irregular — 0 % em baixo, ~50 % a meio da altura com borda ondulada, até ~80 % em cima; o fim é que os blocos e botões da página não se confundam com os botões do cabeçalho ao rolar · pedido dele 10 dez · DC5
+- [x] DC-163 · Barra de perguntar: confirma a opção (a) levantada (DC-100/102) · dele 10 dez
+- [ ] DC-164 · A mão (demo-hand) fica: o Azu navega até ao que quer mostrar como o visitante faria (rola, toca no botão, abre a página), nunca salta de repente; mantém a orientação e ensina a app · pedido dele 10 dez · DC5
+- [ ] DC-165 · Pedidos dele para o DC5 (10 dez): Azu a passear e apontar ao lado/acima/abaixo sem tapar (Playful? Premium?); a imagem do botão some quando o Azu sai dele; parte da imagem = cantos de câmara ou zoom à área com ✕ suave (em vez do anel); frase = luz contínua na linha toda, cometa de 5-6 palavras, avanço interpolado; 3D = o modelo vai para perto do ponto; o guia na parede com o world container · DC5
 
 ## Conflitos / por confirmar
-- [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
 - [ ] DC-C1 · Fora do domínio (registado, não corrigido aqui): os marcadores da parede veem-se através da folha no ecrã inteiro (fantasma «The Ribeira Palace» + coroa) → world container / WP-138 · rec. · DC1 · —
 - [ ] DC-C2 · Fora do domínio: no Playful a face à mão de alguns botões e linhas tapa as palavras («Suggest a correction», «Up next») → estilos / L-DC4 · rec. · DC1 · components/frames.js
