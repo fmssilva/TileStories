@@ -52,6 +52,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY2-27 · Faixa do topo: confirmar e cumprir 0 → 36 % no máximo, suave e leve (o «depois» parecia opaco cedo, sobretudo o ecrã inteiro Premium) · Dev 10 dez · U-DC22
 - [ ] LY2-28 · Fundo dos painéis do guia: Playful igual ao Premium (as luzes amarelas fluidas com o mesmo movimento, não manchas desenhadas); só o contorno muda com o estilo · Dev 10 dez · U-DC13
 - [ ] LY2-29 · Chat: mensagens lisas sem linhas OK; perguntas sugeridas e barra de perguntar mais marcadas que as mensagens (sem linhas; volume/brilho), para se ver logo o que é ação · Dev 10 dez · maqueta LY2c → U-DC13
+- [ ] LY2-30 · Fita da data (Playful): o texto sobre a fita não herda a auréola do herói (--ts-text-halo); regra: texto sobre o seu próprio fundo (fita, pílula, placa) nunca leva auréola; Premium mantém-na (texto branco sobre o véu); contraste 13,9:1 claro / 5,4:1 escuro · rec. · LY2c · U-DC22 (Estilos: fita)
+- [ ] LY2-31 · Faixa do topo uma só, meio ecrã e ecrã inteiro: 36 % da cor do cartão no topo → 0 a 12 pt abaixo dos botões, curva (1−t)²; o cabeçalho do ecrã inteiro sem fundo próprio (era 100 % até 6 pt abaixo dos botões: a causa do «opaco»); medido 34-36 · 12-14 · 0-1 · 0 % · rec. · LY2c · U-DC22
+- [ ] LY2-32 · Ecrã inteiro: a página corta-se 12 pt abaixo dos botões e entra em 22 pt (o texto nunca passa por trás dos botões); Unity = topo da viewport da ScrollView + rampa FadePainter na cor do próprio fundo do cartão (nunca mais densa que ele) · rec. · LY2c · U-DC22
+- [ ] LY2-33 · Luz viva do painel do guia: uma só para os dois estilos (as luzes fluidas desfocadas do Premium, mesmo movimento e cores por modo); sai a variante Playful (manchas lisas); só o contorno muda com o estilo · rec. · LY2c · U-DC13 + tab App
+- [ ] LY2-34 · Conversa R «Levantadas»: perguntas sugeridas e barra de perguntar na forma levantada do Field (face mais clara, luz em cima, sombra da elevação 2; escuro: face mais clara + sombra do Field levantado escuro), sem contorno; mensagens lisas (LY2-23); também no Premium; V1 brilho e V2 lavado + relevo analisadas · rec. · LY2c · U-DC13 pele + tab App (Chip › sugestão, Field num painel)
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m

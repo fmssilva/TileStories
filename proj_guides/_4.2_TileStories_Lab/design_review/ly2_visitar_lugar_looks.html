@@ -16,14 +16,72 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 .dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
 .prob{background:#fff6f2;border-left:4px solid #b5651d;border-radius:8px;padding:8px 14px;margin:8px 0}
 .scr{background:#fff;border:3px solid #1f6f43;border-radius:14px;padding:12px 16px;margin:18px 0}
+.scr.seen{border-color:#4a4640}
 </style></head><body><main>
 <h1>LY2 · Visitar um lugar — os ecrãs principais em todos os looks e formatos</h1>
 <p class="lead">Antes de o Unity pôr a pele nos blocos U-DC12..21: os 12 ecrãs principais do cartão e do Guia IA, como decididos (DC3 → DC7), nos <b>4 looks</b> (Premium / Playful × claro / escuro) e nos <b>formatos</b> onde o layout muda (telemóvel deitado, tablet ao alto, tablet deitado; regras LY-01..19). Todos os prints são <b>maqueta</b>: o estado decidido (maquetas DC3..DC7, peças da tab App) injetado numa cópia limpa do HEAD; nenhum é «Lab» (o Lab ainda não tem o look decidido). EN · texto M · Paço da Ribeira. Média e Jogos fora (só os botões na barra). ~10 min.</p>
 
-<h2>LY2b · As tuas notas <span class="t">NOVO</span></h2>
+<h2>LY2c · As tuas notas <span class="t">NOVO</span></h2>
+<p class="lead">As tuas 4 notas sobre a LY2b (LY2-26..29), cada uma com antes | depois. Os prints da página que mudam foram refeitos no sítio (ecrãs 1, 2, 3, 4, 6, 7, 8, 9, 10 e os formatos dos ecrãs 1, 2, 3, 4 e 8; no ecrã 4 os 4 looks já com R; nos formatos o Premium da conversa fica como estava). Barra de navegação como o Unity a tem. ~5 min.</p>
+
+<div class="scr"><h3>LY2-26 · A fita da data, sem sombra <span class="t">NOVO</span></h3>
+<ul><li>A sombra era a «auréola» do texto do herói (sombra escura de 6 pt, para as letras brancas sobre a foto) que a fita herdava. Agora o texto da fita é limpo: sem sombra e sem contorno.</li>
+<li>Contraste medido nos píxeis: Playful claro 13,9:1 (tinta azul sobre a fita creme; antes 4,7:1 no «1755», a auréola escurecia o fundo à volta das letras) · Playful escuro 5,4:1 (letra creme sobre a fita dourada; alvo 5 cumprido; a cor da fita é dos Estilos).</li>
+<li>Só o Playful muda (a fita é do Playful); no Premium a mesma linha é texto branco sobre o véu e guarda a auréola.</li>
+<li>Regra para o Unity: texto sobre o seu próprio fundo (fita, pílula, placa) nunca leva a auréola do herói.</li></ul>
+<img class="g" src="ly2/c26_fita_zoom.jpg" alt="">
+<img class="g" src="ly2/c26_fita.jpg" alt="">
+</div>
+
+<div class="scr"><h3>LY2-27 · A faixa do topo: 36 % no máximo, leve e suave <span class="t">NOVO</span></h3>
+<ul><li><b>Porque parecia opaco no ecrã inteiro:</b> não era a faixa, era o <b>fundo do próprio cabeçalho</b> (a cor do cartão a 100 % até 6 pt abaixo dos botões, só depois a esvair-se). No Premium o cartão é vidro (84 %), por isso o cabeçalho a 100 % via-se como uma placa mais branca.</li>
+<li><b>Agora:</b> o cabeçalho não tem fundo; a faixa é uma só, igual no meio ecrã e no ecrã inteiro: 36 % da cor do cartão no topo → 0 a 12 pt abaixo dos botões, numa curva suave (desce depressa).</li>
+<li><b>Medido nos píxeis</b> (a faixa sozinha sobre preto, mediana de cada linha):
+<table><tr><th></th><th>topo</th><th>meio dos botões</th><th>base dos botões</th><th>fim (12 pt abaixo)</th></tr>
+<tr><td>Meio ecrã · antes (LY2b)</td><td>36 %</td><td>29-32 %</td><td>20-21 %</td><td>0 %</td></tr>
+<tr><td>Meio ecrã · <b>depois</b></td><td>34-36 %</td><td>12-14 %</td><td>0-1 %</td><td>0 %</td></tr>
+<tr><td>Ecrã inteiro · antes (LY2b)</td><td class="bad">100 %</td><td class="bad">100 %</td><td class="bad">100 %</td><td class="bad">59-61 %</td></tr>
+<tr><td>Ecrã inteiro · <b>depois</b></td><td>34-36 %</td><td>12-14 %</td><td>0 %</td><td>0 %</td></tr></table></li>
+<li><b>O texto que rola por baixo dos botões fica calmo:</b> a página corta-se 12 pt abaixo dos botões e aparece aos poucos em 22 pt (o texto nunca passa por trás dos botões). Por cima do corte vê-se só o fundo do cartão (o mesmo vidro do resto) + a faixa.</li>
+<li>Unity: a faixa = FadePainter (36 % → 0, curva (1−t)²); o corte = o topo da área que rola (viewport da ScrollView) 12 pt abaixo dos botões, com a rampa de entrada de 22 pt pintada na cor do próprio fundo do cartão (nunca mais densa que ele).</li></ul>
+<img class="g" src="ly2/c27_topo_meio.jpg" alt="">
+<img class="g" src="ly2/c27_topo_inteiro.jpg" alt="">
+</div>
+
+<div class="scr"><h3>LY2-28 · Fundo do painel do guia no Playful = o do Premium <span class="t">NOVO</span></h3>
+<ul><li>Sai a versão Playful das luzes (manchas de papel lisas, sem desfoque, cores mais fracas): o Playful usa agora as mesmas luzes amarelas fluidas do Premium, com o mesmo movimento e as mesmas cores por modo (claro / escuro).</li>
+<li>Só o contorno muda com o estilo (o traço desenhado e o cometa mais grosso do Playful ficam).</li>
+<li>Na tab App: um só «Live light» para os dois estilos (menos uma variante).</li>
+<li>Contraste no painel com as luzes: ≥ 5,3:1 claro e ≥ 5,1:1 escuro em todos os textos dos painéis (repouso, conversa, Mini).</li></ul>
+<img class="g" src="ly2/c28_painel_repouso.jpg" alt="">
+<img class="g" src="ly2/c28_painel_conversa.jpg" alt="">
+</div>
+
+<div class="scr"><h3>LY2-29 · Conversa: as ações levantadas, as mensagens lisas · Versão recomendada <span class="t">RECOMENDADO</span></h3>
+<ul><li><b>R · Levantadas:</b> as perguntas sugeridas e a barra de perguntar usam a forma «levantada» do Field que já existe na tab App (DC-100 a / DC-163): face mais clara que o painel, uma luz em cima e a sombra da elevação 2; sem contorno nenhum.</li>
+<li>As mensagens continuam lisas, sem linhas nem sombra: vê-se logo o que se lê (liso, encostado ao painel) e o que se toca (levantado, com sombra).</li>
+<li>No escuro a elevação da tab App é 0 (não há sombra em painéis escuros): o relevo vem da face mais clara + a luz em cima + a sombra do Field levantado escuro.</li>
+<li>Contraste: Playful: perguntas 6,1:1 claro / 5,0:1 escuro (eram 5,3 / 5,1), barra de perguntar 11,1:1 / 5,7:1, mensagens ≥ 9,4:1; Premium com R: perguntas 10,3:1 claro / 4,8:1 escuro (passa; abaixo do alvo 5), barra 11,8:1 / 5,8:1; tablet escuro 4,9-5,0:1.</li></ul>
+<img class="g" src="ly2/c29_chat_rec.jpg" alt="">
+<h3>LY2-29 · Opções também analisadas</h3>
+<ul><li><b>V1 · Com brilho:</b> como R, e as perguntas levam a auréola dourada do CTA (só a auréola, sem o anel). Chama mais, mas o dourado já é do Azu e do botão Guia: duas coisas a brilhar no mesmo ecrã.</li>
+<li><b>V2 · Lavado + relevo:</b> as perguntas mantêm o lavado do acento da LY2b e ganham o relevo; a barra levantada. Mais cor, mas as perguntas ficam parecidas com as tuas mensagens (também cor de acento).</li></ul>
+<img class="g" src="ly2/c29_chat_var.jpg" alt="">
+<ul><li><b>Premium:</b> a mesma regra ajuda (as perguntas tinham contorno e a tua mensagem e a do Azu tinham pesos diferentes) → <b>recomendado também no Premium</b>.</li></ul>
+<img class="g" src="ly2/c29_chat_premium.jpg" alt="">
+<ul><li>Na tab App: <i>Chip › sugestão</i> e <i>Field num painel</i> = forma «levantada» (novo default nos dois estilos); <i>Bubble › mensagem de chat</i> lisa (LY2-23 mantém-se).</li></ul>
+</div>
+
+<div class="dec"><b>🔔 Para validar · LY2c:</b><ul>
+<li>LY2-26 fita sem sombra → <b>Recomendado: esta</b></li>
+<li>LY2-27 faixa 36 % → 0 sem fundo no cabeçalho; a página corta 12 pt abaixo dos botões → <b>Recomendado: esta</b></li>
+<li>LY2-28 luzes do Playful = Premium → <b>Recomendado: esta</b></li>
+<li>LY2-29 ações levantadas (R), também no Premium → <b>Recomendado: R</b></li></ul></div>
+
+<h2>LY2b · As tuas notas <span class="t mk">Visto</span> <span class="t mk">LY2-26..29 → LY2c</span></h2>
 <p class="lead">As tuas 6 notas de 10 dez (LY2-11, 13, 14, 16, 17, 18), cada uma com antes | depois. Os prints da página que mudam foram refeitos no sítio (ecrãs 1, 2, 3, 4, 7, 8, 9, 10 e os formatos dos ecrãs 1, 2, 3, 4 e 8). A barra de navegação fica como o Unity já a tem (LY2-15). ~5 min.</p>
 
-<div class="scr"><h3>LY2-13 · A faixa de cima já não corta os botões <span class="t">NOVO</span></h3>
+<div class="scr seen"><h3>LY2-13 · A faixa de cima já não corta os botões <span class="t mk">Visto</span></h3>
 <ul><li><b>Meio ecrã:</b> a faixa (36 % → 0) acaba 12 pt abaixo dos botões, a esvair-se aos poucos; o «Screen | Wall» já não é cortado em baixo (no Playful perdia o contorno e o relevo).</li>
 <li><b>Ecrã inteiro:</b> a mesma regra na faixa do cabeçalho: o fundo cheio vai até 6 pt abaixo dos botões (antes acabava encostado ao relevo deles) e esvai-se em 22 pt suaves.</li>
 <li>Regra para o Unity: a faixa e o corte da página acabam sempre ≥ 6 pt abaixo do ponto mais baixo dos botões (com o relevo), nunca na base deles.</li></ul>
@@ -31,24 +89,24 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 <img class="g" src="ly2/b13_topo_inteiro.jpg" alt="">
 </div>
 
-<div class="scr"><h3>LY2-14 · Título do herói sem sombra <span class="t">NOVO</span></h3>
+<div class="scr seen"><h3>LY2-14 · Título do herói sem sombra <span class="t mk">Visto</span></h3>
 <ul><li>Sem sombra no texto, nos 4 looks; o véu escuro do herói chega: contraste medido 12,3-12,7:1 no meio ecrã e 14,6-17,4:1 no ecrã 3, nos 4 looks.</li></ul>
 <img class="g" src="ly2/b14_titulo.jpg" alt="">
 </div>
 
-<div class="scr"><h3>LY2-16 · A barra dourada afasta-se do bloco <span class="t">NOVO</span></h3>
+<div class="scr seen"><h3>LY2-16 · A barra dourada afasta-se do bloco <span class="t mk">Visto</span></h3>
 <ul><li>A barra (4 pt) fica a 10 pt da caixa do bloco (era 6): no Premium o espaço vê-se todo; no Playful o contorno desenhado da imagem sai ~3 pt, ficam ~7-8 pt à vista. A 6 pt da borda do ecrã.</li></ul>
 <img class="g" src="ly2/b16_barra.jpg" alt="">
 </div>
 
-<div class="scr"><h3>LY2-17 · Conversa no telemóvel deitado: o fio guarda ≥ 85 pt <span class="t">NOVO</span></h3>
+<div class="scr seen"><h3>LY2-17 · Conversa no telemóvel deitado: o fio guarda ≥ 85 pt <span class="t mk">Visto</span></h3>
 <ul><li>Pela tua ordem: sai a linha das perguntas sugeridas (fio 76 pt), depois a linha de estado «Answering you».</li>
 <li>O Azu e o ⌄ a flutuar no topo do fio ainda tapavam a 1.ª linha (fio livre 76 pt), por isso <b>vão para a linha de perguntar</b>: Azu à esquerda, ⌄ à direita, sem barra nenhuma por cima da conversa → fio livre 134-138 pt.</li>
 <li>A barra de perguntar mostra a frase curta «Ask me anything» (DC-104), porque a longa já não cabe.</li></ul>
 <img class="g" src="ly2/b17_deitado.jpg" alt="">
 </div>
 
-<div class="scr"><h3>LY2-18 · Painel da conversa no Playful · Versão recomendada <span class="t">RECOMENDADO</span></h3>
+<div class="scr seen"><h3>LY2-18 · Painel da conversa no Playful · Versão recomendada <span class="t mk">Visto</span></h3>
 <ul><li><b>Uma só linha desenhada:</b> a do painel. As mensagens ficam cheias, sem contorno e sem sombra dura (o Azu num tom do painel, as tuas no acento).</li>
 <li><b>Perguntas sugeridas ≠ mensagens:</b> pílulas pequenas num lavado do acento, letra no acento, sem contorno; as mensagens são blocos maiores com o canto do balão.</li>
 <li>«You're reading» sem caixa (só as palavras); a barra de perguntar lisa (a forma «Plain» do Field, que já existe na tab App); 14 pt entre mensagens (era 8).</li>
@@ -63,7 +121,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 <li>Na tab App: A = 3 novos defaults no Playful (estilos, não peças novas): <i>Bubble › mensagem de chat</i> sem traço · <i>Chip › sugestão</i> = lavado do acento sem traço · <i>Field</i> «Plain» dentro de um painel.</li></ul>
 </div>
 
-<div class="scr"><h3>LY2-11 · Ecrã 8 no telemóvel deitado, Premium, corrigido <span class="t">NOVO</span></h3>
+<div class="scr seen"><h3>LY2-11 · Ecrã 8 no telemóvel deitado, Premium, corrigido <span class="t mk">Visto</span></h3>
 <ul><li>Agora igual ao Playful: «Showing you» no pé à esquerda; a folha fica toda para a imagem, com os cantos no torreão.</li></ul>
 <img class="g" src="ly2/b11_mostrar_deitado.jpg" alt="">
 </div>
