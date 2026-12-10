@@ -96,9 +96,9 @@ Atualizado: 09 dez, tarde.
 ### 10.3 Tarefas (por ordem)
 | Tarefa | Planeamento | Lab | Unity | Próximo passo | Espera por |
 |---|---|---|---|---|---|
-| **Visitar um lugar** (DC) · pista 1 | ✓ fechado: DC3..7 + LY2/LY2b; pacotes U-DC11..22 com notas LY2 (2d8096a) | ~50 % depois | ✓ U-DC12 5a58b6e · motores U-DC13 92200aa, U-DC14 a5fe80d, U-DC15 da7551e · ✓ U-DC16 502c120 · U-DC17 58a80db · U-DC18 11db2fb · U-DC19 9f2ac3a · ✓ pele U-DC15 0f0c0c7 (+ Mini corrigido) · ✓ pele U-DC14 392eeb5 · ⏳ U-DC20 | a seguir: pele U-DC13 (após LY2c) → U-DC11 → U-DC21 → U-DC22 + Formatos | 🔔 LY2c (a correr) |
-| **Média** (MD) · pista 2 | doc vivo MD2 `EmJJuzn2gSN3kbEmpxLf6c`; ronda 4 MD7 (MD-95..106 rec.); ⏳ MD8 ronda 5 a correr: fluxo e estrutura (página Média única? página «ver 1 item» comum? sub-row?), grafo de entidades 1:N/N:N, vista Animação, linha de períodos (estilos), Lay it on the wall Visita = encaixe a ~10 %, guia/som/háptica no WC, grafo desde o botão Média | — | — | MD8 → ele comenta → consolidar → juntar MD4 → doc final → looks+formatos → pacotes | MD8 a correr |
-| **Formatos** (LY) | LY1 `K8nqKBfA2jk5x75rQn4WKq` (LY-01..19) · LY2 ✓ no geral + LY2b ✓ (LY2-12..25) · ⏳ LY2c (LY2-26..29: fita sem sombra, faixa 0→36 % real, fundo do painel Playful = Premium, ações do chat marcadas) | — | U-DC22 + bloco Formatos (LY-15) | LY2c → ele valida → pele U-DC13 | LY2c a correr; OK LY1 |
+| **Visitar um lugar** (DC) · pista 1 | ✓ fechado: DC3..7 + LY2/LY2b; pacotes U-DC11..22 com notas LY2 (2d8096a) | ~50 % depois | ✓ U-DC12 5a58b6e · motores U-DC13 92200aa, U-DC14 a5fe80d, U-DC15 da7551e · ✓ U-DC16 502c120 · U-DC17 58a80db · U-DC18 11db2fb · U-DC19 9f2ac3a · ✓ pele U-DC15 0f0c0c7 (+ Mini corrigido) · ✓ pele U-DC14 392eeb5 · ⏳ U-DC20 | a seguir: pele U-DC13 (após LY2c) → U-DC11 → U-DC21 → U-DC22 + Formatos | 🔔 LY2c publicada (1796924003-5fd0) |
+| **Média** (MD) · pista 2 | doc vivo MD2 `EmJJuzn2gSN3kbEmpxLf6c`; ronda 4 MD7 (MD-95..106 rec.); ✓ MD8 ronda 5 publicada (MD-107..126): fluxo e estrutura (página Média única? página «ver 1 item» comum? sub-row?), grafo de entidades 1:N/N:N, vista Animação, linha de períodos (estilos), Lay it on the wall Visita = encaixe a ~10 %, guia/som/háptica no WC, grafo desde o botão Média | — | — | MD8 → ele comenta → consolidar → juntar MD4 → doc final → looks+formatos → pacotes | MD8 publicada (1796924013-0ac9), 🔔 MD-107..126 |
+| **Formatos** (LY) | LY1 `K8nqKBfA2jk5x75rQn4WKq` (LY-01..19) · LY2 ✓ no geral + LY2b ✓ (LY2-12..25) · 👀 LY2c publicada (LY2-26..34: fita sem sombra, faixa 0→36 % real, fundo do painel Playful = Premium, ações do chat marcadas) | — | U-DC22 + bloco Formatos (LY-15) | LY2c → ele valida → pele U-DC13 | 🔔 LY2c; OK LY1 |
 | **Tab App · valores globais** (AT/GL) | ✅ `APP_tab_plano.md` | ✅ L-AT1 | U-GL1-3 ✓ | linhas «Panel glass»/«Sheet glass» no Editor; varrer literais; entram as peças do DC3 (Botão avatar, Voice recorder, «Gold ink», ícone send) | doc final DC3 |
 | **Efeitos** (FX) | ✅ `FX_kit_efeitos_plano.md` | — | E1-E5 ✓ (U-FX3) | E6 parallax do cartão · E7 modelos de página · E8 etiquetas da parede · E9 | — |
 | **Contentor no mundo** (WC) | ✅ `domains/world-container/` | ✅ | ✅ U-WC4 | novo cliente «o lugar escolhido a meio ecrã» (DC-88); abertos em §10.9 | OK dele em DC-88 |
@@ -111,8 +111,8 @@ Atualizado: 09 dez, tarde.
 ### 10.4 Páginas abertas para ele
 | Página | Estado |
 |---|---|
-| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada; ly2.html: LY2 ✓, LY2b ✓, ⏳ LY2c |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | ⏳ MD8 ronda 5 a correr (comentários 10 dez lidos) |
+| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada; ly2.html: LY2 ✓, LY2b ✓, 👀 LY2c publicada |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 MD8 ronda 5 publicada |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
 - **Antigas ainda 👀, por arrumar** (§10.9): OT7 `MdCNDG4xjr55UJyG7AL5SM`, WP2 `4SQbiNUcA2TqwsEkUG1J17`, WP3 `9vP3dKecb9e22gHhAn5k8H`, UAR1 `VBvUpzYLnvY4nNTVveHxPF`, A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`, V7g `24GhPbq3q54KATBmV8Z9vb`. Informativa: tab App `763CC1zXytJc8HJT1Kowec`.

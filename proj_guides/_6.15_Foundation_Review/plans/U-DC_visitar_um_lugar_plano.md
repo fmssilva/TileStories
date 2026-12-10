@@ -32,7 +32,7 @@ Lei: `design_review/decisions/detail-card.md` (DC-01..229, aceites 10 dez). Dese
 | U-DC20 · O Azu no cartão | [U-DC20](U-DC/U-DC20.md) | L | motor + pele | U-DC15, 18, 19 (17 para o Premium olhar) | motor já · pele após LY2 |
 | U-DC11 · Marcador sempre guiado + moldura no mundo | [U-DC11](U-DC/U-DC11.md) | M | motor + pele | U-DC15 (17 para `world_move`) | motor já · pele após LY2 |
 | U-DC21 · O Azu na parede | [U-DC21](U-DC/U-DC21.md) | L | motor + pele | U-DC11, 18, 19, 20 | motor já · pele após LY2 |
-| U-DC22 · Acertos LY2 do cartão + formatos do domínio | (LY2-03/04/05/13/14/17, `decisions/layouts.md`) | S | pele | U-DC13, 15 | após LY2b · com o bloco Formatos (LY-15) |
+| U-DC22 · Acertos LY2 do cartão + formatos do domínio | (LY2-03/04/05/13/14/17 + LY2c: fita Playful sem halo; uma faixa 36 %→0 a 12 pt sob os botões, (1−t)², cabeçalho sem fundo próprio; cartão inteiro corta a página 12 pt sob os botões com rampa de 22 pt — `decisions/layouts.md` LY2-30..34, prints `ly2/c26_*`, `c27_*`) | S | pele | U-DC13, 15 | após LY2b · com o bloco Formatos (LY-15) |
 
 ## Ordem, paralelo e portas
 - Ordem (DC-228): U-DC12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 11 → 21. O spike não trava nada (DC-227): U-DC13 nasce com o interruptor Calmo/poupança; os números do tablet só mudam omissões.
