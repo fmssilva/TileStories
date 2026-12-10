@@ -91,3 +91,5 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-DC20/` +
 
 ## LY2 notes (validated 10 dez, `decisions/layouts.md`; look source = LY2 prints + LY2b section once published)
 - LY2-06 AzuPlacement: header and nav bar are obstacles; no free place → standing beside the picture (DC-195).
+- Figure lights (Architect, 10 dez): the glb looks blue-grey because of the scene light (from behind, cold ambient), not the material → the 3D figure gets its own warm key + fill lights, only for it.
+- The point pose barely differs from idle: flag it in the report (ask for a clip at the next model revision), do not fake it.

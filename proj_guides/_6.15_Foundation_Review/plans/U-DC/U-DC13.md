@@ -118,3 +118,4 @@ round-close + the ID checklist (each ID → the print or test that shows it) + t
 - LY2-02 Playful: ask bar falls back to the short phrase «Ask me anything» when it does not fit (DC-104); a test measures the box.
 - LY2-17 little height (phone landscape): thread keeps ≥ ~85 pt (3 cm); drop the suggested-questions row first, then the status row; only the Azu button (left) and ⌄ (right) stay, no solid bar over the chat.
 - LY2-18 Playful chat panel (dark + light): lighter, fewer lines, more space; suggested questions must not look like message cards. Look = LY2b recommended version (skin waits for it).
+- From U-DC14: `GuideCardStrip` still underlines with `GuideMiniRule.Marked` (`<u>`) → move it onto `TsReadAlong`, delete `Marked`, add `<u>` to `NoMarkTagTests`.

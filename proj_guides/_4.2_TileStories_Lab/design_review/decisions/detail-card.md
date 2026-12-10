@@ -125,7 +125,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-117 · Barras da onda: as que couberem (uma por 0,2 do alvo de toque) · aplicado U-DC6
 - [x] DC-119 · O guarda UiKit dá ao `TsAvatarButton.cs` uma tolerância de 1 (a escala da cara vem da voz em cada frame, como o `UiEffectDriver`) · rec. · U-DC7 · OK dele 10 dez
 - [x] DC-120 · Apagar `card_glass.png` (+ .meta): nada o usa desde o DC-10 · rec. · próxima limpeza · aceite 10 dez
-- [x] DC-121 · Tolerância do `CardTokens.uss` desce de 97 para 94 · rec. · U-DC7 · aceite 10 dez
+- [x] DC-121 · Tolerância do `CardTokens.uss` desce de 97 para 96 (U-DC8 juntou `--ts-hero-piece-over/room`) · rec. · U-DC7 · aceite 10 dez
 - [x] DC-122 · 3 testes da etiqueta do Locate ficam ignorados (Locate desligado por omissão); saem com o Locate no U-DC11 · rec. · aceite 10 dez
 - [x] DC-123 · Teste de janela real da linha «Bar Actions» no U-DC8 · rec. · aceite 10 dez
 - [x] DC-124 · `CardGalleryTests` muito lentos (~27 min) → próxima revisão de testes · rec. · aceite 10 dez
