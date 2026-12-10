@@ -10,15 +10,16 @@ using TileStories.Wall;
 namespace TileStories.Card
 {
     // The card's show targets (DC-211): the resolver of poi: (a place), s: (a section of its card, the nav model's key), b: (a block,
-    // its key), m: (picture n of the block, from 0; Media's record ids later) and d: (a picture's named detail: U-DC16, none yet), and
-    // "@x,y,w,h" inside a block or a picture. The tree comes from the wall's data (the same stack and nav model the card builds), the live
+    // its key), m: (picture n of the block, from 0; Media's record ids later) and d: (a picture's named detail, DC-212: a region of the
+    // picture's media record, by its id; RegionLookupRule), and "@x,y,w,h" inside a block or a picture. The tree comes from the wall's data (the same stack and nav model the card builds), the live
     // parts (rect, in view, reach, show) from the card host when it shows that place. How each is reached: place = the card at Half
     // (SheetStop) · section = its bar item (BarItem) · block = a scroll (Scroll) · picture = Link when its block opens it on a page (a
-    // gallery, a video), else None · detail and area = None. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
+    // gallery, a video), else None · detail and area = None. A detail shows the mark on its centre where the picture's frame shows it (scale-and-crop: RegionRectRule.InFrame)
+    // until the show frame's skin draws its corners. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
     public sealed class CardShowTargets : IShowResolver
     {
         public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block, ShowTarget.Media, ShowTarget.Detail };
-        public const string PlaceKind = "place", SectionKind = "section", BlockKind = "block", MediaKind = "media", AreaKind = "area";
+        public const string PlaceKind = "place", SectionKind = "section", BlockKind = "block", MediaKind = "media", DetailKind = "detail", AreaKind = "area";
 
         // The block kinds whose pictures open a page (their reach is a Link)
         public static readonly IReadOnlyList<string> LinkKinds = new[] { BuiltInBlocks.GalleryKind, BuiltInBlocks.VideoKind };
@@ -26,19 +27,22 @@ namespace TileStories.Card
         private readonly Func<IReadOnlyList<POIData>> _places;
         private readonly Func<CardSettings> _settings;
         private readonly Func<PoiCardHost> _host;
+        private readonly Func<IReadOnlyList<MediaRecord>> _media;
 
-        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null)
+        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null,
+            Func<IReadOnlyList<MediaRecord>> media = null)
         {
             _places = places ?? (() => Array.Empty<POIData>());
             _settings = settings ?? (() => null);
             _host = host ?? (() => null);
+            _media = media ?? (() => Array.Empty<MediaRecord>());
         }
 
-        // The running app's: the scene's card host (its wall's places and settings)
+        // The running app's: the scene's card host (its wall's places, settings and media records)
         public static CardShowTargets OfScene()
         {
             PoiCardHost Host() => UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
-            return new CardShowTargets(() => Host()?.Places, () => Host()?.Settings, Host);
+            return new CardShowTargets(() => Host()?.Places, () => Host()?.Settings, Host, () => Host()?.MediaRecords);
         }
 
         public void RegisterInto(ShowTargetRegistry registry)
@@ -89,8 +93,9 @@ namespace TileStories.Card
                     if (parent?.Kind != BlockKind) { error = "a picture sits under a block"; return null; }
                     return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
                 case ShowTarget.Detail:
-                    error = "no named details yet: a picture's details come with the Media domain's regions; show an area (@x,y,w,h) instead";
-                    return null;
+                    if (parent?.Kind != MediaKind) { error = "a detail sits under a picture"; return null; }
+                    // - an unknown id: no error here, so the registry names the details the picture has
+                    return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
             }
             error = "the card does not resolve " + segment.Prefix + ":";
             return null;
@@ -125,6 +130,13 @@ namespace TileStories.Card
                     var list = new List<ShowNode>();
                     for (int i = 0; i < count; i++) list.Add(MediaNode(place, node, i));
                     return list;
+                }
+                case MediaKind:
+                {
+                    string blockKey = at.LastOrDefault(s => s.Prefix == ShowTarget.Block).Id ?? "";
+                    int item = int.TryParse(node.Id, out int n) ? n : 0;
+                    string file = PicturePath(place, blockKey, item);
+                    return RegionLookupRule.RegionsOf(_media(), file).Select(r => DetailNode(place, node, blockKey, item, r)).ToList();
                 }
             }
             return Array.Empty<ShowNode>();
@@ -204,6 +216,52 @@ namespace TileStories.Card
                 Show = says => _host()?.ShowBlock(id, blockKey, index, new Vector2(0.5f, 0.5f), says) ?? false,
                 Clear = Clear,
             };
+        }
+
+        // A named detail of picture `item` of a block (a region of its media record): reached in its picture, shown on its centre where
+        // the frame shows it
+        private ShowNode DetailNode(POIData place, ShowNode picture, string blockKey, int item, MediaRegion region)
+        {
+            string id = place.id;
+            var natural = RegionRectRule.Of(region);
+            return new ShowNode
+            {
+                Path = ShowTarget.Child(picture.Path, ShowTarget.Detail, region.id), Prefix = ShowTarget.Detail, Id = region.id, Kind = DetailKind,
+                Name = RegionLookupRule.Name(region, PlaceText.Visitor),
+                Reach = Reach.None,
+                Rect = () =>
+                {
+                    var frame = Picture(id, blockKey, item);
+                    if (frame == null) return null;
+                    var r = frame.worldBound;
+                    var at = InFrame(frame, natural);
+                    return new Rect(r.x + at.x * r.width, r.y + at.y * r.height, at.width * r.width, at.height * r.height);
+                },
+                InView = picture.InView,
+                Show = says =>
+                {
+                    var frame = Picture(id, blockKey, item);
+                    var centre = frame != null ? InFrame(frame, natural).center : natural.center;
+                    return _host()?.ShowBlock(id, blockKey, item, new Vector2(Mathf.Clamp01(centre.x), Mathf.Clamp01(centre.y)), says) ?? false;
+                },
+                Clear = Clear,
+            };
+        }
+
+        // Where a detail of the natural picture shows on the picture's frame (the frame laid out and its picture loaded; else as drawn)
+        private static Rect InFrame(VisualElement frame, Rect natural)
+        {
+            var texture = frame.Q(className: "card-image__picture")?.resolvedStyle.backgroundImage.texture;
+            var size = frame.layout.size;
+            if (texture == null || texture.height <= 0 || size.y <= 0f || float.IsNaN(size.y)) return natural;
+            return RegionRectRule.InFrame(natural, (float)texture.width / texture.height, size.x / size.y);
+        }
+
+        // The stored path of picture `item` of a block (as BlockMediaRule counts them: m:0, m:1...); "" for none
+        private string PicturePath(POIData place, string blockKey, int item)
+        {
+            var images = BlockMediaRule.Images(place?.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey));
+            return item >= 0 && item < images.Count ? images[item] : "";
         }
 
         // An area of a block (its first picture) or of a picture: shown on its centre until the frame comes (U-DC15 skin)

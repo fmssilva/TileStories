@@ -19,6 +19,8 @@ namespace TileStories.Guide
     //     at 170 words a minute at the voice's speed: the line is not loaded yet).
     //   - Next leaves the step; before its line ended it is a skip. Mute silences the voice, the words go on.
     //   - Stop keeps where it stopped: the step and the first word of its sentence (Stopped).
+    //   - A step's cues (Spots it names, DC-182/212; CueRule): when the voice's head reaches a cue's word, CueFired (the host shows its
+    //     target); each cue once per time the step starts, in the order its words come.
     // The words go through the host's voice (say / silence: GuideVoiceService); the player is the voice's own (its head, its
     // Finished). Plain C#: the host ticks it each frame; tests hand it a GuideVoicePlayer on a ManualAudioOutput and a clock.
     public sealed class TourRunner
@@ -39,6 +41,8 @@ namespace TileStories.Guide
         private bool _lineEnded, _pausedBetween;
         private double _betweenUntil;
         private double? _lastPrevious;
+        private List<CueRule.Placed> _cues = new List<CueRule.Placed>();
+        private int _cuesFired;
 
         // player: the voice's player; lineOf: a step's line for this visitor; say / silence: the voice says a line, stops it
         public TourRunner(GuideVoicePlayer player, Func<double> now, Func<GuideStep, TourLine> lineOf, Action<TourLine> say, Action silence)
@@ -49,7 +53,11 @@ namespace TileStories.Guide
             _say = say;
             _silence = silence;
             _player.Finished += LineEnded;
+            _player.Word += OnWord;
         }
+
+        // The visitor's audience a cue's word is read at (the host's: the profile's; "" = the language's own cell)
+        public Func<string> Audience { get; set; } = () => "";
 
         public TourPhase Phase { get; private set; } = TourPhase.Idle;
         public IReadOnlyList<GuideStep> Steps => _steps;
@@ -69,6 +77,8 @@ namespace TileStories.Guide
         public event Action<int, bool> StepLeft;
         public event Action Ended;
         public event Action<int, int> Stopped;
+        // A cue of the step being said reached its word: the step and the cue
+        public event Action<GuideStep, GuideCue> CueFired;
 
         // Start a tour over its steps, at a step and a word (0, 0: from its start); a tour playing stops first, silently
         public void Start(IReadOnlyList<GuideStep> steps, int from = 0, int word = 0)
@@ -196,8 +206,19 @@ namespace TileStories.Guide
             StepStarted?.Invoke(i);
             if (Phase != TourPhase.Speaking || Index != i) return;
             var line = _lineOf(Step);
+            _cues = CueRule.Place(Step.cues, CueRule.Words(line.Text), new WordAt(line.Lang, Audience?.Invoke() ?? ""));
+            _cuesFired = 0;
             if (line.Text.Length == 0) LineEnded();
             else _say(line);
+        }
+
+        // The head reached word k: every cue placed at or before it that has not fired fires, in order
+        private void OnWord(int k)
+        {
+            if (Phase != TourPhase.Speaking) return;
+            var step = Step;
+            while (_cuesFired < _cues.Count && _cues[_cuesFired].Word >= 0 && _cues[_cuesFired].Word <= k)
+                CueFired?.Invoke(step, _cues[_cuesFired++].Cue);
         }
 
         private void LineEnded()

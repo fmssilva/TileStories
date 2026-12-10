@@ -172,5 +172,37 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(5, _runner.Word, "the line said from its sixth word (a Stop's sentence)");
             Assert.AreEqual("start 1", _events[0]);
         }
+        // A step that names three spots (the Lab's g3): each cue fires once, when the voice reaches its word, in the line's order; a
+        // replayed sentence fires none again; the next step's cues are its own
+        [Test]
+        public void ACuedStep_FiresEachCueOnce_AtItsWord_InTheLinesOrder()
+        {
+            GuideCue Cue(string word, string id) => new GuideCue { at = new List<ScopeCell> { new ScopeCell("en", word) }, target = "poi:painting/b:block_12/m:0/d:" + id };
+            var step = new GuideStep
+            {
+                id = "g3", text = new List<ScopeCell> { new ScopeCell("en", "Look: the long palace, its corner tower, and a fountain for the fireworks.") },
+                cues = new List<GuideCue> { Cue("fountain", "fonte"), Cue("palace", "paco"), Cue("tower", "torreao") },
+            };
+            var fired = new List<(string Word, int At)>();
+            _runner.CueFired += (s, c) => fired.Add((c.at[0].value, _player.Head));
+            _runner.Start(new List<GuideStep> { step, LabGuideFixture.PalaceSteps()[1] });
+            var words = CueRule.Words(_said[0]);
+
+            Pass(3.5 * Word);
+            CollectionAssert.AreEqual(new[] { "palace" }, fired.Select(f => f.Word), "the head passed 'palace' only");
+            Pass(words.Length * Word);
+            CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, fired.Select(f => f.Word), "each at its word, in the line's order");
+            CollectionAssert.AreEqual(new[] { 3, 6, 9 }, fired.Select(f => System.Array.FindIndex(words, w => CueRule.Bare(w).StartsWith(f.Word))), "their words");
+            Assert.IsTrue(fired.All(f => f.At >= System.Array.FindIndex(words, w => CueRule.Bare(w).StartsWith(f.Word))), "never before the voice reaches it");
+
+            // - the next step (no cues) fires nothing; back to the cued step: its cues again, once each
+            Pass(TourRunner.BetweenS + 0.1);
+            Assert.AreEqual(1, _runner.Index);
+            Pass(1.0);
+            Assert.AreEqual(3, fired.Count, "the next step has no cues");
+            _runner.Start(new List<GuideStep> { step });
+            Pass((words.Length + 1) * Word);
+            Assert.AreEqual(6, fired.Count, "a new start of the step: its three again, once each");
+        }
     }
 }

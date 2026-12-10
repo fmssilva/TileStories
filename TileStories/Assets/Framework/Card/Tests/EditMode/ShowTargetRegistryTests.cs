@@ -8,22 +8,42 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Tests;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
     // ShowTargetRegistry + CardShowTargets (DC-211, DC-213) on the shipped wall's data (no card on screen): one resolver per prefix,
     // a named error for a prefix nobody registers and for a wrong id (naming what exists), the reach of each node (Half · bar ·
-    // scroll · link · none), "@" areas under a picture, paths relative to what is in view, and list_targets' rows (at most 60).
+    // scroll · link · none), "@" areas under a picture, a picture's named details (d:, its media record's regions, U-DC16), paths
+    // relative to what is in view, and list_targets' rows (at most 60).
     [Category("Card")]
     public class ShowTargetRegistryTests
     {
         private const string Painting = "painting", Gallery = "block_5", ZoomImage = "block_10";
         private static WallConfigData _wall;
 
-        private static ShowTargetRegistry Registry()
+        private static ShowTargetRegistry Registry(IReadOnlyList<MediaRecord> media = null)
         {
             _wall ??= TestWall.Load();
-            return AppShowTargets.Build(() => _wall.pois, () => _wall.card_settings);
+            return AppShowTargets.Build(() => _wall.pois, () => _wall.card_settings, () => media);
+        }
+
+        // A media record for the gallery's 2nd picture with the tower and the fountain (the Lab's g3 regions)
+        private static List<MediaRecord> GalleryDetails()
+        {
+            _wall ??= TestWall.Load();
+            string file = BlockMediaRule.Images(_wall.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery))[1];
+            return new List<MediaRecord>
+            {
+                new MediaRecord
+                {
+                    id = "m_painting_1", file = file, regions = new List<MediaRegion>
+                    {
+                        new MediaRegion { id = "torreao", name = new List<ScopeCell> { new("en", "the tower"), new("pt", "o torreão") }, rect = new[] { 0f, 0.2f, 0.25f, 0.42f } },
+                        new MediaRegion { id = "fonte", name = new List<ScopeCell> { new("en", "the fountain") }, rect = new[] { 0.34f, 0.5f, 0.34f, 0.34f } },
+                    },
+                },
+            };
         }
 
         private sealed class Fake : IShowResolver
@@ -87,7 +107,34 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(registry.Resolve("poi:nowhere", "", out error));
             StringAssert.Contains("(poi:painting)", error);
             Assert.IsNull(registry.Resolve("poi:" + Painting + "/b:" + Gallery + "/m:0/d:torreao", "", out error));
-            StringAssert.Contains("@x,y,w,h", error, "named details come with U-DC16: the error says what works today");
+            StringAssert.Contains("no d:torreao in", error, "a picture with no details: the error says so");
+            StringAssert.Contains("there is none", error);
+        }
+
+        [Test]
+        public void ANamedDetail_ResolvesThroughThePicturesMediaRecord_ByName_UnderItsPictureOnly()
+        {
+            var registry = Registry(GalleryDetails());
+            var nodes = registry.Resolve("poi:" + Painting + "/b:" + Gallery + "/m:1/d:torreao", "", out string error);
+            Assert.IsNotNull(nodes, error);
+            var detail = nodes[nodes.Count - 1];
+            Assert.AreEqual(CardShowTargets.DetailKind, detail.Kind);
+            Assert.AreEqual(ShowTarget.Detail, detail.Prefix);
+            Assert.AreEqual("the tower", detail.Name, "by its name in the visitor's language (the author's view: the first), never its id");
+            Assert.AreEqual(ReachKind.None, detail.Reach.Kind, "a detail is in its picture already");
+            Assert.IsNull(detail.Rect(), "no card on screen: no live rect");
+
+            // - the picture lists its details (list_targets, the 7.5 table, the picker)
+            var picture = nodes[nodes.Count - 2];
+            CollectionAssert.AreEqual(new[] { "torreao", "fonte" }, registry.Children(picture).Select(n => n.Id).ToList());
+            Assert.IsTrue(registry.List(Painting, int.MaxValue).Any(r => r.Kind == CardShowTargets.DetailKind && r.Name == "the fountain"));
+
+            // - a deleted detail: the error names the ones that are there; another picture of the block has none
+            Assert.IsNull(registry.Resolve("poi:" + Painting + "/b:" + Gallery + "/m:1/d:palace", "", out error));
+            StringAssert.Contains("the tower (d:torreao)", error);
+            Assert.IsNull(registry.Resolve("poi:" + Painting + "/b:" + Gallery + "/m:0/d:torreao", "", out error), "the details belong to their picture");
+            Assert.IsNull(registry.Resolve("poi:" + Painting + "/b:" + Gallery + "/d:torreao", "", out error));
+            StringAssert.Contains("a detail sits under a picture", error);
         }
 
         [Test]

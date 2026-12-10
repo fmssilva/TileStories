@@ -35,5 +35,29 @@ namespace TileStories.Wall
             }
             onRead?.Invoke((T)_records[family.Id]);
         }
+
+        // Read a folder of records (one file per item: media/<id>.json), in its files' order, then hand the list to onRead; a wall
+        // without the folder gets an empty list. Which items exist: the folder itself in the Editor, the bake's list on a device
+        // (WallDataSources.ItemsListOf)
+        public IEnumerator ReadItems<T>(WallItemsFamily<T> family, Action<List<T>> onRead) where T : class, new()
+        {
+            if (!_records.ContainsKey(family.Id))
+            {
+                List<string> ids = null;
+                var list = _source.LoadItemIds(_wall, family.Path, loaded => ids = loaded);
+                while (list.MoveNext()) yield return list.Current;
+                var items = new List<T>();
+                foreach (string id in ids ?? new List<string>())
+                {
+                    string text = null;
+                    var load = _source.LoadText(_wall, family.ItemKey(id), loaded => text = loaded);
+                    while (load.MoveNext()) yield return load.Current;
+                    var item = string.IsNullOrEmpty(text) ? null : JsonUtility.FromJson<T>(text);
+                    if (item != null) items.Add(item);
+                }
+                if (!_records.ContainsKey(family.Id)) _records[family.Id] = items;
+            }
+            onRead?.Invoke((List<T>)_records[family.Id]);
+        }
     }
 }

@@ -27,7 +27,7 @@ namespace TileStories.Services
         public static readonly IReadOnlyDictionary<string, string> Owners = new Dictionary<string, string>
         {
             [Place] = "the Card domain", [Section] = "the Card domain", [Block] = "the Card domain", [Media] = "the Card domain",
-            [Detail] = "the Media domain", [Row] = "the Stories domain", [Point] = "the Media domain", [Wall] = "the Wall domain",
+            [Detail] = "the Card domain", [Row] = "the Stories domain", [Point] = "the Media domain", [Wall] = "the Wall domain",
         };
 
         public readonly struct Segment

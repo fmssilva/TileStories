@@ -103,6 +103,20 @@ namespace TileStories.Guide
             Runner.StepLeft += (i, skipped) => { if (skipped) Log(EvSkip, i); };
             Runner.Stopped += OnStopped;
             Runner.Ended += OnEnded;
+            Runner.Audience = () => AppWords.Audience;
+            Runner.CueFired += ShowCue;
+        }
+
+        // A step's cue reached its word (DC-182, DC-212): the guide shows its target with the line; one that is gone shows nothing and
+        // warns, naming it by its word ("tower (missing)")
+        private void ShowCue(GuideStep step, GuideCue cue)
+        {
+            if (GuideActions.ShowPath(cue.target, Line, out string why)) return;
+            var at = new WordAt(AppWords.Language, AppWords.Audience);
+            // - a path that resolves but cannot show now (no card on screen) is no missing spot
+            Debug.LogWarning("[Guide] " + Place?.id + " step " + step?.id + ": " + (string.IsNullOrEmpty(why)
+                ? "the cue " + CueRule.NameOf(cue, at) + " could not be shown now (" + cue.target + ")"
+                : CueRule.MissingWarning(cue, at, why)));
         }
 
         // ---- the ways in ----

@@ -40,6 +40,11 @@ namespace TileStories.Wall
         public static readonly WallItemsFamily<ZoneData> Zones =
             new WallItemsFamily<ZoneData>("zone", "zones", 1, Owner, WallDocumentScope.Wall, zone => zone.id);
 
+        // The media records: Apps/<Wall>/Data/media/<id>.json, one MediaRecord each (the Media domain's schema; today the picture's named
+        // details, U-DC16). A missing folder = no records
+        public static readonly WallItemsFamily<MediaRecord> Media =
+            new WallItemsFamily<MediaRecord>("media", "media", 1, Owner, WallDocumentScope.Wall, r => r.id);
+
         // The world container's override for this wall: Apps/<Wall>/Data/world.json (Marker Config > 2.5 In the world; WP-60, WP-67). A
         // missing file = nothing changed: the App tab's (WorldClassResolver)
         public static readonly WallDocumentFamily<WorldDocument> World =
@@ -61,6 +66,7 @@ namespace TileStories.Wall
             foreach (var family in ConfigFamilies) families.Add(family);
             families.Add(Life);
             families.Add(Zones);
+            families.Add(Media);
             families.Add(World);
             families.Add(AppWorld);
             families.Add(OnTap);

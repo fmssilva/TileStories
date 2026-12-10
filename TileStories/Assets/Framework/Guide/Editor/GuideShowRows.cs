@@ -6,6 +6,7 @@ using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -28,7 +29,7 @@ namespace TileStories.Editor
                 return;
             }
             string place = ChosenPlace(places);
-            var rows = Rows(config, place);
+            var rows = Rows(config, place, ctx.Documents.Items(WallRegistrations.Media));
             EditorRowDrawers.Passive(row, rows.Count + " targets on " + EditorNames.Poi(config.pois.IndexOf(places.First(p => p.id == place)), places.First(p => p.id == place)));
             int at = places.FindIndex(p => p.id == place);
             int pick = EditorGUILayout.Popup("Place", at, places.Select(p => EditorNames.Poi(config.pois.IndexOf(p), p)).ToArray());
@@ -47,10 +48,11 @@ namespace TileStories.Editor
         }
 
         // The rows the table lists for a place of this wall (the list_targets contract)
-        public static List<ShowTargetRegistry.Row> Rows(WallConfigData config, string place) =>
-            AppShowTargets.Build(() => config?.pois, () => config?.card_settings).List(place);
+        public static List<ShowTargetRegistry.Row> Rows(WallConfigData config, string place, IReadOnlyList<MediaRecord> media = null) =>
+            AppShowTargets.Build(() => config?.pois, () => config?.card_settings, () => media).List(place);
 
-        // Where a target is edited: a place and its blocks on 3.3.6 Card, its sections on 4.2 Sections, a picture in 5.1 All media
+        // Where a target is edited: a place, its blocks and a picture's details on 3.3.6 Card (a picture › Details), its sections on 4.2
+        // Sections, a picture in 5.1 All media
         public static string Home(string kind) =>
             kind == CardShowTargets.SectionKind ? "card.sections" : kind == CardShowTargets.MediaKind ? "library.all-media" : "places.a-poi.card";
 

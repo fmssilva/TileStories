@@ -57,13 +57,19 @@ namespace TileStories.Editor
             result.IndexBytes = Utf8.GetByteCount(index);
 
             foreach (var family in families.Records)
+            {
+                var ids = new List<string>();
                 foreach (string key in family.KeysIn(dataFolder))
                 {
                     string path = Path.Combine(outFolder, key);
                     Directory.CreateDirectory(Path.GetDirectoryName(path));
                     WriteIfChanged(path, JsonTree.Parse(File.ReadAllText(Path.Combine(dataFolder, key))).ToCompact());
                     result.RecordFiles.Add(key);
+                    if (family.IsRecordItems) ids.Add(family.ItemIdOf(key));
                 }
+                // - a folder of records also gets its list: a device cannot list a folder of its StreamingAssets (BakedWallDataSource)
+                if (ids.Count > 0) WriteIfChanged(Path.Combine(outFolder, WallDataSources.ItemsListOf(family.Path)), string.Join("\n", ids));
+            }
             return result;
         }
 

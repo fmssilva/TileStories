@@ -17,6 +17,9 @@ namespace TileStories.Wall
 
         // Read one record document's text by its file under the wall's data ("time.json"); onLoaded gets null when the wall has none
         IEnumerator LoadText(string wall, string file, Action<string> onLoaded);
+
+        // The item ids of a folder of records ("media" -> its files' names, in ordinal order); an empty list when the wall has none
+        IEnumerator LoadItemIds(string wall, string folder, Action<List<string>> onLoaded);
     }
 
     // The source this player uses: the authored documents in the Editor, the baked copy everywhere else
@@ -24,6 +27,19 @@ namespace TileStories.Wall
     {
         public static IWallDataSource ForThisPlayer() =>
             Application.isEditor ? new AuthoringWallDataSource() : (IWallDataSource)new BakedWallDataSource();
+
+        // A folder of records' list the bake writes beside it ("media.items.txt": one item id a line), so a device, which cannot list
+        // a folder of its StreamingAssets, knows its items
+        public static string ItemsListOf(string folder) => folder + ".items.txt";
+
+        // The ids a list file holds (blank lines dropped)
+        public static List<string> ItemIds(string listText)
+        {
+            var ids = new List<string>();
+            foreach (string line in (listText ?? "").Split('\n'))
+                if (line.Trim().Length > 0) ids.Add(line.Trim());
+            return ids;
+        }
     }
 
     // The Editor's source: Apps/<Wall>/Data/ assembled in memory, no bake. The developer switches are Editor state: the Editor's
@@ -49,6 +65,18 @@ namespace TileStories.Wall
         {
             string path = DataFolderOf(wall) + "/" + file;
             onLoaded?.Invoke(File.Exists(path) ? File.ReadAllText(path) : null);
+            yield break;
+        }
+
+        public IEnumerator LoadItemIds(string wall, string folder, Action<List<string>> onLoaded)
+        {
+            string path = DataFolderOf(wall) + "/" + folder;
+            var ids = new List<string>();
+            if (Directory.Exists(path))
+                foreach (string file in Directory.GetFiles(path, "*.json", SearchOption.TopDirectoryOnly))
+                    ids.Add(Path.GetFileNameWithoutExtension(file));
+            ids.Sort(StringComparer.Ordinal);
+            onLoaded?.Invoke(ids);
             yield break;
         }
 
@@ -96,6 +124,10 @@ namespace TileStories.Wall
         // - a wall without the document has no baked file: null, never an error
         public IEnumerator LoadText(string wall, string file, Action<string> onLoaded) =>
             WallConfigLoader.LoadText(wall + "/" + file, onLoaded, logMissing: false);
+
+        // - the bake's list beside the folder (WallDataSources.ItemsListOf); none = no items
+        public IEnumerator LoadItemIds(string wall, string folder, Action<List<string>> onLoaded) =>
+            WallConfigLoader.LoadText(wall + "/" + WallDataSources.ItemsListOf(folder), text => onLoaded?.Invoke(WallDataSources.ItemIds(text)), logMissing: false);
 
         // Why a baked header is refused (missing, another format, a runtime version this code does not know), or null when it is fine
         public static string HeaderRefusal(string headerText)

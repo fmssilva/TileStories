@@ -24,8 +24,9 @@ namespace TileStories.AppShell
         public static ShowTargetRegistry Build() => Build(CardShowTargets.OfScene());
 
         // A wall's targets from its data alone (the Editor's 7.5 table: no card on screen)
-        public static ShowTargetRegistry Build(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings) =>
-            Build(new CardShowTargets(places, settings));
+        public static ShowTargetRegistry Build(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings,
+            Func<IReadOnlyList<MediaRecord>> media = null) =>
+            Build(new CardShowTargets(places, settings, null, media));
 
         private static ShowTargetRegistry Build(CardShowTargets card)
         {

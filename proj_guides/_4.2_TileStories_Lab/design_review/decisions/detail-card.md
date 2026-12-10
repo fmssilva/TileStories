@@ -225,6 +225,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-237 · Unity U-DC15 motor: `ShowNode.Show` recebe as palavras (`Func<string,bool>`); os filhos de um nó vêm de `IShowResolver.Children` (os «Details» do pacote = os filhos de uma imagem); `InView` é um retrato no momento do resolve · rec. · U-DC15
 - [ ] DC-238 · Caminho sem `s:` (os atalhos escrevem `poi:<lugar>/b:<bloco>`) é válido; um bloco que nenhuma secção tem (cabeçalho, créditos) fica debaixo do lugar; `story` antigo → `s:stories`; `hero` → o lugar · rec. · U-DC15
 - [ ] DC-239 · A ação `show` faz o Reach.Go de cada nó por ordem e depois o Show da folha, que espera pelo cartão (um Go que ainda não pode devolve falso sem efeito); até à pele o Show da folha usa o `CardShowMark` atual (anel no centro da área, contorno no bloco) · rec. · U-DC15
+- [ ] DC-241 · Unity U-DC16: um registo de média por imagem (`media/<id>.json`, id `m_<lugar>_<n>`, `file` = o caminho da imagem), criado com o 1.º pormenor desenhado; ids de pormenor `d` + 6 hex ao acaso, nunca reutilizados (um apagado não volta a nascer com o mesmo id) · rec. · U-DC16
+- [ ] DC-242 · O telemóvel não lista pastas: o baker escreve `<pasta>.items.txt` (ids por linha) para cada família de ficheiros por registo; a autoria lista os `*.json` · rec. · U-DC16
+- [ ] DC-243 · O desenhador vive debaixo de cada campo de imagem do 3.3.6 (bloco e item) › Details (N); arrastar = um passo de Undo; o nome pode sair de uma caixa pequena, nunca da imagem; os valores ficam na coluna dos campos à volta · rec. · U-DC16
+- [ ] DC-244 · `cues[]` dispara na 1.ª palavra dita que começa pela palavra do cue (sem maiúsculas nem pontuação), uma vez, pela ordem da linha; um alvo que já não existe = aviso «<palavra> (missing)» e nada no ecrã; até à pele `TsShowFrame` o pormenor mostra o anel no centro da área · rec. · U-DC16
 - [ ] DC-240 · Editor 7.5 «What the guide can show» numa parte nova `gt:targets` (M5a) e 7.2 Focus com bloco M5a, as duas em `indexParts`; o lugar da tabela = o cartão no Game view, senão o escolhido no seletor da linha · rec. · U-DC15
 
 ## Conflitos / por confirmar

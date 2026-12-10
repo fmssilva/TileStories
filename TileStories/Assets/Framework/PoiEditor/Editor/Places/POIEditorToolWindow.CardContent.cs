@@ -377,5 +377,70 @@ namespace TileStories.Editor
             poi.card.blocks.Add(block);
             _cardBlockFoldouts[poi.id + "/" + block.key] = true;
         }
+
+        // ---- 3.3.6 Card › a picture field › Details (DC-212; places.a-poi.card.picture-details) ----
+
+        internal const string PictureDetailsRow = "places.a-poi.card.picture-details";
+        internal const string PictureDetailsHelp = "Draw the parts of this picture the guide can show: drag a box on it, name it in each language. "
+            + "A tour step and the live guide pick them by name; the guide frames them and zooms in when they are small.";
+
+        // Which pictures' Details are open, by "place/block/picture" (UI state, never saved)
+        private readonly Dictionary<string, bool> _pictureDetailFoldouts = new();
+
+        // Test seam: the Details foldout's rect, by picture path
+        internal static System.Action<string, Rect> PictureDetailsProbe;
+
+        // Under a picture field: its Details foldout ("Details (2)") and, open, the region drawer on the picture's media record (made the
+        // first time a detail is drawn). Nothing for an empty field, a stock picture or a file that is not there (the row above warns)
+        private void DrawPictureDetails(POIData poi, BlockInstanceData block, string stored, float indent)
+        {
+            if (poi == null || block == null || string.IsNullOrWhiteSpace(stored) || MediaPathRule.IsDefaultKey(stored)) return;
+            var picture = MediaAssetFor(stored, _config.card_settings?.media_resources_path, MediaKind.Image) as Texture;
+            if (picture == null) return;
+            var media = Documents.Items(WallRegistrations.Media);
+            var record = RegionLookupRule.RecordOf(media, stored);
+            string key = poi.id + "/" + block.key + "/" + RegionLookupRule.Key(stored);
+            _pictureDetailFoldouts.TryGetValue(key, out bool open);
+
+            DrawEditorRow(out float rowWidth, out _, indent);
+            var fold = GUILayoutUtility.GetRect(new GUIContent("Details"), EditorStyles.foldout, GUILayout.Width(Mathf.Max(40f, rowWidth - 36f)),
+                GUILayout.ExpandWidth(false));
+            int count = record?.regions?.Count ?? 0;
+            open = EditorGUI.Foldout(fold, open, "Details (" + count + ")", true);
+            if (PictureDetailsProbe != null && Event.current.type == EventType.Repaint) PictureDetailsProbe(RegionLookupRule.Key(stored), fold);
+            HelpInfoButton.Draw("Details", PictureDetailsHelp);
+            EditorRowEnd();
+            _pictureDetailFoldouts[key] = open;
+            if (!open) return;
+
+            int item = BlockMediaRule.Images(block).IndexOf(RegionLookupRule.Key(stored));
+            string place = poi.id, blockKey = block.key;
+            RegionDrawer.Draw(new RegionDrawer.Host
+            {
+                Picture = picture,
+                Regions = record?.regions,
+                Add = rect =>
+                {
+                    var r = RegionLookupRule.RecordOf(media, stored);
+                    if (r == null)
+                        media.Add(r = new MediaRecord { id = RegionLookupRule.NewRecordId(media, place), file = RegionLookupRule.Key(stored) });
+                    var region = new MediaRegion { id = RegionRectRule.NewId(r.regions.Select(x => x?.id)), rect = RegionRectRule.Stored(rect) };
+                    r.regions.Add(region);
+                    return region;
+                },
+                Languages = WallLanguageRule.Codes(_config.langs) ?? new List<string>(),
+                CanPlay = Application.isPlaying && item >= 0,
+                Play = region => ShowDetailOnGameView(RegionLookupRule.Path(place, blockKey, item, region.id)),
+                Indent = indent + IndentStepPixels,
+                Nest = IndentStepPixels,
+            });
+        }
+
+        // The guide's show action on the running app: the card at the picture, the mark on the detail (a path that does not resolve says why)
+        private static void ShowDetailOnGameView(string path)
+        {
+            if (TileStories.Guide.GuideActions.ShowPath(path, "", out string why)) return;
+            EditorNotice.Queue("The detail cannot be shown", "The running app could not show it" + (string.IsNullOrEmpty(why) ? "." : ": " + why));
+        }
     }
 }

@@ -93,5 +93,19 @@ namespace TileStories.Data
 
         // Go to a time: a Years stop's id ("" = none: its block's, else home)
         public string on_wall_time = "";
+
+        // Spots it names (3.3.7; DC-182, DC-212): when the reading reaches a cue's word, the guide shows its target (a picture's named
+        // detail, d:, or any show target), with the step's line as its words
+        public List<GuideCue> cues = new List<GuideCue>();
+    }
+
+    // One cue of a step (places/<id>.json tour.steps[].cues[]): the word that fires it, one cell per language (EN and PT name their own
+    // word; it fires at the line's first word that starts with it), and the show target it shows ("poi:paco/b:b_gal/m:2/d:torreao")
+    [Serializable]
+    public class GuideCue
+    {
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> at = new List<ScopeCell>();
+        public string target = "";
     }
 }

@@ -83,6 +83,7 @@ namespace TileStories.Editor
                     DrawAssetRow(field, IndentLevel1, "Block field " + field.Key, blockIndex, _config.card_settings?.media_resources_path,
                         _config.card_settings?.default_media_library_resources_path,
                         () => AssetValue(block, field.Key), value => EnsureBlockField(block, field.Key).asset = value);
+                    if (field.Media == MediaKind.Image) DrawPictureDetails(poi, block, AssetValue(block, field.Key), IndentLevel1);
                     if (field.PerLanguage)
                         DrawPerLanguageAssetRows(field, languages, IndentLevel1, "Block field " + field.Key, blockIndex,
                             lang => LanguageEntryValue(block.fields?.Find(f => f != null && f.key == field.Key)?.asset_by_language, lang),
@@ -201,6 +202,7 @@ namespace TileStories.Editor
             {
                 DrawAssetRow(sub, IndentLevel2, probeName, probeIndex, mediaFolder, defaultLibraryPath,
                     () => ItemAssetValue(item, sub.Key), value => EnsureItemField(item, sub.Key).asset = value);
+                if (sub.Media == MediaKind.Image) DrawPictureDetails(card?.Poi, card?.Holder, ItemAssetValue(item, sub.Key), IndentLevel2);
                 if (sub.PerLanguage)
                     DrawPerLanguageAssetRows(sub, languages, IndentLevel2, probeName, probeIndex,
                         lang => LanguageEntryValue(item.fields?.Find(f => f != null && f.key == sub.Key)?.asset_by_language, lang),

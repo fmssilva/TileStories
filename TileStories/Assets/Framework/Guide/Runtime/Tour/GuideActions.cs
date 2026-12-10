@@ -38,14 +38,18 @@ namespace TileStories.Guide
 
         // Resolve the path (relative to what is in view), do each node's reach in order (one not possible now is left to the leaf's own
         // show, which waits for the card), then show the leaf with the guide's words
-        private static bool RunShow(ActionContext c)
+        private static bool RunShow(ActionContext c) => ShowPath(c.Arg(TargetArg), c.Arg(SaysArg), out _);
+
+        // Show one target by its path with the guide's words (the show action; a tour step's cue): false with the reason when the path
+        // does not resolve (or no registry is booted)
+        public static bool ShowPath(string target, string says, out string error)
         {
             var targets = Targets?.Invoke();
-            if (targets == null) return false;
-            var nodes = targets.Resolve(c.Arg(TargetArg), ShownPath?.Invoke() ?? "", out _);
+            if (targets == null) { error = "no show targets: the app has not booted its registry"; return false; }
+            var nodes = targets.Resolve(target, ShownPath?.Invoke() ?? "", out error);
             if (nodes == null || nodes.Count == 0) return false;
             for (int i = 0; i < nodes.Count - 1; i++) nodes[i].Reach.Go();
-            return nodes[nodes.Count - 1].Show(c.Arg(SaysArg));
+            return nodes[nodes.Count - 1].Show(says);
         }
 
         private static bool TogglePanel()

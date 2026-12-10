@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 848 rows (744 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 850 rows (746 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -1569,6 +1569,7 @@ One foldout per block, its content in place. Each block's and row's words are ce
 | Before and After › Two stops | decided | `D.poi.card` | `mcard` | Then stop and Now stop. |
 | Compare Points › Compares | decided | `D.poi.card` | `mcard` | The place this block compares with (the places still to come left out). |
 | A media block's media | decided | `D.poi.card` | `mcard` | In its foldout: the Gallery's pictures and focus points, Before and After's pictures, the 3D model, the 360 picture, the Audio Guide's cover and chapters. |
+| A picture's Details (list) | decided | `media/<id>.json regions[]` | `mcard` | Draw the parts of this picture the guide can show: drag a box on it, name it in each language. A tour step and the live guide pick them by name; the guide frames them and zooms in when they are small. |
 | Story block › Its story | decided | `D.poi.story` | `mcard` | Kind, How sure, Hook, Teller, The end, Look up, the passive lines and Try ▶; each page row's beat (When, Frame, On the wall, Disputed, Find, Length); the block's picture its own. *until exp.stories.each-story.* *Note: One record (pair 7): a place's story is a story of the wall's list (D.wall.stories, 6.4) with one place, edited in place from here. Its fields: id, name (words), kind, sure, sources, hook, teller, places [this place], beats [{place, order, words, media}], end. The place's v1 reserves the reference (story:<id>); merged at L6.* |
 | Its Stories section → exp.stories | decided |  | `pl:stories` | Reference: every story touching the place is 6.4 Stories' (one record), each edited there. |
 | Learn more | decided | `place.learnMore` | `pl:learnmore` | An accordion of the place's links: each Kind, its words, its address, Remove; + Add a link. Read by the card's foot and the Learn more block. |
@@ -1593,6 +1594,7 @@ Any value keyed by a place is here, never in the Guide tab. Each step's words ar
 |---|---|---|---|---|
 | Its source | decided | `D.tour.tours` | `m3` | Written · From the card. |
 | The steps (list) | decided | `D.tour.guideSteps` | `m3` | One foldout each: Does, its importance and audiences, Interests, Order, Says, mood, the line (Normal · Secret), Spots it names, After the gesture, Tell me more, its quiz question; the head shows the passive times (shortest · Quick · Normal · Deep), the place's level, its interests and its checks. |
+| Spots it names (list) | decided | `places/<id>.json tour.steps[].cues` | `m3` | A word of what the guide says, and the picture's detail it means (picked by name): when the voice reaches the word, the guide shows that detail. The details are drawn on the picture (3.3.6 Card, a picture's Details). |
 | A step's gesture | decided | `D.tour.guideSteps` | `m3` | An Expression gesture: At the start · At the end · At a word (the word tapped in the line, one per version). |
 | A step's Kind | decided | `D.tour.guideSteps` | `m3` | Normal · Request · Quiz: a Request's Asks the visitor to (Tap · Drag · Turn · Swipe), On, and the rung lines. |
 | A step's Where and On the wall | decided | `D.tour.guideSteps` | `m3` | Where (passive: "On the wall · from its kind"); On the wall: From its block · None · a use · Scene · Today (where it stands, with Today's city's layer), at the start, at the end or at a word. |
@@ -1826,7 +1828,7 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 - **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.media`
 - **Parts, in order:** `ml:all` All media · `mk:queue` Review queue
-- **Unity:** MediaRecord, MediaLibrary; the Media Library window
+- **Unity:** MediaRecord, MediaLibrary; the Media Library window · a picture › Details: the same RegionDrawer as 3.3.6 (U-DC16) when Media builds 5.1
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
@@ -2365,7 +2367,7 @@ How often the mascot speaks unprompted: Talkativeness and Azu's offers sit toget
 
 For the pilot, Ask runs with real AI on the developer's own device: the key is pasted once in a development-build-only field and kept in the device's secure storage; never in the build or in git.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** built (part) 1 of 5
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** built (part) 2 of 5
 - **Data:** `D.agent`
 - **Parts, in order:** `s7ask` What the visitor sees (Lab: `gt3`, `s7ask`) · `s7cam` Ask about the view · `gt:know` Knowledge · `gt:targets` What the guide can show (new; M5a) · `s7agent` The engine (DEV)
 - **Unity:** GuideConfig (Ask); Runtime/AI (Ask, agent tools)

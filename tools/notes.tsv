@@ -796,3 +796,8 @@ TileStories/Assets/Framework/Guide/Runtime/Voice	the guide's one voice: the serv
 TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: top buttons, action bar, the Mini place, the guide panel
 TileStories/Assets/Framework/Card/Runtime/OnWall	the card on the wall (WP-110 Tablet + Mini): World/ holds CardOnWallView, a client of the world container
 TileStories/Assets/Framework/Card/Runtime/OnWall/World	the card on the wall's world-space views
+TileStories/Assets/Framework/Media	the Media domain (planned M2: media records, the library, 5.1 All media); today only its records slice in Runtime/Data (U-DC16)
+TileStories/Assets/Framework/Media/Runtime	Media's runtime (no assembly of its own yet: only Data, which joins TileStories.Data)
+TileStories/Assets/Framework/Media/Runtime/Data	Media's records (TileStories.Data by .asmref): MediaRecord and its named details (MediaRegion); media/<id>.json
+TileStories/Assets/Framework/Card/Runtime/Rules/Show	pure rules of the card's show targets: a picture's named details (RegionLookupRule, RegionRectRule)
+TileStories/Assets/Framework/Media/Runtime/Data/Media.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)

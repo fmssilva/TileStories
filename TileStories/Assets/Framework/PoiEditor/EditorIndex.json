@@ -10353,6 +10353,18 @@
          "block": "M3"
         },
         {
+         "id": "places.a-poi.card.picture-details",
+         "name": "A picture's Details",
+         "kind": "list",
+         "status": "decided",
+         "part": "mcard",
+         "block": "U-DC16",
+         "mark": "new (round U-DC16)",
+         "data": "media/<id>.json regions[]",
+         "help": "Draw the parts of this picture the guide can show: drag a box on it, name it in each language. A tour step and the live guide pick them by name; the guide frames them and zooms in when they are small.",
+         "unity": "RegionDrawer (PoiEditor/Editor/Places) on MediaRecord.regions (Media/Runtime/Data); hosted under every picture field; 5.1 All media hosts the same drawer later"
+        },
+        {
          "id": "places.a-poi.card.story-block-its-story",
          "name": "Story block › Its story",
          "kind": "row",
@@ -10493,6 +10505,18 @@
          "data": "D.tour.guideSteps",
          "part": "m3",
          "help": "One foldout each: Does, its importance and audiences, Interests, Order, Says, mood, the line (Normal · Secret), Spots it names, After the gesture, Tell me more, its quiz question; the head shows the passive times (shortest · Quick · Normal · Deep), the place's level, its interests and its checks."
+        },
+        {
+         "id": "places.a-poi.guide-script.spots-it-names",
+         "name": "Spots it names",
+         "kind": "list",
+         "status": "decided",
+         "part": "m3",
+         "block": "U-DC16 (control) · M5 (host)",
+         "mark": "new (round U-DC16)",
+         "data": "places/<id>.json tour.steps[].cues",
+         "help": "A word of what the guide says, and the picture's detail it means (picked by name): when the voice reaches the word, the guide shows that detail. The details are drawn on the picture (3.3.6 Card, a picture's Details).",
+         "unity": "RegionPicker (PoiEditor/Editor/Places), hosted by the 3.3.7 steps editor when M5 builds it; until then cues are written in places/<id>.json"
         },
         {
          "id": "places.a-poi.guide-script.a-step-s-gesture",
@@ -11819,7 +11843,7 @@
      "data": [
       "D.media"
      ],
-     "unity": "MediaRecord, MediaLibrary; the Media Library window",
+     "unity": "MediaRecord, MediaLibrary; the Media Library window · a picture › Details: the same RegionDrawer as 3.3.6 (U-DC16) when Media builds 5.1",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "5.1"
@@ -18227,9 +18251,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 848,
+  "rows": 850,
   "rowsAddedFromLog": 96,
-  "decided": 744,
+  "decided": 746,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
