@@ -215,6 +215,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-227 · O spike U-DC12 nunca trava: os blocos saem com o interruptor Calmo/poupança; os números do tablet (só na DeviceBuild da véspera) só mudam omissões · rec. · DC7 · aceite 10 dez
 - [x] DC-228 · Ordem do plano: U-DC12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 11 → 21 (`_6.15/plans/U-DC_visitar_um_lugar_plano.md`, 8a1f964) · rec. · DC7 · aceite 10 dez
 - [x] DC-229 · O anel `spotlight_crop` do herói fica como look do herói; se passa a look da moldura decide-se na revisão do herói/Média · rec. · DC7 · aceite 10 dez
+- [ ] DC-230 · Unity (U-DC13 motor): Rest/Listen/Speak/Offer = volta de 9 s; Think = 2,4 s com 2 cometas; Listen 1 cometa; Show para em `showAt`; Offer = uma volta e fica parado · rec. · U-DC13 · 92200aa
+- [ ] DC-231 · Unity: Speak = largura ×1→2 e brilho ×0,7→1,6 com a voz; Reduzir movimento/Parado = brilho fixo a meio (1,15) · rec. · U-DC13 · 92200aa
+- [ ] DC-232 · Unity: poupança (Calmo ou aparelho fraco) = cometa só a ouvir/pensar/falar, luzes paradas; Off = sem cometa nem luzes · rec. · U-DC13 · 92200aa
+- [ ] DC-233 · Unity: cauda do cometa 0,22 da volta, a afinar a metade; números de custo do U-DC12 (cometa = material RimSweep, relógio 33 ms, desfoque do véu feito uma vez, Azu 3D a 30 fps) · rec. · U-DC12/13 · 5a58b6e
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez
