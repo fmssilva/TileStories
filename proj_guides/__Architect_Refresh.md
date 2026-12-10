@@ -8,11 +8,13 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
    - Marcas: 🟩 contorno verde = decide agora · ⬛ cinzento escuro + «Visto» = decidido · ⬛ cinzento escuro + «Substituído por …» = vencido, mas fica.
    - Página irmã (ex.: MD4) só se junta depois de a principal estar consolidada.
    - Quatro dimensões em cada página: design · Editor (tab inteira, nível 1 colapsado; tab App vs cliente) · código (pastas desde a raiz) · dados (framework → app → parede → visitante).
-3. **Doc final** (base para construir; um agente faz a partir do doc vivo + `decisions/<d>.md`): o fluxo inteiro em Premium claro, os ecrãs principais nos outros 3 estilos, as decisões e o plano Unity por blocos. **Ele valida** antes de qualquer build.
-4. **Formatos** (tablet ao alto/deitado, telemóvel deitado): pontos de quebra gerais, nunca um aparelho; só os layouts que mudam; doc final dos formatos; nada espera por uma sessão no tablet.
-5. **Lab ~50 %:** só o necessário para continuar bom para testar em telemóvel ao alto (tabela §10.2). Fase 1 = Base (Premium + Playful, claro, EN, M); variantes (escuro, P/G, PT, Fun) verificadas automaticamente, só o que muda vai a ele.
-6. **Unity 100 %** (motor + todas as boas opções no Editor): plano enviado a ele (`_6.15_Foundation_Review/plans/<bloco>_plano.md`, SendUserFile); limpezas entre domínios só com o OK dele. Cada bloco = motor (dados, regras puras com testes EditMode e mutação, serviços, linhas do Editor) + pele (vistas). Sem kits: nunca escrever duas vezes.
-7. **Fechar o domínio só quando ele diz** («vamos ao próximo»; skill `domain-review`): `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info antiga.
+3. **Doc final** (base para construir; um agente faz a partir do doc vivo + `decisions/<d>.md`): o fluxo inteiro em Premium claro, as decisões nas 4 dimensões e o plano Unity por blocos. **Ele valida** antes de qualquer build.
+4. **Ronda de looks + formatos, no mesmo doc** (antes dos pacotes Unity): ecrãs principais × Premium/Playful × claro/escuro; × telemóvel/tablet × ao alto/deitado só onde o layout muda (pontos de quebra gerais, nunca um aparelho). Ele valida; nada espera por uma sessão no tablet.
+5. **Referência = o doc de decisão e as maquetas, nunca o Lab** (o Lab pode estar atrasado; se for preciso, ajusta-se o doc). Tokens novos entram no Unity como «Unity à frente» com o ID da decisão. Por isso Lab ~50 % e Unity 100 % correm em paralelo.
+6. **Pacotes de implementação:** o doc validado parte-se em blocos; um ficheiro por bloco em `_6.15_Foundation_Review/plans/<d>/` (ex.: `plans/U-DC/`): brief curto (âmbito, tarefas) + as secções e imagens do doc a ler + as linhas de decisão inteiras + as 4 dimensões (design · código · Editor · dados) + passos, prints (4 looks + formatos que mudam), testes, fora do âmbito. O worker lê as secções e imagens antes do plan gate; nunca só um resumo.
+7. **Lab ~50 %:** só o necessário para continuar bom para testar em telemóvel ao alto (tabela §10.2); variantes verificadas automaticamente, só o que muda vai a ele.
+8. **Unity 100 %** (motor + todas as boas opções no Editor): plano enviado a ele (SendUserFile); limpezas entre domínios só com o OK dele. Cada bloco = motor (dados, regras puras com testes EditMode e mutação, serviços, linhas do Editor) + pele (vistas). O motor pode avançar antes da ronda de looks; a pele só depois. Sem kits: nunca escrever duas vezes.
+9. **Fechar o domínio só quando ele diz** («vamos ao próximo»; skill `domain-review`): `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info antiga.
 - **Um domínio de cada vez, bem feito uma vez** (Dev 08 dez). Lab à frente: o domínio seguinte decidido antes de o Unity acabar o atual.
 - **Limites:** cada ronda tem um domínio; defeitos de outro domínio vão para o quadro desse domínio; uma página nunca mostra o que outro domínio vai refazer.
 - **Templates centrais, clientes instanciam:** um esqueleto por funcionalidade na tab App (world container, Media kit, «Lay it on the wall»); os clientes só entregam dados.
@@ -35,12 +37,12 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 ## 2. Cada ronda
 **Início, por esta ordem** (casa: pacote do worker §0.5, §2-§3, §6):
 0. **Condições:** entradas decididas e estáveis (nenhuma página por validar de que dependa)? Senão, primeiro a base. Unity e Lab em paralelo só quando o Unity não depende do que o Lab ainda vai mudar.
-1. **Brief** `scratchpad/<ronda>_go.md`: nomeia `decisions/<d>.md` e os testes que o agente corre.
+1. **Brief** `scratchpad/<ronda>_go.md`: nomeia `decisions/<d>.md`, as secções e imagens do doc de decisão a ver, e os testes que o agente corre; num bloco Unity, aponta o pacote do bloco (§0.6).
 2. **Base:** o que já existe (código, linhas do Editor, dados, páginas, com caminhos).
 3. **IDs marcados:** cada ID `[x] aplicado / mantido / N/A` ou `[!] conflito`; falta um → o plano volta.
 4. **Duplicações:** procurar pelo que a feature faz; já existe → estender, nunca um segundo; cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>».
 5. **Plan gate:** o plano volta para mim.
-6. **Go** (Unity: só com o doc final validado por ele e o plano enviado).
+6. **Go** (Unity: só com o doc final validado por ele, o pacote do bloco e o plano enviado; a pele só com a ronda de looks + formatos validada).
 
 **Build:** implementar e compilar → **volta visual** (prints de cada ação, julgados como design; `visual-check`) → print feio bloqueia → testes da funcionalidade → commit.
 - O design serve o uso; só elementos da tab App (elemento → override → elemento novo que ele decide); imagens grandes atrás, volume, um ponto focal; contraste de texto ≥ 4,5:1 nos píxeis finais (vidro claro 82 %, escuro 92 %); cada toque responde, Reduzir movimento respeitado; uma só maneira de fazer cada coisa; Editor: cada linha muda a app, tudo dentro do seu componente.
