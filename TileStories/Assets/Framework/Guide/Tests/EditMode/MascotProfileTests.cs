@@ -52,6 +52,40 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(face.ClassListContains(other.FaceClass), other.Id + ": off");
             MascotProfile.Dress(face, m);
             Assert.AreEqual(1, face.GetClasses().Count(c => c == m.FaceClass), "dressing twice keeps one class");
+            MascotProfile.Dress(face, MascotContract.Point, m);
+            MascotProfile.Dress(face, m);
+            Assert.IsFalse(face.GetClasses().Any(c => c.StartsWith(m.FaceClass + "--")), "the face alone takes any pose's still off");
+        }
+
+        // DC-198, DC-107: a pose's still is a class of Mascots.uss (ts-mascot--<id>--<pose>) put after the face; a missing pose shows its
+        // fallback's still; dressing again takes the last pose's class off; every stock still has its class in the catalogue USS
+        [Test]
+        public void DressAPose_ItsStillOrItsFallbacks_OneStillClassAtATime()
+        {
+            var m = MascotProfile.Default;
+            var figure = new VisualElement();
+            var point = MascotProfile.Dress(figure, MascotContract.Point, m);
+            Assert.AreEqual("point", point.Pose);
+            Assert.IsTrue(figure.ClassListContains(MascotProfile.StillClass(m, "point")));
+            Assert.IsTrue(figure.ClassListContains(m.FaceClass), "the face under it");
+
+            var walk = MascotProfile.Dress(figure, MascotContract.Walk, m);
+            Assert.AreEqual("idle", walk.Pose, "no walk still: idle's");
+            Assert.IsTrue(walk.Fallback);
+            Assert.IsFalse(figure.ClassListContains(MascotProfile.StillClass(m, "point")), "the last pose's still is off");
+            Assert.IsTrue(figure.ClassListContains(MascotProfile.StillClass(m, "idle")));
+
+            var entry = new TileStories.Data.MascotPoses { id = m.Id, poses = { new TileStories.Data.MascotPoseSource { pose = "point", picture = "none" } } };
+            Assert.AreEqual("look", MascotProfile.Dress(figure, MascotContract.Point, m, entry).Pose, "the data says no point picture: look's");
+            Assert.AreEqual("look", MascotProfile.Pose(MascotContract.Point, entry).Pose, "Pose reads the current mascot the same way");
+
+            string uss = System.IO.File.ReadAllText(TileStories.Services.FrameworkPaths.GuideRoot + "/Runtime/Mascot/Screen/Mascots.uss");
+            foreach (var mascot in MascotProfile.Stock)
+            {
+                CollectionAssert.Contains(mascot.Stills.ToList(), "idle", mascot.Id + ": an idle still (it stands in for every pose)");
+                foreach (string still in mascot.Stills)
+                    StringAssert.Contains("." + MascotProfile.StillClass(mascot, still) + " ", uss, mascot.Id + ": its " + still + " still in Mascots.uss");
+            }
         }
 
         [Test]

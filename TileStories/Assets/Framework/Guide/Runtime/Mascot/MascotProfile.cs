@@ -1,26 +1,30 @@
-// The mascot's one reader: who it is for each audience, its name, its face picture and its 3D model.
+// The mascot's one reader: who it is for each audience, its name, its face picture, its still poses and its 3D model.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Guide
 {
     // One mascot of the framework's stock (the Lab's mascot/models.js AZ3D_MODELS): its id, its name in the Editor, the USS class that
-    // draws its face picture (Mascots.uss) and its 3D model's file
+    // draws its face picture (Mascots.uss), its 3D model's file and the poses it has a still picture of (Mascots.uss,
+    // ts-mascot--<id>--<pose>: DC-107, DC-198)
     public sealed class Mascot
     {
         public readonly string Id;
         public readonly string EditorName;
         public readonly string FaceClass;
         public readonly string Model;
+        public readonly IReadOnlyList<string> Stills;
 
-        public Mascot(string id, string editorName, string model)
+        public Mascot(string id, string editorName, string model, params string[] stills)
         {
             Id = id;
             EditorName = editorName;
             FaceClass = MascotProfile.FacePrefix + id;
             Model = model;
+            Stills = stills;
         }
     }
 
@@ -37,7 +41,7 @@ namespace TileStories.Guide
 
         public static readonly IReadOnlyList<Mascot> Stock = new[]
         {
-            new Mascot("explorer", "The explorer", "explorer.glb"),
+            new Mascot("explorer", "The explorer", "explorer.glb", MascotContract.Idle, MascotContract.Point, MascotContract.Look),
         };
 
         public static Mascot Default => Stock[0];
@@ -72,7 +76,39 @@ namespace TileStories.Guide
         {
             mascot ??= Current;
             face.AddToClassList(FaceBlock);
-            foreach (var m in Stock) face.EnableInClassList(m.FaceClass, m == mascot);
+            foreach (var m in Stock)
+            {
+                face.EnableInClassList(m.FaceClass, m == mascot);
+                foreach (string still in m.Stills) face.RemoveFromClassList(StillClass(m, still));
+            }
         }
+
+        // Draw a mascot's still picture of a pose (DC-198): the pose's still, else its fallback's (MascotContract), else its face;
+        // `entry` is the app's catalog line for the mascot (guide.json mascot.catalog[]), null = the same-name rule. Returns what plays.
+        public static PoseSource Dress(VisualElement figure, string pose, Mascot mascot = null, MascotPoses entry = null)
+        {
+            mascot ??= Current;
+            Dress(figure, mascot);
+            var played = Sources(mascot, entry).Still(pose);
+            if (played.Picture != "") figure.AddToClassList(played.Picture);
+            return played;
+        }
+
+        // A mascot's sources: its catalog line (the app's guide.json, null = none) and its model (null = none yet: stills only)
+        public static MascotSources Sources(Mascot mascot = null, MascotPoses entry = null, MascotModel model = null) =>
+            new MascotSources(mascot ?? Current, entry, model);
+
+        // A mascot's catalog line in the app's guide settings (null = none: the same-name rule)
+        public static MascotPoses Entry(MascotSettings settings, Mascot mascot = null)
+        {
+            string id = (mascot ?? Current).Id;
+            return settings?.catalog?.FirstOrDefault(e => e != null && e.id == id);
+        }
+
+        // The current mascot's source for a pose (its still picture class, or the fallback's)
+        public static PoseSource Pose(string pose, MascotPoses entry = null) => Sources(Current, entry).Still(pose);
+
+        // A still picture's USS class in Mascots.uss
+        public static string StillClass(Mascot mascot, string pose) => mascot.FaceClass + "--" + pose;
     }
 }

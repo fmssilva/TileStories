@@ -239,6 +239,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-251 · Casa do Azu no ecrã principal, até ele estar na parede (U-DC21): o ✦ da barra principal (sai dele e volta para ele no salto) · worker · U-DC18 · U-DC21 substitui
 - [ ] DC-252 · O painel do cartão com a cabeça à vista conta como «painel aberto» (prioridade painel); no slot do painel ganha o primeiro à vista: flutuante › principal › o do cartão · worker · U-DC18 · —
 - [ ] DC-253 · Um salto só voa quando as duas pontas estão no ecrã; um painel que sai de vista (rolar) passa o Azu sem voo; o botão novo mostra ✦ até ele aterrar · worker · U-DC18 · —
+- [ ] DC-254 · Contrato da mascote: as recomendadas são talk, look, point e walk; só elas são avisos em 9.7; as opcionais (hop, sit_edge, sit_on, listen, think, gestos) avisam só na sua linha de 7.1.1 › Poses · worker · U-DC19 · —
+- [ ] DC-255 · `picture` segue a regra do `clip`: vazio = a imagem parada da mascote com o nome da pose; `none` = nenhuma (o mesmo `none` no clip); uma linha igual à regra não se grava · worker · U-DC19 · —
+- [ ] DC-256 · As imagens paradas das poses ficam com a mascote (`Guide/Runtime/Mascot/Screen/Stills/`, classes `ts-mascot--<id>--<pose>` só em `Mascots.uss`, DC-107); `Content/Mascot/` não existe · worker · U-DC19 · —
+- [ ] DC-257 · `look` vem dos ossos head + body do modelo (sem clip); o `sit` dos modelos do Lab enche `sit_edge` sozinho (alias) · worker · U-DC19 · —
+- [ ] DC-258 · ▶ de cada pose: só em Play Mode (cinzento com a razão fora dele), mostra a imagem parada da pose numa figura sobre o ecrã do Game view durante 4 s · worker · U-DC19 · —
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez

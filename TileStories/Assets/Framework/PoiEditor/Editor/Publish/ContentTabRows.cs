@@ -16,10 +16,13 @@ namespace TileStories.Editor
         private const float ItemIndent = 18f;
 
         [EditorRow("publish.content.lines")]
-        public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row)
+        public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row) => DrawLines(ctx, row, Group);
+
+        // One Publish node's lines (9.2 here, 9.7 Before a build: BeforeABuildRows)
+        public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row, string group)
         {
-            var lines = PublishChecks.Lines(EditorIndex.Shared, Group, ctx.Documents, PublishChecks.All);
-            if (lines.Count == 0) EditorRowDrawers.Passive(row, "No row carries a check for 9.2 yet");
+            var lines = PublishChecks.Lines(EditorIndex.Shared, group, ctx.Documents, PublishChecks.All);
+            if (lines.Count == 0) EditorRowDrawers.Passive(row, "No row carries a check for " + group + " yet");
             foreach (var line in lines)
             {
                 if (POIEditorToolWindow.DrawLinkField(StateMark(line) + line.Name, Summary(line) + "   Go to " + line.NodeNumber + " " + line.NodeName + " >",

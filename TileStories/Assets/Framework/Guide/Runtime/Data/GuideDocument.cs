@@ -22,6 +22,7 @@ namespace TileStories.Data
         public OfferSettings offers = new OfferSettings();
         public AskSettings ask = new AskSettings();
         public GameAskSettings game_ask = new GameAskSettings();
+        public MascotSettings mascot = new MascotSettings();
 
         // Azu's intro lines per set (7.2 > Tour from the card > What each block says > Azu's intro lines): the word keys in force, in
         // order (the words themselves are content words, at_in_<set>_<n>, in the words table)
@@ -223,6 +224,35 @@ namespace TileStories.Data
 
         // How strictly a question counts as about the game: loose | normal | strict
         public string strict = "normal";
+    }
+
+    // 7.1.1 Who and look › Poses (guide.the-mascot.who-and-look.poses; DC-198): each mascot's source per pose of the contract
+    // (TileStories.Guide.MascotContract). A mascot with no entry, or a pose with no line, uses the same-name rule below. Reader:
+    // MascotProfile.
+    [Serializable]
+    public class MascotSettings
+    {
+        public List<MascotPoses> catalog = new List<MascotPoses>();
+    }
+
+    // One mascot's poses (`id` = a stock mascot's id, MascotProfile.Stock)
+    [Serializable]
+    public class MascotPoses
+    {
+        public string id = "";
+        public List<MascotPoseSource> poses = new List<MascotPoseSource>();
+    }
+
+    // One pose's source: `clip` = the model's clip ("" = its clip of the pose's own name, "none" = no clip); `picture` = the mascot's
+    // still picture of that pose name ("" = its still of the pose's own name, "none" = no picture)
+    [Serializable]
+    public class MascotPoseSource
+    {
+        public const string None = "none";
+
+        public string pose = "";
+        public string clip = "";
+        public string picture = "";
     }
 
     [Serializable]

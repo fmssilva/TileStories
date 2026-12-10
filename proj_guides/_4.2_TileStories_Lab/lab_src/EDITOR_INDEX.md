@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 852 rows (748 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 853 rows (749 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 25 built (part), 38 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -121,9 +121,9 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
-- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, built (part)) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
+- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, built (part)) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, built (part)) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
-- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
+- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, built (part))
 
 ### 4.0.1 · Each tab's first line
 
@@ -479,7 +479,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Navigation bar · Deformation | decided | `D.app.components.navBar.depth` | `ap:comp` | How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections. *field app.design:components.navDepth; range -1-1; default -1.* *Note: Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.* |
 | Navigation bar › Highlight | decided | `D.app.components.navBar.highlight` | `ap:comp` | One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same. *field app.design:components.navHighlight; options One button · None; default "one".* *Note: Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.* |
 | Navigation bar › Highlight look | decided | `D.app.components.navBar.hiLook` | `ap:comp` | Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone. *field app.design:components.navHiLook; options Lit and raised · Lit only; default "raised".* *Note: Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.* |
-| Avatar button (read only) | decided |  | `ap:comp` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
+| Avatar button (read only) | decided |  | `ap:comp` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
 | Voice recorder (read only) | decided |  | `ap:comp` | Read only: the guide's recorder over its panel. Tap the mic: the panel darkens ("Listening..."), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and "Let go to cancel". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send. |
 | Read-along (read only) | decided |  | `ap:comp` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
 | Show frame (read only) | decided |  | `ap:comp` | Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus. |
@@ -2148,7 +2148,7 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 4 of 12
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 5 of 13
 - **Data:** `D.guide`
 - **Parts, in order:** `wc:azu` In the world (M3) · `gt:panel` The guide's panel (new; M5a)
 - **Unity:** GuideConfig, GuideVoiceSettings
@@ -2165,9 +2165,9 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *who it is, its character, its 3D model and props*
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 1 of 4
 - **Data:** `D.guide.azuModel`
-- **Parts, in order:** `s7mascot` The mascot's words · `s7who` Who · `gt:look` Look (Lab: `gt:look`, `set:guide.mascot`) · `gt:tools` Model tools (LAB)
+- **Parts, in order:** `s7mascot` The mascot's words · `s7who` Who · `gt:look` Look (Lab: `gt:look`, `set:guide.mascot`) · `gt:tools` Model tools (LAB) · `gt:poses` Poses (new; M5a)
 - **Unity:** MascotProp (on the head bone)
 - **Unity tool:** Prefab Mode (the model and its props)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -2177,6 +2177,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | Who | decided | `D.guide` | `s7who` | Its name and who it is. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Character | decided | `D.guide.azuModel` | `gt:look` | The character per audience (a cell by Audience): its 3D model, its still picture, preview; Visitor may change it. |
 | Model | decided | `D.guide` | `gt:look` | The 3D model. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Poses (list) | decided | `guide:mascot.catalog[].poses` | `gt:poses` | The poses the app asks of any mascot. Only Idle is required; a missing pose uses the fallback named on its row and is listed before a build. Names that match the model's clips fill themselves. *Publish 9.7 (warn); source MascotContract.Poses.* |
 | Props | decided | `D.guide.props` | `gt:look` | A look-asset list (the powdered wig, the captain's hat): each with Worn by (its cameo beats) and Try ▶. |
 | Model tools **LAB** | decided | `LAB` | `gt:tools` | The model's clips, Import…, a model from a picture. |
 | The mascot's words (Aa) | decided | `D.words.tx` | `s7mascot` | Aa. |
@@ -2574,18 +2575,18 @@ Stores nothing: each line is a state, a count and Go to › its home (the home r
 
 #### 9.7 · Before a build [V]
 
-*stand-in markers, developer switches, the open scene, the last bake, Build*
+*stand-in markers, developer switches, the open scene, the last bake, the mascot's missing poses (warnings), Build*
 
 Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
 
-- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2c · **Shown:** built (part) 1 of 2
 - **Parts, in order:** `pub:before-a-build` Before a build (new; M2c) · `pub:build` Build (new; DEV; M2c)
 - **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
 - **Test:** its lines resolve to their homes (render_index.py)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Its lines [V] | decided |  | `pub:before-a-build` | One line per home row whose check names 9.7: its state, its count, Go to ›. *reads tools.unity-s-developer-chrome.stand-in-markers, tools.unity-s-developer-chrome.dev-switches-on, tools.unity-s-developer-chrome.open-scene-and-bake.* |
+| Its lines [V] | decided |  | `pub:before-a-build` | One line per home row whose check names 9.7: its state, its count, Go to ›. *reads tools.unity-s-developer-chrome.stand-in-markers, tools.unity-s-developer-chrome.dev-switches-on, tools.unity-s-developer-chrome.open-scene-and-bake, guide.the-mascot.who-and-look.poses.* |
 | Build (button) **DEV** | decided |  | `pub:build` | Builds the app; refused while a 9.6 error or a 9.7 line stands. |
 
 ### 4.9 · The clean-ups' record

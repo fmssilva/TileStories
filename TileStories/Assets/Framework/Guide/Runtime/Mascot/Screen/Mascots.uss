@@ -1,3 +1,7 @@
 /* The mascots' face pictures (MascotProfile's stock, DC-62/73): the one place a mascot's picture is named. MascotProfile.Dress puts
-   ts-mascot--<id> on a face; the face's own sheet sizes and places the picture. */
+   ts-mascot--<id> on a face; the face's own sheet sizes and places the picture. A still pose (DC-198) is ts-mascot--<id>--<pose>, put
+   after the face class by MascotProfile.Dress(figure, pose): its picture wins. */
 .ts-mascot--explorer { background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png"); }
+.ts-mascot--explorer--idle { background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Stills/explorer_idle.png"); }
+.ts-mascot--explorer--point { background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Stills/explorer_point.png"); }
+.ts-mascot--explorer--look { background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Stills/explorer_look.png"); }

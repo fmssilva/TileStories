@@ -34,6 +34,8 @@ namespace TileStories.Editor
 
         // - the Lab's rendered voice lines (voicesets.js and one folder of clips per set), outside the Unity project: the source the
         //   voice packs are made from (VoicePackImporter)
+        // The stock mascots' model files (MascotProfile.Stock's Model; the Editor reads their clip and bone names, 7.1.1 Poses)
+        public const string MascotModels = "../proj_guides/mascote/3d";
         public const string VoicebenchOut = "../proj_guides/_4.2_TileStories_Lab/voicebench/out";
 
         // - the workspace's API keys, outside the Unity project and git-ignored (`.secrets/keys.env`, NAME=value lines): read only by

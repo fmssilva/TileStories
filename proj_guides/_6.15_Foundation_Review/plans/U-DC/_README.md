@@ -32,7 +32,7 @@ Read this first, then your block's packet, end to end. Master plan (order, gates
 | `GuideShowDirector` | plays the steps with the hand, then the frame | `Guide/Runtime/Show/GuideShowDirector.cs` | Guide | U-DC17 |
 | `TsDemoHand`, `DemoHandRule` | App tab «Demo hand» | `Services/Runtime/Ui/Components/Show/` | Services.Ui | U-DC17 |
 | `MascotPresence` | pure: where the one Azu is | `Guide/Runtime/Mascot/MascotPresence.cs` | Guide | U-DC18 |
-| `AvatarState.Out` | Avatar button's empty slot ✦ | `Services/Runtime/Ui/Components/Buttons/` | Services.Ui | U-DC18 |
+| `TsAvatarButton.Out` (flag, DC-250) | Avatar button's empty slot ✦ | `Services/Runtime/Ui/Components/Buttons/` | Services.Ui | U-DC18 |
 | `MascotContract`, `MascotPose` | pure: the fixed pose list, fallbacks | `Guide/Runtime/Mascot/MascotContract.cs` | Guide | U-DC19 |
 | `AzuPlacement`, `DropHomeRule` | pure: where Azu stops; 2 cm drop | `Guide/Runtime/Mascot/` | Guide | U-DC20 |
 | `MascotFigureView` (extended) | poses, drag | `Guide/Runtime/Mascot/Screen/MascotFigureView.cs` | Guide | U-DC19/20 |

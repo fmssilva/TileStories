@@ -2450,7 +2450,7 @@
          "status": "decided",
          "part": "ap:comp",
          "mark": "new (round U-DC5)",
-         "help": "Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still.",
+         "help": "Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still.",
          "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
         },
         {
@@ -14140,7 +14140,7 @@
        "status": "decided",
        "sub": "who it is, its character, its 3D model and props",
        "block": "M5",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.guide.azuModel"
        ],
@@ -14184,6 +14184,12 @@
          "lab": [
           "gt:tools"
          ]
+        },
+        {
+         "id": "gt:poses",
+         "name": "Poses",
+         "status": "decided",
+         "block": "M5a"
         }
        ],
        "rows": [
@@ -14215,6 +14221,22 @@
          "part": "gt:look",
          "help": "The 3D model.",
          "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+        },
+        {
+         "id": "guide.the-mascot.who-and-look.poses",
+         "name": "Poses",
+         "kind": "list",
+         "status": "decided",
+         "part": "gt:poses",
+         "block": "M5a",
+         "mark": "new (round U-DC19)",
+         "data": "guide:mascot.catalog[].poses",
+         "source": "MascotContract.Poses",
+         "help": "The poses the app asks of any mascot. Only Idle is required; a missing pose uses the fallback named on its row and is listed before a build. Names that match the model's clips fill themselves.",
+         "check": {
+          "group": "9.7",
+          "severity": "warn"
+         }
         },
         {
          "id": "guide.the-mascot.who-and-look.props",
@@ -16470,10 +16492,10 @@
      "role": "[V]",
      "owner": "editor",
      "status": "decided",
-     "sub": "stand-in markers, developer switches, the open scene, the last bake, Build",
+     "sub": "stand-in markers, developer switches, the open scene, the last bake, the mascot's missing poses (warnings), Build",
      "help": "Stores nothing: each line is a state, a count and Go to › its home (the home row's check).",
      "block": "M2c",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [],
      "unity": "PoiEditor/Editor/Publish (generated from the rows' check)",
      "test": "its lines resolve to their homes (render_index.py)",
@@ -16507,7 +16529,8 @@
        "reads": [
         "tools.unity-s-developer-chrome.stand-in-markers",
         "tools.unity-s-developer-chrome.dev-switches-on",
-        "tools.unity-s-developer-chrome.open-scene-and-bake"
+        "tools.unity-s-developer-chrome.open-scene-and-bake",
+        "guide.the-mascot.who-and-look.poses"
        ],
        "help": "One line per home row whose check names 9.7: its state, its count, Go to ›."
       },
@@ -18286,16 +18309,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 852,
+  "rows": 853,
   "rowsAddedFromLog": 96,
-  "decided": 748,
+  "decided": 749,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
   "shown": {
    "built": 32,
-   "built (part)": 23,
-   "planned": 40,
+   "built (part)": 25,
+   "planned": 38,
    "later": 6,
    "LAB": 3
   },
