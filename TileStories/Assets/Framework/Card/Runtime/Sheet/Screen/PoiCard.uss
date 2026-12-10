@@ -972,5 +972,5 @@
 .poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-hero-piece-over); }
 .poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-hero-piece-room); }
 
-/* The light on a block the guide shows (CardShowMark, DC-85): the spotlight ring in the CTA gold, its halo the App tab's light */
-.card-show__ring { border-color: var(--ts-wall-mark); }
+/* The block the guide shows (CardShowMark, DC-156/221, LY2-21): the gold bar at its left (placed and breathed in C#) */
+.card-show__bar { background-color: var(--ts-wall-mark); border-radius: var(--ts-space-1); }

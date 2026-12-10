@@ -60,11 +60,11 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheBar_Is4PtWide_8PtLeftOfTheBlock_ClippedUnderTheTopBand()
+        public void TheBar_Is4PtWide_10PtLeftOfTheBlock_ClippedUnderTheTopBand()
         {
             var bar = ShowFrameRule.Bar(new Rect(20f, 50f, 350f, 400f), scrollerTop: 0f, scrollerBottom: 844f, bandBottom: 120f).Value;
             Assert.AreEqual(4f, bar.width);
-            Assert.AreEqual(20f - 8f - 4f, bar.x, "8 pt (~3 mm) from the block's content (LY2-16)");
+            Assert.AreEqual(20f - 10f - 4f, bar.x, "10 pt from the block's box, 6 pt from the screen's edge (LY2-21, LY2-25)");
             Assert.AreEqual(120f, bar.y, "under the card's top band");
             Assert.AreEqual(450f, bar.yMax);
             Assert.AreEqual(2f, ShowFrameRule.Bar(new Rect(6f, 50f, 300f, 100f), 0f, 844f, 0f).Value.x, "never off the left edge");

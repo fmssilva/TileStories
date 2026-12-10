@@ -145,8 +145,8 @@ namespace TileStories.Tests
             yield return UntilEnded();
             CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Gallery), "Scroll " + Gallery, "tap Link 1", "show" }, Director.Log);
             Assert.IsTrue(Sheet.Takeover.IsOpen, "the picture's page opened from its preview");
-            Assert.IsNotNull(Card.ShowMark.Ring, "the detail is lit");
-            Assert.IsTrue(Sheet.Takeover.Page.Contains(Card.ShowMark.Ring), "on the page, where the visitor looks");
+            Assert.IsNotNull(Card.ShowMark.Frame, "the detail's camera corners (U-DC15)");
+            Assert.IsTrue(Sheet.Takeover.Page.Contains(Card.ShowMark.Frame), "on the page, where the visitor looks");
             Assert.IsFalse(Director.Hand.HandShown || Director.Hand.PillShown, "the hand and the pill are gone");
         }
 
@@ -186,7 +186,7 @@ namespace TileStories.Tests
             Assert.Contains("skip", Director.Log);
             Assert.IsFalse(Director.Hand.HandShown, "the hand gone");
             for (int i = 0; i < 240 && Card.ShowMark.On == null; i++) yield return null;
-            Assert.IsNotNull(Card.ShowMark.Ring, "the target shown at once");
+            Assert.IsNotNull(Card.ShowMark.Frame, "the target shown at once");
             yield return CardTestInput.UntilStill(Sheet);
             Assert.IsTrue(InView(Gallery), "the card at the target");
         }
@@ -236,7 +236,7 @@ namespace TileStories.Tests
             float took = Time.realtimeSinceStartup - t0;
             Debug.Log("[U-DC17] long way took " + took.ToString("0.00") + " s: " + string.Join(" | ", Director.Log));
             Assert.LessOrEqual(took, ShowPathRule.LongWayMaxS + 1.2f, "about 3 s (+ the card's own rise)");
-            Assert.IsTrue(Sheet.Takeover.IsOpen && Card.ShowMark.Ring != null, "the page open, the detail lit");
+            Assert.IsTrue(Sheet.Takeover.IsOpen && Card.ShowMark.Frame != null, "the page open, the detail's corners");
         }
 
         // ---- the visual walk (prints only) ----

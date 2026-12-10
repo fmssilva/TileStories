@@ -46,9 +46,9 @@ namespace TileStories.Services
         }
 
         // ---- the block's gold bar ----
-        // 4 pt wide, ~8 pt (3 mm) left of the block's content (LY2-16; the Lab's 6 pt before); fades in 0.36 s, breathes 1 → 0.78 → 1 over
+        // 4 pt wide, 10 pt left of the block's box (LY2-16, LY2-21, LY2-25; the Lab's 6 pt before; 6 pt from the screen's edge); fades in 0.36 s, breathes 1 → 0.78 → 1 over
         // 1.8 s after 0.5 s (none with Reduce Motion or Calm); under 8 pt tall it is not drawn
-        public const float BarWidth = 4f, BarGap = 8f, BarMinLeft = 2f, BarInset = 4f, BarMinHeight = 8f;
+        public const float BarWidth = 4f, BarGap = 10f, BarMinLeft = 2f, BarInset = 4f, BarMinHeight = 8f;
         public const float BarFadeS = 0.36f, BarBreathLow = 0.78f, BarBreathS = 1.8f, BarBreathAfterS = 0.5f;
 
         // The bar beside `block`, clipped to the scroller (inset 4 pt) and under the card's top band; null when too short to draw

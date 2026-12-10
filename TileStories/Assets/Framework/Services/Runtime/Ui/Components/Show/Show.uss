@@ -26,3 +26,41 @@
     white-space: normal;
     opacity: 0;
 }
+
+/* The App tab's «Show frame» (TsShowFrame, DC-173/174/196): the corners are painted; it fills its parent. The soft ✕: a 44 pt target at the
+   parent's top right holding a 32 pt disc of dark glass (--ts-frame-close) with the close icon in --ts-on-scrim. */
+.ts-show-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.ts-show-frame__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--ts-touch-target);
+    height: var(--ts-touch-target);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.ts-show-frame__close-disc {
+    width: var(--ts-space-6);
+    height: var(--ts-space-6);
+    border-radius: var(--ts-space-4);
+    background-color: var(--ts-frame-close);
+    align-items: center;
+    justify-content: center;
+}
+
+.ts-show-frame__close-disc > .ts-icon {
+    width: var(--ts-space-4);
+    height: var(--ts-space-4);
+    color: var(--ts-on-scrim);
+}

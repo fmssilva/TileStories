@@ -260,6 +260,7 @@ namespace TileStories.Tests
                 yield return Frames(5);
                 Assert.AreEqual("t_pic", _tour.Runner.Step.id);
                 Assert.IsTrue(Shell.PopShown, "a block with a picture: the box, until the next step");
+                Assert.AreEqual(CardFlowRule.Place.Mini, Card.FlowPlace, "the step's walk (DC-179) never takes the card up out of the Mini: the box stays usable");
                 Assert.AreEqual(AppWords.Get("mpop_eyebrow"), Shell.PopButton.Q<Label>("mini-pop-eyebrow").text);
                 yield return Tap(Shell.PopButton);
                 Assert.AreEqual(SheetStopRule.Stop.Half, Card.Sheet.Stop, "a tap opens the card");

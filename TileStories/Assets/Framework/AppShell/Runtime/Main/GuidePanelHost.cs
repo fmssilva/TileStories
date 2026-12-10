@@ -145,7 +145,10 @@ namespace TileStories.AppShell
             if (card == _wiredCard) return;
             if (_wiredCard != null) _wiredCard.Showed -= OnShowed;
             _wiredCard = card;
-            if (card != null) card.Showed += OnShowed;
+            if (card == null) return;
+            card.Showed += OnShowed;
+            // - DC-174: a guide's zoom goes back once the show's words end (the card never names the guide)
+            card.ShowMark.Speaking = () => Tour?.Voice?.Player != null && Tour.Voice.Player.Speaking;
         }
 
         // A block shown for the guide: its line in the place's conversation, the show's words said, the panel folded (or left: Stay)

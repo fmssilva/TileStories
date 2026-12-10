@@ -2337,6 +2337,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
+      - name: --ts-frame-under
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.6}
+        role: 
+        state: 3
+        note: 'DC-173: the show frame''s dark line under its gold corners (reads on light and dark pictures)'
+      - name: --ts-frame-close
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+        role: 
+        state: 3
+        note: 'DC-174: the show frame''s soft close, dark glass 42 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -3681,6 +3691,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
+      - name: --ts-frame-under
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.6}
+        role: 
+        state: 3
+        note: 'DC-173: the show frame''s dark line under its gold corners (reads on light and dark pictures)'
+      - name: --ts-frame-close
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+        role: 
+        state: 3
+        note: 'DC-174: the show frame''s soft close, dark glass 42 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 

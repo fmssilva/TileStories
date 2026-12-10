@@ -19,7 +19,8 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // - a show action (CardShowActions) runs over the open panel: the panel folds into the guide's Mini at the card's foot ("Showing
-    //   you" + the words said + Up), the card scrolls to the block and lights it (the ring on the point, else the CTA light round it)
+    //   you" + the words said + Up), the card scrolls to the block and marks it (a point: the camera corners' 44 pt frame on it; a
+    //   block: the gold bar at its left, U-DC15, DC-221 -- no ring, no rim)
     // - the end of the words leaves the Mini; Up opens the conversation again with "Showed you: ..." in it
     // - Stay leaves the panel open; from the Mini the card rises (the reading jump raises it as the nav says); an unknown block shows nothing
     [Category("AppShell")]
@@ -127,14 +128,18 @@ namespace TileStories.Tests
             Assert.Less(mini.worldBound.height, 140f, "the Mini is the head's height: " + mini.worldBound.height);
 
             Assert.IsTrue(InView(Gallery), "the card scrolled to the block");
-            var ring = Card.ShowMark.Ring;
-            Assert.IsNotNull(ring, "a point: the ring");
-            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Gallery).Contains(ring), "the ring stands on the gallery's picture");
+            var corners = Card.ShowMark.Frame;
+            Assert.IsNotNull(corners, "a point: the camera corners");
+            Assert.IsNull(Card.ShowMark.Bar, "no bar on a point");
+            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Gallery).Contains(corners), "the corners stand on the gallery's picture");
             var frame = Sheet.Stack.SlotOfBlock(Gallery).Q(className: "card-image").worldBound;
-            Assert.AreEqual(frame.xMin + 0.3f * frame.width, ring.worldBound.center.x, 2f, "at x 0.3 of the picture");
-            Assert.AreEqual(frame.yMin + 0.35f * frame.height, ring.worldBound.center.y, 2f, "at y 0.35 of the picture");
-            Assert.LessOrEqual(ring.worldBound.yMax, mini.worldBound.yMin, "the lit point is seen, above the guide's Mini");
-            Assert.GreaterOrEqual(ring.worldBound.yMin, Sheet.Stack.Scroll.contentViewport.worldBound.yMin, "...and in the card's view");
+            var at = corners.Target.Value;
+            var seen = new Rect(corners.worldBound.position + at.position, at.size);
+            Assert.AreEqual((ShowFrameRule.PointSize, ShowFrameRule.PointSize), (at.width, at.height), "DC-173: a 44 pt frame on a point");
+            Assert.AreEqual(frame.xMin + 0.3f * frame.width, seen.center.x, 2f, "at x 0.3 of the picture");
+            Assert.AreEqual(frame.yMin + 0.35f * frame.height, seen.center.y, 2f, "at y 0.35 of the picture");
+            Assert.LessOrEqual(seen.yMax, mini.worldBound.yMin, "the shown point is seen, above the guide's Mini");
+            Assert.GreaterOrEqual(seen.yMin, Sheet.Stack.Scroll.contentViewport.worldBound.yMin, "...and in the card's view");
 
             var thread = _tour.Threads.For(Painting);
             CollectionAssert.AreEqual(new[] { GuideThread.Kind.Showed, GuideThread.Kind.Guide }, thread.Lines.Select(l => l.Kind), "the conversation keeps what was shown");
@@ -156,7 +161,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Stay_LeavesThePanelOpen_ABlockWithNoPointGetsTheCtaLight()
+        public IEnumerator Stay_LeavesThePanelOpen_ABlockGetsTheGoldBar_NoRingNoRim()
         {
             yield return Open(Painting, SheetStopRule.Stop.Half);
             Session.Config.guide.ask.show_while_talking = AskOptions.ShowStay;
@@ -164,9 +169,21 @@ namespace TileStories.Tests
             Assert.IsTrue(Run(CardShowActions.ShowBlock, Painting, Text));
             yield return UntilShown();
             Assert.IsTrue(Router.IsOpen(GuideActions.Panel) && !Panels.ShowsMini && !Panels.Floating.Collapsed, "7.1 Show while talking: Stay");
-            Assert.IsNotNull(Card.ShowMark.Rim, "no point: the CTA light round the block");
-            Assert.AreSame(Sheet.Stack.SlotOfBlock(Text), Card.ShowMark.On);
+            var slot = Sheet.Stack.SlotOfBlock(Text);
+            Assert.AreSame(slot, Card.ShowMark.On);
             Assert.IsTrue(InView(Text));
+            var bar = Card.ShowMark.Bar;
+            Assert.IsNotNull(bar, "DC-221: a block = the gold bar at its left");
+            Assert.IsNull(Card.ShowMark.Halo, "no rim round the block (the U-DC9 light left)");
+            Assert.IsNull(Card.ShowMark.Frame, "no corners on a block");
+            Assert.AreEqual(DisplayStyle.Flex, bar.resolvedStyle.display);
+            Assert.AreEqual(ShowFrameRule.BarWidth, bar.worldBound.width, 0.5f, "4 pt wide");
+            Assert.AreEqual(slot.worldBound.xMin - ShowFrameRule.BarGap, bar.worldBound.xMax, 0.5f, "LY2-21: 10 pt from the block's box");
+            Assert.GreaterOrEqual(bar.worldBound.xMin, 0f, "on the screen");
+            var gold = Color.clear;
+            Assert.IsTrue(ThemeController.TryResolverFor(bar, out var theme) && theme.TryColour("--ts-wall-mark", out gold), "precondition: the CTA gold");
+            Assert.AreEqual(gold, bar.resolvedStyle.backgroundColor, "in the CTA gold");
+            Assert.LessOrEqual(bar.worldBound.yMax, Sheet.Stack.Scroll.worldBound.yMax, "clipped to the card's scroller");
         }
 
         [UnityTest]

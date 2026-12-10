@@ -244,6 +244,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-256 · As imagens paradas das poses ficam com a mascote (`Guide/Runtime/Mascot/Screen/Stills/`, classes `ts-mascot--<id>--<pose>` só em `Mascots.uss`, DC-107); `Content/Mascot/` não existe · worker · U-DC19 · —
 - [ ] DC-257 · `look` vem dos ossos head + body do modelo (sem clip); o `sit` dos modelos do Lab enche `sit_edge` sozinho (alias) · worker · U-DC19 · —
 - [ ] DC-258 · ▶ de cada pose: só em Play Mode (cinzento com a razão fora dele), mostra a imagem parada da pose numa figura sobre o ecrã do Game view durante 4 s · worker · U-DC19 · —
+- [ ] DC-259 · Mostrar uma imagem inteira (m: sem pormenor, ex. item de galeria) = rolar a fita até ela + luz CTA (TsHalo caixa) à volta; o ✕ ou o fim da frase desfazem o zoom em 0,4 s e os cantos ficam no pormenor até ao próximo mostrar · worker · U-DC15 · —
+- [ ] DC-260 · O pinch do visitante (dois dedos ou Ctrl + roda) no zoom do guia continua a partir dele (ZoomPanRule com o aspeto do quadro); numa página com o seu próprio zoom (zoom_image, lightbox) o zoom dela conta como pinch do visitante · worker · U-DC15 · —
+- [ ] DC-261 · Telemóvel deitado (LY2-04) já no Unity: o «Showing you» dobrado fica no pé à esquerda à largura `--ts-fmt-search` (360); a folha lateral do cartão vem com o bloco Formatos · worker · U-DC15 · —
+- [ ] DC-262 · `Here` (CardShowTargets) fica vazio no Mini: nenhum bloco do cartão está à vista, por isso o passo do tour nunca leva o cartão para cima a partir do Mini (corrige a regressão do DC-179 no MiniSceneTests) · worker · U-DC15 · —
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez

@@ -38,6 +38,9 @@
 
 /* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */
 .guide-panel--collapsed > .guide-panel__head { margin-bottom: 0; }
+/* Phone landscape (LY2-04): «Showing you» at the foot's left, the Mini's place and width (LY-11, --ts-fmt-search 360), the card's
+   picture clear at its right */
+.ts-fmt-phone-l .guide-panel--floating.guide-panel--collapsed { right: auto; width: var(--ts-fmt-search); }
 
 /* The question over the Guide button (U-DC10; DC-48, DC-72): the guide's signature in ink with a gold star; the question's chip on its own row */
 .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }

@@ -28,3 +28,5 @@ Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhea
 | `--ts-gold-ink` | DC-95/101 Gold ink: thin gold marks on a light panel (the recorder's wave, the record dot's ring) | Premium light `rgb(158,119,47)`; Playful light `rgb(160,120,69)` (the wall's gold 62 % + the ink); both dark `var(--ts-wall-mark)` |
 | `--ts-veil` | DC-78/99 the Voice recorder's veil over its panel ("Listening...") | base light and dark `rgba(28,26,23,.98)` (blended linear: reads as the Lab's 94 %) |
 | `--ts-field-raised` | DC-100 a / DC-102 the ask bar raised off the lit panel (Premium only: `.ts-style-glass .ts-field--lift-raised`) | Premium light `rgb(253,252,250)`; Premium dark `rgba(255,255,255,.22)` in the Lab = `.07` in Unity (blended linear; placeholder 4.5:1 or more) |
+| `--ts-frame-under` | DC-173 the show frame's dark line under its gold corners (TsShowFrame, U-DC15) | base light and dark `rgba(20,17,13,.6)` |
+| `--ts-frame-close` | DC-174 the show frame's soft ✕: dark glass 42 % (U-DC15) | base light and dark `rgba(20,17,13,.42)` |

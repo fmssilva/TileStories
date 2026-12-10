@@ -85,16 +85,31 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             yield return CardTestInput.EffectsDone();
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
+            // - the picture already in view: a cue's way to it is nothing to walk (U-DC17's hand would take ~1 s, longer than the gap
+            //   between two cue words), so each cue shows at its word
+            Sheet.ScrollToBlock(Picture, "");
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return CardTestInput.EffectsDone();
             Assert.IsNull(Card.ShowMark.On, "precondition: nothing marked");
         }
 
-        // Where a detail's centre is on the screen now: its picture's frame, scale-and-crop
+        // Where a detail's centre is on the screen now: its picture's frame, scale-and-crop, and the guide's zoom (U-DC15) as it stands
         private Vector2 CentreOf(Rect natural)
         {
             var frame = Sheet.Stack.SlotOfBlock(Picture).Q(className: "card-image");
             var texture = frame.Q(className: "card-image__picture").resolvedStyle.backgroundImage.texture;
             var at = RegionRectRule.InFrame(natural, (float)texture.width / texture.height, frame.layout.width / frame.layout.height);
-            return new Vector2(frame.worldBound.xMin + at.center.x * frame.worldBound.width, frame.worldBound.yMin + at.center.y * frame.worldBound.height);
+            var zoom = Card.ShowMark.ZoomState;
+            var local = zoom.Offset + new Vector2(at.center.x * frame.layout.width, at.center.y * frame.layout.height) * zoom.Scale;
+            return frame.worldBound.position + local;
+        }
+
+        // The centre of the camera corners on the screen (null: none drawn)
+        private Vector2? CornersCentre()
+        {
+            var corners = Card.ShowMark.Frame;
+            if (corners?.Target == null || corners.worldBound.width <= 0f) return null;
+            return corners.worldBound.position + corners.Target.Value.center;
         }
 
         private static IEnumerator Print(string name)
@@ -118,9 +133,9 @@ namespace TileStories.Tests
             for (int frame = 0; frame < 1200 && seen.Count < Details.Length && _tour.Runner.Playing; frame++)
             {
                 yield return null;
-                var ring = Card.ShowMark.Ring;
-                if (ring == null || ring.worldBound.width <= 0f) continue;
-                var centre = ring.worldBound.center;
+                var at = CornersCentre();
+                if (!at.HasValue) continue;
+                var centre = at.Value;
                 foreach (var d in Details)
                     if (!seen.Contains(d.Word) && fired.LastOrDefault() == d.Word && Vector2.Distance(centre, CentreOf(d.Rect)) < 3f)
                     {
@@ -129,8 +144,8 @@ namespace TileStories.Tests
                     }
             }
             CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, fired, "each cue fired once, at its word, in the line's order");
-            CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, seen, "the mark stood on each detail's centre in turn");
-            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Picture).Contains(Card.ShowMark.Ring), "on the picture's block");
+            CollectionAssert.AreEqual(new[] { "palace", "tower", "fountain" }, seen, "the camera corners stood on each detail in turn (U-DC15)");
+            Assert.IsTrue(Sheet.Stack.SlotOfBlock(Picture).Contains(Card.ShowMark.Frame), "on the picture's block");
         }
 
         [UnityTest]

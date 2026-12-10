@@ -16,8 +16,8 @@ namespace TileStories.Card
     // (SheetStop) · section = its bar item (BarItem) · block = a scroll (Scroll) · picture = Link when its block opens it on a page (a
     // gallery, a video), else None · detail and area = None. Each reach's control is the real element the visitor taps (the bar's item,
     // the picture) and its Go does what that tap does (TsDemoHand.Press: the same pointer events; a scroll: the reading jump, timed by its
-    // distance) -- the guide's hand walks them (GuideShowDirector, DC-179). A detail shows the mark on its centre where the picture's frame shows it (scale-and-crop: RegionRectRule.InFrame)
-    // until the show frame's skin draws its corners. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
+    // distance) -- the guide's hand walks them (GuideShowDirector, DC-179). A detail and an area show the camera corners on them (CardShowMark; a detail where the picture's frame shows it,
+    // scale-and-crop: RegionRectRule.InFrame); show_media's point (its 0.06 area) a 44 pt frame on its centre; a picture whole, the CTA light round it. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
     public sealed class CardShowTargets : IShowResolver
     {
         public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block, ShowTarget.Media, ShowTarget.Detail };
@@ -52,10 +52,12 @@ namespace TileStories.Card
             foreach (string prefix in Prefixes) registry.Register(prefix, this);
         }
 
-        // The path of what is in view on the open card: its place, the section the bar marks, the block at the reading line ("" off the card)
+        // The path of what is in view on the open card: its place, the section the bar marks, the block at the reading line ("" off the
+        // card, and in the Mini: no block of it is in view there, so a tour step never walks the card up out of the Mini)
         public static string Here(PoiCardHost host)
         {
             if (host == null || host.Sheet == null || !host.Sheet.IsOpen || string.IsNullOrEmpty(host.ShownPoiId)) return "";
+            if (host.FlowOn && (host.FlowPlace == CardFlowRule.Place.Mini || host.FlowPlace == CardFlowRule.Place.Closed)) return "";
             var seen = host.WhatIsInView();
             string path = ShowTarget.Child("", ShowTarget.Place, host.ShownPoiId);
             if (seen.Section != "") path = ShowTarget.Child(path, ShowTarget.Section, seen.Section);
@@ -176,7 +178,7 @@ namespace TileStories.Card
                     Name = Named(AppWords.Get(section.LabelKey), key),
                     Reach = new Reach(ReachKind.BarItem, () => BarItem(id, key), () => TapBarItem(id, key, first)),
                     InView = current == key,
-                    Show = says => first != "" && (_host()?.ShowBlock(id, first, 0, null, says) ?? false),
+                    Show = says => first != "" && (_host()?.ShowBlock(id, first, CardShowMark.Mark.Block(), says) ?? false),
                     Clear = Clear,
                 });
             }
@@ -197,7 +199,7 @@ namespace TileStories.Card
                 Reach = new Reach(ReachKind.Scroll, () => Slot(id, blockKey), () => Scroll(id, blockKey), () => Scroll(id, blockKey, true)),
                 Rect = () => Slot(id, blockKey)?.worldBound,
                 InView = host?.Sheet?.Nav?.CurrentBlock == blockKey,
-                Show = says => _host()?.ShowBlock(id, blockKey, 0, null, says) ?? false,
+                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Block(), says) ?? false,
                 Clear = Clear,
             };
         }
@@ -216,12 +218,12 @@ namespace TileStories.Card
                     link ? () => TsDemoHand.Press(Picture(id, blockKey, index)) : (Func<bool>)(() => true)),
                 Rect = () => Picture(id, blockKey, index)?.worldBound,
                 InView = block.InView,
-                Show = says => _host()?.ShowBlock(id, blockKey, index, new Vector2(0.5f, 0.5f), says) ?? false,
+                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Picture(index), says) ?? false,
                 Clear = Clear,
             };
         }
 
-        // A named detail of picture `item` of a block (a region of its media record): reached in its picture, shown on its centre where
+        // A named detail of picture `item` of a block (a region of its media record): reached in its picture, the corners on it where
         // the frame shows it
         private ShowNode DetailNode(POIData place, ShowNode picture, string blockKey, int item, MediaRegion region)
         {
@@ -241,12 +243,7 @@ namespace TileStories.Card
                     return new Rect(r.x + at.x * r.width, r.y + at.y * r.height, at.width * r.width, at.height * r.height);
                 },
                 InView = picture.InView,
-                Show = says =>
-                {
-                    var frame = Picture(id, blockKey, item);
-                    var centre = frame != null ? InFrame(frame, natural).center : natural.center;
-                    return _host()?.ShowBlock(id, blockKey, item, new Vector2(Mathf.Clamp01(centre.x), Mathf.Clamp01(centre.y)), says) ?? false;
-                },
+                Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Detail(item, natural), says) ?? false,
                 Clear = Clear,
             };
         }
@@ -267,7 +264,7 @@ namespace TileStories.Card
             return item >= 0 && item < images.Count ? images[item] : "";
         }
 
-        // An area of a block (its first picture) or of a picture: shown on its centre until the frame comes (U-DC15 skin)
+        // An area of a block (its first picture) or of a picture: the corners on it (show_media's point area: a 44 pt frame on its centre)
         private ShowNode Area(ShowNode parent, POIData place, List<ShowTarget.Segment> at, Rect area)
         {
             if (place == null) return null;
@@ -284,7 +281,7 @@ namespace TileStories.Card
                     return r.HasValue ? new Rect(r.Value.x + area.x * r.Value.width, r.Value.y + area.y * r.Value.height, area.width * r.Value.width, area.height * r.Value.height) : (Rect?)null;
                 },
                 InView = parent.InView,
-                Show = says => _host()?.ShowBlock(id, blockKey, item, area.center, says) ?? false,
+                Show = says => _host()?.ShowBlock(id, blockKey, IsPoint(area) ? CardShowMark.Mark.Point(item, area.center) : CardShowMark.Mark.AreaOf(item, area), says) ?? false,
                 Clear = Clear,
             };
         }
@@ -375,6 +372,9 @@ namespace TileStories.Card
         }
 
         private void Clear() => _host()?.ShowMark.Clear();
+
+        // show_media's point: the 0.06 area CardShowActions writes round it
+        private static bool IsPoint(Rect area) => area.width <= CardShowActions.PointArea + 1e-4f && area.height <= CardShowActions.PointArea + 1e-4f;
 
         private static string BlockName(BlockStackBuilder.Entry entry)
         {

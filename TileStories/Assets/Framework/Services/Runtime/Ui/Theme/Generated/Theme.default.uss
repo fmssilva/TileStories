@@ -506,6 +506,10 @@
     --ts-role-guide: rgba(255, 255, 255, 0.94);
     /* DC-78/99: the Voice recorder's veil, the panel's ink; 98 % blended linear reads as the Lab's 94 % */
     --ts-veil: rgba(28, 26, 23, 0.98);
+    /* DC-173: the show frame's dark line under its gold corners (reads on light and dark pictures) */
+    --ts-frame-under: rgba(20, 17, 13, 0.6);
+    /* DC-174: the show frame's soft close, dark glass 42 % */
+    --ts-frame-close: rgba(20, 17, 13, 0.42);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-950);
     --ts-role-save: rgba(255, 255, 255, 0.94);
@@ -949,6 +953,8 @@
     --ts-role-story-ink: var(--ts-pal-glass-stone-50-b);
     --ts-role-guide: rgba(28, 26, 23, 0.94);
     --ts-veil: rgba(28, 26, 23, 0.98);
+    --ts-frame-under: rgba(20, 17, 13, 0.6);
+    --ts-frame-close: rgba(20, 17, 13, 0.42);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-50-b);
     --ts-role-save: rgba(28, 26, 23, 0.94);
