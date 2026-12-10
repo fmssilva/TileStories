@@ -21,7 +21,50 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 <h1>LY2 · Visitar um lugar — os ecrãs principais em todos os looks e formatos</h1>
 <p class="lead">Antes de o Unity pôr a pele nos blocos U-DC12..21: os 12 ecrãs principais do cartão e do Guia IA, como decididos (DC3 → DC7), nos <b>4 looks</b> (Premium / Playful × claro / escuro) e nos <b>formatos</b> onde o layout muda (telemóvel deitado, tablet ao alto, tablet deitado; regras LY-01..19). Todos os prints são <b>maqueta</b>: o estado decidido (maquetas DC3..DC7, peças da tab App) injetado numa cópia limpa do HEAD; nenhum é «Lab» (o Lab ainda não tem o look decidido). EN · texto M · Paço da Ribeira. Média e Jogos fora (só os botões na barra). ~10 min.</p>
 
-<h2>LY2c · As tuas notas <span class="t">NOVO</span></h2>
+<h2>LY2d · A faixa do topo, gradientes <span class="t">NOVO</span></h2>
+<p class="lead">As tuas 2 notas sobre a LY2c (LY2-35): a faixa 0 → 36 ficou transparente; testados 5 gradientes nos 4 looks, e a investigação do que mais dá opacidade ao rolar o cartão. Maqueta sobre o HEAD, telemóvel ao alto, EN. ~5 min.</p>
+
+<div class="scr"><h3>LY2-35 · Os 5 gradientes, nos 4 looks <span class="t">NOVO</span></h3>
+<ul><li><b>Mesma geometria nos 5:</b> a faixa acaba 12 pt abaixo dos botões; curva (1−t)² (a de hoje) com o máximo A no topo; o ecrã inteiro mantém o corte da LY2-32. Colunas: <b>0→36 (hoje) · 0→50 · 0→70 · 0→80 · 0→45 ondulado + 60 no topo</b>.</li>
+<li><b>Meio ecrã, rolado até o título passar por trás dos botões</b> (o pior caso: texto branco de 42 pt sob a pílula):</li></ul>
+<img class="g" src="ly2/d01_topo_meio.jpg" alt="">
+<ul><li><b>Ecrã inteiro, rolado 40 pt para além do «About»</b> (o friso a entrar na rampa de 22 pt):</li></ul>
+<img class="g" src="ly2/d02_topo_inteiro.jpg" alt="">
+<ul><li><b>Ondulado (só a 5.ª coluna):</b> a faixa 0→45 chega a 45 % a meia altura e fica; por cima, uma tampa a 60 % (26 pt) com a borda inferior ondulada (4,5 pt de amplitude, 34 pt de período, 3 pt de esbatido).</li>
+<li><b>O que se vê:</b> no <b>ecrã inteiro os 5 são iguais</b> (a faixa é a cor do fundo do cartão sobre o fundo do cartão: 84 % Premium claro · 90 % Premium escuro · 100 % Playful); a escolha só conta no <b>meio ecrã</b>, onde a faixa está sobre a foto/texto do herói. Nos Playful os botões são 100 % opacos: o contraste dos botões não muda, só o véu à volta.</li>
+<li><b>Contraste dos botões</b> (símbolo ✕ contra a face do disco, pior pixel, meio ecrã rolado; alvo 4,5):
+<table><tr><th></th><th>0→36</th><th>0→50</th><th>0→70</th><th>0→80</th><th>0→45 ondulado · 60</th></tr>
+<tr><td>Premium claro</td><td>8,7</td><td>8,8</td><td>9,0</td><td>9,1</td><td><b>9,8</b></td></tr>
+<tr><td>Premium escuro</td><td>8,8</td><td>9,1</td><td>9,6</td><td>9,8</td><td><b>10,6</b></td></tr>
+<tr><td>Playful claro</td><td colspan="5">14,3 nos 5 (disco opaco)</td></tr>
+<tr><td>Playful escuro</td><td colspan="5">10,0 nos 5 (disco opaco)</td></tr></table>
+Todos passam; o que muda é o texto do herói por trás da pílula, que o véu apaga (alfa da faixa nos botões, meio ecrã: 36 → 13 % a meio dos botões; 80 → 29 %; ondulado → 45 %).</li></ul>
+</div>
+
+<div class="scr"><h3>Nota 2 · O que mais dá opacidade ao rolar o cartão <span class="t">NOVO</span></h3>
+<ul><li><b>Sim, há mais, e quase tudo é o próprio cartão.</b> Medido por camada isolada, sobre preto e sobre branco (alfa = 1 − (Pbranco − Ppreto)/255), nas linhas topo · meio dos botões · base dos botões · 12 pt abaixo. Valores Premium claro / Premium escuro / Playful claro / Playful escuro:
+<table><tr><th>Camada</th><th>topo</th><th>meio</th><th>base</th><th>12 pt abaixo</th><th>Fica?</th></tr>
+<tr><td>Faixa (0→36)</td><td>34 %</td><td>13 %</td><td>2 %</td><td>0 %</td><td>muda para o gradiente escolhido</td></tr>
+<tr><td><b>Fundo do cartão</b> (a folha)</td><td colspan="4">84 / 90 / 100 / 100 % em todas as linhas (no meio ecrã escondido atrás do herói; no ecrã inteiro é o que se vê)</td><td>Fica: é o cartão (Premium = vidro 84 %; sem blur: <i>backdrop-filter</i> nenhum, não acrescenta opacidade)</td></tr>
+<tr><td>Rampa de entrada da página (ecrã inteiro)</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %; depois 51 % a +23 pt, 100 % a +34 pt</td><td>Fica (LY2-32): é o texto a aparecer; nunca mais densa que o cartão</td></tr>
+<tr><td>Discos dos botões (face)</td><td colspan="4">76 / 80 / 100 / 100 % (meio ecrã) · 74 / 75 / 100 / 100 % (ecrã inteiro), só sobre os discos</td><td>Fica: é o botão</td></tr>
+<tr><td>Sombra da pílula Screen | Wall</td><td>0 %</td><td>0 %</td><td>25 / 29 / 0 / 0 % (+6 pt)</td><td>21 / 22 / 0 / 0 % (meio ecrã) · 7 / 12 / 0 / 0 % (inteiro), só debaixo da pílula</td><td>Fica: é elevação (escurece, não vela); passa dos 12 pt da faixa</td></tr>
+<tr><td>Sombra dos discos ✕ e ⌄</td><td colspan="3">0 %</td><td>5 / 10 / 0 / 0 % (+6 pt) · 2 / 4 % (+12 pt)</td><td>Fica</td></tr>
+<tr><td>Brilho / halo dos botões, vidro desfocado</td><td colspan="4">0 % (nenhum)</td><td>—</td></tr></table></li>
+<li><b>Resposta curta:</b> além da faixa nada «acrescenta» opacidade, mas no ecrã inteiro o <b>fundo do cartão (84-100 %)</b> está sempre por baixo: por isso aumentar a faixa não muda nada aí (cor igual sobre cor igual) e, ao rolar, o que parece opaco é esse fundo + a rampa de 22 pt do texto. Se o Premium parece opaco demais, a alavanca é o <b>alfa do vidro do cartão (84 %)</b>, não a faixa: pergunta abaixo.</li></ul>
+</div>
+
+<div class="scr"><h3>LY2-37 · Recomendação <span class="t">RECOMENDADO</span></h3>
+<ul><li><b>0 → 45 ondulado, 60 no topo</b> (5.ª coluna): maior contraste dos botões sobre a página ocupada (Premium claro 9,8 · escuro 10,6; o véu a meio dos botões sobe de 13 % para 45 %) e ainda leve: acima dos 45 % só nos 26 pt de cima, a cauda continua a 0 % 12 pt abaixo dos botões. Segunda opção, mais simples: 0 → 70 liso.</li>
+<li><b>Unity:</b> todos os gradientes = FadePainter (textura de gradiente 1×N na cor do cartão, curva por pontos). O ondulado = a faixa 0→45 (plateau até meia altura, depois (1−u)²) + uma tampa a 60 % cuja borda é uma <b>textura-máscara</b> (1 canal, 256×64, borda em seno + esbatido; o mesmo ficheiro para os 4 looks) pintada na cor do cartão; ou o mesmo contorno em <b>Painter2D</b> (path de seno, preenchimento a 27 % por cima dos 45). Cor sempre a do cartão; nunca mais densa que ele.</li>
+<li>Só o meio ecrã muda de aspeto; no ecrã inteiro nada se vê (cor sobre a mesma cor).</li></ul>
+</div>
+
+<div class="dec"><b>🔔 Para validar · LY2d:</b><ul>
+<li>LY2-35 faixa: 0 → 45 ondulado + 60 no topo (ou 0 → 70 liso se a onda parecer ruído) → <b>Recomendado: ondulado</b></li>
+<li>Se o Premium ainda parecer transparente no ecrã inteiro: subir o alfa do vidro do cartão de 84 % para 92 %? (o fundo, não a faixa; sem a camada de trás a aparecer o texto do cartão ganha contraste) → <b>Recomendado: não agora</b>, ver o ondulado primeiro</li></ul></div>
+
+<h2>LY2c · As tuas notas <span class="t mk">Visto</span> <span class="t mk">LY2-35 → LY2d</span></h2>
 <p class="lead">As tuas 4 notas sobre a LY2b (LY2-26..29), cada uma com antes | depois. Os prints da página que mudam foram refeitos no sítio (ecrãs 1, 2, 3, 4, 6, 7, 8, 9, 10 e os formatos dos ecrãs 1, 2, 3, 4 e 8; no ecrã 4 os 4 looks já com R; nos formatos o Premium da conversa fica como estava). Barra de navegação como o Unity a tem. ~5 min.</p>
 
 <div class="scr"><h3>LY2-26 · A fita da data, sem sombra <span class="t">NOVO</span></h3>
