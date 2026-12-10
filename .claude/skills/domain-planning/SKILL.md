@@ -22,6 +22,7 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 - Unmeasurable in the Lab (real-wall tracking, phone performance, tile contrast, sensors, asset size) → a Unity spike.
 - Prints for every visual decision; questions feature-first + recommendation.
 - **Merge, never either/or:** audit every Unity row and phone element vs the Lab: same / add / merge / drop (+ reason). Propose global-style improvements; never change an approved value silently.
+- **Global-skeleton check (every study and the close):** (a) an element, component or behaviour used by 2+ clients (read-along, show frame, Avatar button…) → one App tab/kit component + a client contract; clients only hand over data; one test suite at the owner. (b) a page or block built anew that could share one skeleton within or across domains (media pages, image + controls block, compose, «Lay it on the wall», world container) → one skeleton, commands in the same places. List both in the plan.
 - **Feed back the same round:** each answer → a new ID line in the domain's decisions file.
 - **Consolidate** (all groups done): one data shape; data folders; code layout (App/Framework, Runtime/Editor, rules/views/owners); shared vs isolated mechanisms (one serving many wins); refactors first (no shims); block order. Groups waiting on another domain → TODOs.
 - **Decisions file** `_4.2_TileStories_Lab/design_review/decisions/<domain>.md` (one line per decision, ID + [ ], `_index.md` rules), signed off on the decision page: data, Editor, flow, look, Unity path, open questions.
