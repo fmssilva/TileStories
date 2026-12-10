@@ -196,6 +196,26 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-199 · Conflitos: ordem única visitante › painel aberto › guia a falar › guia a mostrar › oferta › resto; movimento: Reduzir movimento › Calmo/poupança › Estilo; regras novas: pinch do visitante acaba o zoom do guia; a leitura acende o texto à vista (bloco, senão legendas; bolha só no chat); o contorno para enquanto o Azu voa; os cantos ganham ao lugar do Azu; o gravador traz o Azu à cabeça do painel; só o toque longo pega no Azu · rec. · DC6
 - [ ] DC-200 · Pedido dele (10 dez): a moldura de câmara é um componente geral (design + função num só sítio); cada cliente diz onde a pôr; o autor define molduras fixas por imagem/parede para visitas planeadas e demos; o guia IA põe molduras ao vivo escolhendo o objeto pai e a posição dentro dele; no mundo com a ajuda do world container (perspetiva, enquadramento); o agente conhece a estrutura da app (objetos que pode usar como pai, posições) · DC7
 - [ ] DC-201 · Pedido dele (10 dez): revisão global do domínio — (a) que elementos/componentes/funções deviam ser globais (tab App), (b) que páginas/blocos podiam partilhar um esqueleto (dentro ou entre domínios); regra posta na skill domain-planning · DC7
+- [ ] DC-210 · Moldura de câmara = tab App 1.2.4 «Show frame» (`TsShowFrame` + `ShowFrameRule`, Services): um look, uma regra de forma/zoom; os clientes dão um alvo; substitui o anel do `CardShowMark` · rec. · DC7
+- [ ] DC-211 · Alvos endereçáveis: caminho `poi:<id>/s:<família>/b:<bloco>/m:<item>/d:<pormenor>` (+ `r:` `p:` `w:` `@x,y,w,h`); `ShowTargetRegistry` em Services, cada domínio regista o resolvedor do seu prefixo; o nó dá nome, retângulo/quadrilátero ao vivo, pormenores e Reach; ids são chaves · rec. · ⚠ entre domínios, OK dele · DC7
+- [ ] DC-212 · Pormenores do autor no registo de média `regions[] {id, nome por língua, rect 0-1}` (visita, guia ao vivo, MD-43, hotspots); Editor 5.1 › Details (desenhador), 3.3.7 escolhe da lista; muda DC-182 para `cues[] {at, target}` · rec. · esquema = Média · DC7
+- [ ] DC-213 · Guia IA: `list_targets` (só leitura; o lugar + o que está à vista; ≤ 60) + ação `show {target, says}`; id errado → responde com os nomes que existem; no M15 · rec. · DC7
+- [ ] DC-214 · Parede: a moldura = 4 cantos projetados por frame via `WorldLayer`, ≥ 44 pt, presos à faixa do ecrã; fora do ecrã primeiro o Guiar na borda; o mesmo componente é o alvo de encaixe do Lay it on the wall (MD-85/104) · rec. · DC7
+- [ ] DC-215 · `AskContext` ganha `Here` = o caminho do que está à vista; painel e agente leem um só endereço · rec. · DC7
+- [ ] DC-216 · Cada nó do caminho diz como o visitante lá chega (Reach: bar_item · sub_row · scroll · link · tab · sheet_stop · marker · world_move); um caminho = os passos visíveis que a mão faz, para visitas, guia ao vivo e parede · pedido dele 10 dez · rec. · DC7
+- [ ] DC-217 · Um só efeito «Comet» da tab App (`TsComet`, 1.2.5) para o contorno vivo, o rasto do Azu e a cauda da frase · rec. · DC7
+- [ ] DC-218 · A mão = componente da tab App (1.2.4 «Demo hand», `TsDemoHand`); clientes: visitas, guia ao vivo, «Show me», dicas do jogo Lay it on the wall · rec. · DC7
+- [ ] DC-219 · Gestos do Azu (toque longo 0,35 s, zona 2 cm) entram na lista «Gestures» da tab App (MD-100 `GestureMap`) · rec. · DC7
+- [ ] DC-220 · Ofertas: modelo «Offer bubble» sobre `TsBubble` só quando houver 3.º cliente (hoje 2 vistas no AppShell) · rec. · DC7
+- [ ] DC-221 · Mostrar um bloco = barra dourada à esquerda (DC-156) também no Unity; o contorno do U-DC9 muda no U-DC15; a barra do Lab passa de accent a dourado · rec. · DC7
+- [ ] DC-222 · Lab `guide/focus.js` zoom 2,6× → 4× (DC-196) quando o Lab voltar ao mostrar · rec. · DC7
+- [ ] DC-223 · Páginas de média = um modelo 1.2.8 «Media page» (média + comandos + painel de descrição), nunca uma página por tipo · rec. · → Média · DC7
+- [ ] DC-224 · Para a Média: `MediaFrame` do Card passa a cliente do `TsMediaFrame`; `ZoomPanRule`/`ZoomPanSurface` mudam com o visualizador para a Média · rec. · → Média · DC7
+- [ ] DC-225 · Arrumar o ficheiro de decisões: o título «Rejeitado / substituído» está por cima de DC-54..201 vivas · Arquiteto · DC7
+- [ ] DC-226 · Só confirmar: ✓ 02, 04, 15, 16, 19-22, 40, 43-46, 54-59, 61, 62, 64, 68, 69, 73, 125-127, 138, 139 (DC-105, construídas U-DC4..10); substituídas 07→41, 09→42, 159→179, 165→170..183, 184→190..199, 145..147→150..161, 170→190, 171→194/195; 23, 52 fecham pela DC-118; C3 pela DC-88 · rec. · DC7
+- [ ] DC-227 · O spike U-DC12 nunca trava: os blocos saem com o interruptor Calmo/poupança; os números do tablet (só na DeviceBuild da véspera) só mudam omissões · rec. · DC7
+- [ ] DC-228 · Ordem do plano: U-DC12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 11 → 21 (`_6.15/plans/U-DC_visitar_um_lugar_plano.md`, 8a1f964) · rec. · DC7
+- [ ] DC-229 · O anel `spotlight_crop` do herói fica como look do herói; se passa a look da moldura decide-se na revisão do herói/Média · rec. · DC7
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
