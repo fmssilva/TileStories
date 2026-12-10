@@ -2484,6 +2484,16 @@
          "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame comes with the skin"
         },
         {
+         "id": "app.design-system.ui-components.demo-hand",
+         "name": "Demo hand",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC17)",
+         "help": "Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way.",
+         "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
+        },
+        {
          "id": "app.design-system.the-card-only-parts",
          "name": "The card-only parts",
          "kind": "ref",
@@ -15083,6 +15093,31 @@
        "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
       },
       {
+       "id": "guide.the-tour.the-hand-shows-the-way",
+       "name": "The hand shows the way",
+       "kind": "row",
+       "status": "decided",
+       "part": "s7move",
+       "block": "M5a",
+       "mark": "new (round U-DC17)",
+       "data": "D.guide.focus.hand",
+       "field": "guide:focus.hand",
+       "cell": "none",
+       "default": true,
+       "options": [
+        {
+         "key": true,
+         "name": "On"
+        },
+        {
+         "key": false,
+         "name": "Off"
+        }
+       ],
+       "unity": "FocusSettings.hand (guide.json focus) -> GuideShowDirector + TsDemoHand",
+       "help": "The guide reaches what it shows the way a visitor would: a hand taps the bar, scrolls, opens the page. Off: the same steps, no hand. Long paths show the first and the last step. A tap by the visitor jumps to the end."
+      },
+      {
        "id": "guide.the-tour.guide-panel",
        "name": "Guide panel",
        "kind": "row",
@@ -18251,9 +18286,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 850,
+  "rows": 852,
   "rowsAddedFromLog": 96,
-  "decided": 746,
+  "decided": 748,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

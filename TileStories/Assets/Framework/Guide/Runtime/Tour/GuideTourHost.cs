@@ -67,6 +67,9 @@ namespace TileStories.Guide
         public GuideThreads Threads { get; } = new GuideThreads();
         public TourRunner Runner { get; private set; }
 
+        // The guide's shows, the visitor's way (DC-179): the hand on the steps to what the guide shows, from a chat, a cue or a tour step
+        public GuideShowDirector Shows { get; private set; }
+
         // The place toured now (null before the first tour) and the line being said ("" before)
         public POIData Place { get; private set; }
         public string Line { get; private set; } = "";
@@ -98,7 +101,7 @@ namespace TileStories.Guide
                 _endedAt = Time.realtimeSinceStartup;
             };
             Runner = new TourRunner(Voice.Player, () => Time.realtimeSinceStartupAsDouble, LineOf, Say, () => Voice.Stop());
-            Runner.Started += i => Log(EvStart, i);
+            Runner.Started += i => { _walkedFrom = -1; Log(EvStart, i); };
             Runner.StepStarted += OnStep;
             Runner.StepLeft += (i, skipped) => { if (skipped) Log(EvSkip, i); };
             Runner.Stopped += OnStopped;
@@ -227,9 +230,27 @@ namespace TileStories.Guide
             SetTold(Place.id);
             if (step.act == "recap") return;
             Log(EvStep, i);
+            WalkTo(i);
             var tour = Config?.guide?.tour ?? new TourSettings();
             if (tour.resume && TourPlaceRule.Keeps(step))
                 DeviceStateStore.Current?.Set(GuideRegistrations.TourPlaceKey(Place.id), JsonUtility.ToJson(TourPlaceRule.Keep(step, _source, Visit(), NowMs())));
+        }
+
+        // DC-179: between two steps that follow each other, the hand takes the visitor's way to the step's block on the card that shows
+        // the place (the bar, the scroll, the page); the step's own light and words follow. A jump to a step, or no card: nothing
+        private int _walkedFrom = -1;
+        private void WalkTo(int i)
+        {
+            bool follows = _walkedFrom >= 0 && i == _walkedFrom + 1;
+            _walkedFrom = i;
+            var step = Runner.Steps[i];
+            string here = GuideActions.ShownPath?.Invoke() ?? "";
+            var targets = GuideActions.Targets?.Invoke();
+            if (!follows || Shows == null || targets == null || string.IsNullOrEmpty(step.@ref) || Place == null
+                || !here.StartsWith(ShowTarget.Place + ":" + Place.id)) return;
+            var target = targets.Resolve(ShowTarget.Relative(step.@ref, Place.id), here, out _);
+            if (target == null) return;
+            Shows.Play(targets.Resolve(here, "", out _), targets.Expand(target), "", showIt: false);
         }
 
         // A Stop keeps its step and sentence for this visit (an intro or recap: the step after it; the end: nothing)
@@ -338,8 +359,18 @@ namespace TileStories.Guide
             ThemeController.Apply(document.rootVisualElement);
         }
 
+        private void Awake()
+        {
+            Shows = new GuideShowDirector
+            {
+                HandOn = () => Config?.guide?.focus?.hand ?? true,
+                HandMotion = () => MotionRule.Of("hand", UiMotion.MotionNow(), ThemeController.ReduceCut ? ReducedTransition.Cut : ReducedTransition.Fade),
+            };
+        }
+
         private void Update()
         {
+            Shows?.Tick();
             Runner?.Tick();
             // - the next step's line shows at once (Say), so this hides only after the last line or a line with nothing after it
             if (_endedAt >= 0f && Time.realtimeSinceStartup - _endedAt > CaptionAfterEndSeconds)
@@ -352,6 +383,7 @@ namespace TileStories.Guide
         private void OnDestroy()
         {
             Runner?.Stop();
+            Shows?.Stop();
             Voice?.Dispose();
             _root?.RemoveFromHierarchy();
         }

@@ -9,7 +9,7 @@ namespace TileStories.Guide
     // Start the tour (scope Guide); the guide on this place (On tap's Guide, the Lab's actionDef("guide"): its tour, continued where it
     // stopped; a place with no tour: the guide's panel, the Lab's Ask until Ask lands); the guide's panel (the bar's ✦: opens or closes
     // the Guide's overlay through the router port, DC-74); Show (DC-211, DC-213): any show target by its path (args target, says): resolved
-    // in the app's show-target registry, each node's reach done in order (the demo hand comes with U-DC17), then the leaf shown; a wrong
+    // in the app's show-target registry, the visitor's way to it played by the guide's host (GuideShowDirector: the demo hand, DC-179), then the leaf shown; a wrong
     // path = false and Targets().LastError names what exists. The card's show_block / show_media are its shortcuts.
     public static class GuideActions
     {
@@ -46,8 +46,16 @@ namespace TileStories.Guide
         {
             var targets = Targets?.Invoke();
             if (targets == null) { error = "no show targets: the app has not booted its registry"; return false; }
-            var nodes = targets.Resolve(target, ShownPath?.Invoke() ?? "", out error);
+            string here = ShownPath?.Invoke() ?? "";
+            var nodes = targets.Resolve(target, here, out error);
             if (nodes == null || nodes.Count == 0) return false;
+            // - DC-179: the hand takes the visitor's steps (the guide's host plays them); no host (no wall running): each reach at once
+            var director = GuideTourHost.Of(Object.FindFirstObjectByType<WallSession>())?.Shows;
+            if (director != null)
+            {
+                var from = here != "" ? targets.Resolve(here, "", out _) : null;
+                return director.Play(from, targets.Expand(nodes), says);
+            }
             for (int i = 0; i < nodes.Count - 1; i++) nodes[i].Reach.Go();
             return nodes[nodes.Count - 1].Show(says);
         }

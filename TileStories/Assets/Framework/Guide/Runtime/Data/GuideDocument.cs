@@ -90,6 +90,10 @@ namespace TileStories.Data
 
         // corners_zoom (default: the camera corners, a small detail zooms) | corners | ring (FocusOptions)
         public string into_pictures = FocusOptions.CornersZoom;
+
+        // The hand shows the way (DC-179, 7.2 The tour's movement): true (default) a hand taps the visitor's steps to what is shown;
+        // false the same steps, no hand. Reader: GuideShowDirector
+        public bool hand = true;
     }
 
     // The Focus options (FocusSettings)

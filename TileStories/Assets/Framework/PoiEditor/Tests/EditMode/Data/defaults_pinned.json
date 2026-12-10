@@ -44,7 +44,7 @@
   "TileStories.Data.ExploreScreenSettings": "{\"places\":true,\"tours\":true,\"search\":true,\"stories\":true,\"sections\":[]}",
   "TileStories.Data.FeedbackAges": "{\"study\":18,\"metrics\":13}",
   "TileStories.Data.FilterSettings": "{\"category_facet\":true,\"badge_facet\":true,\"status_facet\":true,\"hierarchy_facet\":true,\"mismatch\":\"hide\",\"dim_alpha\":0.30000001192092898,\"relax_suggestion\":true}",
-  "TileStories.Data.FocusSettings": "{\"on_block\":\"bar\",\"into_pictures\":\"corners_zoom\"}",
+  "TileStories.Data.FocusSettings": "{\"on_block\":\"bar\",\"into_pictures\":\"corners_zoom\",\"hand\":true}",
   "TileStories.Data.GameAskSettings": "{\"on\":true,\"back\":true,\"back_s\":4.0,\"hint_where\":true,\"hint_one_out\":true,\"hint_choice\":true,\"strict\":\"normal\"}",
   "TileStories.Data.GeoSite": "{\"lat\":0.0,\"lon\":0.0,\"facing_deg\":0.0,\"verified\":false,\"utc_offset_h\":0,\"name\":[]}",
   "TileStories.Data.GlossaryEntry": "{\"term\":\"\",\"definition\":[]}",

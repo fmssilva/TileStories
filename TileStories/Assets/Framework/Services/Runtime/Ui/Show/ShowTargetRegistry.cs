@@ -96,6 +96,40 @@ namespace TileStories.Services
             return "no " + segment + (parent != null ? " in " + parent.Name : "") + "; " + (names.Count > 0 ? "there is: " + string.Join(", ", names) : "there is none");
         }
 
+        // The same nodes on the tree's own path (list_targets' paths): a level a short path skipped is put back -- poi:x/b:y names the
+        // block the card holds in its section, so it becomes poi:x/s:<section>/b:y (the hand taps that section's bar item, DC-179). A
+        // node found at no deeper level stays as it is
+        public List<ShowNode> Expand(List<ShowNode> nodes)
+        {
+            if (nodes == null || nodes.Count < 2) return nodes;
+            var segments = new List<ShowTarget.Segment>();
+            var first = ShowTarget.Parse(nodes[0].Path);
+            if (first == null || first.Count == 0) return nodes;
+            segments.Add(first[0]);
+            var parent = nodes[0];
+            bool changed = false;
+            for (int i = 1; i < nodes.Count; i++)
+            {
+                var node = nodes[i];
+                var own = ShowTarget.Parse(node.Path);
+                var last = own != null && own.Count > 0 ? own[own.Count - 1] : default;
+                if (!last.IsArea && !Children(parent).Any(c => c.Prefix == node.Prefix && c.Id == node.Id))
+                {
+                    var holder = Children(parent).FirstOrDefault(c => Children(c).Any(g => g.Prefix == node.Prefix && g.Id == node.Id));
+                    if (holder != null)
+                    {
+                        segments.Add(new ShowTarget.Segment(holder.Prefix, holder.Id));
+                        changed = true;
+                    }
+                }
+                segments.Add(last);
+                parent = node;
+            }
+            if (!changed) return nodes;
+            var full = Walk(segments, out _);
+            return full ?? nodes;
+        }
+
         // The nodes under a node, by its prefix's resolver (none for an unknown one)
         public IReadOnlyList<ShowNode> Children(ShowNode node) =>
             node != null && _byPrefix.TryGetValue(node.Prefix, out var r) ? r.Children(node) ?? Array.Empty<ShowNode>() : Array.Empty<ShowNode>();

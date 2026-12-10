@@ -14,7 +14,9 @@ namespace TileStories.Card
     // picture's media record, by its id; RegionLookupRule), and "@x,y,w,h" inside a block or a picture. The tree comes from the wall's data (the same stack and nav model the card builds), the live
     // parts (rect, in view, reach, show) from the card host when it shows that place. How each is reached: place = the card at Half
     // (SheetStop) · section = its bar item (BarItem) · block = a scroll (Scroll) · picture = Link when its block opens it on a page (a
-    // gallery, a video), else None · detail and area = None. A detail shows the mark on its centre where the picture's frame shows it (scale-and-crop: RegionRectRule.InFrame)
+    // gallery, a video), else None · detail and area = None. Each reach's control is the real element the visitor taps (the bar's item,
+    // the picture) and its Go does what that tap does (TsDemoHand.Press: the same pointer events; a scroll: the reading jump, timed by its
+    // distance) -- the guide's hand walks them (GuideShowDirector, DC-179). A detail shows the mark on its centre where the picture's frame shows it (scale-and-crop: RegionRectRule.InFrame)
     // until the show frame's skin draws its corners. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
     public sealed class CardShowTargets : IShowResolver
     {
@@ -172,7 +174,7 @@ namespace TileStories.Card
                 {
                     Path = ShowTarget.Child(root, ShowTarget.Section, key), Prefix = ShowTarget.Section, Id = key, Kind = SectionKind,
                     Name = Named(AppWords.Get(section.LabelKey), key),
-                    Reach = new Reach(ReachKind.BarItem, null, () => Live(id)?.Sheet?.Nav?.JumpToBlock(first, "") ?? false),
+                    Reach = new Reach(ReachKind.BarItem, () => BarItem(id, key), () => TapBarItem(id, key, first)),
                     InView = current == key,
                     Show = says => first != "" && (_host()?.ShowBlock(id, first, 0, null, says) ?? false),
                     Clear = Clear,
@@ -192,7 +194,7 @@ namespace TileStories.Card
             {
                 Path = ShowTarget.Child(parentPath, ShowTarget.Block, blockKey), Prefix = ShowTarget.Block, Id = blockKey, Kind = BlockKind,
                 Name = BlockName(entry),
-                Reach = new Reach(ReachKind.Scroll, () => Slot(id, blockKey), () => Scroll(id, blockKey)),
+                Reach = new Reach(ReachKind.Scroll, () => Slot(id, blockKey), () => Scroll(id, blockKey), () => Scroll(id, blockKey, true)),
                 Rect = () => Slot(id, blockKey)?.worldBound,
                 InView = host?.Sheet?.Nav?.CurrentBlock == blockKey,
                 Show = says => _host()?.ShowBlock(id, blockKey, 0, null, says) ?? false,
@@ -210,7 +212,8 @@ namespace TileStories.Card
                 Path = ShowTarget.Child(block.Path, ShowTarget.Media, index.ToString(System.Globalization.CultureInfo.InvariantCulture)),
                 Prefix = ShowTarget.Media, Id = index.ToString(System.Globalization.CultureInfo.InvariantCulture), Kind = MediaKind,
                 Name = block.Name + " · picture " + (index + 1),
-                Reach = new Reach(link ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index), link ? null : (Func<bool>)(() => true)),
+                Reach = new Reach(link ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index),
+                    link ? () => TsDemoHand.Press(Picture(id, blockKey, index)) : (Func<bool>)(() => true)),
                 Rect = () => Picture(id, blockKey, index)?.worldBound,
                 InView = block.InView,
                 Show = says => _host()?.ShowBlock(id, blockKey, index, new Vector2(0.5f, 0.5f), says) ?? false,
@@ -323,12 +326,36 @@ namespace TileStories.Card
             return true;
         }
 
-        private bool Scroll(string placeId, string blockKey)
+        private bool Scroll(string placeId, string blockKey, bool atOnce = false)
         {
             var host = Live(placeId);
             if (host == null || !host.Sheet.Stack.LaidOut || host.Sheet.Stack.SlotOfBlock(blockKey) == null) return false;
-            host.Sheet.ScrollToBlock(blockKey, "");
-            return true;
+            // - the reading jump's own glide (never a second scroller), timed as a visitor's flick by its distance (DC-179)
+            return host.Sheet.Nav.JumpToBlock(blockKey, "", atOnce ? _ => 0f : DemoHandRule.ScrollSeconds);
+        }
+
+        // The bar's item of a section (the one the visitor taps): null when the bar shows no item for it
+        private VisualElement BarItem(string placeId, string sectionKey)
+        {
+            var sheet = Live(placeId)?.Sheet;
+            var section = sheet?.Nav?.Model?.Sections.FirstOrDefault(s => s.Key == sectionKey);
+            var bar = sheet?.Slots.Bar;
+            if (section == null || bar == null || section.Targets.Count == 0) return null;
+            int entry = -1;
+            for (int i = 0; i < bar.Entries.Count && entry < 0; i++)
+                if (bar.Entries[i].Targets.Contains(section.Targets[0])) entry = i;
+            int item = entry < 0 ? -1 : bar.Actions.Count + entry;
+            var items = bar.Drawing.Items;
+            var button = item >= 0 && item < items.Count ? items[item].Button : null;
+            return button != null && button.resolvedStyle.display != DisplayStyle.None && button.worldBound.width > 0f ? button : null;
+        }
+
+        // The visitor's tap on the section's bar item; no item drawn (another layout, the bar hidden): the same jump the item makes
+        private bool TapBarItem(string placeId, string sectionKey, string first)
+        {
+            var item = BarItem(placeId, sectionKey);
+            if (item != null && TsDemoHand.Press(item)) return true;
+            return Live(placeId)?.Sheet?.Nav?.JumpToBlock(first, "") ?? false;
         }
 
         private VisualElement Slot(string placeId, string blockKey) => Live(placeId)?.Sheet?.Stack.SlotOfBlock(blockKey);

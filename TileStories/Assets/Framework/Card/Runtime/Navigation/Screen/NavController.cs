@@ -191,15 +191,18 @@ namespace TileStories.Card
         }
 
         // Jump to one block of this card (its instance key) as `elementKey` asked. A block that is no navigation target (sources) can
-        // still be jumped to while it sits in the scrolling stack; false when it does not (hidden, pinned, in the footer, not here)
-        public bool JumpToBlock(string blockKey, string elementKey)
+        // still be jumped to while it sits in the scrolling stack; false when it does not (hidden, pinned, in the footer, not here).
+        // `secondsFor`: the glide's time by its distance (the guide's hand scrolls as a visitor's flick, DemoHandRule.ScrollSeconds);
+        // none: Duration. Reduce Motion still lands at once
+        public bool JumpToBlock(string blockKey, string elementKey, Func<float, float> secondsFor = null)
         {
             if (Model == null) return false;
             int section = SectionOfBlock(blockKey);
-            return Jump(blockKey, section, section >= 0 ? Model.Sections[section].Key : "", elementKey);
+            return Jump(blockKey, section, section >= 0 ? Model.Sections[section].Key : "", elementKey, false, secondsFor);
         }
 
-        private bool Jump(string blockKey, int sectionIndex, string sectionKey, string elementKey, bool landsAtOnce = false)
+        private bool Jump(string blockKey, int sectionIndex, string sectionKey, string elementKey, bool landsAtOnce = false,
+            Func<float, float> secondsFor = null)
         {
             // - the layout first (CardLayoutRule): a block in a section tabs does not show is set aside, a closed row shows only its line
             Layout?.PrepareJump(blockKey, sectionIndex);
@@ -209,7 +212,8 @@ namespace TileStories.Card
             _jumpBlock = blockKey;
             _jumpFrom = Scroll.scrollOffset.y;
             _jumpStartTime = Clock();
-            _jumpDuration = landsAtOnce || NavScrollRule.IsInstant(Settings, _context?.ReduceMotion ?? false) ? 0f : Duration;
+            _jumpDuration = landsAtOnce || NavScrollRule.IsInstant(Settings, _context?.ReduceMotion ?? false) ? 0f
+                : secondsFor != null ? secondsFor(Mathf.Abs(Landing(ScrollingSlot(blockKey)) - _jumpFrom)) : Duration;
             _lastLanding = float.NaN;
             // - frozen on the jump's section; a block of no section freezes on what the spy will name where it lands
             _jumpSection = sectionIndex >= 0 ? sectionIndex : SectionAtOffset(Landing(ScrollingSlot(blockKey)));

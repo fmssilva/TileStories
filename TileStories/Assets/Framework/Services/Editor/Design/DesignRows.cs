@@ -287,6 +287,17 @@ namespace TileStories.Editor
             + ShowFrameRule.SmallMin + " pt) zooms by one factor up to " + ShowFrameRule.MaxZoom + "x in " + ShowFrameRule.ZoomS + " s; close at "
             + ShowFrameRule.CloseAfterS + " s; a block's bar " + ShowFrameRule.BarWidth + " pt, " + ShowFrameRule.BarGap + " pt from it";
 
+        [EditorRow("app.design-system.ui-components.demo-hand")]
+        private static void DrawDemoHand(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, DemoHandLine());
+
+        // "30 x 39 pt, white at most 72 %; glides 0.62 s from 88 pt, presses 0.12 s, ring 44 pt, taps 0.14 s later; scroll 0.5-1.2 s; ..."
+        public static string DemoHandLine() =>
+            DemoHandRule.Width + " x " + DemoHandRule.Height + " pt, white at most " + UnityEngine.Mathf.RoundToInt(DemoHandRule.MaxOpacity * 100f)
+            + " %; glides " + DemoHandRule.GlideS + " s from " + DemoHandRule.From + " pt (below right first, never over the words read), presses "
+            + DemoHandRule.PressS + " s, a " + DemoHandRule.RippleSize + " pt ring, the real tap " + DemoHandRule.UpS + " s later; a scroll "
+            + DemoHandRule.ScrollMinMs / 1000f + "-" + DemoHandRule.ScrollMaxMs / 1000f + " s by its distance with a pill; " + DemoHandRule.BetweenS
+            + " s between steps; Reduce Motion: the ring and the tap";
+
         // ---- 1.2.7 Panels ----
 
         [EditorRow("app.design-system.panels.cta")]

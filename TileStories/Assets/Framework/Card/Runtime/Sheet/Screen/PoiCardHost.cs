@@ -549,8 +549,15 @@ namespace TileStories.Card
             _showing = null;
             var slot = Sheet?.Stack.SlotOfBlock(blockKey);
             if (slot == null) yield break;
-            Sheet.ScrollToBlock(blockKey, "");
-            ShowMark.Light(slot, item, point);
+            // - a page the guide's hand opened from the block's preview (DC-179: a picture's page) is lit where it stands, the card
+            //   under it left as it is; else the card scrolls to the block as a reading jump
+            var page = Sheet.Takeover.IsOpen ? Sheet.Takeover.Page : null;
+            if (page != null) ShowMark.Light(page, 0, point);
+            else
+            {
+                Sheet.ScrollToBlock(blockKey, "");
+                ShowMark.Light(slot, item, point);
+            }
             var pictures = slot.Query(className: "card-image__picture").ToList();
             var picture = pictures.Count > 0 ? pictures[Mathf.Clamp(item, 0, pictures.Count - 1)].resolvedStyle.backgroundImage.texture : null;
             Showed?.Invoke(new ShowFact(poiId, blockKey, Sheet.Stack.HeadingOfBlock(blockKey), picture, says));

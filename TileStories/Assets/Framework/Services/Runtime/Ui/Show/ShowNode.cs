@@ -18,12 +18,15 @@ namespace TileStories.Services
         public readonly ReachKind Kind;
         public readonly Func<VisualElement> Control;
         public readonly Func<bool> Go;
+        // The same, landing at once (a step done under the guide's fade, or skipped by the visitor's tap): Go when the domain gives none
+        public readonly Func<bool> GoAtOnce;
 
-        public Reach(ReachKind kind, Func<VisualElement> control = null, Func<bool> go = null)
+        public Reach(ReachKind kind, Func<VisualElement> control = null, Func<bool> go = null, Func<bool> goAtOnce = null)
         {
             Kind = kind;
             Control = control ?? (() => null);
             Go = go ?? (() => kind == ReachKind.None);
+            GoAtOnce = goAtOnce ?? Go;
         }
     }
 

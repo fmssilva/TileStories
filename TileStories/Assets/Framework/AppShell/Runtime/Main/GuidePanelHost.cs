@@ -117,6 +117,9 @@ namespace TileStories.AppShell
                 _floating = new GuidePanelView(GuidePanelPlace.Floating);
                 Wire(_floating);
                 sheet.Layer.Add(_floating);
+                // - DC-179: ⌃ on the guide's Mini while the hand shows the way stops it (back to the chat); any other press skips to the end
+                if (Tour?.Shows != null)
+                    Tour.Shows.Stops = e => _floating != null && _floating.Collapsed && e != null && (_floating.Up == e || _floating.Up.Contains(e));
                 // - DC-20, DC-43: it grows from the button at the card's bottom left (the style's panel-enter role; Reduce motion: a fade)
                 UiEffects.Enter(_floating, EffectRoles.EnterPanel, pivot: ButtonPivot);
             }
