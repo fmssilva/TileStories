@@ -205,7 +205,7 @@ namespace TileStories.Tests
             var keys = LampKeys();
             var rows = keys.Where(k => Stack.CompactRowOf(k) != null).ToList();
             Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row (61 less the header and the footer CTA)");
-            // - the default Navigation Bar floats at the bottom, where the Locate Button stands: Sticky Action Automatic leaves the sticky CTA
+            // - the default Navigation Bar floats at the bottom: Sticky Action Automatic leaves the sticky CTA
             //   out of the card (no footer, no hero pill, _3.3 P3d)
             Assert.IsFalse(NavBarRule.StickyActionShown(Live.navigation), "precondition: the default bar leaves the sticky call to action out");
             Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view");

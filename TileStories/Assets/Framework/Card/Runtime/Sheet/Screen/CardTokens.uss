@@ -136,13 +136,9 @@
     --ts-navbar-clearance: 108px;
     /* how far the hero must reach past the bar for the bar to count as lying on the picture (v5's 24), a plain number */
     --ts-navbar-hero-margin: 24;
-    /* The Locate Button ("Show me where it is", _3.3 P3d review b, LocateFabView): its gap above what lies under it (the bar's highest
-       point, a footer, the sheet's foot), the chip's gap from the pin and its height -- plain numbers LocateFabRule reads; its side inset is
-       the bar's (--ts-navbar-inset), the pin's height the bar's chosen disc (--ts-navbar-disc-raised) times Size -- and the chip's words */
+    /* the floating Guide button's gap above what lies under it (a footer, the sheet's foot), a plain number CardGuideButton reads; its
+       side inset is the bar's (--ts-navbar-inset) */
     --ts-fab-gap: 12;
-    --ts-fab-chip-gap: 2;
-    --ts-fab-chip-height: 34;
-    --ts-fab-chip-text: 14px;
     /* minus --ts-space-3 (the gap a shown strip leaves above the first block, PoiCard.uss): the hero's picture starts flush under the strip.
        A USS length cannot be negated, so the pair is checked by PoiCardHeroSceneTests (the hero's top on the strip's bottom) */
     --ts-hero-strip-pull: -12px;

@@ -219,7 +219,6 @@ namespace TileStories.Services
         public float RaisedDiscRadius => Token(RaisedDiscToken) * 0.5f;
         public float CornerRadius => NavBarShapeRule.Radius(Shown.IsFloating, Shown.IsRaised, BarHeight, Token(RaisedRadiusToken));
         public float FootClearance => Shown.AtBottom ? BarHeight + (Shown.IsFloating ? Token(GapToken) : 0f) : 0f;
-        public float HighestAboveFoot => FootClearance + (Shown.AtBottom && Shown.IsRaised ? RaisedDiscRadius : 0f);
 
         public void Show(Look look, IReadOnlyList<ItemLook> items)
         {

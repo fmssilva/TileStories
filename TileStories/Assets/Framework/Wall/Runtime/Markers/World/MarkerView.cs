@@ -702,6 +702,13 @@ namespace TileStories.Wall
         // Symbol diameter in metres (its hierarchy level size); clusters size themselves from it
         public float SymbolDiameterMetres => symbol != null ? symbol.RectTransform.sizeDelta.x : _hierarchyStyle.SizeCm / 100f;
 
+        // The symbol as drawn now (world): its centre and its diameter (the canvas's scale and the selection's grow included); the Show
+        // frame on a chosen place hugs it (ChosenPlaceGuide.MarkerBox)
+        public Vector3 SymbolCentreWorld => symbol != null ? symbol.RectTransform.TransformPoint(symbol.RectTransform.rect.center) : transform.position;
+        public float SymbolDiameterWorld => symbol != null
+            ? symbol.RectTransform.rect.width * Mathf.Abs(symbol.RectTransform.lossyScale.x)
+            : SymbolDiameterMetres * Mathf.Abs(transform.lossyScale.x);
+
         // Visual extent in world-space metres (radius from centre to outermost visual element).
         // Combines hierarchy size (symbol + ring + badge + label) and animated effect expansions
         // so the displacement engine can compute true bounds rather than using a static guess.

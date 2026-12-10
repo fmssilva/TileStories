@@ -123,7 +123,6 @@ namespace TileStories.Tests
                 {
                     var header = config.pois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.HeaderKind);
                     foreach (var cell in header.fields.First(f => f.key == BlockStackBuilder.HeaderTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = title;
-                    // - the Locate Button stays ON: it floats over the card, so the title keeps the phone's whole line HeroTitleMeasure assumes
                 });
                 if (!Sheet.IsOpen) yield return Open("lamp", "en", SheetStopRule.Stop.Half);
                 yield return CardTestInput.Settle(0.2f);
@@ -137,7 +136,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(CardTestInput.TokenPx("--ts-size-hero-narrow"), size, 0.01f, "a phone's hero uses the narrow size");
                 Assert.AreEqual(Sheet.Root.worldBound.width - 2f * CardTestInput.TokenPx("--ts-space-5"), width, OnePixel, "the line is the phone less the foot's padding"
                     + " (the words' foot " + Header.Text.worldBound.yMax + ", their actions " + Header.Actions.resolvedStyle.display + " to " + Header.Actions.worldBound.yMax
-                    + ", the Locate Button " + Sheet.Locate.Root.worldBound + " shown " + Sheet.Locate.IsShown + ", stop " + Sheet.Stop + ")");
+                    + ", stop " + Sheet.Stop + ")");
                 int predicted = HeroTitleFitRule.Lines(title, width, run => HeroTitleFitRule.AdvanceWidth(font, size, run));
                 if (float.IsNaN(oneLine)) oneLine = label.contentRect.height;
                 int drawn = Mathf.RoundToInt(label.contentRect.height / oneLine);

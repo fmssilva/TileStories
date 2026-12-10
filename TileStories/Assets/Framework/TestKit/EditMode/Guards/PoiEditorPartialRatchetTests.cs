@@ -31,8 +31,6 @@ namespace TileStories.Editor.Tests
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardComponents.cs",
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardDefaultMedia.cs",
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardGlossary.cs",
-            "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardLocate.cs",
-            "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardLocateHelp.cs",
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigation.cs",
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationBar.cs",
             "Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationBarHelp.cs",
@@ -105,7 +103,7 @@ namespace TileStories.Editor.Tests
             Assert.Greater(found.Count, 0, "precondition: the scan reads the window's files");
             CollectionAssert.IsEmpty(NewPartials(found, Legacy), "a new drawer is a static Draw(EditorPartContext) in its domain's Editor/ folder");
             CollectionAssert.IsEmpty(Stale(found, Legacy), "these files no longer declare the partial class: remove their lines");
-            Assert.AreEqual(61, Legacy.Length, "the count only goes down");
+            Assert.AreEqual(59, Legacy.Length, "the count only goes down");
         }
 
         [Test]

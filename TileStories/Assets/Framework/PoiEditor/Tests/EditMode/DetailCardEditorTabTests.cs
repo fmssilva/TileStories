@@ -322,7 +322,7 @@ namespace TileStories.Editor.Tests
                                 "hide_on_scroll" => CardOptions.HideOnScrollNever,
                                 "labels" => CardOptions.LabelsIcon,
                                 "layout" => CardOptions.LayoutAccordion,
-                                _ => CardOptions.BlockOrderByFamily,
+                                _ => CardOptions.BlockOrderEndFamiliesLast,
                             })));
                         else if (n.FieldType == typeof(bool)) edits.Add((n.Name, s => n.SetValue(s.navigation, !(bool)n.GetValue(s.navigation))));
                         else if (n.FieldType == typeof(int)) edits.Add((n.Name, s => n.SetValue(s.navigation, (int)n.GetValue(s.navigation) - 1)));
@@ -350,14 +350,12 @@ namespace TileStories.Editor.Tests
                     }
                 else if (f.FieldType == typeof(CardSectionSettings))
                     edits.Add((f.Name, s => s.sections.start = CardOptions.SectionStartWave));
-                else if (f.FieldType == typeof(CardLocateSettings))
-                    edits.Add((f.Name, s => s.locate.style = CardOptions.LocateGlassPing));
                 else if (f.FieldType == typeof(CardOnTheWall))
                     edits.Add((f.Name, s => s.on_the_wall.world.size_cm = 30f));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(10 + 1 + 11 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, locate and on_the_wall among them; the languages are the wall's own) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(9 + 1 + 11 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 9 wall-level (sections and on_the_wall among them; the languages are the wall's own) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -1544,7 +1542,7 @@ namespace TileStories.Editor.Tests
             //   no test can click. Its value is driven through the window's history by EveryCardSettingsField_..., like
             //   Open At and Audio Overlap; what this test pins is that drawing the row changes nothing.
             Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
-            Assert.AreEqual(CardOptions.BlockOrderEndFamiliesLast, _window.Config.card_settings.navigation.block_order,
+            Assert.AreEqual(CardOptions.BlockOrderByFamily, _window.Config.card_settings.navigation.block_order,
                 "the shipped wall never set it, so it reads the default");
             CollectionAssert.IsEmpty(_window.Config.card_settings.navigation.families,
                 "and no Families row is written just because the section is open");

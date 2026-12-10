@@ -80,7 +80,7 @@ namespace TileStories.Services
     // The one home of what Reduce Motion and Calm mean (the Lab's services/motion.js). No module decides by itself what "reduced"
     // means: it names its motion kind and asks Of(kind). Pure: every input is an argument. Unity: replaces the Card's
     // reduce_motion switch and BlockBindContext.ReduceMotion's source (PORT_MAP section 7); the family rules (ElementMotionRule,
-    // HeroMotionRule, NavScrollRule, LocateFabRule, OpenRowMotionRule) map onto the kinds.
+    // HeroMotionRule, NavScrollRule, OpenRowMotionRule) map onto the kinds.
     public static class MotionRule
     {
         private const string Reduced = "reduced";
@@ -91,7 +91,7 @@ namespace TileStories.Services
         {
             new MotionKind("entrance", "a block or a page coming in", "play", "play", Reduced),
             new MotionKind("transition", "one view becoming another", "play", "play", Reduced),
-            new MotionKind("travel", "a thing moving to a place (the sheet's stop, the Locate pin, the mascot's walk)", "play", "play", Reduced),
+            new MotionKind("travel", "a thing moving to a place (the sheet's stop, the mascot's walk)", "play", "play", Reduced),
             new MotionKind("scroll to", "a scroll the app makes", "play", "play", "cut"),
             new MotionKind("scroll effect", "motion with the scroll (Parallax, Zoom with the scroll, Grow In)", "play", "play", "off"),
             new MotionKind("ambient loop", "a loop the visitor did not start", "play", "off", "off"),

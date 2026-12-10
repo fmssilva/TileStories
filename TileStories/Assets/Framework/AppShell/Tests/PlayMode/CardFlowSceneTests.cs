@@ -309,7 +309,6 @@ namespace TileStories.Tests
                     Assert.AreEqual(row.childCount - 1, row.IndexOf(strip.Up), "WP-131: Up last, always there");
                     Assert.Less(strip.worldBound.yMax, Card.Sheet.Root.worldBound.yMax + 0.5f, "inside the card");
                     Assert.Greater(strip.worldBound.yMax, Card.Sheet.Root.worldBound.yMax - 40f, "at its foot");
-                    Assert.IsFalse(Card.Sheet.Locate.Root.resolvedStyle.display == DisplayStyle.Flex && Card.Sheet.Locate.Root.worldBound.Overlaps(strip.worldBound), "the Locate Button gives the strip the foot");
                     if (strip.Caption.resolvedStyle.display == DisplayStyle.Flex) Assert.Less(strip.Caption.layout.height, 30f, "one caption line");
                     yield return Print("u_dc3_11_ghalf" + look);
                     if (pl)

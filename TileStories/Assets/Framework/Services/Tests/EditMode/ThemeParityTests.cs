@@ -130,7 +130,7 @@ namespace TileStories.Editor.Tests
             var card = Theme().ToTable().Card.All;
             Assert.Greater(card.Count, 20, "precondition: the theme holds the Lab's card metrics");
             // - the two the card's C# reads from its own root (a custom property is only in the customStyle of the element that declares
-            //   it, R8 S1): NavBarView and LocateFabView keep the card's 62 / 40 until the M2 card restyle takes the Lab's 64 / 48
+            //   it, R8 S1): NavBarView keeps the card's 62 / 40 until the M2 card restyle takes the Lab's 64 / 48
             var ownForCSharp = new[] { "--ts-navbar-height", "--ts-navbar-disc-raised" };
             Assert.IsEmpty(card.Where(t => declared.Contains(t.Name) && !ownForCSharp.Contains(t.Name)).Select(t => t.Name),
                 "declared twice: the theme and CardTokens.uss");

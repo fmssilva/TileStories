@@ -191,7 +191,7 @@ namespace TileStories.Tests
             if (!onHero) seen.Add((sheet.CloseGlyph, disc));
             if (seen.Count > 0)
             {
-                // - a still frame: the open sections' drift, the Locate Button's float, the card's light and the hero's pan / zoom held where
+                // - a still frame: the open sections' drift, the card's light and the hero's pan / zoom held where
                 //   they are (the hero's clock handed back after: its view is pooled for the next entry)
                 CardTestInput.HoldSectionsStill(sheet);
                 sheet.Stack.Light.Clock = () => 0f;

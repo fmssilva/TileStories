@@ -35,10 +35,9 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheFrameworksBlockOrder_IsByFamily_AndTheLocateButtonOff()
+        public void TheFrameworksBlockOrder_IsByFamily_AndTheBarLeadsWithTheGuide()
         {
             Assert.AreEqual(CardOptions.BlockOrderByFamily, new CardNavigationSettings().block_order, "DC-04");
-            Assert.IsFalse(new CardNavBarSettings().locate_button, "DC-79: the bar holds the Guide, not Locate");
             CollectionAssert.AreEqual(new[] { CardNavBarSettings.GuideAction }, new CardNavBarSettings().actions.Select(a => a.action), "DC-97: the Guide item first");
         }
     }

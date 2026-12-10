@@ -116,5 +116,41 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Burst));
             Assert.Greater(EdgeGuideRule.PlateAlpha(EdgeStage.Burst), EdgeGuideRule.ChevronAlpha(EdgeStage.Burst, 0.6), "at the blink's low the plate stays");
         }
+
+        // ---- the chosen place at Half (DC-80, DC-87, DC-88) ----
+
+        [Test]
+        public void TheScreenAboveTheCard_IsTheCamerasAreaAboveAHalfCard()
+        {
+            Assert.AreEqual(506, EdgeGuideRule.ScreenAboveCard(H, 506), "the sheet's top");
+            Assert.AreEqual(H, EdgeGuideRule.ScreenAboveCard(H, double.NaN), "no card: the whole screen");
+            Assert.AreEqual(H, EdgeGuideRule.ScreenAboveCard(H, 0), "a card at the top (Full): the whole screen, never 0");
+            Assert.AreEqual(H, EdgeGuideRule.ScreenAboveCard(H, 2000), "never past the screen");
+        }
+
+        [Test]
+        public void TheChosenPlace_AlwaysGuided_InViewOrTheSqueezesLightsAtOnce()
+        {
+            const double Above = 506;
+            var seen = EdgeGuideRule.Always(new ScreenPoint(200, 300), W, Above);
+            Assert.AreEqual(EdgeStage.InView, seen.Stage);
+            Assert.AreEqual(EdgeSide.None, seen.Side);
+            // - just off the right edge (a few cm, where the panel's guide would still be soft): lit at once
+            var right = EdgeGuideRule.Always(new ScreenPoint(W + 5, 250), W, Above);
+            Assert.AreEqual((EdgeStage.Squeeze, EdgeSide.Right), (right.Stage, right.Side), "always the glow and the blinking chevron");
+            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(right.Stage));
+            Assert.AreEqual(1, EdgeGuideRule.GlowAlpha(right.Stage, true, 0.6), "glass: the glow fixed");
+            Assert.AreEqual(1, EdgeGuideRule.Squash(right), "no panel pressed: no squash");
+            Assert.AreEqual(W, right.X, 1e-9);
+            // - under the Half card: on the screen, below the camera's area = off by the bottom edge, the chevron pointing down
+            var under = EdgeGuideRule.Always(new ScreenPoint(195, 700), W, Above);
+            Assert.AreEqual((EdgeStage.Squeeze, EdgeSide.Bottom), (under.Stage, under.Side));
+            Assert.AreEqual(Above, under.Y, 1e-9, "the chevron at the card's top edge");
+            Assert.AreEqual(90, EdgeGuideRule.ChevronDeg(under.Side), "pointing down");
+            // - behind the camera (projected mirrored): turn the other way
+            var behind = EdgeGuideRule.Always(new ScreenPoint(300, 250, behind: true), W, Above);
+            Assert.AreEqual(EdgeSide.Left, behind.Side, "seen on the right while behind: the place is to the left");
+            Assert.AreEqual(EdgeSide.Bottom, EdgeGuideRule.Always(new ScreenPoint(W / 2, Above / 2, behind: true), W, Above).Side, "right behind: turn round");
+        }
     }
 }

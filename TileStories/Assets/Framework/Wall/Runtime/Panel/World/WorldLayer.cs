@@ -20,6 +20,7 @@ namespace TileStories.Wall
     // the bar and the guide's panel, Card the sheet and the Mini, Wall's zoom buttons. The band is ScreenBandRule's of those rectangles and
     // the notch (Screen.safeArea). It holds the container's two levels every panel resolves its class over (the App tab's
     // app/world.json and the wall's override world.json: read once, a live push replaces them), and the world-space panel settings every WallPanelView shares (the screen UI's theme, World Space).
+    [DefaultExecutionOrder(210)]
     public sealed class WorldLayer : MonoBehaviour
     {
         // The band's gap (pt: --ts-space-2, the Lab's worldBand); its margin is the levels' (WorldClassResolver.MarginOf)
@@ -35,6 +36,15 @@ namespace TileStories.Wall
         public WorldDocument World { get; private set; } = new();
         // The App tab's definition now (app/world.json; empty until read = the framework's)
         public AppWorldDocument App { get; private set; } = new();
+
+        // The chosen place guided at Half and the Show frame on a wall target (DC-80/88, DC-214): ticked in this layer's one pass
+        public ChosenPlaceGuide Chosen => _chosen ??= new ChosenPlaceGuide(this);
+        private ChosenPlaceGuide _chosen;
+
+        // The layer's one pass per frame: the frame client after the panels have placed (WallPanelView runs at 200)
+        private void LateUpdate() => _chosen?.Tick();
+
+        private void OnDestroy() => _chosen?.Dispose();
 
         public static WorldLayer Of(WallSession session)
         {

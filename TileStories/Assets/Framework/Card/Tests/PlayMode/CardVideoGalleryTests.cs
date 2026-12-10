@@ -79,7 +79,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(target.panel, target.worldBound.center);
         }
 
-        // Bring `target` where a finger reaches on the card's stack (above the floating Navigation Bar and Locate Button), then tap it for
+        // Bring `target` where a finger reaches on the card's stack (above the floating Navigation Bar), then tap it for
         // real (CardTestInput.TapInReach)
         private IEnumerator TapInReach(VisualElement target) => CardTestInput.TapInReach(_harness.Sheet, target);
 

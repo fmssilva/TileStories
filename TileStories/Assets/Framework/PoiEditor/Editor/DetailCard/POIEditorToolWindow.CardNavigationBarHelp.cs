@@ -68,14 +68,9 @@ namespace TileStories.Editor
             "The bar's first items, before its groups: each runs one of the app's actions. By default one item, the guide, drawn as the " +
             "guide's face and lit; a tap opens the guide's panel. At most two. Turn an item off to hide it, or remove it.";
 
-        private const string CardNavBarLocateHelp =
-            "Off (the default): no button. On: every open card shows a round \"Show me where it is\" button at its bottom right, just above the bar, over the " +
-            "picture and after it, at Half and Full. A tap lowers the card so the point's marker shows on the wall. It slides away with the " +
-            "bar under Hide While Scrolling, and the picture's words leave room for it.";
-
         private const string CardNavBarStickyHelp =
             "The card's sticky action: an Actions block in its Sticky look, drawn on the picture and pinned at the card's foot. Automatic (the " +
-            "default): left out while the bar is at the Bottom, where the Locate Button and the bar stand; drawn with the bar at the Top. " +
+            "default): left out while the bar is at the Bottom, where the bar stands; drawn with the bar at the Top. " +
             "Shown: always drawn. Hidden: never drawn.";
 
         private const string CardNavBarGroupsHelp =

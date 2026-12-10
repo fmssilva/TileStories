@@ -369,7 +369,18 @@ namespace TileStories.AppShell
             var layer = WorldLayer.Of(wall);
             var bar = layer.Add(WorldRow.Bar, () => ScreenFrame.RectOf(Bar));
             var panel = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_panel));
-            _unrows = () => { bar(); panel(); };
+            // - the chosen place guided while the card is at Half (DC-80/87/88): the camera's area ends at the sheet's top
+            layer.Chosen.HalfTop = CardHalfTop;
+            _unrows = () => { bar(); panel(); layer.Chosen.HalfTop = () => null; };
+        }
+
+        // The card's sheet top (pt) while it stands at Half; null at Full, in the Mini, closed
+        private double? CardHalfTop()
+        {
+            var sheet = _card?.Sheet;
+            if (sheet == null || sheet.Stop != SheetStopRule.Stop.Half || _card.Mini?.Shown == true) return null;
+            var r = ScreenFrame.RectOf(sheet.Root);
+            return r?.T;
         }
 
         private void OnDestroy() => Register(null);

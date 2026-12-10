@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 855 rows (751 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 26 built (part), 37 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 854 rows (750 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 26 built (part), 37 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -484,7 +484,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Read-along (read only) | decided |  | `ap:comp` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
 | Show frame (read only) | decided |  | `ap:comp` | Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus. |
 | Demo hand (read only) | decided |  | `ap:comp` | Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way. |
-| The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
+| The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
 | **Mini player** | later · M5 |  | `ap:comp` | One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's. *Note: Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here).* |
 | Kinds (list) | decided | `D.app.components` | `ap:comp` | Inside each component's foldout: one foldout per kind (Primary · Secondary · Quiet · Outline · Text · Success · Warning · Destructive, as the family has them): its roles (ground, ink, edge) in the bar's Theme and mode with their contrast, its states with their cue (never colour alone), its contexts (content, app chrome), its Unity classes. Read only: a style restyles every kind through its roles (1.2.1). *source components/registry.js compVariants, COMP_ROLES, COMP_STATES; Unity: the View's ts-<cls>--<kind> / --<state> / --chrome.* |
@@ -621,7 +621,7 @@ The world container, defined once for the app (WP-67): the general rules (the sc
 | Guiding to the place › Squeezed from | decided | `D.app.world.guide.squeeze_m` | `ap:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the framework's (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
 | Guiding to the place › Bursts at | decided | `D.app.world.guide.burst_m` | `ap:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the framework's (4 m). *range 2-10 m.* |
 | Guiding to the place › The edge's glow → app.design-system.looks | decided |  |  | Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens. |
-| Who uses it and what it changes [V] | decided |  | `ap:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
+| Who uses it and what it changes [V] | decided |  | `ap:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
 
 ##### 1.2.6 · Lab tools [D] LAB
 
@@ -1732,14 +1732,14 @@ Copied, never linked; each shows Picked in.
 
 #### 4.6 · Card Controls [D]
 
-*the parts around the content: bar, top bar, page chrome, locate button*
+*the parts around the content: bar, top bar, page chrome*
 
 Each card-only part as one foldout: options, declared properties, Aa, demo.
 
 - **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M2.0 · M12 · **Shown:** built
 - **Data:** `D.card.ctl`, `D.card.states`, `navigation`, `CardComponentSettings`, `strings`
 - **Parts, in order:** `s5` Card Controls (M1)
-- **Unity:** Navigation Bar, Locate Button, Card Components; Card Texts dissolves into each part's Aa
+- **Unity:** Navigation Bar, Card Components; Card Texts dissolves into each part's Aa
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
@@ -1748,7 +1748,6 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 | Navigation bar · Bar Actions (item list) | decided | `D.card.ctl` | `s5` | The bar's items before its groups: an item list of the app's actions (the Guide by default, drawn as its avatar). Navigation Bar > Bar Actions. *Item list: ?, scope ?.* |
 | The Guide button on a Half card | decided | `D.guide.ask.half_button` | `s5` | Floating (the default): the guide's Avatar button at the card's bottom left at half screen (and at full screen on a card with no bar), shown once the head of the card's guide panel is out of view; a tap opens the guide's panel growing from it, the card staying where it was. Hidden: no floating button. *field guide:ask.half_button; options Floating · Hidden; default "floating".* |
 | Back · Breadcrumb · Top bar · Page chrome | decided | `D.card.ctl` | `s5` | Page chrome's Section dot; Hide on page chips by default. *until card.card-controls.top-bar-buttons.* |
-| Locate button · the foot's action | decided | `D.card.ctl` | `s5` | Locate's Style is a closed option. *until card.card-controls.sticky-action.* |
 | Glossary popup · Term page · Contents sheet | decided | `D.card.ctl` | `s5` | Their words and look (a term's content is 8.2's). |
 | Placed model chip · jump motion · Page foot · section opener · block frame | decided | `D.card.ctl` | `s5` | One part each. |
 | Loading and states | decided | `D.card.states` | `s5` | The soon state and its page text, the mascot and AR scan states (the skeleton, tiles and spinner are 1.2's). |

@@ -75,13 +75,12 @@ namespace TileStories.Editor
             _showCardBlockLibrary = DrawFramedFoldout(ref _showCardBlockLibrary, DrawBlockLibrarySection, "Block Library", BlockLibrarySectionColor);
         }
 
-        // 4.6 Card controls: the navigation, the Locate Button and the shared card components
+        // 4.6 Card controls: the navigation, the floating Guide button and the shared card components
         [EditorPart("s5")]
         private void DrawCardControlsPart()
         {
             CardSettingsForDrawing();
             _showCardNavigation = DrawFramedFoldout(ref _showCardNavigation, DrawCardNavigationSection, "Navigation", CardNavigationSectionColor);
-            _showCardLocate = DrawFramedFoldout(ref _showCardLocate, DrawCardLocateSection, "Locate Button", CardLocateSectionColor);
             // - the floating Guide button (DC-44, DC-50): its rows bound in the index
             _showCardGuideButton = DrawFramedFoldout(ref _showCardGuideButton, () => DrawBoundRows("s5"), "The Guide Button", CardNavigationSectionColor);
             _showCardComponents = DrawFramedFoldout(ref _showCardComponents, DrawCardComponentsSection, "Card Components", CardComponentsSectionColor);

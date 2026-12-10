@@ -47,7 +47,7 @@ namespace TileStories.Services
         public string Name = "";
         // Its kind (EffectKinds.All's name)
         public string Kind = "";
-        // Its own motion kind, over its kind's ("feedback" for Locate's found ring); null or "" = its kind's
+        // Its own motion kind, over its kind's ("feedback" for a marker's found ring); null or "" = its kind's
         public string Motion;
         public Dictionary<string, string> Knobs = new Dictionary<string, string>();
         public EffectFormDecl Calm = EffectFormDecl.Missing;

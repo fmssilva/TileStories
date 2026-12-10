@@ -52,7 +52,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Reduced/Cut", G("rise", LabEffectFixture.Reduced, ReducedTransition.Cut));
             Assert.AreEqual("Still/Off", G("self_zoom", LabEffectFixture.Calm), "Calm stills a loop the visitor did not start (Slow Zoom)");
             Assert.AreEqual("Still/Off", G("wl_birds", LabEffectFixture.Calm));
-            Assert.AreEqual("Calm/Play", G("mk_found", LabEffectFixture.Calm), "Locate's found ring names its own kind, feedback: Calm keeps it");
+            Assert.AreEqual("Calm/Play", G("mk_found", LabEffectFixture.Calm), "the marker's found ring names its own kind, feedback: Calm keeps it");
             Assert.AreEqual("Reduced/Cut", G("mk_found", LabEffectFixture.Reduced, ReducedTransition.Cut));
             Assert.AreEqual("Calm/Play", G("wl_night", LabEffectFixture.Calm), "a repaint names transition: it plays at Calm, where its kind's loop would stop");
             Assert.AreEqual("Reduced/Play", G("e_wave", LabEffectFixture.Reduced), "an edge never moves: its Reduced form, as it is");

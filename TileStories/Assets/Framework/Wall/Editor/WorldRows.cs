@@ -180,6 +180,12 @@ namespace TileStories.Editor
                 foreach (var c in Clients(ctx))
                 {
                     var cls = WorldClasses.Of(c.Class).Name;
+                    // - a built client with no cell of its own: what it does, read only
+                    if (c.Node == "")
+                    {
+                        POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · " + ChosenPlaceDoes);
+                        continue;
+                    }
                     if (c.Cell == null)
                     {
                         // - a node that already holds its In the world row opens on it; the 3D object's comes with the 3D media (W10)
@@ -195,6 +201,9 @@ namespace TileStories.Editor
                 }
         }
 
+        // The chosen place's line (DC-80/87/88): no cell of its own, the App tab's Show frame and Edge indicator
+        public const string ChosenPlaceDoes = "card at Half: Show frame in view, edge glow + chevron off (under the card: bottom)";
+
         // The world container's clients in 1.2.11's order (the Lab's WORLD_CLIENTS): the built ones with their cell
         public static List<(string Name, string Class, string Node, WorldCell Cell)> Clients(EditorPartContext ctx)
         {
@@ -206,6 +215,7 @@ namespace TileStories.Editor
                 ("The card on the wall's line", WorldClasses.Line, "4.9", card?.line),
                 ("Azu", WorldClasses.Azu, "7.1", null),
                 ("The markers", WorldClasses.Marker, "2.4", null),
+                ("The chosen place (Half card)", WorldClasses.Marker, "", null),
                 ("The labels", WorldClasses.Label, "2.3", null),
                 ("Time's patches", WorldClasses.Patch, "3.1.4", null),
                 ("A 3D object", WorldClasses.Object3D, "5.2", null),

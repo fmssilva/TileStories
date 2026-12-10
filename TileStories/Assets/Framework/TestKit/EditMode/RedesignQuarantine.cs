@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         public const string ReasonPrefix = "redesign: ";
 
         // The quarantined test methods (a whole class counts each of its tests)
-        public const int Count = 52;
+        public const int Count = 49;
 
         // What carries the attribute: a whole fixture by its class, or one test by Class.Method
         public static readonly IReadOnlyList<string> Entries = new[]
@@ -35,7 +35,6 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.PoiCardHeroSceneTests.Scrolling_TheToneRisesWithTheWords_AndThePicturesFootKeepsItsDarkening_NoCutEdge",
             "TileStories.Tests.PoiCardHeroSceneTests.ToneSpread_LessDarkensLessOfThePicture_AndEveryWordStillReads",
             "TileStories.Tests.PoiCardHeroSceneTests.ADarkHero_GetsLessToneThanALightOne_TheToneIsOnlyAsStrongAsThePictureNeeds",
-            "TileStories.Tests.PoiCardHeroSceneTests.Listen_IsASmallHeadphonesMarkAndItsTime_NoBox_StillAWholeTouchTarget",
             "TileStories.Tests.PoiCardSectionsSceneTests.EveryOptionValue_ChangesWhatTheSectionsDraw",
             "TileStories.Tests.PoiCardSectionsSceneTests.StartTimesColour_TheGroundUnderTheStart_IsTintedByEachColour_OnTheRender",
             "TileStories.Tests.PoiCardSectionsSceneTests.TheTint_IsABandUnderTheStart_FadingToThePaperAtTintDepth_OnTheRender",
@@ -45,8 +44,6 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt",
             "TileStories.Tests.PoiCardNavBarSceneTests.Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves",
             "TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark",
-            "TileStories.Tests.PoiCardLocateFabSceneTests.EveryStyleAndColour_Renders_TheRim4Point5To1_TheLabel7To1_LightAndDark",
-            "TileStories.Tests.PoiCardLocateFabSceneTests.OnEveryHeroPicture_ThePinsEdgeOrItsDisc_Reads3To1_TheHaloOffOnThePaper",
             "TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes",
             "TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne",
             "TileStories.Tests.CardStoryMediaGalleryTests.EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes",

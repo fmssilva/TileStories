@@ -89,6 +89,31 @@ namespace TileStories.Wall
             return new EdgeGuide { Stage = stage, T = t, OffM = off, Side = side, X = x, Y = y };
         }
 
+        // The guiding rectangle's height with the card at Half (DC-87: «the screen» = the camera's area above the card): the sheet's top
+        // (pt from the screen's top), never past the screen; no card (NaN, 0 or below) = the whole screen
+        public static double ScreenAboveCard(double screenH, double cardTop) =>
+            double.IsNaN(cardTop) || cardTop <= 0 ? screenH : Math.Min(screenH, cardTop);
+
+        // The chosen place at Half (DC-80, DC-87, DC-88): always guided, whatever its distance. In view: InView; off the w x h camera
+        // area (a marker under the card is off, by the bottom edge) the squeeze's lights at once (the chevron blinking, the edge's glow:
+        // fixed on glass, blinking without), never the squeeze itself nor the small panel (no panel to press: T = 0, Squash 1). Behind
+        // the camera: the point mirrored through the middle, pushed off, so the chevron points the way to turn
+        public static EdgeGuide Always(ScreenPoint place, double w, double h)
+        {
+            var p = place;
+            if (p.Behind)
+            {
+                double mx = w - p.X - w / 2, my = h - p.Y - h / 2, far = Math.Max(1e-6, Math.Max(Math.Abs(mx) / (w / 2), Math.Abs(my) / (h / 2)));
+                double k = Math.Max(1.0, 2.0 / far);
+                // - right behind: turn round, the bottom edge
+                p = far < 1e-3 ? new ScreenPoint(w / 2, 2 * h) : new ScreenPoint(w / 2 + mx * k, h / 2 + my * k);
+            }
+            bool inView = p.X >= 0 && p.X <= w && p.Y >= 0 && p.Y <= h;
+            if (inView) return new EdgeGuide { Stage = EdgeStage.InView, Side = EdgeSide.None, X = p.X, Y = p.Y };
+            var (side, x, y) = Exit(new ScreenPoint(w / 2, h / 2), p, w, h);
+            return new EdgeGuide { Stage = EdgeStage.Squeeze, T = 0, OffM = 0, Side = side, X = x, Y = y };
+        }
+
         // The panel's share across the edge it is pressed against (1 until the squeeze, SqueezeMin at Bursts at)
         public static double Squash(EdgeGuide g) => g == null || g.Stage != EdgeStage.Squeeze ? 1 : 1 - (1 - SqueezeMin) * Math.Max(0, Math.Min(1, g.T));
 

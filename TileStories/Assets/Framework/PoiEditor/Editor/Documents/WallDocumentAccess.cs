@@ -60,9 +60,9 @@ namespace TileStories.Editor
     }
 
     // Any family's document and fields from the wall's document set, config-node families included.
-    // A row's `field` is "<family id>:<the file's key path>" ("app.design:bright_light.mode", "card:locate.style"). A record
+    // A row's `field` is "<family id>:<the file's key path>" ("app.design:bright_light.mode", "card:sections.start"). A record
     // family resolves on its record; a config-node family maps the path's first key through WallDataFileMap to its place in the
-    // config ("locate" -> card_settings.locate), so no family needs a field of its own on WallConfigData.
+    // config ("sections" -> card_settings.sections), so no family needs a field of its own on WallConfigData.
     //   - A `*` step names every item of a list ("app.profiles:audiences.*.traits.rewards"): the row is drawn once per item, against
     //     the item (the list drawer); the binding guard reads it on a fresh item.
     public static class WallDocumentAccess

@@ -116,7 +116,7 @@ namespace TileStories.Editor.Tests
         public void EveryFrozenKey_ReadsItsFormerEnglishAndPortugueseText()
         {
             var before = ReadBefore();
-            Assert.AreEqual(180, before.words.Count, "precondition: the frozen answers");
+            Assert.AreEqual(179, before.words.Count, "precondition: the frozen answers");
             CollectionAssert.AreEquivalent(CardStrings.Keys.All, before.words.Select(w => w.key).ToList(), "the frozen list is the card's keys");
             foreach (string audience in new[] { "expert", "fun" })
                 foreach (var word in before.words)

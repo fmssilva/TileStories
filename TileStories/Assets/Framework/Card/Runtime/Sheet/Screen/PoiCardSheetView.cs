@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -71,8 +70,6 @@ namespace TileStories.Card
         public FloatingSlot Floating { get; }
         // The vertical drag on the grab strip, the header and the top strip: the height follows the finger, the release snaps or closes
         public SheetDrag Drag { get; }
-        // The "Show me where it is" button at the sheet's bottom right (_3.3 P3d, LocateFabRule): placed with the chrome (PlaceLocate)
-        public LocateFabView Locate { get; }
         // The floating Guide button at the sheet's bottom left where the card shows no bar (DC-44, CardFlowRule.GuideFloats)
         public CardGuideButton Guide { get; }
         // The host's say whether the floating Guide may show at all (4.6 > The Guide button on a Half card: Floating | Hidden; DC-50)
@@ -87,7 +84,7 @@ namespace TileStories.Card
                 _guideHeld = value;
                 // - the guide's Mini stands where the bar was: the bar goes with its raised, lit Guide item (it peeked above the Mini as an arc)
                 if (Slots.Bar?.Root != null) Slots.Bar.Root.style.visibility = value ? Visibility.Hidden : StyleKeyword.Null;
-                PlaceLocate();
+                PlaceGuide();
             }
         }
         private bool _guideHeld;
@@ -95,7 +92,7 @@ namespace TileStories.Card
         public CardFullViewOpener FullViewOpener { get; }
 
         // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
-        // section bar while it shows; the stack scrolls under it and keeps room to reach its end; the Locate Button gives it the foot
+        // section bar while it shows; the stack scrolls under it and keeps room to reach its end
         public VisualElement FootPiece { get; private set; }
         public const string FootPieceClass = "poi-card__foot-piece";
         public bool FootPieceShown => FootPiece != null && FootPiece.parent == Root && FootPiece.resolvedStyle.display != DisplayStyle.None && IsOpen;
@@ -130,9 +127,6 @@ namespace TileStories.Card
         private float _barClear;
         private float _barHeroMargin;
         private float _halfMaxRatio = CardContainerSettings.HalfMaxRatioMax;
-        // The point the Locate Button was last bound for (a new one shows its words again), and the hero words' ink its chip keeps clear of
-        private string _locatePoiId;
-        private readonly List<Ink> _heroInk = new();
         // The shown card's Full Height (CardOptions.FullHeights): whether the Full stop leaves the camera strip (_topGap) above it
         private string _fullHeight = CardOptions.FullHeightTop;
 
@@ -221,9 +215,6 @@ namespace TileStories.Card
             CardIcons.SetKey(menuIcon, CardIcons.Menu);
             MenuButton.Add(menuIcon);
             Root.Add(MenuButton);
-            Locate = new LocateFabView(ShowOnWall);
-            // - the chip's room judged again once it is laid out (its words' width)
-            Locate.Chip.RegisterCallback<GeometryChangedEvent>(_ => FitLocateLabel());
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow
             //   (PoiCard.uss) and drawn over the scroll, the round buttons over them -- so the stack starts at the sheet's top, the hero's
             //   picture runs up behind the bars and nothing jumps when the strip comes
@@ -231,9 +222,8 @@ namespace TileStories.Card
                 floating.BringToFront();
 
             Layer.Add(Root);
-            // - the Locate Button's own layer right after the sheet: drawn over all of it, never clipped by it, taking none of its room;
+            // - the floating Guide's own layer right after the sheet: drawn over all of it, never clipped by it, taking none of its room;
             //   under the floating slot, an open menu and the full view (added after it)
-            Layer.Add(Locate.Layer);
             Guide = new CardGuideButton();
             Layer.Add(Guide.Layer);
             Takeover = new TakeoverView(Layer);
@@ -251,17 +241,9 @@ namespace TileStories.Card
             Slots.Top.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             // - the Navigation Bar turns white on dark glass while it lies on the hero's picture: asked again on every scroll
             Stack.Scroll.verticalScroller.valueChanged += _ => UpdateBarOverHero();
-            // - the visitor's first scroll of the card folds the Locate Button's words away (a scroll back to the top keeps them folded)
-            Stack.Scroll.verticalScroller.valueChanged += offset => { if (offset > 1f) Locate.Scrolled(); };
-            // - the pin's halo and its chip's room follow the hero under them: a scroll, the content, the sheet or the button laid out again
-            //   (a hero still settling at the last chrome decision would leave either judged on where it was)
-            Stack.Scroll.verticalScroller.valueChanged += _ => FollowTheHero();
             // - the floating Guide comes when the head of the card's guide panel leaves the view (DC-44): asked again on every scroll
-            Stack.Scroll.verticalScroller.valueChanged += _ => PlaceLocate();
+            Stack.Scroll.verticalScroller.valueChanged += _ => PlaceGuide();
             Slots.Bar.Intercept = key => key == CardNavBarSettings.GuideAction && FocusHeroPiece();
-            Stack.Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
-            Locate.Root.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
-            Root.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
             Hide();
         }
 
@@ -299,11 +281,7 @@ namespace TileStories.Card
                 ? Layout.ParkedAtBind(CardNavModel.Build(entries, _registry, context.Settings, key => state?.Seen(poiId, key) ?? false), context)
                 : null;
             Stack.Bind(entries, context, parked);
-            // - after the stack bound: its own scroll back to the top (a new card) is no scroll of the visitor's. A newly selected point shows
-            //   the Locate Button's words again; a rebind of the same point (a live edit, a language) keeps them as the visitor left them
-            Locate.Bind(context.Strings, context.Settings?.locate, context.ReduceMotion, context.Poi?.id != _locatePoiId);
             Guide.Bind(context.Poi?.id, context.ReduceMotion);
-            _locatePoiId = context.Poi?.id;
             BindNav();
             Root.style.display = DisplayStyle.Flex;
             SetStop(IsOpen ? Stop : openStop);
@@ -367,7 +345,7 @@ namespace TileStories.Card
                 if (had != (piece != null)) RecomputeStops();
             }
             PlaceHeroPiece();
-            PlaceLocate();
+            PlaceGuide();
         }
 
         // Keep the piece right after the hero (a time chip or a rebind inserts in front of it); the client calls it each frame it shows
@@ -421,7 +399,7 @@ namespace TileStories.Card
             if (!FootPieceShown || float.IsNaN(height) || height <= 0f)
             {
                 room.style.paddingBottom = StyleKeyword.Null;
-                PlaceLocate();
+                PlaceGuide();
                 return;
             }
             float barTop = height;
@@ -433,59 +411,16 @@ namespace TileStories.Card
             }
             FootPiece.style.bottom = height - barTop;
             room.style.paddingBottom = FootPieceRoom + (height - barTop);
-            PlaceLocate();
+            PlaceGuide();
         }
 
-        // Place the Locate Button as LocateFabRule says, over what lies under it now -- a bar floating at the bottom (over the bottom area: its
-        // highest point, the raised disc's top), a sticky footer shown there. It floats in its own layer: the hero's words and the blocks
-        // never move for it, only its chip gives way to the words (FitLocateLabel). CardChromeView calls it with every decision of the
-        // chrome (a stop, a scroll, a part resized)
-        internal void PlaceLocate()
+        // Place the floating Guide button where no bar stands (Half; Full on a card with no bar), over the bottom area. CardChromeView
+        // calls it with every decision of the chrome (a stop, a scroll, a part resized)
+        internal void PlaceGuide()
         {
-            var nav = _context?.Settings?.navigation;
-            bool areaIn = !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
-            float area = areaIn && !float.IsNaN(BottomArea.layout.height) ? BottomArea.layout.height : 0f;
-            bool barBottom = Slots.BottomKey == NavBarView.ElementKey;
-            float bottom = LocateFabRule.Bottom(barBottom ? area + Slots.Bar.Drawing.HighestAboveFoot : float.NaN, area, Locate.Gap);
-            bool foot = FootPieceShown;
-            Locate.Apply(!foot && LocateFabRule.Shown(nav, Stop, false), !foot && LocateFabRule.Shown(nav, Stop, Chrome?.Scroll.BottomHidden ?? false), bottom);
-            FollowTheHero();
-            // - the floating Guide button: in the card's flow, where no bar stands (Half; Full on a card with no bar)
+            float area = !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass) && !float.IsNaN(BottomArea.layout.height) ? BottomArea.layout.height : 0f;
             bool barShown = Slots.BottomKey == NavBarView.ElementKey || Slots.TopKey == NavBarView.ElementKey;
-            Guide.Apply(!foot && !_guideHeld && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
-        }
-
-        // The Locate Button over the hero as it stands now: its halo on the picture, its chip only clear of the words' ink
-        private void FollowTheHero()
-        {
-            JudgeLocateOverPicture();
-            FitLocateLabel();
-        }
-
-        // On the hero's picture as drawn now the pin wears its dark halo (LocateFabRule.OverPicture). Judged again whenever either moves: a
-        // chrome decision, a scroll (the hero rises), the stack's content or the button laid out (a hero laid out after the last decision)
-        private void JudgeLocateOverPicture()
-        {
-            var header = Stack.HeaderView;
-            var picture = header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound : Rect.zero;
-            Locate.Pin.OverPicture = LocateFabRule.OverPicture(Locate.Pin.worldBound, picture);
-        }
-
-        // The Locate Button's chip shows only clear of the hero's words (their ink, in the sheet's space, where they stand now): where they
-        // reach across it the card shows the pin alone -- the words keep the pin's room only, never the chip's
-        private void FitLocateLabel()
-        {
-            var header = Stack.HeaderView;
-            if (header == null || header.Foot.panel == null || float.IsNaN(Locate.Chip.layout.width))
-            {
-                Locate.SetLabelRoom(true);
-                return;
-            }
-            _heroInk.Clear();
-            InkRects.Collect(header.Foot, Root, _heroInk);
-            var chip = Locate.Chip.worldBound;
-            var inSheet = new Rect(chip.x - Root.worldBound.x, chip.y - Root.worldBound.y, chip.width, chip.height);
-            Locate.SetLabelRoom(LocateFabRule.LabelFits(inSheet, _heroInk.Select(i => i.Rect), Locate.ChipGap));
+            Guide.Apply(!FootPieceShown && !_guideHeld && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
         }
 
         // A chrome mark on `button`: the glass disc centred in the touch target, the vector mark centred in the disc (PoiCard.uss sizes
@@ -529,8 +464,6 @@ namespace TileStories.Card
             Drag?.Forget();
             ApplyHeight(0f);
             Root.style.display = DisplayStyle.None;
-            // - the Locate Button floats in its own layer: the sheet's display does not hide it
-            Locate?.Apply(false, false, 0f);
         }
 
         // A block asked to see the POI on the wall: lower the card to peek (the selection and its marker stay)

@@ -211,13 +211,11 @@ namespace TileStories.Card
         public static string Show(CardNavBarSettings bar) => Pick(bar?.show, CardOptions.NavBarShows, CardOptions.NavBarShowAlways);
         public static string HideOnScroll(CardNavBarSettings bar) => Pick(bar?.hide_on_scroll, CardOptions.NavBarHides, CardOptions.NavBarHideNever);
         public static bool HidesWhileScrolling(CardNavBarSettings bar) => HideOnScroll(bar) == CardOptions.NavBarHideDown;
-        // Locate Button: the card's "Show me where it is" button (LocateFabRule), off unless turned on (DC-79)
-        public static bool LocateButton(CardNavBarSettings bar) => bar?.locate_button ?? false;
         public static string StickyAction(CardNavBarSettings bar) => Pick(bar?.sticky_action, CardOptions.NavBarStickyActions, CardOptions.NavBarStickyAuto);
 
         // Whether the card draws its sticky call to action (an Actions block in its footer look) -- in the hero and in the footer: Shown /
-        // Hidden as picked; Automatic leaves it out while the bar floats at the bottom (the Locate Button and the bar stand where the footer
-        // would). With the bar off it is drawn, as before the bar
+        // Hidden as picked; Automatic leaves it out while the bar floats at the bottom (the bar stands where the footer would). With the bar
+        // off it is drawn, as before the bar
         public static bool StickyActionShown(CardNavigationSettings nav)
         {
             if (!Enabled(nav)) return true;

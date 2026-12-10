@@ -435,8 +435,8 @@ namespace TileStories.Card
             // - the scroll's slots go into their section sheets once they are all bound (Sheets.Build), in stack order
             var scrollSlots = new List<VisualElement>();
             var scrollEntries = new List<BlockStackBuilder.Entry>();
-            // - the sticky call to action (a footer look) is left out where the bar's Sticky Action says (Automatic: under a bottom bar, where
-            //   the Locate Button stands): no footer, no hero pill
+            // - the sticky call to action (a footer look) is left out where the bar's Sticky Action says (Automatic: under a bottom bar): no
+            //   footer, no hero pill
             bool sticky = NavBarRule.StickyActionShown(navigation);
             foreach (var entry in entries)
             {

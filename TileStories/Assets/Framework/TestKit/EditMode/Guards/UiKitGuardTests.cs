@@ -16,12 +16,11 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, int> Allowance = new()
         {
             ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/LocateFabView.cs"] = 3,
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
             // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 96, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 8,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 95, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 31,

@@ -91,7 +91,6 @@ namespace TileStories.Tests
             public ICardEvents Events;
             public CardServices Services;
             public System.Func<float> HostClock, DragClock, NavClock, LightClock, BarClock, ChromeClock;
-            public System.Func<double> LocateClock;
             public IUrlOpener UrlOpener;
             // - the card's owners (a test swaps one for a manual device: no reset gives the app's own back, the wall reloads)
             public object Audio, Video, Preview, ArPlacement;
@@ -297,7 +296,7 @@ namespace TileStories.Tests
                 Objects = SceneLeakGuard.ObjectCount(),
                 Events = Card.Events, Services = Card.Services, HostClock = Card.Clock,
                 DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Drawing.Clock,
-                ChromeClock = sheet.Chrome.Clock, LocateClock = sheet.Locate.Clock, UrlOpener = sheet.UrlOpener,
+                ChromeClock = sheet.Chrome.Clock, UrlOpener = sheet.UrlOpener,
                 Audio = Card.Audio, Video = Card.VideoService, Preview = Card.PreviewService, ArPlacement = Card.ArPlacementService,
             };
             _atLoad.Guard = ReadTheWall();
@@ -339,7 +338,6 @@ namespace TileStories.Tests
             sheet.Stack.Light.Clock = at.LightClock;
             sheet.Slots.Bar.Drawing.Clock = at.BarClock;
             sheet.Chrome.Clock = at.ChromeClock;
-            sheet.Locate.Clock = at.LocateClock;
             sheet.UrlOpener = at.UrlOpener;
             sheet.Layer.parent?.Q("test-still-backdrop")?.RemoveFromHierarchy();
             // - the statics a test set directly (palettes, levels, listeners): back as loaded, then the theme re-marks every screen

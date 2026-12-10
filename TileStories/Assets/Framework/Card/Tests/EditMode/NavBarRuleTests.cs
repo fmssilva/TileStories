@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
     // order, AR inside Media, Community inside Play), a wall's own rows (hidden, merged, their blanks filled from the first family), the groups
     // ONE card shows -- on the SHIPPED Ribeira Palace through the real BlockStackBuilder and CardNavModel -- the group a block belongs to, the
     // words, v5's defaults (an unknown value reads as its default), a pre-v5 config read unchanged, the disc and the over-the-hero rule;
-    // the Locate Button and Sticky Action rows (their defaults, a config from before them, Sticky Action's matrix).
+    // the Sticky Action row (its default, a config from before it, its matrix).
     [Category("Card")]
     public class NavBarRuleTests
     {
@@ -226,16 +226,12 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "Always", "After The Hero" }, CardOptions.NavBarShowLabels);
         }
 
-        // The Locate Button row: off by default (DC-79: the bar holds the Guide, not Locate), and a config written before P3d (no
-        // locate_button, no sticky_action) loads it off with Sticky Action Automatic
+        // A config written before P3d (no sticky_action) loads Sticky Action Automatic
         [Test]
-        public void TheLocateButton_IsOffByDefault_AndAConfigFromBeforeIt_LoadsItOff_WithStickyActionAutomatic()
+        public void AConfigFromBeforeStickyAction_LoadsItAutomatic()
         {
-            Assert.IsFalse(NavBarRule.LocateButton(Nav().bar), "off by default");
-            Assert.IsTrue(NavBarRule.LocateButton(new CardNavBarSettings { locate_button = true }), "on when the wall turns it on");
             var old = JsonUtility.FromJson<CardNavBarSettings>("{\"position\":\"bottom\"}");
-            Assert.IsFalse(NavBarRule.LocateButton(old), "an old config: off");
-            Assert.AreEqual(CardOptions.NavBarStickyAuto, NavBarRule.StickyAction(old), "...Sticky Action Automatic");
+            Assert.AreEqual(CardOptions.NavBarStickyAuto, NavBarRule.StickyAction(old));
         }
 
         // Sticky Action: Automatic leaves the old sticky action out only while the bar floats at the bottom; Shown / Hidden as picked; with the

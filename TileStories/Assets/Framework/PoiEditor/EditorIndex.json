@@ -2501,7 +2501,7 @@
          "status": "decided",
          "part": "ap:comp",
          "to": "card.card-controls",
-         "help": "Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6."
+         "help": "Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6."
         },
         {
          "id": "app.design-system.components-map",
@@ -3517,7 +3517,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldClasses",
-         "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
+         "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
          "block": "M3",
          "mark": "moved (round WC-L1)"
         }
@@ -11395,7 +11395,7 @@
      "role": "[D]",
      "owner": "card",
      "status": "decided",
-     "sub": "the parts around the content: bar, top bar, page chrome, locate button",
+     "sub": "the parts around the content: bar, top bar, page chrome",
      "help": "Each card-only part as one foldout: options, declared properties, Aa, demo.",
      "block": "M1 · M2.0 · M12",
      "shown": "built",
@@ -11406,7 +11406,7 @@
       "CardComponentSettings",
       "strings"
      ],
-     "unity": "Navigation Bar, Locate Button, Card Components; Card Texts dissolves into each part's Aa",
+     "unity": "Navigation Bar, Card Components; Card Texts dissolves into each part's Aa",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "4.6"
@@ -11478,17 +11478,6 @@
        "part": "s5",
        "help": "Page chrome's Section dot; Hide on page chips by default.",
        "until": "card.card-controls.top-bar-buttons",
-       "block": "M1"
-      },
-      {
-       "id": "card.card-controls.locate-button-sticky-action",
-       "name": "Locate button · the foot's action",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.card.ctl",
-       "part": "s5",
-       "help": "Locate's Style is a closed option.",
-       "until": "card.card-controls.sticky-action",
        "block": "M1"
       },
       {
@@ -18363,9 +18352,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 855,
+  "rows": 854,
   "rowsAddedFromLog": 96,
-  "decided": 751,
+  "decided": 750,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

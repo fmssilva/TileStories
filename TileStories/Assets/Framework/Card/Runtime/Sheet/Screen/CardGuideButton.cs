@@ -8,7 +8,7 @@ namespace TileStories.Card
     // The card's floating Guide button (DC-20, DC-44, DC-79): the App tab's Avatar button (M) at the sheet's bottom left, where the card shows
     // no bar -- at Half always, at Full on a card too poor for a bar (DC-13) -- so the guide is one tap away in every state of the card's flow
     // (CardFlowRule.GuideFloats). A tap runs the bar's Guide action (CardNavBarSettings.GuideAction) for the place. It FLOATS in its own layer
-    // right after the sheet, as the Locate Button does: drawn over the sheet, never clipped by it, taking none of its room. The sheet owns one.
+    // right after the sheet: drawn over the sheet, never clipped by it, taking none of its room. The sheet owns one.
     public sealed class CardGuideButton
     {
         public const string LayerClass = "poi-card-guide";

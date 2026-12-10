@@ -75,6 +75,23 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheRunningApp_RegistersTheWallsW_ItsErrorsNamed()
+        {
+            var registry = AppShowTargets.Build();
+            Assert.IsTrue(registry.Has(ShowTarget.Wall), "the app's registry holds the wall's w: (U-DC11)");
+            Assert.IsNull(registry.Resolve("w:north_tower", "", out string error));
+            StringAssert.Contains("no wall is running", error, "no wall: a named error, never a throw");
+            var wall = new ShowTargetRegistry();
+            new WallShowTargets(() => null).RegisterInto(wall);
+            Assert.Throws<ArgumentException>(() => new WallShowTargets(() => null).RegisterInto(wall), "w: once");
+            // - the box's sub-area: bilinear in the 4 corners (a box seen in perspective stays a quad)
+            var box = new[] { new Vector3(0, 1, 0), new Vector3(2, 1, 0), new Vector3(2, -1, 0), new Vector3(0, -1, 0) };
+            var q = WallShowTargets.Inside(box, new Rect(0.5f, 0.5f, 0.5f, 0.5f));
+            Assert.AreEqual(new Vector3(1, 0, 0), q[0]);
+            Assert.AreEqual(new Vector3(2, -1, 0), q[2]);
+        }
+
+        [Test]
         public void TheCard_GivesEachNodeItsReach_HalfBarScrollLinkNone()
         {
             var registry = Registry();
