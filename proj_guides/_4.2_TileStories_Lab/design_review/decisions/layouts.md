@@ -47,6 +47,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY2-22 · Conversa com pouca altura (LY2-17): sai a linha das sugestões, depois o estado; o Azu e o ⌄ passam para a linha de perguntar (a flutuar no topo tapavam o fio: 76 pt), fio 134-138 pt; sem o ícone de pesquisa e com a frase curta (DC-104) · rec. · LY2b · Formatos + U-DC13
 - [ ] LY2-23 · Painel da conversa Playful (LY2-18) = A «Leve»: só o contorno do painel; mensagens cheias sem traço nem sombra dura; sugestões = pílula no lavado do acento (opaco sobre o painel) com letra no acento, sem traço; «You're reading» sem caixa; Field «Plain»; 14 pt entre mensagens; = novos defaults Playful na tab App (Bubble de chat, Chip sugestão, Field num painel); Premium igual · rec. · LY2b · U-DC13 pele + tab App
 - [ ] LY2-24 · Print do ecrã 8 deitado Premium corrigido (LY2-11) · feito · LY2b · —
+- [ ] LY2-25 · LY2b aprovada no geral: chat Playful versão A «Leve»; medidas em pt (barra 10 pt do bloco; conversa ≥ 85 pt deitado) · Dev 10 dez («tudo o resto parece bem») · U-DC13/15
+- [ ] LY2-26 · A sombra a tirar era a do texto da fita «Lisbon · c. 1500 to 1755» (Playful): texto limpo, sem sombra nem contorno, sobre a fita · Dev 10 dez · U-DC22 (dono da fita: Estilos)
+- [ ] LY2-27 · Faixa do topo: confirmar e cumprir 0 → 36 % no máximo, suave e leve (o «depois» parecia opaco cedo, sobretudo o ecrã inteiro Premium) · Dev 10 dez · U-DC22
+- [ ] LY2-28 · Fundo dos painéis do guia: Playful igual ao Premium (as luzes amarelas fluidas com o mesmo movimento, não manchas desenhadas); só o contorno muda com o estilo · Dev 10 dez · U-DC13
+- [ ] LY2-29 · Chat: mensagens lisas sem linhas OK; perguntas sugeridas e barra de perguntar mais marcadas que as mensagens (sem linhas; volume/brilho), para se ver logo o que é ação · Dev 10 dez · maqueta LY2c → U-DC13
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m
