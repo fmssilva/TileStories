@@ -34,6 +34,13 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY2-09 · Depois do OK, os prints design_review/ly2/ são a fonte do look dos pacotes com pele (U-DC13..21 + Formatos) · rec. · LY2 · todos
 - [ ] LY2-10 · Ordem de validação: Base claro → formatos → escuro · rec. · LY2 · —
 - [ ] LY2-11 · Corrigir no print do telemóvel deitado Premium do ecrã 8: mostra ainda o estado antigo (cantos sobre o item Media, imagem fora); o certo é o do Playful ao lado (LY2-04) · Arquiteto · LY2 · —
+- [ ] LY2-12 · LY2 aprovada no geral; LY2-01..11 aceites; só as notas LY2-13..18 mudam · Dev 10 dez («além das notas, tudo o resto e recomendações parece bem») · —
+- [ ] LY2-13 · Faixa do topo (0→36 %, DC-183) não pode parecer cortar os botões ✕ · Ecrã|Parede · ⌄: dar margem por baixo dos botões antes de a faixa acabar · Dev 10 dez · U-DC7 acerto
+- [ ] LY2-14 · Título do herói sem sombra no texto (ler mais fácil) · Dev 10 dez · U-DC7 acerto
+- [ ] LY2-15 · A barra de navegação é a que o Unity já tem (deforma com o botão selecionado, o botão sobe); só muda o botão IA · Dev 10 dez · nota em todos os pacotes
+- [ ] LY2-16 · Barra dourada do bloco lido ~3 mm (≈ 8 pt) afastada do conteúdo · Dev 10 dez · U-DC15
+- [ ] LY2-17 · Pouca altura (telemóvel deitado): o fio da conversa guarda um mínimo (~3 cm); sai primeiro a linha das perguntas sugeridas, depois a linha de estado («Answering you»); ficam só o botão Azu à esquerda e o ⌄ à direita, sem barra sólida a tapar a conversa · Dev 10 dez · Formatos + U-DC13
+- [ ] LY2-18 · Painel da conversa na Playful (escuro e claro): mais leve, menos linhas, mais espaço; as perguntas sugeridas não podem parecer os cartões da conversa · Dev 10 dez · maqueta LY2b → U-DC13 pele
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m

@@ -54,3 +54,6 @@ Read this first, then your block's packet, end to end. Master plan (order, gates
 - U-DC16: `d:torreao` is the `regions[]` entry `{id:"torreao", name:{en:"the tower", pt:"o torreão"}, rect:[0,.2,.25,.42]}` of the picture's media record; a step cue `{at:"tower", target:"poi:paco/s:media/b:b_gal/m:2/d:torreao"}` fires it.
 - U-DC17: from «card at Half, About in view», `ShowPathRule` gives `bar_item(Media) → scroll(b_gal) → link(m:2) → frame` (4 > 3 → first + last + a fade labelled «Media › Gallery»); `GuideShowDirector` plays them with `TsDemoHand`.
 - U-DC20: Playful: `AzuPlacement` sits Azu on the picture's top edge nearest the tower, never over the corners. U-DC11: `w:<marker>` resolves on the wall, `reach` `world_move`.
+
+## Nav bar (LY2-15, dev 10 dez)
+- The card's nav bar is the one Unity already has (it deforms around the selected item, the item rises). Never restyle it from a mockup; only the AI/Guide item changes (DC-118, DC-192).
