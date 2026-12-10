@@ -13,17 +13,28 @@ namespace TileStories.Wall
         // The first valid image path among a block's fields and item fields ("" for none)
         public static string FirstImage(BlockInstanceData block)
         {
-            if (block?.fields == null) return "";
+            var all = Images(block);
+            return all.Count > 0 ? all[0] : "";
+        }
+
+        // Every valid image path of a block, in its fields' order (a field's own asset, else its first language's, then its items'):
+        // the block's pictures m:0, m:1... of a show target (CardShowTargets)
+        public static List<string> Images(BlockInstanceData block)
+        {
+            var images = new List<string>();
+            if (block?.fields == null) return images;
             foreach (var f in block.fields)
             {
                 if (f == null) continue;
-                if (Image(f.asset) != "") return Image(f.asset);
-                foreach (var cell in f.asset_by_language ?? new List<ScopeCell>()) if (cell != null && Image(cell.value) != "") return Image(cell.value);
+                if (Image(f.asset) != "") images.Add(Image(f.asset));
+                else
+                    foreach (var cell in f.asset_by_language ?? new List<ScopeCell>())
+                        if (cell != null && Image(cell.value) != "") { images.Add(Image(cell.value)); break; }
                 foreach (var item in f.items ?? new List<BlockItemData>())
                     foreach (var sub in item?.fields ?? new List<BlockItemFieldValue>())
-                        if (sub != null && Image(sub.asset) != "") return Image(sub.asset);
+                        if (sub != null && Image(sub.asset) != "") images.Add(Image(sub.asset));
             }
-            return "";
+            return images;
         }
 
         // The place's photo: its header's image, else the first picture of any block ("" for none)

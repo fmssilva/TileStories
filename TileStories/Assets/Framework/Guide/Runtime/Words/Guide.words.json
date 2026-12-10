@@ -3768,6 +3768,13 @@
       "where": "The second generic suggested question (DC-46, DC-49).",
       "cells": [{"key": "en", "value": "What would I have seen here back then?"}, {"key": "pt", "value": "O que é que eu veria aqui nessa época?"}],
       "lab": []
+    },
+    {
+      "key": "show_target",
+      "owner": "",
+      "where": "The guide's action that shows anything by its address (the Editor's action list; DC-211).",
+      "cells": [{"key": "en", "value": "Show something"}, {"key": "pt", "value": "Mostrar algo"}],
+      "lab": []
     }
   ]
 }

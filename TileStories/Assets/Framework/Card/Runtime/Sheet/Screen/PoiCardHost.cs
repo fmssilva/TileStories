@@ -481,6 +481,10 @@ namespace TileStories.Card
         // The place `id` on this wall (null when unknown): the card's actions ask it what its card offers
         public POIData Place(string id) => FindPoi(id);
 
+        // The wall's places and card settings this host shows (CardShowTargets reads the card's tree from them; empty before Bind)
+        public IReadOnlyList<POIData> Places => wallSession != null ? (IReadOnlyList<POIData>)FindHost.Of(wallSession).SearchPois : System.Array.Empty<POIData>();
+        public CardSettings Settings => wallSession != null ? CardHost.Of(wallSession).CardSettings : null;
+
         // Open the card of `poiId` at its block `blockKey` (On tap's media kinds, OT-17): selected through the bus as a marker tap is,
         // then the card's own jump to the block once the sheet has laid it out
         public void ShowAt(string poiId, string blockKey)

@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
             Screen = AskContextRule.ScreenCard, Stop = "half", Place = "painting", PlaceName = "Ribeira Palace",
             Section = "about", SectionName = "About", SectionBlocks = new List<string> { "block_1", "block_2" },
             Block = "block_2", BlockKind = "quick_facts", BlockTitle = "Quick facts", Language = "en", Audience = "expert",
+            Here = "poi:painting/s:about/b:block_2",
         };
 
         [Test]
@@ -28,10 +29,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", c.Block);
             Assert.AreEqual("", c.Media);
             Assert.IsEmpty(c.SectionBlocks);
+            Assert.AreEqual("", c.Here, "off the card nothing is in view (DC-215)");
             Assert.AreEqual("painting", c.Place, "the place stays (the Mini's place)");
             Assert.AreEqual("en", c.Language);
             Assert.IsFalse(AskContextRule.HasLine(c), "no context line off the card");
             Assert.AreEqual(("", ""), AskContextRule.Line(c));
+        }
+
+        [Test]
+        public void OnTheCard_HereIsThePathOfWhatIsInView()
+        {
+            Assert.AreEqual("poi:painting/s:about/b:block_2", AskContextRule.Of(OnTheCard()).Here);
         }
 
         [Test]

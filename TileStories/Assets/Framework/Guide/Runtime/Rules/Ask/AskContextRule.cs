@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace TileStories.Guide
 {
     // Where the visitor is in the app, as the guide's panel and (M15) the agent read it (DC-21, DC-46): {screen, stop, place, section,
-    // block{id,kind,title}, media{id,kind,caption,year}, tour{on,step}, audience, lens, language}. A plain record: the composition root
+    // block{id,kind,title}, media{id,kind,caption,year}, tour{on,step}, audience, lens, language, here}. A plain record: the composition root
     // fills it from what the card shows (Guide never reads the card).
     public sealed class AskContext
     {
@@ -20,6 +20,8 @@ namespace TileStories.Guide
         public bool TourOn;
         public string TourStep = "";
         public string Audience = "", Lens = "", Language = "";
+        // The path of what is in view (DC-215: poi:<place>/s:<section>/b:<block>; ShowTarget): the panel and the agent read one address
+        public string Here = "";
     }
 
     // The screen -> context rule and the context's first line in the guide's panel (DC-67: "You're reading / You're looking at ..." is
@@ -40,6 +42,7 @@ namespace TileStories.Guide
                 c.Stop = c.Section = c.SectionName = c.Block = c.BlockKind = c.BlockTitle = "";
                 c.SectionBlocks = new List<string>();
                 c.Media = c.MediaKind = c.MediaCaption = c.MediaYear = "";
+                c.Here = "";
             }
             if (c.Block == "") c.Media = c.MediaKind = c.MediaCaption = c.MediaYear = "";
             if (!c.TourOn) c.TourStep = "";

@@ -8,7 +8,9 @@ namespace TileStories.Guide
     // The guide's actions in the app's action registry: Start the tour, the guide on this place, the guide's panel.
     // Start the tour (scope Guide); the guide on this place (On tap's Guide, the Lab's actionDef("guide"): its tour, continued where it
     // stopped; a place with no tour: the guide's panel, the Lab's Ask until Ask lands); the guide's panel (the bar's ✦: opens or closes
-    // the Guide's overlay through the router port, DC-74).
+    // the Guide's overlay through the router port, DC-74); Show (DC-211, DC-213): any show target by its path (args target, says): resolved
+    // in the app's show-target registry, each node's reach done in order (the demo hand comes with U-DC17), then the leaf shown; a wrong
+    // path = false and Targets().LastError names what exists. The card's show_block / show_media are its shortcuts.
     public static class GuideActions
     {
         public const string Tour = "tour", Here = "guide";
@@ -16,6 +18,12 @@ namespace TileStories.Guide
         public const string Panel = "menu";
         // The card's action that puts a place's card on the wall (Card registers it: CardActions.OnTheWall)
         public const string CardOnTheWall = "card_wall";
+        // Show a target (the agent's tool `show`, M15; a tour step's cue, U-DC16) and its arguments
+        public const string Show = Services.ShowTarget.Action, TargetArg = Services.ShowTarget.TargetArg, SaysArg = Services.ShowTarget.SaysArg;
+
+        // The app's show-target registry and the path of what the card shows now (AppShowTargets.Boot sets them: the guide never names the card)
+        public static System.Func<ShowTargetRegistry> Targets { get; set; }
+        public static System.Func<string> ShownPath { get; set; }
 
         public static void Register(ActionRegistry registry)
         {
@@ -24,6 +32,20 @@ namespace TileStories.Guide
                 c => GuideHere(c, registry), scopes: new[] { ActionScope.Place }));
             registry.Register(new ActionDef(Panel, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => TogglePanel(),
                 scopes: new[] { ActionScope.App, ActionScope.Card }, opens: Panel));
+            registry.Register(new ActionDef(Show, "Show something to the visitor (the guide)", "spark", "show_target", RunShow,
+                offers: c => c.Arg(TargetArg) != "", scopes: new[] { ActionScope.Guide }));
+        }
+
+        // Resolve the path (relative to what is in view), do each node's reach in order (one not possible now is left to the leaf's own
+        // show, which waits for the card), then show the leaf with the guide's words
+        private static bool RunShow(ActionContext c)
+        {
+            var targets = Targets?.Invoke();
+            if (targets == null) return false;
+            var nodes = targets.Resolve(c.Arg(TargetArg), ShownPath?.Invoke() ?? "", out _);
+            if (nodes == null || nodes.Count == 0) return false;
+            for (int i = 0; i < nodes.Count - 1; i++) nodes[i].Reach.Go();
+            return nodes[nodes.Count - 1].Show(c.Arg(SaysArg));
         }
 
         private static bool TogglePanel()

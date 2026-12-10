@@ -1,0 +1,302 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Card
+{
+    // The card's show targets (DC-211): the resolver of poi: (a place), s: (a section of its card, the nav model's key), b: (a block,
+    // its key), m: (picture n of the block, from 0; Media's record ids later) and d: (a picture's named detail: U-DC16, none yet), and
+    // "@x,y,w,h" inside a block or a picture. The tree comes from the wall's data (the same stack and nav model the card builds), the live
+    // parts (rect, in view, reach, show) from the card host when it shows that place. How each is reached: place = the card at Half
+    // (SheetStop) · section = its bar item (BarItem) · block = a scroll (Scroll) · picture = Link when its block opens it on a page (a
+    // gallery, a video), else None · detail and area = None. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
+    public sealed class CardShowTargets : IShowResolver
+    {
+        public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block, ShowTarget.Media, ShowTarget.Detail };
+        public const string PlaceKind = "place", SectionKind = "section", BlockKind = "block", MediaKind = "media", AreaKind = "area";
+
+        // The block kinds whose pictures open a page (their reach is a Link)
+        public static readonly IReadOnlyList<string> LinkKinds = new[] { BuiltInBlocks.GalleryKind, BuiltInBlocks.VideoKind };
+
+        private readonly Func<IReadOnlyList<POIData>> _places;
+        private readonly Func<CardSettings> _settings;
+        private readonly Func<PoiCardHost> _host;
+
+        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null)
+        {
+            _places = places ?? (() => Array.Empty<POIData>());
+            _settings = settings ?? (() => null);
+            _host = host ?? (() => null);
+        }
+
+        // The running app's: the scene's card host (its wall's places and settings)
+        public static CardShowTargets OfScene()
+        {
+            PoiCardHost Host() => UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
+            return new CardShowTargets(() => Host()?.Places, () => Host()?.Settings, Host);
+        }
+
+        public void RegisterInto(ShowTargetRegistry registry)
+        {
+            foreach (string prefix in Prefixes) registry.Register(prefix, this);
+        }
+
+        // The path of what is in view on the open card: its place, the section the bar marks, the block at the reading line ("" off the card)
+        public static string Here(PoiCardHost host)
+        {
+            if (host == null || host.Sheet == null || !host.Sheet.IsOpen || string.IsNullOrEmpty(host.ShownPoiId)) return "";
+            var seen = host.WhatIsInView();
+            string path = ShowTarget.Child("", ShowTarget.Place, host.ShownPoiId);
+            if (seen.Section != "") path = ShowTarget.Child(path, ShowTarget.Section, seen.Section);
+            if (seen.Block != "") path = ShowTarget.Child(path, ShowTarget.Block, seen.Block);
+            return path;
+        }
+
+        // ---- resolve ----
+
+        public ShowNode Resolve(ShowNode parent, ShowTarget.Segment segment, out string error)
+        {
+            error = "";
+            var at = parent == null ? null : ShowTarget.Parse(parent.Path);
+            string placeId = at != null && at.Count > 0 ? at[0].Id : "";
+            var place = parent == null ? null : Find(placeId);
+            if (segment.IsArea)
+            {
+                if (parent.Kind != BlockKind && parent.Kind != MediaKind) { error = "an area sits in a block or a picture, not in " + parent.Name; return null; }
+                return Area(parent, place, at, segment.Rect);
+            }
+            switch (segment.Prefix)
+            {
+                case ShowTarget.Place:
+                    if (parent != null) { error = "a place cannot sit under " + parent.Name; return null; }
+                    var p = Find(segment.Id);
+                    if (p == null) error = UnknownPlace(segment.Id);
+                    return p == null ? null : PlaceNode(p);
+                case ShowTarget.Section:
+                    if (parent?.Kind != PlaceKind) { error = "a section sits under a place"; return null; }
+                    return SectionsOf(place).FirstOrDefault(n => n.Id == segment.Id);
+                case ShowTarget.Block:
+                    if (parent?.Kind == PlaceKind) return BlockNode(place, segment.Id, parent.Path);
+                    if (parent?.Kind == SectionKind) return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
+                    error = "a block sits under a place or a section";
+                    return null;
+                case ShowTarget.Media:
+                    if (parent?.Kind != BlockKind) { error = "a picture sits under a block"; return null; }
+                    return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
+                case ShowTarget.Detail:
+                    error = "no named details yet: a picture's details come with the Media domain's regions; show an area (@x,y,w,h) instead";
+                    return null;
+            }
+            error = "the card does not resolve " + segment.Prefix + ":";
+            return null;
+        }
+
+        public IReadOnlyList<ShowNode> Children(ShowNode node)
+        {
+            var at = node == null ? null : ShowTarget.Parse(node.Path);
+            if (at == null || at.Count == 0) return Array.Empty<ShowNode>();
+            var place = Find(at[0].Id);
+            if (place == null) return Array.Empty<ShowNode>();
+            switch (node.Kind)
+            {
+                case PlaceKind:
+                {
+                    var list = SectionsOf(place);
+                    var inSections = new HashSet<string>(Model(place).Sections.SelectMany(s => s.Targets));
+                    // - a block no section holds (no navigation target) sits under the place itself
+                    foreach (var e in Entries(place))
+                        if (e.Instance != null && !e.Synthesized && !string.IsNullOrEmpty(e.Instance.key) && !inSections.Contains(e.Instance.key))
+                            list.Add(BlockNode(place, e.Instance.key, node.Path));
+                    return list;
+                }
+                case SectionKind:
+                {
+                    var section = Model(place).Sections.FirstOrDefault(s => s.Key == node.Id);
+                    return section == null ? Array.Empty<ShowNode>() : section.Targets.Select(b => BlockNode(place, b, node.Path)).Where(n => n != null).ToList();
+                }
+                case BlockKind:
+                {
+                    int count = PictureCount(place, node.Id);
+                    var list = new List<ShowNode>();
+                    for (int i = 0; i < count; i++) list.Add(MediaNode(place, node, i));
+                    return list;
+                }
+            }
+            return Array.Empty<ShowNode>();
+        }
+
+        // ---- nodes ----
+
+        private ShowNode PlaceNode(POIData place)
+        {
+            string id = place.id;
+            var host = Live(id);
+            return new ShowNode
+            {
+                Path = ShowTarget.Child("", ShowTarget.Place, id), Prefix = ShowTarget.Place, Id = id, Kind = PlaceKind, Name = Named(PlaceText.Name(place), id),
+                Reach = new Reach(ReachKind.SheetStop, () => _host()?.Sheet?.Root, () => Open(id)),
+                Rect = () => Live(id)?.Sheet?.Root.worldBound,
+                InView = host != null,
+                Show = _ => Open(id),
+            };
+        }
+
+        private List<ShowNode> SectionsOf(POIData place)
+        {
+            var list = new List<ShowNode>();
+            if (place == null) return list;
+            string root = ShowTarget.Child("", ShowTarget.Place, place.id);
+            var host = Live(place.id);
+            string current = host?.Sheet?.Nav?.CurrentSection?.Key;
+            foreach (var section in Model(place).Sections)
+            {
+                string key = section.Key, first = section.Targets.Count > 0 ? section.Targets[0] : "", id = place.id;
+                list.Add(new ShowNode
+                {
+                    Path = ShowTarget.Child(root, ShowTarget.Section, key), Prefix = ShowTarget.Section, Id = key, Kind = SectionKind,
+                    Name = Named(AppWords.Get(section.LabelKey), key),
+                    Reach = new Reach(ReachKind.BarItem, null, () => Live(id)?.Sheet?.Nav?.JumpToBlock(first, "") ?? false),
+                    InView = current == key,
+                    Show = says => first != "" && (_host()?.ShowBlock(id, first, 0, null, says) ?? false),
+                    Clear = Clear,
+                });
+            }
+            return list;
+        }
+
+        private ShowNode BlockNode(POIData place, string blockKey, string parentPath)
+        {
+            if (place == null) return null;
+            var entry = Entries(place).FirstOrDefault(e => e.Instance != null && e.Instance.key == blockKey);
+            if (entry.Instance == null) return null;
+            string id = place.id;
+            var host = Live(id);
+            return new ShowNode
+            {
+                Path = ShowTarget.Child(parentPath, ShowTarget.Block, blockKey), Prefix = ShowTarget.Block, Id = blockKey, Kind = BlockKind,
+                Name = BlockName(entry),
+                Reach = new Reach(ReachKind.Scroll, () => Slot(id, blockKey), () => Scroll(id, blockKey)),
+                Rect = () => Slot(id, blockKey)?.worldBound,
+                InView = host?.Sheet?.Nav?.CurrentBlock == blockKey,
+                Show = says => _host()?.ShowBlock(id, blockKey, 0, null, says) ?? false,
+                Clear = Clear,
+            };
+        }
+
+        private ShowNode MediaNode(POIData place, ShowNode block, int index)
+        {
+            string id = place.id, blockKey = block.Id;
+            var instance = place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey);
+            bool link = instance != null && LinkKinds.Contains(instance.kind);
+            return new ShowNode
+            {
+                Path = ShowTarget.Child(block.Path, ShowTarget.Media, index.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                Prefix = ShowTarget.Media, Id = index.ToString(System.Globalization.CultureInfo.InvariantCulture), Kind = MediaKind,
+                Name = block.Name + " · picture " + (index + 1),
+                Reach = new Reach(link ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index), link ? null : (Func<bool>)(() => true)),
+                Rect = () => Picture(id, blockKey, index)?.worldBound,
+                InView = block.InView,
+                Show = says => _host()?.ShowBlock(id, blockKey, index, new Vector2(0.5f, 0.5f), says) ?? false,
+                Clear = Clear,
+            };
+        }
+
+        // An area of a block (its first picture) or of a picture: shown on its centre until the frame comes (U-DC15 skin)
+        private ShowNode Area(ShowNode parent, POIData place, List<ShowTarget.Segment> at, Rect area)
+        {
+            if (place == null) return null;
+            string id = place.id;
+            string blockKey = at.LastOrDefault(s => s.Prefix == ShowTarget.Block).Id ?? "";
+            int item = parent.Kind == MediaKind && int.TryParse(parent.Id, out int n) ? n : 0;
+            return new ShowNode
+            {
+                Path = ShowTarget.ChildArea(parent.Path, area), Prefix = parent.Prefix, Id = ShowTarget.AreaText(area), Kind = AreaKind, Name = parent.Name,
+                Reach = Reach.None,
+                Rect = () =>
+                {
+                    var r = parent.Rect();
+                    return r.HasValue ? new Rect(r.Value.x + area.x * r.Value.width, r.Value.y + area.y * r.Value.height, area.width * r.Value.width, area.height * r.Value.height) : (Rect?)null;
+                },
+                InView = parent.InView,
+                Show = says => _host()?.ShowBlock(id, blockKey, item, area.center, says) ?? false,
+                Clear = Clear,
+            };
+        }
+
+        // ---- the card's data and the live host ----
+
+        private POIData Find(string id) => _places()?.FirstOrDefault(p => p != null && p.id == id);
+
+        private string UnknownPlace(string id)
+        {
+            var names = (_places() ?? Array.Empty<POIData>()).Where(p => p?.card?.blocks != null && p.card.blocks.Count > 0)
+                .Select(p => Named(PlaceText.Name(p), p.id) + " (poi:" + p.id + ")").ToList();
+            return "no place poi:" + id + "; there is: " + (names.Count > 0 ? string.Join(", ", names) : "none");
+        }
+
+        private IReadOnlyList<BlockStackBuilder.Entry> Entries(POIData place) =>
+            place == null ? Array.Empty<BlockStackBuilder.Entry>()
+                : (IReadOnlyList<BlockStackBuilder.Entry>)BlockStackBuilder.Build(place, _settings() ?? new CardSettings(), BlockRegistry.Shared, _places()).Entries;
+
+        // The nav model the card shows (the host's, when it shows this place), else the one its data makes
+        private CardNavModel Model(POIData place)
+        {
+            var live = Live(place?.id)?.Sheet?.Nav?.Model;
+            return live ?? CardNavModel.Build(Entries(place), BlockRegistry.Shared, _settings() ?? new CardSettings());
+        }
+
+        // The host when it shows this place's card, open
+        private PoiCardHost Live(string placeId)
+        {
+            var host = _host();
+            return host != null && host.Sheet != null && host.Sheet.IsOpen && host.ShownPoiId == placeId ? host : null;
+        }
+
+        private bool Open(string placeId)
+        {
+            var host = _host();
+            if (host == null || Find(placeId) == null) return false;
+            if (Live(placeId) == null) host.ShowAtHalf(placeId);
+            return true;
+        }
+
+        private bool Scroll(string placeId, string blockKey)
+        {
+            var host = Live(placeId);
+            if (host == null || !host.Sheet.Stack.LaidOut || host.Sheet.Stack.SlotOfBlock(blockKey) == null) return false;
+            host.Sheet.ScrollToBlock(blockKey, "");
+            return true;
+        }
+
+        private VisualElement Slot(string placeId, string blockKey) => Live(placeId)?.Sheet?.Stack.SlotOfBlock(blockKey);
+
+        private VisualElement Picture(string placeId, string blockKey, int index)
+        {
+            var frames = Slot(placeId, blockKey)?.Query(className: "card-image").ToList();
+            return frames != null && index < frames.Count ? frames[index] : null;
+        }
+
+        // The pictures of a block: the frames the card draws when it shows it, else its data's images
+        private int PictureCount(POIData place, string blockKey)
+        {
+            var slot = Slot(place.id, blockKey);
+            if (slot != null) return slot.Query(className: "card-image").ToList().Count;
+            return BlockMediaRule.Images(place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey)).Count;
+        }
+
+        private void Clear() => _host()?.ShowMark.Clear();
+
+        private static string BlockName(BlockStackBuilder.Entry entry)
+        {
+            var row = CompactRowRule.Of(entry, BlockRegistry.Shared, new WordAt(AppWords.Language, AppWords.Audience), AppWords.Get);
+            return Named(row.Words, Named(AppWords.Get(entry.Definition?.LabelKey ?? ""), entry.Instance.key));
+        }
+
+        private static string Named(string name, string fallback) => string.IsNullOrWhiteSpace(name) ? fallback : name;
+    }
+}

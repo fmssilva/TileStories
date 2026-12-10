@@ -130,7 +130,9 @@
   "wall:knowledge",
   "ap:arcomp",
   "gt:panel",
-  "gt:speech"
+  "gt:speech",
+  "s7focus",
+  "gt:targets"
  ],
  "tabs": [
   {
@@ -2470,6 +2472,16 @@
          "mark": "new (round U-DC14)",
          "help": "Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read).",
          "unity": "TsReadAlong + ReadAlongBandRule (Services/Ui/Components/Type)"
+        },
+        {
+         "id": "app.design-system.ui-components.show-frame",
+         "name": "Show frame",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC15)",
+         "help": "Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus.",
+         "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame comes with the skin"
         },
         {
          "id": "app.design-system.the-card-only-parts",
@@ -14877,7 +14889,8 @@
        "status": "decided",
        "lab": [
         "s7focus"
-       ]
+       ],
+       "block": "M5a"
       },
       {
        "id": "s7move",
@@ -14964,12 +14977,76 @@
       {
        "id": "guide.the-tour.focus-the-spotlight-the-demo-hand-and-the-beat-c",
        "name": "Focus · the spotlight, the demo hand and the beat card",
-       "kind": "row",
+       "kind": "group",
        "status": "decided",
-       "data": "D.guide",
+       "data": "D.guide.focus",
        "part": "s7focus",
-       "help": "How the told place is shown.",
-       "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+       "help": "How the guide shows what it talks about, on a tour and in a chat: a block, a part of a picture. The demo hand and the beat card come with their own rows.",
+       "block": "M5a",
+       "mark": "new (round U-DC15)",
+       "unity": "FocusSettings (guide.json focus) -> the guide's show action (GuideActions) -> the card's show mark",
+       "rows": [
+        {
+         "id": "guide.the-tour.focus.on-a-block",
+         "name": "On a block",
+         "kind": "row",
+         "status": "decided",
+         "part": "s7focus",
+         "block": "M5a",
+         "mark": "new (round U-DC15)",
+         "data": "D.guide.focus.on_block",
+         "field": "guide:focus.on_block",
+         "cell": "none",
+         "default": "bar",
+         "options": [
+          {
+           "key": "bar",
+           "name": "The left bar"
+          },
+          {
+           "key": "spotlight",
+           "name": "Dim the rest"
+          },
+          {
+           "key": "ring",
+           "name": "Soft ring"
+          },
+          {
+           "key": "none",
+           "name": "Off"
+          }
+         ],
+         "help": "How the guide shows a block, on a tour and in a chat: a gold bar at its left by default. Dim the rest is for the tour only."
+        },
+        {
+         "id": "guide.the-tour.focus.into-pictures",
+         "name": "Into pictures",
+         "kind": "row",
+         "status": "decided",
+         "part": "s7focus",
+         "block": "M5a",
+         "mark": "new (round U-DC15)",
+         "data": "D.guide.focus.into_pictures",
+         "field": "guide:focus.into_pictures",
+         "cell": "none",
+         "default": "corners_zoom",
+         "options": [
+          {
+           "key": "corners_zoom",
+           "name": "Corners, zoom when small"
+          },
+          {
+           "key": "corners",
+           "name": "Corners"
+          },
+          {
+           "key": "ring",
+           "name": "Ring"
+          }
+         ],
+         "help": "How the guide shows a part of a picture: camera corners on it, and a small part zooms in (the default); or corners only; or a ring."
+        }
+       ]
       },
       {
        "id": "guide.the-tour.the-tour-s-movement",
@@ -15452,6 +15529,12 @@
        ]
       },
       {
+       "id": "gt:targets",
+       "name": "What the guide can show",
+       "status": "decided",
+       "block": "M5a"
+      },
+      {
        "id": "s7agent",
        "name": "The engine",
        "status": "decided",
@@ -15527,6 +15610,17 @@
        "help": "Targets and Actions in the app: list_add (Add to my list), set_time (Auto: moves the wall's time), show_today (Auto: draws a place's spot today and says how far).",
        "addedFromLog": "2.34.0",
        "block": "M5"
+      },
+      {
+       "id": "guide.ask-the-mascot.what-the-guide-can-show",
+       "name": "What the guide can show",
+       "kind": "view",
+       "status": "decided",
+       "part": "gt:targets",
+       "block": "M5a",
+       "mark": "new (round U-DC15)",
+       "source": "ShowTargetRegistry.List",
+       "help": "Read only: everything on the chosen place's card the guide can point at (the place, its sections, blocks and pictures), as the guide and its tools see them. Each row opens its home to edit it."
       },
       {
        "id": "guide.ask-the-mascot.the-engine",
@@ -18133,9 +18227,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 844,
+  "rows": 848,
   "rowsAddedFromLog": 96,
-  "decided": 740,
+  "decided": 744,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

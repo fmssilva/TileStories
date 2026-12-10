@@ -277,6 +277,16 @@ namespace TileStories.Editor
         public static string FieldLinesLine() =>
             FieldLinesRule.One + " . up to " + FieldLinesRule.UpTo + "; Enter = new line; Send sends (Ctrl/Cmd + Enter); short words when the long do not fit";
 
+        [EditorRow("app.design-system.ui-components.show-frame")]
+        private static void DrawShowFrame(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, ShowFrameLine());
+
+        // "corners 28 % (12-26 pt), 3 pt; point 44 pt; small < 1/3 or < 60 pt -> zoom x min(0.8W/w, 0.8H/h, 4) in 0.6 s; close at 1.2 s"
+        public static string ShowFrameLine() =>
+            "corners " + UnityEngine.Mathf.RoundToInt(ShowFrameRule.CornerShare * 100f) + " % of the shorter side (" + ShowFrameRule.CornerMin + "-"
+            + ShowFrameRule.CornerMax + " pt), " + ShowFrameRule.Stroke + " pt gold + dark line; a point " + ShowFrameRule.PointSize + " pt; small (< 1/3 or < "
+            + ShowFrameRule.SmallMin + " pt) zooms by one factor up to " + ShowFrameRule.MaxZoom + "x in " + ShowFrameRule.ZoomS + " s; close at "
+            + ShowFrameRule.CloseAfterS + " s; a block's bar " + ShowFrameRule.BarWidth + " pt, " + ShowFrameRule.BarGap + " pt from it";
+
         // ---- 1.2.7 Panels ----
 
         [EditorRow("app.design-system.panels.cta")]

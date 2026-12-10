@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 844 rows (740 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 848 rows (744 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -482,6 +482,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Avatar button (read only) | decided |  | `ap:comp` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
 | Voice recorder (read only) | decided |  | `ap:comp` | Read only: the guide's recorder over its panel. Tap the mic: the panel darkens ("Listening..."), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and "Let go to cancel". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send. |
 | Read-along (read only) | decided |  | `ap:comp` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
+| Show frame (read only) | decided |  | `ap:comp` | Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus. |
 | The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
 | **Mini player** | later · M5 |  | `ap:comp` | One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's. *Note: Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here).* |
@@ -2280,9 +2281,9 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *the story told: from the card, focus, the panel, the ways in, in the world and its end*
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 2 of 10
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 3 of 10
 - **Data:** `D.guide`, `D.tour.tours`, `D.app.effectPolicy.tour`
-- **Parts, in order:** `gt1:rules` The tour's fixed rules (Lab: `gt1`) · `s7auto` Tour from the card · `s7more` Tell me more · `s7focus` Focus · `s7move` The tour's movement · `s7dock` Guide panel (Lab: `s7dock`, `s7tour`) · `gt:ways` Ways in (Lab: `gt:ways`, `s7gbtn`, `s7hero`) · `gt:resume` The saved place (Lab: `s7resume`; M5a2) · `gt:world` In the world · `s7end` The tour's end
+- **Parts, in order:** `gt1:rules` The tour's fixed rules (Lab: `gt1`) · `s7auto` Tour from the card · `s7more` Tell me more · `s7focus` Focus (M5a) · `s7move` The tour's movement · `s7dock` Guide panel (Lab: `s7dock`, `s7tour`) · `gt:ways` Ways in (Lab: `gt:ways`, `s7gbtn`, `s7hero`) · `gt:resume` The saved place (Lab: `s7resume`; M5a2) · `gt:world` In the world · `s7end` The tour's end
 - **Unity:** GuideConfig, WorldTourController, TourStageResolver
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a place's script and end picks (→ 3.3.7); captions and music (→ 7.1.2, 7.1.3); the Header's Start and the Guide block (→ 4.3); What next? (→ 1.3); a quiz's wait (→ 7.3)
@@ -2292,7 +2293,9 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | Fixed rules (read only) | decided |  | `gt1:rules` | Passive: the tour's rules. |
 | Tour from the card | decided | `D.guide` | `s7auto` | With AI, words a step, teaser words, the mascot's intro lines per block kind. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Tell me more | decided | `D.guide` | `s7more` | A block's deeper parts, told by importance. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
-| Focus · the spotlight, the demo hand and the beat card | decided | `D.guide` | `s7focus` | How the told place is shown. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| **Focus · the spotlight, the demo hand and the beat card** | decided | `D.guide.focus` | `s7focus` | How the guide shows what it talks about, on a tour and in a chat: a block, a part of a picture. The demo hand and the beat card come with their own rows. |
+| › On a block | decided | `D.guide.focus.on_block` | `s7focus` | How the guide shows a block, on a tour and in a chat: a gold bar at its left by default. Dim the rest is for the tour only. *field guide:focus.on_block; options The left bar · Dim the rest · Soft ring · Off; default "bar".* |
+| › Into pictures | decided | `D.guide.focus.into_pictures` | `s7focus` | How the guide shows a part of a picture: camera corners on it, and a small part zooms in (the default); or corners only; or a ring. *field guide:focus.into_pictures; options Corners, zoom when small · Corners · Ring; default "corners_zoom".* |
 | The tour's movement | decided | `D.guide` | `s7move` | How the guide moves between stops. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Guide panel | decided | `D.guide` | `s7dock` | Look, words, voice moving, speed button, starts at, controls at Mini, the talk button, sounds, suggested questions shown; Tour controls' words (Aa). *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | The Mini player → app.design-system.ui-components | decided |  | `s7dock` | Reference: the guide panel's Mini is the shared Mini player (1.2.4). |
@@ -2362,9 +2365,9 @@ How often the mascot speaks unprompted: Talkativeness and Azu's offers sit toget
 
 For the pilot, Ask runs with real AI on the developer's own device: the key is pasted once in a development-build-only field and kept in the device's secure storage; never in the build or in git.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** built (part) 1 of 4
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** built (part) 1 of 5
 - **Data:** `D.agent`
-- **Parts, in order:** `s7ask` What the visitor sees (Lab: `gt3`, `s7ask`) · `s7cam` Ask about the view · `gt:know` Knowledge · `s7agent` The engine (DEV)
+- **Parts, in order:** `s7ask` What the visitor sees (Lab: `gt3`, `s7ask`) · `s7cam` Ask about the view · `gt:know` Knowledge · `gt:targets` What the guide can show (new; M5a) · `s7agent` The engine (DEV)
 - **Unity:** GuideConfig (Ask); Runtime/AI (Ask, agent tools)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -2375,6 +2378,7 @@ For the pilot, Ask runs with real AI on the developer's own device: the key is p
 | Knowledge | decided | `D.agent` | `gt:know` | App context, What is sent, Photo of the view, What it reads, General knowledge. |
 | Knowledge › App context | decided | `D.agent.ctx` | `gt:know` | On (the default): each question carries where the visitor is in the app, nothing of it kept: the screen, the card's stop, the place, the section and the block in view (its kind and heading), the picture looked at, the tour and its step, the audience, the lens and the language. The guide's panel shows the same as its first line (You're reading About · Quick facts) and picks its suggested questions from it. *field guide:ask.context; options On · Off; default true.* |
 | Its tools | decided | `D.agent` | `gt:know` | Targets and Actions in the app: list_add (Add to my list), set_time (Auto: moves the wall's time), show_today (Auto: draws a place's spot today and says how far). |
+| What the guide can show [V] | decided |  | `gt:targets` | Read only: everything on the chosen place's card the guide can point at (the place, its sections, blocks and pictures), as the guide and its tools see them. Each row opens its home to edit it. *source ShowTargetRegistry.List.* |
 | The engine **DEV** | decided | `D.agent` | `s7agent` | Guide mode, the model, its limits (longest answer, cost, model steps, timeout, questions a session), inputs (text and voice). |
 | Services and keys · the test console **LAB** | decided | `LAB` | `s7agent` | This computer's keys (paste, test) and the scenes by hand. |
 | The development key field **DEV** | Unity-only · M5 |  | `s7agent` | Development builds only: the key pasted once on the device, kept in its secure storage. |

@@ -18,6 +18,7 @@ namespace TileStories.Data
         public GuideVoiceSettings voice = new GuideVoiceSettings();
         public SpeechSettings speech = new SpeechSettings();
         public TourSettings tour = new TourSettings();
+        public FocusSettings focus = new FocusSettings();
         public OfferSettings offers = new OfferSettings();
         public AskSettings ask = new AskSettings();
         public GameAskSettings game_ask = new GameAskSettings();
@@ -77,6 +78,25 @@ namespace TileStories.Data
     public static class SpeechOptions
     {
         public const string Comet = "comet", Sentence = "sentence", Fill = "fill", Word = "word";
+    }
+
+    // 7.2 The tour > Focus (guide.the-tour.focus; DC-156, DC-158, DC-181, DC-221): how the guide shows a block and a part of a picture, on a
+    // tour and in a chat. Readers: the card's show mark (through the show action), the tour. No design.json field (zero clicks)
+    [Serializable]
+    public class FocusSettings
+    {
+        // bar (default: the gold left bar) | spotlight (Dim the rest: the tour only, DC-158) | ring | none (FocusOptions)
+        public string on_block = FocusOptions.Bar;
+
+        // corners_zoom (default: the camera corners, a small detail zooms) | corners | ring (FocusOptions)
+        public string into_pictures = FocusOptions.CornersZoom;
+    }
+
+    // The Focus options (FocusSettings)
+    public static class FocusOptions
+    {
+        public const string Bar = "bar", Spotlight = "spotlight", Ring = "ring", None = "none";
+        public const string CornersZoom = "corners_zoom", Corners = "corners";
     }
 
     // 7.2 The tour (guide.the-tour; row tour-from-the-card) and 7.2's In the world. Lab D.guide.at* (src/guide/autotour.js)

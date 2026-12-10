@@ -248,6 +248,7 @@ namespace TileStories.AppShell
                 context.Block = seen.Block;
                 context.BlockKind = seen.BlockKind;
                 context.BlockTitle = seen.BlockTitle;
+                context.Here = CardShowTargets.Here(card);
             }
             context = AskContextRule.Of(context);
             var asks = SuggestedAsksRule.For(context, place, ask.generic_asks,

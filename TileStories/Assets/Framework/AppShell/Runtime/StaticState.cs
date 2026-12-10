@@ -46,6 +46,7 @@ namespace TileStories.AppShell
             // - the UI's motion player: the effects' driver and library (UiMotion plays through it)
             new Entry(typeof(UiEffects), UiEffects.ResetStaticState, "Driver", "_library"),
             new Entry(typeof(AppActions), AppActions.ResetStaticState, "Current"),
+            new Entry(typeof(AppShowTargets), AppShowTargets.ResetStaticState, "Current"),
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
             new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines"),

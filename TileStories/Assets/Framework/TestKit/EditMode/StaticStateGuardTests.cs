@@ -29,6 +29,8 @@ namespace TileStories.Editor.Tests
             ["OnTapHost.Actions"] = "On tap's composition hook: set once at boot by AppActions.Boot (the app's one registry), as PoiCardHost.DemoFactory",
             ["PoiCardHost.Actions"] = "the card's composition hook (its Guide item and floating Guide button): set once at boot by AppActions.Boot, as OnTapHost.Actions",
             ["PoiCardHost.DressGuideFace"] = "the card's composition hook: the Guide's MascotProfile.Dress, set once at boot by AppActions.Boot (the card never names the Guide)",
+            ["GuideActions.Targets"] = "the guide's composition hook (the app's show-target registry): set once at boot by AppShowTargets.Boot, as PoiCardHost.Actions",
+            ["GuideActions.ShownPath"] = "the guide's composition hook (the path of what the card shows): set once at boot by AppShowTargets.Boot (the guide never names the card)",
             ["PoiCardHost.DemoFactory"] = "the card's dev hook: set once at load by TileStories.DevTools (DevHooks), as WallSession.DemoStagesFactory",
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at the app's files",
             ["DeviceStateStore._app"] = "the app's store, composed at boot and at the Editor's load (AppSaveSlices.ComposeStore); a reset would leave the app with none",
