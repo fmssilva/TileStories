@@ -37,6 +37,10 @@ namespace TileStories.Services
         public string navHighlight = "one";
         public string navHiLook = "raised";
         public float navDepth = -1f;
+        // The guide's Live panels (1.2.10, DC-161): how they move -- "comet" | "still" | "off" (LiveStateRule) -- and whether their
+        // lights show ("on" | "off": Aurora, both modes, Live panels only)
+        public string liveLight = "comet";
+        public string aurora = "on";
     }
 
     // The style each Theme wears, by the Theme's key (a style of the catalogue: "glass", "balloons"); "" = the theme asset's own map

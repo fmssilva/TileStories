@@ -8,7 +8,7 @@ namespace TileStories.Guide
 {
     // The guide's strip at the card's foot while the guide speaks and the card is on the screen (Half, Full).
     // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-glass-panel) with one caption line -- the sentence being
-    // said, the word being said underlined -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
+    // said, the word being said lit by the App tab's read-along (the host's reading target) -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
     // progress; a tap pauses, WP-124) · the voice wave · pause (the same as the capsule) · Up, always there (WP-131: the guide's options).
     // The Mini's "Controls while the guide talks" (guide.json > tour.mini_ctl) drives it too: Stop joins before Up with "pausestop"; "line"
     // keeps the caption, the wave and Up, and a tap on the line pauses. Passive: the host's Tick reads the tour host; no tour state here.
@@ -20,7 +20,7 @@ namespace TileStories.Guide
 
         private readonly Func<GuideTourHost> _host;
         private readonly Func<TourSettings> _settings;
-        private readonly Label _caption = new() { name = CaptionName, enableRichText = true };
+        private readonly Label _caption = new() { name = CaptionName };
         private readonly VisualElement _row = new() { name = "guide-strip-row" };
         private readonly Clickable _lineTap;
         private string _controls;
@@ -69,8 +69,8 @@ namespace TileStories.Guide
             if (controls != _controls) Rebuild(controls);
             bool paused = runner.Phase == TourPhase.Paused;
             var words = _host().Caption?.Words.ToList();
-            string line = CaptionsOn() ? GuideMiniRule.Marked(words, runner.Word >= 0 ? runner.Word : -1) : "";
-            if (line == "" && CaptionsOn()) line = GuideMiniRule.Sentence(words, 0);
+            // - the sentence in plain words; the word being said lights through the App tab's read-along (TsReadAlong), never a tag
+            string line = CaptionsOn() ? GuideMiniRule.Sentence(words, runner.Word >= 0 ? runner.Word : 0) : "";
             _caption.text = line;
             _caption.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
             Wave.Speaking = runner.Phase == TourPhase.Speaking;

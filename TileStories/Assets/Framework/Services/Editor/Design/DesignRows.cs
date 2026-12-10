@@ -200,6 +200,15 @@ namespace TileStories.Editor
 
         public static string IconsLine() => UiIcons.All.Count + " line icons: " + string.Join(" . ", UiIcons.All.Keys);
 
+        [EditorRow("app.design-system.effects.comet")]
+        private static void DrawComet(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, CometLine());
+
+        // The comet's users and its shape (CometRule): the head's width per look, the tail's share of a Live turn
+        public static string CometLine() =>
+            "Live edge (guide panels, the offer) . Azu's trail . read-along tail  --  tail " + UnityEngine.Mathf.RoundToInt(CometRule.TailShare * 100f)
+            + " % of a turn, head 2 pt Premium . 3 pt Playful";
+
         [EditorRow("app.design-system.primitives.surfaces")]
         private static void DrawSurfaces(EditorPartContext ctx, EditorIndex.Row row) =>
             EditorRowDrawers.Passive(row, string.Join(" . ", TsPanel.Kinds.Select(Name)));

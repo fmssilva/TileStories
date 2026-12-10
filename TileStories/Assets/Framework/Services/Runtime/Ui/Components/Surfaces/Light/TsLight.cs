@@ -110,6 +110,7 @@ namespace TileStories.Services
         {
             float now = Clock();
             foreach (var layer in _layers) layer.Material.SetFloat(ClockId, now);
+            foreach (var live in _live) Step(live);
         }
 
         // The element's layer, made once: its own material copy, sized by its layout
@@ -192,6 +193,218 @@ namespace TileStories.Services
         // The rim light's arc in the mode the element is shown in (0 = no light: the theme holds no arc)
         private static float Arc(VisualElement element) =>
             ThemeController.TryResolverFor(element, out var theme) && theme.TryNumber(SweepArcToken, out float arc) ? arc : 0f;
+
+        // ---- Live (DC-150..155): the guide's panels declare it; one layer pair per surface ----
+
+        // The Live lights' three colours per mode (DC-152: gold, a touch of the accent, cream; dark = the aurora's blue with the gold)
+        public const string LiveLight1 = "--ts-live-light-1", LiveLight2 = "--ts-live-light-2", LiveLight3 = "--ts-live-light-3";
+        // The comet: the wall's gold, its head as wide as the look says (Premium 2, Playful 3)
+        public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width";
+        public const string LiveClass = "ts-live", LightsClass = "ts-live__lights", RimClass = "ts-live__rim", StarClass = "ts-live__star";
+        // The comet is born at the Avatar button, top left of every guide panel (DC4 strip), as a share of the turn from the top
+        public const float BirthShare = 0.875f;
+        private const float StarSize = 12f;
+
+        // The app's «Live light» pick (1.2.10, app/design.json components.liveLight) and «Aurora» (the lights; off = the comet only)
+        public static string LiveLight { get; set; } = LiveStateRule.LightComet;
+        public static bool Aurora { get; set; } = true;
+        // Saving (Calm or a Low phone, DC-154) and Reduce Motion as the app holds them now; a test may pin them
+        public static Func<bool> Reduced { get; set; } = () => UiMotion.MotionNow().Reduce;
+        public static Func<bool> Saving { get; set; } = () => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+
+        // A surface's Live layers: the lights (SectionGlass, behind the words) and the comet (RimSweep, on the rim); the owner sets the
+        // guide's mood, the voice level and the shown thing's side; every tick reads LiveStateRule and moves them
+        public sealed class LiveLayer
+        {
+            internal TsLight Owner;
+            internal VisualElement Surface;
+            internal string Shape;
+            internal float Born;
+            internal GuideMood Shown;
+            public VisualElement Lights { get; internal set; }
+            public VisualElement Rim { get; internal set; }
+            public TsIcon Star { get; internal set; }
+            public GuideMood Mood { get; set; } = GuideMood.Rest;
+            public float Level { get; set; }
+            public float? ShowAt { get; set; }
+            // What it shows now and where the head stands (share of the turn; -1 none): the tests read them
+            public LiveLook Look { get; internal set; }
+            public float Head { get; internal set; } = -1f;
+            public void Remove() => Owner?.RemoveLive(this);
+        }
+
+        private readonly List<LiveLayer> _live = new();
+        public IReadOnlyList<LiveLayer> LiveLayers => _live;
+
+        // Declare `surface` Live: its layers go in behind its content, after its own frame, ring, volume and halo (a material on a parent
+        // would paint the children); `shape` = "box" (the surface's rounded box)
+        public LiveLayer Live(VisualElement surface, string shape = "box")
+        {
+            foreach (var existing in _live)
+                if (existing.Surface == surface) return existing;
+            var live = new LiveLayer { Owner = this, Surface = surface, Shape = shape, Born = Clock() };
+            surface.AddToClassList(LiveClass);
+            live.Lights = LayerElement(LightsClass);
+            live.Rim = LayerElement(RimClass);
+            live.Star = new TsIcon("sparkles") { name = "live-star", pickingMode = PickingMode.Ignore };
+            live.Star.AddToClassList(StarClass);
+            live.Star.style.position = Position.Absolute;
+            live.Star.style.width = live.Star.style.height = StarSize;
+            int at = DecorEnd(surface);
+            surface.hierarchy.Insert(at, live.Lights);
+            surface.hierarchy.Insert(at + 1, live.Rim);
+            surface.hierarchy.Insert(at + 2, live.Star);
+            Glass(live.Lights, LiveLight1, LiveLight2, 0.31f * (_live.Count + 1));
+            Sweep(live.Rim, CometToken, null);
+            var rim = Find(live.Rim);
+            rim.Material.SetFloat(TailId, CometRule.TailShare);
+            surface.RegisterCallback<GeometryChangedEvent>(_ => FitLive(live));
+            _live.Add(live);
+            FitLive(live);
+            Step(live);
+            return live;
+        }
+
+        private void RemoveLive(LiveLayer live)
+        {
+            if (!_live.Remove(live)) return;
+            live.Surface.RemoveFromClassList(LiveClass);
+            foreach (var e in new VisualElement[] { live.Lights, live.Rim, live.Star })
+            {
+                _layers.RemoveAll(l => l.Element == e);
+                e.RemoveFromHierarchy();
+            }
+        }
+
+        // The index after the surface's own decor (Playful's frame, the ring, the volume, the halo): the Live layers go there
+        private static int DecorEnd(VisualElement surface)
+        {
+            int end = 0;
+            for (int i = 0; i < surface.hierarchy.childCount; i++)
+            {
+                var c = surface.hierarchy[i];
+                if (c is TsRoughFrame || c.ClassListContains("ts-frame") || c.ClassListContains("ts-ring") || c.ClassListContains(TsVolume.Block) || c.ClassListContains(TsHalo.Block)) end = i + 1;
+            }
+            return end;
+        }
+
+        private static VisualElement LayerElement(string cls)
+        {
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList(cls);
+            e.style.position = Position.Absolute;
+            e.style.left = e.style.top = e.style.right = e.style.bottom = 0f;
+            // - a material paints the element's own mesh: no background, no mesh (U-DC12)
+            e.style.backgroundColor = Color.white;
+            return e;
+        }
+
+        private Layer Find(VisualElement element)
+        {
+            foreach (var l in _layers)
+                if (l.Element == element) return l;
+            return null;
+        }
+
+        // The lights' corners follow the surface's (they never spill past its rounded box)
+        private static void FitLive(LiveLayer live)
+        {
+            float r = Radius(live.Surface);
+            var s = live.Lights.style;
+            s.borderTopLeftRadius = s.borderTopRightRadius = s.borderBottomLeftRadius = s.borderBottomRightRadius = r;
+        }
+
+        // The surface's corner: its own, else the theme's panel radius (Playful's panels draw their corner in the frame)
+        private static float Radius(VisualElement surface)
+        {
+            float r = surface.resolvedStyle.borderTopLeftRadius;
+            if (r > 0f && !float.IsNaN(r)) return r;
+            return ThemeController.TryResolverFor(surface, out var theme) && theme.TryPixels("--ts-radius-xl", out float xl) ? xl : 24f;
+        }
+
+        // One tick of a Live surface: LiveStateRule's look for its mood → lights shown and drifting or still, comets and their head, the
+        // CTA ring thin or whole, the glow's strength, Playful's ✦ at the head
+        private void Step(LiveLayer live)
+        {
+            if (live.Mood != live.Shown)
+            {
+                // - a new mood starts its turn again (the offer's one turn counts from here)
+                live.Shown = live.Mood;
+                live.Born = Clock();
+            }
+            bool reduce = Reduced();
+            var look = LiveStateRule.For(live.Mood, live.Level, reduce, Saving(), LiveLight, live.ShowAt);
+            live.Look = look;
+            bool lights = look.Lights && Aurora;
+            live.Lights.style.display = lights ? DisplayStyle.Flex : DisplayStyle.None;
+            var glass = Find(live.Lights);
+            if (glass != null)
+            {
+                glass.Material.SetFloat(AnimateId, look.LightsMove ? 1f : 0f);
+                glass.Material.SetVector(Hue3Id, Linear(live.Lights, LiveLight3));
+            }
+            var rim = Find(live.Rim);
+            bool comet = look.Comets > 0 && rim != null;
+            live.Rim.style.display = comet ? DisplayStyle.Flex : DisplayStyle.None;
+            live.Head = -1f;
+            if (comet)
+            {
+                float t = Clock() - live.Born;
+                float head;
+                if (look.StopAngle.HasValue) head = look.StopAngle.Value;
+                else if (look.OneTurn) head = t >= look.PeriodS ? 0f : Wrap(t / look.PeriodS);
+                else head = Wrap(BirthShare + t / Mathf.Max(0.01f, look.PeriodS));
+                live.Head = head;
+                rim.Material.SetFloat(PeaksId, look.Comets);
+                rim.Material.SetFloat(StopAtId, head);
+                rim.Material.SetFloat(AnimateId, 1f);
+                var size = rim.Material.GetVector(SizeId);
+                size.z = Radius(live.Surface);
+                size.w = CometWidth(live.Surface) * look.WidthScale;
+                rim.Material.SetVector(SizeId, size);
+            }
+            var halo = live.Surface.Q<TsHalo>(className: TsHalo.Block);
+            if (halo != null && halo.parent == live.Surface)
+            {
+                halo.Thin = look.CtaRingThin;
+                halo.Strength = look.GlowScale;
+            }
+            bool star = comet && CometRule.StarAtHead(InStyle(live.Surface, "balloons"), reduce);
+            live.Star.style.display = star ? DisplayStyle.Flex : DisplayStyle.None;
+            if (star) PlaceStar(live);
+        }
+
+        // Playful's ✦ on the head: on the rounded box's rim at the head's angle (the shader's: from the centre, clockwise from the top)
+        private static void PlaceStar(LiveLayer live)
+        {
+            var r = live.Surface.layout;
+            if (float.IsNaN(r.width) || r.width <= 0f) return;
+            float a = live.Head * 2f * Mathf.PI;
+            var d = new Vector2(Mathf.Sin(a), -Mathf.Cos(a));
+            float hw = r.width * 0.5f, hh = r.height * 0.5f;
+            float k = Mathf.Min(Mathf.Abs(d.x) > 1e-4f ? hw / Mathf.Abs(d.x) : float.MaxValue, Mathf.Abs(d.y) > 1e-4f ? hh / Mathf.Abs(d.y) : float.MaxValue);
+            var p = new Vector2(hw, hh) + d * k;
+            // - pulled in off a corner by its radius (the rim curves there), and onto the band's middle
+            float rad = Radius(live.Surface), band = CometWidth(live.Surface);
+            p.x = Mathf.Clamp(p.x, band, r.width - band);
+            p.y = Mathf.Clamp(p.y, band, r.height - band);
+            var c = new Vector2(Mathf.Clamp(p.x, rad, r.width - rad), Mathf.Clamp(p.y, rad, r.height - rad));
+            if (c != p) p = c + (p - c).normalized * Mathf.Max(0f, rad - band * 0.5f);
+            live.Star.style.left = p.x - StarSize * 0.5f;
+            live.Star.style.top = p.y - StarSize * 0.5f;
+        }
+
+        private static float CometWidth(VisualElement e) =>
+            ThemeController.TryResolverFor(e, out var theme) && theme.TryPixels(CometWidthToken, out float w) && w > 0f ? w : 2f;
+
+        private static bool InStyle(VisualElement e, string style)
+        {
+            for (var p = e; p != null; p = p.parent)
+                if (p.ClassListContains("ts-style-" + style)) return true;
+            return false;
+        }
+
+        private static float Wrap(float share) => share - Mathf.Floor(share);
 
         // A theme colour as a shader reads it: linear rgb, its own alpha; transparent when the token is unknown here
         private static Vector4 Linear(VisualElement element, string token)

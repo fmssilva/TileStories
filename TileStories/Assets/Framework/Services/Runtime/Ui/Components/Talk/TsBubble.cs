@@ -63,6 +63,21 @@ namespace TileStories.Services
         public override VisualElement contentContainer => _actions;
         public TsRoughFrame Rough => _frame;
 
+        // Live (DC-150): the guide's offer wears the living light (TsLight.Live); its owner sets the mood (the offer: one turn, then still)
+        public bool Live
+        {
+            get => LiveLayer != null;
+            set
+            {
+                if (value == Live) return;
+                EnableInClassList(Block + "--live", value);
+                if (value) LiveLayer = (_light ??= new TsLight(this)).Live(this);
+                else { LiveLayer.Remove(); LiveLayer = null; }
+            }
+        }
+        private TsLight _light;
+        public TsLight.LiveLayer LiveLayer { get; private set; }
+
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
         // The words' text element (the read-along lights it: TsReadAlong.On)
         public TextElement WordsText => _words;

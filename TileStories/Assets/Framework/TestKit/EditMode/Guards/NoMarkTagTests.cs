@@ -9,7 +9,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // DC-176: TsReadAlong (App tab) paints the reading behind any text; the `<mark>` rich-text highlight is rejected and the caption's label
-    // per word is gone. Scanned: the framework's C# outside Tests/ folders; TsReadAlong.cs may name the tag in its comments, this guard
+    // per word is gone; the `<u>` underline is only a link's. Scanned: the framework's C# outside Tests/ folders; TsReadAlong.cs may name the tag in its comments, this guard
     // names both to plant them.
     [Category("TestKit")]
     public class NoMarkTagTests
@@ -18,6 +18,13 @@ namespace TileStories.Editor.Tests
         private const string Self = "TestKit/EditMode/Guards/NoMarkTagTests.cs";
         private static readonly Regex MarkTag = new(@"<mark\b");
         private static readonly Regex WordLabels = new(@"\bWordLabels\b");
+        // The `<u>` underline is a link's (the glossary's term, the guide panel's invitation, a notice's text button), never the word being
+        // said (U-DC13: the guide strip's last one went): only these files may build it
+        private static readonly Regex Underline = new(@"<u>");
+        private static readonly string[] Links =
+        {
+            "Card/Runtime/Rules/Elements/GlossaryMarkup.cs", "Guide/Runtime/Ask/Screen/GuidePanelView.cs", "Services/Runtime/Ui/Components/Messages/TsNotice.cs",
+        };
 
         private static List<(string Path, string Source)> Sources()
         {
@@ -36,15 +43,18 @@ namespace TileStories.Editor.Tests
                 "a <mark> rich-text highlight: attach TsReadAlong to the text instead");
             CollectionAssert.IsEmpty(TsLightOwnerTests.Hits(sources, WordLabels, new[] { Self }),
                 "a label per word in caption code: one text + TsReadAlong");
+            CollectionAssert.IsEmpty(TsLightOwnerTests.Hits(sources, Underline, Links.Append(Self).ToArray()),
+                "a <u> underline outside the links: the word being said lights through TsReadAlong");
         }
 
         // The mutation proof: a planted tag or word-label list turns the guard red
         [Test]
         public void APlantedMark_OrWordLabels_IsCaught()
         {
-            var planted = new[] { ("Guide/Runtime/X.cs", "string s = \"<mark=#FFD98A>\" + w;"), ("Guide/Runtime/Y.cs", "var w = cap.WordLabels;") };
+            var planted = new[] { ("Guide/Runtime/X.cs", "string s = \"<mark=#FFD98A>\" + w;"), ("Guide/Runtime/Y.cs", "var w = cap.WordLabels;"), ("Guide/Runtime/Z.cs", "s = \"<u>\" + w + \"</u>\";") };
             CollectionAssert.AreEqual(new[] { "Guide/Runtime/X.cs" }, TsLightOwnerTests.Hits(planted, MarkTag, new[] { Painter, Self }));
             CollectionAssert.AreEqual(new[] { "Guide/Runtime/Y.cs" }, TsLightOwnerTests.Hits(planted, WordLabels, new[] { Self }));
+            CollectionAssert.AreEqual(new[] { "Guide/Runtime/Z.cs" }, TsLightOwnerTests.Hits(planted, Underline, Links.Append(Self).ToArray()));
         }
     }
 }

@@ -2707,8 +2707,8 @@
          "status": "decided",
          "part": "ap:panels",
          "mark": "new (round U-DC5)",
-         "help": "Read only: Normal or CTA. A panel that invites (the guide's panel) wears the gold CTA light around its edge; its owner declares it with the panel, never a per-screen switch.",
-         "unity": "TsPanel.Cta (a TsHalo box fitted to the panel's corners); OverlayDef.Cta"
+         "help": "Normal · CTA · Live: a panel that invites wears the gold CTA light; the guide's panels are Live: a gold comet round the edge, slow lights behind the words and a glow that follows the voice. Their owner declares it.",
+         "unity": "TsPanel.Cta / TsPanel.Live (TsLight, TsComet)"
         },
         {
          "id": "app.design-system.panels.top-row-inset",
@@ -2978,7 +2978,9 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7d3)",
-         "help": "On (the default) · Off: in dark mode the guide's panels (its open panel, the Mini, the teleprompter) carry a slow coloured light behind the words, capped so the words keep 7:1; never in light mode, never on another panel. Was the Panel's Dark panels' light (1.2.7). Unity: a gradient sprite (Import).",
+         "help": "On (the default) · Off: the guide's Live panels carry slow lights behind the words, warm in light mode, the aurora in dark; capped so the words keep 7:1; never on another panel.",
+         "field": "app.design:components.aurora",
+         "unity": "TsLight.Aurora (the Live layer's lights, SectionGlass)",
          "cell": "none",
          "options": [
           {
@@ -2990,6 +2992,34 @@
            "name": "Off"
           }
          ]
+        },
+        {
+         "id": "app.design-system.materials.live-light",
+         "name": "Live light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round U-DC13)",
+         "help": "How the guide's Live panels move: Comet (a gold light runs round the edge, faster while it thinks), Still (the lights stand, the edge stays lit) or Off (the CTA light only). Reduce Motion always stands still.",
+         "field": "app.design:components.liveLight",
+         "unity": "TsLight.LiveLight (LiveStateRule)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "comet",
+           "name": "Comet"
+          },
+          {
+           "key": "still",
+           "name": "Still"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "comet"
         },
         {
          "id": "app.design-system.materials.balloon-outline",
@@ -3238,6 +3268,17 @@
          "block": "M2.0",
          "mark": "new (round V7e)",
          "unity": "EffectLibrary.Haptic (HapticPreset)"
+        },
+        {
+         "id": "app.design-system.effects.comet",
+         "name": "Comet",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:motion",
+         "block": "M2.0",
+         "mark": "new (round U-DC13)",
+         "help": "Read only: the App tab's one comet -- a sharp gold head and a tail that fades -- and who uses it: the Live edge of the guide's panels, Azu's trail when he jumps, the read-along's tail.",
+         "unity": "TsComet, CometRule (the Live edge: the RimSweep material)"
         },
         {
          "id": "app.design-system.motion.under-reduce-motion",
@@ -18352,9 +18393,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 854,
+  "rows": 856,
   "rowsAddedFromLog": 96,
-  "decided": 750,
+  "decided": 752,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

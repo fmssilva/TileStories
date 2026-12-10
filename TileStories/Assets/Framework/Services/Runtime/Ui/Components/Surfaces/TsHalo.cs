@@ -41,6 +41,14 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Sparks { get => _sparks; set { _sparks = value; MarkDirtyRepaint(); } }
         private bool _sparks = true;
 
+        // Live (DC-151): the comet is the focus, so the ring goes thin (half its width and light); Strength scales the soft glow (the
+        // voice while the guide speaks, DC-153; 1 = the CTA's own)
+        public bool Thin { get => _thin; set { if (_thin == value) return; _thin = value; MarkDirtyRepaint(); } }
+        private bool _thin;
+        public float Strength { get => _strength; set { value = Mathf.Max(0f, value); if (Mathf.Approximately(_strength, value)) return; _strength = value; MarkDirtyRepaint(); } }
+        private float _strength = 1f;
+        public const float ThinShare = 0.5f;
+
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
         public Color Gold { get; private set; }
         public GlowRule.GlowLook Look { get; private set; }
@@ -72,16 +80,17 @@ namespace TileStories.Services
             if (g.Rim)
             {
                 // - a drop-shadow's blur radius reaches about twice as far, fading
-                Glow(p, r, 0f, g.Drop2 * 2f, g.Drop2A);
-                Glow(p, r, 0f, g.Drop1 * 2f, g.Drop1A);
+                Glow(p, r, 0f, g.Drop2 * 2f, Mathf.Min(1f, g.Drop2A * _strength));
+                Glow(p, r, 0f, g.Drop1 * 2f, Mathf.Min(1f, g.Drop1A * _strength));
                 Band(p, r, 0f, RimPx, WithAlpha(_rim, g.RimA));
                 if (_sparks) DrawSparks(p, r);
             }
             else
             {
-                Glow(p, r, g.HaloSpread, g.HaloBlur, g.HaloA);
-                if (g.HaloSpread > 0f) Band(p, r, 0f, g.HaloSpread, WithAlpha(Gold, g.HaloA));
-                Band(p, r, 0f, g.RingW, WithAlpha(Gold, g.RingA));
+                float thin = _thin ? ThinShare : 1f;
+                Glow(p, r, g.HaloSpread, g.HaloBlur, Mathf.Min(1f, g.HaloA * _strength));
+                if (g.HaloSpread > 0f) Band(p, r, 0f, g.HaloSpread, WithAlpha(Gold, g.HaloA * thin));
+                Band(p, r, 0f, g.RingW * thin, WithAlpha(Gold, g.RingA * thin));
             }
             Paints++;
         }

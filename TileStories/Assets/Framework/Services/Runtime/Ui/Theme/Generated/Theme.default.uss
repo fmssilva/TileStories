@@ -232,6 +232,16 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
+    /* DC-152: the Live lights, gold */
+    --ts-live-light-1: rgba(242, 181, 68, 0.8);
+    /* DC-152: the Live lights, a touch of the accent */
+    --ts-live-light-2: rgba(233, 138, 90, 0.12);
+    /* DC-152: the Live lights, cream */
+    --ts-live-light-3: rgba(255, 231, 184, 0.6);
+    /* DC-155: the living veil, frosted light glass */
+    --ts-veil-glass: rgba(251, 248, 242, 0.72);
+    /* LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own) */
+    --ts-field-raised: rgb(253, 252, 250);
     /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
     --ts-bg: var(--ts-pal-glass-stone-50-c);
     /* A block: the opaque surface inside its rim (R12.5) */
@@ -599,6 +609,8 @@
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
     --ts-family-navigation-glass: rgba(221, 222, 194, 0.55);
+    /* DC-151: the Live comet head, Premium 2 (Playful 3) */
+    --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
@@ -771,6 +783,11 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
+    --ts-live-light-1: rgba(242, 181, 68, 0.22);
+    --ts-live-light-2: rgba(76, 123, 240, 0.18);
+    --ts-live-light-3: rgba(255, 217, 138, 0.12);
+    --ts-veil-glass: rgba(28, 26, 23, 0.82);
+    --ts-field-raised: rgb(48, 50, 84);
     --ts-bg: rgb(16, 15, 13);
     --ts-surface: rgb(38, 35, 31);
     --ts-chosen-face: var(--ts-surface);
@@ -1023,6 +1040,7 @@
     --ts-family-visit-glass: rgba(36, 31, 48, 0.7);
     --ts-family-community-glass: rgba(51, 41, 21, 0.7);
     --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
+    --ts-live-comet-width: 2px;
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;
     --ts-app-glass-blur: 24;
@@ -1108,7 +1126,7 @@
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-gold-ink: var(--ts-wall-mark);
-    --ts-field-raised: rgba(255, 255, 255, 0.07);
+    --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-glass-tint: rgb(26, 27, 30);
     --ts-glass-panel: rgba(26, 27, 30, 0.78);
@@ -1136,6 +1154,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
+    --ts-live-comet-width: 3px;
     --ts-size-body: 17px;
     --ts-size-body-open: 18px;
     --ts-size-title: 25.5px;

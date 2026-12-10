@@ -14,18 +14,15 @@
 .guide-panel__sub { white-space: normal; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .guide-panel__close { margin-left: var(--ts-space-2); align-self: flex-start; }
 .guide-panel__eyebrow { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
-.guide-panel__context {
-    background-color: var(--ts-surface-2);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-    padding: var(--ts-space-2) var(--ts-space-3);
-    margin-bottom: var(--ts-space-3);
-}
+/* «You're reading» as words alone, no box (LY2-23, LY2c R) */
+.guide-panel__context { margin-bottom: var(--ts-space-3); }
 .guide-panel__context-words { white-space: normal; margin: 0; padding: 0; }
-.guide-panel__chips { flex-direction: row; flex-wrap: nowrap; overflow: hidden; margin-bottom: var(--ts-space-2); }
-.guide-panel__chip { margin: 0 var(--ts-space-2) var(--ts-space-2) 0; }
+/* The questions raised (LY2-34) on one line: never clipped (LY2-36: no shadow cut by the row or the panel), a question that does
+   not fit whole stands aside (GuidePanelView.FitChips), room under the row for the shadow; the first one shortens with an ellipsis */
+.guide-panel__chips { flex-direction: row; flex-wrap: nowrap; padding-bottom: var(--ts-space-1); margin-bottom: var(--ts-space-2); }
+.guide-panel__chip { margin: 0 var(--ts-space-2) 0 0; flex-shrink: 0; }
+.guide-panel__chip--first { max-width: 100%; }
+.guide-panel__chip--first > .ts-chip__words { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
 .guide-panel__rows { margin-bottom: var(--ts-space-2); }
 
 /* Floating (from the button that opened it): low over the screen's foot, the card or the wall still in view above */
@@ -33,7 +30,17 @@
 
 /* The conversation (GuideThread, DC-85): its bubbles at the panel's gap, the visitor's at the right */
 .guide-panel__thread { margin-bottom: var(--ts-space-2); }
-.guide-panel__bubble { margin-bottom: var(--ts-space-2); }
+.guide-panel__bubble { margin-bottom: var(--ts-space-3); }
+.guide-panel__thread > * { flex-shrink: 0; }
+/* Low screens (LY2-17, LY2-22; GuidePanelView.FitLow): the panel holds to the room, the conversation shrinks from its top (the newest
+   lines stay); at the last step the Avatar button and Down sit at the ask bar's sides, no bar over the conversation */
+.guide-panel--low > .guide-panel__thread { flex-shrink: 1; overflow: hidden; justify-content: flex-end; }
+.guide-panel__ask-row { flex-direction: row; align-items: center; }
+.guide-panel__ask-row > .guide-panel__ask { flex-grow: 1; flex-shrink: 1; }
+.guide-panel__ask-row > .ts-avbtn { margin-right: var(--ts-space-2); }
+.guide-panel__ask-row > .guide-panel__close { align-self: center; }
+/* LY2-34 R: the guide's messages lie flat (a quiet face, no outline); the chips and the ask bar are the raised ones */
+.guide-panel__bubble--azu { background-color: var(--ts-surface-2); border-color: var(--ts-clear); }
 .guide-panel__showing { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 
 /* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */

@@ -53,6 +53,8 @@ namespace TileStories.Guide
         public int Head { get; private set; } = -1;
         public bool Speaking { get; private set; }
         public bool Paused { get; private set; }
+        // The voice's loudness now, 0..1 (DC-108: the output's RMS; 0 when no clip plays)
+        public float Level => _output != null ? _output.Level : 0f;
         public bool Muted { get; private set; }
         public bool Ended { get; private set; }
         public float Speed => _speed;

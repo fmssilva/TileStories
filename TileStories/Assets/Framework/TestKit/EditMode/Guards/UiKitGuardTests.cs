@@ -36,6 +36,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             // - DC-119: the Avatar button's face scale follows the voice each frame
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
+            // - DC-150, U-DC13: a Live layer fills its surface (insets 0) and needs a background, or UITK makes no mesh for its material
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = 2,
             // - the show mark's zoom (style.scale / translate from ShowFrameRule, U-DC15)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
             // - U-DC20: Azu on the card, his still mirrored toward the thing and lifted (CarriedScale) under the finger

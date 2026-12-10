@@ -77,6 +77,9 @@ namespace TileStories.AppShell
             string lead = AppWords.Get(GuideAskOfferRule.LeadKey(section));
             _bubble = new TsBubble(lead, "down", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { name = BubbleName };
             _bubble.AddToClassList(BubbleClass);
+            // - DC-150, DC-153: the offer is Live: one turn of the comet on entry, then still
+            _bubble.Live = true;
+            _bubble.LiveLayer.Mood = GuideMood.Offer;
             _bubble.style.position = Position.Absolute;
             _bubble.style.maxWidth = Length.Percent(80);
             _bubble.Add(new TsChip(_question, "suggestion", false, Taken) { name = ChipName });

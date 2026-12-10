@@ -64,9 +64,10 @@
     white-space: normal;
     padding: var(--ts-space-3) 0 var(--ts-space-3) 0;
 }
-/* Raised (DC-100 a, DC-102): near-white off the lit panel with Premium glass's volume; Playful keeps its outlined field */
-.ts-style-glass .ts-field--lift-raised { background-color: var(--ts-field-raised); border-color: var(--ts-glass-over-edge); border-width: var(--ts-line-width); }
-.ts-glass-vol .ts-field--lift-raised > .ts-volume { display: flex; --vol: "glass"; }
+/* Raised (DC-100 a, DC-102, LY2-34): a face lighter than its panel, a light on top and the elevation's shadow, no line, in both styles
+   (the suggestions wear the same: one plane, LY2-36) */
+.ts-field--lift-raised { background-color: var(--ts-field-raised); border-color: var(--ts-clear); }
+.ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }
 
 .ts-style-balloons .ts-field { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-field > .ts-frame {
@@ -80,6 +81,10 @@
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-field--search > .ts-frame { --hand: "pill"; }
+.ts-style-balloons .ts-field--lift-raised { background-color: var(--ts-field-raised); }
+.ts-style-balloons .ts-field--lift-raised > .ts-frame { display: none; }
+.ts-style-balloons .ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }
+.ts-style-balloons .ts-field--lift-raised.ts-field--focus, .ts-style-balloons .ts-field--lift-raised.ts-field--focused { border-color: var(--ts-accent-ring); }
 .ts-style-balloons .ts-field--form-plain > .ts-frame { --hand-face: var(--ts-surface-2); }
 .ts-style-balloons .ts-field--chrome > .ts-frame { --hand-face: var(--ts-action-button); }
 .ts-style-balloons .ts-field--chrome.ts-field--material-glass > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); }

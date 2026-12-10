@@ -79,7 +79,7 @@ namespace TileStories.AppShell
                 string where = Ask.card_panel ?? AskOptions.OverHero;
                 bool on = CardUp && where != AskOptions.Hidden && card.ShownPoiId != null;
                 sheet.SetHeroPiece(on ? OnCard : null, OnCard.Head, OnCard.FocusAsk, where == AskOptions.OverHero);
-                if (on) OnCard.Show(StateFor(card.ShownPoiId, true));
+                if (on) OnCard.Show(Moved(OnCard, StateFor(card.ShownPoiId, true)));
             }
             SyncFloating((panelOpen || _mini) && CardUp, sheet);
             // - DC-48: the question over the Guide button; a tapped one waits for the panel it opened
@@ -93,14 +93,15 @@ namespace TileStories.AppShell
                 if (_floating != null) Offer.PutPending(_floating);
             }
             if (sheet != null) sheet.GuideHeld = _mini && CardUp;
-            if (mainShown) Main.Show(StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false));
+            if (mainShown) Main.Show(Moved(Main, StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false)));
             _chat = panelOpen && !_mini ? (_floating != null && CardUp ? _floating : mainShown ? Main : null) : null;
             var tour = Tour;
             if (tour != null) tour.ReadTarget = _readTarget ??= ReadTarget;
         }
 
         // Where the guide's line lights (DC-199; ReadAlongPlaceRule): the open chat's last guide bubble; else the block being read when it
-        // is in view and shows the line; else the captions that show (the folded panel's sentence, the Mini's row, the classic caption)
+        // is in view and shows the line; else the captions that show (the folded panel's sentence, the card's guide strip, the Mini's row,
+        // the classic caption)
         private GuidePanelView _chat;
         private System.Func<TextElement> _readTarget;
         private string _shownBlock = "";
@@ -114,7 +115,7 @@ namespace TileStories.AppShell
             string block = tour.ReadingBlock != "" ? tour.ReadingBlock : _shownBlock;
             var text = card != null && CardUp ? card.ReadTextOf(card.ShownPoiId, block) : null;
             bool blockShows = text != null && ReadAlongPlaceRule.Offset(player.Words, VoiceReadAlong.Split(TsReadAlong.Plain(text))) != null;
-            TextElement captions = Shown(_floating?.SayingText) ?? (card?.Mini?.Mini != null && card.Mini.Mini.CaptionShown ? card.Mini.Mini.CaptionLabel : null)
+            TextElement captions = Shown(_floating?.SayingText) ?? Shown(StripCaption?.Invoke()) ?? (card?.Mini?.Mini != null && card.Mini.Mini.CaptionShown ? card.Mini.Mini.CaptionLabel : null)
                 ?? (tour.Caption != null && tour.Caption.Shown ? tour.Caption.Text : null);
             switch (ReadAlongPlaceRule.Where(blockShows, captions != null, _chat != null))
             {
@@ -167,7 +168,58 @@ namespace TileStories.AppShell
                 state.Saying = _saying;
                 state.Avatar = player != null && player.Speaking ? player.Paused ? AvatarState.Pause : AvatarState.Talk : AvatarState.Cta;
             }
-            _floating.Show(state);
+            _floating.Show(Moved(_floating, state));
+        }
+
+        // The shown thing's side for the Live comet (DC-219, DC-268): Azu's look on the card when he looks at it (MainScreenHost), else
+        // the side of the lit thing seen from the panel's centre
+        public System.Func<float?> ShowSide { get; set; }
+
+        // The card's guide strip's line when it shows (MainScreenHost owns the strip): one of the captions the reading may light
+        public System.Func<TextElement> StripCaption { get; set; }
+
+        // A mood held on every panel whatever the guide does (the visual walk, the Editor's ▶; null = the guide's own), its voice level
+        public GuideMood? Pinned { get; set; }
+        public float PinnedLevel { get; set; } = 0.5f;
+
+        // The guide's mood on `view` (DC-153, DC-199 order): its recorder open = listening; speaking = the voice's level; a show
+        // running = showing (the comet stops on the thing's side, over its words); else resting. Thinking waits for the Ask (M15)
+        private GuidePanelState Moved(GuidePanelView view, GuidePanelState s)
+        {
+            var player = Tour?.Voice?.Player;
+            var mark = _card()?.ShowMark;
+            if (view.Recorder.Mode != RecorderMode.Idle) s.Mood = GuideMood.Listen;
+            // - a show running: the comet stands on the thing's side while the show's words are said (g4_live_mini)
+            else if (mark?.On != null && mark.On.panel != null)
+            {
+                s.Mood = GuideMood.Show;
+                s.ShowAt = ShowSide?.Invoke() ?? Side(view, mark.On);
+            }
+            else if (player != null && player.Speaking && !player.Paused)
+            {
+                s.Mood = GuideMood.Speak;
+                // - the clip's own loudness (DC-108); the words alone (no clip yet) breathe on the wave's pattern
+                float level = player.Level;
+                s.Level = level > 0f ? level : TsVoiceWave.Level(Time.realtimeSinceStartup);
+            }
+            if (Pinned.HasValue)
+            {
+                s.Mood = Pinned.Value;
+                s.Level = PinnedLevel;
+                if (s.Mood == GuideMood.Show) s.ShowAt ??= mark?.On != null ? Side(view, mark.On) : 0.25f;
+            }
+            return s;
+        }
+
+        // The share of the turn (clockwise from the top) at which `thing` lies seen from `view`'s centre
+        public static float? Side(VisualElement view, VisualElement thing)
+        {
+            var a = view.worldBound.center;
+            var b = thing.worldBound.center;
+            if (float.IsNaN(a.x) || float.IsNaN(b.x)) return null;
+            var d = b - a;
+            float share = Mathf.Atan2(d.x, -d.y) / (2f * Mathf.PI);
+            return share < 0f ? share + 1f : share;
         }
 
         // The card's show actions: once per card (a wall loaded again brings a new one)

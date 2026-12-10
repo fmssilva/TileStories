@@ -47,17 +47,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, GuideMiniRule.Progress(9, 4), 0.0001f);
         }
     
-        // The card's guide strip (WP-123): the same sentence, the word being said underlined, a word's own '<' never opening a tag
-        [Test]
-        public void TheStripLine_IsTheSentence_WithTheWordBeingSaidUnderlined()
-        {
-            var w = new List<string> { "One.", "The", "royal", "palace.", "Next" };
-            Assert.AreEqual("The <u>royal</u> palace.", GuideMiniRule.Marked(w, 2));
-            Assert.AreEqual("<u>One.</u>", GuideMiniRule.Marked(w, 0));
-            Assert.AreEqual("", GuideMiniRule.Marked(new List<string>(), 0));
-            StringAssert.DoesNotContain("<b>", GuideMiniRule.Marked(new List<string> { "a<b>c" }, 0).Replace("<noparse><</noparse>", ""));
-        }
-
         [Test]
         public void TheStrip_ShowsOnlyWhileTheGuideSpeaks_OverTheCardOnTheScreen()
         {

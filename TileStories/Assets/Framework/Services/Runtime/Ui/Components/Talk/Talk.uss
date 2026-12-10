@@ -138,7 +138,7 @@
 .ts-vrec { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: flex-end; padding: var(--ts-space-3); }
 .ts-vrec__veil {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: var(--ts-veil);
+    background-color: var(--ts-veil-glass);
     border-top-left-radius: var(--ts-radius-l);
     border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l);
@@ -151,8 +151,9 @@
     border-bottom-right-radius: var(--ts-radius-xl);
 }
 .ts-vrec__head { flex-grow: 1; flex-shrink: 1; overflow: hidden; align-items: center; justify-content: center; padding: var(--ts-space-3) 0; }
-.ts-vrec__title { margin: var(--ts-space-3) 0 0 0; padding: 0; font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-on-scrim); -unity-text-align: middle-center; }
-.ts-vrec__hint { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-on-scrim); -unity-text-align: middle-center; }
+/* DC-155: the veil is the mode's glass (frosted light on the light looks, dark glass on the dark), so its words are the mode's ink */
+.ts-vrec__title { margin: var(--ts-space-3) 0 0 0; padding: 0; font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); -unity-text-align: middle-center; }
+.ts-vrec__hint { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); -unity-text-align: middle-center; }
 
 .ts-vrec__plate, .ts-vrec__pill {
     flex-shrink: 0;

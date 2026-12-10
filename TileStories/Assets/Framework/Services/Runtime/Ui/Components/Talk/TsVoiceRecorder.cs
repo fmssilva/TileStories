@@ -24,6 +24,8 @@ namespace TileStories.Services
         private const float CancelTargets = 2f, LockTargets = 1.5f;
 
         private readonly VisualElement _veil = Part("veil");
+        // DC-155: the gold light breathing behind the guide's button with the voice
+        private readonly VisualElement _glow = Part("glow");
         private readonly VisualElement _head = Part("head");
         private readonly Label _title = new() { name = "title" };
         private readonly Label _hint = new() { name = "hint" };
@@ -76,7 +78,11 @@ namespace TileStories.Services
             _lock.Add(TsParts.Frame());
             _lock.Add(new TsIcon("lock"));
             _lock.Add(new TsIcon("up"));
+            _glow.pickingMode = PickingMode.Ignore;
+            _glow.generateVisualContent += PaintGlow;
+            _head.Add(_glow);
             _head.Add(Avatar);
+            Avatar.RegisterCallback<GeometryChangedEvent>(_ => PlaceGlow());
             _head.Add(_title);
             _head.Add(_hint);
             _plateTop.Add(_dot);
@@ -180,7 +186,11 @@ namespace TileStories.Services
         private void Tick()
         {
             float now = Clock();
-            if (VoiceRecorderRule.IsRecording(_step.Mode)) _levels.Add(Capture.Level);
+            if (VoiceRecorderRule.IsRecording(_step.Mode))
+            {
+                _levels.Add(Capture.Level);
+                GlowLevel = Capture.Level;
+            }
             if (_step.Mode == RecorderMode.Previewing)
             {
                 float length = Mathf.Max(0.01f, _step.Banked);
@@ -212,10 +222,75 @@ namespace TileStories.Services
             Show();
         }
 
+        // ---- the living veil (DC-155): the mode's glass over the panel's blurred body, the gold light behind the button ----
+
+        // The panel under the veil blurs this much while it shows (none while saving: the glass alone, DC-154)
+        public const float BlurPx = 6f;
+        // The light's size as times the button's, and its strength at silence and at the loudest
+        private const float GlowSize = 2.6f, GlowQuiet = 0.35f, GlowLoud = 0.9f;
+        private const int GlowBands = 10;
+        public static Func<bool> Saving { get; set; } = () => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+
+        // The voice now 0..1 (the take's level while recording): the light behind the button follows it
+        public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.MarkDirtyRepaint(); } }
+        private float _glowLevel;
+        public VisualElement Glow => _glow;
+        // Whether the panel under the veil is blurred now (the tests read it)
+        public bool Blurred { get; private set; }
+
+        private void PlaceGlow()
+        {
+            var a = Avatar.layout;
+            if (float.IsNaN(a.width) || a.width <= 0f) return;
+            float size = a.width * GlowSize;
+            _glow.style.position = Position.Absolute;
+            _glow.style.width = _glow.style.height = size;
+            _glow.style.left = a.center.x - size * 0.5f;
+            _glow.style.top = a.center.y - size * 0.5f;
+        }
+
+        // Soft gold discs, densest at the centre (a radial light: UI Toolkit has no radial gradient)
+        private void PaintGlow(MeshGenerationContext mgc)
+        {
+            var r = _glow.contentRect;
+            if (r.width <= 1f || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-wall-mark", out var gold)) return;
+            float strength = Mathf.Lerp(GlowQuiet, GlowLoud, _glowLevel);
+            var p = mgc.painter2D;
+            for (int i = 0; i < GlowBands; i++)
+            {
+                float t = 1f - (float)i / GlowBands;
+                var c = gold;
+                c.a = strength * (1f - t) * (1f - t) / GlowBands * 2.2f;
+                p.fillColor = c;
+                p.BeginPath();
+                p.Arc(r.center, r.width * 0.5f * t, 0f, 360f);
+                p.Fill();
+            }
+        }
+
+        // Blur the panel's body under the veil (its siblings: this recorder is the panel's last child), or put it back
+        private void BlurUnder(bool on)
+        {
+            on = on && !Saving();
+            if (on == Blurred || hierarchy.parent == null) { if (!on) Blurred = false; return; }
+            Blurred = on;
+            var blur = new FilterFunction(FilterFunctionType.Blur);
+            blur.AddParameter(new FilterParameter(BlurPx));
+            var list = new StyleList<FilterFunction>(new List<FilterFunction> { blur });
+            foreach (var sibling in hierarchy.parent.hierarchy.Children())
+                if (sibling != this && !Decor(sibling)) sibling.style.filter = on ? list : new StyleList<FilterFunction>(StyleKeyword.Null);
+        }
+
+        // The panel's own edge, light and frame stay crisp (only its words and pieces blur)
+        private static bool Decor(VisualElement e) =>
+            e is TsRoughFrame || e is TsHalo || e is TsVolume || e.ClassListContains("ts-frame") || e.ClassListContains(TsLight.LightsClass) || e.ClassListContains(TsLight.RimClass)
+            || e.ClassListContains(TsLight.StarClass);
+
         private void Show()
         {
             var m = _step.Mode;
             bool shown = VoiceRecorderRule.Shown(m);
+            BlurUnder(shown);
             style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             pickingMode = shown ? PickingMode.Position : PickingMode.Ignore;
             if (shown) _tick.Resume(); else _tick.Pause();

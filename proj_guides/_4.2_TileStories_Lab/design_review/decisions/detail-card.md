@@ -263,6 +263,16 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-275 · `w:` (Wall): `w:<id do lugar>` = o seu marcador, `@x,y,w,h` dentro da caixa dele (bilinear nos 4 cantos); Reach à vista `Marker` (Go seleciona), fora `WorldMove` (Go mostra o guia da borda); Show = a moldura no alvo seja qual for o estado do cartão, até Clear. As regiões da foto da parede (`w:<id>/d:<região>`) esperam pelo registo de Média da foto da parede: ainda não há · worker · U-DC11 · —
 - [ ] DC-276 · Reduzir movimento: a seta e o brilho do lugar escolhido ficam acesos e parados (sem piscar) · worker · U-DC11 · —
 - [ ] DC-277 · Locate (DC-88): saiu o código, o Editor (separador, linha 4.6 `locate-button-sticky-action`), os campos de dados, as palavras `locate_label` e os testes; ficam os tokens `--ts-locate-*` do `Theme.default.uss` gerado (paridade com o Lab, saem quando o Lab os largar) e 3 linhas do Guia que ensinam o pino (`how_locate`, `gd_try_locate`, `gd_tryhow_locate`: decisão do Arquiteto) · worker · U-DC11 · —
+- [x] DC-278 · O Mini do guia = o painel dobrado, Live (cometa parado do lado da coisa); o leitor `TsMini` da parede fica sem luz · rec. · U-DC13 · 10 dez
+- [x] DC-279 · A ordem dos estados no cometa: a ouvir > a mostrar > a falar > repouso; a mostrar ganha à fala (o cometa para do lado da coisa enquanto diz as palavras do show) · rec. · U-DC13 · 10 dez
+- [x] DC-280 · O cometa nasce no botão Azu (0,875 da volta, em cima à esquerda); a oferta dá uma volta a partir do topo e para no topo · rec. · U-DC13 · 10 dez
+- [x] DC-281 · O cometa Live = linha de 2 pt (Premium) / 3 pt (Playful) com um brilho suave para dentro (45 %, cai em ~5 pt), só no Live; a luz do cartão fica igual · rec. · U-DC13 · 10 dez
+- [x] DC-282 · Luzes Live no claro: dourado 80 %, acento 12 %, creme 60 % (o dourado lê como na maquete LY2c); escuro sem mudança · rec. · U-DC13 · 10 dez
+- [x] DC-283 · Perguntas sugeridas numa linha: a que não cabe inteira fica de lado (nunca cortada, LY2-36); a primeira mostra-se sempre (reticências se for longa) · rec. · U-DC13 · 10 dez
+- [x] DC-284 · Pouca altura (LY2-17/22): o painel flutuante cede por passos medidos — 1 sugestões, 2 «You're reading», 3 a cabeça (Azu à esquerda e ⌄ à direita da barra); o fio guarda ≥ 85 pt e as linhas mais antigas passam por baixo do topo · rec. · U-DC13 · 10 dez
+- [x] DC-285 · Mensagens do Azu no painel lisas: face `--ts-surface-2`, sem contorno (LY2-34 R); as do visitante no acento · rec. · U-DC13 · 10 dez
+- [x] DC-286 · Forma levantada nos modos base (`--ts-field-raised`, `--ts-raised-volume/-drop`) para os dois estilos; o véu de gravação = vidro do modo (`--ts-veil-glass`) sobre o painel desfocado ao vivo (6 pt; poupança sem desfoque) · rec. · U-DC13 · 10 dez
+- [ ] DC-287 · O pensar (2 cometas) fica à espera do M15 (o Ask real); hoje só por teste/pino · rec. · U-DC13 · M15
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez

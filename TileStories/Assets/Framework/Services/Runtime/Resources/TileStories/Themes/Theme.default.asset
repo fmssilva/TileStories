@@ -1354,6 +1354,31 @@ MonoBehaviour:
   - key: light
     tokens:
       colours:
+      - name: --ts-live-light-1
+        value: {r: 0.94901961, g: 0.70980392, b: 0.26666667, a: 0.8}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, gold'
+      - name: --ts-live-light-2
+        value: {r: 0.91372549, g: 0.54117647, b: 0.35294118, a: 0.12}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, a touch of the accent'
+      - name: --ts-live-light-3
+        value: {r: 1, g: 0.90588235, b: 0.72156863, a: 0.6}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, cream'
+      - name: --ts-veil-glass
+        value: {r: 0.98431373, g: 0.97254902, b: 0.94901961, a: 0.72}
+        role: 
+        state: 3
+        note: 'DC-155: the living veil, frosted light glass'
+      - name: --ts-field-raised
+        value: {r: 0.99215686, g: 0.98823529, b: 0.98039216, a: 1}
+        role: 
+        state: 3
+        note: 'LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own)'
       - name: --ts-bg
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-50-c
@@ -2689,6 +2714,13 @@ MonoBehaviour:
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       lengths:
+      - name: --ts-live-comet-width
+        value:
+          value: 2
+          unit: 0
+        role: 
+        state: 3
+        note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
       - name: --ts-rim-band
         value:
           value: 3
@@ -2713,11 +2745,46 @@ MonoBehaviour:
       easings: []
       fontStyles: []
       tints: []
-      shadows: []
+      shadows:
+      - name: --ts-raised-volume
+        value: inset 0 1px 0 rgba(255,255,255,1)
+        role: 
+        state: 3
+        note: 'LY2-34: the raised face, a light on top'
+      - name: --ts-raised-drop
+        value: 0 1px 2px rgba(20,17,13,.16), 0 3px 8px rgba(20,17,13,.14)
+        role: 
+        state: 3
+        note: 'LY2-34: elevation 2'
       gradients: []
   - key: dark
     tokens:
       colours:
+      - name: --ts-live-light-1
+        value: {r: 0.94901961, g: 0.70980392, b: 0.26666667, a: 0.22}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, gold'
+      - name: --ts-live-light-2
+        value: {r: 0.29803922, g: 0.48235294, b: 0.94117647, a: 0.18}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, the aurora blue'
+      - name: --ts-live-light-3
+        value: {r: 1, g: 0.85098039, b: 0.54117647, a: 0.12}
+        role: 
+        state: 3
+        note: 'DC-152: the Live lights, warm'
+      - name: --ts-veil-glass
+        value: {r: 0.10980392, g: 0.10196078, b: 0.090196078, a: 0.82}
+        role: 
+        state: 3
+        note: 'DC-155: the living veil, dark glass 70 % (blended linear)'
+      - name: --ts-field-raised
+        value: {r: 0.18823529, g: 0.19607843, b: 0.32941176, a: 1}
+        role: 
+        state: 3
+        note: 'LY2-34: suggestions and the ask bar raised, an opaque face ~20 % lighter than the dark panel (gold words >= 5:1 over the lights; Premium keeps its own)'
       - name: --ts-bg
         value: {r: 0.0627451, g: 0.05882353, b: 0.050980393, a: 1}
         role: 
@@ -4053,6 +4120,13 @@ MonoBehaviour:
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       lengths:
+      - name: --ts-live-comet-width
+        value:
+          value: 2
+          unit: 0
+        role: 
+        state: 3
+        note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
       - name: --ts-rim-band
         value:
           value: 1
@@ -4077,7 +4151,17 @@ MonoBehaviour:
       easings: []
       fontStyles: []
       tints: []
-      shadows: []
+      shadows:
+      - name: --ts-raised-volume
+        value: inset 0 1px 0 rgba(255,255,255,.32)
+        role: 
+        state: 3
+        note: 'LY2-34: the raised face in the dark, a light on top'
+      - name: --ts-raised-drop
+        value: 0 2px 4px rgba(0,0,0,.45), 0 6px 12px -2px rgba(0,0,0,.45)
+        role: 
+        state: 3
+        note: 'LY2-34: the dark raised field, a deeper shadow'
       gradients: []
   knobs:
   - knob: accent
@@ -7569,10 +7653,10 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-field-raised
-          value: {r: 1, g: 1, b: 1, a: 0.07}
+          value: {r: 0.19607843, g: 0.18431373, b: 0.16470588, a: 1}
           role: 
           state: 3
-          note: 'DC-100 a: the ask bar raised off the dark lit panel (the panel + ~22 % white)'
+          note: 'DC-100 a, LY2-34: the ask bar and the suggestions raised off the dark lit panel, an opaque face ~20 % lighter (gold words >= 5:1 over the lights)'
         - name: --ts-navbar-cta-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
@@ -7970,6 +8054,13 @@ MonoBehaviour:
     shared:
       colours: []
       lengths:
+      - name: --ts-live-comet-width
+        value:
+          value: 3
+          unit: 0
+        role: 
+        state: 3
+        note: 'DC-151: the Live comet head, Playful thicker'
       - name: --ts-size-body
         value:
           value: 17

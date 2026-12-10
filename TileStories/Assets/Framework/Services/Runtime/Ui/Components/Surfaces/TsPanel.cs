@@ -56,6 +56,33 @@ namespace TileStories.Services
         private TsHalo _halo;
         public TsHalo Halo => _halo;
 
+        // Live (DC-150): over the CTA, the guide's panels wear the App tab's living light (TsLight.Live: a gold comet on the rim, slow
+        // lights behind the words, the glow with the voice); its owner declares it and hands the guide's mood, the voice level and the
+        // shown thing's side. Off removes the layers.
+        public bool Live
+        {
+            get => LiveLayer != null;
+            set
+            {
+                if (value == Live) return;
+                EnableInClassList(Block + "--live", value);
+                if (value) LiveLayer = (_light ??= new TsLight(this)).Live(this);
+                else { LiveLayer.Remove(); LiveLayer = null; }
+            }
+        }
+        private TsLight _light;
+        public TsLight.LiveLayer LiveLayer { get; private set; }
+        public TsLight Light => _light;
+
+        // What the guide does now, its voice 0..1 and the shown thing's side (share of the turn), read by the Live layer each tick
+        public void SetMood(GuideMood mood, float level = 0f, float? showAt = null)
+        {
+            if (LiveLayer == null) return;
+            LiveLayer.Mood = mood;
+            LiveLayer.Level = level;
+            LiveLayer.ShowAt = showAt;
+        }
+
         // The row of buttons at the panel's top (made on first use): its children are 48 pt targets, the first at the left, the last at the right
         public VisualElement TopRow
         {

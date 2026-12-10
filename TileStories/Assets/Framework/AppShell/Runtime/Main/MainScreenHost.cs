@@ -395,7 +395,13 @@ namespace TileStories.AppShell
             _panel = new GuidePanelView(GuidePanelPlace.Mini) { name = "main-guide-panel" };
             _panel.AddToClassList(PanelClass);
             _layer.Add(_panel);
-            _guidePanels = new GuidePanelHost(_panel, () => _card, () => AppActions.Current);
+            _guidePanels = new GuidePanelHost(_panel, () => _card, () => AppActions.Current)
+            {
+                // - DC-268: Azu looking at the thing gives the Live comet its side
+                ShowSide = () => _azu?.LookShare,
+                // - the card's guide strip is a caption the read-along may light (its sentence, plain words)
+                StripCaption = () => _strip != null && _strip.panel != null && _strip.Caption.resolvedStyle.display != DisplayStyle.None ? _strip.Caption : null,
+            };
             // - the jump layer over every screen (the card's sheet shares this panel: one space for both ends)
             var jump = new MascotJumpView();
             screens.Root.Add(jump);

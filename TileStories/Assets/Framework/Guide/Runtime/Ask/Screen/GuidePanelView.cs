@@ -33,6 +33,11 @@ namespace TileStories.Guide
         // Folded into the guide's Mini while it shows (GuideShowRule): the head alone, "Showing you", the sentence said, Up
         public bool Collapsed;
         public string Saying = "";
+        // What the guide does now, as the Live light shows it (DC-153; the host reads it): its mood, the voice level 0..1 while it
+        // speaks and the shown thing's side (share of the turn from the top, clockwise) while it shows
+        public GuideMood Mood = GuideMood.Rest;
+        public float Level;
+        public float? ShowAt;
     }
 
     // The guide's panel (DC-19, DC-41, DC-67; the dc3 prints r02, r03, r10): one head everywhere -- the guide's Avatar button (L on the card,
@@ -63,7 +68,18 @@ namespace TileStories.Guide
         private readonly VisualElement _rows = new() { name = "guide-panel-rows" };
         private readonly VisualElement _thread = new() { name = ThreadName };
         private readonly TsText _showing = new("", "eyebrow") { name = ShowingName };
+        private readonly VisualElement _askRow = new() { name = "guide-panel-ask-row" };
+        private readonly VisualElement _headWords;
+        private readonly Dictionary<VisualElement, bool> _wanted = new();
+        private readonly Dictionary<VisualElement, float> _heights = new();
         private string _drawn = "";
+
+        // LY2-17, LY2-22: on a low screen (phone landscape) the conversation keeps at least ThreadMin points; the panel gives way in
+        // steps -- 1 the suggested questions, 2 the context line, 3 the head (the Avatar button to the ask bar's left, Down to its right)
+        public const float ThreadMin = 85f, TopGap = 8f;
+        public const string LowClass = Block + "--low";
+        // The step shown now (0: the whole panel)
+        public int LowStep { get; private set; }
 
         public GuidePanelView(GuidePanelPlace place) : base("solid")
         {
@@ -77,7 +93,7 @@ namespace TileStories.Guide
             Avatar = new TsAvatarButton(place == GuidePanelPlace.Card ? AvatarBadgeRule.L : AvatarBadgeRule.M, () => HeadTapped?.Invoke()) { name = AvatarName };
             MascotProfile.Dress(Avatar.Face);
             Head.Add(Avatar);
-            var words = new VisualElement();
+            var words = _headWords = new VisualElement();
             words.AddToClassList(Block + "__head-words");
             _showing.AddToClassList(Block + "__showing");
             words.Add(_showing);
@@ -111,6 +127,7 @@ namespace TileStories.Guide
             _try.AddToClassList(Block + "__eyebrow");
             Add(_try);
             _chips.AddToClassList(Block + "__chips");
+            _chips.RegisterCallback<GeometryChangedEvent>(_ => FitChips());
             Add(_chips);
             _rows.AddToClassList(Block + "__rows");
             Add(_rows);
@@ -121,7 +138,10 @@ namespace TileStories.Guide
             };
             AskBar.AddToClassList(Block + "__ask");
             AskBar.AddAskTools(words => { if (!string.IsNullOrWhiteSpace(words)) Asked?.Invoke(words); });
-            Add(AskBar);
+            _askRow.AddToClassList(Block + "__ask-row");
+            _askRow.Add(AskBar);
+            Add(_askRow);
+            RegisterCallback<GeometryChangedEvent>(_ => FitLow());
             // - DC-78, DC-84: the mic's press is the Voice recorder's, over the whole panel
             Recorder = new TsVoiceRecorder { name = "guide-panel-recorder" };
             MascotProfile.Dress(Recorder.Avatar.Face);
@@ -174,6 +194,9 @@ namespace TileStories.Guide
         public void Show(GuidePanelState s)
         {
             s ??= new GuidePanelState();
+            // - DC-150: a lit guide panel is Live (TsLight); the mood moves it every frame, never a rebuild
+            Live = s.Lit;
+            SetMood(s.Mood, s.Level, s.ShowAt);
             Avatar.State = s.Avatar;
             Avatar.Progress = s.Progress;
             Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(s.Avatar));
@@ -216,6 +239,9 @@ namespace TileStories.Guide
                 string words = q;
                 var chip = new TsChip(words, "suggestion", false, () => PutInField(words));
                 chip.AddToClassList(Block + "__chip");
+                if (_chips.childCount == 0) chip.AddToClassList(Block + "__chip--first");
+                // - new chips do not change the row's size: each one's own layout fits them again
+                chip.RegisterCallback<GeometryChangedEvent>(_ => FitChips());
                 _chips.Add(chip);
             }
             Show(_chips, asks.Count > 0);
@@ -247,10 +273,27 @@ namespace TileStories.Guide
                     ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
                     : new TsBubble(l.Words, "none", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
                 bubble.AddToClassList(Block + "__bubble");
-                if (l.Kind == GuideThread.Kind.Guide) LastGuideBubble = bubble.WordsText;
+                if (l.Kind == GuideThread.Kind.Guide)
+                {
+                    LastGuideBubble = bubble.WordsText;
+                    bubble.AddToClassList(Block + "__bubble--azu");
+                }
                 _thread.Add(bubble);
             }
             Show(_thread, _thread.childCount > 0);
+        }
+
+        // LY2-36: a question that does not fit whole on the line stands aside (hidden, its place kept: no layout loop); never clipped
+        private void FitChips()
+        {
+            float room = _chips.contentRect.width;
+            if (float.IsNaN(room)) return;
+            for (int i = 0; i < _chips.childCount; i++)
+            {
+                var chip = _chips[i];
+                bool fits = i == 0 || chip.layout.xMax <= room + 0.5f;
+                chip.style.visibility = fits ? StyleKeyword.Null : Visibility.Hidden;
+            }
         }
 
         // A suggested question: into the ask field, the visitor there to send or change it
@@ -260,6 +303,73 @@ namespace TileStories.Guide
             if (AskBar.resolvedStyle.display != DisplayStyle.None) AskBar.Input.Focus();
         }
 
-        private static void Show(VisualElement e, bool on) => e.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        // Shown when its content asks for it and the low step leaves it
+        private void Show(VisualElement e, bool on)
+        {
+            _wanted[e] = on;
+            e.style.display = on && !Lowered(e) ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private bool Lowered(VisualElement e) =>
+            (LowStep >= 1 && (e == _try || e == _chips)) || (LowStep >= 2 && e == _context) || (LowStep >= 3 && e == Head);
+
+        private bool Wanted(VisualElement e) => !_wanted.TryGetValue(e, out bool on) || on;
+
+        // The height a part takes with its margins (kept from when it was last drawn: a part given way still counts)
+        private float HeightOf(VisualElement e)
+        {
+            if (e.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(e.layout.height))
+                _heights[e] = e.layout.height + e.resolvedStyle.marginTop + e.resolvedStyle.marginBottom;
+            return Wanted(e) && _heights.TryGetValue(e, out float h) ? h : 0f;
+        }
+
+        // LY2-17: the step that leaves the conversation its ThreadMin (or its whole height, when shorter) in the room above the panel's
+        // foot; the panel then holds to the room, the oldest lines going under its top
+        private void FitLow()
+        {
+            if (Place == GuidePanelPlace.Card || panel == null || float.IsNaN(layout.height)) return;
+            float tryH = HeightOf(_try) + HeightOf(_chips), contextH = HeightOf(_context), headH = HeightOf(Head);
+            float threadH = 0f;
+            foreach (var b in _thread.Children()) threadH += b.layout.height + b.resolvedStyle.marginTop + b.resolvedStyle.marginBottom;
+            if (_thread.resolvedStyle.display == DisplayStyle.Flex) threadH += _thread.resolvedStyle.marginBottom;
+            float room = worldBound.yMax - panel.visualTree.worldBound.yMin - TopGap;
+            int step = Collapsed ? 0 : LowStepFor(room, PanelNatural(tryH, contextH, headH, threadH), threadH, tryH, contextH, headH);
+            if (step == LowStep) return;
+            LowStep = step;
+            EnableInClassList(LowClass, step > 0);
+            foreach (var e in new[] { _try, _chips, _context, Head }) Show(e, Wanted(e));
+            // - the head's controls to the ask bar's sides (LY2-22): Azu left, Down right; back to the head above step 3
+            if (step >= 3)
+            {
+                _askRow.Insert(0, Avatar);
+                if (Close != null) _askRow.Add(Close);
+            }
+            else if (Avatar.parent != Head)
+            {
+                Head.Insert(0, Avatar);
+                if (Close != null) Head.Insert(Head.IndexOf(_headWords) + 1, Close);
+            }
+            style.maxHeight = step > 0 ? room : StyleKeyword.Null;
+        }
+
+        // The panel's height with every part it wants drawn (the step-0 panel), from its parts now and the ones given way
+        private float PanelNatural(float tryH, float contextH, float headH, float threadH)
+        {
+            float shown = resolvedStyle.paddingTop + resolvedStyle.paddingBottom + resolvedStyle.borderTopWidth + resolvedStyle.borderBottomWidth;
+            foreach (var e in new[] { _rows, _askRow }) shown += HeightOf(e);
+            return shown + tryH + contextH + headH + threadH;
+        }
+
+        // Pure: the first step whose panel fits `room` with the conversation's minimum (3 when none does)
+        public static int LowStepFor(float room, float natural, float thread, float tryH, float contextH, float headH)
+        {
+            if (natural <= room) return 0;
+            float need = Math.Min(ThreadMin, thread);
+            float others = natural - thread;
+            float[] gone = { tryH, tryH + contextH, tryH + contextH + headH };
+            for (int s = 0; s < gone.Length; s++)
+                if (room - (others - gone[s]) >= need) return s + 1;
+            return 3;
+        }
     }
 }
