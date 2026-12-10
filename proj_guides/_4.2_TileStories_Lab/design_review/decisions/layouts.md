@@ -23,6 +23,17 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY-17 · Entrada, tablet deitado («A tua visita»): cartões das opções mais estreitos, todos numa linha (ou todos numa coluna), bem separados dos botões «Let's go» e «Skip» · Dev 09 dez (comentários LY1; «parece bem no geral») · entry
 - [ ] LY-18 · Tablet ao alto e deitado com o cartão aberto: a barra de pesquisa de cima continua visível (não fica vazio nem sem opções) · Dev 09 dez (comentários LY1; «parece bem no geral») · card, ar-screen
 - [ ] LY-19 · Tablet deitado com o cartão aberto: a barra de navegação principal também fica, como num tablet normal, no espaço ao lado do cartão (cartão à direita) · Dev 09 dez (comentários LY1; «parece bem no geral») · navbar, card
+- [ ] LY2-01 · Um só Azu em todos os ecrãs do cartão: o item Guia da barra e a cara do Mini mostram ✦ quando o Azu está noutro sítio (clientes do MascotPresence, DC-192) · rec. · LY2 · U-DC18
+- [ ] LY2-02 · Playful: a frase da barra de perguntar passa à curta «Ask me anything» quando não cabe (DC-104); teste que mede a caixa · rec. · LY2 · U-DC13
+- [ ] LY2-03 · Telemóvel deitado: a conversa ocupa a folha do cabeçalho à barra; o fio rola; sai «You're reading» · rec. · LY2 · Formatos
+- [ ] LY2-04 · Telemóvel deitado: «Showing you» vai para o pé à esquerda (sítio do Mini, LY-11); a folha fica para a imagem · rec. · LY2 · U-DC15 + Formatos
+- [ ] LY2-05 · Telemóvel deitado: o herói compacto (LY-10) começa 8 pt abaixo da linha de cima · rec. · LY2 · Formatos
+- [ ] LY2-06 · AzuPlacement: cabeçalho e barra são obstáculos; sem lugar livre → de pé ao lado da imagem (DC-195) · rec. · LY2 · U-DC20
+- [ ] LY2-07 · Escuro: a faixa da cabeça da leitura acesa desce (~28 %) até a palavra acesa ter ≥ 4,5:1 nos píxeis; teste no ReadAlongBandRule · rec. · LY2 · U-DC14
+- [ ] LY2-08 · Azu no mundo: altura mínima no ecrã 56 pt (a escala do mundo só sobe) · rec. · LY2 · U-DC21
+- [ ] LY2-09 · Depois do OK, os prints design_review/ly2/ são a fonte do look dos pacotes com pele (U-DC13..21 + Formatos) · rec. · LY2 · todos
+- [ ] LY2-10 · Ordem de validação: Base claro → formatos → escuro · rec. · LY2 · —
+- [ ] LY2-11 · Corrigir no print do telemóvel deitado Premium do ecrã 8: mostra ainda o estado antigo (cantos sobre o item Media, imagem fora); o certo é o do Playful ao lado (LY2-04) · Arquiteto · LY2 · —
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m
