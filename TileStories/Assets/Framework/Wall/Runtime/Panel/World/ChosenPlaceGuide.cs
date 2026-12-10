@@ -8,7 +8,9 @@ namespace TileStories.Wall
     // The chosen place always guided (DC-80, DC-87, DC-88; the world container's implicit client «The chosen place (Half card)»), and
     // the Show frame on a wall target (DC-214, WallShowTargets). Owned by the WorldLayer, ticked in its one pass per frame.
     //   - The card at Half (HalfTop: the sheet's top in the screen UI's points, set by the AppShell's root; null = no card, Full or the
-    //     Mini: nothing guides): the selected place's marker is guided in «the screen» = the camera's area above the card, inside the band.
+    //     Mini: nothing guides): the selected place's marker is guided in «the screen» = the camera's area above the card, inside the band
+    //     (the band ends above every open control that covers the camera: the sheet, the floating chat, the Mini, the main panel; DC-289:
+    //     a corner or the edge guide is never drawn over a UI panel, a marker under one gets the edge guide toward it).
     //   - In view: the App tab's Show frame (TsShowFrame) on the marker's box, its 4 corners projected each frame, at least 44 pt
     //     (WorldShowFrameRule). Off the area (turned away, or under the card: the bottom edge): the edge indicator's glow and blinking
     //     chevron (EdgeGuideRule.Always), never the small panel.
@@ -78,13 +80,14 @@ namespace TileStories.Wall
             // - no camera left (the card at Full covers it): nothing to frame or point at
             if (b - t < 1 || r - l < 1) { Area = default; Hide(); return; }
             Area = new ScreenRect(l, t, r - l, b - t);
-            _host.style.height = (float)above;
+            // - the host ends at the area's bottom: the edge indicator's bottom edge is the band's (the sheet's or a panel's top, DC-289)
+            _host.style.height = (float)b;
 
             var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
             var seen = new ScreenPoint[4];
             for (int i = 0; i < 4; i++) seen[i] = WorldShowFrameRule.Project(corners[i], vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
             Frame = WorldShowFrameRule.Of(seen, Area);
-            var c = Frame.Centre;
+            var c = Frame.Toward;
             var g = EdgeGuideRule.Always(new ScreenPoint(c.X - l, c.Y - t, c.Behind), Area.W, Area.H);
             g.X += l;
             g.Y += t;

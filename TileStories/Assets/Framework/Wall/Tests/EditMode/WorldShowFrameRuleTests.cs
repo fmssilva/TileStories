@@ -88,5 +88,22 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(WorldShowFrameRule.Of(behind, Band).OnBand, "a corner behind the camera");
             Assert.IsFalse(WorldShowFrameRule.Of(null, Band).OnBand);
         }
+
+        [Test]
+        public void HalfUnderAPanel_IsOff_TheEdgeGuideTowardIt()
+        {
+            // - DC-289: a marker whose box crosses the band's bottom (half under the chat or the card), its centre still in the band: no
+            //   corners (never moved off it, never over the panel), the edge guide just past the edge it crosses
+            var f = WorldShowFrameRule.Of(Box(150, 460, 80, 80), Band);
+            Assert.IsFalse(f.OnBand, "crossing the band's bottom: off");
+            Assert.IsNull(f.Quad, "no corners drawn");
+            Assert.Greater(f.Toward.Y, Band.Bottom, "toward the bottom edge");
+            Assert.AreEqual(190, f.Toward.X, 1e-3, "at its own x");
+            var top = WorldShowFrameRule.Of(Box(150, 10, 80, 80), Band);
+            Assert.IsFalse(top.OnBand, "crossing the top (the search): off");
+            Assert.Less(top.Toward.Y, Band.T, "toward the top edge");
+            var whole = WorldShowFrameRule.Of(Box(100, 100, 120, 80), Band);
+            Assert.AreEqual(whole.Centre.X, whole.Toward.X, 1e-3, "on the band: toward = the centre");
+        }
     }
 }

@@ -273,6 +273,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-285 · Mensagens do Azu no painel lisas: face `--ts-surface-2`, sem contorno (LY2-34 R); as do visitante no acento · rec. · U-DC13 · 10 dez
 - [x] DC-286 · Forma levantada nos modos base (`--ts-field-raised`, `--ts-raised-volume/-drop`) para os dois estilos; o véu de gravação = vidro do modo (`--ts-veil-glass`) sobre o painel desfocado ao vivo (6 pt; poupança sem desfoque) · rec. · U-DC13 · 10 dez
 - [ ] DC-287 · O pensar (2 cometas) fica à espera do M15 (o Ask real); hoje só por teste/pino · rec. · U-DC13 · M15
+- [x] DC-288 · As mensagens no painel do guia ficam lisas nos dois estilos: face cheia, sem contorno, sem lábio, sem linha à mão (Playful: a linha desenhada fica só no painel); visitante no acento, Azu `--ts-surface-2`, nota `--ts-field-raised` · rec. · U-DC13 fix · 10 dez
+- [x] DC-289 · Uma moldura ou guia da borda do mundo nunca se desenha sobre um painel da UI: a faixa livre acaba acima de todo o controlo que tapa a câmara (folha, conversa flutuante e o seu Mini, Mini do cartão, painel principal: `WorldRow.Control`, uma regra `ScreenBandRule`); marcador debaixo de um painel = guia da borda para esse painel · rec. · U-DC13 fix · 10 dez
+- [x] DC-290 · A cabeça «Tap and I'll show you …» fica sublinhada (decidido nas maquetas LY2 s03_panel_looks + c28_painel_repouso, os 4 looks): linha fina no dourado (`--ts-gold-ink` a 45 %), não na tinta do texto · rec. · U-DC13 fix · 10 dez
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez

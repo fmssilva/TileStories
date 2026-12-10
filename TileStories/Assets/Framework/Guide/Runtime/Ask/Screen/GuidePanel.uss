@@ -39,8 +39,15 @@
 .guide-panel__ask-row > .guide-panel__ask { flex-grow: 1; flex-shrink: 1; }
 .guide-panel__ask-row > .ts-avbtn { margin-right: var(--ts-space-2); }
 .guide-panel__ask-row > .guide-panel__close { align-self: center; }
-/* LY2-34 R: the guide's messages lie flat (a quiet face, no outline); the chips and the ask bar are the raised ones */
+/* LY2-34 R, DC-285, DC-288: every message lies flat in both styles (a filled face: no outline, no lip, no hand line; Playful's drawn
+   line stays on the panel alone); the chips and the ask bar are the raised ones */
 .guide-panel__bubble--azu { background-color: var(--ts-surface-2); border-color: var(--ts-clear); }
+.ts-style-balloons .guide-panel__bubble.ts-bubble--solid { border-width: 0; }
+.ts-style-balloons .guide-panel__bubble.ts-bubble--solid > .ts-bubble__rough { display: none; }
+.ts-style-balloons .guide-panel__bubble.ts-bubble--solid > .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
+.ts-style-balloons .guide-panel__bubble--azu.ts-bubble--solid { background-color: var(--ts-surface-2); }
+.ts-style-balloons .guide-panel__bubble.ts-bubble--mine { background-color: var(--ts-accent); }
+.ts-style-balloons .guide-panel__bubble.ts-bubble--note { background-color: var(--ts-field-raised); }
 .guide-panel__showing { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 
 /* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */

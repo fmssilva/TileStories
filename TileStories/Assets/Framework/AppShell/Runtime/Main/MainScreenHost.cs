@@ -369,9 +369,12 @@ namespace TileStories.AppShell
             var layer = WorldLayer.Of(wall);
             var bar = layer.Add(WorldRow.Bar, () => ScreenFrame.RectOf(Bar));
             var panel = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_panel));
+            // - DC-289: the chat floating over the card (and its folded Mini) covers the camera too: the band ends at its top, so no world
+            //   frame or edge guide is drawn over it (the card's sheet and Mini register in PoiCardHost)
+            var chat = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_guidePanels?.Floating));
             // - the chosen place guided while the card is at Half (DC-80/87/88): the camera's area ends at the sheet's top
             layer.Chosen.HalfTop = CardHalfTop;
-            _unrows = () => { bar(); panel(); layer.Chosen.HalfTop = () => null; };
+            _unrows = () => { bar(); panel(); chat(); layer.Chosen.HalfTop = () => null; };
         }
 
         // The card's sheet top (pt) while it stands at Half; null at Full, in the Mini, closed

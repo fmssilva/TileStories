@@ -203,7 +203,7 @@ namespace TileStories.Guide
             var line = AskContextRule.Line(s.Context);
             string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()),
                 string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"),
-                s.Toured, s.ThreadVersion, s.Collapsed, s.Saying);
+                s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, LinkInk());
             if (sig == _drawn) return;
             _drawn = sig;
             Kind = s.Lit ? "solid" : "ink";
@@ -216,8 +216,9 @@ namespace TileStories.Guide
             Show(_sub, !s.Collapsed);
             // - DC-127: a place with no visit to show invites a question
             string head = AppWords.Get(s.Toured ? "ask_cta_line" : "ask_cta_line_poor").Replace("{place}", s.PlaceName ?? "");
-            // - the invitation underlined as a link (DC-65); folded, the sentence being said in plain words (the read-along lights it)
-            _line.Words = s.Collapsed ? s.Saying ?? "" : "<u>" + head + "</u>";
+            // - the invitation underlined as a link (DC-65; LY2 s03/c28: a thin line in the gold, DC-290); folded, the sentence being said in
+            //   plain words (the read-along lights it)
+            _line.Words = s.Collapsed ? s.Saying ?? "" : (LinkInk() is string ink ? "<u color=#" + ink + ">" : "<u>") + head + "</u>";
             DrawThread(s.Thread);
             if (s.Collapsed)
             {
@@ -255,6 +256,17 @@ namespace TileStories.Guide
             }
             Show(_rows, _rows.childCount > 0);
             Show(AskBar, s.Field);
+        }
+
+        // The head's link line (DC-290): the Gold ink at LinkShare, as the LY2 mockup's thin gold line (RRGGBBAA; null unread: the words' ink)
+        public const string LinkToken = "--ts-gold-ink";
+        public const float LinkShare = 0.45f;
+
+        private string LinkInk()
+        {
+            if (!ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(LinkToken, out var gold)) return null;
+            gold.a *= LinkShare;
+            return UnityEngine.ColorUtility.ToHtmlStringRGBA(gold);
         }
 
         // Where the guide's words show in the panel (DC-199): folded, the sentence being said; open, the guide's last bubble; else null

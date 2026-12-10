@@ -1,6 +1,7 @@
 // The chosen place always guided at Half (DC-80, DC-87, DC-88) and the Show frame on a wall target (DC-214), on the real LivingRoom scene
 using System.Collections;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -8,6 +9,7 @@ using UnityEngine.UIElements;
 using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Guide;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -27,6 +29,8 @@ namespace TileStories.Tests
         public IEnumerator Leave()
         {
             WorldLayer.Of(Session)?.Chosen.Clear();
+            if (AppScreens.Router != null)
+                foreach (var o in AppScreens.Router.State.Overlays.ToList()) AppScreens.Router.Close(o);
             OnTap.Close(false);
             SelectionEventBus.Clear();
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
@@ -174,6 +178,60 @@ namespace TileStories.Tests
 
             // - 6 no Locate pin anywhere (DC-88)
             Assert.IsNull(Card.Sheet.Layer.Q("poi-card-locate"), "no Locate pin on the card");
+        }
+
+        // DC-289: a world frame or edge guide is never drawn over a UI panel: the chat floating over the Half card ends the band like the
+        // sheet does (one band, WorldRow.Control); the marker under the chat gets the edge guide toward it, above it the corners
+        [UnityTest]
+        public IEnumerator TheChatOverTheHalfCard_EndsTheBand_NoCornersOverIt_UnderItTheEdgeGuide()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return FlatWall();
+                ARZoomState.SetZoom(2f, 1f, 12f);
+                yield return Frames(4);
+                var marker = Marker(Place);
+                yield return Put(marker, 0.5f, 0.3f);
+                Assert.IsTrue(OnTapHost.Tap(Session, Place), "On tap opened");
+                yield return new WaitForSecondsRealtime(0.8f);
+                yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card));
+                yield return Frames(8);
+                Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "On tap > About -> Half");
+                float cardTop = Card.Sheet.Root.worldBound.yMin;
+                // - a conversation: the chat stands high over the card (LY2 screen 4)
+                var thread = GuideTourHost.Of(Session).Threads.For(Place);
+                thread.Asked("When was the palace built?");
+                thread.Said("King Manuel I moved the court here around 1500. Shall I show you the palace in the old drawing?");
+                AppScreens.Router.Open(GuideActions.Panel);
+                yield return CardTestInput.EffectsDone();
+                yield return Frames(6);
+                var chat = MainScreenHost.Current.GuidePanels.Floating;
+                Assert.IsNotNull(chat, "precondition: the chat floats over the card");
+                float chatTop = chat.worldBound.yMin;
+                Assert.Less(chatTop, cardTop - 44f, "precondition: the chat stands higher than the card");
+                Assert.LessOrEqual(Guide.Area.Bottom, chatTop + 0.5, "the band ends at the chat's top: " + Guide.Area.Bottom + " vs " + chatTop);
+
+                // - under the chat (above the card): off, by the bottom edge, the chevron above the chat; no corners
+                float under = 1f - (chatTop + cardTop) * 0.5f / chat.panel.visualTree.worldBound.height;
+                var area = Guide.Area;
+                yield return Put(marker, 0.5f, under);
+                Assert.AreEqual(Place, Guide.Guiding, "still guided");
+                Assert.IsNull(Guide.FrameView.Target, "no corners over the chat");
+                Assert.AreEqual(EdgeSide.Bottom, Guide.Indicator.Side, "the edge guide toward the chat");
+                Assert.LessOrEqual(Guide.Indicator.ChevronAt.y, chatTop + 0.5f, "the chevron above the chat");
+                yield return Print("6_chat_under_premium_light");
+
+                // - above the chat (the middle of the camera's area left): the corners on it, all above the chat's top
+                float screenH = chat.panel.visualTree.worldBound.height;
+                yield return Put(marker, 0.5f, 1f - (float)(area.T + area.H / 2) / screenH);
+                Assert.IsTrue(Guide.InView, "in view above the chat: stage " + Guide.Guide?.Stage);
+                Assert.IsTrue(Guide.FrameView.Target.HasValue, "the Show frame drawn");
+                Assert.LessOrEqual(Guide.FrameView.Target.Value.yMax, chatTop + 0.5f, "never over the chat");
+                yield return Print("6_chat_above_premium_light");
+                AppScreens.Router.Close(GuideActions.Panel);
+                GuideTourHost.Of(Session).Threads.Clear();
+                yield return CardTestInput.EffectsDone();
+            }
         }
     }
 }

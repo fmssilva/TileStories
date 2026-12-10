@@ -217,6 +217,31 @@ namespace TileStories.Tests
                 Assert.LessOrEqual(chip.worldBound.xMax, panel.Chips.worldBound.xMax + 0.5f, "a shown chip is whole");
         }
 
+        // LY2-34 R, DC-285, DC-288: the messages lie flat in both styles (a filled face, no outline, no hand line); DC-290: the head's link
+        // line in the gold
+        [UnityTest]
+        public IEnumerator TheMessages_LieFlat_InBothStyles_TheHeadsLinkInGold()
+        {
+            yield return Open();
+            yield return Chat();
+            foreach (var style in new[] { "premium", "playful" })
+            {
+                Look(style, "light");
+                yield return Frames(4);
+                var bubbles = Panels.Floating.Thread.Query<TsBubble>().ToList();
+                Assert.AreEqual(2, bubbles.Count, style + ": the visitor's and the guide's");
+                foreach (var b in bubbles)
+                {
+                    string who = style + " " + (b.Mine ? "visitor" : "guide");
+                    Assert.AreNotEqual(DisplayStyle.Flex, b.Rough.resolvedStyle.display, who + ": no hand-drawn frame");
+                    Assert.IsTrue(b.resolvedStyle.borderTopWidth < 0.01f || b.resolvedStyle.borderTopColor.a < 0.01f
+                        || b.resolvedStyle.borderTopColor == b.resolvedStyle.backgroundColor, who + ": no outline");
+                    Assert.Greater(b.resolvedStyle.backgroundColor.a, 0.5f, who + ": a filled face");
+                }
+                StringAssert.StartsWith("<u color=#", Panels.Floating.Line.text, style + ": the link line in the gold");
+            }
+        }
+
         [UnityTest]
         public IEnumerator TheChat_OnALowScreen_GivesWay_TheThreadKeepsItsMinimum()
         {
