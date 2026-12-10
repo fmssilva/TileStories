@@ -106,3 +106,10 @@ The light of the guide's panels becomes an App tab piece: `TsLight` (owner of Ri
 
 ## Report
 round-close + the ID checklist (each ID → the print or test that shows it) + the visual-walk table + prints `TestEvidence/U-DC13/` + the copied XML (EditMode, PlayMode) + whether U-DC12's numbers changed a default.
+
+## From U-DC12 (spike 5a58b6e, Editor numbers; tablet only tunes defaults, DC-227)
+- Rim comet = RimSweep material, `_Clock` push 33 ms; no Painter2D comet (+0.5 ms CPU at 4 panels). Think state = 2nd peak in the same material (`_Peaks`), not a 2nd layer.
+- Lights = SectionGlass at 33 ms clock.
+- Veil blur frozen by default: blur once on open (2nd PanelSettings → RenderTexture, disable, show in an Image); live only if content under the veil moves; saving = no blur, denser glass.
+- Saving: `DeviceTier.Low` or Calm → no rest comet, lights stopped (comets only in active states, DC-154); Reduce Motion = today's CTA rim, lights stopped.
+- A code-built material layer needs a background, or UITK makes no mesh and the material paints nothing.
