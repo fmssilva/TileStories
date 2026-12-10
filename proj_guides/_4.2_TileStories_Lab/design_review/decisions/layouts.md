@@ -41,6 +41,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY2-16 · Barra dourada do bloco lido ~3 mm (≈ 8 pt) afastada do conteúdo · Dev 10 dez · U-DC15
 - [ ] LY2-17 · Pouca altura (telemóvel deitado): o fio da conversa guarda um mínimo (~3 cm); sai primeiro a linha das perguntas sugeridas, depois a linha de estado («Answering you»); ficam só o botão Azu à esquerda e o ⌄ à direita, sem barra sólida a tapar a conversa · Dev 10 dez · Formatos + U-DC13
 - [ ] LY2-18 · Painel da conversa na Playful (escuro e claro): mais leve, menos linhas, mais espaço; as perguntas sugeridas não podem parecer os cartões da conversa · Dev 10 dez · maqueta LY2b → U-DC13 pele
+- [ ] LY2-19 · Faixa de cima (LY2-13): acaba sempre ≥ 6 pt abaixo do ponto mais baixo dos botões (com o relevo), a esvair-se; meio ecrã 36 → 0 % até base + 12 pt (curva suave); ecrã inteiro: fundo cheio até base + 6 pt, depois 22 pt a esvair; o meio da linha (Screen | Wall) nunca recorta o seu contorno · rec. · LY2b · U-DC7 acerto
+- [ ] LY2-20 · Título do herói sem sombra nos 4 looks (LY2-14); contraste 12,3-17,4:1 nos píxeis · rec. · LY2b · U-DC7 acerto
+- [ ] LY2-21 · Barra dourada (LY2-16) a 10 pt da caixa do bloco (Playful: ~7-8 pt do contorno desenhado), 6 pt da borda do ecrã · rec. · LY2b · U-DC15
+- [ ] LY2-22 · Conversa com pouca altura (LY2-17): sai a linha das sugestões, depois o estado; o Azu e o ⌄ passam para a linha de perguntar (a flutuar no topo tapavam o fio: 76 pt), fio 134-138 pt; sem o ícone de pesquisa e com a frase curta (DC-104) · rec. · LY2b · Formatos + U-DC13
+- [ ] LY2-23 · Painel da conversa Playful (LY2-18) = A «Leve»: só o contorno do painel; mensagens cheias sem traço nem sombra dura; sugestões = pílula no lavado do acento (opaco sobre o painel) com letra no acento, sem traço; «You're reading» sem caixa; Field «Plain»; 14 pt entre mensagens; = novos defaults Playful na tab App (Bubble de chat, Chip sugestão, Field num painel); Premium igual · rec. · LY2b · U-DC13 pele + tab App
+- [ ] LY2-24 · Print do ecrã 8 deitado Premium corrigido (LY2-11) · feito · LY2b · —
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m
