@@ -30,7 +30,7 @@ namespace TileStories.Services
         private readonly IVisualElementScheduledItem _spin;
         private string _size = AvatarBadgeRule.M;
         private AvatarState _state = AvatarState.Cta;
-        private bool _selected, _reduceMotion, _out;
+        private bool _selected, _reduceMotion, _out, _mirror;
         private float _progress, _level, _turn;
 
         public TsAvatarButton() : this(AvatarBadgeRule.M) { }
@@ -96,6 +96,8 @@ namespace TileStories.Services
         // The voice's level now (0..1): heard only while talking
         public float Level { get => _level; set { _level = Mathf.Clamp01(value); Voice(); } }
         public bool ReduceMotion { get => _reduceMotion; set { _reduceMotion = value; Show(); } }
+        // The face turned the other way (DC-157: the guide looks toward the thing it shows; the client's pictures face right)
+        public bool Mirror { get => _mirror; set { if (_mirror == value) return; _mirror = value; Voice(); } }
         // Still now: Reduce motion asked of it, or Calm or Reduce Motion on a root above (the theme's motion classes)
         public bool Still => _reduceMotion || TsParts.LoopsStill(this);
 
@@ -145,7 +147,7 @@ namespace TileStories.Services
         private void Voice()
         {
             float k = FaceScaleNow;
-            Face.style.scale = new Scale(new Vector3(k, k, 1f));
+            Face.style.scale = new Scale(new Vector3(_mirror ? -k : k, k, 1f));
             _ring.MarkDirtyRepaint();
         }
 

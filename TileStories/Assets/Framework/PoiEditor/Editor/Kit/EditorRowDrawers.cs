@@ -332,6 +332,7 @@ namespace TileStories.Editor
             switch (row.Cell)
             {
                 case EditorIndex.CellThemeMode: return new ScopeField(path, ScopeKind.Design);
+                case "theme": return new ScopeField(path, ScopeDimension.Theme);
                 case "audience": return new ScopeField(path, ScopeDimension.Audience);
                 case "depth": return new ScopeField(path, ScopeDimension.Length);
                 case "audience-depth": return new ScopeField(path, ScopeDimension.Audience, ScopeDimension.Length);

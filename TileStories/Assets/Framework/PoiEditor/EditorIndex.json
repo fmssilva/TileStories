@@ -132,7 +132,8 @@
   "gt:panel",
   "gt:speech",
   "s7focus",
-  "gt:targets"
+  "gt:targets",
+  "gt:oncard"
  ],
  "tabs": [
   {
@@ -14681,7 +14682,7 @@
        "status": "decided",
        "sub": "how big, how lively, how it speaks and moves; its introduction and its walk",
        "block": "M5",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.guide"
        ],
@@ -14706,6 +14707,12 @@
          "lab": [
           "gt:moments"
          ]
+        },
+        {
+         "id": "gt:oncard",
+         "name": "On the card",
+         "status": "decided",
+         "block": "M5a"
         }
        ],
        "rows": [
@@ -14738,6 +14745,53 @@
          "part": "gt:manner",
          "help": "What a tap does.",
          "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+        },
+        {
+         "id": "guide.the-mascot.manner-and-moments.on-the-card",
+         "name": "On the card",
+         "kind": "row",
+         "status": "decided",
+         "part": "gt:oncard",
+         "block": "M5a",
+         "mark": "new (round U-DC20)",
+         "data": "D.guide.mascot.on_card",
+         "field": "guide:mascot.on_card",
+         "options": [
+          {
+           "key": "walk",
+           "name": "Walks out"
+          },
+          {
+           "key": "look",
+           "name": "Looks from the Mini"
+          }
+         ],
+         "cell": "theme",
+         "help": "When the guide shows a detail on the card: the mascot walks out and sits by it, or stays in the Mini and looks. Reduce Motion: it stays and looks. One choice per Style (Playful walks out, Premium looks by default)."
+        },
+        {
+         "id": "guide.the-mascot.manner-and-moments.long-press",
+         "name": "Long press: pick up",
+         "kind": "row",
+         "status": "decided",
+         "part": "gt:oncard",
+         "block": "M5a",
+         "mark": "new (round U-DC20)",
+         "data": "D.guide.mascot.pick_up",
+         "field": "guide:mascot.pick_up",
+         "cell": "none",
+         "default": true,
+         "options": [
+          {
+           "key": true,
+           "name": "On"
+          },
+          {
+           "key": false,
+           "name": "Off"
+          }
+         ],
+         "help": "A long press (0.35 s) lifts the mascot off the card; dropped within 2 cm of its button it goes home, elsewhere it stays until the place ends. The first time, a hand shows the gesture with the words Drag me home. Off: the mascot cannot be dragged."
         },
         {
          "id": "guide.the-mascot.manner-and-moments.introduction-walks-to-the-wall-try",
@@ -18309,16 +18363,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 853,
+  "rows": 855,
   "rowsAddedFromLog": 96,
-  "decided": 749,
+  "decided": 751,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
   "shown": {
    "built": 32,
-   "built (part)": 25,
-   "planned": 38,
+   "built (part)": 26,
+   "planned": 37,
    "later": 6,
    "LAB": 3
   },

@@ -39,6 +39,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
             // - the show mark's zoom (style.scale / translate from ShowFrameRule, U-DC15)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
+            // - U-DC20: Azu on the card, his still mirrored toward the thing and lifted (CarriedScale) under the finger
+            ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
             // - the theme asset turns the Lab's css colour into a Color (ColourOf): data parsing, not a view
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,

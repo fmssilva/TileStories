@@ -180,13 +180,14 @@ namespace TileStories.Services
             }
         }
 
-        // The veil and the path's label over it (opacity 0-1; the veil at most 0.5)
-        public void Fade(string label, float opacity)
+        // The veil and the path's label over it (opacity 0-1; the veil at most 0.5); `veil` false: the label alone (a gesture taught,
+        // «Drag me home»: the screen stays clear)
+        public void Fade(string label, float opacity, bool veil = true)
         {
             PathLabel.text = label ?? "";
             PathLabel.style.opacity = opacity;
             Veil.style.opacity = opacity * 0.5f;
-            Veil.style.display = opacity > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
             if (opacity > 0f && Veil.resolvedStyle.backgroundColor.a <= 0f) ReadColours();
         }
 

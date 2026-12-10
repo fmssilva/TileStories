@@ -51,7 +51,7 @@ ROW_FIELDS = {"id", "name", "kind", "status", "data", "part", "help", "block", "
               "reads", "does", "asks", "element", "keys", "show", "item", "usedBy", "deleteAsks", "presets", "parts", "link", "cascade",
               "mediaKind", "addInPlace", "defaultBy", "perItem", "field"}
 SCOPES = {"app", "wall", "editor"}
-CELLS = {"none", "theme-mode", "audience", "depth", "audience-depth", "language", "language-audience"}
+CELLS = {"none", "theme", "theme-mode", "audience", "depth", "audience-depth", "language", "language-audience"}
 CHECK_GROUPS = {"9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"}
 CHECK_SEVERITY = {"warn", "blocks-build"}
 # a data root's scope (the longest prefix wins); P is the visitor's (allowed on app nodes); other roots (Unity's field names) are not checked

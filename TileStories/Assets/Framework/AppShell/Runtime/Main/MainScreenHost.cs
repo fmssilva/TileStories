@@ -43,6 +43,7 @@ namespace TileStories.AppShell
         private System.Action _unrows;
         private readonly AvatarSlots _slots = new AvatarSlots();
         private MascotPresenceHost _presence;
+        private AzuOnCardView _azu;
         private bool _panelWasShown;
         private Rect _panelRect;
 
@@ -56,6 +57,8 @@ namespace TileStories.AppShell
         public GuidePanelHost GuidePanels => _guidePanels;
         // Where the one Azu is (DC-192) and the Avatar buttons it chose among this frame
         public MascotPresenceHost Presence => _presence;
+        // Azu out on the card (U-DC20): the figure, the drag home, the button's look
+        public AzuOnCardView AzuOnCard => _azu;
         public AvatarSlots AvatarSlots => _slots;
         public IReadOnlyList<TsIconButton> TopButtons => _trailing != null ? _trailing.Query<TsIconButton>(className: TopButtonClass).ToList() : new List<TsIconButton>();
         public bool BarShown => _foot != null && Bar.parent == _foot && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
@@ -140,14 +143,59 @@ namespace TileStories.AppShell
             _slots.Put(AvatarSlots.Mini, _strip?.Capsule);
             bool cardHead = _guidePanels.CardUp && _card?.Sheet != null && _card.Sheet.HeroPiece == _guidePanels.OnCard && _card.Sheet.HeroPieceHeadInView;
             bool open = panelOpen && (PanelShown || (floating != null && !floating.Collapsed)) || cardHead;
-            _presence.Tick(_slots, new PresenceInput
+            var facts = new PresenceInput
             {
                 // - 7.1 The mascot has no switch in the data yet: always on
                 MascotOn = true,
                 RecorderOpen = Recording(_panel) || Recording(floating) || Recording(_guidePanels.OnCard),
                 PanelOpen = open,
                 Showing = _guidePanels.ShowsMini,
-            });
+            };
+            _azu.Tick(CardScene(), _slots, facts);
+            facts.OnCard = _azu.Out;
+            _presence.Tick(_slots, facts);
+        }
+
+        // U-DC20: what the card shows round Azu (the corners on a picture's part, the free band, the words in view, the card's top row and
+        // foot as obstacles); no place when the card is not up
+        private AzuCardScene CardScene()
+        {
+            var sheet = _card?.Sheet;
+            if (sheet == null || !sheet.IsOpen || string.IsNullOrEmpty(_card.ShownPoiId)
+                || _card.FlowOn && (_card.FlowPlace == CardFlowRule.Place.Mini || _card.FlowPlace == CardFlowRule.Place.Closed))
+                return new AzuCardScene { Place = "" };
+            var (scroller, band) = _card.ShowView();
+            var scroll = sheet.Stack.Scroll;
+            var view = scroll.contentViewport.worldBound;
+            var root = _azu.panel?.visualTree?.worldBound ?? view;
+            var obstacles = new List<Rect> { Rect.MinMaxRect(root.xMin, root.yMin, root.xMax, band) };
+            float bottom = Mathf.Min(scroller.yMax, view.yMax);
+            void Foot(VisualElement e)
+            {
+                if (!AvatarSlots.Seen(e)) return;
+                var r = e.worldBound;
+                obstacles.Add(r);
+                if (r.yMin > view.center.y) bottom = Mathf.Min(bottom, r.yMin);
+            }
+            Foot(sheet.Slots.Bar?.Root);
+            Foot(_card.Mini?.Shown == true ? _card.Mini.Mini : null);
+            Foot(_guidePanels.Floating);
+            Foot(_strip != null && _strip.parent != null ? _strip : null);
+            Foot(sheet.Guide.IsShown ? sheet.Guide.Button : null);
+            var frame = _card.ShowMark.Frame;
+            if (frame != null && frame.CloseShown) obstacles.Add(frame.CloseButton.worldBound);
+            return new AzuCardScene
+            {
+                Place = _card.ShownPoiId,
+                Picture = frame?.parent,
+                Corners = frame,
+                Content = scroll.contentContainer,
+                Top = band,
+                Bottom = bottom,
+                Words = () => TextBoxes.Seen(scroll.contentContainer, view),
+                Obstacles = obstacles,
+                Scroll = dy => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, scroll.scrollOffset.y - dy),
+            };
         }
 
         private static bool Recording(GuidePanelView view) => view != null && view.Recorder.Mode != RecorderMode.Idle;
@@ -341,6 +389,9 @@ namespace TileStories.AppShell
             var jump = new MascotJumpView();
             screens.Root.Add(jump);
             _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot };
+            // - Azu out on the card: one layer over the screens too, under the jump (he lands, then stands there)
+            _azu = new AzuOnCardView(_presence) { Settings = () => AppLaunchHost.Wall?.Config?.guide?.mascot };
+            screens.Root.Insert(screens.Root.IndexOf(jump), _azu);
             _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
             _foot.AddToClassList(FootClass);
             _layer.Add(_foot);

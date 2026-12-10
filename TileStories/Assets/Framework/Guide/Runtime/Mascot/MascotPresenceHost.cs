@@ -25,6 +25,8 @@ namespace TileStories.Guide
         public TsAvatarButton Holder => _flying ? null : _holder;
         // Home's spot on the screen (panel space), null when the screen shows no home
         public Func<Vector2?> HomeAt { get; set; } = () => null;
+        // Where he stands out on the card (AzuOnCardView, panel space), null when not on the screen: his jumps out and back start there
+        public Func<Vector2?> OutAt { get; set; } = () => null;
         // Playful wears the motion lines and the dust (the style the app shows)
         public Func<bool> Playful { get; set; } = () => ThemeController.StyleShown == "balloons";
 
@@ -67,11 +69,22 @@ namespace TileStories.Guide
                 MascotPresence.Lines(kind, Playful(), ThemeController.Motion), () => { if (jump == _jumps) _flying = false; });
         }
 
-        // A place's point on the screen: its button's centre, home's spot, else none
+        // A place's point on the screen: its button's centre, home's spot, the card's spot, else none
         private Vector2? At(MascotPlace place, TsAvatarButton button)
         {
             if (button != null) return AvatarSlots.Seen(button) ? button.worldBound.center : (Vector2?)null;
-            return place == MascotPlace.Home ? HomeAt() : null;
+            return place == MascotPlace.Home ? HomeAt() : place == MascotPlace.Out ? OutAt() : null;
+        }
+
+        // The button that would hold him were he not out on the card (DC-193: the drop zone is round it); null when none is on the screen
+        public static TsAvatarButton Home(AvatarSlots slots, PresenceInput facts)
+        {
+            facts.OnCard = false;
+            facts.MiniShown = slots.AnySeen(AvatarSlots.Mini);
+            facts.FloatShown = slots.AnySeen(AvatarSlots.Float);
+            facts.BarShown = slots.AnySeen(AvatarSlots.Bar);
+            string slot = MascotPresence.Slot(MascotPresence.Holder(facts));
+            return slot != null ? slots.FirstSeen(slot) : null;
         }
 
         private static float Size(TsAvatarButton b) => b != null ? AvatarBadgeRule.Px(b.Size) : AvatarBadgeRule.Px(AvatarBadgeRule.M);

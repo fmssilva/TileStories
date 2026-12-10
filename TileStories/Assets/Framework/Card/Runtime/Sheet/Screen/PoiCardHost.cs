@@ -596,8 +596,9 @@ namespace TileStories.Card
             Showed?.Invoke(new ShowFact(poiId, blockKey, Sheet.Stack.HeadingOfBlock(blockKey), picture, says));
         }
 
-        // The bar's clip (CardShowMark): the stack's scroller and the foot of the card's top row (the close and the flow controls)
-        private (Rect scroller, float bandBottom) ShowView()
+        // The bar's clip (CardShowMark) and Azu's free band on the card (the app's root, DC-194): the stack's scroller and the foot of the
+        // card's top row (the close and the flow controls)
+        public (Rect scroller, float bandBottom) ShowView()
         {
             if (Sheet == null) return (Rect.zero, 0f);
             float band = Sheet.CloseButton.worldBound.yMax;

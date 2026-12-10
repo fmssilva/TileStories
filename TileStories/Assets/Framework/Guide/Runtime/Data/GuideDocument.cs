@@ -233,6 +233,15 @@ namespace TileStories.Data
     public class MascotSettings
     {
         public List<MascotPoses> catalog = new List<MascotPoses>();
+
+        // 7.1.4 On the card (DC-172, DC-181): when the guide shows a detail on the card, a cell per Style: "walk" (he walks out and sits
+        // by it, AzuPlacement) or "look" (he stays in his button and looks). Reduce Motion: look. Readers: AzuOnCardView
+        [Scoped(ScopeDimension.Theme)]
+        public List<ScopeCell> on_card = new List<ScopeCell> { new ScopeCell("theme:premium", "look"), new ScopeCell("theme:playful", "walk") };
+
+        // 7.1.4 Long press: pick up (DC-193): a long press lifts him off the card and a drop near his button sends him home; false: he
+        // cannot be dragged
+        public bool pick_up = true;
     }
 
     // One mascot's poses (`id` = a stock mascot's id, MascotProfile.Stock)
