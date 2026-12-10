@@ -24,26 +24,266 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 code{font-size:12.5px}
 </style></head><body><main>
 <h1>DC3 · Visitar um lugar — doc final</h1>
-<p class="lead">O cartão de um lugar e o Guia IA no lugar, ecrã a ecrã: o que vais construir. Junta DC1 → DC2 → DC2-R → DC2-S → DC3 → <b>DC3b</b> (os teus comentários DC-96..100, os 4 estilos e o Plano Unity no fim). Média, Jogos e Visitar ficam fora (DC-98): daqui só os botões na barra. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças da tab App injetadas numa cópia limpa do Lab. ~12 min. <b>Novo no topo: DC5 · Mostrar sem tapar</b>; logo abaixo DC4 · O Guia vivo e o mostrar (contorno verde).</p>
+<p class="lead">O cartão de um lugar e o Guia IA no lugar, ecrã a ecrã: o que vais construir. Junta DC1 → DC2 → DC2-R → DC2-S → DC3 → <b>DC3b</b> (os teus comentários DC-96..100, os 4 estilos e o Plano Unity no fim). Média, Jogos e Visitar ficam fora (DC-98): daqui só os botões na barra. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças da tab App injetadas numa cópia limpa do Lab. ~12 min. <b>Novo no topo: DC6 · Um só Azu, os toques e o mapa completo</b>; logo abaixo DC5 · Mostrar sem tapar e DC4 · O Guia vivo e o mostrar.</p>
 <div class="legend"><span><span class="t t-new">NOVO</span> contorno verde = ainda não viste, decide agora</span><span><span class="t t-seen">Visto</span> cinzento escuro = decidido</span><span><span class="t t-old">Substituído por …</span> = vencido, fica para explicar</span><span><span class="t t-rec">FINAL</span> = o print a construir</span></div>
 
 
-<section id="dc5" style="border:3px solid #1f9d55;border-radius:16px;padding:6px 18px 18px;margin:18px 0 30px;background:#fbfaf6">
-<h1 style="margin-top:12px">DC5 · Mostrar sem tapar <span class="t t-new">NOVO · decide agora</span></h1>
+<section id="dc6" style="border:3px solid #1f9d55;border-radius:16px;padding:6px 18px 18px;margin:18px 0 30px;background:#fbfaf6">
+<h1 style="margin-top:12px">DC6 · Um só Azu, os toques e o mapa completo <span class="t t-new">NOVO · decide agora</span></h1>
+<p class="lead">Os teus 9 comentários de 10 dez: o lugar vazio, o rasto, um só Azu na app, os toques, sentado nas imagens, a moldura do zoom, o 3D e o contrato da mascote; e o pedido maior: as 4 dimensões de todas as funções e os conflitos entre elas. Maquetas numa cópia limpa do Lab (peças da tab App), Playful claro onde o Azu anda, Premium claro no resto; movimento em tiras. ~12 min.</p>
+
+<div class="bell"><b>🔔 Para decidir (DC6)</b><ul>
+<li><b>DC-190 · Lugar vazio = o símbolo IA</b>: quando o Azu sai, o botão fica com o aro e o ✦ da app em tinta 45 % (o mesmo ✦ do botão IA da barra e do fim da visita sem mascote). → <b>Recomendado: sim</b>; substitui o aro tracejado (DC-170).</li>
+<li><b>DC-191 · Rasto ao andar</b> → <b>Recomendado: um cometa curto</b> dourado atrás do Azu (≤ 60 pt, some em 0,25 s, a mesma luz do Guia vivo e da frase); na Playful, mais 3 linhas de movimento e uma nuvem de pó só no salto. Nada fica no ecrã. Reduzir movimento: sem rasto.</li>
+<li><b>DC-192 · Um só Azu na app</b> → <b>Recomendado</b>: o Azu está num só sítio de cada vez; todos os outros sítios dele mostram o ✦. Ao tocar no ✦ da barra principal, o painel do guia cresce do ✦ e o Azu salta de casa (na parede) para a cabeça do painel; o ✦ da barra fica <b>aceso como Selecionado</b> e fecha o painel (melhor do que um botão inerte: continua a ser o controlo de sair).</li>
+<li><b>DC-193 · Os toques</b> → <b>Recomendado</b>: o Azu fora é o próprio botão (os mesmos toques); o lugar vazio também (tocar = ❚❚, e a pausa traz o Azu de volta: um só significado, e chama-o). Toque longo (0,35 s) pega nele; largado a ≤ 2 cm do centro do botão salta para dentro; noutro sítio fica lá até ao fim do lugar (sobre palavras, desliza para o lugar livre mais perto). Um arrastar sem toque longo rola o cartão, como sempre. Tabela abaixo.</li>
+<li><b>DC-194 · Sentado na imagem</b> → <b>Recomendado</b>: (a) sentado na borda de cima da imagem, pernas penduradas por cima da imagem (joelhos, canelas, pés), no ponto da borda mais perto da coisa e nunca por cima dela; substitui o «atrás da borda do bloco» (DC-171 a). Pede uma pose nova no contrato (<code>sit_on</code>).</li>
+<li><b>DC-195 · Sem pose sentada</b> → <b>Recomendado</b>: de pé ao lado da imagem, encostado à borda do ecrã do lado da coisa, a olhar e a apontar (as poses <code>idle</code> + <code>point</code>, que todas as mascotes têm). Fica o recurso automático.</li>
+<li><b>DC-196 · Moldura do zoom</b> → <b>Recomendado</b>: os cantos mantêm a forma do pormenor (quadrado, vertical, horizontal); o zoom é um só fator (nunca deforma) = o menor de 80 % da largura ÷ largura do pormenor, 80 % da altura ÷ altura, e 4×. <b>Pequeno</b> = o pormenor ocupa menos de 1/3 da imagem nos dois lados, ou o seu lado menor tem menos de 60 pt (~1 cm).</li>
+<li><b>DC-197 · 3D e parede</b> → <b>Recomendado</b>: Premium: o Azu fica em casa (o canto), olha para o ponto; Playful: vai para o lugar livre mais perto do ponto, a olhar para lá, sem tapar o modelo, as regiões, as etiquetas, o On tap nem o painel. O farol dourado sai: o ponto ganha os mesmos cantos de câmara (substitui o farol da DC-177/178).</li>
+<li><b>DC-198 · Contrato da mascote</b> → <b>Recomendado: a mistura</b>: (a) uma lista fixa de poses com nome (o autor dá uma por linha; zero cliques quando os nomes já batem, como nos 5 modelos de hoje) + (b) Humanoid opcional (enche as poses que faltam com a biblioteca da app) + (c) a interface é da app, nunca do autor. Falta uma pose → o recurso + aviso, nunca bloqueia. O mesmo contrato para 2D (uma imagem por pose).</li>
+<li><b>DC-199 · Os conflitos</b> → <b>Recomendado</b>: a ordem de prioridade única abaixo (o visitante → o painel aberto → o guia a falar → o guia a mostrar → a oferta → o resto), com as 6 regras novas da matriz.</li>
+</ul></div>
+
+<h2>1 · O lugar vazio · Versão recomendada (Playful)</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_seat.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> O Azu está sentado na imagem; o Mini e o item Guia da barra ficam sem ele. <b>b · ✦ em tinta</b> <span class="t t-rec">RECOMENDADO</span> · a · aro tracejado (DC-170) · c · ✦ dourado. Em cima o Mini e a barra; em baixo os ecrãs inteiros.</figcaption></figure></div>
+<ul>
+<li>O ✦ já é o sinal do guia sem figura na app (botão IA da barra principal, fim da visita com a mascote desligada, dica sem mascote): o lugar vazio passa a dizer «o guia está ali fora».</li>
+<li>Em tinta 45 %, não dourado: o dourado é CTA e chamaria o toque para o sítio errado; o aro do botão (tempo da visita) continua a correr.</li>
+<li>Elemento: estado novo do Botão avatar da tab App, «Out» (sem cara, com o ✦); o Mini, o item Guia e a cabeça do painel herdam-no.</li>
+</ul>
+
+<h2>2 · O rasto ao andar · Versão recomendada</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_trail_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Azu · sair com cometa» (Playful): salta (3 linhas de movimento + pó) → sobe pela borda do ecrã com o cometa curto → pousa (o cometa a sumir) → sentado, nada fica. <span class="t t-rec">RECOMENDADO</span> Em baixo, o mesmo instante: a · linha tracejada (DC5, não) · <b>b · cometa</b> · c · só linhas de movimento.</figcaption></figure></div>
+<ul>
+<li>Cometa: um traço de luz dourada atrás dele, no máximo ~60 pt, a desvanecer em 0,25 s; a mesma linguagem do contorno do Guia vivo (DC-151) e da frase (DC-175): «o cometa = o guia».</li>
+<li>Playful: só no salto e na aterragem, 3 linhas de movimento à mão + uma nuvem de pó (0,2 s). Premium: só o cometa (na parede, onde anda nos dois estilos).</li>
+<li>Reduzir movimento: não anda (esmaece), sem rasto. Poupança/Calmo: cometa sim, linhas não.</li>
+<li>Unity: o cometa = um <code>VisualElement</code> com <code>Painter2D</code> (<code>strokeGradient</code>) a seguir os últimos pontos do caminho; as linhas e o pó = 2 sprites do Estilo. Custo ínfimo.</li>
+</ul>
+
+<h2>3 · Um só Azu em toda a app</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_one_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Ecrã principal: tocas no ✦ da barra → o painel do guia cresce do ✦ → o Azu salta de casa para a cabeça do painel (a casa fica vazia) → o ✦ da barra fica Selecionado; tocar nele fecha e o Azu volta para casa. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_one_opts.jpg" alt="" style="width:100%;max-width:1000px;border-radius:10px"><figcaption style="max-width:none">O ✦ da barra com o painel aberto: <b>b · Selecionado, fecha o painel</b> <span class="t t-rec">RECOMENDADO</span> · a · inerte, meio cinzento (a tua ideia: deixa um botão que não faz nada, e o painel perde o controlo de sair que está à mão) · c · hoje (o ✦ como está).</figcaption></figure></div>
+<table><tr><th>Onde aparece a cara ou a figura do Azu</th><th>Elemento (tab App / dono)</th><th>Com o Azu noutro sítio</th></tr>
+<tr><td>Casa na parede (ecrã principal)</td><td>figura · <code>MascotFigureView</code> (Guia)</td><td>vazia (sem marca: a parede é o mundo)</td></tr>
+<tr><td>✦ da barra principal</td><td>botão de ação «menu» · barra da app (AppShell)</td><td>é sempre o ✦ (nunca a cara): o sinal do guia</td></tr>
+<tr><td>Cabeça do painel do guia (após o herói, a flutuar, sobre o Mini)</td><td>Botão avatar M · <code>GuidePanelView</code></td><td>✦ (lugar vazio)</td></tr>
+<tr><td>Botão Guia a flutuar (meio ecrã)</td><td>Botão avatar M · <code>CardGuideButton</code></td><td>✦</td></tr>
+<tr><td>Item Guia da barra do cartão</td><td>Botão avatar S · barra do cartão</td><td>✦</td></tr>
+<tr><td>Mini do guia</td><td>Botão avatar S · <code>GuideMiniFace</code></td><td>✦</td></tr>
+<tr><td>Assinatura da oferta</td><td>tinta + ✦ (DC-72) · <code>CardAskOfferView</code></td><td>já é ✦: fica</td></tr>
+<tr><td>Bolha (conversa)</td><td><code>TsBubble</code> do guia</td><td>sem cara: fica</td></tr>
+<tr><td>Parede RA (o Azu a andar)</td><td>figura no contentor do mundo</td><td>é o próprio Azu</td></tr>
+</table>
+<ul>
+<li><b>A regra</b>: um dono só sabe onde está o Azu agora (<code>MascotPresence</code>, Guia: casa · botão X · fora · parede); cada sítio pergunta-lhe e mostra a cara ou o ✦. Nunca duas caras ao mesmo tempo no ecrã.</li>
+<li>Prioridade de quem fica com ele: o painel aberto › o que está a mostrar › o Mini › o botão a flutuar › a casa.</li>
+<li>Mascote desligada (7.1): todos os sítios mostram o ✦ (como hoje no fim da visita).</li>
+</ul>
+
+<h2>4 · Os toques · Versão recomendada</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_drag_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Azu · arrastar»: toque longo no Azu (sobe 1,08× + sombra) → arrasta (aparece a zona de 2 cm à volta do botão) → dentro da zona o aro do botão acende → largas: salta para dentro num arco. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<table><tr><th>Elemento</th><th>Toque</th><th>Toque longo (0,35 s)</th><th>Arrastar</th><th>Largar</th></tr>
+<tr><td>Botão avatar com o Azu (Mini, item Guia, a flutuar, cabeça do painel)</td><td>parado: abre o painel · a falar ou a mostrar: ❚❚ · em pausa: ▶ (DC-65, já existe)</td><td>Playful: pega no Azu · Premium: = toque</td><td>só depois do toque longo: o Azu sai com o dedo</td><td>—</td></tr>
+<tr><td>Lugar vazio ✦</td><td>= o botão: ❚❚ / ▶; a pausa traz o Azu de volta (arco)</td><td>= toque</td><td>—</td><td>é a zona de largar</td></tr>
+<tr><td>Azu fora (no cartão)</td><td>= o botão dele: ❚❚ / ▶</td><td>pega nele</td><td>segue o dedo; o cartão não rola; a voz continua</td><td>≤ 2 cm do centro do botão: salta para dentro · noutro sítio: fica até ao fim do lugar · sobre palavras: desliza para o lugar livre mais perto</td></tr>
+<tr><td>Azu em casa na parede</td><td>«Tap on the mascot» (7.1.4, como hoje)</td><td>pega nele</td><td>segue o dedo no plano da parede</td><td>fica lá (a casa nova até sair da parede) · perto da casa: volta</td></tr>
+<tr><td>✦ da barra principal</td><td>abre / fecha o painel do guia</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<ul>
+<li>Sem dois significados: o toque é sempre o do botão (o Azu fora é o botão); o arrastar sem toque longo é sempre rolar.</li>
+<li>2 cm = 0,79 polegada × dpi do aparelho (Unity <code>Screen.dpi</code>; ~125 pt num telemóvel). Reduzir movimento: o salto para dentro é um esmaecer.</li>
+<li>Ensina-se uma vez: na 1.ª saída do Azu, a mão faz o gesto (toque longo + arrastar) com a etiqueta «Drag me home» (palavra nova em 7.5).</li>
+</ul>
+
+<h2>5 · Sentado nas imagens · onde para · o que tapa</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_sit.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Medido (pt² da figura por cima da imagem; linhas de texto tapadas): <b>a · sentado na borda da imagem, pernas penduradas</b> ~440 pt² (só as pernas, 22 pt de altura), 0 linhas <span class="t t-rec">RECOMENDADO</span> · b · de pé, encostado ao ecrã, a apontar (o recurso, DC-195): até ~2 060 pt² da caixa sobre a ponta da imagem, 0 linhas · c · atrás da borda do bloco (DC5): ~520 pt² da caixa, mas não parece sentado. Em cima o pormenor; em baixo os ecrãs inteiros.</figcaption></figure></div>
+<ul>
+<li>(a) as ancas na borda de cima da imagem, uma sombra de contacto curta; por cima da imagem só as pernas (as medidas na imagem); nunca sobre o pormenor nem sobre palavras.</li>
+<li>Escolhe o ponto da borda mais perto do pormenor, sem tapar os cantos; perto do canto da imagem vira-se para dentro.</li>
+<li>(b) quando a mascote não tem a pose <code>sit_on</code>, ou a borda não tem lugar livre: de pé fora da imagem, meio corpo para lá da borda do ecrã, a olhar e a apontar para a coisa.</li>
+<li>Os modelos de hoje têm pernas de um só osso (sem joelho): o <code>sit_on</code> precisa de joelhos (Humanoid) ou de uma imagem própria; até lá, (b).</li>
+</ul>
+
+<h2>6 · Moldura do zoom · mantém a forma do pormenor</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_zoom_shapes.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Três pormenores pequenos: quadrado · vertical · horizontal. Em cima os cantos no pormenor; em baixo depois do zoom: os cantos continuam com a forma do pormenor, maiores, e a imagem cresce por igual (nunca deforma). <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<ul>
+<li>Fator do zoom = mín(0,8 × largura da imagem ÷ largura do pormenor, 0,8 × altura ÷ altura, 4). O lado que manda é o que enche primeiro; o outro fica com imagem à volta.</li>
+<li>Os cantos seguem o pormenor depois do zoom (não vão para a borda da imagem): muda a DC-174 «os cantos vão à borda».</li>
+<li>«Pequeno» (pede zoom): o pormenor ocupa menos de 1/3 da largura <b>e</b> menos de 1/3 da altura da imagem, ou o seu lado menor tem menos de 60 pt (~1 cm). Senão, só os cantos.</li>
+<li>Unity: <code>ZoomPanRule</code> (já é um só fator, 1-4×) + <code>CardShowMark</code> põe os cantos na região já transformada.</li>
+</ul>
+
+<h2>7 · No 3D e na parede · Versão recomendada</h2>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_3d.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> O arco 3D na parede do Lab. <b>Premium</b>: o Azu fica em casa, no canto, a olhar; o ponto com cantos de câmara · <b>Playful</b>: o Azu no lugar livre mais perto do ponto, a olhar para lá, sem tapar o modelo nem as etiquetas · antes (DC5): o farol dourado tapava o ponto. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<ul>
+<li>Lugar livre = fora da caixa do modelo, das regiões, das etiquetas do ponto, do On tap, do painel e da barra; o mais perto do ponto; a olhar para ele (o <code>look</code> do contrato).</li>
+<li>O farol sai em todo o lado (3D, marcador na parede): o ponto leva os cantos (mesmo elemento do cartão), 44 pt quando é só um ponto. Fora do ecrã continua o Guiar na borda.</li>
+<li>Reduzir movimento: o Azu aparece já no lugar; os cantos sem crescer.</li>
+</ul>
+
+<h2>8 · O contrato da mascote (Editor 7.1.1)</h2>
+<p class="ids">Já existe: os 5 modelos do Lab têm as mesmas 12 poses com nome (idle, talk, listen, think, point, walk, wave, celebrate, shrug, whisper, sit, knock), as bocas Blink · Open · Wide · Round e os ossos head e body; o Import do Lab já verifica isto (<code>mascot/azu3d.js</code> <code>check</code>, estudo <code>_3.7</code> §1). Falta: o que é obrigatório, o recurso de cada uma, a linha no Editor e o 2D.</p>
+<table><tr><th>Opção</th><th>Como</th><th>Bom</th><th>Mau</th></tr>
+<tr><td><b>a · lista de poses</b></td><td>o autor dá um clip (3D) ou uma imagem (2D) por linha</td><td>simples; serve 2D e 3D; sem código</td><td>cada mascote nova traz todas as poses</td></tr>
+<tr><td><b>b · esqueleto Humanoid</b></td><td>Unity Mecanim Humanoid (Avatar, <code>HumanBodyBones</code>): as animações da app mexem qualquer esqueleto humano</td><td>a app traz as poses; trocar de mascote é só o modelo</td><td>só bípedes com joelhos e cotovelos; os nossos modelos de um só osso por perna não servem; o azulejo nunca</td></tr>
+<tr><td><b>c · interface de funções</b></td><td>a app chama <code>Say</code>, <code>PointAt</code>, <code>Walk</code>…; o autor implementa</td><td>livre</td><td>pede código ao autor (o Editor é sem código)</td></tr>
+<tr><td><b>Recomendado: a + b + c, cada uma no seu lugar</b></td><td>(c) é a interface da app, fixa (<code>_3.7</code> §1); (a) são as linhas do Editor; (b) enche sozinho as linhas vazias num modelo Humanoid</td><td>zero cliques quando os nomes batem; uma mascote só com idle já funciona (com recursos)</td><td>—</td></tr>
+</table>
+<p class="ids">Unity (verificado no projeto): <code>AnimatorOverrideController</code> existe (troca os clips de um controlador base, estado a estado) e <code>HumanBodyBones</code> também. Pesquisa: Rive (state machine com entradas: o mesmo papel dos nomes), Live2D Cubism (motions + parâmetros de boca), Duolingo (Rive, um estado por emoção), sprite sets (uma imagem por pose) — todos cabem como «fontes» do mesmo contrato (<code>_3.7</code> §1-2).</p>
+<table><tr><th>Pose (nome)</th><th>Obrigatória?</th><th>Quem a usa</th><th>Se faltar (recurso + aviso)</th></tr>
+<tr><td>idle</td><td>sim (a única)</td><td>tudo</td><td>— (sem ela a mascote não entra: a imagem parada faz de idle)</td></tr>
+<tr><td>talk · bocas Open/Wide/Round</td><td>recomendada</td><td>a falar</td><td>a cara cresce com a voz (DC-83)</td></tr>
+<tr><td>look (ossos head + body)</td><td>recomendada</td><td>olhar para a coisa, Premium</td><td>vira-se (espelho) para o lado da coisa</td></tr>
+<tr><td>point</td><td>recomendada</td><td>mostrar, parede, 3D, recurso de pé</td><td>olha (look)</td></tr>
+<tr><td>walk</td><td>recomendada</td><td>parede, 3D</td><td>desliza com o cometa</td></tr>
+<tr><td>hop (salto)</td><td>opcional</td><td>sair e voltar ao botão</td><td>arco da imagem parada (o <code>azJump</code> de hoje)</td></tr>
+<tr><td>sit_edge (atrás da borda, braços por cima)</td><td>opcional</td><td>espreitar um bloco</td><td>de pé na borda do ecrã</td></tr>
+<tr><td><span class="new">sit_on (pernas penduradas)</span></td><td>opcional · novo</td><td>sentado na imagem (DC-194)</td><td>de pé na borda do ecrã (DC-195)</td></tr>
+<tr><td>listen · think</td><td>opcional</td><td>gravador, a pensar</td><td>idle + o Guia vivo do painel</td></tr>
+<tr><td>wave · celebrate · shrug · whisper · knock</td><td>opcional</td><td>gestos (7.1.5)</td><td>o diretor salta o gesto (já faz)</td></tr>
+</table>
+<ul>
+<li>Nunca bloqueia: cada pose em falta é um aviso na linha e um item na revisão «Antes de publicar» (como as licenças); a app usa o recurso.</li>
+<li>Pré-visualização por linha: ▶ toca a pose na mascote, no estilo atual (o «Try» de 7.1.5).</li>
+<li>2D: a mesma lista, uma imagem (ou tira de imagens) por pose; look = espelho; bocas = 3 imagens (fechada, aberta, redonda).</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g6_final.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-rec">FINAL</span> Playful: o Azu sentado na imagem, o ✦ no Mini e na barra, o pormenor com cantos · Premium: o Mini olha, cantos · ecrã principal: o Azu na cabeça do painel, o ✦ Selecionado.</figcaption></figure></div>
+
+<h2>O mapa · todas as funções × 4 dimensões</h2>
+<p class="ids">Uma linha por função de «Visitar um lugar» + Guia no lugar (DC1..DC6). Unity: ✅ feito (bloco) · ◐ parte · ○ por fazer. Camadas de dados: F framework → A app (<code>app/*.json</code>) → P parede/lugar (<code>places/&lt;id&gt;.json</code>) → V visitante.</p>
+<table><tr><th>Função</th><th>Design (onde · como)</th><th>Editor (nó · o autor decide · omissão)</th><th>Código (dono · peça · tab App vs domínio)</th><th>Dados</th><th>Unity</th></tr>
+<tr><td>Herói</td><td>imagem enche; parallax; palavras sobem</td><td>4.1 Card · herói · altura Half</td><td>Card · <code>HeaderBlockView</code>, <code>HeroWordsOnPicture</code></td><td>F alturas · P <code>card.hero</code></td><td>✅ (U-DC8 altura)</td></tr>
+<tr><td>Secções + blocos</td><td>Guia · Sobre · Histórias · Média · Jogos · Visitar</td><td>4.2 Sections · 4.3 Blocks</td><td>Card · <code>BlockStackBuilder</code></td><td>F ordem · A <code>card</code> · P <code>card.blocks[]</code></td><td>✅</td></tr>
+<tr><td>Barra do cartão (item Guia aceso)</td><td>1.º item = Botão avatar S</td><td>4.6 Card Controls · Bar</td><td>Card · <code>NavBarView</code>/<code>NavBarRule</code> · Botão avatar = tab App</td><td>A <code>card.nav</code></td><td>✅ U-DC8</td></tr>
+<tr><td>Faixa do topo</td><td>A 36 → 0 % (DC-183)</td><td>— (sem linha: fixa)</td><td>Card · <code>PageTopBar</code></td><td>F</td><td>✅</td></tr>
+<tr><td>Botão avatar</td><td>cara + aro + selo; S/M/L</td><td>1.2.4 Components · Avatar button</td><td>tab App · <code>TsAvatarButton</code></td><td>F tokens</td><td>✅ U-DC5</td></tr>
+<tr><td>Botão Guia a flutuar</td><td>meio ecrã, em baixo à esquerda</td><td>4.6 · The Guide button</td><td>Card · <code>CardGuideButton</code></td><td>A <code>card.half_button</code></td><td>✅ U-DC8</td></tr>
+<tr><td>Painel do guia (3 sítios)</td><td>após o herói · a flutuar · sobre o Mini</td><td>4.3 The guide on a card · 7.1 The guide's panel</td><td>Guia · <code>GuidePanelView</code> + AppShell <code>GuidePanelHost</code></td><td>A <code>guide.json › ask</code></td><td>✅ U-DC8</td></tr>
+<tr><td>Barra de perguntar · Enviar</td><td>caixa da tab App, 1-3 linhas, avião</td><td>7.5 Ask · palavra <code>ask_bar_ph</code></td><td>tab App · campo + ícone</td><td>A palavras</td><td>✅ U-DC6</td></tr>
+<tr><td>Gravador de voz + véu</td><td>dourado; véu vivo (DC-155)</td><td>1.2.4 Voice recorder</td><td>tab App · Voice recorder</td><td>F</td><td>◐ véu vivo ○</td></tr>
+<tr><td>Conversa</td><td>bolhas, últimas 6</td><td>7.5</td><td>Guia · <code>GuideThread</code> + <code>TsBubble</code></td><td>V sessão</td><td>✅ U-DC9</td></tr>
+<tr><td>Contexto + perguntas sugeridas</td><td>«You're looking at…», até 3</td><td>3.3.6 Questions about it · 3.3.7 · 7.5</td><td>Guia · <code>AskContextRule</code>, <code>SuggestedAsksRule</code></td><td>A <code>ask.generic_asks</code> · P <code>asks[]</code></td><td>✅ U-DC8</td></tr>
+<tr><td>Mini do guia</td><td>cápsula; ⌃ volta ao chat</td><td>1.2.4 Mini · 7.1</td><td>Guia · <code>GuideMiniFace</code>, <code>GuideMiniRule</code></td><td>F</td><td>✅ U-DC9</td></tr>
+<tr><td>Oferta leve (card.ask)</td><td>bolha do botão Guia</td><td>7.4 The mascot speaks up</td><td>Guia <code>GuideAskOfferRule</code> · AppShell <code>CardAskOfferView</code></td><td>A ritmo 7.4 · V contagem</td><td>✅ U-DC10</td></tr>
+<tr><td>Mostrar (bloco, foto, galeria)</td><td>barra dourada · cantos · rolar</td><td>7.2 Focus</td><td>Guia <code>GuideShowRule</code> · Card <code>CardShowMark</code></td><td>A <code>focus</code> · P <code>cues[].region</code></td><td>◐ anel → cantos ○</td></tr>
+<tr><td>Guia vivo</td><td>cometa no contorno + luzes</td><td>1.2.7 Panel Live · 1.2.10 Aurora</td><td>tab App · estado Live (<code>TsHalo</code>, <code>RimSweep</code>)</td><td>F</td><td>○ (spike tablet)</td></tr>
+<tr><td>Leitura acesa</td><td>faixa contínua, cometa de 6</td><td>7.1.3 Highlight</td><td>tab App · <code>TsReadAlong</code></td><td>A <code>speech</code></td><td>○ (⚠ OK teu)</td></tr>
+<tr><td>Cantos + zoom</td><td>forma do pormenor, 1-4×</td><td>7.2 Into pictures</td><td>Card · <code>CardShowMark</code> + <code>ZoomPanRule</code></td><td>F «pequeno», tempos</td><td>○</td></tr>
+<tr><td>A mão navega</td><td>passos do visitante, ≤ 3</td><td>7.2 The tour's movement</td><td>Guia <code>ShowPathRule</code> · tab App <code>DemoHandView</code></td><td>F tempos</td><td>○</td></tr>
+<tr><td><span class="new">Azu fora (Playful)</span></td><td>salta, cometa, senta-se na imagem</td><td>7.1.4 On the card (por Estilo)</td><td>Guia · <code>AzuPlacement</code> + <code>MascotFigureView</code></td><td>A <code>mascot.on_card</code></td><td>○</td></tr>
+<tr><td><span class="new">Lugar vazio ✦</span></td><td>Botão avatar estado Out</td><td>— (passivo)</td><td>tab App · <code>TsAvatarButton</code></td><td>F</td><td>○</td></tr>
+<tr><td><span class="new">Um só Azu</span></td><td>um sítio de cada vez</td><td>— (regra)</td><td>Guia · <code>MascotPresence</code> (novo)</td><td>V sessão</td><td>○</td></tr>
+<tr><td><span class="new">Arrastar o Azu</span></td><td>toque longo, zona de 2 cm</td><td>7.1.4 Tap on the mascot</td><td>Guia · <code>MascotPresence</code> + <code>AzuPlacement</code></td><td>F 2 cm, 0,35 s</td><td>○</td></tr>
+<tr><td>Visita (passos, legendas)</td><td>Mini + legendas</td><td>3.3.7 Guide script · 7.2</td><td>Guia · <code>TourRunner</code>, <code>TourCaption</code></td><td>P <code>tour.steps[]</code></td><td>✅</td></tr>
+<tr><td>Ponto no 3D</td><td>o modelo vira + cantos; Azu (DC-197)</td><td>4.3 › 3D Model · 7.2</td><td>Média (domínio próprio)</td><td>P <code>points[]</code></td><td>○ (Média)</td></tr>
+<tr><td>Guia na parede RA</td><td>anda no plano; cantos; borda</td><td>2.5 In the world · 7.1 In the world</td><td>Contentor do mundo · <code>EdgeGuideRule</code></td><td>A <code>azu.world</code></td><td>◐ borda ✅</td></tr>
+<tr><td>Marcador sempre guiado</td><td>Selecionado; borda + seta</td><td>2.5</td><td>Parede · <code>EdgeGuideRule</code>, <code>EdgeIndicatorView</code></td><td>F</td><td>✅</td></tr>
+<tr><td>Lugar pobre</td><td>cabeça + 2 genéricas</td><td>—</td><td>Guia (frases)</td><td>A genéricas</td><td>✅ U-DC9</td></tr>
+<tr><td><span class="new">Contrato da mascote</span></td><td>poses com nome + recursos</td><td>7.1.1 Who and look › Poses</td><td>Guia · <code>MascotProfile</code> + <code>MascotContract</code> (novo)</td><td>F lista · A <code>mascot.catalog[]</code></td><td>◐ (<code>MascotProfile</code>)</td></tr>
+<tr><td>Reduzir movimento · poupança</td><td>cada movimento tem a versão parada</td><td>1.2.5 Effects · Settings</td><td>tab App · porta do movimento</td><td>V</td><td>✅ base</td></tr>
+</table>
+<p class="ids"><b>Lacunas</b>: sem nó no Editor — o lugar vazio, um só Azu e a faixa do topo (passivos: ficam sem linha, de propósito); sem dono de código — <code>MascotPresence</code> e <code>MascotContract</code> (novos, Guia); dois donos — a cara da mascote hoje vive em <code>TsAvatarButton</code> e em <code>MascotFigureView</code> (fica: o botão desenha, o <code>MascotProfile</code> diz qual; o <code>MascotPresence</code> diz onde); a oferta dividida Guia/AppShell (regra no Guia, vista no AppShell: fica, decidido na DC-74).</p>
+
+<h2>Matriz de conflitos · quem ganha</h2>
+<p class="ids">A ordem única (<span class="new">DC-199</span>): <b>o visitante</b> (o toque dele) › <b>o painel aberto</b> › <b>o guia a falar</b> › <b>o guia a mostrar</b> › <b>a oferta</b> › o resto (Guia vivo em repouso, ideias). Movimento: Reduzir movimento › Calmo/poupança › Estilo.</p>
+<table><tr><th>Conflito</th><th>Compete por</th><th>Quem ganha</th><th>Premium · Playful</th><th>Regra</th></tr>
+<tr><td>Azu fora × Mini ⌃ × painel aberto</td><td>o Azu (um só)</td><td>⌃ ou painel aberto: o Azu volta para a cabeça do painel; o mostrar acaba</td><td>Premium não sai · Playful volta num arco</td><td>nova</td></tr>
+<tr><td>Azu fora × lugar vazio × pausa</td><td>gesto</td><td>tocar no ✦ = ❚❚; a pausa traz o Azu (um só significado)</td><td>igual</td><td>nova (DC-193)</td></tr>
+<tr><td>Azu fora × oferta «card.ask»</td><td>tempo, espaço</td><td>sem oferta enquanto o guia fala ou mostra</td><td>igual</td><td>DC-48</td></tr>
+<tr><td>Mão a navegar × visitante a rolar/tocar</td><td>gesto</td><td>o visitante: salta para o fim</td><td>igual</td><td>DC-179</td></tr>
+<tr><td>Zoom do guia × pinch do visitante (<code>ZoomPanSurface</code>)</td><td>a imagem</td><td>o visitante: o zoom do guia acaba, os cantos ficam no sítio que ele vê</td><td>igual</td><td>nova</td></tr>
+<tr><td>Arrastar o Azu × rolar o cartão</td><td>gesto</td><td>só o toque longo pega no Azu; arrastar sem ele rola</td><td>Premium não arrasta no cartão</td><td>nova (DC-193)</td></tr>
+<tr><td>Leitura acesa × legendas × bolha</td><td>a frase no ecrã</td><td>a frase acende onde está o texto à vista: no bloco se está à vista; senão nas legendas; a bolha só na conversa</td><td>igual</td><td>nova</td></tr>
+<tr><td>Guia vivo (cometa) × CTA do botão × Reduzir movimento × poupança</td><td>movimento</td><td>Reduzir movimento: o CTA parado; poupança: cometa só em estados ativos</td><td>Playful com ✦ na cabeça</td><td>DC-154</td></tr>
+<tr><td>Cometa do rasto × cometa do contorno</td><td>a atenção</td><td>enquanto o Azu voa, o contorno para (um movimento de cada vez)</td><td>igual</td><td>nova</td></tr>
+<tr><td>Azu na parede × marcadores × painel aberto × On tap × Guiar na borda</td><td>espaço no ecrã</td><td>a escada do mundo: painel aberto › Azu › marcadores; o Azu nunca sobre o On tap; fora do ecrã → borda</td><td>andam os dois</td><td>DC-178 + escada (WC)</td></tr>
+<tr><td>Um só Azu × ✦ da barra principal × botão Guia a flutuar</td><td>a cara</td><td><code>MascotPresence</code>: painel › mostrar › Mini › flutuar › casa</td><td>igual</td><td>nova (DC-192)</td></tr>
+<tr><td>Faixa do topo × botões da página rolada</td><td>o topo</td><td>A de hoje (36 → 0 %)</td><td>igual</td><td>DC-183</td></tr>
+<tr><td>Azu sentado × cantos do pormenor</td><td>espaço na imagem</td><td>os cantos: o Azu escolhe outro ponto da borda ou vai para o recurso</td><td>só Playful</td><td>nova</td></tr>
+<tr><td>Gravador (véu) × Azu fora</td><td>o Azu, a voz</td><td>o visitante fala: o Azu volta para a cabeça do painel (ouve)</td><td>igual</td><td>nova</td></tr>
+</table>
+
+<h2>DC6 · No Editor</h2>
+<ul>
+<li>Por omissão zero cliques novos: o lugar vazio, um só Azu, o rasto e os toques são regras da app (sem linha).</li>
+<li>Uma linha nova: 7.1.1 › <b>Poses</b>, uma linha por pose do contrato, preenchida sozinha pelos nomes do modelo; ▶ em cada uma; aviso quando falta.</li>
+<li>7.1.4 › Tap on the mascot ganha «Long press: pick up» (On por omissão; Off = sem arrastar).</li>
+</ul>
+<div class="tree">0 · Editor tools ▸ · 1 · App ▸ · 2 · Marker Config ▸ · 3 · Places ▸ · 4 · Detail Card ▸ · 5 · Library ▸ · 6 · Experiences ▸
+7 · Guide ▾
+  7.0 Media ▸
+  7.1 The mascot ▾
+    7.1.1 Who and look ▾
+      Who · Character · Model · Props · Model tools (LAB)
+      <span class="new">Poses (the contract): idle · talk · look · point · walk · hop · sit_edge · sit_on · listen · think · gestures — each: its clip / picture · ▶ · a warning when missing (the fallback named)</span>
+    7.1.2 ▸ · 7.1.3 ▸
+    7.1.4 Manner and moments ▾
+      Size · Liveliness · … · On the card (DC5)
+      <span class="chg">Tap on the mascot · Try — + Long press: pick up (On · Off)</span>
+    7.1.5 ▸ · 7.1.6 ▸
+  7.2 The tour ▾
+    Focus ▾ <span class="chg">Into pictures: Corners, zoom when small (the frame keeps the detail's shape)</span>
+  7.3 ▸ · 7.4 ▸ · 7.5 ▸ <span class="chg">(+ palavra «Drag me home»)</span> · 7.6 ▸
+8 · Languages &amp; Terms ▸ · 9 · Publish ▾
+  9.7 Before a build ▾ <span class="chg">+ the mascot's missing poses (warnings)</span></div>
+
+<h2>DC6 · No código</h2>
+<ul>
+<li><code>MascotPresence</code> (novo, Guia, puro): onde está o Azu agora (casa · botão · fora · parede) e quem tem prioridade; os botões e a figura leem-no.</li>
+<li><code>MascotContract</code> (novo, Guia, puro): a lista de poses, obrigatórias, recursos; o <code>MascotProfile</code> passa a dizer qual o clip de cada pose; no Unity um controlador base + um <code>AnimatorOverrideController</code> por mascote.</li>
+<li><code>TsAvatarButton</code> (tab App): estado Out (o ✦); <code>AzuPlacement</code> ganha «sentado na imagem» e o lugar livre no 3D; <code>CardShowMark</code> põe os cantos na região já com zoom.</li>
+</ul>
+<div class="tree">TileStories/Assets/Framework/
+  AppShell/ ▸ · Card/Runtime/Sheet/Screen/<span class="chg">CardShowMark.cs</span> · Wall/ ▸ · …
+  Guide/Runtime/
+    Mascot/ MascotProfile.cs <span class="chg">(o clip de cada pose)</span> · <span class="new">MascotContract.cs</span> · <span class="new">MascotPresence.cs</span> · <span class="new">AzuPlacement.cs</span> (DC5)
+    Mascot/Screen/ <span class="chg">MascotFigureView.cs (poses, arrastar)</span> · GuideCapsule.cs
+  Services/Runtime/Ui/Components/
+    Buttons/<span class="chg">TsAvatarButton.cs (estado Out)</span>
+proj_guides/_4.2_TileStories_Lab/lab_src/src/
+  mascot/ <span class="chg">azu3d.js (AZ3D_CLIPS → o contrato com obrigatórias e recursos)</span> · <span class="chg">placement.js (sentado na imagem)</span> · <span class="chg">peek.js</span>
+  world/ <span class="chg">guide-button.js (azJump com cometa; ✦ no lugar vazio)</span></div>
+
+<h2>DC6 · Nos dados</h2>
+<ul>
+<li><b>Framework</b>: a lista de poses e os recursos (<code>MascotContract</code>); 2 cm, 0,35 s, 60 pt, 1/3, 80 %, 4×; o cometa (60 pt, 0,25 s).</li>
+<li><b>App</b> <code>app/guide.json › mascot.catalog[] {id, model, poses{&lt;pose&gt;: clip}}</code>: vazio = o clip com o mesmo nome no modelo; <code>mascot.pick_up</code> (true).</li>
+<li><b>Visitante</b>: nada guardado (onde largou o Azu vale até ao fim do lugar, na sessão).</li>
+</ul>
+<div class="tree">Assets/
+  Framework/Guide/Runtime/Mascot/<span class="new">MascotContract.cs</span> (lista, só leitura)
+  Apps/LivingRoom/Data/app/ <span class="chg">guide.json › mascot.catalog[].poses · mascot.pick_up</span>
+  Content/Media/… (os modelos e as imagens das poses: registos em Data/media)</div>
+
+<h2>DC6 · O que construir (Lab) · Caminho Unity</h2>
+<ul>
+<li><b>Lab</b>: <code>world/guide-button.js</code> ✦ no lugar vazio + cometa no salto; <code>mascot/placement.js</code> sentado na imagem + recurso de pé; arrastar e largar (zona 2 cm); um só Azu no painel do ecrã principal; <code>guide/focus.js</code> zoom pela forma; 3D: cantos em vez do farol; 7.1.1 Poses.</li>
+<li><b>Unity</b> (com o bloco do DC5): <code>MascotPresence</code> + estado Out → cantos pela forma → <code>MascotContract</code> + 7.1.1 Poses (override controller) → <code>AzuPlacement</code> sentado + arrastar. O 3D e a parede: com Média e o Contentor do mundo.</li>
+<li>Depois de aprovado: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (7.1.1, 7.1.4, 7.2, 9.7), <code>PROTOTYPE_STRUCTURE.md</code> e o plano U-DC.</li>
+</ul>
+<p class="ids">IDs: DC-184 → DC-190..199 (no relatório ao Arquiteto)</p>
+</section>
+
+<section id="dc5" style="border:3px solid #3b3b3b;border-radius:16px;padding:6px 18px 18px;margin:18px 0 30px;background:#fbfaf6">
+<h1 style="margin-top:12px">DC5 · Mostrar sem tapar <span class="t t-seen">Visto · 10 dez</span></h1>
 <p class="lead">Os teus 8 pedidos de 10 dez: o Azu a sair do botão e a mostrar, a parte de uma imagem, a frase acesa, o ponto no 3D, o guia na parede, Premium vs Playful, a mão que navega e a faixa da linha de cima. Maquetas numa cópia limpa do Lab (peças da tab App), Premium claro, telemóvel ao alto; Playful onde o estilo é o ponto. Movimento em tiras de fotogramas. ~10 min.</p>
 
 <div class="bell"><b>🔔 Para decidir (DC5)</b><ul>
-<li><b>DC-170 · O Azu sai do botão</b> (Playful): sai do botão de onde fala, num salto; enquanto está fora, todas as imagens dele nos botões ficam vazias (Mini e item Guia da barra: um lugar vazio com um aro dourado tracejado). Volta ao botão no fim, num arco. → <b>Recomendado: sim</b>, nunca dois Azus no ecrã.</li>
-<li><b>DC-171 · Onde para</b> → <b>Recomendado</b>: (a) sentado na borda de cima do bloco, por cima da coisa (o «sentar» do Lab); se não houver lugar livre, (b) encostado à borda do ecrã; senão fica no botão e o Mini olha. Nunca em cima da coisa nem de palavras.</li>
-<li><b>DC-172 · Premium vs Playful</b> → <b>Recomendado</b>: o Azu inteiro a andar no cartão só na Playful (é aspeto, logo Estilo); na Premium o Mini olha e o cometa para desse lado (DC-157). Quanto se mexe (Vivo/Calmo) continua a ser do Público (7.1.4). Na parede RA e no 3D, o Azu anda nos dois estilos.</li>
-<li><b>DC-173 · Parte de uma imagem</b> → <b>Recomendado: (b) cantos de câmara</b>, ajustados ao pormenor (substituem o anel).</li>
-<li><b>DC-174 · Pormenor pequeno</b> → <b>Recomendado: (c) junta-se sozinho</b>: os cantos vão para a borda da imagem e a imagem faz zoom até o pormenor encher ~80 % (máx. 4×); fica enquanto a frase dura (≥ 3 s); o ✕ suave aparece ao fim de 1,2 s.</li>
-<li><b>DC-175 · A frase</b> → <b>Recomendado</b>: a luz contínua por linha (os espaços acesos também), cometa de 6 palavras (o «Trail» de hoje) a desvanecer, a cabeça desliza a meio das palavras; ao mudar de linha a cauda fica no fim da linha de cima.</li>
+<li><span class="t t-old">Substituído por DC-190/191</span> <b>DC-170 · O Azu sai do botão</b> (Playful): sai do botão de onde fala, num salto; enquanto está fora, todas as imagens dele nos botões ficam vazias (Mini e item Guia da barra: um lugar vazio com um aro dourado tracejado). Volta ao botão no fim, num arco. → <b>Recomendado: sim</b>, nunca dois Azus no ecrã.</li>
+<li><span class="t t-old">Substituído por DC-194/195</span> <b>DC-171 · Onde para</b> → <b>Recomendado</b>: (a) sentado na borda de cima do bloco, por cima da coisa (o «sentar» do Lab); se não houver lugar livre, (b) encostado à borda do ecrã; senão fica no botão e o Mini olha. Nunca em cima da coisa nem de palavras.</li>
+<li><span class="t t-seen">Visto</span> <b>DC-172 · Premium vs Playful</b> → <b>Recomendado</b>: o Azu inteiro a andar no cartão só na Playful (é aspeto, logo Estilo); na Premium o Mini olha e o cometa para desse lado (DC-157). Quanto se mexe (Vivo/Calmo) continua a ser do Público (7.1.4). Na parede RA e no 3D, o Azu anda nos dois estilos.</li>
+<li><span class="t t-seen">Visto</span> <b>DC-173 · Parte de uma imagem</b> → <b>Recomendado: (b) cantos de câmara</b>, ajustados ao pormenor (substituem o anel).</li>
+<li><span class="t t-seen">Visto</span> <span class="t t-old">Substituído por DC-196 (a forma)</span> <b>DC-174 · Pormenor pequeno</b> → <b>Recomendado: (c) junta-se sozinho</b>: os cantos vão para a borda da imagem e a imagem faz zoom até o pormenor encher ~80 % (máx. 4×); fica enquanto a frase dura (≥ 3 s); o ✕ suave aparece ao fim de 1,2 s.</li>
+<li><span class="t t-seen">Visto</span> <b>DC-175 · A frase</b> → <b>Recomendado</b>: a luz contínua por linha (os espaços acesos também), cometa de 6 palavras (o «Trail» de hoje) a desvanecer, a cabeça desliza a meio das palavras; ao mudar de linha a cauda fica no fim da linha de cima.</li>
 <li><b>DC-176 · A frase no Unity</b> → <b>Recomendado</b>: um elemento da tab App, <code>TsReadAlong</code>, que pinta as faixas por baixo do texto (Painter2D) a partir das caixas dos caracteres; serve legendas, bolha, Mini e o texto do bloco. ⚠ junta o <code>TourCaption</code> (Guia) e o <code>&lt;mark&gt;</code> do <code>HelloView</code> (AppShell): limpeza entre domínios, precisa do teu OK.</li>
-<li><b>DC-177 · Ponto no 3D</b> → <b>Recomendado</b>: o modelo vira até o ponto ficar de frente + farol (DC-156); na Playful o Azu vai também para o lado do ponto (nunca à frente). Constrói-se com o domínio Média (DC-98).</li>
-<li><b>DC-178 · O guia na parede RA</b> → <b>Recomendado</b>: o Azu sai de casa e caminha no plano da parede até ao lado do marcador (o contentor do mundo: classe Azu, a escada), farol no marcador; um pormenor da parede = os mesmos cantos; ponto fora do ecrã = o Guiar na borda (<code>EdgeGuideRule</code> + <code>EdgeIndicatorView</code>, já existem) com o Azu encostado a essa borda.</li>
-<li><b>DC-179 · A mão navega</b> (DC-164) → <b>Recomendado</b>: cada «mostrar» (visita e conversa) chega à coisa pelos passos do visitante: toca no item da barra, rola, toca na pré-visualização, a página abre, a barra acende. Até 3 passos; mais do que isso, mostra o 1.º e o último e o meio é um esmaecer com uma etiqueta do caminho. Um toque teu salta para o fim.</li>
-<li><b>DC-180 · Faixa da linha de cima</b> (DC-162) → <b>Recomendado: B1, ondulada</b>: 50 % na base dos botões, com uma borda ondulada, até 0 % 30 pt abaixo. É a mais leve que separa os botões da página dos do cabeçalho. B2 com desfoque fica de fora: o Unity não desfoca o que está por trás.</li>
+<li><span class="t t-old">Substituído por DC-197</span> <b>DC-177 · Ponto no 3D</b> → <b>Recomendado</b>: o modelo vira até o ponto ficar de frente + farol (DC-156); na Playful o Azu vai também para o lado do ponto (nunca à frente). Constrói-se com o domínio Média (DC-98).</li>
+<li><span class="t t-seen">Visto</span> <b>DC-178 · O guia na parede RA</b> → <b>Recomendado</b>: o Azu sai de casa e caminha no plano da parede até ao lado do marcador (o contentor do mundo: classe Azu, a escada), farol no marcador; um pormenor da parede = os mesmos cantos; ponto fora do ecrã = o Guiar na borda (<code>EdgeGuideRule</code> + <code>EdgeIndicatorView</code>, já existem) com o Azu encostado a essa borda.</li>
+<li><span class="t t-seen">Visto</span> <b>DC-179 · A mão navega</b> (DC-164) → <b>Recomendado</b>: cada «mostrar» (visita e conversa) chega à coisa pelos passos do visitante: toca no item da barra, rola, toca na pré-visualização, a página abre, a barra acende. Até 3 passos; mais do que isso, mostra o 1.º e o último e o meio é um esmaecer com uma etiqueta do caminho. Um toque teu salta para o fim.</li>
+<li><span class="t t-old">Substituído por DC-183</span> <b>DC-180 · Faixa da linha de cima</b> (DC-162) → <b>Recomendado: B1, ondulada</b>: 50 % na base dos botões, com uma borda ondulada, até 0 % 30 pt abaixo. É a mais leve que separa os botões da página dos do cabeçalho. B2 com desfoque fica de fora: o Unity não desfoca o que está por trás.</li>
 <li><b>DC-181 · Editor</b> → <b>Recomendado</b>: zero cliques novos por omissão. 7.2 Focus › Into pictures passa a «Corners, zoom when small» (por omissão) · Corners · Ring; 7.1.4 Manner ganha «On the card» (uma célula por Estilo: Playful Walks out · Premium Looks); os pormenores são as regiões que já desenhas no Guide script.</li>
 </ul></div>
 
@@ -71,7 +311,7 @@ code{font-size:12.5px}
 </table>
 
 <h2>1 · O Azu sai do botão · Versão recomendada (Playful)</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_walk_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Azu · sair e sentar» (do <code>azJump</code> + <code>peek</code> do Lab): no botão → salta (o botão do Mini e o da barra ficam vazios) → sobe pela borda do ecrã → senta-se na borda de cima da imagem, por cima do pormenor, e aponta para baixo. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_walk_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-old">Substituído por DC-190 (✦) e DC-191 (rasto)</span> Movimento «Azu · sair e sentar» (do <code>azJump</code> + <code>peek</code> do Lab): no botão → salta (o botão do Mini e o da barra ficam vazios) → sobe pela borda do ecrã → senta-se na borda de cima da imagem, por cima do pormenor, e aponta para baixo. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
 <ul>
 <li>Nunca dois Azus: enquanto está fora, as imagens dele nos botões dão lugar a um <b>lugar vazio</b> (o aro do botão fica, dentro um círculo dourado tracejado). Tocar no lugar vazio chama-o de volta.</li>
 <li>Caminho: um salto (0,4 s) e uma subida pela borda do ecrã (0,6 s), nunca por cima das palavras que estão a ser ditas; à chegada senta-se (0,3 s). Total ~1,6 s.</li>
@@ -79,7 +319,7 @@ code{font-size:12.5px}
 <li>Reduzir movimento: não anda; o Mini olha (como na Premium). Calmo: anda, mais devagar e sem saltos.</li>
 </ul>
 <h2>1 · Onde para · o que fica tapado</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_walk_places.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Medido nos píxeis (pt²: área da figura sobre a imagem; linhas de texto tapadas):
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_walk_places.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-old">Substituído por DC-194</span> Medido nos píxeis (pt²: área da figura sobre a imagem; linhas de texto tapadas):
 <b>a · sentado na borda de cima</b> 0 do pormenor, ~760 pt² da borda da imagem (só os braços, 12 pt), 0 linhas <span class="t t-rec">RECOMENDADO</span> ·
 b · encostado à borda do ecrã ~1 730 pt² da imagem, 0 linhas (o 2.º lugar) ·
 c · por baixo do bloco 0 tapado, mas a ~250 pt do pormenor (não «mostra») ·
@@ -91,7 +331,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 
 <h2>6 · Premium vs Playful</h2>
 <div class="scr"><div class="pics" style="flex:1">
-<figure class="mk-new" style="flex:1"><img src="dc3/g5_styles.jpg" alt="" style="width:100%;max-width:720px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Premium: o Azu fica no Mini, olha para a coisa e o cometa do Mini para desse lado (DC-157) · Playful: o Azu sai e senta-se ao pé da coisa. Os dois com os cantos no pormenor. <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-seen" style="flex:1"><img src="dc3/g5_styles.jpg" alt="" style="width:100%;max-width:720px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> Premium: o Azu fica no Mini, olha para a coisa e o cometa do Mini para desse lado (DC-157) · Playful: o Azu sai e senta-se ao pé da coisa. Os dois com os cantos no pormenor. <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
 </div><ul style="flex:1;min-width:260px">
 <li><b>A regra do projeto</b>: «o estilo é desenho, o público é conteúdo». Andar no cartão ou ficar no Mini é <b>aspeto</b> → célula por <b>Estilo</b> (como o modelo da mascote, 7.1.1).</li>
 <li>O <b>quanto</b> se mexe (Vivo · Calmo, número de gestos) já é célula por <b>Público</b> (7.1.4 Liveliness) e fica.</li>
@@ -100,8 +340,8 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul></div>
 
 <h2>2 · Parte de uma imagem · Versão recomendada</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_img_opts.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Em cima um pormenor pequeno (a torrezinha junto ao rio, 34×36 pt); em baixo um grande (meia imagem). <b>b · cantos</b> <span class="t t-rec">RECOMENDADO</span> para os grandes e médios; <b>c · moldura + zoom</b> <span class="t t-rec">RECOMENDADO</span> quando o pormenor é pequeno. a · o anel: num pormenor grande fica maior do que a imagem e tapa-a de lado a lado.</figcaption></figure></div>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_zoom_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Detalhe · zoom»: os cantos no pormenor → vão para a borda da imagem enquanto ela desliza (0,6 s, cúbica) → o pormenor enche ~80 % (3,7× aqui; máx. 4×); o ✕ suave aparece a 1,2 s → no fim da frase (≥ 3 s), no ✕ ou no mostrar seguinte, volta (0,4 s).</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_img_opts.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> Em cima um pormenor pequeno (a torrezinha junto ao rio, 34×36 pt); em baixo um grande (meia imagem). <b>b · cantos</b> <span class="t t-rec">RECOMENDADO</span> para os grandes e médios; <b>c · moldura + zoom</b> <span class="t t-rec">RECOMENDADO</span> quando o pormenor é pequeno. a · o anel: num pormenor grande fica maior do que a imagem e tapa-a de lado a lado.</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_zoom_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> <span class="t t-old">Substituído por DC-196 (os cantos ficam com a forma do pormenor)</span> Movimento «Detalhe · zoom»: os cantos no pormenor → vão para a borda da imagem enquanto ela desliza (0,6 s, cúbica) → o pormenor enche ~80 % (3,7× aqui; máx. 4×); o ✕ suave aparece a 1,2 s → no fim da frase (≥ 3 s), no ✕ ou no mostrar seguinte, volta (0,4 s).</figcaption></figure></div>
 <ul>
 <li><b>Cantos de câmara</b>: 4 cantos em L, traço 3 pt dourado CTA com uma linha escura por baixo (lê-se em claro e escuro); o comprimento segue o pormenor (28 % do lado menor, entre 12 e 26 pt). Tapam só os cantos: ~4×(20×3) pt.</li>
 <li><b>Quando faz zoom</b>: o pormenor tem menos de 1/3 da largura e da altura da imagem, ou menos de 60 pt. Senão ficam só os cantos.</li>
@@ -111,8 +351,8 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul>
 
 <h2>3 · A frase · Versão recomendada</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_read_cmp.jpg" alt="" style="width:100%;max-width:900px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Hoje</span> o realce do Lab (o mesmo <code>hlGlide</code>), na mesma cabeça: palavra a palavra, com buracos · <span class="t t-new">NOVO</span> luz contínua na linha, cauda a desvanecer, a palavra atual acesa com o sublinhado. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_read_strip.jpg" alt="" style="width:100%;max-width:900px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Leitura · cometa» (cabeça = <code>ReadAlongRule.Head</code>): a luz da cabeça desliza a meio das palavras, a cauda de 6 palavras esvai-se atrás; ao passar de linha a cauda fica no fim da linha de cima e a cabeça nasce no início da seguinte (nunca atravessa o texto na diagonal).</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_read_cmp.jpg" alt="" style="width:100%;max-width:900px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> <span class="t t-seen">Hoje</span> o realce do Lab (o mesmo <code>hlGlide</code>), na mesma cabeça: palavra a palavra, com buracos · luz contínua na linha, cauda a desvanecer, a palavra atual acesa com o sublinhado. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_read_strip.jpg" alt="" style="width:100%;max-width:900px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> Movimento «Leitura · cometa» (cabeça = <code>ReadAlongRule.Head</code>): a luz da cabeça desliza a meio das palavras, a cauda de 6 palavras esvai-se atrás; ao passar de linha a cauda fica no fim da linha de cima e a cabeça nasce no início da seguinte (nunca atravessa o texto na diagonal).</figcaption></figure></div>
 <ul>
 <li>Faixa contínua por linha: do início da cauda à cabeça, os espaços também acesos; uma faixa por linha.</li>
 <li>Cauda: 6 palavras (o «Trail» de hoje, 7.1.3), de 0 a 34 % de dourado; a palavra atual 46 % + sublinhado Gold ink. Contraste medido nos píxeis, na cabeça (o ponto mais forte): 8,7:1.</li>
@@ -121,7 +361,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 
 <h2>4 · Ponto no 3D · Versão recomendada</h2>
 <div class="scr"><div class="pics" style="flex:1">
-<figure class="mk-new" style="flex:1"><img src="dc3/g5_3d.jpg" alt="" style="width:100%;max-width:720px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> O arco 3D na parede do Lab. Premium: o modelo vira até o ponto ficar de frente + farol (3 pulsos e para) · Playful: + o Azu vai para o lado do ponto (nunca à frente do modelo). <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
+<figure class="mk-seen" style="flex:1"><img src="dc3/g5_3d.jpg" alt="" style="width:100%;max-width:720px"><figcaption style="max-width:none"><span class="t t-old">Substituído por DC-197</span> O arco 3D na parede do Lab. Premium: o modelo vira até o ponto ficar de frente + farol (3 pulsos e para) · Playful: + o Azu vai para o lado do ponto (nunca à frente do modelo). <span class="t t-rec">RECOMENDADO</span></figcaption></figure>
 </div><ul style="flex:1;min-width:260px">
 <li>O mesmo no visor 3D da Média (o domínio Média constrói, DC-98).</li>
 <li>O Azu escolhe o lado do ponto que não tapa o modelo (como o «encostado» do cartão).</li>
@@ -129,7 +369,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul></div>
 
 <h2>5 · O guia na parede RA · Versão recomendada</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_wall_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Sobre a parede do Lab: o Azu sai de casa (o lugar dele fica vazio) → caminha no plano da parede (fica menor ao longe) → para ao lado do marcador e aponta, farol no marcador → um pormenor da parede leva os mesmos cantos → ponto fora do ecrã: o Azu encosta-se a essa borda, com a seta e o brilho do Guiar na borda (já existe).</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_wall_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> <span class="t t-old">Substituído por DC-197 (o farol)</span> Sobre a parede do Lab: o Azu sai de casa (o lugar dele fica vazio) → caminha no plano da parede (fica menor ao longe) → para ao lado do marcador e aponta, farol no marcador → um pormenor da parede leva os mesmos cantos → ponto fora do ecrã: o Azu encosta-se a essa borda, com a seta e o brilho do Guiar na borda (já existe).</figcaption></figure></div>
 <ul>
 <li>O contentor do mundo leva o Azu como cliente (classe Azu 15 cm, 64-96 px; a escada: painel aberto › Azu › marcadores); o lugar «ao lado do ponto» é o do balão da visita (<code>wpSpotSolve</code>), sem 2.º mecanismo.</li>
 <li>Um pormenor na parede = 4 cantos no plano da parede (a região desenhada na foto da parede, como as do Guide script).</li>
@@ -137,7 +377,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul>
 
 <h2>7 · A mão navega · Versão recomendada</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_nav_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> Movimento «Mostrar · caminho»: a mão toca em Stories na barra → o cartão desliza (a pílula ↓) → a mão toca em «Read the story» → a página abre a partir da pré-visualização → a barra dourada acende o bloco. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_nav_strip.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> Movimento «Mostrar · caminho»: a mão toca em Stories na barra → o cartão desliza (a pílula ↓) → a mão toca em «Read the story» → a página abre a partir da pré-visualização → a barra dourada acende o bloco. <span class="t t-rec">RECOMENDADO</span></figcaption></figure></div>
 <table><tr><th>Passo</th><th>Tempo</th><th>Do Lab</th></tr>
 <tr><td>A mão chega e toca</td><td>0,62 s a deslizar + 0,12 s a carregar + 0,14 s a levantar</td><td><code>demo-hand.js</code></td></tr>
 <tr><td>Rolar</td><td>0,5-1,2 s pela distância (pílula ↓/↑)</td><td><code>tour-scroll.js</code></td></tr>
@@ -153,7 +393,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul>
 
 <h2>8 · Faixa da linha de cima (DC-162) · o cartão rolado</h2>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_top_opts.jpg" alt="" style="width:100%;max-width:1000px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-new">NOVO</span> O estado que te preocupa: os botões «Watch» e «Tell it on the wall» da página por baixo dos botões do cabeçalho. Sem faixa · A hoje (36 → 0 %) · <b>B1 ondulada 80/50/0</b> <span class="t t-rec">RECOMENDADO</span> · B3 reta 80/50/0 · B2 ondulada + desfoque 3 px.</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_top_opts.jpg" alt="" style="width:100%;max-width:1000px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-old">Substituído por DC-183</span> O estado que te preocupa: os botões «Watch» e «Tell it on the wall» da página por baixo dos botões do cabeçalho. Sem faixa · A hoje (36 → 0 %) · <b>B1 ondulada 80/50/0</b> <span class="t t-rec">RECOMENDADO</span> · B3 reta 80/50/0 · B2 ondulada + desfoque 3 px.</figcaption></figure></div>
 <ul>
 <li>O cartão já corta as palavras da página na base dos botões do cabeçalho: o que se vê da faixa é a parte de baixo. Os 80 % do topo ficam atrás dos botões do cabeçalho (o fundo do cabeçalho).</li>
 <li><b>B1</b>: 50 % na base dos botões, com uma borda ondulada suave (7 pt), até 0 % 30 pt mais abaixo. Os botões da página que passam por baixo esbatem e não se confundem com os do cabeçalho. É a mais leve que resolve. <span class="t t-rec">RECOMENDADO</span></li>
@@ -162,7 +402,7 @@ d · em cima da imagem ~8 500 pt² (DC-157: fica de fora).</figcaption></figure>
 </ul>
 
 <h1>Maqueta final integrada</h1>
-<div class="scr" style="display:block"><figure class="mk-new"><img src="dc3/g5_final.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-rec">FINAL</span> Premium: o Mini olha + cantos no pormenor · Playful: o Azu sai e senta-se na borda + cantos · a página aberta pela mão, com a barra no bloco. A frase acesa é a de cima (3).</figcaption></figure></div>
+<div class="scr" style="display:block"><figure class="mk-seen"><img src="dc3/g5_final.jpg" alt="" style="width:100%;max-width:1100px;border-radius:10px"><figcaption style="max-width:none"><span class="t t-seen">Visto</span> <span class="t t-rec">FINAL</span> Premium: o Mini olha + cantos no pormenor · Playful: o Azu sai e senta-se na borda + cantos · a página aberta pela mão, com a barra no bloco. A frase acesa é a de cima (3).</figcaption></figure></div>
 
 <h2>Unity 6.3 · como, custo, Reduzir movimento (verificado, sem compilar)</h2>
 <table><tr><th>Peça</th><th>Como (APIs refletidas no projeto)</th><th>Custo</th><th>Reduzir movimento</th></tr>
