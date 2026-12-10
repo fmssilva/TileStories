@@ -110,7 +110,7 @@ namespace TileStories.Guide
 
         private static string Sentence(GuideTourHost host, TourRunner runner)
         {
-            var words = host.Caption?.WordLabels.Select(l => l.text).ToList();
+            var words = host.Caption?.Words.ToList();
             return GuideMiniRule.Sentence(words, Math.Max(0, runner.Word));
         }
 

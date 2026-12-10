@@ -121,3 +121,6 @@
 .ts-style-balloons .ts-mark { padding: var(--ts-space-1) var(--ts-space-2); }
 .ts-style-balloons .ts-mark > .ts-frame { display: flex; --hand: "brush"; --hand-face: var(--ts-role-guide); --hand-lip: "0"; }
 .ts-style-balloons .ts-mark > .ts-mark__words { color: var(--ts-role-guide-ink); }
+
+/* the read-along's layer (TsReadAlong): a sibling just behind the text, on the text's own box (set from the text's layout) */
+.ts-read-along { position: absolute; }

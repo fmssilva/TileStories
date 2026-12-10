@@ -111,7 +111,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(back, "-10 s");
             Assert.IsNull(Shell.Q<TsIconButton>(GuideMiniFace.StopName), "no Stop button by default");
             Assert.IsTrue(Shell.CaptionShown, "row 2: the caption while the guide speaks");
-            StringAssert.StartsWith(_tour.Caption.WordLabels[0].text, Shell.CaptionLabel.text, "the sentence being said");
+            StringAssert.StartsWith(_tour.Caption.Words[0], Shell.CaptionLabel.text, "the sentence being said");
             Assert.AreEqual(DisplayStyle.None, _tour.Caption.style.display.value, "the classic strip gives way to row 2");
             Assert.AreEqual(Shell.worldBound.xMin < capsule.worldBound.xMin, true, "the capsule stands right of the name, away from X");
             Assert.Greater(Shell.CloseButton.worldBound.xMax, 0f);

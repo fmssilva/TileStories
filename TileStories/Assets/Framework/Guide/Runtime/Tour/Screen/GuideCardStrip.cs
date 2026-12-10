@@ -68,7 +68,7 @@ namespace TileStories.Guide
             string controls = _settings()?.mini_ctl ?? MiniRule.ControlsPause;
             if (controls != _controls) Rebuild(controls);
             bool paused = runner.Phase == TourPhase.Paused;
-            var words = _host().Caption?.WordLabels.Select(l => l.text).ToList();
+            var words = _host().Caption?.Words.ToList();
             string line = CaptionsOn() ? GuideMiniRule.Marked(words, runner.Word >= 0 ? runner.Word : -1) : "";
             if (line == "" && CaptionsOn()) line = GuideMiniRule.Sentence(words, 0);
             _caption.text = line;

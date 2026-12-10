@@ -37,6 +37,8 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.States: return States(backdrop);
                 case ComponentGalleryHarness.Page.Avatar: return Avatar(backdrop);
                 case ComponentGalleryHarness.Page.Recorder: return Recorder(backdrop);
+                case ComponentGalleryHarness.Page.Read: return Read(backdrop);
+                case ComponentGalleryHarness.Page.HelloRead: return HelloRead(backdrop);
                 default: return Kit();
             }
         }
@@ -655,6 +657,65 @@ namespace TileStories.DevTools
                 new TsText("Voice recorder", "caption"), GuidePanel(backdrop, AskBar(), PosedRecorder(RecorderMode.Recording)),
                 new TsText("Search", "caption"), search));
             return page;
+        }
+
+        // ----- Read: the App tab's read-along (TsReadAlong; DC-175, LY2 screen 7) on a block's text, posed head by head -----
+        private const string ReadWords = "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus.";
+
+        private static VisualElement Read(Texture2D backdrop)
+        {
+            var page = Page();
+            page.Add(Section("Read-along on a block",
+                new TsText("Comet: head mid-line 2, the tail across the break", "caption"), ReadBlock(backdrop, 12.5),
+                new TsText("Strip 1: the head on \"of\"", "caption"), ReadBlock(backdrop, 6.6),
+                new TsText("Strip 2: gliding Portugal -> lived", "caption"), ReadBlock(backdrop, 8.25),
+                new TsText("Strip 3: \"by\", the end of line 1", "caption"), ReadBlock(backdrop, 9.6),
+                new TsText("Strip 4: the light passes to line 2", "caption"), ReadBlock(backdrop, 12.2),
+                new TsText("The line said: the tail stays", "caption"), ReadBlock(backdrop, 99)));
+            page.Add(Section("Highlight styles",
+                new TsText("Sentence", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Sentence),
+                new TsText("Fill", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Fill),
+                new TsText("Word (Reduce Motion: word by word)", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Word),
+                new TsText("Trail 2", "caption"), ReadBlock(backdrop, 8.6, ReadAlongBandRule.Mode.Comet, 2),
+                new TsText("Trail 14", "caption"), ReadBlock(backdrop, 12.6, ReadAlongBandRule.Mode.Comet, 14)));
+            var caption = El("cg-read-cap", new TsText(ReadWords, "caption"));
+            var capText = (TextElement)caption[0];
+            capText.AddToClassList("cg-read-cap__text");
+            Posed(capText, 8.6, ReadAlongBandRule.Mode.Comet, 6);
+            page.Add(Section("Captions on dark glass", WithPicture(backdrop, caption)));
+            return page;
+        }
+
+        // Hello while Azu says his line: the read-along on it (no rich-text mark), the head on its fourth word
+        private static VisualElement HelloRead(Texture2D backdrop)
+        {
+            var view = (TileStories.AppShell.HelloView)Hello(backdrop);
+            Posed(view.Line, 3.5, ReadAlongBandRule.Mode.Comet, 6);
+            return view;
+        }
+
+        private static VisualElement ReadBlock(Texture2D backdrop, double head, ReadAlongBandRule.Mode mode = ReadAlongBandRule.Mode.Comet, int trail = 6)
+        {
+            var body = new TsText(ReadWords, "body");
+            var block = El("cg-read-block", new TsText("LISBON \u00b7 C. 1500 TO 1755", "eyebrow"), new TsText("Two hundred and fifty years by the river", "title"), body);
+            Posed(body, head, mode, trail);
+            return WithPicture(backdrop, block);
+        }
+
+        private static void Posed(TextElement text, double head, ReadAlongBandRule.Mode mode, int trail)
+        {
+            var read = TsReadAlong.On(text);
+            read.Mode = mode;
+            read.Trail = trail;
+            // - posed once the glyphs are laid out (the head past the end: the line said)
+            text.RegisterCallback<GeometryChangedEvent>(_ => read.Pose(System.Math.Min(head, read.WordTexts.Count > 0 ? read.WordTexts.Count : head)));
+        }
+
+        private static VisualElement WithPicture(Texture2D backdrop, VisualElement part)
+        {
+            var shot = Picture(backdrop, "cg-shot cg-read-shot");
+            shot.Add(part);
+            return shot;
         }
 
         private static TsField Field(string kind, string placeholder, string value, string state, string context, string label = "", string error = "")

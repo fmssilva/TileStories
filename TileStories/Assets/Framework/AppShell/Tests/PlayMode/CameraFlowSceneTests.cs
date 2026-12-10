@@ -284,7 +284,8 @@ namespace TileStories.Tests
             output.Time = (t[4] + t[5]) / 2f;
             yield return Frames(2);
             Assert.AreEqual((0, 2), hello.Lit, "the third word lit as it is said");
-            StringAssert.Contains("<mark=", hello.Line.text, "under the highlighter");
+            Assert.AreEqual(2, TsReadAlong.Of(hello.Line)?.Word, "the read-along on the line, its head on the third word");
+            StringAssert.DoesNotContain("<mark", hello.Line.text, "no rich-text mark: the words stay as written");
             Assert.AreEqual(line, hello.Line.Words, "the words themselves unchanged");
             output.Advance(output.Length + 1f);
             yield return Until(() => output.PlayCount == 2);

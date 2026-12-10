@@ -94,7 +94,38 @@ namespace TileStories.AppShell
             }
             if (sheet != null) sheet.GuideHeld = _mini && CardUp;
             if (mainShown) Main.Show(StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false));
+            _chat = panelOpen && !_mini ? (_floating != null && CardUp ? _floating : mainShown ? Main : null) : null;
+            var tour = Tour;
+            if (tour != null) tour.ReadTarget = _readTarget ??= ReadTarget;
         }
+
+        // Where the guide's line lights (DC-199; ReadAlongPlaceRule): the open chat's last guide bubble; else the block being read when it
+        // is in view and shows the line; else the captions that show (the folded panel's sentence, the Mini's row, the classic caption)
+        private GuidePanelView _chat;
+        private System.Func<TextElement> _readTarget;
+        private string _shownBlock = "";
+
+        private TextElement ReadTarget()
+        {
+            var tour = Tour;
+            var player = tour?.Voice?.Player;
+            if (player == null || !player.Speaking && !player.Ended) return null;
+            var card = _card();
+            string block = tour.ReadingBlock != "" ? tour.ReadingBlock : _shownBlock;
+            var text = card != null && CardUp ? card.ReadTextOf(card.ShownPoiId, block) : null;
+            bool blockShows = text != null && ReadAlongPlaceRule.Offset(player.Words, VoiceReadAlong.Split(TsReadAlong.Plain(text))) != null;
+            TextElement captions = Shown(_floating?.SayingText) ?? (card?.Mini?.Mini != null && card.Mini.Mini.CaptionShown ? card.Mini.Mini.CaptionLabel : null)
+                ?? (tour.Caption != null && tour.Caption.Shown ? tour.Caption.Text : null);
+            switch (ReadAlongPlaceRule.Where(blockShows, captions != null, _chat != null))
+            {
+                case ReadAlongPlaceRule.Place.Bubble: return _chat.LastGuideBubble;
+                case ReadAlongPlaceRule.Place.Block: return text;
+                case ReadAlongPlaceRule.Place.Captions: return captions;
+                default: return null;
+            }
+        }
+
+        private static TextElement Shown(TextElement e) => e != null && e.panel != null && e.resolvedStyle.display != DisplayStyle.None ? e : null;
 
         private void SyncFloating(bool shown, PoiCardSheetView sheet)
         {
@@ -131,7 +162,7 @@ namespace TileStories.AppShell
             if (_mini)
             {
                 var player = Tour?.Voice?.Player;
-                if (player != null && player.Speaking) _saying = GuideMiniRule.Marked(player.Words, player.Head);
+                if (player != null && player.Speaking) _saying = GuideMiniRule.Sentence(player.Words, player.Head);
                 state.Collapsed = true;
                 state.Saying = _saying;
                 state.Avatar = player != null && player.Speaking ? player.Paused ? AvatarState.Pause : AvatarState.Talk : AvatarState.Cta;
@@ -158,6 +189,7 @@ namespace TileStories.AppShell
             if (tour == null) return;
             var thread = tour.Threads.For(fact.Place);
             thread.Showed(fact.Heading != "" ? fact.Heading : PlaceText.Name(Place(fact.Place)), fact.Picture);
+            _shownBlock = fact.Block ?? "";
             if (fact.Says != "")
             {
                 thread.Said(fact.Says);

@@ -1,6 +1,5 @@
-/* The tour's classic caption (the Lab's src/guide/tour.css .gcap and src/guide/highlight.css "the classic captions"): always dark
-   media glass low over the view, the caption's own white; the words not yet said in the softer scrim ink, the word being said
-   underlined in the caption's white. Every value a theme token (--ts-*); TourCaption builds the elements. */
+/* The tour's classic caption (the Lab's src/guide/tour.css .gcap): always dark media glass low over the view, the caption's own white.
+   The reading lights it with the App tab's read-along (TsReadAlong). Every value a theme token (--ts-*); TourCaption builds the elements. */
 .ts-guide-root {
     position: absolute;
     left: 0;
@@ -15,26 +14,12 @@
     right: var(--ts-space-3);
     /* above the time control's chip (its bottom 132px, 40px tall) and the zoom bar: the Lab's 96px had neither below it */
     bottom: 180px;
-    flex-direction: row;
-    flex-wrap: wrap;
     padding: var(--ts-space-2) var(--ts-space-3);
     border-radius: var(--ts-radius-m);
     background-color: var(--ts-chrome-glass-hero);
 }
 
-.ts-guide-cap__word {
-    margin: 0 var(--ts-space-1) 0 0;
-    padding: 0 0 2px 0;
-    border-bottom-width: 2px;
-    border-color: var(--ts-clear);
+.ts-guide-cap .ts-guide-cap__text {
     font-size: var(--ts-size-caption);
-    color: var(--ts-on-scrim-2);
-}
-
-.ts-guide-cap__word--said {
     color: var(--ts-on-scrim);
-}
-
-.ts-guide-cap__word--now {
-    border-color: var(--ts-on-scrim);
 }

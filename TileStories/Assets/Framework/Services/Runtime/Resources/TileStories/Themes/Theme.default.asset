@@ -2347,6 +2347,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-174: the show frame''s soft close, dark glass 42 %'
+      - name: --ts-read-head
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.58}
+        role: 
+        state: 3
+        note: 'DC-175: the read-along head, the wall''s gold; 58 % blended linear reads as the mockup''s 46 %'
+      - name: --ts-read-tail
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.44}
+        role: 
+        state: 3
+        note: 'DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup''s 34 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -3701,6 +3711,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-174: the show frame''s soft close, dark glass 42 %'
+      - name: --ts-read-head
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.24}
+        role: 
+        state: 3
+        note: 'LY2-07: the head in the dark, gold 24 % blended linear (the lit word keeps 4.5:1 on the real pixels)'
+      - name: --ts-read-tail
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.18}
+        role: 
+        state: 3
+        note: 'LY2-07: the tail in the dark, gold 18 % blended linear (linear light makes gold stronger on dark: 34 % gave 3.7:1)'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 

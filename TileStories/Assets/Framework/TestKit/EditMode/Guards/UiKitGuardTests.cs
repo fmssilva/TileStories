@@ -20,12 +20,12 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
             // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 97,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 96, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 8,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 31,
-            ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 3,
+            ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 12,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
@@ -35,6 +35,10 @@ namespace TileStories.Editor.Tests
             //   layout geometry -- positions, a control's own sizes -- or colours computed from tokens: VolumeRule, HandShapeRule)
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
+            // - DC-119: the Avatar button's face scale follows the voice each frame
+            ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
+            // - the show mark's zoom (style.scale / translate from ShowFrameRule, U-DC15)
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
             // - the theme asset turns the Lab's css colour into a Color (ColourOf): data parsing, not a view
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,

@@ -193,6 +193,7 @@ namespace TileStories.Guide
             Show(_sub, !s.Collapsed);
             // - DC-127: a place with no visit to show invites a question
             string head = AppWords.Get(s.Toured ? "ask_cta_line" : "ask_cta_line_poor").Replace("{place}", s.PlaceName ?? "");
+            // - the invitation underlined as a link (DC-65); folded, the sentence being said in plain words (the read-along lights it)
             _line.Words = s.Collapsed ? s.Saying ?? "" : "<u>" + head + "</u>";
             DrawThread(s.Thread);
             if (s.Collapsed)
@@ -230,10 +231,15 @@ namespace TileStories.Guide
             Show(AskBar, s.Field);
         }
 
+        // Where the guide's words show in the panel (DC-199): folded, the sentence being said; open, the guide's last bubble; else null
+        public TextElement SayingText => Collapsed ? _line : null;
+        public TextElement LastGuideBubble { get; private set; }
+
         // The conversation's last lines: the visitor's words (Mine), the guide's, what it showed (Note, with its picture)
         private void DrawThread(IReadOnlyList<GuideThread.Line> lines)
         {
             _thread.Clear();
+            LastGuideBubble = null;
             lines ??= new List<GuideThread.Line>();
             foreach (var l in lines.Skip(Math.Max(0, lines.Count - ThreadShown)))
             {
@@ -241,6 +247,7 @@ namespace TileStories.Guide
                     ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
                     : new TsBubble(l.Words, "none", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
                 bubble.AddToClassList(Block + "__bubble");
+                if (l.Kind == GuideThread.Kind.Guide) LastGuideBubble = bubble.WordsText;
                 _thread.Add(bubble);
             }
             Show(_thread, _thread.childCount > 0);

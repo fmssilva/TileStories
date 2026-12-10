@@ -30,3 +30,5 @@ Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhea
 | `--ts-field-raised` | DC-100 a / DC-102 the ask bar raised off the lit panel (Premium only: `.ts-style-glass .ts-field--lift-raised`) | Premium light `rgb(253,252,250)`; Premium dark `rgba(255,255,255,.22)` in the Lab = `.07` in Unity (blended linear; placeholder 4.5:1 or more) |
 | `--ts-frame-under` | DC-173 the show frame's dark line under its gold corners (TsShowFrame, U-DC15) | base light and dark `rgba(20,17,13,.6)` |
 | `--ts-frame-close` | DC-174 the show frame's soft ✕: dark glass 42 % (U-DC15) | base light and dark `rgba(20,17,13,.42)` |
+| `--ts-read-head` | DC-175 / LY2-07 the read-along's head word (TsReadAlong, U-DC14) | base light `rgba(242,181,68,.58)`; dark `rgba(242,181,68,.24)` (Unity blends in linear: .58 looks like the mockup's 46 %; dark tuned to text ≥ 4.5:1 on real pixels) |
+| `--ts-read-tail` | DC-175 the read-along's tail at its strongest (TsReadAlong, U-DC14) | base light `rgba(242,181,68,.44)` (≈ 34 % as seen); dark `rgba(242,181,68,.18)` |

@@ -510,6 +510,10 @@
     --ts-frame-under: rgba(20, 17, 13, 0.6);
     /* DC-174: the show frame's soft close, dark glass 42 % */
     --ts-frame-close: rgba(20, 17, 13, 0.42);
+    /* DC-175: the read-along head, the wall's gold; 58 % blended linear reads as the mockup's 46 % */
+    --ts-read-head: rgba(242, 181, 68, 0.58);
+    /* DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup's 34 % */
+    --ts-read-tail: rgba(242, 181, 68, 0.44);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-950);
     --ts-role-save: rgba(255, 255, 255, 0.94);
@@ -955,6 +959,8 @@
     --ts-veil: rgba(28, 26, 23, 0.98);
     --ts-frame-under: rgba(20, 17, 13, 0.6);
     --ts-frame-close: rgba(20, 17, 13, 0.42);
+    --ts-read-head: rgba(242, 181, 68, 0.24);
+    --ts-read-tail: rgba(242, 181, 68, 0.18);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-50-b);
     --ts-role-save: rgba(28, 26, 23, 0.94);

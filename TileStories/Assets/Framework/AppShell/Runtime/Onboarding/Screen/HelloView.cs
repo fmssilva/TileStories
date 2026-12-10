@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Guide;
 using TileStories.Services;
 
@@ -16,13 +16,12 @@ namespace TileStories.AppShell
     // line the tour's minutes at the visitor's Depth; none until Routes, M10: the line is left out) and On my own (its line), the
     // Choice component's list as the Lab's (gdpg-ways .ts-choice). No Skip:
     // the answer is the way in (AppFlowRule.Entry). The top: the pages' dots and the language chip.
-    // Spoken (UseVoice): once on the panel Azu says his line, then his question (HelloVoice); the word being said carries the theme's
-    // highlighter (--ts-highlight behind it, underlined: the Lab's read-along light) as rich text on the same label, so nothing re-lays.
+    // Spoken (UseVoice): once on the panel Azu says his line, then his question (HelloVoice); the line being said is lit by the App tab's
+    // read-along (TsReadAlong through the guide's VoiceReadAlong: the band behind the words, the head underlined), so nothing re-lays.
     public sealed class HelloView : EntryPageView
     {
         public const int Guided = 0, Own = 1;
-        public const string HighlightToken = "--ts-highlight", FormsToken = "--ts-duration-long";
-        private static readonly Regex WordRun = new Regex(@"\S+");
+        public const string FormsToken = "--ts-duration-long";
 
         private readonly TsText _title, _line, _ask;
         private readonly VisualElement _waysSlot;
@@ -30,6 +29,8 @@ namespace TileStories.AppShell
         private readonly int _minutes;
         private TsChoice _ways;
         private HelloVoice _voice;
+        private VoiceReadAlong _reading;
+        private Func<SpeechSettings> _speech;
         private string _said = "";
         private (int Line, int Word) _lit = (-1, -1);
 
@@ -68,19 +69,20 @@ namespace TileStories.AppShell
             EntrancePart(_ask, "fade");
             // - the two ways come in from opposite sides at once (each card its own index: the "side" preset alternates)
             EntrancePart(_waysSlot, "side", slot => slot.Query<Button>(className: TsChoice.Block + "__opt").ToList());
-            // - a restyle (an entrance's class, a theme change) writes the plain words back: the light goes on again after it
-            _line.RegisterCallback<CustomStyleResolvedEvent>(_ => ShowLit());
-            _ask.RegisterCallback<CustomStyleResolvedEvent>(_ => ShowLit());
             RegisterCallback<DetachFromPanelEvent>(_ => { _voice?.Stop(); _said = ""; });
         }
 
-        // Azu speaks on this page: his line and question through `voice`, each word lit as said
-        public void UseVoice(HelloVoice voice)
+        // Azu speaks on this page: his line and question through `voice`, each word lit as said (speech: the guide's 7.1.3 settings)
+        public void UseVoice(HelloVoice voice, Func<SpeechSettings> speech = null)
         {
             _voice?.Stop();
+            _reading?.Dispose();
+            _reading = null;
             _voice = voice;
+            _speech = speech;
             _said = "";
             if (_voice == null) return;
+            _reading = new VoiceReadAlong(_voice.Voice.Player, () => _speech?.Invoke());
             _voice.Word += (line, k) => LightWord(line, k);
             _voice.Done += () => LightWord(-1, -1);
             Fill();
@@ -109,20 +111,11 @@ namespace TileStories.AppShell
             _voice.Say(AppWords.Language, new[] { _line.Words, _ask.Words }, forms + HelloVoice.BeatSeconds);
         }
 
+        // The read-along on the line being said (the line, the question), none between them
         private void ShowLit()
         {
-            if (_line == null) return;
-            _line.text = _lit.Line == 0 ? Marked(_line.Words, _lit.Word) : _line.Words;
-            _ask.text = _lit.Line == 1 ? Marked(_ask.Words, _lit.Word) : _ask.Words;
-        }
-
-        // The words with word k behind the theme's highlighter (rich text), the spacing as written
-        private string Marked(string words, int k)
-        {
-            if (k < 0 || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(HighlightToken, out Color light)) return words;
-            string mark = "<mark=#" + ColorUtility.ToHtmlStringRGBA(light) + "><u>";
-            int at = 0;
-            return WordRun.Replace(words, m => at++ == k ? mark + m.Value + "</u></mark>" : m.Value);
+            if (_reading == null || _line == null) return;
+            _reading.LightOn(_lit.Line == 0 ? _line : _lit.Line == 1 ? _ask : null);
         }
 
         protected override void Fill()
@@ -140,7 +133,6 @@ namespace TileStories.AppShell
             UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_own"), AppWords.Get("gd_pg_own_l"), "spark"), "button", AppWords.Get("gd_pg_own"));
             _ways.Picked += i => (i == Guided ? _guided : _own)?.Invoke();
             _waysSlot.Add(_ways);
-            ShowLit();
             Speak();
         }
     }

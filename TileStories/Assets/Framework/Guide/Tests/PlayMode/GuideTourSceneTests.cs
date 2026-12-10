@@ -65,8 +65,8 @@ namespace TileStories.Tests
             Assert.IsTrue(_host.Voice.Player.Speaking, "the line started");
         }
 
-        private int[] Said() => _host.Caption.WordLabels.Select((w, i) => (w, i))
-            .Where(x => x.w.ClassListContains(TourCaption.SaidClass)).Select(x => x.i).ToArray();
+        // The line's words said so far, as the reading lights them (the voice's head + 1; every word once the line ended)
+        private int[] Said() => Enumerable.Range(0, _host.Reading.Said).ToArray();
 
         private POIData Painting => TourPlanRule.FirstToured(Session.Config.pois);
 
@@ -91,7 +91,7 @@ namespace TileStories.Tests
             Assert.AreEqual((VoiceSourceKind.Recorded, "97798edb"), (_host.Voice.Source, _host.Voice.Recording?.key), "the pack has the line");
             Assert.AreEqual(FunLine, _host.Line);
             Assert.AreEqual(10.18f, _output.Length, 0.05f, "the real rendering, about ten seconds");
-            Assert.AreEqual(22, _host.Caption.WordLabels.Count);
+            Assert.AreEqual(22, _host.Caption.Words.Count);
             // - the caption is always in the Mini (WP-09, WP-21): the classic strip stays out of sight, the Mini's row says the sentence
             var mini = Card.Mini.Mini;
             yield return Until(() => mini.CaptionShown, 1f);
@@ -120,7 +120,10 @@ namespace TileStories.Tests
             _output.Time = 1.5f;                   // inside "I'm" (1.475-1.725)
             yield return null;
             CollectionAssert.AreEqual(new[] { 0, 1 }, Said());
-            Assert.IsTrue(_host.Caption.WordLabels[1].ClassListContains(TourCaption.NowClass), "the word being said is underlined");
+            // - the Mini turns to the new sentence, then the reading (after every Update) moves onto it
+            yield return Until(() => _host.Reading.On != null && _host.Reading.On.Word + _host.Reading.Offset == 1, 1f);
+            Assert.IsNotNull(_host.Reading.On, "the line lights where it shows (the Mini's sentence)");
+            Assert.AreEqual(1, _host.Reading.On.Word + _host.Reading.Offset, "the read-along's head on the word being said");
             _output.Time = 3.6f;                   // a slow frame: "Azu.", "Kings" and "and" pass at once
             yield return null;
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4 }, Said(), "a slow frame never skips a word");

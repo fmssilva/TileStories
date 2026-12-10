@@ -490,6 +490,25 @@ namespace TileStories.Card
                 block != "" ? Sheet.Stack.HeadingOfBlock(block) : "");
         }
 
+        // The body text of block `block` of the shown place `poi` while it is in view on the card (the text with the most words in the block's
+        // slot), null when the card is closed, shows another place, or the block is out of view: where the guide's reading lights the block
+        // (DC-199; the AppShell root attaches TsReadAlong to it, the card never names the guide)
+        public TextElement ReadTextOf(string poi, string block)
+        {
+            if (Sheet == null || !Sheet.IsOpen || FlowPlace == CardFlowRule.Place.Mini || poi == null || poi != ShownPoiId || string.IsNullOrEmpty(block)) return null;
+            var slot = Sheet.Stack.SlotOfBlock(block);
+            if (slot?.panel == null || !slot.worldBound.Overlaps(Sheet.Stack.Scroll.worldBound)) return null;
+            TextElement best = null;
+            int most = 0;
+            slot.Query<TextElement>().ForEach(t =>
+            {
+                if (t.resolvedStyle.display == DisplayStyle.None || !t.worldBound.Overlaps(Sheet.Stack.Scroll.worldBound)) return;
+                int n = TsReadAlong.Plain(t).Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries).Length;
+                if (n > most) { most = n; best = t; }
+            });
+            return best;
+        }
+
         // The place `id` on this wall (null when unknown): the card's actions ask it what its card offers
         public POIData Place(string id) => FindPoi(id);
 

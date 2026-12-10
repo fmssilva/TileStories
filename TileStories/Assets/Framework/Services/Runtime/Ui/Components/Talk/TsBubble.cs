@@ -64,6 +64,8 @@ namespace TileStories.Services
         public TsRoughFrame Rough => _frame;
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
+        // The words' text element (the read-along lights it: TsReadAlong.On)
+        public TextElement WordsText => _words;
         [UxmlAttribute] public string Who { get => _who.text; set => _who.text = value ?? ""; }
         [UxmlAttribute] public string Tail { get => _tailSide; set { _tailSide = Array.IndexOf(Tails, value) >= 0 ? value : "none"; TsParts.Option(this, Block, "tail", Tails, _tailSide); PlaceRoughTail(); } }
         [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Surfaces, _surface); } }

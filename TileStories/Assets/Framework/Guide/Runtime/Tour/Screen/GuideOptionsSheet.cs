@@ -134,7 +134,7 @@ namespace TileStories.Guide
         {
             var runner = Runner;
             if (runner == null) return;
-            var words = _host().Caption?.WordLabels.Select(l => l.text).ToList();
+            var words = _host().Caption?.Words.ToList();
             Words.Words = GuideMiniRule.Sentence(words, Math.Max(0, runner.Word));
             bool paused = runner.Phase == TourPhase.Paused;
             PauseButton.Icon = paused ? "play" : "pause";

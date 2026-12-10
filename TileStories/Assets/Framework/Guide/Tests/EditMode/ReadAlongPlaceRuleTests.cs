@@ -31,5 +31,27 @@ namespace TileStories.Editor.Tests
                 foreach (bool captions in new[] { true, false })
                     Assert.AreNotEqual(Place.Bubble, ReadAlongPlaceRule.Where(block, captions, chatOpen: false));
         }
+
+        private static string[] W(string s) => s.Split(' ');
+
+        [Test]
+        public void TheMinisSentence_IsARunOfTheLine_AtItsIndex()
+        {
+            Assert.AreEqual(3, ReadAlongPlaceRule.Offset(W("Hi! I'm Azu. Kings lived here."), W("Kings lived here.")));
+        }
+
+        [Test]
+        public void ABlockSayingItsOwnWords_HoldsTheLine_AtMinusItsIndex()
+        {
+            Assert.AreEqual(-2, ReadAlongPlaceRule.Offset(W("lived by the river"), W("The kings lived by the river for years")));
+            Assert.AreEqual(0, ReadAlongPlaceRule.Offset(W("the same words"), W("the same words")));
+        }
+
+        [Test]
+        public void ATextSayingSomethingElse_NeverLights()
+        {
+            Assert.IsNull(ReadAlongPlaceRule.Offset(W("The palace stood here"), W("A story of the river")));
+            Assert.IsNull(ReadAlongPlaceRule.Offset(W("a b"), new string[0]));
+        }
     }
 }

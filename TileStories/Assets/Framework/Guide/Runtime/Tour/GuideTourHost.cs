@@ -93,13 +93,9 @@ namespace TileStories.Guide
             Runner?.Stop();
             Voice?.Dispose();
             Voice = new GuideVoiceService(this, output, () => Config != null ? Config.guide.voice : null);
-            Voice.Player.Word += k => Caption?.Light(k);
-            Voice.Player.Sought += Relight;
-            Voice.Player.Finished += () =>
-            {
-                Caption?.Finish();
-                _endedAt = Time.realtimeSinceStartup;
-            };
+            Reading?.Dispose();
+            Reading = new VoiceReadAlong(Voice.Player, () => Config?.guide?.speech);
+            Voice.Player.Finished += () => _endedAt = Time.realtimeSinceStartup;
             Runner = new TourRunner(Voice.Player, () => Time.realtimeSinceStartupAsDouble, LineOf, Say, () => Voice.Stop());
             Runner.Started += i => { _walkedFrom = -1; Log(EvStart, i); };
             Runner.StepStarted += OnStep;
@@ -219,7 +215,7 @@ namespace TileStories.Guide
         private void Say(TourLine line)
         {
             Line = line.Text;
-            Caption?.Show(Words(line.Text));
+            Caption?.Show(line.Text);
             _endedAt = -1f;
             Voice.Say(line.Text, line.Lang, SpeechKind.Line, line.Recipe);
         }
@@ -330,14 +326,29 @@ namespace TileStories.Guide
 
         // ---- the caption ----
 
-        private static string[] Words(string text) => (text ?? "").Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+        // Where the line lights now (DC-199): the text the app's root picks (ReadTarget: the block in view, the Mini's sentence, the chat's
+        // bubble; null = nowhere), else the classic caption when it shows
+        public Func<TextElement> ReadTarget { get; set; }
 
-        // A seek: the words from k on are not said yet
-        private void Relight(int k)
+        // The block the step being said reads (its key; "" when the step names no block): where the root looks for the line in view
+        public string ReadingBlock
         {
-            if (Caption == null) return;
-            Caption.Show(Words(Line));
-            for (int q = 0; q < k; q++) Caption.Light(q);
+            get
+            {
+                var r = Runner;
+                if (r == null || r.Phase == TourPhase.Ended || r.Index < 0 || r.Index >= r.Steps.Count) return "";
+                string at = r.Steps[r.Index]?.@ref ?? "";
+                return at.StartsWith("b:") ? at.Substring(2) : "";
+            }
+        }
+
+        // The guide's voice lighting its words (TsReadAlong on the text ReadTarget picks)
+        public VoiceReadAlong Reading { get; private set; }
+
+        private void Read()
+        {
+            if (Reading == null) return;
+            Reading.LightOn(ReadTarget != null ? ReadTarget() : Caption != null && Caption.Shown ? Caption.Text : null);
         }
 
         // The caption's root goes on the shared panel at once, hidden, so the panel is themed like every screen on it
@@ -380,10 +391,14 @@ namespace TileStories.Guide
             }
         }
 
+        // - after every Update: the texts show this frame's sentence before the reading picks one (never a frame behind)
+        private void LateUpdate() => Read();
+
         private void OnDestroy()
         {
             Runner?.Stop();
             Shows?.Stop();
+            Reading?.Dispose();
             Voice?.Dispose();
             _root?.RemoveFromHierarchy();
         }

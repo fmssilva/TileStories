@@ -80,3 +80,10 @@
 .cg-rec-panel { flex-grow: 1; padding: var(--ts-space-3); }
 .cg-rec-panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
 .cg-rec-half { flex-grow: 1; flex-wrap: nowrap; align-items: stretch; }
+
+/* Read: the read-along (TsReadAlong) on a block of the card's sheet over the picture, and on the caption's dark glass */
+.cg-read-shot { height: auto; padding: var(--ts-space-6) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.cg-read-block { background-color: var(--ts-glass-sheet); padding: var(--ts-space-4); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-read-block > .ts-type--title { margin-top: var(--ts-space-1); margin-bottom: var(--ts-space-2); }
+.cg-read-cap { background-color: var(--ts-chrome-glass-hero); padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-read-cap .cg-read-cap__text { color: var(--ts-on-scrim); }
