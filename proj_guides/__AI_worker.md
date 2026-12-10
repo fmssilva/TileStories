@@ -27,6 +27,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - (Lab) `python build.py`, checks at 0.
 - **No opening test run** unless the TEST PLAN asks (last commit = green baseline).
 - **Decisions first, ticked:** the brief names your domain files in `_4.2_TileStories_Lab/design_review/decisions/` (one small domain each; every decision one line with an ID and `[ ]`). Read them whole before planning, plus the neighbours' IDs they link.
+  - **Unity block = its implementation packet** (`_6.15_Foundation_Review/plans/<domain>/<block>.md`): read it whole, then open every decision-doc section and image it names before planning. The look reference is that doc and its mockups (then the validated looks + formats prints), never the Lab.
   - The plan returns the checklist: every ID of those files with `[x] applied` / `[x] kept as is` / `[x] N/A: why` / `[!] conflicts: why`. A missing ID = the plan goes back. The report repeats it with the print or test that shows each applied ID.
   - Never re-decide, revive a «Rejeitado» line or contradict one; a better idea → an option on the page, next to the decided one.
   - A decision you take or the developer gives → a new ID line in its domain file the same round (never only in code comments or a page).
