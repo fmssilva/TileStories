@@ -641,13 +641,6 @@
       "lab": [{"key": "en", "value": "The bar at the bottom jumps to each part of the card."}, {"key": "pt", "value": "A barra em baixo salta para cada parte do cartão."}]
     },
     {
-      "key": "how_locate",
-      "owner": "gd:i:wk_locate",
-      "where": "Step 4: the Locate Button.",
-      "cells": [{"key": "en", "value": "The pin lowers the card and shows where this point is on the wall."}, {"key": "pt", "value": "O pino baixa o cartão e mostra onde fica este ponto na parede."}],
-      "lab": [{"key": "en", "value": "The pin lowers the card and shows where this point is on the wall."}, {"key": "pt", "value": "O pino baixa o cartão e mostra onde fica este ponto na parede."}]
-    },
-    {
       "key": "how_block",
       "owner": "gd:i:wk_block",
       "where": "Step 5: a block and its page.",
@@ -2137,20 +2130,6 @@
       "where": "Ask the mascot's answer to “how do I find the menu?”; {button} = the ✦.",
       "cells": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toca em {button}: a visita, as perguntas e as definições estão aí."}],
       "lab": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toca em {button}: a visita, as perguntas e as definições estão aí."}]
-    },
-    {
-      "key": "gd_try_locate",
-      "owner": "gd:i:label",
-      "where": "Things to try: the row of the Locate Button (the feature the Locate label teaches).",
-      "cells": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontrar na parede"}],
-      "lab": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontrar na parede"}]
-    },
-    {
-      "key": "gd_tryhow_locate",
-      "owner": "gd:i:label",
-      "where": "Ask the mascot's answer to “how do I find it on the wall?”.",
-      "cells": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toca no pino: o cartão baixa e mostra onde fica."}],
-      "lab": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toca no pino: o cartão baixa e mostra onde fica."}]
     },
     {
       "key": "gd_try_navbar",
