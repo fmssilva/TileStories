@@ -9,7 +9,9 @@ namespace TileStories.Services
     // place (the guide panel's head L, the card's bar M, floating on a Half card M, the Mini S). The face is the client's to dress (the
     // Guide's MascotProfile): this kit never names a picture. The CTA gold light (TsHalo) shows in every state; Selected paints the accent
     // behind the face; the badge (AvatarBadgeRule) is what a tap does; the ring is the tour's time (talking, paused), a turning arc
-    // (thinking) or accent ripples (listening); the voice widens the ring and grows the face; Reduce motion keeps all still.
+    // (thinking) or accent ripples (listening); the voice widens the ring and grows the face; Reduce motion keeps all still. Out (DC-190):
+    // Azu is in another place -- the face hides and the app's ✦ in ink at 45 % stands in the disc, ring, badge and light kept (the Guide's
+    // MascotPresence says which button holds him; this kit never decides it).
     [UxmlElement]
     public partial class TsAvatarButton : Button
     {
@@ -23,11 +25,12 @@ namespace TileStories.Services
         private readonly VisualElement _ring = new() { name = "ring", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _badge = new() { name = "badge", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new() { name = "badge-icon", pickingMode = PickingMode.Ignore };
+        private readonly TsIcon _star = new() { name = "out-star", pickingMode = PickingMode.Ignore, Key = AvatarBadgeRule.OutIcon, Filled = true };
         private readonly TsHalo _halo = new() { Sparks = false };
         private readonly IVisualElementScheduledItem _spin;
         private string _size = AvatarBadgeRule.M;
         private AvatarState _state = AvatarState.Cta;
-        private bool _selected, _reduceMotion;
+        private bool _selected, _reduceMotion, _out;
         private float _progress, _level, _turn;
 
         public TsAvatarButton() : this(AvatarBadgeRule.M) { }
@@ -43,10 +46,12 @@ namespace TileStories.Services
             _badge.AddToClassList(Block + "__badge");
             _icon.AddToClassList(Block + "__icon");
             _icon.Filled = true;
+            _star.AddToClassList(Block + "__star");
             _ring.generateVisualContent += PaintRing;
             Add(_halo);
             Add(_ring);
             _disc.Add(Face);
+            _disc.Add(_star);
             Add(_disc);
             _badge.Add(_icon);
             Add(_badge);
@@ -65,6 +70,8 @@ namespace TileStories.Services
         public VisualElement Disc => _disc;
         public VisualElement Badge => _badge;
         public TsIcon BadgeIcon => _icon;
+        // The ✦ of the empty slot (shown only while Out)
+        public TsIcon Star => _star;
         public TsHalo Halo => _halo;
 
         [UxmlAttribute]
@@ -82,6 +89,8 @@ namespace TileStories.Services
         public AvatarState State { get => _state; set { _state = value; Show(); } }
         // Its panel is open (DC-66): the accent behind the face, the CTA light kept
         public bool Selected { get => _selected; set { _selected = value; Show(); } }
+        // Azu is in another place (DC-190): the face hides, the ✦ shows; the badge, ring and light stay
+        public bool Out { get => _out; set { if (_out == value) return; _out = value; Show(); } }
         // The tour's share told (0..1): the ring while talking or paused
         public float Progress { get => _progress; set { _progress = Mathf.Clamp01(value); _ring.MarkDirtyRepaint(); } }
         // The voice's level now (0..1): heard only while talking
@@ -108,6 +117,10 @@ namespace TileStories.Services
             _badge.style.height = badge;
             _badge.style.right = -BadgeOut;
             _badge.style.bottom = -BadgeOut;
+            float star = AvatarBadgeRule.OutStar(_size);
+            _star.style.position = Position.Absolute;
+            _star.style.width = _star.style.height = star;
+            _star.style.left = _star.style.top = (px - star) * 0.5f;
             _ring.MarkDirtyRepaint();
         }
 
@@ -116,6 +129,10 @@ namespace TileStories.Services
             foreach (AvatarState s in Enum.GetValues(typeof(AvatarState))) EnableInClassList(Block + "--" + s.ToString().ToLowerInvariant(), s == _state);
             EnableInClassList(Block + "--cta", true);
             EnableInClassList(Block + "--selected", _selected);
+            EnableInClassList(Block + "--out", _out);
+            Face.style.display = AvatarBadgeRule.ShowsFace(_out) ? DisplayStyle.Flex : DisplayStyle.None;
+            _star.style.display = _out ? DisplayStyle.Flex : DisplayStyle.None;
+            StarInk();
             EnableInClassList(Block + "--accent-badge", AvatarBadgeRule.BadgeOnAccent(_state));
             _icon.Key = AvatarBadgeRule.Icon(_state);
             tooltip = AppWords.Get(AvatarBadgeRule.Word(_state));
@@ -134,8 +151,17 @@ namespace TileStories.Services
 
         private void Repaint()
         {
+            StarInk();
             _ring.MarkDirtyRepaint();
             _halo.MarkDirtyRepaint();
+        }
+
+        // The ✦ in the theme's ink at 45 % (DC-190; more only where the disc needs it for 3:1): the slot reads as the guide's sign, never as a call to tap (the gold is the CTA's)
+        private void StarInk()
+        {
+            if (!_out || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-ink", out var ink)) return;
+            float alpha = theme.TryColour("--ts-tonal", out var disc) ? AvatarBadgeRule.OutInkAlpha(ink, disc) : AvatarBadgeRule.OutInk;
+            _star.style.color = WithAlpha(ink, alpha);
         }
 
         private void PaintRing(MeshGenerationContext mgc)

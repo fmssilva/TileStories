@@ -47,6 +47,37 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, AvatarBadgeRule.Voice(AvatarState.Cta, 0.7f, false), "waiting: still");
         }
 
+        // DC-190, DC-193: the empty slot «Out» -- no face, the app's ✦ in ink at 45 % a little under half the disc; the badge still says what
+        // a tap does and the ring still runs the tour's time (it is the same button)
+        [TestCase(AvatarState.Talk, "pause", "gcap_pause", true)]
+        [TestCase(AvatarState.Pause, "play", "gcap_resume", true)]
+        [TestCase(AvatarState.Cta, "play", "guide_start", false)]
+        public void Out_TheStarInInkNoFace_TheBadgeWordsAndRingKept(AvatarState state, string icon, string word, bool ring)
+        {
+            Assert.IsFalse(AvatarBadgeRule.ShowsFace(true), "out: no face");
+            Assert.IsTrue(AvatarBadgeRule.ShowsFace(false), "holding Azu: the face");
+            Assert.AreEqual("sparkles", AvatarBadgeRule.OutIcon, "the app's ✦, never a mascot picture");
+            Assert.AreEqual(0.45f, AvatarBadgeRule.OutInk, 1e-6f, "in ink at 45 %");
+            foreach (string s in AvatarBadgeRule.Sizes)
+                Assert.That(AvatarBadgeRule.OutStar(s) / AvatarBadgeRule.Px(s), Is.InRange(0.4f, 0.5f), s + ": a little under half the disc");
+            Assert.AreEqual(icon, AvatarBadgeRule.Icon(state), state + ": the badge keeps what a tap does");
+            Assert.AreEqual(word, AvatarBadgeRule.Word(state), state + ": the tap's words kept");
+            Assert.AreEqual(ring, AvatarBadgeRule.ShowsProgress(state), state + ": the tour's time still runs");
+        }
+
+        [Test]
+        public void OutInk_45PercentWhereItReads_RaisedOnlyToKeep3To1()
+        {
+            var ink = new UnityEngine.Color(0.08f, 0.07f, 0.05f);
+            var dark = new UnityEngine.Color(0.23f, 0.21f, 0.19f);
+            var light = new UnityEngine.Color(0.91f, 0.89f, 0.85f);
+            var paleInk = new UnityEngine.Color(0.96f, 0.94f, 0.91f);
+            Assert.AreEqual(0.45f, AvatarBadgeRule.OutInkAlpha(paleInk, dark), 1e-4f, "a dark disc: 45 % already reads");
+            float a = AvatarBadgeRule.OutInkAlpha(ink, light);
+            Assert.That(a, Is.InRange(0.45f, 1f), "never under 45 %");
+            Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(UnityEngine.Color.Lerp(light, ink, a), light), 3f, "a light disc: at least 3:1");
+        }
+
         [Test]
         public void Progress_OnlyWithATour_AccentBadgeOnlyListening()
         {

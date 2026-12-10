@@ -67,6 +67,18 @@ namespace TileStories.Card
         public static System.Func<ActionRegistry> Actions { get; set; }
         // Dresses an Avatar button's face with the guide's mascot (AppActions.Boot: the Guide's MascotProfile.Dress); the card never names it
         public static System.Action<VisualElement> DressGuideFace { get; set; }
+        // The card's Avatar buttons under their slots (DC-192: the Guide's MascotPresence says which wears Azu's face; the card never
+        // decides it): the floating Guide, the bar's Guide item, the Mini's Guide
+        public void PutAvatars(AvatarSlots slots)
+        {
+            if (Sheet != null)
+            {
+                slots.Put(AvatarSlots.Float, Sheet.Guide.Button);
+                slots.Put(AvatarSlots.Bar, Sheet.Slots.Bar.Guide);
+            }
+            slots.Put(AvatarSlots.Mini, _owners?.MiniFace?.GuideButton);
+        }
+
         // Run one of the card's action items (the Guide) for `place`; false with no registry or when the action could not run
         public static bool RunAction(string key, string place, string from) =>
             Actions?.Invoke()?.Run(key, new ActionContext { Place = place ?? "", Host = "card", From = from ?? "" }) ?? false;

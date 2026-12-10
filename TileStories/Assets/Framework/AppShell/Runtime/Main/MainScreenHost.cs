@@ -15,6 +15,9 @@ namespace TileStories.AppShell
     // (over the wall, under the screens); the top buttons go into the search's top row (SearchUIHost.TopTrailing). Each list is an item
     // list over the action registry; what shows is ActionBarRule's. While the guide speaks over the card at Half or Full, the guide's strip
     // stands at the card's foot (GuideCardStrip, WP-123) and its Up opens the guide's options over the card (GuideOptionsSheet, WP-125).
+    // One Azu (DC-192): each frame the Avatar buttons of the card and the guide go into one AvatarSlots list, with the facts read here
+    // (a panel open, the guide showing, the recorder); the Guide's MascotPresenceHost gives the face to one and the ✦ to the rest. The bar's
+    // ✦ opens the guide's panel growing from itself, stays Selected while it is open, and closes it.
     public sealed class MainScreenHost : MonoBehaviour
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
@@ -38,6 +41,10 @@ namespace TileStories.AppShell
         private TsSheet _stopSheet;
         private WallSession _rowsWall;
         private System.Action _unrows;
+        private readonly AvatarSlots _slots = new AvatarSlots();
+        private MascotPresenceHost _presence;
+        private bool _panelWasShown;
+        private Rect _panelRect;
 
         public TsNavBar Bar { get; private set; }
         private ArPopHost _arPop;
@@ -47,6 +54,9 @@ namespace TileStories.AppShell
         public GuidePanelView Panel => _panel;
         // The guide's panel in its three places: the card's, the floating one, this one over the Mini or the bar (U-DC8)
         public GuidePanelHost GuidePanels => _guidePanels;
+        // Where the one Azu is (DC-192) and the Avatar buttons it chose among this frame
+        public MascotPresenceHost Presence => _presence;
+        public AvatarSlots AvatarSlots => _slots;
         public IReadOnlyList<TsIconButton> TopButtons => _trailing != null ? _trailing.Query<TsIconButton>(className: TopButtonClass).ToList() : new List<TsIconButton>();
         public bool BarShown => _foot != null && Bar.parent == _foot && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
         public bool PanelShown => _panel != null && _panel.style.display == DisplayStyle.Flex;
@@ -93,12 +103,57 @@ namespace TileStories.AppShell
             bool panelOpen = router.IsOpen(GuideActions.Panel);
             if (_guidePanels.CardUp) _panel.style.display = DisplayStyle.None;
             _guidePanels.Tick(panelOpen, PanelShown);
+            GrowPanel();
+            SyncPresence(panelOpen);
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays));
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
         }
+
+        // DC-192: the main panel grows from the bar's ✦ (the style's panel-enter role from the ✦'s place on its foot; Reduce Motion a fade)
+        private void GrowPanel()
+        {
+            bool shown = PanelShown;
+            if (shown && !_panelWasShown)
+            {
+                float x = 0.5f;
+                if (Bar.HighlightShown && _panelRect.width > 1f) x = Mathf.Clamp01((Bar.Hi.worldBound.center.x - _panelRect.xMin) / _panelRect.width);
+                UiEffects.Enter(_panel, EffectRoles.EnterPanel, pivot: new Vector2(x, 1f));
+            }
+            if (shown && _panel.worldBound.width > 1f) _panelRect = _panel.worldBound;
+            _panelWasShown = shown;
+        }
+
+        // DC-192, DC-199: the card's and the guide's Avatar buttons in one list (the open panel first, then the main one, then the card's
+        // own), the facts only this root can read, then the Guide's presence decides
+        private void SyncPresence(bool panelOpen)
+        {
+            _slots.Clear();
+            var floating = _guidePanels.Floating;
+            if (floating != null) _slots.Put(AvatarSlots.Panel, floating.Avatar);
+            _slots.Put(AvatarSlots.Panel, _panel.Avatar);
+            _slots.Put(AvatarSlots.Panel, _guidePanels.OnCard.Avatar);
+            _card?.PutAvatars(_slots);
+            _slots.Put(AvatarSlots.Mini, _guideFace?.Capsule);
+            _slots.Put(AvatarSlots.Mini, _strip?.Capsule);
+            bool cardHead = _guidePanels.CardUp && _card?.Sheet != null && _card.Sheet.HeroPiece == _guidePanels.OnCard && _card.Sheet.HeroPieceHeadInView;
+            bool open = panelOpen && (PanelShown || (floating != null && !floating.Collapsed)) || cardHead;
+            _presence.Tick(_slots, new PresenceInput
+            {
+                // - 7.1 The mascot has no switch in the data yet: always on
+                MascotOn = true,
+                RecorderOpen = Recording(_panel) || Recording(floating) || Recording(_guidePanels.OnCard),
+                PanelOpen = open,
+                Showing = _guidePanels.ShowsMini,
+            });
+        }
+
+        private static bool Recording(GuidePanelView view) => view != null && view.Recorder.Mode != RecorderMode.Idle;
+
+        // Home on the main screen: until Azu stands on the wall (U-DC21) he comes out of the bar's ✦ and goes back into it
+        private Vector2? HomeSpot() => BarShown && Bar.HighlightShown ? Bar.Hi.worldBound.center : (Vector2?)null;
 
         // The Mini (Card's shell and driver, built with the card): the guide's face joins it, and it stands in the foot where the bar was
         // (Replaces the bar: the bar hides while it shows) or above the bar
@@ -282,6 +337,10 @@ namespace TileStories.AppShell
             _panel.AddToClassList(PanelClass);
             _layer.Add(_panel);
             _guidePanels = new GuidePanelHost(_panel, () => _card, () => AppActions.Current);
+            // - the jump layer over every screen (the card's sheet shares this panel: one space for both ends)
+            var jump = new MascotJumpView();
+            screens.Root.Add(jump);
+            _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot };
             _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
             _foot.AddToClassList(FootClass);
             _layer.Add(_foot);

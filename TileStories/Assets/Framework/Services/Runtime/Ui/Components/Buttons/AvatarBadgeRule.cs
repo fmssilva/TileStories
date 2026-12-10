@@ -47,6 +47,30 @@ namespace TileStories.Services
         // The tour's time ring: while it talks or is paused
         public static bool ShowsProgress(AvatarState state) => state == AvatarState.Talk || state == AvatarState.Pause;
 
+        // The empty slot «Out» (DC-190, DC-192): Azu is in another place, so this button shows no face -- the app's ✦ (the sparkles icon)
+        // in ink at 45 %, a little under half the disc, in its place. It stays the same button: the badge still says what a tap does
+        // (Icon, Word: ❚❚ / ▶, DC-193), the ring still runs the tour's time (ShowsProgress), the CTA light stays (DC-75)
+        public const string OutIcon = "sparkles";
+        public const float OutInk = 0.45f, OutStarShare = 0.46f;
+
+        // Whether the face shows: never while the slot is out
+        public static bool ShowsFace(bool slotOut) => !slotOut;
+
+        // The ✦'s ink alpha on a disc: 45 %, raised in 5 % steps only where the disc needs it for a 3:1 graphic contrast (with a margin
+        // for the thin, antialiased lobes at S: the light looks)
+        public const float OutContrast = 3.4f;
+        public static float OutInkAlpha(Color ink, Color disc)
+        {
+            disc.a = 1f;
+            ink.a = 1f;
+            for (float a = OutInk; a < 1f; a += 0.05f)
+                if (UIAccessibility.ContrastRatio(Color.Lerp(disc, ink, a), disc) >= OutContrast) return a;
+            return 1f;
+        }
+
+        // The ✦'s side in a disc of `size`
+        public static float OutStar(string size) => Px(size) * OutStarShare;
+
         // The voice's level (0..1) as heard now: only while talking, never under Reduce motion
         public static float Voice(AvatarState state, float level, bool reduceMotion) =>
             state != AvatarState.Talk || reduceMotion ? 0f : Mathf.Clamp01(level);

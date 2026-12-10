@@ -235,6 +235,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-247 · `SubRow` = um passo de toque com Control = a linha; o Unity ainda não tem o menu «More», por isso o cartão não dá nenhum; quando o More chegar: Go = abrir o More + tocar a linha · rec. · U-DC17
 - [ ] DC-248 · Caminho longo ≤ 3,6 s (2 toques × 1,2 + véu 0,7 + 2 × 0,25), não «~3 s»; medido 3,88 s com a subida do cartão; o scroll da mão dura 450 + 0,75 ms/pt (500-1200 ms), o mesmo salto de leitura · rec. · U-DC17
 - [ ] DC-249 · Nas visitas, entre passos seguidos a mão percorre o caminho relativo sem moldura (`showIt:false`); o toque do visitante salta ao fim (Go de uma vez + moldura), no Guia recolhido para; Reduce Motion = ripple no sítio + ação; mão desligada (7.2 «The hand shows the way») = ação após 0,2 s · rec. · U-DC17
+- [ ] DC-250 · «Out» do Botão avatar = uma marca ao lado do estado (`TsAvatarButton.Out`), não um valor do `AvatarState`: o selo e as palavras continuam a dizer o que o toque faz (❚❚ / ▶, DC-193) e o aro o tempo do tour · worker · U-DC18 · —
+- [ ] DC-251 · Casa do Azu no ecrã principal, até ele estar na parede (U-DC21): o ✦ da barra principal (sai dele e volta para ele no salto) · worker · U-DC18 · U-DC21 substitui
+- [ ] DC-252 · O painel do cartão com a cabeça à vista conta como «painel aberto» (prioridade painel); no slot do painel ganha o primeiro à vista: flutuante › principal › o do cartão · worker · U-DC18 · —
+- [ ] DC-253 · Um salto só voa quando as duas pontas estão no ecrã; um painel que sai de vista (rolar) passa o Azu sem voo; o botão novo mostra ✦ até ele aterrar · worker · U-DC18 · —
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez
