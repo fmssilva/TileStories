@@ -129,7 +129,8 @@
   "gt:resume",
   "wall:knowledge",
   "ap:arcomp",
-  "gt:panel"
+  "gt:panel",
+  "gt:speech"
  ],
  "tabs": [
   {
@@ -2459,6 +2460,16 @@
          "mark": "new (round U-DC6)",
          "help": "Read only: the guide's recorder over its panel. Tap the mic: the panel darkens (\"Listening...\"), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and \"Let go to cancel\". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send.",
          "unity": "TsVoiceRecorder + VoiceRecorderRule (Services/Ui/Components/Talk); the take through IVoiceCapture (Services/Speech)"
+        },
+        {
+         "id": "app.design-system.ui-components.read-along",
+         "name": "Read-along",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC14)",
+         "help": "Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read).",
+         "unity": "TsReadAlong + ReadAlongBandRule (Services/Ui/Components/Type)"
         },
         {
          "id": "app.design-system.the-card-only-parts",
@@ -14420,7 +14431,7 @@
        "status": "decided",
        "sub": "how its words show while it speaks, and the captions",
        "block": "M5",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.guide"
        ],
@@ -14435,7 +14446,8 @@
          "status": "decided",
          "lab": [
           "gt:speech"
-         ]
+         ],
+         "block": "M5a"
         },
         {
          "id": "s7cap",
@@ -14451,12 +14463,91 @@
         {
          "id": "guide.the-mascot.speech-on-screen-and-captions.highlight-what-is-read",
          "name": "Highlight what is read",
-         "kind": "row",
+         "kind": "group",
          "status": "decided",
-         "data": "D.guide",
+         "data": "D.guide.speech",
          "part": "gt:speech",
-         "help": "Highlight style, Trail, Glide.",
-         "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+         "block": "M5a",
+         "mark": "new (round U-DC14)",
+         "help": "How the words being said light up wherever they show: Comet (a light runs along the line, the last words fading behind it), Sentence, Fill or Word. Reduce Motion lights word by word.",
+         "unity": "SpeechSettings (guide.json speech) -> TsReadAlong + ReadAlongBandRule (Services/Ui/Components/Type)",
+         "rows": [
+          {
+           "id": "guide.the-mascot.speech-on-screen-and-captions.highlight-what-is-read.highlight-style",
+           "name": "Highlight style",
+           "kind": "row",
+           "status": "decided",
+           "part": "gt:speech",
+           "block": "M5a",
+           "mark": "new (round U-DC14)",
+           "data": "D.guide.speech.highlight",
+           "field": "guide:speech.highlight",
+           "cell": "none",
+           "default": "comet",
+           "options": [
+            {
+             "key": "comet",
+             "name": "Comet"
+            },
+            {
+             "key": "sentence",
+             "name": "Sentence"
+            },
+            {
+             "key": "fill",
+             "name": "Fill"
+            },
+            {
+             "key": "word",
+             "name": "Word"
+            }
+           ],
+           "help": "Comet (the default): one continuous light along the line from the fading tail to the word being said, which is lit with an underline. Sentence: a soft band over the sentence being said and the light on its word. Fill: every word said stays lit. Word: only the word being said."
+          },
+          {
+           "id": "guide.the-mascot.speech-on-screen-and-captions.highlight-what-is-read.trail",
+           "name": "Trail",
+           "kind": "row",
+           "status": "decided",
+           "part": "gt:speech",
+           "block": "M5a",
+           "mark": "new (round U-DC14)",
+           "data": "D.guide.speech.trail",
+           "field": "guide:speech.trail",
+           "cell": "none",
+           "default": 6,
+           "range": {
+            "min": 2,
+            "max": 14,
+            "step": 1
+           },
+           "help": "Comet only: how many words the fading tail covers behind the word being said (2-14 words, 6 by default)."
+          },
+          {
+           "id": "guide.the-mascot.speech-on-screen-and-captions.highlight-what-is-read.glide",
+           "name": "Glide",
+           "kind": "row",
+           "status": "decided",
+           "part": "gt:speech",
+           "block": "M5a",
+           "mark": "new (round U-DC14)",
+           "data": "D.guide.speech.glide",
+           "field": "guide:speech.glide",
+           "cell": "none",
+           "default": true,
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "help": "On (the default): the light slides through each word in time with the voice. Off: it steps word by word. Reduce Motion always steps word by word; the tail stays."
+          }
+         ]
         },
         {
          "id": "guide.the-mascot.speech-on-screen-and-captions.where-the-words-show",
@@ -14466,7 +14557,8 @@
          "data": "D.guide",
          "part": "gt:speech",
          "help": "Words during a tour (In the balloon, the default; at text L and in the card the teleprompter), Its height, A tip's bubble.",
-         "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+         "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys).",
+         "block": "M5"
         },
         {
          "id": "guide.the-mascot.speech-on-screen-and-captions.the-panels",
@@ -14475,7 +14567,8 @@
          "status": "decided",
          "data": "D.app.components.panel.light",
          "part": "gt:speech",
-         "help": "The Mini, the open panel and the teleprompter; the panels in dark mode; Try."
+         "help": "The Mini, the open panel and the teleprompter; the panels in dark mode; Try.",
+         "block": "M5"
         },
         {
          "id": "guide.the-mascot.speech-on-screen-and-captions.the-mini-player",
@@ -18040,16 +18133,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 840,
+  "rows": 844,
   "rowsAddedFromLog": 96,
-  "decided": 736,
+  "decided": 740,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
   "shown": {
    "built": 32,
-   "built (part)": 22,
-   "planned": 41,
+   "built (part)": 23,
+   "planned": 40,
    "later": 6,
    "LAB": 3
   },

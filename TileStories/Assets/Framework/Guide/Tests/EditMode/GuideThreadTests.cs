@@ -5,6 +5,7 @@ using TileStories.Guide;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("Guide")]
     public class GuideThreadTests
     {
         [Test]

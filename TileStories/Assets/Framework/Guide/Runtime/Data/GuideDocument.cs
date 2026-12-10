@@ -16,6 +16,7 @@ namespace TileStories.Data
     public class GuideDocument
     {
         public GuideVoiceSettings voice = new GuideVoiceSettings();
+        public SpeechSettings speech = new SpeechSettings();
         public TourSettings tour = new TourSettings();
         public OfferSettings offers = new OfferSettings();
         public AskSettings ask = new AskSettings();
@@ -55,6 +56,27 @@ namespace TileStories.Data
         // Azure voice names by language ({key: lang, value: "pt-PT-DuarteNeural"}); empty = the set's voices, else Azure's default
         [Scoped(ScopeDimension.Lang)]
         public List<ScopeCell> ids = new List<ScopeCell>();
+    }
+
+    // 7.1.3 Speech on screen > Highlight what is read (guide.the-mascot.speech-on-screen-and-captions.highlight-what-is-read; DC-175):
+    // how the words being said light up wherever they show (TsReadAlong). Lab D.guide.hl, trail, glide (src/guide/highlight.js)
+    [Serializable]
+    public class SpeechSettings
+    {
+        // comet (default) | sentence | fill | word (SpeechOptions)
+        public string highlight = SpeechOptions.Comet;
+
+        // Comet: the fading tail's words behind the head (2-14)
+        public int trail = 6;
+
+        // The light glides from word to word (Reduce Motion: word by word whatever this says)
+        public bool glide = true;
+    }
+
+    // The highlight styles (SpeechSettings.highlight)
+    public static class SpeechOptions
+    {
+        public const string Comet = "comet", Sentence = "sentence", Fill = "fill", Word = "word";
     }
 
     // 7.2 The tour (guide.the-tour; row tour-from-the-card) and 7.2's In the world. Lab D.guide.at* (src/guide/autotour.js)

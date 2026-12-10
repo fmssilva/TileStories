@@ -7,6 +7,7 @@ using Moment = TileStories.Guide.GuideShowRule.Moment;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("Guide")]
     public class GuideShowRuleTests
     {
         [TestCase(Shows.Panel)]

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 840 rows (736 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 22 built (part), 41 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 844 rows (740 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 23 built (part), 40 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -121,7 +121,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
-- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
+- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, built (part)) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
 - **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
 
@@ -481,6 +481,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Navigation bar › Highlight look | decided | `D.app.components.navBar.hiLook` | `ap:comp` | Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone. *field app.design:components.navHiLook; options Lit and raised · Lit only; default "raised".* *Note: Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.* |
 | Avatar button (read only) | decided |  | `ap:comp` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
 | Voice recorder (read only) | decided |  | `ap:comp` | Read only: the guide's recorder over its panel. Tap the mic: the panel darkens ("Listening..."), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and "Let go to cancel". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send. |
+| Read-along (read only) | decided |  | `ap:comp` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
 | The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
 | **Mini player** | later · M5 |  | `ap:comp` | One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's. *Note: Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here).* |
@@ -2143,7 +2144,7 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 3 of 12
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 4 of 12
 - **Data:** `D.guide`
 - **Parts, in order:** `wc:azu` In the world (M3) · `gt:panel` The guide's panel (new; M5a)
 - **Unity:** GuideConfig, GuideVoiceSettings
@@ -2207,15 +2208,18 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *how its words show while it speaks, and the captions*
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 1 of 2
 - **Data:** `D.guide`
-- **Parts, in order:** `gt:speech` Speech on screen · `s7cap` Captions (Lab: `s7cap`, `set:guide.captions`)
+- **Parts, in order:** `gt:speech` Speech on screen (M5a) · `s7cap` Captions (Lab: `s7cap`, `set:guide.captions`)
 - **Unity:** Guide/Editor/Captions
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Highlight what is read | decided | `D.guide` | `gt:speech` | Highlight style, Trail, Glide. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| **Highlight what is read** | decided | `D.guide.speech` | `gt:speech` | How the words being said light up wherever they show: Comet (a light runs along the line, the last words fading behind it), Sentence, Fill or Word. Reduce Motion lights word by word. |
+| › Highlight style | decided | `D.guide.speech.highlight` | `gt:speech` | Comet (the default): one continuous light along the line from the fading tail to the word being said, which is lit with an underline. Sentence: a soft band over the sentence being said and the light on its word. Fill: every word said stays lit. Word: only the word being said. *field guide:speech.highlight; options Comet · Sentence · Fill · Word; default "comet".* |
+| › Trail | decided | `D.guide.speech.trail` | `gt:speech` | Comet only: how many words the fading tail covers behind the word being said (2-14 words, 6 by default). *field guide:speech.trail; range 2-14; default 6.* |
+| › Glide | decided | `D.guide.speech.glide` | `gt:speech` | On (the default): the light slides through each word in time with the voice. Off: it steps word by word. Reduce Motion always steps word by word; the tail stays. *field guide:speech.glide; options On · Off; default true.* |
 | Where the words show | decided | `D.guide` | `gt:speech` | Words during a tour (In the balloon, the default; at text L and in the card the teleprompter), Its height, A tip's bubble. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | The panels | decided | `D.app.components.panel.light` | `gt:speech` | The Mini, the open panel and the teleprompter; the panels in dark mode; Try. |
 | The Mini player → app.design-system.ui-components | decided |  | `gt:speech` | Reference: the Mini is the shared Mini player (1.2.4). |

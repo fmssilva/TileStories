@@ -219,6 +219,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-231 · Unity: Speak = largura ×1→2 e brilho ×0,7→1,6 com a voz; Reduzir movimento/Parado = brilho fixo a meio (1,15) · rec. · U-DC13 · 92200aa
 - [ ] DC-232 · Unity: poupança (Calmo ou aparelho fraco) = cometa só a ouvir/pensar/falar, luzes paradas; Off = sem cometa nem luzes · rec. · U-DC13 · 92200aa
 - [ ] DC-233 · Unity: cauda do cometa 0,22 da volta, a afinar a metade; números de custo do U-DC12 (cometa = material RimSweep, relógio 33 ms, desfoque do véu feito uma vez, Azu 3D a 30 fps) · rec. · U-DC12/13 · 5a58b6e
+- [ ] DC-234 · Unity U-DC14 spike: `TextElement.PostProcessTextVertices` existe no 6000.3 (`Action<GlyphsEnumerable>`, 4 vértices por glifo); os espaços também trazem um quad (pequeno), menos o espaço comido por uma quebra de linha → o `TsReadAlong` agrupa os glifos em palavras pelo texto, nunca por «sem glifo = espaço»; `TsReadAlongApiTests` fixa a API · rec. · U-DC14
+- [ ] DC-235 · `ReadAlongBandRule`: a cauda (Trail palavras, `CometRule.AlongTail`) pendura-se na cabeça tal como se vê (o início da caixa da cabeça a deslizar), a faixa para onde a cabeça começa (nunca luz dupla); o fim da linha dita = sem cabeça, a cauda fica; a cabeça e a cauda por look (`Light` 46/34 %, `Dark` 28/34 %, LY2-07) · rec. · U-DC14
+- [ ] DC-236 · `ReadAlongPlaceRule`: com a conversa aberta acende só a bolha; senão o bloco à vista; senão as legendas (se ligadas); senão nada (DC-199) · rec. · U-DC14
 
 ## Conflitos / por confirmar
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez
