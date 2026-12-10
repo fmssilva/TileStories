@@ -39,7 +39,7 @@ Lei: `design_review/decisions/detail-card.md` (DC-01..229, aceites 10 dez). Dese
 - **Um dono do Unity de cada vez** (um bloco a construir; um só processo pesado). Ao lado podem correr: leituras, estudos, prints do Lab, revisão de pacotes. U-DC19 (só dados + regra pura + Editor) pode trocar de lugar com U-DC16/17 se um deles esperar.
 - **Porta motor:** dados, regras puras, ligações, linhas do Editor e testes podem começar já (todos os pacotes).
 - **Porta pele:** a pele (tokens, cores, formas, prints finais) só depois de ele validar os prints de confirmação LY2 (Premium/Playful × claro/escuro × telemóvel/tablet × ao alto/deitado; plano preparado por outro agente). Cada pacote com pele diz: «Look source = os prints LY2 validados, quando existirem; até lá, as imagens DC3».
-- Tokens novos (Live, leitura, moldura) passam primeiro no Lab (`theme.json`) ou em `ThemeTableImport.UnityAdds`: `ThemeParityTests` compara os dois (pergunta no relatório).
+- A referência é a maqueta aprovada (prints do doc DC3, depois LY2), nunca o Lab (decisão dele, 10 dez). Tokens novos (Live, leitura, moldura) entram como tokens «Unity à frente» com o ID DC (`ThemeTableImport.UnityAdds` + `design_review/unity_ahead_tokens.md`); nenhum trabalho no Lab.
 
 ## Fora daqui (entregas a outros domínios)
 | ID | O quê | Dono |

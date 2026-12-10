@@ -68,7 +68,7 @@ One component lights the sentence being said in any text: a continuous band per 
 ## Risks / traps
 - `PostProcessTextVertices` is the newest UITK text API and moves between versions: step 1 + `TsReadAlongApiTests` pin it. Fallback if missing: `TextElement.MeasureTextSize` per word run (slower, same bands) — report before using it.
 - Painting under the text: the band layer is a sibling behind the `TextElement` with the same layout box; never a background on the text (it would re-lay the line).
-- Tokens first (as U-DC13): `ThemeParityTests`; ask at the plan gate.
+- New tokens = Unity-ahead, values from the mockup (as U-DC13); no Lab work.
 - Repaint only while the head moves (`MarkDirtyRepaint` on head change), never every frame idle.
 - Cross-domain: Guide never reads the card: the block text reaches `TsReadAlong` through the AppShell root (`PoiCardHost.ReadTextOf`).
 
