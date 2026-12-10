@@ -20,7 +20,7 @@ namespace TileStories.DevTools
     // the SectionGlass lights, a 6 px USS blur under a veil (live, or rendered once into a texture and frozen), the 3D mascot through
     // one camera + a 256 px RenderTexture, or all at once. Each row warms up, then samples 120 frames of the profiler's counters
     // (PlayerLoop, Main Thread, render thread, GPU) and writes median + p95 to TestEvidence/U-DC12/live_cost.csv, per pass; one print per row.
-    // Clock: the effect's time moves every 33 ms (as CardLight pushes _Clock) or every frame. Play the scene LiveCostSpike.unity.
+    // Clock: the effect's time moves every 33 ms (as TsLight pushes _Clock) or every frame. Play the scene LiveCostSpike.unity.
     [RequireComponent(typeof(UIDocument))]
     public sealed class LiveCostSpike : MonoBehaviour
     {
@@ -192,7 +192,7 @@ namespace TileStories.DevTools
         private void Tick(bool figure)
         {
             _clock = Time.unscaledTime;
-            foreach (var m in _materials) m.SetFloat(CardLight.ClockId, _clock);
+            foreach (var m in _materials) m.SetFloat(TsLight.ClockId, _clock);
             foreach (var p in _painters) p.MarkDirtyRepaint();
             if (_veilGlow != null)
             {
@@ -275,13 +275,13 @@ namespace TileStories.DevTools
 
         // -------- the techniques --------
 
-        // A sibling layer behind the content, filling the panel (as CardLight paints)
+        // A sibling layer behind the content, filling the panel (as TsLight paints)
         private static VisualElement Layer(VisualElement layer)
         {
             layer.pickingMode = PickingMode.Ignore;
             layer.style.position = Position.Absolute;
             layer.style.left = layer.style.top = layer.style.right = layer.style.bottom = 0;
-            // - a material paints the element's own geometry: an element with no background draws nothing (CardLight's layers have one)
+            // - a material paints the element's own geometry: an element with no background draws nothing (TsLight's layers have one)
             layer.style.backgroundColor = Color.white;
             return layer;
         }
@@ -290,18 +290,18 @@ namespace TileStories.DevTools
         private VisualElement Sweep()
         {
             var layer = new VisualElement { name = "spike-rim" };
-            var m = new Material(Resources.Load<Material>(CardLight.SweepMaterialPath));
-            m.SetFloat(CardLight.AnimateId, 1f);
-            m.SetFloat(CardLight.PeriodId, RestPeriod);
-            m.SetFloat(CardLight.ArcId, 90f);
-            m.SetVector(CardLight.SweepId, Linear(Gold));
-            m.SetFloat(CardLight.ClockId, Time.unscaledTime);
+            var m = new Material(Resources.Load<Material>(TsLight.SweepMaterialPath));
+            m.SetFloat(TsLight.AnimateId, 1f);
+            m.SetFloat(TsLight.PeriodId, RestPeriod);
+            m.SetFloat(TsLight.ArcId, 90f);
+            m.SetVector(TsLight.SweepId, Linear(Gold));
+            m.SetFloat(TsLight.ClockId, Time.unscaledTime);
             layer.style.unityMaterial = new StyleMaterialDefinition(m);
             layer.RegisterCallback<GeometryChangedEvent>(_ =>
             {
                 var panel = layer.parent;
                 float radius = panel != null ? panel.resolvedStyle.borderTopLeftRadius : 16f;
-                m.SetVector(CardLight.SizeId, new Vector4(layer.layout.width, layer.layout.height, radius, 3f));
+                m.SetVector(TsLight.SizeId, new Vector4(layer.layout.width, layer.layout.height, radius, 3f));
             });
             _materials.Add(m);
             return layer;
@@ -311,14 +311,14 @@ namespace TileStories.DevTools
         private VisualElement Glass(int index)
         {
             var layer = new VisualElement { name = "spike-glass" };
-            var m = new Material(Resources.Load<Material>(CardLight.GlassMaterialPath));
-            m.SetFloat(CardLight.AnimateId, 1f);
-            m.SetFloat(CardLight.SeedId, 0.37f * (index + 1));
-            m.SetVector(CardLight.HueId, Linear(new Color(0.96f, 0.76f, 0.35f, 0.55f)));
-            m.SetVector(CardLight.Hue2Id, Linear(new Color(0.98f, 0.86f, 0.6f, 0.45f)));
-            m.SetFloat(CardLight.ClockId, Time.unscaledTime);
+            var m = new Material(Resources.Load<Material>(TsLight.GlassMaterialPath));
+            m.SetFloat(TsLight.AnimateId, 1f);
+            m.SetFloat(TsLight.SeedId, 0.37f * (index + 1));
+            m.SetVector(TsLight.HueId, Linear(new Color(0.96f, 0.76f, 0.35f, 0.55f)));
+            m.SetVector(TsLight.Hue2Id, Linear(new Color(0.98f, 0.86f, 0.6f, 0.45f)));
+            m.SetFloat(TsLight.ClockId, Time.unscaledTime);
             layer.style.unityMaterial = new StyleMaterialDefinition(m);
-            layer.RegisterCallback<GeometryChangedEvent>(_ => m.SetVector(CardLight.SizeId, new Vector4(layer.layout.width, layer.layout.height, 0f, 0f)));
+            layer.RegisterCallback<GeometryChangedEvent>(_ => m.SetVector(TsLight.SizeId, new Vector4(layer.layout.width, layer.layout.height, 0f, 0f)));
             _materials.Add(m);
             return layer;
         }

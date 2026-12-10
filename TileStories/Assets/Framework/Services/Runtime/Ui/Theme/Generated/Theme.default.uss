@@ -417,7 +417,7 @@
     /* no colour at all: a border kept for layout that shows only when marked (the filmstrip's current picture) */
     --ts-clear: rgba(0, 0, 0, 0);
     /* The living glass (R11, P4.4c2): the soft lights drifting inside a section's sheet -- light 1 the family's hue, light 2
-       its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (CardLight paints them into
+       its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (TsLight paints them into
        the sheet's material) */
     --ts-family-about-light: rgba(226, 140, 50, 0.549019635);
     --ts-family-about-light-2: rgba(240, 200, 110, 0.4509804);

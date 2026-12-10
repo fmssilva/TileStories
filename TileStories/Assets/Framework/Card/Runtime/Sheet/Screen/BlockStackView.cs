@@ -58,7 +58,7 @@ namespace TileStories.Card
         // sheet -- TopInScroll is the one way to its place in the scroll
         public SectionSheets Sheets { get; }
         // The card's moving light (_3.3 P4.4c2): the sheets' living glass and the rim light of the block being read
-        public CardLight Light { get; }
+        public TsLight Light { get; }
         public RimLightView RimLight { get; }
         // One block's place in the stack: its heading, then its view -- or, for an expandable block, its compact row and (once opened) its
         // view under it. Slots are pooled apart from the views, one pool for each shape
@@ -349,7 +349,7 @@ namespace TileStories.Card
             };
             Scroll.AddToClassList("poi-card__stack");
             scrollParent.Add(Scroll);
-            Light = new CardLight(Scroll);
+            Light = new TsLight(Scroll);
             Sheets = new SectionSheets(Scroll.contentContainer, registry, Light);
             RimLight = new RimLightView(this, Light);
             Footer = new VisualElement { name = "poi-card-footer" };

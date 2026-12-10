@@ -1936,7 +1936,7 @@ MonoBehaviour:
         note: 'The living glass (R11, P4.4c2): the soft lights drifting inside a
           section''s sheet -- light 1 the family''s hue, light 2 its second hue (the
           prototype''s H / H2), clearer in light glass, dimmer in smoked dark glass
-          (CardLight paints them into the sheet''s material)'
+          (TsLight paints them into the sheet''s material)'
       - name: --ts-family-about-light-2
         value: {r: 0.9411765, g: 0.78431374, b: 0.43137255, a: 0.4509804}
         role: 
@@ -3280,7 +3280,7 @@ MonoBehaviour:
         note: 'The living glass (R11, P4.4c2): the soft lights drifting inside a
           section''s sheet -- light 1 the family''s hue, light 2 its second hue (the
           prototype''s H / H2), clearer in light glass, dimmer in smoked dark glass
-          (CardLight paints them into the sheet''s material)'
+          (TsLight paints them into the sheet''s material)'
       - name: --ts-family-about-light-2
         value: {r: 0.9411765, g: 0.78431374, b: 0.43137255, a: 0.29803923}
         role: 

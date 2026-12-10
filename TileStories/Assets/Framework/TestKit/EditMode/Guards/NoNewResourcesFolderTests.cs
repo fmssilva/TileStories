@@ -25,7 +25,7 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> FrameworkAllowed = new()
         {
             [FrameworkPaths.ServicesRoot + "/Runtime/Resources"] = "the theme, the UI cues' clips, the kit's materials and the stock media: loaded by name at boot",
-            [FrameworkPaths.CardRoot + "/Runtime/Resources"] = "the card's three materials, loaded by name",
+            [FrameworkPaths.CardRoot + "/Runtime/Resources"] = "the card's one material (PanoramaUnlit), loaded by name",
         };
 
         // The shipping Resources folders under a root: named Resources, with no Editor folder on the way

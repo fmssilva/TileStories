@@ -7,6 +7,9 @@ namespace TileStories.Services
     public sealed class UnityAudioOutput : IAudioOutput
     {
         private readonly AudioSource _source;
+        private readonly float[] _samples = new float[VoiceLevelRule.Window];
+        private float _level;
+        private float _readAt = -1f;
 
         public UnityAudioOutput(AudioSource source)
         {
@@ -37,6 +40,26 @@ namespace TileStories.Services
         {
             get => _source.pitch;
             set => _source.pitch = value;
+        }
+
+        // The RMS of the last 256 samples played, followed in time (VoiceLevelRule); computed when read, once per frame
+        public float Level
+        {
+            get
+            {
+                float now = UnityEngine.Time.unscaledTime;
+                if (now == _readAt) return _level;
+                float dt = _readAt < 0f ? 0f : now - _readAt;
+                _readAt = now;
+                float target = 0f;
+                if (_source.isPlaying)
+                {
+                    _source.GetOutputData(_samples, 0);
+                    target = VoiceLevelRule.Target(VoiceLevelRule.Rms(_samples));
+                }
+                _level = VoiceLevelRule.Follow(_level, target, dt);
+                return _level;
+            }
         }
 
         public void Load(AudioClip clip)

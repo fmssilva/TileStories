@@ -552,7 +552,7 @@
     border-radius: var(--ts-radius-xl);
 }
 
-/* the living glass (_3.3 P4.4c2, CardLight): the soft lights drifting inside the sheet, a SIBLING layer under the edge, the opener and
+/* the living glass (_3.3 P4.4c2, TsLight): the soft lights drifting inside the sheet, a SIBLING layer under the edge, the opener and
    the blocks (a material on the sheet itself would paint its children too, R8 S4). Its material paints every pixel: the background
    colour only makes UI Toolkit draw the layer at all (a transparent element draws nothing) */
 .card-section__light {

@@ -106,7 +106,7 @@ namespace TileStories.Editor.Tests
             foreach (var mode in theme.Modes)
             {
                 var colours = theme.ResolverFor(mode.key);
-                Assert.IsTrue(colours.TryNumber(CardLight.SweepArcToken, out float arc), mode.key + ": the theme holds " + CardLight.SweepArcToken);
+                Assert.IsTrue(colours.TryNumber(TsLight.SweepArcToken, out float arc), mode.key + ": the theme holds " + TsLight.SweepArcToken);
                 Assert.That(arc, Is.GreaterThan(0f).And.LessThan(360f), mode.key + ": the rim light's arc is part of a turn");
                 foreach (var family in BlockRegistry.Shared.Families)
                 {
@@ -125,8 +125,8 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(1f, onLight.a, family.Key + ": full strength on light metal");
                 Assert.That(onDark.a, Is.InRange(0.35f * onLight.a, 0.55f * onLight.a), family.Key + ": about half strength on dark metal");
             }
-            light.TryNumber(CardLight.SweepArcToken, out float lightArc);
-            dark.TryNumber(CardLight.SweepArcToken, out float darkArc);
+            light.TryNumber(TsLight.SweepArcToken, out float lightArc);
+            dark.TryNumber(TsLight.SweepArcToken, out float darkArc);
             Assert.Less(darkArc, lightArc, "the rim light is narrower on dark metal");
         }
 

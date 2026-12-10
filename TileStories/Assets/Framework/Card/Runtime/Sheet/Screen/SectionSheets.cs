@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 using TileStories.Data;
 
 namespace TileStories.Card
@@ -10,7 +11,7 @@ namespace TileStories.Card
     // in the scroll, each laid over the one before (a negative top margin and a shadow cast up). The sheet is tinted with its family's glass
     // (the theme's "<colour token>-glass", painted by NavTint so a mode switch repaints it); its blocks stay opaque frames (BlockFrame) and
     // its words sit on the opener's filled pill: no text on the glass (D8). Inside the glass a sibling layer under the opener and the blocks
-    // carries its living light (CardLight, P4.4c2). A bare run (the navigation family) is a plain wrapper.
+    // carries its living light (TsLight, P4.4c2). A bare run (the navigation family) is a plain wrapper.
     //   - Build wraps once per bind (a view is never moved between parents while bound); Refresh re-reads which slots are shown (a layout
     //     sets blocks aside, a block is revealed) and shows / hides each sheet and its opener, with its count and minutes, by the rule.
     //   - A slot's layout is now relative to its SHEET: anything that needs a block's place in the scroll asks BlockStackView.TopInScroll.
@@ -38,7 +39,7 @@ namespace TileStories.Card
         {
             public VisualElement Root;
             public VisualElement Shadow;
-            // The living glass: the soft lights of its family drifting inside it (CardLight; none on a bare run)
+            // The living glass: the soft lights of its family drifting inside it (TsLight; none on a bare run)
             public VisualElement Light;
             public SectionOpenerView Opener;
             public NavTint Tint;
@@ -57,7 +58,7 @@ namespace TileStories.Card
 
         private readonly VisualElement _content;
         private readonly BlockRegistry _registry;
-        private readonly CardLight _light;
+        private readonly TsLight _light;
         private readonly Stack<Sheet> _pool = new();
         private readonly List<Sheet> _sheets = new();
         private System.Func<string, string> _words;
@@ -74,7 +75,7 @@ namespace TileStories.Card
         // Whether the bound card's sections are open (Look Blocks = Open)
         public bool IsOpen { get; private set; }
 
-        public SectionSheets(VisualElement content, BlockRegistry registry, CardLight light)
+        public SectionSheets(VisualElement content, BlockRegistry registry, TsLight light)
         {
             _content = content;
             _registry = registry;
@@ -127,7 +128,8 @@ namespace TileStories.Card
                 sheet.Tint.Clear();
                 if (!IsOpen && !run.Bare && sheet.Family != null) sheet.Tint.Fill(sheet.Root, SectionSheetRule.GlassOf(sheet.Family.ColorToken));
                 // - each sheet's lights start their drift at their own place in the card, so two sheets in view never move in step (open: none)
-                _light.Glass(sheet.Light, run.Bare || IsOpen ? null : sheet.Family?.ColorToken, _sheets.Count);
+                string family = run.Bare || IsOpen ? null : sheet.Family?.ColorToken;
+                _light.Glass(sheet.Light, family == null ? null : SectionSheetRule.LightOf(family), family == null ? null : SectionSheetRule.Light2Of(family), _sheets.Count);
                 _content.Add(sheet.Root);
                 _sheets.Add(sheet);
             }

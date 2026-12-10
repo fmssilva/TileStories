@@ -14,7 +14,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // Phase B of the card's moving light (_3.3 P4.4c2, R11) on the REAL LivingRoomScene, The Lamp at Full, an in-memory CardLocalState, a
-    // still backdrop behind the glass and the card's light clock set by the test (CardLight.Clock -- time is the test's):
+    // still backdrop behind the glass and the card's light clock set by the test (TsLight.Clock -- time is the test's):
     //   - every section sheet carries its family's living glass as a SIBLING layer under its edge, opener and blocks; its colours are the
     //     theme's, repainted (same material) after a real tap on Dark; a bare run carries none;
     //   - the glass lights drift with the clock and stand still under Reduce Motion (pushed live), the still frame still lit;
@@ -38,7 +38,7 @@ namespace TileStories.Tests
 
         private PoiCardSheetView Sheet => Card.Sheet;
         private BlockStackView Stack => Sheet.Stack;
-        private CardLight Light => Stack.Light;
+        private TsLight Light => Stack.Light;
 
         [UnityTearDown]
         public IEnumerator RestoreTheMode()
@@ -138,9 +138,9 @@ namespace TileStories.Tests
                 var material = MaterialOf(light);
                 Assert.IsNotNull(material, sheet.Family.Key + ": the sheet's light carries a material");
                 StringAssert.EndsWith("SectionGlass", material.shader.name);
-                Assert.AreEqual(Linear(light, SectionSheetRule.LightOf(sheet.Family.ColorToken)), material.GetVector(CardLight.HueId), sheet.Family.Key + ": light 1 is the theme's");
-                Assert.AreEqual(Linear(light, SectionSheetRule.Light2Of(sheet.Family.ColorToken)), material.GetVector(CardLight.Hue2Id), sheet.Family.Key + ": light 2 is the theme's");
-                Assert.AreEqual(1f, material.GetFloat(CardLight.AnimateId), "moving by default");
+                Assert.AreEqual(Linear(light, SectionSheetRule.LightOf(sheet.Family.ColorToken)), material.GetVector(TsLight.HueId), sheet.Family.Key + ": light 1 is the theme's");
+                Assert.AreEqual(Linear(light, SectionSheetRule.Light2Of(sheet.Family.ColorToken)), material.GetVector(TsLight.Hue2Id), sheet.Family.Key + ": light 2 is the theme's");
+                Assert.AreEqual(1f, material.GetFloat(TsLight.AnimateId), "moving by default");
                 // - only a sheet near the view draws its glass (an off-screen material costs a SetPass every frame, measured)
                 var view = Stack.Scroll.contentViewport.layout.height;
                 float offset = Stack.Scroll.scrollOffset.y;
@@ -149,7 +149,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(near ? DisplayStyle.Flex : DisplayStyle.None, light.resolvedStyle.display,
                     sheet.Family.Key + " at " + r.yMin.ToString("0") + ": its glass draws only near the view (offset " + offset.ToString("0") + ")");
                 if (!near) continue;
-                var size = material.GetVector(CardLight.SizeId);
+                var size = material.GetVector(TsLight.SizeId);
                 Assert.AreEqual(light.layout.width, size.x, 0.01f, "the material knows the sheet's width");
                 Assert.AreEqual(light.layout.height, size.y, 0.01f, "and its height (the lights tile its bands)");
                 materials[sheet] = material;
@@ -161,8 +161,8 @@ namespace TileStories.Tests
                 Assert.AreSame(material, MaterialOf(sheet.Light), sheet.Family.Key + ": the same material, no rebuild");
                 Assert.IsTrue(ThemeController.TryResolverFor(sheet.Light, out var theme), "precondition: under the theme");
                 Assert.IsTrue(theme.TryColour(SectionSheetRule.LightOf(sheet.Family.ColorToken), out var dark), "precondition: dark colours");
-                Assert.AreEqual(Linear(sheet.Light, SectionSheetRule.LightOf(sheet.Family.ColorToken)), material.GetVector(CardLight.HueId), sheet.Family.Key + ": repainted dark");
-                Assert.AreEqual(dark.a, material.GetVector(CardLight.HueId).w, 0.001f, "the dark (smoked) light's own alpha");
+                Assert.AreEqual(Linear(sheet.Light, SectionSheetRule.LightOf(sheet.Family.ColorToken)), material.GetVector(TsLight.HueId), sheet.Family.Key + ": repainted dark");
+                Assert.AreEqual(dark.a, material.GetVector(TsLight.HueId).w, 0.001f, "the dark (smoked) light's own alpha");
             }
         }
 
@@ -223,7 +223,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Light.ReduceMotion, "Reduce Motion reached the card's light");
             yield return ShowFirstSheet(s => sheet = s);
             foreach (var s in ShownSheets().Where(s => !s.Run.Bare))
-                Assert.AreEqual(0f, MaterialOf(s.Light).GetFloat(CardLight.AnimateId), s.Family.Key + ": _Animate 0");
+                Assert.AreEqual(0f, MaterialOf(s.Light).GetFloat(TsLight.AnimateId), s.Family.Key + ": _Animate 0");
             SetClock(0f);
             yield return GlassStrip(sheet, c => still0 = c);
             SetClock(6.5f);
@@ -231,12 +231,12 @@ namespace TileStories.Tests
             float standing = Difference(still0, still6);
             // - the still frame still reads as lit glass: the same strip with the lights' colours taken away differs
             var material = MaterialOf(sheet.Light);
-            Vector4 hue = material.GetVector(CardLight.HueId), hue2 = material.GetVector(CardLight.Hue2Id);
-            material.SetVector(CardLight.HueId, Vector4.zero);
-            material.SetVector(CardLight.Hue2Id, Vector4.zero);
+            Vector4 hue = material.GetVector(TsLight.HueId), hue2 = material.GetVector(TsLight.Hue2Id);
+            material.SetVector(TsLight.HueId, Vector4.zero);
+            material.SetVector(TsLight.Hue2Id, Vector4.zero);
             yield return GlassStrip(sheet, c => unlit = c);
-            material.SetVector(CardLight.HueId, hue);
-            material.SetVector(CardLight.Hue2Id, hue2);
+            material.SetVector(TsLight.HueId, hue);
+            material.SetVector(TsLight.Hue2Id, hue2);
             float lit = Difference(still0, unlit);
             Debug.Log($"[Card] glass strip ({at0.Length} samples): moving {moving:0.000}, reduce motion {standing:0.000}, still vs unlit {lit:0.000}");
 
@@ -346,11 +346,11 @@ namespace TileStories.Tests
             StringAssert.EndsWith("RimSweep", material.shader.name);
             string family = Stack.Sheets.SheetOf(Stack.RimLight.LitSlot).Family.ColorToken;
             Assert.IsTrue(ThemeController.TryResolverFor(layer, out var light), "precondition: under the theme");
-            Assert.IsTrue(light.TryNumber(CardLight.SweepArcToken, out float lightArc), "the theme's arc");
-            Assert.AreEqual(Linear(layer, SectionSheetRule.SweepOf(family)), material.GetVector(CardLight.SweepId), "the light's colour is the theme's");
-            Assert.AreEqual(1f, material.GetVector(CardLight.SweepId).w, "full strength on light metal");
-            Assert.AreEqual(lightArc, material.GetFloat(CardLight.ArcId), "the light mode's arc");
-            Assert.AreEqual(CardLight.SweepPeriod, material.GetFloat(CardLight.PeriodId), "one turn per 5 s");
+            Assert.IsTrue(light.TryNumber(TsLight.SweepArcToken, out float lightArc), "the theme's arc");
+            Assert.AreEqual(Linear(layer, SectionSheetRule.SweepOf(family)), material.GetVector(TsLight.SweepId), "the light's colour is the theme's");
+            Assert.AreEqual(1f, material.GetVector(TsLight.SweepId).w, "full strength on light metal");
+            Assert.AreEqual(lightArc, material.GetFloat(TsLight.ArcId), "the light mode's arc");
+            Assert.AreEqual(TsLight.SweepPeriod, material.GetFloat(TsLight.PeriodId), "one turn per 5 s");
 
             Color[] a = null, b = null;
             yield return RimRow(c => a = c);
@@ -362,21 +362,21 @@ namespace TileStories.Tests
             //   band); the floor is the still reading under Reduce Motion (0.000, asserted below), far under 0.5
             Assert.Greater(turning, 0.5f, "a quarter turn later the light lit another part of the rim (" + turning + ")");
 
-            float lightAlpha = material.GetVector(CardLight.SweepId).w;
+            float lightAlpha = material.GetVector(TsLight.SweepId).w;
             yield return TapMode(CardOptions.ModeDark);
             Assert.AreSame(material, MaterialOf(Stack.RimLight.Layer), "the same rim light, repainted");
             Assert.IsTrue(ThemeController.TryResolverFor(layer, out var dark), "precondition: under the theme");
-            Assert.IsTrue(dark.TryNumber(CardLight.SweepArcToken, out float darkArc), "the dark arc");
-            var darkSweep = material.GetVector(CardLight.SweepId);
+            Assert.IsTrue(dark.TryNumber(TsLight.SweepArcToken, out float darkArc), "the dark arc");
+            var darkSweep = material.GetVector(TsLight.SweepId);
             Assert.AreEqual(Linear(layer, SectionSheetRule.SweepOf(family)), darkSweep, "the family's hue on dark metal");
             Assert.That(darkSweep.w, Is.InRange(0.35f * lightAlpha, 0.55f * lightAlpha), "about half strength on dark metal");
-            Assert.Less(material.GetFloat(CardLight.ArcId), lightArc, "narrower on dark metal");
-            Assert.AreEqual(darkArc, material.GetFloat(CardLight.ArcId));
+            Assert.Less(material.GetFloat(TsLight.ArcId), lightArc, "narrower on dark metal");
+            Assert.AreEqual(darkArc, material.GetFloat(TsLight.ArcId));
 
             yield return Push(c => c.card_settings.container.reduce_motion = true);
             Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
             yield return CardTestInput.Settle(0.6f);
-            Assert.AreEqual(0f, MaterialOf(Stack.RimLight.Layer).GetFloat(CardLight.AnimateId), "Reduce Motion: _Animate 0");
+            Assert.AreEqual(0f, MaterialOf(Stack.RimLight.Layer).GetFloat(TsLight.AnimateId), "Reduce Motion: _Animate 0");
             SetClock(0f);
             yield return RimRow(c => a = c);
             SetClock(1.25f);
@@ -456,7 +456,7 @@ namespace TileStories.Tests
                 for (int i = 0; i < points.Count; i++) { low[i] = float.MaxValue; high[i] = float.MinValue; }
                 for (int frame = 0; frame < 12; frame++)
                 {
-                    SetClock(frame * CardLight.SweepPeriod / 12f);
+                    SetClock(frame * TsLight.SweepPeriod / 12f);
                     float[] values = null;
                     yield return Luminances(slot, points, v => values = v);
                     for (int i = 0; i < points.Count; i++) { low[i] = Mathf.Min(low[i], values[i]); high[i] = Mathf.Max(high[i], values[i]); }

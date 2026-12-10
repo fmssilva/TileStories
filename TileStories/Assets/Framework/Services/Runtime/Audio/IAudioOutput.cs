@@ -17,6 +17,8 @@ namespace TileStories.Services
         float Volume { get; set; }
         // The playing speed (the AudioSource's pitch: 1 = normal)
         float Speed { get; set; }
+        // The voice's level now, 0..1 (DC-108: VoiceLevelRule over the RMS of what plays; falls to 0 when nothing plays). Read once a frame
+        float Level { get; }
         // Make `clip` the loaded clip, at its start, not playing
         void Load(AudioClip clip);
         void Play();

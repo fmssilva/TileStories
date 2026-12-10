@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -7,19 +8,19 @@ namespace TileStories.Card
     // block whose centre is nearest 45 % down the viewport), lighting the rim's inner band -- never its outer line, the block's measured
     // edge over a sunny wall. As the visitor scrolls it fades out of one block and into the next -- never
     // a jump, never two lit. It sits in the block's slot right after the frame's parts (behind the heading and the content), painted by
-    // CardLight in the block's family colour (white on light metal, the family's hue at half strength on dark). The rim's static metal is
+    // TsLight in the block's family colour (white on light metal, the family's hue at half strength on dark). The rim's static metal is
     // BlockFrame's, untouched. Plain C#, owned by BlockStackView; its look is PoiCard.uss (.card-rim-light).
     public sealed class RimLightView
     {
         public const string LayerClass = "card-rim-light";
 
         private readonly BlockStackView _stack;
-        private readonly CardLight _light;
+        private readonly TsLight _light;
         private readonly List<LitBlockRule.Block> _blocks = new();
         private readonly List<VisualElement> _candidates = new();
         private IVisualElementScheduledItem _move;
 
-        public RimLightView(BlockStackView stack, CardLight light)
+        public RimLightView(BlockStackView stack, TsLight light)
         {
             _stack = stack;
             _light = light;
@@ -93,11 +94,15 @@ namespace TileStories.Card
             if (LitSlot == null) return;
             // - after the frame's parts (BlockFrame.Build: shadow, rim band, groove), before everything the block draws
             LitSlot.Insert(System.Math.Min(BlockFrame.PartCount, LitSlot.childCount), Layer);
-            _light.Sweep(Layer, _stack.Sheets.SheetOf(LitSlot)?.Family?.ColorToken);
+            string family = _stack.Sheets.SheetOf(LitSlot)?.Family?.ColorToken;
+            _light.Sweep(Layer, family == null ? null : SectionSheetRule.SweepOf(family), DrawnBand);
             Layer.style.opacity = 0f;
             // - one frame at 0 first, so the transition has a start to run from
             Layer.schedule.Execute(() => Layer.style.opacity = 1f).StartingIn(0);
         }
+
+        // The rim band the block's frame draws (the light's fallback when the theme holds no --ts-rim-band)
+        private static float DrawnBand(VisualElement slot) => slot?.Q(className: BlockFrame.RimClass)?.resolvedStyle.borderTopWidth ?? 0f;
 
         private long FadeMs()
         {

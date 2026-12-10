@@ -16,6 +16,8 @@ namespace TileStories.DevTools
         public float Length => _clip != null ? _clip.length : 0f;
         public float Volume { get; set; } = 1f;
         public float Speed { get; set; } = 1f;
+        // The voice's level: what the caller sets (a silent device plays no samples)
+        public float Level { get; set; }
         public AudioClip Clip => _clip;
         // How the service used the device (tests read these)
         public int LoadCount { get; private set; }
