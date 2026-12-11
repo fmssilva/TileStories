@@ -1568,7 +1568,7 @@ One foldout per block, its content in place. Each block's and row's words are ce
 | A block's audiences · Interests · Facts | decided | `D.wall.tags, D.wall.facts` | `mcard` | Its audiences; the wall's interests it is about; the people and styles its words name (a draft accepted in place). *Note: Split in L12: one key per row.* |
 | A block's and a story row's When | decided | `D.poi.card` | `mcard` | Beside Shown and Interests; proposed from the years in its words. |
 | Media here cells | later · M3 | `D.poi.card` | `mcard` | Each media cell and its links (Show it on the wall, On by default). |
-| Header | decided | `D.poi.hero` | `mcard` | Its own title (default: the POI's name); Then picture (Split then and now's Then side). |
+| Header | decided | `D.poi.hero` | `mcard` | Its own title (default: the POI's name); Then picture (Split then and now's Then side); Hero Motion (the picture's drift), then Scroll Depth: Words Lift Away (the words rise faster than the picture and fade over the hero's first 60 %) or Off. |
 | Before and After › Two stops | decided | `D.poi.card` | `mcard` | Then stop and Now stop. |
 | Compare Points › Compares | decided | `D.poi.card` | `mcard` | The place this block compares with (the places still to come left out). |
 | A media block's media | decided | `D.poi.card` | `mcard` | In its foldout: the Gallery's pictures and focus points, Before and After's pictures, the 3D model, the 360 picture, the Audio Guide's cover and chapters. |

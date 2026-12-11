@@ -577,6 +577,36 @@ namespace TileStories.Editor.Tests
             CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Hero Motion", "Text Only: no picture, no Hero Motion");
         }
 
+        // DC-296: the header's Scroll Depth (Words Lift Away | Off) draws with its (i) on the real window, right after Hero Motion in
+        // the Image Parallax look and in the plain Text Only look too; drawing it writes nothing
+        [UnityTest]
+        public IEnumerator TheScrollDepthRow_ShowsAfterHeroMotion_WithItsHelp()
+        {
+            var config = TwoPoiConfig();
+            config.langs = WallLanguageRule.Of("en");
+            config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax });
+            _window = new PoiEditorWindowHost(config, "_showCardContainer");
+            OpenPoiCardContent("poi_1");
+            var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
+            foldouts["poi_1/block_1"] = true;
+            yield return _window.WaitForRepaint();
+
+            var drawn = new List<(string Title, Rect Rect)>();
+            HelpInfoButton.DrawnProbe = (title, rect) => drawn.Add((title, rect));
+            try { yield return _window.WaitForRepaint(); }
+            finally { HelpInfoButton.DrawnProbe = null; }
+            Assert.Less(drawn.First(d => d.Title == "Hero Motion").Rect.y, drawn.First(d => d.Title == "Scroll Depth").Rect.y, "right after Hero Motion");
+            Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
+            EditorTextChecks.AssertAscii(BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderScrollDepthField).Help, "Scroll Depth help");
+
+            _window.Config.pois[0].card.blocks[0].variant = BuiltInBlocks.HeaderTextOnly;
+            drawn.Clear();
+            HelpInfoButton.DrawnProbe = (title, rect) => drawn.Add((title, rect));
+            try { yield return _window.WaitForRepaint(); }
+            finally { HelpInfoButton.DrawnProbe = null; }
+            CollectionAssert.Contains(drawn.Select(d => d.Title).ToList(), "Scroll Depth", "Text Only: the words still lift");
+        }
+
         // Detail Card > Card Container on the REAL window: the mode a visitor starts on is no row of the card any more (its one row is
         // App > 1.2.1 Looks, EditorRowDrawersTests; 4.1 holds the reference), and a new wall starts light
         [UnityTest]

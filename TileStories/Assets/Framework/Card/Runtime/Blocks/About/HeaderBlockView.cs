@@ -273,6 +273,9 @@ namespace TileStories.Card
                 Overflow, TextRise);
         }
 
+        // The header's Scroll Depth: whether the words lift away with the scroll (else they scroll with the picture)
+        private bool _lifts = true;
+
         // The look of the words on the picture (the header's Words On Picture, else the Block Library's default) and how far its darkening
         // reaches (the header's Tone Spread)
         public string WordsOnPicture { get; private set; } = HeroWordsRule.ToneHalo;
@@ -284,10 +287,10 @@ namespace TileStories.Card
             _scrollY = scrollY;
             if (!HasHero) return;
             // - the words block moves as one, Listen and the actions with the words: it rises past the picture, and fades near the top
-            TextRise = HeroMotionRule.TextRise(scrollY, _reduceMotion);
+            TextRise = _lifts ? HeroMotionRule.TextRise(scrollY, _reduceMotion) : 0f;
             // - the fade is the scroll's alone: whole at rest wherever the stop puts the words (_3.3 P3a review b)
             // - DC-03: gone over the first 60 % of the hero's height of scroll, and never under the top row
-            TextOpacity = Mathf.Min(HeroMotionRule.LiftOpacity(scrollY, HeroPart.panel == null ? float.NaN : HeroPart.layout.height, _reduceMotion),
+            TextOpacity = Mathf.Min(_lifts ? HeroMotionRule.LiftOpacity(scrollY, HeroPart.panel == null ? float.NaN : HeroPart.layout.height, _reduceMotion) : 1f,
                 HeroMotionRule.TextOpacity(WordsTopAtRest(), WordsTopInView(scrollY), FadeTop, _reduceMotion));
             Foot.style.translate = new Translate(0f, TextRise);
             Foot.style.opacity = TextOpacity;
@@ -310,6 +313,8 @@ namespace TileStories.Card
             ClearHero();
             HasPicture = BuiltInBlocks.HeaderShowsPicture(context.Variant, instance);
             HeroPart.EnableInClassList(PlateClass, !HasPicture);
+            _lifts = BlockLibraryRule.Choice(context.Settings, BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderScrollDepthField), read)
+                != HeroMotionRule.DepthOff;
             HeroPart.Insert(0, Frame);
             Frame.style.display = HasPicture ? DisplayStyle.Flex : DisplayStyle.None;
             ToneLayer.style.display = HasPicture ? DisplayStyle.Flex : DisplayStyle.None;

@@ -280,5 +280,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BuiltInBlocks.QuickFactsCategoryNone, category.ChoiceDefault, "off by default");
             Assert.IsTrue(BlockRegistry.Shared.TryGet(kind.Key, out _), "the registry still validates the header with its new fields");
         }
+
+        // DC-296: «Scroll depth = Words lift away» sits right after Hero Motion, lift by default, on every hero look
+        [Test]
+        public void TheHeader_OffersScrollDepth_AfterHeroMotion_LiftByDefault()
+        {
+            var fields = BuiltInBlocks.Header.Fields.ToList();
+            var depth = BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderScrollDepthField);
+            Assert.IsNotNull(depth, "Scroll Depth");
+            Assert.AreEqual(BlockFieldType.Choice, depth.Type);
+            CollectionAssert.AreEqual(new[] { HeroMotionRule.DepthLift, HeroMotionRule.DepthOff }, depth.Options);
+            CollectionAssert.AreEqual(new[] { "Words Lift Away", "Off" }, depth.OptionLabels);
+            Assert.AreEqual(HeroMotionRule.DepthLift, depth.ChoiceDefault, "the words lift away by default");
+            Assert.IsTrue(depth.LibraryDefault, "a wall may set its default in the Block Library");
+            Assert.IsFalse(string.IsNullOrEmpty(depth.Help), "its (i)");
+            Assert.AreEqual(fields.FindIndex(f => f.Key == BuiltInBlocks.HeaderHeroMotionField) + 1, fields.IndexOf(depth), "right after Hero Motion");
+        }
     }
 }

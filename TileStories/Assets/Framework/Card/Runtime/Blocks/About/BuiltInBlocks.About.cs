@@ -17,6 +17,7 @@ namespace TileStories.Card
         public const string HeaderHeroMotionField = "hero_motion";
         public const string HeaderWordsOnPictureField = "words_on_picture";
         public const string HeaderToneSpreadField = "tone_spread";
+        public const string HeaderScrollDepthField = "scroll_depth";
         // Tier 2: the looks with a picture under the title (the hero, BlockStackView puts it at the top of the scroll)
         public const string HeaderImageParallax = "image_parallax";
         public const string HeaderSplitThenNow = "split_then_now";
@@ -186,6 +187,19 @@ namespace TileStories.Card
                            "Reduce Motion on (Card Container) the " +
                            "picture always stays still at its centre. Whatever this says, the picture also moves a little slower than " +
                            "the scroll (parallax), except with Reduce Motion. Empty: the Block Library's default for this kind.",
+                },
+                new BlockFieldDefinition
+                {
+                    Key = HeaderScrollDepthField, Type = BlockFieldType.Choice, Label = "Scroll Depth",
+                    ShownWhen = FieldShownWhen.Looks(HeaderTextOnly, HeaderImageParallax, HeaderSplitThenNow, HeaderSpotlightCrop, HeaderVideoLoop, HeaderModelTurntable),
+                    Options = new[] { HeroMotionRule.DepthLift, HeroMotionRule.DepthOff },
+                    OptionLabels = new[] { "Words Lift Away", "Off" },
+                    ChoiceDefault = HeroMotionRule.DepthLift,
+                    LibraryDefault = true,
+                    Help = "How the hero's words follow the scroll. Words Lift Away (default): as the card scrolls the words rise faster " +
+                           "than the picture and fade out over the first 60% of the hero's height. Off: the words scroll with the picture. " +
+                           "With Reduce Motion on (Card Container) the words stay still and whole. Empty: the Block Library's default " +
+                           "for this kind.",
                 },
                 new BlockFieldDefinition
                 {

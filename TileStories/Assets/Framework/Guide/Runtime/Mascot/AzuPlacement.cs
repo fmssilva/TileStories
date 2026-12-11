@@ -2,6 +2,7 @@
 // standing at the screen edge on the thing's side, else staying in his button.
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Guide
@@ -63,11 +64,15 @@ namespace TileStories.Guide
         // Whether he walks out on the card: the Style's cell (walk | look) and Reduce Motion
         public static bool Walks(string onCard, bool reduceMotion) => onCard == Walk && !reduceMotion;
 
-        // The 7.1.4 On the card cell for a Style (guide.json mascot.on_card); an empty or unknown cell: Playful walks, the rest look
+        // The 7.1.4 On the card cell for a Style (guide.json mascot.on_card); an empty or unknown cell: the declared default cell's
+        // (MascotSettings.on_card, in Data), else look
         public static string OnCard(IReadOnlyList<ScopeCell> cells, string style)
         {
-            string v = ProfileValues.Get(cells, OnCardField, new ScopeOptions(theme: style ?? ""));
-            return v == Walk || v == Look ? v : style == "playful" ? Walk : Look;
+            var at = new ScopeOptions(theme: style ?? "");
+            string v = ProfileValues.Get(cells, OnCardField, at);
+            if (v == Walk || v == Look) return v;
+            v = ProfileValues.Get(new MascotSettings().on_card, OnCardField, at);
+            return v == Walk ? Walk : Look;
         }
 
         public static readonly ScopeField OnCardField = new ScopeField("guide.mascot.on_card", ScopeDimension.Theme);

@@ -10368,7 +10368,7 @@
          "status": "decided",
          "data": "D.poi.hero",
          "part": "mcard",
-         "help": "Its own title (default: the POI's name); Then picture (Split then and now's Then side).",
+         "help": "Its own title (default: the POI's name); Then picture (Split then and now's Then side); Hero Motion (the picture's drift), then Scroll Depth: Words Lift Away (the words rise faster than the picture and fade over the hero's first 60 %) or Off.",
          "addedFromLog": "2.31.0",
          "block": "M3"
         },

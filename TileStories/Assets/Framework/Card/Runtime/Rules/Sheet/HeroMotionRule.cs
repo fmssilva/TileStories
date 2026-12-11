@@ -21,6 +21,9 @@ namespace TileStories.Card
         public const string Pan = "pan";
         public const string Zoom = "zoom";
         public const string None = "none";
+        // The header's Scroll Depth choices (BuiltInBlocks.HeaderScrollDepthField): the words lift away with the scroll, or scroll with the picture
+        public const string DepthLift = "lift";
+        public const string DepthOff = "none";
 
         // One back-and-forth of the pan or the zoom (seconds) at the least: slow enough to read the words over it (R11 v4: ~26 s)
         public const float PanPeriod = 26f;
