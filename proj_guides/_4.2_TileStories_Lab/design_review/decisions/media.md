@@ -1,9 +1,10 @@
 # Média de um lugar (MD)
-Comentários lidos até 2026-12-09T14:11:32Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
+Comentários lidos até 2026-12-11T21:45:20Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
 Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 
 ## Decisões
+Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a que a substitui).
 - [ ] MD-01 · Domínio Média = vistas + visualizadores + Timeline + 3D/360/zona; a organização DC-24..35 mantém-se · rec.
 - [ ] MD-02 · Papel novo da tab App «Media glass» `--ts-glass-media`: Premium claro 40 %, escuro 48 %, Bright light 70 %; Playful = moldura sólida com câmara à volta · rec. · Dev 09 dez
 - [ ] MD-03 · Nenhum visualizador com fundo preto: sai «always dark» (`media.css`, `Media.uss`, model/pano ecrã inteiro); 3D e mapa sobre a câmara; 360 em janela · Dev 09 dez
