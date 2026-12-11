@@ -180,6 +180,39 @@ namespace TileStories.Tests
             }
         }
 
+        // LY-28: while the guide's strip stands over the card's foot, the card's own panel is hidden (nothing through the strip's glass),
+        // and the strip keeps at least 8 pt above the bar's raised discs
+        [UnityTest]
+        public IEnumerator TheGuidesStrip_HidesTheCardsPanel_AndClearsTheBarDiscs([Values(844, 390)] int w)
+        {
+            int h = w == 844 ? 390 : 844;
+            using (new CardTestInput.FixedGameViewSize(w, h))
+            {
+                yield return Format(w, h);
+                yield return StartTheGuide();
+                Card.GoTo(CardFlowRule.Place.Half);
+                yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                yield return Frames(30);
+                var strip = Main.GuideStrip;
+                Assert.Greater(strip.worldBound.height, 0f, "precondition: the strip shows");
+                var panel = Main.GuidePanels.OnCard;
+                Assert.IsTrue(Sheet.HeroPieceAway, "the card's panel is away while the strip shows");
+                Assert.AreEqual(0f, panel.resolvedStyle.opacity, 0.01f, "nothing of the panel shows through the strip");
+                // - the bar is there at the stops that show it (not at Half on a portrait phone)
+                bool bar = BarShown();
+                TestContext.WriteLine($"w={w} bar={bar} strip={strip.worldBound.yMax:F1} barTop={BarTop(Sheet.Slots.Bar.Drawing):F1}");
+                if (bar) Assert.LessOrEqual(strip.worldBound.yMax, BarTop(Sheet.Slots.Bar.Drawing) - 8f + 0.5f, "the strip clears the bar's raised discs by 8 pt");
+                Card.GoTo(CardFlowRule.Place.Full);
+                yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                yield return Frames(20);
+                Assert.IsTrue(BarShown(), "precondition: the bar at Full");
+                Assert.Greater(strip.worldBound.height, 0f, "the strip still shows at Full");
+                Assert.LessOrEqual(strip.worldBound.yMax, BarTop(Sheet.Slots.Bar.Drawing) - 8f + 0.5f, "at Full too");
+            }
+        }
+
+        private bool BarShown() => Sheet.Slots.Bar.Root.resolvedStyle.display != DisplayStyle.None && !Sheet.BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
+
         // The bar's drawn top: its row, or its raised discs over it
         private static float BarTop(TsNavBar bar) => bar.Row.worldBound.yMin + Mathf.Min(0f, bar.BumpHeight);
 

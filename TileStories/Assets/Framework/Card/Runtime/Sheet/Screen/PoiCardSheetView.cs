@@ -340,6 +340,9 @@ namespace TileStories.Card
         // hero's words make that room (PoiCard.uss .poi-card--piece-over-hero)
         public VisualElement HeroPiece { get; private set; }
         public const string HeroPieceClass = "poi-card__hero-piece", PieceOverHeroClass = "poi-card--piece-over-hero";
+        // LY-28: the piece fades out (it keeps its room, nothing moves) while the guide's strip stands over the card's foot
+        public const string HeroPieceAwayClass = "poi-card__hero-piece--away";
+        public bool HeroPieceAway { get; set; }
         private VisualElement _heroPieceHead;
         private Func<bool> _heroPieceFocus;
 
@@ -366,6 +369,8 @@ namespace TileStories.Card
         public void PlaceHeroPiece()
         {
             if (HeroPiece == null) return;
+            HeroPiece.EnableInClassList(HeroPieceAwayClass, HeroPieceAway);
+            HeroPiece.pickingMode = HeroPieceAway ? PickingMode.Ignore : PickingMode.Position;
             var content = Stack.Scroll.contentContainer;
             var header = Stack.HeaderView;
             int at = header != null && header.HasHero && header.HeroPart.parent == content ? content.IndexOf(header.HeroPart) + 1 : 0;
@@ -424,7 +429,7 @@ namespace TileStories.Card
         {
             get
             {
-                if (HeroPiece == null || _heroPieceHead == null || !IsOpen || HeroPiece.panel == null || HeroPiece.resolvedStyle.display == DisplayStyle.None) return false;
+                if (HeroPiece == null || HeroPieceAway || _heroPieceHead == null || !IsOpen || HeroPiece.panel == null || HeroPiece.resolvedStyle.display == DisplayStyle.None) return false;
                 Rect head = _heroPieceHead.worldBound, view = Stack.Scroll.contentViewport.worldBound;
                 if (float.IsNaN(head.height) || head.height <= 0f) return false;
                 float top = Flow.Shown && !float.IsNaN(Flow.Root.worldBound.yMax) ? Mathf.Max(view.yMin, Flow.Root.worldBound.yMax) : view.yMin;
@@ -467,7 +472,8 @@ namespace TileStories.Card
             var bar = Slots.Bar;
             if (bar?.Drawing != null && bar.Root.panel != null && bar.Root.resolvedStyle.display != DisplayStyle.None && !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass))
             {
-                float y = bar.Drawing.Row.worldBound.yMin - Root.worldBound.yMin;
+                // - the bar's raised discs count as its top (LY-28: the strip keeps its gap above them)
+                float y = bar.Drawing.Row.worldBound.yMin + Mathf.Min(0f, bar.Drawing.BumpHeight) - Root.worldBound.yMin;
                 if (!float.IsNaN(y) && y > 0f && y < height) barTop = y;
             }
             FootPiece.style.bottom = height - barTop;

@@ -327,6 +327,8 @@ namespace TileStories.AppShell
             var place = _card.FlowPlace;
             bool shows = _card.FlowOn && GuideMiniRule.StripShows(tourOn, place == CardFlowRule.Place.Half || place == CardFlowRule.Place.Full);
             sheet.SetFootPiece(shows ? _strip : null);
+            // - LY-28: the strip reads the guide; the card's own panel gives way while it shows
+            sheet.HeroPieceAway = shows;
             // - the options and "Stop the visit?" are see-through glass (the App tab's sheet role): the strip steps out from under them,
             //   keeping its place at the foot (one guide control in view at a time)
             _strip.style.visibility = _options != null || _stopSheet != null ? Visibility.Hidden : Visibility.Visible;

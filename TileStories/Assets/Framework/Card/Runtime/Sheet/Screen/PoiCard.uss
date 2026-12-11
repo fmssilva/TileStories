@@ -879,7 +879,9 @@
 
 /* The piece after the hero (DC-19, DC-40: the guide's panel, SetHeroPiece): inset as the blocks; over the hero's foot it rises over the
    picture and the hero's words keep clear of it */
-.poi-card__hero-piece { margin-left: var(--ts-space-2); margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-4); flex-shrink: 0; }
+.poi-card__hero-piece { margin-left: var(--ts-space-2); margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-4); flex-shrink: 0; opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration); transition-timing-function: var(--ts-ease); }
+/* LY-28: the guide's strip is over the card's foot: the panel fades out (its room stays) */
+.poi-card__hero-piece--away { opacity: 0; }
 .poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-hero-piece-over); }
 .poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-hero-piece-room); }
 
