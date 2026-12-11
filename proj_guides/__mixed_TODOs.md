@@ -648,7 +648,7 @@ moved to `_3.3` (demo words, the header at Half) and to `_5.1` (narrow window, C
 - **A children's theme** to think through then: more colour, rounder shapes, illustrations / cartoon characters, playful motion
   (Duolingo-like), bigger touch targets, simpler words. Probably more than tokens: it may want its own block variants and its own
   illustration set, so judge it as a product, not a palette.
-  References the developer collected: `proj_guides/detail_card/kids_styles/` (Duolingo lessons: flat bright cards, chunky
+  References the developer collected: `proj_guides/design_examples/kids_styles/` (Duolingo lessons: flat bright cards, chunky
   rounded buttons, a character with speech bubbles; a low-poly animal "jungle" game).
 - **A visitor profile at RUNTIME** ("premium" / "kids" / later others), chosen by the visitor, not only by the wall developer --
   with the wall deciding which profiles it offers. Same switch-classes mechanism as light / dark; needs the profile store
