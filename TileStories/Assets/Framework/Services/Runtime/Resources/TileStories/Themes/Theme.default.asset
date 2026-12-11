@@ -1355,30 +1355,31 @@ MonoBehaviour:
     tokens:
       colours:
       - name: --ts-live-light-1
-        value: {r: 0.94901961, g: 0.70980392, b: 0.26666667, a: 0.8}
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.8}
         role: 
         state: 3
         note: 'DC-152: the Live lights, gold'
       - name: --ts-live-light-2
-        value: {r: 0.91372549, g: 0.54117647, b: 0.35294118, a: 0.12}
+        value: {r: 0.9137255, g: 0.5411765, b: 0.3529412, a: 0.12}
         role: 
         state: 3
         note: 'DC-152: the Live lights, a touch of the accent'
       - name: --ts-live-light-3
-        value: {r: 1, g: 0.90588235, b: 0.72156863, a: 0.6}
+        value: {r: 1, g: 0.90588236, b: 0.72156864, a: 0.6}
         role: 
         state: 3
         note: 'DC-152: the Live lights, cream'
       - name: --ts-veil-glass
-        value: {r: 0.98431373, g: 0.97254902, b: 0.94901961, a: 0.72}
+        value: {r: 0.9843137, g: 0.972549, b: 0.9490196, a: 0.72}
         role: 
         state: 3
         note: 'DC-155: the living veil, frosted light glass'
       - name: --ts-field-raised
-        value: {r: 0.99215686, g: 0.98823529, b: 0.98039216, a: 1}
+        value: {r: 0.99215686, g: 0.9882353, b: 0.98039216, a: 1}
         role: 
         state: 3
-        note: 'LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own)'
+        note: 'LY2-34: suggestions and the ask bar raised, near white (Premium keeps
+          its own)'
       - name: --ts-bg
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-50-c
@@ -2361,12 +2362,14 @@ MonoBehaviour:
         value: {r: 0.10980392, g: 0.101960786, b: 0.09019608, a: 0.98}
         role: 
         state: 3
-        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
+        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended
+          linear reads as the Lab''s 94 %'
       - name: --ts-frame-under
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.6}
         role: 
         state: 3
-        note: 'DC-173: the show frame''s dark line under its gold corners (reads on light and dark pictures)'
+        note: 'DC-173: the show frame''s dark line under its gold corners (reads
+          on light and dark pictures)'
       - name: --ts-frame-close
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
         role: 
@@ -2376,12 +2379,14 @@ MonoBehaviour:
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.58}
         role: 
         state: 3
-        note: 'DC-175: the read-along head, the wall''s gold; 58 % blended linear reads as the mockup''s 46 %'
+        note: 'DC-175: the read-along head, the wall''s gold; 58 % blended linear
+          reads as the mockup''s 46 %'
       - name: --ts-read-tail
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.44}
         role: 
         state: 3
-        note: 'DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup''s 34 %'
+        note: 'DC-175: the read-along tail at its strongest; 44 % blended linear
+          reads as the mockup''s 34 %'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -2761,30 +2766,32 @@ MonoBehaviour:
     tokens:
       colours:
       - name: --ts-live-light-1
-        value: {r: 0.94901961, g: 0.70980392, b: 0.26666667, a: 0.22}
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.22}
         role: 
         state: 3
         note: 'DC-152: the Live lights, gold'
       - name: --ts-live-light-2
-        value: {r: 0.29803922, g: 0.48235294, b: 0.94117647, a: 0.18}
+        value: {r: 0.29803923, g: 0.48235294, b: 0.9411765, a: 0.18}
         role: 
         state: 3
         note: 'DC-152: the Live lights, the aurora blue'
       - name: --ts-live-light-3
-        value: {r: 1, g: 0.85098039, b: 0.54117647, a: 0.12}
+        value: {r: 1, g: 0.8509804, b: 0.5411765, a: 0.12}
         role: 
         state: 3
         note: 'DC-152: the Live lights, warm'
       - name: --ts-veil-glass
-        value: {r: 0.10980392, g: 0.10196078, b: 0.090196078, a: 0.82}
+        value: {r: 0.10980392, g: 0.10196078, b: 0.09019608, a: 0.82}
         role: 
         state: 3
         note: 'DC-155: the living veil, dark glass 70 % (blended linear)'
       - name: --ts-field-raised
-        value: {r: 0.18823529, g: 0.19607843, b: 0.32941176, a: 1}
+        value: {r: 0.18823528, g: 0.19607843, b: 0.32941177, a: 1}
         role: 
         state: 3
-        note: 'LY2-34: suggestions and the ask bar raised, an opaque face ~20 % lighter than the dark panel (gold words >= 5:1 over the lights; Premium keeps its own)'
+        note: 'LY2-34: suggestions and the ask bar raised, an opaque face ~20 % lighter
+          than the dark panel (gold words >= 5:1 over the lights; Premium keeps its
+          own)'
       - name: --ts-bg
         value: {r: 0.0627451, g: 0.05882353, b: 0.050980393, a: 1}
         role: 
@@ -3767,12 +3774,14 @@ MonoBehaviour:
         value: {r: 0.10980392, g: 0.101960786, b: 0.09019608, a: 0.98}
         role: 
         state: 3
-        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended linear reads as the Lab''s 94 %'
+        note: 'DC-78/99: the Voice recorder''s veil, the panel''s ink; 98 % blended
+          linear reads as the Lab''s 94 %'
       - name: --ts-frame-under
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.6}
         role: 
         state: 3
-        note: 'DC-173: the show frame''s dark line under its gold corners (reads on light and dark pictures)'
+        note: 'DC-173: the show frame''s dark line under its gold corners (reads
+          on light and dark pictures)'
       - name: --ts-frame-close
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
         role: 
@@ -3782,12 +3791,14 @@ MonoBehaviour:
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.24}
         role: 
         state: 3
-        note: 'LY2-07: the head in the dark, gold 24 % blended linear (the lit word keeps 4.5:1 on the real pixels)'
+        note: 'LY2-07: the head in the dark, gold 24 % blended linear (the lit word
+          keeps 4.5:1 on the real pixels)'
       - name: --ts-read-tail
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.18}
         role: 
         state: 3
-        note: 'LY2-07: the tail in the dark, gold 18 % blended linear (linear light makes gold stronger on dark: 34 % gave 3.7:1)'
+        note: 'LY2-07: the tail in the dark, gold 18 % blended linear (linear light
+          makes gold stronger on dark: 34 % gave 3.7:1)'
       - name: --ts-role-guide-lip
         value: {r: 0, g: 0, b: 0, a: 0}
         role: 
@@ -7484,10 +7495,11 @@ MonoBehaviour:
       tokens:
         colours:
         - name: --ts-gold-ink
-          value: {r: 0.61960784, g: 0.46666667, b: 0.18431373, a: 1}
+          value: {r: 0.61960787, g: 0.46666667, b: 0.18431373, a: 1}
           role: 
           state: 3
-          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a light panel (3:1)'
+          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
+            light panel (3:1)'
         - name: --ts-field-raised
           value: {r: 0.99215686, g: 0.9882353, b: 0.98039216, a: 1}
           role: 
@@ -7653,10 +7665,12 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-field-raised
-          value: {r: 0.19607843, g: 0.18431373, b: 0.16470588, a: 1}
+          value: {r: 0.19607843, g: 0.18431373, b: 0.16470589, a: 1}
           role: 
           state: 3
-          note: 'DC-100 a, LY2-34: the ask bar and the suggestions raised off the dark lit panel, an opaque face ~20 % lighter (gold words >= 5:1 over the lights)'
+          note: 'DC-100 a, LY2-34: the ask bar and the suggestions raised off the
+            dark lit panel, an opaque face ~20 % lighter (gold words >= 5:1 over
+            the lights)'
         - name: --ts-navbar-cta-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
@@ -8252,10 +8266,11 @@ MonoBehaviour:
       tokens:
         colours:
         - name: --ts-gold-ink
-          value: {r: 0.62745098, g: 0.47058824, b: 0.27058824, a: 1}
+          value: {r: 0.627451, g: 0.47058824, b: 0.27058825, a: 1}
           role: 
           state: 3
-          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a light panel (3:1)'
+          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
+            light panel (3:1)'
         - name: --ts-shine
           value: {r: 1, g: 1, b: 1, a: 0.95}
           role: 
@@ -9283,8 +9298,14 @@ MonoBehaviour:
       value: 100%
     - name: --ts-fmt-search
       value: 100%
+    - name: --ts-fmt-hero
+      value: 100%
     numbers:
     - name: --ts-fmt-type
+      value: 1
+    - name: --ts-fmt-title
+      value: 1
+    - name: --ts-fmt-body
       value: 1
   - format: phone-l
     name: Phone, landscape
@@ -9301,8 +9322,14 @@ MonoBehaviour:
       value: 50%
     - name: --ts-fmt-search
       value: 360px
+    - name: --ts-fmt-hero
+      value: 55%
     numbers:
     - name: --ts-fmt-type
+      value: 1
+    - name: --ts-fmt-title
+      value: 1
+    - name: --ts-fmt-body
       value: 1
   - format: tablet-p
     name: Tablet, portrait
@@ -9319,9 +9346,15 @@ MonoBehaviour:
       value: 50%
     - name: --ts-fmt-search
       value: 480px
+    - name: --ts-fmt-hero
+      value: 40%
     numbers:
     - name: --ts-fmt-type
       value: 1.4
+    - name: --ts-fmt-title
+      value: 1.25
+    - name: --ts-fmt-body
+      value: 1.2
   - format: tablet-l
     name: Tablet, landscape
     land: 1
@@ -9337,8 +9370,14 @@ MonoBehaviour:
       value: 33.333%
     - name: --ts-fmt-search
       value: 480px
+    - name: --ts-fmt-hero
+      value: 300px
     numbers:
     - name: --ts-fmt-type
       value: 1.4
+    - name: --ts-fmt-title
+      value: 1.25
+    - name: --ts-fmt-body
+      value: 1.2
   formatRule:
     tabletMinShort: 600

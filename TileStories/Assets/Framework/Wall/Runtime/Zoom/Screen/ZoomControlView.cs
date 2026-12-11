@@ -72,15 +72,21 @@ namespace TileStories.Wall
             if (e != null) e.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // - the dock's foot: just above the bar's row (a gap of the band's), where the thumb rests and away from the On tap
+        // - the dock's foot: just above the bar's row (a gap of the band's), where the thumb rests and away from the On tap; beside a rail
+        //   (a bar taller than wide: a landscape phone, LY-05) at the foot, a gap left of it
         private void DockAboveTheBar()
         {
             if (_dock == null || _layer == null || _root.panel == null) return;
             var bars = _layer.Rows(WorldRow.Bar);
-            if (bars.Count == 0) { _dock.style.bottom = StyleKeyword.Null; return; }
-            float h = _root.panel.visualTree.layout.height;
-            if (float.IsNaN(h) || h <= 0f) return;
-            _dock.style.bottom = Mathf.Max(0f, h - (float)bars[0].T + (float)WorldLayer.Gap * 2f);
+            if (bars.Count == 0) { _dock.style.bottom = StyleKeyword.Null; _dock.style.right = StyleKeyword.Null; return; }
+            var size = _root.panel.visualTree.layout;
+            if (float.IsNaN(size.height) || size.height <= 0f) return;
+            var bar = bars[0];
+            float gap = (float)WorldLayer.Gap * 2f;
+            bool rail = bar.H > bar.W;
+            _dock.style.bottom = rail ? gap : Mathf.Max(0f, size.height - (float)bar.T + gap);
+            if (rail) _dock.style.right = Mathf.Max(0f, size.width - (float)bar.L + gap);
+            else _dock.style.right = StyleKeyword.Null;
         }
 
         private VisualElement _strip;

@@ -141,6 +141,38 @@ namespace TileStories.Tests
             yield return Print("scan", look);
         }
 
+        // LY-04, LY-17: the entry's two Choose pages (the look, «Make the visit yours») held sideways and on a tablet held up; prints
+        // TestEvidence/St1/fmt_<page>_<format>_<style>_<mode>.png
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ChooseInTheFormats([Values("premium_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            foreach (var (w, h, name) in new[] { (844, 390, "phoneland"), (1180, 820, "tabletland"), (820, 1180, "tablet") })
+            {
+                using (new CardTestInput.FixedGameViewSize(w, h))
+                {
+                    yield return Frames(4);
+                    AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
+                    yield return Frames();
+                    AppLaunchHost.Hold();
+                    AppLaunchHost.Ready();
+                    // - the start page may still hold a few frames: on to the first Choose page
+                    for (int i = 0; i < 60 && !(AppHost.EntryPage is ChooseView); i++)
+                    {
+                        if (AppHost.EntryPage is ConsentView consent && consent.NoButton.worldBound.width > 0f) yield return Tap(consent.NoButton);
+                        else yield return Frames();
+                    }
+                    Assert.IsInstanceOf<ChooseView>(AppHost.EntryPage, "the look page");
+                    yield return Print("fmt_choose_" + name, look);
+                    yield return Tap(((ChooseView)AppHost.EntryPage).GoButton);
+                    yield return Print("fmt_visit_" + name, look);
+                    AppHost.ClearEntry();
+                    yield return Frames();
+                }
+            }
+        }
+
         [UnityTest]
         public IEnumerator TheMainScreenSheets_Search_ArPanel_GuidePanel_Settings(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)

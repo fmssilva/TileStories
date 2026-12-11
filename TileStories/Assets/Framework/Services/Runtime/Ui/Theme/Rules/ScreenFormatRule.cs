@@ -109,24 +109,32 @@ namespace TileStories.Services
         // round L3e: the type scale of the whole app per format: every title size times Title, every other size times Body (after the
         // visitor's text step); the entry pages' own extra, Type, comes on top of the body's factor (1.2 x 1.17 = 1.4 on a tablet)
         public const string Title = "--ts-fmt-title", Body = "--ts-fmt-body";
+        // LY-08/10 (Unity ahead of the Lab, LY-20): the card hero's most, a share of the screen's height or pt (phone 100 %, phone
+        // landscape 55 %, tablet portrait 40 %, tablet landscape 300 pt)
+        public const string Hero = "--ts-fmt-hero";
+        // The tokens Unity has before the Lab (the Lab-parity check leaves them out)
+        public static readonly string[] UnityAhead = { Hero };
+        // The sizes a format's title factor scales (the Lab's THEME_FMT_TITLES); every other --ts-size-* takes the body factor
+        public static readonly string[] TitleSizes =
+            { "display", "display-xl", "hero", "hero-narrow", "title", "title-large", "heading", "panel-title", "stat", "quote", "dropcap", "ornament" };
 
         public static List<ScreenFormat> Defaults() => new List<ScreenFormat>
         {
-            Make(PhonePortrait, "Phone, portrait", false, false, "100%", "100%", "100%", "100%", "100%", "1", "1", "1"),
-            Make(PhoneLandscape, "Phone, landscape", true, false, "560px", "360px", "100%", "50%", "360px", "1", "1", "1", toast: "520px"),
-            Make(TabletPortrait, "Tablet, portrait", false, true, "640px", "100%", "560px", "50%", "480px", "1.17", "1.25", "1.2", ontapPanel: "348px"),
-            Make(TabletLandscape, "Tablet, landscape", true, true, "880px", "440px", "560px", "33.333%", "480px", "1.17", "1.25", "1.2", toast: "540px", ontapPanel: "348px"),
+            Make(PhonePortrait, "Phone, portrait", false, false, "100%", "100%", "100%", "100%", "100%", "1", "1", "1", hero: "100%"),
+            Make(PhoneLandscape, "Phone, landscape", true, false, "560px", "360px", "100%", "50%", "360px", "1", "1", "1", toast: "520px", hero: "55%"),
+            Make(TabletPortrait, "Tablet, portrait", false, true, "640px", "100%", "560px", "50%", "480px", "1.17", "1.25", "1.2", ontapPanel: "348px", hero: "40%"),
+            Make(TabletLandscape, "Tablet, landscape", true, true, "880px", "440px", "560px", "33.333%", "480px", "1.17", "1.25", "1.2", toast: "540px", ontapPanel: "348px", hero: "300px"),
         };
 
-        private static ScreenFormat Make(string id, string name, bool land, bool wide, string column, string side, string bar, string col, string search, string type, string title, string body, string toast = "", string ontapPanel = "") =>
+        private static ScreenFormat Make(string id, string name, bool land, bool wide, string column, string side, string bar, string col, string search, string type, string title, string body, string toast = "", string ontapPanel = "", string hero = "") =>
             new ScreenFormat
             {
                 format = id, name = name, land = land, wide = wide,
                 lengths = new[] { new FormatToken(Toast, toast), new FormatToken(OnTapPanel, ontapPanel) }.Where(x => x.value != "").Concat(new[]
                 {
                     new FormatToken(Column, column), new FormatToken(SideSheet, side), new FormatToken(BarMax, bar), new FormatToken(Col, col),
-                    new FormatToken(Search, search),
-                }).ToList(),
+                    new FormatToken(Search, search), new FormatToken(Hero, hero),
+                }).Where(x => x.value != "").ToList(),
                 numbers = new List<FormatToken> { new FormatToken(Type, type), new FormatToken(Title, title), new FormatToken(Body, body) },
             };
     }
@@ -190,6 +198,25 @@ namespace TileStories.Services
         public static float TypeScale(ScreenFormat f) => Scale(f, ScreenFormats.Type);
         public static float TitleScale(ScreenFormat f) => Scale(f, ScreenFormats.Title);
         public static float BodyScale(ScreenFormat f) => Scale(f, ScreenFormats.Body);
+
+        // A --ts-size-* token's factor on a format: the title factor for a title size (TitleSizes), the body factor for any other (the
+        // Lab's themeSizes with themeFmtK); 1 for a token that is not a size
+        public static double SizeFactor(ScreenFormat f, string sizeToken)
+        {
+            const string prefix = "--ts-size-";
+            if (f == null || sizeToken == null || !sizeToken.StartsWith(prefix, StringComparison.Ordinal)) return 1;
+            return Array.IndexOf(ScreenFormats.TitleSizes, sizeToken.Substring(prefix.Length)) >= 0 ? TitleScale(f) : BodyScale(f);
+        }
+
+        // Whether a format scales any size (a phone's factors are 1: no rule)
+        public static bool ScalesSizes(ScreenFormat f) => TitleScale(f) != 1f || BodyScale(f) != 1f;
+
+        // A length token of a format in dp against `container` (its % of it, or its px); NaN when the format lacks it
+        public static float Length(ScreenFormat f, string token, float container)
+        {
+            string v = Token(f, token);
+            return v == "" ? float.NaN : FormatLength.Parse(v).In(container);
+        }
 
         private static float Scale(ScreenFormat f, string token) =>
             float.TryParse(Token(f, token), NumberStyles.Float, CultureInfo.InvariantCulture, out float k) && k > 0 ? k : 1f;

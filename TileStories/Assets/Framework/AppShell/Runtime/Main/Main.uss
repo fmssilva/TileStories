@@ -33,3 +33,21 @@
 /* "Stop the visit?": a small sheet over the Mini, as high as its two buttons */
 .main-chrome__stop .ts-sheet.ts-sheet--half { height: auto; left: var(--ts-space-4); right: var(--ts-space-4); max-width: var(--ts-fmt-bar-max); align-self: center; }
 .main-chrome__stop .ts-btn { margin-top: var(--ts-space-2); }
+
+/* LY-05: a phone held sideways, the bar a rail at the right (MainScreenHost places it): the foot holds only the Mini, at the left at the
+   search's width; it is an obstacle of the wall, not its floor (LY-11) */
+.main-chrome--rail .main-chrome__foot {
+    align-self: flex-start;
+    width: var(--ts-fmt-search);
+    margin-left: var(--ts-space-4);
+}
+/* LY-11: a tablet (and a phone held sideways with the bar at the foot) keeps the Mini centred at the search's width */
+.ts-fmt-wide .main-chrome__foot > .ts-mini,
+.ts-fmt-phone-l .main-chrome__foot > .ts-mini {
+    align-self: center;
+    width: var(--ts-fmt-search);
+}
+.main-chrome--rail .main-chrome__foot > .ts-mini {
+    align-self: stretch;
+    width: auto;
+}

@@ -1746,8 +1746,176 @@
     --ts-size-panel-title: 24.8px;
 }
 
+.ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-s {
+    --ts-size-body: 17.3px;
+    --ts-size-body-open: 18.4px;
+    --ts-size-title: 27px;
+    --ts-size-caption: 15.1px;
+    --ts-size-lede: 20.5px;
+    --ts-size-heading: 22.5px;
+    --ts-size-hero: 45px;
+    --ts-size-hero-narrow: 38.3px;
+    --ts-size-dropcap: 54px;
+    --ts-size-quote: 24.8px;
+    --ts-size-display: 31.5px;
+    --ts-size-panel-title: 29.3px;
+    --ts-size-chip: 16.2px;
+    --ts-size-eyebrow: 14px;
+    --ts-size-title-large: 36px;
+    --ts-size-display-xl: 72px;
+    --ts-size-stat: 38.3px;
+    --ts-size-ornament: 72px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-s {
+    --ts-size-body: 18.4px;
+    --ts-size-body-open: 19.4px;
+    --ts-size-title: 28.7px;
+    --ts-size-caption: 16.2px;
+    --ts-size-lede: 21.6px;
+    --ts-size-heading: 23.6px;
+    --ts-size-hero: 47.8px;
+    --ts-size-hero-narrow: 40.5px;
+    --ts-size-dropcap: 57.4px;
+    --ts-size-quote: 26.4px;
+    --ts-size-display: 33.8px;
+    --ts-size-chip: 17.3px;
+    --ts-size-eyebrow: 15.1px;
+    --ts-size-title-large: 38.3px;
+    --ts-size-stat: 40.5px;
+    --ts-size-ornament: 76.5px;
+    --ts-size-display-xl: 63px;
+    --ts-size-panel-title: 30.9px;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-s {
+    --ts-size-body: 17.3px;
+    --ts-size-body-open: 18.4px;
+    --ts-size-title: 27px;
+    --ts-size-caption: 15.1px;
+    --ts-size-lede: 20.5px;
+    --ts-size-heading: 22.5px;
+    --ts-size-hero: 45px;
+    --ts-size-hero-narrow: 38.3px;
+    --ts-size-dropcap: 54px;
+    --ts-size-quote: 24.8px;
+    --ts-size-display: 31.5px;
+    --ts-size-panel-title: 29.3px;
+    --ts-size-chip: 16.2px;
+    --ts-size-eyebrow: 14px;
+    --ts-size-title-large: 36px;
+    --ts-size-display-xl: 72px;
+    --ts-size-stat: 38.3px;
+    --ts-size-ornament: 72px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-s {
+    --ts-size-body: 18.4px;
+    --ts-size-body-open: 19.4px;
+    --ts-size-title: 28.7px;
+    --ts-size-caption: 16.2px;
+    --ts-size-lede: 21.6px;
+    --ts-size-heading: 23.6px;
+    --ts-size-hero: 47.8px;
+    --ts-size-hero-narrow: 40.5px;
+    --ts-size-dropcap: 57.4px;
+    --ts-size-quote: 26.4px;
+    --ts-size-display: 33.8px;
+    --ts-size-chip: 17.3px;
+    --ts-size-eyebrow: 15.1px;
+    --ts-size-title-large: 38.3px;
+    --ts-size-stat: 40.5px;
+    --ts-size-ornament: 76.5px;
+    --ts-size-display-xl: 63px;
+    --ts-size-panel-title: 30.9px;
+}
+
 .ts-app.ts-theme-default.ts-text-m {
     --ts-text-step: 1;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-m {
+    --ts-size-body: 19.2px;
+    --ts-size-body-open: 20.4px;
+    --ts-size-title: 30px;
+    --ts-size-caption: 16.8px;
+    --ts-size-lede: 22.8px;
+    --ts-size-heading: 25px;
+    --ts-size-hero: 50px;
+    --ts-size-hero-narrow: 42.5px;
+    --ts-size-dropcap: 60px;
+    --ts-size-quote: 27.5px;
+    --ts-size-display: 35px;
+    --ts-size-panel-title: 32.5px;
+    --ts-size-chip: 18px;
+    --ts-size-eyebrow: 15.6px;
+    --ts-size-title-large: 40px;
+    --ts-size-display-xl: 80px;
+    --ts-size-stat: 42.5px;
+    --ts-size-ornament: 80px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-m {
+    --ts-size-body: 20.4px;
+    --ts-size-body-open: 21.6px;
+    --ts-size-title: 31.9px;
+    --ts-size-caption: 18px;
+    --ts-size-lede: 24px;
+    --ts-size-heading: 26.3px;
+    --ts-size-hero: 53.1px;
+    --ts-size-hero-narrow: 45px;
+    --ts-size-dropcap: 63.8px;
+    --ts-size-quote: 29.4px;
+    --ts-size-display: 37.5px;
+    --ts-size-chip: 19.2px;
+    --ts-size-eyebrow: 16.8px;
+    --ts-size-title-large: 42.5px;
+    --ts-size-stat: 45px;
+    --ts-size-ornament: 85px;
+    --ts-size-display-xl: 70px;
+    --ts-size-panel-title: 34.4px;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-m {
+    --ts-size-body: 19.2px;
+    --ts-size-body-open: 20.4px;
+    --ts-size-title: 30px;
+    --ts-size-caption: 16.8px;
+    --ts-size-lede: 22.8px;
+    --ts-size-heading: 25px;
+    --ts-size-hero: 50px;
+    --ts-size-hero-narrow: 42.5px;
+    --ts-size-dropcap: 60px;
+    --ts-size-quote: 27.5px;
+    --ts-size-display: 35px;
+    --ts-size-panel-title: 32.5px;
+    --ts-size-chip: 18px;
+    --ts-size-eyebrow: 15.6px;
+    --ts-size-title-large: 40px;
+    --ts-size-display-xl: 80px;
+    --ts-size-stat: 42.5px;
+    --ts-size-ornament: 80px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-m {
+    --ts-size-body: 20.4px;
+    --ts-size-body-open: 21.6px;
+    --ts-size-title: 31.9px;
+    --ts-size-caption: 18px;
+    --ts-size-lede: 24px;
+    --ts-size-heading: 26.3px;
+    --ts-size-hero: 53.1px;
+    --ts-size-hero-narrow: 45px;
+    --ts-size-dropcap: 63.8px;
+    --ts-size-quote: 29.4px;
+    --ts-size-display: 37.5px;
+    --ts-size-chip: 19.2px;
+    --ts-size-eyebrow: 16.8px;
+    --ts-size-title-large: 42.5px;
+    --ts-size-stat: 45px;
+    --ts-size-ornament: 85px;
+    --ts-size-display-xl: 70px;
+    --ts-size-panel-title: 34.4px;
 }
 
 .ts-app.ts-theme-default.ts-text-l {
@@ -1793,6 +1961,90 @@
     --ts-size-panel-title: 33px;
 }
 
+.ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-l {
+    --ts-size-body: 23px;
+    --ts-size-body-open: 24.5px;
+    --ts-size-title: 36px;
+    --ts-size-caption: 20.2px;
+    --ts-size-lede: 27.4px;
+    --ts-size-heading: 30px;
+    --ts-size-hero: 60px;
+    --ts-size-hero-narrow: 51px;
+    --ts-size-dropcap: 72px;
+    --ts-size-quote: 33px;
+    --ts-size-display: 42px;
+    --ts-size-panel-title: 39px;
+    --ts-size-chip: 21.6px;
+    --ts-size-eyebrow: 18.7px;
+    --ts-size-title-large: 48px;
+    --ts-size-display-xl: 96px;
+    --ts-size-stat: 51px;
+    --ts-size-ornament: 96px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-l {
+    --ts-size-body: 24.5px;
+    --ts-size-body-open: 25.9px;
+    --ts-size-title: 38.3px;
+    --ts-size-caption: 21.6px;
+    --ts-size-lede: 28.8px;
+    --ts-size-heading: 31.5px;
+    --ts-size-hero: 63.8px;
+    --ts-size-hero-narrow: 54px;
+    --ts-size-dropcap: 76.5px;
+    --ts-size-quote: 35.3px;
+    --ts-size-display: 45px;
+    --ts-size-chip: 23px;
+    --ts-size-eyebrow: 20.2px;
+    --ts-size-title-large: 51px;
+    --ts-size-stat: 54px;
+    --ts-size-ornament: 102px;
+    --ts-size-display-xl: 84px;
+    --ts-size-panel-title: 41.3px;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-l {
+    --ts-size-body: 23px;
+    --ts-size-body-open: 24.5px;
+    --ts-size-title: 36px;
+    --ts-size-caption: 20.2px;
+    --ts-size-lede: 27.4px;
+    --ts-size-heading: 30px;
+    --ts-size-hero: 60px;
+    --ts-size-hero-narrow: 51px;
+    --ts-size-dropcap: 72px;
+    --ts-size-quote: 33px;
+    --ts-size-display: 42px;
+    --ts-size-panel-title: 39px;
+    --ts-size-chip: 21.6px;
+    --ts-size-eyebrow: 18.7px;
+    --ts-size-title-large: 48px;
+    --ts-size-display-xl: 96px;
+    --ts-size-stat: 51px;
+    --ts-size-ornament: 96px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-l {
+    --ts-size-body: 24.5px;
+    --ts-size-body-open: 25.9px;
+    --ts-size-title: 38.3px;
+    --ts-size-caption: 21.6px;
+    --ts-size-lede: 28.8px;
+    --ts-size-heading: 31.5px;
+    --ts-size-hero: 63.8px;
+    --ts-size-hero-narrow: 54px;
+    --ts-size-dropcap: 76.5px;
+    --ts-size-quote: 35.3px;
+    --ts-size-display: 45px;
+    --ts-size-chip: 23px;
+    --ts-size-eyebrow: 20.2px;
+    --ts-size-title-large: 51px;
+    --ts-size-stat: 54px;
+    --ts-size-ornament: 102px;
+    --ts-size-display-xl: 84px;
+    --ts-size-panel-title: 41.3px;
+}
+
 .ts-app.ts-theme-default.ts-text-xl {
     --ts-text-step: 1.36;
     --ts-size-body: 21.8px;
@@ -1836,13 +2088,100 @@
     --ts-size-panel-title: 37.4px;
 }
 
+.ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-xl {
+    --ts-size-body: 26.1px;
+    --ts-size-body-open: 27.7px;
+    --ts-size-title: 40.8px;
+    --ts-size-caption: 22.8px;
+    --ts-size-lede: 31px;
+    --ts-size-heading: 34px;
+    --ts-size-hero: 68px;
+    --ts-size-hero-narrow: 57.8px;
+    --ts-size-dropcap: 81.6px;
+    --ts-size-quote: 37.4px;
+    --ts-size-display: 47.6px;
+    --ts-size-panel-title: 44.2px;
+    --ts-size-chip: 24.5px;
+    --ts-size-eyebrow: 21.2px;
+    --ts-size-title-large: 54.4px;
+    --ts-size-display-xl: 108.8px;
+    --ts-size-stat: 57.8px;
+    --ts-size-ornament: 108.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-xl {
+    --ts-size-body: 27.7px;
+    --ts-size-body-open: 29.4px;
+    --ts-size-title: 43.4px;
+    --ts-size-caption: 24.5px;
+    --ts-size-lede: 32.6px;
+    --ts-size-heading: 35.7px;
+    --ts-size-hero: 72.3px;
+    --ts-size-hero-narrow: 61.2px;
+    --ts-size-dropcap: 86.7px;
+    --ts-size-quote: 40px;
+    --ts-size-display: 51px;
+    --ts-size-chip: 26.1px;
+    --ts-size-eyebrow: 22.8px;
+    --ts-size-title-large: 57.8px;
+    --ts-size-stat: 61.2px;
+    --ts-size-ornament: 115.6px;
+    --ts-size-display-xl: 95.2px;
+    --ts-size-panel-title: 46.8px;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-xl {
+    --ts-size-body: 26.1px;
+    --ts-size-body-open: 27.7px;
+    --ts-size-title: 40.8px;
+    --ts-size-caption: 22.8px;
+    --ts-size-lede: 31px;
+    --ts-size-heading: 34px;
+    --ts-size-hero: 68px;
+    --ts-size-hero-narrow: 57.8px;
+    --ts-size-dropcap: 81.6px;
+    --ts-size-quote: 37.4px;
+    --ts-size-display: 47.6px;
+    --ts-size-panel-title: 44.2px;
+    --ts-size-chip: 24.5px;
+    --ts-size-eyebrow: 21.2px;
+    --ts-size-title-large: 54.4px;
+    --ts-size-display-xl: 108.8px;
+    --ts-size-stat: 57.8px;
+    --ts-size-ornament: 108.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-xl {
+    --ts-size-body: 27.7px;
+    --ts-size-body-open: 29.4px;
+    --ts-size-title: 43.4px;
+    --ts-size-caption: 24.5px;
+    --ts-size-lede: 32.6px;
+    --ts-size-heading: 35.7px;
+    --ts-size-hero: 72.3px;
+    --ts-size-hero-narrow: 61.2px;
+    --ts-size-dropcap: 86.7px;
+    --ts-size-quote: 40px;
+    --ts-size-display: 51px;
+    --ts-size-chip: 26.1px;
+    --ts-size-eyebrow: 22.8px;
+    --ts-size-title-large: 57.8px;
+    --ts-size-stat: 61.2px;
+    --ts-size-ornament: 115.6px;
+    --ts-size-display-xl: 95.2px;
+    --ts-size-panel-title: 46.8px;
+}
+
 .ts-app.ts-theme-default.ts-fmt-phone-p {
     --ts-fmt-column: 100%;
     --ts-fmt-side-sheet: 100%;
     --ts-fmt-bar-max: 100%;
     --ts-fmt-col: 100%;
     --ts-fmt-search: 100%;
+    --ts-fmt-hero: 100%;
     --ts-fmt-type: 1;
+    --ts-fmt-title: 1;
+    --ts-fmt-body: 1;
 }
 
 .ts-app.ts-theme-default.ts-fmt-phone-l {
@@ -1851,7 +2190,10 @@
     --ts-fmt-bar-max: 100%;
     --ts-fmt-col: 50%;
     --ts-fmt-search: 360px;
+    --ts-fmt-hero: 55%;
     --ts-fmt-type: 1;
+    --ts-fmt-title: 1;
+    --ts-fmt-body: 1;
 }
 
 .ts-app.ts-theme-default.ts-fmt-tablet-p {
@@ -1860,7 +2202,10 @@
     --ts-fmt-bar-max: 560px;
     --ts-fmt-col: 50%;
     --ts-fmt-search: 480px;
+    --ts-fmt-hero: 40%;
     --ts-fmt-type: 1.4;
+    --ts-fmt-title: 1.25;
+    --ts-fmt-body: 1.2;
 }
 
 .ts-app.ts-theme-default.ts-fmt-tablet-l {
@@ -1869,7 +2214,10 @@
     --ts-fmt-bar-max: 560px;
     --ts-fmt-col: 33.333%;
     --ts-fmt-search: 480px;
+    --ts-fmt-hero: 300px;
     --ts-fmt-type: 1.4;
+    --ts-fmt-title: 1.25;
+    --ts-fmt-body: 1.2;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-voice-editorial.ts-fmt-phone-p.ts-text-s {

@@ -22,6 +22,8 @@ namespace TileStories.AppShell
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
         public const string PanelClass = "main-chrome__panel", TopButtonClass = "main-chrome__top-button", StopClass = "main-chrome__stop";
+        // LY-05: a phone held sideways with 1.3.4 › A phone held sideways = Rail: the bar a column at the right, the Mini at the foot's left
+        public const string RailClass = "main-chrome--rail", LandBarFoot = "foot";
         public static readonly ItemListSpec BarSpec = new ItemListSpec("Action bar > Buttons", ActionScope.App, ActionBarRule.Max, "button");
         public static readonly ItemListSpec TopSpec = new ItemListSpec("Top buttons", ActionScope.App, 3, "button");
         private const int FindEvery = 15;
@@ -61,7 +63,9 @@ namespace TileStories.AppShell
         public AzuOnCardView AzuOnCard => _azu;
         public AvatarSlots AvatarSlots => _slots;
         public IReadOnlyList<TsIconButton> TopButtons => _trailing != null ? _trailing.Query<TsIconButton>(className: TopButtonClass).ToList() : new List<TsIconButton>();
-        public bool BarShown => _foot != null && Bar.parent == _foot && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
+        public bool BarShown => _foot != null && Bar.parent != null && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
+        // The bar stands as a rail at the right (a phone held sideways, LY-05)
+        public bool Rail { get; private set; }
         public bool PanelShown => _panel != null && _panel.style.display == DisplayStyle.Flex;
 
         public static MainScreenHost Current => FindFirstObjectByType<MainScreenHost>();
@@ -83,7 +87,15 @@ namespace TileStories.AppShell
             var main = AppLaunchHost.Settings.main;
             var actions = AppActions.Current;
             var ctx = new ActionContext { Host = "main" };
-            string sig = string.Join(",", main.buttons.Select(b => b.action + b.on)) + "|" + string.Join(",", main.top.Select(b => b.action + b.on)) + "|" + main.guidePanel.h + "|" + _search?.TopTrailing?.GetHashCode() + "|" + Bar.Playful + TsNavBar.AppHighlight + TsNavBar.AppHiLook + TsNavBar.AppDepth + main.barLit;
+            var format = ThemeController.Format?.Format;
+            bool rail = format != null && format.land && !format.wide && main.landBar != LandBarFoot;
+            if (rail != Rail)
+            {
+                Rail = rail;
+                _layer.EnableInClassList(RailClass, rail);
+                ShapeBar(rail);
+            }
+            string sig = Rail + "|" + string.Join(",", main.buttons.Select(b => b.action + b.on)) + "|" + string.Join(",", main.top.Select(b => b.action + b.on)) + "|" + main.guidePanel.h + "|" + _search?.TopTrailing?.GetHashCode() + "|" + Bar.Playful + TsNavBar.AppHighlight + TsNavBar.AppHiLook + TsNavBar.AppDepth + main.barLit;
             if (sig != _drawn)
             {
                 _drawn = sig;
@@ -95,7 +107,12 @@ namespace TileStories.AppShell
             var wall = AppLaunchHost.Wall;
             bool tourOn = wall != null && GuideTourHost.Of(wall).Runner?.Playing == true;
             var state = router.State;
-            bool barShows = ActionBarRule.BarShows(state, AppLaunchHost.WallHome, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null;
+            // - LY-19: a tablet held sideways keeps the bar beside the card's side sheet (the chrome's layer ends at the sheet)
+            var sheet = _card?.Sheet;
+            float side = sheet != null && sheet.IsOpen && sheet.Box.OneStop && sheet.Stop != SheetStopRule.Stop.Peek ? sheet.Box.Width : 0f;
+            bool wide = format != null && format.wide;
+            bool barShows = ActionBarRule.BarShows(state, AppLaunchHost.WallHome, tourOn, AppScreens.Current.Overlays, wide && side > 0f) && AppLaunchHost.Host.EntryPage == null;
+            _layer.style.right = wide && side > 0f ? side : StyleKeyword.Null;
             SyncMini(main.miniPlayer);
             SyncGuideStrip(tourOn);
             bool mini = _card?.Mini?.Shown == true && ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
@@ -110,7 +127,12 @@ namespace TileStories.AppShell
             SyncPresence(panelOpen);
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
-            _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays));
+            _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays, wide));
+            // - the top row keeps clear of the rail and of a tablet's side card at the right (LY-05, LY-18), and a tablet's column card
+            //   keeps it room above its Full stop (LY-18)
+            float railRoom = PlaceRail();
+            _search?.SetRightInset(Mathf.Max(railRoom, wide && side > 0f ? side + BarGap : 0f));
+            if (sheet != null) sheet.TopReserve ??= TopRowFoot;
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
         }
@@ -196,6 +218,53 @@ namespace TileStories.AppShell
                 Obstacles = obstacles,
                 Scroll = dy => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, scroll.scrollOffset.y - dy),
             };
+        }
+
+        // The bar's gap to the screen's edge (pt; the floating bar's own --ts-navbar-float-gap)
+        private float BarGap => Mathf.Max(0f, Bar.FootClearance - Bar.BarHeight);
+
+        // The top row's foot plus a gap (pt from the screen's top), the room a tablet's column card keeps above its Full stop; NaN unknown
+        private float TopRowFoot()
+        {
+            var row = _search?.TopTrailing;
+            if (row == null || row.panel == null || float.IsNaN(row.worldBound.yMax) || row.worldBound.height <= 0f) return float.NaN;
+            return row.worldBound.yMax + BarGap;
+        }
+
+        // LY-05: the bar as a rail -- the one Navigation bar turned a quarter (its items turned back upright, their order reversed so the
+        // first stands at the top), out of the foot so the foot holds the Mini at the left; back into the foot at the foot
+        private void ShapeBar(bool rail)
+        {
+            if (rail) _layer.Add(Bar);
+            else if (Bar.parent != _foot) _foot.Add(Bar);
+            Bar.style.position = rail ? Position.Absolute : StyleKeyword.Null;
+            Bar.style.rotate = rail ? new Rotate(-90f) : StyleKeyword.Null;
+            Bar.Row.style.flexDirection = rail ? FlexDirection.RowReverse : StyleKeyword.Null;
+            foreach (var e in new[] { Bar.DiscIcon, Bar.HiIcon }) e.style.rotate = rail ? new Rotate(90f) : StyleKeyword.Null;
+            if (!rail)
+            {
+                Bar.style.left = Bar.style.top = Bar.style.width = StyleKeyword.Null;
+                _panel.style.marginRight = StyleKeyword.Null;
+            }
+            // - the bar's own margins and items come back with its next draw
+            _drawn = "";
+        }
+
+        // The rail's place each frame (its length is the screen's height less a gap at each end); the room it takes at the right (pt), 0 off
+        private float PlaceRail()
+        {
+            if (!Rail) return 0f;
+            float w = _layer.layout.width, h = _layer.layout.height, gap = BarGap, thick = Bar.layout.height;
+            if (float.IsNaN(w) || float.IsNaN(h) || float.IsNaN(thick) || h <= 0f) return 0f;
+            float length = h - 2f * gap;
+            Bar.style.marginLeft = Bar.style.marginRight = Bar.style.marginBottom = 0f;
+            Bar.style.width = length;
+            Bar.style.left = w - gap - thick / 2f - length / 2f;
+            Bar.style.top = h / 2f - thick / 2f;
+            // - the guide's panel stands beside the rail (LY-06)
+            float room = thick + 2f * gap;
+            _panel.style.marginRight = room;
+            return room;
         }
 
         private static bool Recording(GuidePanelView view) => view != null && view.Recorder.Mode != RecorderMode.Idle;
@@ -435,6 +504,12 @@ namespace TileStories.AppShell
                 DiscInkToken = NavBarLookRule.InkOn(Accent),
             }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);
+            // - a rail: each item's icon over its words, upright (the bar is turned a quarter; its column turned back)
+            foreach (var item in Bar.Items)
+            {
+                item.Button.style.flexDirection = Rail ? FlexDirection.RowReverse : StyleKeyword.Null;
+                item.Icon.style.rotate = item.Label.style.rotate = Rail ? new Rotate(90f) : StyleKeyword.Null;
+            }
             string lit = AppLaunchHost.Settings.main.barLit;
             Bar.Highlight(TsNavBar.AppHighlight != TsNavBar.HighlightOne ? -1 : lit == "first" ? 0 : lit == "last" ? items.Count - 1 : items.FindIndex(it => it.Action == ActionBarRule.GuideKey));
         }

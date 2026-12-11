@@ -233,6 +233,15 @@ namespace TileStories.Find
             ApplyPanels();
         }
 
+        // The top row's right edge this far in from the screen's (pt; 0 = its own margin): the room a landscape's rail or a tablet's side
+        // card takes at the right (LY-05, LY-18); the row centres in what is left
+        public void SetRightInset(float right)
+        {
+            if (_top == null) return;
+            var value = right > 0f && !float.IsNaN(right) ? new StyleLength(right) : new StyleLength(StyleKeyword.Null);
+            if (_top.style.right != value) _top.style.right = value;
+        }
+
         // Whether the top (bar, tray, view switch) is on screen now
         public bool TopShown => _top != null && _top.resolvedStyle.display != DisplayStyle.None;
 

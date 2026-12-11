@@ -149,14 +149,16 @@ namespace TileStories.AppShell
 
         public const string MiniInBar = "bar", MiniAbove = "above";
 
-        public static bool BarShows(RouterState s, bool cameraOn, bool tourOn, OverlayRegistry overlays) =>
-            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek) && cameraOn && (!tourOn || s.Stop == RouterRule.Peek)
+        // `besideCard`: a tablet held sideways keeps the bar beside the card's side sheet (LY-19), as with no card
+        public static bool BarShows(RouterState s, bool cameraOn, bool tourOn, OverlayRegistry overlays, bool besideCard = false) =>
+            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek || besideCard && (s.Stop == RouterRule.Half || s.Stop == RouterRule.Full))
+            && cameraOn && (!tourOn || s.Stop == RouterRule.Peek)
             && !s.Overlays.Any(o => overlays?.Find(o)?.HidesChrome == true);
 
         // The top line (search, gear, AR) stays while the guide talks (WP-115): only the bar gives way to the tour; the card at Half leaves
-        // it in view, the card at Full covers it (WP-126)
-        public static bool TopShows(RouterState s, bool cameraOn, bool tapOpen, OverlayRegistry overlays) =>
-            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek || s.Stop == RouterRule.Half) && cameraOn && !tapOpen
+        // it in view, the card at Full covers it (WP-126) -- on a tablet (`wide`) it stays at Full too: the card leaves it room (LY-18)
+        public static bool TopShows(RouterState s, bool cameraOn, bool tapOpen, OverlayRegistry overlays, bool wide = false) =>
+            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek || s.Stop == RouterRule.Half || wide && s.Stop == RouterRule.Full) && cameraOn && !tapOpen
             && !s.Overlays.Any(o => overlays?.Find(o)?.HidesChrome == true);
 
         public static bool MiniShows(string stop, bool cardOnWall) => stop == RouterRule.Peek || cardOnWall;

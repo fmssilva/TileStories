@@ -49,6 +49,8 @@ namespace TileStories.Services
     //      when Under Reduce Motion is Cuts; the Lab writes it only then);
     //   5. each text step: .ts-text-<t> {--ts-text-step}, and when the step is not 1 every --ts-size-* of the shared values times it,
     //      then .ts-style-<s>.ts-text-<t> {each style's own sizes times it} (USS has no calc(): precomputed);
+    //   5b. per step, each format whose title / body factors are not 1: .ts-fmt-<id>.ts-text-<t> {every --ts-size-* x step x its factor},
+    //      then the same per style (LY-03);
     //   6. each format (FormatRules; a table with formats: the ThemeAsset's): .ts-fmt-<id> {its lengths, --ts-fmt-type}, then per style,
     //      display voice and text step the entry pages' sizes (--ts-entry-title, -display, -lede, -caption: the Lab's
     //      calc(size * --ts-fmt-type), precomputed).
@@ -129,10 +131,22 @@ namespace TileStories.Services
                 string f = ThemeTableRule.Number(step.Value);
                 r.Declarations.Add(new SheetDeclaration("--ts-text-step", f, f, null, true));
                 Add(r);
-                if (step.Value == 1) continue;
-                Add(Sizes(sel, table.Shared, step.Value));
-                foreach (var o in table.Options("style"))
-                    Add(Sizes(root + ".ts-style-" + o.Option + ".ts-text-" + step.Key, o.Shared, step.Value));
+                if (step.Value != 1)
+                {
+                    Add(Sizes(sel, table.Shared, step.Value));
+                    foreach (var o in table.Options("style"))
+                        Add(Sizes(root + ".ts-style-" + o.Option + ".ts-text-" + step.Key, o.Shared, step.Value));
+                }
+                // - LY-03 (the Lab's themeTextRules, round L3e): a format's title and body factors over the step, app-wide (a phone's are 1:
+                //   no rule)
+                foreach (var fmt in table.Formats)
+                {
+                    if (!ScreenFormatRule.ScalesSizes(fmt)) continue;
+                    string fs = FormatClassPrefix + fmt.format + ".ts-text-" + step.Key;
+                    Add(Sizes(root + fs, table.Shared, step.Value, fmt));
+                    foreach (var o in table.Options("style"))
+                        Add(Sizes(root + ".ts-style-" + o.Option + fs, o.Shared, step.Value, fmt));
+                }
             }
             rules.AddRange(FormatRules(table));
             return rules;
@@ -299,12 +313,13 @@ namespace TileStories.Services
             return r;
         }
 
-        private static SheetRule Sizes(string selector, TokenSet set, double step)
+        // Every --ts-size-* of the set times the step (and, on a format, its title or body factor: ScreenFormatRule.SizeFactor)
+        private static SheetRule Sizes(string selector, TokenSet set, double step, ScreenFormat format = null)
         {
             var r = new SheetRule(selector);
             foreach (var t in set.All.Where(t => t.Kind == TokenKind.Lengths && t.Name.StartsWith("--ts-size-")))
             {
-                string v = ThemeTableRule.Stepped(t.Value, step);
+                string v = ThemeTableRule.Stepped(t.Value, step * ScreenFormatRule.SizeFactor(format, t.Name));
                 r.Declarations.Add(new SheetDeclaration(t.Name, v, v, TokenKind.Lengths, true));
             }
             return r;

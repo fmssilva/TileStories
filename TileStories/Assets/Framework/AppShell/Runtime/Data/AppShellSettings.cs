@@ -112,6 +112,9 @@ namespace TileStories.Data
         public string miniPlayer = "bar";
         // the action bar's lit button: "menu" (the guide's star) | "first" | "last"
         public string barLit = "menu";
+        // App › 1.3.4 › A phone held sideways (LY-14, the Lab's D.app.main.landBar): "rail" (the bar a column at the trailing side, the
+        // default) | "foot" (the bar at the foot, centred at the format's max width). A tablet keeps the bar at the foot either way
+        public string landBar = "rail";
         public GuidePanelSettings guidePanel = new GuidePanelSettings();
         public ArPanelSettings arPanel = new ArPanelSettings();
         public string noAR = "flat";

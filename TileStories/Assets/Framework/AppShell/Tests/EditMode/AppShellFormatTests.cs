@@ -24,7 +24,7 @@ namespace TileStories.Editor.Tests
                 var (format, name, land, wide, lengths, numbers) = LabAppShellFixture.Formats[i];
                 var f = mine[i];
                 Assert.AreEqual(format + "|" + name + "|" + land + "|" + wide, f.format + "|" + f.name + "|" + f.land + "|" + f.wide);
-                Assert.AreEqual(string.Join(",", lengths.Select(t => t.Name + "=" + t.Value)), string.Join(",", f.lengths.Select(t => t.name + "=" + t.value)), f.name);
+                Assert.AreEqual(string.Join(",", lengths.Select(t => t.Name + "=" + t.Value)), string.Join(",", f.lengths.Where(t => !ScreenFormats.UnityAhead.Contains(t.name)).Select(t => t.name + "=" + t.value)), f.name);
                 Assert.AreEqual(string.Join(",", numbers.Select(t => t.Name + "=" + t.Value)), string.Join(",", f.numbers.Select(t => t.name + "=" + t.value)), f.name + " (L2f's type scale)");
             }
             CollectionAssert.IsEmpty(ScreenFormatRule.Problems(mine));
