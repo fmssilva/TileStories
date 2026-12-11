@@ -108,6 +108,12 @@ namespace TileStories.Card
         public event Action<SheetStopRule.Stop> StopChanged;
 
         public SheetStopRule.Stop Stop { get; private set; } = SheetStopRule.Stop.Dismissed;
+        // The card's box in the screen's format (LY-08..12, CardBoxRule): the layer is that box, so the sheet, the guide's strip and options
+        // and the menus all stay inside it
+        public CardBoxRule.Box Box { get; private set; } = CardBoxRule.Of(null, 0f, 0f);
+        public const string SideClass = "poi-card--side", ColumnClass = "poi-card--column", CompactClass = "poi-card--compact";
+        // The room a tablet held up keeps above the card's Full stop for the top row (LY-18; the main screen hands it in, pt from the top)
+        public Func<float> TopReserve { get; set; }
         public SheetStopRule.Stops Stops { get; private set; }
         // IBlockHost: the full stop's height (what a preview's cap is a share of)
         public float FullHeight => Stops.Full;
@@ -238,6 +244,10 @@ namespace TileStories.Card
             parent.Add(Layer);
 
             Drag = new SheetDrag(this);
+            // - the box follows the screen's format and size (a turn of the phone moves it)
+            parent.RegisterCallback<GeometryChangedEvent>(_ => PlaceBox());
+            Layer.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.FormatChanged -= PlaceBox; ThemeController.FormatChanged += PlaceBox; PlaceBox(); });
+            Layer.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.FormatChanged -= PlaceBox);
             Root.RegisterCallback<CustomStyleResolvedEvent>(OnCustomStyle);
             Layer.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             Stack.HeaderSlot.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
@@ -567,6 +577,7 @@ namespace TileStories.Card
 
         private void SetStopState(SheetStopRule.Stop stop)
         {
+            stop = CardBoxRule.StopFor(Box, stop);
             if (stop == Stop) return;
             Stop = stop;
             // - the bar carries the title at Peek, the hero at the top of Half and Full
@@ -587,7 +598,16 @@ namespace TileStories.Card
             //   re-attached by every rebind and reads a stale world rect until the next layout pass (Show measures right after the bind)
             var slot = Stack.HeaderSlot;
             float peek = float.IsNaN(slot.layout.yMax) ? 0f : slot.layout.yMax + slot.resolvedStyle.marginBottom;
-            Stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, SheetStopRule.FullTopGap(_fullHeight, _topGap));
+            float topGap = SheetStopRule.FullTopGap(_fullHeight, _topGap);
+            if (Box.Kind == CardBoxRule.Kind.Column && TopReserve != null)
+            {
+                float reserve = TopReserve();
+                if (!float.IsNaN(reserve)) topGap = Mathf.Max(topGap, reserve);
+            }
+            // - held sideways: the side sheet at full height, one stop (Half is Full)
+            if (Box.OneStop) topGap = 0f;
+            Stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, topGap);
+            if (Box.OneStop) Stops = new SheetStopRule.Stops(Stops.Peek, Stops.Full, Stops.Full);
             // - the hero fills Full's view under the bar, its words at its foot: it follows the stops, never feeds them
             // - the content starts under the floating bars; a jump lands a block under the bars, the strip AND the Top Band's whole fade (_3.3
             //   P3a review e: a section's Start lands whole, never dissolved in the band) -- each foot measured from the stack's own top (the
@@ -596,7 +616,7 @@ namespace TileStories.Card
             float landing = Slots.TopView != null && !float.IsNaN(Slots.Top.layout.yMax) ? Slots.Top.layout.yMax - stackTop : peek;
             if (!float.IsNaN(ChromeBand.layout.yMax)) landing = Mathf.Max(landing, ChromeBand.layout.yMax - stackTop);
             Stack.SetInsets(peek, landing);
-            float hero = HeroRule.Height(Stops, _heroMin, HeroPiece != null);
+            float hero = CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null));
             // - the words at the foot of what the visitor SEES at this stop (v6), above a Navigation Bar floating at the bottom from the start
             //   (a piece after the hero stands at its foot instead: it clears nothing more, its own room is --ts-hero-piece-room)
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
@@ -605,6 +625,48 @@ namespace TileStories.Card
             // - the chrome's room is the stop's height: new stops can give it room, or take it
             Chrome?.Apply();
             UpdateBarOverHero();
+        }
+
+        // The layer as the card's box in the screen's format (CardBoxRule): across, a centred column or a side sheet; its classes on the sheet
+        // (its offsets keep the device's safe area too: the side sheet's right and the column's own left come on top of the insets)
+        internal void PlaceBox()
+        {
+            var parent = Layer.parent;
+            if (parent == null) return;
+            float w = parent.layout.width, h = parent.layout.height;
+            if (float.IsNaN(w) || w <= 0f) return;
+            var insets = SafeAreaHelper.PanelInsets(Layer);
+            var box = CardBoxRule.Of(ThemeController.Format?.Format, w - insets.left - insets.right, h);
+            Offset(Layer.style.top, new StyleLength(insets.top), v => Layer.style.top = v);
+            Offset(Layer.style.bottom, new StyleLength(insets.bottom), v => Layer.style.bottom = v);
+            if (box.Kind == CardBoxRule.Kind.Bottom)
+            {
+                Offset(Layer.style.left, new StyleLength(insets.left), v => Layer.style.left = v);
+                Offset(Layer.style.right, new StyleLength(insets.right), v => Layer.style.right = v);
+                Offset(Layer.style.width, new StyleLength(StyleKeyword.Null), v => Layer.style.width = v);
+            }
+            else
+            {
+                Offset(Layer.style.left, new StyleLength(insets.left + box.Left), v => Layer.style.left = v);
+                Offset(Layer.style.right, new StyleLength(StyleKeyword.Auto), v => Layer.style.right = v);
+                Offset(Layer.style.width, new StyleLength(box.Width), v => Layer.style.width = v);
+            }
+            Root.EnableInClassList(SideClass, box.Kind == CardBoxRule.Kind.Side);
+            Root.EnableInClassList(ColumnClass, box.Kind == CardBoxRule.Kind.Column);
+            Root.EnableInClassList(CompactClass, box.Compact);
+            bool changed = box.Kind != Box.Kind || !Mathf.Approximately(box.Width, Box.Width) || !Mathf.Approximately(box.HeroMax, Box.HeroMax);
+            Box = box;
+            if (!changed) return;
+            // - a turn to one stop: Half becomes Full
+            if (IsOpen && CardBoxRule.StopFor(box, Stop) != Stop) SetStop(Stop);
+            RecomputeStops();
+        }
+
+        // A style length written only when it changes (a write inside GeometryChanged would loop)
+        private static void Offset(StyleLength now, StyleLength value, Action<StyleLength> set)
+        {
+            if (now.keyword == value.keyword && (value.keyword != StyleKeyword.Undefined || Mathf.Approximately(now.value.value, value.value.value))) return;
+            set(value);
         }
 
         // Set the sheet's height (a rest stop, or the finger's height during a drag -- SheetDrag)

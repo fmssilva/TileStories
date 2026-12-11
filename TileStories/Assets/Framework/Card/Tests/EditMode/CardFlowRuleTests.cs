@@ -29,6 +29,13 @@ namespace TileStories.Editor.Tests
         [TestCase(P.Closed, M.Up, P.Closed)]
         public void Next_GoesWhereTheMapSays(P now, M move, P next) => Assert.AreEqual(next, CardFlowRule.Next(now, move));
 
+        // LY-09: the side sheet held sideways has one stop: Down from Full goes to the Mini; the rest of the map is the same
+        [TestCase(P.Full, M.Down, P.Mini)]
+        [TestCase(P.Full, M.Wall, P.Tablet)]
+        [TestCase(P.Mini, M.Up, P.Half)]
+        [TestCase(P.Full, M.Close, P.Closed)]
+        public void Next_OneStop_DownFromFullIsTheMini(P now, M move, P next) => Assert.AreEqual(next, CardFlowRule.Next(now, move, oneStop: true));
+
         [Test]
         public void TheHeader_ToggleNoneAtHalf_ScreenAtFull_DownOnBoth_UpOnlyOnTheMini()
         {

@@ -13,8 +13,10 @@ namespace TileStories.Card
         public enum Move { Screen, Wall, Up, Down, Close }
 
         // Where `move` takes the card from `now` (a move the state does not offer keeps it where it is)
-        public static Place Next(Place now, Move move)
+        // `oneStop`: the side sheet held sideways (LY-09) has no Half: Down from Full goes to the Mini
+        public static Place Next(Place now, Move move, bool oneStop = false)
         {
+            if (oneStop && now == Place.Full && move == Move.Down) return Place.Mini;
             if (now == Place.Closed) return Place.Closed;
             if (move == Move.Close) return Place.Closed;
             switch (now)

@@ -172,7 +172,7 @@ namespace TileStories.Card
             Sheet.GuideButtonOn = () => (wallSession?.Config?.guide?.ask?.half_button ?? AskOptions.Floating) != AskOptions.Hidden;
             // - the full card would cover the search bar half-way (neither readable nor tappable): the bar steps aside
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
-            Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(Sheet.Layer));
+            Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => Sheet.PlaceBox());
             // - one tap-outside path for the open look (one at a time): the card, else the place's On tap (OT-14: a tap on empty space closes it)
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => wallSession != null ? wallSession.ZoomSettings : null, () => (Sheet != null && Sheet.IsOpen) || OnTapHost.Current != null, CloseTheOpenLook);
@@ -195,7 +195,7 @@ namespace TileStories.Card
         public CardFlowRule.Place FlowPlace => Sheet == null || !Sheet.IsOpen ? CardFlowRule.Place.Closed : CardFlowRule.Of(Sheet.Stop, OnWall?.Shown == true);
 
         // The visitor's move (the header's toggle and Down, the Mini's Up; X closes as before): CardFlowRule says where the card goes
-        public void Go(CardFlowRule.Move move) => GoTo(CardFlowRule.Next(FlowPlace, move));
+        public void Go(CardFlowRule.Move move) => GoTo(CardFlowRule.Next(FlowPlace, move, Sheet != null && Sheet.Box.OneStop));
 
         // Put the open card in `place` (Closed closes it; Tablet puts it on the wall beside its place, the Mini at the foot)
         public void GoTo(CardFlowRule.Place place)

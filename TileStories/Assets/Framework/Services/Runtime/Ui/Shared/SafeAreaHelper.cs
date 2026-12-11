@@ -63,14 +63,22 @@ namespace TileStories.Services
         public static void ApplyAsOffsets(VisualElement root)
         {
             if (root?.panel == null) return;
+            var insets = PanelInsets(root);
+            SetOffset(root.style.left, insets.left, v => root.style.left = v);
+            SetOffset(root.style.top, insets.top, v => root.style.top = v);
+            SetOffset(root.style.right, insets.right, v => root.style.right = v);
+            SetOffset(root.style.bottom, insets.bottom, v => root.style.bottom = v);
+        }
+
+        // The device's safe-area insets in the panel's units of `root` (zero before it is on a panel)
+        public static SafeAreaPadding PanelInsets(VisualElement root)
+        {
+            if (root?.panel == null) return new SafeAreaPadding(0f, 0f, 0f, 0f);
             var insets = GetCurrent();
             float scale = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(1000f, 0f)).x
                         - RuntimePanelUtils.ScreenToPanel(root.panel, Vector2.zero).x;
             scale = scale > 0f ? scale / 1000f : 1f;
-            SetOffset(root.style.left, insets.left * scale, v => root.style.left = v);
-            SetOffset(root.style.top, insets.top * scale, v => root.style.top = v);
-            SetOffset(root.style.right, insets.right * scale, v => root.style.right = v);
-            SetOffset(root.style.bottom, insets.bottom * scale, v => root.style.bottom = v);
+            return new SafeAreaPadding(insets.left * scale, insets.top * scale, insets.right * scale, insets.bottom * scale);
         }
 
         // - write only a changed value: a style write inside GeometryChanged would otherwise loop

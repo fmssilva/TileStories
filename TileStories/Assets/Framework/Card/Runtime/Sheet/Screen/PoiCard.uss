@@ -885,3 +885,21 @@
 
 /* The block the guide shows (CardShowMark, DC-156/221, LY2-21): the gold bar at its left (placed and breathed in C#) */
 .card-show__bar { background-color: var(--ts-wall-mark); border-radius: var(--ts-space-1); }
+
+/* LY-09: held sideways the sheet is a side sheet on the right at full height (PoiCardSheetView.PlaceBox sizes the layer): its open side
+   is the left, rounded top and bottom, a line along it */
+.poi-card--side {
+    border-top-right-radius: 0;
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-top-width: 0;
+    border-left-width: var(--ts-line-width);
+    border-left-color: var(--ts-line);
+}
+/* LY-10: a phone held sideways: the compact hero, no overline (it met the top row) */
+.poi-card--compact .card-hero__eyebrow {
+    display: none;
+}
+/* LY-10: the side sheet's short hero (~55 % of a phone's height, 300 on a tablet): the guide's panel rises only a section's overlap over the
+   hero's foot, so the hero's words (Playful's title on two lines too) stay clear of the header row */
+.poi-card--side.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-section-overlap); }
+.poi-card--side.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-space-6); }

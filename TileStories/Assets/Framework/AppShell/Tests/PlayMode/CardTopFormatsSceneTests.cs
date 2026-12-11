@@ -266,7 +266,11 @@ namespace TileStories.Tests
                 yield return CardTestInput.EffectsDone();
                 yield return Frames(8);
                 var panel = Main.Panel.worldBound;
-                Assert.LessOrEqual(panel.yMax, Main.Bar.worldBound.yMin + 0.5f, "above the bar");
+                var bar = Main.Bar.worldBound;
+                // - the bar a rail at the right (LY-05, the default): the panel's column beside it, on the screen
+                if (Main.Rail) Assert.LessOrEqual(panel.xMax, bar.xMin + 0.5f, "beside the rail");
+                else Assert.LessOrEqual(panel.yMax, bar.yMin + 0.5f, "above the bar");
+                Assert.LessOrEqual(panel.yMax, Main.Panel.panel.visualTree.worldBound.yMax + 0.5f, "on the screen");
                 Assert.LessOrEqual(panel.width, 360f + 0.5f, "a column as wide as the search (LY-06)");
                 var ask = Main.Panel.AskBar.worldBound;
                 Assert.GreaterOrEqual(ask.yMin, panel.yMin - 0.5f, "the ask bar inside the panel");
