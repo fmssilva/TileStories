@@ -197,7 +197,11 @@ namespace TileStories.Tests
                 Assert.Greater(strip.worldBound.height, 0f, "precondition: the strip shows");
                 var panel = Main.GuidePanels.OnCard;
                 Assert.IsTrue(Sheet.HeroPieceAway, "the card's panel is away while the strip shows");
-                Assert.AreEqual(0f, panel.resolvedStyle.opacity, 0.01f, "nothing of the panel shows through the strip");
+                Assert.AreEqual(DisplayStyle.None, panel.resolvedStyle.display, "nothing of the panel shows through the strip");
+                // - in the panel's place right under the hero, or, where that place is below the sheet's foot (Half held up), whole at the foot
+                Assert.LessOrEqual(strip.worldBound.yMax, Sheet.Root.worldBound.yMax + 0.5f, "the strip is whole inside the card");
+                if (Sheet.FootPieceInSlot)
+                    Assert.That(strip.worldBound.yMin - Sheet.Stack.HeaderView.HeroPart.worldBound.yMax, Is.InRange(-100f, 16.5f), "right under the hero, no empty block between");
                 // - the bar is there at the stops that show it (not at Half on a portrait phone)
                 bool bar = BarShown();
                 TestContext.WriteLine($"w={w} bar={bar} strip={strip.worldBound.yMax:F1} barTop={BarTop(Sheet.Slots.Bar.Drawing):F1}");

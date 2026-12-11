@@ -98,8 +98,13 @@ namespace TileStories.Card
         // section bar while it shows; the stack scrolls under it and keeps room to reach its end
         public VisualElement FootPiece { get; private set; }
         public const string FootPieceClass = "poi-card__foot-piece";
-        public bool FootPieceShown => FootPiece != null && FootPiece.parent == Root && FootPiece.resolvedStyle.display != DisplayStyle.None && IsOpen;
-        private float FootPieceRoom => FootPieceShown && !float.IsNaN(FootPiece.layout.height) ? FootPiece.layout.height + FootPiece.resolvedStyle.marginBottom : 0f;
+        // LY-28: with a piece after the hero (the guide's panel) the foot piece stands in its place -- in the stack right under the hero,
+        // the panel gone for as long -- and the page goes on under it; with none it lies over the foot
+        public bool FootPieceInSlot => FootPiece != null && FootPiece.parent == Stack.Scroll.contentContainer;
+        public bool FootPieceShown => FootPiece != null && (FootPiece.parent == Root || FootPieceInSlot) && FootPiece.resolvedStyle.display != DisplayStyle.None && IsOpen;
+        private float FootPieceRoom => FootPieceShown && !FootPieceInSlot && !float.IsNaN(FootPiece.layout.height) ? FootPiece.layout.height + FootPiece.resolvedStyle.marginBottom : 0f;
+        // The piece standing right after the hero now
+        private VisualElement SlotPiece => FootPieceInSlot ? FootPiece : HeroPiece;
 
         // Raised when the visitor closes the card (the X, or a drag / swipe below peek)
         public event Action CloseRequested;
@@ -340,7 +345,7 @@ namespace TileStories.Card
         // hero's words make that room (PoiCard.uss .poi-card--piece-over-hero)
         public VisualElement HeroPiece { get; private set; }
         public const string HeroPieceClass = "poi-card__hero-piece", PieceOverHeroClass = "poi-card--piece-over-hero";
-        // LY-28: the piece fades out (it keeps its room, nothing moves) while the guide's strip stands over the card's foot
+        // LY-28: the piece gives its place to the guide's strip while it shows
         public const string HeroPieceAwayClass = "poi-card__hero-piece--away";
         public bool HeroPieceAway { get; set; }
         private VisualElement _heroPieceHead;
@@ -370,10 +375,14 @@ namespace TileStories.Card
         {
             if (HeroPiece == null) return;
             HeroPiece.EnableInClassList(HeroPieceAwayClass, HeroPieceAway);
-            HeroPiece.pickingMode = HeroPieceAway ? PickingMode.Ignore : PickingMode.Position;
             var content = Stack.Scroll.contentContainer;
             var header = Stack.HeaderView;
             int at = header != null && header.HasHero && header.HeroPart.parent == content ? content.IndexOf(header.HeroPart) + 1 : 0;
+            if (FootPieceInSlot)
+            {
+                if (content.IndexOf(FootPiece) != at) content.Insert(Mathf.Min(at, content.childCount - 1), FootPiece);
+                at++;
+            }
             if (HeroPiece.parent != content || content.IndexOf(HeroPiece) != at) content.Insert(Mathf.Min(at, content.childCount - (HeroPiece.parent == content ? 1 : 0)), HeroPiece);
             // - a phone held sideways: the hero follows the piece laid out (it gave way, or came back)
             if (Box.Compact && header != null && Mathf.Abs(HeroWithPiece(HeroMost) - header.HeroHeight) > 0.5f) RecomputeStops();
@@ -387,7 +396,7 @@ namespace TileStories.Card
         private float HeroMost => CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null));
 
         private float HeroWithPiece(float most) =>
-            PieceBeside(out var at) ? CardBoxRule.HeroBeside(most, at.HeroTop, at.PieceTop + HeroPiece.layout.height, at.Foot, at.Least) : most;
+            PieceBeside(out var at) ? CardBoxRule.HeroBeside(most, at.HeroTop, at.PieceTop + SlotPiece.layout.height, at.Foot, at.Least) : most;
 
         // The gap kept above the section bar's raised discs (the App tab's space-2)
         public const float PieceBarGap = 8f;
@@ -401,12 +410,12 @@ namespace TileStories.Card
         {
             at = (float.NaN, float.NaN, float.NaN, float.NaN);
             var header = Stack.HeaderView;
-            if (!Box.Compact || HeroPiece == null || HeroPiece.panel == null || header == null || !header.HasHero || header.HeroPart.panel == null) return false;
+            if (!Box.Compact || HeroPiece == null || SlotPiece.panel == null || header == null || !header.HasHero || header.HeroPart.panel == null) return false;
             float rest = Stack.Scroll.scrollOffset.y - Root.worldBound.yMin;
             Rect hero = header.HeroPart.worldBound;
             float words = hero.yMax - header.HeroTitle.worldBound.yMin;
             float heroTop = hero.yMin + rest;
-            at = (heroTop, BarTopAtRest() - PieceBarGap, HeroPiece.worldBound.yMin - hero.yMax, CardBoxRule.Least(ButtonsFoot(), heroTop, words));
+            at = (heroTop, BarTopAtRest() - PieceBarGap, SlotPiece.worldBound.yMin - hero.yMax, CardBoxRule.Least(ButtonsFoot(), heroTop, words));
             return !float.IsNaN(at.HeroTop) && !float.IsNaN(at.Foot) && !float.IsNaN(at.PieceTop) && !float.IsNaN(at.Least);
         }
 
@@ -445,15 +454,35 @@ namespace TileStories.Card
         {
             if (FootPiece == piece) return;
             FootPiece?.RemoveFromClassList(FootPieceClass);
+            FootPiece?.RemoveFromClassList(HeroPieceClass);
             FootPiece?.RemoveFromHierarchy();
             FootPiece = piece;
-            if (piece != null)
-            {
-                piece.AddToClassList(FootPieceClass);
-                Root.Add(piece);
-                piece.BringToFront();
-            }
             PlaceFootPiece();
+        }
+
+        // The stop's room under the hero cannot hold the strip (a tablet or phone held up at Half): it keeps the foot, whole, until the stop changes
+        private bool _slotNoFit;
+        private SheetStopRule.Stop _slotStop;
+
+        // The foot piece in the panel's place while there is a panel, over the foot otherwise (the panel may come after the piece)
+        private void MountFootPiece()
+        {
+            if (FootPiece == null) return;
+            bool slot = HeroPiece != null && !_slotNoFit;
+            if (slot == FootPieceInSlot && FootPiece.parent != null) return;
+            FootPiece.RemoveFromHierarchy();
+            FootPiece.EnableInClassList(FootPieceClass, !slot);
+            FootPiece.EnableInClassList(HeroPieceClass, slot);
+            if (slot)
+            {
+                FootPiece.style.bottom = StyleKeyword.Null;
+                Stack.Scroll.contentContainer.Add(FootPiece);
+            }
+            else
+            {
+                Root.Add(FootPiece);
+                FootPiece.BringToFront();
+            }
         }
 
         // The foot piece above the section bar while the bar is on the screen (at the sheet's foot otherwise), and the stack's room under
@@ -461,7 +490,22 @@ namespace TileStories.Card
         public void PlaceFootPiece()
         {
             var room = Stack.Scroll.contentContainer;
+            if (Stop != _slotStop || FootPiece == null)
+            {
+                _slotStop = Stop;
+                _slotNoFit = false;
+            }
+            else if (FootPieceInSlot && Stack.Scroll.scrollOffset.y < 1f && !float.IsNaN(Root.worldBound.yMax) && FootPiece.worldBound.yMax > Root.worldBound.yMax + 0.5f)
+                _slotNoFit = true;
+            MountFootPiece();
             float height = Root.layout.height;
+            if (FootPieceInSlot)
+            {
+                room.style.paddingBottom = StyleKeyword.Null;
+                PlaceHeroPiece();
+                PlaceGuide();
+                return;
+            }
             if (!FootPieceShown || float.IsNaN(height) || height <= 0f)
             {
                 room.style.paddingBottom = StyleKeyword.Null;
