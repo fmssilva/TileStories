@@ -71,6 +71,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
   - The style is a skin over the same structure.
   - Premium is calm (dense glass, `30` §3.5).
   - Playful is lively: hand-drawn, irregular, brush-like lines of varying width, slightly rotated cards, more colour (role colours per button kind), solid with volume and depth. Occasional fun touches (balloon, sign post, tape). No small dots that read as status badges.
+  - Playful stays minimal and light: drawn lines only on the few lead pieces (panel, CTA); the rest plain/Premium-like (e.g. the guide's chat); compact controls stay compact (a toggle stays a toggle).
 - **Contrast on the real pixels behind:** text ≥ 4.5:1 (target 5:1), the per-letter rule on the sun wall; Bright light.
 - **Motion and interaction:** every tap answers (scale, sound, haptic); pieces leave and return to where they come from; parallax and depth; short and interruptible; Reduce Motion respected.
   - Show motion as a 3-4 frame strip (start, mid, end) or a short loop, with its preset name (from the V7e Effects library).
