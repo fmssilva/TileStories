@@ -112,7 +112,7 @@ Atualizado: 09 dez, tarde.
 | Página | Estado |
 |---|---|
 | Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada; ly2.html: LY2 ✓, LY2b ✓, 👀 LY2c publicada |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 🔔 MD11 + MD12 publicadas · ⏳ MD14 ronda 11: pares página no ecrã ↔ página no mundo, todos os botões → resultado/painéis, nota-pergunta, cápsula desenhada, comandos por tipo, Guia = visita toda, ajuda da 1.ª vez, árvore de esqueletos no Editor · 🔔 MD13 ronda 10 publicada 1796999948-345d, MD-205..225, 379dd17 (só telemóvel Premium claro): doca por aba no mundo, On tap com as abas (Enter → Guia), miniatura no link, cápsula compacta, parede perdida → «ver no ecrã?», Immersal |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 🔔 MD11 + MD12 publicadas · 🔔 MD14 ronda 11 publicada 1797008199-398c, MD-226..246, 0612f4b: pares página no ecrã ↔ página no mundo, todos os botões → resultado/painéis, nota-pergunta, cápsula desenhada, comandos por tipo, Guia = visita toda, ajuda da 1.ª vez, árvore de esqueletos no Editor · 🔔 MD13 ronda 10 publicada 1796999948-345d, MD-205..225, 379dd17 (só telemóvel Premium claro): doca por aba no mundo, On tap com as abas (Enter → Guia), miniatura no link, cápsula compacta, parede perdida → «ver no ecrã?», Immersal |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
 - **Antigas ainda 👀, por arrumar** (§10.9): OT7 `MdCNDG4xjr55UJyG7AL5SM`, WP2 `4SQbiNUcA2TqwsEkUG1J17`, WP3 `9vP3dKecb9e22gHhAn5k8H`, UAR1 `VBvUpzYLnvY4nNTVveHxPF`, A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`, V7g `24GhPbq3q54KATBmV8Z9vb`. Informativa: tab App `763CC1zXytJc8HJT1Kowec`.
