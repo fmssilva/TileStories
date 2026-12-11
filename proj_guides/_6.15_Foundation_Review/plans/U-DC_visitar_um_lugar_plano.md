@@ -27,7 +27,7 @@ Lei: `design_review/decisions/detail-card.md` (DC-01..298; DC-230+ cada linha no
 | ✓ U-DC19 | contrato da mascote (DC-254..258) | 9f2ac3a |
 | ✓ U-DC20 | o Azu no cartão (DC-265..271) | 4aa1527 |
 | ✓ U-DC11 | lugar escolhido sempre guiado, moldura no mundo, Locate fora (DC-272..277) | 84a555a, 734b571 |
-| ✓ U-DC22 | faixa do topo LY2-38, formatos do domínio, pausa do cometa, voz real na cápsula, ✕ 32 pt (DC-291..298, LY2-39..43) | ded492f |
+| ✓ U-DC22 | faixa do topo LY2-38, formatos do domínio, pausa do cometa, voz real na cápsula, ✕ 32 pt (DC-291..299, LY2-39..43) | ded492f, e2043c5 |
 | ⏳ U-DC21 | o Azu na parede: espera o modelo 3D (6 jan); leva LY2-08, DC-178/191/197, luzes quentes, clips `point`/`sit_on` | — |
 
 ## O que falta · pacotes

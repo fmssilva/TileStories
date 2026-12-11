@@ -289,3 +289,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2 · fecha: o pino Locate sai (DC-88) · 10 dez
 - [ ] DC-C1 · Fora do domínio (registado, não corrigido aqui): os marcadores da parede veem-se através da folha no ecrã inteiro (fantasma «The Ribeira Palace» + coroa) → world container / WP-138 · rec. · DC1 · —
 - [ ] DC-C2 · Fora do domínio: no Playful a face à mão de alguns botões e linhas tapa as palavras («Suggest a correction», «Up next») → estilos / L-DC4 · rec. · DC1 · components/frames.js
+- [x] DC-299 · Scroll depth (campo do Header, a seguir a Hero Motion): Words Lift Away (omissão) | Off (as palavras rolam com a imagem); omissão da Block Library; todos os looks do herói; Reduzir movimento: parado · U-DC22b e2043c5
