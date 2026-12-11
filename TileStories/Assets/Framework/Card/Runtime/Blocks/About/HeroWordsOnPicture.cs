@@ -34,6 +34,8 @@ namespace TileStories.Card
         // The second layer's classes (Media.uss): the layer, and each back label
         public const string HaloLayerClass = "card-hero__halo-layer";
         public const string HaloClass = "card-hero__halo";
+        // A hero word with no halo at all (LY2-14: the title)
+        public const string BareClass = "card-hero__title";
         // How far a glow can reach round a letter, in ems: the HALO font atlases' SDF spread (FontAtlasBuilder.HaloAtlasPadding 18 / 48 pt)
         public const float HaloReach = 0.375f;
         private const string ColourToken = "--ts-scrim-hero";
@@ -93,6 +95,8 @@ namespace TileStories.Card
                 InkRects.ShownLabels(root, _words);
             }
             // - the ink as the words stand at rest (the layer itself never rises: Rise moves its gradient)
+            // - LY2-14: the title wears no halo (no back label under it)
+            _words.RemoveAll(w => w.ClassListContains(BareClass));
             for (int i = 0; i < _inks.Count; i++)
                 _inks[i] = new Ink(new Rect(_inks[i].Rect.x, _inks[i].Rect.y - rise, _inks[i].Rect.width, _inks[i].Rect.height), _inks[i].Colour, _inks[i].IsWord);
             Rise(rise);

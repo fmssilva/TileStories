@@ -106,6 +106,16 @@ namespace TileStories.Card
         // chrome floating over the view. At rest the words are WHOLE wherever the stop puts them (_3.3 P3a review b): only the visitor's scroll
         // fades them -- over the last TextFadeSpan it carries them before the chrome's foot, or over the whole way there when they rest nearer
         // (never less than MinFadeSpan), gone as they reach it
+        // DC-03 (Scroll depth = Words lift away; the DC3 mockup's heroDepth): the words are gone once the scroll passed LiftShare of the hero's
+        // height -- 1 - scroll / (0.6 x hero); the chrome's cap (TextOpacity) still clears them before they pass under the top row
+        public const float LiftShare = 0.6f;
+
+        public static float LiftOpacity(float scrollY, float heroHeight, bool reduceMotion)
+        {
+            if (reduceMotion || float.IsNaN(scrollY) || float.IsNaN(heroHeight) || heroHeight <= 0f) return 1f;
+            return 1f - Mathf.Clamp01(Mathf.Max(0f, scrollY) / (heroHeight * LiftShare));
+        }
+
         public static float TextOpacity(float restTop, float nowTop, float fadeTop, bool reduceMotion)
         {
             if (reduceMotion || float.IsNaN(restTop) || float.IsNaN(nowTop)) return 1f;

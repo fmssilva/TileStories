@@ -32,6 +32,10 @@ namespace TileStories.Services
             _close.AddToClassList(Block + "__close");
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.AddToClassList(Block + "__close-disc");
+            // - DC-174/196: the disc is ShowFrameRule.CloseDrawn (32 pt) in every density (a space token shrinks with Compact)
+            disc.style.width = disc.style.height = ShowFrameRule.CloseDrawn;
+            disc.style.borderTopLeftRadius = disc.style.borderTopRightRadius = disc.style.borderBottomLeftRadius = disc.style.borderBottomRightRadius = ShowFrameRule.CloseDrawn * 0.5f;
+            CloseDisc = disc;
             disc.Add(new TsIcon("close"));
             _close.Add(disc);
             _close.clicked += () => Closed?.Invoke();
@@ -46,6 +50,7 @@ namespace TileStories.Services
         public event Action Closed;
 
         public Button CloseButton => _close;
+        public VisualElement CloseDisc { get; }
         public bool CloseShown => _close.style.display == DisplayStyle.Flex;
         // The rect drawn (the parent's space; a quad's bounds); null: nothing
         public Rect? Target => _has ? _rect : (Rect?)null;

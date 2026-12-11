@@ -148,6 +148,14 @@ namespace TileStories.AppShell
             {
                 _floating = new GuidePanelView(GuidePanelPlace.Floating);
                 Wire(_floating);
+                // - LY2-03: over a card that reaches the screen's top (Full), the chat never covers the card's top row (X · Screen | Wall · Down)
+                _floating.TopLimit = () =>
+                {
+                    var s = _card()?.Sheet;
+                    if (s == null || !s.IsOpen || s.Root.worldBound.yMin > s.Layer.worldBound.yMin + 1f) return float.NaN;
+                    float buttons = s.ButtonsFoot();
+                    return float.IsNaN(buttons) ? float.NaN : s.Root.worldBound.yMin + buttons;
+                };
                 sheet.Layer.Add(_floating);
                 // - DC-179: ⌃ on the guide's Mini while the hand shows the way stops it (back to the chat); any other press skips to the end
                 if (Tour?.Shows != null)
@@ -169,11 +177,43 @@ namespace TileStories.AppShell
                 state.Avatar = player != null && player.Speaking ? player.Paused ? AvatarState.Pause : AvatarState.Talk : AvatarState.Cta;
             }
             _floating.Show(Moved(_floating, state));
+            if (_mini) ClearOfTheMini(sheet);
+            else
+            {
+                _cleared = null;
+                _miniTicks = 0;
+            }
+        }
+
+        // The block the guide shows clear of its Mini (ShowClearRule; phone landscape, where the Mini at the foot covered its last lines):
+        // once per show, after the Mini is laid out
+        private VisualElement _cleared;
+        private int _miniTicks;
+        private float _lastOffset;
+
+        private void ClearOfTheMini(PoiCardSheetView sheet)
+        {
+            var on = _card()?.ShowMark.On;
+            if (on == null || on.panel == null || on == _cleared || !_floating.Collapsed) return;
+            // - the folded panel laid out and the card's jump to the block over (the scroll still for a few ticks)
+            float offset = sheet.Stack.Scroll.scrollOffset.y;
+            _miniTicks = Mathf.Abs(offset - _lastOffset) < 0.5f ? _miniTicks + 1 : 0;
+            _lastOffset = offset;
+            if (_miniTicks < 4) return;
+            var mini = _floating.worldBound;
+            var block = on.worldBound;
+            if (float.IsNaN(mini.height) || mini.height <= 0f || float.IsNaN(block.height)) return;
+            _cleared = on;
+            if (mini.xMax <= block.xMin || mini.xMin >= block.xMax) return;
+            float lift = ShowClearRule.Lift(block.yMin, block.yMax, _card().ShowView().bandBottom, mini.yMin);
+            if (lift > 0f) sheet.Stack.Scroll.scrollOffset += new Vector2(0f, lift);
         }
 
         // The shown thing's side for the Live comet (DC-219, DC-268): Azu's look on the card when he looks at it (MainScreenHost), else
         // the side of the lit thing seen from the panel's centre
         public System.Func<float?> ShowSide { get; set; }
+        // DC-199: Azu is flying between places now (the root hands the presence's jump): every Live rim stands still meanwhile
+        public System.Func<bool> AzuFlying { get; set; }
 
         // The card's guide strip's line when it shows (MainScreenHost owns the strip): one of the captions the reading may light
         public System.Func<TextElement> StripCaption { get; set; }
@@ -188,6 +228,7 @@ namespace TileStories.AppShell
         {
             var player = Tour?.Voice?.Player;
             var mark = _card()?.ShowMark;
+            s.Paused = AzuFlying?.Invoke() == true;
             if (view.Recorder.Mode != RecorderMode.Idle) s.Mood = GuideMood.Listen;
             // - a show running: the comet stands on the thing's side while the show's words are said (g4_live_mini)
             else if (mark?.On != null && mark.On.panel != null)

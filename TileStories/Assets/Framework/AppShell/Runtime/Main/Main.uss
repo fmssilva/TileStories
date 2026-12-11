@@ -16,6 +16,12 @@
     padding: var(--ts-space-3);
     overflow: hidden;
 }
+/* Phone landscape (LY-06): the panel a column as wide as the search, at the thumb's side (the right), above the bar */
+.ts-fmt-phone-l .main-chrome__panel {
+    align-self: flex-end;
+    width: var(--ts-fmt-search);
+    margin-right: var(--ts-space-4);
+}
 .main-chrome__foot {
     align-self: center;
     width: 100%;

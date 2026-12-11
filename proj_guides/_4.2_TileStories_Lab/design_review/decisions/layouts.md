@@ -57,6 +57,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [x] LY2-32 · Ecrã inteiro: a página corta-se 12 pt abaixo dos botões e entra em 22 pt (o texto nunca passa por trás dos botões); Unity = topo da viewport da ScrollView + rampa FadePainter na cor do próprio fundo do cartão (nunca mais densa que ele) · rec. · LY2c · U-DC22 · aceite 10 dez
 - [x] LY2-33 · Luz viva do painel do guia: uma só para os dois estilos (as luzes fluidas desfocadas do Premium, mesmo movimento e cores por modo); sai a variante Playful (manchas lisas); só o contorno muda com o estilo · rec. · LY2c · U-DC13 + tab App · aceite 10 dez
 - [x] LY2-34 · Conversa R «Levantadas»: perguntas sugeridas e barra de perguntar na forma levantada do Field (face mais clara, luz em cima, sombra da elevação 2; escuro: face mais clara + sombra do Field levantado escuro), sem contorno; mensagens lisas (LY2-23); também no Premium; V1 brilho e V2 lavado + relevo analisadas · rec. · LY2c · U-DC13 pele + tab App (Chip › sugestão, Field num painel) · aceite 10 dez
+- [x] LY2-39 · Telemóvel deitado: o painel principal do guia é uma coluna à direita da largura da pesquisa (`--ts-fmt-search` 360), entre a fila do topo e a barra; a barra de perguntar sempre inteira (teto `RoomCap` + limite `TopLimit`, nunca cortada por percentagem) · rec. · U-DC22 · 11 dez
+- [x] LY2-40 · A conversa flutuante nunca passa por cima da fila do topo do cartão no ecrã inteiro (limite = base dos botões) · rec. · U-DC22 · 11 dez
+- [x] LY2-41 · LY2-32 com a LY2-38: não chocam; o corte da página começa onde a faixa acaba e usa a cor e o alfa do próprio cartão; sem o corte, os botões da página («Next») apareciam ao lado de Parede (impressão 3b) · rec. · U-DC22 · 11 dez
+- [ ] LY2-42 · LY2-30 sem efeito no Unity hoje: o Unity não tem a fita Playful (a data é texto simples, sem auréola); a regra fica para o bloco Estilos (fita) · rec. · U-DC22 → Estilos
+- [ ] LY2-43 · Paisagem (telemóvel e tablet): a folha lateral (LY-09) e o carril (LY-05) das maquetas ainda não existem no Unity; até lá a folha de baixo em telemóvel deitado é baixa (meio ecrã ~155 pt, o título do herói sob a faixa) · rec. · bloco Formatos (LY-15)
 
 ## Verificar em qualquer aparelho real (não bloqueia nada)
 - [ ] LY-S1 · Régua de 6 cm no painel Dev (WP-122) e o tablet na parede a 1, 2 e 4 m

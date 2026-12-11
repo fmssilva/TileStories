@@ -20,7 +20,7 @@ namespace TileStories.Tests
     // - the guide shows a text block and says its own words: the block's text lights (its band under the words, the head on the word
     //   being said)
     // - the guide says words the block does not hold: the folded Mini's sentence lights instead (ReadAlongPlaceRule: block › captions)
-    [Category("AppShell")]
+    [Category("AppShell"), Category("Guide")]
     public class ReadAlongSceneTests : SearchSceneFixture
     {
         private const string Painting = "painting", Text = "block_21";

@@ -402,6 +402,8 @@ namespace TileStories.AppShell
             {
                 // - DC-268: Azu looking at the thing gives the Live comet its side
                 ShowSide = () => _azu?.LookShare,
+                // - DC-199: the rims stand still while Azu flies
+                AzuFlying = () => _presence?.Jump != null && _presence.Jump.Flying,
                 // - the card's guide strip is a caption the read-along may light (its sentence, plain words)
                 StripCaption = () => _strip != null && _strip.panel != null && _strip.Caption.resolvedStyle.display != DisplayStyle.None ? _strip.Caption : null,
             };
@@ -455,7 +457,14 @@ namespace TileStories.AppShell
         }
 
         // The main panel's height cap (App > 1.3.4 > the guide's panel: its share of the screen); it is as tall as its content under it
-        private void DrawPanel() => _panel.style.maxHeight = Length.Percent(AppLaunchHost.Settings.main.guidePanel.h);
+        // The app's guide panel height (a share of the screen) as its cap; on a low screen (phone landscape) the panel gives way by steps
+        // inside it and under the top row (LY2-17: the ask bar never cut)
+        private void DrawPanel()
+        {
+            _panel.style.maxHeight = Length.Percent(AppLaunchHost.Settings.main.guidePanel.h);
+            _panel.RoomCap = () => _layer.layout.height * AppLaunchHost.Settings.main.guidePanel.h / 100f;
+            _panel.TopLimit = () => _search?.TopTrailing != null && _search.TopTrailing.panel != null ? _search.TopTrailing.worldBound.yMax : float.NaN;
+        }
 
         private static void Run(string key, string from) => AppActions.Current.Run(key, new ActionContext { Host = "main", From = from });
     }

@@ -104,7 +104,7 @@ namespace TileStories.Guide
             {
                 Back = new TsIconButton("back10", "glass", "s", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS)) { name = BackName, tooltip = AppWords.Get("dock_back10") };
                 _row.Add(Back);
-                Capsule = new GuideCapsule(AvatarBadgeRule.M) { name = CapsuleName };
+                Capsule = new GuideCapsule(AvatarBadgeRule.M) { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
                 Capsule.clicked += TogglePause;
                 _row.Add(Capsule);
             }

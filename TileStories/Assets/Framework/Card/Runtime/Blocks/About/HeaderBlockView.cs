@@ -286,7 +286,9 @@ namespace TileStories.Card
             // - the words block moves as one, Listen and the actions with the words: it rises past the picture, and fades near the top
             TextRise = HeroMotionRule.TextRise(scrollY, _reduceMotion);
             // - the fade is the scroll's alone: whole at rest wherever the stop puts the words (_3.3 P3a review b)
-            TextOpacity = HeroMotionRule.TextOpacity(WordsTopAtRest(), WordsTopInView(scrollY), FadeTop, _reduceMotion);
+            // - DC-03: gone over the first 60 % of the hero's height of scroll, and never under the top row
+            TextOpacity = Mathf.Min(HeroMotionRule.LiftOpacity(scrollY, HeroPart.panel == null ? float.NaN : HeroPart.layout.height, _reduceMotion),
+                HeroMotionRule.TextOpacity(WordsTopAtRest(), WordsTopInView(scrollY), FadeTop, _reduceMotion));
             Foot.style.translate = new Translate(0f, TextRise);
             Foot.style.opacity = TextOpacity;
             // - the layer stays over the whole hero (moving its box would bare the picture's foot under a hard edge): its gradient and the

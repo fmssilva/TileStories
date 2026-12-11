@@ -1008,7 +1008,9 @@ namespace TileStories.Tests
                 float y = Scroll.scrollOffset.y;
                 Assert.AreEqual(offset, y, 0.5f, "precondition: the stack scrolls that far");
                 float nowTop = restTop - y + Header.TextRise;
-                float expected = HeroMotionRule.TextOpacity(restTop, nowTop, Stack.LandingInset, false);
+                // - DC-03 (DC-296): out over the hero's first 60 %, never later than the old cap by the row
+                float expected = Mathf.Min(HeroMotionRule.LiftOpacity(y, Header.HeroPart.layout.height, false),
+                    HeroMotionRule.TextOpacity(restTop, nowTop, Stack.LandingInset, false));
                 Assert.AreEqual(expected, Header.Foot.resolvedStyle.opacity, 0.01f, $"{poi} {stop}: at {y:0} the words fade as the rule says");
                 Assert.LessOrEqual(Header.Foot.resolvedStyle.opacity, last + 0.001f, "...never brighter as they climb");
                 last = Header.Foot.resolvedStyle.opacity;

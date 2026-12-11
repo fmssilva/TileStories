@@ -1,23 +1,40 @@
+using System.Collections.Generic;
+using TileStories.LookKit;
 using UnityEngine;
 
 namespace TileStories.Card
 {
-    // The protection strip behind the card's top row (DC-96: X · Screen | Wall · chevron), pure: from the sheet's top down to the foot of the
-    // row's buttons, no extra margin, the sheet's own paper at TopAlpha at the top fading to nothing at the foot (top_shade.png's ramp) -- the lightest strip that
-    // still parts the row from a bright picture (the buttons keep their own glass faces). PoiCardSheetView sizes the TopShade with it.
+    // The card's top strip behind its top row (X · Screen | Wall · Down), pure (LY2-38, developer 11 Dec; supersedes LY2-31/35/37): ONE strip
+    // at Half and Full, from the sheet's top to Margin under the lowest point of the row's buttons, a plain linear ramp -- the card's own
+    // colour (its own alpha: never denser than the card) at the top, nothing at its foot. No wave, no cap. Full, past the hero (LY2-32), the
+    // page is cut under the row: the card's colour solid to the strip's foot, then CutRamp to nothing -- text never passes behind the
+    // buttons. PoiCardSheetView paints both with the Look Kit's Fade.
     public static class TopStripRule
     {
-        // The paper's share at the strip's top (DC-96 A: 36 % -> 0, the lightest of the two printed)
-        public const float TopAlpha = 0.36f;
+        // ~2 mm under the buttons' lowest point (LY2-38)
+        public const float Margin = 12f;
+        // The page's entry under the cut (LY2-32)
+        public const float CutRamp = 22f;
 
-        // The strip's height: down to the buttons' foot (their bottom edge, in the sheet's space), never below 0
-        public static float Height(float buttonsFoot) => float.IsNaN(buttonsFoot) ? 0f : Mathf.Max(0f, buttonsFoot);
+        // The strip's height: the buttons' foot (their lowest point, in the sheet's space) + Margin; 0 before the row is laid out
+        public static float Height(float buttonsFoot) =>
+            float.IsNaN(buttonsFoot) || buttonsFoot <= 0f ? 0f : buttonsFoot + Margin;
 
-        // The strip's colour: the sheet's paper (its colour, any alpha it has replaced) at TopAlpha -- the top of the ramp it tints
-        public static Color Tint(Color paper)
+        // The strip's stops: the card's colour at the top, clear at `height` (linear in between)
+        public static List<FadeStop> Strip(Color card, float height)
         {
-            paper.a = TopAlpha;
-            return paper;
+            var clear = card;
+            clear.a = 0f;
+            return new List<FadeStop> { new(0f, card), new(Mathf.Max(0f, height), clear) };
+        }
+
+        // The cut's stops: the card's colour solid through `height` (the strip's foot), then CutRamp to clear
+        public static List<FadeStop> Cut(Color card, float height)
+        {
+            var clear = card;
+            clear.a = 0f;
+            height = Mathf.Max(0f, height);
+            return new List<FadeStop> { new(0f, card), new(height, card), new(height + CutRamp, clear) };
         }
     }
 }

@@ -20,17 +20,20 @@ namespace TileStories.Card
         public VisualElement Layer { get; }
         public VisualElement Root { get; }
         public VisualElement Handle { get; }
-        // The soft fade behind the bars while they float over the hero's picture
+        // The one top strip behind the row (LY2-38, TopStripRule): the card's colour at the top, nothing 12 pt under the buttons; Half and
+        // Full, over the hero and past it
         public VisualElement TopShade { get; }
+        public FadePainter TopStrip { get; } = new(new FadeOptions(null));
         // The band behind the chrome row once the hero is read, as the card's Top Band says (v6: Fade -- the sheet's colour fading out, no
         // edge -- or Glass -- a dense band with a hairline at its foot); gone over the hero's picture
         public VisualElement ChromeBand { get; }
         public const string ChromeBandGlassClass = "poi-card__chrome-band--glass";
-        // Top Band Fade (_3.3 P2 review (b), the Look Kit's Fade): the sheet's own colour (--ts-top-fade), solid through the chrome row's foot
-        // (--ts-top-fade-solid), then fading to nothing at the band's foot (--ts-top-fade-height); no stops under Glass
+        // Top Band Fade past the hero = the page's cut (LY2-32, TopStripRule.Cut): the card's own colour (never denser than the card) solid to
+        // the strip's foot, then 22 pt to nothing; no stops under Glass (the band is the glass)
         public FadePainter TopFade { get; } = new(new FadeOptions(null));
-        public const float TopFadeSolidAlpha = 0.99f;
-        private static readonly CustomStyleProperty<float> TopFadeSolidToken = new("--ts-top-fade-solid");
+        public const string TopBandGlassClass = "poi-card--band-glass";
+        // The card's own colour (the sheet's glass) the strip and the cut paint
+        public const string CardColourToken = "--ts-glass-sheet";
         private bool _topBandGlass;
         public Button CloseButton { get; }
         // The X drawn on it (CardIcons.Shape.Close, in its glass disc, coloured by USS)
@@ -153,10 +156,11 @@ namespace TileStories.Card
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
             Root.Add(Handle);
-            // - the top row's protection strip while it floats over the hero's picture (DC-96, TopStripRule): the sheet's paper at 36 % at
-            //   the top fading to nothing at the buttons' foot (no finger: the stack under it still scrolls)
+            // - the top row's one strip (LY2-38, TopStripRule): the card's colour at the top fading to nothing 12 pt under the buttons, Half
+            //   and Full (no finger: the stack under it still scrolls)
             TopShade = new VisualElement { name = "poi-card-top-shade", pickingMode = PickingMode.Ignore };
             TopShade.AddToClassList("poi-card__top-shade");
+            TopShade.AddManipulator(TopStrip);
             TopShade.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
             TopShade.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
             TopShade.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
@@ -168,11 +172,9 @@ namespace TileStories.Card
             // - the band's height is where a jump lands (RecomputeStops): a band laid out or resized moves the landing with it
             ChromeBand.RegisterCallback<GeometryChangedEvent>(_ =>
             {
-                PaintTopFade();
+                PlaceTopStrip();
                 RecomputeStops();
             });
-            ChromeBand.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PaintTopFade; ThemeController.ModeChanged += PaintTopFade; });
-            ChromeBand.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PaintTopFade);
             Root.Add(ChromeBand);
 
             _registry = registry;
@@ -203,6 +205,7 @@ namespace TileStories.Card
             CloseButton.AddToClassList("poi-card__close");
             CloseGlyph = AddMark(CloseButton, CardIcons.Shape.Close);
             CloseButton.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
+            Root.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.Add(CloseButton);
 
             // - the card's flow controls on the X's row (WP-110, WP-112): shown only while the host runs the flow
@@ -255,7 +258,8 @@ namespace TileStories.Card
             _fullHeight = context.Settings?.container?.full_height ?? CardOptions.FullHeightTop;
             _topBandGlass = context.Settings?.container?.top_band == CardOptions.TopBandGlass;
             ChromeBand.EnableInClassList(ChromeBandGlassClass, _topBandGlass);
-            PaintTopFade();
+            Root.EnableInClassList(TopBandGlassClass, _topBandGlass);
+            PlaceTopStrip();
             CloseButton.tooltip = context.Strings?.Get(CardStrings.Keys.Close) ?? "";
             context.Host ??= this;
             // - before the old card's full view closes: what of it stays over a rebind of the same point
@@ -643,30 +647,40 @@ namespace TileStories.Card
         }
     
         // The Top Band's fade in the theme's colour for the mode shown, its solid line and its foot (none under Glass: the band is the glass)
-        // The top strip (DC-96): down to the X row's foot, tinted with the sheet's paper at TopStripRule.TopAlpha
-        private void PlaceTopStrip()
+        // The lowest point of the top row's buttons (X · Screen | Wall · Down, as shown), in the sheet's space; NaN before the row is laid out
+        public float ButtonsFoot()
         {
             float foot = CloseButton.layout.yMax;
-            if (!float.IsNaN(foot) && foot > 0f) TopShade.style.height = TopStripRule.Height(foot);
-            if (CardTokenColours.TryResolve(TopShade, "--ts-glass-sheet", out Color paper))
-                TopShade.style.unityBackgroundImageTintColor = TopStripRule.Tint(paper);
+            if (float.IsNaN(foot) || foot <= 0f) return float.NaN;
+            if (Flow != null && Flow.Shown)
+                foreach (var e in new VisualElement[] { Flow.Toggle, Flow.Down })
+                    if (e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null && !float.IsNaN(e.worldBound.yMax))
+                        foot = Mathf.Max(foot, Root.WorldToLocal(e.worldBound.max).y);
+            return foot;
         }
 
-        private void PaintTopFade()
+        // The strip and the cut (LY2-38, LY2-32): sized from the buttons' foot, painted in the card's colour for the mode shown
+        private void PlaceTopStrip()
         {
-            float height = ChromeBand.layout.height;
-            if (_topBandGlass || float.IsNaN(height) || !CardTokenColours.TryResolve(ChromeBand, "--ts-top-fade", out Color colour))
+            float height = TopStripRule.Height(ButtonsFoot());
+            if (height <= 0f) return;
+            if (Mathf.Abs(TopShade.resolvedStyle.height - height) > 0.01f) TopShade.style.height = height;
+            if (!CardTokenColours.TryResolve(TopShade, CardColourToken, out Color card))
             {
+                TopStrip.Options = new FadeOptions(null);
                 TopFade.Options = new FadeOptions(null);
                 return;
             }
-            float solid = 0f;
-            for (var e = ChromeBand.parent; e != null; e = e.parent)
-                if (e.ClassListContains("ts-card")) { e.customStyle.TryGetValue(TopFadeSolidToken, out solid); break; }
-            colour.a = TopFadeSolidAlpha;
-            var clear = colour;
-            clear.a = 0f;
-            TopFade.Options = new FadeOptions(new List<FadeStop> { new(0f, colour), new(Mathf.Min(solid, height), colour), new(height, clear) });
+            TopStrip.Options = new FadeOptions(TopStripRule.Strip(card, height));
+            if (_topBandGlass)
+            {
+                ChromeBand.style.height = StyleKeyword.Null;
+                TopFade.Options = new FadeOptions(null);
+                return;
+            }
+            float band = height + TopStripRule.CutRamp;
+            if (Mathf.Abs(ChromeBand.resolvedStyle.height - band) > 0.01f) ChromeBand.style.height = band;
+            TopFade.Options = new FadeOptions(TopStripRule.Cut(card, height));
         }
 }
 }

@@ -50,10 +50,8 @@
     justify-content: center;
 }
 
+/* its size and round corner are ShowFrameRule.CloseDrawn's (TsShowFrame: 32 pt in every density) */
 .ts-show-frame__close-disc {
-    width: var(--ts-space-6);
-    height: var(--ts-space-6);
-    border-radius: var(--ts-space-4);
     background-color: var(--ts-frame-close);
     align-items: center;
     justify-content: center;

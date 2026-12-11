@@ -167,22 +167,22 @@ namespace TileStories.Tests
             if (fade)
             {
                 Assert.AreEqual(0f, band.resolvedStyle.borderBottomWidth, 0.001f, "Fade: no hairline, no edge");
-                // - the fade's own stops (the Look Kit's Fade the band draws: its source) at the row's lowest line, and at its foot
+                // - the page's cut (LY2-32 under LY2-38): the card's own colour, never denser than the card, solid to 12 pt under the
+                //   buttons' lowest point, then 22 pt to nothing
                 var stops = Sheet.TopFade.Options.Stops;
-                Assert.Greater(stops.Count, 1, "precondition: Fade draws a ramp");
+                Assert.Greater(stops.Count, 1, "precondition: Fade draws the cut");
+                Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
                 float rowFoot = Mathf.Max(Sheet.CloseButton.worldBound.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax) - row.yMin;
-                var tint = LookKit.FadeRule.ColourAt(stops, rowFoot);
-                float alpha = 1f;
-                float footAlpha = LookKit.FadeRule.ColourAt(stops, row.height, below: false).a;
-                Assert.Less(footAlpha, 0.02f, "the content dissolves under it: the ramp ends at nothing");
-                Assert.Greater(row.height, rowFoot + 20f, "...below the row, over a fade of its own");
-                Assert.LessOrEqual(row.height, rowFoot + 28f, "...a SHORT one (_3.3 P2 review (b): no wide white area): " + (row.height - rowFoot) + " pt under the row");
-                Color Over(Color under)
-                {
-                    var t = tint.linear;
-                    var u = under.linear;
-                    return Color.Lerp(u, new Color(t.r, t.g, t.b, 1f), alpha * tint.a).gamma;
-                }
+                float strip = TopStripRule.Height(Sheet.ButtonsFoot());
+                Assert.GreaterOrEqual(strip, rowFoot + TopStripRule.Margin - OnePixel, "the cut's solid part reaches 12 pt under the row");
+                var tint = LookKit.FadeRule.ColourAt(stops, strip - 1f);
+                Assert.AreEqual(card.a, tint.a, 0.01f, "the card's own alpha: never denser than the card");
+                Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
+                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + TopStripRule.CutRamp, below: false).a, 0.02f, "then 22 pt to nothing");
+                Assert.AreEqual(strip + TopStripRule.CutRamp, row.height, OnePixel, "the band as tall as the cut");
+                // - the page under the cut, as drawn (logged: the card's own alpha decides how much shows)
+                var t = tint.linear;
+                Color Over(Color under) => Color.Lerp(under.linear, new Color(t.r, t.g, t.b, 1f), tint.a).gamma;
                 through = CardTestInput.Contrast(Over(ink), Over(surface));
             }
             else
@@ -190,7 +190,7 @@ namespace TileStories.Tests
                 Assert.Greater(band.resolvedStyle.borderBottomWidth, 0f, "Glass: a hairline at its foot");
                 through = CardTestInput.Contrast(CardTestInput.GroundOver(band, ink, Sheet.Root), CardTestInput.GroundOver(band, surface, Sheet.Root));
             }
-            Assert.Less(through, 1.25f, "block text under the band: " + through.ToString("0.00") + ":1 against its own page, seen through the band");
+            if (!fade) Assert.Less(through, 1.25f, "block text under the band: " + through.ToString("0.00") + ":1 against its own page, seen through the band");
             // - the handle and the bar row are clear: the band is the ONE ground
             Assert.Less(Sheet.Handle.resolvedStyle.backgroundColor.a, 0.01f, "the grab row adds no second glass");
             Assert.Less(Sheet.Stack.HeaderSlot.Q(className: "poi-card__header")?.resolvedStyle.backgroundColor.a ?? 0f, 0.01f, "nor the bar row");

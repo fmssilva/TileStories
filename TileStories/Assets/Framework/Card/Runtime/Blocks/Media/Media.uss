@@ -122,9 +122,8 @@
     display: none;
 }
 
-/* the halo's close shade on every word of the hero (its glow is each word's text-shadow below) */
+/* the halo's close shade on every word of the hero but the title (its glow is each word's text-shadow below; LY2-14: the title bare) */
 .card-hero__eyebrow,
-.card-hero__title,
 .card-hero__subtitle,
 .card-hero__primary .card-action__label {
     -unity-text-outline-width: var(--ts-text-halo-close-width);
@@ -160,11 +159,11 @@
     padding: 0;
 }
 
+/* LY2-14, LY2-20: the title has no shadow, no outline, no back label (easier to read); the tone alone keeps it at 4.5:1 on the picture */
 .card-hero__title {
     font-size: var(--ts-size-hero);
     -unity-font-style: bold;
     color: var(--ts-on-scrim);
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
     white-space: normal;
     margin: 0 0 var(--ts-space-1) 0;
     padding: 0;

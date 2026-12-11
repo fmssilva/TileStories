@@ -116,34 +116,35 @@
     color: var(--ts-on-scrim);
 }
 
-/* The top row over the hero's picture (BlockStackView.BarsOnHeroClass): its protection strip (DC-96) -- the sheet's paper fading from the
-   sheet's top to the buttons' foot; PoiCardSheetView sets its height and tint (TopStripRule), the height below holds until the row is laid out */
+/* The top row's one strip (LY2-38, TopStripRule): Half and Full, over the hero and past it -- the card's colour at the sheet's top fading
+   linearly to nothing 12 pt under the buttons' lowest point; PoiCardSheetView sizes it and paints it (the Look Kit's Fade), the height
+   below holds until the row is laid out. Top Band = Glass: past the hero the glass band is the ground instead */
 .poi-card__top-shade {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     height: var(--ts-top-shade-height);
-    background-image: url("top_shade.png");
-    -unity-background-scale-mode: stretch-to-fill;
-    -unity-background-image-tint-color: var(--ts-top-shade);
     border-top-left-radius: var(--ts-radius-l);
     border-top-right-radius: var(--ts-radius-l);
-    opacity: 0;
+    opacity: 1;
     transition-property: opacity;
     transition-duration: var(--ts-duration);
 }
 
-.poi-card--bars-on-hero .poi-card__top-shade {
+.poi-card--band-glass .poi-card__top-shade {
+    opacity: 0;
+}
+
+.poi-card--band-glass.poi-card--bars-on-hero .poi-card__top-shade {
     opacity: 1;
 }
 
 /* The chrome band (_3.3 S4 third round, v6): what the whole chrome row -- the grab row, the X, the title, settings -- sits on wherever the
    bars are not on the hero's picture (Peek over the camera, a plate header, the blocks scrolling under); the card's Top Band picks it
-   (PoiCardSheetView). FADE, the default: the sheet's own colour, solid through the row, then fading to nothing over a short fade
-   (PoiCardSheetView.TopFade: the Look Kit's Fade in --ts-top-fade, --ts-top-fade-solid / -height) -- the content dissolves under it, no
-   edge, no blur. No block text reads behind the marks and the title,
-   which keep 7:1 (PoiCardChromeMarksSceneTests). Gone over the picture */
+   (PoiCardSheetView). FADE, the default: the page's cut (LY2-32 under LY2-38's strip; TopStripRule.Cut, PoiCardSheetView.TopFade) --
+   the card's own colour, never denser than the card, solid to the strip's foot (12 pt under the buttons), then 22 pt to nothing: the
+   content enters under it, no edge, no blur, never behind the buttons (PoiCardChromeMarksSceneTests). Gone over the picture */
 .poi-card__chrome-band {
     position: absolute;
     left: 0;

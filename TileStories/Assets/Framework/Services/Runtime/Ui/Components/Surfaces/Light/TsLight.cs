@@ -227,6 +227,9 @@ namespace TileStories.Services
             public GuideMood Mood { get; set; } = GuideMood.Rest;
             public float Level { get; set; }
             public float? ShowAt { get; set; }
+            // DC-199: the rim stands still while Azu flies (the comet's head holds where it is; the turn goes on from there after)
+            public bool Paused { get; set; }
+            internal float PausedAt = -1f;
             // What it shows now and where the head stands (share of the turn; -1 none): the tests read them
             public LiveLook Look { get; internal set; }
             public float Head { get; internal set; } = -1f;
@@ -347,9 +350,17 @@ namespace TileStories.Services
             bool comet = look.Comets > 0 && rim != null;
             live.Rim.style.display = comet ? DisplayStyle.Flex : DisplayStyle.None;
             live.Head = -1f;
+            // - paused (DC-199): the clock that turns the comet stops; on the way out the turn's start moves on by the pause
+            float now = Clock();
+            if (live.Paused && live.PausedAt < 0f) live.PausedAt = now;
+            else if (!live.Paused && live.PausedAt >= 0f)
+            {
+                live.Born += now - live.PausedAt;
+                live.PausedAt = -1f;
+            }
             if (comet)
             {
-                float t = Clock() - live.Born;
+                float t = (live.PausedAt >= 0f ? live.PausedAt : now) - live.Born;
                 float head;
                 if (look.StopAngle.HasValue) head = look.StopAngle.Value;
                 else if (look.OneTurn) head = t >= look.PeriodS ? 0f : Wrap(t / look.PeriodS);

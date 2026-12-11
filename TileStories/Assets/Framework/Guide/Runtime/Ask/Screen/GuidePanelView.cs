@@ -38,6 +38,8 @@ namespace TileStories.Guide
         public GuideMood Mood = GuideMood.Rest;
         public float Level;
         public float? ShowAt;
+        // DC-199: Azu is flying (MascotJumpView.Flying): the rim's comet stands still
+        public bool Paused;
     }
 
     // The guide's panel (DC-19, DC-41, DC-67; the dc3 prints r02, r03, r10): one head everywhere -- the guide's Avatar button (L on the card,
@@ -197,6 +199,7 @@ namespace TileStories.Guide
             // - DC-150: a lit guide panel is Live (TsLight); the mood moves it every frame, never a rebuild
             Live = s.Lit;
             SetMood(s.Mood, s.Level, s.ShowAt);
+            if (LiveLayer != null) LiveLayer.Paused = s.Paused;
             Avatar.State = s.Avatar;
             Avatar.Progress = s.Progress;
             Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(s.Avatar));
@@ -337,14 +340,23 @@ namespace TileStories.Guide
 
         // LY2-17: the step that leaves the conversation its ThreadMin (or its whole height, when shorter) in the room above the panel's
         // foot; the panel then holds to the room, the oldest lines going under its top
+        // The host's limits on a low screen: the world line the panel never rises above (the main screen's top row; null = the screen's top)
+        // and the most height it gives the panel (the app's guide panel height; null = none)
+        public Func<float> TopLimit { get; set; }
+        public Func<float> RoomCap { get; set; }
+
         private void FitLow()
         {
             if (Place == GuidePanelPlace.Card || panel == null || float.IsNaN(layout.height)) return;
+            float top = TopLimit?.Invoke() ?? float.NaN;
+            if (float.IsNaN(top)) top = panel.visualTree.worldBound.yMin;
+            float cap = RoomCap?.Invoke() ?? float.NaN;
             float tryH = HeightOf(_try) + HeightOf(_chips), contextH = HeightOf(_context), headH = HeightOf(Head);
             float threadH = 0f;
             foreach (var b in _thread.Children()) threadH += b.layout.height + b.resolvedStyle.marginTop + b.resolvedStyle.marginBottom;
             if (_thread.resolvedStyle.display == DisplayStyle.Flex) threadH += _thread.resolvedStyle.marginBottom;
-            float room = worldBound.yMax - panel.visualTree.worldBound.yMin - TopGap;
+            float room = worldBound.yMax - top - TopGap;
+            if (!float.IsNaN(cap) && cap > 0f) room = Math.Min(room, cap);
             int step = Collapsed ? 0 : LowStepFor(room, PanelNatural(tryH, contextH, headH, threadH), threadH, tryH, contextH, headH);
             if (step == LowStep) return;
             LowStep = step;
@@ -361,7 +373,7 @@ namespace TileStories.Guide
                 Head.Insert(0, Avatar);
                 if (Close != null) Head.Insert(Head.IndexOf(_headWords) + 1, Close);
             }
-            style.maxHeight = step > 0 ? room : StyleKeyword.Null;
+            style.maxHeight = step > 0 ? room : !float.IsNaN(cap) && cap > 0f ? cap : StyleKeyword.Null;
         }
 
         // The panel's height with every part it wants drawn (the step-0 panel), from its parts now and the ones given way
