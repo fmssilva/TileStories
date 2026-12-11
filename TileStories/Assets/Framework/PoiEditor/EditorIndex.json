@@ -5008,6 +5008,31 @@
          "default": "menu"
         },
         {
+         "id": "app.screens.main-ar-screen.a-phone-held-sideways",
+         "name": "A phone held sideways",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bar",
+         "block": "Formatos",
+         "mark": "new (LY-14)",
+         "data": "D.app.main.landBar",
+         "field": "app.screens:main.landBar",
+         "cell": "none",
+         "help": "Where the bar stands on a phone held sideways. Rail at the side (the default): a column at the trailing edge, so the wall keeps the screen's whole height (the scarce side); the Mini goes to the foot's left. Bar at the foot: the same bar as held up, centred at the format's max width; the wall loses its height under it. A tablet keeps the bar at the foot either way.",
+         "note": "Lab: screen/main.js landBar, screen/formats.css. Unity: MainScreenHost (Rail).",
+         "options": [
+          {
+           "key": "rail",
+           "name": "Rail at the side"
+          },
+          {
+           "key": "foot",
+           "name": "Bar at the foot"
+          }
+         ],
+         "default": "rail"
+        },
+        {
          "id": "app.design-system.the-action-bar-s-look",
          "name": "Action bar › Fill · Labels · Shape",
          "kind": "group",
@@ -18393,9 +18418,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 856,
+  "rows": 857,
   "rowsAddedFromLog": 96,
-  "decided": 752,
+  "decided": 753,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

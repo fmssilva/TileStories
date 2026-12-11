@@ -51,9 +51,13 @@ namespace TileStories.Services
         public readonly double Y1;
         public readonly double Foot;
         public readonly IReadOnlyList<ScreenRect> Controls;
+        // The open controls the band does not end at: the solver keeps clear of them instead (LY-11, WP-64: a low control narrower than
+        // half a landscape screen, the Mini at the foot's left)
+        public readonly IReadOnlyList<ScreenRect> Obstacles;
 
-        public ScreenBand(double x0, double y0, double x1, double y1, double foot, IReadOnlyList<ScreenRect> controls)
+        public ScreenBand(double x0, double y0, double x1, double y1, double foot, IReadOnlyList<ScreenRect> controls, IReadOnlyList<ScreenRect> obstacles = null)
         {
+            Obstacles = obstacles ?? new ScreenRect[0];
             X0 = x0;
             Y0 = y0;
             X1 = x1;
@@ -73,7 +77,9 @@ namespace TileStories.Services
     //   - the bar: a bar taller than wide is a rail at the side (a landscape phone) and bounds the band's right edge; else it bounds the
     //     band from below;
     //   - every open control standing low on the screen (its bottom past 60 % of the height: the Mini, a half sheet, the guide's panel, the
-    //     pop-out): the band ends a gap above it.
+    //     pop-out): the band ends a gap above it -- but a column at a side (taller than wide: a landscape's side sheet, LY-09) bounds that
+    //     side, and on a landscape screen a low control narrower than half its width (the Mini at the foot's left, LY-11) is an obstacle
+    //     (ScreenBand.Obstacles), not the band's floor.
     // The band never inverts (its bottom is at least its top). Every class reads this one band, so the retired SpotBand.Of, the notch
     // margins and the controls' rectangles are one rule. Pure: the host measures the rectangles (UI Toolkit worldBound) and passes them.
     public static class ScreenBandRule
@@ -85,7 +91,7 @@ namespace TileStories.Services
         public static ScreenBand Of(double screenW, double screenH, double margin, double gap, IEnumerable<ScreenRect> topRows = null, ScreenRect? bar = null,
             IEnumerable<ScreenRect> controls = null, ScreenInsets insets = default)
         {
-            double top = margin + insets.Top, bot = screenH - margin - insets.Bottom, right = screenW - margin - insets.Right;
+            double top = margin + insets.Top, bot = screenH - margin - insets.Bottom, right = screenW - margin - insets.Right, left = margin + insets.Left;
             foreach (var b in topRows ?? new ScreenRect[0])
                 if (b.H > 0) top = Math.Max(top, b.T + b.H + gap);
             if (bar.HasValue && bar.Value.H > 0)
@@ -95,10 +101,24 @@ namespace TileStories.Services
                 else bot = Math.Min(bot, bb.T - gap);
             }
             var open = (controls ?? new ScreenRect[0]).ToList();
+            var obstacles = new List<ScreenRect>();
             foreach (var c in open)
-                if (c.T + c.H > screenH * LowShare) bot = Math.Min(bot, c.T - gap);
+            {
+                if (c.H <= 0) continue;
+                if (c.H > c.W && c.W < screenW / 2 && c.H > screenH * LowShare)
+                {
+                    if (c.L + c.W / 2 > screenW / 2) right = Math.Min(right, c.L - gap);
+                    else left = Math.Max(left, c.Right + gap);
+                }
+                else if (c.T + c.H > screenH * LowShare)
+                {
+                    if (screenW > screenH && c.W < screenW / 2) obstacles.Add(c);
+                    else bot = Math.Min(bot, c.T - gap);
+                }
+            }
             bot = Math.Max(top, bot);
-            return new ScreenBand(margin + insets.Left, top, right, bot, screenH - bot, open);
+            right = Math.Max(left, right);
+            return new ScreenBand(left, top, right, bot, screenH - bot, open, obstacles);
         }
 
         // A point under an open control, its touch target round it (a marker's box; the Lab's worldUnderControl)

@@ -49,7 +49,7 @@ namespace TileStories.Wall
             Func<SpotBox, string, IEnumerable<SpotBox>> own = null, bool flush = false)
         {
             obstacles = obstacles ?? new SpotBox[0];
-            var bd = look.Inset != 0 ? new ScreenBand(band.X0 + look.Inset, band.Y0 + look.Inset, band.X1 - look.Inset, band.Y1 - look.Inset, band.Foot, band.Controls) : band;
+            var bd = look.Inset != 0 ? new ScreenBand(band.X0 + look.Inset, band.Y0 + look.Inset, band.X1 - look.Inset, band.Y1 - look.Inset, band.Foot, band.Controls, band.Obstacles) : band;
             double d0 = Math.Max(gap, look.Gap);
             WorldSpot best = null;
             foreach (var (k, dx, dy) in Sides)

@@ -312,8 +312,9 @@ namespace TileStories.Editor.Tests
                 X0 = 16, Y0 = 111, X1 = 374, Y1 = 111, Foot = 733 },
             new BandScene { Name = "phone_landscape_rail", W = 844, H = 390, Top = { new double[] { 16, 16, 358, 48 } }, Bar = new double[] { 764, 0, 80, 390 }, Controls = {  },
                 X0 = 16, Y0 = 72, X1 = 756, Y1 = 374, Foot = 16 },
+            // - LY-11 (Unity ahead of the Lab): the Mini narrower than half a landscape screen is an obstacle, no longer the band's floor
             new BandScene { Name = "phone_landscape_rail_and_mini", W = 844, H = 390, Top = { new double[] { 16, 16, 358, 48 } }, Bar = new double[] { 764, 0, 80, 390 }, Controls = { new double[] { 200, 250, 360, 140 } },
-                X0 = 16, Y0 = 72, X1 = 756, Y1 = 242, Foot = 148 },
+                X0 = 16, Y0 = 72, X1 = 756, Y1 = 374, Foot = 16 },
             new BandScene { Name = "tablet_portrait", W = 834, H = 1194, Top = { new double[] { 0, 0, 834, 24 }, new double[] { 24, 32, 786, 56 } }, Bar = new double[] { 0, 1122, 834, 72 }, Controls = {  },
                 X0 = 16, Y0 = 96, X1 = 818, Y1 = 1114, Foot = 80 },
             new BandScene { Name = "tablet_portrait_mini", W = 834, H = 1194, Top = { new double[] { 24, 32, 786, 56 } }, Bar = new double[] { 0, 1122, 834, 72 }, Controls = { new double[] { 187, 900, 460, 200 } },

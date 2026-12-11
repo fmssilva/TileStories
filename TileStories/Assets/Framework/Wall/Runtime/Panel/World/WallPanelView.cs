@@ -471,6 +471,8 @@ namespace TileStories.Wall
             var A = fr.Flat(anchorW);
             var hard = new List<SpotBox> { Around(A) };
             foreach (var r in _layer.Rows(WorldRow.Side)) hard.Add(FlatOf(fr, r, anchorW));
+            // - LY-11: the open controls the band does not end at (the Mini at a landscape phone's foot) are kept clear of, like the side's
+            foreach (var r in band.Obstacles) hard.Add(FlatOf(fr, r, anchorW));
             var soft = new List<SpotBox>();
             foreach (var m in _session.SpawnedMarkers)
                 if (m != null && m != _anchor && m.gameObject.activeInHierarchy) soft.Add(Around(fr.Flat(m.transform.position)));
@@ -498,7 +500,7 @@ namespace TileStories.Wall
 
             // - the place off the screen: a touch target of its line stays in view on that side; then the band
             double x0 = band.X0 + (seenA.X < band.X0 ? TouchTargetPt : 0), x1 = band.X1 - (seenA.X > band.X1 ? TouchTargetPt : 0);
-            var mv = WallPanelKeepRule.Fit(b, new ScreenBand(x0, band.Y0, x1, band.Y1, band.Foot, band.Controls));
+            var mv = WallPanelKeepRule.Fit(b, new ScreenBand(x0, band.Y0, x1, band.Y1, band.Foot, band.Controls, band.Obstacles));
             b = new SpotBox(b.X + mv.dx, b.Y + mv.dy, w, h);
 
             // - guiding to the place (D3): off the screen the panel slides to the edge the line leaves by and is pressed against it, squeezed

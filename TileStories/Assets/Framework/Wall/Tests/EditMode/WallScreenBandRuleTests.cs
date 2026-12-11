@@ -34,6 +34,24 @@ namespace TileStories.Editor.Tests
             }
         }
 
+        // LY-11, LY-09: on a landscape screen a low control narrower than half its width (the Mini at the foot's left) is an obstacle, not
+        // the floor; a column at a side (the side sheet) bounds that side; a full-width sheet still bounds the band from below
+        [Test]
+        public void Landscape_ANarrowLowControlIsAnObstacle_ASideColumnBoundsItsSide()
+        {
+            var mini = new ScreenRect(16, 300, 360, 74);
+            var b = ScreenBandRule.Of(844, 390, Margin, Gap, null, null, new[] { mini });
+            Assert.AreEqual(390 - Margin, b.Y1, 1e-6, "the Mini is not the floor");
+            Assert.AreEqual(1, b.Obstacles.Count, "it is an obstacle");
+            var side = new ScreenRect(484, 0, 360, 390);
+            b = ScreenBandRule.Of(844, 390, Margin, Gap, null, null, new[] { side });
+            Assert.AreEqual(484 - Gap, b.X1, 1e-6, "the side sheet bounds the right");
+            Assert.AreEqual(390 - Margin, b.Y1, 1e-6, "...not the foot");
+            b = ScreenBandRule.Of(390, 844, Margin, Gap, null, null, new[] { new ScreenRect(16, 700, 180, 100) });
+            Assert.AreEqual(700 - Gap, b.Y1, 1e-6, "held up a low control stays the floor");
+            CollectionAssert.IsEmpty(b.Obstacles);
+        }
+
         [Test]
         public void ThePlainScreen_ItsMarginAllRound()
         {
