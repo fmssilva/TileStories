@@ -120,6 +120,19 @@ namespace TileStories.Wall
         // The words the label holds now (shown or not)
         public string LabelWords => labelText != null ? labelText.text : "";
 
+        // The name's drawn words as 4 world corners (top-left first; what Azu's spot keeps clear of, U-DC21); null while it shows none
+        public Vector3[] LabelCornersWorld()
+        {
+            if (!ShowsLabel || !labelText.enabled || string.IsNullOrEmpty(labelText.text)) return null;
+            var b = labelText.textBounds;
+            var t = labelText.rectTransform;
+            return new[]
+            {
+                t.TransformPoint(new Vector3(b.min.x, b.max.y)), t.TransformPoint(new Vector3(b.max.x, b.max.y)),
+                t.TransformPoint(new Vector3(b.max.x, b.min.y)), t.TransformPoint(new Vector3(b.min.x, b.min.y)),
+            };
+        }
+
         // Expose the POI id for deterministic sorting in overlap resolution
         public string PoiId { get; private set; }
 

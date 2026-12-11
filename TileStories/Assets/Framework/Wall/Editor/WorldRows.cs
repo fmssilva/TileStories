@@ -16,7 +16,7 @@ namespace TileStories.Editor
     //     changes, a link to its node; the unbuilt ones planned).
     //   - WallOverride, Marker Config > 2.5 (world.json, WorldDocument): the same fields, empty = the App tab's; only what this wall changes.
     //   - Client: each client's cell in its own node (2.7 On tap, 4.9 the card on the wall and its line; a panel's Guiding too, WP-105);
-    //     the clients not built in Unity yet (2.3 labels, 2.4 markers, 3.1.4 Time's patches, 7.1 Azu) show what they inherit, read only, until their block gives them a cell.
+    //     the clients not built in Unity yet (2.3 labels, 2.4 markers, 3.1.4 Time's patches, 7.1 Azu until U-DC21) show what they inherit, read only, until their block gives them a cell.
     // Every field goes through ONE inherit helper (Inherit): an empty field shows the value it inherits, greyed, with "inherits" naming
     // where it comes from (this wall, the App tab, the framework); a set field shows its own value with "Own · Reset". Who wins: the
     // client > the wall > the App tab > the code, as WorldClassResolver reads it at run time. Every edit is made on the record while
@@ -213,7 +213,7 @@ namespace TileStories.Editor
                 ("On tap", WorldClasses.Panel, "2.7", OnTapCell(ctx)),
                 ("The card on the wall", WorldClasses.Panel, "4.9", card?.world),
                 ("The card on the wall's line", WorldClasses.Line, "4.9", card?.line),
-                ("Azu", WorldClasses.Azu, "7.1", null),
+                ("Azu", WorldClasses.Azu, "7.1", ctx.Documents?.Config?.guide?.azu?.world),
                 ("The markers", WorldClasses.Marker, "2.4", null),
                 ("The chosen place (Half card)", WorldClasses.Marker, "", null),
                 ("The labels", WorldClasses.Label, "2.3", null),
@@ -261,12 +261,23 @@ namespace TileStories.Editor
             if (card != null) ClientHide(ctx, row, WorldClasses.Line, card.line ??= new WorldCell());
         }
 
+        // 7.1 The mascot > In the world: Azu's own cell (guide.json azu.world; U-DC21, W10), over the wall's and the App tab's Azu class
+        [EditorRow(AzuRow)]
+        private static void DrawAzu(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var guide = ctx.Documents?.Config?.guide;
+            if (guide == null) return;
+            var azu = guide.azu ??= new AzuSettings();
+            POIEditorToolWindow.DrawReadOnlyField(row.Name, Legend, row.Help, hideLabel: true);
+            ClientCell(ctx, WorldClasses.Azu, azu.world ??= new AzuWorldCell(), withHide: true);
+            DrawInner(ctx, row);
+        }
+
         // The clients not built in Unity yet: what they inherit now, read only (their block gives them a cell: W5 markers and labels, M4
-        // Time's patches, W10 Azu)
+        // Time's patches)
         [EditorRow(LabelsRow)] private static void DrawLabels(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Label, "W5");
         [EditorRow(MarkersRow)] private static void DrawMarkers(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Marker, "W5");
         [EditorRow(PatchesRow)] private static void DrawPatches(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Patch, "M4");
-        [EditorRow(AzuRow)] private static void DrawAzu(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Azu, "W10");
 
         private static void Planned(EditorPartContext ctx, EditorIndex.Row row, string cls, string block)
         {

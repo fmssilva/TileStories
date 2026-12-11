@@ -46,6 +46,7 @@ namespace TileStories.AppShell
         private readonly AvatarSlots _slots = new AvatarSlots();
         private MascotPresenceHost _presence;
         private AzuOnCardView _azu;
+        private AzuWorldView _azuWall;
         private bool _panelWasShown;
         private Rect _panelRect;
 
@@ -175,6 +176,7 @@ namespace TileStories.AppShell
             };
             _azu.Tick(CardScene(), _slots, facts);
             facts.OnCard = _azu.Out;
+            facts.OnWall = _azuWall != null && _azuWall.Out;
             _presence.Tick(_slots, facts);
         }
 
@@ -269,8 +271,18 @@ namespace TileStories.AppShell
 
         private static bool Recording(GuidePanelView view) => view != null && view.Recorder.Mode != RecorderMode.Idle;
 
-        // Home on the main screen: until Azu stands on the wall (U-DC21) he comes out of the bar's ✦ and goes back into it
-        private Vector2? HomeSpot() => BarShown && Bar.HighlightShown ? Bar.Hi.worldBound.center : (Vector2?)null;
+        // Home on the main screen: his corner on the wall (U-DC21) while he shows there; else the bar's ✦ (he comes out of it, goes back in)
+        private Vector2? HomeSpot() => _azuWall?.HomeCentre ?? (BarShown && Bar.HighlightShown ? Bar.Hi.worldBound.center : (Vector2?)null);
+
+        // Azu on the wall shows on the main AR screen (no card up, no entry page) while he is home or on the wall and not in the air
+        private bool AzuOnWallShows()
+        {
+            var place = _presence?.Place;
+            if (place != MascotPlace.Home && place != MascotPlace.Wall || _presence.Jump != null && _presence.Jump.Flying) return false;
+            if (AppScreens.Router == null || AppScreens.Router.View != RouterRule.Main || AppLaunchHost.Host?.EntryPage != null) return false;
+            var sheet = _card?.Sheet;
+            return sheet == null || !sheet.IsOpen || sheet.Stop == SheetStopRule.Stop.Peek;
+        }
 
         // The Mini (Card's shell and driver, built with the card): the guide's face joins it, and it stands in the foot where the bar was
         // (Replaces the bar: the bar hides while it shows) or above the bar
@@ -445,7 +457,13 @@ namespace TileStories.AppShell
             var chat = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_guidePanels?.Floating));
             // - the chosen place guided while the card is at Half (DC-80/87/88): the camera's area ends at the sheet's top
             layer.Chosen.HalfTop = CardHalfTop;
-            _unrows = () => { bar(); panel(); chat(); layer.Chosen.HalfTop = () => null; };
+            // - Azu on the wall (U-DC21): the Wall's figure, dressed by the mascot's reader; his walk and cell from guide.json
+            _azuWall = layer.Azu;
+            _azuWall.Dress = (e, pose) => MascotProfile.Dress(e, pose, null, MascotProfile.Entry(AppLaunchHost.Wall?.Config?.guide?.mascot));
+            _azuWall.Walks = () => AzuPlacement.OnWall(AppLaunchHost.Wall?.Config?.guide?.azu?.world?.walks, ThemeController.Theme);
+            _azuWall.Cell = () => AppLaunchHost.Wall?.Config?.guide?.azu?.world;
+            _azuWall.Shows = AzuOnWallShows;
+            _unrows = () => { bar(); panel(); chat(); layer.Chosen.HalfTop = () => null; layer.Azu.Shows = () => false; _azuWall = null; };
         }
 
         // The card's sheet top (pt) while it stands at Half; null at Full, in the Mini, closed
@@ -481,7 +499,7 @@ namespace TileStories.AppShell
             // - the jump layer over every screen (the card's sheet shares this panel: one space for both ends)
             var jump = new MascotJumpView();
             screens.Root.Add(jump);
-            _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot };
+            _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot, WallAt = () => _azuWall?.At };
             // - Azu out on the card: one layer over the screens too, under the jump (he lands, then stands there)
             _azu = new AzuOnCardView(_presence) { Settings = () => AppLaunchHost.Wall?.Config?.guide?.mascot };
             screens.Root.Insert(screens.Root.IndexOf(jump), _azu);

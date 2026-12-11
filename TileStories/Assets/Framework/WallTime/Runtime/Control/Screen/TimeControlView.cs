@@ -58,6 +58,7 @@ namespace TileStories.WallTime
         private void OnDestroy()
         {
             if (_state != null) _state.Changed -= OnTimeChanged;
+            _unrows?.Invoke();
             _root?.RemoveFromHierarchy();
         }
 
@@ -105,8 +106,20 @@ namespace TileStories.WallTime
             // - the chip hides under a screen control (the guide's panel, a sheet) or a shown wall panel (a pinched tablet's buttons): never a
             //   ghost pill through it
             _root.schedule.Execute(HideWhenCovered).Every(100);
+            // - the chip and the open control stand at the side of the wall's world: the wall's pieces keep clear of them (WorldLayer,
+            //   WP-64: Azu's home, the wall panels); hidden (display none) they have no rectangle
+            if (wallSession != null)
+            {
+                var layer = WorldLayer.Of(wallSession);
+                VisualElement entry = _entry, panel = _panel;
+                var unEntry = layer.Add(WorldRow.Side, () => ScreenFrame.RectOf(entry));
+                var unPanel = layer.Add(WorldRow.Side, () => ScreenFrame.RectOf(panel));
+                _unrows = () => { unEntry(); unPanel(); };
+            }
             Draw();
         }
+
+        private System.Action _unrows;
 
         private void HideWhenCovered()
         {

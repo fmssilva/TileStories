@@ -41,10 +41,22 @@ namespace TileStories.Wall
         public ChosenPlaceGuide Chosen => _chosen ??= new ChosenPlaceGuide(this);
         private ChosenPlaceGuide _chosen;
 
-        // The layer's one pass per frame: the frame client after the panels have placed (WallPanelView runs at 200)
-        private void LateUpdate() => _chosen?.Tick();
+        // Azu on the wall (U-DC21, DC-178/197): the world container's client 4, after the chosen-place guide in the one pass
+        public AzuWorldView Azu => _azu ??= new AzuWorldView(this);
+        private AzuWorldView _azu;
 
-        private void OnDestroy() => _chosen?.Dispose();
+        // The layer's one pass per frame: the frame client after the panels have placed (WallPanelView runs at 200), then Azu
+        private void LateUpdate()
+        {
+            _chosen?.Tick();
+            _azu?.Tick();
+        }
+
+        private void OnDestroy()
+        {
+            _chosen?.Dispose();
+            _azu?.Dispose();
+        }
 
         public static WorldLayer Of(WallSession session)
         {

@@ -30,7 +30,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [x] LY2-05 · Telemóvel deitado: o herói compacto (LY-10) começa 8 pt abaixo da linha de cima · rec. · LY2 · Formatos
 - [x] LY2-06 · AzuPlacement: cabeçalho e barra são obstáculos; sem lugar livre → de pé ao lado da imagem (DC-195) · rec. · LY2 · U-DC20
 - [x] LY2-07 · Escuro: a faixa da cabeça da leitura acesa desce (~28 %) até a palavra acesa ter ≥ 4,5:1 nos píxeis; teste no ReadAlongBandRule · rec. · LY2 · U-DC14
-- [ ] LY2-08 · Azu no mundo: altura mínima no ecrã 56 pt (a escala do mundo só sobe) · rec. · LY2 · U-DC21
+- [x] LY2-08 · Azu no mundo: altura mínima no ecrã 56 pt (a escala do mundo só sobe) · rec. · LY2 · U-DC21 · feito 11 dez (`AzuWorldSpot.FloorPt`; a classe dá 64)
 - [x] LY2-09 · Depois do OK, os prints design_review/ly2/ são a fonte do look dos pacotes com pele (U-DC13..21 + Formatos) · rec. · LY2 · todos
 - [x] LY2-10 · Ordem de validação: Base claro → formatos → escuro · rec. · LY2 · —
 - [x] LY2-11 · Corrigir no print do telemóvel deitado Premium do ecrã 8: mostra ainda o estado antigo (cantos sobre o item Media, imagem fora); o certo é o do Playful ao lado (LY2-04) · Arquiteto · LY2 · —

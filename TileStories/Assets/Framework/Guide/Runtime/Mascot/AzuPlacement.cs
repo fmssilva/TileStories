@@ -77,6 +77,19 @@ namespace TileStories.Guide
 
         public static readonly ScopeField OnCardField = new ScopeField("guide.mascot.on_card", ScopeDimension.Theme);
 
+        // DC-197: on the wall, the 7.1 In the world > Walks to what it shows cell for a Style (guide.json azu.world.walks): walk (to beside
+        // the thing) or look (home in the corner); an empty or unknown cell: the declared default's, else look. Reduce Motion never keeps
+        // him home on the wall: he appears there (AzuWorldView)
+        public static bool OnWall(IReadOnlyList<ScopeCell> cells, string style)
+        {
+            var at = new ScopeOptions(theme: style ?? "");
+            string v = ProfileValues.Get(cells, OnWallField, at);
+            if (v == Walk || v == Look) return v == Walk;
+            return ProfileValues.Get(new AzuWorldCell().walks, OnWallField, at) == Walk;
+        }
+
+        public static readonly ScopeField OnWallField = new ScopeField("guide.azu.world.walks", ScopeDimension.Theme);
+
         public static AzuSpot Place(AzuScene s, bool hasSitOn)
         {
             if (hasSitOn)

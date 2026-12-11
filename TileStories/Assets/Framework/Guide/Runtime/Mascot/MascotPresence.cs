@@ -70,10 +70,12 @@ namespace TileStories.Guide
         public static bool Face(MascotPlace holder, string slot) => slot != null && Slot(holder) == slot;
 
         // The move from one place to another: none when he stays, appears or leaves (switched off), or when either end is off the screen
-        // (a panel scrolled away hands him over without a flight); a fade under Reduce Motion; else the arc
+        // (a panel scrolled away hands him over without a flight), or between home and the wall (he walks); a fade under Reduce Motion; else the arc
         public static MascotJump Moves(MascotPlace from, MascotPlace to, bool bothSeen, MotionLevel motion)
         {
             if (from == to || from == MascotPlace.Off || to == MascotPlace.Off || !bothSeen) return MascotJump.None;
+            // - home and the wall are one plane: he walks between them (U-DC21's AzuWorldView), never jumps
+            if (from == MascotPlace.Home && to == MascotPlace.Wall || from == MascotPlace.Wall && to == MascotPlace.Home) return MascotJump.None;
             return motion == MotionLevel.Reduced ? MascotJump.Fade : MascotJump.Arc;
         }
 

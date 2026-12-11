@@ -23,6 +23,8 @@ namespace TileStories.Data
         public AskSettings ask = new AskSettings();
         public GameAskSettings game_ask = new GameAskSettings();
         public MascotSettings mascot = new MascotSettings();
+        // 7.1 The mascot > In the world: Azu as the world container's client on the wall (U-DC21)
+        public AzuSettings azu = new AzuSettings();
 
         // Azu's intro lines per set (7.2 > Tour from the card > What each block says > Azu's intro lines): the word keys in force, in
         // order (the words themselves are content words, at_in_<set>_<n>, in the words table)
@@ -242,6 +244,23 @@ namespace TileStories.Data
         // 7.1.4 Long press: pick up (DC-193): a long press lifts him off the card and a drop near his button sends him home; false: he
         // cannot be dragged
         public bool pick_up = true;
+    }
+
+    // Azu on the wall (7.1 The mascot > In the world; U-DC21): his world cell (the container's client 4, class azu)
+    [Serializable]
+    public class AzuSettings
+    {
+        public AzuWorldCell world = new AzuWorldCell();
+    }
+
+    // Azu's own world cell (WorldCell: empty fields inherit the wall's and the App tab's Azu class) and DC-197's walk, a cell per Style:
+    // "walk" (he walks to beside what the guide shows on the wall) or "look" (he stays home in the corner and looks). Reduce Motion: he
+    // appears there. Readers: AzuPlacement.OnWall (Guide), handed to the Wall's AzuWorldView by the app's root
+    [Serializable]
+    public class AzuWorldCell : WorldCell
+    {
+        [Scoped(ScopeDimension.Theme)]
+        public List<ScopeCell> walks = new List<ScopeCell> { new ScopeCell("theme:premium", "look"), new ScopeCell("theme:playful", "walk") };
     }
 
     // One mascot's poses (`id` = a stock mascot's id, MascotProfile.Stock)

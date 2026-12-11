@@ -123,5 +123,26 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("r", st.Side, "home keeps the side the solver gave it");
             Assert.AreEqual((0.6, 3d, 1d), (WallPanelState.ClampZoom(0.1), WallPanelState.ClampZoom(9), WallPanelState.ClampZoom(1)));
         }
+
+        // U-DC21 (W10): the Azu class is live -- Azu's own cell (guide.json azu.world, read and saved with guide.json) wins over the wall's
+        // and the App tab's rows, the class's defaults under them; on the ladder he gives way to the open panel and the markers to him
+        [Test]
+        public void TheAzuClass_IsLive_HisOwnCellInGuideJson_WinsOverTheLevels()
+        {
+            var guide = WallDataFileMap.NodeFiles.First(f => f.Path == "guide.json");
+            Assert.IsTrue(guide.Keys.Any(k => k.FileKey == "azu"), "guide.json reads and saves azu");
+            var doc = new TileStories.Data.GuideDocument();
+            Assert.IsNotNull(doc.azu.world, "his cell, empty by default");
+            Assert.IsTrue(doc.azu.world.IsEmpty, "empty: everything inherits");
+            var wall = new TileStories.Data.WorldDocument();
+            wall.classes.azu.size_cm = 20;
+            Assert.AreEqual(20, WorldClassResolver.Of(WorldClasses.Azu, doc.azu.world, wall).Cm, "the wall's row");
+            doc.azu.world.size_cm = 25;
+            Assert.AreEqual(25, WorldClassResolver.Of(WorldClasses.Azu, doc.azu.world, wall).Cm, "his own cell wins");
+            var plain = WorldClassResolver.Of(WorldClasses.Azu);
+            Assert.AreEqual((15d, 64d, 96d, WorldTurnMode.Face, WorldHide.Hide), (plain.Cm.Value, plain.Min.Value.Value, plain.Max.Value.Value, plain.TurnMode, plain.Hide));
+            Assert.IsTrue(PriorityLadder.GivesWay(WorldClasses.Azu, WorldClasses.Panel), "Azu gives way to the open panel");
+            Assert.IsTrue(PriorityLadder.GivesWay(WorldClasses.Marker, WorldClasses.Azu), "the markers to Azu");
+        }
     }
 }

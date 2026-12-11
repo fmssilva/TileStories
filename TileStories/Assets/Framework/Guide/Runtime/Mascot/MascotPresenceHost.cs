@@ -27,6 +27,8 @@ namespace TileStories.Guide
         public Func<Vector2?> HomeAt { get; set; } = () => null;
         // Where he stands out on the card (AzuOnCardView, panel space), null when not on the screen: his jumps out and back start there
         public Func<Vector2?> OutAt { get; set; } = () => null;
+        // Where he stands on the wall (U-DC21, panel space), null when not on the screen: his jumps to and from the wall start there
+        public Func<Vector2?> WallAt { get; set; } = () => null;
         // Playful wears the motion lines and the dust (the style the app shows)
         public Func<bool> Playful { get; set; } = () => ThemeController.StyleShown == "balloons";
 
@@ -69,11 +71,11 @@ namespace TileStories.Guide
                 MascotPresence.Lines(kind, Playful(), ThemeController.Motion), () => { if (jump == _jumps) _flying = false; });
         }
 
-        // A place's point on the screen: its button's centre, home's spot, the card's spot, else none
+        // A place's point on the screen: its button's centre, home's spot, the card's spot, the wall's spot, else none
         private Vector2? At(MascotPlace place, TsAvatarButton button)
         {
             if (button != null) return AvatarSlots.Seen(button) ? button.worldBound.center : (Vector2?)null;
-            return place == MascotPlace.Home ? HomeAt() : place == MascotPlace.Out ? OutAt() : null;
+            return place == MascotPlace.Home ? HomeAt() : place == MascotPlace.Out ? OutAt() : place == MascotPlace.Wall ? WallAt() : null;
         }
 
         // The button that would hold him were he not out on the card (DC-193: the drop zone is round it); null when none is on the screen

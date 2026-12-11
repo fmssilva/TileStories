@@ -14142,21 +14142,32 @@
        "status": "decided",
        "data": "D.guide.azu.world",
        "part": "wc:azu",
-       "help": "Azu and his balloon on the wall: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px, hides. Size: wtAzuSize.",
+       "help": "Azu and his balloon on the wall, his own cell: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px (the seen figure at least 56 pt), hides.",
        "block": "M3",
        "mark": "moved (round V9L2)",
        "rows": [
         {
-         "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon.not-in-the-lab",
-         "name": "In the world › Turn · Under an open control",
+         "id": "guide.the-mascot.in-the-world.walks",
+         "name": "Walks to what it shows",
          "kind": "row",
          "status": "decided",
-         "data": "D.guide.azu.world.turn.mode, D.guide.azu.world.turn.cap, D.guide.azu.world.hide",
          "part": "wc:azu",
-         "help": "The Lab's Azu is a figure that always faces the phone and never hides under a control: W10 (Azu declares his class) builds it.",
          "block": "M3",
-         "effect": "unproven in the Lab",
-         "mark": "new (round V9L2)"
+         "mark": "new (round U-DC21)",
+         "data": "D.guide.azu.world.walks",
+         "field": "guide:azu.world.walks",
+         "options": [
+          {
+           "key": "walk",
+           "name": "Walks to it"
+          },
+          {
+           "key": "look",
+           "name": "Looks from home"
+          }
+         ],
+         "cell": "theme",
+         "help": "On the wall the mascot walks to beside what it shows; off: it stays home and looks. Off the screen it leans on that edge. Reduce Motion: it appears there, no walk. One choice per Style (Playful walks, Premium looks by default)."
         }
        ]
       },
