@@ -5,6 +5,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 
 ## Decisões
 Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a que a substitui).
+- Dev 11 dez (22:15): MD16 aceite — MD-263..269 com as recomendações (topo fino A, Animate por grupo A, Read along na linha do topo A).
 - [ ] MD-01 · Domínio Média = vistas + visualizadores + Timeline + 3D/360/zona; a organização DC-24..35 mantém-se · rec.
 - [ ] MD-02 · Papel novo da tab App «Media glass» `--ts-glass-media`: Premium claro 40 %, escuro 48 %, Bright light 70 %; Playful = moldura sólida com câmara à volta · rec. · Dev 09 dez
 - [ ] MD-03 · Nenhum visualizador com fundo preto: sai «always dark» (`media.css`, `Media.uss`, model/pano ecrã inteiro); 3D e mapa sobre a câmara; 360 em janela · Dev 09 dez
