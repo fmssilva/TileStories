@@ -370,6 +370,53 @@ namespace TileStories.Card
             var header = Stack.HeaderView;
             int at = header != null && header.HasHero && header.HeroPart.parent == content ? content.IndexOf(header.HeroPart) + 1 : 0;
             if (HeroPiece.parent != content || content.IndexOf(HeroPiece) != at) content.Insert(Mathf.Min(at, content.childCount - (HeroPiece.parent == content ? 1 : 0)), HeroPiece);
+            // - a phone held sideways: the hero follows the piece laid out (it gave way, or came back)
+            if (Box.Compact && header != null && Mathf.Abs(HeroWithPiece(HeroMost) - header.HeroHeight) > 0.5f) RecomputeStops();
+        }
+
+        // A phone held sideways (the compact side sheet, LY-10): the most height the piece after the hero may take at rest, the hero at its
+        // floor and the section bar in view (CardBoxRule.PieceRoom; NaN elsewhere: the piece is whole). The client fits its piece to it
+        public float HeroPieceRoom => PieceBeside(out var at) ? CardBoxRule.PieceRoom(at.Foot, at.HeroTop, at.Least, at.PieceTop) : float.NaN;
+
+        // The hero's most at these stops in this box, and with the piece after it on the compact side sheet (CardBoxRule.HeroBeside)
+        private float HeroMost => CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null));
+
+        private float HeroWithPiece(float most) =>
+            PieceBeside(out var at) ? CardBoxRule.HeroBeside(most, at.HeroTop, at.PieceTop + HeroPiece.layout.height, at.Foot, at.Least) : most;
+
+        // The gap kept above the section bar's raised discs (the App tab's space-2)
+        public const float PieceBarGap = 8f;
+        private float _barTopAtRest = float.NaN;
+
+        // The compact side sheet's measures for its piece at rest (CardBoxRule.HeroBeside): the hero's top and where the piece must end
+        // (PieceBarGap above the bar and its raised discs; the sheet's foot with no bar), from the sheet's top; the piece's top and the
+        // least hero (its title right under the top row's buttons), from the hero's foot. All in one layout, so a hero set and not laid
+        // out yet never counts twice. False when not that case or not laid out
+        private bool PieceBeside(out (float HeroTop, float Foot, float PieceTop, float Least) at)
+        {
+            at = (float.NaN, float.NaN, float.NaN, float.NaN);
+            var header = Stack.HeaderView;
+            if (!Box.Compact || HeroPiece == null || HeroPiece.panel == null || header == null || !header.HasHero || header.HeroPart.panel == null) return false;
+            float rest = Stack.Scroll.scrollOffset.y - Root.worldBound.yMin;
+            Rect hero = header.HeroPart.worldBound;
+            float words = hero.yMax - header.HeroTitle.worldBound.yMin;
+            float heroTop = hero.yMin + rest;
+            at = (heroTop, BarTopAtRest() - PieceBarGap, HeroPiece.worldBound.yMin - hero.yMax, CardBoxRule.Least(ButtonsFoot(), heroTop, words));
+            return !float.IsNaN(at.HeroTop) && !float.IsNaN(at.Foot) && !float.IsNaN(at.PieceTop) && !float.IsNaN(at.Least);
+        }
+
+        // The section bar's top at the sheet's foot with its raised discs (measured while it shows: the scroll hides it at times), else the
+        // sheet's foot
+        private float BarTopAtRest()
+        {
+            var bar = Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar?.Drawing : null;
+            if (bar == null) return Stops.Full;
+            if (bar.panel != null && !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass))
+            {
+                float y = bar.Row.worldBound.yMin - Root.worldBound.yMin + Mathf.Min(0f, bar.BumpHeight);
+                if (!float.IsNaN(y) && y > 0f) _barTopAtRest = y;
+            }
+            return _barTopAtRest;
         }
 
         // Whether the piece's head is in the stack's view now (wholly hidden behind the top bars or below the sheet's foot = out)
@@ -616,7 +663,8 @@ namespace TileStories.Card
             float landing = Slots.TopView != null && !float.IsNaN(Slots.Top.layout.yMax) ? Slots.Top.layout.yMax - stackTop : peek;
             if (!float.IsNaN(ChromeBand.layout.yMax)) landing = Mathf.Max(landing, ChromeBand.layout.yMax - stackTop);
             Stack.SetInsets(peek, landing);
-            float hero = CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null));
+            // - a phone held sideways with a piece after the hero: the hero gives way to it, so hero, piece and section bar fit at rest
+            float hero = HeroWithPiece(HeroMost);
             // - the words at the foot of what the visitor SEES at this stop (v6), above a Navigation Bar floating at the bottom from the start
             //   (a piece after the hero stands at its foot instead: it clears nothing more, its own room is --ts-hero-piece-room)
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;

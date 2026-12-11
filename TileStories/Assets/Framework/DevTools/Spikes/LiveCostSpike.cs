@@ -129,12 +129,12 @@ namespace TileStories.DevTools
                 foreach (var s in samples) line.Append(',').Append(Num(SpikeStatsRule.Percentile(s, 50))).Append(',').Append(Num(SpikeStatsRule.Percentile(s, 95)));
                 line.Append(',').Append(Num(SpikeStatsRule.Percentile(timingGpu, 50))).Append(',').Append(Num(SpikeStatsRule.Percentile(timingGpu, 95)));
                 csv.Append(line).Append('\n');
-                Debug.Log("LiveCost: " + line);
+                TsLog.Info("LiveCost: " + line);
                 if (row.Print && pass == 1) yield return Print(Path.Combine(folder, row.Label + ".png"));
             }
             foreach (var r in recorders) r.Dispose();
             File.WriteAllText(Path.Combine(folder, "live_cost.csv"), csv.ToString());
-            Debug.Log("LiveCost: done (figure: " + _figureNote + ")");
+            TsLog.Info("LiveCost: done (figure: " + _figureNote + ")");
         }
 
         private void OnDestroy()
@@ -507,7 +507,7 @@ namespace TileStories.DevTools
             _figureCamera.farClipPlane = dist * 4f;
             _figureCamera.enabled = false;
             _figure.SetActive(false);
-            Debug.Log("LiveCost: figure = " + _figureNote);
+            TsLog.Info("LiveCost: figure = " + _figureNote);
         }
 
         // glTFast by reflection (the DevTools assembly does not reference it; the spike adds no assembly): load + instantiate
@@ -543,7 +543,7 @@ namespace TileStories.DevTools
                         break;
                     }
             for (int k = 0; k < Counters.Length; k++)
-                if (!recorders[k].Valid) Debug.LogWarning("LiveCost: no counter '" + Counters[k] + "' here");
+                if (!recorders[k].Valid) TsLog.Warn("LiveCost: no counter '" + Counters[k] + "' here");
             return recorders;
         }
 

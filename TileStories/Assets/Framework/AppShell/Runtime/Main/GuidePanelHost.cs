@@ -41,6 +41,8 @@ namespace TileStories.AppShell
             Wire(main);
             OnCard = new GuidePanelView(GuidePanelPlace.Card);
             Wire(OnCard);
+            // - a phone held sideways: the card's panel gives way to the room the side sheet leaves it (LY2-17 order; the hero then follows)
+            OnCard.RoomCap = () => _card()?.Sheet?.HeroPieceRoom ?? float.NaN;
         }
 
         // The panel over the Mini or the main bar (the main chrome's), the card's own, and the one floating over the card while open
@@ -79,7 +81,11 @@ namespace TileStories.AppShell
                 string where = Ask.card_panel ?? AskOptions.OverHero;
                 bool on = CardUp && where != AskOptions.Hidden && card.ShownPoiId != null;
                 sheet.SetHeroPiece(on ? OnCard : null, OnCard.Head, OnCard.FocusAsk, where == AskOptions.OverHero);
-                if (on) OnCard.Show(Moved(OnCard, StateFor(card.ShownPoiId, true)));
+                if (on)
+                {
+                    OnCard.Show(Moved(OnCard, StateFor(card.ShownPoiId, true)));
+                    OnCard.FitCard();
+                }
             }
             SyncFloating((panelOpen || _mini) && CardUp, sheet);
             // - DC-48: the question over the Guide button; a tapped one waits for the panel it opened

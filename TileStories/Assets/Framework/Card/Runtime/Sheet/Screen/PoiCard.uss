@@ -903,3 +903,6 @@
    hero's foot, so the hero's words (Playful's title on two lines too) stay clear of the header row */
 .poi-card--side.poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-section-overlap); }
 .poi-card--side.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-space-6); }
+/* A phone held sideways: the hero gives way to the panel (CardBoxRule.HeroBeside), its words closer to the panel to keep them under the
+   top row at 360 pt */
+.poi-card--side.poi-card--compact.poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-space-3); }

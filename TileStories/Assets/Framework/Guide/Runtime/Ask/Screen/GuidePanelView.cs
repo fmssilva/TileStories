@@ -77,7 +77,9 @@ namespace TileStories.Guide
         private string _drawn = "";
 
         // LY2-17, LY2-22: on a low screen (phone landscape) the conversation keeps at least ThreadMin points; the panel gives way in
-        // steps -- 1 the suggested questions, 2 the context line, 3 the head (the Avatar button to the ask bar's left, Down to its right)
+        // steps -- 1 the suggested questions, 2 the context line, 3 the head (the Avatar button to the ask bar's left, Down to its right).
+        // On the card (the compact side sheet's room, RoomCap) the head stays (LY-10: the invitation in view): step 3 is the ask row, the
+        // bar's Guide item then opening the chat
         public const float ThreadMin = 85f, TopGap = 8f;
         public const string LowClass = Block + "--low";
         // The step shown now (0: the whole panel)
@@ -326,7 +328,10 @@ namespace TileStories.Guide
         }
 
         private bool Lowered(VisualElement e) =>
-            (LowStep >= 1 && (e == _try || e == _chips)) || (LowStep >= 2 && e == _context) || (LowStep >= 3 && e == Head);
+            (LowStep >= 1 && (e == _try || e == _chips)) || (LowStep >= 2 && e == _context) || (LowStep >= 3 && e == LastToGo);
+
+        // The third part to give way: the head, on the card the ask row
+        private VisualElement LastToGo => Place == GuidePanelPlace.Card ? _askRow : Head;
 
         private bool Wanted(VisualElement e) => !_wanted.TryGetValue(e, out bool on) || on;
 
@@ -347,7 +352,12 @@ namespace TileStories.Guide
 
         private void FitLow()
         {
-            if (Place == GuidePanelPlace.Card || panel == null || float.IsNaN(layout.height)) return;
+            if (panel == null || float.IsNaN(layout.height)) return;
+            if (Place == GuidePanelPlace.Card)
+            {
+                FitCard();
+                return;
+            }
             float top = TopLimit?.Invoke() ?? float.NaN;
             if (float.IsNaN(top)) top = panel.visualTree.worldBound.yMin;
             float cap = RoomCap?.Invoke() ?? float.NaN;
@@ -376,6 +386,23 @@ namespace TileStories.Guide
             style.maxHeight = step > 0 ? room : !float.IsNaN(cap) && cap > 0f ? cap : StyleKeyword.Null;
         }
 
+        // On the card: the steps that fit the room its host gives (RoomCap; NaN = the whole panel), the panel's height left to its parts.
+        // Its host also calls it each frame it shows (the room can change with no change of the panel's own size: the card's hero laid out)
+        public void FitCard()
+        {
+            if (Place != GuidePanelPlace.Card || panel == null) return;
+            float room = RoomCap?.Invoke() ?? float.NaN;
+            float tryH = HeightOf(_try) + HeightOf(_chips), contextH = HeightOf(_context), headH = HeightOf(Head), askH = HeightOf(_askRow);
+            float threadH = HeightOf(_thread);
+            int step = Collapsed || float.IsNaN(room) ? 0 : LowStepFor(room, PanelNatural(tryH, contextH, headH, threadH), threadH, tryH, contextH, askH);
+            if (step == LowStep) return;
+            LowStep = step;
+            EnableInClassList(LowClass, step > 0);
+            foreach (var e in new[] { _try, _chips, _context, _askRow }) Show(e, Wanted(e));
+            // - the head alone: no gap under it
+            Head.style.marginBottom = step >= 3 && !Wanted(_thread) && !Wanted(_rows) ? new StyleLength(0f) : new StyleLength(StyleKeyword.Null);
+        }
+
         // The panel's height with every part it wants drawn (the step-0 panel), from its parts now and the ones given way
         private float PanelNatural(float tryH, float contextH, float headH, float threadH)
         {
@@ -384,13 +411,13 @@ namespace TileStories.Guide
             return shown + tryH + contextH + headH + threadH;
         }
 
-        // Pure: the first step whose panel fits `room` with the conversation's minimum (3 when none does)
-        public static int LowStepFor(float room, float natural, float thread, float tryH, float contextH, float headH)
+        // Pure: the first step whose panel fits `room` with the conversation's minimum (3 when none does); `lastH` = the third part's height
+        public static int LowStepFor(float room, float natural, float thread, float tryH, float contextH, float lastH)
         {
             if (natural <= room) return 0;
             float need = Math.Min(ThreadMin, thread);
             float others = natural - thread;
-            float[] gone = { tryH, tryH + contextH, tryH + contextH + headH };
+            float[] gone = { tryH, tryH + contextH, tryH + contextH + lastH };
             for (int s = 0; s < gone.Length; s++)
                 if (room - (others - gone[s]) >= need) return s + 1;
             return 3;

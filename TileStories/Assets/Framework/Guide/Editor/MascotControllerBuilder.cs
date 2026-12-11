@@ -22,7 +22,7 @@ namespace TileStories.Editor
             var controller = AnimatorController.CreateAnimatorControllerAtPath(Path);
             Fill(controller, clip => AssetDatabase.AddObjectToAsset(clip, controller));
             AssetDatabase.SaveAssets();
-            Debug.Log("[Mascot] base controller written: " + Path + " (" + MascotContract.Poses.Count + " poses)");
+            TsLog.Info("[Mascot] base controller written: " + Path + " (" + MascotContract.Poses.Count + " poses)");
         }
 
         // A base controller in memory (a test's)

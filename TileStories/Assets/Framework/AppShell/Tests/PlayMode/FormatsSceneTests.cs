@@ -29,7 +29,7 @@ namespace TileStories.Tests
         private GuideTourHost _tour;
 
         private static readonly (int W, int H, string Name)[] Formats =
-            { (390, 844, "phone"), (844, 390, "phoneland"), (820, 1180, "tablet"), (1180, 820, "tabletland") };
+            { (390, 844, "phone"), (844, 390, "phoneland"), (820, 1180, "tablet"), (1180, 820, "tabletland"), (800, 360, "phoneland360") };
 
         [UnityTearDown]
         public IEnumerator Leave()
@@ -150,6 +150,38 @@ namespace TileStories.Tests
                 Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Up comes back to the one stop");
             }
         }
+
+        // LY-10, LY-25, LY2-17: a phone held sideways (390 and 360 high): at rest the hero, the guide's panel and the section bar never overlap;
+        // the panel gives way first (the suggestions, the context line, then the ask row; its invitation stays), the hero then follows, its
+        // title still under the top row
+        [UnityTest]
+        public IEnumerator PhoneLandscape_TheHero_TheGuidesPanel_AndTheBar_NeverOverlap([Values(390, 360)] int h)
+        {
+            int w = h == 390 ? 844 : 800;
+            using (new CardTestInput.FixedGameViewSize(w, h))
+            {
+                yield return Format(w, h);
+                yield return FlatWall();
+                yield return Open(SheetStopRule.Stop.Full);
+                yield return Frames(8);
+                var panel = Main.GuidePanels.OnCard;
+                Assert.AreSame(panel, Sheet.HeroPiece, "precondition: the guide's panel after the hero");
+                Rect p = panel.worldBound, hero = Sheet.Stack.HeaderView.HeroPart.worldBound, title = Sheet.Stack.HeaderView.HeroTitle.worldBound;
+                float barTop = BarTop(Sheet.Slots.Bar.Drawing);
+                float rowFoot = Sheet.Root.worldBound.yMin + Sheet.ButtonsFoot();
+                TestContext.WriteLine($"h={h} hero={hero.yMax:F1} panel={p.yMin:F1}..{p.yMax:F1} step={panel.LowStep} barTop={barTop:F1} title={title.yMin:F1} rowFoot={rowFoot:F1} pieceRoom={Sheet.HeroPieceRoom:F1}");
+                Assert.AreEqual(DisplayStyle.Flex, panel.Head.resolvedStyle.display, "the invitation stays (LY-10)");
+                Assert.LessOrEqual(p.yMax, barTop + 0.5f, "the panel ends above the section bar, its raised discs too");
+                Assert.GreaterOrEqual(p.yMin, hero.yMax - 16.5f, "the panel rises only the section's overlap over the hero (LY-25)");
+                Assert.GreaterOrEqual(title.yMin, rowFoot - 0.5f, "the hero's title under the top row");
+                // - and it gives way only as needed: at the format's most (55 %), or the panel right over the bar
+                Assert.IsTrue(Mathf.Abs(hero.height - h * 0.55f) < 1f || Mathf.Abs(p.yMax - (barTop - PoiCardSheetView.PieceBarGap)) < 1f,
+                    $"the hero gives way only as needed (hero {hero.height:F1}, panel to {p.yMax:F1}, bar at {barTop:F1})");
+            }
+        }
+
+        // The bar's drawn top: its row, or its raised discs over it
+        private static float BarTop(TsNavBar bar) => bar.Row.worldBound.yMin + Mathf.Min(0f, bar.BumpHeight);
 
         // LY-08, LY-18: a tablet held up shows the card in a centred column of 640 with Half and Full; the hero never past 40 % of the screen;
         // at Full the top row stays in view above it
@@ -280,7 +312,7 @@ namespace TileStories.Tests
         // Each format x Premium light / Playful dark: the main screen with the guide's panel, On tap, the card at its first stop and at Full,
         // the guide on the wall (tablet + Mini), the guide's strip and options on the card, the Mini alone
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_Formats([Values("premium_light", "playful_dark")] string pair, [Values(0, 1, 2, 3)] int which)
+        public IEnumerator Prints_Formats([Values("premium_light", "playful_dark")] string pair, [Values(0, 1, 2, 3, 4)] int which)
         {
             var parts = pair.Split('_');
             string look = Look(parts[0], parts[1]);
