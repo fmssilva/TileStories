@@ -1,5 +1,5 @@
 # Plano Unity · Visitar um lugar (cartão + Guia no lugar) · U-DC4..U-DC21
-Lei: `design_review/decisions/detail-card.md` (DC-01..229, aceites 10 dez). Desenho: `design_review/dc3_visitar_lugar.html` (secções DC4..DC7; prints `dc3/`). Telemóvel ao alto primeiro.
+Lei: `design_review/decisions/detail-card.md` (DC-01..298; DC-230+ cada linha nomeia o seu bloco, aceites 10 dez). Desenho: `design_review/dc3_visitar_lugar.html` (secções DC4..DC7; prints `dc3/`). Telemóvel ao alto primeiro.
 - **Cada bloco tem o seu pacote** em [`U-DC/`](U-DC/_README.md): o implementador lê `U-DC/_README.md` (regras comuns, mapa de nomes) + o pacote do bloco e nada mais. As decisões estão copiadas por inteiro em cada pacote.
 - Numeração: U-DC0..3 já existem (U-DC1 = fluxo do cartão). Este plano: U-DC4..U-DC21. U-DC11 mantém o número (marcador) mas corre depois do U-DC20 (DC-228).
 - **Fora deste plano (DC-98):** Média, Jogos e Visitar/«Learn more». Da Média só o mínimo para o Guia: o registo de imagem com `regions[]` (U-DC16) e o prefixo `p:`/`m:` do resolvedor como ponto de extensão vazio. O agente (ferramentas `list_targets`/`show`) → Ask M15: este plano entrega o contrato.
@@ -17,6 +17,18 @@ Lei: `design_review/decisions/detail-card.md` (DC-01..229, aceites 10 dez). Dese
 | ✓ U-DC8 | `GuidePanelView` em 3 sítios, `AskContextRule`, `SuggestedAsksRule`, herói a altura Half (DC-19, 21, 40, 41, 45-47, 49, 50, 67, 125, 126) | e0dc148 |
 | ✓ U-DC9 | `show_block`/`show_media`, `GuideShowRule`, `GuideThread`, `CardShowMark` anel (DC-77, 85-87, 127-137) | 89854f1 |
 | ✓ U-DC10 | oferta «card.ask» (DC-22, 48, 72, 138-143) | b212f14, d3c7d03 |
+| ✓ U-DC12 | spike de custo no tablet (DC-154, 160, 227, 233) | 5a58b6e |
+| ✓ U-DC13 | `TsLight` Live, cometa, véu vivo, chat «Levantadas» (DC-230..233, 278..290) | 92200aa, 0edb178, aabb203 |
+| ✓ U-DC14 | `TsReadAlong` leitura acesa (DC-234..236, 263, 264) | a5fe80d, 392eeb5 |
+| ✓ U-DC15 | `TsShowFrame`, endereços, `show` (DC-237..240, 259..262) | da7551e, 0f0c0c7 |
+| ✓ U-DC16 | pormenores desenhados no Editor (DC-241..244) | 502c120 |
+| ✓ U-DC17 | a mão navega (DC-245..249) | 58a80db |
+| ✓ U-DC18 | um só Azu (DC-250..253) | 11db2fb |
+| ✓ U-DC19 | contrato da mascote (DC-254..258) | 9f2ac3a |
+| ✓ U-DC20 | o Azu no cartão (DC-265..271) | 4aa1527 |
+| ✓ U-DC11 | lugar escolhido sempre guiado, moldura no mundo, Locate fora (DC-272..277) | 84a555a, 734b571 |
+| ✓ U-DC22 | faixa do topo LY2-38, formatos do domínio, pausa do cometa, voz real na cápsula, ✕ 32 pt (DC-291..298, LY2-39..43) | ded492f |
+| ⏳ U-DC21 | o Azu na parede: espera o modelo 3D (6 jan); leva LY2-08, DC-178/191/197, luzes quentes, clips `point`/`sit_on` | — |
 
 ## O que falta · pacotes
 | Bloco | Pacote | Tam. | Tipo | Depende de | Porta |

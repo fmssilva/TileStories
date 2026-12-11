@@ -23,35 +23,35 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] LY-17 · Entrada, tablet deitado («A tua visita»): cartões das opções mais estreitos, todos numa linha (ou todos numa coluna), bem separados dos botões «Let's go» e «Skip» · Dev 09 dez (comentários LY1; «parece bem no geral») · entry
 - [ ] LY-18 · Tablet ao alto e deitado com o cartão aberto: a barra de pesquisa de cima continua visível (não fica vazio nem sem opções) · Dev 09 dez (comentários LY1; «parece bem no geral») · card, ar-screen
 - [ ] LY-19 · Tablet deitado com o cartão aberto: a barra de navegação principal também fica, como num tablet normal, no espaço ao lado do cartão (cartão à direita) · Dev 09 dez (comentários LY1; «parece bem no geral») · navbar, card
-- [ ] LY2-01 · Um só Azu em todos os ecrãs do cartão: o item Guia da barra e a cara do Mini mostram ✦ quando o Azu está noutro sítio (clientes do MascotPresence, DC-192) · rec. · LY2 · U-DC18
-- [ ] LY2-02 · Playful: a frase da barra de perguntar passa à curta «Ask me anything» quando não cabe (DC-104); teste que mede a caixa · rec. · LY2 · U-DC13
-- [ ] LY2-03 · Telemóvel deitado: a conversa ocupa a folha do cabeçalho à barra; o fio rola; sai «You're reading» · rec. · LY2 · Formatos
-- [ ] LY2-04 · Telemóvel deitado: «Showing you» vai para o pé à esquerda (sítio do Mini, LY-11); a folha fica para a imagem · rec. · LY2 · U-DC15 + Formatos
-- [ ] LY2-05 · Telemóvel deitado: o herói compacto (LY-10) começa 8 pt abaixo da linha de cima · rec. · LY2 · Formatos
-- [ ] LY2-06 · AzuPlacement: cabeçalho e barra são obstáculos; sem lugar livre → de pé ao lado da imagem (DC-195) · rec. · LY2 · U-DC20
-- [ ] LY2-07 · Escuro: a faixa da cabeça da leitura acesa desce (~28 %) até a palavra acesa ter ≥ 4,5:1 nos píxeis; teste no ReadAlongBandRule · rec. · LY2 · U-DC14
+- [x] LY2-01 · Um só Azu em todos os ecrãs do cartão: o item Guia da barra e a cara do Mini mostram ✦ quando o Azu está noutro sítio (clientes do MascotPresence, DC-192) · rec. · LY2 · U-DC18
+- [x] LY2-02 · Playful: a frase da barra de perguntar passa à curta «Ask me anything» quando não cabe (DC-104); teste que mede a caixa · rec. · LY2 · U-DC13
+- [x] LY2-03 · Telemóvel deitado: a conversa ocupa a folha do cabeçalho à barra; o fio rola; sai «You're reading» · rec. · LY2 · Formatos
+- [x] LY2-04 · Telemóvel deitado: «Showing you» vai para o pé à esquerda (sítio do Mini, LY-11); a folha fica para a imagem · rec. · LY2 · U-DC15 + Formatos
+- [x] LY2-05 · Telemóvel deitado: o herói compacto (LY-10) começa 8 pt abaixo da linha de cima · rec. · LY2 · Formatos
+- [x] LY2-06 · AzuPlacement: cabeçalho e barra são obstáculos; sem lugar livre → de pé ao lado da imagem (DC-195) · rec. · LY2 · U-DC20
+- [x] LY2-07 · Escuro: a faixa da cabeça da leitura acesa desce (~28 %) até a palavra acesa ter ≥ 4,5:1 nos píxeis; teste no ReadAlongBandRule · rec. · LY2 · U-DC14
 - [ ] LY2-08 · Azu no mundo: altura mínima no ecrã 56 pt (a escala do mundo só sobe) · rec. · LY2 · U-DC21
-- [ ] LY2-09 · Depois do OK, os prints design_review/ly2/ são a fonte do look dos pacotes com pele (U-DC13..21 + Formatos) · rec. · LY2 · todos
-- [ ] LY2-10 · Ordem de validação: Base claro → formatos → escuro · rec. · LY2 · —
-- [ ] LY2-11 · Corrigir no print do telemóvel deitado Premium do ecrã 8: mostra ainda o estado antigo (cantos sobre o item Media, imagem fora); o certo é o do Playful ao lado (LY2-04) · Arquiteto · LY2 · —
-- [ ] LY2-12 · LY2 aprovada no geral; LY2-01..11 aceites; só as notas LY2-13..18 mudam · Dev 10 dez («além das notas, tudo o resto e recomendações parece bem») · —
-- [ ] LY2-13 · Faixa do topo (0→36 %, DC-183) não pode parecer cortar os botões ✕ · Ecrã|Parede · ⌄: dar margem por baixo dos botões antes de a faixa acabar · Dev 10 dez · U-DC7 acerto
-- [ ] LY2-14 · Título do herói sem sombra no texto (ler mais fácil) · Dev 10 dez · U-DC7 acerto
-- [ ] LY2-15 · A barra de navegação é a que o Unity já tem (deforma com o botão selecionado, o botão sobe); só muda o botão IA · Dev 10 dez · nota em todos os pacotes
-- [ ] LY2-16 · Barra dourada do bloco lido ~3 mm (≈ 8 pt) afastada do conteúdo · Dev 10 dez · U-DC15
-- [ ] LY2-17 · Pouca altura (telemóvel deitado): o fio da conversa guarda um mínimo (~3 cm); sai primeiro a linha das perguntas sugeridas, depois a linha de estado («Answering you»); ficam só o botão Azu à esquerda e o ⌄ à direita, sem barra sólida a tapar a conversa · Dev 10 dez · Formatos + U-DC13
-- [ ] LY2-18 · Painel da conversa na Playful (escuro e claro): mais leve, menos linhas, mais espaço; as perguntas sugeridas não podem parecer os cartões da conversa · Dev 10 dez · maqueta LY2b → U-DC13 pele
-- [ ] LY2-19 · Faixa de cima (LY2-13): acaba sempre ≥ 6 pt abaixo do ponto mais baixo dos botões (com o relevo), a esvair-se; meio ecrã 36 → 0 % até base + 12 pt (curva suave); ecrã inteiro: fundo cheio até base + 6 pt, depois 22 pt a esvair; o meio da linha (Screen | Wall) nunca recorta o seu contorno · rec. · LY2b · U-DC7 acerto
-- [ ] LY2-20 · Título do herói sem sombra nos 4 looks (LY2-14); contraste 12,3-17,4:1 nos píxeis · rec. · LY2b · U-DC7 acerto
-- [ ] LY2-21 · Barra dourada (LY2-16) a 10 pt da caixa do bloco (Playful: ~7-8 pt do contorno desenhado), 6 pt da borda do ecrã · rec. · LY2b · U-DC15
-- [ ] LY2-22 · Conversa com pouca altura (LY2-17): sai a linha das sugestões, depois o estado; o Azu e o ⌄ passam para a linha de perguntar (a flutuar no topo tapavam o fio: 76 pt), fio 134-138 pt; sem o ícone de pesquisa e com a frase curta (DC-104) · rec. · LY2b · Formatos + U-DC13
-- [ ] LY2-23 · Painel da conversa Playful (LY2-18) = A «Leve»: só o contorno do painel; mensagens cheias sem traço nem sombra dura; sugestões = pílula no lavado do acento (opaco sobre o painel) com letra no acento, sem traço; «You're reading» sem caixa; Field «Plain»; 14 pt entre mensagens; = novos defaults Playful na tab App (Bubble de chat, Chip sugestão, Field num painel); Premium igual · rec. · LY2b · U-DC13 pele + tab App
-- [ ] LY2-24 · Print do ecrã 8 deitado Premium corrigido (LY2-11) · feito · LY2b · —
-- [ ] LY2-25 · LY2b aprovada no geral: chat Playful versão A «Leve»; medidas em pt (barra 10 pt do bloco; conversa ≥ 85 pt deitado) · Dev 10 dez («tudo o resto parece bem») · U-DC13/15
-- [ ] LY2-26 · A sombra a tirar era a do texto da fita «Lisbon · c. 1500 to 1755» (Playful): texto limpo, sem sombra nem contorno, sobre a fita · Dev 10 dez · U-DC22 (dono da fita: Estilos)
-- [ ] LY2-27 · Faixa do topo: confirmar e cumprir 0 → 36 % no máximo, suave e leve (o «depois» parecia opaco cedo, sobretudo o ecrã inteiro Premium) · Dev 10 dez · U-DC22
-- [ ] LY2-28 · Fundo dos painéis do guia: Playful igual ao Premium (as luzes amarelas fluidas com o mesmo movimento, não manchas desenhadas); só o contorno muda com o estilo · Dev 10 dez · U-DC13
-- [ ] LY2-29 · Chat: mensagens lisas sem linhas OK; perguntas sugeridas e barra de perguntar mais marcadas que as mensagens (sem linhas; volume/brilho), para se ver logo o que é ação · Dev 10 dez · maqueta LY2c → U-DC13
+- [x] LY2-09 · Depois do OK, os prints design_review/ly2/ são a fonte do look dos pacotes com pele (U-DC13..21 + Formatos) · rec. · LY2 · todos
+- [x] LY2-10 · Ordem de validação: Base claro → formatos → escuro · rec. · LY2 · —
+- [x] LY2-11 · Corrigir no print do telemóvel deitado Premium do ecrã 8: mostra ainda o estado antigo (cantos sobre o item Media, imagem fora); o certo é o do Playful ao lado (LY2-04) · Arquiteto · LY2 · —
+- [x] LY2-12 · LY2 aprovada no geral; LY2-01..11 aceites; só as notas LY2-13..18 mudam · Dev 10 dez («além das notas, tudo o resto e recomendações parece bem») · —
+- [x] LY2-13 · Faixa do topo (0→36 %, DC-183) não pode parecer cortar os botões ✕ · Ecrã|Parede · ⌄: dar margem por baixo dos botões antes de a faixa acabar · Dev 10 dez · U-DC7 acerto · substituída por LY2-38, feita U-DC22 (ded492f)
+- [x] LY2-14 · Título do herói sem sombra no texto (ler mais fácil) · Dev 10 dez · U-DC7 acerto
+- [x] LY2-15 · A barra de navegação é a que o Unity já tem (deforma com o botão selecionado, o botão sobe); só muda o botão IA · Dev 10 dez · nota em todos os pacotes
+- [x] LY2-16 · Barra dourada do bloco lido ~3 mm (≈ 8 pt) afastada do conteúdo · Dev 10 dez · U-DC15
+- [x] LY2-17 · Pouca altura (telemóvel deitado): o fio da conversa guarda um mínimo (~3 cm); sai primeiro a linha das perguntas sugeridas, depois a linha de estado («Answering you»); ficam só o botão Azu à esquerda e o ⌄ à direita, sem barra sólida a tapar a conversa · Dev 10 dez · Formatos + U-DC13
+- [x] LY2-18 · Painel da conversa na Playful (escuro e claro): mais leve, menos linhas, mais espaço; as perguntas sugeridas não podem parecer os cartões da conversa · Dev 10 dez · maqueta LY2b → U-DC13 pele
+- [x] LY2-19 · Faixa de cima (LY2-13): acaba sempre ≥ 6 pt abaixo do ponto mais baixo dos botões (com o relevo), a esvair-se; meio ecrã 36 → 0 % até base + 12 pt (curva suave); ecrã inteiro: fundo cheio até base + 6 pt, depois 22 pt a esvair; o meio da linha (Screen | Wall) nunca recorta o seu contorno · rec. · LY2b · U-DC7 acerto · substituída por LY2-38, feita U-DC22 (ded492f)
+- [x] LY2-20 · Título do herói sem sombra nos 4 looks (LY2-14); contraste 12,3-17,4:1 nos píxeis · rec. · LY2b · U-DC7 acerto
+- [x] LY2-21 · Barra dourada (LY2-16) a 10 pt da caixa do bloco (Playful: ~7-8 pt do contorno desenhado), 6 pt da borda do ecrã · rec. · LY2b · U-DC15
+- [x] LY2-22 · Conversa com pouca altura (LY2-17): sai a linha das sugestões, depois o estado; o Azu e o ⌄ passam para a linha de perguntar (a flutuar no topo tapavam o fio: 76 pt), fio 134-138 pt; sem o ícone de pesquisa e com a frase curta (DC-104) · rec. · LY2b · Formatos + U-DC13
+- [x] LY2-23 · Painel da conversa Playful (LY2-18) = A «Leve»: só o contorno do painel; mensagens cheias sem traço nem sombra dura; sugestões = pílula no lavado do acento (opaco sobre o painel) com letra no acento, sem traço; «You're reading» sem caixa; Field «Plain»; 14 pt entre mensagens; = novos defaults Playful na tab App (Bubble de chat, Chip sugestão, Field num painel); Premium igual · rec. · LY2b · U-DC13 pele + tab App
+- [x] LY2-24 · Print do ecrã 8 deitado Premium corrigido (LY2-11) · feito · LY2b · —
+- [x] LY2-25 · LY2b aprovada no geral: chat Playful versão A «Leve»; medidas em pt (barra 10 pt do bloco; conversa ≥ 85 pt deitado) · Dev 10 dez («tudo o resto parece bem») · U-DC13/15
+- [x] LY2-26 · A sombra a tirar era a do texto da fita «Lisbon · c. 1500 to 1755» (Playful): texto limpo, sem sombra nem contorno, sobre a fita · Dev 10 dez · U-DC22 (dono da fita: Estilos)
+- [x] LY2-27 · Faixa do topo: confirmar e cumprir 0 → 36 % no máximo, suave e leve (o «depois» parecia opaco cedo, sobretudo o ecrã inteiro Premium) · Dev 10 dez · U-DC22 · substituída por LY2-38, feita U-DC22 (ded492f)
+- [x] LY2-28 · Fundo dos painéis do guia: Playful igual ao Premium (as luzes amarelas fluidas com o mesmo movimento, não manchas desenhadas); só o contorno muda com o estilo · Dev 10 dez · U-DC13
+- [x] LY2-29 · Chat: mensagens lisas sem linhas OK; perguntas sugeridas e barra de perguntar mais marcadas que as mensagens (sem linhas; volume/brilho), para se ver logo o que é ação · Dev 10 dez · maqueta LY2c → U-DC13
 - [x] LY2-30 · Fita da data (Playful): o texto sobre a fita não herda a auréola do herói (--ts-text-halo); regra: texto sobre o seu próprio fundo (fita, pílula, placa) nunca leva auréola; Premium mantém-na (texto branco sobre o véu); contraste 13,9:1 claro / 5,4:1 escuro · rec. · LY2c · U-DC22 (Estilos: fita) · aceite 10 dez
 - [x] LY2-31 · Faixa do topo uma só, meio ecrã e ecrã inteiro: 36 % da cor do cartão no topo → 0 a 12 pt abaixo dos botões, curva (1−t)²; o cabeçalho do ecrã inteiro sem fundo próprio (era 100 % até 6 pt abaixo dos botões: a causa do «opaco»); medido 34-36 · 12-14 · 0-1 · 0 % · rec. · LY2c · U-DC22 · ⚠ revisto 10 dez → LY2-35 → substituída por LY2-38
 - [x] LY2-32 · Ecrã inteiro: a página corta-se 12 pt abaixo dos botões e entra em 22 pt (o texto nunca passa por trás dos botões); Unity = topo da viewport da ScrollView + rampa FadePainter na cor do próprio fundo do cartão (nunca mais densa que ele) · rec. · LY2c · U-DC22 · aceite 10 dez
