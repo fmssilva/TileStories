@@ -35,16 +35,53 @@ namespace TileStories.Editor.Tests
         private static UiCueSettings Loud() => new UiCueSettings { sound = true, haptics = true, volume = 0.5f };
 
         [Test]
-        public void TheDefaults_AreTheLabsSix_InTheEditorsOrder_QuietByDefault()
+        public void TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault()
         {
             var s = new UiCueSettings();
-            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, open, found, collect, wrong, page");
+            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, open, found, collect, wrong, page, snapped, snap_hint");
             Assert.IsFalse(s.sound, "sounds are off until the author turns them on (quiet by default)");
             Assert.IsTrue(s.haptics, "haptics on");
             Assert.AreEqual("none", UiCueRule.Find(s, UiCueRule.SoftOops).hap, "Soft oops never buzzes");
             Assert.AreEqual("hmm", UiCueRule.Find(s, UiCueRule.SoftOops).snd, "...it says hmm");
             Assert.AreEqual(("selection", "tick", 0.6f), (UiCueRule.Find(s, UiCueRule.Tap).hap, UiCueRule.Find(s, UiCueRule.Tap).snd, UiCueRule.Find(s, UiCueRule.Tap).vol));
             Assert.AreEqual("reward", UiCueRule.Find(s, UiCueRule.Reward).hap, "Reward: success twice");
+        }
+
+        [Test]
+        public void TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound()
+        {
+            var s = new UiCueSettings();
+            var snapped = UiCueRule.Find(s, UiCueRule.Snapped);
+            Assert.AreEqual(("success", "reward", 0.6f), (snapped.hap, snapped.snd, snapped.vol), "MD-124: a light touch and the existing reward chime, soft");
+            var hint = UiCueRule.Find(s, UiCueRule.SnapHint);
+            Assert.AreEqual(("selection", "none", 1f), (hint.hap, hint.snd, hint.vol), "the hint: a Selection tick, no sound");
+            Assert.AreEqual(("Snapped", "a piece snaps into its place on the wall"), UiCueRule.About[UiCueRule.Snapped]);
+            Assert.AreEqual(("Snap hint", "the guide's hint while placing a piece"), UiCueRule.About[UiCueRule.SnapHint]);
+            Assert.AreEqual("", UiCueRule.Decide(Loud(), UiCueRule.SnapHint, true, true).Sound, "a hint makes no sound");
+            Assert.AreEqual(HapticKind.Selection, UiCueRule.Decide(Loud(), UiCueRule.SnapHint, true, true).Haptic);
+            var play = UiCueRule.Decide(Loud(), UiCueRule.Snapped, true, true);
+            Assert.AreEqual(("reward", 0.5f * 0.6f, HapticKind.Success), (play.Sound, play.Volume, play.Haptic));
+            Assert.AreEqual((HapticKind.Success, ""), (UiCueRule.Decide(new UiCueSettings { sound = false, haptics = true }, UiCueRule.Snapped, false, true).Haptic,
+                UiCueRule.Decide(new UiCueSettings { sound = false, haptics = true }, UiCueRule.Snapped, false, true).Sound), "sound off: the haptic only");
+        }
+
+        // MD-384: a design.json saved before the snap cues holds six entries; the two new ids read the framework's default, nothing is written
+        [Test]
+        public void ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas()
+        {
+            var s = Loud();
+            s.cues = UiCue.Defaults().Take(6).ToList();
+            string json = JsonUtility.ToJson(s);
+            Assert.AreEqual("success", UiCueRule.Find(s, UiCueRule.Snapped).hap, "the default entry");
+            Assert.IsFalse(UiCueRule.IsOwn(s, UiCueRule.Snapped));
+            Assert.IsTrue(UiCueRule.IsOwn(s, UiCueRule.Tap));
+            var play = UiCueRule.Decide(s, UiCueRule.Snapped, false, true);
+            Assert.AreEqual((HapticKind.Success, ""), (play.Haptic, play.Sound), "Decide(sounds: false, vibration: true): the haptic, no sound");
+            Assert.AreEqual(6, s.cues.Count, "finding never adds");
+            Assert.AreEqual(json, JsonUtility.ToJson(s), "...and writes nothing");
+            Assert.IsNull(UiCueRule.Find(s, "not_a_cue"), "an id with no default plays nothing");
+            Assert.IsTrue(UiCueRule.Decide(s, "not_a_cue", true, true).Silent);
+            Assert.AreEqual("hmm", UiCueRule.Find(s, UiCueRule.SoftOops).snd, "an own entry still wins over the default");
         }
 
         [Test]
@@ -108,6 +145,7 @@ namespace TileStories.Editor.Tests
         {
             foreach (var cue in new UiCueSettings().cues)
             {
+                if (cue.snd == "none") continue;
                 var clip = UiCueService.ClipOf(cue.snd);
                 Assert.IsNotNull(clip, cue.id + ": Resources/" + UiCueService.ResourcesFolder + cue.snd);
                 Assert.Greater(clip.length, 0f, cue.id + ": a sound with a length");

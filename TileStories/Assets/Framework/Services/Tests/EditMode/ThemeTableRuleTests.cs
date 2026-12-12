@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
                 var r = ThemeTableRule.Resolve(t, look.Mode, look.Picks, look.Picks["text"]);
                 var bad = look.Values.Where(w => r[w.Key] != w.Value).Select(w => w.Key + " " + r[w.Key] + " != " + w.Value).Take(5).ToList();
                 Assert.IsEmpty(bad, look.Name);
-                CollectionAssert.AreEqual(look.Values.Select(w => w.Key), r.Names, look.Name + ": the Lab's order");
+                CollectionAssert.AreEqual(look.Values.Select(w => w.Key), r.Names.Where(n => n != "--ts-glass-media" && n != "--ts-glass-stage" && n != GlassRule.Tab), look.Name + ": the Lab's order");
             }
         }
 
@@ -73,6 +73,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("--ts-pal-glass-blue-650", r.Names[0], "every style's palette is laid first (a role names its own style's)");
             Assert.AreEqual("#FBFAF7@0.916", r[GlassRule.Over], "Glass light: 82 % linear, written as the Lab's sRGB alpha");
             Assert.AreEqual(r[GlassRule.Over], r[GlassRule.Read], "one density: the reading glass is the same");
+            Assert.AreEqual(r[GlassRule.Over], r[GlassRule.Tab], "...and so is the button tab's glass (MD-312)");
         }
 
         [Test]

@@ -14,8 +14,8 @@ namespace TileStories.Services
     public static class GlassRule
     {
         public const string Tint = "--ts-glass-tint", Opacity = "--ts-glass-opacity";
-        // The tokens the derived glass writes (the reading glass is the same density)
-        public const string Over = "--ts-glass-over", Read = "--ts-glass-read";
+        // The tokens the derived glass writes (the reading glass and the button tab's glass are the same density: MD-312)
+        public const string Over = "--ts-glass-over", Read = "--ts-glass-read", Tab = "--ts-glass-tab";
         // Bright light's floor (the Lab's THEME_GLASS_BRIGHT)
         public const double BrightFloor = 0.96;
 

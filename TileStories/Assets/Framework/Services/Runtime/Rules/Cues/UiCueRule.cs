@@ -17,10 +17,12 @@ namespace TileStories.Services
         public const string Reward = "collect";
         public const string SoftOops = "wrong";
         public const string PageTurn = "page";
+        public const string Snapped = "snapped";
+        public const string SnapHint = "snap_hint";
         public const string NoSound = "none";
 
-        // The design system's six, in the Editor's order (the Lab's UI_CUES)
-        public static readonly IReadOnlyList<string> Ids = new[] { Tap, Open, Found, Reward, SoftOops, PageTurn };
+        // The design system's cues, in the Editor's order (the Lab's six, then the two a piece placed on the wall plays: MD-124)
+        public static readonly IReadOnlyList<string> Ids = new[] { Tap, Open, Found, Reward, SoftOops, PageTurn, Snapped, SnapHint };
 
         // Each cue's name and what plays it (the Editor's row title and its Played by line)
         public static readonly IReadOnlyDictionary<string, (string Name, string PlayedBy)> About = new Dictionary<string, (string, string)>
@@ -31,6 +33,8 @@ namespace TileStories.Services
             [Reward] = ("Reward", "a stamp or a sticker earned"),
             [SoftOops] = ("Soft oops", "a wrong answer: a soft \"hmm\", never a buzzer"),
             [PageTurn] = ("Page turn", "an entry page, a card page"),
+            [Snapped] = ("Snapped", "a piece snaps into its place on the wall"),
+            [SnapHint] = ("Snap hint", "the guide's hint while placing a piece"),
         };
 
         // The haptic kinds by their stored name, in the Editor's order, with their names (the Lab's HAPS)
@@ -83,8 +87,13 @@ namespace TileStories.Services
             return p.Length == 0 ? "none" : string.Join(" . ", p) + " ms";
         }
 
-        // The cue's entry, or null when the settings hold none
-        public static UiCue Find(UiCueSettings settings, string id) => settings?.cues?.FirstOrDefault(c => c.id == id);
+        // The cue's entry: the settings' own, else the framework's default of that id (a design.json saved before a cue existed still plays it,
+        // MD-384; nothing is written until the author edits it); null for an id that has neither
+        public static UiCue Find(UiCueSettings settings, string id) =>
+            settings?.cues?.FirstOrDefault(c => c.id == id) ?? (settings == null ? null : UiCue.Defaults().FirstOrDefault(c => c.id == id));
+
+        // Whether the settings hold the cue's own entry (false: it reads the default)
+        public static bool IsOwn(UiCueSettings settings, string id) => settings?.cues != null && settings.cues.Any(c => c.id == id);
 
         // What the cue plays now under the app's and the visitor's switches
         public static UiCuePlay Decide(UiCueSettings settings, string id, bool visitorSounds, bool visitorVibration)

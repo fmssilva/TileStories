@@ -42,7 +42,7 @@ namespace TileStories.Services
             this.vol = vol;
         }
 
-        // The design system's six, as the Lab ships them (phone/feedback.js D.card.fb.events), in the Editor's order
+        // The design system's cues: the Lab's six (phone/feedback.js D.card.fb.events) and the two snap cues, in the Editor's order
         public static List<UiCue> Defaults() => new List<UiCue>
         {
             new UiCue("tap", "selection", "tick", 0.6f),
@@ -51,6 +51,9 @@ namespace TileStories.Services
             new UiCue("collect", "reward", "reward", 1f),
             new UiCue("wrong", "none", "hmm", 0.8f),
             new UiCue("page", "selection", "page", 0.7f),
+            // - a piece placed on the wall (MD-124): the soft chime is the existing reward clip at 60 %; the hint has no sound
+            new UiCue("snapped", "success", "reward", 0.6f),
+            new UiCue("snap_hint", "selection", "none", 1f),
         };
     }
 }

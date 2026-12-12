@@ -66,6 +66,7 @@ namespace TileStories.Services
             {
                 r.Set(GlassRule.Over, glass.Css);
                 r.Set(GlassRule.Read, glass.Css);
+                r.Set(GlassRule.Tab, glass.Css);
             }
             double step = TextStepRule.Step(text);
             if (step != 1)

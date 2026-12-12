@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Media;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -206,6 +207,27 @@ namespace TileStories.Editor
                 POIEditorToolWindow.DrawReadOnlyField("In the world", "the World page");
                 POIEditorToolWindow.DrawReadOnlyField("Small", "the Mini");
             }
+        }
+
+        // ---- 1.2.12 Gestures: the one table of the app, read only, generated from the GestureMap (MD-100, 316, 383) ----
+
+        // One surface's lines for the Editor: the gesture and what it does, by name; a gesture that does nothing there is left out
+        public static IReadOnlyList<(string Gesture, string Action)> GestureLines(string surface) =>
+            GestureMap.Rows().Where(r => r.Surface == surface && r.Action != GestureMap.None)
+                .Select(r => (GestureMap.Name(r.Gesture), GestureMap.Name(r.Action))).ToList();
+
+        [EditorRow(AppPrefix + "gestures")]
+        private static void DrawGestures(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (!ctx.Foldout(row.Id, row.Name)) return;
+            using (new EditorGUI.IndentLevelScope())
+                foreach (string surface in GestureMap.Surfaces)
+                {
+                    if (!ctx.Foldout(row.Id + "." + surface, GestureMap.Name(surface))) continue;
+                    using (new EditorGUI.IndentLevelScope())
+                        foreach (var (gesture, action) in GestureLines(surface))
+                            POIEditorToolWindow.DrawReadOnlyField(gesture, action, surface == GestureMap.Surfaces[0] && gesture == "Swipe" ? row.Help : "");
+                }
         }
 
         // Each client that hands the kit a set, a link to its node; the planned ones read only

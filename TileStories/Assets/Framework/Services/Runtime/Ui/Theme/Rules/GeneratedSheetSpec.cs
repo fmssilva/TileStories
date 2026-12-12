@@ -43,7 +43,7 @@ namespace TileStories.Services
     //   3. each knob in ThemeTable.KnobOrder, then each light state (StateOrder: sun), each option: .ts-<knob>-<option> {its shared values}, .ts-<knob>-<option>.ts-mode-<m>
     //      {its mode's}, and its font rule when it lays a face (Balloons' Fredoka); the "style" knob's options are the catalogue's styles
     //      (.ts-style-glass); an option of one style adds .ts-style-<s>;
-    //   3b. each style that draws glass, each mode: .ts-style-<s>.ts-mode-<m> {--ts-glass-over, --ts-glass-read}, then the same
+    //   3b. each style that draws glass, each mode: .ts-style-<s>.ts-mode-<m> {--ts-glass-over, --ts-glass-read, --ts-glass-tab}, then the same
     //      .ts-sun-bright {Bright light's floor} (GlassRule);
     //   4. the cut set: .ts-motion-reduced.ts-reduce-cut {every duration 0 s} (Unity: always written, the root carries ts-reduce-cut
     //      when Under Reduce Motion is Cuts; the Lab writes it only then);
@@ -304,11 +304,11 @@ namespace TileStories.Services
             return r;
         }
 
-        // The derived glass's rule: the over-the-camera glass and the reading glass at one density
+        // The derived glass's rule: the over-the-camera glass, the reading glass and the button tab's glass at one density
         private static SheetRule Glass(string selector, string css)
         {
             var r = new SheetRule(selector);
-            foreach (var n in new[] { GlassRule.Over, GlassRule.Read })
+            foreach (var n in new[] { GlassRule.Over, GlassRule.Read, GlassRule.Tab })
                 r.Declarations.Add(new SheetDeclaration(n, Uss(css, TokenKind.Colours), Css(css, TokenKind.Colours), TokenKind.Colours, true));
             return r;
         }

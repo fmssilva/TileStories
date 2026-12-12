@@ -2718,6 +2718,21 @@ MonoBehaviour:
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
+      - name: --ts-glass-media
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
+      - name: --ts-glass-stage
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
+      - name: --ts-glass-tab
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
       lengths:
       - name: --ts-live-comet-width
         value:
@@ -4130,6 +4145,21 @@ MonoBehaviour:
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
+      - name: --ts-glass-media
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
+      - name: --ts-glass-stage
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
+      - name: --ts-glass-tab
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 3
+        note: 
       lengths:
       - name: --ts-live-comet-width
         value:
@@ -7111,6 +7141,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-glass-media
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.7}
+          role: 
+          state: 3
+          note: 
         lengths: []
         numbers: []
         durations: []
@@ -7165,6 +7200,11 @@ MonoBehaviour:
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.5}
           role: 
           state: 0
+          note: 
+        - name: --ts-glass-media
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.7}
+          role: 
+          state: 3
           note: 
         lengths: []
         numbers: []
@@ -7226,6 +7266,11 @@ MonoBehaviour:
           note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
             and settings on light glass (smoked in dark), the mark in the card''s
             ink'
+        - name: --ts-glass-media
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 3
+          note: 
         lengths: []
         numbers: []
         durations: []
@@ -7254,6 +7299,11 @@ MonoBehaviour:
           note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
             and settings on light glass (smoked in dark), the mark in the card''s
             ink'
+        - name: --ts-glass-media
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 3
+          note: 
         lengths: []
         numbers: []
         durations: []
@@ -7569,6 +7619,16 @@ MonoBehaviour:
           state: 3
           note: 'NB-56: the nav CTA icon''s gold on its cream face, darkened to keep
             3:1'
+        - name: --ts-glass-media
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.4}
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-stage
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.3}
+          role: 
+          state: 3
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -7752,6 +7812,16 @@ MonoBehaviour:
           note: A featured block's shadow
         - name: --ts-elevation-3
           value: {r: 0, g: 0, b: 0, a: 0.6}
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-media
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.48}
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-stage
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.3}
           role: 
           state: 3
           note: 
@@ -8628,6 +8698,11 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-glass-stage
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.3}
+          role: 
+          state: 3
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -9038,6 +9113,11 @@ MonoBehaviour:
           note: 
         - name: --ts-on-danger
           value: {r: 0.16862746, g: 0.039215688, b: 0.02745098, a: 1}
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-stage
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.3}
           role: 
           state: 3
           note: 

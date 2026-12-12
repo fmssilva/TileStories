@@ -661,6 +661,7 @@ TileStories/Assets/Framework/Services/Runtime/Data	Services' records in TileStor
 TileStories/Assets/Framework/Services/Runtime/Data/Services.Runtime.Data.asmref	joins Services/Runtime/Data to TileStories.Data (by GUID)
 TileStories/Assets/Framework/Services/Runtime/Haptics	the haptics port: IHaptics, the kinds, the null port of the Editor and tests
 TileStories/Assets/Framework/Services/Runtime/Rules/Cues	pure rules: what a UI cue plays (sound, haptic) under the switches
+TileStories/Assets/Framework/Services/Runtime/Rules/Gestures	pure rules: every gesture on every media surface and what it does, one table (GestureMap; the Editor lists it read only)
 TileStories/Assets/Framework/Services/Runtime/Ui/Cues	UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService
 TileStories/Assets/Framework/Services/Editor/Design	the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers

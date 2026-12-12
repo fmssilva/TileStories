@@ -102,7 +102,8 @@
   "M5a2",
   "M13",
   "APPU-B2",
-  "U-MD1b"
+  "U-MD1b",
+  "U-MD2a"
  ],
  "indexParts": [
   "ap:look",
@@ -1942,6 +1943,51 @@
          }
         },
         {
+         "id": "app.design-system.looks.media-glass",
+         "name": "Media glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassMedia",
+         "part": "ap:look",
+         "help": "The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it).",
+         "block": "U-MD2a",
+         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.stage-glass",
+         "name": "Stage glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassStage",
+         "part": "ap:look",
+         "help": "The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass.",
+         "block": "U-MD2a",
+         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.1,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.tab-glass",
+         "name": "Tab glass",
+         "kind": "passive",
+         "status": "decided",
+         "unity": "GlassRule",
+         "part": "ap:look",
+         "help": "The glass of the button tab under a piece and of the disc on a second line: the over glass, derived beside it at the same density (read only; Glass opacity moves it). A style that draws a solid ground shows it greyed.",
+         "block": "U-MD2a",
+         "mark": "new (MD-312; U-MD2a)"
+        },
+        {
          "id": "app.design-system.looks.bright-light",
          "name": "Bright light",
          "kind": "row",
@@ -3555,6 +3601,18 @@
          "mark": "new (round WC-L1)"
         },
         {
+         "id": "app.design-system.in-the-world.gestures",
+         "name": "Gestures",
+         "kind": "ref",
+         "to": "app.design-system.media-kit",
+         "shows": "GestureMap",
+         "status": "decided",
+         "part": "ap:world",
+         "help": "Reference: the gestures on a piece in the world are 1.2.12 Media kit's.",
+         "block": "U-MD2a",
+         "mark": "new (MD-100, 316; U-MD2a)"
+        },
+        {
          "id": "app.design-system.in-the-world.who-uses-it",
          "name": "Who uses it and what it changes",
          "kind": "view",
@@ -3814,6 +3872,18 @@
            ]
           }
          ]
+        },
+        {
+         "id": "app.design-system.media-kit.gestures",
+         "name": "Gestures (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "unity": "GestureMap",
+         "part": "ap:media",
+         "help": "Every gesture on every media surface and what it does, one table for the app (read only; the code's GestureMap).",
+         "block": "U-MD2a",
+         "mark": "new (MD-100, 316, 383; U-MD2a)"
         },
         {
          "id": "app.design-system.media-kit.who-uses",
@@ -19246,9 +19316,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 903,
+  "rows": 908,
   "rowsAddedFromLog": 96,
-  "decided": 799,
+  "decided": 804,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

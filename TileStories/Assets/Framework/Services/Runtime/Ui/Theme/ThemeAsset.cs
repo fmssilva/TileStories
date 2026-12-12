@@ -131,13 +131,14 @@ namespace TileStories.Services
         }
 #endif
 
-        // The derived glass as a set (--ts-glass-over and --ts-glass-read: the one density), from the Lab's "#RRGGBB@a"
+        // The derived glass as a set (--ts-glass-over, --ts-glass-read and --ts-glass-tab: the one density), from the Lab's "#RRGGBB@a"
         private static ThemeTokenSet GlassSet(string css)
         {
             var colour = ColourOf(css);
             var set = new ThemeTokenSet();
             set.colours.Add(new ThemeToken<Color> { name = GlassRule.Over, value = colour });
             set.colours.Add(new ThemeToken<Color> { name = GlassRule.Read, value = colour });
+            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Tab, value = colour });
             return set;
         }
 

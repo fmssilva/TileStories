@@ -71,6 +71,30 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, _window.UndoStepsLeft, "...and leaves no Undo step");
         }
 
+        // MD-384: a design.json saved before the snap cues has 6 entries; opening the Cues part reads the other two as defaults and writes nothing
+        [UnityTest]
+        public IEnumerator ADesignJsonSavedBefore_ShowsTheNewCuesAsDefaults_AndDrawingWritesNothing()
+        {
+            _window = new PoiEditorWindowHost(new WallConfigData { wall_id = "t" }, Shows[1]);
+            var family = TileStories.AppShell.AppShellRegistrations.Design;
+            var design = _window.Record(family);
+            design.cues = new UiCueSettings { cues = UiCue.Defaults().Take(6).ToList() };
+            string before = TileStories.Editor.CanonicalJsonWriter.RecordText(design, family);
+            _window.SetWindowField("_selectedTab", "app");
+            foreach (string show in Shows) _window.SetWindowField(show, true);
+            var inner = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_designFoldouts", Instance).GetValue(_window.Editor);
+            foreach (string id in UiCueRule.Ids.Select(i => "cue." + i)) inner[id] = true;
+            yield return _window.WaitForRepaint();
+            _window.PaintNow();
+            _window.PaintNow();
+            Assert.AreEqual(6, _window.Record(family).cues.cues.Count, "the list stays as it was saved");
+            Assert.AreEqual(before, TileStories.Editor.CanonicalJsonWriter.RecordText(_window.Record(family), family), "drawing wrote nothing");
+            Assert.IsFalse(_window.Unsaved, "...nothing unsaved");
+            Assert.AreEqual(0, _window.UndoStepsLeft, "...no Undo step");
+            Assert.IsNotNull(UiCueRule.Find(_window.Record(family).cues, UiCueRule.Snapped), "yet the cue plays from its default");
+            Assert.IsFalse(UiCueRule.IsOwn(_window.Record(family).cues, UiCueRule.Snapped));
+        }
+
         [UnityTest]
         public IEnumerator AnEdit_IsOneUndoStep_InAppDesignJson_AndUndoTakesItBack()
         {

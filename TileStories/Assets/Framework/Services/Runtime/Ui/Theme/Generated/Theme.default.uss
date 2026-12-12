@@ -609,6 +609,9 @@
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
     --ts-family-navigation-glass: rgba(221, 222, 194, 0.55);
+    --ts-glass-media: var(--ts-app-glass);
+    --ts-glass-stage: var(--ts-app-glass);
+    --ts-glass-tab: var(--ts-app-glass);
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
     --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
@@ -1040,6 +1043,9 @@
     --ts-family-visit-glass: rgba(36, 31, 48, 0.7);
     --ts-family-community-glass: rgba(51, 41, 21, 0.7);
     --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
+    --ts-glass-media: var(--ts-app-glass);
+    --ts-glass-stage: var(--ts-app-glass);
+    --ts-glass-tab: var(--ts-app-glass);
     --ts-live-comet-width: 2px;
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;
@@ -1113,6 +1119,8 @@
     --ts-wall-label: var(--ts-glass-over);
     --ts-positive: rgb(31, 96, 56);
     --ts-navbar-cta-ink: rgb(178, 124, 22);
+    --ts-glass-media: rgba(251, 250, 247, 0.4);
+    --ts-glass-stage: rgba(251, 250, 247, 0.3);
     --ts-glow-ring-w: 2px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.42;
@@ -1142,6 +1150,8 @@
     --ts-elevation-1: rgba(0, 0, 0, 0.45);
     --ts-elevation-2: rgba(0, 0, 0, 0.55);
     --ts-elevation-3: rgba(0, 0, 0, 0.6);
+    --ts-glass-media: rgba(26, 27, 30, 0.48);
+    --ts-glass-stage: rgba(26, 27, 30, 0.3);
     --ts-glow-ring-w: 1.5px;
     --ts-glow-ring-a: 0.78;
     --ts-glow-halo-a: 0.22;
@@ -1253,6 +1263,7 @@
     --ts-on-warning: rgb(255, 255, 255);
     --ts-danger: rgb(179, 38, 30);
     --ts-on-danger: rgb(255, 255, 255);
+    --ts-glass-stage: rgba(255, 248, 236, 0.3);
     --ts-glow-ring-w: 2px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
@@ -1333,6 +1344,7 @@
     --ts-on-warning: rgb(42, 24, 0);
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
+    --ts-glass-stage: rgba(38, 46, 107, 0.3);
     --ts-glow-ring-w: 1.5px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0.2;
@@ -1631,6 +1643,7 @@
     --ts-chrome-glass: rgba(250, 248, 244, 0.95);
     --ts-glass-ground: rgba(244, 240, 232, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);
+    --ts-glass-media: rgba(251, 250, 247, 0.7);
 }
 
 .ts-app.ts-theme-default.ts-sun-bright.ts-mode-dark {
@@ -1642,6 +1655,7 @@
     --ts-chrome-glass: rgba(26, 27, 30, 0.95);
     --ts-glass-ground: rgba(16, 15, 13, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);
+    --ts-glass-media: rgba(26, 27, 30, 0.7);
 }
 
 .ts-app.ts-theme-default.ts-sun-bright.ts-style-balloons {
@@ -1652,32 +1666,38 @@
     --ts-glass-over: var(--ts-pal-balloons-stone-50-e);
     --ts-app-glass: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-glass: var(--ts-pal-balloons-stone-50-e);
+    --ts-glass-media: var(--ts-app-glass);
 }
 
 .ts-app.ts-theme-default.ts-sun-bright.ts-style-balloons.ts-mode-dark {
     --ts-glass-over: var(--ts-pal-balloons-blue-700-c);
     --ts-app-glass: var(--ts-pal-balloons-blue-700-c);
     --ts-chrome-glass: var(--ts-pal-balloons-blue-700-c);
+    --ts-glass-media: var(--ts-app-glass);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
     --ts-glass-over: rgba(251, 250, 247, 0.736);
     --ts-glass-read: rgba(251, 250, 247, 0.736);
+    --ts-glass-tab: rgba(251, 250, 247, 0.736);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light.ts-sun-bright {
     --ts-glass-over: rgba(251, 250, 247, 0.984);
     --ts-glass-read: rgba(251, 250, 247, 0.984);
+    --ts-glass-tab: rgba(251, 250, 247, 0.984);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-glass-over: rgba(26, 27, 30, 0.746);
     --ts-glass-read: rgba(26, 27, 30, 0.746);
+    --ts-glass-tab: rgba(26, 27, 30, 0.746);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark.ts-sun-bright {
     --ts-glass-over: rgba(26, 27, 30, 0.838);
     --ts-glass-read: rgba(26, 27, 30, 0.838);
+    --ts-glass-tab: rgba(26, 27, 30, 0.838);
 }
 
 .ts-app.ts-theme-default.ts-motion-reduced.ts-reduce-cut {

@@ -20,6 +20,25 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void DropTheCopy() => Object.DestroyImmediate(_copy);
 
+        // MD-02/252/385: the roles' values per style and mode as decided; Playful has no media glass of its own (its solid face) but a 30 % stage
+        [Test]
+        public void TheMediaAndStageGlass_AreTheDecidedValues_PerStyleAndMode_AndTabIsReadOnly()
+        {
+            Assert.AreEqual(0.40f, GlassRows.Own(_copy, "glass", "light", "--ts-glass-media").Value, 1e-4f);
+            Assert.AreEqual(0.48f, GlassRows.Own(_copy, "glass", "dark", "--ts-glass-media").Value, 1e-4f);
+            foreach (string style in new[] { "glass", "balloons" })
+                foreach (string mode in new[] { "light", "dark" })
+                    Assert.AreEqual(0.30f, GlassRows.Own(_copy, style, mode, "--ts-glass-stage").Value, 1e-4f, "stage " + style + " " + mode);
+            Assert.IsNull(GlassRows.Own(_copy, "balloons", "light", "--ts-glass-media"), "Playful: the row reads Solid");
+            Assert.IsFalse(GlassRows.TokenOf.ContainsKey(GlassRows.TabRow), "Tab glass is derived, never edited");
+            var table = _copy.ToTable();
+            foreach (string mode in new[] { "light", "dark" })
+                Assert.AreEqual(0.70f, _copy.ResolverFor(mode, new[] { "style-glass", "sun-bright" }).TryColour("--ts-glass-media", out var c) ? c.a : -1f, 1e-4f, "Bright light " + mode);
+            Assert.IsTrue(_copy.ResolverFor("light", new[] { "style-balloons", "sun-bright" }).TryColour("--ts-glass-media", out var solid) && solid.a == 1f,
+                "Playful under Bright light stays its solid face");
+            Assert.IsNotNull(table);
+        }
+
         [Test]
         public void TheGlassRows_StandOnTokens_NextToGlassOpacity_EachBound()
         {
@@ -27,8 +46,8 @@ namespace TileStories.Editor.Tests
             var ids = node.RowsOf("ap:look").Select(r => r.Id).ToList();
             int at = ids.IndexOf(GlassRows.OpacityRow);
             Assert.GreaterOrEqual(at, 0, "Glass opacity on 1.2.1");
-            CollectionAssert.AreEqual(new[] { GlassRows.OpacityRow, GlassRows.PanelRow, GlassRows.SheetRow, GlassRows.StackRow },
-                ids.Skip(at).Take(4), "the glass rows side by side, in this order");
+            CollectionAssert.AreEqual(new[] { GlassRows.OpacityRow, GlassRows.PanelRow, GlassRows.SheetRow, GlassRows.StackRow, GlassRows.MediaRow,
+                    GlassRows.StageRow, GlassRows.TabRow }, ids.Skip(at).Take(7), "the glass rows side by side, in this order (Media, Stage, Tab after Stacked)");
             foreach (var id in GlassRows.TokenOf.Keys)
             {
                 var row = node.RowsOf("ap:look").First(r => r.Id == id);
@@ -41,6 +60,8 @@ namespace TileStories.Editor.Tests
         [TestCase("app.design-system.looks.panel-glass", "--ts-glass-panel", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.sheet-glass", "--ts-glass-sheet", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.stacked-sheet-glass", "--ts-glass-stack", "rgba(251, 250, 247, 0.6)")]
+        [TestCase("app.design-system.looks.media-glass", "--ts-glass-media", "rgba(251, 250, 247, 0.6)")]
+        [TestCase("app.design-system.looks.stage-glass", "--ts-glass-stage", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.glass-opacity", GlassRule.Opacity, "0.6")]
         public void AnEdit_WritesTheStylesOwnValue_AndTheGeneratedSheet(string row, string token, string written)
         {
@@ -60,7 +81,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Playful_SetsNoGlassOfItsOwn_SoItsCellIsSolid_AndRefusesAnEdit()
         {
-            foreach (var token in GlassRows.TokenOf.Values)
+            // - the 3D stage's glass is the one Playful sets (0.30 in both styles, MD-252)
+            Assert.AreEqual(0.3f, GlassRows.Own(_copy, "balloons", "light", "--ts-glass-stage").Value, 0.001f);
+            foreach (var token in GlassRows.TokenOf.Values.Where(t => t != "--ts-glass-stage"))
             {
                 Assert.IsNull(GlassRows.Own(_copy, "balloons", "light", token), token + ": Playful draws its own ground");
                 Assert.IsFalse(GlassRows.Set(_copy, "balloons", "light", token, 0.7f), token);

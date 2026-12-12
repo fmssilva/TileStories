@@ -13,7 +13,9 @@ namespace TileStories.Tests
     [Category("Services")]
     public class GlassRoleGuardTests
     {
-        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read" };
+        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read",
+            // - U-MD2a: behind media on the camera, the 3D stage, the button tab under a piece
+            "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab" };
         private static readonly string[] RawGlass = { "--ts-app-glass", "--ts-glass-over" };
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
@@ -53,6 +55,12 @@ namespace TileStories.Tests
                 Assert.IsTrue(rule.Success, "Premium " + mode);
                 StringAssert.Contains("--ts-glass-panel: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the panel's own glass");
                 StringAssert.Contains("--ts-glass-sheet: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the sheet's own glass");
+                StringAssert.Contains("--ts-glass-media: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the media glass (MD-02)");
+                StringAssert.Contains("--ts-glass-stage: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the stage glass (MD-252)");
+                var playful = Regex.Match(css, @"\.ts-style-balloons\.ts-mode-" + mode + @" \{([^}]*)\}");
+                Assert.IsTrue(playful.Success, "Playful " + mode);
+                StringAssert.Contains("--ts-glass-stage: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the stage glass too (30 % in both styles)");
+                StringAssert.DoesNotContain("--ts-glass-media:", playful.Groups[1].Value, "Playful: media is its solid face, no own glass");
             }
         }
     }

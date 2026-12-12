@@ -21,6 +21,10 @@ namespace TileStories.Editor
         public const string PanelRow = "app.design-system.looks.panel-glass";
         public const string SheetRow = "app.design-system.looks.sheet-glass";
         public const string StackRow = "app.design-system.looks.stacked-sheet-glass";
+        // - U-MD2a: the see-through behind media on the camera (MD-02), the 3D stage (MD-252) and the button tab under a piece (MD-312)
+        public const string MediaRow = "app.design-system.looks.media-glass";
+        public const string StageRow = "app.design-system.looks.stage-glass";
+        public const string TabRow = "app.design-system.looks.tab-glass";
 
         // Each row's token: a number (the opacity) or a colour whose alpha the row edits
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
@@ -29,6 +33,8 @@ namespace TileStories.Editor
             [PanelRow] = "--ts-glass-panel",
             [SheetRow] = "--ts-glass-sheet",
             [StackRow] = "--ts-glass-stack",
+            [MediaRow] = "--ts-glass-media",
+            [StageRow] = "--ts-glass-stage",
         };
 
         private static ThemeAsset Asset => ThemeController.Load(ThemeController.DefaultThemeKey);
@@ -90,6 +96,8 @@ namespace TileStories.Editor
         [EditorRow(PanelRow)]
         [EditorRow(SheetRow)]
         [EditorRow(StackRow)]
+        [EditorRow(MediaRow)]
+        [EditorRow(StageRow)]
         private static void Draw(EditorPartContext ctx, EditorIndex.Row row)
         {
             var asset = Asset;
@@ -139,6 +147,26 @@ namespace TileStories.Editor
                 _regenerate = false;
                 Regenerate(Asset);
             };
+        }
+
+        // Tab glass: the over glass the style derives (the bars' density), read only: edit Glass opacity to move it
+        [EditorRow(TabRow)]
+        private static void DrawTab(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var asset = Asset;
+            if (asset == null)
+            {
+                EditorRowDrawers.Passive(row, "no theme asset");
+                return;
+            }
+            var table = asset.ToTable();
+            string theme = ctx.Scope.Theme != "" ? ctx.Scope.Theme : table.Themes.FirstOrDefault() ?? "";
+            string mode = ctx.Scope.Mode != "" ? ctx.Scope.Mode : asset.DefaultMode;
+            string style = table.StyleOf(theme);
+            string styleName = table.Style(style)?.Name ?? EditorRowDrawers.NameOf(style);
+            var glass = GlassRule.At(table, style, mode);
+            EditorRowDrawers.Passive(row, glass == null ? "Solid: " + styleName + " draws its own ground"
+                : "The over glass, derived: " + Percent((float)glass.Opacity));
         }
 
         // "72 %"

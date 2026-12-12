@@ -16,6 +16,9 @@ namespace TileStories.Editor.Tests
         private static ThemeTable Table => LabThemeJson.Load().Table;
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
+        // - the media, stage and tab glass (U-MD2a) are Unity-ahead: the Lab's sheet does not hold them yet
+        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab" };
+
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()
         {
@@ -26,7 +29,7 @@ namespace TileStories.Editor.Tests
             for (int i = 0; i < lab.Count; i++)
             {
                 var want = lab[i].Value.Select(d => (name: d.Substring(0, d.IndexOf(':')), value: d.Substring(d.IndexOf(':') + 1))).ToList();
-                var got = mine[i].Declarations;
+                var got = mine[i].Declarations.Where(d => !UnityAhead.Contains(d.Name)).ToList();
                 CollectionAssert.AreEqual(want.Select(w => w.name), got.Select(g => g.Name), lab[i].Key);
                 for (int k = 0; k < want.Count; k++)
                     if (got[k].Kind.HasValue)
@@ -106,7 +109,7 @@ namespace TileStories.Editor.Tests
             var light = rules.Last(r => r.Selector == root + ".ts-style-glass.ts-mode-light").Declarations.Where(d => d.Name == GlassRule.Over).ToList();
             Assert.AreEqual("rgba(251, 250, 247, 0.916)", light.Last().Uss, "Glass light: 82 % linear");
             var bright = rules.First(r => r.Selector == root + ".ts-style-glass.ts-mode-light.ts-sun-bright").Declarations;
-            CollectionAssert.AreEqual(new[] { GlassRule.Over, GlassRule.Read }, bright.Select(d => d.Name));
+            CollectionAssert.AreEqual(new[] { GlassRule.Over, GlassRule.Read, GlassRule.Tab }, bright.Select(d => d.Name));
             Assert.AreEqual("rgba(251, 250, 247, 0.984)", bright[0].Uss, "bright light: 96 % at least");
             Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-balloons.ts-mode-") && r.Selector.EndsWith(".ts-sun-bright")), "Balloons draws no derived glass");
             Assert.AreEqual(root, rules[0].Selector, "the palettes first, on the root");

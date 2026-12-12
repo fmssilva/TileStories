@@ -114,10 +114,15 @@ namespace TileStories.Editor
             float level = UiCueRule.LevelOf(settings.haptics_strength);
             foreach (string id in UiCueRule.Ids)
             {
-                var cue = UiCueRule.Find(settings, id);
-                if (cue == null) settings.cues.Add(cue = UiCue.Defaults().First(c => c.id == id));
+                // - a cue the saved list lacks reads its default, greyed; the first edit adds it (one Undo), opening writes nothing (MD-384)
+                var own = settings.cues.FirstOrDefault(c => c.id == id);
+                bool isDefault = own == null;
+                var cue = own ?? UiCue.Defaults().First(c => c.id == id);
                 var about = UiCueRule.About[id];
-                if (!DesignFoldout("cue." + id, about.Name + (cue.on ? "" : "  (off)"))) continue;
+                if (!DesignFoldout("cue." + id, about.Name + (isDefault ? "  (default)" : "") + (cue.on ? "" : "  (off)"))) continue;
+                var before = (cue.on, cue.vol, cue.hap, cue.snd);
+                var tint = GUI.color;
+                if (isDefault) GUI.color = new Color(tint.r, tint.g, tint.b, tint.a * 0.6f);
                 using (new EditorGUI.IndentLevelScope())
                 {
                     EditorGUILayout.LabelField("Played by: " + about.PlayedBy, EditorStyles.wordWrappedMiniLabel);
@@ -134,6 +139,8 @@ namespace TileStories.Editor
                             TryCue(cue);
                     }
                 }
+                GUI.color = tint;
+                if (isDefault && before != (cue.on, cue.vol, cue.hap, cue.snd)) settings.cues.Add(cue);
             }
         }
 
