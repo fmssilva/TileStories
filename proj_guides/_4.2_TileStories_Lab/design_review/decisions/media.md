@@ -27,6 +27,7 @@ Ganha a mais recente. Linha vencida = «→ substituída por»; vencida em parte
 
 ## Decisões
 Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a que a substitui).
+- Dev 12 dez: Animate = família de blocos do cartão, a seguir à Média — aceite. MD-328 (Wall Life) reexplicado, à espera.
 - Dev 12 dez: uma só folha — `TsSheet` (tab App) fica dona da cabeça e da altura; `SheetStopRule` desce para Services.Ui; o cartão (`PoiCardSheetView`) passa a cliente. Regra geral: reutilizar e melhorar os esqueletos que existem e fundir duplicados (moldura, pinça, reprodução, cartão na parede) · gate do U-MD3 aberto.
 - Dev 12 dez: doc final validado; MD-270..274 aceites, salvo MD-271 (→ MD-280).
 - Dev 11 dez (22:15): MD16 aceite — MD-263..269 com as recomendações (topo fino A, Animate por grupo A, Read along na linha do topo A).
