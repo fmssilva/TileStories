@@ -20,6 +20,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - CORE: `category_names: ["Core"]`, PlayMode → EditMode.
 - Card review phase: the component's selection (`_Test_Suite_2.md` §3.2: one `test_names` run + one `group_names` run) + `category_names: ["CardSmoke"]` alone.
 - `[Explicit]` doesn't exclude from unfiltered runs; MCP can't exclude a category.
+- A group regex `^ns\.(A|B)\.` also runs `[Explicit]` print walks: a baseline and its after-run use the same filter shape; feature runs list `test_names`.
 - Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
 
 ## 3. Wait without polling
