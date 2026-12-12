@@ -275,3 +275,10 @@ Look source: no skin in this block. Rounds, all of them:
 
 ## Report
 round-close + ID checklist + the Editor prints + XML + the record schema as built (one line per field: type, default, layer).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- Split: **U-MD1a** (data, assembly, registrations, records of the domain) = `U-MD1a_go.md` (the brief, with the record as built); **U-MD1b** = rules, sources, service, Editor rows, moves, Editor walk (outline at the end of `U-MD1a_go.md`).
+- Record changes (MD-348..357): `depicts` → `when` (`List<TimeTag>`, MD-348); `panorama {room, floor}` out → `panorama {name, group, order, entry_view, north, links, points}` (MD-331); `parts` move into `model {entry_view, size_m, stands, parts, points, tour}` with `parts.when` (MD-332, 356); new `name`, `alt`, `focus` (MD-353), `preview` (MD-346, 352), `length` (MD-355), `spot` = `MediaSpot {w, model, node, lat, lon, facing_deg}` (MD-354); `animation.calm` and `animation.about` out (the look's calm, the record's about: MD-356, 357).
+- `MediaKitDefaults` columns 2, range 1-6 (MD-338, was 1-4).
+- 5.1 Editor «depicts (a pick of the wall's eras and years)» → «Depicts» row edits `when`: stops · years · moments; eras when the Time domain ports Era terms (MD-349).
+- 5.1 an animation › Effect preset: a picker of Wall Life looks + «New look…» that creates the look in the Wall Life library (MD-357); this row is U-MD1b read-only, made live in U-MD7/U-MD9.

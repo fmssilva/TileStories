@@ -171,3 +171,8 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD4/` + 
 ## LY-MD notes
 - Compare the panel, the When block and the period keys with the LY-MD prints (Premium/Playful × light/dark); Playful Grid ‖ Timeline = icons (MD-186).
 - Tablet: all kinds fit (MD-322); landscape = layout C.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-337 (sticky filter row flush to the bar, with MD-283), MD-338 (pinch 1-6 columns, the <280 pt strip break stays; `GridDensityRule` range 1-6, `MediaKitDefaults` max 6), MD-340 («6 of 13 have their own spot on the wall» moves up into the top row beside the total + filter button, never above the tiles), MD-346/352 (list tiles play the `preview` range: video/animation from-to seconds, 3D a turn, 360 a pan; Reduce Motion = the still `preview.image`).
+- **[!] Gate gap (MD-349):** Unity has no Era terms (`terms.json` = the card glossary only). `PeriodBarRule.Eras(terms)` cannot read «Terms kind Era». Rec.: U-MD4 waits for the Time/Words port of the Lab's `terms.js` eras (`{id, kind:"era", name, short, from, to}`), or ships points + moments first with eras as the second step of the same block. The Architect decides; ask the developer only if the port is not scheduled.
+- Records filter by period through `TimeTagRule.Fits` against a reading at the chosen period (MD-348); a record with no `when` shows only under All.

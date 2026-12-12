@@ -137,3 +137,6 @@ round-close + ID checklist + visual-walk table + the gate's 10 items with their 
 
 ## LY-MD notes
 - Tab and dock on sunlit/shaded walls (`--ts-glass-tab`); the win per style; every head shows Screen ‖ Wall (MD-278).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-340 world part (the «● 6 of 13 have their own spot» line in the dock's top row, MD-359), MD-332 `model.size_m` + `stands` (a 3D placed at real scale, on the ground / against the wall / floating; `world.verb` still says where it goes, MD-356), MD-354 `spot.w` of a 360 view (its window on the wall).

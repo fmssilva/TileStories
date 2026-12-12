@@ -94,3 +94,8 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD5/` (S
 
 ## LY-MD notes
 - The Timeline has no current print (doc final g): the looks round prints it first; skin waits for those prints.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-339 (the panel of each period/date of the Timeline = the About block, composable, the common titles and separators; never its own panel), MD-337 for the Timeline's sticky row.
+- Lanes read each record's `when` (MD-348; `MediaWhenRule` gives the year), not a `depicts` string.
+- MD-338 and MD-340 are U-MD4's (MD-359); MD-346 previews are U-MD4/U-MD12's lists.

@@ -79,3 +79,8 @@ In `../U-MD_media_plano.md` › «Rastreio» (one table, verified by script: eve
 
 ## LY-MD notes (looks + formats round, parallel)
 - Skin parts compare their prints with the LY-MD prints screen by screen once validated (MD-278: every page header shows the Screen ‖ Wall switch; several doc-final prints lost it).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- §2 names map additions (U-MD1a): `MediaView`, `MediaPoint`, `MediaPart`, `MediaTour`, `MediaModel`, `MediaPanorama`, `MediaSpot`, `MediaPreview`, `MediaKitSettings`, `MediaKitDefaults` (all `Media/Runtime/Data/`, TileStories.Data). Dates = WallTime `TimeTag` lists (MD-348).
+- §3 record line now: id, kind, file, name, alt, caption, credit, when, highlight, focus, length, chapters, transcript(+by language), audio_picture, picture, then_now, preview, spot, world, about, regions, model, panorama, animation (U-MD1a_go.md).
+- Live ledger: `_ledger.md` (status per block, names, open points).

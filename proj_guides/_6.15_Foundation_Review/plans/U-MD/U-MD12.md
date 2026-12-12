@@ -99,3 +99,6 @@ round-close + ID checklist + visual-walk table + the entries table as tested + p
 
 ## LY-MD notes
 - `m10_b_rec` shows the old bar (doc final a): compare with the LY-MD card print with the bar of 6.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-346/352 (Best of tiles and «wow» blocks play the `preview` range; still = `preview.image`; autoplay off or Reduce Motion = still), MD-353 `focus` for the Best of crops.

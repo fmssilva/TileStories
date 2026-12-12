@@ -103,3 +103,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD11/` +
 
 ## LY-MD notes
 - The question on sunlit/shaded camera; the link pill 30 pt with its 38 × 26 thumb on light and dark docks.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- No new line here (MD-337..347 checked: none is off-wall).

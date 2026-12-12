@@ -75,3 +75,6 @@ round-close + the numbers table + recommendations for U-MD10 (snap area, tab siz
 
 ## LY-MD notes
 - The tab's look on the tablet is compared with the LY-MD tablet prints once validated.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- No new line here. MD-332 `size_m`/`stands` may be measured in the spike if a 3D is placed (optional).

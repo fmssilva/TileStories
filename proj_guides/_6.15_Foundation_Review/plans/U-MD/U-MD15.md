@@ -112,3 +112,6 @@ round-close + ID checklist + the DC pieces table ticked + visual-walk table + pr
 
 ## LY-MD notes
 - The panel over the dock in light and dark; the Mini on the dock edge against light tiles.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-347 (the Guide button always present and the DC Mini, checked before the skin), MD-358 (Animate family after Media; its place in the bar of 6 here, with DC-16 ↔ MD-228).

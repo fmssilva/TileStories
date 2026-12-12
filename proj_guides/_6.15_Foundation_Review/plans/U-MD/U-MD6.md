@@ -157,3 +157,7 @@ round-close + ID checklist + visual-walk table + merge before/after prints + `Me
 ## LY-MD notes
 - Full viewer and tablet 60 % panel have no doc-final print: their skins follow LY-MD prints only.
 - Tall photo blur and Media glass alpha are judged on the LY-MD sunlit/shaded wall prints (contrast memory).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-353 `focus` (every crop of the frame and the tiles keeps it), `alt` (screen-reader words of the frame); the head's «type · date» (MD-281) from `MediaWhenRule` (MD-348).
+- MD-343 (section names on the video/audio time line optional) is U-MD7's (MD-359).

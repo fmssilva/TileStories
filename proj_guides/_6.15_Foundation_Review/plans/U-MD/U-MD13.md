@@ -95,3 +95,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD13/` +
 
 ## LY-MD notes
 - Pins and «Media · N» are App tab elements (`TsButton`, a pin glyph = new App tab element if missing).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- MD-347 is not this block's (MD-359: Mini = U-MD7, Guide pieces = U-MD15). Pins «where it was» read `spot` = `MediaSpot` (lat/lon, or a model node, MD-354).

@@ -302,3 +302,7 @@ round-close + ID checklist + visual-walk table + gallery prints `TestEvidence/U-
 
 ## LY-MD notes
 - The skin waits for the LY-MD validated prints (Premium/Playful × light/dark × phone/tablet); until then the R8/R9 prints named above (MD-169: R8 is the token reference).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-334 (on-screen icon with an arrow, the pair of MD-277/285), MD-341 (animated icons On the wall + Compose, still with Reduce Motion: `TsAnimatedIcon` gains the two), MD-345 (360 «Turn with the phone» icon, label when room), MD-335 (only App tab states/tokens) and MD-336 (Playful light secondary controls: chevrons, sub-row, open/close transparent; opaque only on main pieces) for every skin.
+- Skin look source: LY-MD 2a (accepted overall) + LY-MD 2b (3 looks + these notes) when validated.

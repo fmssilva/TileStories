@@ -87,3 +87,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD14/` +
 
 ## LY-MD notes
 - The balloon and the pill on the dock and over the camera; light and dark.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- No new line here; MD-242's hidden features list gains «New look…» only if U-MD9 asks (author-side, not visitor help).

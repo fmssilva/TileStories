@@ -27,6 +27,8 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | U-MD14 · Ajuda da 1.ª vez | grupo Page help + passos por modelo de página | S | motor + pele | M5 `GuidanceCatalog` (não existe), U-MD3 |
 | U-MD15 · Ronda DC | as 6 adaptações (MD-260) + DC-16/25 (barra de 6, Sub-row Off); cada peça DC tocada listada (MD-279) | M | pele | U-MD10 |
 
+- **12 dez (líder da Média):** U-MD1 parte-se em U-MD1a (dados, `U-MD1a_go.md`) e U-MD1b (regras, fontes, serviço, Editor); MD-330..359 têm casa (Rastreio); U-MD4 tem uma porta nova: eras no Unity (MD-349). Estado vivo: `U-MD/_ledger.md`.
+
 ## Ordem, paralelo e portas
 - Ordem: U-MD1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15. U-MD0 corre quando houver tablet (não trava). U-MD1 e U-MD2 podem trocar (não dependem um do outro).
 - U-MD3 é a base de todas as páginas (também DC, Histórias, Jogos). U-MD6 antes de U-MD7/8/10. U-MD10 antes de U-MD11 e da ronda DC.
@@ -109,4 +111,19 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 01, 50, 152, 181, 201, 202, 222, 224, 246, 261, 269 | processo / registo (nada a construir) |
 | 08, 09, 13, 16, 18, 34, 36, 37, 40, 45, 46, 47, 49, 52, 55, 57, 58, 61, 63, 67, 69, 70, 74, 76, 77, 86, 87, 88, 89, 90, 91, 92, 93, 94, 106, 108, 117, 135, 157, 158, 159, 160, 163, 172, 175, 178, 190, 192, 197, 208, 209, 212, 214, 215, 217, 218, 232, 235, 271 | substituídas (nada a construir; ver a linha que as substitui) |
 | C1 | feito |
+| 330, 331, 332, 333, 346 (dados), 348, 350, 351, 352, 353, 354, 355, 356, 357 (dados) | U-MD1a (`U-MD1a_go.md`) |
+| 282, 283, 289, 337, 338, 340 (ecrã), 349 (porta das eras) | U-MD4 |
+| 339 | U-MD5 |
+| 281, 286 | U-MD6 |
+| 287, 288, 343, 347 (Mini), 357 (Editor «New look…») | U-MD7 |
+| 345 (pele) | U-MD8 |
+| 358 | U-MD9 (+ lugar na barra no U-MD15) |
+| 340 (doca) | U-MD10 |
+| 346 (listas) | U-MD4, U-MD12 |
+| 284, 342 | U-MD3 |
+| 285, 334, 341, 345 (ícone) | U-MD2 |
+| 347 (peças do Guia) | U-MD15 |
+| 335, 336 | todas as peles (regra) |
+| 344 | LY-MD 2b (estudo; a escolha entra no U-MD6) |
+| 359 | registo (casas corrigidas) |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.

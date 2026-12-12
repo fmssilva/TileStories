@@ -144,3 +144,8 @@ round-close + ID checklist + visual-walk table + the move's file table (from →
 
 ## LY-MD notes
 - The Mini in the world has no print (doc final g): its seat on the dock is the DC round (MD-260·2, U-MD15).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-343 (chapter names on the time line optional: only the marks when they do not fit; the name shows on touch; `SegmentBarRule`), MD-347 (Mini and small panels checked against the built DC pieces: `TsMini` + `CardMiniFace`, the Guide button always present, before the skin), MD-355 (`length` feeds «0:55» and the head), MD-288 («Words», never «CC», on audio).
+- **Dev 12 Dec (MD-328 b + MD-357):** an animation's preset and styles are Wall Life look ids. 5.1 an animation › Effect preset = a picker of the Wall Life library's looks + **«New look…»**: it creates a new `EffectDefinition` in the Wall Life library (today `wall-life.json › looks`, 5.2 Media looks; Undo one step), then picks it; never a copy or override inside the record. New animation elements or tokens a look needs go through Wall Life / the App tab, not the item. Calm and Reduce Motion = the look's `calm` / `reduced` forms (`animation.calm` is gone).
+- Tests add: `MediaAnimationLookRowsTests` (New look writes one look to the library, the record holds only its id; a second record can pick it).

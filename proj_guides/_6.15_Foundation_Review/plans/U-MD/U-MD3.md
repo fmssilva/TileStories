@@ -282,3 +282,6 @@ round-close + ID checklist + visual-walk table + before/after card prints + prin
 
 ## LY-MD notes
 - MD-278: every head shows the switch; compare with the LY-MD prints, which restore it where the doc final's prints lost it.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- New lines here: MD-342 (buttons of the dock's lists and sections right-aligned), MD-337 (the filter row sticks flush to the main bar: the `TsSheet` head and the card's compact strip share the edge, no gap) as the page template's rule; MD-335/336 for the skin.

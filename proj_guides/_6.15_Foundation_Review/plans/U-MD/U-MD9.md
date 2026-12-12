@@ -122,3 +122,10 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD9/` + 
 
 ## LY-MD notes
 - `m16_ani_s` lacks the Guide in the bar (doc final j): the LY-MD print restores it.
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- **Dev 12 Dec, binding:** (1) Animate = a card block family placed after Media (MD-358; `BuiltInFamilies.Animate` after `media`; the bar position stays U-MD15). (2) MD-328 accepted (b): presets/styles = Wall Life looks; the wall's own animations = Wall Life uses. (3) A new item animation may create new looks, elements or tokens when that makes a better animation: always in the central Wall Life library, never inside the item; at once reusable by the wall and other media (MD-357).
+- **Editor:** 5.1 an animation › Effect preset (Wall Life look picker) + «New look…» (adds an `EffectDefinition` to the library, `wall-life.json › looks`; one Undo); Styles = more look ids; no Calm field (the look's `calm`/`reduced`). 5.2 Media looks lists the new look with «Used by N» (wall uses + animation records).
+- **Out of scope correction:** «Effect looks' authoring (Wall Life / 5.2, exists)» stays Wall Life's; this block only adds the «New look…» entry point that calls it.
+- **Open (to the Architect):** the developer said «App tab / Wall Life»; Unity keeps looks per wall (`wall-life.json`, WallDocumentScope.Wall) over a framework seed. Rec.: write to the wall's library now; an app-level look library is a Wall Life domain decision.
+- MD-346/352 previews of the Animate list rows (the look playing its preview range; Reduce Motion = still).

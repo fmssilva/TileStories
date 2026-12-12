@@ -106,3 +106,10 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD8/` + 
 
 ## LY-MD notes
 - The 30 % stage is judged on sunlit and shaded walls in the LY-MD prints (contrast of the commands' plate, not of the stage).
+
+## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
+- **Data replaced (MD-331, 332, 350, 351, 356):** this packet's `panorama {room, north, links[], points[], plan}` and record-level `parts[]` read now as the U-MD1a record: `model {entry_view, size_m, stands, parts[] {id, name, nodes, color, text, opens, when}, points[] (MediaPoint), tour {stops[] {part, point, view}}}` and `panorama {name, group, order, entry_view, north, links, points}`; a 360's spot and date = the record's `spot` / `when`. No room, no floor; the visitor's label «{group} · {n} of {count}» with the app word «views» (8.2), never «rooms».
+- The «[!] U-MD1 gap» above is closed by U-MD1a (nodes, color, text are in the record).
+- The mini-plan (`PanoramaPlanRule`) reads the group's views by `order` and `spot`; `plan {file, box}` is not in U-MD1a: add it here only if the R1 `12_360` mini-plan needs a drawn plan (a new MD line then).
+- `start_heading` of the panorama_360 block moves to `panorama.entry_view` (one home, MD-350) in this block's move step; the 3D's «Media inside» points + Tour (DC-30/34) = `model.points` + `model.tour` (MD-351).
+- `size_m` + `stands` feed U-MD10's 3D in the world (real scale; ground · wall · float). MD-345 icon from U-MD2.
