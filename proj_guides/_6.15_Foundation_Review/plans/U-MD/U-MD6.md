@@ -161,3 +161,8 @@ round-close + ID checklist + visual-walk table + merge before/after prints + `Me
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-353 `focus` (every crop of the frame and the tiles keeps it), `alt` (screen-reader words of the frame); the head's «type · date» (MD-281) from `MediaWhenRule` (MD-348).
 - MD-343 (section names on the video/audio time line optional) is U-MD7's (MD-359).
+
+## Update 12 Dec (5) · Média lead (MD18/MD19 approved; the split; MD-520..530; binding over this packet where they differ)
+- **U-MD6a engine (`U-MD6a_go.md`, Opus, after U-MD8a):** `MediaItemState` per level, `KindCommandsRule` + `CommonSlotsRule` (ids only; MD-475/476 replace the one-line `CommandRowsRule` idea of MD-253), single_opens, `MediaService.Follow` + `MediaTrailRule` (MD-514 D, 516, 517), `MediaMissing` (MD-488), `PointTapRule` (MD-484/485, `point_label` = entry), voice in `PlaybackRule` (MD-506), `SeeThroughRule`, `FullViewRule` (+ `item.full_controls_s`), `ItemFrameRule`, `InviteBlocksRule`, `ZoomPanRule` → Media.
+- **U-MD6b skin (after LY-MD + MD20):** this packet's Skin A/B steps and walk, MD18 looks (two floors, Panel bar, chevrons, labels, entry card), Coming soon, crumb + path list looks, the before/after move run (MD-303), the `MediaFrame`/`TsMediaFrame` and `ZoomPanSurface`/`PinchRule` merges, tablet 60 %.
+- Superseded here: «one row when they fit» (MD-253 → MD-475); the info button (not in MD-476's base); the head's wall switch stays per U-MD3.

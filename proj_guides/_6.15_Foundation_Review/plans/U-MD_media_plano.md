@@ -143,4 +143,8 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 453-459 | U-MD16b (como construído, d1021ca) |
 | 460-465 | U-MD4a (como construído, 970ac03; TI-06 no Tempo) |
 | 466-474 | U-MD8a (`U-MD8a_go.md`); U-MD8b = a pele do U-MD8 |
+| 475-492 | MD18 (aceite 12 dez noite) → U-MD6a (motor: 476 lugares, 484/485 toque, 488 estado) + U-MD6b/2b peles; 492 → Tempo |
+| 493-498 | U-MD8a (Arquiteto/como planeado) |
+| 499-519 | MD19 (aceite; 514 → opção D, 515 desenho do MD20) → U-MD6a (506 motor, 514-518 dados) + U-MD15 (Guia) + U-MD6b |
+| 520-530 | U-MD6a (`U-MD6a_go.md`); U-MD6b = a pele do U-MD6 |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.

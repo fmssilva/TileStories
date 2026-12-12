@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..474; next free MD-475). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..530; next free MD-531). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (12 Dec)
 | Block | Status | Brief / next | Model |
@@ -14,7 +14,7 @@ Law: `decisions/media.md` (MD-01..474; next free MD-475). Plan: `../U-MD_media_p
 | U-MD16b points & links · Editor | built + committed d1021ca (MD-453..459) | — | Sonnet |
 | U-MD4a gallery · engine | built + committed 970ac03 (MD-460..465; TI-06 in time.md) | — | Sonnet |
 | U-MD8a 3D/360 · engine | **brief ready** `U-MD8a_go.md` (MD-466..474): entry views, parts, tour, 360 groups, cone, one equirect maths, 5.1 rows | Architect launch | Sonnet |
-| U-MD6a item frame · engine | after MD18 (buttons per kind would be reworked) | brief after MD18 | Sonnet/Opus |
+| U-MD6a item frame · engine | **brief ready** `U-MD6a_go.md` (MD-520..530): item state, buttons per kind (ids), single_opens, Follow + MediaTrailRule, Missing, point tap, voice in PlaybackRule, 4 pure rules, ZoomPanRule move, 2 kit rows | after U-MD8a (HasTour; both edit EditorIndex) | Opus |
 | U-MD3b pages · skin | waits LY-MD 2b validation (MD-387..393) + MD17 («not found» in PageView) | brief after 3a + validation | Opus |
 | U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
 | U-MD5 Timeline | packet + MD-339 | after U-MD4 | Sonnet |
@@ -103,3 +103,5 @@ Law: `decisions/media.md` (MD-01..474; next free MD-475). Plan: `../U-MD_media_p
 - U-MD16a done (9e4fca1, MD-430..436); U-MD16b_go.md + U-MD4a_go.md written; media.md MD-437..; plan trace + U-MD4.md update.
 - U-MD16b done (d1021ca, MD-453..459), U-MD4a done (970ac03, MD-460..465, TI-06); skins U-MD2b/3b/4b wait MD18 + LY-MD; U-MD8a_go.md written (MD-466..474); U-MD6a after MD18.
 - Carry-overs: MD-458 closed by U-MD8a (Card EquirectRule delegates); MD-459 stacked Points & links layout waits the developer's confirmation; Time domain TI-06 (empty axis in Fits).
+- MD18/MD19 approved (0ae76cf; dev «what I do not comment is approved»); U-MD6a_go.md written (MD-520..530). MD-515 list look = MD20; MD-501/506 Guide parts → U-MD15.
+- Name clash found: `MediaPathRule` exists (Services, asset paths) → trail = `MediaTrailRule` (MD-521).
