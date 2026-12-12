@@ -108,7 +108,7 @@ namespace TileStories.Editor
         // A popup's menu cannot be clicked from a test; everything after the pick is the window's own path
         internal static Func<string, string> PopupPickForTest;
 
-        private static string PopupTestPick(string label)
+        internal static string PopupTestPick(string label)
         {
             var e = Event.current;
             if (PopupPickForTest == null || e == null || e.type == EventType.Layout || e.type == EventType.Repaint) return null;

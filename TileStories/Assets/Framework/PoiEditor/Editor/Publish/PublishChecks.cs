@@ -79,7 +79,7 @@ namespace TileStories.Editor
             foreach (var node in index.AllNodes())
                 foreach (var row in EditorIndex.AllRows(node.Rows).Where(r => r.CheckGroup == group))
                 {
-                    var line = new PublishLine { RowId = row.Id, Name = row.Name, NodeNumber = node.Number, NodeName = node.Name, Severity = row.CheckSeverity };
+                    var line = new PublishLine { RowId = row.Id, Name = row.CheckLine != "" ? row.CheckLine : row.Name, NodeNumber = node.Number, NodeName = node.Name, Severity = row.CheckSeverity };
                     if (!checks.TryGetValue(row.Id, out var check) || documents?.Config == null) line.State = PublishLine.States.NotChecked;
                     else
                     {

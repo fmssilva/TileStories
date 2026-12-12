@@ -51,27 +51,90 @@ namespace TileStories.Editor
             return RegionLookupRule.Missing(string.IsNullOrWhiteSpace(known) ? "a detail" : known);
         }
 
-        // Draw the picker on a row: the popup and the Play button; returns the target (changed only by a pick)
-        public static string Draw(string label, string target, string known, IReadOnlyList<Option> options, Action<string> play, bool canPlay)
+        // One thing a point can open (MD-440): its path (absolute, without a section: what is written), the label the 7.5 table gives it,
+        // and its place in the menu ("<place name>/<label>"; the home place first)
+        public readonly struct Target
         {
-            var list = options.ToList();
-            string key = Bare(target);
-            int at = list.FindIndex(o => o.Path == key);
-            var shown = list.Select(o => o.Name).ToList();
-            if (at < 0 && !string.IsNullOrWhiteSpace(target)) { shown.Insert(0, Label(list, target, known)); at = 0; }
-            else if (at < 0) { shown.Insert(0, list.Count == 0 ? None : "(pick a detail)"); at = 0; }
-            int offset = shown.Count - list.Count;
-            string result = target;
-            using (new EditorGUILayout.HorizontalScope())
+            public readonly string Path, Label, Menu;
+            public Target(string path, string label, string menu) { Path = path; Label = label; Menu = menu; }
+        }
+
+        public const string NothingText = "(nothing: a label only)";
+        // What a test's pick answers for «(nothing: a label only)» (a null answer is no pick)
+        public const string NothingKey = "(nothing)";
+
+        // The wall's 7.5 targets (what the guide can show) of every place with a card, the home place's first, each by name. A name's
+        // «/» reads « - » (a menu path splits on it); a label that two targets of a place share is led by its parent's
+        public static List<Target> Targets(WallConfigData config, IReadOnlyList<MediaRecord> media, string home)
+        {
+            var list = new List<Target>();
+            var places = (config?.pois ?? new List<POIData>()).Where(p => p?.card?.blocks != null && p.card.blocks.Count > 0).ToList();
+            string homeId = ShowTarget.Parse(home)?.FirstOrDefault().Id ?? "";
+            places = places.Where(p => p.id == homeId).Concat(places.Where(p => p.id != homeId)).ToList();
+            var registry = AppShowTargets.Build(() => config?.pois, () => config?.card_settings, () => media);
+            foreach (var place in places)
             {
-                int picked = EditorGUILayout.Popup(label, at, shown.ToArray());
-                if (picked != at && picked >= offset) result = list[picked - offset].Path;
-                using (new EditorGUI.DisabledScope(!canPlay || at < offset))
-                    if (GUILayout.Button(EditorGUIUtility.TrIconContent("PlayButton", canPlay ? RegionDrawer.PlayTip : RegionDrawer.PlayNeedsPlayMode),
-                            EditorStyles.miniButton, GUILayout.Width(28f)))
-                        play?.Invoke(result);
+                var rows = registry.List(place.id, int.MaxValue);
+                var names = rows.ToDictionary(r => r.Path, r => GuideShowRows.Label(r), StringComparer.Ordinal);
+                var seen = rows.GroupBy(r => GuideShowRows.Label(r)).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
+                string menu = Clean(MediaRecordRows.PlaceName(place));
+                foreach (var row in rows)
+                {
+                    string label = GuideShowRows.Label(row), shown = label;
+                    int cut = row.Path.LastIndexOf('/');
+                    if (seen.Contains(label) && cut > 0 && names.TryGetValue(row.Path.Substring(0, cut), out var parent)) shown = parent.Trim() + " › " + label;
+                    list.Add(new Target(Bare(row.Path), label, menu + "/" + Clean(shown)));
+                }
             }
-            return result;
+            return list;
+        }
+
+        private static string Clean(string name) => (name ?? "").Replace("/", " - ");
+
+        // A path read under `home` and without its section: what a point's opens is written as and compared by
+        public static string Absolute(string opens, string home) => Bare(ShowTarget.Absolute(opens, home));
+
+        // What the closed menu reads for a point's opens: the target's label, «(nothing: a label only)», or «<word> (missing)» when it
+        // is not in the list (`lead` goes in front: the warning mark)
+        public static string Label(IReadOnlyList<Target> targets, string opens, string home, string lead = "")
+        {
+            if (string.IsNullOrWhiteSpace(opens)) return NothingText;
+            string key = Absolute(opens, home);
+            foreach (var t in targets ?? Array.Empty<Target>()) if (t.Path == key) return lead + t.Label;
+            return lead + RegionLookupRule.Missing("a target");
+        }
+
+        // The menu button of «Opens»: the closed label, and the menu of every target (grouped by place). Returns the path picked, "" for
+        // «nothing», null when nothing was picked (a menu answers on a later event; a test answers through PopupPickForTest)
+        public static string Draw(string shown, string opens, string home, IReadOnlyList<Target> targets, string testLabel, float width, out Rect at)
+        {
+            string key = ShowTarget.Absolute(opens, home);
+            if (GUILayout.Button(new GUIContent(shown, shown), EditorStyles.popup, GUILayout.Width(width), GUILayout.ExpandWidth(false)))
+            {
+                var menu = new GenericMenu();
+                menu.AddItem(new GUIContent(NothingText), string.IsNullOrWhiteSpace(opens), () => Answer(testLabel, ""));
+                foreach (var t in targets)
+                {
+                    string path = t.Path;
+                    menu.AddItem(new GUIContent(t.Menu), Bare(key) == path, () => Answer(testLabel, path));
+                }
+                menu.ShowAsContext();
+            }
+            at = GUILayoutUtility.GetLastRect();
+            var e = Event.current;
+            if (e.type == EventType.Layout || e.type == EventType.Repaint) return null;
+            string test = POIEditorToolWindow.PopupTestPick(testLabel);
+            if (test != null) return test == NothingKey ? "" : targets.Any(t => t.Path == test) ? test : null;
+            return _answers.Remove(testLabel, out var answer) ? answer : null;
+        }
+
+        // A menu's pick, held until the window's next event reads it
+        private static readonly Dictionary<string, string> _answers = new Dictionary<string, string>();
+
+        private static void Answer(string label, string path)
+        {
+            _answers[label] = path;
+            EditorWindow.focusedWindow?.Repaint();
         }
 
         // A path without its section ("poi:x/s:media/b:y/m:0/d:z" -> "poi:x/b:y/m:0/d:z"): a cue names the block, not where the nav puts it

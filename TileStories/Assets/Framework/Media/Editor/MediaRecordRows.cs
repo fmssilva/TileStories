@@ -118,7 +118,8 @@ namespace TileStories.Editor
             bool picture = kind == MediaRecordKinds.Picture, timed = kind == MediaRecordKinds.Video || kind == MediaRecordKinds.Audio;
             switch (rowId.StartsWith(P) ? rowId.Substring(P.Length) : rowId)
             {
-                case "focus": case "now": case "details": return picture;
+                case "focus": case "now": return picture;
+                case "points-and-links": return picture || timed || kind == MediaRecordKinds.Panorama || kind == MediaRecordKinds.Model;
                 case "chapters": case "transcript": case "length": return timed;
                 case "image-of-the-audio": return kind == MediaRecordKinds.Audio;
                 case "preview": return kind == MediaRecordKinds.Video;
@@ -279,41 +280,6 @@ namespace TileStories.Editor
                 + string.Join(", ", blocks.Select(b => EditorRowDrawers.NameOf(b.kind ?? ""))));
         }
 
-        // Details: the region drawer (3.3.6's, unchanged) on the record's own picture
-        [EditorRow(P + "details")]
-        private static void DrawDetails(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            if (!(R(ctx) is MediaRecord r)) return;
-            var media = ctx.Documents?.Items(WallRegistrations.Media);
-            var settings = ctx.Documents?.Config?.card_settings;
-            var picture = string.IsNullOrEmpty(r.file) ? null
-                : POIEditorToolWindow.MediaAssetFor(r.file, settings?.media_resources_path, MediaKind.Image, settings?.default_media_library_resources_path) as Texture;
-            int count = r.regions?.Count ?? 0;
-            if (picture == null || media == null)
-            {
-                EditorRowDrawers.Passive(row, count + " details (the picture is not in this project)");
-                return;
-            }
-            POIEditorToolWindow.DrawReadOnlyField(row.Name, count == 0 ? "None yet: drag a box on the picture" : count + " details", row.Help);
-            RegionDrawer.Draw(new RegionDrawer.Host
-            {
-                Picture = picture,
-                Key = RegionLookupRule.Key(r.file),
-                Regions = r.regions,
-                Add = rect =>
-                {
-                    r.regions ??= new List<MediaRegion>();
-                    var region = new MediaRegion { id = RegionRectRule.NewId(r.regions.Select(x => x?.id)), rect = RegionRectRule.Stored(rect) };
-                    r.regions.Add(region);
-                    return region;
-                },
-                Languages = ctx.Languages ?? new List<string>(),
-                CanPlay = false,
-                Indent = EditorGUI.indentLevel * 15f,
-                Nest = 16f,
-            });
-        }
-
         [EditorRow(P + "model")]
         private static void DrawModel(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -378,8 +344,17 @@ namespace TileStories.Editor
         // The sets that hold a record: each place's (its own list or its card's media), then the wall's
         public static List<(string Name, string Node)> UsesOf(WallDocumentSet docs, MediaRecord r)
         {
-            var uses = new List<(string Name, string Node)>();
-            if (docs?.Config == null || r == null) return uses;
+            var uses = PlacesOf(docs, r).Select(poi => (PlaceName(poi), "3.3")).ToList();
+            var kit = docs?.Records.TryGetValue(MediaRegistrations.Kit.Id, out var held) == true ? held as MediaKitDocument : null;
+            if (r != null && !string.IsNullOrEmpty(r.id) && (kit?.set?.items?.Contains(r.id) ?? false)) uses.Add(("The whole wall", "3.1.8"));
+            return uses;
+        }
+
+        // The places whose set holds a record, in the wall's order (each place's own list or its card's media)
+        public static List<POIData> PlacesOf(WallDocumentSet docs, MediaRecord r)
+        {
+            var places = new List<POIData>();
+            if (docs?.Config == null || r == null) return places;
             var media = docs.Items(WallRegistrations.Media);
             string key = KeyOf(r);
             foreach (var poi in docs.Config.pois ?? new List<POIData>())
@@ -387,14 +362,19 @@ namespace TileStories.Editor
                 if (poi == null) continue;
                 var set = PlaceMediaSource.Set(poi, media, CardMediaFilesRule.Files(poi, docs.Config.card_settings, BlockRegistry.Shared));
                 if (set.Items.Any(x => KeyOf(x) == key || (string.IsNullOrEmpty(r.id) && RegionLookupRule.Key(x.file) == RegionLookupRule.Key(r.file))))
-                    uses.Add((PlaceName(poi), "3.3"));
+                    places.Add(poi);
             }
-            var kit = docs.Records.TryGetValue(MediaRegistrations.Kit.Id, out var held) ? held as MediaKitDocument : null;
-            if (!string.IsNullOrEmpty(r.id) && (kit?.set?.items?.Contains(r.id) ?? false)) uses.Add(("The whole wall", "3.1.8"));
-            return uses;
+            return places;
         }
 
-        private static string PlaceName(POIData poi)
+        // A record's home (MD-441): the first place, in the wall's order, whose set holds it ("poi:<id>"); none = "" (it needs a place)
+        public static string HomeOf(WallDocumentSet docs, MediaRecord r)
+        {
+            var first = PlacesOf(docs, r).FirstOrDefault();
+            return first == null ? "" : ShowTarget.Child("", ShowTarget.Place, first.id ?? "");
+        }
+
+        public static string PlaceName(POIData poi)
         {
             string name = PlaceText.Name(poi, WordAt.Author);
             return string.IsNullOrEmpty(name) ? "A place with no name" : name;

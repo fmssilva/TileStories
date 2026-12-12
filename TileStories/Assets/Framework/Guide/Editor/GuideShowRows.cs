@@ -41,11 +41,14 @@ namespace TileStories.Editor
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     GUILayout.Space(16 + depth * 14);
-                    GUILayout.Label(r.Name + "  (" + r.Kind + ")", GUILayout.ExpandWidth(true));
+                    GUILayout.Label(Label(r), GUILayout.ExpandWidth(true));
                     if (GUILayout.Button("›", GUILayout.Width(24))) ctx.SelectNode(home);
                 }
             }
         }
+
+        // A target's name as people read it: «The tower  (detail)» (the table and 5.1's Opens menu read this one label)
+        public static string Label(ShowTargetRegistry.Row r) => r.Name + "  (" + r.Kind + ")";
 
         // The rows the table lists for a place of this wall (the list_targets contract)
         public static List<ShowTargetRegistry.Row> Rows(WallConfigData config, string place, IReadOnlyList<MediaRecord> media = null) =>

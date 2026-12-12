@@ -51,7 +51,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("built (part)", index.AllNodes().Single(n => n.Number == "1.5").Shown, "1.5 reads built (part)");
             Assert.AreEqual("built", index.AllNodes().Single(n => n.Number == "9.2").Shown, "9.2 Content reads built (M3k)");
             Assert.AreEqual("built (part)", index.AllNodes().Single(n => n.Number == "9.7").Shown, "9.7 Before a build reads built (part) (U-DC19)");
-            Assert.IsTrue(index.TabOf("publish").Nodes.Where(n => n.Number != "9.2" && n.Number != "9.7").All(n => n.Shown == "planned"), "tab 9's other nodes read planned");
+            Assert.AreEqual("built", index.AllNodes().Single(n => n.Number == "9.6").Shown, "9.6 Data checks reads built (U-MD16b)");
+            Assert.IsTrue(index.TabOf("publish").Nodes.Where(n => n.Number != "9.2" && n.Number != "9.6" && n.Number != "9.7").All(n => n.Shown == "planned"), "tab 9's other nodes read planned");
         }
     }
 }

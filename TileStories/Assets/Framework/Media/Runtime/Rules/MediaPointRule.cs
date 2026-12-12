@@ -64,6 +64,17 @@ namespace TileStories.Media
             return (Mathf.Min(t[0], t[1]), Mathf.Max(t[0], t[1]));
         }
 
+        // A 360's point on its equirectangular picture (the same convention as Card's EquirectRule: the middle of the picture is yaw 0 /
+        // pitch 0, a picture twice as wide as it is tall): the direction a picture point (x left to right, y TOP to bottom, both 0-1)
+        // looks at, in degrees to 1 decimal, and back
+        public static (float Yaw, float Pitch) DirectionOf(Vector2 uv) =>
+            (Round1((Mathf.Clamp01(uv.x) - 0.5f) * 360f), Round1((0.5f - Mathf.Clamp01(uv.y)) * 180f));
+
+        public static Vector2 UvOf(float yaw, float pitch) =>
+            new Vector2(Mathf.Repeat(yaw / 360f + 0.5f, 1f), Mathf.Clamp01(0.5f - pitch / 180f));
+
+        private static float Round1(float v) => Mathf.Round(v * 10f) / 10f;
+
         // A new 3D/360 point's id: "p" + 6 hex, none of the record's point ids nor an id any of its opens names (a deleted point's id
         // is never given again, so a link that still names it stays broken instead of landing on another point)
         public static string NewId(MediaRecord record, Func<string> random = null)

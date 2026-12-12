@@ -65,10 +65,11 @@ namespace TileStories.Services
             if (segments == null) return (new List<ShowNode>(), (path ?? "").Trim(), error);
             if (segments.Count > 0 && !ShowTarget.IsRoot(segments[0].Prefix))
             {
-                var root = ShowTarget.Parse(here);
-                if (root == null || root.Count == 0 || !ShowTarget.IsRoot(root[0].Prefix))
+                // - the one relative-path reading (ShowTarget.Absolute): still no root = nothing in view to read it under
+                var read = ShowTarget.Parse(ShowTarget.Absolute(path, here));
+                if (read == null || read.Count == 0 || !ShowTarget.IsRoot(read[0].Prefix))
                     return (new List<ShowNode>(), segments[0].ToString(), "\"" + path + "\" needs a place: nothing is in view");
-                segments.Insert(0, root[0]);
+                segments = read;
             }
             return Walk(segments);
         }

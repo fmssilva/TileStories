@@ -12763,16 +12763,32 @@
          "mark": "new (MD-101, U-MD1b)"
         },
         {
-         "id": "library.all-media.details",
-         "name": "Details",
+         "id": "library.all-media.points-and-links",
+         "name": "Points & links",
          "kind": "row",
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "The parts of a picture the guide can show: drag a box on it, name it in each language.",
-         "block": "U-MD1b",
-         "mark": "new (DC-212, U-MD1b)",
-         "data": "D.media[].regions"
+         "help": "Every point of this media and what each opens: drag a box or click a point on the picture, click a direction on a 360. A point that opens nothing is a label.",
+         "block": "U-MD16b",
+         "mark": "MD-412, U-MD16b (was Details)",
+         "data": "D.media[].regions · panorama.points · model.points",
+         "check": {
+          "group": "9.6",
+          "severity": "warn",
+          "line": "Broken links"
+         }
+        },
+        {
+         "id": "library.all-media.linked-from",
+         "name": "Linked from",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Read only: every point on this wall that opens this media or one of its points, each a link to it.",
+         "block": "U-MD16b",
+         "mark": "MD-404, U-MD16b"
         },
         {
          "id": "library.all-media.model",
@@ -12781,7 +12797,7 @@
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "Read only here: its entry view, size, how it stands, its parts and points (edited with the 3D page).",
+         "help": "Read only here: its entry view, size, how it stands and its parts (edited with the 3D page); its points are in Points & links.",
          "block": "U-MD1b",
          "mark": "new (MD-332, U-MD1b)"
         },
@@ -12792,7 +12808,7 @@
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "Read only here: its name, group, entry view, links and points (edited with the 360 page).",
+         "help": "Read only here: its name, group, entry view and ways on (edited with the 360 page); its points are in Points & links.",
          "block": "U-MD1b",
          "mark": "new (MD-331, U-MD1b)"
         },
@@ -17439,7 +17455,7 @@
      "sub": "the validator's findings by name, errors then warnings; the config checks",
      "help": "Stores nothing: each line is a state, a count and Go to › its home (the home row's check).",
      "block": "M2c",
-     "shown": "planned",
+     "shown": "built",
      "data": [],
      "unity": "PoiEditor/Editor/Publish (generated from the rows' check)",
      "test": "its lines resolve to their homes (render_index.py)",
@@ -19328,16 +19344,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 909,
+  "rows": 910,
   "rowsAddedFromLog": 96,
-  "decided": 805,
+  "decided": 806,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
   "shown": {
-   "built": 34,
+   "built": 35,
    "built (part)": 28,
-   "planned": 35,
+   "planned": 34,
    "later": 6,
    "LAB": 3
   },

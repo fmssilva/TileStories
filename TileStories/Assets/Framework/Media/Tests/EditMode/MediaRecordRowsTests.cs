@@ -64,8 +64,10 @@ namespace TileStories.Editor.Tests
         {
             var picture = new MediaRecord { kind = MediaRecordKinds.Picture };
             var audio = new MediaRecord { kind = MediaRecordKinds.Audio };
-            Assert.IsTrue(MediaRecordRows.Serves("library.all-media.details", picture));
-            Assert.IsFalse(MediaRecordRows.Serves("library.all-media.details", audio));
+            Assert.IsTrue(MediaRecordRows.Serves(MediaPointRows.PointsRow, picture));
+            Assert.IsTrue(MediaRecordRows.Serves(MediaPointRows.PointsRow, audio), "points and links serve photo, video, sound, 360 and 3D");
+            Assert.IsFalse(MediaRecordRows.Serves(MediaPointRows.PointsRow, new MediaRecord { kind = MediaRecordKinds.Animation }));
+            Assert.IsTrue(MediaRecordRows.Serves(MediaPointRows.LinkedFromRow, audio), "linked from serves every kind");
             Assert.IsTrue(MediaRecordRows.Serves("library.all-media.transcript", audio));
             Assert.IsTrue(MediaRecordRows.Serves("library.all-media.image-of-the-audio", audio));
             Assert.IsFalse(MediaRecordRows.Serves("library.all-media.preview", audio), "a preview is a video's");

@@ -416,33 +416,26 @@ namespace TileStories.Editor
 
             int item = BlockMediaRule.Images(block).IndexOf(RegionLookupRule.Key(stored));
             string place = poi.id, blockKey = block.key;
-            RegionDrawer.Draw(new RegionDrawer.Host
+            var host = MediaPointRows.HostFor(Documents, record, () =>
             {
-                Picture = picture,
-                Key = RegionLookupRule.Key(stored),
-                Regions = record?.regions,
-                Add = rect =>
-                {
-                    var r = RegionLookupRule.RecordOf(media, stored);
-                    if (r == null)
-                        media.Add(r = new MediaRecord { id = RegionLookupRule.NewRecordId(media, place), file = RegionLookupRule.Key(stored) });
-                    var region = new MediaRegion { id = RegionRectRule.NewId(r.regions.Select(x => x?.id)), rect = RegionRectRule.Stored(rect) };
-                    r.regions.Add(region);
-                    return region;
-                },
-                Languages = WallLanguageRule.Codes(_config.langs) ?? new List<string>(),
-                CanPlay = Application.isPlaying && item >= 0,
-                Play = region => ShowDetailOnGameView(RegionLookupRule.Path(place, blockKey, item, region.id)),
-                Indent = indent + IndentStepPixels,
-                Nest = IndentStepPixels,
-            });
+                var r = RegionLookupRule.RecordOf(media, stored);
+                if (r == null) media.Add(r = new MediaRecord { id = RegionLookupRule.NewRecordId(media, place), file = RegionLookupRule.Key(stored) });
+                return r;
+            }, MediaPointRule.Home.Regions, ShowTarget.Child("", ShowTarget.Place, place), WallLanguageRule.Codes(_config.langs) ?? new List<string>());
+            host.Picture = picture;
+            host.Key = RegionLookupRule.Key(stored);
+            host.CanPlay = Application.isPlaying && item >= 0;
+            host.Play = point => ShowOnGameView(RegionLookupRule.Path(place, blockKey, item, point.id));
+            host.Indent = indent + IndentStepPixels;
+            host.Nest = IndentStepPixels;
+            RegionDrawer.Draw(host);
         }
 
-        // The guide's show action on the running app: the card at the picture, the mark on the detail (a path that does not resolve says why)
-        private static void ShowDetailOnGameView(string path)
+        // The guide's show action on the running app: the card at the picture, the mark on the detail or the target (a path that does not resolve says why)
+        internal static void ShowOnGameView(string path)
         {
             if (TileStories.Guide.GuideActions.ShowPath(path, "", out string why)) return;
-            EditorNotice.Queue("The detail cannot be shown", "The running app could not show it" + (string.IsNullOrEmpty(why) ? "." : ": " + why));
+            EditorNotice.Queue("The target cannot be shown", "The running app could not show it" + (string.IsNullOrEmpty(why) ? "." : ": " + why));
         }
     }
 }

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 909 rows (805 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 34 built, 28 built (part), 35 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 910 rows (806 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -123,7 +123,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, built (part)) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, built (part)) · 7.1.4 Manner and moments (M5, built (part)) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
-- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, built (part))
+- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, built) · 9.7 Before a build (M2c, built (part))
 
 ### 4.0.1 · Each tab's first line
 
@@ -1916,9 +1916,10 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 | › Image of the audio | decided | `D.media[].audio_picture` | `ml:all` | What a sound shows while it plays: the playing effect, a picture, a carousel or a silent video. |
 | › Preview | decided | `D.media[].preview` | `ml:all` | Its cover picture and the stretch its moving preview plays in lists (seconds; degrees of the turn for 3D and 360). Empty: the framework's. |
 | › About (read only) | decided |  | `ml:all` | Read only here: the blocks its About panel shows, in the author's order. |
-| › Details | decided | `D.media[].regions` | `ml:all` | The parts of a picture the guide can show: drag a box on it, name it in each language. |
-| › 3D model (read only) | decided |  | `ml:all` | Read only here: its entry view, size, how it stands, its parts and points (edited with the 3D page). |
-| › 360 view (read only) | decided |  | `ml:all` | Read only here: its name, group, entry view, links and points (edited with the 360 page). |
+| › Points & links | decided | `D.media[].regions · panorama.points · model.points` | `ml:all` | Every point of this media and what each opens: drag a box or click a point on the picture, click a direction on a 360. A point that opens nothing is a label. *Publish 9.6 (warn).* |
+| › Linked from (read only) | decided |  | `ml:all` | Read only: every point on this wall that opens this media or one of its points, each a link to it. |
+| › 3D model (read only) | decided |  | `ml:all` | Read only here: its entry view, size, how it stands and its parts (edited with the 3D page); its points are in Points & links. |
+| › 360 view (read only) | decided |  | `ml:all` | Read only here: its name, group, entry view and ways on (edited with the 360 page); its points are in Points & links. |
 | › **Animation** | decided |  | `ml:all` |  |
 | › › Effect preset (read only) | decided |  | `ml:all` | Read only here: the look it plays, one of this wall's Wall Life looks, by name. |
 | › › New look... (button) | decided |  | `ml:all` | Comes with Animate (U-MD9): creates the look in this wall's Wall Life library. |
@@ -2652,7 +2653,7 @@ Stores nothing: each line is a state, a count and Go to › its home (the home r
 
 Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M2c · **Shown:** built
 - **Parts, in order:** `pub:data-checks` Data checks (new; M2c)
 - **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
 - **Test:** its lines resolve to their homes (render_index.py)

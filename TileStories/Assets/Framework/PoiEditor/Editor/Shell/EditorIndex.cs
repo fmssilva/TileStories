@@ -91,6 +91,8 @@ namespace TileStories.Editor
             public string Help, Kind, Block, Data, Field, Source, Cell, Shows;
             // Its `check`: the Publish node that lists it ("9.2", "" = none) and its severity ("warn", "blocks-build")
             public string CheckGroup = "", CheckSeverity = "";
+            // The name of its line on the Publish node when it is not the row's own ("Broken links" for 5.1's Points & links)
+            public string CheckLine = "";
             // The closed list typed in the index (empty: none, or `source` gives it)
             public readonly List<Option> Options = new List<Option>();
             // Null for a row with no range
@@ -215,6 +217,7 @@ namespace TileStories.Editor
             {
                 row.CheckGroup = Str(check, "group");
                 row.CheckSeverity = Str(check, "severity");
+                row.CheckLine = Str(check, "line");
             }
             if (o.Get("range") is JsonObject range)
                 row.Range = new Range { Min = Num(range, "min"), Max = Num(range, "max"), Step = Num(range, "step"), Unit = Str(range, "unit") };

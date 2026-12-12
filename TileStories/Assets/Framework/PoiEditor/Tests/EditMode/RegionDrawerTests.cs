@@ -94,16 +94,24 @@ namespace TileStories.Editor.Tests
         private static Rect RectOf(MediaRegion r) => RegionRectRule.Of(r);
 
         [UnityTest]
-        public IEnumerator ADrag_DrawsADetail_AsOneUndoStep_ThePressAloneDrawsNothing()
+        public IEnumerator ADrag_DrawsADetail_AsOneUndoStep_ThePressAloneDrawsAPoint()
         {
             yield return Open();
             Assert.IsFalse(_window.Unsaved, "drawing the Details writes nothing");
             Assert.IsEmpty(Media, "precondition: the wall has no media record");
             int steps = _window.UndoStepsLeft;
 
-            // - a press and let go without a drag: nothing
+            // - a press and let go without a drag on empty picture: a point = the 0.04 box centred on it (MD-438), one undo step
             yield return Drag(At(0.5f, 0.5f), At(0.5f, 0.5f), 0);
-            Assert.IsEmpty(Media, "a click draws nothing");
+            Assert.AreEqual(1, Regions.Count, "a click draws a point");
+            var click = RectOf(Regions[0]);
+            Assert.AreEqual((0.04f, 0.04f), (click.width, click.height), "the minimum box");
+            Assert.AreEqual(0.5f, click.center.x, 0.011f, "centred on the click");
+            Assert.AreEqual(0.5f, click.center.y, 0.011f);
+            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "the click is ONE undo step");
+            yield return _window.PressUndo();
+            Assert.IsEmpty(Media, "one Ctrl+Z takes the point and the record made with it away");
+            steps = _window.UndoStepsLeft;
 
             yield return Drag(At(0.2f, 0.3f), At(0.6f, 0.7f));
             Assert.AreEqual(1, Regions.Count, "one detail");
