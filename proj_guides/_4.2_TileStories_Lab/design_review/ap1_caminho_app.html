@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>AP1 · O caminho da app — maquetas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:28px 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:18px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:230px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:230px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.decl{margin:10px 0 0;font-weight:600;color:#1f6f43}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1ece2}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.old{color:#8a8378;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+.mf{border:3px solid #1f6f43;border-radius:16px;padding:6px 18px 18px;margin:18px 0 40px;background:#fbfaf7}
+.pend{display:inline-block;background:#1f6f43;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+img.mfw{width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.crops img{width:390px;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.18);display:block}.crops figure{margin:0 0 8px}.crops figcaption{max-width:390px}
+.dims{background:#fff;border:2px solid #1f6f43;border-radius:12px;padding:4px 16px 10px;margin:12px 0}.dims li b{color:#1f6f43}
+.warn{color:#b5651d;font-weight:600}.note{color:#5a5246;font-size:13.5px}
+</style></head><body><main>
+<h1>AP1 · O caminho da app — maquetas</h1>
+<p class="lead">O teu pedido de 12 dez: o histórico do caminho é da APP, não da Média (NB-60). O que é uma «página», qual é a raiz, quando o caminho aparece, um só dono, e o que muda noutros domínios. Já decidido e mantido: forma D (MD-539/544), lista «Your path history» a descer da cabeça (MD-540/541), ciclo apagado (MD-516), 20 linhas com o início fixo e só na sessão (MD-517), nomes longos (MD-518). Telemóvel ao alto · Premium claro · EN · M · peças da tab App (cabeça de página, List row, Button Secondary, véu) numa cópia limpa do Lab. ~8 min. NB-61..78.</p>
+
+<section class="mf" id="ap1"><h1><span class="pend">DECIDE AGORA</span>AP1 · O caminho da app</h1>
+<div class="dec"><b>O que decides aqui (tudo com recomendação):</b><ul>
+<li>O que entra no histórico → <b>Recomendado: uma linha por PÁGINA</b> (cabeça própria com título e ‹); Animate, Ecrã ‖ Parede, Full, um ponto, uma secção = estado da linha; o chat, os Minis, Definições = sobreposições (NB-61..63)</li>
+<li>A raiz → <b>Recomendado: A · a 1.ª página aberta a partir de uma base</b> (a parede, Explorar, Tu); de um On tap é sempre o cartão do lugar; o caminho diz o nome do lugar (NB-64..66)</li>
+<li>O Guia a navegar → <b>só a página onde aterra</b> é linha, «Azu showed you» (NB-67)</li>
+<li>Quando aparece → <b>depois de um salto</b> (link, o Guia, outro lugar); ‹ = uma linha; ✕ = volta à base (NB-68..71)</li>
+<li>Um só dono → <b>o router do AppShell</b> (`RouterRule.History` passa a linhas); a Média, o Cartão, Histórias e Jogos entregam páginas pela porta `IScreenRouter` (NB-72..74)</li>
+<li>Muda noutros domínios → <span class="warn">4 pontos precisam do teu OK</span>: MD-517 (secções da doca), CA-01 (‹ no cartão não-raiz), DC-179 (a mão), limpeza do `TakeoverView` (NB-78)</li></ul></div>
+
+<h2>1 · O que é uma linha · Versão recomendada</h2>
+<p><img class="mfw" src="ap1_caminho_app/ap1_lines.jpg" alt=""></p>
+<ul><li><b>Uma linha = uma página</b>: tem a sua cabeça (título, ‹) e substitui a anterior. Nunca o lugar (POI), o item ou o link em si: cada um conta só pela página que abre.</li>
+<li><b>O teu exemplo</b> (a mesma imagem: Animate → Compose → «on the wall»): <b>2 linhas</b> novas, não 5 — a página do item (com o Animate e a parede como estado) e o Compose (página-ferramenta, último nível, MD-114).</li>
+<li><b>A tua leitura confirmada:</b> Animate = estado (MD-114: nunca empilha) · Ecrã ‖ Parede = a mesma página em dois lugares (MD-226) · Compose = página própria → linha · cartão de outro lugar por link = linha.</li>
+<li><b>Uma correção</b>: as secções do cartão (barra, abas da doca, os botões About · Media · Stories · Games do On tap) são <b>estado</b> do cartão, como os separadores no iOS/Material (mudar de separador nunca é «voltar»). As «páginas da doca» do MD-517 passam a querer dizer o que se abre a partir de uma secção (item, história, bloco). <span class="warn">⚠ afina MD-517: precisa do teu OK.</span></li></ul>
+<table><tr><th>Coisa</th><th>No histórico</th><th>Porquê</th></tr>
+<tr><td>Cartão de um lugar (qualquer secção)</td><td><b>linha</b></td><td>uma página; a secção = estado (NB-62)</td></tr>
+<tr><td>Galeria · página do item · Compose</td><td><b>linha</b></td><td>cabeça própria (MD-114)</td></tr>
+<tr><td>Página de um bloco · termo · visualizador de imagem</td><td><b>linha</b></td><td>abrem por cima do cartão com ‹ (TakeoverView)</td></tr>
+<tr><td>Página de uma história · de um jogo</td><td><b>linha</b></td><td>páginas de Histórias/Jogos (planeadas)</td></tr>
+<tr><td>Álbum · Cidade de hoje</td><td><b>linha</b></td><td>páginas abertas de Tu / do mapa</td></tr>
+<tr><td>Cartão de outro lugar (por link ou pelo Guia)</td><td><b>linha</b></td><td>MD-517; um salto</td></tr>
+<tr><td>A parede (ecrã RA) · Explorar · Tu</td><td>base, nunca linha</td><td>os lugares da barra principal (NB-64)</td></tr>
+<tr><td>Animate · Ecrã ‖ Parede · Full · ponto · Partes · Tour 3D · secção · aba</td><td>estado</td><td>a mesma página vista de outra maneira</td></tr>
+<tr><td>Painel do Guia (Ask Azu) · Minis · Definições · estado RA · avisos · menus · a própria lista</td><td>sobreposição</td><td>flutuam e fecham de volta; o Back fecha-as primeiro (`RouterRule.Back`)</td></tr></table>
+
+<h3>O que cada linha guarda e o que volta</h3>
+<table><tr><th>Página</th><th>Estado guardado na linha</th><th>Volta como estava</th><th>Não volta (porquê)</th></tr>
+<tr><td>Cartão</td><td>secção, scroll, degrau (Peek/Half/Full)</td><td>tudo</td><td>—</td></tr>
+<tr><td>Galeria</td><td>filtro (tipos, período, ordem), scroll, colunas da pinça</td><td>tudo</td><td>—</td></tr>
+<tr><td>Página do item</td><td>ponto, degrau do painel, see-through (modo, valor), Animate ligado e qual, capítulo/tempo, 3D órbita + zoom + parte, 360 rumo + sala</td><td>tudo, <b>em pausa</b></td><td>a reprodução nunca recomeça sozinha (uma de cada vez, MD-506)</td></tr>
+<tr><td>Compose</td><td>o rascunho</td><td>o rascunho (sessão)</td><td>—</td></tr>
+<tr><td>História · jogo</td><td>capítulo (linha r:), scroll · passo do jogo</td><td>tudo</td><td>—</td></tr>
+<tr><td>Qualquer página</td><td>—</td><td>—</td><td><b>Ecrã ‖ Parede</b>: segue o último lugar usado (`PagePlaceRule.Open`, MD-226); não te tira da parede ao voltar</td></tr>
+<tr><td>Visita guiada</td><td>—</td><td>—</td><td><b>o passo da visita</b>: a visita já avançou; voltar a uma página antiga não a rebobina (o Mini da visita guarda o seu passo)</td></tr></table>
+<div class="dims"><ul>
+<li><b>Design:</b> nada novo; a lista mostra o tipo · de onde de cada linha («Print · 1662 · Azu showed you»).</li>
+<li><b>Editor:</b> só texto de leitura (secção Editor abaixo).</li>
+<li><b>Código:</b> uma linha = {ecrã, endereço ShowTarget, tipo, salto, de onde, estado}; mesma página = mesmo endereço (DC-211).</li>
+<li><b>Dados:</b> o estado vive na linha, em memória, só na sessão.</li></ul></div>
+<p class="decl">Recomendado: uma linha por página; secções = estado (NB-61..63).</p>
+
+<h2>2 · A raiz · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="ap1_caminho_app/ap1_card_root.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> A · A raiz: o cartão aberto do On tap (About). Sem caminho, ⌄ fica</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_card_link.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> A · O mesmo cartão aberto por um link vindo de Castle Hill: «Castle Hill › … › The view from the castle»; ‹ no lugar de ⌄</figcaption></figure>
+</div><div style="flex:1;min-width:260px"><ul>
+<li><b>Bases</b> = a parede, Explorar, Tu (a barra principal). Nunca linhas, nunca caminho: são de onde se parte e para onde o ✕ volta.</li>
+<li><b>Raiz</b> = a 1.ª página aberta a partir de uma base. Do On tap é sempre o <b>cartão do lugar</b>, qualquer que seja o botão (About, Media, Stories, Games são secções da mesma página). De Explorar/Tu: a linha tocada (um lugar, uma história, um jogo).</li>
+<li><b>O nome da raiz no caminho</b> = o lugar dessa página (o que mais diz); sem lugar, o título da página. Cede primeiro até 30 % (MD-544).</li>
+<li><b>Outro marcador tocado na parede</b> = novo caminho (a parede é o centro; o marcador antigo é o caminho de volta).</li>
+<li><b>Explorar / Tu pela barra</b>: mudar de base guarda o caminho aberto (o cartão espera em Peek/Mini); abrir lá uma linha começa um caminho novo (um de cada vez).</li>
+<li><b>O Guia a navegar</b> (mostrar, passo da visita, a mão DC-179): continua o caminho; só a página onde aterra entra, marcada «Azu showed you»; as páginas por onde a mão passa não. ‹ desfaz o mostrar de uma vez. <span class="warn">⚠ toca DC-179: OK teu.</span></li></ul>
+<p class="decl">Recomendado: A (NB-64..67).</p></div></div>
+
+<h2>2 · A raiz · Opções também analisadas</h2>
+<div class="scr"><div class="crops">
+<figure><img src="ap1_caminho_app/ap1_root_a.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · o lugar da 1.ª página: «Castle Hill ›»</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_root_b.jpg" alt=""><figcaption>Opção B · a base Explorar: «Explore ›»</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_root_c.jpg" alt=""><figcaption>Opção C · sempre a parede: «The wall ›»</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_root_d.jpg" alt=""><figcaption>Opção D · o nome da 1.ª página: «Media ›»</figcaption></figure>
+</div><div style="flex:1;min-width:260px"><ul>
+<li><b>B · Explorar (ou a base):</b> repete o que a barra e o ✕ já dizem; gasta os 30 % numa palavra que não ajuda a voltar; com câmara a maioria das visitas nem passa por Explorar.</li>
+<li><b>C · A parede:</b> constante, nunca informa; o ✕ já é «voltar à parede».</li>
+<li><b>D · O nome da 1.ª página:</b> «Media» de que lugar? Ambíguo quando o caminho já passou por dois lugares.</li>
+<li><b>E · A última base escolhida / por entrada</b> (cada entrada define a sua raiz): é a A dita de outra forma; a A já cobre cada entrada.</li></ul>
+<p class="decl">Recomendado: A.</p></div></div>
+
+<h2>3 · Quando aparece · ‹ · ✕ · a barra · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="ap1_caminho_app/ap1_story_child.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> História aberta do cartão (só passos-filhos): sem caminho, o subtítulo fica; ‹ volta ao cartão</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_story_link.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> A mesma história aberta por um link: «The Ribeira Palace › … › The royal procession»</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_story_hist.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Tocar no caminho (ou toque longo no ‹): «Your path history · 5 pages», com a linha «Azu showed you»</figcaption></figure>
+</div><div style="flex:1;min-width:260px"><ul>
+<li><b>Aparece</b> na cabeça de qualquer página cujo caminho até ela tem um salto (link, o Guia, cartão de outro lugar), e fica nas seguintes. Só passos-filhos (cartão › galeria › item): o subtítulo diz mais (MD-281). Afina MD-522 «só quando a atual veio por link».</li>
+<li><b>A parede (ecrã RA) nunca mostra caminho</b>: é a base; também Explorar e Tu.</li>
+<li><b>‹</b> = uma linha atrás; aparece em qualquer página com uma linha antes; o Back do sistema faz o mesmo (sobreposições primeiro, depois o degrau do cartão, depois a linha: `RouterRule.Back`, já existe).</li>
+<li><b>Cartão que não é raiz</b>: ‹ toma o lugar de ⌄ (4 botões não cabem com o título); deslizar para baixo continua a minimizar. <span class="warn">⚠ muda CA-01 nesse caso: OK teu.</span></li>
+<li><b>A lista</b>: tocar na linha do caminho, ou toque longo no ‹ em qualquer página com ≥ 2 linhas (precedente iOS 14, MD-519) — a lista existe mesmo quando o caminho não se mostra.</li>
+<li><b>✕</b> = esvazia o caminho e volta à base onde começou: a parede com o marcador Selecionado (OT-128), ou Explorar/Tu. Hoje, com câmara, fechar um cartão aberto de Explorar ficava na parede (`RouterRule.SheetTo`): passa a voltar a Explorar.</li>
+<li><b>A barra principal</b> só vive nas bases; nas páginas manda a barra do cartão/de itens (secções = estado).</li>
+<li><b>Cabeça de página</b> nas histórias = a mesma da tab App (✕ · título/caminho · Ecrã ‖ Parede · ‹, MD-278); o corpo da história é o Lab de hoje (o domínio Histórias refá-lo).</li></ul>
+<p class="decl">Recomendado: caminho depois de um salto; ‹ = uma linha; ✕ = a base (NB-68..71).</p></div></div>
+
+<h2>3 · Opções também analisadas</h2>
+<ul><li><b>Caminho sempre que há ≥ 2 linhas:</b> tira o subtítulo «Print · 1662» a todos os itens abertos da galeria e repete a hierarquia que o ‹ já dá (NN/g: migalhas = lugar, não histórico).</li>
+<li><b>Caminho só a partir de uma profundidade (≥ 3):</b> mostra-se quando não é preciso (descida simples) e falta quando é (um salto logo no 2.º passo).</li>
+<li><b>‹ ao lado de ⌄ no cartão (4 botões):</b> o título fica em ~150 pt («The Ribei…»); rejeitado.</li></ul>
+
+<h2>4 · O fluxo da app inteira e um só dono</h2>
+<p><img class="mfw" src="ap1_caminho_app/ap1_flow.jpg" alt=""></p>
+<h3>Onde vive (3 ONDE × 3 COMO, skill domain-planning)</h3>
+<table><tr><th>Onde</th><th>Prós</th><th>Contras</th></tr>
+<tr><td><b>A · `RouterRule` (AppShell) estendido</b> <span class="rec">RECOMENDADO</span></td><td>já tem a pilha de ecrãs com o ciclo apagado (`History`, `IndexOf`); o Back do sistema já passa por ele; uma lista para bases e páginas</td><td>a regra cresce (~+120 linhas puras)</td></tr>
+<tr><td>B · regra nova em Services (`PathRule`) + o router a chamá-la</td><td>mais pequena por ficheiro</td><td>duas listas (ecrãs e páginas) a sincronizar: o duplicado que o NB-60 proíbe</td></tr>
+<tr><td>C · `MediaTrailRule` promovido</td><td>já desenhado (MD-522)</td><td>dono errado (Média abaixo do Cartão); rejeitado pelo NB-60</td></tr></table>
+<table><tr><th>Como</th><th>Prós</th><th>Contras</th></tr>
+<tr><td><b>A · porta `IScreenRouter.Visit(...)` chamada pelo dono da página</b> <span class="rec">RECOMENDADO</span></td><td>o dono sabe quando uma página abre e que estado tem; o mesmo padrão do Go/Open de hoje (`ScreenRouter.Current`, _6.0 §2)</td><td>cada domínio chama uma linha a mais</td></tr>
+<tr><td>B · eventos (Followed, Opened) ligados pelos anfitriões do AppShell</td><td>os domínios não mudam</td><td>o AppShell tem de conhecer o estado de cada página; já é assim só para a Média (Followed)</td></tr>
+<tr><td>C · deduzir do «Here» (`AskContext.Here`, DC-215)</td><td>zero chamadas</td><td>um scroll muda o Here; não distingue página de estado; frágil</td></tr></table>
+<div class="dims"><ul>
+<li><b>Design:</b> nada novo (as mesmas peças em todas as páginas).</li>
+<li><b>Código:</b> `RouterState.History` = linhas; `RouterRule.Visit/Back/Crumb/List` puras; `IScreenRouter` ganha `Visit` e o evento `PageReturned(endereço, estado)`; Média (`MediaService.Open/Follow`), Cartão (`PoiCardHost`, `TakeoverView`), Histórias, Jogos chamam `Visit`; o Guia só marca a aterragem; `MediaTrailRule` não se faz (Dev 12 dez noite 2); o `_returnTo` do `TakeoverView` funde-se no router <span class="warn">(⚠ limpeza no Cartão: OK teu)</span>.</li>
+<li><b>Editor:</b> só leitura. <b>Dados:</b> sessão.</li></ul></div>
+<p class="decl">Recomendado: A + A (NB-72..74).</p>
+
+<h2>5 · Conflitos e linhas de outros domínios que mudam</h2>
+<table><tr><th>Linha</th><th>Domínio</th><th>Muda</th><th>OK teu?</th></tr>
+<tr><td>MD-517</td><td>Média</td><td>«páginas da doca» = o que se abre de uma secção; as secções/abas são estado; «esvazia ao sair do lugar» → um novo caminho começa numa base (NB-66); código no router, não no `MediaService`</td><td class="warn">⚠ sim</td></tr>
+<tr><td>MD-521 · MD-522</td><td>Média</td><td>`MediaTrailRule` → `RouterRule` (já dito no NB-60); `Crumb` «só quando a atual veio por link» → «quando o caminho até aqui tem um salto»</td><td>afinação</td></tr>
+<tr><td>MD-523</td><td>Média</td><td>‹ = `router.Back` (uma linha), não o `MediaService`; `Close` deixa de esvaziar um caminho (é o ✕ do router)</td><td>afinação</td></tr>
+<tr><td>MD-539 · MD-541 · MD-542 · MD-543</td><td>Média</td><td>dados = `RouterRule.Crumb`; palavras → AppShell; linha do Editor → 1.2.4; dados = o router</td><td>afinação</td></tr>
+<tr><td>CA-01</td><td>Cartão</td><td>no cartão que não é raiz ‹ toma o lugar de ⌄</td><td class="warn">⚠ sim</td></tr>
+<tr><td>DC-179 · DC-164</td><td>Guia</td><td>a mão continua a dar os passos; só a aterragem entra no histórico</td><td class="warn">⚠ sim</td></tr>
+<tr><td>`TakeoverView._returnTo`</td><td>Cartão (código)</td><td>funde-se nas linhas do router (um só «voltar»)</td><td class="warn">⚠ sim (limpeza)</td></tr>
+<tr><td>`RouterRule.SheetTo`</td><td>AppShell (código)</td><td>✕ de um cartão aberto de Explorar volta a Explorar, com câmara também</td><td>novo comportamento</td></tr>
+<tr><td>`PageTopBar` (migalha «lugar › secção › página», _3.3 S2c)</td><td>Cartão</td><td>fica como subtítulo das páginas sem salto; com salto dá o lugar ao caminho D (o `PageCrumbFitRule` corta a raiz primeiro)</td><td>afinação</td></tr>
+<tr><td>Mantêm-se</td><td>—</td><td>MD-516, MD-518, MD-539 (forma D), MD-540, MD-544, NB-60</td><td>—</td></tr></table>
+
+<h1>Maqueta final integrada</h1>
+<div class="scr"><div class="pics">
+<figure><img src="ap1_caminho_app/ap1_card_root.jpg" alt=""><figcaption>1 · Raiz: o cartão do On tap (⌄, sem caminho)</figcaption></figure>
+<figure><img src="md2_media/md20_crumb_dfit.jpg" alt=""><figcaption>2 · Média depois de um link (MD20, já decidido)</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_story_link.jpg" alt=""><figcaption>3 · História por link: o mesmo caminho</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_story_hist.jpg" alt=""><figcaption>4 · A lista em qualquer página</figcaption></figure>
+<figure><img src="ap1_caminho_app/ap1_card_link.jpg" alt=""><figcaption>5 · Outro lugar por link: ‹ em vez de ⌄</figcaption></figure>
+</div></div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Nada para editar: o caminho é uma regra da app (20 linhas, a raiz, o que é página); sem «máximo de linhas» (0 cliques, nada a errar).</li>
+<li>Uma linha só de leitura onde o caminho se desenha: a cabeça de página (Panel bar, MD-482, ainda não está no índice) — <b>proposta de mudança do índice</b>.</li>
+<li>1.2.12 › General rules deixa de explicar «the path» (passa a referência).</li></ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools
+▾ 1 App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Tokens · 1.2.3 Elements
+    ▾ 1.2.4 Components
+      ▸ Components (list) · Navigation bar · Sub-row · Avatar button · Show frame · Demo hand · …
+<span class="new">      ▾ Panel bar (MD-482; proposta de índice)
+        The path (read only) — one line per page; the root = the first page opened from the wall, Explore or You;
+                               shows after a jump; ‹ one page · ✕ back to where you started · long press ‹ = the list; 20 pages, this visit only</span>
+    ▸ 1.2.7 Panels · 1.2.9 · 1.2.8 Page templates · 1.2.10 · 1.2.5 · 1.2.11
+    ▾ 1.2.12 Media kit
+<span class="chg">      General rules (read only) — «the path» → reference row to 1.2.4 › Panel bar › The path</span>
+  ▸ 1.3 Screens · 1.4 · 1.5 · 1.6 · 1.7 · 1.8 · 1.9
+▸ 2 Marker Config ▸ 3 Places ▸ 4 Detail Card ▸ 5 Library ▸ 6 Experiences ▸ 7 Guide ▸ 8 Languages &amp; Terms ▸ 9 Publish</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Fluxo: uma página abre → o dono chama `ScreenRouter.Current.Visit(endereço, tipo, salto, estado)` → `RouterRule.Visit` apaga o ciclo ou junta a linha (20, raiz fixa) → `Changed`.</li>
+<li>‹ / Back → `RouterRule.Back` tira uma linha → `PageReturned(endereço, estado)` → o dono mostra a página (a Média recua o seu nível ou abre-o; o cartão volta à secção e ao scroll).</li>
+<li>A cabeça lê `RouterRule.Crumb` (raiz, saltadas, anterior) e `List`; os nomes pelo `ShowTargetRegistry` (nunca guardados).</li>
+<li>Existe: `RouterRule.History` + ciclo (AppShell), `ShowTarget`/`ShowTargetRegistry` (Services), `PagePlaceRule` (Services), `PageCrumbFitRule` + `FadeEdgeRule`, `MediaService.Followed` (U-MD6a). Nada encontrado: subscritor de `Followed` no AppShell (grep «Followed» em AppShell), outra pilha de histórico de páginas além do `TakeoverView._returnTo` e do `_stack` da Média (grep «_stack|_returnTo|History»).</li></ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+  ▸ Album · DevTools · Feedback · Find · Geo · PoiEditor · Routes · SharedPlay · TestKit · Wall · WallTime
+  ▾ AppShell/Runtime
+<span class="chg">    AppMediaHost.cs                    — liga a Média ao router (Visit / PageReturned)</span>
+    ▾ Router/
+<span class="chg">      AppRouter.cs                     — Visit, PageReturned, Crumb, List</span>
+    ▾ Rules/Router/
+<span class="chg">      RouterRule.cs                    — History = linhas {screen, address, kind, jump, from, state}; Visit · Back · Crumb · List</span>
+    ▾ Words/
+<span class="chg">      AppShell.words.json              — Your path history · You are here · Previous pages · Where you started · Azu showed you · Back one page</span>
+  ▾ AppShell/Tests/EditMode/
+<span class="chg">      AppShellRouterTests.cs           — linhas, ciclo, 20 + raiz, salto, Crumb</span>
+  ▾ Services/Runtime/Ui/
+    ▾ Screens/
+<span class="chg">      ScreenRegistries.cs              — IScreenRouter + Visit, PageReturned</span>
+      PagePlaceRule.cs                 — existe (Ecrã ‖ Parede segue o último)
+    ▾ Show/ ShowTarget.cs · ShowTargetRegistry.cs — existem (o endereço da linha)
+  ▾ Card/Runtime/
+<span class="chg">    Sheet/Screen/TakeoverView.cs        — _returnTo sai; Visit ao abrir</span>
+<span class="chg">    Elements/PageTopBar.cs              — forma D depois de um salto</span>
+    Rules/Navigation/PageCrumbFitRule.cs — existe (a raiz cede primeiro)
+  ▾ Media/Runtime/Service/
+<span class="chg">    MediaService.cs                     — Visit em Open/Follow; mostra o nível no regresso</span>
+<span class="old">    Rules/MediaTrailRule.cs</span>             — não se faz
+  ▾ Guide/Runtime/Tour/
+<span class="chg">    GuideActions.cs                     — marca a aterragem do mostrar («Azu showed you»)</span>
+  ▸ Stories/Runtime · Games/Runtime     — Visit quando tiverem páginas (planeado)
+
+proj_guides/_4.2_TileStories_Lab/lab_src/src/
+  ▾ screen/
+<span class="chg">    router.js                           — ui.history = linhas (o mesmo modelo)</span>
+  ▸ card/pages.js · media/gallery.js · card/story.js — chamam visit() ao abrir (no Lab ~50 %)</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li><b>Framework:</b> as constantes do `RouterRule` (20 linhas, raiz ≤ 30 %); só leitura.</li>
+<li><b>App · parede:</b> nada.</li>
+<li><b>Visitante:</b> o caminho e o estado de cada linha só em memória durante a sessão; nunca numa fatia gravada («What the app remembers» não muda); novo visitante / relançar = vazio.</li></ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+  ▾ Framework/AppShell/Runtime/Rules/Router/RouterRule.cs  — MaxLines = 20 · RootShare = 0.30 (constantes)
+  ▸ Apps/&lt;App&gt;/Data/app/…   — nada
+  ▸ Apps/&lt;App&gt;/Data/…        — nada (parede)
+  visitante                    — RouterState.History (memória, sessão)</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul><li><b>Lab (~50 %):</b> `router.js` com linhas + a cabeça com o caminho D e a lista nas páginas do cartão, Média e história; o resto fica no Unity.</li>
+<li><b>Unity:</b> um bloco AppShell (motor: `RouterRule` linhas, porta, testes EditMode) antes da pele U-MD6b; depois cada cliente (Média, Cartão, Histórias) liga o `Visit` no seu bloco.</li>
+<li>Depois da aprovação, atualizar: `EDITOR_INDEX.md` + `EditorIndex.json` (Panel bar › The path), `PROTOTYPE_STRUCTURE.md`, `_6.0_Unity_Implementation_Plan.md` (AppShell router) e o pacote U-MD6a/6b (sem `MediaTrailRule`).</li></ul>
+
+<h2>Não verificado</h2>
+<ul class="note"><li>Esboços do Lab: o cartão (DC3), a história (corpo do Lab de hoje) com a cabeça da tab App injetada; os tamanhos reais medem-se no Unity.</li>
+<li>Movimento (a lista a descer, ‹ a trocar com ⌄) descrito, não impresso.</li>
+<li>Playful, escuro, tablet e paisagem: não impressos (estudo só Premium claro).</li>
+<li>Explorar como base: print de hoje do Lab, sem mudanças (não impresso aqui).</li></ul>
+</section>
+</main></body></html>
