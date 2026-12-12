@@ -41,7 +41,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 2. **Base:** o que já existe (código, linhas do Editor, dados, páginas, com caminhos).
 3. **IDs marcados:** cada ID `[x] aplicado / mantido / N/A` ou `[!] conflito`; falta um → o plano volta.
 4. **Duplicações:** procurar pelo que a feature faz; já existe → estender, nunca um segundo; cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>».
-5. **Plan gate:** o plano volta para mim.
+5. **Plan gate:** o plano volta para mim. Aprovo só se: (a) leu o ficheiro de decisões inteiro e todas as rondas do doc com os prints, não só o doc final; (b) lista por ecrã os bons detalhes de cada ronda e onde entram; (c) cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>»; (d) usa só tokens e peças da tab App e as peças do DC/WC já feitas. Falta uma → volta (dev 12 dez: completude acima de eficiência nestas rondas).
 6. **Go** (Unity: só com o doc final validado por ele, o pacote do bloco e o plano enviado; a pele só com a ronda de looks + formatos validada).
 
 **Build:** implementar e compilar → **volta visual** (prints de cada ação, julgados como design; `visual-check`) → print feio bloqueia → testes da funcionalidade → commit.
