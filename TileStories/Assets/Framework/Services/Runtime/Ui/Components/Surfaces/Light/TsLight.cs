@@ -209,8 +209,20 @@ namespace TileStories.Services
         public static string LiveLight { get; set; } = LiveStateRule.LightComet;
         public static bool Aurora { get; set; } = true;
         // Saving (Calm or a Low phone, DC-154) and Reduce Motion as the app holds them now; a test may pin them
-        public static Func<bool> Reduced { get; set; } = () => UiMotion.MotionNow().Reduce;
-        public static Func<bool> Saving { get; set; } = () => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+        public static Func<bool> Reduced { get; set; } = ReducedNow;
+        public static Func<bool> Saving { get; set; } = SavingNow;
+
+        private static bool ReducedNow() => UiMotion.MotionNow().Reduce;
+        private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+
+        // Back to a fresh domain (StaticState.ResetAll): the app's picks and the app's own readings of Saving and Reduce Motion
+        public static void ResetStaticState()
+        {
+            LiveLight = LiveStateRule.LightComet;
+            Aurora = true;
+            Reduced = ReducedNow;
+            Saving = SavingNow;
+        }
 
         // A surface's Live layers: the lights (SectionGlass, behind the words) and the comet (RimSweep, on the rim); the owner sets the
         // guide's mood, the voice level and the shown thing's side; every tick reads LiveStateRule and moves them

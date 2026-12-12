@@ -51,6 +51,9 @@ namespace TileStories.AppShell
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
             new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines"),
             new Entry(typeof(TsNavBar), TsNavBar.ResetStaticState, "AppHighlight", "AppHiLook", "AppDepth"),
+            // - the Live light's app picks (Live light, Aurora) and the Live surfaces' readings of Saving and Reduce Motion (a test may pin them)
+            new Entry(typeof(TsLight), TsLight.ResetStaticState, "LiveLight", "Aurora", "Reduced", "Saving"),
+            new Entry(typeof(TsVoiceRecorder), TsVoiceRecorder.ResetStaticState, "Saving"),
             // - the boxes the world's panels claim on the screen (their touches are theirs)
             new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),
             // - the screens' registries, the router and its port, the launch (its preset, its state, the screens' host)

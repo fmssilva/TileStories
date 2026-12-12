@@ -229,7 +229,12 @@ namespace TileStories.Services
         // The light's size as times the button's, and its strength at silence and at the loudest
         private const float GlowSize = 2.6f, GlowQuiet = 0.35f, GlowLoud = 0.9f;
         private const int GlowBands = 10;
-        public static Func<bool> Saving { get; set; } = () => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+        public static Func<bool> Saving { get; set; } = SavingNow;
+
+        private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
+
+        // Back to a fresh domain (StaticState.ResetAll): the app's own reading of Saving
+        public static void ResetStaticState() => Saving = SavingNow;
 
         // The voice now 0..1 (the take's level while recording): the light behind the button follows it
         public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.MarkDirtyRepaint(); } }
