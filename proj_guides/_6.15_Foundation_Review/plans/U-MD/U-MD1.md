@@ -138,7 +138,7 @@ Look source: no skin in this block. Rounds, all of them:
   - `Media/Runtime/Data/MediaSets.cs`:
     - `PlaceMediaSet {List<string> items}`.
   - `Media/Runtime/Data/MediaKitData.cs`:
-    - `AppMediaDocument` (format `app.media`): `gallery {bool subrow=false; bool single_opens=true; List<string> kinds_order; string filter_bar_look="subrow"; periods {look="header", inner_open="closed"}; float[] world_breaks={400,280}; bool collapse=true}`, `item {leaving="mini"}` (MD-274), `animate {filter="by_group", view="list"}`. An empty field means the framework's.
+    - `AppMediaDocument` (format `app.media`): `gallery {bool subrow=false; bool single_opens=false; List<string> kinds_order; string filter_bar_look="subrow"; periods {look="header", inner_open="closed"}; float[] world_breaks={400,280}; bool collapse=true}`, `item {leaving="mini"}` (MD-274), `animate {filter="by_group", view="list"}`. An empty field means the framework's.
     - `MediaKitDocument` (format `media-kit`): `set {items[]}` (the whole wall) + `changes` (the same shape as the app's; empty = the app's).
   - `Media/Runtime/MediaRegistrations.cs`:
     - `AppMedia = new WallDocumentFamily<AppMediaDocument>("app.media", "app/media.json", 1, "Media", WallDocumentScope.App)`.
@@ -190,7 +190,7 @@ Look source: no skin in this block. Rounds, all of them:
     - «Presentations»: On the sheet · Over the camera · In the world · Small, with their hosts.
   - Bound rows:
     - Gallery › Media Sub-row (`field: app.media:gallery.subrow`, Off default · On, MD-129).
-    - Gallery › Single kinds open the item (`gallery.single_opens`, On default, MD-109).
+    - Gallery › A single item opens directly (`gallery.single_opens`, Off default, MD-131; MD-109 On superseded).
     - Gallery › Kinds order (`gallery.kinds_order`, list, MD-128).
     - Item page › Leaving while playing (`item.leaving`, Mini default · Floating video, MD-274).
   - The Gallery look rows (periods, filter bar, breaks, collapse) come with U-MD4; Gestures (read only) with U-MD2.
