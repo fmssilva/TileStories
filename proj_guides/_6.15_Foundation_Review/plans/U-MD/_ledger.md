@@ -1,12 +1,12 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..359). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (12 Dec)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
-| U-MD1a data | built, 61/61 (Architect commits) | U-MD1b brief | Sonnet (pattern: Feedback/Geo scaffold) |
-| U-MD1b rules · service · Editor | outlined (end of `U-MD1a_go.md`) | brief after 1a report | Opus |
+| U-MD1a data | built + committed 68cfe37 (61/61; MD-360/361) | — | Sonnet |
+| U-MD1b rules · service · Editor | **brief ready** `U-MD1b_go.md` (stages E engine / F Editor, commit point between) | Architect launch | Opus |
 | U-MD2 App tab controls | packet + MD-334/341/345 notes | engine any time; skin after LY-MD 2b | Opus |
 | U-MD3 pages, one sheet | packet + MD-337/342 | after U-MD2 | Opus |
 | U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
@@ -33,7 +33,7 @@ Law: `decisions/media.md` (MD-01..359). Plan: `../U-MD_media_plano.md` (order, t
 
 ## Decisions by block (IDs)
 - U-MD1a: 11, 17, 102, 110, 113, 141, 140, 142, 196/270, 300→348, 302, 313, 314, 317, 327/333, 328/357 (data), 330-332, 338 (range), 346/352, 349-356.
-- U-MD1b: 24, 27, 28, 29, 31, 38, 81, 109, 111, 114, 244, 273, 303, 311 (playback), 319 (Pick).
+- U-MD1b: 24, 27, 28, 30 (port), 31, 109, 110/317 (KindOf), 111, 114→226, 128/129/131/140/252/274/338 (1.2.12 rows), 141/142/319, 244, 272/281/348 (MediaWhenRule), 273, 302, 303 (dry run), 311, 313, 353, 357 (ro picker), 361 (Resolve), 362-364.
 - Others: see the trace table in the plan (0 IDs without a home, MD-281..289 and 330..359 added 12 Dec).
 
 ## Pieces that already exist (owner class · path under Framework/)
@@ -47,14 +47,16 @@ Law: `decisions/media.md` (MD-01..359). Plan: `../U-MD_media_plano.md` (order, t
 - **Composition:** `AppDocumentFamilies` (AppShell), `AssemblyLevelTests`, `DomainShapeTests`, `CompositionRootGuardTests`; scaffold precedent = Feedback.
 
 ## Open points (with recommendation)
-- Era terms missing in Unity (MD-349) → port by Time/Words before U-MD4's eras; rec.: points + moments first.
-- Wall Life «central library» = App tab? Unity keeps looks per wall (`wall-life.json`) → rec.: write to the wall's library now; app-level library = Wall Life decision (U-MD9 note).
-- 5.1 node owner is `services` (M2 Library) → rec.: record rows owner media, rights rows stay services (index change in U-MD1b).
+- Q1-Q4 accepted by the Architect 12 Dec (MD-362): eras via Time/Words port before U-MD4; new looks → this wall's `wall-life.json` for now; index: record rows owner media, rights rows services; rights fields stay Library/credits.
+- Implicit set includes header `image` + `second_image`? rec. yes (MD-363; the place's own photos; duplicates drop). Developer can veto at the 3.3.4 print.
 - `stands` (model pose) vs `world.verb` (where it goes): both kept (MD-356); check in U-MD10 prints.
 - Panorama mini-plan `plan {file, box}` not in the record; add in U-MD8 only if the R1 `12_360` plan needs a drawn plan.
+- `IMediaPort` has no caller until U-MD3 (On tap / World page): lands with its test only.
+- **ctx:** Media over its 70k cap (Architect 12 Dec): builders run `ctx.py Media --focus <folders>`; never raise the cap.
 
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
 
 ## Changes 12 Dec (this round)
 - media.md MD-348..359 appended; U-MD1a_go.md written; every packet + _README got «Update 12 Dec · Média lead»; plan trace rows for 281-289, 330-359.
+- U-MD1b_go.md written (60 verbatim lines, exists table, engine shapes, index lines the worker applies, walk 8, tests, stop); media.md MD-362..364; ledger updated.

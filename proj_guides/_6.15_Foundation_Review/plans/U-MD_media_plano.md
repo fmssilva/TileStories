@@ -126,4 +126,6 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 335, 336 | todas as peles (regra) |
 | 344 | LY-MD 2b (estudo; a escolha entra no U-MD6) |
 | 359 | registo (casas corrigidas) |
+| 360, 361 | U-MD1a (como construído) |
+| 362, 363, 364 | U-MD1b (`U-MD1b_go.md`) |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.
