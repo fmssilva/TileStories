@@ -1,0 +1,21 @@
+{
+    "name": "TileStories.Media",
+    "rootNamespace": "TileStories.Media",
+    "references": [
+        "TileStories.WallTime",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services",
+        "TileStories.Services.Ui",
+        "TileStories.LookKit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -2,6 +2,7 @@
     "name": "TileStories.Card",
     "rootNamespace": "TileStories.Card",
     "references": [
+        "TileStories.Media",
         "TileStories.Find",
         "TileStories.WallTime",
         "TileStories.Wall",

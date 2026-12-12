@@ -29,6 +29,7 @@ namespace TileStories.Editor.Tests
             ["TileStories.WallTime"] = 5,
             ["TileStories.Geo"] = 6,
             ["TileStories.Find"] = 7,
+            ["TileStories.Media"] = 7,
             ["TileStories.Card"] = 8,
             ["TileStories.Guide"] = 9,
             ["TileStories.Stories"] = 10,

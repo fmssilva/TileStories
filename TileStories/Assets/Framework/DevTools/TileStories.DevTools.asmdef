@@ -5,6 +5,7 @@
         "GUID:9684a9acb0ad15443a3df046d245f1cb",
         "TileStories.Card",
         "TileStories.WallTime",
+        "TileStories.Media",
         "TileStories.Geo",
         "TileStories.Guide",
         "TileStories.Feedback",

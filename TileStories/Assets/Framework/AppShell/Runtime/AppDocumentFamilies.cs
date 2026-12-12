@@ -19,6 +19,7 @@ namespace TileStories.AppShell
             GeoRegistrations.Register(families);
             AppShellRegistrations.Register(families);
             TileStories.Feedback.FeedbackRegistrations.Register(families);
+            TileStories.Media.MediaRegistrations.Register(families);
             return families;
         }
     }

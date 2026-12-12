@@ -5,7 +5,7 @@ Law: `decisions/media.md` (MD-01..359). Plan: `../U-MD_media_plano.md` (order, t
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
-| U-MD1a data | brief ready `U-MD1a_go.md` | Architect go | Sonnet (pattern: Feedback/Geo scaffold) |
+| U-MD1a data | built, 61/61 (Architect commits) | U-MD1b brief | Sonnet (pattern: Feedback/Geo scaffold) |
 | U-MD1b rules · service · Editor | outlined (end of `U-MD1a_go.md`) | brief after 1a report | Opus |
 | U-MD2 App tab controls | packet + MD-334/341/345 notes | engine any time; skin after LY-MD 2b | Opus |
 | U-MD3 pages, one sheet | packet + MD-337/342 | after U-MD2 | Opus |
@@ -24,7 +24,7 @@ Law: `decisions/media.md` (MD-01..359). Plan: `../U-MD_media_plano.md` (order, t
 
 ## Built so far (Media domain)
 - `Media/Runtime/Data/MediaRecords.cs` `MediaRecord {id, kind, file, regions}` + `MediaRegion` (U-DC16, asmref → TileStories.Data); family `WallRegistrations.Media` ("media", v1).
-- Nothing else. U-MD1a will add: asmdef `TileStories.Media` (level 7), `MediaRegistrations` (`app.media`, `media-kit`), `MediaKinds.cs`, `MediaSets.cs` (`PlaceMediaSet` on `POIData.media`), `MediaKitData.cs` (`MediaKitSettings`, `AppMediaDocument`, `MediaKitDocument`, `MediaKitDefaults`).
+- U-MD1a built (12 Dec): asmdef `TileStories.Media` (L7), `MediaRegistrations` (`app.media`, `media-kit`), `MediaKinds.cs`, `MediaSets.cs` (`PlaceMediaSet` on `POIData.media`, `WallMediaSet`), `MediaKitData.cs` (`MediaKitSettings`, `AppMediaDocument`, `MediaKitDocument`, `MediaKitDefaults`), the whole `MediaRecord`; MD-360/361 as built; tests `MediaRecordDataTests`, `MediaKitDataTests`, `PlaceMediaSetDataTests`. Next: U-MD1b.
 
 ## The record (decided 12 Dec, U-MD1a)
 - id, kind (picture · video · audio · model · panorama · animation), file, name, alt, caption, credit, when (`List<TimeTag>`), highlight, focus, length, chapters {at, name, part}, transcript (+by language), audio_picture + picture[], then_now {now}, preview {image, from, to}, spot `MediaSpot {w, model, node, lat, lon, facing_deg}`, world {verb, w, depth, path: WallKnot[]}, about (BlockInstanceData[]), regions, model {entry_view, size_m, stands, parts[], points[], tour}, panorama {name, group, order, entry_view, north, links[], points[]}, animation {base {m,p,w}, owner, preset (Wall Life look id), styles[] (look ids), loops}.

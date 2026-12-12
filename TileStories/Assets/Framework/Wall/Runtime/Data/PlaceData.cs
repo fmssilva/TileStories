@@ -91,6 +91,10 @@ namespace TileStories.Data
         // This POI's guide script (Editor node 3.3.7): its written tour's steps, or "card" (the tour made from the card)
         public GuideScript tour = new();
 
+        // This place's media set (Editor 3.3.4; schema owner = Media, MediaSets.cs): its record ids in the author's order. Absent = the implicit
+        // set, the media of the card's blocks in card order (MD-302); nothing is written for it
+        public PlaceMediaSet media = new();
+
         // This place's Media here on the wall (3.3.5 places.a-poi.on-the-wall; the Lab's world.onWall): its Wall Life uses, each an
         // EffectUse as the wall's own in wall-life.json
         public List<EffectUse> on_wall = new();
@@ -130,6 +134,8 @@ namespace TileStories.Data
             card.blocks ??= new List<BlockInstanceData>();
             tour ??= new GuideScript();
             tour.steps ??= new List<GuideStep>();
+            media ??= new PlaceMediaSet();
+            media.items ??= new List<string>();
             built ??= new List<int>();
             today ??= new PlaceToday();
         }

@@ -40,8 +40,9 @@ namespace TileStories.Wall
         public static readonly WallItemsFamily<ZoneData> Zones =
             new WallItemsFamily<ZoneData>("zone", "zones", 1, Owner, WallDocumentScope.Wall, zone => zone.id);
 
-        // The media records: Apps/<Wall>/Data/media/<id>.json, one MediaRecord each (the Media domain's schema; today the picture's named
-        // details, U-DC16). A missing folder = no records
+        // The media records: Apps/<Wall>/Data/media/<id>.json, one MediaRecord each. The schema owner is the Media domain: the record and
+        // its parts live in Media/Runtime/Data (TileStories.Data); Media's own families (app.media, media-kit) are MediaRegistrations'.
+        // A missing folder = no records
         public static readonly WallItemsFamily<MediaRecord> Media =
             new WallItemsFamily<MediaRecord>("media", "media", 1, Owner, WallDocumentScope.Wall, r => r.id);
 

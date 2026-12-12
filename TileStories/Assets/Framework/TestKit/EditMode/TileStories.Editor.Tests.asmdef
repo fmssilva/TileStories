@@ -8,6 +8,7 @@
         "TileStories.Tests.Runtime",
         "TileStories.Card",
         "TileStories.WallTime",
+        "TileStories.Media",
         "TileStories.Geo",
         "TileStories.Guide",
         "TileStories.Feedback",
