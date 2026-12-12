@@ -1,13 +1,14 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..386). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (12 Dec)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
 | U-MD1a data | built + committed 68cfe37 (61/61; MD-360/361) | — | Sonnet |
-| U-MD1b rules · service · Editor | **brief ready** `U-MD1b_go.md` (stages E engine / F Editor, commit point between) | Architect launch | Opus |
-| U-MD2 App tab controls | packet + MD-334/341/345 notes | engine any time; skin after LY-MD 2b | Opus |
+| U-MD1b rules · service · Editor | built + committed (E 6db1b89, F 2ba4ccc, StaticState fix 036f615; MD-365..380) | carry-overs below | Opus |
+| U-MD2a App tab controls · engine | **brief ready** `U-MD2a_go.md` (MD-381..386) | Architect launch | Sonnet |
+| U-MD2b App tab controls · skin | waits LY-MD 2b validated prints | brief after 2a + LY-MD 2b | Opus |
 | U-MD3 pages, one sheet | packet + MD-337/342 | after U-MD2 | Opus |
 | U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
 | U-MD5 Timeline | packet + MD-339 | after U-MD4 | Sonnet |
@@ -26,6 +27,8 @@ Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, t
 - `Media/Runtime/Data/MediaRecords.cs` `MediaRecord {id, kind, file, regions}` + `MediaRegion` (U-DC16, asmref → TileStories.Data); family `WallRegistrations.Media` ("media", v1).
 - U-MD1a built (12 Dec): asmdef `TileStories.Media` (L7), `MediaRegistrations` (`app.media`, `media-kit`), `MediaKinds.cs`, `MediaSets.cs` (`PlaceMediaSet` on `POIData.media`, `WallMediaSet`), `MediaKitData.cs` (`MediaKitSettings`, `AppMediaDocument`, `MediaKitDocument`, `MediaKitDefaults`), the whole `MediaRecord`; MD-360/361 as built; tests `MediaRecordDataTests`, `MediaKitDataTests`, `PlaceMediaSetDataTests`. Next: U-MD1b.
 
+- U-MD1b built (12 Dec): `Media/Runtime/Rules` (PlaybackRule N players, RegionLookupRule moved, Carousel, Depth, Highlights, Kinds, When, KitRule), `Runtime/Sets` (MediaFile, PlaceMediaSource, WallMediaSource), `Runtime/Service` (MediaService one reader, MediaSet+MediaOrigin, MediaState, IMediaPlayer), `Services/Runtime/Media/IMediaPort` + `MediaPort`, `AppMediaHost`, `Card/.../CardMediaFilesRule` + `BlockFieldDefinition.InMediaSet`, `Media/Editor` (MediaKitRows 1.2.12/3.1.8, MediaRecordRows 5.1/3.3.4, MediaRecordsMove dry run, LivePlayModeMediaApplier), `WallTime/Editor/TimeTagPicker`; index 1.2.12 + 3.1.8 nodes.
+
 ## The record (decided 12 Dec, U-MD1a)
 - id, kind (picture · video · audio · model · panorama · animation), file, name, alt, caption, credit, when (`List<TimeTag>`), highlight, focus, length, chapters {at, name, part}, transcript (+by language), audio_picture + picture[], then_now {now}, preview {image, from, to}, spot `MediaSpot {w, model, node, lat, lon, facing_deg}`, world {verb, w, depth, path: WallKnot[]}, about (BlockInstanceData[]), regions, model {entry_view, size_m, stands, parts[], points[], tour}, panorama {name, group, order, entry_view, north, links[], points[]}, animation {base {m,p,w}, owner, preset (Wall Life look id), styles[] (look ids), loops}.
 - Shared types: `MediaView {yaw, pitch, zoom}`, `MediaPoint {id, name, text, opens, yaw, pitch, part, at[]}` (`p:<id>`), `MediaPart {id, name, nodes[], color, text, opens, when}`.
@@ -33,6 +36,7 @@ Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, t
 
 ## Decisions by block (IDs)
 - U-MD1a: 11, 17, 102, 110, 113, 141, 140, 142, 196/270, 300→348, 302, 313, 314, 317, 327/333, 328/357 (data), 330-332, 338 (range), 346/352, 349-356.
+- U-MD2a: 60, 65, 100, 124 (cue ids), 137 (timing), 144/305 (ConfettiRule), 170 (rule only), 2/252/312 (glass roles), 280, 306, 307, 316, 341 (timing), 381-386. U-MD2b: the rest of the U-MD2 packet + 334/335/336/345/285.
 - U-MD1b: 24, 27, 28, 30 (port), 31, 109, 110/317 (KindOf), 111, 114→226, 128/129/131/140/252/274/338 (1.2.12 rows), 141/142/319, 244, 272/281/348 (MediaWhenRule), 273, 302, 303 (dry run), 311, 313, 353, 357 (ro picker), 361 (Resolve), 362-364.
 - Others: see the trace table in the plan (0 IDs without a home, MD-281..289 and 330..359 added 12 Dec).
 
@@ -45,6 +49,14 @@ Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, t
 - **WallTime:** `TimeStop`, `TimeHighlight` + `TimeZoom`, `TimeTag` (Data), `TimeTagRule` (When), `DepictsRule` + `DepictsSource`, `GalleryOrderRule`, `TimeLoupeRule`, `TimeState`, `ParseDate`. Not there: Era terms (Lab `terms.js` only).
 - **Geo:** `WallGeoreference` + `GeoSite {lat, lon, facing_deg}`.
 - **Composition:** `AppDocumentFamilies` (AppShell), `AssemblyLevelTests`, `DomainShapeTests`, `CompositionRootGuardTests`; scaffold precedent = Feedback.
+
+## Carry-overs (from U-MD1b, 12 Dec)
+- RegionDrawer drag depends on stable IMGUI control ids above it (MD-380) → key the drag by the picture's key, not the control id; home = the block that owns RegionDrawer, or MD17.
+- 5.1 About read-only (MD-378) → note for the block that owns the card drawer API (4.3).
+- Inherit sentinels («», -1, []) are written into `app/media.json` / `media-kit.json`; kept explicit for now.
+- Live push into `MediaService.Settings` not yet proven in Play Mode → the next block with Play Mode proves it (U-MD2b gallery or U-MD3).
+- SU-06 (dev 12 Dec): visit log = Feedback's own block; Media and the address registry only emit events. Never planned inside Media.
+- **MD17 study (after LY-MD 2b), not foreclosed by any block:** «Links between items» = one «point with link» type {where, name, text, opens any show address}; where = photo rect · video/audio moment · 360 direction · 3D part/xyz; panorama links become points; backlinks computed; App tab «not found» element (nearest working parent, calm, never blank). Will add fields to `MediaRegion` and others. Guards: `MediaPoint` / `MediaRegion` stay additive (no renames); `GestureMap` keeps one «tap a point» row per surface (MD-383); U-MD6/U-MD8 must not hard-code panorama `links` as a separate drawn type (they may become points); `CarouselRule`/`MediaDepthRule` take any ShowTarget path as origin.
 
 ## Open points (with recommendation)
 - Q1-Q4 accepted by the Architect 12 Dec (MD-362): eras via Time/Words port before U-MD4; new looks → this wall's `wall-life.json` for now; index: record rows owner media, rights rows services; rights fields stay Library/credits.
@@ -60,3 +72,4 @@ Law: `decisions/media.md` (MD-01..364). Plan: `../U-MD_media_plano.md` (order, t
 ## Changes 12 Dec (this round)
 - media.md MD-348..359 appended; U-MD1a_go.md written; every packet + _README got «Update 12 Dec · Média lead»; plan trace rows for 281-289, 330-359.
 - U-MD1b_go.md written (60 verbatim lines, exists table, engine shapes, index lines the worker applies, walk 8, tests, stop); media.md MD-362..364; ledger updated.
+- U-MD1b done (E/F/fix); U-MD2a_go.md written (engine only: FadeEdgeRule, ConfettiRule, GestureMap, AnimatedIconRule, cue ids, glass roles + rows, Gestures table); media.md MD-381..386.

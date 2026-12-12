@@ -306,3 +306,8 @@ round-close + ID checklist + visual-walk table + gallery prints `TestEvidence/U-
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-334 (on-screen icon with an arrow, the pair of MD-277/285), MD-341 (animated icons On the wall + Compose, still with Reduce Motion: `TsAnimatedIcon` gains the two), MD-345 (360 «Turn with the phone» icon, label when room), MD-335 (only App tab states/tokens) and MD-336 (Playful light secondary controls: chevrons, sub-row, open/close transparent; opaque only on main pieces) for every skin.
 - Skin look source: LY-MD 2a (accepted overall) + LY-MD 2b (3 looks + these notes) when validated.
+
+## Update 12 Dec (2) · Média lead
+- Split (MD-381): **U-MD2a** engine = `U-MD2a_go.md` (FadeEdgeRule, GestureMap + 1.2.12 Gestures + 1.2.11 link, AnimatedIconRule, ConfettiRule, cues snapped/snap_hint, glass roles media/stage/tab + 1.2.1 rows); **U-MD2b** skin = the rest of this packet, after LY-MD 2b prints.
+- Moved homes: `GestureMap` → `Services/Runtime/Rules/Gestures/`; `ConfettiRule` → `Services/Runtime/Rules/Effects/` (pure rules under Rules/). The `celebrate` role comes with `CelebrateEffect` in U-MD2b.
+- MD-382..386 fix the fade, the gesture table, the cue fallback, the glass values, the icon and confetti maths.
