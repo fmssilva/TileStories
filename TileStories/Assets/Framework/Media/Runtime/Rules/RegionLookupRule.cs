@@ -4,12 +4,11 @@ using System.Linq;
 using TileStories.Data;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // A picture's named details (DC-212): picture file -> its media record -> a detail by id, and their names. The card's show targets
     // (d:<id>), the region drawer and the region picker read them here. A detail that is gone reads "x (missing)" (names never ids: x is
-    // the name the caller still knows, e.g. the cue's word; else the id). In the Card because its one runtime reader is the card's
-    // resolver; Media takes it when it builds its own (the data assembly holds no rules). Pure.
+    // the name the caller still knows, e.g. the cue's word; else the id). Media's own (MD-364). Pure.
     public static class RegionLookupRule
     {
         public const string MissingSuffix = " (missing)";

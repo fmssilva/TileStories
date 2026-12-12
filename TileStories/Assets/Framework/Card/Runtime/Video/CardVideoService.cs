@@ -10,7 +10,7 @@ namespace TileStories.Card
     // (muted, looping; only while no visitor video holds the player) -- loads the clip through the card's media source and gives it back when
     // the video ends, is replaced or the card closes. The frames go through an IVideoOutput (a VideoPlayer in the app), so every rule here is a
     // plain test and a test moves video time by moving the output, never by waiting. What starting a video does to the card's audio is not
-    // decided here: CardSoundCoordinator watches both owners (CardSoundRule).
+    // decided here: CardSoundCoordinator watches both owners (Media's PlaybackRule).
     public sealed class CardVideoService : ICardVideo
     {
         private readonly IVideoOutput _output;

@@ -42,7 +42,7 @@ namespace TileStories.Card
             {
                 new BlockFieldDefinition
                 {
-                    Key = AudioGuideClipField, Type = BlockFieldType.Asset, Media = MediaKind.Audio, Label = "Clip", Required = true, PerLanguage = true,
+                    Key = AudioGuideClipField, Type = BlockFieldType.Asset, Media = MediaKind.Audio, InMediaSet = true, Label = "Clip", Required = true, PerLanguage = true,
                     Help = "An MP3, WAV or OGG file inside the wall's Media Folder (Detail Card > Card Container). A long recording is best " +
                            "imported as Streaming in Unity so it is not decoded into memory until played." + PerLanguageHelp,
                 },

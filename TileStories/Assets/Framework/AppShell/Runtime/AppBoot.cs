@@ -29,6 +29,7 @@ namespace TileStories.AppShell
             AppPolicyHost.Boot();
             TileStories.Geo.GeoSiteHost.Boot();
             AppVisitHost.Compose();
+            AppMediaHost.Compose();
             AppUnprompted.Compose();
             var study = new GameObject("AppStudy");
             Object.DontDestroyOnLoad(study);

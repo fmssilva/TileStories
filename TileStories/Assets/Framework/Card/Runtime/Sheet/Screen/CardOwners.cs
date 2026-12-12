@@ -9,7 +9,7 @@ namespace TileStories.Card
 {
     // The wall card's owners (_3.1 15.4.2), kept together so PoiCardHost only wires them: the ONE audio owner (with the Mini's card face that shows
     // it after the card closes, CardAudioCoordinator), the ONE video owner, the coordinator that keeps the two from sounding at once
-    // (CardSoundRule), the 3D/360 preview slots and the AR placement. Blocks reach them through BlockBindContext. Each Use* swaps one owner
+    // (Media's PlaybackRule), the 3D/360 preview slots and the AR placement. Blocks reach them through BlockBindContext. Each Use* swaps one owner
     // (the host's own, or a test's over a manual device) and lets the old one go first.
     public sealed class CardOwners
     {

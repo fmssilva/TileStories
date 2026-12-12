@@ -8,7 +8,7 @@ using TileStories.DevTools;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's video rules and owner (_3.1 step 9B), no scene: TimeCodeRule, ChapterRule, CardSoundRule, and the REAL CardVideoService and
+    // The card's video rules and owner (_3.1 step 9B), no scene: TimeCodeRule, ChapterRule, and the REAL CardVideoService and
     // CardAudioService joined by the REAL CardSoundCoordinator, over the manual devices (video time and audio time are numbers the test moves)
     // and the Phase A gallery's real generated clips and silent audio (CardGalleryMedia).
     [Category("Card")]
@@ -92,18 +92,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, ChapterRule.IndexAt(chapters, 45f), "a chapter lights from its own start");
             Assert.AreEqual(2, ChapterRule.IndexAt(chapters, 119f));
             Assert.AreEqual(1, ChapterRule.From(new List<(string, string)> { ("5:00", "Anywhere") }, 0f).Count, "an unknown length keeps every row");
-        }
-
-        [Test]
-        public void CardSoundRule_OnlyWhatJustStartedWins_TheVideoOnATie_AndNothingPausesWhatIsAlreadyQuiet()
-        {
-            Assert.AreEqual(CardSoundRule.Step.PauseAudio, CardSoundRule.Decide(true, true, false, true), "a video starts over playing audio");
-            Assert.AreEqual(CardSoundRule.Step.PauseVideo, CardSoundRule.Decide(false, true, true, true), "audio starts over a playing video");
-            Assert.AreEqual(CardSoundRule.Step.PauseAudio, CardSoundRule.Decide(false, true, false, true), "both in one step: the video wins");
-            Assert.AreEqual(CardSoundRule.Step.None, CardSoundRule.Decide(false, false, false, true), "a video alone");
-            Assert.AreEqual(CardSoundRule.Step.None, CardSoundRule.Decide(false, true, false, false), "audio alone");
-            Assert.AreEqual(CardSoundRule.Step.None, CardSoundRule.Decide(true, true, true, true), "nothing new started: nothing decided");
-            Assert.AreEqual(CardSoundRule.Step.None, CardSoundRule.Decide(true, false, false, true), "the audio stopped as the video started: nothing to pause");
         }
 
         // ---------------- the owner ----------------

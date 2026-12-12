@@ -50,6 +50,9 @@ namespace TileStories.Card
         // Asset only: the field may hold its own file per wall language (a narration and its captions recorded in each language);
         // the Editor then adds one row per other language under it, blank = the file above (BlockFieldReader.Asset)
         public bool PerLanguage;
+        // Asset only: the field's file is one of the place's media (MD-302, 363): Media's implicit set lists it (CardMediaFilesRule), in
+        // the card's shown order. Declared on the field, never guessed from the extension (a 360 is a JPG)
+        public bool InMediaSet;
         // Number only: the value range (the Editor's slider) and the value read while nothing is stored
         public float NumberMin;
         public float NumberMax = 1f;

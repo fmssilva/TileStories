@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
@@ -10,7 +11,7 @@ namespace TileStories.Editor.Tests
     // RegionLookupRule + RegionRectRule.InFrame (DC-212): picture file -> its media record -> a detail by id, its name, "x (missing)" for
     // one that is gone, the detail's show path, and where a detail of the natural picture sits on a frame the picture fills by
     // scale-and-crop (centred).
-    [Category("Card")]
+    [Category("Media")]
     public class RegionLookupRuleTests
     {
         private static readonly List<MediaRecord> Media = new()

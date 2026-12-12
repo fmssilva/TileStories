@@ -166,7 +166,7 @@ namespace TileStories.Card
                 },
                 new BlockFieldDefinition
                 {
-                    Key = HeaderImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Picture",
+                    Key = HeaderImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Picture",
                     ShownWhen = FieldShownWhen.Looks(HeaderImageParallax, HeaderSplitThenNow, HeaderSpotlightCrop, HeaderVideoLoop, HeaderModelTurntable),
                     Help = "The picture of the picture looks (in Split Then Now: as it was; in Video Loop: the poster; in Model " +
                            "Turntable: the Fallback, shown while the model loads and if it cannot be loaded). A PNG or JPG inside " +
@@ -229,7 +229,7 @@ namespace TileStories.Card
                 },
                 new BlockFieldDefinition
                 {
-                    Key = HeaderSecondImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Second Picture",
+                    Key = HeaderSecondImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Second Picture",
                     ShownWhen = FieldShownWhen.Looks(HeaderSplitThenNow),
                     Help = "Split Then Now only: the picture as it is today, shown on the right. A PNG or JPG inside the Media Folder.",
                 },

@@ -1,8 +1,9 @@
 using System;
+using TileStories.Media;
 
 namespace TileStories.Card
 {
-    // Joins the card's two owners (_3.1 step 9B): watches the audio and the video owners' Changed and applies CardSoundRule, so neither owner
+    // Joins the card's two owners (_3.1 step 9B): watches the audio and the video owners' Changed and applies Media's PlaybackRule, so neither owner
     // knows the other and no view pauses anything itself. Plain C#; both hosts (the wall's PoiCardHost and the Phase A harness) build one.
     public sealed class CardSoundCoordinator : IDisposable
     {
@@ -30,12 +31,12 @@ namespace TileStories.Card
         private void Evaluate()
         {
             bool audio = AudioPlaying(), video = VideoPlaying();
-            var step = CardSoundRule.Decide(_audioWasPlaying, audio, _videoWasPlaying, video);
+            var step = PlaybackRule.Decide(_audioWasPlaying, audio, _videoWasPlaying, video);
             // - remember the new state BEFORE acting: the pause raises Changed again, and that nested call must see the settled state
             _audioWasPlaying = audio;
             _videoWasPlaying = video;
-            if (step == CardSoundRule.Step.PauseAudio) _audio.Pause();
-            else if (step == CardSoundRule.Step.PauseVideo) _video.Pause();
+            if (step == PlaybackRule.Step.PauseAudio) _audio.Pause();
+            else if (step == PlaybackRule.Step.PauseVideo) _video.Pause();
         }
 
         private bool AudioPlaying() => _audio != null && _audio.State == CardAudioState.Playing;

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Find;
 using TileStories.Wall;
@@ -22,11 +23,9 @@ namespace TileStories.Card
         // The running wall's languages (8.1): the card's fallback and the synthesized header's cells
         public WallLanguages Languages => _session != null ? _session.Config?.langs : null;
 
-        // The wall's media records (media/<id>.json; DC-212: the pictures' named details the card's show targets resolve, d:<id>), read
-        // once on first use; a live edit in the POI Editor swaps them (UseMedia)
-        public IReadOnlyList<MediaRecord> MediaRecords => _media ?? (IReadOnlyList<MediaRecord>)Array.Empty<MediaRecord>();
-        private List<MediaRecord> _media;
-        private bool _mediaRead;
+        // The wall's media records (media/<id>.json; DC-212: the pictures' named details the card's show targets resolve, d:<id>): Media's
+        // one list (MediaService.Records, MD-364), the same object; a live edit swaps it there (UseMedia hands over)
+        public IReadOnlyList<MediaRecord> MediaRecords => MediaService.Of(_session).Records;
 
         // Raised when the Detail Card's settings or any POI's card were swapped on the running wall (ApplyCardSettings): the open card rebinds
         public event Action CardSettingsChanged;
@@ -38,29 +37,13 @@ namespace TileStories.Card
             var host = session.GetComponent<CardHost>();
             if (host == null) host = session.gameObject.AddComponent<CardHost>();
             host._session = session;
-            host.ReadMedia();
+            // - Media reads the records when the card is first asked for, as the card did
+            MediaService.Of(session);
             return host;
         }
 
-        // Read the media records once: at once from the Editor's authored files, over frames from a device's baked copy
-        private void ReadMedia()
-        {
-            if (_mediaRead) return;
-            _mediaRead = true;
-            var read = _session.Documents.ReadItems(WallRegistrations.Media, records => { if (_media == null) _media = records; });
-            // - the Editor's source answers within its first steps; a device's loads as a coroutine (Play Mode only)
-            for (int i = 0; i < 64 && _media == null && read.MoveNext(); i++)
-                if (read.Current != null && Application.isPlaying) { StartCoroutine(Rest(read)); return; }
-        }
-
-        private static IEnumerator Rest(IEnumerator read)
-        {
-            yield return read.Current;
-            while (read.MoveNext()) yield return read.Current;
-        }
-
         // Swap in the wall's media records (a live edit in the POI Editor: the region drawer); `records` is the caller's own copy
-        public void UseMedia(List<MediaRecord> records) => _media = records ?? new List<MediaRecord>();
+        public void UseMedia(List<MediaRecord> records) => MediaService.Of(_session).UseRecords(records);
 
         // Swap in new Detail Card settings and every POI's own card on a running wall (a live edit in the POI Editor): the wall's card
         // settings are replaced and each running POI takes its `card` from `source`, then the open card (PoiCardHost) rebinds. `source` is

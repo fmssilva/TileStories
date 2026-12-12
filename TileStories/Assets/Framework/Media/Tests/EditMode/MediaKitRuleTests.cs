@@ -1,0 +1,68 @@
+using NUnit.Framework;
+using UnityEngine;
+using TileStories.Data;
+using TileStories.Media;
+
+namespace TileStories.Editor.Tests
+{
+    // MediaKitRule (MD-313, 361): each kit field is this wall's change, else the App tab's, else the framework's; columns clamped 1-6;
+    // world_breaks keeps two values; Where names the layer for the Editor's greyed «inherits · …» text.
+    [Category("Media")]
+    public class MediaKitRuleTests
+    {
+        private const string AppJson = "{\"format\":\"app.media\",\"version\":1,\"gallery\":{\"columns\":3,\"subrow\":\"on\"}}";
+        private const string KitJson = "{\"format\":\"media-kit\",\"version\":1,\"set\":{\"items\":[\"m_wall_1\"]},\"changes\":{\"gallery\":{\"columns\":4}}}";
+
+        [Test]
+        public void TheBriefsKit_ColumnsFromThisWall_SubrowFromTheAppTab_TheRestFromTheFramework()
+        {
+            var app = JsonUtility.FromJson<AppMediaDocument>(AppJson);
+            var kit = JsonUtility.FromJson<MediaKitDocument>(KitJson);
+            var s = MediaKitRule.Resolve(app, kit);
+            Assert.AreEqual((4, "on", "off"), (s.gallery.columns, s.gallery.subrow, s.gallery.single_opens));
+            CollectionAssert.AreEqual(MediaKitDefaults.KindsOrder, s.gallery.kinds_order);
+            Assert.AreEqual((MediaKitRule.ThisWall, MediaKitRule.AppTab, MediaKitRule.Framework),
+                (MediaKitRule.Where(app, kit, "gallery.columns"), MediaKitRule.Where(app, kit, "gallery.subrow"), MediaKitRule.Where(app, kit, "gallery.single_opens")));
+        }
+
+        [Test]
+        public void NoFiles_GiveTheFrameworksValues_ForEveryField()
+        {
+            var s = MediaKitRule.Resolve(null, null);
+            var g = s.gallery;
+            Assert.AreEqual((MediaKitDefaults.Subrow, MediaKitDefaults.SingleOpens, MediaKitDefaults.FilterBarLook, MediaKitDefaults.Collapse, MediaKitDefaults.Columns),
+                (g.subrow, g.single_opens, g.filter_bar_look, g.collapse, g.columns));
+            Assert.AreEqual((MediaKitDefaults.PeriodsLook, MediaKitDefaults.PeriodsInnerOpen), (g.periods.look, g.periods.inner_open));
+            CollectionAssert.AreEqual(MediaKitDefaults.WorldBreaks, g.world_breaks);
+            Assert.AreEqual((MediaKitDefaults.Leaving, MediaKitDefaults.Stage3d, MediaKitDefaults.Invitations), (s.item.leaving, s.item.stage_3d, s.item.invitations));
+            Assert.AreEqual((MediaKitDefaults.AnimateFilter, MediaKitDefaults.AnimateView, MediaKitDefaults.PlaysFirst, MediaKitDefaults.ScrollToList),
+                (s.animate.filter, s.animate.view, s.animate.plays_first, s.animate.scroll_to_list));
+            foreach (string field in MediaKitRule.Fields)
+                Assert.AreEqual(MediaKitRule.Framework, MediaKitRule.Where(null, null, field), field);
+        }
+
+        [Test]
+        public void ColumnsAreClamped_AndWorldBreaksNeedTwoValues()
+        {
+            var high = new MediaKitDocument { changes = { gallery = { columns = 9, world_breaks = new[] { 500f } } } };
+            var s = MediaKitRule.Resolve(null, high);
+            Assert.AreEqual(MediaKitDefaults.ColumnsMax, s.gallery.columns);
+            CollectionAssert.AreEqual(MediaKitDefaults.WorldBreaks, s.gallery.world_breaks, "one value inherits");
+            Assert.AreEqual(MediaKitRule.Framework, MediaKitRule.Where(null, high, "gallery.world_breaks"));
+            var low = new MediaKitDocument { changes = { gallery = { columns = 0, world_breaks = new[] { 420f, 300f } } } };
+            s = MediaKitRule.Resolve(null, low);
+            Assert.AreEqual(MediaKitDefaults.ColumnsMin, s.gallery.columns, "0 is set (not -1) and clamps to 1");
+            CollectionAssert.AreEqual(new[] { 420f, 300f }, s.gallery.world_breaks);
+        }
+
+        [Test]
+        public void TheResolvedValues_AreCopies_NeverTheFilesOwnLists()
+        {
+            var app = new AppMediaDocument { gallery = { kinds_order = { "picture", "video" } } };
+            var s = MediaKitRule.Resolve(app, null);
+            s.gallery.kinds_order.Add("audio");
+            CollectionAssert.AreEqual(new[] { "picture", "video" }, app.gallery.kinds_order);
+            Assert.IsFalse(MediaKitRule.IsSet(app, "no.such.field"));
+        }
+    }
+}

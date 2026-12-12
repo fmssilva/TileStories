@@ -116,7 +116,7 @@ namespace TileStories.Card
                     Help = "One row per picture, in the order the card shows them.",
                     ItemFields = new[]
                     {
-                        new BlockFieldDefinition { Key = GalleryImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Picture", Required = true, Help = PictureHelp },
+                        new BlockFieldDefinition { Key = GalleryImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Picture", Required = true, Help = PictureHelp },
                         new BlockFieldDefinition { Key = GalleryCaptionField, Type = BlockFieldType.LocalizedText, Label = "Caption", Help = "One line about the picture, under it. May stay empty." },
                         new BlockFieldDefinition { Key = GalleryCreditField, Type = BlockFieldType.LocalizedText, Label = "Credit", Help = "Who made or owns the picture, shown small in the full-screen view. May stay empty." },
                     },
@@ -140,7 +140,7 @@ namespace TileStories.Card
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
             Fields = new[]
             {
-                new BlockFieldDefinition { Key = BeforeAfterBeforeField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Before", Required = true, Help = "The earlier picture, on the left of the handle. " + PictureHelp },
+                new BlockFieldDefinition { Key = BeforeAfterBeforeField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Before", Required = true, Help = "The earlier picture, on the left of the handle. " + PictureHelp },
                 new BlockFieldDefinition { Key = BeforeAfterAfterField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "After", Required = true, Help = "The later picture, on the right of the handle. " + PictureHelp },
                 new BlockFieldDefinition { Key = BeforeAfterBeforeLabelField, Type = BlockFieldType.LocalizedText, Label = "Before Label", Help = "The word on the left picture (1740). Empty: the card's own word (Detail Card > Card Texts)." },
                 new BlockFieldDefinition { Key = BeforeAfterAfterLabelField, Type = BlockFieldType.LocalizedText, Label = "After Label", Help = "The word on the right picture (Today). Empty: the card's own word (Detail Card > Card Texts)." },
@@ -169,7 +169,7 @@ namespace TileStories.Card
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
             Fields = new[]
             {
-                new BlockFieldDefinition { Key = HotspotImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Picture", Required = true, Help = PictureHelp },
+                new BlockFieldDefinition { Key = HotspotImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Picture", Required = true, Help = PictureHelp },
                 new BlockFieldDefinition
                 {
                     Key = HotspotItemsField, Type = BlockFieldType.Items, Label = "Spots", Required = true,
@@ -221,7 +221,7 @@ namespace TileStories.Card
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
             Fields = new[]
             {
-                new BlockFieldDefinition { Key = ZoomImageImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Picture", Required = true, Help = PictureHelp },
+                new BlockFieldDefinition { Key = ZoomImageImageField, Type = BlockFieldType.Asset, Media = MediaKind.Image, InMediaSet = true, Label = "Picture", Required = true, Help = PictureHelp },
                 new BlockFieldDefinition { Key = ZoomImageCaptionField, Type = BlockFieldType.LocalizedText, Label = "Caption", Help = "One line under the picture. May stay empty." },
             },
         };
@@ -251,7 +251,7 @@ namespace TileStories.Card
             {
                 new BlockFieldDefinition
                 {
-                    Key = VideoClipField, Type = BlockFieldType.Asset, Media = MediaKind.Video, Label = "Clip", Required = true, PerLanguage = true,
+                    Key = VideoClipField, Type = BlockFieldType.Asset, Media = MediaKind.Video, InMediaSet = true, Label = "Clip", Required = true, PerLanguage = true,
                     Help = "An MP4 (H.264) or WEBM file inside the wall's Media Folder (Detail Card > Card Container). Tick Transcode in " +
                            "its import settings with a Low bitrate to keep the app small." + PerLanguageHelp,
                 },
@@ -326,7 +326,7 @@ namespace TileStories.Card
             {
                 new BlockFieldDefinition
                 {
-                    Key = Model3DModelField, Type = BlockFieldType.Asset, Media = MediaKind.Model, Label = "Model", Required = true,
+                    Key = Model3DModelField, Type = BlockFieldType.Asset, Media = MediaKind.Model, InMediaSet = true, Label = "Model", Required = true,
                     Help = "A .glb or .gltf file inside the wall's Media Folder (Detail Card > Card Container), or a Framework/wall default.",
                 },
                 new BlockFieldDefinition
@@ -373,7 +373,7 @@ namespace TileStories.Card
             {
                 new BlockFieldDefinition
                 {
-                    Key = Panorama360PanoramaField, Type = BlockFieldType.Asset, Media = MediaKind.Panorama, Label = "Panorama", Required = true,
+                    Key = Panorama360PanoramaField, Type = BlockFieldType.Asset, Media = MediaKind.Panorama, InMediaSet = true, Label = "Panorama", Required = true,
                     Help = "An equirectangular 360 picture (twice as wide as it is tall; a PNG or JPG) inside the wall's Media Folder " +
                            "(Detail Card > Card Container), or a Framework/wall default.",
                 },

@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Editor

@@ -795,10 +795,15 @@ TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: to
 TileStories/Assets/Framework/Card/Runtime/OnWall	the card on the wall (WP-110 Tablet + Mini): World/ holds CardOnWallView, a client of the world container
 TileStories/Assets/Framework/Card/Runtime/OnWall/World	the card on the wall's world-space views
 TileStories/Assets/Framework/Media	the media of a place: the record (picture, video, audio, 3D, 360, animation), the place's and the wall's sets, the media kit's files (U-MD)
-TileStories/Assets/Framework/Media/Runtime	assembly TileStories.Media (L7, namespace TileStories.Media): MediaRegistrations (app.media, media-kit); rules, sources and the service come in U-MD1b
+TileStories/Assets/Framework/Media/Editor	Media's Editor code (TileStories.Editor by .asmref): the Live Play Mode applier of the records and the kit's two files
+TileStories/Assets/Framework/Media/Runtime	assembly TileStories.Media (L7, namespace TileStories.Media): MediaRegistrations (app.media, media-kit), Rules, Sets, Service
 TileStories/Assets/Framework/Media/Runtime/Data	the media records and files (TileStories.Data by .asmref): MediaRecord and its parts, PlaceMediaSet, the kit's settings and defaults
-TileStories/Assets/Framework/Card/Runtime/Rules/Show	pure rules of the card's show targets: a picture's named details (RegionLookupRule, RegionRectRule)
 TileStories/Assets/Framework/Media/Runtime/Data/Media.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
+TileStories/Assets/Framework/Media/Runtime/Rules	Media's pure rules: PlaybackRule (one playback), RegionLookupRule, CarouselRule, MediaDepthRule, MediaHighlightsRule, MediaKindsRule, MediaWhenRule, MediaKitRule
+TileStories/Assets/Framework/Media/Runtime/Service	MediaService (one per session: records, kit, sets, the page stack, playback), MediaSet + MediaOrigin, MediaState, IMediaPlayer
+TileStories/Assets/Framework/Media/Runtime/Sets	the sources: PlaceMediaSource (explicit ids or the card's files), WallMediaSource (media-kit set), MediaFile
 TileStories/Assets/Framework/Media/Runtime/TileStories.Media.asmdef	assembly TileStories.Media: refs Data, Services, Services.Ui, LookKit, Wall, WallTime (Geo only from U-MD13)
 TileStories/Assets/Framework/Media/Tests	Media's tests (the test assemblies by .asmref)
 TileStories/Assets/Framework/Media/Tests/EditMode	the record, the kit files and a place's set as data (TileStories.Editor.Tests by .asmref)
+TileStories/Assets/Framework/Media/Tests/PlayMode	MediaService on the real wall (TileStories.Tests.Runtime by .asmref)
+TileStories/Assets/Framework/Card/Runtime/Rules/Show	pure rules of the card's show targets: a picture's named details (RegionLookupRule, RegionRectRule)
