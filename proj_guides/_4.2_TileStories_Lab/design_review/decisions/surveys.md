@@ -8,6 +8,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] SU-03 · Consentimento PT com «tu»; adulto diz sim; criança leva ao responsável e depois ao assentimento; modo de estudo (18) · decidido (página) · L2e/L3g (02-03 dez); DEC:263 · —
 - [ ] SU-04 · Inquéritos (SUS-PT, UEQ-S PT, saída, contexto, conhecimento): conteúdo decidido na semana antes dos testes; motor pronto; M13c com o PUB · decidido (página) · Refresh §10.5 (05 dez); DEC:264 · —
 - [ ] SU-05 · Licenças em falta avisam, nunca bloqueiam · decidido (página) · memória (licences-are-warnings); DEC:265 · —
+- [ ] SU-06 · Registo da visita no Feedback (dev 12 dez, sim): itens abertos, links seguidos, tempo, links partidos (alvo + pai usado); ficheiro local no tablet, exportável depois dos testes; bloco planeado à parte da Média; a Média e o registo de endereços só emitem eventos, o Feedback é o único dono do ficheiro · decidido · MD17 (links + «não encontrado») · bloco U-FB próprio
 
 ## Rejeitado / substituído
 
