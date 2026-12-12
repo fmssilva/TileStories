@@ -1,4 +1,6 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Media;
 
 namespace TileStories.Card
 {
@@ -31,6 +33,11 @@ namespace TileStories.Card
         public const float MaxPitch = 85f;
         public const float MinFov = 40f;
         public const float MaxFov = 100f;
+
+        // The state an author's entry view starts the 360 in (MD-467): its yaw and pitch, and the field of view the default one narrows by its
+        // zoom factor (0 = 1), inside the limits
+        public static PanoramaViewState From(MediaView view) =>
+            Clamp(new PanoramaViewState(view?.yaw ?? 0f, view?.pitch ?? 0f, PanoramaViewState.DefaultFov / MediaViewRule.Zoom(view)));
 
         // A drag of `delta` panel units at `degreesPerUnit` (panel y grows DOWNWARD): the scene follows the finger, so dragging
         // right turns the view left and dragging DOWN looks up (the same grab-the-world feel as a street-view map)

@@ -91,10 +91,12 @@ namespace TileStories.Data
         public List<WallKnot> path = new List<WallKnot>();
     }
 
-    // The way in to a 3D or a 360: where it looks first (MD-350). zoom 0 = the kind's default
+    // The way in to a 3D or a 360: where it looks first (MD-350). zoom 0 = the kind's default. has_view says the author set it (MD-493):
+    // yaw 0, pitch 0 is a valid view, so «not set» is never read from the numbers; without the flag the framework's view applies
     [Serializable]
     public class MediaView
     {
+        public bool has_view;
         public float yaw;
         public float pitch;
         public float zoom;

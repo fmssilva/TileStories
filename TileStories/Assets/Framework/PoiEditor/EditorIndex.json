@@ -12873,24 +12873,148 @@
         {
          "id": "library.all-media.model",
          "name": "3D model",
-         "kind": "passive",
+         "kind": "group",
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "Read only here: its entry view, size, how it stands and its parts (edited with the 3D page); its points are in Points & links.",
-         "block": "U-MD1b",
-         "mark": "new (MD-332, U-MD1b)"
+         "help": "What makes this media one 3D model: where it looks first, its real size, how it stands, its parts and its tour. Its points are in Points & links.",
+         "block": "U-MD8a",
+         "mark": "MD-331/332/350/356, U-MD8a",
+         "rows": [
+          {
+           "id": "library.all-media.model-entry-view",
+           "name": "Entry view",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Where the model looks when it opens and what a double tap returns to: yaw (turn), pitch (tilt) and zoom (1 normal, 2 twice as close). The app's default: the app's own framing.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].model.entry_view"
+          },
+          {
+           "id": "library.all-media.model-size",
+           "name": "Real size",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Its size in metres, so it can stand in the world at scale (a statue, a bridge, a lamp). 0: not said.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].model.size_m"
+          },
+          {
+           "id": "library.all-media.model-stands",
+           "name": "Stands",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "How the model itself stands: on the ground, on a wall or floating.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].model.stands"
+          },
+          {
+           "id": "library.all-media.model-parts",
+           "name": "Parts",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "The model's parts, however many (a palace's towers, a square's buildings, a bridge's arches): each with its words, the nodes of the model it covers, what a tap on it opens and when it stood. Colour: automatic for now.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].model.parts"
+          },
+          {
+           "id": "library.all-media.model-tour",
+           "name": "Tour",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "The stops of a walk through the model, in order: a part or a point, and the view it looks from. No stops: the model's points, in order.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].model.tour"
+          }
+         ]
         },
         {
          "id": "library.all-media.panorama",
          "name": "360 view",
-         "kind": "passive",
+         "kind": "group",
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "Read only here: its name, group, entry view and ways on (edited with the 360 page); its points are in Points & links.",
-         "block": "U-MD1b",
-         "mark": "new (MD-331, U-MD1b)"
+         "help": "What makes this media one 360 view: its name, the group of views it belongs to, where it opens and where north lies. Its points are in Points & links.",
+         "block": "U-MD8a",
+         "mark": "MD-331/332/350/356, U-MD8a",
+         "rows": [
+          {
+           "id": "library.all-media.view-name",
+           "name": "Name",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "What this view is called, for the visitor (The tiled room, From the viewpoint, North corner).",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].panorama.name"
+          },
+          {
+           "id": "library.all-media.view-group",
+           "name": "Group",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "A free label that groups views: Upper floor, North side. Empty: no group.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].panorama.group"
+          },
+          {
+           "id": "library.all-media.view-order",
+           "name": "Order",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Where this view comes in its group (1 first). Views with the same order keep the set's order.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].panorama.order"
+          },
+          {
+           "id": "library.all-media.pano-entry-view",
+           "name": "Entry view",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Where the 360 looks when it opens and what a double tap returns to: yaw (0 straight ahead, right turns positive), pitch (up positive) and zoom (1 normal, 2 twice as close). The app's default: it looks straight ahead.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].panorama.entry_view"
+          },
+          {
+           "id": "library.all-media.view-north",
+           "name": "North",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Degrees from the wall's north to the middle of the picture; the mini-plan's cone turns by it.",
+           "block": "U-MD8a",
+           "mark": "MD-331/332/350/356, U-MD8a",
+           "data": "D.media[].panorama.north"
+          }
+         ]
         },
         {
          "id": "library.all-media.animation",
@@ -19424,9 +19548,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 914,
+  "rows": 924,
   "rowsAddedFromLog": 96,
-  "decided": 810,
+  "decided": 820,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

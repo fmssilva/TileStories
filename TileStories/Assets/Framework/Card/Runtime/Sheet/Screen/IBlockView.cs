@@ -29,6 +29,8 @@ namespace TileStories.Card
         public string Language;
         public string Audience;
         public IMediaSource Media;
+        // The wall's media records (the author's fields of a file: a 360's entry view, MD-468). Null where the caller has none: a block reads its own fields
+        public System.Collections.Generic.IReadOnlyList<MediaRecord> MediaRecords;
         // The card's UI texts in this card's language (framework defaults + the wall's own wording)
         public CardStrings Strings;
         // The wall's marker look: blocks that show marker facts (status) resolve them through the markers' own rules

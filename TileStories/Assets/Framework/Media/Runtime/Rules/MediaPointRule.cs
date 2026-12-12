@@ -67,8 +67,15 @@ namespace TileStories.Media
         // A 360's point on its equirectangular picture (the same convention as Card's EquirectRule: the middle of the picture is yaw 0 /
         // pitch 0, a picture twice as wide as it is tall): the direction a picture point (x left to right, y TOP to bottom, both 0-1)
         // looks at, in degrees to 1 decimal, and back
-        public static (float Yaw, float Pitch) DirectionOf(Vector2 uv) =>
-            (Round1((Mathf.Clamp01(uv.x) - 0.5f) * 360f), Round1((0.5f - Mathf.Clamp01(uv.y)) * 180f));
+        public static (float Yaw, float Pitch) DirectionOf(Vector2 uv)
+        {
+            var (yaw, pitch) = Angles(uv);
+            return (Round1(yaw), Round1(pitch));
+        }
+
+        // The same, unrounded (MD-473): the one core of the equirectangular maths; Card's EquirectRule reads it with y flipped (its v is bottom to top)
+        public static (float Yaw, float Pitch) Angles(Vector2 uv) =>
+            ((Mathf.Clamp01(uv.x) - 0.5f) * 360f, (0.5f - Mathf.Clamp01(uv.y)) * 180f);
 
         public static Vector2 UvOf(float yaw, float pitch) =>
             new Vector2(Mathf.Repeat(yaw / 360f + 0.5f, 1f), Mathf.Clamp01(0.5f - pitch / 180f));

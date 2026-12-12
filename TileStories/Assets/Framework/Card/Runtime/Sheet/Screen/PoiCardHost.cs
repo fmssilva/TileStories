@@ -335,7 +335,7 @@ namespace TileStories.Card
             Media.WallDefaults = CardMediaLibraryLookup.WallFrom(settings.default_media_library_resources_path);
             var hostParts = new BlockBindContext
             {
-                Media = Media, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
+                Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages,
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,

@@ -2,6 +2,7 @@
 // Run by U-MD6 (then & now) and U-MD7 (audio), never before: this round has its dry run (Plan) only.
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Media;
@@ -25,6 +26,8 @@ namespace TileStories.Editor
             public readonly List<MediaRecord> Added = new List<MediaRecord>();
             public readonly List<MediaRecord> Changed = new List<MediaRecord>();
             public readonly List<string> Items = new List<string>();
+            // What the move says about a 360's Start Heading, in words (the place's name, never an id)
+            public readonly List<string> Lines = new List<string>();
         }
 
         // The move, read only: every place with an Audio Guide or a Before / after block, in the wall's order. The records handed back
@@ -60,6 +63,21 @@ namespace TileStories.Editor
                         var then = Record(work, plan, place.id, before, MediaRecordKinds.Picture, media);
                         then.then_now ??= new MediaThenNow();
                         if (then.then_now.now != now.id) { then.then_now.now = now.id; Mark(plan, then, media); }
+                    }
+                    else if (block.kind == BuiltInBlocks.Panorama360Kind)
+                    {
+                        // - an authored Start Heading (the field is on the block, 0 included) becomes the record's entry view (MD-350, 468)
+                        string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
+                        var heading = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.Panorama360StartHeadingField);
+                        if (file == "" || heading == null) continue;
+                        bool existed = RegionLookupRule.RecordOf(work, file) != null;
+                        var r = Record(work, plan, place.id, file, MediaRecordKinds.Panorama, media);
+                        r.panorama ??= new MediaPanorama();
+                        if (MediaViewRule.IsSet(r.panorama.entry_view)) continue;
+                        r.panorama.entry_view = new MediaView { has_view = true, yaw = Mathf.Repeat(heading.number, 360f) };
+                        Mark(plan, r, media);
+                        plan.Lines.Add(PlaceText.EditorName(place) + " · 360 view: entry view yaw " + Mathf.Round(r.panorama.entry_view.yaw * 10f) / 10f
+                            + (existed ? " (its record)" : " (new record)"));
                     }
                 }
                 if (plan.Added.Count == 0 && plan.Changed.Count == 0) continue;

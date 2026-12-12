@@ -1,4 +1,6 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Media;
 
 namespace TileStories.Card
 {
@@ -35,6 +37,10 @@ namespace TileStories.Card
         public const float AutoSpinSpeed = 12f;
         // A touch must have lifted this long before auto-spin resumes
         public const float AutoSpinResumeAfter = 2f;
+
+        // The state an author's entry view starts the model in (MD-467): its yaw and pitch, its zoom factor (0 = 1) inside the limits, not spinning
+        public static TurntableState From(MediaView view) =>
+            Clamp(new TurntableState(view?.yaw ?? 0f, view?.pitch ?? 0f, MediaViewRule.Zoom(view), 0f));
 
         // A drag of `delta` screen units at `degreesPerUnit` (a look sets its own sensitivity)
         public static TurntableState Drag(TurntableState state, Vector2 delta, float degreesPerUnit) =>

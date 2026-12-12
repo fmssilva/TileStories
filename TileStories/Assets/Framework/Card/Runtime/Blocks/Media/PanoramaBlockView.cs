@@ -1,4 +1,5 @@
 using UnityEngine;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Card
@@ -44,8 +45,19 @@ namespace TileStories.Card
         {
             IsGyroLook = Context.Variant == BuiltInBlocks.Panorama360Gyro;
             IsFollowingSensor = false;
-            StartHeading = Mathf.Repeat(read.Number(Kind.Field(BuiltInBlocks.Panorama360StartHeadingField)), 360f);
-            State = new PanoramaViewState(StartHeading, 0f, PanoramaViewState.DefaultFov);
+            // - the record's entry view when the author set one (MD-468), else the block's own Start Heading
+            var record = RegionLookupRule.RecordOf(Context?.MediaRecords, read.ValidAsset(SubjectField, SubjectKind));
+            var entry = MediaViewRule.EntryOf(record);
+            if (entry != null)
+            {
+                State = PanoramaViewRule.From(entry);
+                StartHeading = State.Yaw;
+            }
+            else
+            {
+                StartHeading = Mathf.Repeat(read.Number(Kind.Field(BuiltInBlocks.Panorama360StartHeadingField)), 360f);
+                State = new PanoramaViewState(StartHeading, 0f, PanoramaViewState.DefaultFov);
+            }
             _follower = new PanoramaGyroFollower(StartHeading);
         }
 

@@ -22,8 +22,8 @@ namespace TileStories.Editor
     //   - 3.3.4 The place's media: the set PlaceMediaSource reads (its own list, else the card's media greyed «from the card»), each a
     //     link to its record in 5.1; MD-109's ranges warn (never block); «Make this order the place's own» writes media.items; Media
     //     blocks on the card (MD-142).
-    // Model, 360 and animation fields stay read only until their editors (U-MD7, U-MD8, U-MD9); About is read only (the card's block
-    // editor takes a place's blocks only). Words name things, never ids.
+    // The 3D and 360 fields are MediaModelPanoramaRows'; animation fields stay read only until their editor (U-MD9); About is read only
+    // (the card's block editor takes a place's blocks only). Words name things, never ids.
     public static class MediaRecordRows
     {
         public const string RecordsRow = "library.all-media.the-records";
@@ -280,25 +280,6 @@ namespace TileStories.Editor
                 + string.Join(", ", blocks.Select(b => EditorRowDrawers.NameOf(b.kind ?? ""))));
         }
 
-        [EditorRow(P + "model")]
-        private static void DrawModel(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            if (!(R(ctx) is MediaRecord r)) return;
-            var m = r.model ?? new MediaModel();
-            EditorRowDrawers.Passive(row, (m.parts?.Count ?? 0) + " parts · " + (m.points?.Count ?? 0) + " points"
-                + (m.size_m > 0 ? " · " + N(m.size_m) + " m" : "") + "  (its editor comes with the 3D page, U-MD7)");
-        }
-
-        [EditorRow(P + "panorama")]
-        private static void DrawPanorama(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            if (!(R(ctx) is MediaRecord r)) return;
-            var p = r.panorama ?? new MediaPanorama();
-            string group = WordAt.Author.Of(p.group);
-            EditorRowDrawers.Passive(row, (group == "" ? "" : group + " · ") + (p.links?.Count ?? 0) + " ways on · " + (p.points?.Count ?? 0)
-                + " points  (its editor comes with the 360 page, U-MD8)");
-        }
-
         // The animation's look: this wall's Wall Life looks by name, its own marked (read only until Animate, U-MD9)
         [EditorRow(P + "effect-preset")]
         private static void DrawPreset(EditorPartContext ctx, EditorIndex.Row row)
@@ -322,7 +303,7 @@ namespace TileStories.Editor
             {
                 EditorGUILayout.PrefixLabel(" ");
                 using (new EditorGUI.DisabledScope(!enabled))
-                    press = GUILayout.Button(new GUIContent(label, tip)) | (enabled && MediaKitRows.Pressed(label));
+                    press = GUILayout.Button(new GUIContent(label.Length > 22 ? label.Substring(0, 21) + "…" : label, label.Length > 22 ? label : tip)) | (enabled && MediaKitRows.Pressed(label));
             }
             HelpInfoButton.Draw(label, help);
             POIEditorToolWindow.EditorRowEnd();

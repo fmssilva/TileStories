@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 914 rows (810 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 924 rows (820 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -1922,8 +1922,18 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 | › About (read only) | decided |  | `ml:all` | Read only here: the blocks its About panel shows, in the author's order. |
 | › Points & links | decided | `D.media[].regions · panorama.points · model.points` | `ml:all` | Every point of this media and what each opens: drag a box or click a point on the picture, click a direction on a 360. A point that opens nothing is a label. *Publish 9.6 (warn).* |
 | › Linked from (read only) | decided |  | `ml:all` | Read only: every point on this wall that opens this media or one of its points, each a link to it. |
-| › 3D model (read only) | decided |  | `ml:all` | Read only here: its entry view, size, how it stands and its parts (edited with the 3D page); its points are in Points & links. |
-| › 360 view (read only) | decided |  | `ml:all` | Read only here: its name, group, entry view and ways on (edited with the 360 page); its points are in Points & links. |
+| › **3D model** | decided |  | `ml:all` | What makes this media one 3D model: where it looks first, its real size, how it stands, its parts and its tour. Its points are in Points & links. |
+| › › Entry view | decided | `D.media[].model.entry_view` | `ml:all` | Where the model looks when it opens and what a double tap returns to: yaw (turn), pitch (tilt) and zoom (1 normal, 2 twice as close). The app's default: the app's own framing. |
+| › › Real size | decided | `D.media[].model.size_m` | `ml:all` | Its size in metres, so it can stand in the world at scale (a statue, a bridge, a lamp). 0: not said. |
+| › › Stands | decided | `D.media[].model.stands` | `ml:all` | How the model itself stands: on the ground, on a wall or floating. |
+| › › Parts | decided | `D.media[].model.parts` | `ml:all` | The model's parts, however many (a palace's towers, a square's buildings, a bridge's arches): each with its words, the nodes of the model it covers, what a tap on it opens and when it stood. Colour: automatic for now. |
+| › › Tour | decided | `D.media[].model.tour` | `ml:all` | The stops of a walk through the model, in order: a part or a point, and the view it looks from. No stops: the model's points, in order. |
+| › **360 view** | decided |  | `ml:all` | What makes this media one 360 view: its name, the group of views it belongs to, where it opens and where north lies. Its points are in Points & links. |
+| › › Name | decided | `D.media[].panorama.name` | `ml:all` | What this view is called, for the visitor (The tiled room, From the viewpoint, North corner). |
+| › › Group | decided | `D.media[].panorama.group` | `ml:all` | A free label that groups views: Upper floor, North side. Empty: no group. |
+| › › Order | decided | `D.media[].panorama.order` | `ml:all` | Where this view comes in its group (1 first). Views with the same order keep the set's order. |
+| › › Entry view | decided | `D.media[].panorama.entry_view` | `ml:all` | Where the 360 looks when it opens and what a double tap returns to: yaw (0 straight ahead, right turns positive), pitch (up positive) and zoom (1 normal, 2 twice as close). The app's default: it looks straight ahead. |
+| › › North | decided | `D.media[].panorama.north` | `ml:all` | Degrees from the wall's north to the middle of the picture; the mini-plan's cone turns by it. |
 | › **Animation** | decided |  | `ml:all` |  |
 | › › Effect preset (read only) | decided |  | `ml:all` | Read only here: the look it plays, one of this wall's Wall Life looks, by name. |
 | › › New look... (button) | decided |  | `ml:all` | Comes with Animate (U-MD9): creates the look in this wall's Wall Life library. |
