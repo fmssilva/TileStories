@@ -140,4 +140,7 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 430-436 | U-MD16a (como construído, 9e4fca1) |
 | 437-445 | U-MD16b (`U-MD16b_go.md`) |
 | 446-452 | U-MD4a (`U-MD4a_go.md`); U-MD4b = a pele do U-MD4 (depois do LY-MD 2b + MD-388); eras depois da porta (MD-349) |
+| 453-459 | U-MD16b (como construído, d1021ca) |
+| 460-465 | U-MD4a (como construído, 970ac03; TI-06 no Tempo) |
+| 466-474 | U-MD8a (`U-MD8a_go.md`); U-MD8b = a pele do U-MD8 |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.

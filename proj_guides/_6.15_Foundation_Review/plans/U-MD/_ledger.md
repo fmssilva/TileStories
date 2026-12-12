@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..452; next free MD-453). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..474; next free MD-475). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (12 Dec)
 | Block | Status | Brief / next | Model |
@@ -11,8 +11,10 @@ Law: `decisions/media.md` (MD-01..452; next free MD-453). Plan: `../U-MD_media_p
 | U-MD2b App tab controls · skin | waits LY-MD 2b validated prints | brief after 2a + LY-MD 2b | Opus |
 | U-MD3a one sheet · engine | built + committed f775e94 (MD-417..422) | — | Sonnet |
 | U-MD16a points & links · engine | built + committed 9e4fca1 (MD-430..436) | — | Opus |
-| U-MD16b points & links · Editor | **brief ready** `U-MD16b_go.md`: 5.1 «Points & links (N)» + «Linked from» + 9.6 broken-link line + WalkPath merge (MD-404/412, MD-437..445) | Architect launch | Sonnet |
-| U-MD4a gallery · engine | **brief ready** `U-MD4a_go.md` (MD-446..452): GalleryFilterRule, PeriodBarRule (points + moments, no eras), GalleryCollapseRule, GridDensityRule 1-6, GridScaleRule, MediaPreviewRule.Range, MediaState.Filter, 2 kit rows; no words (MD-388) | after 16b (both edit EditorIndex.json) | Sonnet |
+| U-MD16b points & links · Editor | built + committed d1021ca (MD-453..459) | — | Sonnet |
+| U-MD4a gallery · engine | built + committed 970ac03 (MD-460..465; TI-06 in time.md) | — | Sonnet |
+| U-MD8a 3D/360 · engine | **brief ready** `U-MD8a_go.md` (MD-466..474): entry views, parts, tour, 360 groups, cone, one equirect maths, 5.1 rows | Architect launch | Sonnet |
+| U-MD6a item frame · engine | after MD18 (buttons per kind would be reworked) | brief after MD18 | Sonnet/Opus |
 | U-MD3b pages · skin | waits LY-MD 2b validation (MD-387..393) + MD17 («not found» in PageView) | brief after 3a + validation | Opus |
 | U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
 | U-MD5 Timeline | packet + MD-339 | after U-MD4 | Sonnet |
@@ -43,6 +45,7 @@ Law: `decisions/media.md` (MD-01..452; next free MD-453). Plan: `../U-MD_media_p
 ## Decisions by block (IDs)
 - U-MD1a: 11, 17, 102, 110, 113, 141, 140, 142, 196/270, 300→348, 302, 313, 314, 317, 327/333, 328/357 (data), 330-332, 338 (range), 346/352, 349-356.
 - U-MD16a: 351, 380, 403, 404, 409, 410, 411, 413, 423-436 (406/407 data-state only; 414 nothing). U-MD16b: 404 (Linked from), 412, 437-445 (3D click → U-MD8, bar moment → U-MD7).
+- U-MD8a: 12/14/48/56 (live data part), 132, 307, 331, 332, 350, 351, 356, 405 (data), 458, 466-474. U-MD8b: stage, paint, palette, Tour beat, gyro (345), Step in, plan drawing, 405 shape, 415, 252.
 - U-MD4a: 05, 103, 111, 128, 130, 131, 133, 149, 155 (states), 248, 268, 280, 323 (snap/state), 327, 338, 346/352 (range), 348, 368, 446-452. U-MD4b: 107, 120/134/147 rows, 168/184/185/388, 322, 323 timings, 337, 340. Eras: after the port (349/362).
 - U-MD3a: 164, 191, 194, 226/278/284/301 (place rule), 257/264/266/267 (head state), 311 (sheet), 398-402. U-MD3b: the rest of U-MD3 + 387-393.
 - U-MD2a: 60, 65, 100, 124 (cue ids), 137 (timing), 144/305 (ConfettiRule), 170 (rule only), 2/252/312 (glass roles), 280, 306, 307, 316, 341 (timing), 381-386. U-MD2b: the rest of the U-MD2 packet + 334/335/336/345/285.
@@ -98,3 +101,5 @@ Law: `decisions/media.md` (MD-01..452; next free MD-453). Plan: `../U-MD_media_p
 - U-MD2a done (a081fda); U-MD3a_go.md written (move + free height + dock/head/place rules + dock data + Live proof); media.md MD-398..402; packet U-MD3 + plan trace updated.
 - U-MD3a done (f775e94); MD17 published (39b2b17, MD-403..416); U-MD16a_go.md written; media.md MD-423..429; plan row U-MD16 + trace.
 - U-MD16a done (9e4fca1, MD-430..436); U-MD16b_go.md + U-MD4a_go.md written; media.md MD-437..; plan trace + U-MD4.md update.
+- U-MD16b done (d1021ca, MD-453..459), U-MD4a done (970ac03, MD-460..465, TI-06); skins U-MD2b/3b/4b wait MD18 + LY-MD; U-MD8a_go.md written (MD-466..474); U-MD6a after MD18.
+- Carry-overs: MD-458 closed by U-MD8a (Card EquirectRule delegates); MD-459 stacked Points & links layout waits the developer's confirmation; Time domain TI-06 (empty axis in Fits).

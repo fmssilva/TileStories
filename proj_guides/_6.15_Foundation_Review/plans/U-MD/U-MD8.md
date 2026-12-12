@@ -113,3 +113,8 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD8/` + 
 - The mini-plan (`PanoramaPlanRule`) reads the group's views by `order` and `spot`; `plan {file, box}` is not in U-MD1a: add it here only if the R1 `12_360` mini-plan needs a drawn plan (a new MD line then).
 - `start_heading` of the panorama_360 block moves to `panorama.entry_view` (one home, MD-350) in this block's move step; the 3D's «Media inside» points + Tour (DC-30/34) = `model.points` + `model.tour` (MD-351).
 - `size_m` + `stands` feed U-MD10's 3D in the world (real scale; ground · wall · float). MD-345 icon from U-MD2.
+
+## Update 12 Dec (4) · Média lead (the split; MD-466..474; binding over this packet where they differ)
+- **U-MD8a engine (now, `U-MD8a_go.md`, Sonnet):** `MediaViewRule`, `PartsOverlayRule`, `ModelTourRule` (no stops = the model's points), `PanoramaGroupRule` (views by group/order, label data, `IsPath`), `PanoramaPlanRule.Cone`; Card `TurntableRule.From` / `PanoramaViewRule.From`; `EquirectRule` delegates to `MediaPointRule.Angles` (MD-473); the panorama block reads the record's entry view, `start_heading` move as dry run (MD-468); 5.1 rows for 3D and 360 (MD-474). 3D/360 points are already in «Points & links» (U-MD16b).
+- **U-MD8b skin (after LY-MD / MD18):** everything in this packet's Steps 2-3 and walk, the parts palette, the move's Apply, the 1.2.12 «3D stage» row.
+- Superseded here: `MediaPart` gap (closed in U-MD1a); `p:` resolver (built in U-MD16a, not U-MD12); `PanoramaPlanRule` input = (north, yaw, fov), no plan box.
