@@ -64,7 +64,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **Heavy lock** (`%TEMP%/ts_heavy.lock`, shared by every lane): take and release in one guarded block (`if mkdir "$L"; then … ; rm -rf "$L"; fi`): never a bare `rm -rf` after a `mkdir` that may have failed (it deletes another lane's lock). `owner.txt` = lane | tier | what | time. Hold it only while a build, run, capture or index write runs. After releasing, wait 10 s before re-taking. Waiting: poll every 1-2 s, one waiter, give up at 8 min, retry later.
 - **Keep going.** Stop only for: failed GATE, the round's stop condition, the budget. "Looks big" isn't a reason.
 - **Text-only reply ends your run:** every message carries a tool call until the report.
-- **Budget:** > ~500 k tokens or after a compaction → no new code-writing step. Closing work to ~700 k. Then hand off (done, not done, next step, tree state). Never leave the tree red.
+- **Budget:** a compaction is not a stop: keep a running handoff file in scratch (done, next step, decisions, paths) updated after each step; after a compaction re-read the Refresh + packet + brief + that file and continue. New code-writing steps until ~1.2 M tokens; close out by ~1.5 M (done, not done, next step, tree state). Never leave the tree red.
 - **Git:** none unless the round says. The Architect commits.
 - (Unity) **End:** LivingRoom scene open, ready to play; no test scene.
 
