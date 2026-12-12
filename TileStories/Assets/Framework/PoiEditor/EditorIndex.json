@@ -3783,6 +3783,46 @@
             "step": 1,
             "unit": "columns"
            }
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-collapse",
+           "name": "Collapse on scroll",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.collapse",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: On.",
+           "mark": "new (MD-130/248, U-MD4a)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-world-breaks",
+           "name": "Breakpoints",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.world_breaks",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: 400 and 280 pt.",
+           "mark": "new (MD-130/248, U-MD4a)",
+           "range": {
+            "min": 120,
+            "max": 800,
+            "step": 10,
+            "unit": "pt"
+           }
           }
          ]
         },
@@ -10032,6 +10072,46 @@
             "max": 6,
             "step": 1,
             "unit": "columns"
+           }
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-collapse",
+           "name": "Gallery > Collapse on scroll",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.collapse",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-130/248, U-MD4a)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-world-breaks",
+           "name": "Gallery > Breakpoints",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.world_breaks",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-130/248, U-MD4a)",
+           "range": {
+            "min": 120,
+            "max": 800,
+            "step": 10,
+            "unit": "pt"
            }
           },
           {
@@ -19344,9 +19424,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 910,
+  "rows": 914,
   "rowsAddedFromLog": 96,
-  "decided": 806,
+  "decided": 810,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

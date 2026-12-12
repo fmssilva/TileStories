@@ -63,6 +63,10 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "gallery-kinds-order")] private static void WallKinds(EditorPartContext c, EditorIndex.Row r) => KindsOrder(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-columns")] private static void AppColumns(EditorPartContext c, EditorIndex.Row r) => Columns(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-columns")] private static void WallColumns(EditorPartContext c, EditorIndex.Row r) => Columns(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-collapse")] private static void AppCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-collapse")] private static void WallCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-world-breaks")] private static void AppBreaks(EditorPartContext c, EditorIndex.Row r) => Breakpoints(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-world-breaks")] private static void WallBreaks(EditorPartContext c, EditorIndex.Row r) => Breakpoints(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-leaving")] private static void AppLeaving(EditorPartContext c, EditorIndex.Row r) => Leaving(c, r, Level.App);
         [EditorRow(WallChanges + "item-leaving")] private static void WallLeaving(EditorPartContext c, EditorIndex.Row r) => Leaving(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-3d-stage")] private static void AppStage(EditorPartContext c, EditorIndex.Row r) => Stage(c, r, Level.App);
@@ -75,6 +79,9 @@ namespace TileStories.Editor
 
         private static void Single(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.single_opens", s => s.gallery.single_opens, (s, v) => s.gallery.single_opens = v, r => r.gallery.single_opens);
+
+        private static void Collapse(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.collapse", s => s.gallery.collapse, (s, v) => s.gallery.collapse = v, r => r.gallery.collapse);
 
         private static void Leaving(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "item.leaving", s => s.item.leaving, (s, v) => s.item.leaving = v, r => r.item.leaving);
@@ -113,6 +120,48 @@ namespace TileStories.Editor
             float own = doc.gallery.columns < 0 ? WorldCell.Empty : doc.gallery.columns;
             float now = Inherit.Number(Label(row), own, value.gallery.columns, from, MediaKitDefaults.ColumnsMin, MediaKitDefaults.ColumnsMax, 1f, row.Help);
             doc.gallery.columns = WorldCell.IsSet(now) ? Mathf.RoundToInt(now) : -1;
+        }
+
+        // The dock heights (pt) where the grid goes to 4 columns and to the strip (MD-248): two cells of one value (a pair), «Own · Reset» on both.
+        // An edit writes the pair [first, second]; the second must be lower than the first, else a notice and nothing is written. One notice
+        // per level, shown until the next valid edit or Reset
+        internal const string BreaksProblem = "The strip's height must be lower than the 4-column height";
+        private const string FirstCell = "Grid to 4 columns below", SecondCell = "Strip below";
+        private static readonly string[] BreaksNotice = new string[2];
+
+        internal static string BreaksNoticeOf(bool wall) => BreaksNotice[wall ? 1 : 0];
+
+        internal static void ForgetNotices() => Array.Clear(BreaksNotice, 0, BreaksNotice.Length);
+
+        private static void Breakpoints(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            Heading(row, l);
+            EditorGUILayout.LabelField(Label(row) + " (pt)", EditorStyles.boldLabel);
+            var doc = Doc(ctx, l);
+            var (value, from) = Inherited(ctx, l, "gallery.world_breaks");
+            bool isOwn = (doc.gallery.world_breaks?.Length ?? 0) == 2;
+            float[] shown = isOwn ? doc.gallery.world_breaks : value.gallery.world_breaks;
+            var r = row.Range;
+            float min = (float)(r?.Min ?? 120), max = (float)(r?.Max ?? 800), step = (float)(r?.Step ?? 10);
+            float a = Inherit.Number(FirstCell, isOwn ? shown[0] : WorldCell.Empty, shown[0], from, min, max, step, row.Help);
+            float b = Inherit.Number(SecondCell, isOwn ? shown[1] : WorldCell.Empty, shown[1], from, min, max, step, row.Help);
+            int slot = l == Level.Wall ? 1 : 0;
+            if (isOwn && (!WorldCell.IsSet(a) || !WorldCell.IsSet(b)))
+            {
+                doc.gallery.world_breaks = new float[0];
+                BreaksNotice[slot] = null;
+            }
+            else if (WorldCell.IsSet(a) || WorldCell.IsSet(b))
+            {
+                float first = WorldCell.IsSet(a) ? a : shown[0], second = WorldCell.IsSet(b) ? b : shown[1];
+                if (!isOwn || first != shown[0] || second != shown[1])
+                {
+                    bool valid = first > second;
+                    BreaksNotice[slot] = valid ? null : BreaksProblem;
+                    if (valid) doc.gallery.world_breaks = new[] { first, second };
+                }
+            }
+            if (BreaksNotice[slot] != null) EditorGUILayout.HelpBox(BreaksNotice[slot], MessageType.Warning);
         }
 
         // The kinds in the gallery's rail, by name, in order: this level's own list, else the inherited one greyed; a move makes it own

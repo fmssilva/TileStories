@@ -8,6 +8,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] TI-03 · «Tempo em palavras simples» e distâncias em metros/passos como traços de público · decidido (página) · L2c §7 (01 dez); DEC:232 · —
 - [ ] TI-04 · Pendentes Unity do tempo: ordem do 3.3.1, linha «The axes», looks da hora do dia, dono do `time.grows`; M4 pele à espera da validação · decidido (página) · Refresh §10.2 (05 dez); DEC:233 · —
 - [ ] TI-05 · Não foram encontradas páginas de design_review dedicadas ao Tempo; verificar `_4.12` / decisões M4 · decidido (página) · DEC:234 · —
+- [ ] TI-06 · Nota da Média (MD-460): `TimeTagRule.Fits` trata um eixo "" como «sempre cabe»; o `when` da Média lê-se antes por `MediaWhenRule.Tags` ("" = o eixo Years). Quando o Tempo mexer em `Fits`, decidir se a regra passa para lá (então `Tags` desaparece) · pendente · líder Média, U-MD4a (12 dez) · —
 
 ## Rejeitado / substituído
 

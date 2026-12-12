@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Media
 {
@@ -131,11 +132,26 @@ namespace TileStories.Media
             string kind = string.IsNullOrEmpty(item) ? MediaDepthRule.Gallery : MediaDepthRule.Item;
             if (set == null || !MediaDepthRule.CanPush(Levels, kind)) return false;
             bool fromGallery = _stack.Count > 0 && _stack[_stack.Count - 1].Kind == MediaDepthRule.Gallery;
-            if (_stack.Count == 0) Origin = origin ?? new MediaOrigin("");
+            if (_stack.Count == 0)
+            {
+                Origin = origin ?? new MediaOrigin("");
+                State.Filter = new GalleryFilter();
+            }
             _stack.Add(new Level(kind, set, item ?? ""));
             if (!fromGallery) State.List = CarouselRule.ListFor(set, "", false);
             State.Item = item ?? "";
             Opened?.Invoke();
+            return true;
+        }
+
+        // The gallery's filter: the open gallery level's list becomes the filtered one (kind, period, order); false when no gallery level is
+        // open. The item page opened from here keeps this list (MD-111, 368)
+        public bool Filter(GalleryFilter filter, TimeRule time, int nowYear)
+        {
+            if (_stack.Count == 0 || _stack[_stack.Count - 1].Kind != MediaDepthRule.Gallery) return false;
+            State.Filter = filter ?? new GalleryFilter();
+            State.List = CarouselRule.ListFor(_stack[_stack.Count - 1].Set, State.Filter, true, time, nowYear);
+            Changed?.Invoke();
             return true;
         }
 
@@ -174,6 +190,7 @@ namespace TileStories.Media
             _stack.Clear();
             State.List = new List<string>();
             State.Item = "";
+            State.Filter = new GalleryFilter();
             Origin = null;
             Closed?.Invoke();
             return origin;

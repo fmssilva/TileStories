@@ -38,6 +38,7 @@ namespace TileStories.Editor.Tests
         {
             Inherit.PickForTest = null;
             MediaKitRows.PressForTest = null;
+            MediaKitRows.ForgetNotices();
             EditorPartContext.Forget("ap:media");
             EditorPartContext.Forget("wall:media");
             foreach (var n in Nodes) OutlineFolds.ForgetNode(n);
@@ -125,6 +126,70 @@ namespace TileStories.Editor.Tests
             Press("Remove: the_square");
             CollectionAssert.AreEqual(new[] { "m_wall_1" }, Host.Record(MediaRegistrations.Kit).set.items, "the record stays in 5.1");
             Assert.AreEqual(2, Host.Documents.Items(WallRegistrations.Media).Count);
+        }
+
+        [UnityTest]
+        public IEnumerator CollapseOnScroll_IsOnUntilSet_OneUndoStep_AndResetInheritsAgain()
+        {
+            yield return Open("app", AppNode);
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual("", app.gallery.collapse, "precondition: inherited (On)");
+            int undo = _window.UndoStepsLeft;
+            Pick("Collapse on scroll", "off");
+            app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual("off", app.gallery.collapse);
+            CollectionAssert.AreEqual(new[] { "gallery.collapse" }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), "only that field");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+
+            yield return Open("places", WallNode);
+            Assert.AreEqual(MediaKitRule.AppTab, MediaKitRule.Where(app, Host.Record(MediaRegistrations.Kit), "gallery.collapse"), "the wall inherits the App tab's");
+            Pick("Collapse on scroll", "on");
+            Assert.AreEqual("on", Host.Record(MediaRegistrations.Kit).changes.gallery.collapse);
+            Assert.AreEqual("on", MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).gallery.collapse, "the wall's own wins");
+            Pick("Collapse on scroll", "reset");
+            Assert.AreEqual("", Host.Record(MediaRegistrations.Kit).changes.gallery.collapse);
+            Assert.AreEqual("off", MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).gallery.collapse, "Reset: the App tab's again");
+            yield return Open("app", AppNode);
+            Pick("Collapse on scroll", "reset");
+            Assert.AreEqual("", Host.Record(MediaRegistrations.AppMedia).gallery.collapse);
+        }
+
+        [UnityTest]
+        public IEnumerator Breakpoints_AreAPair_FirstOverSecond_ABadPairWritesNothingAndSaysWhy_ResetInherits()
+        {
+            const string First = "Grid to 4 columns below", Second = "Strip below";
+            yield return Open("app", AppNode);
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.IsEmpty(app.gallery.world_breaks, "precondition: inherited (400, 280)");
+            int undo = _window.UndoStepsLeft;
+            Pick(First, "420");
+            app = Host.Record(MediaRegistrations.AppMedia);
+            CollectionAssert.AreEqual(new[] { 420f, 280f }, app.gallery.world_breaks, "one edit writes the pair, the other cell as shown");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Pick(Second, "260");
+            CollectionAssert.AreEqual(new[] { 420f, 260f }, Host.Record(MediaRegistrations.AppMedia).gallery.world_breaks);
+            CollectionAssert.AreEqual(new[] { "gallery.world_breaks" },
+                MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(Host.Record(MediaRegistrations.AppMedia), f)).ToArray(), "only that field");
+
+            yield return Open("places", WallNode);
+            var appNow = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual(MediaKitRule.AppTab, MediaKitRule.Where(appNow, Host.Record(MediaRegistrations.Kit), "gallery.world_breaks"));
+            Pick(First, "300");
+            CollectionAssert.AreEqual(new[] { 300f, 260f }, Host.Record(MediaRegistrations.Kit).changes.gallery.world_breaks, "300 is over the inherited 260");
+            Pick(Second, "320");
+            CollectionAssert.AreEqual(new[] { 300f, 260f }, Host.Record(MediaRegistrations.Kit).changes.gallery.world_breaks, "300 / 320: nothing is written");
+            Assert.AreEqual(MediaKitRows.BreaksProblem, MediaKitRows.BreaksNoticeOf(true), "the notice says why");
+            Pick(Second, "200");
+            Assert.IsNull(MediaKitRows.BreaksNoticeOf(true), "a good pair clears it");
+            CollectionAssert.AreEqual(new[] { 300f, 200f }, Host.Record(MediaRegistrations.Kit).changes.gallery.world_breaks);
+            Pick(First, "reset");
+            Assert.IsEmpty(Host.Record(MediaRegistrations.Kit).changes.gallery.world_breaks, "Own · Reset on either cell: both inherit again");
+            Assert.AreEqual(260f, MediaKitRule.Resolve(appNow, Host.Record(MediaRegistrations.Kit)).gallery.world_breaks[1]);
+
+            yield return Open("app", AppNode);
+            Pick(Second, "reset");
+            Assert.IsEmpty(Host.Record(MediaRegistrations.AppMedia).gallery.world_breaks);
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
     }
 }

@@ -147,5 +147,36 @@ namespace TileStories.Editor.Tests
             port.Close();
             Assert.IsFalse(port.IsOpen);
         }
+
+        [Test]
+        public void Filter_SetsTheGalleryList_RaisesChanged_AndIsRefusedWithoutAGallery()
+        {
+            var s = Service();
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                new MediaRecord { id = "m_1", kind = MediaRecordKinds.Picture }, new MediaRecord { id = "m_2", kind = MediaRecordKinds.Video },
+                new MediaRecord { id = "m_3", kind = MediaRecordKinds.Picture },
+            });
+            var time = GalleryFixtures.Time();
+            int changed = 0;
+            s.Changed += () => changed++;
+            Assert.IsFalse(s.Filter(new GalleryFilter { Kind = "video" }, time, 2026), "nothing open");
+            Assert.IsTrue(s.Open(set, "", null));
+            Assert.IsTrue(GalleryFilterRule.IsAll(s.State.Filter));
+            Assert.AreEqual(3, s.State.List.Count);
+
+            Assert.IsTrue(s.Filter(new GalleryFilter { Kind = MediaRecordKinds.Video }, time, 2026));
+            CollectionAssert.AreEqual(new[] { "m_2" }, s.State.List);
+            Assert.AreEqual((1, MediaRecordKinds.Video), (changed, s.State.Filter.Kind));
+            Assert.IsTrue(s.Filter(null, time, 2026), "null = All");
+            Assert.AreEqual(3, s.State.List.Count);
+
+            s.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, time, 2026);
+            Assert.IsTrue(s.Open(set, "m_3", null));
+            Assert.AreEqual(2, s.State.List.Count, "the item page opened from the gallery keeps the filtered list (MD-111, 368)");
+            Assert.IsFalse(s.Filter(new GalleryFilter(), time, 2026), "an item level is not a gallery");
+            s.Close();
+            Assert.IsTrue(GalleryFilterRule.IsAll(s.State.Filter), "closed: the filter is forgotten");
+        }
     }
 }
