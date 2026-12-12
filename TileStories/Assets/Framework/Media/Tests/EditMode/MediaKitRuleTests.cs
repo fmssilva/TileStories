@@ -55,6 +55,26 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { 420f, 300f }, s.gallery.world_breaks);
         }
 
+        // U-MD6a (MD-485, 526, 72, 529): the point label and the full screen commands' seconds resolve like every field; empty = entry, 2 s
+        [Test]
+        public void PointLabel_AndFullControls_ResolveThroughTheLayers_EmptyIsEntryAndTwoSeconds_SecondsClamped()
+        {
+            var none = MediaKitRule.Resolve(null, null);
+            Assert.AreEqual(("entry", 2f), (none.item.point_label, none.item.full_controls_s));
+            var app = JsonUtility.FromJson<AppMediaDocument>("{\"item\":{\"point_label\":\"panel\",\"full_controls_s\":3}}");
+            var s = MediaKitRule.Resolve(app, null);
+            Assert.AreEqual(("panel", 3f), (s.item.point_label, s.item.full_controls_s));
+            Assert.AreEqual((MediaKitRule.AppTab, MediaKitRule.AppTab), (MediaKitRule.Where(app, null, "item.point_label"), MediaKitRule.Where(app, null, "item.full_controls_s")));
+            var kit = new MediaKitDocument { changes = { item = { full_controls_s = 1.5f } } };
+            s = MediaKitRule.Resolve(app, kit);
+            Assert.AreEqual(("panel", 1.5f), (s.item.point_label, s.item.full_controls_s), "the wall's seconds win, the App tab's label stays");
+            Assert.AreEqual(MediaKitRule.ThisWall, MediaKitRule.Where(app, kit, "item.full_controls_s"));
+            Assert.AreEqual(MediaKitDefaults.FullControlsMax, MediaKitRule.Resolve(null, new MediaKitDocument { changes = { item = { full_controls_s = 9f } } }).item.full_controls_s);
+            Assert.AreEqual(MediaKitDefaults.FullControlsMin, MediaKitRule.Resolve(null, new MediaKitDocument { changes = { item = { full_controls_s = 0f } } }).item.full_controls_s,
+                "0 is set (not -1) and clamps to 1");
+            Assert.IsTrue(new MediaItemSettings().IsEmpty, "a fresh item section is empty (-1 = inherit)");
+        }
+
         [Test]
         public void TheResolvedValues_AreCopies_NeverTheFilesOwnLists()
         {

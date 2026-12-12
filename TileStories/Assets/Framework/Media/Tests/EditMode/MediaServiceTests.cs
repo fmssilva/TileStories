@@ -25,10 +25,12 @@ namespace TileStories.Editor.Tests
         {
             public bool Playing { get; private set; }
             public bool IsVideo { get; }
+            public bool IsVoice { get; }
             public event Action Changed;
-            public FakePlayer(bool video) => IsVideo = video;
+            public FakePlayer(bool video, bool voice = false) { IsVideo = video; IsVoice = voice; }
             public void Start() { Playing = true; Changed?.Invoke(); }
             public void Pause() { if (!Playing) return; Playing = false; Changed?.Invoke(); }
+            public void Resume() => Start();
         }
 
         [SetUp]
@@ -177,6 +179,158 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(s.Filter(new GalleryFilter(), time, 2026), "an item level is not a gallery");
             s.Close();
             Assert.IsTrue(GalleryFilterRule.IsAll(s.State.Filter), "closed: the filter is forgotten");
+        }
+
+        // ---- U-MD6a: links, the path, single_opens, «not there yet», the page's own state, the Guide's voice ----
+
+        // The place's set is the card's three files (the implicit set), so a link reads it as the app does
+        private MediaService LinkedService()
+        {
+            var s = Service();
+            MediaService.FilesOf = (place, settings) => new[]
+            {
+                new MediaFile("a.jpg", MediaRecordKinds.Picture), new MediaFile("b.jpg", MediaRecordKinds.Picture), new MediaFile("c.jpg", MediaRecordKinds.Picture),
+            };
+            return s;
+        }
+
+        [Test]
+        public void Follow_ALinkReplacesTheTop_WithItsPoint_SaysWhereFrom_AndBackReturnsTheLevelBelowAsItWas()
+        {
+            var s = LinkedService();
+            var set = s.SetOf("poi:p");
+            var followed = new List<string>();
+            s.Followed += (from, to, missing) => followed.Add(from + " -> " + to + (missing ? " (missing)" : ""));
+            Assert.IsTrue(s.Open(set, "", new MediaOrigin("b:block_3")));
+            s.State.Page.PanelScroll = 120f;
+            s.State.Page.At = 7f;
+            Assert.IsTrue(s.Open(set, "m_1", null));
+            s.State.Page.Point = "d:torreao";
+
+            Assert.IsNull(s.Follow("m:m_2", "poi:p/m:m_1/d:torreao"), "a media link: the stack stays open");
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery, MediaDepthRule.Item }, s.Levels, "the link replaced the top: the stack never grows by a link");
+            Assert.AreEqual(("m_2", ""), (s.State.Item, s.State.Page.Point), "the new page starts fresh");
+            s.Follow("poi:p/m:m_3/d:r1", "poi:p/m:m_2");
+            Assert.AreEqual(("m_3", "d:r1", 2), (s.State.Item, s.State.Page.Point, s.Levels.Count), "a point in the link is the page's selected point");
+            CollectionAssert.AreEqual(new[] { "poi:p/m:m_1/d:torreao -> poi:p/m:m_2", "poi:p/m:m_2 -> poi:p/m:m_3/d:r1" }, followed,
+                "Followed: the app's path history records each link (from, to), Media keeps none");
+
+            s.Back();
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "Back as today: one level");
+            Assert.AreEqual((120f, 7f), (s.State.Page.PanelScroll, s.State.Page.At), "the gallery's own state comes back");
+            s.Back();
+            Assert.IsFalse(s.IsOpen, "the last one closes");
+        }
+
+        [Test]
+        public void APlaceLink_ClosesTheStack_ReturnsTheOrigin_AndNothingOpenDoesNothing()
+        {
+            var s = LinkedService();
+            var set = s.SetOf("poi:p");
+            bool? missing = null;
+            s.Followed += (from, to, m) => missing = m;
+            s.Open(set, "m_1", new MediaOrigin("b:block_3"));
+            Assert.AreEqual("b:block_3", s.Follow("poi:q", "poi:p/m:m_1")?.Path, "a place link: the card takes over (MD-101)");
+            Assert.IsFalse(s.IsOpen);
+            Assert.AreEqual(false, missing);
+            Assert.IsNull(s.State.Page);
+            s.Open(set, "m_1", new MediaOrigin("b:block_3"));
+            Assert.AreEqual("b:block_3", s.Follow("poi:p/b:block_9", "poi:p/m:m_1")?.Path, "a card's block: the card's");
+            Assert.IsNull(s.Follow("poi:p/m:m_2", ""), "nothing open: a link does nothing");
+            Assert.IsFalse(s.IsOpen);
+        }
+
+        [Test]
+        public void ATargetNotThereYet_OpensTheItemLevelInMissing_WithTheNearestAndWhereItCameFrom()
+        {
+            var s = LinkedService();
+            var places = new List<POIData> { new POIData { id = "p" } };
+            var card = new CardShowTargets(() => places, () => new CardSettings());
+            var registry = new ShowTargetRegistry();
+            card.RegisterInto(registry);
+            new MediaShowTargets(() => s.Records, s.SetOf, card.BlockPicture).RegisterInto(registry);
+            MediaService.Targets = () => registry;
+
+            var set = s.SetOf("poi:p");
+            s.Open(set, "", null);
+            s.Open(set, "m_1", null);
+            bool? said = null;
+            s.Followed += (from, to, m) => said = m;
+            s.Follow("m:m_gone", "poi:p/m:m_1/d:torreao");
+            Assert.AreEqual(true, said, "Followed says missing");
+            var missing = s.State.Missing;
+            Assert.IsNotNull(missing, "not there yet");
+            Assert.AreEqual(("poi:p/m:m_gone", "poi:p", "poi:p/m:m_1/d:torreao"), (missing.Target, missing.Nearest.Deepest?.Path, missing.From));
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery, MediaDepthRule.Item }, s.Levels, "the item level, in place of the top");
+            Assert.AreEqual(("", 0), (s.State.Item, s.State.List.Count));
+            s.Follow("poi:p/m:m_2/d:nowhere", "poi:p/m:m_gone");
+            Assert.AreEqual(("m_2", "", (MediaMissing)null), (s.State.Item, s.State.Page.Point, s.State.Missing), "a point not there: the item without it");
+        }
+
+        [Test]
+        public void SingleOpens_AGalleryThatOpensWithOneRecord_IsThatItem_NeverWhenAFilterNarrowsIt()
+        {
+            var s = Service();
+            var one = new MediaSet("poi:p", s.Records.Take(1).ToList());
+            Assert.IsTrue(s.Open(one, "", null));
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "off by default: the gallery with one large tile");
+            s.Close();
+
+            s.UseKit(new AppMediaDocument { gallery = { single_opens = MediaKitDefaults.On } }, null);
+            Assert.IsTrue(s.Open(one, "", null));
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Item }, s.Levels, "on: the item at once, no gallery level");
+            Assert.AreEqual("m_1", s.State.Item);
+            s.Back();
+            Assert.IsFalse(s.IsOpen, "‹ goes back to the origin");
+
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                new MediaRecord { id = "m_1", kind = MediaRecordKinds.Picture }, new MediaRecord { id = "m_2", kind = MediaRecordKinds.Video },
+            });
+            s.Open(set, "", null);
+            s.Filter(new GalleryFilter { Kind = MediaRecordKinds.Video }, GalleryFixtures.Time(), 2026);
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "a filter narrowing to one never jumps away from the grid");
+        }
+
+        [Test]
+        public void EachLevel_KeepsItsPagesState_AnotherItemStartsFresh()
+        {
+            var s = Service();
+            var set = new MediaSet("poi:p", s.Records);
+            s.Open(set, "", null);
+            Assert.IsNotNull(s.State.Page);
+            s.Open(set, "m_1", null);
+            s.State.Page.Point = "d:a";
+            var first = s.State.Page;
+            s.Go(1);
+            Assert.AreEqual(("m_2", ""), (s.State.Item, s.State.Page.Point), "another item: a fresh page state");
+            Assert.AreNotSame(first, s.State.Page);
+            s.Back();
+            Assert.IsNotNull(s.State.Page, "the gallery's own state");
+        }
+
+        [Test]
+        public void TheGuidesVoice_PausesWhatPlays_AndResumesOnlyWhatItPaused()
+        {
+            var s = Service();
+            var video = new FakePlayer(true);
+            var voice = new FakePlayer(false, true);
+            s.Play(video);
+            s.Play(voice);
+            video.Start();
+            voice.Start();
+            Assert.AreEqual((false, true), (video.Playing, voice.Playing), "the voice starts: the video pauses");
+            voice.Pause();
+            Assert.IsTrue(video.Playing, "the voice ended: the video it paused resumes");
+
+            voice.Start();
+            Assert.IsFalse(video.Playing);
+            video.Start();
+            Assert.AreEqual((true, false), (video.Playing, voice.Playing), "the visitor starts the video while it talks: the visitor wins");
+            video.Pause();
+            voice.Start();
+            voice.Pause();
+            Assert.IsFalse(video.Playing, "the visitor paused it: it never resumes by itself");
         }
     }
 }

@@ -56,10 +56,12 @@ namespace TileStories.Data
         public string leaving = "";
         public string stage_3d = "";
         public string invitations = "";
-        // The point label's place (MD-406, pending): "" inherit; the developer's answer to MD-406 sets the options. Data only: no reader
+        // What a tap on a point shows (MD-485, 526): entry · controls · point · panel ("" inherit; MediaKitDefaults.PointLabels)
         public string point_label = "";
+        // Full screen: how long the commands show before only the up arrow stays, 1-3 s (MD-72, 529; -1 inherit)
+        public float full_controls_s = -1f;
 
-        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "" && point_label == "";
+        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "" && point_label == "" && full_controls_s < 0f;
     }
 
     // The Animate page: filter: by_group · chips · list_map (MD-265); view: list · grid (MD-255); plays_first: the first animation plays
@@ -114,6 +116,9 @@ namespace TileStories.Data
         public const string Leaving = "mini";                  // MD-274
         public const string Stage3d = "see_through";           // MD-252
         public const string Invitations = On;                  // MD-118
+        public const string PointLabel = "entry";              // MD-485
+        public static readonly string[] PointLabels = { "entry", "controls", "point", "panel" };
+        public const float FullControlsS = 2f, FullControlsMin = 1f, FullControlsMax = 3f;  // MD-72
 
         // Animate page
         public const string AnimateFilter = "by_group";        // MD-265

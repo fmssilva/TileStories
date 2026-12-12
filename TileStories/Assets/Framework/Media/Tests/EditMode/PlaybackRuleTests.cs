@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     public class PlaybackRuleTests
     {
         private static PlaybackRule.Player P(bool was, bool now, bool video = false) => new PlaybackRule.Player(was, now, video);
+        private static PlaybackRule.Player V(bool was, bool now) => new PlaybackRule.Player(was, now, false, true);
 
         [Test]
         public void TheCardsTwoPlayers_OnlyWhatJustStartedWins_TheVideoOnATie_AndNothingPausesWhatIsAlreadyQuiet()
@@ -41,6 +42,22 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { 1 }, PlaybackRule.Pause(new[] { P(false, true), P(false, true), P(false, false, true) }),
                 "two audios start, no video: the first wins; a quiet video is not paused");
             Assert.IsEmpty(PlaybackRule.Pause(new List<PlaybackRule.Player>()));
+        }
+
+        // U-MD6a (MD-506, 527): the Guide's voice is one more player: when it starts it wins over any media, even a video starting in the
+        // same step; media the visitor starts while it talks wins over it; when it ends with nothing playing, only what it paused resumes
+        [Test]
+        public void TheVoice_WinsWhenItStarts_TheVisitorWinsOverIt_AndOnlyWhatItPausedResumes()
+        {
+            CollectionAssert.AreEqual(new[] { 0 }, PlaybackRule.Pause(new[] { P(true, true, true), V(false, true) }), "the voice starts: the video pauses");
+            Assert.AreEqual(1, PlaybackRule.Winner(new[] { P(false, true, true), V(false, true) }), "a video and the voice in one step: the voice");
+            CollectionAssert.AreEqual(new[] { 1 }, PlaybackRule.Pause(new[] { P(false, true, true), V(true, true) }), "the visitor starts the video: the voice pauses");
+
+            CollectionAssert.AreEqual(new[] { 0 }, PlaybackRule.ResumeAfterVoice(new[] { P(false, false, true), P(false, false), V(true, false) }, new[] { 0 }),
+                "the voice ended: only the video it paused resumes");
+            Assert.IsEmpty(PlaybackRule.ResumeAfterVoice(new[] { P(false, false, true), P(false, true), V(true, false) }, new[] { 0 }), "something plays: nothing resumes");
+            Assert.IsEmpty(PlaybackRule.ResumeAfterVoice(new[] { P(false, false, true), V(false, false) }, new[] { 0 }), "no voice ended now");
+            Assert.IsEmpty(PlaybackRule.ResumeAfterVoice(new[] { P(false, false, true), V(true, false) }, new int[0]), "it paused nothing");
         }
     }
 }

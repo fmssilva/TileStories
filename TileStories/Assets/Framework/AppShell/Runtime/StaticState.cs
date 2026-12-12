@@ -85,9 +85,9 @@ namespace TileStories.AppShell
             new Entry(typeof(AppOfflineForms), AppOfflineForms.ResetStaticState, "Current"),
             new Entry(typeof(AppPolicyHost), AppPolicyHost.ResetStaticState, "_policy"),
             new Entry(typeof(AppVisit), AppVisit.ResetStaticState, "Clock"),
-            // - Media's composition (AppMediaHost): the port's resolver and the card's files of a place
+            // - Media's composition (AppMediaHost): the port's resolver, the card's files of a place and the show targets for links
             new Entry(typeof(MediaPort), MediaPort.ResetStaticState, "Resolve"),
-            new Entry(typeof(TileStories.Media.MediaService), TileStories.Media.MediaService.ResetStaticState, "FilesOf"),
+            new Entry(typeof(TileStories.Media.MediaService), TileStories.Media.MediaService.ResetStaticState, "FilesOf", "Targets"),
             new Entry(typeof(AppUnprompted), AppUnprompted.ResetStaticState, "Host"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),

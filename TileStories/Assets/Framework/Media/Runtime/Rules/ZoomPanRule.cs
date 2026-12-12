@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // Where a zoomed picture sits in its frame: its scale (1 = the whole picture fitted in the frame) and the offset of its
     // top-left corner from the frame's (panel units, <= 0 on an axis where it is larger than the frame)
@@ -16,7 +16,7 @@ namespace TileStories.Card
         }
     }
 
-    // The zoom_image rules (_3.1 Tier 2), pure so every case is a unit test:
+    // The zoom rules (_3.1 Tier 2; Media since MD-530, its lowest owner: the card's zoom blocks and the item page read it), pure:
     //   - at scale 1 the picture fits the frame whole, centred ("contain": no part cut off)
     //   - scale stays between 1 and MaxScale
     //   - a zoom (pinch, Ctrl+wheel) keeps the picture point under the fingers / pointer where it is

@@ -22,6 +22,10 @@ namespace TileStories.Media
         public static bool HasTour(MediaModel model) =>
             model != null && ((model.tour?.stops?.Count ?? 0) > 0 || (model.points?.Count ?? 0) > 0);
 
+        // How many stops the tour has (the «Tour · N» count, MD-524): the author's stops, else the model's points
+        public static int StopCount(MediaModel model) =>
+            model == null ? 0 : (model.tour?.stops?.Count ?? 0) > 0 ? model.tour.stops.Count : model.points?.Count ?? 0;
+
         public static List<Stop> Stops(MediaModel model, WordAt at)
         {
             var list = new List<Stop>();

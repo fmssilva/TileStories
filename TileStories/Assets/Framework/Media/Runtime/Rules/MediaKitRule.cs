@@ -6,8 +6,8 @@ namespace TileStories.Media
 {
     // The media kit's values a wall runs with (MD-361, MD-313), pure: each field is this wall's change (media-kit.json > changes) if
     // set, else the App tab's (app/media.json), else the framework's (MediaKitDefaults). Inherit = "" (a choice), -1 (a number), an empty
-    // list. Columns are clamped 1-6; world_breaks keeps its two values. Where names the layer a field comes from, for the Editor's greyed
-    // «inherits · …» text, so runtime and Editor read one rule.
+    // list. Columns are clamped 1-6, the full screen commands' seconds 1-3; world_breaks keeps its two values. Where names the layer a
+    // field comes from, for the Editor's greyed «inherits · …» text, so runtime and Editor read one rule.
     public static class MediaKitRule
     {
         public const string ThisWall = "this wall", AppTab = "the App tab", Framework = "the framework";
@@ -17,7 +17,7 @@ namespace TileStories.Media
         {
             "gallery.subrow", "gallery.single_opens", "gallery.kinds_order", "gallery.filter_bar_look", "gallery.periods.look",
             "gallery.periods.inner_open", "gallery.world_breaks", "gallery.collapse", "gallery.columns",
-            "item.leaving", "item.stage_3d", "item.invitations",
+            "item.leaving", "item.stage_3d", "item.invitations", "item.point_label", "item.full_controls_s",
             "animate.filter", "animate.view", "animate.plays_first", "animate.scroll_to_list",
         };
 
@@ -38,6 +38,8 @@ namespace TileStories.Media
             r.item.leaving = Pick(wall?.item?.leaving, app?.item?.leaving, MediaKitDefaults.Leaving);
             r.item.stage_3d = Pick(wall?.item?.stage_3d, app?.item?.stage_3d, MediaKitDefaults.Stage3d);
             r.item.invitations = Pick(wall?.item?.invitations, app?.item?.invitations, MediaKitDefaults.Invitations);
+            r.item.point_label = Pick(wall?.item?.point_label, app?.item?.point_label, MediaKitDefaults.PointLabel);
+            r.item.full_controls_s = Seconds(PickSeconds(wall?.item?.full_controls_s, app?.item?.full_controls_s, MediaKitDefaults.FullControlsS));
             r.animate.filter = Pick(wall?.animate?.filter, app?.animate?.filter, MediaKitDefaults.AnimateFilter);
             r.animate.view = Pick(wall?.animate?.view, app?.animate?.view, MediaKitDefaults.AnimateView);
             r.animate.plays_first = Pick(wall?.animate?.plays_first, app?.animate?.plays_first, MediaKitDefaults.PlaysFirst);
@@ -68,6 +70,8 @@ namespace TileStories.Media
                 "item.leaving" => Has(s.item?.leaving),
                 "item.stage_3d" => Has(s.item?.stage_3d),
                 "item.invitations" => Has(s.item?.invitations),
+                "item.point_label" => Has(s.item?.point_label),
+                "item.full_controls_s" => (s.item?.full_controls_s ?? -1f) >= 0f,
                 "animate.filter" => Has(s.animate?.filter),
                 "animate.view" => Has(s.animate?.view),
                 "animate.plays_first" => Has(s.animate?.plays_first),
@@ -82,6 +86,12 @@ namespace TileStories.Media
 
         private static int PickNumber(int? wall, int? app, int framework) =>
             (wall ?? -1) >= 0 ? wall.Value : (app ?? -1) >= 0 ? app.Value : framework;
+
+        private static float PickSeconds(float? wall, float? app, float framework) =>
+            (wall ?? -1f) >= 0f ? wall.Value : (app ?? -1f) >= 0f ? app.Value : framework;
+
+        private static float Seconds(float s) =>
+            s < MediaKitDefaults.FullControlsMin ? MediaKitDefaults.FullControlsMin : s > MediaKitDefaults.FullControlsMax ? MediaKitDefaults.FullControlsMax : s;
 
         private static List<string> PickList(List<string> wall, List<string> app, IReadOnlyList<string> framework) =>
             ((wall?.Count ?? 0) > 0 ? wall : (app?.Count ?? 0) > 0 ? app : framework).ToList();

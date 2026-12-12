@@ -71,6 +71,10 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "item-leaving")] private static void WallLeaving(EditorPartContext c, EditorIndex.Row r) => Leaving(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-3d-stage")] private static void AppStage(EditorPartContext c, EditorIndex.Row r) => Stage(c, r, Level.App);
         [EditorRow(WallChanges + "item-3d-stage")] private static void WallStage(EditorPartContext c, EditorIndex.Row r) => Stage(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "item-point-label")] private static void AppPointLabel(EditorPartContext c, EditorIndex.Row r) => PointLabel(c, r, Level.App);
+        [EditorRow(WallChanges + "item-point-label")] private static void WallPointLabel(EditorPartContext c, EditorIndex.Row r) => PointLabel(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "item-full-controls")] private static void AppFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.App);
+        [EditorRow(WallChanges + "item-full-controls")] private static void WallFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.Wall);
         [EditorRow(AppPrefix + "animate-plays-first")] private static void AppPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.App);
         [EditorRow(WallChanges + "animate-plays-first")] private static void WallPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.Wall);
 
@@ -88,6 +92,9 @@ namespace TileStories.Editor
 
         private static void Stage(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "item.stage_3d", s => s.item.stage_3d, (s, v) => s.item.stage_3d = v, r => r.item.stage_3d);
+
+        private static void PointLabel(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "item.point_label", s => s.item.point_label, (s, v) => s.item.point_label = v, r => r.item.point_label);
 
         private static void PlaysFirst(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "animate.plays_first", s => s.animate.plays_first, (s, v) => s.animate.plays_first = v, r => r.animate.plays_first);
@@ -120,6 +127,17 @@ namespace TileStories.Editor
             float own = doc.gallery.columns < 0 ? WorldCell.Empty : doc.gallery.columns;
             float now = Inherit.Number(Label(row), own, value.gallery.columns, from, MediaKitDefaults.ColumnsMin, MediaKitDefaults.ColumnsMax, 1f, row.Help);
             doc.gallery.columns = WorldCell.IsSet(now) ? Mathf.RoundToInt(now) : -1;
+        }
+
+        // Full screen: the commands' seconds (MD-72), 1-3 in half seconds; empty inherits
+        private static void FullControls(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            Heading(row, l);
+            var doc = Doc(ctx, l);
+            var (value, from) = Inherited(ctx, l, "item.full_controls_s");
+            float own = doc.item.full_controls_s < 0f ? WorldCell.Empty : doc.item.full_controls_s;
+            float now = Inherit.Number(Label(row), own, value.item.full_controls_s, from, MediaKitDefaults.FullControlsMin, MediaKitDefaults.FullControlsMax, 0.5f, row.Help);
+            doc.item.full_controls_s = WorldCell.IsSet(now) ? now : -1f;
         }
 
         // The dock heights (pt) where the grid goes to 4 columns and to the strip (MD-248): two cells of one value (a pair), «Own · Reset» on both.

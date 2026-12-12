@@ -3711,7 +3711,7 @@
            "data": "D.app.media.gallery.single_opens",
            "part": "ap:media",
            "cell": "none",
-           "help": "When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it.",
+           "help": "When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it.",
            "mark": "new (MD-131, U-MD1b)",
            "options": [
             {
@@ -3878,6 +3878,54 @@
              "name": "Solid"
             }
            ]
+          },
+          {
+           "id": "app.design-system.media-kit.item-point-label",
+           "name": "Point label",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.point_label",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: Entry in the panel.",
+           "mark": "new (MD-485, U-MD6a)",
+           "options": [
+            {
+             "key": "entry",
+             "name": "Entry in the panel"
+            },
+            {
+             "key": "controls",
+             "name": "Above the controls"
+            },
+            {
+             "key": "point",
+             "name": "At the point"
+            },
+            {
+             "key": "panel",
+             "name": "Panel only"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.item-full-controls",
+           "name": "Full screen commands",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.full_controls_s",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: 2 s.",
+           "mark": "new (MD-72, U-MD6a)",
+           "range": {
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "unit": "s"
+           }
           }
          ]
         },
@@ -10001,7 +10049,7 @@
            "data": "D.mediaKit.changes.gallery.single_opens",
            "part": "wall:media",
            "cell": "none",
-           "help": "When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12).",
+           "help": "When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12).",
            "mark": "new (MD-131, U-MD1b)",
            "options": [
             {
@@ -10157,6 +10205,54 @@
              "name": "Solid"
             }
            ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-item-point-label",
+           "name": "Item page > Point label",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.item.point_label",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-485, U-MD6a)",
+           "options": [
+            {
+             "key": "entry",
+             "name": "Entry in the panel"
+            },
+            {
+             "key": "controls",
+             "name": "Above the controls"
+            },
+            {
+             "key": "point",
+             "name": "At the point"
+            },
+            {
+             "key": "panel",
+             "name": "Panel only"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-item-full-controls",
+           "name": "Item page > Full screen commands",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.item.full_controls_s",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-72, U-MD6a)",
+           "range": {
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "unit": "s"
+           }
           },
           {
            "id": "places.the-wall.the-wall-s-media.changes-animate-plays-first",
@@ -19548,9 +19644,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 924,
+  "rows": 928,
   "rowsAddedFromLog": 96,
-  "decided": 820,
+  "decided": 824,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

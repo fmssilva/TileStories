@@ -17,7 +17,14 @@ namespace TileStories.Media
     //   - SetOf(subject): "poi:<id>" → PlaceMediaSource (implicit: FilesOf, Card's files in the card's order), "wall" → WallMediaSource.
     //   - The stack: Open pushes a level (MediaDepthRule), Go moves along the open list (CarouselRule), Back pops one, Close pops all and
     //     hands the origin back (the caller runs UiEffects.CloseToOrigin). Events: Opened, Changed, Closed, PlaybackChanged.
-    //   - Playback: one at a time (PlaybackRule) over the players registered with Play.
+    //     A gallery that opens with one record opens that item at once when the kit says so (gallery.single_opens, MD-131, 525).
+    //   - Each level keeps its page's own state (State.Page: MediaItemState, MD-528).
+    //   - Links (Follow, MD-523): a link replaces the top level (the stack never grows by a link); a place link (poi: alone, or into a
+    //     card's block) closes the stack (the card takes over, MD-101); a target that is not there yet opens the item level in
+    //     State.Missing (MD-488). Each link is a study event (link open | missing, MD-428) and raises Followed: the visitor's path
+    //     history is the app's (AppShell's router, with RouterRule.History), never kept here.
+    //   - Playback: one at a time (PlaybackRule) over the players registered with Play; the Guide's voice pauses media and resumes
+    //     what it paused (MD-506, 527).
     // Implements IMediaPort for the domains below Media.
     [DisallowMultipleComponent]
     public sealed class MediaService : MonoBehaviour, IMediaPort
@@ -25,8 +32,15 @@ namespace TileStories.Media
         // Card's files of a place in the card's shown order (set by AppMediaHost; null = no implicit set)
         public static Func<POIData, CardSettings, IReadOnlyList<MediaFile>> FilesOf;
 
+        // The app's show-target registry, for links (set by AppMediaHost; null = links read the sets alone)
+        public static Func<ShowTargetRegistry> Targets;
+
         // Back to a fresh domain (StaticState.ResetAll)
-        public static void ResetStaticState() => FilesOf = null;
+        public static void ResetStaticState()
+        {
+            FilesOf = null;
+            Targets = null;
+        }
 
         private WallSession _session;
         private List<MediaRecord> _records;
@@ -36,12 +50,17 @@ namespace TileStories.Media
         private readonly List<Level> _stack = new List<Level>();
         private readonly List<IMediaPlayer> _players = new List<IMediaPlayer>();
         private readonly List<bool> _was = new List<bool>();
+        private readonly List<IMediaPlayer> _pausedByVoice = new List<IMediaPlayer>();
 
-        private readonly struct Level
+        // One page of the stack: its kind, set, item (the one shown), open list, own state, and the link that brought it
+        private sealed class Level
         {
-            public readonly string Kind;
-            public readonly MediaSet Set;
-            public readonly string Item;
+            public string Kind;
+            public MediaSet Set;
+            public string Item;
+            public IReadOnlyList<string> List = new List<string>();
+            public MediaItemState Page = new MediaItemState();
+            public MediaMissing Missing;
 
             public Level(string kind, MediaSet set, string item)
             {
@@ -66,6 +85,8 @@ namespace TileStories.Media
         public event Action Changed;
         public event Action Closed;
         public event Action PlaybackChanged;
+        // A link was followed: from (where it sat), to (the absolute path), missing (not there yet). The app's path history records it
+        public event Action<string, string, bool> Followed;
 
         // The session's service, attached and read on first use
         public static MediaService Of(WallSession session)
@@ -132,14 +153,28 @@ namespace TileStories.Media
             string kind = string.IsNullOrEmpty(item) ? MediaDepthRule.Gallery : MediaDepthRule.Item;
             if (set == null || !MediaDepthRule.CanPush(Levels, kind)) return false;
             bool fromGallery = _stack.Count > 0 && _stack[_stack.Count - 1].Kind == MediaDepthRule.Gallery;
-            if (_stack.Count == 0)
+            // - single_opens (MD-525): a gallery that opens with one record is that item at once (no gallery level: ‹ goes where the
+            //   gallery would have); only when it opens, never when a filter narrows it later (Architect, U-MD6a Q5)
+            if (kind == MediaDepthRule.Gallery && Settings.gallery.single_opens == MediaKitDefaults.On)
+            {
+                var only = CarouselRule.ListFor(set, "", false);
+                if (only.Count == 1)
+                {
+                    kind = MediaDepthRule.Item;
+                    item = only[0];
+                }
+            }
+            bool first = _stack.Count == 0;
+            if (first)
             {
                 Origin = origin ?? new MediaOrigin("");
                 State.Filter = new GalleryFilter();
             }
-            _stack.Add(new Level(kind, set, item ?? ""));
+            var level = new Level(kind, set, item ?? "");
             if (!fromGallery) State.List = CarouselRule.ListFor(set, "", false);
-            State.Item = item ?? "";
+            level.List = State.List;
+            _stack.Add(level);
+            Show(level);
             Opened?.Invoke();
             return true;
         }
@@ -151,6 +186,7 @@ namespace TileStories.Media
             if (_stack.Count == 0 || _stack[_stack.Count - 1].Kind != MediaDepthRule.Gallery) return false;
             State.Filter = filter ?? new GalleryFilter();
             State.List = CarouselRule.ListFor(_stack[_stack.Count - 1].Set, State.Filter, true, time, nowYear);
+            _stack[_stack.Count - 1].List = State.List;
             Changed?.Invoke();
             return true;
         }
@@ -163,10 +199,20 @@ namespace TileStories.Media
         {
             if (!IsOpen || string.IsNullOrEmpty(item) || item == State.Item || !State.List.Contains(item)) return;
             State.Item = item;
+            // - the item page shows another item: its own state starts fresh
+            var top = _stack[_stack.Count - 1];
+            if (top.Kind == MediaDepthRule.Item)
+            {
+                top.Item = item;
+                top.Page = new MediaItemState();
+                top.Missing = null;
+                State.Page = top.Page;
+                State.Missing = null;
+            }
             Changed?.Invoke();
         }
 
-        // Back one level; the last one closes
+        // Back one level (the one below comes back with its own state); the last one closes
         public void Back()
         {
             if (!IsOpen) return;
@@ -176,10 +222,58 @@ namespace TileStories.Media
                 return;
             }
             _stack.RemoveAt(_stack.Count - 1);
-            var top = _stack[_stack.Count - 1];
-            State.Item = top.Item;
-            if (top.Kind != MediaDepthRule.Gallery) State.List = CarouselRule.ListFor(top.Set, "", false);
+            Show(_stack[_stack.Count - 1]);
             Changed?.Invoke();
+        }
+
+        // Follow a link from a Media page (MD-523): `path` read under `here` (ShowTarget.Absolute; `here` = where the link sits, the
+        // «from» of Followed and of the study event). A media target replaces the top level; a place target closes the stack and returns
+        // the origin (the caller grows the page back into it; the card takes over); else null. A target not there yet opens the item
+        // level in State.Missing. Nothing open: nothing happens (a link from a card opens Media through Open)
+        public MediaOrigin Follow(string path, string here)
+        {
+            if (!IsOpen) return null;
+            string to = ShowTarget.Absolute(path, here);
+            var segments = ShowTarget.Parse(to);
+            if (segments == null || segments.Count == 0) return null;
+            string subject = segments[0].Prefix == ShowTarget.Place ? MediaSet.PlacePrefix + segments[0].Id
+                : segments[0].Prefix == ShowTarget.Wall ? MediaSet.Wall : null;
+            bool media = subject != null && segments.Count >= 2 && segments[1].Prefix == ShowTarget.Media;
+            if (!media)
+            {
+                AppMetrics.Log("link", "open", (here ?? "") + " -> " + to);
+                Followed?.Invoke(here ?? "", to, false);
+                return Close();
+            }
+            string item = segments[1].Id;
+            string point = segments.Count >= 3 && (segments[2].Prefix == ShowTarget.Detail || segments[2].Prefix == ShowTarget.Point)
+                ? segments[2].Prefix + ":" + segments[2].Id : "";
+            var set = SetOf(subject);
+            // - the item is there when the registry finds it (root, m:); a point that is not there leaves the item without it
+            var nearest = Targets?.Invoke()?.Nearest(to, here);
+            bool there = nearest != null ? nearest.Found.Count >= 2 : set.Items.Any(r => CarouselRule.KeyOf(r) == item);
+            if (nearest != null && !nearest.Whole) point = "";
+            var level = new Level(MediaDepthRule.Item, set, there ? item : "");
+            if (there) level.List = CarouselRule.ListFor(set, "", false);
+            else level.Missing = new MediaMissing(to, nearest ?? new ShowNearest(null, segments[1].ToString(), ""), here);
+            if (point != "" && level.Missing == null) level.Page.Point = point;
+            _stack[_stack.Count - 1] = level;
+            Show(level);
+            bool missing = level.Missing != null;
+            AppMetrics.Log("link", missing ? "missing" : "open",
+                (here ?? "") + " -> " + to + (missing ? "; " + (level.Missing.Nearest.Deepest?.Path ?? "") : ""));
+            Followed?.Invoke(here ?? "", to, missing);
+            Changed?.Invoke();
+            return null;
+        }
+
+        // The visitor's place = this level's
+        private void Show(Level level)
+        {
+            State.Item = level.Item;
+            State.List = level.List;
+            State.Page = level.Page;
+            State.Missing = level.Missing;
         }
 
         // Close every level; returns where it opened from (the caller grows the page back into it)
@@ -191,6 +285,8 @@ namespace TileStories.Media
             State.List = new List<string>();
             State.Item = "";
             State.Filter = new GalleryFilter();
+            State.Page = null;
+            State.Missing = null;
             Origin = null;
             Closed?.Invoke();
             return origin;
@@ -222,15 +318,30 @@ namespace TileStories.Media
             player.Changed -= Evaluate;
             _players.RemoveAt(i);
             _was.RemoveAt(i);
+            _pausedByVoice.Remove(player);
         }
 
         private void Evaluate()
         {
-            var players = _players.Select((p, i) => new PlaybackRule.Player(_was[i], p.Playing, p.IsVideo)).ToList();
+            var players = _players.Select((p, i) => new PlaybackRule.Player(_was[i], p.Playing, p.IsVideo, p.IsVoice)).ToList();
             bool changed = players.Any(p => p.Was != p.Now);
             // - remember the new state BEFORE pausing: the pause raises Changed again, and that nested call must see the settled state
             for (int i = 0; i < players.Count; i++) _was[i] = players[i].Now;
-            foreach (int i in PlaybackRule.Pause(players)) _players[i].Pause();
+            // - a remembered player the visitor played or paused himself is his again (never resumed by the voice)
+            for (int i = 0; i < players.Count; i++) if (players[i].Was != players[i].Now) _pausedByVoice.Remove(_players[i]);
+            var resume = PlaybackRule.ResumeAfterVoice(players, _pausedByVoice.Select(p => _players.IndexOf(p)));
+            int winner = PlaybackRule.Winner(players);
+            bool voice = winner >= 0 && players[winner].IsVoice;
+            if (winner >= 0 && !voice) _pausedByVoice.Clear();
+            foreach (int i in PlaybackRule.Pause(players))
+            {
+                var p = _players[i];
+                p.Pause();
+                if (voice && !_pausedByVoice.Contains(p)) _pausedByVoice.Add(p);
+            }
+            var toResume = resume.Select(i => _players[i]).ToList();
+            foreach (var p in toResume) _pausedByVoice.Remove(p);
+            foreach (var p in toResume) p.Resume();
             if (changed) PlaybackChanged?.Invoke();
         }
 

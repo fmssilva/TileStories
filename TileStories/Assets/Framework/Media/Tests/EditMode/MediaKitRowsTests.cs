@@ -191,5 +191,126 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(Host.Record(MediaRegistrations.AppMedia).gallery.world_breaks);
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
+
+        // U-MD6a (MD-485, 526, 72, 529): 1.2.12 › Item page › Point label and Full screen commands write only their field, one Undo
+        // step; 3.1.8 inherits them and sets its own; Reset inherits again
+        [UnityTest]
+        public IEnumerator PointLabel_AndFullScreenCommands_WriteOnlyTheirField_TheWallSetsItsOwn_ResetInherits()
+        {
+            const string Label = "Point label", Full = "Full screen commands";
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "item", true);
+            yield return Open("app", AppNode);
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "precondition: inherited (entry, 2 s)");
+            int undo = _window.UndoStepsLeft;
+            Pick(Label, "panel");
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual("panel", app.item.point_label);
+            CollectionAssert.AreEqual(new[] { "item.point_label" }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), "only that field");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Pick(Full, "3");
+            Assert.AreEqual(3f, Host.Record(MediaRegistrations.AppMedia).item.full_controls_s);
+
+            yield return Open("places", WallNode);
+            app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual(MediaKitRule.AppTab, MediaKitRule.Where(app, Host.Record(MediaRegistrations.Kit), "item.point_label"), "the wall inherits the App tab's");
+            Pick(Full, "1.5");
+            Assert.AreEqual(1.5f, Host.Record(MediaRegistrations.Kit).changes.item.full_controls_s, "3.1.8: this wall's own, in half seconds");
+            Assert.AreEqual(1.5f, MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).item.full_controls_s);
+            Pick(Label, MediaKitDefaults.PointLabel);
+            Assert.AreEqual("entry", Host.Record(MediaRegistrations.Kit).changes.item.point_label);
+            Pick(Full, "reset");
+            Pick(Label, "reset");
+            Assert.AreEqual((-1f, ""), (Host.Record(MediaRegistrations.Kit).changes.item.full_controls_s, Host.Record(MediaRegistrations.Kit).changes.item.point_label));
+            Assert.AreEqual(("panel", 3f), (MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).item.point_label,
+                MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).item.full_controls_s), "Reset: the App tab's again");
+
+            yield return Open("app", AppNode);
+            Pick(Label, "reset");
+            Pick(Full, "reset");
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
+        }
+
+        // ---- U-MD6a print walk (visual-check: dark skin, the window's own pixels; run by name only) ----
+
+        private static readonly string PrintFolder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/Editor");
+
+        // The host window's own pixels (GUIView.GrabPixels), never the desktop
+        private void Print(string name)
+        {
+            _window.PaintNow();
+            var host = (UnityEditor.EditorWindow)typeof(PoiEditorWindowHost).GetField("_host", Instance).GetValue(_window);
+            var parent = typeof(UnityEditor.EditorWindow).GetField("m_Parent", Instance).GetValue(host);
+            var grab = parent.GetType().GetMethod("GrabPixels", BindingFlags.NonPublic | BindingFlags.Public | Instance);
+            float ppp = UnityEditor.EditorGUIUtility.pixelsPerPoint;
+            int w = Mathf.RoundToInt(host.position.width * ppp), h = Mathf.RoundToInt(host.position.height * ppp);
+            var rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            grab.Invoke(parent, new object[] { rt, new Rect(0f, 0f, w, h) });
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+            RenderTexture.active = was;
+            // - the grab comes upside down: flip the rows
+            var px = tex.GetPixels32();
+            var flipped = new Color32[px.Length];
+            for (int y = 0; y < h; y++) System.Array.Copy(px, y * w, flipped, (h - 1 - y) * w, w);
+            tex.SetPixels32(flipped);
+            tex.Apply();
+            System.IO.Directory.CreateDirectory(PrintFolder);
+            System.IO.File.WriteAllBytes(PrintFolder + "/" + name + ".png", tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            rt.Release();
+            Object.DestroyImmediate(rt);
+        }
+
+        // Only `node` and the nodes above it open, so it is drawn at the top of its tab
+        private static void FoldTo(string node)
+        {
+            foreach (var n in EditorIndex.Shared.AllNodes()) OutlineFolds.SetNodeOpen(n.Id, n.Id == node || node.StartsWith(n.Id + "."));
+        }
+
+        [UnityTest, Explicit("print walk: run by name")]
+        public IEnumerator PrintWalk_ItemPageRows_DarkSkin_DefaultAnd620()
+        {
+            Assert.IsTrue(UnityEditor.EditorGUIUtility.isProSkin, "the developer's dark skin");
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "gallery", false);
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "item", true);
+            FoldTo(AppNode);
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            _window.SetWindowField("_scrollPos", Vector2.zero);
+            yield return _window.Resize(900f);
+            Print("umd6a_1212_item_default");
+            yield return _window.Resize(620f);
+            Print("umd6a_1212_item_620");
+            yield return _window.Resize(900f);
+            int undo = _window.UndoStepsLeft;
+            Pick("Point label", "panel");
+            yield return _window.WaitForRepaint();
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Debug.Log("[U-MD6a walk] after Panel only: " + JsonUtility.ToJson(app.item) + " set=" + string.Join(",", MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f))) + " undo " + undo + "->" + _window.UndoStepsLeft);
+            Print("umd6a_1212_pointlabel_own");
+
+            yield return Open("places", WallNode);
+            FoldTo(WallNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 500f));
+            yield return _window.WaitForRepaint();
+            Print("umd6a_318_item_default");
+            yield return _window.Resize(620f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 500f));
+            yield return _window.WaitForRepaint();
+            Print("umd6a_318_item_620");
+
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            _window.SetWindowField("_scrollPos", Vector2.zero);
+            yield return _window.Resize(900f);
+            yield return _window.PressUndo();
+            app = Host.Record(MediaRegistrations.AppMedia);
+            Debug.Log("[U-MD6a walk] after one Undo: point_label='" + app.item.point_label + "' empty=" + app.IsEmpty + " undo " + _window.UndoStepsLeft);
+            Print("umd6a_1212_after_undo");
+            Assert.IsTrue(app.IsEmpty, "one Undo removes it");
+        }
     }
 }
