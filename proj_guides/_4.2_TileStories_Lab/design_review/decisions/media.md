@@ -1,5 +1,5 @@
 # Média de um lugar (MD)
-Comentários lidos até 2026-12-11T21:45:20Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
+Comentários lidos até 2026-12-12T05:58:42Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
 Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 
@@ -27,6 +27,7 @@ Ganha a mais recente. Linha vencida = «→ substituída por»; vencida em parte
 
 ## Decisões
 Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a que a substitui).
+- Dev 12 dez: doc final validado; MD-270..274 aceites, salvo MD-271 (→ MD-280).
 - Dev 11 dez (22:15): MD16 aceite — MD-263..269 com as recomendações (topo fino A, Animate por grupo A, Read along na linha do topo A).
 - [ ] MD-01 · Domínio Média = vistas + visualizadores + Timeline + 3D/360/zona; a organização DC-24..35 mantém-se · rec.
 - [ ] MD-02 · Papel novo da tab App «Media glass» `--ts-glass-media`: Premium claro 40 %, escuro 48 %, Bright light 70 %; Playful = moldura sólida com câmara à volta · rec. · Dev 09 dez
@@ -303,3 +304,9 @@ Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a q
 - [ ] MD-272 · Página do item: a cabeça diz tipo · data («Photo · 1662»); a barra de itens conta a lista aberta («3 of 12», com filtro «2 of 5»); o nome do filtro só no Field-botão da galeria (sai o subtítulo «All · 1700 · 3 of 12» do MD-136) · rec. · MD-FINAL (conflito MD-136 ↔ MD-247)
 - [ ] MD-273 · A MD4 junta-se (MD-70): ficam a média da parede inteira em 3.1.8 «The wall's media» (o conjunto + «This wall changes», vazio = tab App), o som da zona no Mini (3.2 › Its sound), as fontes por sujeito `Media/Runtime/Sets/` (Place · Route · Zone · Wall) e o movimento «abre a crescer da peça de origem e volta a ela» (OpenFromOrigin; Reduzir movimento = sem animar); o resto da MD4 está nas linhas MD-25..39 ou substituído (MD-34, 36, 37, 26) · rec. · MD-FINAL
 - [ ] MD-274 · Fechar a página com um vídeo a tocar = o Mini segura o som com a capa e o capítulo, como o áudio (MD-35, uma só reprodução, MD-27); o vídeo pequeno a flutuar (MD-23) fica opção do Editor (Off) · Editor 1.2.12 › Item page › Leaving while playing (Mini (default) · Floating video) · rec. · MD-FINAL (conflito MD-23 ↔ MD-35)
+- [ ] MD-275 · Guia IA nas páginas da Média = as peças já feitas no DC (painel do guia, botão Avatar, Mini, mostrar, mão, frase acesa); os desenhos do Guia nas maquetas da Média são só esboço; nunca uma segunda versão · Dev 12 dez «usar o que já está feito do domínio DC» · dono DC
+- [ ] MD-276 · Rever e melhorar o domínio World container antes do bloco do mundo (U-MD10): todas as funções de que a Média precisa (encaixe, ajudas, perder a parede, Lugar no mundo, várias peças) e as composições de world containers (um WC por POI com WCs filhos), fáceis de usar por vários clientes · Dev 12 dez · dono WC
+- [ ] MD-277 · Ícones Ecrã ‖ Parede: um só par em toda a app, sempre os mesmos; se «On the wall» usa seta, a seta fica a 45° para não parecer um «A» · Dev 12 dez · dono tab App (ícones)
+- [ ] MD-278 · O botão Ecrã ‖ Parede está sempre no cabeçalho de todas as páginas (galeria, item de cada tipo, Animate, About, Stories, Games); vários prints do doc final perderam-no — os prints de looks + formatos repõem-no · Dev 12 dez · dono tab App (cabeçalho de página)
+- [ ] MD-279 · Merge com o DC: cada bloco U-MD confirma o que o DC já construiu (U-DC4..22) e ajusta em vez de duplicar; a ronda de adaptação (MD-260, U-MD15) lista cada peça DC tocada · Dev 12 dez
+- [ ] MD-280 · Pinça na grelha nos dois sítios (ecrã e doca); quando o visitante usa a pinça, as colunas deixam de seguir a altura da doca (o zoom dele manda) e só fica o ponto de quebra grelha → fita abaixo de 280 pt · substitui MD-271 · Dev 12 dez
