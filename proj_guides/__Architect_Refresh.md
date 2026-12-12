@@ -112,7 +112,7 @@ Atualizado: 09 dez, tarde.
 | Página | Estado |
 |---|---|
 | Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada; ly2.html: LY2 ✓, LY2b ✓, 👀 LY2c publicada |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | ✓ U-MD1a/1b, U-MD2a, U-MD3a, U-MD16a, U-MD16b, U-MD4a, U-MD8a (e0f3bf9) · 👀 MD18 publicado (MD-475..492) · ✓ MD18 + MD19 aceites (MD-514 → D) · ⏳ MD20 (saídas do Mini, merge MD19↔DC, lista do caminho) · lead: brief U-MD6a · U-MD6a espera MD18 · peles U-MD2b/3b/4b esperam MD18 · 👀 LY-MD `DNwwevj3DfvbmFoLVkuePH` · MD-459 (linhas empilhadas nos Pontos) mostrar-lhe | 🔔 MD18 (5) |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | ✓ U-MD1a/1b, U-MD2a, U-MD3a, U-MD16a, U-MD16b, U-MD4a, U-MD8a (e0f3bf9) · 👀 MD18 publicado (MD-475..492) · ✓ MD18 + MD19 aceites (MD-514 → D) · 👀 MD20 publicado (MD-531..544; v 1797114346-0c54) · U-MD6a a construir (STEP 2) · U-MD6a espera MD18 · peles U-MD2b/3b/4b esperam MD18 · 👀 LY-MD `DNwwevj3DfvbmFoLVkuePH` · MD-459 (linhas empilhadas nos Pontos) mostrar-lhe | 🔔 MD18 (5) |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
 - **Antigas ainda 👀, por arrumar** (§10.9): OT7 `MdCNDG4xjr55UJyG7AL5SM`, WP2 `4SQbiNUcA2TqwsEkUG1J17`, WP3 `9vP3dKecb9e22gHhAn5k8H`, UAR1 `VBvUpzYLnvY4nNTVveHxPF`, A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`, V7g `24GhPbq3q54KATBmV8Z9vb`. Informativa: tab App `763CC1zXytJc8HJT1Kowec`.
