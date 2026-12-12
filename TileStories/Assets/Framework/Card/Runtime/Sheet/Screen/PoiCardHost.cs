@@ -517,6 +517,9 @@ namespace TileStories.Card
         public CardSettings Settings => wallSession != null ? CardHost.Of(wallSession).CardSettings : null;
         // The wall's media records (the pictures' named details: the card's show targets d:<id>)
         public IReadOnlyList<MediaRecord> MediaRecords => wallSession != null ? CardHost.Of(wallSession).MediaRecords : System.Array.Empty<MediaRecord>();
+        // A subject's media set ("poi:<id>", "wall"), from the session's one Media service (Media's show targets read it, MD-425)
+        public TileStories.Media.MediaSet MediaSetOf(string subject) =>
+            wallSession != null ? TileStories.Media.MediaService.Of(wallSession).SetOf(subject) : TileStories.Media.MediaSet.Empty;
 
         // Open the card of `poiId` at its block `blockKey` (On tap's media kinds, OT-17): selected through the bus as a marker tap is,
         // then the card's own jump to the block once the sheet has laid it out

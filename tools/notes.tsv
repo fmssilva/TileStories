@@ -800,7 +800,8 @@ TileStories/Assets/Framework/Media/Editor	Media's Editor code (TileStories.Edito
 TileStories/Assets/Framework/Media/Runtime	assembly TileStories.Media (L7, namespace TileStories.Media): MediaRegistrations (app.media, media-kit), Rules, Sets, Service
 TileStories/Assets/Framework/Media/Runtime/Data	the media records and files (TileStories.Data by .asmref): MediaRecord and its parts, PlaceMediaSet, the kit's settings and defaults
 TileStories/Assets/Framework/Media/Runtime/Data/Media.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
-TileStories/Assets/Framework/Media/Runtime/Rules	Media's pure rules: PlaybackRule (one playback), RegionLookupRule, CarouselRule, MediaDepthRule, MediaHighlightsRule, MediaKindsRule, MediaWhenRule, MediaKitRule
+TileStories/Assets/Framework/Media/Runtime/Rules	Media's pure rules: PlaybackRule (one playback), RegionLookupRule, CarouselRule, MediaDepthRule, MediaHighlightsRule, MediaKindsRule, MediaWhenRule, MediaKitRule, MediaPointRule, BacklinkRule, LinkCheckRule
+TileStories/Assets/Framework/Media/Runtime/Show	MediaShowTargets: the m: d: p: show-target resolver (MD-425)
 TileStories/Assets/Framework/Media/Runtime/Service	MediaService (one per session: records, kit, sets, the page stack, playback), MediaSet + MediaOrigin, MediaState, IMediaPlayer
 TileStories/Assets/Framework/Media/Runtime/Sets	the sources: PlaceMediaSource (explicit ids or the card's files), WallMediaSource (media-kit set), MediaFile
 TileStories/Assets/Framework/Media/Runtime/TileStories.Media.asmdef	assembly TileStories.Media: refs Data, Services, Services.Ui, LookKit, Wall, WallTime (Geo only from U-MD13)

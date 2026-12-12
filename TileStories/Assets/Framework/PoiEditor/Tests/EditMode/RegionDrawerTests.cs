@@ -181,6 +181,45 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((_file, id, "the tower"), (saved.file, saved.regions.Single().id, WordAt.OwnCell(saved.regions[0].name, "en")));
         }
 
+        // MD-413, 429: the gesture is keyed by the picture, not by the control's place in the window. A row opened above the picture
+        // mid-drag (here: the Quick facts block) shifts every control after it; the drag still lands, as ONE undo step
+        [UnityTest]
+        public IEnumerator ARowOpenedAboveMidDrag_TheDragStillLands_AsOneUndoStep()
+        {
+            yield return Open();
+            yield return Drag(At(0.1f, 0.1f), At(0.4f, 0.5f));
+            Assert.AreEqual(1, Regions.Count, "precondition: one detail");
+            var before = RectOf(Regions[0]);
+            int steps = _window.UndoStepsLeft;
+
+            // - press inside it, move a little, then a block above opens (its rows push the picture down)
+            _window.Send(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = _window.Local(At(0.25f, 0.3f)) });
+            _window.PaintNow();
+            _window.Send(new Event { type = EventType.MouseDrag, button = 0, mousePosition = _window.Local(At(0.3f, 0.32f)) });
+            _window.PaintNow();
+            float top = _window.RectOf("picture").y;
+            ((Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor))[Place + "/block_2"] = true;
+            _window.PaintNow();
+            _window.PaintNow();
+            Assert.AreNotEqual(top, _window.RectOf("picture").y, "precondition: the picture moved under the drag");
+
+            // - the drag goes on over the picture where it is now, and lets go
+            for (int i = 1; i <= 3; i++)
+            {
+                _window.Send(new Event { type = EventType.MouseDrag, button = 0, mousePosition = _window.Local(At(0.3f + i * 0.05f, 0.32f + i * 0.026f)) });
+                _window.PaintNow();
+            }
+            _window.Send(new Event { type = EventType.MouseUp, button = 0, clickCount = 1, mousePosition = _window.Local(At(0.45f, 0.4f)) });
+            _window.PaintNow();
+            yield return _window.WaitForRepaint();
+
+            var moved = RectOf(Regions[0]);
+            Assert.AreEqual(before.x + 0.2f, moved.x, 0.011f, "the whole drag moved it right");
+            Assert.AreEqual(before.y + 0.1f, moved.y, 0.011f, "the whole drag moved it down");
+            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "still ONE undo step");
+            Assert.AreEqual(0, GUIUtility.hotControl, "the drag let go of the mouse");
+        }
+
         [Test]
         public void ThePicker_OffersThePlacesDetails_ByName_AGoneOneAsItsWordMissing()
         {

@@ -30,8 +30,9 @@ namespace TileStories.Media
         public static MediaRegion Region(IReadOnlyList<MediaRecord> media, string file, string id) =>
             string.IsNullOrEmpty(id) ? null : RegionsOf(media, file).FirstOrDefault(r => r.id == id);
 
-        // A detail's name at a language and audience; one with no words there: its first cell with words, else its id
-        public static string Name(MediaRegion region, WordAt at)
+        // A point's name (a detail's, a 360's or 3D's) at a language and audience; one with no words there: its first cell with words,
+        // else its id
+        public static string Name(MediaPoint region, WordAt at)
         {
             if (region == null) return "";
             string name = at.Of(region.name);

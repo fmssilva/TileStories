@@ -18,6 +18,9 @@ namespace TileStories.Editor
     //   - Press on the picture and drag: a new detail (RegionRectRule: inside the picture, at least 0.04, 3 decimals). Press inside a
     //     detail and drag: it moves; press on one of its corners and drag: it resizes. A press without a drag changes nothing. Each
     //     gesture is ONE undo step (the window groups a drag by its hot control).
+    //   - The gesture is keyed by the picture (Host.Key, MD-413, 429), never by the control's place in the window: a row opened above
+    //     the picture mid-drag shifts every control id after it, and the drag still lands (the press point is kept in the picture's 0-1
+    //     space, so the picture may move under it).
     //   - Under the picture, edit in place: one row per detail (its number and name, the Play button, the red delete: no question, Undo
     //     brings it back), a name field per wall language, its box as read-only numbers.
     //   - Play shows the detail on the Game view (the guide's show action: the card at the picture, the mark on the detail); greyed
@@ -40,6 +43,8 @@ namespace TileStories.Editor
         public sealed class Host
         {
             public Texture Picture;
+            // The picture's key (RegionLookupRule.Key of its file): the gesture's key
+            public string Key = "";
             public List<MediaRegion> Regions;
             public Func<Rect, MediaRegion> Add;
             public IReadOnlyList<string> Languages = new List<string>();
@@ -52,8 +57,10 @@ namespace TileStories.Editor
 
         private enum Mode { None, New, Move, Resize }
 
-        // The one gesture in progress (one mouse at a time)
-        private static int _control;
+        // The one gesture in progress (one mouse at a time): its picture's key, the control that holds the mouse, the press point in the
+        // picture's 0-1 space
+        private static string _dragKey;
+        private static int _hot;
         private static Mode _mode;
         private static Vector2 _from;
         private static Rect _start;
@@ -64,7 +71,7 @@ namespace TileStories.Editor
             if (host?.Picture == null) return;
             var regions = host.Regions ?? new List<MediaRegion>();
             var picture = PictureRect(host);
-            int control = GUIUtility.GetControlID(FocusType.Passive, picture);
+            int control = GUIUtility.GetControlID(("region:" + host.Key).GetHashCode(), FocusType.Passive, picture);
             Report("picture", picture);
             if (Event.current.type == EventType.Repaint) Paint(host.Picture, picture, regions);
             Handle(host, regions, picture, control);
@@ -114,12 +121,16 @@ namespace TileStories.Editor
         private static void Handle(Host host, List<MediaRegion> regions, Rect picture, int control)
         {
             var e = Event.current;
-            switch (e.GetTypeForControl(control))
+            // - a drag and its let-go follow the gesture's key while its control holds the mouse (never the id's place this frame)
+            bool mine = _dragKey == (host.Key ?? "") && _hot != 0 && GUIUtility.hotControl == _hot;
+            switch (e.type == EventType.MouseDown ? EventType.MouseDown : e.rawType)
             {
                 case EventType.MouseDown:
+                    if (e.GetTypeForControl(control) != EventType.MouseDown) return;
                     if (e.button != 0 || !picture.Contains(e.mousePosition) || !GUI.enabled) return;
-                    _control = control;
-                    _from = e.mousePosition;
+                    _dragKey = host.Key ?? "";
+                    _hot = control;
+                    _from = InPicture(picture, e.mousePosition);
                     _region = null;
                     _mode = Mode.New;
                     // - the topmost detail under the press: a corner resizes it, its inside moves it
@@ -135,7 +146,7 @@ namespace TileStories.Editor
                                 // - the corner that stays: the opposite one
                                 var o = RegionRectRule.Of(regions[i]);
                                 _start = o;
-                                _from = OnScreen(picture, new Rect(c % 2 == 0 ? o.xMax : o.x, c < 2 ? o.yMax : o.y, 0f, 0f)).position;
+                                _from = new Vector2(c % 2 == 0 ? o.xMax : o.x, c < 2 ? o.yMax : o.y);
                                 break;
                             }
                         if (_region == null && r.Contains(e.mousePosition)) { _region = regions[i]; _mode = Mode.Move; _start = RegionRectRule.Of(regions[i]); }
@@ -144,13 +155,15 @@ namespace TileStories.Editor
                     e.Use();
                     return;
                 case EventType.MouseDrag:
-                    if (GUIUtility.hotControl != control || _control != control) return;
+                    if (!mine) return;
                     Drag(host, picture, e.mousePosition);
                     e.Use();
                     return;
                 case EventType.MouseUp:
-                    if (GUIUtility.hotControl != control) return;
+                    if (!mine) return;
                     GUIUtility.hotControl = 0;
+                    _hot = 0;
+                    _dragKey = null;
                     _mode = Mode.None;
                     _region = null;
                     e.Use();
@@ -165,18 +178,18 @@ namespace TileStories.Editor
                 case Mode.New:
                     if (_region == null)
                     {
-                        if ((mouse - _from).magnitude < MinDragPixels || host.Add == null) return;
-                        _region = host.Add(RegionRectRule.FromDrag(InPicture(picture, _from), InPicture(picture, mouse)));
+                        if ((mouse - OnScreen(picture, new Rect(_from, Vector2.zero)).position).magnitude < MinDragPixels || host.Add == null) return;
+                        _region = host.Add(RegionRectRule.FromDrag(_from, InPicture(picture, mouse)));
                         return;
                     }
-                    _region.rect = RegionRectRule.Stored(RegionRectRule.FromDrag(InPicture(picture, _from), InPicture(picture, mouse)));
+                    _region.rect = RegionRectRule.Stored(RegionRectRule.FromDrag(_from, InPicture(picture, mouse)));
                     return;
                 case Mode.Move:
-                    var d = InPicture(picture, mouse) - InPicture(picture, _from);
+                    var d = InPicture(picture, mouse) - _from;
                     _region.rect = RegionRectRule.Stored(new Rect(_start.x + d.x, _start.y + d.y, _start.width, _start.height));
                     return;
                 case Mode.Resize:
-                    _region.rect = RegionRectRule.Stored(RegionRectRule.FromDrag(InPicture(picture, _from), InPicture(picture, mouse)));
+                    _region.rect = RegionRectRule.Stored(RegionRectRule.FromDrag(_from, InPicture(picture, mouse)));
                     return;
             }
         }

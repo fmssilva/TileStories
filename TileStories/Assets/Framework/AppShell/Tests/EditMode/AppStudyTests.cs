@@ -232,7 +232,7 @@ namespace TileStories.Editor.Tests
         {
             var composed = AppMetricEvents.Build();
             CollectionAssert.AreEquivalent(new[] { "session", "profile", "app", "frame", "unprompted", "place", "time", "card", "search", "ar", "tour", "voice",
-                "stars", "sus", "ueq_p", "ueq_h", "survey", "know_pre", "know_post" }, composed.All.Select(f => f.Feature).ToList(), "M13a: the surveys' lines and scores");
+                "stars", "sus", "ueq_p", "ueq_h", "survey", "know_pre", "know_post", "link", "show" }, composed.All.Select(f => f.Feature).ToList(), "M13a: the surveys' lines and scores; U-MD16a: link, show");
             CollectionAssert.IsEmpty(EventListV1.Differences(composed, EventListV1.Reference, new string[0]), "each feature's events and owner are the reference's");
             // - the v1 freeze holds one more, its own block's: the researcher's mark
             CollectionAssert.AreEquivalent(new[] { "study" },

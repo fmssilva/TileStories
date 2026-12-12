@@ -53,14 +53,9 @@ namespace TileStories.Data
         public MediaAnimation animation = new MediaAnimation();
     }
 
-    // One named detail of a picture: its id (a key, never shown), its name per language (what the Editor, the guide and the visitor see)
-    // and its rect x, y, w, h as fractions 0-1 of the natural picture (RegionRectRule keeps it inside, at least 0.04, 3 decimals)
+    // A picture's point (MD-403, 424): the same JSON as U-DC16 ({id, name, rect}), plus what any point can hold (text, opens, time...),
+    // each written only when set. Its id is a key (d + 6 hex, never shown); its rect x, y, w, h as fractions 0-1 of the natural picture
+    // (RegionRectRule keeps it inside, at least 0.04, 3 decimals)
     [Serializable]
-    public class MediaRegion
-    {
-        public string id = "";
-        [Scoped(ScopeKind.Words)]
-        public List<ScopeCell> name = new List<ScopeCell>();
-        public float[] rect = new float[0];
-    }
+    public class MediaRegion : MediaPoint { }
 }

@@ -34,6 +34,10 @@ namespace TileStories.Services
     // section, block, media, detail, area...), its name in the visitor's words, how it is reached, its live rect (panel space; null: not
     // on screen), its live quad (world, U-DC11), whether it is in view now, and what showing it does (Show: the words said with it;
     // false = it could not) and undoes (Clear).
+    //   - Asset: the media file the node shows (RegionLookupRule.Key form; "" none): Media finds the points of that file's record under it
+    //     (d:, MD-425).
+    //   - Within(prefix, id, name, rect01): the child for a 0-1 box of this node, built by whoever built the node (the card's picture: a
+    //     detail "d" or an area "@" with its corners); null = this node draws no sub-box (the resolver then gives a plain node).
     public sealed class ShowNode
     {
         public string Path = "", Prefix = "", Id = "", Kind = "", Name = "";
@@ -43,8 +47,30 @@ namespace TileStories.Services
         public bool InView;
         public Func<string, bool> Show = _ => false;
         public Action Clear = () => { };
+        public string Asset = "";
+        public Func<string, string, string, Rect, ShowNode> Within = (prefix, id, name, rect01) => null;
 
         public override string ToString() => Path;
+    }
+
+    // The nearest that exists for a path (MD-409, 426; ShowTargetRegistry.Nearest): Found = the nodes from the root to the deepest that
+    // resolved (empty when the root itself is missing), Missing = the segment that is not there ("" when the whole path resolves), Why =
+    // the resolver's words. Links, the guide, tours and the hand fall back to Found's last node.
+    public sealed class ShowNearest
+    {
+        public readonly IReadOnlyList<ShowNode> Found;
+        public readonly string Missing;
+        public readonly string Why;
+
+        public ShowNearest(IReadOnlyList<ShowNode> found, string missing, string why)
+        {
+            Found = found ?? Array.Empty<ShowNode>();
+            Missing = missing ?? "";
+            Why = why ?? "";
+        }
+
+        public bool Whole => Missing == "" && Found.Count > 0;
+        public ShowNode Deepest => Found.Count > 0 ? Found[Found.Count - 1] : null;
     }
 
     // A domain's resolver for its prefixes: the node a segment names under `parent` (null for a root segment), or null with the reason

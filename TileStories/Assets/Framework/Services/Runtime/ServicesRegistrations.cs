@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace TileStories.Services
 {
     // Services' registrations: its save slices, offline forms, metric events and unprompted things.
@@ -41,6 +43,8 @@ namespace TileStories.Services
                 "ms = the frame time's p95 over the last minute; what = the thermal state", Owner));
             events.Register(new MetricEventDecl("unprompted", new[] { "shown", "taken", "notnow", "ignored" }, Block,
                 "what: the thing (services/unprompted.js), for features found unprompted", Owner));
+            // show (MD-410, 428): a path the guide or a tour named that is not there; declared only (the emitters come with their blocks)
+            events.Register(EventListV1.Reference.Single(d => d.Feature == "show"));
         }
 
         // What Services shows unasked (App > 1.5 > What plays at once > Unprompted things; the Lab's unpromptedDef records): the

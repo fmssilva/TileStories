@@ -70,7 +70,7 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("no resolver for w:", error);
             StringAssert.Contains("the Wall domain", error);
             Assert.IsNull(registry.Resolve("poi:painting/b:" + Gallery + "/p:apex", "", out error));
-            StringAssert.Contains("the Media domain", error, "Media's p: is an empty extension point");
+            StringAssert.Contains("the Media domain", error, "p: resolves under a 3D/360 item, in the Media domain");
             Assert.AreEqual(error, registry.LastError);
         }
 

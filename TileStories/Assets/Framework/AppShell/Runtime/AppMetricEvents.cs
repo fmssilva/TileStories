@@ -23,6 +23,7 @@ namespace TileStories.AppShell
             FindRegistrations.Register(events);
             TileStories.Guide.GuideRegistrations.Register(events);
             FeedbackRegistrations.Register(events);
+            TileStories.Media.MediaRegistrations.Register(events);
             return events;
         }
     }

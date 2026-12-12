@@ -41,52 +41,55 @@ namespace TileStories.Services
         // view). Null with the error (also LastError): no resolver for a prefix (naming who registers it), an unknown id (naming what exists)
         public List<ShowNode> Resolve(string path, string here, out string error)
         {
-            var segments = ShowTarget.Parse(path, out error);
-            if (segments != null && segments.Count > 0 && !ShowTarget.IsRoot(segments[0].Prefix))
-            {
-                var root = ShowTarget.Parse(here);
-                if (root == null || root.Count == 0 || !ShowTarget.IsRoot(root[0].Prefix))
-                {
-                    error = "\"" + path + "\" needs a place: nothing is in view";
-                    segments = null;
-                }
-                else segments.Insert(0, root[0]);
-            }
-            var nodes = segments == null ? null : Walk(segments, out error);
+            var walk = WalkPath(path, here);
+            error = walk.Why;
+            var nodes = walk.Missing == null ? walk.Found : null;
             LastError = nodes == null ? error : "";
             return nodes;
         }
 
         public List<ShowNode> Resolve(string path, string here = "") => Resolve(path, here, out _);
 
-        private List<ShowNode> Walk(List<ShowTarget.Segment> segments, out string error)
+        // The nearest that exists (MD-409, 426): the nodes from the root to the deepest that resolved, the segment that is missing ("" when
+        // the whole path resolves) and why. Never null; Resolve is unchanged (it walks the same way)
+        public ShowNearest Nearest(string path, string here = "")
         {
-            error = "";
+            var walk = WalkPath(path, here);
+            return new ShowNearest(walk.Found, walk.Missing ?? "", walk.Missing == null ? "" : walk.Why);
+        }
+
+        // One walk for Resolve and Nearest: the nodes found, the segment it stopped at (null: none, it resolved whole) and why
+        private (List<ShowNode> Found, string Missing, string Why) WalkPath(string path, string here)
+        {
+            var segments = ShowTarget.Parse(path, out string error);
+            if (segments == null) return (new List<ShowNode>(), (path ?? "").Trim(), error);
+            if (segments.Count > 0 && !ShowTarget.IsRoot(segments[0].Prefix))
+            {
+                var root = ShowTarget.Parse(here);
+                if (root == null || root.Count == 0 || !ShowTarget.IsRoot(root[0].Prefix))
+                    return (new List<ShowNode>(), segments[0].ToString(), "\"" + path + "\" needs a place: nothing is in view");
+                segments.Insert(0, root[0]);
+            }
+            return Walk(segments);
+        }
+
+        private (List<ShowNode> Found, string Missing, string Why) Walk(List<ShowTarget.Segment> segments)
+        {
             var nodes = new List<ShowNode>();
             ShowNode parent = null;
             foreach (var segment in segments)
             {
                 string prefix = segment.IsArea ? parent?.Prefix : segment.Prefix;
                 if (parent == null && !ShowTarget.IsRoot(segment.Prefix))
-                {
-                    error = "\"" + segment + "\" cannot start a path (start with " + string.Join(" or ", ShowTarget.Roots.Select(r => r + ":")) + ")";
-                    return null;
-                }
+                    return (nodes, segment.ToString(), "\"" + segment + "\" cannot start a path (start with " + string.Join(" or ", ShowTarget.Roots.Select(r => r + ":")) + ")");
                 if (prefix == null || !_byPrefix.TryGetValue(prefix, out var resolver))
-                {
-                    error = "no resolver for " + segment.Prefix + ":" + (ShowTarget.Owners.TryGetValue(segment.Prefix, out var owner) ? " - " + owner + " registers it" : "");
-                    return null;
-                }
+                    return (nodes, segment.ToString(), "no resolver for " + segment.Prefix + ":" + (ShowTarget.Owners.TryGetValue(segment.Prefix, out var owner) ? " - " + owner + " registers it" : ""));
                 var node = resolver.Resolve(parent, segment, out string why);
-                if (node == null)
-                {
-                    error = !string.IsNullOrEmpty(why) ? why : Unknown(parent, segment);
-                    return null;
-                }
+                if (node == null) return (nodes, segment.ToString(), !string.IsNullOrEmpty(why) ? why : Unknown(parent, segment));
                 nodes.Add(node);
                 parent = node;
             }
-            return nodes;
+            return (nodes, null, "");
         }
 
         // "no b:x in Ribeira Palace; there is: Quick facts (b:b_facts), Gallery (b:b_gal)"
@@ -126,8 +129,8 @@ namespace TileStories.Services
                 parent = node;
             }
             if (!changed) return nodes;
-            var full = Walk(segments, out _);
-            return full ?? nodes;
+            var full = Walk(segments);
+            return full.Missing == null ? full.Found : nodes;
         }
 
         // The nodes under a node, by its prefix's resolver (none for an unknown one)

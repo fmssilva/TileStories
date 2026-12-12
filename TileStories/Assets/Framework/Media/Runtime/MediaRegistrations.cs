@@ -1,9 +1,12 @@
+using System.Linq;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Media
 {
-    // Media's registrations: its two document families. The composition root calls Register (AppDocumentFamilies.Build);
+    // Media's registrations: its two document families and its metric events. The composition root calls each Register
+    // (AppDocumentFamilies.Build, AppMetricEvents.Build);
     // CompositionRootGuardTests holds that. The records themselves (media/<id>.json) stay WallRegistrations.Media's family: the record's
     // schema is Media's (Runtime/Data), the family was born with it (U-DC16) and has one home.
     public static class MediaRegistrations
@@ -23,6 +26,12 @@ namespace TileStories.Media
         {
             families.Add(AppMedia);
             families.Add(Kit);
+        }
+
+        // link (MD-410, 428): declared only; the blocks that open links emit (U-MD6+), Feedback keeps and shows (SU-06)
+        public static void Register(MetricEventList events)
+        {
+            events.Register(EventListV1.Reference.Single(d => d.Feature == "link"));
         }
     }
 }

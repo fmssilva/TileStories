@@ -100,8 +100,12 @@ namespace TileStories.Data
         public float zoom;
     }
 
-    // A numbered point of a 3D or a 360 (MD-351). id gives the address p:<id> (p + 6 hex, never reused). In a 360 it sits at yaw and
-    // pitch; in a 3D on a part or at a place `at` (x, y, z of the model). opens = a show path (m:<id>, b:<block>, poi:<id>)
+    // A point with a link (MD-351, 403, 424): one shape for every kind. Its id gives its address: a 3D/360 point's id is p + 6 hex
+    // (p:<id>, never reused); a picture's region keeps its own id (d:<id>, MediaRegion). Where it sits, by kind: a box on a picture or a
+    // video frame (rect), a moment or a span of a video or audio (time), a direction in a 360 (yaw, pitch), a part or a place `at` (x, y,
+    // z) of a 3D. opens = any show path (m:<id>, b:<block>, poi:<id>...; relative = read under its record's place) or "" (only a label).
+    //   - rect: x, y, w, h as fractions 0-1 of the natural picture (RegionRectRule keeps it inside); empty = none.
+    //   - time: [] none · [t] a moment · [from, to] a span, in seconds.
     [Serializable]
     public class MediaPoint
     {
@@ -115,6 +119,8 @@ namespace TileStories.Data
         public float pitch;
         public string part = "";
         public float[] at = new float[0];
+        public float[] rect = new float[0];
+        public float[] time = new float[0];
     }
 
     // A part of a 3D model (MD-332): its nodes, the colour that paints it (a role or token key, never a literal), its words, what it

@@ -8,8 +8,9 @@ namespace TileStories.Services
     // The address of anything showable (DC-211): a text path of segments "<prefix>:<id>" joined by "/", root first, plus an optional
     // last "@x,y,w,h" (invariant numbers 0-1 of the parent node's rect). Example: poi:paco/s:media/b:b_gal/m:2/d:torreao.
     // Prefixes (each owned by the domain that registers its resolver in ShowTargetRegistry):
-    //   poi: a place (Card) · s: a card section (its family key) · b: a block (its key) · m: a picture of the block (its index from 0)
-    //   d: a named detail of a picture (Media's regions, U-DC16) · r: a story row · p: a 3D point (Media) · w: a wall target (Wall, U-DC11)
+    //   poi: a place (Card) · s: a card section (its family key) · b: a block (its key) · w: a wall target (Wall, U-DC11) · r: a story row
+    //   m: a media item (Media, MD-411/425): a record's id under a place or the wall, a picture's index from 0 under a block
+    //   d: a point on a picture or in time (Media: a record's regions) · p: a point of a 3D or a 360 (Media)
     // Ids are keys, never names (a renamed block keeps its path). Pure.
     public static class ShowTarget
     {
@@ -26,8 +27,8 @@ namespace TileStories.Services
         // Who registers a prefix no resolver holds yet (the registry's error names it)
         public static readonly IReadOnlyDictionary<string, string> Owners = new Dictionary<string, string>
         {
-            [Place] = "the Card domain", [Section] = "the Card domain", [Block] = "the Card domain", [Media] = "the Card domain",
-            [Detail] = "the Card domain", [Row] = "the Stories domain", [Point] = "the Media domain", [Wall] = "the Wall domain",
+            [Place] = "the Card domain", [Section] = "the Card domain", [Block] = "the Card domain", [Media] = "the Media domain",
+            [Detail] = "the Media domain", [Row] = "the Stories domain", [Point] = "the Media domain", [Wall] = "the Wall domain",
         };
 
         public readonly struct Segment
@@ -106,6 +107,18 @@ namespace TileStories.Services
             foreach (string prefix in Roots)
                 if (r.StartsWith(prefix + ":")) return r;
             return root + "/" + r;
+        }
+
+        // A path read under `here`'s root when it does not start with one ("b:x" on the card in view → poi:<place>/b:x); a path that
+        // starts with a root, or with nothing to read it under, stays as it is (the registry's Resolve and the links' backlinks read it)
+        public static string Absolute(string path, string here)
+        {
+            var segments = Parse(path);
+            if (segments == null || segments.Count == 0 || IsRoot(segments[0].Prefix)) return (path ?? "").Trim();
+            var root = Parse(here);
+            if (root == null || root.Count == 0 || !IsRoot(root[0].Prefix)) return (path ?? "").Trim();
+            segments.Insert(0, root[0]);
+            return Format(segments);
         }
 
         // Whether a prefix starts a path

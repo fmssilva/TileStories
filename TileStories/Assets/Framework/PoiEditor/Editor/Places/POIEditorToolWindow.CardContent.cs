@@ -419,6 +419,7 @@ namespace TileStories.Editor
             RegionDrawer.Draw(new RegionDrawer.Host
             {
                 Picture = picture,
+                Key = RegionLookupRule.Key(stored),
                 Regions = record?.regions,
                 Add = rect =>
                 {

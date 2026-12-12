@@ -38,11 +38,7 @@ namespace TileStories.Card
         public static float Round(float v) => (float)Math.Round(v, Decimals, MidpointRounding.AwayFromZero);
 
         // A region's stored rect as a Rect (a missing or short one: the whole picture), and back
-        public static Rect Of(MediaRegion region)
-        {
-            var r = region?.rect;
-            return r != null && r.Length >= 4 ? new Rect(r[0], r[1], r[2], r[3]) : new Rect(0f, 0f, 1f, 1f);
-        }
+        public static Rect Of(MediaRegion region) => TileStories.Media.MediaPointRule.RectOf(region);
 
         public static float[] Stored(Rect r)
         {
@@ -51,17 +47,8 @@ namespace TileStories.Card
         }
 
         // A new detail's id: none of the given ones (`random` is the source of the hex: tests hand a fixed one)
-        public static string NewId(IEnumerable<string> taken, Func<string> random = null)
-        {
-            var used = new HashSet<string>(taken ?? Array.Empty<string>());
-            random ??= () => Guid.NewGuid().ToString("N");
-            for (int i = 0; i < 64; i++)
-            {
-                string id = IdPrefix + random().Substring(0, 6);
-                if (!used.Contains(id)) return id;
-            }
-            throw new InvalidOperationException("no free detail id");
-        }
+        public static string NewId(IEnumerable<string> taken, Func<string> random = null) =>
+            TileStories.Media.MediaPointRule.FreeId(taken, IdPrefix, random);
 
         // Where a detail of the natural picture sits on a frame the picture fills by scale-and-crop, centred (0-1 of the frame; the
         // part outside the frame is cut, so the box may reach past 0-1). pictureAspect, frameAspect: width / height

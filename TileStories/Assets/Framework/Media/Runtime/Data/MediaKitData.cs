@@ -56,8 +56,10 @@ namespace TileStories.Data
         public string leaving = "";
         public string stage_3d = "";
         public string invitations = "";
+        // The point label's place (MD-406, pending): "" inherit; the developer's answer to MD-406 sets the options. Data only: no reader
+        public string point_label = "";
 
-        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "";
+        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "" && point_label == "";
     }
 
     // The Animate page: filter: by_group · chips · list_map (MD-265); view: list · grid (MD-255); plays_first: the first animation plays

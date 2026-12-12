@@ -80,6 +80,8 @@ namespace TileStories.Services
             D("survey", "start answer resume complete", "M13", SurveyFields, "Feedback"),
             D("know_pre", "answer", "M13", "what: the knowledge check's score before the visit (right/scored)", "Feedback"),
             D("know_post", "answer", "M13", "what: the knowledge check's score after the visit (right/scored)", "Feedback"),
+            D("link", "open missing", "U-MD16", "what = the from path -> the to path; missing: + the nearest that exists", "Media"),
+            D("show", "missing", "U-MD16", "what = the path -> the nearest that exists (the guide, a tour)", "Services"),
         };
 
         // time's fields: the Lab's `change`, and Unity's time travel (declared in Unity first, M4 2026-12-04; the Lab's parity is a TODO)

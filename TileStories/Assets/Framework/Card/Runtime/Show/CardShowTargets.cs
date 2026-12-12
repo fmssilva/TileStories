@@ -10,18 +10,21 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The card's show targets (DC-211): the resolver of poi: (a place), s: (a section of its card, the nav model's key), b: (a block,
-    // its key), m: (picture n of the block, from 0; Media's record ids later) and d: (a picture's named detail, DC-212: a region of the
-    // picture's media record, by its id; RegionLookupRule), and "@x,y,w,h" inside a block or a picture. The tree comes from the wall's data (the same stack and nav model the card builds), the live
-    // parts (rect, in view, reach, show) from the card host when it shows that place. How each is reached: place = the card at Half
-    // (SheetStop) · section = its bar item (BarItem) · block = a scroll (Scroll) · picture = Link when its block opens it on a page (a
-    // gallery, a video), else None · detail and area = None. Each reach's control is the real element the visitor taps (the bar's item,
-    // the picture) and its Go does what that tap does (TsDemoHand.Press: the same pointer events; a scroll: the reading jump, timed by its
-    // distance) -- the guide's hand walks them (GuideShowDirector, DC-179). A detail and an area show the camera corners on them (CardShowMark; a detail where the picture's frame shows it,
-    // scale-and-crop: RegionRectRule.InFrame); show_media's point (its 0.06 area) a 44 pt frame on its centre; a picture whole, the CTA light round it. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
+    // The card's show targets (DC-211): the resolver of poi: (a place), s: (a section of its card, the nav model's key) and b: (a block,
+    // its key), and "@x,y,w,h" inside a block. A block's pictures (m:<n>, from 0) and their details (d:) are Media's prefixes (MD-411,
+    // 425): Media's resolver hands a digit id under a block back here (BlockPicture), and a picture node carries its file (Asset) and
+    // builds its own sub-boxes (Within: a detail d: with the corners where the frame shows it, or an area @). The tree comes from the
+    // wall's data (the same stack and nav model the card builds), the live parts (rect, in view, reach, show) from the card host when it
+    // shows that place. How each is reached: place = the card at Half (SheetStop) · section = its bar item (BarItem) · block = a scroll
+    // (Scroll) · picture = Link when its block opens it on a page (a gallery, a video), else None · detail and area = None. Each reach's
+    // control is the real element the visitor taps (the bar's item, the picture) and its Go does what that tap does (TsDemoHand.Press:
+    // the same pointer events; a scroll: the reading jump, timed by its distance) -- the guide's hand walks them (GuideShowDirector,
+    // DC-179). A detail and an area show the camera corners on them (CardShowMark; a detail where the picture's frame shows it,
+    // scale-and-crop: RegionRectRule.InFrame); show_media's point (its 0.06 area) a 44 pt frame on its centre; a picture whole, the CTA
+    // light round it. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
     public sealed class CardShowTargets : IShowResolver
     {
-        public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block, ShowTarget.Media, ShowTarget.Detail };
+        public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block };
         public const string PlaceKind = "place", SectionKind = "section", BlockKind = "block", MediaKind = "media", DetailKind = "detail", AreaKind = "area";
 
         // The block kinds whose pictures open a page (their reach is a Link)
@@ -30,22 +33,19 @@ namespace TileStories.Card
         private readonly Func<IReadOnlyList<POIData>> _places;
         private readonly Func<CardSettings> _settings;
         private readonly Func<PoiCardHost> _host;
-        private readonly Func<IReadOnlyList<MediaRecord>> _media;
 
-        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null,
-            Func<IReadOnlyList<MediaRecord>> media = null)
+        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null)
         {
             _places = places ?? (() => Array.Empty<POIData>());
             _settings = settings ?? (() => null);
             _host = host ?? (() => null);
-            _media = media ?? (() => Array.Empty<MediaRecord>());
         }
 
-        // The running app's: the scene's card host (its wall's places, settings and media records)
+        // The running app's: the scene's card host (its wall's places and settings)
         public static CardShowTargets OfScene()
         {
             PoiCardHost Host() => UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
-            return new CardShowTargets(() => Host()?.Places, () => Host()?.Settings, Host, () => Host()?.MediaRecords);
+            return new CardShowTargets(() => Host()?.Places, () => Host()?.Settings, Host);
         }
 
         public void RegisterInto(ShowTargetRegistry registry)
@@ -94,13 +94,6 @@ namespace TileStories.Card
                     if (parent?.Kind == SectionKind) return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
                     error = "a block sits under a place or a section";
                     return null;
-                case ShowTarget.Media:
-                    if (parent?.Kind != BlockKind) { error = "a picture sits under a block"; return null; }
-                    return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
-                case ShowTarget.Detail:
-                    if (parent?.Kind != MediaKind) { error = "a detail sits under a picture"; return null; }
-                    // - an unknown id: no error here, so the registry names the details the picture has
-                    return Children(parent).FirstOrDefault(n => n.Id == segment.Id);
             }
             error = "the card does not resolve " + segment.Prefix + ":";
             return null;
@@ -136,15 +129,22 @@ namespace TileStories.Card
                     for (int i = 0; i < count; i++) list.Add(MediaNode(place, node, i));
                     return list;
                 }
-                case MediaKind:
-                {
-                    string blockKey = at.LastOrDefault(s => s.Prefix == ShowTarget.Block).Id ?? "";
-                    int item = int.TryParse(node.Id, out int n) ? n : 0;
-                    string file = PicturePath(place, blockKey, item);
-                    return RegionLookupRule.RegionsOf(_media(), file).Select(r => DetailNode(place, node, blockKey, item, r)).ToList();
-                }
             }
             return Array.Empty<ShowNode>();
+        }
+
+        // Picture `id` (its index from 0) of a block node: Media's m: under a block hands it here (MD-425); null for none, so the
+        // registry names the block's pictures
+        public ShowNode BlockPicture(ShowNode block, string id)
+        {
+            if (block == null || block.Prefix != ShowTarget.Block) return null;
+            var at = ShowTarget.Parse(block.Path);
+            var place = at != null && at.Count > 0 ? Find(at[0].Id) : null;
+            if (place == null) return null;
+            int count = PictureCount(place, block.Id);
+            for (int i = 0; i < count; i++)
+                if (i.ToString(System.Globalization.CultureInfo.InvariantCulture) == id) return MediaNode(place, block, i);
+            return null;
         }
 
         // ---- nodes ----
@@ -210,7 +210,7 @@ namespace TileStories.Card
             string id = place.id, blockKey = block.Id;
             var instance = place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey);
             bool link = instance != null && LinkKinds.Contains(instance.kind);
-            return new ShowNode
+            var node = new ShowNode
             {
                 Path = ShowTarget.Child(block.Path, ShowTarget.Media, index.ToString(System.Globalization.CultureInfo.InvariantCulture)),
                 Prefix = ShowTarget.Media, Id = index.ToString(System.Globalization.CultureInfo.InvariantCulture), Kind = MediaKind,
@@ -221,19 +221,25 @@ namespace TileStories.Card
                 InView = block.InView,
                 Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Picture(index), says) ?? false,
                 Clear = Clear,
+                Asset = RegionLookupRule.Key(PicturePath(place, blockKey, index)),
             };
+            // - its sub-boxes: a detail (d:) with the corners where the frame shows it, an area (@) as show_media writes it
+            node.Within = (prefix, sub, name, rect) =>
+                prefix == ShowTarget.Detail ? DetailNode(place, node, blockKey, index, sub, name, rect)
+                : prefix == ShowTarget.Area ? Area(node, place, ShowTarget.Parse(node.Path), rect)
+                : null;
+            return node;
         }
 
-        // A named detail of picture `item` of a block (a region of its media record): reached in its picture, the corners on it where
-        // the frame shows it
-        private ShowNode DetailNode(POIData place, ShowNode picture, string blockKey, int item, MediaRegion region)
+        // A named detail of picture `item` of a block (a point of its media record, found by Media): reached in its picture, the corners
+        // on it where the frame shows it
+        private ShowNode DetailNode(POIData place, ShowNode picture, string blockKey, int item, string detail, string name, Rect natural)
         {
             string id = place.id;
-            var natural = RegionRectRule.Of(region);
             return new ShowNode
             {
-                Path = ShowTarget.Child(picture.Path, ShowTarget.Detail, region.id), Prefix = ShowTarget.Detail, Id = region.id, Kind = DetailKind,
-                Name = RegionLookupRule.Name(region, PlaceText.Visitor),
+                Path = ShowTarget.Child(picture.Path, ShowTarget.Detail, detail), Prefix = ShowTarget.Detail, Id = detail, Kind = DetailKind,
+                Name = name,
                 Reach = Reach.None,
                 Rect = () =>
                 {

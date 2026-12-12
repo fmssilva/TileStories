@@ -28,16 +28,19 @@ namespace TileStories.Media
     }
 
     // Where a Media page opened from (MD-143, 326): Path = the show address of the piece it grew from (a block, a marker, a tab); Element
-    // = that piece on the screen (null in the world). Close hands it back and the caller runs UiEffects.CloseToOrigin.
+    // = that piece on the screen (null in the world); Point = the point the visitor came from ("" none; MD-407, state only until the
+    // developer's answer: back returns to the origin with it chosen). Close hands it back and the caller runs UiEffects.CloseToOrigin.
     public sealed class MediaOrigin
     {
         public readonly string Path;
         public readonly VisualElement Element;
+        public readonly string Point;
 
-        public MediaOrigin(string path, VisualElement element = null)
+        public MediaOrigin(string path, VisualElement element = null, string point = "")
         {
             Path = path ?? "";
             Element = element;
+            Point = point ?? "";
         }
     }
 }

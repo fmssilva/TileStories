@@ -45,8 +45,8 @@ namespace TileStories.Editor.Tests
             // - Unity ahead of the Lab: time travel (travel, travel_end) declared in Unity first (M4, 2026-12-04); the Lab's line is the old
             //   one until its parity round (__mixed_TODOs.md)
             // - the voice's events (M5a) are Unity's own too: the Lab logs none; the tour end's answers (M5a2) are Unity's first; the
-            //   surveys' lines and the knowledge scores (M13a) are Unity's first too
-            var unityFirst = new[] { "place", "voice", "survey", "know_pre", "know_post" };
+            //   surveys' lines and the knowledge scores (M13a) are Unity's first too; so are link and show (U-MD16a, MD-428)
+            var unityFirst = new[] { "place", "voice", "survey", "know_pre", "know_post", "link", "show" };
             var kit = EventListV1.Reference.Where(d => !unityFirst.Contains(d.Feature))
                 .Select(d => d.Feature == "time" ? "time:change:M4:what: the axis = the year, by whom"
                     : d.Feature == "tour" ? "tour:start+step+skip+stop+complete:M5a:what: the step; skip = a step left before its line ended"
