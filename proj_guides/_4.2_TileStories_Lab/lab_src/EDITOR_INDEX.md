@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 857 rows (753 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 26 built (part), 37 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 903 rows (799 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 34 built, 28 built (part), 35 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,11 +115,11 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, built) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, built)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, built) · 1.2.9 Effect defaults (M2.1, built) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, built) · 1.2.9 Effect defaults (M2.1, built) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, built) · 1.2.12 Media kit (U-MD1b, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built) · 2.7 On tap (M3, built)
-- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
+- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned) · 3.1.8 The wall's media (U-MD1b, built)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, built (part)) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
-- **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
+- **5 · Library**: 5.1 All media (M2, built (part)) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, built (part)) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, built (part)) · 7.1.4 Manner and moments (M5, built (part)) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
@@ -395,7 +395,7 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 12 of 13
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 13 of 14
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
 - **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -624,6 +624,35 @@ The world container, defined once for the app (WP-67): the general rules (the sc
 | Guiding to the place › Bursts at | decided | `D.app.world.guide.burst_m` | `ap:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the framework's (4 m). *range 2-10 m.* |
 | Guiding to the place › The edge's glow → app.design-system.looks | decided |  |  | Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens. |
 | Who uses it and what it changes [V] | decided |  | `ap:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
+
+##### 1.2.12 · Media kit [R]
+
+*how media open, show and play in every place: the gallery, the item page, Animate; who uses it*
+
+The media kit, once for the app: how media open, show and play in every place that uses them. A wall changes only what it needs (3.1.8).
+
+- **Scope:** App · **Owner:** media · **Status:** decided · **Block:** U-MD1b · **Shown:** built
+- **Data:** `D.app.media`
+- **Parts, in order:** `ap:media` Media kit (new)
+- **Unity:** AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/Runtime/Rules), MediaKitRows (Media/Editor)
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Note (for the developer):** Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.8 (MD-304).
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| General rules (read only) (read only) | decided |  | `ap:media` | The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. |
+| Presentations (read only) (read only) | decided |  | `ap:media` | Where the kit's pages show: on the sheet (the card), over the camera (On tap), in the world (the World page) and small (the Mini). |
+| **Gallery** | decided |  | `ap:media` |  |
+| › Media Sub-row | decided | `D.app.media.gallery.subrow` | `ap:media` | Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. *options Off · On.* |
+| › A single item opens directly | decided | `D.app.media.gallery.single_opens` | `ap:media` | When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it. *options Off · On.* |
+| › Kinds order | decided | `D.app.media.gallery.kinds_order` | `ap:media` | The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the framework's order (3D, 360, Animations, Then & now, Photos, Videos, Audio). *options 3D · 360 · Animations · Then & now · Photos · Videos · Audio.* |
+| › Columns | decided | `D.app.media.gallery.columns` | `ap:media` | How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: 2. *range 1-6 columns.* |
+| **Item page** | decided |  | `ap:media` |  |
+| › Leaving while playing | decided | `D.app.media.item.leaving` | `ap:media` | Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: Mini. *options Mini · Floating video.* |
+| › 3D stage | decided | `D.app.media.item.stage_3d` | `ap:media` | A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: See-through. *options See-through · Solid.* |
+| **Animate** | decided |  | `ap:media` |  |
+| › Plays the first at once | decided | `D.app.media.animate.plays_first` | `ap:media` | Animate starts the first animation at once. Empty: On. *options On · Off.* |
+| Who uses it (read only) | decided |  | `ap:media` | Read only: each client that hands the kit its set, a link to its node: a place (3.3.4) and its card (4.3), On tap (2.7), the guide (7.2), the whole wall (3.1.8); a zone (3.2) and a route (6.1) are planned. |
 
 ##### 1.2.6 · Lab tools [D] LAB
 
@@ -1234,7 +1263,7 @@ Open a POI to edit it: it becomes the POI the phone shows. Move earlier / Move l
 
 The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 15 · **A list:** The wall (wall, walls)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 5 of 16 · **A list:** The wall (wall, walls)
 - **Data:** `D.wall`
 - **Unity:** WallConfigData, ImmersalWallTracker
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1405,6 +1434,31 @@ The control points tie the wall to the city map; the old plans and the ring of L
 | The city around you | decided | `D.wall.geo.ring` | `wall:geo` | On · Off: with Today's city on the wall and Facing verified, the main places at the screen's edge where their arrows point (never at Calm nor at text L). *Note: This wall's example: All of Lisbon around you.* |
 | The tile size → places.the-wall.tracking | later · M9 |  | `wall:geo` | Reference: the tile size is the wall's one scale (3.1.2 › The wall's scale). *Note: Replaces GEO_RULES.tile_cm; designed in L9. Two copies of 14.1 today (D.wall.tiles and GEO_RULES.tile_cm): the reference leaves one (L9).* |
 
+##### 3.1.8 · The wall's media [I]
+
+*the whole wall's media in the author's order, and what this wall changes of the media kit*
+
+The whole wall's media, in the author's order, and what this wall changes of the media kit (empty = the App tab's).
+
+- **Scope:** Wall · **Owner:** media · **Status:** decided · **Block:** U-MD1b · **Shown:** built
+- **Data:** `D.mediaKit`
+- **Parts, in order:** `wall:media` The wall's media (new)
+- **Unity:** MediaKitDocument (media-kit.json, family media-kit), WallMediaSource (Media/Runtime/Sets), MediaKitRows (Media/Editor)
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Note (for the developer):** Lab: md4_media_kit (mockup).
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| The wall's set (list) | decided | `D.mediaKit.set.items` | `wall:media` | The whole wall's media, in the author's order: the media of the wall itself. Pick a record by its name to add it; up, down and remove act here (the record stays in 5.1). |
+| **This wall changes** | decided |  | `wall:media` | Only what this wall changes of the media kit: an empty field shows the App tab's value, greyed; a value of its own shows Own · Reset. |
+| › Gallery > Media Sub-row | decided | `D.mediaKit.changes.gallery.subrow` | `wall:media` | Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.12). *options Off · On.* |
+| › Gallery > A single item opens directly | decided | `D.mediaKit.changes.gallery.single_opens` | `wall:media` | When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12). *options Off · On.* |
+| › Gallery > Kinds order | decided | `D.mediaKit.changes.gallery.kinds_order` | `wall:media` | The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.12). *options 3D · 360 · Animations · Then & now · Photos · Videos · Audio.* |
+| › Gallery > Columns | decided | `D.mediaKit.changes.gallery.columns` | `wall:media` | How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.12). *range 1-6 columns.* |
+| › Item page > Leaving while playing | decided | `D.mediaKit.changes.item.leaving` | `wall:media` | Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.12). *options Mini · Floating video.* |
+| › Item page > 3D stage | decided | `D.mediaKit.changes.item.stage_3d` | `wall:media` | A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.12). *options See-through · Solid.* |
+| › Animate > Plays the first at once | decided | `D.mediaKit.changes.animate.plays_first` | `wall:media` | Animate starts the first animation at once. Empty: the App tab's (1.2.12). *options On · Off.* |
+
 #### 3.2 · A zone [I]
 
 *a shape with no card: a section of the wall or a find*
@@ -1434,7 +1488,7 @@ Opening a zone makes it current; while 3.2 is open the phone's wall draws the se
 
 The POIs list holds only points with a card; a point with no card is a zone. A POI opens on its sections 3.3.1-3.3.7, collapsed.
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 2 of 19 · **A list:** POIs (POI, POIs)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 3 of 19 · **A list:** POIs (POI, POIs)
 - **Data:** `D.wall.pois`, `pois[]`
 - **Unity:** Wall/Editor/Places
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1512,18 +1566,20 @@ Picks only, plus declared properties; values stay at 2.3 and 2.4.
 
 *this place's media, each a link to the block that shows it, each file with its record*
 
-A view: it edits nothing of its own. Each record's home is 5.1; each block's media is edited in its block (3.3.6). Make in 5.1 ›
+This place's media set: the records it shows, in its own order or, without one, the media of its card in the order the card shows them (greyed, from the card). Each record's home is 5.1; each block's files are edited in its block (3.3.6).
 
-- **Scope:** Wall · **Owner:** The card · **Status:** decided · **Block:** M3 · **Shown:** planned
-- **Data:** `D.media`, `D.poi.card`, `D.authoring.jobs`
+- **Scope:** Wall · **Owner:** media · **Status:** decided · **Block:** M3 · **Shown:** built (part) 1 of 2
+- **Data:** `D.poi.media`, `D.media`, `D.poi.card`, `D.authoring.jobs`
 - **Parts, in order:** `pl:mediarefs` The place's media · `pl:make` + Make media (Services)
-- **Unity:** the Media Library window
+- **Unity:** MediaRecordRows (3.3.4 view, Media/Editor) · PlaceMediaSource (Media/Runtime/Sets)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Note (for the developer):** P21.
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The place's media → places.a-poi.card | decided |  | `pl:mediarefs` | Reference: each media block of this place is edited in its card (3.3.6), a link each. |
+| The place's media [V] | decided |  | `pl:mediarefs` | The place's set: each record by its name and kind, a link to it in 5.1; without a set of its own, the card's media in the order the card shows them, greyed. The suggested ranges per kind warn here, never block. |
+| Make this order the place's own (button) | decided |  | `pl:mediarefs` | Writes the set shown now as the place's own list (one Undo step); a card media with no record gets its record. From then on the card's changes no longer reorder it. |
+| Media blocks on the card | decided | `D.poi.media.blocks` | `pl:mediarefs` | The media blocks the card adds for this set: Auto (the Best of, plus one wow block when the place has two of a kind and a short card), Best of only, or None. *options Auto · Best of only · None; default "".* |
 | + Make media (button) | decided |  | `pl:make` | The flow in one foldout: kind, source and generator (Code look · Stock · Upload · Blender · Capture · Generate), the quote line, Generate → a job card, Add the files → Draft takes. |
 | Add · Move up | later · M14 |  | `pl:mediarefs` | Move a component up to the wall when a second place uses it (one Undo step, offered, never automatic). |
 
@@ -1828,18 +1884,40 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 
 *every record, the one home of each, with its audits*
 
-- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 2
 - **Data:** `D.media`
 - **Parts, in order:** `ml:all` All media · `mk:queue` Review queue
-- **Unity:** MediaRecord, MediaLibrary; the Media Library window · a picture › Details: the same RegionDrawer as 3.3.6 (U-DC16) when Media builds 5.1
+- **Unity:** MediaRecord (Media/Runtime/Data) · rows MediaRecordRows (Media/Editor) · Details = RegionDrawer (PoiEditor/Editor/Places, U-DC16) · Depicts = TimeTagPicker (WallTime/Editor)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Each record (list) | decided | `D.media` | `ml:all` | Source, licence, Credit (every language), Caption, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, a picture's focus point, Made by, Input rights, On the wall, Code twin. *effect: unproven in the Lab; default null.* *Note: Array of records (mRec).* |
-| Depicts | decided | `D.media[].depicts` | `ml:all` | The year or span the picture shows (proposed from its caption, name or credit); nothing depicting before 1800 is labelled Today. *range 1000-2100 year; default "".* *Note: Free text (a year or span), absent until set; no options/range.* |
+| Each record (list) | decided | `D.media` | `ml:all` | The rights of each record: Source, licence, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, Made by, Input rights, Code twin. Its name, words, date and media rows are The records'. *effect: unproven in the Lab; default null.* *Note: Array of records (mRec).* |
+| **The records** | decided |  | `ml:all` | Each record, collapsed to its name: its words, its date, its place in the world, its details; one home each. |
+| › Name | decided | `D.media[].name` | `ml:all` | The author's name for it, read in the Editor only (the visitor never sees it). Empty: its file's name. |
+| › Screen reader text | decided | `D.media[].alt` | `ml:all` | What a screen reader says for it, in each language. |
+| › Caption | decided | `D.media[].caption` | `ml:all` | Its caption, in each language and depth. |
+| › Credit | decided | `D.media[].credit` | `ml:all` | Who made it and whose it is, in each language; the short line under its title. |
+| › Depicts | decided | `D.media[].depicts` | `ml:all` | When the media shows: a stop of the wall's time, a year or a span, or a moment, by name; empty, the date is proposed from its caption, name or credit. Nothing depicting before 1800 is labelled Today. *range 1000-2100 year; default "".* *Note: Free text (a year or span), absent until set; no options/range.* |
+| › Focus point | decided | `D.media[].focus` | `ml:all` | The point every crop keeps (tiles, covers), 0 to 1 across and down. Empty: the centre. |
+| › Highlight | decided | `D.media[].highlight` | `ml:all` | A starred picture joins the card's Best of after the wow kinds (animation, 3D, then & now, 360, video). |
+| › Now (then & now) | decided | `D.media[].then_now.now` | `ml:all` | Makes this picture a then & now: its now is another picture or the wall itself. Empty: a plain picture. |
+| › In the world | decided | `D.media[].world` | `ml:all` | How it shows on the wall: Fit (on its place, aligned), Float (near the place), Pass (across the wall), Over (on a fitted picture); with a place on the wall it fits with the placing hints, without one it floats. |
+| › Where it was taken | decided | `D.media[].spot` | `ml:all` | Where it was taken or where the view stands: a place on the wall, a point of a 3D model, or a map position. |
+| › Chapters (read only) | decided |  | `ml:all` | Read only here: its chapters by time and name (edited with the player's timeline in a later block). |
+| › Transcript | decided | `D.media[].transcript` | `ml:all` | The timed words of a video or a sound (a .vtt file): the read-along and the captions. |
+| › Length | decided | `D.media[].length` | `ml:all` | Its length in seconds, for 0:55 on its tile and its title line. 0: unknown. |
+| › Image of the audio | decided | `D.media[].audio_picture` | `ml:all` | What a sound shows while it plays: the playing effect, a picture, a carousel or a silent video. |
+| › Preview | decided | `D.media[].preview` | `ml:all` | Its cover picture and the stretch its moving preview plays in lists (seconds; degrees of the turn for 3D and 360). Empty: the framework's. |
+| › About (read only) | decided |  | `ml:all` | Read only here: the blocks its About panel shows, in the author's order. |
+| › Details | decided | `D.media[].regions` | `ml:all` | The parts of a picture the guide can show: drag a box on it, name it in each language. |
+| › 3D model (read only) | decided |  | `ml:all` | Read only here: its entry view, size, how it stands, its parts and points (edited with the 3D page). |
+| › 360 view (read only) | decided |  | `ml:all` | Read only here: its name, group, entry view, links and points (edited with the 360 page). |
+| › **Animation** | decided |  | `ml:all` |  |
+| › › Effect preset (read only) | decided |  | `ml:all` | Read only here: the look it plays, one of this wall's Wall Life looks, by name. |
+| › › New look... (button) | decided |  | `ml:all` | Comes with Animate (U-MD9): creates the look in this wall's Wall Life library. |
+| › Used in N places (read only) | decided |  | `ml:all` | Every place and set that holds it, each a link: the place's set (3.3.4, by the place's name) and the wall's set (3.1.8). |
 | Its role | decided | `D.media[].role` | `ml:all` | Including A story's panel (labelled "Drawn for you by the app · AI"). *options (none) · Living panel · Repaint · Cover patch · Cut-out · Mask · Depth layers · Sound bed · One-shot · Keyframe · Golden frame · A scene's effect clip · A story's panel (the tile comic); default "".* *Note: Shown read only in library.js:98; the Lab has no pick control for it.* |
-| Used in N places (read only) | decided |  | `ml:all` | A Go to each use. |
 | Review queue | decided | `D.media[].review` | `mk:queue` | Takes on the wall beside the code twin, check chips, Approve; the label derived on approval. *Publish 9.4 (warn); options Draft · In review · Approved; default "approved".* *Note: Edited through the Approve button only (draft -> approved).* |
 | Group by home · chips · search | later · M14 |  | `ml:all` | Type, review, Unused, AI-made, licence. |
 | Bulk review and licence | later · M14 |  | `ml:all` | Many records at once. |
@@ -2776,6 +2854,10 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | Who gives way (read only) | 2.5 | 1.2.11 | WC-L1 |
 | Readable (read only) | 2.5 | 1.2.11 | WC-L1 |
 | Who uses it and what it changes | 2.5 | 1.2.11 | WC-L1 |
+| Picture viewer · video player | 4.6 | 1.2.12 | MD-31 |
+| The presentation | 5.2 | 1.2.12 | MD-31 |
+| Picture viewer | 5.2 | 1.2.12 | MD-31 |
+| The video player's options | 5.2 | 1.2.12 | MD-31 |
 
 ### 4.9.1 · Lab keys with no row yet
 

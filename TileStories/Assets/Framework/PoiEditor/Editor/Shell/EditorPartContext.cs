@@ -72,6 +72,9 @@ namespace TileStories.Editor
             Item = item;
         }
 
+        // The same part and window, drawn for one item of a row's own list (5.1's records): its inner rows read it as Item
+        public EditorPartContext ForItem(object item) => new EditorPartContext(PartId, _host, item);
+
         public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _host.Record(family);
         public WallDocumentSet Documents => _host.Documents;
         public T Document<T>(string familyId) where T : class => _host.Document(familyId) as T;

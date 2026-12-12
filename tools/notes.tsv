@@ -607,7 +607,7 @@ TileStories/Assets/Framework/Wall/Tests/PlayMode/MarkerViewRuntimeTests.cs	marke
 TileStories/Assets/Framework/Wall/Tests/PlayMode/OrientationGalleryTests.cs	Phase A gallery assertions, driven by the same definition lists as the harnesses
 TileStories/Assets/Framework/Wall/Tests/PlayMode/OrientationWallSessionIntegrationTests.cs	real WallSession.SpawnPOIs orientation wiring + hierarchy override + real-marker occlusion check
 TileStories/Assets/Framework/WallTime	the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the card's chip reads it
-TileStories/Assets/Framework/WallTime/Editor	WallTime's Editor tools (TileStories.Editor by .asmref)
+TileStories/Assets/Framework/WallTime/Editor	WallTime's Editor tools (TileStories.Editor by .asmref); TimeTagPicker, the one When picker (5.1 Depicts: MediaWhenRow)
 TileStories/Assets/Framework/WallTime/Runtime	assembly TileStories.WallTime (L5, namespace TileStories.WallTime)
 TileStories/Assets/Framework/WallTime/Runtime/Control	the time control: TimeControlRule (pure) and Screen/ (TimeControlView, TimeControl.uss)
 TileStories/Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss	its look, only --ts-* tokens (the value line in the theme's display face through ts-el--display)
@@ -795,7 +795,7 @@ TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: to
 TileStories/Assets/Framework/Card/Runtime/OnWall	the card on the wall (WP-110 Tablet + Mini): World/ holds CardOnWallView, a client of the world container
 TileStories/Assets/Framework/Card/Runtime/OnWall/World	the card on the wall's world-space views
 TileStories/Assets/Framework/Media	the media of a place: the record (picture, video, audio, 3D, 360, animation), the place's and the wall's sets, the media kit's files (U-MD)
-TileStories/Assets/Framework/Media/Editor	Media's Editor code (TileStories.Editor by .asmref): the Live Play Mode applier of the records and the kit's two files
+TileStories/Assets/Framework/Media/Editor	Media's Editor code (TileStories.Editor by .asmref): the Live Play Mode applier; MediaKitRows (1.2.12, 3.1.8), MediaRecordRows (5.1, 3.3.4), MediaRecordsMove (dry run until U-MD6/U-MD7)
 TileStories/Assets/Framework/Media/Runtime	assembly TileStories.Media (L7, namespace TileStories.Media): MediaRegistrations (app.media, media-kit), Rules, Sets, Service
 TileStories/Assets/Framework/Media/Runtime/Data	the media records and files (TileStories.Data by .asmref): MediaRecord and its parts, PlaceMediaSet, the kit's settings and defaults
 TileStories/Assets/Framework/Media/Runtime/Data/Media.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)

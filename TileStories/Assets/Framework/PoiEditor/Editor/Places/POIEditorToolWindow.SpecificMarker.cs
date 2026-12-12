@@ -279,6 +279,9 @@ namespace TileStories.Editor
                     // Global effect *defaults* remain in the Global Scene Effects section.
                     _showPoiSearchKeywords = DrawFramedFoldout(ref _showPoiSearchKeywords, () => DrawPoiSearchKeywordsField(poi), PoiSearchSectionTitle, FoldoutDefaultColor);
 
+                    // 3.3.4 Media: the place's set, its order and its media blocks (Media's rows, drawn on this POI)
+                    _showPoiMedia = DrawFramedFoldout(ref _showPoiMedia, () => DrawPoiIndexRows(poi, PoiMediaPart), "Media", FoldoutDefaultColor);
+
                     // This POI's Detail Card blocks (_3.1); the wall-wide card settings are the Detail Card tab
                     _showPoiCardContent = DrawFramedFoldout(ref _showPoiCardContent, () => DrawPoiCardContent(poi), "Card Content", FoldoutDefaultColor);
                 }
@@ -386,6 +389,9 @@ namespace TileStories.Editor
 
         // 3.3.1 Identity's part What it is (the index's pl:cats)
         private const string PoiWhatItIsPart = "pl:cats";
+
+        // 3.3.4 Media's part The place's media (the index's pl:mediarefs)
+        internal const string PoiMediaPart = "pl:mediarefs";
 
         // A POI's rows of one part that have an [EditorRow] drawer, drawn on this POI (EditorPartContext.Item), in the index's order
         private void DrawPoiIndexRows(POIData poi, string partId)

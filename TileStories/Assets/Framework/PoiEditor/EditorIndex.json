@@ -101,7 +101,8 @@
   "M5a",
   "M5a2",
   "M13",
-  "APPU-B2"
+  "APPU-B2",
+  "U-MD1b"
  ],
  "indexParts": [
   "ap:look",
@@ -133,7 +134,9 @@
   "gt:speech",
   "s7focus",
   "gt:targets",
-  "gt:oncard"
+  "gt:oncard",
+  "ap:media",
+  "wall:media"
  ],
  "tabs": [
   {
@@ -3561,6 +3564,265 @@
          "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
          "block": "M3",
          "mark": "moved (round WC-L1)"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.media-kit",
+       "number": "1.2.12",
+       "name": "Media kit",
+       "scope": "app",
+       "role": "[R]",
+       "owner": "media",
+       "status": "decided",
+       "sub": "how media open, show and play in every place: the gallery, the item page, Animate; who uses it",
+       "help": "The media kit, once for the app: how media open, show and play in every place that uses them. A wall changes only what it needs (3.1.8).",
+       "block": "U-MD1b",
+       "shown": "built",
+       "data": [
+        "D.app.media"
+       ],
+       "unity": "AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/Runtime/Rules), MediaKitRows (Media/Editor)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "note": "Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.8 (MD-304).",
+       "parts": [
+        {
+         "id": "ap:media",
+         "name": "Media kit",
+         "status": "decided",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.media-kit.general-rules",
+         "name": "General rules (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block."
+        },
+        {
+         "id": "app.design-system.media-kit.presentations",
+         "name": "Presentations (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "Where the kit's pages show: on the sheet (the card), over the camera (On tap), in the world (the World page) and small (the Mini)."
+        },
+        {
+         "id": "app.design-system.media-kit.gallery",
+         "name": "Gallery",
+         "kind": "group",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "",
+         "rows": [
+          {
+           "id": "app.design-system.media-kit.gallery-subrow",
+           "name": "Media Sub-row",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.subrow",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them.",
+           "mark": "new (MD-129, U-MD1b)",
+           "options": [
+            {
+             "key": "off",
+             "name": "Off"
+            },
+            {
+             "key": "on",
+             "name": "On"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-single-opens",
+           "name": "A single item opens directly",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.single_opens",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it.",
+           "mark": "new (MD-131, U-MD1b)",
+           "options": [
+            {
+             "key": "off",
+             "name": "Off"
+            },
+            {
+             "key": "on",
+             "name": "On"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-kinds-order",
+           "name": "Kinds order",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.kinds_order",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the framework's order (3D, 360, Animations, Then & now, Photos, Videos, Audio).",
+           "mark": "new (MD-128, U-MD1b)",
+           "options": [
+            {
+             "key": "model",
+             "name": "3D"
+            },
+            {
+             "key": "panorama",
+             "name": "360"
+            },
+            {
+             "key": "animation",
+             "name": "Animations"
+            },
+            {
+             "key": "then_now",
+             "name": "Then & now"
+            },
+            {
+             "key": "picture",
+             "name": "Photos"
+            },
+            {
+             "key": "video",
+             "name": "Videos"
+            },
+            {
+             "key": "audio",
+             "name": "Audio"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-columns",
+           "name": "Columns",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.columns",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: 2.",
+           "mark": "new (MD-338, U-MD1b)",
+           "range": {
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "unit": "columns"
+           }
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.media-kit.item",
+         "name": "Item page",
+         "kind": "group",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "",
+         "rows": [
+          {
+           "id": "app.design-system.media-kit.item-leaving",
+           "name": "Leaving while playing",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.leaving",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: Mini.",
+           "mark": "new (MD-274, U-MD1b)",
+           "options": [
+            {
+             "key": "mini",
+             "name": "Mini"
+            },
+            {
+             "key": "floating_video",
+             "name": "Floating video"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.item-3d-stage",
+           "name": "3D stage",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.stage_3d",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: See-through.",
+           "mark": "new (MD-252, U-MD1b)",
+           "options": [
+            {
+             "key": "see_through",
+             "name": "See-through"
+            },
+            {
+             "key": "solid",
+             "name": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.media-kit.animate",
+         "name": "Animate",
+         "kind": "group",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "",
+         "rows": [
+          {
+           "id": "app.design-system.media-kit.animate-plays-first",
+           "name": "Plays the first at once",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.animate.plays_first",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "Animate starts the first animation at once. Empty: On.",
+           "mark": "new (MD-140, U-MD1b)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.media-kit.who-uses",
+         "name": "Who uses it",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ap:media",
+         "help": "Read only: each client that hands the kit its set, a link to its node: a place (3.3.4) and its card (4.3), On tap (2.7), the guide (7.2), the whole wall (3.1.8); a zone (3.2) and a route (6.1) are planned."
         }
        ]
       },
@@ -9549,6 +9811,227 @@
          "shows": "D.wall.tiles"
         }
        ]
+      },
+      {
+       "id": "places.the-wall.the-wall-s-media",
+       "number": "3.1.8",
+       "name": "The wall's media",
+       "scope": "wall",
+       "role": "[I]",
+       "owner": "media",
+       "status": "decided",
+       "sub": "the whole wall's media in the author's order, and what this wall changes of the media kit",
+       "help": "The whole wall's media, in the author's order, and what this wall changes of the media kit (empty = the App tab's).",
+       "block": "U-MD1b",
+       "shown": "built",
+       "data": [
+        "D.mediaKit"
+       ],
+       "unity": "MediaKitDocument (media-kit.json, family media-kit), WallMediaSource (Media/Runtime/Sets), MediaKitRows (Media/Editor)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "note": "Lab: md4_media_kit (mockup).",
+       "parts": [
+        {
+         "id": "wall:media",
+         "name": "The wall's media",
+         "status": "decided",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "places.the-wall.the-wall-s-media.the-wall-s-set",
+         "name": "The wall's set",
+         "kind": "list",
+         "status": "decided",
+         "owner": "media",
+         "data": "D.mediaKit.set.items",
+         "part": "wall:media",
+         "help": "The whole wall's media, in the author's order: the media of the wall itself. Pick a record by its name to add it; up, down and remove act here (the record stays in 5.1).",
+         "mark": "new (MD-273, U-MD1b)"
+        },
+        {
+         "id": "places.the-wall.the-wall-s-media.this-wall-changes",
+         "name": "This wall changes",
+         "kind": "group",
+         "status": "decided",
+         "owner": "media",
+         "part": "wall:media",
+         "help": "Only what this wall changes of the media kit: an empty field shows the App tab's value, greyed; a value of its own shows Own · Reset.",
+         "rows": [
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-subrow",
+           "name": "Gallery > Media Sub-row",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.subrow",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-129, U-MD1b)",
+           "options": [
+            {
+             "key": "off",
+             "name": "Off"
+            },
+            {
+             "key": "on",
+             "name": "On"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-single-opens",
+           "name": "Gallery > A single item opens directly",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.single_opens",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "When the gallery or its filter holds one item, it opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-131, U-MD1b)",
+           "options": [
+            {
+             "key": "off",
+             "name": "Off"
+            },
+            {
+             "key": "on",
+             "name": "On"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-kinds-order",
+           "name": "Gallery > Kinds order",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.kinds_order",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-128, U-MD1b)",
+           "options": [
+            {
+             "key": "model",
+             "name": "3D"
+            },
+            {
+             "key": "panorama",
+             "name": "360"
+            },
+            {
+             "key": "animation",
+             "name": "Animations"
+            },
+            {
+             "key": "then_now",
+             "name": "Then & now"
+            },
+            {
+             "key": "picture",
+             "name": "Photos"
+            },
+            {
+             "key": "video",
+             "name": "Videos"
+            },
+            {
+             "key": "audio",
+             "name": "Audio"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-columns",
+           "name": "Gallery > Columns",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.columns",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-338, U-MD1b)",
+           "range": {
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "unit": "columns"
+           }
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-item-leaving",
+           "name": "Item page > Leaving while playing",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.item.leaving",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-274, U-MD1b)",
+           "options": [
+            {
+             "key": "mini",
+             "name": "Mini"
+            },
+            {
+             "key": "floating_video",
+             "name": "Floating video"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-item-3d-stage",
+           "name": "Item page > 3D stage",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.item.stage_3d",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-252, U-MD1b)",
+           "options": [
+            {
+             "key": "see_through",
+             "name": "See-through"
+            },
+            {
+             "key": "solid",
+             "name": "Solid"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-animate-plays-first",
+           "name": "Animate > Plays the first at once",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.animate.plays_first",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "Animate starts the first animation at once. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-140, U-MD1b)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -10094,19 +10577,20 @@
        "name": "Media",
        "scope": "wall",
        "role": "[I]",
-       "owner": "card",
+       "owner": "media",
        "status": "decided",
        "sub": "this place's media, each a link to the block that shows it, each file with its record",
-       "help": "A view: it edits nothing of its own. Each record's home is 5.1; each block's media is edited in its block (3.3.6). Make in 5.1 ›",
+       "help": "This place's media set: the records it shows, in its own order or, without one, the media of its card in the order the card shows them (greyed, from the card). Each record's home is 5.1; each block's files are edited in its block (3.3.6).",
        "note": "P21.",
        "block": "M3",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
+        "D.poi.media",
         "D.media",
         "D.poi.card",
         "D.authoring.jobs"
        ],
-       "unity": "the Media Library window",
+       "unity": "MediaRecordRows (3.3.4 view, Media/Editor) · PlaceMediaSource (Media/Runtime/Sets)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
         "node": "3.3.4"
@@ -10135,11 +10619,50 @@
         {
          "id": "places.a-poi.media.the-place-s-media",
          "name": "The place's media",
-         "kind": "ref",
+         "kind": "view",
          "status": "decided",
          "part": "pl:mediarefs",
-         "help": "Reference: each media block of this place is edited in its card (3.3.6), a link each.",
-         "to": "places.a-poi.card"
+         "help": "The place's set: each record by its name and kind, a link to it in 5.1; without a set of its own, the card's media in the order the card shows them, greyed. The suggested ranges per kind warn here, never block.",
+         "owner": "media"
+        },
+        {
+         "id": "places.a-poi.media.make-own-order",
+         "name": "Make this order the place's own",
+         "kind": "action",
+         "status": "decided",
+         "owner": "media",
+         "part": "pl:mediarefs",
+         "block": "U-MD1b",
+         "help": "Writes the set shown now as the place's own list (one Undo step); a card media with no record gets its record. From then on the card's changes no longer reorder it.",
+         "mark": "new (MD-302, U-MD1b)"
+        },
+        {
+         "id": "places.a-poi.media.media-blocks",
+         "name": "Media blocks on the card",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "data": "D.poi.media.blocks",
+         "part": "pl:mediarefs",
+         "block": "U-MD1b",
+         "cell": "none",
+         "default": "",
+         "options": [
+          {
+           "key": "",
+           "name": "Auto"
+          },
+          {
+           "key": "best_of",
+           "name": "Best of only"
+          },
+          {
+           "key": "none",
+           "name": "None"
+          }
+         ],
+         "help": "The media blocks the card adds for this set: Auto (the Best of, plus one wow block when the place has two of a kind and a short card), Best of only, or None.",
+         "mark": "new (MD-142, U-MD1b)"
         },
         {
          "id": "places.a-poi.media.make-media",
@@ -10156,7 +10679,8 @@
          "status": "later",
          "part": "pl:mediarefs",
          "help": "Move a component up to the wall when a second place uses it (one Undo step, offered, never automatic).",
-         "block": "M14"
+         "block": "M14",
+         "owner": "media"
         }
        ]
       },
@@ -11905,11 +12429,11 @@
      "status": "decided",
      "sub": "every record, the one home of each, with its audits",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.media"
      ],
-     "unity": "MediaRecord, MediaLibrary; the Media Library window · a picture › Details: the same RegionDrawer as 3.3.6 (U-DC16) when Media builds 5.1",
+     "unity": "MediaRecord (Media/Runtime/Data) · rows MediaRecordRows (Media/Editor) · Details = RegionDrawer (PoiEditor/Editor/Places, U-DC16) · Depicts = TimeTagPicker (WallTime/Editor)",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "5.1"
@@ -11941,31 +12465,300 @@
        "status": "decided",
        "data": "D.media",
        "part": "ml:all",
-       "help": "Source, licence, Credit (every language), Caption, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, a picture's focus point, Made by, Input rights, On the wall, Code twin.",
+       "help": "The rights of each record: Source, licence, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, Made by, Input rights, Code twin. Its name, words, date and media rows are The records'.",
        "effect": "unproven in the Lab",
        "cell": "none",
        "default": null,
        "note": "Array of records (mRec)."
       },
       {
-       "id": "library.all-media.depicts",
-       "name": "Depicts",
-       "kind": "row",
+       "id": "library.all-media.the-records",
+       "name": "The records",
+       "kind": "group",
        "status": "decided",
-       "owner": "time",
-       "data": "D.media[].depicts",
+       "owner": "media",
        "part": "ml:all",
-       "help": "The year or span the picture shows (proposed from its caption, name or credit); nothing depicting before 1800 is labelled Today.",
-       "addedFromLog": "2.22.0",
-       "cell": "none",
-       "default": "",
-       "note": "Free text (a year or span), absent until set; no options/range.",
-       "range": {
-        "min": 1000,
-        "max": 2100,
-        "step": 1,
-        "unit": "year"
-       }
+       "help": "Each record, collapsed to its name: its words, its date, its place in the world, its details; one home each.",
+       "block": "U-MD1b",
+       "mark": "new (MD-353, U-MD1b)",
+       "rows": [
+        {
+         "id": "library.all-media.name",
+         "name": "Name",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "The author's name for it, read in the Editor only (the visitor never sees it). Empty: its file's name.",
+         "block": "U-MD1b",
+         "mark": "new (MD-353, U-MD1b)",
+         "data": "D.media[].name"
+        },
+        {
+         "id": "library.all-media.alt",
+         "name": "Screen reader text",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "What a screen reader says for it, in each language.",
+         "block": "U-MD1b",
+         "mark": "new (MD-353, U-MD1b)",
+         "data": "D.media[].alt"
+        },
+        {
+         "id": "library.all-media.caption",
+         "name": "Caption",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Its caption, in each language and depth.",
+         "block": "U-MD1b",
+         "mark": "new (MD-353, U-MD1b)",
+         "data": "D.media[].caption"
+        },
+        {
+         "id": "library.all-media.credit",
+         "name": "Credit",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Who made it and whose it is, in each language; the short line under its title.",
+         "block": "U-MD1b",
+         "mark": "new (MD-353, U-MD1b)",
+         "data": "D.media[].credit"
+        },
+        {
+         "id": "library.all-media.depicts",
+         "name": "Depicts",
+         "kind": "row",
+         "status": "decided",
+         "owner": "time",
+         "data": "D.media[].depicts",
+         "part": "ml:all",
+         "help": "When the media shows: a stop of the wall's time, a year or a span, or a moment, by name; empty, the date is proposed from its caption, name or credit. Nothing depicting before 1800 is labelled Today.",
+         "addedFromLog": "2.22.0",
+         "cell": "none",
+         "default": "",
+         "note": "Free text (a year or span), absent until set; no options/range.",
+         "range": {
+          "min": 1000,
+          "max": 2100,
+          "step": 1,
+          "unit": "year"
+         }
+        },
+        {
+         "id": "library.all-media.focus",
+         "name": "Focus point",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "The point every crop keeps (tiles, covers), 0 to 1 across and down. Empty: the centre.",
+         "block": "U-MD1b",
+         "mark": "new (MD-353, U-MD1b)",
+         "data": "D.media[].focus"
+        },
+        {
+         "id": "library.all-media.highlight",
+         "name": "Highlight",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "A starred picture joins the card's Best of after the wow kinds (animation, 3D, then & now, 360, video).",
+         "block": "U-MD1b",
+         "mark": "new (MD-141, U-MD1b)",
+         "data": "D.media[].highlight"
+        },
+        {
+         "id": "library.all-media.now",
+         "name": "Now (then & now)",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Makes this picture a then & now: its now is another picture or the wall itself. Empty: a plain picture.",
+         "block": "U-MD1b",
+         "mark": "new (MD-110, U-MD1b)",
+         "data": "D.media[].then_now.now"
+        },
+        {
+         "id": "library.all-media.in-the-world",
+         "name": "In the world",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "How it shows on the wall: Fit (on its place, aligned), Float (near the place), Pass (across the wall), Over (on a fitted picture); with a place on the wall it fits with the placing hints, without one it floats.",
+         "block": "U-MD1b",
+         "mark": "new (MD-270, U-MD1b)",
+         "data": "D.media[].world"
+        },
+        {
+         "id": "library.all-media.spot",
+         "name": "Where it was taken",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Where it was taken or where the view stands: a place on the wall, a point of a 3D model, or a map position.",
+         "block": "U-MD1b",
+         "mark": "new (MD-354, U-MD1b)",
+         "data": "D.media[].spot"
+        },
+        {
+         "id": "library.all-media.chapters",
+         "name": "Chapters",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Read only here: its chapters by time and name (edited with the player's timeline in a later block).",
+         "block": "U-MD1b",
+         "mark": "new (MD-343, U-MD1b)"
+        },
+        {
+         "id": "library.all-media.transcript",
+         "name": "Transcript",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "The timed words of a video or a sound (a .vtt file): the read-along and the captions.",
+         "block": "U-MD1b",
+         "mark": "new (MD-11, U-MD1b)",
+         "data": "D.media[].transcript"
+        },
+        {
+         "id": "library.all-media.length",
+         "name": "Length",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Its length in seconds, for 0:55 on its tile and its title line. 0: unknown.",
+         "block": "U-MD1b",
+         "mark": "new (MD-355, U-MD1b)",
+         "data": "D.media[].length"
+        },
+        {
+         "id": "library.all-media.image-of-the-audio",
+         "name": "Image of the audio",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "What a sound shows while it plays: the playing effect, a picture, a carousel or a silent video.",
+         "block": "U-MD1b",
+         "mark": "new (MD-102, U-MD1b)",
+         "data": "D.media[].audio_picture"
+        },
+        {
+         "id": "library.all-media.preview",
+         "name": "Preview",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Its cover picture and the stretch its moving preview plays in lists (seconds; degrees of the turn for 3D and 360). Empty: the framework's.",
+         "block": "U-MD1b",
+         "mark": "new (MD-352, U-MD1b)",
+         "data": "D.media[].preview"
+        },
+        {
+         "id": "library.all-media.about",
+         "name": "About",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Read only here: the blocks its About panel shows, in the author's order.",
+         "block": "U-MD1b",
+         "mark": "new (MD-101, U-MD1b)"
+        },
+        {
+         "id": "library.all-media.details",
+         "name": "Details",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "The parts of a picture the guide can show: drag a box on it, name it in each language.",
+         "block": "U-MD1b",
+         "mark": "new (DC-212, U-MD1b)",
+         "data": "D.media[].regions"
+        },
+        {
+         "id": "library.all-media.model",
+         "name": "3D model",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Read only here: its entry view, size, how it stands, its parts and points (edited with the 3D page).",
+         "block": "U-MD1b",
+         "mark": "new (MD-332, U-MD1b)"
+        },
+        {
+         "id": "library.all-media.panorama",
+         "name": "360 view",
+         "kind": "passive",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "Read only here: its name, group, entry view, links and points (edited with the 360 page).",
+         "block": "U-MD1b",
+         "mark": "new (MD-331, U-MD1b)"
+        },
+        {
+         "id": "library.all-media.animation",
+         "name": "Animation",
+         "kind": "group",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "",
+         "block": "U-MD1b",
+         "mark": "new (MD-357, U-MD1b)",
+         "rows": [
+          {
+           "id": "library.all-media.effect-preset",
+           "name": "Effect preset",
+           "kind": "passive",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Read only here: the look it plays, one of this wall's Wall Life looks, by name.",
+           "block": "U-MD1b",
+           "mark": "new (MD-357, U-MD1b)"
+          },
+          {
+           "id": "library.all-media.new-look",
+           "name": "New look...",
+           "kind": "action",
+           "status": "decided",
+           "owner": "media",
+           "part": "ml:all",
+           "help": "Comes with Animate (U-MD9): creates the look in this wall's Wall Life library.",
+           "block": "U-MD1b",
+           "mark": "new (MD-357, U-MD1b)"
+          }
+         ]
+        },
+        {
+         "id": "library.all-media.used-in-n-places",
+         "name": "Used in N places",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ml:all",
+         "help": "Every place and set that holds it, each a link: the place's set (3.3.4, by the place's name) and the wall's set (3.1.8).",
+         "owner": "media"
+        }
+       ]
       },
       {
        "id": "library.all-media.its-role",
@@ -12034,14 +12827,6 @@
        "cell": "none",
        "default": "",
        "note": "Shown read only in library.js:98; the Lab has no pick control for it."
-      },
-      {
-       "id": "library.all-media.used-in-n-places",
-       "name": "Used in N places",
-       "kind": "passive",
-       "status": "decided",
-       "part": "ml:all",
-       "help": "A Go to each use."
       },
       {
        "id": "library.all-media.review-queue",
@@ -17822,6 +18607,38 @@
    "fromId": "global.orientation-lod-zoom-displacement.world.who-uses-it",
    "id": "app.design-system.in-the-world.who-uses-it",
    "proposal": "WC-L1"
+  },
+  {
+   "what": "Picture viewer · video player",
+   "from": "4.6",
+   "to": "1.2.12",
+   "fromId": "card.card-controls.picture-viewer-video-player",
+   "id": "app.design-system.media-kit",
+   "proposal": "MD-31"
+  },
+  {
+   "what": "The presentation",
+   "from": "5.2",
+   "to": "1.2.12",
+   "fromId": "library.media-looks.the-presentation",
+   "id": "app.design-system.media-kit",
+   "proposal": "MD-31"
+  },
+  {
+   "what": "Picture viewer",
+   "from": "5.2",
+   "to": "1.2.12",
+   "fromId": "library.media-looks.picture-viewer",
+   "id": "app.design-system.media-kit",
+   "proposal": "MD-31"
+  },
+  {
+   "what": "The video player's options",
+   "from": "5.2",
+   "to": "1.2.12",
+   "fromId": "library.media-looks.the-video-player-s-options",
+   "id": "app.design-system.media-kit",
+   "proposal": "MD-31"
   }
  ],
  "labTodos": [
@@ -18428,17 +19245,17 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 104,
-  "rows": 857,
+  "nodes": 106,
+  "rows": 903,
   "rowsAddedFromLog": 96,
-  "decided": 753,
+  "decided": 799,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
   "shown": {
-   "built": 32,
-   "built (part)": 26,
-   "planned": 37,
+   "built": 34,
+   "built (part)": 28,
+   "planned": 35,
    "later": 6,
    "LAB": 3
   },

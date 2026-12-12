@@ -183,6 +183,12 @@ namespace TileStories.Tests
                 },
                 [IdentityDeleteGuard.DeleteUsedRowQuestion] = () =>
                     Assert.IsFalse(IdentityDeleteGuard.Confirm("Category", "religious", 3), "the row is kept"),
+                [MediaRecordRows.DropMissingQuestion] = () =>
+                {
+                    var poi = new POIData { id = "poi_a", media = new PlaceMediaSet { items = new List<string> { "m_poi_a_9" } } };
+                    Assert.IsFalse(MediaRecordRows.MakeOwn(poi, new List<MediaRecord>(), new List<TileStories.Media.MediaFile>()), "nothing written");
+                    CollectionAssert.AreEqual(new[] { "m_poi_a_9" }, poi.media.items, "the list stays");
+                },
                 [POIEditorToolWindow.DeleteTemplateQuestion] = () =>
                 {
                     var config = new WallConfigData();

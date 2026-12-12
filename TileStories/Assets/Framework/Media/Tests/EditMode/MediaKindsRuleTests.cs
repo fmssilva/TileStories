@@ -41,17 +41,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Limits_WarnInPlainWords_AndAnEmptySetWarnsNothing()
+        public void Limits_GiveTheKindsOutsideTheirRange_AndAnEmptySetNone()
         {
             Assert.IsEmpty(MediaKindsRule.Limits(MediaSet.Empty));
             var items = new List<MediaRecord> { R("m_1", MediaRecordKinds.Picture), R("m_2", MediaRecordKinds.Model), R("m_3", MediaRecordKinds.Model) };
-            var warnings = MediaKindsRule.Limits(new MediaSet("poi:p", items));
-            CollectionAssert.AreEqual(new[]
-            {
-                "Photos: 1 (a place reads best with at least 5).",
-                "3D models: 2 (a place reads best with at most 1).",
-            }, warnings);
-            Assert.IsFalse(warnings.Any(w => w.Contains("m_")), "never an id");
+            var outside = MediaKindsRule.Limits(new MediaSet("poi:p", items));
+            CollectionAssert.AreEqual(new[] { (MediaRecordKinds.Picture, 1, 5, 30), (MediaRecordKinds.Model, 2, 0, 1) }, outside);
             for (int i = 0; i < 4; i++) items.Add(R("m_p" + i, MediaRecordKinds.Picture));
             items.RemoveAt(2);
             Assert.IsEmpty(MediaKindsRule.Limits(new MediaSet("poi:p", items)), "5 photos and one 3D: within every range");

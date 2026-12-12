@@ -7,8 +7,8 @@ namespace TileStories.Media
     // What kind a record is for the visitor, how many of each a set holds, and the per-place limits (MD-109, 110, 128, 317), pure.
     //   - KindOf: the record's kind, except a picture with a «now» (then_now.now) is "then_now" (MD-110: then & now = a picture with now).
     //   - Counts: only the kinds present, in the kit's kinds order (MD-128); kinds the order does not name come after, in set order.
-    //   - Limits: MD-109's suggested ranges as warnings in plain words (never ids, never a block): photos 5-30, videos 0-3, audio 0-3,
-    //     then & now 0-3, animations 0-5, 3D 0-1, 360 0-2.
+    //   - Limits: the kinds outside MD-109's suggested ranges (kind, count, min, max; the Editor words them as warnings, never blocking):
+    //     photos 5-30, videos 0-3, audio 0-3, then & now 0-3, animations 0-5, 3D 0-1, 360 0-2.
     public static class MediaKindsRule
     {
         public const string ThenNow = "then_now";
@@ -53,35 +53,20 @@ namespace TileStories.Media
             _ => (0, int.MaxValue),
         };
 
-        // A kind's plural name for the author's warnings
-        public static string Plural(string kind) => kind switch
+        // The kinds outside their suggested range (empty: within every range), in the warnings' order; the Editor (3.3.4) words them, by
+        // name. A place with no media at all has none: it has no set yet
+        public static List<(string Kind, int Count, int Min, int Max)> Limits(MediaSet set)
         {
-            MediaRecordKinds.Picture => "photos",
-            MediaRecordKinds.Video => "videos",
-            MediaRecordKinds.Audio => "audio clips",
-            ThenNow => "then & now pictures",
-            MediaRecordKinds.Animation => "animations",
-            MediaRecordKinds.Model => "3D models",
-            MediaRecordKinds.Panorama => "360° views",
-            _ => kind ?? "",
-        };
-
-        // The warnings of a set (empty: within every range). A place with no media at all has no photo warning: it has no set yet
-        public static List<string> Limits(MediaSet set)
-        {
-            var warnings = new List<string>();
-            if ((set?.Items?.Count ?? 0) == 0) return warnings;
+            var outside = new List<(string Kind, int Count, int Min, int Max)>();
+            if ((set?.Items?.Count ?? 0) == 0) return outside;
             foreach (string kind in new[] { MediaRecordKinds.Picture, MediaRecordKinds.Video, MediaRecordKinds.Audio, ThenNow,
                          MediaRecordKinds.Animation, MediaRecordKinds.Model, MediaRecordKinds.Panorama })
             {
                 int n = Count(set, kind);
                 var (min, max) = Range(kind);
-                if (n < min) warnings.Add(Upper(Plural(kind)) + ": " + n + " (a place reads best with at least " + min + ").");
-                else if (n > max) warnings.Add(Upper(Plural(kind)) + ": " + n + " (a place reads best with at most " + max + ").");
+                if (n < min || n > max) outside.Add((kind, n, min, max));
             }
-            return warnings;
+            return outside;
         }
-
-        private static string Upper(string s) => string.IsNullOrEmpty(s) ? "" : char.ToUpperInvariant(s[0]) + s.Substring(1);
     }
 }

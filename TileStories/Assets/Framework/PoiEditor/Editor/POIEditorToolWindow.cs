@@ -288,6 +288,7 @@ namespace TileStories.Editor
         [SerializeField] private bool _showPoiBadgeStyle = false;
         [SerializeField] private bool _showPoiOutline = false;
         [SerializeField] private bool _showPoiSearchKeywords = false;
+        [SerializeField] private bool _showPoiMedia = false;
         [SerializeField] private bool _showPoiCardContent = false;
 
         // Detail Card tab sections (_3.1), collapsed like every section
