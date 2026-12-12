@@ -175,7 +175,7 @@ TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NavStripRule.cs	Pure:
 TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NextUpRule.cs	pure: what the Up next bar says (Of: the next target, its N of M, Finished) + ShowsPosition(layout): false under pages (the Family Pager's N of M is the one counter)
 TileStories/Assets/Framework/Card/Runtime/Rules/Preview	pure preview rules
 TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaSphereRule.cs	Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
-TileStories/Assets/Framework/Card/Runtime/Rules/Sheet	pure sheet, hero and gesture rules
+TileStories/Assets/Framework/Card/Runtime/Rules/Sheet	pure sheet, hero and gesture rules; CardSheetOptions, CardDockRule (dock heights by family)
 TileStories/Assets/Framework/Card/Runtime/Rules/Video	pure card video rules
 TileStories/Assets/Framework/Card/Runtime/Sheet	the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen	the sheet, host, chrome, block stack and the card .uss (PoiCard, CardTokens, CardParts)
@@ -210,7 +210,7 @@ TileStories/Assets/Framework/Card/Tests/EditMode/CardConfigRoundTripTests.cs	eve
 TileStories/Assets/Framework/Card/Tests/EditMode/CardDemoRuleTests.cs	IsAllowed (Editor / development yes, release no), off by default (schema and both shipped configs), PoiToOpen for every missing piece, StopOf
 TileStories/Assets/Framework/Card/Tests/EditMode/CardGlyphAndReadingRulesTests.cs	SwipeGrabRule (slop + clearly sideways), every CardIcons vector shape inside the unit square
 TileStories/Assets/Framework/Card/Tests/EditMode/CardLayoutRuleTests.cs	Tier 0 on the shipped wall: the layout defaults, tabs only where sections switch (Lamp yes, Military / Religious scroll), the accordion's rows = the navigation targets (the waiting question too), a jump per layout, the spy, Open One At A Time, a closed row's header coming back, the contents rows, the openers' words and the pager's name per layout
-TileStories/Assets/Framework/Card/Tests/EditMode/CardRulesTests.cs	SheetStopRule (stops, the 40% cap, snap + flick), CardTapRule; HeaderCollapseRule (6C: collapse, hysteresis, no loop) RevealsBlocks (10A.3-fix.1)
+TileStories/Assets/Framework/Card/Tests/EditMode/CardRulesTests.cs	CardTapRule (the stop cases moved to Services SheetStopRuleTests); HeaderCollapseRule (6C: collapse, hysteresis, no loop) RevealsBlocks (10A.3-fix.1)
 TileStories/Assets/Framework/Card/Tests/EditMode/CardServicesTests.cs	CardServices: absent = null on the registry and on every context, registered = the very instance under the type added, a second registration and a null service are refused; the shared registry is one object; the real BlockStackView hands every bound view the services; the poll reads its results through the lookup
 TileStories/Assets/Framework/Card/Tests/EditMode/CardTrackRuleTests.cs	CardTrackRule: whole cells on the phone's 358 px strip (timeline, related with its gap), never below the minimum, exact fits, a strip narrower than a cell shows one cell; with peek, two whole cells and a slice fill the strip exactly; no size yet keeps the minimum
 TileStories/Assets/Framework/Card/Tests/EditMode/CardViewSourceRulesTests.cs	the card's view sources (FrameworkPaths.CardViewFolders + each block family folder) name no colour and no visitor text; the colour pattern catches UnityEngine.Color / Color32 (proven with a planted literal)
@@ -650,7 +650,7 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch,
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line icons: their drawings, the path reader, the icon view
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, the Tile and the Stamp, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, toasts, badges, progress (dots, bar, segments, ring), their family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRule (stops, snap, SnapFree), DockHeightRule, DockHeadRule
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row and the Navigation bar (TsNavBar), its shape rules, its tokens and family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
@@ -758,7 +758,7 @@ TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs	the
 TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png	the guide still picture: the 3D stand-in model first frame
 TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests by .asmref): the screens host and Start on the real scene
 TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
-TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the screen, overlay, section and foot-control registries and the router port
+TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the screen, overlay, section and foot-control registries and the router port; PagePlace + PagePlaceRule
 TileStories/Assets/Framework/AppShell/Editor/Onboarding	Start's Editor lists: the pictures Start can stand on (App > 1.3.2)
 TileStories/Assets/Apps/LivingRoom/Data/app	LivingRoom's app documents (app/*.json): only the records that differ from the framework's
 TileStories/Assets/Apps/LivingRoom/Data/app/screens.json	LivingRoom's screens settings: Start stands on the Lab's draft picture of Lisbon

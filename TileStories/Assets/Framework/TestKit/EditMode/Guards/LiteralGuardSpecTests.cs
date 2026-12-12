@@ -1,5 +1,6 @@
 using System.Linq;
 using NUnit.Framework;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

@@ -206,18 +206,7 @@ namespace TileStories.Editor
 
         // A family's visitor label in the wall's first language (the wall's own wording first), "" when no table names it -- what a
         // message names a family by
-        private string FamilyWords(FamilyDefinition family)
-        {
-            if (string.IsNullOrEmpty(family.LabelKey)) return "";
-            var languages = WallLanguageRule.Codes(_config.langs);
-            string language = languages != null && languages.Count > 0 ? languages[0] : "en";
-            // - the wall's own wording of the label wins, exactly as the card shows it; a family with no words in the wall's first
-            //   language is named in English (an Editor message, never a visitor's text)
-            var words = TileStories.AppShell.AppWordsHost.Framework.WithWall(_config.card_settings?.strings);
-            if (!words.Has(family.LabelKey)) return "";
-            string label = words.Get(family.LabelKey, language, "");
-            return label != "" ? label : words.Get(family.LabelKey, "en", "");
-        }
+        private string FamilyWords(FamilyDefinition family) => CardFamilyNames.Words(_config, family);
 
         internal static int EffectiveFamilyOrder(CardNavigationSettings nav, FamilyDefinition family) =>
             FamilyRowOf(nav, family.Key)?.order ?? family.Order;

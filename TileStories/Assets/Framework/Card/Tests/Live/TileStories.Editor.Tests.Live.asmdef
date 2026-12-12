@@ -8,6 +8,7 @@
         "TileStories.Editor.Tests",
         "TileStories.Tests.Runtime",
         "TileStories.Card",
+        "TileStories.Media",
         "TileStories.Find",
         "TileStories.Wall",
         "TileStories.Data",

@@ -14,6 +14,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Find;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

@@ -31,7 +31,7 @@
     --ts-hero-piece-room: 96px;
 
     /* Sheet layout: the smallest tap target (WCAG 2.5.5 asks 44), the grabber bar, and the camera strip the full stop
-       leaves above the sheet when the wall's Full Height is Leave A Camera Strip (To The Top leaves none, SheetStopRule.FullTopGap).
+       leaves above the sheet when the wall's Full Height is Leave A Camera Strip (To The Top leaves none, CardSheetOptions.FullTopGap).
        --ts-sheet-top-gap is read by PoiCardSheetView as a plain number (panel units). */
     --ts-sheet-top-gap: 48;
     /* The words the full view's chip of the page being read shows beside its icon (that block's heading), cut with an ellipsis past this

@@ -57,7 +57,7 @@ namespace TileStories.Wall
                 K("outline_levels"), K("hierarchy_levels"), K("effect_defaults"), K("lod_settings"), K("zoom_settings"),
                 K("displacement_settings"), K("orientation_settings"), K("select_filter_search"), K("search_fields"), K("time_markers")),
             new WallDataNodeFile("card.json", "card",
-                C("enabled"), C("container"), C("navigation"), C("components"), C("sections"), C("on_the_wall")),
+                C("enabled"), C("container"), C("navigation"), C("components"), C("sections"), C("on_the_wall"), C("dock")),
             new WallDataNodeFile("card-library.json", "card-library", C("kinds"), C("block_templates")),
             new WallDataNodeFile("terms.json", "terms", C("glossary"), K("synonym_groups")),
             new WallDataNodeFile("words/card.json", "words", C("strings")),

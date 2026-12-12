@@ -76,7 +76,7 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
             var container = ConfigCopy().card_settings.container;
-            Assert.AreEqual(SheetStopRule.FullTopGap(container.full_height, CardTestInput.TokenPx("--ts-sheet-top-gap")),
+            Assert.AreEqual(CardSheetOptions.FullTopGap(container.full_height, CardTestInput.TokenPx("--ts-sheet-top-gap")),
                 Sheet.Layer.layout.height - Sheet.Stops.Full, 1f, "full leaves the gap the wall's Full Height asks for");
             Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "dragging never changes the selection");
             yield return Capture("Card_Lamp_Full");

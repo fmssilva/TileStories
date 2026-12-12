@@ -7,8 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's pure rules (_3.1 sections 3-4): BlockFieldReader (typed, language-aware reads), SheetStopRule
-    // (stop heights, the half cap, where a released drag snaps) and CardTapRule (tap vs drag, tap-outside dismiss).
+    // The card's pure rules (_3.1 sections 3-4): BlockFieldReader (typed, language-aware reads) and CardTapRule (tap vs drag,
+    // tap-outside dismiss). The sheet's stops: SheetStopRuleTests (Services) and CardSheetOptionsTests.
     [Category("Card")]
     public class CardRulesTests
     {
@@ -68,85 +68,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockFieldReader.HasContent(new BlockFieldValue(), BlockFieldType.Items));
             Assert.IsFalse(BlockFieldReader.HasContent(new BlockFieldValue { value = "" }, BlockFieldType.PoiRef));
             Assert.IsTrue(BlockFieldReader.HasContent(new BlockFieldValue(), BlockFieldType.Toggle), "a toggle always has a value");
-        }
-
-        // ---------------- SheetStopRule ----------------
-
-        [Test]
-        public void Stops_HalfIsCappedAtTheRatio_AndOrdered()
-        {
-            var s = SheetStopRule.Compute(availableHeight: 800f, peekHeight: 120f, halfMaxRatio: 0.40f, fullTopGap: 48f);
-            Assert.AreEqual(120f, s.Peek);
-            Assert.AreEqual(320f, s.Half, 1e-3, "40% of 800");
-            Assert.AreEqual(752f, s.Full);
-
-            Assert.AreEqual(800f * CardContainerSettings.HalfMaxRatioMax, SheetStopRule.Compute(800f, 120f, 0.9f, 48f).Half, 1e-3, "a ratio above the allowed max is capped: never above 40%");
-            Assert.AreEqual(800f * CardContainerSettings.HalfMaxRatioMin, SheetStopRule.Compute(800f, 120f, 0.1f, 48f).Half, 1e-3, "and never below the min");
-            Assert.AreEqual(400f, SheetStopRule.Compute(800f, 400f, 0.25f, 48f).Half, "half never under a tall peek");
-            var tiny = SheetStopRule.Compute(100f, 300f, 0.40f, 48f);
-            Assert.IsTrue(tiny.Peek <= tiny.Half && tiny.Half <= tiny.Full && tiny.Full <= 100f, "a short screen keeps peek <= half <= full <= available");
-        }
-
-        [Test]
-        public void OpenStop_IsPeekOrHalf_NeverFull()
-        {
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.OpenStop(CardOptions.StopPeek));
-            Assert.AreEqual(SheetStopRule.Stop.Half, SheetStopRule.OpenStop(CardOptions.StopHalf));
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.OpenStop(CardOptions.StopFull), "never auto-expanded");
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.OpenStop("garbage"));
-        }
-
-        [Test]
-        public void RevealsBlocks_OnlyHalfAndFull_NotPeekOrDismissed()
-        {
-            Assert.IsTrue(SheetStopRule.RevealsBlocks(SheetStopRule.Stop.Half));
-            Assert.IsTrue(SheetStopRule.RevealsBlocks(SheetStopRule.Stop.Full));
-            Assert.IsFalse(SheetStopRule.RevealsBlocks(SheetStopRule.Stop.Peek), "peek shows the compact header only: a block's stage sits under the sheet");
-            Assert.IsFalse(SheetStopRule.RevealsBlocks(SheetStopRule.Stop.Dismissed));
-        }
-
-        [Test]
-        public void ASlowRelease_SnapsToTheNearestStop_OrClosesWellBelowPeek()
-        {
-            var s = SheetStopRule.Compute(800f, 120f, 0.40f, 48f);   // 120 / 320 / 752
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.Snap(s, 200f, 0f, 800f));
-            Assert.AreEqual(SheetStopRule.Stop.Half, SheetStopRule.Snap(s, 240f, 0f, 800f));
-            Assert.AreEqual(SheetStopRule.Stop.Full, SheetStopRule.Snap(s, 600f, 0f, 800f));
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.Snap(s, 80f, 0f, 800f), "a little below peek springs back");
-            Assert.AreEqual(SheetStopRule.Stop.Dismissed, SheetStopRule.Snap(s, 60f, 0f, 800f), "pulled well below peek: closed");
-        }
-
-        [Test]
-        public void AFlick_GoesOneStopFurtherInItsDirection()
-        {
-            var s = SheetStopRule.Compute(800f, 120f, 0.40f, 48f);
-            float flick = SheetStopRule.FlickHeightsPerSecond * 800f + 1f;
-            Assert.AreEqual(SheetStopRule.Stop.Half, SheetStopRule.Snap(s, 140f, flick, 800f), "a quick swipe up from peek -> half, though nearer peek");
-            Assert.AreEqual(SheetStopRule.Stop.Full, SheetStopRule.Snap(s, 340f, flick, 800f));
-            Assert.AreEqual(SheetStopRule.Stop.Half, SheetStopRule.Snap(s, 700f, -flick, 800f));
-            Assert.AreEqual(SheetStopRule.Stop.Dismissed, SheetStopRule.Snap(s, 110f, -flick, 800f), "a quick swipe down from peek closes");
-            Assert.AreEqual(SheetStopRule.Stop.Peek, SheetStopRule.Snap(s, 140f, flick * 0.5f, 800f), "under the flick speed it is a normal release");
-        }
-
-        // _3.3 S4a: the wall's Full Height -- To The Top leaves no gap (the sheet reaches the safe area's top), Leave A Camera Strip the card's
-        // top gap; anything else (an old or hand-edited value) is the default; only Full moves
-        [Test]
-        public void FullTopGap_ToTheTopIsNone_ACameraStripIsTheGap_AnUnknownChoiceIsTheDefault_AndOnlyFullMoves()
-        {
-            Assert.AreEqual(0f, SheetStopRule.FullTopGap(CardOptions.FullHeightTop, 48f), "To The Top");
-            Assert.AreEqual(48f, SheetStopRule.FullTopGap(CardOptions.FullHeightCameraStrip, 48f), "Leave A Camera Strip");
-            foreach (string other in new[] { null, "", "full", "TOP" })
-                Assert.AreEqual(0f, SheetStopRule.FullTopGap(other, 48f), "'" + other + "' reads as the default");
-            Assert.AreEqual(0f, SheetStopRule.FullTopGap(CardOptions.FullHeightCameraStrip, -5f), "a negative gap is none");
-            CollectionAssert.AreEqual(new[] { "To The Top", "Leave A Camera Strip" }, CardOptions.FullHeightLabels, "a label per option, in order");
-            Assert.AreEqual(CardOptions.FullHeights.Length, CardOptions.FullHeightLabels.Length);
-
-            var top = SheetStopRule.Compute(844f, 57f, 0.40f, SheetStopRule.FullTopGap(CardOptions.FullHeightTop, 48f));
-            var strip = SheetStopRule.Compute(844f, 57f, 0.40f, SheetStopRule.FullTopGap(CardOptions.FullHeightCameraStrip, 48f));
-            Assert.AreEqual(844f, top.Full, 1e-4f, "To The Top: the whole available height");
-            Assert.AreEqual(796f, strip.Full, 1e-4f, "a camera strip of 48");
-            Assert.AreEqual(top.Peek, strip.Peek);
-            Assert.AreEqual(top.Half, strip.Half);
         }
 
         // ---------------- CardTapRule ----------------

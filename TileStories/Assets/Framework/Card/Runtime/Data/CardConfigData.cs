@@ -54,6 +54,25 @@ namespace TileStories.Data
         public CardSectionSettings sections = new();
         // The card on the wall (Detail Card > 4.9 On the wall; WP-12): its In the world cells, empty fields inherit (WorldClassResolver)
         public CardOnTheWall on_the_wall = new();
+        // The dock's heights (Detail Card > 4.3 Blocks > Dock height by family; MD-191, 399): only the families this wall changes, in cm; empty =
+        // the framework's (CardDockRule.FrameworkCm)
+        public CardDockSettings dock = new();
+    }
+
+    // The card's dock settings: the wall's changes to the framework's dock height of a family
+    [Serializable]
+    public class CardDockSettings
+    {
+        // One entry per changed family (BuiltInFamilies key), cm on the screen; a family with no entry opens at the framework's
+        public List<CardDockHeight> height_cm = new();
+    }
+
+    // One family's dock height
+    [Serializable]
+    public class CardDockHeight
+    {
+        public string family = "";
+        public float cm;
     }
 
     // The card on the wall's two clients of the world container: the tablet as a wall panel (class "panel") and its line to the place
@@ -311,7 +330,7 @@ namespace TileStories.Data
         // Cap of the half stop, as a share of the safe-area height
         public float half_max_ratio = 0.40f;
         // How high the Full stop rises: "top" (the top of the safe area) or "camera_strip" (short of it by the card's --ts-sheet-top-gap);
-        // CardOptions.FullHeights, SheetStopRule.FullTopGap. An old config loads as top
+        // CardOptions.FullHeights, CardSheetOptions.FullTopGap. An old config loads as top
         public string full_height = CardOptions.FullHeightTop;
         // What the chrome row (the X, the title, settings) sits on once the hero is read (_3.3 S4 third round, v6): "fade" (the default: the
         // sheet's own colour, opaque through the row, then fading to nothing -- no edge) | "glass" (a dense glass band with a hairline at its
@@ -396,6 +415,10 @@ namespace TileStories.Data
         public ShownTags tags = new();
         // Questions about it (3.3.6; DC-47): the guide's panel offers them first while this block is in view
         public List<GuideAsk> asks = new();
+        // This block's own dock height in cm (4.3 > Dock height by family is the family's; 3.3.6 is a block's own): -1 = its family's (MD-194, 399)
+        public float dock_cm = -1f;
+        // Whether this block goes on the wall: "" = its family's (every family but Visit), "on", "off" (MD-194, 399)
+        public string on_wall = "";
     }
 
     // One field value of a block. Only the member matching the field's BlockFieldType is read.

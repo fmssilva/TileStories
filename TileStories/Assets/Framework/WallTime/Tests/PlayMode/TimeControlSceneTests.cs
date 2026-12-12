@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Wall;
 using TileStories.WallTime;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

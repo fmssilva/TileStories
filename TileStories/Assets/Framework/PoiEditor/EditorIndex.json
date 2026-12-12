@@ -103,7 +103,8 @@
   "M13",
   "APPU-B2",
   "U-MD1b",
-  "U-MD2a"
+  "U-MD2a",
+  "U-MD3a"
  ],
  "indexParts": [
   "ap:look",
@@ -11713,6 +11714,17 @@
        "block": "M1"
       },
       {
+       "id": "card.blocks.dock-height-by-family",
+       "name": "Dock height by family",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.card.dock.height_cm",
+       "part": "s3",
+       "help": "How high the dock opens for each kind of block, in centimetres (2-10); empty = the framework's (About 4.5, Media 3, Stories 3.5, Animate 5.5, Games 2, Guide 2). A block can change its own in its card.",
+       "unity": "CardDockSettings, CardDockRule, DockHeightRule",
+       "block": "U-MD3a"
+      },
+      {
        "id": "card.blocks.quick-facts-its-life-line",
        "name": "Quick Facts › Its life line",
        "kind": "row",
@@ -19316,9 +19328,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 908,
+  "rows": 909,
   "rowsAddedFromLog": 96,
-  "decided": 804,
+  "decided": 805,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

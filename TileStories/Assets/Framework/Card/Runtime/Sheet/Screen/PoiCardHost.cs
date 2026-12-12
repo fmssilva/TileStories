@@ -344,7 +344,7 @@ namespace TileStories.Card
             _shownReduce = ProfileReduce;
             context.ReduceMotion |= _shownReduce;
             (_shownEntries, _shownContext, _shownSettings) = (stack.Entries, context, settings);
-            Sheet.Show(stack.Entries, context, SheetStopRule.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
+            Sheet.Show(stack.Entries, context, CardSheetOptions.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
             Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereScreen) ?? "", context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
             if (OnWall != null && OnWall.Shown && OnWall.PoiId == poiId) OnWall.Open(wallSession, poiId, stack.Entries, context, settings);
             FlowChanged();

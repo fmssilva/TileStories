@@ -7,6 +7,7 @@ using UnityEngine.Video;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

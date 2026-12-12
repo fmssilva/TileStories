@@ -380,6 +380,14 @@ namespace TileStories.Editor.Tests
             { "time_markers.mode", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.after", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.tag", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
+            // The card's dock heights (4.3 Dock height by family; a block's own dock_cm and on_wall, 3.3.6): read by CardDockRule, drawn by
+            // the dock skin in U-MD3b; no running reader until then, then their live push joins this matrix
+            // The place media set (U-MD1a data; found red before U-MD3a): no live-sync row yet, its push is for the media lead to decide
+            { "pois[].media.items", "a place's own media items: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
+            { "pois[].media.blocks", "a place's own media block overrides: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
+            { "card_settings.dock", "the dock heights by family: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
+            { "pois[].card.blocks[].dock_cm", "a block's own dock height: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
+            { "pois[].card.blocks[].on_wall", "a block's On the wall choice: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
         };
 
         [Test]

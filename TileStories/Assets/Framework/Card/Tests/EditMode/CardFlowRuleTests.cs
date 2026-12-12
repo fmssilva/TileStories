@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using TileStories.Card;
+using TileStories.Services;
 using P = TileStories.Card.CardFlowRule.Place;
 using M = TileStories.Card.CardFlowRule.Move;
 

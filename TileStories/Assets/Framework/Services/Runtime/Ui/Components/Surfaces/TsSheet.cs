@@ -7,7 +7,7 @@ namespace TileStories.Services
     // The Sheet and grabber (the Lab's components/surfaces.js "sheet"): the card's ground with the top corners, docked at its host's
     // foot, sized by its stop -- Peek (its title row), Half, Full (a touch target short of the top, the scrim behind it) -- the grabber
     // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (title, line, close) and its body. Host-free:
-    // a host that places the sheet itself (the card's SheetStopRule) uses its classes. Playful: the sheet's frame line (sheet per mode).
+    // a host that places the sheet itself (the card, by SheetStopRule's stops) uses its classes. Playful: the sheet's frame line (sheet per mode).
     [UxmlElement]
     public partial class TsSheet : VisualElement
     {

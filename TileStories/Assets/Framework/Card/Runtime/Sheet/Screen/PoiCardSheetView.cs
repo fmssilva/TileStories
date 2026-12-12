@@ -269,7 +269,7 @@ namespace TileStories.Card
         // while the card is open rebinds in place).
         public void Show(IReadOnlyList<BlockStackBuilder.Entry> entries, BlockBindContext context, SheetStopRule.Stop openStop, float halfMaxRatio)
         {
-            _halfMaxRatio = halfMaxRatio;
+            _halfMaxRatio = CardSheetOptions.HalfRatio(halfMaxRatio);
             _fullHeight = context.Settings?.container?.full_height ?? CardOptions.FullHeightTop;
             _topBandGlass = context.Settings?.container?.top_band == CardOptions.TopBandGlass;
             ChromeBand.EnableInClassList(ChromeBandGlassClass, _topBandGlass);
@@ -695,7 +695,7 @@ namespace TileStories.Card
             //   re-attached by every rebind and reads a stale world rect until the next layout pass (Show measures right after the bind)
             var slot = Stack.HeaderSlot;
             float peek = float.IsNaN(slot.layout.yMax) ? 0f : slot.layout.yMax + slot.resolvedStyle.marginBottom;
-            float topGap = SheetStopRule.FullTopGap(_fullHeight, _topGap);
+            float topGap = CardSheetOptions.FullTopGap(_fullHeight, _topGap);
             if (Box.Kind == CardBoxRule.Kind.Column && TopReserve != null)
             {
                 float reserve = TopReserve();

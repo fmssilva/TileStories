@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

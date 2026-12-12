@@ -1,12 +1,12 @@
 using UnityEngine;
-using TileStories.Data;
 
-namespace TileStories.Card
+namespace TileStories.Services
 {
-    // Where the card sheet rests (_3.1 section 4): peek (the compact header), half (<= Half Height Max of the
-    // available height) and full (the available height minus the top gap the wall's Full Height leaves: FullTopGap), and where a
-    // released drag snaps.
-    // Heights are in the card panel's own units; the view measures its container and hands them in.
+    // The App tab's sheet stops: TsSheet's and the card's (its own options: CardSheetOptions, in Card). Where a sheet rests (_3.1 section 4):
+    // peek (the compact header, or the dock's floor), half (<= the ratio the caller gives of the available height) and full (the
+    // available height minus the top gap the caller leaves), and where a released drag goes: Snap to a stop (a flick, or the card's
+    // stops) or SnapFree on the dock's free height (MD-191, MD-400).
+    // Heights are in the sheet panel's own units; the view measures its container and hands them in. Pure: no Data, no Card.
     public static class SheetStopRule
     {
         public enum Stop { Dismissed, Peek, Half, Full }
@@ -40,23 +40,17 @@ namespace TileStories.Card
         // Released below this share of the peek height (not a flick): the visitor pulled it away -> close
         public const float DismissBelowPeekRatio = 0.6f;
 
-        // The three stop heights. Half is capped by `halfMaxRatio` (itself clamped to the allowed range) and
+        // The three stop heights. Half is `halfRatio` of the available height (the caller clamps it to its own range; here only 0..1),
         // never under peek; full never under half; nothing above the available height.
-        public static Stops Compute(float availableHeight, float peekHeight, float halfMaxRatio, float fullTopGap)
+        public static Stops Compute(float availableHeight, float peekHeight, float halfRatio, float fullTopGap)
         {
             float available = Mathf.Max(0f, availableHeight);
-            float ratio = Mathf.Clamp(halfMaxRatio, CardContainerSettings.HalfMaxRatioMin, CardContainerSettings.HalfMaxRatioMax);
+            float ratio = Mathf.Clamp01(halfRatio);
             float full = Mathf.Max(0f, available - Mathf.Max(0f, fullTopGap));
             float peek = Mathf.Clamp(peekHeight, 0f, full);
             float half = Mathf.Clamp(available * ratio, peek, full);
             return new Stops(peek, half, full);
         }
-
-        // The gap the Full stop leaves above the sheet for the wall's Full Height (_3.3 S4a): none for To The Top -- the sheet reaches the top
-        // of the safe area the layer already keeps --, `cameraStripGap` (the card's --ts-sheet-top-gap) for Leave A Camera Strip. An unknown
-        // or empty choice is the default, To The Top
-        public static float FullTopGap(string fullHeight, float cameraStripGap) =>
-            fullHeight == CardOptions.FullHeightCameraStrip ? Mathf.Max(0f, cameraStripGap) : 0f;
 
         // Whether the sheet resting at `stop` covers the top of the screen, where the search bar sits (_3.1 step 6C): only
         // full does -- half is capped at 40% of the height. What sits there steps aside (SearchPanelsRule's topCovered).
@@ -66,9 +60,6 @@ namespace TileStories.Card
         // header only) and dismissed do not. A block's stage sits under the sheet there, still "inside" the scroll viewport's own
         // rectangle, so a live preview asks the stop (IBlockHost.Stop), not just the viewport (_3.1 10A.3-fix.1).
         public static bool RevealsBlocks(Stop stop) => stop == Stop.Half || stop == Stop.Full;
-
-        // Where the card opens for a new selection: "half" opens at half, anything else at peek (never full)
-        public static Stop OpenStop(string openStop) => openStop == CardOptions.StopHalf ? Stop.Half : Stop.Peek;
 
         // Where a released drag goes. `velocity` is the height's rate of change (+ = growing), in panel units per second.
         public static Stop Snap(Stops stops, float height, float velocity, float availableHeight)
@@ -87,6 +78,27 @@ namespace TileStories.Card
             if (Mathf.Abs(height - stops.Half) < best) { nearest = Stop.Half; best = Mathf.Abs(height - stops.Half); }
             if (Mathf.Abs(height - stops.Full) < best) nearest = Stop.Full;
             return nearest;
+        }
+
+        // Where a released drag goes on the dock's FREE height (MD-191, MD-400). A flick is the Snap of today, returned as its stop's
+        // height. A slow release stays where it is between the floor (the dock's 3 cm, `floor`, in panel units) and Half; above Half
+        // it goes to the nearer of Half and Full; below the floor it springs back to it, and well below (DismissBelowPeekRatio of the
+        // floor) it closes. A floor above Half (a short screen) is Half.
+        public static (Stop Stop, float Height) SnapFree(Stops stops, float height, float velocity, float availableHeight, float floor)
+        {
+            floor = Mathf.Min(Mathf.Max(0f, floor), stops.Half);
+            bool flick = availableHeight > 0f && Mathf.Abs(velocity) >= FlickHeightsPerSecond * availableHeight;
+            if (flick)
+            {
+                var stop = Snap(stops, height, velocity, availableHeight);
+                return (stop, stops.HeightOf(stop));
+            }
+
+            if (height < floor * DismissBelowPeekRatio) return (Stop.Dismissed, 0f);
+            if (height < floor) return (Stop.Peek, floor);
+            if (height < stops.Half) return (Stop.Peek, height);
+            if (Mathf.Approximately(height, stops.Half)) return (Stop.Half, stops.Half);
+            return Mathf.Abs(height - stops.Half) <= Mathf.Abs(height - stops.Full) ? (Stop.Half, stops.Half) : (Stop.Full, stops.Full);
         }
     }
 }

@@ -298,6 +298,7 @@ namespace TileStories.Editor
         [SerializeField] private bool _showCardMini = false;
         [SerializeField] private bool _showCardGuideButton = false;
         [SerializeField] private bool _showCardBlockLibrary = false;
+        [SerializeField] private bool _showCardDockHeights = false;
         [SerializeField] private bool _showCardComponents = false;
         [SerializeField] private bool _showCardTexts = false;
         [SerializeField] private bool _showCardGlossary = false;

@@ -73,6 +73,8 @@ namespace TileStories.Editor
         {
             CardSettingsForDrawing();
             _showCardBlockLibrary = DrawFramedFoldout(ref _showCardBlockLibrary, DrawBlockLibrarySection, "Block Library", BlockLibrarySectionColor);
+            // - the dock's heights by family (U-MD3a): the part's rows that have a drawer of their own
+            _showCardDockHeights = DrawFramedFoldout(ref _showCardDockHeights, () => DrawDrawerRows("s3"), "Dock Height By Family (cm)", BlockLibrarySectionColor);
         }
 
         // 4.6 Card controls: the navigation, the floating Guide button and the shared card components
@@ -117,6 +119,15 @@ namespace TileStories.Editor
             foreach (var node in index.AllNodes())
                 foreach (var row in EditorIndex.AllRows(node.RowsOf(partId)))
                     if (!string.IsNullOrEmpty(row.Field)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
+        }
+
+        // A hand-drawn part's rows that an [EditorRow] drawer draws (EditorRowDispatch: its control, (i), Undo, save)
+        private void DrawDrawerRows(string partId)
+        {
+            var index = EditorIndex.Shared;
+            foreach (var node in index.AllNodes())
+                foreach (var row in EditorIndex.AllRows(node.RowsOf(partId)))
+                    if (EditorRowRegistry.Drawers.ContainsKey(row.Id)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
         }
 
         // card_settings: whether the card opens, where, how it closes, which languages and where its media lives
