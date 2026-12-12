@@ -285,3 +285,8 @@ round-close + ID checklist + visual-walk table + before/after card prints + prin
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-342 (buttons of the dock's lists and sections right-aligned), MD-337 (the filter row sticks flush to the main bar: the `TsSheet` head and the card's compact strip share the edge, no gap) as the page template's rule; MD-335/336 for the skin.
+
+## Update 12 Dec (2) · Média lead
+- Split (MD-398): **U-MD3a** engine = `U-MD3a_go.md` (SheetStopRule to Services.Ui + CardSheetOptions, SnapFree, DockHeightRule, DockHeadRule, PagePlaceRule, dock data by family, 4.3 row, Live push proof); **U-MD3b** = the rest of this packet after LY-MD 2b validation.
+- MD-387 (commons in a right-hand bar with the item bar frame, kind commands loose above) changes `TsOrnament` / `CommandRowsRule` / `OrnamentAnchorRule`: re-plan them in U-MD3b from the validated LY-MD 2b prints.
+- Dock heights are by block family (MD-399); a block's own Dock height and On the wall rows are 3.3.6 (U-MD3b), not 4.3.

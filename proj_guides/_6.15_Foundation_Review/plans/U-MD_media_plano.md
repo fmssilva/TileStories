@@ -130,4 +130,7 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 362, 363, 364 | U-MD1b (`U-MD1b_go.md`) |
 | 365-380 | U-MD1b (como construído) |
 | 381-386 | U-MD2a (`U-MD2a_go.md`); U-MD2b = a pele do U-MD2 |
+| 387-393 | LY-MD 2b (à espera da validação) → U-MD2b / U-MD3b / U-MD6 |
+| 394-397 | U-MD2a (como construído) |
+| 398-402 | U-MD3a (`U-MD3a_go.md`); U-MD3b = a pele do U-MD3 |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.
