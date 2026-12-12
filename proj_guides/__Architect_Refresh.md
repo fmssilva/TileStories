@@ -112,7 +112,7 @@ Atualizado: 09 dez, tarde.
 | Página | Estado |
 |---|---|
 | Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada; ly2.html: LY2 ✓, LY2b ✓, 👀 LY2c publicada |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 LY-MD 2a publicada (v 1797060436-0c5d, 108 prints, MD-281..289 rec.) · 2b (outros 3 looks + W2 Playful + linhas do doc final 293/280/330/246/266/268 + tablet ao alto: painéis altos vazios) espera o OK dele na Base · ✓ pacotes U-MD0..15 · ✓ doc final validado 12 dez · ✓ uma só folha |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | ✓ Base LY-MD 2a aceite no geral + 14 notas → MD-334..347 · ⏳ LY-MD 2b (3 looks + notas + tablet + linhas do doc final) · ⏳ líder da Média (Opus: _ledger.md, U-MD1 revisto p/ MD-330..333 campos framework, brief U-MD1a) · ✓ pacotes U-MD0..15 · Unity reiniciado por mim 12 dez |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
 - **Antigas ainda 👀, por arrumar** (§10.9): OT7 `MdCNDG4xjr55UJyG7AL5SM`, WP2 `4SQbiNUcA2TqwsEkUG1J17`, WP3 `9vP3dKecb9e22gHhAn5k8H`, UAR1 `VBvUpzYLnvY4nNTVveHxPF`, A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`, V7g `24GhPbq3q54KATBmV8Z9vb`. Informativa: tab App `763CC1zXytJc8HJT1Kowec`.
