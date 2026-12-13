@@ -122,13 +122,6 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `PW1 · Panorama dev wall + test media · Unity block (data + Editor scene)`
-Goal: the printed Panorama wall works in the Editor (fake AR), and one place has one media of every kind to test Média for real. (1) The whole-wall rectified image is the offline/dev view of the app's wall; each printed poster (v1-C, v2-A, v2-B) is a quad with its own face image, its places from face cm. (2) The 26 draft places + 3 zones enter the data; the 10 kit ids are merged, never duplicated. (3) The Panorama gets its own marker sizes (9/7/6/5/4 cm). (4) Castelo de São Jorge gets draft media: wide photo, tall photo, short video, audio with chapters, 3D, 360°, then & now, one animation (a Wall Life look), 2 points with links. Replaces: the kit's never-printed v3 sections/faces (merged or replaced, say which).
-Packet: none; read `proj_guides/_6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md` §0-§5 in full (frames, import fix, Editor-only textures, marker sizes, merge rule) + `full_wall_images.md` §5 + `domains/media/_media.md` (record fields). Decisions: media.md record fields; Immersal map stays empty (the developer builds the real wall + map later).
-Look reference: none (data + dev scene). Editor nodes: Marker Config (2.x) for the Panorama sizes; 5.1 for the Castelo media.
-TEST PLAN: EditMode for the data (schema, no duplicate ids, face-cm → Unity mapping, Panorama markers.json) + one PlayMode print of each poster with its markers and of the Castelo's Média gallery. Guard: no PanoramaWall texture in a device build (Build Settings scenes, Resources, Addressables). Stop when: the 3 posters show their markers in the Editor and the Castelo opens every media kind. Out: Immersal, 1755 research, PT summaries, final media.
-Model: Opus. Report extras: texture import settings before/after; which kit ids merged; media sizes (MB); whether PanoramaWall content must be committed via LFS (do not commit it, ask).
-
 ### `U-MD6b-1 · Média · Unity block (skin, part 1: the page's App tab parts)`
 Goal: part 1 of `plans/U-MD/U-MD6b_go.md` exactly as written (PageTopBar → Services.Ui, PageView shell, TsItemBar + ItemBarRule, Panel bar, Chevron, States › Empty «Coming soon», Point marker). The lead's recommendations (MD-570..576) stand. Replaces: per the go-plan (moves, merges).
 Packet: `plans/U-MD/U-MD6b_go.md` part 1 + `U-MD6.md` + `_ledger.md`. Decisions: every ID the go-plan quotes, ticked.
