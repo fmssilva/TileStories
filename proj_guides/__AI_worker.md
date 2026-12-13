@@ -122,9 +122,3 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-AP1c · Caminho da app · Unity block (skin fix)`
-Goal: one head for the card and the pages, equal to the mockup: ✕ (light glass disc, always) · title (serif; only at Full / on pages) over the path · ONE raised other-place disc (MD-284) · ⌄ at root / ‹ off root, one 48 pt row. Path only from level ≥ 3 (NB-95); text path with `›` text separators and «…» in a small grey pill (NB-79); glass capsule over the hero at half, plain text at Full (NB-97); top strip gradient 0 → 90 % in the sheet colour behind the row (NB-96); nothing of the page shows behind the buttons; «You are here» row white face + accent (MD-540). Replaces: the Screen|Wall pill and the path pill under the row (NB-89 rejected) — deleted.
-Packet: plans/U-AP1/U-AP1_go.md + U-AP1b_plan.md (what exists). Decisions: decisions/navbar.md NB-79..97, media.md MD-226, MD-278, MD-284, MD-540; audit rows 1.1-1.5, 1.7, 1.10, 12.1-12.3, 13.2 in plans/AUDIT_maqueta_vs_unity.md.
-Look reference: proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1_card_root.jpg, ap1_card_link.jpg, ap1b_head_R_{root,child,link,guide,explore}.jpg, ap1b_page_R.jpg, ap1c_half_A_{root,link}.jpg; audit sheets plans/audit_mu/01_card_head*. Editor nodes: 1.2.4 «The path» (read-only) unchanged.
-TEST PLAN: the path/head EditMode + PlayMode fixtures U-AP1a/b named in the packet; NB-69 drag test; visual-check side-by-side sheet mockup | Unity per screen + diff list. Stop when: every audit row above is «igual». Out: the item bar and page foot (U-MD3b/U-MD6b), DC23 bar colours.
-Model: Opus. Report extras: the diff list per screen.

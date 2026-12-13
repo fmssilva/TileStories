@@ -17,7 +17,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-H = 1100           # common print height
+H = 1100           # print box height
+W = 620            # print box width
 BAR = 84           # label band height
 GAP = 24
 
@@ -34,8 +35,8 @@ def font(size):
 def load(path, label_missing):
     if path and (ROOT / path).is_file():
         im = Image.open(ROOT / path).convert("RGB")
-        w = max(1, round(im.width * H / im.height))
-        return im.resize((w, H), Image.LANCZOS)
+        k = min(H / im.height, W / im.width)  # fit a box: a head strip stays readable
+        return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     im = Image.new("RGB", (int(H * 0.46), H), (200, 200, 200))
     ImageDraw.Draw(im).text((24, H // 2), label_missing, fill=(60, 60, 60), font=font(34))
     return im
@@ -58,7 +59,7 @@ def make(sc, unity_dir, out):
     upath = find_unity(sc, unity_dir)
     right = load(upath, "no Unity print")
     w = left.width + right.width + GAP * 3
-    sheet = Image.new("RGB", (w, H + BAR + GAP), (245, 245, 245))
+    sheet = Image.new("RGB", (w, max(left.height, right.height) + BAR + GAP), (245, 245, 245))
     d = ImageDraw.Draw(sheet)
     f = font(28)
     rx = left.width + GAP * 2
