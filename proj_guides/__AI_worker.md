@@ -128,3 +128,10 @@ Packet: plans/U-MD/_README.md, _ledger.md. Decisions: media.md whole (live + sup
 Look reference: the decided prints themselves. Editor nodes: list them per screen (no Editor change).
 TEST PLAN: none (docs + mockups); `python tools/rules_check.py` clean; every image link resolves. Stop when: each screen has its image, IDs and flows; nothing decided is missing. Out: no Unity (another round owns it), no Lab src.
 Model: Opus (the domain lead). Report extras: screen list; conflicts found + how resolved; items for the developer.
+
+### `U-DC25 · Visitar um lugar · Unity block (last DC rows)`
+Goal: close what U-DC23 left. (1) Audit 3.4: the rest panel shows 2 WHOLE chips: SuggestedAsksRule/FitChips pick the next candidates that fit whole (shorter first after the in-view one), never a cut chip (LY2-36). (2) The new `CategoryStyleEntry.symbol` gets its Editor column «Symbol» in Marker Config › categories (skill editor-rows; dark-skin print). (3) `PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_…` red (`OverHero`): align the test with the decided layout (DC-310..312, NB-96/97) or fix the view if the decision says the bar lies on the picture at rest; say which, with the print. (4) Measure the path ≥ 4.5:1 on the real pixels at a 3rd-level page and a link card at Half (capsule). (5) Captures: 3.7 «SEE IT AS» on a place that has lenses (or say none exists in the demo data), 9.5 the head underline (DC-290). Replaces: nothing.
+Packet: none (U-DC23 report in the round's commit 8fae468). Decisions: detail-card.md DC-283, 290, 310..315; layouts.md LY2-36; navbar.md NB-96..100.
+Look reference: proj_guides/domains/detail-card/screens/screens.json (dc-03, dc-11, dc-15) + proj_guides/domains/navbar/screens/screens.json. Editor nodes: Marker Config › categories.
+TEST PLAN: SuggestedAsksRuleTests, GuidePanelPlacesTests, PoiCardNavBarSceneTests, the Editor row test; sheets via `python tools/sheet.py proj_guides/domains/detail-card/screens/screens.json --unity-dir TileStories/TestEvidence/U-DC25`. Stop when: the 5 items are done or each names why not. Out: Média.
+Model: Sonnet. Report extras: contrast numbers.
