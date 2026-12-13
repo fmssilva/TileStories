@@ -19,7 +19,9 @@ Rules: `40` §1, §5.
   - UX along the flow: can the visitor see the state, find the action, leave, go back, stop, undo? Pieces over pictures light (glass), not black boxes.
 - **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.
 - **Report table (no table = round sent back):** action or row | variant | format | print | verdict | fixed or open.
-- Unity phase: match the Lab's approved print; never invent.
+- **Unity skin = the mockup, pixel for pixel in layout** (dev 13 Dec): the reference is the decision doc + its approved mockup prints (+ validated looks/formats prints), never the Lab, never your idea.
+  - Report a **side-by-side sheet per screen: mockup print | Unity print**, and a diff list where every difference is (a) same, (b) not built yet → which block, or (c) wrong → fixed before commit.
+  - **No look adaptation by a worker or the Architect.** A layout that cannot match (missing piece, conflict) → stop, both prints side by side, 🔔 to the developer; never «adapt and report».
 - Only then tests: they pin the accepted look and add the edge cases; tag core / full (`40` §2).
 
 ## 2. Checklist
