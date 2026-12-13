@@ -93,9 +93,9 @@ TileStories/Assets/Framework/Card/Runtime	assembly TileStories.Card (L8, namespa
 TileStories/Assets/Framework/Card/Runtime/ArPlacement	the card's AR placement owner: ONE model in the world at a time
 TileStories/Assets/Framework/Card/Runtime/ArPlacement/ICardArPlacement.cs	the block-facing contract (CanPlace, IsPlaced(poi, block), Place(ArPlacementRequest), Remove, Changed) and ArPlacementRequest; the wall it stands on is the Wall's IArWall
 TileStories/Assets/Framework/Card/Runtime/ArPlacement/Screen	the AR placement's screen controls
-TileStories/Assets/Framework/Card/Runtime/Audio	the card audio service and the clip length reader
-TileStories/Assets/Framework/Card/Runtime/Audio/CardAudioService.cs	the ONE ICardAudio: state machine (idle / loading / playing / paused / unavailable), switch-or-queue through AudioSwitchRule, fade, interruption
-TileStories/Assets/Framework/Card/Runtime/Audio/ICardAudio.cs	the card's one audio owner's contract: Play(track) / Pause / Resume / Seek / SetSpeed / Stop, State, Current, Changed event -- a view never owns an AudioSource, it asks this owner; AudioTrack (PoiId + ClipPath = one audio) and CardAudioState
+TileStories/Assets/Framework/Card/Runtime/Audio	the card clip length reader (a block's clip minutes); the audio owner lives in Media/Runtime/Playback
+TileStories/Assets/Framework/Media/Runtime/Playback/CardAudioService.cs	the ONE ICardAudio: state machine (idle / loading / playing / paused / unavailable), switch-or-queue through AudioSwitchRule, fade, interruption
+TileStories/Assets/Framework/Media/Runtime/Playback/ICardAudio.cs	the card's one audio owner's contract: Play(track) / Pause / Resume / Seek / SetSpeed / Stop, State, Current, Changed event -- a view never owns an AudioSource, it asks this owner; AudioTrack (PoiId + ClipPath = one audio) and CardAudioState
 TileStories/Assets/Framework/Card/Runtime/Audio/Screen	the card's audio views
 TileStories/Assets/Framework/Card/Runtime/Blocks	the block system's infrastructure (registry, stack builder, bind context, field reader); one sub-folder per block family
 TileStories/Assets/Framework/Card/Runtime/Blocks/About	the About family: kinds, views and their .uss
@@ -162,9 +162,8 @@ TileStories/Assets/Framework/Card/Runtime/Resources/TileStories/Card	SectionGlas
 TileStories/Assets/Framework/Card/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
 TileStories/Assets/Framework/Card/Runtime/Rules	pure card rules, one sub-folder per feature
 TileStories/Assets/Framework/Card/Runtime/Rules/ArPlacement	pure AR placement rules
-TileStories/Assets/Framework/Card/Runtime/Rules/Audio	pure card audio rules
-TileStories/Assets/Framework/Card/Runtime/Rules/Audio/AudioSwitchRule.cs	pure: switch-or-queue when another POI's audio starts (container.audio_when_another_starts: AudioSwitch / AudioQueue): FadeThenStart fades the playing clip out over FadeSeconds (FadeVolume) and then starts the new one; Queue plays it after the current one
-TileStories/Assets/Framework/Card/Runtime/Rules/Audio/MiniPlayerRule.cs	pure: StopsWithCard(keepAudio, currentPoiId, cardPoiId) -- whether closing/switching the card stops the audio; IsVisible
+TileStories/Assets/Framework/Media/Runtime/Rules/AudioSwitchRule.cs	pure: switch-or-queue when another audio starts (a bool: the card's audio_when_another_starts read by CardOptions.QueuesAudio): FadeThenStart fades the playing clip out over FadeSeconds (FadeVolume) and then starts the new one; Queue plays it after the current one
+TileStories/Assets/Framework/Media/Runtime/Rules/MiniPlayerRule.cs	pure: StopsWithCard(keepAudio, currentPoiId, cardPoiId) -- whether closing/switching the card stops the audio; IsVisible
 TileStories/Assets/Framework/Card/Runtime/Rules/Blocks	pure block rules: layouts, looks, fields and kinds' rules
 TileStories/Assets/Framework/Card/Runtime/Rules/Blocks/WebLinkRule.cs	Pure: IsOpenable -- a web link a Directions button may hand to IUrlOpener
 TileStories/Assets/Framework/Card/Runtime/Rules/Elements	pure element rules of the composed blocks
@@ -176,7 +175,6 @@ TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NextUpRule.cs	pure: w
 TileStories/Assets/Framework/Card/Runtime/Rules/Preview	pure preview rules
 TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaSphereRule.cs	Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
 TileStories/Assets/Framework/Card/Runtime/Rules/Sheet	pure sheet, hero and gesture rules; CardSheetOptions, CardDockRule (dock heights by family)
-TileStories/Assets/Framework/Card/Runtime/Rules/Video	pure card video rules
 TileStories/Assets/Framework/Card/Runtime/Sheet	the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen	the sheet, host, chrome, block stack and the card .uss (PoiCard, CardTokens, CardParts)
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs	the open card's blocks: the header pinned in its own slot, every other block in a ScrollView, + a pinned Footer for FooterVariants (sticky actions); views pooled per kind, one ScopedMediaSource per bound view released on unbind; (6C) every block sits in a slot; FootInset (the sheet's: where a bottom bar's band rests, read on every scroll moment); the sticky footer and the hero's Primary left out when NavBarRule.StickyActionShown says so
@@ -195,9 +193,8 @@ TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/top_shade.png	4 x 128 whi
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs	Plain C#: the pinch-zoom + pan surface zoom_image already drew, factored out so the gallery lightbox reuses it (ZoomPanRule underneath, unchanged)
 TileStories/Assets/Framework/Card/Runtime/State	the card's local state and the poll results seam
 TileStories/Assets/Framework/Card/Runtime/Time	the card's view of the wall's time: Screen/CardTimeChip (reads the wall's TimeState)
-TileStories/Assets/Framework/Card/Runtime/Video	the card video service beside the audio one
-TileStories/Assets/Framework/Card/Runtime/Video/CardSoundCoordinator.cs	watches both owners' Changed and applies CardSoundRule (records the new state BEFORE acting: the pause re-enters it); both hosts build one
-TileStories/Assets/Framework/Card/Runtime/Video/ICardVideo.cs	CardVideoState, VideoTrack (point + clip path + title; SameVideo), and the card's one video owner's contract: Toggle / Pause / Resume / Seek / Stop
+TileStories/Assets/Framework/Card/Runtime/Video	the card video views (the video owner lives in Media/Runtime/Playback)
+TileStories/Assets/Framework/Media/Runtime/Playback/ICardVideo.cs	CardVideoState, VideoTrack (point + clip path + title; SameVideo), and the card's one video owner's contract: Toggle / Pause / Resume / Seek / Stop
 TileStories/Assets/Framework/Card/Runtime/Video/Screen	the card's video views
 TileStories/Assets/Framework/Card/Tests	the card's tests
 TileStories/Assets/Framework/Card/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): the block contract, elements, navigation, the card's rules and words
@@ -803,6 +800,7 @@ TileStories/Assets/Framework/Media/Runtime/Data/Media.Runtime.Data.asmref	joins 
 TileStories/Assets/Framework/Media/Runtime/Rules	Media's pure rules: PlaybackRule (one playback), RegionLookupRule, CarouselRule, MediaDepthRule, MediaHighlightsRule, MediaKindsRule, MediaWhenRule, MediaKitRule, MediaPointRule, BacklinkRule, LinkCheckRule
 TileStories/Assets/Framework/Media/Runtime/Show	MediaShowTargets: the m: d: p: show-target resolver (MD-425)
 TileStories/Assets/Framework/Media/Runtime/Service	MediaService (one per session: records, kit, sets, the page stack, playback), MediaSet + MediaOrigin, MediaState, IMediaPlayer
+TileStories/Assets/Framework/Media/Runtime/Playback	the one playback (MD-556): MediaPlayback (the one loop over PlaybackRule), the audio and video owners (CardAudioService, CardVideoService, their contracts and outputs) and CardAudioPlayer; names kept from the card
 TileStories/Assets/Framework/Media/Runtime/Sets	the sources: PlaceMediaSource (explicit ids or the card's files), WallMediaSource (media-kit set), MediaFile
 TileStories/Assets/Framework/Media/Runtime/TileStories.Media.asmdef	assembly TileStories.Media: refs Data, Services, Services.Ui, LookKit, Wall, WallTime (Geo only from U-MD13)
 TileStories/Assets/Framework/Media/Tests	Media's tests (the test assemblies by .asmref)

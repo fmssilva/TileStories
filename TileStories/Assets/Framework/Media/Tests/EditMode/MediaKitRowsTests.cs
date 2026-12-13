@@ -230,6 +230,39 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
 
+        // U-MD7a (MD-153, 560): 1.2.12 › Animate › Scrolls to the list is On (the framework's) until set; Off writes only
+        // animate.scroll_to_list, one Undo step; 3.1.8 inherits the App tab's and sets its own; Reset inherits again
+        [UnityTest]
+        public IEnumerator ScrollsToTheList_OnUntilSet_WritesOnlyItsField_OneUndo_TheWallInherits_ResetInherits()
+        {
+            const string Scrolls = "Scrolls to the list";
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "animate", true);
+            yield return Open("app", AppNode);
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.IsTrue(app.IsEmpty, "precondition: inherited");
+            Assert.AreEqual((MediaKitDefaults.On, MediaKitRule.Framework), (MediaKitRule.Resolve(app, null).animate.scroll_to_list,
+                MediaKitRule.Where(app, null, "animate.scroll_to_list")), "On, the framework's");
+            int undo = _window.UndoStepsLeft;
+            Pick(Scrolls, "off");
+            app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual("off", app.animate.scroll_to_list);
+            CollectionAssert.AreEqual(new[] { "animate.scroll_to_list" }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), "only that field");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+
+            yield return Open("places", WallNode);
+            Assert.AreEqual(MediaKitRule.AppTab, MediaKitRule.Where(app, Host.Record(MediaRegistrations.Kit), "animate.scroll_to_list"), "the wall inherits the App tab's");
+            Pick(Scrolls, "on");
+            Assert.AreEqual("on", Host.Record(MediaRegistrations.Kit).changes.animate.scroll_to_list, "3.1.8: this wall's own");
+            Assert.AreEqual("on", MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).animate.scroll_to_list, "the wall's own wins");
+            Pick(Scrolls, "reset");
+            Assert.AreEqual("", Host.Record(MediaRegistrations.Kit).changes.animate.scroll_to_list);
+            Assert.AreEqual("off", MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)).animate.scroll_to_list, "Reset: the App tab's again");
+
+            yield return Open("app", AppNode);
+            Pick(Scrolls, "reset");
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "Reset: the document is empty again");
+        }
+
         // ---- U-MD6a print walk (visual-check: dark skin, the window's own pixels; run by name only) ----
 
         private static readonly string PrintFolder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/Editor");
@@ -310,6 +343,51 @@ namespace TileStories.Editor.Tests
             app = Host.Record(MediaRegistrations.AppMedia);
             Debug.Log("[U-MD6a walk] after one Undo: point_label='" + app.item.point_label + "' empty=" + app.IsEmpty + " undo " + _window.UndoStepsLeft);
             Print("umd6a_1212_after_undo");
+            Assert.IsTrue(app.IsEmpty, "one Undo removes it");
+        }
+        // ---- U-MD7a print walk (MD-560; dark skin; run by name only) ----
+        [UnityTest, Explicit("print walk: run by name")]
+        public IEnumerator PrintWalk_AnimateRows_DarkSkin_DefaultAnd620()
+        {
+            Assert.IsTrue(UnityEditor.EditorGUIUtility.isProSkin, "the developer's dark skin");
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "gallery", false);
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "animate", true);
+            FoldTo(AppNode);
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            _window.SetWindowField("_scrollPos", Vector2.zero);
+            yield return _window.Resize(900f);
+            Print("umd7a_1212_animate_default");
+            yield return _window.Resize(620f);
+            Print("umd7a_1212_animate_620");
+            yield return _window.Resize(900f);
+            int undo = _window.UndoStepsLeft;
+            string before = JsonUtility.ToJson(Host.Record(MediaRegistrations.AppMedia));
+            Pick("Scrolls to the list", "off");
+            yield return _window.WaitForRepaint();
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Debug.Log("[U-MD7a walk] before: " + before + " | after Off: " + JsonUtility.ToJson(app) + " set=" + string.Join(",", MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f))) + " undo " + undo + "->" + _window.UndoStepsLeft);
+            Print("umd7a_1212_scrolls_own");
+
+            yield return Open("places", WallNode);
+            FoldTo(WallNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 500f));
+            yield return _window.WaitForRepaint();
+            Print("umd7a_318_animate_default");
+            yield return _window.Resize(620f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 500f));
+            yield return _window.WaitForRepaint();
+            Print("umd7a_318_animate_620");
+
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            _window.SetWindowField("_scrollPos", Vector2.zero);
+            yield return _window.Resize(900f);
+            yield return _window.PressUndo();
+            app = Host.Record(MediaRegistrations.AppMedia);
+            Debug.Log("[U-MD7a walk] after one Undo: scroll_to_list='" + app.animate.scroll_to_list + "' empty=" + app.IsEmpty + " undo " + _window.UndoStepsLeft);
+            Print("umd7a_1212_after_undo");
             Assert.IsTrue(app.IsEmpty, "one Undo removes it");
         }
     }

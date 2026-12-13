@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.DevTools;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -61,13 +62,14 @@ namespace TileStories.Card
         private float _audioClock;
         private CardSettings _shownSettings = new();
 
-        // The gallery card's video (_3.1 step 9B): the SAME service and sound coordinator as the wall's card, over a ManualVideoOutput that
+        // The gallery card's video (_3.1 step 9B): the SAME service as the wall's card, kept with the audio to the harness's own one playback
+        // (MediaPlayback: no wall, so no MediaService), over a ManualVideoOutput that
         // decodes nothing. Video time moves only through AdvanceVideo (a test) or, while AutoAdvanceVideo is on, with real time; the clips are
         // the small generated files of CardGalleryDefinitions.Videos
         public ManualVideoOutput VideoOutput { get; } = new();
         public CardVideoService VideoService { get; private set; }
         public bool AutoAdvanceVideo { get; set; } = true;
-        private CardSoundCoordinator _sound;
+        private readonly MediaPlayback _playback = new MediaPlayback();
 
         // The gallery card's 3D/360 previews (_3.1 step 10A.2b.2): the SAME CardPreviewStage/CardPreviewService as the wall's
         // card (a `default:` model resolves through the real Framework library regardless of media source, so the gallery
@@ -120,7 +122,7 @@ namespace TileStories.Card
             // - Phase A checks LAYOUT: the sheet jumps to its stop (no height animation for a measurement to race after a
             //   slow first frame); the motion itself is the real scene's to test (PoiCardSceneTests)
             Sheet.Root.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0f) });
-            AudioService = new CardAudioService(AudioOutput, () => Media, () => _audioClock, () => AudioMode);
+            AudioService = new CardAudioService(AudioOutput, () => Media, () => _audioClock, () => CardOptions.QueuesAudio(AudioMode));
             var miniShell = new TsMini { name = "poi-card-mini" };
             miniShell.AddToClassList("ts-card");
             miniShell.AddToClassList("ts-theme-default");
@@ -136,7 +138,8 @@ namespace TileStories.Card
             AudioCoordinator.Mini.OpenRequested += _ => Show(Index);
             // - the language chip: the gallery card is shown again in the language it names
             VideoService = new CardVideoService(VideoOutput, () => Media);
-            _sound = new CardSoundCoordinator(AudioService, VideoService);
+            _playback.Play(AudioService);
+            _playback.Play(VideoService);
             PreviewStage = GetComponent<CardPreviewStage>() != null ? GetComponent<CardPreviewStage>() : gameObject.AddComponent<CardPreviewStage>();
             PreviewService = new CardPreviewService(PreviewStage, () => Media);
             ArPlacementService = new ArPlacementService(ArWall, () => Media);
@@ -155,7 +158,7 @@ namespace TileStories.Card
         {
             // - the shown blocks unbind first (a gyro panorama gives the attitude sensor back), like PoiCardHost.Close on switch-off
             Sheet?.Hide();
-            _sound?.Dispose();
+            _playback.Dispose();
             VideoService?.CardClosed();
             VideoOutput.Release();
             PreviewService?.ReleaseAll();

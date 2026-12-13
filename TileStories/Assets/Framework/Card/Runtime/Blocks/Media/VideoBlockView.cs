@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Video;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Card

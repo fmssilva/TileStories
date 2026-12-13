@@ -589,6 +589,8 @@ namespace TileStories.Data
         public const string AudioQueue = "queue";
         public static readonly string[] AudioModes = { AudioSwitch, AudioQueue };
         public static readonly string[] AudioModeLabels = { "Switch To The New One", "Queue The New One" };
+        // The mode as Media's audio owner reads it (AudioSwitchRule's bool, MD-556): only "queue" queues; empty or unknown switches
+        public static bool QueuesAudio(string mode) => mode == AudioQueue;
 
         // Block Order (CardNavigationSettings.block_order, _3.2 section 2.3), and the Editor's words for them.
         // It replaces the old container option Sources At The End: end_families_last does what that did, through

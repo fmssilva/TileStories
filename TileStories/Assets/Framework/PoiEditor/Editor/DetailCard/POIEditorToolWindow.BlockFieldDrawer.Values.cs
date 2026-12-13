@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
+using TileStories.Media;
 
 namespace TileStories.Editor
 {

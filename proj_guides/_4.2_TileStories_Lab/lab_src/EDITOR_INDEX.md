@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 928 rows (824 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 930 rows (826 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -660,6 +660,7 @@ The media kit, once for the app: how media open, show and play in every place th
 | › Full screen commands | decided | `D.app.media.item.full_controls_s` | `ap:media` | In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: 2 s. *range 1-3 s.* |
 | **Animate** | decided |  | `ap:media` |  |
 | › Plays the first at once | decided | `D.app.media.animate.plays_first` | `ap:media` | Animate starts the first animation at once. Empty: On. *options On · Off.* |
+| › Scrolls to the list | decided | `D.app.media.animate.scroll_to_list` | `ap:media` | Tapping Animate scrolls the panel to the list of animations (a 300 ms spring; Reduce Motion jumps). Empty: On. *options On · Off.* |
 | Gestures (read only) (read only) | decided |  | `ap:media` | Every gesture on every media surface and what it does, one table for the app (read only; the code's GestureMap). |
 | Who uses it (read only) | decided |  | `ap:media` | Read only: each client that hands the kit its set, a link to its node: a place (3.3.4) and its card (4.3), On tap (2.7), the guide (7.2), the whole wall (3.1.8); a zone (3.2) and a route (6.1) are planned. |
 
@@ -1471,6 +1472,7 @@ The whole wall's media, in the author's order, and what this wall changes of the
 | › Item page > Point label | decided | `D.mediaKit.changes.item.point_label` | `wall:media` | What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.12). *options Entry in the panel · Above the controls · At the point · Panel only.* |
 | › Item page > Full screen commands | decided | `D.mediaKit.changes.item.full_controls_s` | `wall:media` | In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.12). *range 1-3 s.* |
 | › Animate > Plays the first at once | decided | `D.mediaKit.changes.animate.plays_first` | `wall:media` | Animate starts the first animation at once. Empty: the App tab's (1.2.12). *options On · Off.* |
+| › Animate > Scrolls to the list | decided | `D.mediaKit.changes.animate.scroll_to_list` | `wall:media` | Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.12). *options On · Off.* |
 
 #### 3.2 · A zone [I]
 

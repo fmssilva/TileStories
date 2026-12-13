@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..560; next free MD-561). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..564; next free MD-565). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (13 Dec)
 | Block | Status | Brief / next | Model |
@@ -78,6 +78,7 @@ Law: `decisions/media.md` (MD-01..560; next free MD-561). Plan: `../U-MD_media_p
 - **Composition:** `AppDocumentFamilies` (AppShell), `AssemblyLevelTests`, `DomainShapeTests`, `CompositionRootGuardTests`; scaffold precedent = Feedback.
 
 ## Carry-overs (from U-MD1b, 12 Dec)
+- [U-MD7a, 13 Dec] `PlaybackRule.Decide` + `Step` (the two-player form) have no production caller since `MediaPlayback` (MD-556); kept for `PlaybackRuleTests` → drop in the next code-health cleanup. `CardVideoPlayer` stays in Card (not in MD-556; symmetry move = later cleanup if wanted).
 - [closed U-MD16a, 9e4fca1] RegionDrawer drag depends on stable IMGUI control ids above it (MD-380) → key the drag by the picture's key, not the control id; home = the block that owns RegionDrawer, or MD17.
 - 5.1 About read-only (MD-378) → note for the block that owns the card drawer API (4.3).
 - Inherit sentinels («», -1, []) are written into `app/media.json` / `media-kit.json`; kept explicit for now.

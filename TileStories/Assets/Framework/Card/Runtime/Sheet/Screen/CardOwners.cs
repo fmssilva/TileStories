@@ -2,14 +2,15 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Card
 {
     // The wall card's owners (_3.1 15.4.2), kept together so PoiCardHost only wires them: the ONE audio owner (with the Mini's card face that shows
-    // it after the card closes, CardAudioCoordinator), the ONE video owner, the coordinator that keeps the two from sounding at once
-    // (Media's PlaybackRule), the 3D/360 preview slots and the AR placement. Blocks reach them through BlockBindContext. Each Use* swaps one owner
+    // it after the card closes, CardAudioCoordinator), the ONE video owner, both kept to the app's one playback (Media's MediaPlayback: the
+    // session's, or the host's own), the 3D/360 preview slots and the AR placement. Blocks reach them through BlockBindContext. Each Use* swaps one owner
     // (the host's own, or a test's over a manual device) and lets the old one go first.
     public sealed class CardOwners
     {
@@ -19,13 +20,14 @@ namespace TileStories.Card
         private readonly Func<CardSettings> _settings;
         private readonly Func<bool> _cardOpen;
         private readonly Action<string> _openAudiosCard;
-        private CardSoundCoordinator _sound;
+        private readonly MediaPlayback _playback;
 
         // The players that tick the audio / video owners, the card layer the Mini sits in, the wall's card settings and whether the card
-        // is open (Keep Audio Playing), and what a tap on the Mini opens (that point's card)
+        // is open (Keep Audio Playing), what a tap on the Mini opens (that point's card), and the one playback the owners join
         public CardOwners(CardAudioPlayer audioPlayer, CardVideoPlayer videoPlayer, VisualElement layer, Func<CardSettings> settings, Func<bool> cardOpen,
-            Action<string> openAudiosCard)
+            Action<string> openAudiosCard, MediaPlayback playback)
         {
+            _playback = playback ?? new MediaPlayback();
             _audioPlayer = audioPlayer;
             _videoPlayer = videoPlayer;
             _layer = layer;
@@ -43,8 +45,9 @@ namespace TileStories.Card
             var audioPlayer = ComponentOn<CardAudioPlayer>(host);
             var videoPlayer = ComponentOn<CardVideoPlayer>(host);
             audioPlayer.PollForOutputLoss = () => settings()?.container.audio_android_output_poll ?? false;
-            var owners = new CardOwners(audioPlayer, videoPlayer, layer, settings, cardOpen, openAudiosCard);
-            owners.UseAudio(new CardAudioService(audioPlayer.CreateOutput(), media, clock, () => settings()?.container.audio_when_another_starts));
+            var playback = wall != null ? MediaService.Of(wall).Playback : new MediaPlayback();
+            var owners = new CardOwners(audioPlayer, videoPlayer, layer, settings, cardOpen, openAudiosCard, playback);
+            owners.UseAudio(new CardAudioService(audioPlayer.CreateOutput(), media, clock, () => CardOptions.QueuesAudio(settings()?.container.audio_when_another_starts)));
             owners.UseVideo(new CardVideoService(videoPlayer.CreateOutput(), media));
             owners.UsePreview(new CardPreviewService(ComponentOn<CardPreviewStage>(host), media));
             owners._arWall = new WallArSurface(wall);
@@ -77,6 +80,7 @@ namespace TileStories.Card
         {
             if (AudioCoordinator != null)
             {
+                _playback.Release(AudioCoordinator.Audio as IMediaPlayer);
                 AudioCoordinator.Shutdown();
                 MiniDriver.Remove(AudioCoordinator.Mini);
             }
@@ -97,16 +101,17 @@ namespace TileStories.Card
             MiniDriver.Add(face);
             face.Changed += MiniDriver.Tick;
             AudioCoordinator = new CardAudioCoordinator(service, face, _settings, _cardOpen);
-            JoinTheTwoPlayers();
+            _playback.Play(service);
         }
 
         // Make `service` the video owner: the old one lets go of its clip, the player ticks the new one
         public void UseVideo(CardVideoService service)
         {
             Video?.CardClosed();
+            _playback.Release(Video);
             _videoPlayer.Service = service;
             Video = service;
-            JoinTheTwoPlayers();
+            _playback.Play(service);
         }
 
         // Make `service` the preview owner: the old one gives back every slot it still held
@@ -121,13 +126,6 @@ namespace TileStories.Card
         {
             ArPlacement?.Dispose();
             ArPlacement = service;
-        }
-
-        // One sound coordinator over the audio and video owners the card has now (rebuilt when either is swapped)
-        private void JoinTheTwoPlayers()
-        {
-            _sound?.Dispose();
-            _sound = new CardSoundCoordinator(Audio, Video);
         }
 
         // The card is about to show `poiId` (before its blocks bind): a model placed for another point goes unless its block keeps it (Keep
@@ -159,9 +157,11 @@ namespace TileStories.Card
             ArPlacement?.Remove();
         }
 
-        // The host goes away: nothing it placed stays in the world, nothing listens to the wall's tracker
+        // The host goes away: nothing it placed stays in the world, nothing listens to the wall's tracker, its owners leave the playback
         public void Dispose()
         {
+            _playback.Release(AudioCoordinator?.Audio as IMediaPlayer);
+            _playback.Release(Video);
             ArPlacement?.Dispose();
             _arWall?.Dispose();
         }

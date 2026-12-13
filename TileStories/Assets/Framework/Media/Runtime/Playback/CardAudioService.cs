@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The card's ONE audio owner (_3.1 step 9A): plain C#, no MonoBehaviour. It decides what plays (never two audios at once: a new one
     // switches -- the playing one fades out over half a second -- or queues, by card_settings.container.audio_when_another_starts), loads
@@ -12,7 +12,7 @@ namespace TileStories.Card
     // IAudioOutput (an AudioSource in the app), the time of a fade through an injectable clock, and the interruptions of the work plan's
     // Stage 2 item 3 (the app in the background, the output device changing) through AudioInterruptionRule -- so every rule here is a plain
     // test, and a test moves audio time by moving the output, never by waiting.
-    public sealed class CardAudioService : ICardAudio
+    public sealed class CardAudioService : ICardAudio, IMediaPlayer
     {
         // A clip that stops by itself within this many seconds of its end (scaled by the speed) has ended; earlier, the engine lost it
         private const float EndToleranceSeconds = 0.75f;
@@ -24,7 +24,7 @@ namespace TileStories.Card
         private readonly IAudioOutput _output;
         private readonly Func<IMediaSource> _media;
         private readonly Func<float> _clock;
-        private readonly Func<string> _mode;
+        private readonly Func<bool> _queues;
         private readonly AudioInterruptionRule _interruption = new();
         private readonly List<AudioTrack> _queue = new();
 
@@ -41,7 +41,7 @@ namespace TileStories.Card
         private IMediaSource _outgoingHeld;
         private string _outgoingPath;
         // A pause asked while the switch fades (the visitor's tap, or a video starting): the new audio then starts paused when the fade ends.
-        // The state already reads Paused, so the players and CardSoundCoordinator see the pause the moment it is asked
+        // The state already reads Paused, so the players and the one playback (MediaPlayback) see the pause the moment it is asked
         private bool _pauseAfterFade;
         // The last position seen while playing: where a lost clip is put back, and what tells "ended" from "lost"
         private float _lastPosition;
@@ -49,18 +49,22 @@ namespace TileStories.Card
         private float _restartAt;
 
         // `media`: the card's media source now (asked at every start: the wall's media folder may change); `clock`: seconds, for the
-        // fade; `mode`: the wall's audio_when_another_starts now (a live edit reaches the next start)
-        public CardAudioService(IAudioOutput output, Func<IMediaSource> media, Func<float> clock, Func<string> mode)
+        // fade; `queue`: whether a new audio waits its turn now (the card's audio_when_another_starts, read by its host; a live edit reaches
+        // the next start)
+        public CardAudioService(IAudioOutput output, Func<IMediaSource> media, Func<float> clock, Func<bool> queue)
         {
             _output = output;
             _media = media;
             _clock = clock ?? (() => Time.unscaledTime);
-            _mode = mode;
+            _queues = queue;
         }
 
         public event Action Changed;
 
         public CardAudioState State => _state;
+        // IMediaPlayer: one player of the app's one playback (MediaPlayback)
+        bool IMediaPlayer.Playing => _state == CardAudioState.Playing;
+        bool IMediaPlayer.IsVideo => false;
         public AudioTrack Current => _current;
         public float Speed => _speed;
         public IReadOnlyList<AudioTrack> Queue => _queue;
@@ -92,7 +96,7 @@ namespace TileStories.Card
                 return;
             }
             bool playing = _current != null && _state == CardAudioState.Playing;
-            switch (AudioSwitchRule.Decide(_mode?.Invoke(), playing))
+            switch (AudioSwitchRule.Decide(_queues?.Invoke() ?? false, playing))
             {
                 case AudioSwitchRule.Decision.StartNow:
                     // - a paused audio the visitor moved on from is simply let go

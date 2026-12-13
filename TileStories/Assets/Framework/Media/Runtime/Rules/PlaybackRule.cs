@@ -5,8 +5,8 @@ namespace TileStories.Media
     // One playback at a time (MD-27, MD-364), pure. Decided from how each player stood before a change and
     // how it stands now, so only the one that just STARTED wins; if several start in the same step, the first video does (the visitor's
     // last tap was on the picture), else the first. Every other player still playing is paused. Nothing is stopped: a paused one resumes
-    // where it was when the visitor asks for it again. MediaService runs it over its players; the card's two players (CardSoundCoordinator)
-    // use the two-player form until U-MD7 folds them into the service.
+    // where it was when the visitor asks for it again. MediaPlayback (the one loop) runs it over its players; the two-player form (Decide)
+    // has no caller since U-MD7a and goes in a later cleanup.
     // The Guide's voice is one more player (MD-506, 527): a voice that starts wins over any media (they pause and are remembered);
     // media the visitor starts while it talks wins over the voice (DC-199: the visitor first); when the voice ends and nothing plays,
     // only what the voice paused resumes (ResumeAfterVoice), never what the visitor paused. Muted loops and Animate never play.

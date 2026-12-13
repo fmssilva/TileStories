@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TileStories.LookKit;
+using TileStories.Media;
 using TileStories.Tests;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -52,7 +53,7 @@ namespace TileStories.Tests
         public IEnumerator UseASilentAudioDevice()
         {
             _out = new ManualAudioOutput();
-            _audio = new CardAudioService(_out, () => Card.Media, () => 0f, () => CardHost.Of(Session).CardSettings.container.audio_when_another_starts);
+            _audio = new CardAudioService(_out, () => Card.Media, () => 0f, () => CardOptions.QueuesAudio(CardHost.Of(Session).CardSettings.container.audio_when_another_starts));
             Card.UseAudioService(_audio);
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;

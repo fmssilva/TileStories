@@ -3,15 +3,15 @@ using UnityEngine;
 using UnityEngine.Video;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The card's ONE video owner (_3.1 step 9B): plain C#, no MonoBehaviour, beside the audio owner (CardAudioService). One player for the
     // whole card, never one per view: it decides what holds the player -- the visitor's video (a tap; with its sound) or a header's loop
     // (muted, looping; only while no visitor video holds the player) -- loads the clip through the card's media source and gives it back when
     // the video ends, is replaced or the card closes. The frames go through an IVideoOutput (a VideoPlayer in the app), so every rule here is a
-    // plain test and a test moves video time by moving the output, never by waiting. What starting a video does to the card's audio is not
-    // decided here: CardSoundCoordinator watches both owners (Media's PlaybackRule).
-    public sealed class CardVideoService : ICardVideo
+    // plain test and a test moves video time by moving the output, never by waiting. What starting a video does to any other sound is not
+    // decided here: it is one player of the app's one playback (IMediaPlayer, MediaPlayback); a header's muted loop never counts as playing.
+    public sealed class CardVideoService : ICardVideo, IMediaPlayer
     {
         private readonly IVideoOutput _output;
         private readonly Func<IMediaSource> _media;
@@ -41,6 +41,9 @@ namespace TileStories.Card
         public CardVideoState State => _state;
         public VideoTrack Current => _current;
         public bool PlayingLoop => _playingLoop;
+        // IMediaPlayer: the visitor's video plays (a header's muted loop never does)
+        bool IMediaPlayer.Playing => _state == CardVideoState.Playing && !_playingLoop;
+        bool IMediaPlayer.IsVideo => true;
         public float Length => _current != null ? _length : 0f;
         public float Position => _state == CardVideoState.Idle ? 0f : _state == CardVideoState.Playing && !_heldByApp ? _output.Time : _lastPosition;
         public bool HasFrame => _current != null && _output.HasFrame;

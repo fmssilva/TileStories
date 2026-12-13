@@ -1,10 +1,8 @@
-using TileStories.Data;
-
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // What happens when the visitor starts an audio while another one is going (_3.1 step 9A; the work plan's Stage 2 item 3: never two
     // clips at once, "either fades out the current clip and plays the new one, or queues it, per a user-facing setting"). The setting is
-    // card_settings.container.audio_when_another_starts (CardOptions.AudioSwitch / AudioQueue). Pure.
+    // the card's (card_settings.container.audio_when_another_starts, read as a bool by CardOptions.QueuesAudio, MD-556). Pure.
     public static class AudioSwitchRule
     {
         public enum Decision
@@ -20,11 +18,12 @@ namespace TileStories.Card
         // The seconds the playing audio takes to fade out before the new one starts (work plan: 500 ms)
         public const float FadeSeconds = 0.5f;
 
-        // `playing`: an audio is playing right now (a paused one does not block a new one: the visitor moved on)
-        public static Decision Decide(string mode, bool playing)
+        // `queue`: the new audio waits its turn (else it switches); `playing`: an audio is playing right now (a paused one does not block a
+        // new one: the visitor moved on)
+        public static Decision Decide(bool queue, bool playing)
         {
             if (!playing) return Decision.StartNow;
-            return mode == CardOptions.AudioQueue ? Decision.Queue : Decision.FadeThenStart;
+            return queue ? Decision.Queue : Decision.FadeThenStart;
         }
 
         // The volume of the fading audio `elapsed` seconds into the fade: 1 down to 0, straight

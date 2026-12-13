@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // A video's chapters (_3.1 step 9B), pure: which authored rows become chips and which chip is lit at a time of the clip. A row shows when
     // it has a label and a time TimeCodeRule reads that falls inside the clip; the chips run in time order whatever order they were written in
@@ -43,6 +43,17 @@ namespace TileStories.Card
                 chapters[j + 1] = chapter;
             }
             return chapters;
+        }
+
+        // A media record's chapters (MediaRecord.chapters, MD-557): each start in seconds and its name in the visitor's language (the caller
+        // reads the words); the same reading as the card's rows: named, inside the length, one per start, in time order
+        public static IReadOnlyList<Chapter> From(IReadOnlyList<(float At, string Label)> chapters, float length)
+        {
+            var rows = new List<(string Time, string Label)>();
+            if (chapters != null)
+                foreach (var c in chapters)
+                    rows.Add((c.At >= 0f && !float.IsNaN(c.At) ? c.At.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture) : "", c.Label));
+            return From(rows, length);
         }
 
         public static int IndexAt(IReadOnlyList<Chapter> chapters, float time)

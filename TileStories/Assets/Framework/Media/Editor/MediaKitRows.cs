@@ -77,6 +77,8 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "item-full-controls")] private static void WallFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.Wall);
         [EditorRow(AppPrefix + "animate-plays-first")] private static void AppPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.App);
         [EditorRow(WallChanges + "animate-plays-first")] private static void WallPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "animate-scrolls-to-list")] private static void AppScrolls(EditorPartContext c, EditorIndex.Row r) => ScrollsToList(c, r, Level.App);
+        [EditorRow(WallChanges + "animate-scrolls-to-list")] private static void WallScrolls(EditorPartContext c, EditorIndex.Row r) => ScrollsToList(c, r, Level.Wall);
 
         private static void Subrow(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.subrow", s => s.gallery.subrow, (s, v) => s.gallery.subrow = v, r => r.gallery.subrow);
@@ -98,6 +100,9 @@ namespace TileStories.Editor
 
         private static void PlaysFirst(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "animate.plays_first", s => s.animate.plays_first, (s, v) => s.animate.plays_first = v, r => r.animate.plays_first);
+
+        private static void ScrollsToList(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "animate.scroll_to_list", s => s.animate.scroll_to_list, (s, v) => s.animate.scroll_to_list = v, r => r.animate.scroll_to_list);
 
         // What a level inherits: the App tab's own for the wall when it sets the field, else the framework's (MediaKitRule.Resolve
         // with no wall layer); and where it comes from

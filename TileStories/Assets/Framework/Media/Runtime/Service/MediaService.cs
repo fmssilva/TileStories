@@ -27,8 +27,8 @@ namespace TileStories.Media
     //     card's block) closes the stack (the card takes over, MD-101); a target that is not there yet opens the item level in
     //     State.Missing (MD-488). Each link is a study event (link open | missing, MD-428) and raises Followed: the visitor's path
     //     history is the app's (AppShell's router, with RouterRule.History), never kept here.
-    //   - Playback: one at a time (PlaybackRule) over the players registered with Play; the Guide's voice pauses media and resumes
-    //     what it paused (MD-506, 527).
+    //   - Playback: the session's one MediaPlayback (MD-556): one at a time (PlaybackRule) over the players registered with Play -- the
+    //     card's audio and video owners too; the Guide's voice pauses media and resumes what it paused (MD-506, 527).
     // Implements IMediaPort for the domains below Media.
     [DisallowMultipleComponent]
     public sealed class MediaService : MonoBehaviour, IMediaPort
@@ -52,9 +52,6 @@ namespace TileStories.Media
         private AppMediaDocument _app;
         private MediaKitDocument _kit;
         private readonly List<Level> _stack = new List<Level>();
-        private readonly List<IMediaPlayer> _players = new List<IMediaPlayer>();
-        private readonly List<bool> _was = new List<bool>();
-        private readonly List<IMediaPlayer> _pausedByVoice = new List<IMediaPlayer>();
 
         // One page of the stack: its kind, set, item (the one shown), open list, own state, and the link that brought it
         private sealed class Level
@@ -92,7 +89,12 @@ namespace TileStories.Media
         public event Action Opened;
         public event Action Changed;
         public event Action Closed;
-        public event Action PlaybackChanged;
+        // A player started or stopped (the one playback's Changed)
+        public event Action PlaybackChanged
+        {
+            add => Playback.Changed += value;
+            remove => Playback.Changed -= value;
+        }
         // A link was followed: from (where it sat), to (the absolute path), missing (not there yet). The app's path history records it
         public event Action<string, string, bool> Followed;
 
@@ -356,57 +358,18 @@ namespace TileStories.Media
 
         void IMediaPort.Close() => Close();
 
+        // The session's one playback (MD-556): the card's audio and video owners and the Media pages' players register with it
+        public MediaPlayback Playback { get; } = new MediaPlayback();
+
         // The player that plays now (null: none)
-        public IMediaPlayer Playing => _players.FirstOrDefault(p => p.Playing);
+        public IMediaPlayer Playing => Playback.Playing;
 
         // Keep this player to the one playback
-        public void Play(IMediaPlayer player)
-        {
-            if (player == null || _players.Contains(player)) return;
-            _players.Add(player);
-            _was.Add(player.Playing);
-            player.Changed += Evaluate;
-            Evaluate();
-        }
+        public void Play(IMediaPlayer player) => Playback.Play(player);
 
         // Let a player go (its page closed)
-        public void Release(IMediaPlayer player)
-        {
-            int i = _players.IndexOf(player);
-            if (i < 0) return;
-            player.Changed -= Evaluate;
-            _players.RemoveAt(i);
-            _was.RemoveAt(i);
-            _pausedByVoice.Remove(player);
-        }
+        public void Release(IMediaPlayer player) => Playback.Release(player);
 
-        private void Evaluate()
-        {
-            var players = _players.Select((p, i) => new PlaybackRule.Player(_was[i], p.Playing, p.IsVideo, p.IsVoice)).ToList();
-            bool changed = players.Any(p => p.Was != p.Now);
-            // - remember the new state BEFORE pausing: the pause raises Changed again, and that nested call must see the settled state
-            for (int i = 0; i < players.Count; i++) _was[i] = players[i].Now;
-            // - a remembered player the visitor played or paused himself is his again (never resumed by the voice)
-            for (int i = 0; i < players.Count; i++) if (players[i].Was != players[i].Now) _pausedByVoice.Remove(_players[i]);
-            var resume = PlaybackRule.ResumeAfterVoice(players, _pausedByVoice.Select(p => _players.IndexOf(p)));
-            int winner = PlaybackRule.Winner(players);
-            bool voice = winner >= 0 && players[winner].IsVoice;
-            if (winner >= 0 && !voice) _pausedByVoice.Clear();
-            foreach (int i in PlaybackRule.Pause(players))
-            {
-                var p = _players[i];
-                p.Pause();
-                if (voice && !_pausedByVoice.Contains(p)) _pausedByVoice.Add(p);
-            }
-            var toResume = resume.Select(i => _players[i]).ToList();
-            foreach (var p in toResume) _pausedByVoice.Remove(p);
-            foreach (var p in toResume) p.Resume();
-            if (changed) PlaybackChanged?.Invoke();
-        }
-
-        private void OnDestroy()
-        {
-            foreach (var p in _players) p.Changed -= Evaluate;
-        }
+        private void OnDestroy() => Playback.Dispose();
     }
 }

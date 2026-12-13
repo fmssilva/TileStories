@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Video;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // IVideoOutput over the ONE VideoPlayer of the card's video (_3.1 step 9B): it renders into its own RenderTexture (sized to the clip), plays
     // the clip's sound straight to the device (Direct; muted for a header loop), never plays on awake. A seek asked before the clip is prepared

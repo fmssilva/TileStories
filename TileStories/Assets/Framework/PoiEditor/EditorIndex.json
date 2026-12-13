@@ -3959,6 +3959,28 @@
              "name": "Off"
             }
            ]
+          },
+          {
+           "id": "app.design-system.media-kit.animate-scrolls-to-list",
+           "name": "Scrolls to the list",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.animate.scroll_to_list",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "Tapping Animate scrolls the panel to the list of animations (a 300 ms spring; Reduce Motion jumps). Empty: On.",
+           "mark": "new (MD-153, MD-560, U-MD7a)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
           }
          ]
         },
@@ -10265,6 +10287,28 @@
            "cell": "none",
            "help": "Animate starts the first animation at once. Empty: the App tab's (1.2.12).",
            "mark": "new (MD-140, U-MD1b)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-animate-scrolls-to-list",
+           "name": "Animate > Scrolls to the list",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.animate.scroll_to_list",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-153, MD-560, U-MD7a)",
            "options": [
             {
              "key": "on",
@@ -19644,9 +19688,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 928,
+  "rows": 930,
   "rowsAddedFromLog": 96,
-  "decided": 824,
+  "decided": 826,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

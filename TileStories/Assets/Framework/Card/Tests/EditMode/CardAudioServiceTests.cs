@@ -5,6 +5,7 @@ using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
@@ -32,7 +33,7 @@ namespace TileStories.Editor.Tests
             _media = new ResourcesMediaSource(Root);
             _now = 0f;
             _mode = CardOptions.AudioSwitch;
-            _svc = new CardAudioService(_out, () => _media, () => _now, () => _mode);
+            _svc = new CardAudioService(_out, () => _media, () => _now, () => CardOptions.QueuesAudio(_mode));
         }
 
         private static AudioTrack Tone(string poi = "a") => new(poi, TonePath, "Tone");

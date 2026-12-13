@@ -6,6 +6,7 @@ using UnityEngine.TestTools;
 using UnityEngine.Video;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Wall;
 using TileStories.Services;
 

@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
@@ -173,12 +174,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Switch_Decide_ANewAudioStartsAtOnceUnlessSomethingPlays_ThenTheSettingDecides()
         {
-            Assert.AreEqual(AudioSwitchRule.Decision.StartNow, AudioSwitchRule.Decide(CardOptions.AudioSwitch, false));
-            Assert.AreEqual(AudioSwitchRule.Decision.StartNow, AudioSwitchRule.Decide(CardOptions.AudioQueue, false), "nothing playing: never queued");
-            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide(CardOptions.AudioSwitch, true));
-            Assert.AreEqual(AudioSwitchRule.Decision.Queue, AudioSwitchRule.Decide(CardOptions.AudioQueue, true));
-            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide(null, true), "no setting: the default is to switch");
-            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide("nonsense", true));
+            Assert.AreEqual(AudioSwitchRule.Decision.StartNow, AudioSwitchRule.Decide(CardOptions.QueuesAudio(CardOptions.AudioSwitch), false));
+            Assert.AreEqual(AudioSwitchRule.Decision.StartNow, AudioSwitchRule.Decide(CardOptions.QueuesAudio(CardOptions.AudioQueue), false), "nothing playing: never queued");
+            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide(CardOptions.QueuesAudio(CardOptions.AudioSwitch), true));
+            Assert.AreEqual(AudioSwitchRule.Decision.Queue, AudioSwitchRule.Decide(CardOptions.QueuesAudio(CardOptions.AudioQueue), true));
+            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide(CardOptions.QueuesAudio(null), true), "no setting: the default is to switch");
+            Assert.AreEqual(AudioSwitchRule.Decision.FadeThenStart, AudioSwitchRule.Decide(CardOptions.QueuesAudio("nonsense"), true));
             CollectionAssert.AreEqual(new[] { CardOptions.AudioSwitch, CardOptions.AudioQueue }, CardOptions.AudioModes);
             Assert.AreEqual(CardOptions.AudioModes.Length, CardOptions.AudioModeLabels.Length);
             Assert.AreEqual(CardOptions.AudioSwitch, new CardContainerSettings().audio_when_another_starts, "the shipped default");

@@ -9,6 +9,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
 using TileStories.Find;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -44,7 +45,7 @@ namespace TileStories.Tests
         {
             _now = 0f;
             _out = new ManualAudioOutput();
-            _audio = new CardAudioService(_out, () => Card.Media, () => _now, () => Live.container.audio_when_another_starts);
+            _audio = new CardAudioService(_out, () => Card.Media, () => _now, () => CardOptions.QueuesAudio(Live.container.audio_when_another_starts));
             Card.UseAudioService(_audio);
             // - the card remembers in memory: a run never touches the developer's saved answers
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);

@@ -5,11 +5,12 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
+using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
     // The card's video rules and owner (_3.1 step 9B), no scene: TimeCodeRule, ChapterRule, and the REAL CardVideoService and
-    // CardAudioService joined by the REAL CardSoundCoordinator, over the manual devices (video time and audio time are numbers the test moves)
+    // CardAudioService joined by the REAL MediaPlayback, over the manual devices (video time and audio time are numbers the test moves)
     // and the Phase A gallery's real generated clips and silent audio (CardGalleryMedia).
     [Category("Card")]
     public class CardVideoRulesTests
@@ -20,7 +21,7 @@ namespace TileStories.Editor.Tests
         private CardVideoService _video;
         private ManualAudioOutput _audioOut;
         private CardAudioService _audio;
-        private CardSoundCoordinator _sound;
+        private MediaPlayback _playback;
         private int _changes;
         // The audio owner's clock (an audio switch fade's time): 0 unless a test moves it
         private float _now;
@@ -36,8 +37,10 @@ namespace TileStories.Editor.Tests
             _video = new CardVideoService(_videoOut, () => _media);
             _audioOut = new ManualAudioOutput();
             _now = 0f;
-            _audio = new CardAudioService(_audioOut, () => _media, () => _now, () => CardOptions.AudioSwitch);
-            _sound = new CardSoundCoordinator(_audio, _video);
+            _audio = new CardAudioService(_audioOut, () => _media, () => _now, () => CardOptions.QueuesAudio(CardOptions.AudioSwitch));
+            _playback = new MediaPlayback();
+            _playback.Play(_audio);
+            _playback.Play(_video);
             _changes = 0;
             _video.Changed += () => _changes++;
         }
@@ -45,7 +48,7 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
-            _sound.Dispose();
+            _playback.Dispose();
             _video.CardClosed();
             _audio.Stop();
             _videoOut.Release();
