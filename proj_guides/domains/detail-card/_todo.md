@@ -6,3 +6,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - **«SEE IT AS» (DC-04, audit 3.7):** sem dados de lentes nem vista no Unity; precisa de bloco próprio (rec.: com o domínio Marcadores/Vida da parede). 13 dez.
 - **Folhas dc-11/dc-15 do U-DC25** geradas mas não abertas pelo worker; vê-las na próxima ronda de pele.
 - **Do U-DC26 (13 dez):** bloco DC-323 (story → família Stories; a barra acende Stories) · legenda do Mini ~16 % mais larga que a maqueta (3 linhas vs 2) · frase acesa no texto do bloco e não só no Mini (ReadAlongPlaceRule) · «Read the story · 4 min ›» chevron · contraste ✕/⌄ sobre a imagem a meio ecrã por medir · `CardTopFormatsSceneTests.Prints_ChosenPlace` NRE no teardown do SearchSceneFixture (explícito, não CORE) · altura do herói no ecrã inteiro com o painel (Q-A, pergunta ao dev).
+- **U-DC27 (DC-324):** imagem a meio ecrã como a maqueta, cabeça do painel do guia a ~388 pt; refazer as folhas dc-03/dc-07.
