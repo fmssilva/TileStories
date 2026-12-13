@@ -122,12 +122,6 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `T-SC1 · Tooling · scripts`
-Goal: (1) `tools/sheet.py`: side-by-side mockup | Unity sheet per screen from `design_review/<d>/screens/screens.json` + a Unity print dir, with an empty diff-list table (igual / ainda não feito <bloco> / errado) as markdown next to it. (2) `tools/rules_check.py`: scans CLAUDE.md, `.clinerules/`, `.claude/skills/`, `proj_guides/__*.md` for each phrase in `tools/rules_banned.txt` (one per line, `#` comments; append-only, the code never changes) and for backticked repo paths that no longer exist; exit 1 + `file:line` list on a hit. (3) Canonical-screens scaffold `design_review/<d>/screens/screens.json` for DC (dc3), Média (md2) and AP1: screen → current print path, decision IDs, partial-override sources (from the audit `plans/AUDIT_maqueta_vs_unity.md` + the latest decided prints; copy, never move). Replaces: nothing.
-Packet: none. Decisions: Refresh §0 «Ecrãs canónicos». Look reference: none. Editor nodes: none.
-TEST PLAN: run both scripts once (sheet on 2 audit screens; rules_check must pass clean today); no Unity. Stop when: the three exist and run. Out: no Unity, no Lab src.
-Model: Sonnet. Report extras: screens per domain; banned phrases seeded.
-
 ### `U-AP1c · Caminho da app · Unity block (skin fix)`
 Goal: one head for the card and the pages, equal to the mockup: ✕ (light glass disc, always) · title (serif; only at Full / on pages) over the path · ONE raised other-place disc (MD-284) · ⌄ at root / ‹ off root, one 48 pt row. Path only from level ≥ 3 (NB-95); text path with `›` text separators and «…» in a small grey pill (NB-79); glass capsule over the hero at half, plain text at Full (NB-97); top strip gradient 0 → 90 % in the sheet colour behind the row (NB-96); nothing of the page shows behind the buttons; «You are here» row white face + accent (MD-540). Replaces: the Screen|Wall pill and the path pill under the row (NB-89 rejected) — deleted.
 Packet: plans/U-AP1/U-AP1_go.md + U-AP1b_plan.md (what exists). Decisions: decisions/navbar.md NB-79..97, media.md MD-226, MD-278, MD-284, MD-540; audit rows 1.1-1.5, 1.7, 1.10, 12.1-12.3, 13.2 in plans/AUDIT_maqueta_vs_unity.md.

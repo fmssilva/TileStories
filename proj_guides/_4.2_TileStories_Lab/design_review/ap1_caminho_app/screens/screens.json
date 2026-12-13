@@ -19,7 +19,7 @@
    "overrides": [
     {
      "source": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1c_half_A_root.jpg",
-     "part": "half-screen head, print A (waits the developer OK)",
+     "part": "half-screen head, print A (accepted 13 Dec, NB-95..97)",
      "decisions": []
     },
     {
@@ -52,7 +52,7 @@
     },
     {
      "source": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1c_half_A_link.jpg",
-     "part": "half-screen head, print A (waits OK)",
+     "part": "half-screen head, print A (accepted 13 Dec, NB-95..97)",
      "decisions": []
     }
    ],

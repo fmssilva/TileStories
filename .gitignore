@@ -42,3 +42,6 @@ keys.local.js
 
 # Blender backup copies
 *.blend1
+
+__pycache__/
+sheets_out/
