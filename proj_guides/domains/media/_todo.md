@@ -1,0 +1,4 @@
+# Pontas soltas · media
+Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
+- **Média (12 dez):** PtPerCm×3 limpeza (OK dele) · bloco Feedback SU-06 (registo da visita) · port das Eras do Tempo antes do U-MD4b · revisão do World container (MD-276) antes do U-MD10 · linhas tap_point (MD-415) com as peles · aplicar o movimento `start_heading` no U-MD8b · mostrar-lhe MD-459 (linhas empilhadas nos Pontos) · Editor: «Full screen commands» mostra «2» sem «s» · ctx Media acima do limite (--focus) · teste [Explicit] da caminhada fica para os prints do U-MD6b · `ElementMediaRule.FrameAspect` (Card) = mesma regra que `ItemFrameRule` → juntar no U-MD6b
+- **Média:** MD-C1 (Botão Guia antigo nos prints MD5, corrigido no MD6); contraste do «1580s» na barra do tempo 4,11-4,53 (domínio Tempo).
