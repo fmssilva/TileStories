@@ -1,5 +1,5 @@
 # Worker packet
-Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. This packet = the standing rules; the round's brief = the file the launch prompt names.
+Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. This packet = the standing rules; your round = its entry in §9 «And now» (the launch prompt names it). The how is always in the rules, skills and packets, never in the command.
 
 ## 0. Start
 1. **Read in full:** the Refresh §0-§7 (`__Architect_Refresh.md`); this packet; `.clinerules/00`-`60`; your must-reads (§1).
@@ -59,9 +59,9 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
   - Tests: the feature's own and its edge cases; a CORE test another change may affect → name it in the report (the Architect decides).
 - **Addendum mid-round** (SendMessage from the Architect): re-plan its part, keep going, list it in the report.
 - **Heavy lock** (`%TEMP%/ts_heavy.lock`, shared by every lane): take and release in one guarded block (`if mkdir "$L"; then … ; rm -rf "$L"; fi`): never a bare `rm -rf` after a `mkdir` that may have failed (it deletes another lane's lock). `owner.txt` = lane | tier | what | time. Hold it only while a build, run, capture or index write runs. After releasing, wait 10 s before re-taking. Waiting: poll every 1-2 s, one waiter, give up at 8 min, retry later.
-- **Keep going.** Stop only for: failed GATE, the round's stop condition, the budget. "Looks big" isn't a reason.
+- **Keep going.** Stop only for: failed GATE, the round's stop condition. "Looks big" isn't a reason.
 - **Text-only reply ends your run:** every message carries a tool call until the report.
-- **Budget:** a compaction is not a stop: keep a running handoff file in scratch (done, next step, decisions, paths) updated after each step; after a compaction re-read the Refresh + packet + brief + that file and continue. New code-writing steps until ~1.2 M tokens; close out by ~1.5 M (done, not done, next step, tree state). Never leave the tree red.
+- **No token budget:** finish the given task, through compactions. Keep a running handoff file in scratch (done, next step, decisions, paths), updated after each step; after a compaction re-read the Refresh + this doc + your §9 entry + the packet + that file and continue. Never leave the tree red. The report says what is done, not done and unsure; the Architect audits.
 - **Git:** none unless the round says. The Architect commits.
 - (Unity) **End:** LivingRoom scene open, ready to play; no test scene.
 
@@ -111,3 +111,13 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Data: `DOMAINS.md`, `EditorIndex.json` [A owns], `_6.0`, `_5.1` (on demand). Kits `_6.x`: reference only (no new kits; pure rules go to Unity with EditMode tests).
 - Memory: Architect notes; worker lessons live in the rules above.
 
+## 9. And now (the Architect's command per active round; one entry each)
+Template:
+```markdown
+### `<round> · <Domain> · <Unity block | Lab | study>`
+Goal: <the result, 2-4 lines>. Replaces: <what it takes over: migrated | merged | deleted> | nothing.
+Packet: <plans/<d>/<block>.md | none>. Decisions: <decisions/<d>.md; every ID ticked>.
+Look reference: <exact mockup + looks/formats print paths> | none. Editor nodes: <ids | none>.
+TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: <scope>.
+Model: <model + effort>. Report extras: <numbers | none>.
+```

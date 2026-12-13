@@ -1,6 +1,8 @@
 # Refresh do Arquiteto — a única fonte de acompanhamento
 Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resumo da maneira de trabalhar (uma linha por regra; em caso de dúvida ganham as casas: `__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills). §10 = o quadro de tarefas. Sem diário: o registo é o chat.
 
+**Primordial:** eu nunca digo ao worker COMO fazer. O como vive só nas regras, skills, pacotes e docs de estrutura (código, Editor, dados): falha → corrijo essa casa. A ordem da ronda vai para `__AI_worker.md` §9 «And now» (o quê, pacote, prints de referência exatos, testes) e o worker recebe esse doc. Exceção: tarefa nova fora do fluxo normal.
+
 ## 0. Ciclo de um domínio (casa: `.clinerules/00` §6)
 1. **Maquetas** (skill `design-study`): Premium claro, telemóvel ao alto, só peças da tab App, numa cópia limpa do Lab (nada gravado no src). Recomendado primeiro (a maqueta integrada); as opções são variações dela.
 2. **Doc vivo do domínio:** uma só página por domínio, editada e republicada no mesmo link a cada ronda; nunca uma página nova por ronda.
@@ -15,6 +17,8 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 7. **Lab ~50 %:** só o necessário para continuar bom para testar em telemóvel ao alto (tabela §10.2); variantes verificadas automaticamente, só o que muda vai a ele.
 8. **Unity 100 %** (motor + todas as boas opções no Editor): plano enviado a ele (SendUserFile); limpezas entre domínios só com o OK dele. Cada bloco = motor (dados, regras puras com testes EditMode e mutação, serviços, linhas do Editor) + pele (vistas). O motor pode avançar antes da ronda de looks; a pele só depois. Sem kits: nunca escrever duas vezes.
 9. **Fechar o domínio só quando ele diz** («vamos ao próximo»; skill `domain-review`): `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info antiga.
+- **Ecrãs canónicos:** `design_review/<d>/screens/` guarda um print atual por ecrã + `screens.json` (ecrã → print, IDs, e de que ronda vem cada parte boa). Cada estudo parte deles; uma decisão substitui o print canónico no mesmo dia; o doc final e a folha maqueta | Unity (`tools/sheet.py`) saem daí. Um elemento decidido nunca volta diferente.
+- **Líder de domínio (2.º arquiteto) nos domínios grandes:** lê o histórico inteiro e faz o plano final limpo: (a) decisões por ordem cronológica, aceitando substituições parciais (ex.: só a linha de topo de um print); (b) as 4 dimensões, e por peça: local, ou token/elemento/página global partilhado; (c) todos os fluxos de uso. Eu reviso. Depois rondas com referências exatas; os builders recebem o resumo do líder + as linhas citadas, não o histórico todo.
 - **Um domínio de cada vez, bem feito uma vez.** Lab à frente: o domínio seguinte decidido antes de o Unity acabar o atual.
 - **Limites:** cada ronda tem um domínio; defeitos de outro domínio vão para o quadro desse domínio; uma página nunca mostra o que outro domínio vai refazer.
 - **Templates centrais, clientes instanciam:** um esqueleto por funcionalidade na tab App (world container, Media kit, «Lay it on the wall»); os clientes só entregam dados.
@@ -37,7 +41,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 ## 2. Cada ronda
 **Início, por esta ordem** (casa: `__AI_worker.md` §0.5, §2-§3; `__AI_Architect.md` §6):
 0. **Condições:** entradas decididas e estáveis (nenhuma página por validar de que dependa)? Senão, primeiro a base. Unity e Lab em paralelo só quando o Unity não depende do que o Lab ainda vai mudar.
-1. **Brief** `scratchpad/<ronda>_go.md`: nomeia `decisions/<d>.md`, as secções e imagens do doc de decisão a ver, e os testes que o agente corre; num bloco Unity, aponta o pacote do bloco (§0.6).
+1. **Ordem** em `__AI_worker.md` §9 «And now» (nunca um brief com o como): `decisions/<d>.md`, o pacote do bloco, os prints de referência exatos, os testes por nome.
 2. **Base:** o que já existe (código, linhas do Editor, dados, páginas, com caminhos).
 3. **IDs marcados:** cada ID `[x] aplicado / mantido / N/A` ou `[!] conflito`; falta um → o plano volta.
 4. **Duplicações:** procurar pelo que a feature faz; já existe → estender, nunca um segundo; cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>».
@@ -55,7 +59,8 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 ## 3. Custos, paralelo e máquina
 - Nunca Fable. Opus para o difícil e o design; Sonnet para padrões; Haiku para pesquisas. Trabalho pequeno (ex.: arrumar este doc) faço eu.
 - Paralelo só se for seguro: um dono do Unity; um builder do Lab em `src/`; briefs, maquetas e páginas ao lado. E só com condições para acertar à primeira.
-- Rondas planeadas até ~350 mil tokens (dividir as maiores); orçamento do worker: `__AI_worker.md` §4.
+- Sem orçamento de tokens: o worker acaba a tarefa mesmo com compactações e reporta bem; eu audito (ou lanço um auditor). Rondas planeadas pequenas o bastante para um plano revisível.
+- **A cada 24 h:** `python tools/rules_check.py`; se acusar, corro a skill `guidelines-review`. Frases proibidas novas: uma linha em `tools/rules_banned.txt`.
 - Uma coisa pesada de cada vez: lock `ts_heavy.lock`, ≥ 1,5 GB livres; nunca apagar o lock de outro. FULL do Unity só com as capturas do Lab paradas (turnos).
 - Unity aberto há mais de 12 h → o dono do Unity reinicia-o antes de uma ronda ou de testes pesados (receita: worker §6); nunca pedir ao developer.
 

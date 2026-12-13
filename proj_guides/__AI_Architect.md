@@ -68,32 +68,14 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (date: Refresh §10.8).
 - Every report ends with the status table (Refresh §1); round content in plain words, never bare codes.
 
-## 6. Brief and launch
-- **The brief:** one file `scratchpad/<round>_go.md` (template below); the launch prompt names it. Standing rules never go there; a round's own instructions go only there (its decisions → the domain's decisions file).
-- **Round start order:** `__AI_worker.md` §0.5; my gate checks: Refresh §2.
-- **Check the code before proposing:** before I propose a mechanism (to the developer or in a brief), I grep what the code already does for that behaviour; I write it as a hypothesis for the worker to verify. At the plan gate, I reject any step that has no "existing: …" or "none found: …" line (`__AI_worker.md` §3.2).
-- **Plan gate (default, every round but fixes):** the worker itself is the brief's critic. It does STEP 1, hands back the plan + the five answers (`__AI_worker.md` §3.5) and waits. Fix the brief's gaps, answer by SendMessage (its context and cache stay), it builds. Answer within the turn; never leave a worker waiting.
-- **Separate critic too** only for foundations and shared ground (F-rounds, a new pattern others copy): one fresh read-only subagent, before launch, same five questions. Its value = a third view; the worker's plan gate still runs.
-- Launch: Agent tool, prompt "Follow `proj_guides/__AI_worker.md`; your brief is `<path>`", the brief's model + effort. Short follow-up → SendMessage while its context helps.
-- Chat: a 3-6 line summary, not the brief.
-
-```markdown
-## `And now: <Unity block | Lab round> -- <Domain> · <steps>`
-GATE: <Unity | Lab>. Branch: `unity/<block>`.
-Goal: <the decision/result, 2-4 lines>.
-Replaces: <the existing model/rows/code this takes over, and what happens to each: migrated | merged | deleted> | nothing.
-First open: <what the developer sees at the default, fresh state>.
-Decisions: <`design_review/decisions/<domain>.md` files; every ID ticked in the plan>.
-Read: `ctx.py <Domain> [--focus]` | Lab README + `PROTOTYPE_STRUCTURE.md`; <block packet; decision-doc sections + prints, every round>.
-Look reference: <mockup + looks/formats print paths> (skin: sheet + diff list, `visual-check` §1) | none.
-Editor nodes: <ids | none>.
-Build: <numbered: WHAT + acceptance; HOW if decided; LOOK; TESTS>.
-TEST PLAN: baseline <none | why>; tier <Feature | CORE (item) | FULL>; gates <...>; (Lab) the console scenes to add or press.
-Stop when: <condition>. Docs: <decisions files, index, structure docs to update>.
-Out: <scope>. Paid calls: <none | named>. Git: none.
-WORKER MODEL: <model> + <effort>, because <...>. SUBAGENTS: <ceiling Opus+medium; Unity single owner | none | task>.
-Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
-```
+## 6. Command and launch
+- **Primordial: I never brief a worker on HOW.** How-to lives only in the rules, skills, plan/packet docs and structure docs (code, Editor, data): a gap or a wrong how → I fix that home, never a brief.
+- **The command:** one entry in `__AI_worker.md` §9 «And now» (template there): WHAT, the packet, the exact look-reference print paths, the tests by name. The launch prompt: "Follow `proj_guides/__AI_worker.md`; your round: §9 «<round>»". Entry removed when the round closes.
+- **Exception:** a new task type outside the normal flow (a script, an audit, a one-off) → a direct brief, and if it repeats, its how goes into a skill.
+- **Check the code before proposing:** grep what the code already does; write it as a hypothesis for the worker to verify; reject any plan step without "existing: …" / "none found: …" (`__AI_worker.md` §3.2).
+- **Plan gate (every round but fixes):** the worker does STEP 1, hands back plan + the five answers, waits; I fix the home of any gap and answer by SendMessage within the turn.
+- **Separate critic** only for shared ground (one fresh read-only subagent, same five questions).
+- Chat: a 3-6 line summary.
 
 ## 7. Answer (short, in order)
 1. His direct questions.
