@@ -121,3 +121,10 @@ Look reference: <exact mockup + looks/formats print paths> | none. Editor nodes:
 TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: <scope>.
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
+
+### `MD-L2 · Média · domain lead (go-plans)`
+Goal: write the go-plans of the next Média blocks, in order, each complete for its builder: `U-MD6b` (item page skin), `U-MD7b` (item time skin), `U-MD8b` (3D/360 skin); then the next engine blocks whose gate is open (`U-MD5`, `U-MD9`…) by `_media.md` §blocks. Replaces: nothing.
+Packet: `plans/U-MD/<block>.md` + `_ledger.md` + `proj_guides/domains/media/_media.md`. Decisions: `decisions/media.md` (whole history, latest wins, partial overrides), `navbar.md` NB-60..100, `detail-card.md` DC-300..323.
+Look reference: `proj_guides/domains/media/screens/screens.json` (one print per screen); each skin go-plan names the exact screen ids its sheet must match (`tools/sheet.py`). MD-566 stays [!] until the developer answers (write both variants' impact, build neither). Editor nodes: per packet.
+TEST PLAN: none (planning). Stop when: the 3 skin go-plans + ≥1 engine go-plan are written, ledger + plan trace updated. Out: no Unity, no code.
+Model: Opus. Report extras: per go-plan, the screens it covers and any screen with no current print.
