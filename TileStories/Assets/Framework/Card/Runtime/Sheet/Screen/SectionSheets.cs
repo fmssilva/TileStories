@@ -173,8 +173,8 @@ namespace TileStories.Card
         // of the visible part -- an off-screen material still costs a SetPass and a batch every frame (P4.4c2, measured on The Lamp: 15
         // sheets lit 7.9 -> 40 SetPass, only those in view 13.8); null hands the decision back to the stylesheet. Open: each shown section's
         // Start row (its edge) travels up the view -- its progress (RevealRule.Progress) from the moment its bottom clears the line `footInset`
-        // above the view's foot (a Navigation Bar floating there) to a third of the way up -- read only once the scroll's places are final
-        // (`laidOut`, BlockStackView.LaidOut)
+        // above the view's foot (a Navigation Bar floating there) to a third of the way up; a row already over that line with the scroll at
+        // its top is whole (DC-326) -- read only once the scroll's places are final (`laidOut`, BlockStackView.LaidOut)
         public void OnScrolled(float offset, float viewport, float footInset, bool laidOut)
         {
             float margin = viewport * 0.5f;
@@ -188,7 +188,10 @@ namespace TileStories.Card
                     var edge = sheet.Open.Edge;
                     if (laidOut && sheet.Root.style.display != DisplayStyle.None && edge.style.display != DisplayStyle.None
                         && !float.IsNaN(r.height) && r.height > 0f && !float.IsNaN(edge.layout.yMax))
-                        sheet.Open.Scrolled(LookKit.RevealRule.Progress(r.yMin + edge.layout.yMax - offset, startLine, endLine));
+                    {
+                        float rest = r.yMin + edge.layout.yMax;
+                        sheet.Open.Scrolled(LookKit.RevealRule.Progress(rest - offset, rest, startLine, endLine));
+                    }
                     continue;
                 }
                 bool near = !float.IsNaN(r.height) && r.yMax > offset - margin && r.yMin < offset + viewport + margin;

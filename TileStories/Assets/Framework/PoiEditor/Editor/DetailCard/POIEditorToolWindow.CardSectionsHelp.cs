@@ -46,7 +46,8 @@ namespace TileStories.Editor
 
         private const string CardSectionsMotionHelp =
             "Still: nothing moves. Reveal (the default): as the visitor scrolls, the start's tiles turn in one after the other -- from the " +
-            "moment the row clears the Navigation Bar until it is a third of the way up the card. Drift: the tiles turn in as with Reveal, " +
+            "moment the row clears the Navigation Bar until it is a third of the way up the card; a start already in view when the card " +
+            "rests at its top shows whole. Drift: the tiles turn in as with Reveal, " +
             "then the divider's tiles or strip slide slowly sideways; the start rests. The card's Reduce Motion (Card Container) always shows " +
             "them still and whole.";
 

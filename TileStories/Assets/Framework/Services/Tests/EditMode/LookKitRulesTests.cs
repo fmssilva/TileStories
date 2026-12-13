@@ -281,13 +281,24 @@ namespace TileStories.Editor.Tests
             // - the travel at the phone's Full: a 844 view, a bar's band resting 82 above its foot
             float start = 844f - 82f, end = RevealRule.EndLine(844f, o);
             Assert.AreEqual(844f * 2f / 3f, end, 1e-3f, "the end line a third of the way up the view");
-            Assert.AreEqual(0f, RevealRule.Progress(start + 30f, start, end), "under the bar's top: nothing yet");
-            Assert.AreEqual(0f, RevealRule.Progress(start, start, end), "just clearing it: 0");
-            Assert.AreEqual(0.5f, RevealRule.Progress((start + end) * 0.5f, start, end), 1e-5f, "half way up the travel: 0.5");
-            Assert.AreEqual(1f, RevealRule.Progress(end, start, end), 1e-5f, "a third up: 1");
-            Assert.AreEqual(1f, RevealRule.Progress(10f, start, end), "higher still: 1");
-            Assert.AreEqual(0f, RevealRule.Progress(float.NaN, start, end), "not laid out: never");
-            Assert.AreEqual(1f, RevealRule.Progress(99f, 100f, 300f), "a start line over the end (a tall bar) still has a travel: no division by 0");
+            // - a row resting under the bar (its rest place far down the card): the travel
+            const float under = 3000f;
+            Assert.AreEqual(0f, RevealRule.Progress(start + 30f, under, start, end), "under the bar's top: nothing yet");
+            Assert.AreEqual(0f, RevealRule.Progress(start, under, start, end), "just clearing it: 0");
+            Assert.AreEqual(0.5f, RevealRule.Progress((start + end) * 0.5f, under, start, end), 1e-5f, "half way up the travel: 0.5");
+            Assert.AreEqual(1f, RevealRule.Progress(end, under, start, end), 1e-5f, "a third up: 1");
+            Assert.AreEqual(1f, RevealRule.Progress(10f, under, start, end), "higher still: 1");
+            Assert.AreEqual(0f, RevealRule.Progress(float.NaN, under, start, end), "not laid out: never");
+            Assert.AreEqual(1f, RevealRule.Progress(99f, under, 100f, 300f), "a start line over the end (a tall bar) still has a travel: no division by 0");
+            Assert.AreEqual(0.5f, RevealRule.Progress((start + end) * 0.5f, float.NaN, start, end), 1e-5f, "a rest place not known: the travel");
+            // - DC-326: a row already over the bar with the scroll at its top (dc-03: the panel's hero leaves About's Start at ~650 of 844) is
+            //   whole at rest and whole wherever the scroll takes it from there; one resting just under the bar's top still travels
+            float rest = 650f;
+            Assert.AreEqual(1f, RevealRule.Progress(rest, rest, start, end), "in view at rest: whole");
+            Assert.AreEqual(1f, RevealRule.Progress(rest - 200f, rest, start, end), "...and scrolled on: whole");
+            Assert.AreEqual(1f, RevealRule.Progress(start, start, start, end), "resting right on the bar's top: whole");
+            Assert.AreEqual(0f, RevealRule.Progress(start + 10f, start + 10f, start, end), "resting just under the bar's top: still unturned");
+            Assert.AreEqual(0.5f, RevealRule.Progress((start + end) * 0.5f, start + 10f, start, end), 1e-5f, "...and it turns in as it is scrolled up");
 
             // - 16 tiles (the phone's 390): in order, each over a quarter of the travel; half way up = half of them past half their turn
             const int n = 16;

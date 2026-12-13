@@ -479,6 +479,40 @@ namespace TileStories.Tests
             else Assert.AreEqual(0, TurnedTiles(section, count), "Every Pass: back under the bar, the tiles turned out");
         }
 
+        // U-DC28 (DC-326): the guide's panel after the hero at Full (DC-324) leaves About's Start row over the Navigation Bar with the card at
+        // its top, short of a third of the way up -- where the travel alone would leave it half turned. It is whole at rest (dc-03), and real
+        // strokes up the card and back to its top keep it whole: it was never scrolled in from under the bar. A row scrolled in still turns
+        // (RealDrags_...)
+        [UnityTest]
+        public IEnumerator AtFullRest_AStartAlreadyOverTheBar_IsWhole_AndStaysWholeUnderRealStrokes()
+        {
+            yield return Open();
+            Assert.IsNotNull(Sheet.HeroPiece, "precondition: the guide's panel follows the hero");
+            var section = Sections[0];
+            var bar = Sheet.Slots.Bar;
+            float rowBottom = section.Open.Edge.worldBound.yMax, barTop = bar.Drawing.Row.worldBound.yMin;
+            var view = Scroll.contentViewport.worldBound;
+            Assert.Less(rowBottom, barTop, "precondition: the row rests over the bar");
+            Assert.Greater(rowBottom, view.yMax - view.height / 3f, "precondition: ...short of a third of the way up");
+            int count = LookKit.TileRule.CountFor(section.Open.StartTilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
+            Assert.AreEqual(16, count, "precondition: 16 tiles across the phone's 390");
+            Assert.IsTrue(AllWhole(section, count), "at rest: every tile whole (" + TurnedTiles(section, count) + " turned)");
+
+            var reach = CardTestInput.ReachableStack(Sheet);
+            yield return CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.center.y), new Vector2(0f, -40f));
+            yield return CardTestInput.UntilStill(Sheet);
+            Assert.Greater(Scroll.scrollOffset.y, 1f, "precondition: the stack really scrolled");
+            Assert.IsTrue(AllWhole(section, count), "scrolled up: still whole");
+            for (int stroke = 0; stroke < 20 && Scroll.scrollOffset.y > 0.5f; stroke++)
+            {
+                reach = CardTestInput.ReachableStack(Sheet);
+                yield return CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMin + 20f), new Vector2(0f, 60f));
+                yield return CardTestInput.UntilStill(Sheet);
+            }
+            Assert.LessOrEqual(Scroll.scrollOffset.y, 0.5f, "precondition: real strokes brought the card back to its top");
+            Assert.IsTrue(AllWhole(section, count), "back at the top: whole");
+        }
+
         // The Start row as drawn now, saved for the look
         private IEnumerator SaveRow(SectionSheets.Sheet section, string name)
         {

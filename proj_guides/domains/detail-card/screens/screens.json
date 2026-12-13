@@ -92,7 +92,7 @@
    "name": "Guide panel on the card (rest)",
    "mockup": "proj_guides/domains/detail-card/screens/dc-03-guide-panel-rest.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s03_panel_looks.jpg",
-   "unity": "TileStories/TestEvidence/U-DC27/dc-03-guide-panel-rest.png",
+   "unity": "TileStories/TestEvidence/U-DC28/dc-03-guide-panel-rest.png",
    "decisions": [
     "DC-58",
     "DC-67",

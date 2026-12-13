@@ -136,7 +136,8 @@ namespace TileStories.Card
                    "the HERO: the Eyebrow (a short line such as a place and a period), the title in the display face, the Subtitle, and " +
                    "at its foot the card's actions -- the card's sticky call to action (an Actions block in the Sticky look) and " +
                    "'Listen' with the length of the card's first Audio Guide. The picture looks draw the hero over the picture, full " +
-                   "width, as tall as the Half stop shows, on a graded dark scrim: Image Parallax (the picture moves as Hero Motion " +
+                   "width, as tall as the stop shows (the whole Full view; with the guide's panel right after it, what the Half stop " +
+                   "shows at Half and the upper half of Full at Full, the panel's head under it), on a graded dark scrim: Image Parallax (the picture moves as Hero Motion " +
                    "says and slower than the scroll), Split Then Now (Picture as it was beside Second Picture as it is), Spotlight " +
                    "Crop (Picture enlarged around a focus point, with a ring on it), Video Loop (Loop Clip playing silently over and " +
                    "over, Picture as its poster: shown until the first frame, while another video of the card plays, and always when " +

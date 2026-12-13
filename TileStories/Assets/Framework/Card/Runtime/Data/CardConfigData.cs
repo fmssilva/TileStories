@@ -106,7 +106,7 @@ namespace TileStories.Data
         // Bands keeps its flat tint over the whole section
         public float tint_depth = 120f;
         // Motion: "still" | "reveal" (the default: the Start's tiles turn in one after the other as the row travels up the view -- from clearing
-        // the Navigation Bar to a third of the way up) | "drift" (the same turn, then the divider's tiles or strip slide slowly sideways; the
+        // the Navigation Bar to a third of the way up; a Start already over the bar with the card at its top is whole) | "drift" (the same turn, then the divider's tiles or strip slide slowly sideways; the
         // start rests). The card's Reduce Motion always shows them still
         public string motion = CardOptions.SectionMotionReveal;
         // Replay (under Reveal and Drift): "every_pass" (the default: the tiles follow the row both ways -- out as it goes back down past the

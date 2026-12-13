@@ -14,9 +14,9 @@ namespace TileStories.Card
     // Kit's (Fade, Tile Row, Wave, Strip, Reveal, Drift); this view only resolves the theme's colours by name (repainting on a mode switch)
     // and places them. The section's blocks are the sheet's, after the eyebrow. Plain C#, owned by its SectionSheets.Sheet.
     //   - the Reveal follows the Start row's place: SectionSheets hands its progress up the view on every scroll (Scrolled; 0 as it clears the
-    //     Navigation Bar, 1 a third of the way up) and the tiles turn in order with it -- out again on the way back (Replay Every Pass), or
-    //     whole for good once whole (Once); Drift slides the divider from the first time the row shows (the Start rests); Reduce Motion =
-    //     still and whole
+    //     Navigation Bar, 1 a third of the way up; a row already over the bar with the card at its top is whole, DC-326) and the tiles turn
+    //     in order with it -- out again on the way back (Replay Every Pass), or whole for good once whole (Once); Drift slides the divider
+    //     from the first time the row shows (the Start rests); Reduce Motion = still and whole
     public sealed class OpenSectionView
     {
         public const string RootClass = "card-open-section";

@@ -45,16 +45,18 @@ namespace TileStories.LookKit
     }
 
     // The Reveal, pure: how far a row has travelled up the view (0 as it clears the line under it -- a bar floating at the view's foot --, 1
-    // once it is EndShare up the view), what it shows (Once: whole stays whole), and each piece's turn and alpha at that progress -- the
-    // same function both ways, so scrolling back turns the pieces out again. Reduce Motion = every piece whole. A piece turns from its
-    // centre line (no 3D in UI Toolkit: a squeeze along x reads as a turn)
+    // once it is EndShare up the view; a row already over that line at rest is whole), what it shows (Once: whole stays whole), and each
+    // piece's turn and alpha at that progress -- the same function both ways, so scrolling back turns the pieces out again. Reduce Motion =
+    // every piece whole. A piece turns from its centre line (no 3D in UI Toolkit: a squeeze along x reads as a turn)
     public static class RevealRule
     {
         // 0 while the row's bottom is at or under `startLine`, 1 at or over `endLine` (both measured down from the view's top); a row or line
-        // not laid out (NaN) has not travelled
-        public static float Progress(float rowBottom, float startLine, float endLine)
+        // not laid out (NaN) has not travelled. `restBottom` = the row's bottom with the scroll at its top: a row already over the start line
+        // there was never scrolled in from under it, so it is whole (DC-326: what the visitor sees at rest is the whole row); NaN = not known
+        public static float Progress(float rowBottom, float restBottom, float startLine, float endLine)
         {
             if (float.IsNaN(rowBottom) || float.IsNaN(startLine) || float.IsNaN(endLine)) return 0f;
+            if (!float.IsNaN(restBottom) && restBottom <= startLine) return 1f;
             // - a line under the start (a tall bar in a short view) still leaves a one-unit travel: never a division by zero
             return Mathf.Clamp01((startLine - rowBottom) / Mathf.Max(1f, startLine - endLine));
         }
