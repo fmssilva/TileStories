@@ -128,3 +128,11 @@ Packet: `plans/U-MD/U-MD6b_go.md` part 2 + `U-MD6.md` + `_ledger.md` + `domains/
 Look reference: `proj_guides/domains/media/screens/screens.json` md-09, 12, 07, 16, 17, 19, 23; `tools/sheet.py` + diff list per screen. Test media: the Castelo in `Apps/Panorama` (PanoramaDevScene) may be used for real content. No look adaptation: cannot match → stop and report both prints.
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: Mini logic (U-MD15), 3D/360 (U-MD8b), time kinds (U-MD7b).
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
+### `U-MD7b · Média · Unity block (skin: video, audio, animation)`
+Goal: `plans/U-MD/U-MD7b_go.md` exactly as written. Build on U-MD6b-1/2 (PageView, TsPanelBar, TsItemBar, MediaItemPage); if U-MD6b-2 is not committed yet when you reach STEP 2, wait for it (git log «U-MD6b-2»). Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD7b_go.md` + `U-MD7.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked.
+Look reference: `proj_guides/domains/media/screens/screens.json` md-03, 04, 08, 24, 23; `tools/sheet.py` + diff list per screen. Test media: the Castelo (Apps/Panorama) has video + audio with chapters + an animation record. No look adaptation: cannot match → stop, report both prints.
+TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: 3D/360 (U-MD8b), Mini logic (U-MD15).
+Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
