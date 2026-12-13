@@ -52,7 +52,7 @@
     padding: 0;
 }
 
-/* ---- quick_facts: chips, grid_hairline, big_numbers ---- */
+/* ---- quick_facts: rows (default), chips, grid_hairline, big_numbers; its life line ---- */
 
 .card-facts {
     flex-direction: row;
@@ -117,32 +117,161 @@
     color: var(--ts-accent-text);
 }
 
-/* ---- fun_fact: flip, postcard ---- */
-
-.card-fun__box {
-    background-color: var(--ts-surface-2);
-    border-radius: var(--ts-radius-m);
-    padding: var(--ts-space-3) var(--ts-space-4);
-    margin: 0 0 var(--ts-space-3) 0;
-    min-height: var(--ts-touch-target);
+/* rows (DC-306): one fact a line, the label at the start, the value at the end in the display face; a hairline between rows */
+.card-facts--rows {
+    flex-direction: column;
+    flex-wrap: nowrap;
 }
 
-.card-fun__heading {
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    color: var(--ts-accent-text);
+.card-facts--rows .card-facts__cell {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--ts-space-3) 0;
+    border-top-width: var(--ts-line-width);
+    border-top-color: var(--ts-line);
+}
+
+.card-facts--rows .card-facts__cell--first {
+    border-top-width: 0;
+    padding-top: 0;
+}
+
+.card-facts--rows .card-facts__label {
+    font-size: var(--ts-size-eyebrow);
+    margin-right: var(--ts-space-4);
+}
+
+/* a long value wraps under its label, still at the end */
+.card-facts--rows .card-facts__value {
+    flex-grow: 1;
+    flex-shrink: 1;
+    -unity-text-align: middle-right;
+}
+
+/* its life line (DC-307): «Its life», then a rail with a dot per year (built, lost, today), the words under each dot */
+.card-facts__life {
+    width: 100%;
+    margin-top: var(--ts-space-3);
+    padding-top: var(--ts-space-2);
+    border-top-width: var(--ts-line-width);
+    border-top-color: var(--ts-line);
+}
+
+/* small bold caps in every look, never tracked */
+.card-facts__life > .ts-type.card-facts__life-label {
+    --ts-type-caps: 1;
+    letter-spacing: 0;
+    color: var(--ts-ink-3);
     margin: 0 0 var(--ts-space-1) 0;
     padding: 0;
 }
 
-.card-fun__hint {
-    font-size: var(--ts-size-body);
+.card-facts__rail {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-facts__rail-band {
+    position: absolute;
+    left: var(--ts-space-3);
+    right: var(--ts-space-3);
+    top: var(--ts-space-4);
+    height: var(--ts-space-3);
+    justify-content: center;
+}
+
+.card-facts__rail-line {
+    height: var(--ts-chosen-border);
+    background-color: var(--ts-line);
+}
+
+/* a dot and its words: one touch target; the dot sits on the rail's line (both start --ts-space-4 down) */
+.card-facts__dot-hit {
+    flex-direction: column;
+    align-items: center;
+    min-width: var(--ts-touch-target);
+    min-height: var(--ts-touch-target);
+}
+
+.card-facts__dot-box {
+    height: var(--ts-space-3);
+    margin: var(--ts-space-4) 0 var(--ts-space-1) 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-facts__dot {
+    width: var(--ts-space-3);
+    height: var(--ts-space-3);
+    border-radius: var(--ts-radius-round);
+    border-width: var(--ts-chosen-border);
+    border-color: var(--ts-surface);
+    background-color: var(--ts-ink-2);
+}
+
+.card-facts__dot--fall {
+    background-color: var(--ts-time-highlight);
+}
+
+.card-facts__dot--today {
+    background-color: var(--ts-accent);
+}
+
+.card-facts__dot-words {
+    font-size: var(--ts-size-caption);
+    -unity-font-style: bold;
     color: var(--ts-ink-2);
     margin: 0;
     padding: 0;
 }
 
+/* ---- fun_fact: flip, postcard ---- */
+
+.card-fun__box {
+    background-color: var(--ts-surface-2);
+    border-radius: var(--ts-radius-m);
+    padding: var(--ts-space-4);
+    margin: 0 0 var(--ts-space-3) 0;
+    min-height: var(--ts-touch-target);
+}
+
+/* the card's label (DC-308): tracked small caps in the accent, in every look */
+.card-fun__box > .ts-type.card-fun__heading {
+    --ts-type-caps: 1;
+    letter-spacing: var(--ts-open-eyebrow-tracking);
+    color: var(--ts-accent-text);
+    margin: 0 0 var(--ts-space-2) 0;
+    padding: 0;
+}
+
+/* «⟲ Tap to reveal»: the turn icon and the words, under the fact */
+.card-fun__hint {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--ts-space-2);
+}
+
+.card-fun__hint > .ts-icon {
+    width: var(--ts-size-body);
+    height: var(--ts-size-body);
+    margin-right: var(--ts-space-2);
+    color: var(--ts-ink-2);
+}
+
+.card-fun__hint-words {
+    font-size: var(--ts-size-caption);
+    color: var(--ts-ink-2);
+    margin: 0;
+    padding: 0;
+}
+
+/* the fact in the display face (Theme displaySelectors) */
 .card-fun__paragraph {
+    font-size: var(--ts-size-body);
+    color: var(--ts-ink);
     margin-bottom: var(--ts-space-1);
 }
 

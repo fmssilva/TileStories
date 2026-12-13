@@ -316,6 +316,13 @@ namespace TileStories.Card
         // The block stylesheets this host adds (LivingRoomSceneWiringTests checks the list is complete)
         public IReadOnlyList<StyleSheet> BlockStyles => blockStyles ?? System.Array.Empty<StyleSheet>();
 
+        // The wall's clock when its time is ready, else null
+        private TimeState WallTimeOf()
+        {
+            var time = WallTimeHost.Of(wallSession);
+            return time != null && time.IsReady ? time.State : null;
+        }
+
         // Open (or rebind) the card for this POI
         private void Show(string poiId)
         {
@@ -352,7 +359,7 @@ namespace TileStories.Card
             var hostParts = new BlockBindContext
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
-                Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages,
+                Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 AppWords.Table, _shownAudience);
@@ -365,8 +372,7 @@ namespace TileStories.Card
             if (OnWall != null && OnWall.Shown && OnWall.PoiId == poiId) OnWall.Open(wallSession, poiId, stack.Entries, context, settings);
             FlowChanged();
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
-            var time = WallTimeHost.Of(wallSession);
-            if (time != null && time.IsReady) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, time.State, context.Strings);
+            if (context.Time != null) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, context.Time, context.Strings);
             // - a rebind of the open card is not an opening; another place closes the one shown first
             if (ShownPoiId != poiId)
             {

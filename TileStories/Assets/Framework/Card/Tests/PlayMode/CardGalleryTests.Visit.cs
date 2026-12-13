@@ -104,7 +104,7 @@ namespace TileStories.Tests
         {
             WallLocatorBlockView view = null;
             yield return ShowBlock("wall_locator_strip_short", v => view = (WallLocatorBlockView)v);
-            Assert.AreEqual("On this wall", _harness.Sheet.Stack.HeadingOf(view).text, "no heading written: the kind's own (Card Texts)");
+            Assert.AreEqual("On this wall", _harness.Sheet.Stack.HeadingOf(view).Words, "no heading written: the kind's own (Card Texts)");
             Assert.AreEqual(2, view.Dots.Count, "a dot per OTHER point of the wall");
             // - West Gate x = -2, this point 0, East Tower 3: the ends of the strip are the wall's end points
             Assert.AreEqual(0.4f, view.SelfShare, 1e-3f, "this point: 2 m of the wall's 5 from its left end");
@@ -196,7 +196,7 @@ namespace TileStories.Tests
             var opener = new RecordingOpener();
             yield return ShowBlock("today_map_static_short", v => view = (TodayMapBlockView)v);
             _harness.Sheet.UrlOpener = opener;
-            Assert.AreEqual("Where it is today", _harness.Sheet.Stack.HeadingOf(view).text, "no heading written: the default");
+            Assert.AreEqual("Where it is today", _harness.Sheet.Stack.HeadingOf(view).Words, "no heading written: the default");
             yield return PixelAt(view.Map.Root, view.Map.Root.worldBound.center + new Vector2(10f, 10f), c => AssertColour(PictureColour("wide.png"), c, "the map picture"));
             Assert.AreEqual("38.71390, -9.13340", view.Coordinates.text, "both coordinates, joined by the card's format");
             Assert.AreEqual("Directions", view.Directions.text);

@@ -122,6 +122,8 @@ namespace TileStories.Card
         private static void AddFunFacts(List<Entry> list)
         {
             var shortFacts = new[] { "The gate was locked every night at nine." };
+            // - the flip's back (DC-308): what the tap turns to; the long facts have none (nothing to turn)
+            const string shortBack = "The keys slept under the governor's pillow until dawn.";
             var longFacts = new[]
             {
                 "The [[keep]] has no door at ground level: its only entrance is a wooden stair that the garrison could pull up.",
@@ -130,16 +132,19 @@ namespace TileStories.Card
             };
             foreach (var variant in BuiltInBlocks.FunFact.Variants)
             {
-                list.Add(new Entry(BuiltInBlocks.FunFactKind, variant, "short", FunFacts(variant, shortFacts)));
+                list.Add(new Entry(BuiltInBlocks.FunFactKind, variant, "short", FunFacts(variant, shortFacts, shortBack)));
                 list.Add(new Entry(BuiltInBlocks.FunFactKind, variant, "long", FunFacts(variant, longFacts)));
             }
         }
 
-        private static BlockInstanceData FunFacts(string variant, string[] facts)
+        private static BlockInstanceData FunFacts(string variant, string[] facts, string back = "")
         {
             var block = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.FunFactKind, variant = variant };
             var rows = new BlockFieldValue { key = BuiltInBlocks.FunFactItemsField };
-            foreach (string fact in facts) rows.items.Add(Item(ItemText(BuiltInBlocks.FunFactTextField, fact)));
+            foreach (string fact in facts)
+                rows.items.Add(back.Length > 0
+                    ? Item(ItemText(BuiltInBlocks.FunFactTextField, fact), ItemText(BuiltInBlocks.FunFactBackField, back))
+                    : Item(ItemText(BuiltInBlocks.FunFactTextField, fact)));
             block.fields.Add(rows);
             return block;
         }

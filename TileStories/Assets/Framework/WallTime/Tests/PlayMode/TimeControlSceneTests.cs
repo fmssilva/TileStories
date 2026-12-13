@@ -113,7 +113,12 @@ namespace TileStories.Tests
             Assert.IsNotNull(chip, "the chip sits in the card");
             Assert.AreEqual(DisplayStyle.Flex, chip.resolvedStyle.display, "shown while the wall is away");
             StringAssert.StartsWith("In 1755", chip.text);
-            Assert.AreEqual(1, chip.parent.IndexOf(chip), "under the hero");
+            // - under the hero and its pieces (Azu's panel on the card since U-DC20), above the card's first section
+            var content = chip.parent;
+            int at = content.IndexOf(chip);
+            Assert.AreEqual(0, content.IndexOf(content.Q(className: "card-hero")), "precondition: the hero first");
+            Assert.AreEqual(at + 1, content.IndexOf(content.Q(className: "card-section")), "the chip right above the first section");
+            Assert.IsTrue(System.Linq.Enumerable.All(System.Linq.Enumerable.Take(content.Children(), at), c => c.ClassListContains("card-hero") || c.ClassListContains("poi-card__hero-piece")), "only the hero and its pieces above it");
 
             _state.SetTime(_state.Rule.YearsId, Axis.Index("rebuild"), TimeMover.Visitor);
             yield return null;
@@ -124,6 +129,35 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(chip.panel, chip.worldBound.center);
             Assert.AreEqual(Axis.Home, Years, 1e-6, "the x takes the wall home");
             Assert.AreEqual(DisplayStyle.None, chip.resolvedStyle.display, "and the chip goes");
+        }
+
+        // DC-307: the painting's Quick Facts end on «Its life» (built 1500 · lost 1755 · today, from its place data); a real tap on a
+        // dot takes the wall to that year and the card's chip says it
+        [UnityTest]
+        public IEnumerator LifeLine_ADotsRealTap_TakesTheWallToItsYear_AndTheChipSaysIt()
+        {
+            SelectionEventBus.Select("painting");
+            yield return CardTestInput.Settle();
+            Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.Settle();
+            var facts = System.Linq.Enumerable.First(System.Linq.Enumerable.OfType<QuickFactsBlockView>(Card.Sheet.Stack.BoundViews));
+            Assert.AreEqual(DisplayStyle.Flex, facts.Life.resolvedStyle.display, "the life line shows under the facts");
+            CollectionAssert.AreEqual(new[] { "built 1500", "lost 1755", "today" }, System.Linq.Enumerable.Select(facts.LifeDots, d => d.Words.text));
+            var built = facts.LifeDots[0];
+            Assert.GreaterOrEqual(built.Hit.worldBound.width, 44f, "a dot is a touch target");
+            Assert.AreEqual(built.Mark.worldBound.center.y, facts.LifeDots[2].Mark.worldBound.center.y, 0.5f, "the dots on one line");
+
+            // - the row near the top of the view, clear of the bar at the bottom (ScrollTo leaves it on the bottom edge, under the bar)
+            var scroll = Card.Sheet.Stack.Scroll;
+            scroll.scrollOffset += new Vector2(0f, facts.Life.worldBound.yMin - scroll.contentViewport.worldBound.yMin - 120f);
+            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.Tap(built.Hit.panel, built.Hit.worldBound.center);
+            yield return null;
+            Assert.AreEqual(Axis.Index("y1500"), Years, 1e-3, "the wall at c. 1500");
+            Assert.AreEqual(TimeMover.Card, _state.By, "moved by the card");
+            var chip = Card.Sheet.Root.Q<Button>(CardTimeChip.ChipName);
+            StringAssert.StartsWith("In ", chip.text, "the chip says the year");
+            StringAssert.Contains("1500", chip.text);
         }
 
         [UnityTest]

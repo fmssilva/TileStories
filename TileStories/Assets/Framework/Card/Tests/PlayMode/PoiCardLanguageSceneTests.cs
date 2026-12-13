@@ -55,7 +55,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        private string FactsHeading() => Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).text;
+        private string FactsHeading() => Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).Words;
 
         private BlockInstanceData FactsBlock() => FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp").card.blocks.First(b => b.kind == "quick_facts");
 

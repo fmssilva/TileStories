@@ -894,6 +894,26 @@
       "key": "mascot_called",
       "en": "Azu",
       "pt": "Azu"
+    },
+    {
+      "key": "tm_life",
+      "en": "Its life",
+      "pt": "A sua vida"
+    },
+    {
+      "key": "tm_life_built",
+      "en": "built {0}",
+      "pt": "construído {0}"
+    },
+    {
+      "key": "tm_life_fall",
+      "en": "lost {0}",
+      "pt": "perdido {0}"
+    },
+    {
+      "key": "tm_life_today",
+      "en": "today",
+      "pt": "hoje"
     }
   ],
   "app": [

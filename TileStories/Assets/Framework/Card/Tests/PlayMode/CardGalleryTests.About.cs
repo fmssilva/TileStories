@@ -64,6 +64,19 @@ namespace TileStories.Tests
             QuickFactsBlockView facts = null;
             Rect card;
 
+            // - rows (DC-306, the default): one fact a line, the label at the start, the value at the end, a hairline between rows
+            yield return ShowBlock("quick_facts_rows_long", v => facts = (QuickFactsBlockView)v);
+            Assert.AreEqual(BuiltInBlocks.QuickFactsRows, BuiltInBlocks.QuickFacts.DefaultVariant, "rows is the default look");
+            for (int i = 1; i < facts.Facts.Count; i++)
+                Assert.GreaterOrEqual(facts.Facts[i].Cell.worldBound.yMin, facts.Facts[i - 1].Cell.worldBound.yMax - 0.5f, "one fact a line");
+            var row = facts.Facts[0];
+            Assert.AreEqual(facts.Root.worldBound.xMin, row.Label.worldBound.xMin, 1f, "the label at the start");
+            Assert.AreEqual(facts.Root.worldBound.xMax, row.Value.worldBound.xMax, 1f, "the value at the end");
+            Assert.AreEqual(0f, row.Cell.resolvedStyle.borderTopWidth, "no line above the first");
+            Assert.Greater(facts.Facts[1].Cell.resolvedStyle.borderTopWidth, 0f, "a hairline between rows");
+            Assert.Less(row.Label.resolvedStyle.fontSize, row.Value.resolvedStyle.fontSize, "a small label, a larger value");
+            Assert.IsNull(facts.Life.parent, "no wall time in the gallery: no life line");
+
             yield return ShowBlock("quick_facts_chips_long", v => facts = (QuickFactsBlockView)v);
             card = _harness.Sheet.Root.worldBound;
             Assert.AreEqual(6, facts.Facts.Count);
@@ -101,24 +114,30 @@ namespace TileStories.Tests
         // ---------------- fun_fact ----------------
 
         [UnityTest]
-        public IEnumerator FunFact_Flip_ARealTapReveals_ATapOnTheTextKeepsIt_ATapOnTheHeadingHidesIt()
+        public IEnumerator FunFact_Flip_ATapTurnsToTheBack_ATapOnTheTextKeepsIt_ATapOnTheHeadingTurnsItBack()
         {
             FunFactBlockView fun = null;
             yield return ShowBlock("fun_fact_flip_short", v => fun = (FunFactBlockView)v);
             var fact = fun.Facts.Single();
-            Assert.AreEqual("Did you know?", fact.Heading.text, "the heading comes from the card strings table");
-            Assert.AreEqual("Tap to reveal", fact.Hint.text);
+            Assert.AreEqual("Did you know?", fact.Heading.Words, "the heading comes from the card strings table");
+            Assert.AreEqual("Tap to reveal", fact.HintWords.text);
             Assert.IsFalse(fact.Revealed);
-            Assert.IsFalse(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the fact is hidden until tapped");
+            // - DC-308: the front shows the fact and the invitation; the back waits
+            Assert.IsTrue(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the front shows the fact");
+            StringAssert.Contains("locked every night", fact.Text.Paragraphs[0].text);
+            Assert.IsTrue(CardTestInput.IsShown(fact.Hint, fun.Root), "Tap to reveal under it");
+            Assert.IsFalse(CardTestInput.IsShown(fact.Back.Root, fun.Root), "the back is hidden until tapped");
             Assert.IsTrue(fact.Box.ClassListContains("card-tap"), "the whole card is the tap target");
+            yield return Render("Card_fun_fact_flip_front");
 
             yield return CardTestInput.Tap(fact.Box.panel, fact.Box.worldBound.center);
             yield return null;
-            Assert.IsTrue(fact.Revealed, "a real tap reveals it");
-            Assert.IsTrue(CardTestInput.IsShown(fact.Text.Root, fun.Root));
+            Assert.IsTrue(fact.Revealed, "a real tap turns it");
+            Assert.IsTrue(CardTestInput.IsShown(fact.Back.Root, fun.Root));
+            Assert.IsFalse(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the front's fact gives way to the back");
             Assert.IsFalse(CardTestInput.IsShown(fact.Hint, fun.Root), "the invitation goes away");
-            StringAssert.Contains("locked every night", fact.Text.Paragraphs[0].text);
-            var text = fact.Text.Paragraphs[0];
+            StringAssert.Contains("governor", fact.Back.Paragraphs[0].text);
+            var text = fact.Back.Paragraphs[0];
             Assert.GreaterOrEqual(CardTestInput.Contrast(text.resolvedStyle.color, CardTestInput.EffectiveBackground(text)), UIAccessibility.MinRatioNormalText, "the fact reads on its card");
             yield return Render("Card_fun_fact_flip_revealed");
 
@@ -128,7 +147,21 @@ namespace TileStories.Tests
 
             yield return CardTestInput.Tap(fact.Heading.panel, fact.Heading.worldBound.center);
             yield return null;
-            Assert.IsFalse(fact.Revealed, "a tap on the heading hides it again");
+            Assert.IsFalse(fact.Revealed, "a tap on the heading turns it back");
+            Assert.IsTrue(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the fact again");
+        }
+
+        [UnityTest]
+        public IEnumerator FunFact_Flip_AFactWithNoBack_IsJustShown_NothingToTap()
+        {
+            FunFactBlockView fun = null;
+            yield return ShowBlock("fun_fact_flip_long", v => fun = (FunFactBlockView)v);
+            foreach (var fact in fun.Facts)
+            {
+                Assert.IsTrue(CardTestInput.IsShown(fact.Text.Root, fun.Root), "the fact shows");
+                Assert.IsFalse(CardTestInput.IsShown(fact.Hint, fun.Root), "no back: no Tap to reveal");
+                Assert.IsFalse(fact.Box.ClassListContains("card-tap"), "nothing to tap");
+            }
         }
 
         [UnityTest]
@@ -139,7 +172,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, fun.Facts.Count);
             foreach (var fact in fun.Facts)
             {
-                Assert.IsTrue(fact.Revealed && CardTestInput.IsShown(fact.Text.Root, fun.Root), "shown at once");
+                Assert.IsTrue(!fact.Revealed && CardTestInput.IsShown(fact.Text.Root, fun.Root), "shown at once, on its front (Revealed = turned to a back, U-DC24)");
                 Assert.IsFalse(CardTestInput.IsShown(fact.Hint, fun.Root), "no invitation to tap");
                 Assert.IsFalse(fact.Box.ClassListContains("card-tap"), "nothing to tap");
                 Assert.AreNotEqual(0f, fact.Box.resolvedStyle.rotate.angle.value, "tilted like a postcard");

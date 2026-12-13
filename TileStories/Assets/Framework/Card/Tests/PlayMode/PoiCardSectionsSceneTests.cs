@@ -165,20 +165,22 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, sections[i].Opener.Root.resolvedStyle.display, what + ": no group pill");
                 Assert.AreEqual(DisplayStyle.None, o.Divider.resolvedStyle.display, what + ": Divider None");
                 AreSame(Theme(o.Edge, sections[i].Group.ColorToken), o.StartTileOptions.Colour, what + ": tiles in the group's colour");
-                AreSame(Theme(o.Edge, sections[i].Group.ColorToken), o.Rule.resolvedStyle.backgroundColor, what + ": the 28 x 3 rule in it");
-                Assert.AreEqual(28f, o.Rule.layout.width, 0.5f);
-                Assert.AreEqual(3f, o.Rule.layout.height, 0.5f);
+                AreSame(Theme(o.Edge, sections[i].Group.ColorToken), o.Rule.resolvedStyle.backgroundColor, what + ": the 24 x 2 rule in it");
+                Assert.AreEqual(24f, o.Rule.layout.width, 0.5f, "the rule: --ts-space-5 (LY2 s02, U-DC24)");
+                Assert.AreEqual(o.Rule.worldBound.center.y, o.Name.worldBound.center.y, 1f, what + ": rule and name on one row (DC3 b01)");
+                Assert.AreEqual(2f, o.Rule.layout.height, 0.5f, "--ts-chosen-border");
                 AreSame(Theme(o.Edge, SectionStyleRule.TextOf(sections[i].Group.ColorToken)), o.Name.resolvedStyle.color, what + ": the name in the colour's words");
                 int barIndex = bar.Entries.ToList().FindIndex(e => e.Item.Key == sections[i].Group.Key);
-                Assert.AreEqual(bar.Drawing.Items[barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");
+                Assert.AreEqual(bar.Drawing.Items[bar.Actions.Count + barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");
                 TintedAt(sections[i], 0.12f, what + ": the fade at Intensity 0.12 where it begins");
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, o.GroundOptions.Stops.Last().Offset - o.GroundOptions.Stops.First().Offset, 0.5f,
                     what + ": over Tint Depth's 120");
-                // - blocks inside a section: apart by space and a hairline
+                // - blocks inside a section: apart by space, no line (U-DC24, LY2 s02); each block on the section's gutter, with its eyebrow
                 var shown = sections[i].Slots.Where(s => s.resolvedStyle.display == DisplayStyle.Flex).ToList();
+                for (int b = 0; b < shown.Count; b++)
+                    Assert.AreEqual(0f, shown[b].resolvedStyle.borderTopWidth, 0.01f, what + " block " + b + ": no line above it");
                 for (int b = 1; b < shown.Count; b++)
-                    Assert.AreEqual(1f, shown[b].resolvedStyle.borderTopWidth, 0.01f, what + " block " + b + ": a hairline above it");
-                if (shown.Count > 0) Assert.AreEqual(0f, shown[0].resolvedStyle.borderTopWidth, 0.01f, what + ": none above the first");
+                    Assert.Greater(shown[b].resolvedStyle.paddingTop, 0f, what + " block " + b + ": space above it");
             }
             // - PART 4: the body inside an open section is the theme's open size (17), the lede its own
             var paragraphs = slots.SelectMany(s => s.Query<Label>(className: "card-text__paragraph").ToList())
@@ -721,7 +723,7 @@ namespace TileStories.Tests
             int landed = 0;
             for (int i = 1; i < bar.Entries.Count; i++)
             {
-                var button = bar.Drawing.Items[i].Button;
+                var button = bar.Drawing.Items[bar.Actions.Count + i].Button;
                 yield return CardTestInput.TouchDrag(Sheet.Root.panel, button.worldBound.center, Vector2.zero, frames: 1);
                 yield return CardTestInput.Settle(0.8f);
                 yield return CardTestInput.UntilStill(Sheet);
@@ -733,7 +735,7 @@ namespace TileStories.Tests
                     "precondition: past the hero, the Top Band is drawn");
                 var start = section.Open.Edge.worldBound;
                 float bandFoot = Sheet.ChromeBand.worldBound.yMax;
-                string what = $"{band} group {i} '{bar.Drawing.Items[i].Label.text}'";
+                string what = $"{band} group {i} '{bar.Drawing.Items[bar.Actions.Count + i].Label.text}'";
                 Assert.GreaterOrEqual(start.yMin, bandFoot - onePixel, what + ": the Start's top below the Top Band's foot (" + start.yMin + " vs " + bandFoot + ")");
                 float range = Scroll.contentContainer.layout.height - Scroll.contentViewport.layout.height;
                 if (Scroll.scrollOffset.y < range - 1f)

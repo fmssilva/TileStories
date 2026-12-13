@@ -24,7 +24,7 @@ namespace TileStories.Tests
         {
             SourcesBlockView sources = null;
             yield return ShowBlock("sources_with_confidence_short", v => sources = (SourcesBlockView)v);
-            Assert.AreEqual("Sources", _harness.Sheet.Stack.HeadingOf(sources).text, "no heading written: the kind's default heading from the card strings table (6C)");
+            Assert.AreEqual("Sources", _harness.Sheet.Stack.HeadingOf(sources).Words, "no heading written: the kind's default heading from the card strings table (6C)");
             Assert.IsTrue(CardTestInput.IsShown(sources.Confidence, sources.Root));
             Assert.AreEqual("Verified", sources.Confidence.text);
             Assert.IsTrue(sources.Confidence.ClassListContains("card-sources__chip--verified"));

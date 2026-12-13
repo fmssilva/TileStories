@@ -3,6 +3,9 @@
   "version": 3,
   "id": "painting",
   "badge_category": "intact",
+  "built": [
+    1500
+  ],
   "card": {
     "blocks": [
       {
@@ -105,28 +108,7 @@
         "fields": [
           {
             "key": "show_category",
-            "value": "category"
-          },
-          {
-            "key": "heading",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "At a glance"
-              },
-              {
-                "key": "en|fun",
-                "value": "At a glance"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Num relance"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Num relance"
-              }
-            ]
+            "value": "none"
           },
           {
             "items": [
@@ -412,7 +394,157 @@
         ],
         "key": "block_2",
         "kind": "quick_facts",
-        "variant": "grid_hairline"
+        "variant": "rows"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "The palace had its own opera house, opened in March 1755."
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "The palace had its own opera house, opened in March 1755."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O palácio tinha a sua própria ópera, aberta em março de 1755."
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "O palácio tinha a sua própria ópera, aberta em março de 1755."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "back",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "The Ópera do Tejo was said to be one of the grandest in Europe. It stood for eight months."
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "The Ópera do Tejo was said to be one of the grandest in Europe. It stood for eight months."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Dizia-se que a Ópera do Tejo era uma das mais grandiosas da Europa. Durou oito meses."
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "Dizia-se que a Ópera do Tejo era uma das mais grandiosas da Europa. Durou oito meses."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "Lost in a day"
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "Lost in a day"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Perdida num dia"
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "Perdida num dia"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "A name that stayed"
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "A name that stayed"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um nome que ficou"
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "Um nome que ficou"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "key": "en|expert",
+                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
+                      },
+                      {
+                        "key": "en|fun",
+                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
+                      },
+                      {
+                        "key": "pt|fun",
+                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_6",
+        "kind": "fun_fact",
+        "variant": "flip"
       },
       {
         "fields": [
@@ -511,7 +643,7 @@
                   },
                   {
                     "key": "width",
-                    "value": "full_bleed"
+                    "value": "inset"
                   },
                   {
                     "key": "frame",
@@ -2163,156 +2295,6 @@
         ],
         "key": "block_26",
         "kind": "size_comparison"
-      },
-      {
-        "fields": [
-          {
-            "items": [
-              {
-                "fields": [
-                  {
-                    "key": "heading",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "Lost in a day"
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "Lost in a day"
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "Perdida num dia"
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "Perdida num dia"
-                      }
-                    ]
-                  },
-                  {
-                    "key": "text",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "fields": [
-                  {
-                    "key": "heading",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "A name that stayed"
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "A name that stayed"
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "Um nome que ficou"
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "Um nome que ficou"
-                      }
-                    ]
-                  },
-                  {
-                    "key": "text",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "fields": [
-                  {
-                    "key": "heading",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "Eight months of music"
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "Eight months of music"
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "Oito meses de música"
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "Oito meses de música"
-                      }
-                    ]
-                  },
-                  {
-                    "key": "text",
-                    "text": [
-                      {
-                        "key": "en|expert",
-                        "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
-                      },
-                      {
-                        "key": "en|fun",
-                        "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
-                      },
-                      {
-                        "key": "pt|expert",
-                        "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
-                      },
-                      {
-                        "key": "pt|fun",
-                        "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "key": "facts"
-          }
-        ],
-        "key": "block_6",
-        "kind": "fun_fact",
-        "variant": "flip"
       },
       {
         "fields": [
@@ -5928,6 +5910,7 @@
   "has_custom_symbol": true,
   "has_status": true,
   "hierarchy_level_key": "level_1",
+  "lost_in": 1755,
   "name": [
     {
       "key": "en",
@@ -5955,6 +5938,9 @@
       "value": "Royal palace on the river, lost in 1755"
     }
   ],
+  "today": {
+    "state": "gone"
+  },
   "tour": {
     "asks": [
       {

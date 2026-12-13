@@ -425,19 +425,16 @@
     -unity-background-image-tint-color: var(--ts-elevation-2);
 }
 
+/* featured (a framed slot only): a larger label */
 .card-block-slot--featured > .card-block-heading {
     font-size: var(--ts-size-title);
 }
 
-/* quiet: the hairline edge alone -- no rim band, no shadow -- and a smaller title (meta blocks such as sources) */
+/* quiet: the hairline edge alone -- no rim band, no shadow (meta blocks such as sources); its label keeps the eyebrow's size, already the smallest */
 .card-block-slot--quiet > .card-block-frame__rim,
 .card-block-slot--quiet > .card-block-frame__groove,
 .card-block-slot--quiet > .card-block-frame__shadow {
     display: none;
-}
-
-.card-block-slot--quiet > .card-block-heading {
-    font-size: var(--ts-size-body);
 }
 
 /* ---- the section sheets (_3.3 P4.4c1, R11, R10.7; SectionSheets): the scroll's blocks of one family on ONE sheet of tinted glass ----
@@ -589,14 +586,18 @@
     margin-left: 0;
 }
 
-/* The common heading every kind may have (BlockKindDefinition.HeadingField): one look for every block */
+/* Every block's label row (DC-11, CA-08, DC-305; DC1 03_about, LY2 s02 «QUICK FACTS»): the App tab's eyebrow (TsText) in small tracked
+   capitals in EVERY look (a block label stays caps in Playful, unlike the section's name), in the section's colour (OpenSectionView
+   inks it on an open section; elsewhere the eyebrow's ink-2). Three classes, so it beats the look's eyebrow rule */
 .card-block-heading {
-    font-size: var(--ts-size-heading);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
     white-space: normal;
     margin: 0 var(--ts-space-4) var(--ts-space-2) var(--ts-space-4);
     padding: 0;
+}
+
+.card-block-slot > .ts-type.card-block-heading {
+    --ts-type-caps: 1;
+    letter-spacing: var(--ts-open-eyebrow-tracking);
 }
 
 .card-block-heading--empty {
@@ -721,9 +722,12 @@
     flex-direction: column;
 }
 
+/* the eyebrow is one row, «— ABOUT» (DC3 b01, LY2 s02): the short rule, then the name, centred on each other */
 .card-section--open > .card-open-section__eyebrow {
     display: flex;
-    margin: var(--ts-open-section-top) var(--ts-open-gutter) 0 var(--ts-open-gutter);
+    flex-direction: row;
+    align-items: center;
+    margin: var(--ts-open-section-top) var(--ts-open-gutter) var(--ts-space-3) var(--ts-open-gutter);
 }
 
 .card-section--open-first > .card-open-section__eyebrow {
@@ -783,28 +787,41 @@
 }
 
 .card-open-section__rule {
-    width: var(--ts-open-rule-width);
-    height: var(--ts-open-rule-height);
-    border-radius: var(--ts-open-rule-height);
-    margin-bottom: var(--ts-space-3);
+    flex-shrink: 0;
+    width: var(--ts-space-5);
+    height: var(--ts-chosen-border);
+    border-radius: var(--ts-chosen-border);
+    margin-right: var(--ts-space-2);
 }
 
-.card-open-section__name {
+/* the name is the App tab's eyebrow (TsText): its caps and tracking are the look's; Playful reads at chip size (two classes: over the
+   eyebrow role's own size) */
+.card-open-section__eyebrow > .card-open-section__name {
     font-size: var(--ts-open-eyebrow);
     -unity-font-style: bold;
-    letter-spacing: var(--ts-open-eyebrow-tracking);
-    margin: 0 0 var(--ts-space-3) 0;
+    margin: 0;
     padding: 0;
     white-space: normal;
+    flex-shrink: 1;
+}
+
+.ts-style-balloons .card-open-section__eyebrow > .card-open-section__name {
+    font-size: var(--ts-size-chip);
 }
 
 .card-section--open > .card-block-slot--open {
     margin: 0 var(--ts-open-gutter) var(--ts-block-gap) var(--ts-open-gutter);
 }
 
+/* an open section's label row and its blocks all start on the section's gutter, under «— ABOUT» (LY2 s02, DC3 f05) */
+.card-section--open > .card-block-slot--open > .card-block-heading,
+.card-section--open > .card-block-slot--open > .card-block {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* the blocks after the first: space above, no line (the mockup parts blocks by space and their labels) */
 .card-section--open > .card-block-slot--follows {
-    border-top-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
     padding-top: var(--ts-open-block-gap);
 }
 

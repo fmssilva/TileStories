@@ -90,7 +90,12 @@ namespace TileStories.WallTime
         private void TellBeats(double t)
         {
             var sweep = Sweep;
-            while (Sweep == sweep && _beat < sweep.Events.Count && sweep.Events[_beat].T <= t) Beat?.Invoke(sweep.Events[_beat++]);
+            // - the index moves before the call: `Beat?.Invoke(events[_beat++])` skips its argument with no listener, and the loop never ended
+            while (Sweep == sweep && _beat < sweep.Events.Count && sweep.Events[_beat].T <= t)
+            {
+                var e = sweep.Events[_beat++];
+                Beat?.Invoke(e);
+            }
         }
     }
 }

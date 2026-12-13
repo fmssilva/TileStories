@@ -129,7 +129,7 @@ namespace TileStories.Tests
 
             yield return OpenFull("lamp");
             var player = Player;
-            Assert.AreEqual("Listen", Sheet.Stack.HeadingOf(player).text, "the authored heading");
+            Assert.AreEqual("Listen", Sheet.Stack.HeadingOf(player).Words, "the authored heading");
             Assert.AreEqual(26, player.Cues.Count, "the captions file loaded and parsed (the English guide's 26 cues)");
             Assert.AreEqual(DisplayStyle.Flex, player.CaptionsButton.style.display.value);
             Assert.AreEqual(DisplayStyle.Flex, player.SpeedChip.style.display.value);
@@ -380,7 +380,7 @@ namespace TileStories.Tests
                 foreach (var cell in Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BuiltInBlocks.AudioGuideTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "The castle, out loud";
             });
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card kept its stop");
-            Assert.AreEqual("Hear it", Sheet.Stack.HeadingOf(Player).text, "the new heading is on the open card");
+            Assert.AreEqual("Hear it", Sheet.Stack.HeadingOf(Player).Words, "the new heading is on the open card");
             Assert.AreEqual("The castle, out loud", Player.Title.text);
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "the audio never noticed");
             Assert.AreEqual(position, _audio.Position, 0.01f, "at the same second");
@@ -473,7 +473,7 @@ namespace TileStories.Tests
             yield return Select("lamp");
             yield return OpenFull("lamp");
             var player = Player;
-            Assert.AreEqual("Ouça", Sheet.Stack.HeadingOf(player).text);
+            Assert.AreEqual("Ouça", Sheet.Stack.HeadingOf(player).Words);
             Assert.AreEqual("Legendas", player.CaptionsButton.text);
             yield return CardTestInput.TapInReach(Sheet, player.PlayButton);
             Assert.AreEqual("Pausar", player.PlayButton.tooltip);

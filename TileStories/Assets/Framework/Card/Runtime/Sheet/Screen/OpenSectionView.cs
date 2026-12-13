@@ -9,7 +9,8 @@ namespace TileStories.Card
 {
     // One OPEN section's own parts (_3.3 fourth round, v6's Sections; Look Blocks = Open): what stands before it (the Divider), how it begins
     // (the Start: a tile row with rounded top corners, a wave, or nothing but its tint), its ground's tint (a Fade over its height, or a flat
-    // band), and its eyebrow -- the 28 x 3 rule in its group's colour over the group's name in that colour's words. Every piece is the Look
+    // band), and its eyebrow -- one row: the short rule in its group's colour, then the group's name in that colour's words (DC3 b01, LY2
+    // s02: «— ABOUT»; the App tab's eyebrow role: Premium tracked caps, Playful as written). Every piece is the Look
     // Kit's (Fade, Tile Row, Wave, Strip, Reveal, Drift); this view only resolves the theme's colours by name (repainting on a mode switch)
     // and places them. The section's blocks are the sheet's, after the eyebrow. Plain C#, owned by its SectionSheets.Sheet.
     //   - the Reveal follows the Start row's place: SectionSheets hands its progress up the view on every scroll (Scrolled; 0 as it clears the
@@ -44,7 +45,7 @@ namespace TileStories.Card
         public VisualElement StartWave { get; }
         public VisualElement Eyebrow { get; }
         public VisualElement Rule { get; }
-        public Label Name { get; }
+        public TsText Name { get; }
 
         // What it shows now, for the tests and the look
         public SectionStyleRule.Style Style { get; private set; }
@@ -83,6 +84,8 @@ namespace TileStories.Card
         // Where the ground's tint begins: under the edge (the divider and the start's shape), measured, never written back as a style
         private float _groundTop;
         private string _groupToken;
+        // The label rows of the section's blocks (DC-305): inked in the section's words colour with its name
+        private readonly List<VisualElement> _labels = new();
 
         public OpenSectionView(VisualElement host)
         {
@@ -113,7 +116,7 @@ namespace TileStories.Card
             Edge.Add(StartWave);
             Eyebrow = Part("card-open-section-eyebrow", EyebrowClass);
             Rule = Part("card-open-section-rule", RuleClass);
-            Name = new Label { name = "card-open-section-name", pickingMode = PickingMode.Ignore };
+            Name = new TsText("", "eyebrow") { name = "card-open-section-name", pickingMode = PickingMode.Ignore };
             Name.AddToClassList(NameClass);
             Eyebrow.Add(Rule);
             Eyebrow.Add(Name);
@@ -146,9 +149,9 @@ namespace TileStories.Card
             _tintToken = SectionStyleRule.TintToken(style.Colour, groupColourToken);
             _groupToken = string.IsNullOrEmpty(groupColourToken) ? SectionStyleRule.AccentToken : groupColourToken;
             _textToken = SectionStyleRule.TextOf(string.IsNullOrEmpty(groupColourToken) ? SectionStyleRule.AccentToken : groupColourToken);
-            // - the eyebrow's tracked capitals (UI Toolkit has no text-transform)
-            Name.text = (name ?? "").ToUpperInvariant();
-            Name.style.display = words && Name.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            // - the eyebrow's capitals are the look's (TsText: Premium caps, Playful as written)
+            Name.Words = name ?? "";
+            Name.style.display = words && Name.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 
             string divider = style.Divider;
             bool tiles = divider == CardOptions.SectionDividerAzulejo || divider == CardOptions.SectionDividerOrnament;
@@ -195,6 +198,20 @@ namespace TileStories.Card
 
         public void Stop() => _drift.Stop();
 
+        // The section's blocks' label rows, inked in the same colour as its name (DC-305, LY2 s02: «— ABOUT» and «QUICK FACTS» one colour);
+        // painted now when the colour is known, again on every paint
+        public void InkLabels(IEnumerable<VisualElement> labels)
+        {
+            _labels.Clear();
+            _labels.AddRange(labels);
+            if (_tintToken != null) InkLabels();
+        }
+
+        private void InkLabels()
+        {
+            foreach (var label in _labels) label.style.color = TextColour;
+        }
+
         // The colours from the theme the section sits under (none -- clear -- before it sits under a theme): the tint over the sheet's own colour, the start's and divider's tiles, the
         // eyebrow's rule and words
         private void Paint()
@@ -235,6 +252,7 @@ namespace TileStories.Card
             // - the rule keeps the GROUP's colour whatever Colour tints the start (v6: the eyebrow is the group's)
             Rule.style.backgroundColor = Colour(_groupToken, tint);
             Name.style.color = TextColour;
+            InkLabels();
             ApplyReveal();
         }
 

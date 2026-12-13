@@ -31,7 +31,7 @@ namespace TileStories.Card
         public const string LightClass = "card-section__light";
         public const string OpenClass = "card-section--open";
         public const string FirstOpenClass = "card-section--open-first";
-        // An open section's blocks after its first: a hairline and space above each (v6)
+        // An open section's blocks after its first: space above each (no line since U-DC24, LY2 s02)
         public const string FollowsClass = "card-block-slot--follows";
 
         // One sheet: its element, its shadow part, its opener, its colours, and the blocks it holds now
@@ -224,6 +224,15 @@ namespace TileStories.Card
                 : sheet.Family?.LabelKey != null && _words != null ? _words(sheet.Family.LabelKey) : sheet.Run.Family;
             string shownNow = string.Join("|", style.Start, style.Divider, style.Colour, style.Intensity, style.Motion, style.TintDepth, style.Once,
                 position, colour, name, OpenerWords);
+            var labels = new List<VisualElement>();
+            foreach (var slot in sheet.Slots)
+            {
+                var label = slot.Q(className: "card-block-heading");
+                if (label != null) labels.Add(label);
+                // - a fun fact's own label inside its card («DID YOU KNOW?», LY2 s02) wears the section's colour too
+                labels.AddRange(slot.Query(className: "card-fun__heading").ToList());
+            }
+            sheet.Open.InkLabels(labels);
             if (shownNow == sheet.Shown) return;
             sheet.Shown = shownNow;
             sheet.Open.Show(sheet.Run, style, position, colour, name, DividerImage(style), _context?.ReduceMotion ?? false, OpenerWords);

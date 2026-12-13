@@ -124,7 +124,7 @@ namespace TileStories.Tests
             var view = Sheet.Stack.BoundViews.OfType<ActionsBlockView>().Single(v => Sheet.Stack.SlotOf(v) == Slot(actions));
             CollectionAssert.AreEqual(new[] { BuiltInBlocks.ActionShowOnWall, BuiltInBlocks.ActionOpenBlock, BuiltInBlocks.ActionOpenBlock },
                 view.Actions.Select(a => a.Kind), "every row drawn: both targets are blocks the card scrolls to");
-            Assert.AreEqual(Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.Single(v => Sheet.Stack.SlotOf(v) == Slot(targets[0]))).text,
+            Assert.AreEqual(Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.Single(v => Sheet.Stack.SlotOf(v) == Slot(targets[0]))).Words,
                 OpenBlockButton(actions, targets[0]).Label.text, "a button with no words of its own says its block's heading");
 
             // - the pill row as a visitor sees it, with the Open Block icon (judged item by item in _3.2's step 4 proof)

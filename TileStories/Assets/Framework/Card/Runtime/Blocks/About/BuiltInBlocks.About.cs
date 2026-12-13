@@ -43,6 +43,7 @@ namespace TileStories.Card
         public const string StatusLabelField = "label";
 
         public const string QuickFactsKind = "quick_facts";
+        public const string QuickFactsRows = "rows";
         public const string QuickFactsChips = "chips";
         public const string QuickFactsGrid = "grid_hairline";
         public const string QuickFactsBigNumbers = "big_numbers";
@@ -54,6 +55,10 @@ namespace TileStories.Card
         public const string QuickFactsCategoryNone = "none";
         public const string QuickFactsCategoryOnly = "category";
         public const string QuickFactsCategoryAndLevel = "category_and_level";
+        // Its life line (DC-12, DC-307): a row under the facts with the place's built, lost and today, each a tap to that year
+        public const string QuickFactsLifeField = "life_line";
+        public const string QuickFactsLifeShown = "shown";
+        public const string QuickFactsLifeHidden = "hidden";
 
         public const string RichTextKind = "rich_text";
         public const string RichTextPlain = "plain";
@@ -72,6 +77,8 @@ namespace TileStories.Card
         public const string FunFactTextField = "text";
         // A fact's own heading ("Lost in a day"): what is behind the tap. Blank = the card's "Did you know?" (Card Texts)
         public const string FunFactHeadingField = "heading";
+        // What a tap on a Flip card turns to (DC-308). Blank: the card has nothing behind it, no invitation to tap
+        public const string FunFactBackField = "back";
 
         // The story (_3.3 R14, R17): a page COMPOSED by the wall developer row by row -- titles, paragraphs, quotes, pictures (the element
         // rows of its Page) -- shown on the card as its Preview (capped, faded, the Open Row) and whole in its own page
@@ -317,11 +324,12 @@ namespace TileStories.Card
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindQuickFacts,
             DisplayName = "Quick Facts",
-            Help = "A few short facts at a glance, each a label and a value (Built: 1147). Chips: small pills that wrap. " +
+            Help = "A few short facts at a glance, each a label and a value (Built: 1147). Rows (default): one fact per line, the " +
+                   "label at the start and the value at the end, a thin line under each. Chips: small pills that wrap. " +
                    "Grid Hairline: two columns split by thin lines. Big Numbers: the value large with its label under it, best for " +
                    "numbers and dates. A row with nothing in it is not shown.",
-            Variants = new[] { QuickFactsChips, QuickFactsGrid, QuickFactsBigNumbers },
-            DefaultVariant = QuickFactsGrid,
+            Variants = new[] { QuickFactsRows, QuickFactsChips, QuickFactsGrid, QuickFactsBigNumbers },
+            DefaultVariant = QuickFactsRows,
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
             Fields = new[]
             {
@@ -345,6 +353,17 @@ namespace TileStories.Card
                            "card's language). Category and Level: its hierarchy level after it (Category - Level) -- a level name is often " +
                            "an authoring word a visitor does not need. No (default): the facts alone. The header shows no category.",
                 },
+                new BlockFieldDefinition
+                {
+                    Key = QuickFactsLifeField, Type = BlockFieldType.Choice, Label = "Its Life Line",
+                    Options = new[] { QuickFactsLifeShown, QuickFactsLifeHidden },
+                    OptionLabels = new[] { "Shown", "Hidden" },
+                    ChoiceDefault = QuickFactsLifeShown,
+                    LibraryDefault = true,
+                    Help = "Shown (default): under the facts, the point's life in one line -- built, lost and today, from its Built and " +
+                           "Lost In years (Places > Identity). A tap on a dot takes the wall to that year. A point with neither year shows " +
+                           "no line. Hidden: the facts alone. Empty: the Block Library's default for this kind.",
+                },
             },
         };
 
@@ -356,9 +375,11 @@ namespace TileStories.Card
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindFunFact,
+            OwnLabel = true,
             DisplayName = "Fun Fact",
             Help = "Surprising facts about the point, one small card per fact under its own Heading (empty: the heading of Detail Card > Card Texts). " +
-                   "Flip: the fact is hidden until the visitor taps the card (a tap on the heading hides it again). Postcard: " +
+                   "Flip: the card shows the fact; a fact with a Back invites a tap (Tap to reveal) that turns the card to it, and a " +
+                   "tap on the heading turns it back. Postcard: " +
                    "the fact shown at once on a tilted postcard. " + LongTextHelp,
             Variants = new[] { FunFactFlip, FunFactPostcard },
             DefaultVariant = FunFactFlip,
@@ -378,6 +399,12 @@ namespace TileStories.Card
                                    "Empty: the card's own heading (Detail Card > Card Texts, Did you know?).",
                         },
                         new BlockFieldDefinition { Key = FunFactTextField, Type = BlockFieldType.LocalizedLongText, Label = "Fact", Help = "The fact itself. " + LongTextHelp },
+                        new BlockFieldDefinition
+                        {
+                            Key = FunFactBackField, Type = BlockFieldType.LocalizedLongText, Label = "Back",
+                            Help = "Flip only. What a tap on the card reveals (the surprise behind the fact). Empty: the card shows its fact " +
+                                   "and nothing to tap. " + LongTextHelp,
+                        },
                     },
                 },
             },

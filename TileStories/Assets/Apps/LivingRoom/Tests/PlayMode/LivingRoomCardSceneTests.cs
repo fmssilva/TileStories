@@ -59,7 +59,7 @@ namespace TileStories.LivingRoom.Tests
             Assert.AreEqual(58f, height);
 
             yield return ScrollTo(size);
-            Assert.AreEqual("How big is it?", Sheet.Stack.HeadingOf(size).text, "the authored heading, drawn by the stack");
+            Assert.AreEqual("How big is it?", Sheet.Stack.HeadingOf(size).Words, "the authored heading, drawn by the stack");
             Assert.AreEqual("As tall as almost four phones standing on top of each other.", size.Caption.text, "the authored caption: no word of the view's own");
             Assert.IsTrue(CardTestInput.IsShown(size.Caption, size.Root));
 
@@ -116,7 +116,7 @@ namespace TileStories.LivingRoom.Tests
             yield return OpenFull("lamp");
             var size = SizeView();
             yield return ScrollTo(size);
-            Assert.AreEqual("Qual é o tamanho?", Sheet.Stack.HeadingOf(size).text);
+            Assert.AreEqual("Qual é o tamanho?", Sheet.Stack.HeadingOf(size).Words);
             Assert.AreEqual("T\u00e3o alto como quase quatro telem\u00f3veis empilhados.", size.Caption.text);
             Assert.AreEqual("Telem\u00f3vel", size.ObjectName.text, "the app's Portuguese word under the phone");
             Assert.AreEqual("O painel de azulejos", size.PoiName.text, "the box's label in Portuguese");

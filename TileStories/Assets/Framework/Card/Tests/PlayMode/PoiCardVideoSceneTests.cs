@@ -109,7 +109,7 @@ namespace TileStories.Tests
             Assert.AreEqual(2, Videos.Count, "The Lamp holds two videos");
             var inline = Inline;
             Assert.AreEqual(BuiltInBlocks.VideoInline, inline.Variant);
-            Assert.AreEqual("On film", Sheet.Stack.HeadingOf(inline).text, "the authored heading");
+            Assert.AreEqual("On film", Sheet.Stack.HeadingOf(inline).Words, "the authored heading");
             Assert.AreEqual("0:00 / 0:54", inline.Panel.TimeText.text, "the real clip's length: 54.9 s");
             Assert.AreEqual("lisbon_square_castle_poster", inline.Panel.Poster.Texture.name, "the clip's own poster frame, from the wall's folder");
             Assert.AreEqual(3, inline.Panel.Cues.Count, "the English captions file loaded and parsed (one cue per joined clip)");
@@ -247,8 +247,8 @@ namespace TileStories.Tests
         {
             Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
-            Assert.AreEqual("Em vídeo", Sheet.Stack.HeadingOf(Inline).text);
-            Assert.AreEqual("Capítulo a capítulo", Sheet.Stack.HeadingOf(Teaser).text);
+            Assert.AreEqual("Em vídeo", Sheet.Stack.HeadingOf(Inline).Words);
+            Assert.AreEqual("Capítulo a capítulo", Sheet.Stack.HeadingOf(Teaser).Words);
             Assert.AreEqual("Ecrã inteiro", Inline.Panel.FullScreenButton.tooltip);
             Assert.AreEqual("Legendas", Inline.Panel.CaptionsButton.text);
             // - _3.3 P1b: Per Language media -- the Portuguese card reads the clip's Portuguese captions, not the English file

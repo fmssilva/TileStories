@@ -9346,9 +9346,9 @@ MonoBehaviour:
     - .card-header__title
     - .card-hero__title
     - .card-facts__value
+    - .card-fun__paragraph
     - .card-timeline__date
     - .poi-card-mini__title
-    - .card-block-heading
     - .card-rich__heading
     - .card-story__title
     - .card-text__dropcap

@@ -128,7 +128,7 @@ namespace TileStories.Tests
                 new MediaRecord
                 {
                     id = "m_painting_story", file = file,
-                    regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.52f, 0.3f, 0.1f, 0.22f },
+                    regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.19f, 0.33f, 0.13f, 0.40f },
                         name = new List<ScopeCell> { new ScopeCell("en", "the tower") } } },
                 },
             });

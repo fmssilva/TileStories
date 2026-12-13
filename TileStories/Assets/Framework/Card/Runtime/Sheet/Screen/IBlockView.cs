@@ -4,6 +4,7 @@ using TileStories.Data;
 using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Card
 {
@@ -76,6 +77,8 @@ namespace TileStories.Card
         // Show still pictures instead of motion (card_settings.container.reduce_motion today; the visitor's own setting joins it with _3.3):
         // a header loop shows its poster only
         public bool ReduceMotion;
+        // The wall's one clock (WallTimeHost), null on a wall without time: Quick Facts' life line reads its rule and a dot's tap moves it
+        public TimeState Time;
 
         // Where this card's words are read: the visitor's language and audience
         public WordAt At => new WordAt(Language, Audience);

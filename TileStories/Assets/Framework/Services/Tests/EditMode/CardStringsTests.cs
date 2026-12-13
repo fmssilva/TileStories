@@ -120,7 +120,7 @@ namespace TileStories.Editor.Tests
         public void EveryFrozenKey_ReadsItsFormerEnglishAndPortugueseText()
         {
             var before = ReadBefore();
-            Assert.AreEqual(179, before.words.Count, "precondition: the frozen answers");
+            Assert.AreEqual(183, before.words.Count, "precondition: the frozen answers");
             var kept = before.words.Where(w => !Retired.Contains(w.key)).ToList();
             CollectionAssert.AreEquivalent(CardStrings.Keys.All, kept.Select(w => w.key).ToList(), "the frozen list is the card's keys");
             foreach (string retired in Retired) CollectionAssert.DoesNotContain(CardStrings.Keys.All, retired, retired + " is retired");

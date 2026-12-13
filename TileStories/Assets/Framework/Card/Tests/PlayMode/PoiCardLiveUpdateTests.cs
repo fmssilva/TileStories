@@ -104,12 +104,12 @@ namespace TileStories.Tests
             float scrolled = Sheet.Stack.Scroll.scrollOffset.y;
             Assert.Greater(scrolled, 300f, "precondition: the card is scrolled well down");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First();
-            string before = Sheet.Stack.HeadingOf(facts).text;
+            string before = Sheet.Stack.HeadingOf(facts).Words;
 
             yield return Push(c => SetHeading(LampBlock(c, "quick_facts"), "A live heading"));
 
             var after = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First();
-            Assert.AreEqual("A live heading", Sheet.Stack.HeadingOf(after).text, "the edited heading is on the open card (was '" + before + "')");
+            Assert.AreEqual("A live heading", Sheet.Stack.HeadingOf(after).Words, "the edited heading is on the open card (was '" + before + "')");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the sheet kept its stop");
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 2f, "the stack kept its scroll: the reader is not thrown back to the top");
             Assert.AreEqual("lamp", Card.ShownPoiId, "the same point");
@@ -398,7 +398,7 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.IsOpen, "a live edit never opens a card");
             Assert.IsNull(Card.ShownPoiId);
             yield return OpenFull("lamp");
-            Assert.AreEqual("Heading for later", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).text, "the next open shows the edit");
+            Assert.AreEqual("Heading for later", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).Words, "the next open shows the edit");
         }
 
         [Category("CardSmoke")]

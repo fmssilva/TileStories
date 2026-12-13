@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
             // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 95, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 93, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11, -2 U-DC24 (the open rule on tokens)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,

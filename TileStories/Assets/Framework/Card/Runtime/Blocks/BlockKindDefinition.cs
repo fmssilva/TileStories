@@ -69,6 +69,9 @@ namespace TileStories.Card
         // The CardStrings key of the heading shown when an instance's own heading is empty (null: no heading then), e.g.
         // compare_points' "Side by side"
         public string DefaultHeadingKey;
+        // The kind draws its own label inside its view (fun_fact: each fact's card says "Did you know?"), so the stack's label row shows
+        // only an authored heading, never the kind's name (DC-305)
+        public bool OwnLabel;
         // Whether the kind has something to show for this POI, this block and the wall's POIs (null = always). A block
         // it refuses is skipped (BlockStackBuilder, NotForThisPoint) -- e.g. a status block on a POI without a status
         // never draws an empty ring; a compare block whose other POI is gone or has no status never draws half a pair.

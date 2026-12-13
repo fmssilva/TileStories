@@ -276,6 +276,11 @@ namespace TileStories.Services
             public const string TimeDone = "time_done";
             public const string TimeChip = "time_chip";
             public const string TimeChipBack = "time_chip_back";
+            // - a place's life line in Quick Facts: its label and its three dots ({0}: the year) (WallTime)
+            public const string TimeLife = "tm_life";
+            public const string TimeLifeBuilt = "tm_life_built";
+            public const string TimeLifeFall = "tm_life_fall";
+            public const string TimeLifeToday = "tm_life_today";
             // - the guide: the mascot's name, said in its lines where they write {name} (Guide, TourPlanRule)
             public const string MascotCalled = "mascot_called";
 
@@ -308,7 +313,7 @@ namespace TileStories.Services
                 CompactMeta, CompactOpen, CompactClose, FullViewOpen, SectionOpenerBlock, SectionOpenerBlocks,
                 NavPagerPosition, NavPagerPrevious, NavPagerNext,
                 NavFacetUpTo, NavFacetNoHeadphones, NavFacetNoCamera, NavFacetNoNetwork, NavFacetClear,
-                TimeOpen, TimeHome, TimeDone, TimeChip, TimeChipBack, MascotCalled,
+                TimeOpen, TimeHome, TimeDone, TimeChip, TimeChipBack, TimeLife, TimeLifeBuilt, TimeLifeFall, TimeLifeToday, MascotCalled,
             };
         }
 

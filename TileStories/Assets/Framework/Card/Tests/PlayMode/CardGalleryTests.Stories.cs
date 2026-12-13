@@ -235,7 +235,7 @@ namespace TileStories.Tests
             entry.WallSetup(wall);
             var look = MarkerVisualSettings.Resolve(wall, null);
             var pois = new[] { CardGalleryDefinitions.Poi(entry), wall.pois.Single(p => p.id == CardGalleryDefinitions.CompareOtherId) };
-            Assert.AreEqual("Side by side", _harness.Sheet.Stack.HeadingOf(compare).text, "no heading written: the kind's default heading from the card strings (6C)");
+            Assert.AreEqual("Side by side", _harness.Sheet.Stack.HeadingOf(compare).Words, "no heading written: the kind's default heading from the card strings (6C)");
             for (int i = 0; i < 2; i++)
             {
                 var side = compare.Sides[i];

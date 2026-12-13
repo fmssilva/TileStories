@@ -123,5 +123,26 @@ namespace TileStories.Editor.Tests
 
         // The Lab's three-decimal rounding of a sweep's position
         private static double TimeMath3(double v) => System.Math.Round(v * 1000, System.MidpointRounding.AwayFromZero) / 1000;
+
+        // A beat with no one listening (the wall's runner has none): the sweep passes it and arrives. As painted from the quake home
+        // over a place lost in 1755 (the LivingRoom painting) once froze the Editor: the beat index moved inside `Beat?.Invoke(...)`
+        [Test]
+        public void ABeatWithNoListener_IsPassed_TheSweepArrives()
+        {
+            var quiet = new TimeSweepRunner(_state, () => _now, () => new[] { new PlaceTimeFacts("painting", new[] { 1500 }, 1755, "gone", -1, 0) }, () => _motion);
+            int quake = TimeRule.StopIndex(_state.Rule.YearsAxis, "quake");
+            _state.SetTime(LabWallTimeFixture.YearsId, quake, TimeMover.Visitor);
+            int done = 0;
+            quiet.Run(LabWallTimeFixture.YearsId, _home, TimeMover.Home, () => done++);
+            Assert.AreEqual(new[] { 1755.0 }, quiet.Sweep.Events.Select(e => e.Year).ToArray(), "precondition: one beat, its Lost year");
+            for (int i = 0; i < 500 && quiet.Running; i++)
+            {
+                _now += 0.02;
+                quiet.Tick();
+            }
+            Assert.IsFalse(quiet.Running, "it arrives");
+            Assert.AreEqual(_home, Years, 1e-9);
+            Assert.AreEqual(1, done);
+        }
     }
 }

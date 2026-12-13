@@ -27,7 +27,7 @@ namespace TileStories.Tests
             var strip = locators[0];
             var places = WallAxisRule.Places(FindHost.Of(Session).SearchPois);
             Assert.AreEqual(FindHost.Of(Session).SearchPois.Count - 1, strip.Dots.Count, "a dot per other running POI");
-            Assert.AreEqual("On this wall", Sheet.Stack.HeadingOf(strip).text, "no heading written: the default");
+            Assert.AreEqual("On this wall", Sheet.Stack.HeadingOf(strip).Words, "no heading written: the default");
             float min = places.Along.Min(), max = places.Along.Max();
             Assert.AreEqual((places.Along[places.IndexOf("lamp")] - min) / (max - min), strip.SelfShare, 1e-4f, "The Lamp at its place by the one rule");
             var viewer = Session.MarkerSpawnRoot.InverseTransformPoint(Camera.main.transform.position);
@@ -38,7 +38,7 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_WallLocator_Strip");
 
             var neighbours = locators[1];
-            Assert.AreEqual("Next to it on the wall", Sheet.Stack.HeadingOf(neighbours).text);
+            Assert.AreEqual("Next to it on the wall", Sheet.Stack.HeadingOf(neighbours).Words);
             // - the nearest running place on each side by the one rule (WallAxisRule; its ties go by id): the running wall decides, never a
             //   fixed name (the dev test places leave the running wall unless switched on, U-DC2, and turn its axis)
             var (left, right) = places.NeighboursOf("lamp");
@@ -86,7 +86,7 @@ namespace TileStories.Tests
             Assert.AreEqual("castle_map", map.Map.Texture?.name, "the street map from the wall's media folder");
             Assert.AreEqual("38.71390, -9.13340", map.Coordinates.text, "the castle's coordinates");
             Assert.AreEqual(BackgroundSizeType.Contain, map.Map.Picture.resolvedStyle.backgroundSize.sizeType, "the map shows whole (a crop could hide the pin)");
-            Assert.AreEqual("Where it is today", Sheet.Stack.HeadingOf(map).text);
+            Assert.AreEqual("Where it is today", Sheet.Stack.HeadingOf(map).Words);
             yield return CardTestInput.TapInReach(Sheet, map.Directions);
             yield return null;
             var authored = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.TodayMapKind)
@@ -110,7 +110,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Como chegar", bridge.Directions.text);
             Assert.AreEqual("Na parede", bridge.ThenLabel.text);
             Assert.AreEqual("Hoje", bridge.NowLabel.text);
-            Assert.AreEqual("Do painel a hoje", Sheet.Stack.HeadingOf(bridge).text, "the wall's Portuguese heading");
+            Assert.AreEqual("Do painel a hoje", Sheet.Stack.HeadingOf(bridge).Words, "the wall's Portuguese heading");
         }
 
         // The ids one real tap makes the selection bus announce (the event a marker tap raises), tapping `target` on its panel
@@ -136,7 +136,7 @@ namespace TileStories.Tests
             var blocks = Sheet.Stack.BoundViews.OfType<RelatedBlockView>().ToList();
             Assert.AreEqual(2, blocks.Count, "carousel and next_along_wall");
             var carousel = blocks[0];
-            Assert.AreEqual("Also worth seeing", Sheet.Stack.HeadingOf(carousel).text, "the heading written for it");
+            Assert.AreEqual("Also worth seeing", Sheet.Stack.HeadingOf(carousel).Words, "the heading written for it");
             CollectionAssert.AreEqual(new[] { "lamp_military", "lamp_religious", "lamp_residential" }, carousel.Cards.Select(c => c.PoiId).ToList(),
                 "the Points, in the order written");
             var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
@@ -165,7 +165,7 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp");
             var next = Sheet.Stack.BoundViews.OfType<RelatedBlockView>().Last();
-            Assert.AreEqual("Related", Sheet.Stack.HeadingOf(next).text, "no heading written: the default");
+            Assert.AreEqual("Related", Sheet.Stack.HeadingOf(next).Words, "no heading written: the default");
             var wall = FindHost.Of(Session).SearchPois;
             var lamp = wall.First(p => p.id == "lamp");
             var places = WallAxisRule.Places(wall);

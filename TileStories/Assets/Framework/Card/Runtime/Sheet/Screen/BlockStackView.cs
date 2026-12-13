@@ -11,9 +11,9 @@ namespace TileStories.Card
     // destroys a view per tap (work plan performance rule 2). Each bound view gets its own ScopedMediaSource over
     // the card's media source: it loads lazily in Bind, and the stack releases the whole scope on unbind. Once the
     // visitor scrolls the hero's title away, the pinned bar shows the title (HeroRule.BarShowsTitle; the bar never changes size). Every
-    // block sits in a SLOT: the common heading
-    // (BlockKindDefinition.HeadingField, or the kind's DefaultHeadingKey) above the view's root, and the one block gap
-    // (--ts-block-gap) under it -- the stack draws both, so every kind has the same heading look and rhythm. The header's hero
+    // block sits in a SLOT: the block's LABEL ROW (DC-11, CA-08, DC-305: the App tab's eyebrow in small caps, the section's colour; its
+    // words the block's own heading, else the kind's DefaultHeadingKey, else its visitor name) above the view's root, and the one block gap
+    // (--ts-block-gap) under it -- the stack draws both, so every kind has the same label look and rhythm. The header's hero
     // (HeaderBlockView.HeroPart: the picture or the plate) opens the scroll, above the first block; the scroll drives its motion, and the
     // stack binds the card's action into its foot (HeroActionsRule: a second view of the sticky Actions block).
     // A block whose display is Expandable (_3.2 step 12, BlockDisplayRule.ShowsCompact) sits in its slot as a COMPACT ROW (CompactRowView,
@@ -65,7 +65,7 @@ namespace TileStories.Card
         private sealed class Slot
         {
             public VisualElement Root;
-            public Label Heading;
+            public TsText Heading;
             public CompactRowView Row;
             // The instance key of the block the slot holds now (what a compact row's taps act on)
             public string Key;
@@ -185,12 +185,12 @@ namespace TileStories.Card
             }
         }
 
-        // The heading drawn above a bound view (hidden when it has no text)
-        public Label HeadingOf(IBlockView view) => BoundOf(view)?.Slot.Heading;
+        // The label row drawn above a bound view (hidden when it has no words); its Words are as written, its text the look's capitals
+        public TsText HeadingOf(IBlockView view) => BoundOf(view)?.Slot.Heading;
 
         // The words drawn above the block with this instance key: its own heading, else its kind's default -- "" when it shows none
         // or no such block is bound. What a navigation element that names a block (Up next) says, so it reads what the visitor will see
-        public string HeadingOfBlock(string blockKey) => BoundOf(blockKey)?.Slot.Heading.text ?? "";
+        public string HeadingOfBlock(string blockKey) => BoundOf(blockKey)?.Slot.Heading.Words ?? "";
 
         // The stack entry (kind, instance, look) of the block with this instance key; false when no such block is bound: what a block
         // that lists OTHER blocks of the card reads them from (nav_contents' Reading Time, its clip lengths), and what the full view binds
@@ -453,8 +453,10 @@ namespace TileStories.Card
                 //   same call the card's navigation model asks (NavOntologyRule), so a hidden block is never a nav target
                 b.Waits = NavOntologyRule.WaitsToBeRevealed(entry, IsRevealed);
                 ApplyDisplay(b);
-                b.Slot.Heading.text = HeadingWords(entry, context);
-                b.Slot.Heading.EnableInClassList("card-block-heading--empty", b.Slot.Heading.text.Length == 0);
+                b.Slot.Heading.Words = HeadingWords(entry, context);
+                // - a pooled label forgets the section colour it was inked in (an open section inks it again, SectionSheets)
+                b.Slot.Heading.style.color = StyleKeyword.Null;
+                b.Slot.Heading.EnableInClassList("card-block-heading--empty", b.Slot.Heading.Words.Length == 0);
                 // - a composed block draws its own title (the title IS its heading, _3.3 S2b): the words stay for navigation, unseen
                 b.Slot.Heading.EnableInClassList(OwnTitleClass, BlockSurfaces.Composes(entry.Definition));
                 var parent = header ? HeaderSlot
@@ -513,13 +515,14 @@ namespace TileStories.Card
         private static void ApplyDisplay(Bound b) =>
             b.Slot.Root.style.display = b.Waits || b.Parked ? DisplayStyle.None : DisplayStyle.Flex;
 
-        // The words the stack draws over a block: its own heading, else its kind's default heading
+        // The words of a block's label row: its own heading, else its kind's default heading, else the kind's visitor name (the Lab's
+        // label Auto, DC-305) -- none for a kind that labels itself inside its view (OwnLabel)
         private static string HeadingWords(BlockStackBuilder.Entry entry, BlockBindContext context)
         {
             string heading = new BlockFieldReader(entry.Instance, context.At).Text(BlockKindDefinition.HeadingField);
-            if (heading.Length == 0 && entry.Definition.DefaultHeadingKey != null && context.Strings != null)
-                heading = context.Strings.Get(entry.Definition.DefaultHeadingKey);
-            return heading;
+            if (heading.Length > 0 || entry.Definition.OwnLabel || context.Strings == null) return heading;
+            string key = entry.Definition.DefaultHeadingKey ?? entry.Definition.LabelKey;
+            return key != null ? context.Strings.Get(key) : "";
         }
 
         // A block drawn whole: a slot with its heading and a view from the pool, bound through its own media scope
@@ -705,7 +708,7 @@ namespace TileStories.Card
         {
             var pool = compact ? _compactSlots : _slots;
             if (pool.Count > 0) return pool.Pop();
-            var slot = new Slot { Root = new VisualElement(), Heading = new Label() };
+            var slot = new Slot { Root = new VisualElement(), Heading = new TsText("", "eyebrow") };
             slot.Root.AddToClassList("card-block-slot");
             slot.Heading.AddToClassList("card-block-heading");
             BlockFrame.Build(slot.Root);

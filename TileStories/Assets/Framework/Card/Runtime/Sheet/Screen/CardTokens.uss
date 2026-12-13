@@ -117,8 +117,6 @@
     --ts-open-section-top-first: 40px;
     --ts-open-section-foot: 56px;
     --ts-open-block-gap: 24px;
-    --ts-open-rule-width: 28px;
-    --ts-open-rule-height: 3px;
     --ts-open-tile: 24px;
     --ts-open-tile-radius: 24px;
     --ts-open-wave: 30px;

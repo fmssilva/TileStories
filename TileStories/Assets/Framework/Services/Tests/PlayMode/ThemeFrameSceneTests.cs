@@ -154,13 +154,13 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, quiet.Q(className: BlockFrame.RimClass).resolvedStyle.display, "quiet: no rim band");
                 Assert.AreEqual(DisplayStyle.None, quiet.Q(className: BlockFrame.ShadowClass).resolvedStyle.display, "quiet: no shadow");
                 Assert.AreEqual(normal.resolvedStyle.borderTopWidth, quiet.resolvedStyle.borderTopWidth, "quiet keeps the hairline edge");
-                Assert.Less(quiet.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
-                    normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "quiet: a smaller title");
+                Assert.LessOrEqual(quiet.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
+                    normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "quiet: never a larger label (DC-305: the label row is the eyebrow, the smallest size)");
                 Color deep = default;
                 Assert.IsTrue(ThemeController.TryResolverFor(featured, out var theme) && theme.TryColour("--ts-elevation-2", out deep), "precondition: the theme's deeper shadow");
                 Assert.AreEqual(deep, featured.Q(className: BlockFrame.ShadowClass).resolvedStyle.unityBackgroundImageTintColor, "featured: the deeper shadow");
                 Assert.Greater(featured.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize,
-                    normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "featured: a larger title");
+                    normal.Q<Label>(className: "card-block-heading").resolvedStyle.fontSize, "featured: a larger label");
                 // - an unknown value reads as normal (the first option), never as no frame
                 sources.emphasis = "loud";
                 Card.Rebind();

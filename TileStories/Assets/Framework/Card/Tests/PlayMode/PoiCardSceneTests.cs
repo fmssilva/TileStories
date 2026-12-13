@@ -319,25 +319,25 @@ namespace TileStories.Tests
             Assert.AreEqual("Governo Real", facts.Facts[0].Value.text, "the category in the card's language");
         }
 
+        // On the path the ✕ is named for the base it returns to (NB-71, NB-93: «Back to Home», U-AP1b), whatever the card's language
+        // or the wall's Card Texts; the card's own Close word (framework English, Portuguese) stays in the string table for off the path
         [UnityTest]
-        public IEnumerator TheCloseButton_IsNamedFromTheStringTable_InTheCardsLanguage_AndTheWallsCardTextsWin()
+        public IEnumerator TheCloseButton_OnThePath_IsNamedForItsBase_TheCardsCloseWordStaysInTheTable()
         {
             Assert.IsTrue(AppWords.Table.Has(CardStrings.Keys.Close), "the app's word table holds the framework's word files");
+            Assert.AreEqual("Close", new CardStrings(AppWords.Table, "en").Get(CardStrings.Keys.Close), "framework English");
+            Assert.AreEqual("Fechar", new CardStrings(AppWords.Table, "pt").Get(CardStrings.Keys.Close), "framework Portuguese");
             yield return Select("lamp");
             Assert.AreEqual("", Sheet.CloseButton.text, "no words on it: the mark says it");
             Assert.AreEqual(CardIcons.Shape.Close, Sheet.CloseGlyph.Kind, "the X is a drawn mark (v5)");
             Assert.IsTrue(Sheet.CloseButton.Contains(Sheet.CloseGlyph), "drawn on the button");
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "framework English");
+            Assert.AreEqual(AppWords.Get("path_close_main"), Sheet.CloseButton.tooltip, "on the path: «Back to Home»");
 
             SelectionEventBus.Clear();
             Session.Config.langs = WallLanguageRule.Of("pt", "en");
-            yield return Select("lamp");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "framework Portuguese for a Portuguese card");
-
-            SelectionEventBus.Clear();
             LiveSettings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("pt", "Sair") } });
             yield return Select("lamp");
-            Assert.AreEqual("Sair", Sheet.CloseButton.tooltip, "the wall's Card Texts wording wins");
+            Assert.AreEqual(AppWords.Get("path_close_main"), Sheet.CloseButton.tooltip, "the base's words, not the card's Close");
         }
 
         // Open `poiId` at full and wait for the layout
@@ -414,9 +414,10 @@ namespace TileStories.Tests
                 var block = stackOrder[i].Instance;
                 BlockRegistry.Shared.TryGet(block.kind, out var definition);
                 string authored = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
-                string expected = authored.Length > 0 ? authored : definition.DefaultHeadingKey != null ? strings.Get(definition.DefaultHeadingKey) : "";
+                // - DC-305: its own heading, else the kind's default heading, else its visitor name; a kind with its own label none
+                string expected = authored.Length > 0 ? authored : definition.OwnLabel ? "" : strings.Get(definition.DefaultHeadingKey ?? definition.LabelKey);
                 var heading = stack.HeadingOf(views[i]);
-                Assert.AreEqual(expected, heading.text, block.kind + " #" + i);
+                Assert.AreEqual(expected, heading.Words, block.kind + " #" + i);
                 var slot = stack.SlotOf(views[i]);
                 if (expected.Length > 0)
                 {
@@ -432,15 +433,15 @@ namespace TileStories.Tests
             }
             Assert.AreEqual(CardTestInput.TokenPx("--ts-block-gap"), gap, onePixel + 0.01f, "the gap is --ts-block-gap (the theme), snapped to a screen pixel");
             Assert.GreaterOrEqual(headed, 20, "most blocks carry a heading on the fixture (not vacuous)");
-            Assert.AreEqual("How it stands today", stack.HeadingOf(views[1]).text, "the first authored heading, word for word");
-            Assert.AreEqual("Side by side", stack.HeadingOf(views.OfType<ComparePointsBlockView>().Single()).text, "compare: no heading written, its default");
+            Assert.AreEqual("How it stands today", stack.HeadingOf(views[1]).Words, "the first authored heading, word for word");
+            Assert.AreEqual("Side by side", stack.HeadingOf(views.OfType<ComparePointsBlockView>().Single()).Words, "compare: no heading written, its default");
             yield return Capture("Card_Lamp_Full_Headings");
 
             SelectionEventBus.Clear();
             Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
-            Assert.AreEqual("Como está hoje", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews[1]).text, "the Portuguese heading");
-            Assert.AreEqual("Lado a lado", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<ComparePointsBlockView>().Single()).text,
+            Assert.AreEqual("Como está hoje", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews[1]).Words, "the Portuguese heading");
+            Assert.AreEqual("Lado a lado", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<ComparePointsBlockView>().Single()).Words,
                 "the default heading in Portuguese");
         }
 

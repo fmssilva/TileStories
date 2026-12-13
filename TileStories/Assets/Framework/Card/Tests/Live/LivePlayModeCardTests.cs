@@ -208,7 +208,7 @@ namespace TileStories.Editor.Tests
                 Assert.Greater(scrolled, 300f, "precondition: the card is scrolled well down");
                 int blocksBefore = sheet.Stack.BoundViews.Count;
                 string closeBefore = sheet.CloseButton.tooltip;
-                string headingBefore = sheet.Stack.HeadingOf(mapView).text;
+                string headingBefore = sheet.Stack.HeadingOf(mapView).Words;
                 yield return Shot("LiveEdit_1_before");
 
                 // - the window the developer edits in: the shipped config (what the scene runs), 8.3 Texts check open
@@ -244,8 +244,8 @@ namespace TileStories.Editor.Tests
                 yield return ScrollWindowTo("Block field heading en#" + mapIndex);
                 yield return _window.ReplaceText("Block field heading en#" + mapIndex, "Live heading");
                 yield return _window.ClickAway();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text == "Live heading", 10);
-                Assert.AreEqual("Live heading", sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text,
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words == "Live heading", 10);
+                Assert.AreEqual("Live heading", sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words,
                     "the typed heading reached the open card (" + headingBefore + " -> Live heading)");
                 yield return Shot("LiveEdit_2_typed_heading");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the stop is kept");
@@ -287,8 +287,8 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.BoundViews.Count == blocksBefore, 10);
                 Assert.AreEqual(blocksBefore, sheet.Stack.BoundViews.Count, "Ctrl+Z: the added block is gone from the open card");
                 yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text == headingBefore, 10);
-                Assert.AreEqual(headingBefore, sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text, "Ctrl+Z: the old heading is back");
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words == headingBefore, 10);
+                Assert.AreEqual(headingBefore, sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words, "Ctrl+Z: the old heading is back");
                 yield return _window.PressUndo();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.CloseButton.tooltip == closeBefore, 10);
                 Assert.AreEqual(closeBefore, sheet.CloseButton.tooltip, "Ctrl+Z: the framework's wording is back on the close button");

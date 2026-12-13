@@ -194,8 +194,9 @@ namespace TileStories.Tests
             var definition = BlockRegistry.Shared.TryGet(entry.Kind, out var d) ? d : null;
             string expected = CardGalleryDefinitions.HasHeading(entry)
                 ? CardGalleryDefinitions.HeadingFor(entry.Kind)
-                : definition?.DefaultHeadingKey != null ? new CardStrings(harness.Words, harness.Language, harness.Audience).Get(definition.DefaultHeadingKey) : "";
-            Assert.AreEqual(expected, heading.text, entry.Name + ": the heading the stack draws");
+                : definition == null || definition.OwnLabel ? ""
+                : new CardStrings(harness.Words, harness.Language, harness.Audience).Get(definition.DefaultHeadingKey ?? definition.LabelKey);
+            Assert.AreEqual(expected, heading.Words, entry.Name + ": the label the stack draws (DC-305: its own heading, else the kind's)");
             // - a composed block draws its own title (_3.3 S2b): its slot heading keeps the words for navigation and is never drawn
             if (expected.Length > 0 && BlockSurfaces.Composes(definition))
                 Assert.IsFalse(CardTestInput.IsShown(heading, slot), entry.Name + ": a composed block's own title is its heading: the slot's is not drawn");
