@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
             var set = AppScreens.Build();
             CollectionAssert.IsEmpty(set.Problems());
             CollectionAssert.AreEqual(new[] { "start", "main", "explore", "you" }, set.Screens.All.Select(s => s.Key).ToList());
-            CollectionAssert.AreEqual(new[] { "settings", "menu" }, set.Overlays.All.Select(o => o.Key).ToList());
+            CollectionAssert.AreEqual(new[] { "settings", "path", "menu" }, set.Overlays.All.Select(o => o.Key).ToList());
             Assert.IsTrue(set.Overlays.Find("settings").HidesChrome, "Settings covers the main screen's chrome");
         }
 
@@ -143,6 +143,36 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(NotComposed<OverlayRegistry, OverlayDef>(Registers<OverlayRegistry>(), set.Overlays), "an overlay AppScreens.Build never calls");
             var planted = new List<(string, Action<ScreenRegistry>)> { ("GeoRegistrations", r => r.Register(new ScreenDef("city", "The city", "", "Geo"))) };
             CollectionAssert.AreEqual(new[] { "GeoRegistrations: city" }, NotComposed<ScreenRegistry, ScreenDef>(planted, set.Screens));
+        }
+
+        // AP1b: PathChanged once per change of the path or of its list (a head redraws), never for a stop; the crumb names its base's key
+        // (✕'s name); a row's picture from PictureOf
+        [Test]
+        public void PathChanged_OncePerPathChange_BaseKeyAndPictures()
+        {
+            var router = new AppRouter(AppScreens.Build()) { PictureOf = a => a == "poi:a" ? "pics/a.jpg" : "" };
+            int changed = 0;
+            router.PathChanged += () => changed++;
+            router.Go("main", RouterRule.Half, true);
+            Assert.AreEqual(0, changed, "a base: no path change");
+            router.Visit("poi:a", "card", start: true);
+            Assert.AreEqual(1, changed, "a page visited");
+            router.Keep("poi:a", null);
+            Assert.AreEqual(1, changed, "a state kept: the path is the same");
+            router.Visit("poi:a/b:k", "block");
+            Assert.AreEqual(2, changed);
+            Assert.AreEqual("main", router.Crumb().BaseKey, "the base's key: path_close_main");
+            Assert.AreEqual(new[] { "", "pics/a.jpg" }, router.List().Select(r => r.Picture).ToArray());
+            router.Open(PathList.Overlay);
+            Assert.AreEqual(3, changed, "the list opened");
+            router.SheetTo(RouterRule.Full);
+            Assert.AreEqual(3, changed, "a stop is no path change");
+            router.Back();
+            Assert.AreEqual(4, changed, "Back closed the list first");
+            Assert.AreEqual("poi:a/b:k", router.Here);
+            router.ClosePath();
+            Assert.AreEqual(5, changed, "✕: the path emptied");
+            Assert.IsNull(router.Crumb());
         }
     }
 }

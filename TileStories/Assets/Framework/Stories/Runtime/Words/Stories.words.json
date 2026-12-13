@@ -539,7 +539,7 @@
       "key": "st_back",
       "owner": "gt:stories",
       "where": "Stories (round B3, _4.9 §5): the end's chip: back to the wall (the story ends).",
-      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "cells": [{"key": "en", "value": "Back to Home"}, {"key": "pt", "value": "Voltar ao Início"}],
       "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
     },
     {

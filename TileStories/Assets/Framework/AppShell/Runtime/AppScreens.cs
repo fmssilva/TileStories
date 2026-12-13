@@ -44,6 +44,8 @@ namespace TileStories.AppShell
         {
             Current = Build();
             Router = new AppRouter(Current);
+            // - the path's list shows each card page's picture (the card's places, read when the list opens)
+            Router.PictureOf = address => TileStories.Card.CardPath.PictureOf(address, UnityEngine.Object.FindFirstObjectByType<TileStories.Card.PoiCardHost>()?.Places);
             ScreenRouter.Use(Router);
         }
 

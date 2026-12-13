@@ -177,7 +177,6 @@ namespace TileStories.Editor
                 Item(row, BlockSurfaces.EmphasisKey).value = ElementOptions.OneOf(wall.open_row_emphasis, ElementOptions.OpenRowEmphases);
             else if (component == ElementOptions.ComponentPageChrome)
             {
-                Item(row, BlockSurfaces.BreadcrumbKey).value = wall.page_chrome_breadcrumb ? ElementOptions.ChromeShown : ElementOptions.ChromeHidden;
                 Item(row, BlockSurfaces.PrevNextKey).value = wall.page_chrome_prev_next ? ElementOptions.ChromeShown : ElementOptions.ChromeHidden;
             }
         }

@@ -14,9 +14,8 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // The Page Chrome and the edge-to-edge block page (_3.3 S2c) on the REAL LivingRoomScene with real input.
-    // Phase A -- the top bar on its own, a title short and long and very long, English and Portuguese, light and dark, at the run's 390 pt frame:
-    //   one line whatever the title (every part on the Back arrow's row, nothing past the row's edges), the part that gives way first is the
-    //   MIDDLE one, then the point's, the page's own name last and bold; text >= 7:1 on the page; the Back arrow a whole target (44 pt)
+    // Phase A -- the page's head on its own (AP1b), a name short and long and very long, English and Portuguese, light and dark, at the run's
+    //   390 pt frame: ✕ left, the title bold on ONE line (an ellipsis cuts it), ‹ right; text >= 7:1 on the page; both whole round targets
     // Phase B -- The Painting's story page: a real tap on Back returns to the card at its stop and scroll; real taps on the foot's Previous /
     //   Next cards turn the page and the cards name the neighbours; the hero picture's left and right PIXELS are the phone's edges while the
     //   text keeps its 16 pt gutter; another block's page (the gallery) wears the same chrome; The Painting's story video plays in place
@@ -85,101 +84,53 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // ---------------- Phase A: the top bar on its own ----------------
+        // ---------------- Phase A: the page's head on its own ----------------
 
-        private const string ShortPoint = "Gate";
-        private const string LongPoint = "Ribeira Palace of the Kings and the Court at the Terreiro do Paco";
-        private const string VeryLongPoint = "The Royal Palace of the Ribeira, the Kings' Court and the Opera House at the Terreiro do Paco beside the River Tagus";
+        private const string ShortName = "A block";
+        private const string LongName = "Two hundred and fifty years of the Ribeira Palace by the river";
+        private const string VeryLongName = "The Royal Palace of the Ribeira, the Kings' Court and the Opera House at the Terreiro do Paco beside the River Tagus";
 
         private static float Natural(Label label, string text) =>
             Mathf.Ceil(label.MeasureTextSize(text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x) + 1f;
 
-        // The bar opened by the takeover itself on a title / section / page name, as a block page would
-        private void OpenBar(string point, string section, string name, PageChromeChoice? chrome = null)
+        // The head opened by the takeover itself on a page name, as a block page would
+        private void OpenBar(string name)
         {
             var context = Sheet.Context;
-            Sheet.Takeover.Open(point, _ => name, 1, 0, context.Media, (t, c, m, p) => { }, context.Strings, null, null, chrome);
-            if (section != null) Sheet.Takeover.ShowSection(section);
+            Sheet.Takeover.Open(_ => name, 1, 0, context.Media, (t, c, m, p) => { }, context.Strings);
         }
 
+        // AP1b (MD-95): ✕ at the left, the page's name as the title on ONE line (cut with an ellipsis), ‹ at the right; text >= 7:1 on the
+        // page; both buttons whole round targets that draw no word
         [UnityTest]
-        [TestCase("en", "light", ShortPoint, ExpectedResult = null)]
-        [TestCase("pt", "dark", LongPoint, ExpectedResult = null)]
-        [TestCase("en", "dark", VeryLongPoint, ExpectedResult = null)]
-        public IEnumerator TheTopBar_IsOneLine_TheMiddlePartGivesWayFirst_TheNameLastAndBold_Readable_ABigTarget(string language, string mode, string point)
+        [TestCase("en", "light", ShortName, ExpectedResult = null)]
+        [TestCase("pt", "dark", LongName, ExpectedResult = null)]
+        [TestCase("en", "dark", VeryLongName, ExpectedResult = null)]
+        public IEnumerator ThePageHead_CloseLeft_TitleOnOneLine_BackRight_Readable_BigTargets(string language, string mode, string name)
         {
             yield return Open(language, mode);
-            string section = language == "en" ? "Stories and people from the whole history of the river front" : "Historias e pessoas de toda a historia da frente ribeirinha";
-            string name = language == "en" ? "Two hundred and fifty years by the river" : "Duzentos e cinquenta anos junto ao rio";
-            OpenBar(point, section, name);
+            OpenBar(name);
             yield return CardTestInput.Settle(0.2f);
             var bar = Sheet.Takeover.Bar;
             Assert.IsTrue(Sheet.Takeover.IsOpen, "precondition: the full view is open");
-            Assert.AreEqual(bar.Crumb.worldBound.width, bar.Crumb.layout.width, 1f, "precondition: the bar is laid out at the run's frame");
-            float room = bar.Crumb.layout.width;
-            Assert.Greater(room, 100f, "precondition: the breadcrumb has room to measure against");
-
-            // - ONE line: every visible part on the Back arrow's row, the row no taller than the arrow's target, nothing past the row's edges
-            var parts = new VisualElement[] { bar.Point, bar.Section, bar.Name };
-            foreach (var part in parts)
+            Assert.AreEqual(name, Sheet.Takeover.TitleText, "the title is the page's name");
+            Assert.Less(bar.Close.worldBound.xMax, bar.Title.worldBound.xMin + 0.5f, "✕ at the left of the title");
+            Assert.Less(bar.Title.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "‹ at the right of the title");
+            Assert.AreEqual(bar.Close.worldBound.center.y, bar.Back.worldBound.center.y, 1f, "✕ and ‹ on one row");
+            float line = bar.Title.MeasureTextSize("Ag", 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).y;
+            Assert.LessOrEqual(bar.Title.layout.height, line + 1f, "ONE line whatever the name");
+            if (Natural(bar.Title, name) > bar.Title.layout.width + 0.5f)
+                Assert.AreEqual(TextOverflow.Ellipsis, bar.Title.resolvedStyle.textOverflow, "a long name is cut with an ellipsis");
+            Assert.AreEqual(FontStyle.Bold, bar.Title.resolvedStyle.unityFontStyleAndWeight, "the title is bold");
+            Assert.GreaterOrEqual(CardTestInput.Contrast(bar.Title.resolvedStyle.color, CardTestInput.EffectiveBackground(bar.Title)), 7f, "title >= 7:1 on the page");
+            foreach (var button in new[] { bar.Close, bar.Back })
             {
-                Assert.IsTrue(part.resolvedStyle.display != DisplayStyle.None, "all three parts are there");
-                Assert.AreEqual(bar.Back.worldBound.center.y, part.worldBound.center.y, 2f, part.name + " sits on the Back arrow's line");
-                Assert.GreaterOrEqual(part.worldBound.xMin, bar.Crumb.worldBound.xMin - 0.5f, "nothing past the row's left edge");
-                Assert.LessOrEqual(part.worldBound.xMax, bar.Crumb.worldBound.xMax + 0.5f, "nothing past the row's right edge");
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(button.worldBound.width, button.worldBound.height), button.name + " is a whole target (>= 44)");
+                Assert.AreEqual(button.worldBound.width, button.worldBound.height, 0.5f, button.name + " round: as wide as tall");
+                Assert.AreEqual("", button.text, button.name + " draws no word");
             }
-            Assert.LessOrEqual(bar.Crumb.layout.height, bar.Back.layout.height + 1f, "one line: the row is no taller than the arrow's target");
-
-            // - who gave way: the widths are what the rule says for the measured words, and the ORDER holds
-            float arrows = bar.Crumb.Query(className: "ts-page-bar__arrow").ToList().Sum(a => a.layout.width + a.resolvedStyle.marginLeft + a.resolvedStyle.marginRight);
-            float pad = bar.Section.resolvedStyle.paddingLeft + bar.Section.resolvedStyle.paddingRight;
-            var natural = new[] { Natural(bar.Point, point), Mathf.Max(Natural(bar.SectionWords, section) + pad, bar.Section.resolvedStyle.minWidth.value), Natural(bar.Name, name) };
-            float ellipsis = Natural(bar.Point, "...");
-            float total = natural.Sum();
-            var wide = parts.Select(p => p.layout.width).ToArray();
-            if (total + arrows <= room + 0.5f)
-                for (int i = 0; i < 3; i++) Assert.AreEqual(natural[i], wide[i], 1.5f, "it fits: part " + i + " whole");
-            else
-            {
-                Assert.LessOrEqual(wide.Sum() + arrows, room + 1.5f, "it was cut to the room");
-                Assert.Less(wide[PageCrumbFitRule.Section], natural[PageCrumbFitRule.Section], "the MIDDLE part is cut");
-                if (wide[PageCrumbFitRule.Point] < natural[PageCrumbFitRule.Point] - 1.5f)
-                    Assert.AreEqual(Mathf.Max(ellipsis + pad, bar.Section.resolvedStyle.minWidth.value), wide[PageCrumbFitRule.Section], 2f,
-                        "the point is cut only once the middle part is down to its floor (its ellipsis, a whole touch target)");
-                if (wide[PageCrumbFitRule.Name] < natural[PageCrumbFitRule.Name] - 1.5f)
-                    Assert.AreEqual(ellipsis, wide[PageCrumbFitRule.Point], 2f, "the name is cut only once the point is down to its ellipsis too");
-            }
-
-            Assert.AreEqual(FontStyle.Bold, bar.Name.resolvedStyle.unityFontStyleAndWeight, "the page's own name is the bold last part");
-            Assert.AreNotEqual(FontStyle.Bold, bar.Point.resolvedStyle.unityFontStyleAndWeight);
-            foreach (var part in new[] { bar.Point, bar.SectionWords, bar.Name })
-                Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, CardTestInput.EffectiveBackground(part)), 7f, part.text + ": text >= 7:1 on the page");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Back.worldBound.width, bar.Back.worldBound.height), "Back is a whole target (>= 44)");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Section.worldBound.width, bar.Section.worldBound.height), "the section stays a whole target, even cut: " + bar.Section.worldBound);
-            Assert.LessOrEqual(bar.Back.worldBound.width, 48.5f, "...the prototype's 44 pt round target, not the 48 pt pill");
-            Assert.AreEqual(bar.Back.worldBound.width, bar.Back.worldBound.height, 0.5f, "round: as wide as tall");
-            Assert.AreEqual(Sheet.Context.Strings.Get(CardStrings.Keys.PageBack), bar.Back.tooltip, "its accessible name, in " + language);
-            Assert.AreEqual("", bar.Back.text, "the arrow draws no word");
-            yield return Grab("bar_" + language + "_" + mode + "_" + (point == ShortPoint ? "short" : point == LongPoint ? "long" : "verylong"));
-            Sheet.Takeover.Close();
-        }
-
-        [Category("CardSmoke")]
-        [UnityTest]
-        public IEnumerator TheTopBar_WithTheBreadcrumbOff_IsTheBackArrowAlone_AndWithNoSectionTheTrailHasTwoParts()
-        {
-            yield return Open("en", CardOptions.ModeLight);
-            OpenBar(ShortPoint, null, "A block", new PageChromeChoice(false, true));
-            yield return CardTestInput.Settle(0.2f);
-            var bar = Sheet.Takeover.Bar;
-            Assert.AreEqual(DisplayStyle.None, bar.Crumb.resolvedStyle.display, "no breadcrumb");
-            Assert.IsTrue(bar.Back.worldBound.width >= 44f, "the Back arrow stands alone, still a whole target");
-            Sheet.Takeover.Close();
-
-            OpenBar(ShortPoint, null, "A block");
-            yield return CardTestInput.Settle(0.2f);
-            Assert.AreEqual("Gate > A block", Sheet.Takeover.CrumbText, "no section: the point, then the block");
-            Assert.AreEqual(DisplayStyle.None, bar.Section.resolvedStyle.display);
+            Assert.AreEqual(AppWords.Get("path_back"), bar.Back.tooltip, "‹'s accessible name");
+            yield return Grab("bar_" + language + "_" + mode + "_" + (name == ShortName ? "short" : name == LongName ? "long" : "verylong"));
             Sheet.Takeover.Close();
         }
 
@@ -202,14 +153,10 @@ namespace TileStories.Tests
             var bar = takeover.Bar;
             var rows = BlockSurfaces.PageRows(block, BuiltInBlocks.Story).Select(r => new ElementRow(r)).ToList();
             string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
-            // - the story shows its own big title, so the trail is the context alone: point > section (the S2c review)
-            Assert.IsTrue(takeover.SectionShown, "precondition: the story belongs to a section of the card's map");
-            Assert.AreEqual(Sheet.Stack.HeaderView.TitleText + " > " + bar.SectionWords.text, takeover.CrumbText,
-                "the breadcrumb is the point and the section, nothing after");
-            StringAssert.DoesNotContain(title, takeover.CrumbText, "the story's title is not repeated: the page shows it in large type");
-            Assert.AreEqual(DisplayStyle.None, bar.Name.resolvedStyle.display, "the name part is not drawn");
-            Assert.AreEqual(bar.Back.worldBound.center.y, bar.Section.worldBound.center.y, 2f, "one line: the trail is on the arrow's row");
-            Assert.LessOrEqual(bar.Crumb.layout.height, bar.Back.layout.height + 1f);
+            // - the story shows its own big title, so the head does not name it again (the S2c review): its path is the context
+            Assert.AreEqual("", takeover.TitleText, "the story's title is not repeated: the page shows it in large type");
+            Assert.AreEqual(DisplayStyle.None, bar.Title.resolvedStyle.display, "the title is not drawn");
+            Assert.IsFalse(string.IsNullOrEmpty(title), "precondition: the story has a title of its own");
             yield return Grab("story_page_top_" + language + "_" + mode);
 
             yield return CardTestInput.Tap(bar.Back.panel, bar.Back.worldBound.center);
@@ -359,8 +306,8 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.FullView.IsOpen && Sheet.FullView.BlockKey == gallery, "precondition: the gallery's page is open");
             var bar = takeover.Bar;
             Assert.AreEqual("", bar.Back.text, "no 'Back' word on any block page");
-            Assert.AreEqual(bar.Back.worldBound.center.y, bar.Name.worldBound.center.y, 2f, "one line on the gallery's page too");
-            Assert.LessOrEqual(bar.Crumb.layout.height, bar.Back.layout.height + 1f);
+            Assert.AreEqual(Sheet.Takeover.NameOf(Sheet.Takeover.PageIndex), takeover.TitleText, "the gallery's page is named in its head");
+            Assert.Less(bar.Title.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "the same head on the gallery's page");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Back.worldBound.width, bar.Back.worldBound.height));
             // - a block that is not composed keeps the 16 pt gutter for its content
             var view = Sheet.FullView.View.Root;

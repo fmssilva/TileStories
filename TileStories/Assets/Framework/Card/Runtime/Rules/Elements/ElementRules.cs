@@ -11,7 +11,7 @@ namespace TileStories.Card
     //   - FirstWords: the Page's first title row's words, else the first row with words, as one line (the BlockSummaryRule shape)
     //   - SearchWords: every language's words of the text fields each element lists for search, plus its media captions (never credits),
     //                 from the Page's and the Custom preview's OWN rows -- a reference's words belong to the row it points at
-    //   - HasOwnTitle: whether the Page shows a title of its own (the page breadcrumb then leaves the page's name out)
+    //   - HasOwnTitle: whether the Page shows a title of its own (the page's head then leaves the page's name out)
     //   - TapOf:      what a tap on a row does, against what its element offers
     // A Page reference counts as its target (ElementRefRule); a broken one, or a row of an unknown element, counts as nothing.
     public static class ElementRules
@@ -37,7 +37,7 @@ namespace TileStories.Card
         }
 
         // The block in one line: the words of its Page's first TITLE row (a title or a heading: what a story is called -- the full view's
-        // breadcrumb, a compact row, a contents line), else the first row with words; one line, "" when none
+        // head, a compact row, a contents line), else the first row with words; one line, "" when none
         public static string FirstWords(ElementScope scope, ElementRegistry elements, WordAt at)
         {
             string title = TitleWords(scope, elements, at);
@@ -56,8 +56,8 @@ namespace TileStories.Card
             return "";
         }
 
-        // Whether the block's Page shows a title of its own (a title-like row with words): its page needs no name in the breadcrumb, which
-        // then carries only the context, "point > section" (the S2c review)
+        // Whether the block's Page shows a title of its own (a title-like row with words): its page needs no name in the head, which
+        // then carries only the path (the S2c review, NB-81)
         public static bool HasOwnTitle(ElementScope scope, ElementRegistry elements, WordAt at) =>
             TitleWords(scope, elements, at).Length > 0;
 

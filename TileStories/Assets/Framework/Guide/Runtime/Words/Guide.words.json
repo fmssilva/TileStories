@@ -3297,7 +3297,7 @@
       "key": "wt_back",
       "owner": "gt:world",
       "where": "The button over the card during a tour that started on the wall: it brings the balloon back on the wall at the same step.",
-      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "cells": [{"key": "en", "value": "Back to Home"}, {"key": "pt", "value": "Voltar ao Início"}],
       "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
     },
     {

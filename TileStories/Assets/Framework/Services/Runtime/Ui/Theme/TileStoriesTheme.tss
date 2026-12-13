@@ -23,6 +23,7 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Edge/Edge.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Show/Show.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Path/Path.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Notices/Notices.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Main/Main.uss");

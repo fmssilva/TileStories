@@ -130,7 +130,7 @@ namespace TileStories.Card
         // Open a web link on the device (its browser or maps app); a link WebLinkRule refuses is never opened
         void OpenUrl(string url);
 
-        // Open the full-screen view: `name` ends the breadcrumb after the card's title, `pageCount` sibling pages starting
+        // Open the full-screen view: `name` is the head's title, `pageCount` sibling pages starting
         // at `startPage`, each drawn by `drawPage` through the view's own media scope
         void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage);
 

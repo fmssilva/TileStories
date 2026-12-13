@@ -20,10 +20,13 @@ namespace TileStories.AppShell
         public bool OwnsBackKey { get; set; }
         // An address's name (MD-518, NB-74: never stored): a screen key → its word; else the show-target registry's last node
         public Func<string, string> NameOf { get; set; } = DefaultName;
+        // An address's picture for the path's list (a media path, "" none: the row shows its kind's icon); composed at boot (AppScreens)
+        public Func<string, string> PictureOf { get; set; } = _ => "";
 
         // One change of what the phone shows
         public event Action<RouterChange> Changed;
         public event Action<string, object> PageReturned;
+        public event Action PathChanged;
 
         public AppRouter(AppScreenSet set) => _set = set ?? throw new ArgumentNullException(nameof(set));
 
@@ -54,7 +57,11 @@ namespace TileStories.AppShell
         public void Visit(string address, string kind, string jump = "", bool start = false, object state = null) =>
             Raise(RouterRule.Visit(State, address, kind, jump, start, state));
 
-        public void Keep(string address, object state, string now = null) => RouterRule.Keep(State, address, state, now);
+        public void Keep(string address, object state, string now = null)
+        {
+            RouterRule.Keep(State, address, state, now);
+            NotePath(false);
+        }
 
         public bool ReturnTo(string address)
         {
@@ -79,7 +86,7 @@ namespace TileStories.AppShell
             string place = PlaceOf(c.Root);
             return new PathCrumbNames
             {
-                Base = Name(c.BaseScreen), Place = place != "" ? Name(place) : Name(c.Root), Previous = Name(c.Previous), Skipped = c.Skipped, Pages = c.Pages,
+                Base = Name(c.BaseScreen), BaseKey = c.BaseScreen, Place = place != "" ? Name(place) : Name(c.Root), Previous = Name(c.Previous), Skipped = c.Skipped, Pages = c.Pages,
             };
         }
 
@@ -93,6 +100,7 @@ namespace TileStories.AppShell
                 rows.Add(new PathRow
                 {
                     Address = l.Address, Name = Name(l.Address), Kind = l.Kind, Jump = l.Jump, From = l.From, Here = i == 0, Start = i == lines.Count - 1,
+                    Picture = PictureOf?.Invoke(l.Address) ?? "",
                 });
             }
             return rows;
@@ -101,11 +109,33 @@ namespace TileStories.AppShell
         // Tell the listeners of changes a rule already made on State (the launch's); a page shown again also raises PageReturned
         public void Raise(IEnumerable<RouterChange> changes)
         {
+            bool path = false;
             foreach (var c in new List<RouterChange>(changes))
             {
                 Changed?.Invoke(c);
                 if (c.Kind == RouterRule.PageChange && c.Back) PageReturned?.Invoke(c.To, c.State);
+                path |= c.Kind == RouterRule.PageChange || c.Id == PathList.Overlay;
             }
+            NotePath(path);
+        }
+
+        // PathChanged once when the path or the list moved (`changed`: a page change was raised) since the last note
+        private void NotePath(bool changed)
+        {
+            string mark = PathMark();
+            if (!changed && mark == _lastMark) return;
+            _lastMark = mark;
+            PathChanged?.Invoke();
+        }
+
+        // What a head and the list draw from: the path's pages and whether the list is open (a change raises PathChanged once)
+        private string _lastMark = "";
+        private string PathMark()
+        {
+            var parts = new List<string>(State.History.Count + 1);
+            foreach (var l in State.History) parts.Add(l.Address);
+            parts.Add(RouterRule.IsOpen(State, PathList.Overlay) ? "list" : "");
+            return string.Join("|", parts);
         }
 
         private bool Overlay(string overlay, bool on)

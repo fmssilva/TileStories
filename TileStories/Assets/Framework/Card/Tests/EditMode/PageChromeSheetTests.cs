@@ -13,9 +13,10 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The Page Chrome (_3.3 S2c) on a REAL sheet with the shipped wall's real cards, no panel (Phase B taps and looks for real):
-    //   - the top bar: a Back arrow that draws no word, its tooltip the card's own words (EN + PT), the breadcrumb on one line's parts
+    //   - the head (AP1b): ✕ and ‹ draw no word, their tooltips their names (‹ «Back one page»; ✕ off the path the card's Close); the
+    //     page's name as its title, left out for a page with a big title of its own (the story)
     //   - the foot: Previous / Next naming the neighbouring pages in the card's words, one card at either end, none for a page alone
-    //   - the wall's two switches hide the breadcrumb / the foot, and a block's own override replaces them for that block's page only
+    //   - the wall's switch hides the foot, and a block's own override replaces it for that block's page only; the head is always whole
     [Category("Card")]
     public class PageChromeSheetTests
     {
@@ -52,25 +53,21 @@ namespace TileStories.Editor.Tests
 
         private static bool FootIsOnThePage(PoiCardSheetView sheet) => sheet.FullView.Foot.hierarchy.parent == sheet.FullView.Scroll.contentContainer;
 
-        [TestCase("en")]
-        [TestCase("pt")]
-        public void TheBackArrow_DrawsNoWord_ItsTooltipIsTheCardsOwnWords_AndItIsAWholeTarget(string language)
+        [Test]
+        public void TheHeadsButtons_DrawNoWord_TheirTooltipsAreTheirNames()
         {
             var wall = Shipped();
             var sheet = Sheet();
-            var context = ShowCard(sheet, wall, "lamp", language);
+            var context = ShowCard(sheet, wall, "lamp");
             sheet.OpenFullView("block_58");
             var back = sheet.Takeover.Back;
-            Assert.AreEqual("", back.text, "no word on the arrow");
-            Assert.AreEqual(context.Strings.Get(CardStrings.Keys.PageBack), back.tooltip, "its accessible name, in the card's language");
-            Assert.IsNotEmpty(back.tooltip);
-            if (language != "en")
-            {
-                var english = Sheet();
-                ShowCard(english, wall, "lamp", "en");
-                english.OpenFullView("block_58");
-                Assert.AreNotEqual(english.Takeover.Back.tooltip, back.tooltip, "the card speaks the visitor's language, the name too");
-            }
+            var close = sheet.Takeover.CloseAll;
+            Assert.AreEqual("", back.text, "no word on ‹");
+            Assert.AreEqual("", close.text, "no word on ✕");
+            Assert.AreEqual(AppWords.Get("path_back"), back.tooltip, "‹: one page back");
+            Assert.AreNotEqual("path_back", back.tooltip, "the word exists");
+            Assert.AreEqual(context.Strings.Get(CardStrings.Keys.Close), close.tooltip, "✕ off the path: the card's Close");
+            Assert.Less(sheet.Takeover.Bar.IndexOf(close), sheet.Takeover.Bar.IndexOf(back), "✕ at the left, ‹ at the right");
         }
 
         [Test]
@@ -125,39 +122,28 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheWallsSwitches_HideTheBreadcrumbAndTheFoot_EachOnItsOwn()
+        public void TheWallsSwitch_HidesTheFoot_TheHeadStaysWhole()
         {
             var wall = Shipped();
             var sheet = Sheet();
             ShowCard(sheet, wall, "lamp");
             sheet.OpenFullView("block_58");
-            Assert.AreNotEqual("", sheet.Takeover.CrumbText, "precondition: the breadcrumb reads");
-            Assert.AreNotEqual(DisplayStyle.None, sheet.Takeover.Crumb.style.display.value);
+            Assert.IsTrue(FootIsOnThePage(sheet), "precondition: the foot shows");
             sheet.Hide();
 
-            wall.card_settings.components.page_chrome_breadcrumb = false;
-            ShowCard(sheet, wall, "lamp");
-            sheet.OpenFullView("block_58");
-            Assert.AreEqual("", sheet.Takeover.CrumbText, "breadcrumb off: nothing reads");
-            Assert.AreEqual(DisplayStyle.None, sheet.Takeover.Crumb.style.display.value);
-            Assert.IsNotNull(sheet.Takeover.Back.parent, "the Back arrow stands alone");
-            Assert.IsTrue(FootIsOnThePage(sheet), "the foot is its own switch");
-            sheet.Hide();
-
-            wall.card_settings.components.page_chrome_breadcrumb = true;
             wall.card_settings.components.page_chrome_prev_next = false;
             ShowCard(sheet, wall, "lamp");
             sheet.OpenFullView("block_58");
             Assert.IsFalse(FootIsOnThePage(sheet), "Previous / Next off: no foot");
-            Assert.AreNotEqual("", sheet.Takeover.CrumbText, "the breadcrumb is its own switch");
+            Assert.AreNotEqual("", sheet.Takeover.TitleText, "the head is always whole (NB-81)");
             Assert.IsTrue(sheet.FullView.TurnsBetweenBlocks, "the sibling swipe and the chips are unchanged");
             Assert.AreEqual(sheet.FullView.Scroll.contentContainer.childCount, 1, "just the page");
         }
 
-        // The S2c review: a page that shows a big title of its own (the story) is named by its CONTEXT, "point > section"; a neighbour
-        // without one (a rich text) ends with its name again, on the same open view
+        // The S2c review: a page that shows a big title of its own (the story) is not named again in the head (its path is the context); a
+        // neighbour without one (a rich text) shows its name as the head's title, on the same open view
         [Test]
-        public void TheStorysPage_IsNamedByItsContextAlone_ANeighbourWithoutATitleEndsWithItsName()
+        public void TheStorysPage_IsNotNamedAgain_ANeighbourWithoutATitleIsNamed()
         {
             var wall = Shipped();
             var painting = wall.pois.Single(p => p.id == PaintingStory.PaintingId);
@@ -168,17 +154,14 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(siblings.Count, 2, "precondition: the story has neighbours to turn to");
             sheet.OpenFullView(storyKey);
             var bar = sheet.Takeover.Bar;
-            Assert.IsTrue(sheet.Takeover.SectionShown, "precondition: the story's page names its section");
-            Assert.AreEqual(bar.Point.text + " > " + bar.SectionWords.text, sheet.Takeover.CrumbText, "the story: point > section, nothing after");
-            Assert.IsFalse(bar.NameShown, "the page's name is left out");
-            Assert.AreEqual(DisplayStyle.None, bar.Name.style.display.value, "and not drawn");
+            Assert.AreEqual("", sheet.Takeover.TitleText, "the story: no title in the head");
+            Assert.AreEqual(DisplayStyle.None, bar.Title.style.display.value, "and not drawn");
 
             int at = siblings.IndexOf(storyKey);
             sheet.Takeover.ShowPage(at == 0 ? 1 : at - 1);
             string neighbour = sheet.FullView.BlockKey;
             Assert.AreNotEqual(storyKey, neighbour);
-            Assert.IsTrue(bar.NameShown, "a neighbour with no title of its own is named again");
-            StringAssert.EndsWith(sheet.Takeover.NameOf(sheet.Takeover.PageIndex), sheet.Takeover.CrumbText, "its trail ends with its name");
+            Assert.AreEqual(sheet.Takeover.NameOf(sheet.Takeover.PageIndex), sheet.Takeover.TitleText, "a neighbour with no title of its own is named");
         }
 
         [Test]
@@ -191,7 +174,6 @@ namespace TileStories.Editor.Tests
             var row = new BlockItemData();
             row.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.ComponentKey, value = ElementOptions.ComponentPageChrome });
             row.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.OverrideKey, flag = true });
-            row.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.BreadcrumbKey, value = ElementOptions.ChromeHidden });
             row.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.PrevNextKey, value = ElementOptions.ChromeHidden });
             var overrides = story.fields.Find(f => f.key == BlockSurfaces.ComponentOverridesField);
             if (overrides == null)
@@ -207,24 +189,21 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(siblings.Count, 2, "precondition: the story has neighbours to turn to");
             sheet.OpenFullView(storyKey);
             Assert.AreEqual(storyKey, sheet.FullView.BlockKey, "precondition: the story's page is open");
-            Assert.AreEqual("", sheet.Takeover.CrumbText, "the story's override hides its breadcrumb");
-            Assert.IsFalse(FootIsOnThePage(sheet), "and its Previous / Next row");
+            Assert.IsFalse(FootIsOnThePage(sheet), "the story's override hides its Previous / Next row");
 
             // - turn to a neighbour that has no override: the wall's choice (both on) is back, on the same open view
             int at = siblings.IndexOf(storyKey);
             sheet.Takeover.ShowPage(at == 0 ? 1 : at - 1);
             Assert.AreNotEqual(storyKey, sheet.FullView.BlockKey);
-            Assert.AreNotEqual("", sheet.Takeover.CrumbText, "another block follows the wall: the breadcrumb is back");
-            Assert.IsTrue(FootIsOnThePage(sheet), "and the foot");
+            Assert.IsTrue(FootIsOnThePage(sheet), "another block follows the wall: the foot is back");
 
             // - Override off: the story follows the wall again, its values kept in the row
             row.fields.Find(f => f.key == BlockSurfaces.OverrideKey).flag = false;
             sheet.Hide();
             ShowCard(sheet, wall, PaintingStory.PaintingId);
             sheet.OpenFullView(storyKey);
-            Assert.AreNotEqual("", sheet.Takeover.CrumbText, "Override off: the wall's breadcrumb");
             Assert.IsTrue(FootIsOnThePage(sheet), "Override off: the wall's foot");
-            Assert.AreEqual(ElementOptions.ChromeHidden, row.fields.Find(f => f.key == BlockSurfaces.BreadcrumbKey).value, "its values are kept");
+            Assert.AreEqual(ElementOptions.ChromeHidden, row.fields.Find(f => f.key == BlockSurfaces.PrevNextKey).value, "its value is kept");
         }
     }
 }

@@ -55,6 +55,9 @@ namespace TileStories.Card
         // The card's header (Half, Full): the toggle and Down; the Mini (Tablet, Mini): Up
         public static bool ToggleShown(Place place) => place == Place.Half || place == Place.Full;
         public static bool DownShown(Place place) => place == Place.Half || place == Place.Full;
+        // Off the path's root (a card reached from another page) ‹ stands where Down stood (AP1b): one page back
+        public static bool DownShown(Place place, bool isRoot) => DownShown(place) && isRoot;
+        public static bool BackShown(Place place, bool isRoot) => DownShown(place) && !isRoot;
         public static bool UpShown(Place place) => place == Place.Tablet || place == Place.Mini;
         // The section bar on the sheet: at Full only, never at Half (WP-114, as the Lab)
         public static bool SectionBarShown(Place place) => place == Place.Full;

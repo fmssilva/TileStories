@@ -418,13 +418,13 @@ namespace TileStories.Tests
             yield return Tap(((VideoBlockView)Sheet.FullView.View).Panel.PlayOverlay);
             Advance(2f);
             Assert.AreEqual(CardVideoState.Playing, _video.State, "precondition: playing in the full view");
-            StringAssert.EndsWith("> On film", Sheet.Takeover.CrumbText);
+            Assert.AreEqual("On film", Sheet.Takeover.TitleText);
 
             // - the language switched from the visitor's Settings (WP-113: none on the card) while the full view is open
             yield return CardTestInput.SwitchToNextLanguage(Sheet);
             Assert.IsTrue(Sheet.FullView.IsOpen, "the language switch kept the full view");
             Assert.AreEqual("block_56", Sheet.FullView.BlockKey);
-            StringAssert.EndsWith("> Em vídeo", Sheet.Takeover.CrumbText, "redrawn in Portuguese");
+            Assert.AreEqual("Em vídeo", Sheet.Takeover.TitleText, "redrawn in Portuguese");
             Assert.AreEqual(CardVideoState.Playing, _video.State, "the video plays on");
             Assert.IsTrue(_video.IsCurrent(((VideoBlockView)Sheet.FullView.View).Track), "the full view draws it again");
             Assert.IsTrue(Stack.IsExpanded("block_56"), "and the card's row is still open under it");
@@ -435,7 +435,7 @@ namespace TileStories.Tests
                 foreach (var cell in heading.text.Where(t => t.key.Split('|')[0] == "pt")) cell.value = "Em filme";
             });
             Assert.IsTrue(Sheet.FullView.IsOpen, "a live edit kept it");
-            StringAssert.EndsWith("> Em filme", Sheet.Takeover.CrumbText, "with the edited words");
+            Assert.AreEqual("Em filme", Sheet.Takeover.TitleText, "with the edited words");
 
             yield return Push(c => c.card_settings.container.reduce_motion = true);
             Assert.IsTrue(Sheet.FullView.IsOpen, "Reduce Motion switched on live kept it");

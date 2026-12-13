@@ -100,12 +100,12 @@ namespace TileStories.Card
                 container.Add(Scroll);
                 View = view;
                 BlockKey = entry.Instance.key;
-                // - the Page Chrome of THIS block: the wall's choice unless the block overrides it (the breadcrumb is the takeover's bar, the
-                //   Previous / Next row the foot of this page's scroll)
+                // - the Page Chrome of THIS block: the wall's choice unless the block overrides it (the Previous / Next row at the foot of
+                //   this page's scroll)
                 var chrome = PageChromeRule.Of(context.Settings?.components, entry.Instance);
                 _takeover.ApplyChrome(chrome);
-                // - a page that shows its own big title (a story's title row) is not named again: the trail is its context, point > section
-                _takeover.ShowPageName(!ShowsItsOwnTitle(entry, full));
+                // - a page that shows its own big title (a story's title row) is not named again in the head: the path is its context
+                _takeover.ShowTitle(!ShowsItsOwnTitle(entry, full));
                 ShowFoot(chrome, context.Strings);
                 takeover.WhenPageLeaves(() => Release(kind, view));
             };

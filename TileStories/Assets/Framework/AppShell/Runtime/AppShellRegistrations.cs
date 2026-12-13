@@ -61,9 +61,13 @@ namespace TileStories.AppShell
             screens.Register(new ScreenDef(RouterRule.You, "You", "", Owner));
         }
 
-        // AppShell's own overlay: Settings (a page that covers the main screen's chrome); the guide's panel is the Guide's
-        public static void Register(OverlayRegistry overlays) =>
+        // AppShell's own overlays: Settings (a page that covers the main screen's chrome) and the path's list «Your path history» (NB-62:
+        // an overlay, never a line; it grows down from the page's head that opened it, PathListView); the guide's panel is the Guide's
+        public static void Register(OverlayRegistry overlays)
+        {
             overlays.Register(new OverlayDef("settings", "Settings", true, Owner, OverlayPresentation.Page));
+            overlays.Register(new OverlayDef(PathList.Overlay, "Your path history", false, Owner, OverlayPresentation.Floating));
+        }
 
         // The consent, told as an ask (for Feedback, which has no runtime assembly): once, after Start; it holds the slot while its page
         // is drawn, so the pack's offer waits for it

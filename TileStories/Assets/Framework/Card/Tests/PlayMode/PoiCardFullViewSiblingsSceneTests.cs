@@ -56,7 +56,6 @@ namespace TileStories.Tests
         private BackgroundSafeInput _backgroundInput;
         private Keyboard _keyboard;
         private List<string> _shippedLanguages;
-        private List<CardEvent> NavJumps => _events.Raised.Where(e => e.Kind == CardEventKinds.NavJump).ToList();
 
         [UnitySetUp]
         public IEnumerator UseStandInDevicesAndRecordTheEvents()
@@ -178,7 +177,6 @@ namespace TileStories.Tests
         }
 
         private List<string> Siblings(string key) => FullViewSiblingRule.Siblings(Nav.Model, BlockRegistry.Shared, key).ToList();
-        private string MediaWords => Sheet.Takeover.CrumbSectionWords.text;
 
         // ---------------- tests ----------------
 
@@ -204,7 +202,7 @@ namespace TileStories.Tests
 
             yield return SwipeThePage(+1);
             Assert.AreEqual("block_7", Sheet.FullView.BlockKey, "a real swipe brought the next video");
-            StringAssert.EndsWith(" > " + MediaWords + " > " + Nav.RowOf("block_7").Words, Takeover.CrumbText, "the breadcrumb follows");
+            Assert.AreEqual(Nav.RowOf("block_7").Words, Takeover.TitleText, "the head's title follows");
             Assert.AreEqual(CardVideoState.Paused, _video.State, "the first PAUSED: the next sibling covers it, nothing would show or stop it");
             Assert.IsTrue(_video.IsCurrent(firstTrack), "the one owner holds the one paused clip (section 7.1), nothing new");
             var second = (VideoBlockView)Sheet.FullView.View;
@@ -254,30 +252,6 @@ namespace TileStories.Tests
             yield return PressEscape();
             Assert.IsFalse(Takeover.IsOpen);
             CollectionAssert.AreEquivalent(held, Card.PreviewService.HeldKeys, "Back gave back ONLY the full view's slot");
-        }
-
-        // The breadcrumb up the ontology, and its section pill: a real tap moves the card to the section through the card's one jump
-        [UnityTest]
-        public IEnumerator TheBreadcrumbsSectionPill_ARealTap_ClosesTheFullView_AndMovesTheCardToThatSection()
-        {
-            yield return OpenFull(Lamp);
-            int media = Nav.Model.Sections.ToList().FindIndex(s => s.Key == BuiltInFamilies.Media);
-            yield return OpenFullViewOf("block_60");
-            Assert.AreEqual(Stack.HeaderView.TitleText + " > " + MediaWords + " > " + Nav.RowOf("block_60").Words, Takeover.CrumbText,
-                "the card, its section, the block (\"Castle > Media > 360\")");
-            var pill = Takeover.CrumbSection;
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(pill.worldBound.width, pill.worldBound.height), "the pill is a whole touch target");
-            _events.Raised.Clear();
-            yield return CardTestInput.Tap(pill.panel, pill.worldBound.center);
-            yield return CardTestInput.Settle(0.6f);
-            Assert.IsFalse(Takeover.IsOpen, "a real tap on the pill closed the full view");
-            var jump = NavJumps.Single();
-            Assert.AreEqual(TakeoverView.CrumbElementKey, jump.Variant, "one nav_jump, reported by the breadcrumb");
-            Assert.AreEqual(BuiltInFamilies.Media, jump.Value, "to Media");
-            Assert.AreEqual(media, Nav.Current, "the card is at Media");
-            string firstOfMedia = Nav.Model.Sections[media].Targets[0];
-            Assert.AreEqual(Scroll.contentViewport.worldBound.yMin + Stack.LandingInset, Stack.LandingElement(Stack.SlotOfBlock(firstOfMedia)).worldBound.yMin, OnePixel,
-                "Media's chapter (its sheet, its first block's landing: _3.3 P4.4c1) at the top of the card");
         }
 
         // _3.2 step 17a: every icon of the card's set at three times its size, once on the surface of an unread chip and once on the accent fill of
@@ -380,7 +354,6 @@ namespace TileStories.Tests
             yield return OpenFullViewOf(listen.Targets[0]);
             Assert.AreEqual(1, Takeover.PageCount, "one page");
             Assert.AreEqual(DisplayStyle.None, Takeover.ChipStrip.resolvedStyle.display, "no chips for a family of one");
-            Assert.IsTrue(Takeover.SectionShown, "its breadcrumb still names Listen");
             yield return SwipeThePage(+1, atHeight: 0.9f);
             Assert.IsTrue(Takeover.IsOpen, "a swipe there turns nothing and closes nothing");
             Assert.AreEqual(listen.Targets[0], Sheet.FullView.BlockKey);

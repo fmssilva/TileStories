@@ -181,8 +181,8 @@
     {
       "key": "explore_wall",
       "owner": "s9explore",
-      "where": "Explore's button back to the wall (with the camera).",
-      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "where": "Explore's button back to the main screen, the wall (with the camera).",
+      "cells": [{"key": "en", "value": "Back to Home"}, {"key": "pt", "value": "Voltar ao Início"}],
       "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
     },
     {
@@ -956,10 +956,122 @@
       "lab": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}]
     },
     {
+      "key": "path_list_title",
+      "owner": "ap:comp",
+      "where": "The path's list (AP1b, MD-540): its title, an overline; {0} = how many pages.",
+      "cells": [{"key": "en", "value": "Your path history · {0} pages"}, {"key": "pt", "value": "O teu caminho · {0} páginas"}],
+      "lab": [{"key": "en", "value": "Your path history · {0} pages"}, {"key": "pt", "value": "O teu caminho · {0} páginas"}]
+    },
+    {
+      "key": "path_here",
+      "owner": "ap:comp",
+      "where": "The path's list: the page shown now, its first row (Chosen, not a target); {0} = its name.",
+      "cells": [{"key": "en", "value": "You are here: {0}"}, {"key": "pt", "value": "Estás aqui: {0}"}],
+      "lab": [{"key": "en", "value": "You are here: {0}"}, {"key": "pt", "value": "Estás aqui: {0}"}]
+    },
+    {
+      "key": "path_previous",
+      "owner": "ap:comp",
+      "where": "The path's list: the overline over the pages before, newest first.",
+      "cells": [{"key": "en", "value": "Previous pages"}, {"key": "pt", "value": "Páginas anteriores"}],
+      "lab": [{"key": "en", "value": "Previous pages"}, {"key": "pt", "value": "Páginas anteriores"}]
+    },
+    {
+      "key": "path_started",
+      "owner": "ap:comp",
+      "where": "The path's list: said on the row of the page where the path started.",
+      "cells": [{"key": "en", "value": "Where you started"}, {"key": "pt", "value": "Onde começaste"}],
+      "lab": [{"key": "en", "value": "Where you started"}, {"key": "pt", "value": "Onde começaste"}]
+    },
+    {
+      "key": "path_cancel",
+      "owner": "ap:comp",
+      "where": "The path's list: the button at its foot that closes it (as a tap on the veil or Back).",
+      "cells": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}],
+      "lab": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}]
+    },
+    {
+      "key": "path_guide",
+      "owner": "ap:comp",
+      "where": "The path's list: said on the row of a page the guide opened (MD-551).",
+      "cells": [{"key": "en", "value": "Azu showed you"}, {"key": "pt", "value": "O Azu mostrou-te"}],
+      "lab": [{"key": "en", "value": "Azu showed you"}, {"key": "pt", "value": "O Azu mostrou-te"}]
+    },
+    {
+      "key": "path_back",
+      "owner": "ap:comp",
+      "where": "‹ in a page's head (its tooltip and accessible name; the button draws no word): one page back. A long press opens the path's list.",
+      "cells": [{"key": "en", "value": "Back one page"}, {"key": "pt", "value": "Voltar uma página"}],
+      "lab": [{"key": "en", "value": "Back one page"}, {"key": "pt", "value": "Voltar uma página"}]
+    },
+    {
+      "key": "path_close_main",
+      "owner": "ap:comp",
+      "where": "✕ in a page's head when the path started on the main screen (NB-71): the path empties and the main screen shows.",
+      "cells": [{"key": "en", "value": "Back to Home"}, {"key": "pt", "value": "Voltar ao Início"}],
+      "lab": [{"key": "en", "value": "Back to Home"}, {"key": "pt", "value": "Voltar ao Início"}]
+    },
+    {
+      "key": "path_close_explore",
+      "owner": "ap:comp",
+      "where": "✕ in a page's head when the path started in Explore.",
+      "cells": [{"key": "en", "value": "Back to Explore"}, {"key": "pt", "value": "Voltar a Explorar"}],
+      "lab": [{"key": "en", "value": "Back to Explore"}, {"key": "pt", "value": "Voltar a Explorar"}]
+    },
+    {
+      "key": "path_close_you",
+      "owner": "ap:comp",
+      "where": "✕ in a page's head when the path started in You (the tab's name quoted).",
+      "cells": [{"key": "en", "value": "Back to You"}, {"key": "pt", "value": "Voltar a «Tu»"}],
+      "lab": [{"key": "en", "value": "Back to You"}, {"key": "pt", "value": "Voltar a «Tu»"}]
+    },
+    {
+      "key": "path_kind_card",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a place's card.",
+      "cells": [{"key": "en", "value": "Card"}, {"key": "pt", "value": "Cartão"}],
+      "lab": [{"key": "en", "value": "Card"}, {"key": "pt", "value": "Cartão"}]
+    },
+    {
+      "key": "path_kind_block",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a block's page of a card.",
+      "cells": [{"key": "en", "value": "Page"}, {"key": "pt", "value": "Página"}],
+      "lab": [{"key": "en", "value": "Page"}, {"key": "pt", "value": "Página"}]
+    },
+    {
+      "key": "path_kind_viewer",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a picture or a video seen full screen.",
+      "cells": [{"key": "en", "value": "Picture"}, {"key": "pt", "value": "Imagem"}],
+      "lab": [{"key": "en", "value": "Picture"}, {"key": "pt", "value": "Imagem"}]
+    },
+    {
+      "key": "path_kind_term",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a word explained.",
+      "cells": [{"key": "en", "value": "Term"}, {"key": "pt", "value": "Termo"}],
+      "lab": [{"key": "en", "value": "Term"}, {"key": "pt", "value": "Termo"}]
+    },
+    {
+      "key": "path_kind_gallery",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a gallery.",
+      "cells": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}],
+      "lab": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}]
+    },
+    {
+      "key": "path_kind_item",
+      "owner": "ap:comp",
+      "where": "The path's list: a row's kind, a gallery's item.",
+      "cells": [{"key": "en", "value": "Item"}, {"key": "pt", "value": "Item"}],
+      "lab": [{"key": "en", "value": "Item"}, {"key": "pt", "value": "Item"}]
+    },
+    {
       "key": "main_bar_wall",
       "owner": "ap:main",
-      "where": "The action bar's first tab in its Tab bar form (round V1b): the wall, where the visitor is.",
-      "cells": [{"key": "en", "value": "Wall"}, {"key": "pt", "value": "Parede"}],
+      "where": "The action bar's first tab in its Tab bar form (round V1b): the main screen, the wall where the visitor is (NB-82: also the path's first word).",
+      "cells": [{"key": "en", "value": "Home"}, {"key": "pt", "value": "Início"}],
       "lab": [{"key": "en", "value": "Wall"}, {"key": "pt", "value": "Parede"}]
     },
     {

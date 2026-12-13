@@ -1,0 +1,128 @@
+/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Your path history» that grows
+   down from the head that opened it (PathListView). App tab tokens only. */
+
+/* ---- the path line: one line, the accent's text colour (a link), the parts' widths set by PathCrumbFitRule ---- */
+.ts-path {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* the whole line is one target once there is a page before (MD-539): a finger's height, the line centred in it */
+.ts-path--target {
+    min-height: var(--ts-touch-target);
+}
+
+.ts-path__part {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--ts-size-caption);
+    -unity-font-style: bold;
+    color: var(--ts-accent-text);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ts-path__step {
+    flex-shrink: 0;
+    width: var(--ts-size-caption);
+    height: var(--ts-size-caption);
+    margin: 0 var(--ts-space-1);
+    color: var(--ts-accent-text);
+}
+
+/* the pages between: a small grey pill, never a target of its own */
+.ts-path__pill {
+    padding: 0 var(--ts-space-2);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-surface-2);
+}
+
+/* ---- the list: the veil under the head, the panel growing from the head's foot (one Opaque surface with it) ---- */
+.ts-path-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.ts-path-list__veil {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ts-scrim);
+}
+
+.ts-path-list__panel {
+    position: absolute;
+    padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+    background-color: var(--ts-panel);
+}
+
+.ts-path-list__title {
+    margin: var(--ts-space-2) 0 var(--ts-space-3) 0;
+}
+
+.ts-path-list__section {
+    margin: var(--ts-space-4) 0 var(--ts-space-2) var(--ts-space-2);
+}
+
+/* the page shown: a whole card of its own, Chosen (the row's wash and its accent edge), not a target */
+.ts-path-list__here {
+    padding: var(--ts-space-2) var(--ts-space-3);
+    border-top-width: var(--ts-line-width);
+    border-right-width: var(--ts-line-width);
+    border-bottom-width: var(--ts-line-width);
+    border-top-color: var(--ts-hair);
+    border-right-color: var(--ts-hair);
+    border-bottom-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+}
+
+.ts-path-list__scroll {
+    flex-shrink: 1;
+}
+
+/* the previous pages: one rounded group of rows with dividers */
+.ts-path-list__rows {
+    padding: 0 var(--ts-space-3);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+    background-color: var(--ts-surface);
+}
+
+.ts-path-list__chev {
+    color: var(--ts-ink);
+}
+
+/* Cancel: fixed at the foot over a hairline */
+.ts-path-list__foot {
+    flex-shrink: 0;
+    margin-top: var(--ts-space-3);
+    padding-top: var(--ts-space-3);
+    border-top-width: var(--ts-line-width);
+    border-top-color: var(--ts-hair);
+}
+
+/* the head that opened the list turns Opaque: the panel's own colour, one surface with it (MD-540) */
+.ts-path-open {
+    background-color: var(--ts-panel);
+}

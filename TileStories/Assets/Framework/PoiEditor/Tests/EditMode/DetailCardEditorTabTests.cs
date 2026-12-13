@@ -1522,39 +1522,32 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Config.card_settings.container.reduce_motion, "Ctrl+Z");
         }
 
-        // Detail Card > Card Components > Page Chrome (_3.3 S2c): both parts are drawn ON in the shipped wall (the file written before them reads
-        // the schema defaults) and drawing writes nothing; a real click on each turns it off and the rule the card reads follows; each click is
-        // one history step, Ctrl+Z / Ctrl+Y walk them
+        // Detail Card > Card Components > Page Chrome (_3.3 S2c): the Previous / Next row is drawn ON in the shipped wall and drawing writes
+        // nothing; no Breadcrumb row (NB-81: the head is always whole); a real click turns it off and the rule the card reads follows; the
+        // click is one history step, Ctrl+Z / Ctrl+Y walk it
         [UnityTest]
-        public IEnumerator ThePageChromeRows_AreDrawnOn_RealClicksTurnEachOff_TheCardsRuleFollows_AndCtrlZ()
+        public IEnumerator ThePageChromeRow_IsDrawnOn_ARealClickTurnsItOff_TheCardsRuleFollows_AndCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardComponents");
             OpenTab("card");
             yield return _window.WaitForRepaint();
-            _window.RectOf("Breadcrumb");
             _window.RectOf("Previous / Next");
-            Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
+            Assert.IsFalse(_window.ScreenRects.ContainsKey("Breadcrumb"), "no Breadcrumb switch");
+            Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
             var wall = _window.Config.card_settings.components;
-            Assert.IsTrue(wall.page_chrome_breadcrumb && wall.page_chrome_prev_next, "both parts are on in the shipped wall");
-            Assert.IsTrue(PageChromeRule.Wall(wall).Breadcrumb && PageChromeRule.Wall(wall).PrevNext);
+            Assert.IsTrue(wall.page_chrome_prev_next, "on in the shipped wall");
+            Assert.IsTrue(PageChromeRule.Wall(wall).PrevNext);
 
-            _window.Click("Breadcrumb");
-            yield return _window.WaitForRepaint();
-            Assert.IsFalse(_window.Config.card_settings.components.page_chrome_breadcrumb, "a real click turned the breadcrumb off");
-            Assert.IsTrue(_window.Config.card_settings.components.page_chrome_prev_next, "and only it");
-            Assert.IsFalse(PageChromeRule.Wall(_window.Config.card_settings.components).Breadcrumb, "the rule the card reads follows");
             _window.Click("Previous / Next");
             yield return _window.WaitForRepaint();
             Assert.IsFalse(_window.Config.card_settings.components.page_chrome_prev_next, "a real click turned Previous / Next off");
+            Assert.IsFalse(PageChromeRule.Wall(_window.Config.card_settings.components).PrevNext, "the rule the card reads follows");
             Assert.IsTrue(_window.Unsaved);
 
             yield return _window.PressUndo();
             Assert.IsTrue(_window.Config.card_settings.components.page_chrome_prev_next, "Ctrl+Z: Previous / Next back");
-            Assert.IsFalse(_window.Config.card_settings.components.page_chrome_breadcrumb, "one step at a time");
-            yield return _window.PressUndo();
-            Assert.IsTrue(_window.Config.card_settings.components.page_chrome_breadcrumb, "Ctrl+Z: the breadcrumb back");
             yield return _window.PressRedo();
-            Assert.IsFalse(_window.Config.card_settings.components.page_chrome_breadcrumb, "Ctrl+Y");
+            Assert.IsFalse(_window.Config.card_settings.components.page_chrome_prev_next, "Ctrl+Y");
         }
 
         // ---------------- Detail Card > Navigation (_3.2 step 1) ----------------

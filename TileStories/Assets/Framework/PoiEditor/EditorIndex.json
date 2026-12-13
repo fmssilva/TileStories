@@ -2375,6 +2375,17 @@
          "shows": "D.card.ctl"
         },
         {
+         "id": "app.design-system.ui-components.the-path",
+         "name": "The path (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.0",
+         "mark": "new (U-AP1b)",
+         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
+         "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); moves under the Panel bar with MD-482."
+        },
+        {
          "id": "app.design-system.ui-components.components-pointer",
          "name": "Pointer",
          "kind": "ref",
@@ -12368,7 +12379,7 @@
        "status": "decided",
        "data": "D.card.ctl",
        "part": "s5",
-       "help": "Page chrome's Section dot; Hide on page chips by default.",
+       "help": "The page's head: close, the page's name over the path (App tab › UI Components › The path), one page back; Hide on page chips by default.",
        "until": "card.card-controls.top-bar-buttons",
        "block": "M1"
       },
@@ -19688,9 +19699,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 930,
+  "rows": 931,
   "rowsAddedFromLog": 96,
-  "decided": 826,
+  "decided": 827,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

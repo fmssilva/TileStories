@@ -25,8 +25,7 @@ namespace TileStories.Card
         public const string OverrideKey = "override";
         public const string WordsKey = "words";
         public const string EmphasisKey = "emphasis";
-        // ... and the Page Chrome's own values: whether the breadcrumb and the Previous / Next row are shown (ElementOptions.ChromeParts)
-        public const string BreadcrumbKey = "breadcrumb";
+        // ... and the Page Chrome's own value: whether the Previous / Next row is shown (ElementOptions.ChromeParts)
         public const string PrevNextKey = "prev_next";
 
         // The highest row number this block ever handed out (TakeRowId): not a field -- nothing to edit -- the id rule's memory
@@ -99,13 +98,6 @@ namespace TileStories.Card
                     Options = ElementOptions.OpenRowEmphases, OptionLabels = ElementOptions.OpenRowEmphasisLabels, ChoiceDefault = ElementOptions.EmphasisPlain,
                     ShownWhen = FieldShownWhen.Choice(ComponentKey, ElementOptions.ComponentOpenRow),
                     Help = "Plain, Nudge (the chevron moves) or Shine (a light crosses the words). Reduce Motion always shows Plain.",
-                },
-                new BlockFieldDefinition
-                {
-                    Key = BreadcrumbKey, Type = BlockFieldType.Choice, Label = "Breadcrumb",
-                    Options = ElementOptions.ChromeParts, OptionLabels = ElementOptions.ChromePartLabels, ChoiceDefault = ElementOptions.ChromeShown,
-                    ShownWhen = FieldShownWhen.Choice(ComponentKey, ElementOptions.ComponentPageChrome),
-                    Help = "The page's one-line trail beside the Back arrow (point, section, block). Hidden: the page shows the Back arrow alone.",
                 },
                 new BlockFieldDefinition
                 {
@@ -260,8 +252,7 @@ namespace TileStories.Card
         // The Open Row's emphasis, plain when unset or unknown
         public string Emphasis => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, WordAt.Author).ItemValue(Row, BlockSurfaces.EmphasisKey),
             ElementOptions.OpenRowEmphases);
-        // The Page Chrome's breadcrumb / Previous / Next row, shown unless the row says hidden (a row with none stored reads shown)
-        public bool BreadcrumbShown => PartShown(BlockSurfaces.BreadcrumbKey);
+        // The Page Chrome's Previous / Next row, shown unless the row says hidden (a row with none stored reads shown)
         public bool PrevNextShown => PartShown(BlockSurfaces.PrevNextKey);
 
         private bool PartShown(string key) => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, WordAt.Author).ItemValue(Row, key),

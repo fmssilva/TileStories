@@ -65,7 +65,7 @@ namespace TileStories.Data
         public static readonly string[] Components = { ComponentOpenRow, ComponentPageChrome };
         public static readonly string[] ComponentLabels = { "Open Row", "Page Chrome" };
 
-        // A part of the Page Chrome a block shows or hides (the breadcrumb, the Previous / Next row): shown is the default
+        // A part of the Page Chrome a block shows or hides (the Previous / Next row): shown is the default
         public const string ChromeShown = "shown";
         public const string ChromeHidden = "hidden";
         public static readonly string[] ChromeParts = { ChromeShown, ChromeHidden };

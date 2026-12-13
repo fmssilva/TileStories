@@ -225,8 +225,7 @@ namespace TileStories.Tests
             }
             string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
             // - the page shows the story's title in large type: the breadcrumb carries only the context (the S2c review)
-            StringAssert.DoesNotContain(title, takeover.CrumbText, "the breadcrumb does not repeat the story's title");
-            StringAssert.StartsWith(Sheet.Stack.HeaderView.TitleText, takeover.CrumbText, "it starts with the point");
+            Assert.AreEqual("", takeover.TitleText, "the head does not repeat the story's title");
             yield return Grab("painting_page_top_" + language + "_" + mode);
             foreach (int at in new[] { 5, 9, 13, 15, 16 })
             {

@@ -266,9 +266,9 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
             Assert.IsTrue(takeover.IsOpen, "a real tap on a picture opens it full screen");
             Assert.AreEqual(2, takeover.PageIndex, "...at that picture");
-            Assert.AreEqual("Gate > Gallery", takeover.CrumbText, "the breadcrumb: card title > the gallery");
-            Assert.AreEqual("", takeover.Back.text, "the Back arrow draws no word");
-            Assert.AreEqual(sheet.Context.Strings.Get(CardStrings.Keys.PageBack), takeover.Back.tooltip, "its tooltip is its accessible name (the card's own words)");
+            Assert.AreEqual("Gallery", takeover.TitleText, "the head's title: the gallery");
+            Assert.AreEqual("", takeover.Back.text, "‹ draws no word");
+            Assert.AreEqual(AppWords.Get("path_back"), takeover.Back.tooltip, "its tooltip is its accessible name");
             Assert.IsNotEmpty(takeover.Back.tooltip);
             Assert.AreEqual(4, takeover.Chips.childCount, "a chip per sibling picture");
             Assert.IsTrue(takeover.Chips[2].ClassListContains("card-takeover__chip--current"));
@@ -280,7 +280,7 @@ namespace TileStories.Tests
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(takeover.Back.worldBound.width, takeover.Back.worldBound.height), "Back >= 44");
             foreach (var chip in takeover.Chips.Children())
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height), "a chip >= 44");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(takeover.CrumbTitle.resolvedStyle.color, CardTestInput.EffectiveBackground(takeover.CrumbTitle)), UIAccessibility.MinRatioNormalText);
+            Assert.GreaterOrEqual(CardTestInput.Contrast(takeover.Bar.Title.resolvedStyle.color, CardTestInput.EffectiveBackground(takeover.Bar.Title)), UIAccessibility.MinRatioNormalText);
             yield return Render("Card_gallery_lightbox");
 
             yield return CardTestInput.Tap(takeover.Chips[0].panel, takeover.Chips[0].worldBound.center);

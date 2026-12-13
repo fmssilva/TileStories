@@ -19,12 +19,8 @@ namespace TileStories.Editor
             "a video. Structure: a divider or some space.";
 
         private const string StoryPageChromeOverrideHelp =
-            "The page's top bar and foot. Inherit the wall's: what Detail Card > Card Components > Page Chrome sets for every block page. " +
+            "The page's foot (its head is always whole). Inherit the wall's: what Detail Card > Card Components > Page Chrome sets for every block page. " +
             "Override: this block's own choice, starting from the wall's; back to Inherit keeps it for later.";
-
-        private const string StoryBreadcrumbHelp =
-            "Shown: one line beside the Back arrow -- the point and the section (a page with its own title is not named again). Hidden: the Back " +
-            "arrow alone.";
 
         private const string StoryPrevNextHelp =
             "Shown: two cards at the end of the page that turn to the neighbouring blocks. Hidden: no cards; a sideways swipe still turns the page.";

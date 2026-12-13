@@ -258,13 +258,17 @@ namespace TileStories.Services
         // A page shows again (Back, a list row, a loop erased) with its state: its owner shows it as it was, paused; the owners of pages
         // above it close theirs. "" = the path closed: every owner closes its pages
         event Action<string, object> PageReturned;
+        // The path or its list changed (a page visited, kept under another address, returned to, the path closed, the list opened or
+        // closed): a head redraws its path line, the list its rows or itself away
+        event Action PathChanged;
     }
 
     // The head's path in names (NB-79, resolved at read time, never stored, MD-518): the base's word, the root's place (else the root page's
     // title), how many pages are skipped, the previous page ("" when it is the root or none) and the pages in the path
     public sealed class PathCrumbNames
     {
-        public string Base = "", Place = "", Previous = "";
+        // BaseKey: the base's screen key ("main", "explore", "you": the ✕'s name, path_close_<base>)
+        public string Base = "", BaseKey = "", Place = "", Previous = "";
         public int Skipped, Pages;
     }
 
@@ -275,10 +279,16 @@ namespace TileStories.Services
     }
 
     // One row of the path's list (MD-515/540): the page's address and name, its kind, how it was reached, where from; Here = the page
-    // shown now; Start = where the path started (its root)
+    // shown now; Start = where the path started (its root); Picture = the media path of its picture ("" none: the kind's icon)
     public sealed class PathRow
     {
-        public string Address = "", Name = "", Kind = "", Jump = "", From = "";
+        public string Address = "", Name = "", Kind = "", Jump = "", From = "", Picture = "";
         public bool Here, Start;
+    }
+
+    // The path's list is a router overlay (NB-62: never a line; Back closes it first). AppShell registers it
+    public static class PathList
+    {
+        public const string Overlay = "path";
     }
 }

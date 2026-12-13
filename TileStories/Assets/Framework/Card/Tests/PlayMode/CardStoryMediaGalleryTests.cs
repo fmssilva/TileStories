@@ -394,7 +394,7 @@ namespace TileStories.Tests
             Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the player opened in the full-screen view");
             Assert.IsNotNull(takeover.Page.Q(className: "card-video--full"), "a full-screen player (the video block's own panel)");
             Assert.IsTrue(owner.IsCurrent(track) && owner.State == CardVideoState.Playing, "the one owner plays the story's video");
-            StringAssert.Contains("The square today", takeover.CrumbText, "the breadcrumb names the video");
+            StringAssert.Contains("The square today", takeover.TitleText, "the head names the video");
             yield return Capture("Taps", "video_player_" + mode, null);
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.4f);

@@ -160,7 +160,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Overrides_TurnedOn_SeedFromTheWall_TurnedOff_KeepTheirValues_AndTheCardsReaderFollows()
         {
-            var wall = new CardComponentSettings { open_row_emphasis = ElementOptions.EmphasisShine, page_chrome_breadcrumb = false, page_chrome_prev_next = true };
+            var wall = new CardComponentSettings { open_row_emphasis = ElementOptions.EmphasisShine, page_chrome_prev_next = false };
             ElementEdits.SetOverride(_story, ElementOptions.ComponentOpenRow, true, wall);
             var openRow = BlockSurfaces.OverrideOf(_story, ElementOptions.ComponentOpenRow);
             Assert.IsTrue(openRow.IsOn);
@@ -172,8 +172,7 @@ namespace TileStories.Editor.Tests
 
             ElementEdits.SetOverride(_story, ElementOptions.ComponentPageChrome, true, wall);
             var chrome = PageChromeRule.Of(wall, _story);
-            Assert.IsFalse(chrome.Breadcrumb, "seeded: the wall hides the breadcrumb");
-            Assert.IsTrue(chrome.PrevNext);
+            Assert.IsFalse(chrome.PrevNext, "seeded: the wall hides Previous / Next");
             Assert.AreEqual(2, _story.fields.Single(f => f.key == BlockSurfaces.ComponentOverridesField).items.Count, "one row per component");
             ElementEdits.SetOverride(_story, ElementOptions.ComponentOpenRow, true, wall);
             Assert.AreEqual(ElementOptions.EmphasisShine, BlockSurfaces.OverrideOf(_story, ElementOptions.ComponentOpenRow).Emphasis, "on again: seeded again");

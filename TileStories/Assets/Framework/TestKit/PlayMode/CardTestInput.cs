@@ -87,6 +87,19 @@ namespace TileStories.Tests
             yield return null;
         }
 
+        // A real press held `seconds` at `position` (a long press: NB-70 on ‹), then -- as a finger does -- held on until `until` shows what
+        // the hold opens (at most 3 s more), then released
+        public static IEnumerator Hold(IPanel panel, Vector2 position, float seconds, System.Func<bool> until = null)
+        {
+            Send(panel, EventType.MouseDown, position);
+            // - the panel's scheduler runs on its own clock (a pinned frame rate steps game time per frame): the hold waits in game time,
+            //   then for what it opens
+            yield return new WaitForSeconds(seconds);
+            for (float end = Time.realtimeSinceStartup + 3f; until != null && !until() && Time.realtimeSinceStartup < end;) yield return null;
+            Send(panel, EventType.MouseUp, position);
+            yield return null;
+        }
+
         // A real tap on `target` after scrolling `scroll` to it and asserting it is inside the visible part (40-testing 4.2.4b):
         // scrolled to as a whole, a block taller than the viewport lines up its far edge and can leave a button outside the
         // view, where the tap would land on something else -- the precondition names that instead of a confusing later failure.

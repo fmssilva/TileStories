@@ -358,13 +358,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(steps + 3, _window.UndoStepsLeft);
 
             yield return Click("Story page chrome 1#0");
-            Assert.IsTrue(PageChromeRule.Of(wall, Story).Breadcrumb, "seeded: the wall shows the breadcrumb");
-            yield return Click("Story page chrome breadcrumb 1#0");
-            var chrome = PageChromeRule.Of(_window.Config.card_settings.components, Story);
-            Assert.IsFalse(chrome.Breadcrumb, "this block's page hides it");
-            Assert.IsTrue(chrome.PrevNext);
+            Assert.IsTrue(PageChromeRule.Of(wall, Story).PrevNext, "seeded: the wall shows Previous / Next");
+            yield return Click("Story page chrome prev next 1#0");
+            Assert.IsFalse(PageChromeRule.Of(_window.Config.card_settings.components, Story).PrevNext, "this block's page hides it");
             yield return _window.PressUndo();
-            Assert.IsTrue(PageChromeRule.Of(_window.Config.card_settings.components, Story).Breadcrumb, "Ctrl+Z");
+            Assert.IsTrue(PageChromeRule.Of(_window.Config.card_settings.components, Story).PrevNext, "Ctrl+Z");
         }
 
         [UnityTest]
@@ -426,7 +424,7 @@ namespace TileStories.Editor.Tests
             _window = new PoiEditorWindowHost(ShippedWall.WithFrameworkNavigation(), "_showCardComponents");
             _window.SetWindowField("_selectedTab", "card");
             yield return _window.WaitForRepaint();
-            Assert.Less(_window.RectOf("Card components open row emphasis#0").y, _window.RectOf("Breadcrumb").y, "the Open Row first, then Page Chrome");
+            Assert.Less(_window.RectOf("Card components open row emphasis#0").y, _window.RectOf("Previous / Next").y, "the Open Row first, then Page Chrome");
             int steps = _window.UndoStepsLeft;
             yield return Click("Card components open row emphasis 2#0");
             Assert.AreEqual(ElementOptions.EmphasisShine, _window.Config.card_settings.components.open_row_emphasis);

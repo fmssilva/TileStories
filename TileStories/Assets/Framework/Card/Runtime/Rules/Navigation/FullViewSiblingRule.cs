@@ -7,12 +7,12 @@ namespace TileStories.Card
     // the targets of its own section in the card's map (CardNavModel) whose kind supports the full view (lists the Expandable display, the
     // same predicate that offers a compact row's full-view button), in the stack's order -- the block itself among them.
     //   - the section, not a family lookup: with Group By = family (the default) it IS the block's family; with Group By = format it is the
-    //     format the card's own elements show, so the breadcrumb's middle segment, the jump it makes and the siblings always agree
+    //     format the card's own elements show, so the section, the card's jumps and the siblings always agree
     //   - none for a block that is no target (the header, a pinned or footer look, a nav block, the sources) and none for a section of one:
     //     a single page is not a choice, so the full view then draws no chips and takes no swipe
     public static class FullViewSiblingRule
     {
-        // The section the breadcrumb names for `blockKey` (its index in model.Sections), -1 for none
+        // The section of `blockKey` (its index in model.Sections), -1 for none
         public static int SectionOf(CardNavModel model, string blockKey) => model?.SectionOf(blockKey) ?? -1;
 
         // The block's siblings, itself included, in the stack's order; empty when it has none to move to

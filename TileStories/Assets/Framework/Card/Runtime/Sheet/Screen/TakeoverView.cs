@@ -7,25 +7,21 @@ namespace TileStories.Card
 {
 
     // The full-screen view over the card (_3.1 section 4, "Takeover"; first user: the gallery's lightbox, step 7). It
-    // covers the whole card layer above the sheet: the Page Chrome's top bar (a Back chevron and the one-line breadcrumb, PageTopBar), one chip per sibling page, and the page itself,
+    // covers the whole card layer above the sheet: the page's head (PageTopBar: ✕, the page's name over the app's path, ‹), one chip per sibling page, and the page itself,
     // drawn by whoever opened it (TakeoverPageDrawer). The sheet underneath is never rebound, so closing returns to the same stop and scroll
     // position. The view loads through its OWN media scope: switching page gives the previous page's files back, closing gives back everything.
-    //   - the breadcrumb (_3.2 step 16, _3.3 S2c) is the card's title, then -- for a block of the card's map -- its SECTION as tappable words
-    //     (a whole touch target: SectionTapped, which the sheet turns into the card's one jump), then the page's own name, bold, which follows
-    //     the page shown ("Castle > Media > 360") -- left out while the page shows a big title of its own (ShowPageName: a story); ONE line,
-    //     the middle part cut with an ellipsis first (PageCrumbFitRule); a wall or a block may hide it (PageChromeChoice), the Back arrow then
-    //     stands alone
+    //   - the head (AP1b, NB-69..81): the page's name as its title (left out while the page shows a big title of its own, ShowTitle: a
+    //     story), the app's path under it (always, NB-81), ✕ back to where the path started (NB-71: the router's ClosePath; off the path
+    //     the view and the card close), ‹ one page back; the path line or a long press on ‹ opens «Your path history» (PathListView)
     //   - the chips are ONE line clipped at the screen's width (NavStrip: the current chip is centred, so the next one is always a tap away), each a whole touch
     //     target named by its page; the current one is bold with a ring as well as filled -- never colour alone
-    //   - each page is a line of the app's path when the opener names its address (CardPath, NB-61, 73): Back (the button, the system Back:
+    //   - each page is a line of the app's path when the opener names its address (CardPath, NB-61, 73): Back (‹, the system Back:
     //     GoBack) is then the router's one line back -- a picture's viewer opened from a block's page goes back to that page at its scroll
     //     (_3.3 S2b) through PageReturned; a sibling page turned keeps the same line, its address following (Q3); Close (a jump, the card
     //     closing) never returns and takes the view's lines off the path. Without a router (dev scenes, Edit Mode) Back just closes
     // Plain C#: built into the layer it is handed; Media.uss styles it.
     public sealed class TakeoverView : ITakeoverPage
     {
-        // What a tap on the breadcrumb's section reports as its element (nav_jump's Variant)
-        public const string CrumbElementKey = "breadcrumb";
         public const string CurrentChipClass = "card-takeover__chip--current";
         // A chip that shows its page's icon (and, while it is the page being read, its name) instead of a page number
         public const string IconChipClass = "card-takeover__chip--icon";
@@ -34,19 +30,15 @@ namespace TileStories.Card
         // The icon and the words inside chip `page` (null before the chip exists): what a test reads to know what a chip says
         public VisualElement ChipIcon(int page) => page >= 0 && page < _chipIcons.Count ? _chipIcons[page] : null;
         public Label ChipWords(int page) => page >= 0 && page < _chipWords.Count ? _chipWords[page] : null;
-        // The top bar (the Page Chrome's): the Back chevron and the breadcrumb -- its row, the card's title, the section (hidden for a page of
-        // no section) and the page's name
+        // The page's head: ✕, the title over the path, ‹
         public PageTopBar Bar { get; }
         public Button Back => Bar.Back;
-        public VisualElement Crumb => Bar.Crumb;
-        public Label CrumbTitle => Bar.Point;
-        public Button CrumbSection => Bar.Section;
-        public Label CrumbSectionWords => Bar.SectionWords;
-        public Label CrumbName => Bar.Name;
-        // The whole breadcrumb as a visitor reads it ("St George's Castle > Media > 360"; empty while the chrome hides it)
-        public string CrumbText => Bar.CrumbText;
-        public bool SectionShown => Bar.SectionShown;
-        public bool NameRepeatsSection => Bar.NameRepeatsSection;
+        public Button CloseAll => Bar.Close;
+        // The title as a visitor reads it ("" while the page shows its own) and the path under it ("Home › St George's Castle")
+        public string TitleText => Bar.Title.style.display == DisplayStyle.None ? "" : Bar.TitleText;
+        public string PathText => Bar.PathText;
+        // The path's list this view opened (null until the first)
+        public PathListView List { get; private set; }
         // What the open page's chrome shows (the wall's default, or the block's own choice: PageChromeRule)
         public PageChromeChoice Chrome { get; private set; } = PageChromeChoice.Both;
         // The row of chips (one per page) inside its clipped strip
@@ -60,8 +52,8 @@ namespace TileStories.Card
         // How many files the open page holds (0 once closed: nothing kept)
         public int HeldMedia => _media?.HeldCount ?? 0;
 
-        // The visitor tapped the breadcrumb's section
-        public event Action SectionTapped;
+        // ✕ with no router (dev scenes, Edit Mode): the view closed, the card is asked to close too
+        public event Action CloseAllRequested;
 
         private readonly List<Button> _chips = new();
         // Per chip: the kind's icon and the words of the page being read (_3.2 step 17a); a page with no icon keeps its number as its text
@@ -71,6 +63,8 @@ namespace TileStories.Card
         // What the open page asked to run when it leaves the screen (WhenPageLeaves), run before its files are given back
         private readonly List<Action> _leaving = new();
         private ScopedMediaSource _media;
+        // The card's media (the list's pictures load through it, never the page's scope)
+        private IMediaSource _cardMedia;
         private TakeoverPageDrawer _draw;
         private Func<int, string> _nameOfPage;
         // Each page's address on the app's path (null: the opener named none, the view is no line)
@@ -93,7 +87,7 @@ namespace TileStories.Card
             Root.AddToClassList("ts-card");
             Root.AddToClassList("ts-theme-default");
             Root.AddToClassList("card-takeover");
-            Bar = new PageTopBar(GoBack, () => SectionTapped?.Invoke());
+            Bar = new PageTopBar(EndPath, GoBack, OpenList);
             _chipStrip = new NavStrip("poi-card-takeover-chips", "card-takeover__chips-strip", "card-takeover__chips");
             // - the chips are reused from one opening to the next: right after Open they still carry the LAST layout (the row had shrunk to
             //   nothing when they left it), so a centring asked then measures a stale row. Centre again once the row is really laid out (found
@@ -112,27 +106,28 @@ namespace TileStories.Card
             Root.style.display = DisplayStyle.None;
         }
 
-        // Open over the card: the breadcrumb starts with `title` and ends with `nameOfPage(page)` for the page shown; `pageCount` pages (a chip
-        // each when more than one, named by its page), at `start`. No section until ShowSection names one. `iconOfPage` (optional) gives a
+        // Open over the card: the head's title is `nameOfPage(page)` for the page shown; `pageCount` pages (a chip
+        // each when more than one, named by its page), at `start`. `iconOfPage` (optional) gives a
         // CardIcons key per page: such a chip shows that icon instead of a number, and the chip of the page being read adds the page's name
         // beside it (a block's siblings: its kind's icon says what each one is); null or a null key keeps the page number. `returnTo` (optional):
         // each page's address on the app's path (CardPath; null: no line). `chrome` (optional): what the Page Chrome shows until a page of a
         // block says otherwise (ApplyChrome); null = both parts
-        public void Open(string title, Func<int, string> nameOfPage, int pageCount, int start, IMediaSource cardMedia, TakeoverPageDrawer draw,
+        public void Open(Func<int, string> nameOfPage, int pageCount, int start, IMediaSource cardMedia, TakeoverPageDrawer draw,
             CardStrings strings, Func<int, string> iconOfPage = null, Func<int, string> addressOfPage = null, PageChromeChoice? chrome = null)
         {
             Shut();
             if (pageCount <= 0 || draw == null) return;
             _addressOfPage = addressOfPage;
             _card = CardPath.CardOf(addressOfPage?.Invoke(0));
+            _cardMedia = cardMedia;
             _media = new ScopedMediaSource(cardMedia);
             _draw = draw;
             _nameOfPage = nameOfPage;
             PageCount = pageCount;
-            Bar.SetTrail(title, null, "");
-            Bar.ShowName(true);
+            ShowTitle(true);
             ApplyChrome(chrome ?? PageChromeChoice.Both);
-            Bar.SetBackName(strings?.Get(CardStrings.Keys.PageBack) ?? "");
+            Bar.Path.Use(() => PathRouter?.Invoke());
+            Named(strings);
             for (int i = 0; i < pageCount; i++)
             {
                 if (i >= _chips.Count)
@@ -170,24 +165,49 @@ namespace TileStories.Card
             ShowPage(start);
         }
 
-        // The breadcrumb's middle segment: the section the page belongs to in the card's map (its words), or none (null words)
-        public void ShowSection(string words) => Bar.SetTrail(CrumbTitle.text, words, CrumbName.text);
+        // What the Page Chrome shows now (its foot's Previous / Next row is BlockFullView's; the head is always whole, NB-81)
+        public void ApplyChrome(PageChromeChoice chrome) => Chrome = chrome;
 
-        // What the Page Chrome shows now: the breadcrumb beside the Back arrow (the foot's Previous / Next row is BlockFullView's)
-        public void ApplyChrome(PageChromeChoice chrome)
+        // Whether the head shows the page's name: off while the page shows a big title of its own (the path alone is its context); every
+        // opening starts with it on
+        public void ShowTitle(bool shown) => Bar.Title.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+
+        // The buttons' names: ‹ «Back one page», ✕ «Back to <the base the path started at>» (off the path: the card's Close); the opener
+        // asks again once the page is on the path, the line redrawn with it
+        public void Named(CardStrings strings)
         {
-            Chrome = chrome;
-            Bar.ShowBreadcrumb(chrome.Breadcrumb);
+            Bar.Path.Refresh();
+            var crumb = PathRouter?.Invoke()?.Crumb();
+            string close = crumb != null && crumb.BaseKey != "" ? AppWords.Get("path_close_" + crumb.BaseKey) : strings?.Get(CardStrings.Keys.Close) ?? "";
+            Bar.SetNames(close, AppWords.Get("path_back"));
         }
 
-        // Whether the breadcrumb ends with the page's name: off while the page shows a big title of its own (the trail is then the context,
-        // "point > section"); every opening starts with it on
-        public void ShowPageName(bool shown) => Bar.ShowName(shown);
+        // ✕ (NB-71): the path empties and its base shows (the router's PageReturned "" closes this view and the card); off the path the view
+        // closes and the card is asked to close
+        public void EndPath()
+        {
+            var router = PathRouter?.Invoke();
+            if (router != null && Address != "" && router.Here == Address)
+            {
+                router.ClosePath();
+                return;
+            }
+            Close();
+            CloseAllRequested?.Invoke();
+        }
 
-        // The name of page `page` (what its chip, the breadcrumb and a foot card say)
+        // «Your path history» under the head (the path line tapped, ‹ held); nothing off the path or with one page
+        public void OpenList()
+        {
+            var router = PathRouter?.Invoke();
+            if (!IsOpen || router == null) return;
+            List = PathListView.Open(Bar, Root, router, _cardMedia) ?? List;
+        }
+
+        // The name of page `page` (what its chip, the head's title and a foot card say)
         public string NameOf(int page) => _nameOfPage?.Invoke(page) ?? "";
 
-        // Show page `page` (clamped): the previous page's files go back first; the breadcrumb names it and its chip is marked and brought into view
+        // Show page `page` (clamped): the previous page's files go back first; the head names it and its chip is marked and brought into view
         public void ShowPage(int page)
         {
             if (!IsOpen) return;
@@ -199,8 +219,10 @@ namespace TileStories.Card
             LeavePage();
             _media.ReleaseAll();
             Page.Clear();
-            Bar.SetName(NameOf(PageIndex));
+            Bar.SetTitle(NameOf(PageIndex));
+            ShowTitle(true);
             _draw(this, Page, _media, PageIndex);
+            Bar.Path.Refresh();
             for (int i = 0; i < PageCount; i++)
             {
                 _chips[i].EnableInClassList(CurrentChipClass, i == PageIndex);
@@ -234,7 +256,7 @@ namespace TileStories.Card
             foreach (var release in leaving) release();
         }
 
-        // The visitor's Back (the button, the system Back): with the page on the app's path, the router's one line back (the page under it
+        // The visitor's Back (‹, the system Back): with the page on the app's path, the router's one line back (the page under it
         // shows again through PageReturned: a block's page at its scroll, else the card); else the view closes and the card shows as it was
         public void GoBack()
         {
@@ -265,6 +287,7 @@ namespace TileStories.Card
             Page.Clear();
             foreach (var chip in _chips) chip.RemoveFromHierarchy();
             _draw = null;
+            _cardMedia = null;
             _nameOfPage = null;
             _addressOfPage = null;
             Root.style.display = DisplayStyle.None;

@@ -91,7 +91,7 @@ namespace TileStories.Tests
             Assert.IsTrue(takeover.IsOpen, "a real tap opened the model full screen");
             Assert.IsTrue(TileStories.Services.ScreenUIHit.IsOverAnything(CardTestInput.ScreenPointOf(takeover.Page)), "a tap on the full-screen view is on the UI: never 'empty space'");
             Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "the selection stays while the full-screen view is open");
-            Assert.IsTrue(takeover.CrumbText.EndsWith(" > The stone arch"), "the Lamp's title, then the model's authored one");
+            Assert.AreEqual("The stone arch", takeover.TitleText, "the head's title: the model's authored one");
             var full = teaser.FullScreenView;
             Assert.IsNotNull(full);
             Assert.IsTrue(full.ShowsModel);

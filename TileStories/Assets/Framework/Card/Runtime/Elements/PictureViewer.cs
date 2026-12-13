@@ -23,7 +23,7 @@ namespace TileStories.Card
             }
         }
 
-        // Open `pictures` full screen at `start`, the breadcrumb ending with `name`; nothing without a host or a picture
+        // Open `pictures` full screen at `start`, the head's title `name`; nothing without a host or a picture
         public static void Open(IBlockHost host, string name, IReadOnlyList<Picture> pictures, int start, CardStrings strings)
         {
             if (host == null || pictures == null || pictures.Count == 0) return;

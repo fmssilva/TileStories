@@ -53,7 +53,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(section.Targets.ToList(), siblings, "precondition: the rule's 14 Media siblings");
             var cardsOwn = siblings.ToDictionary(k => k, k => sheet.Stack.ViewOfBlock(k));
             int cardFiles = siblings.Sum(k => sheet.Stack.HeldMediaOf(k));
-            string mediaWords = context.Strings.Get(section.LabelKey);
 
             sheet.OpenFullView("block_58");
             var takeover = sheet.Takeover;
@@ -62,10 +61,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(at, takeover.PageIndex, "opened at its own place among them");
             Assert.AreEqual("block_58", sheet.FullView.BlockKey);
             Assert.IsTrue(sheet.FullView.TurnsBetweenBlocks, "a swipe turns between them");
-            Assert.AreEqual(sheet.Stack.HeaderView.TitleText + " > " + mediaWords + " > " + sheet.Nav.RowOf("block_58").Words, takeover.CrumbText,
-                "the breadcrumb: the card, the section, the block");
-            Assert.IsTrue(takeover.SectionShown);
-            Assert.AreEqual(mediaWords, takeover.CrumbSection.tooltip, "the section is words only in the one-line breadcrumb (its tooltip names it)");
+            Assert.AreEqual(sheet.Nav.RowOf("block_58").Words, takeover.TitleText, "the head's title: the block");
             Assert.AreEqual(DisplayStyle.Flex, takeover.ChipStrip.style.display.value, "chips drawn");
             Assert.AreEqual(siblings.Count, takeover.Chips.childCount, "a chip per sibling");
             for (int i = 0; i < siblings.Count; i++)
@@ -85,7 +81,7 @@ namespace TileStories.Editor.Tests
                 "ONE view on the page: the previous binding left it");
             Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c == sheet.FullView.Foot), "and ONE Page Chrome foot at its end");
             Assert.AreNotSame(sheet.Stack.ViewOfBlock(next), sheet.FullView.View, "a second view, never the card's own");
-            StringAssert.EndsWith(" > " + mediaWords + " > " + sheet.Nav.RowOf(next).Words, takeover.CrumbText, "the breadcrumb follows");
+            Assert.AreEqual(sheet.Nav.RowOf(next).Words, takeover.TitleText, "the title follows");
             Assert.IsTrue(takeover.Chips[at + 1].ClassListContains(TakeoverView.CurrentChipClass), "and the chip");
             Assert.IsFalse(takeover.Chips[at].ClassListContains(TakeoverView.CurrentChipClass));
             foreach (var pair in cardsOwn) Assert.AreSame(pair.Value, sheet.Stack.ViewOfBlock(pair.Key), pair.Key + ": the card's own view never moves");
@@ -124,19 +120,15 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, sheet.Takeover.PageCount, "Listen: one page");
             Assert.AreEqual(DisplayStyle.None, sheet.Takeover.ChipStrip.style.display.value, "no chips");
             Assert.IsFalse(sheet.FullView.TurnsBetweenBlocks, "nothing to swipe to");
-            Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Takeover.CrumbSectionWords.text, "its breadcrumb still names Listen");
             // - the audio guide has no heading of its own: its row's words are its kind's, the section's own word -- said once, not twice
             Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Nav.RowOf(listen.Targets[0]).Words, "precondition: the block's words repeat the section's");
-            Assert.IsTrue(sheet.Takeover.NameRepeatsSection);
-            Assert.AreEqual(sheet.Stack.HeaderView.TitleText + " > " + context.Strings.Get(listen.LabelKey), sheet.Takeover.CrumbText, "\"Listen > Listen\" reads once");
-            Assert.AreEqual(DisplayStyle.None, sheet.Takeover.CrumbName.style.display.value, "the repeated name is not drawn");
+            Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Takeover.TitleText, "its head names it once");
 
             var poi = wall.pois.Single(p => p.id == Lamp);
             string source = poi.card.blocks.First(b => b.kind == "sources").key;
             sheet.OpenFullView(source);
             Assert.IsTrue(sheet.FullView.IsOpen, "precondition: the sources open in the full view");
-            Assert.IsFalse(sheet.Takeover.SectionShown, "a block of no section: no section in the breadcrumb");
-            Assert.AreEqual(sheet.Stack.HeaderView.TitleText + " > " + sheet.Nav.RowOf(source).Words, sheet.Takeover.CrumbText);
+            Assert.AreEqual(sheet.Nav.RowOf(source).Words, sheet.Takeover.TitleText, "a block of no section: its name");
 
             // - a turn, then the language switch: the sibling the visitor turned to stays, in Portuguese
             sheet.OpenFullView("block_56");
@@ -146,9 +138,7 @@ namespace TileStories.Editor.Tests
             var pt = ShowCard(sheet, wall, media, "pt");
             Assert.IsTrue(sheet.FullView.IsOpen, "the language switch keeps the full view");
             Assert.AreEqual(shown, sheet.FullView.BlockKey, "on the sibling shown");
-            var media2 = sheet.Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Media);
-            Assert.AreEqual(pt.Strings.Get(media2.LabelKey), sheet.Takeover.CrumbSectionWords.text, "the section in Portuguese");
-            Assert.AreNotEqual(context.Strings.Get(media2.LabelKey), pt.Strings.Get(media2.LabelKey), "precondition: the words differ (Media / its Portuguese word, with its accent)");
+            Assert.AreEqual(sheet.Nav.RowOf(shown).Words, sheet.Takeover.TitleText, "its name in Portuguese");
             sheet.Hide();
         }
 

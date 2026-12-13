@@ -354,7 +354,7 @@ namespace TileStories.Editor
             }
         }
 
-        // The Page Chrome override (R17.5): inherit the wall's (Detail Card > Card Components) or the block's own breadcrumb and Previous /
+        // The Page Chrome override (R17.5): inherit the wall's (Detail Card > Card Components) or the block's own Previous /
         // Next; on seeds from the wall, off keeps the block's values
         private void DrawStoryPageChromeRow(BlockInstanceData block)
         {
@@ -365,12 +365,10 @@ namespace TileStories.Editor
                 StoryQueue(() => ElementEdits.SetOverride(block, ElementOptions.ComponentPageChrome, mode == 1, _config.card_settings?.components));
             if (!own.IsOn)
             {
-                DrawStoryNote("The wall's: breadcrumb " + (wall.page_chrome_breadcrumb ? "shown" : "hidden") + ", Previous / Next " +
-                              (wall.page_chrome_prev_next ? "shown" : "hidden") + " (Detail Card > Card Components).", IndentLevel2);
+                DrawStoryNote("The wall's: Previous / Next " + (wall.page_chrome_prev_next ? "shown" : "hidden") +
+                              " (Detail Card > Card Components).", IndentLevel2);
                 return;
             }
-            DrawStoryPartChoice("Breadcrumb", own.Row, BlockSurfaces.BreadcrumbKey, ElementOptions.ChromeParts, ElementOptions.ChromePartLabels,
-                StoryBreadcrumbHelp, "Story page chrome breadcrumb");
             DrawStoryPartChoice("Previous / Next", own.Row, BlockSurfaces.PrevNextKey, ElementOptions.ChromeParts, ElementOptions.ChromePartLabels,
                 StoryPrevNextHelp, "Story page chrome prev next");
         }

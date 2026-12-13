@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.LookKit
@@ -53,6 +54,20 @@ namespace TileStories.LookKit
             fit.Previous = Mathf.Clamp(rest, 0f, previous);
             fit.Fade = fit.Previous < previous;
             return fit;
+        }
+
+        // What the line reads, in order (MD-539, NB-81): the base; the place while it keeps any width; «…» (Ellipsis) for skipped pages or
+        // the place that joined them; the previous page. On the root page itself (pages ≤ 1) only the base: the current page is never in it
+        public const string Ellipsis = "…";
+
+        public static List<string> Parts(string baseWord, string place, string previous, int pages, PathCrumbFit fit)
+        {
+            var parts = new List<string> { baseWord ?? "" };
+            if (pages <= 1) return parts;
+            if (!string.IsNullOrEmpty(place) && fit.Place > 0f) parts.Add(place);
+            if (fit.Ellipsis) parts.Add(Ellipsis);
+            if (!string.IsNullOrEmpty(previous) && fit.Previous > 0f) parts.Add(previous);
+            return parts;
         }
     }
 }

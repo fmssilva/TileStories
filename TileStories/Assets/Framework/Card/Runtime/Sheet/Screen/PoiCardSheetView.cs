@@ -237,7 +237,7 @@ namespace TileStories.Card
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow
             //   (PoiCard.uss) and drawn over the scroll, the round buttons over them -- so the stack starts at the sheet's top, the hero's
             //   picture runs up behind the bars and nothing jumps when the strip comes
-            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
+            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root, Flow.Path })
                 floating.BringToFront();
 
             Layer.Add(Root);
@@ -250,6 +250,12 @@ namespace TileStories.Card
             FullViewOpener = new CardFullViewOpener(this, registry);
             Path = new CardPath(this);
             Takeover.PathRouter = () => Path.Router;
+            Takeover.CloseAllRequested += RequestClose;
+            // - the head's path row and its ‹ read this card's router (none off the path: no line, Down stays)
+            Flow.Path.Use(() => Path.Router);
+            Flow.BackPressed += BackOnePage;
+            Flow.ListAsked += OpenPathList;
+            Flow.Path.Drawn += () => NameClose(Context?.Strings);
             Overlay = new CardMenuOverlay(this);
             // - over the sheet, under the menu layer (an open drawer covers it) and the full view
             Floating.InsertUnder(Overlay);
@@ -282,7 +288,7 @@ namespace TileStories.Card
             ChromeBand.EnableInClassList(ChromeBandGlassClass, _topBandGlass);
             Root.EnableInClassList(TopBandGlassClass, _topBandGlass);
             PlaceTopStrip();
-            CloseButton.tooltip = context.Strings?.Get(CardStrings.Keys.Close) ?? "";
+            NameClose(context.Strings);
             context.Host ??= this;
             // - before the old card's full view closes: what of it stays over a rebind of the same point
             FullViewOpener.KeepAcrossRebind(context);
@@ -688,7 +694,34 @@ namespace TileStories.Card
         // Ask the card's owner to close it (the X, Back at peek, a tap outside, a drag pulled away): it decides, then calls Hide
         internal void RequestClose() => CloseRequested?.Invoke();
 
-        // A block asked for the full-screen view: the breadcrumb starts with this card's title and ends with `name`
+        // On the path ✕ is named for the base it returns to (NB-71: «Back to Home»); off it, the card's Close
+        private void NameClose(CardStrings strings)
+        {
+            var crumb = Path.Router?.Crumb();
+            CloseButton.tooltip = crumb != null && crumb.BaseKey != "" ? AppWords.Get("path_close_" + crumb.BaseKey) : strings?.Get(CardStrings.Keys.Close) ?? "";
+        }
+
+        // ‹ on the card (NB-69): one page back -- the page before on the path, never the card's own stop (Back's first steps, NB-85)
+        private void BackOnePage()
+        {
+            var router = Path.Router;
+            var rows = router?.List();
+            if (rows != null && rows.Count >= 2) router.ReturnTo(rows[1].Address);
+        }
+
+        // «Your path history» under the card's head (its path row tapped, ‹ held): the strip turns Opaque with the panel
+        public PathListView PathList { get; private set; }
+
+        public void OpenPathList()
+        {
+            var router = Path.Router;
+            if (router == null || !IsOpen) return;
+            // - the list grows down from the head: the card rises to Full first, so its rows have the screen (the panel follows the head up)
+            if (Stop == SheetStopRule.Stop.Half) SetStop(SheetStopRule.Stop.Full);
+            PathList = PathListView.Open(Flow.Path, TopShade, router, Context?.Media) ?? PathList;
+        }
+
+        // A block asked for the full-screen view: its pages are named `name`
         public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) =>
             FullViewOpener.OpenTakeover(name, pageCount, startPage, drawPage);
 
@@ -844,7 +877,7 @@ namespace TileStories.Card
             float foot = CloseButton.layout.yMax;
             if (float.IsNaN(foot) || foot <= 0f) return float.NaN;
             if (Flow != null && Flow.Shown)
-                foreach (var e in new VisualElement[] { Flow.Toggle, Flow.Down })
+                foreach (var e in new VisualElement[] { Flow.Toggle, Flow.Down, Flow.Back, Flow.Path })
                     if (e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null && !float.IsNaN(e.worldBound.yMax))
                         foot = Mathf.Max(foot, Root.WorldToLocal(e.worldBound.max).y);
             return foot;

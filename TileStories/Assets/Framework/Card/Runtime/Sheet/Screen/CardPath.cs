@@ -54,12 +54,34 @@ namespace TileStories.Card
             return segments != null && segments.Count > 0 && segments[0].Prefix == ShowTarget.Place ? AddressOf(segments[0].Id) : "";
         }
 
-        // The card of `poiId` opened (PoiCardHost.Show): a new path unless an opener already put it on top
+        // The picture of a card's page for the path's list (a media path, "" none: the row shows its kind's icon): a place's card = its photo,
+        // a block's page = the block's first picture, a viewer "<...>/m:<n>" = the block's picture n (1-based, as OpenTakeover names it)
+        public static string PictureOf(string address, System.Collections.Generic.IReadOnlyList<TileStories.Data.POIData> places)
+        {
+            var segments = ShowTarget.Parse(address ?? "");
+            if (segments == null || segments.Count == 0 || segments[0].Prefix != ShowTarget.Place || places == null) return "";
+            TileStories.Data.POIData place = null;
+            foreach (var p in places) if (p != null && p.id == segments[0].Id) { place = p; break; }
+            if (place == null) return "";
+            string block = null;
+            int item = 0;
+            foreach (var s in segments)
+            {
+                if (s.Prefix == ShowTarget.Block) block = s.Id;
+                else if (s.Prefix == ShowTarget.Media && int.TryParse(s.Id, out int n)) item = n - 1;
+            }
+            if (block == null) return BlockMediaRule.PlacePhoto(place);
+            var images = BlockMediaRule.Images(place.card?.blocks?.Find(b => b != null && b.key == block));
+            return images.Count == 0 ? "" : images[item >= 0 && item < images.Count ? item : 0];
+        }
+
+        // The card of `poiId` opened (PoiCardHost.Show): a new path unless an opener already put it (or one of its pages: the path
+        // returned to a page of another place's card) on top
         public static void Opened(string poiId)
         {
             var router = ScreenRouter.Current;
             string address = AddressOf(poiId);
-            if (router == null || address == "") return;
+            if (router == null || address == "" || router.Here != address && CardOf(router.Here) == address) return;
             router.Visit(address, Kind, start: router.Here != address);
         }
 
@@ -123,9 +145,20 @@ namespace TileStories.Card
                 if (state is CardPageState card) Restore(poi, card);
                 return;
             }
-            // - a block's page of this card: open again at its scroll (a viewer is never returned to: it is always the top line)
-            if (segments.Count == 2 && segments[1].Prefix == ShowTarget.Block && _sheet.Context?.Poi?.id == poi)
+            // - a block's page: open again at its scroll (a viewer is never returned to: it is always the top line); a page of another
+            //   place's card (‹ from a card a link opened, AP1b) binds that card first
+            if (segments.Count != 2 || segments[1].Prefix != ShowTarget.Block) return;
+            if (_sheet.Context?.Poi?.id == poi)
+            {
                 _sheet.FullViewOpener.ReturnToPage(segments[1].Id, state as CardFullPageState);
+                return;
+            }
+            takeover.Close();
+            SelectionEventBus.Select(poi);
+            _sheet.Root.schedule.Execute(() =>
+            {
+                if (_sheet.IsOpen && _sheet.Context?.Poi?.id == poi) _sheet.FullViewOpener.ReturnToPage(segments[1].Id, state as CardFullPageState);
+            }).ExecuteLater(120);
         }
 
         // The card back as it was: its stop, then its scroll once the stack is laid out again (another place's card binds first)

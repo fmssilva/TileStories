@@ -46,6 +46,20 @@ namespace TileStories.Editor.Tests
             foreach (var p in new[] { P.Tablet, P.Mini }) Assert.IsTrue(!CardFlowRule.ToggleShown(p) && !CardFlowRule.DownShown(p) && CardFlowRule.UpShown(p), p.ToString());
         }
 
+        // AP1b (NB-89): off the path's root ‹ stands where ⌄ stood; the root keeps ⌄; the Mini shows neither
+        [Test]
+        public void BackReplacesDown_OffTheRoot_AtHalfAndFull_NeitherOnTheMini()
+        {
+            foreach (var p in new[] { P.Half, P.Full })
+            {
+                Assert.IsTrue(CardFlowRule.DownShown(p, isRoot: true) && !CardFlowRule.BackShown(p, isRoot: true), p + ": the root keeps ⌄");
+                Assert.IsTrue(!CardFlowRule.DownShown(p, isRoot: false) && CardFlowRule.BackShown(p, isRoot: false), p + ": ‹ off the root");
+            }
+            foreach (var p in new[] { P.Tablet, P.Mini, P.Closed })
+                foreach (bool root in new[] { true, false })
+                    Assert.IsFalse(CardFlowRule.DownShown(p, root) || CardFlowRule.BackShown(p, root), p + ": neither");
+        }
+
         [Test]
         public void TheSectionBar_OnlyAtFull()
         {

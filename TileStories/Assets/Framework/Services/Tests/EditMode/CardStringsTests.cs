@@ -111,15 +111,21 @@ namespace TileStories.Editor.Tests
 
         private static Before ReadBefore() => JsonUtility.FromJson<Before>(File.ReadAllText(BeforePath));
 
-        // Every key CardStrings.asset held reads the same English and Portuguese text through the word files, for both audiences
+        // Keys retired since the freeze, each by a decision: page_back (the page's ‹ is named by the app's path words, NB-90)
+        private static readonly string[] Retired = { "page_back" };
+
+        // Every key CardStrings.asset held reads the same English and Portuguese text through the word files, for both audiences (a retired
+        // key is gone from the card's keys)
         [Test]
         public void EveryFrozenKey_ReadsItsFormerEnglishAndPortugueseText()
         {
             var before = ReadBefore();
             Assert.AreEqual(179, before.words.Count, "precondition: the frozen answers");
-            CollectionAssert.AreEquivalent(CardStrings.Keys.All, before.words.Select(w => w.key).ToList(), "the frozen list is the card's keys");
+            var kept = before.words.Where(w => !Retired.Contains(w.key)).ToList();
+            CollectionAssert.AreEquivalent(CardStrings.Keys.All, kept.Select(w => w.key).ToList(), "the frozen list is the card's keys");
+            foreach (string retired in Retired) CollectionAssert.DoesNotContain(CardStrings.Keys.All, retired, retired + " is retired");
             foreach (string audience in new[] { "expert", "fun" })
-                foreach (var word in before.words)
+                foreach (var word in kept)
                 {
                     Assert.AreEqual(word.en, new CardStrings(WordKeyChecks.Framework, "en", audience).Get(word.key), word.key + " [en] for " + audience);
                     Assert.AreEqual(word.pt, new CardStrings(WordKeyChecks.Framework, "pt", audience).Get(word.key), word.key + " [pt] for " + audience);

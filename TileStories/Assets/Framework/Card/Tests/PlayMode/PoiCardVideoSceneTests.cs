@@ -220,7 +220,7 @@ namespace TileStories.Tests
             yield return Tap(teaser.TeaserButton);
             yield return CardTestInput.Settle(0.2f);
             Assert.IsTrue(Sheet.Takeover.IsOpen, "a real tap opened it full screen");
-            Assert.AreEqual(Header.TitleText + " > The square and the castle, chapter by chapter", Sheet.Takeover.CrumbText);
+            Assert.AreEqual("The square and the castle, chapter by chapter", Sheet.Takeover.TitleText);
             Assert.AreEqual(CardVideoState.Playing, _video.State, "and started it");
             var full = teaser.FullScreenPanel;
             CollectionAssert.AreEqual(new[] { "0:00  The square", "0:20  The view", "0:28  In the castle" },
@@ -257,7 +257,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Reproduzir", Inline.Panel.PlayButton.tooltip);
             yield return CardTestInput.TapInReach(Sheet, Teaser.TeaserButton);
             yield return CardTestInput.Settle(0.2f);
-            StringAssert.EndsWith("A praça e o castelo, capítulo a capítulo", Sheet.Takeover.CrumbText);
+            Assert.AreEqual("A praça e o castelo, capítulo a capítulo", Sheet.Takeover.TitleText);
             CollectionAssert.AreEqual(new[] { "0:00  A praça", "0:20  A vista", "0:28  No castelo" },
                 Teaser.FullScreenPanel.ChapterButtons.Select(b => b.text).ToList());
             Assert.AreEqual("Pausar", Teaser.FullScreenPanel.PlayButton.tooltip);

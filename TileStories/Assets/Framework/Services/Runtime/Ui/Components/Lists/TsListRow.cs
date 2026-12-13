@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // A list row: a leading icon, words, a line and a trailing part.
-    // A list row (the Lab's components/lists.js "row"): a leading icon, its words and a line under them, and a trailing part the host
+    // A list row (the Lab's components/lists.js "row"): a leading icon (or a picture: Picture), its words and a line under them, and a trailing part the host
     // gives (a switch, a value, a chevron); 56 pt (72 with a line), a divider under it. Settings and You are lists of these.
     // States: pressed (a press, or ShowPressed), focus, chosen (the visitor's pick: the family's wash and its edge); Playful wears them as a hand box.
     [UxmlElement]
@@ -16,6 +16,7 @@ namespace TileStories.Services
         private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
         private Label _line;
         private TsIcon _icon;
+        private VisualElement _picture;
         private VisualElement _trailing;
 
         public TsListRow() : this("") { }
@@ -65,6 +66,18 @@ namespace TileStories.Services
                 if (string.IsNullOrEmpty(value)) { _icon?.RemoveFromHierarchy(); _icon = null; return; }
                 if (_icon == null) { _icon = new TsIcon(); _icon.AddToClassList(Block + "__icon"); Insert(0, _icon); }
                 _icon.Key = value;
+            }
+        }
+
+        // A picture at the row's start (the path's list: each page's picture, MD-540), in place of the icon; null removes it
+        public UnityEngine.Texture2D Picture
+        {
+            get => _picture?.style.backgroundImage.value.texture;
+            set
+            {
+                if (value == null) { _picture?.RemoveFromHierarchy(); _picture = null; return; }
+                if (_picture == null) { _picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore }; _picture.AddToClassList(Block + "__pic"); Insert(0, _picture); }
+                _picture.style.backgroundImage = new StyleBackground(value);
             }
         }
 

@@ -55,8 +55,7 @@ namespace TileStories.Services
             public const string GalleryName = "gallery_name";
             // "{0} pictures" under a stacked gallery ({0} = how many)
             public const string GalleryCount = "gallery_count";
-            // The full-screen view's Back arrow (its tooltip and accessible name: the arrow draws no word), and the Page Chrome's two foot cards
-            public const string PageBack = "page_back";
+            // The Page Chrome's two foot cards (the page's ‹ and ✕ are named by the app's path words, AppShell)
             public const string PagePrevious = "page_previous";
             public const string PageNext = "page_next";
             // The hint under a zoom_image picture
@@ -284,7 +283,7 @@ namespace TileStories.Services
             {
                 Close, FunFactLabel, FunFactHint, StatusHeading, StatusUnknownMark, StatusUnknown, StatusPercent,
                 SourcesHeading, SourcesVerified, SourcesDraft, TimelineNow, StoryChapterOf, StoryPrevious, StoryNext, CompareHeading,
-                MediaUnavailable, HeaderThen, HeaderNow, BeforeLabel, AfterLabel, GalleryName, GalleryCount, PageBack, PagePrevious, PageNext, ZoomHint,
+                MediaUnavailable, HeaderThen, HeaderNow, BeforeLabel, AfterLabel, GalleryName, GalleryCount, PagePrevious, PageNext, ZoomHint,
                 HotspotHint, WallLocatorHeading, WallLocatorYou,
                 TodayMapHeading, TodayMapDirections, TodayMapThen, TodayMapNow, TodayMapCoordinates, RelatedHeading,
                 KnowledgeCheckHeading, KnowledgeQuestionOf, KnowledgeCorrect, KnowledgeWrong, KnowledgeTrue, KnowledgeFalse, KnowledgeSwipeHint,

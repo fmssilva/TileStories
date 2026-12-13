@@ -868,6 +868,19 @@
     right: 0;
 }
 
+/* the app's path right under the X's line, at the X's inset (AP1b, NB-89; placed by C#): on the card's own surface as a pill, as wide as
+   its words, so the link reads over a hero picture that runs up behind the head */
+.poi-card-flow__path {
+    position: absolute;
+    margin-top: var(--ts-space-1);
+    padding: 0 var(--ts-space-3);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-surface);
+}
+
 /* The foot piece (WP-123: the guide's strip): over the card's foot, above the section bar while it shows (PlaceFootPiece sets bottom) */
 .poi-card__foot-piece {
     position: absolute;
