@@ -1,6 +1,7 @@
 // The guide's panel in its three places (U-DC8) on the real LivingRoom scene, through real taps: after the card's hero, floating from the
 // button over the card, over the Mini. The prints test is the round's visual walk (TestEvidence/Guide/udc8_<what>_<format>_<look>.png).
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -193,6 +194,35 @@ namespace TileStories.Tests
             Assert.IsTrue(Router.IsOpen(GuideActions.Panel), "out of view: the item opens the panel");
             Assert.IsNotNull(Panels.Floating, "floating over the card");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card stays at Full");
+        }
+
+        [UnityTest]
+        public IEnumerator TheChatFloats_TheCardsPanelStaysAtRest_TheReaderKeepsThePlace_RecordingTheBarsGuideBadgeStops()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Full);
+            yield return ScrollPastThePanel();
+            yield return Tap(Sheet.Slots.Bar.Drawing.Items[0].Button);
+            yield return Frames(6);
+            Assert.IsNotNull(Panels.Floating, "precondition: the chat floats over the card");
+            float offset = Sheet.Stack.Scroll.scrollOffset.y, cardPanel = Panels.OnCard.worldBound.height;
+            var thread = _tour.Threads.For(Painting);
+            thread.Asked("When was the palace built?");
+            thread.Said("Around 1500.");
+            yield return Frames(6);
+            Assert.Greater(Panels.Floating.Thread.childCount, 0, "precondition: the chat shows the conversation");
+            Assert.AreEqual(0, Panels.OnCard.Thread.childCount, "DC-20, DC-313: the card's own panel never repeats the chat");
+            Assert.AreEqual(DisplayStyle.Flex, Panels.OnCard.TryAsking.resolvedStyle.display, "...it stays at rest, TRY ASKING shown");
+            Assert.AreEqual(cardPanel, Panels.OnCard.worldBound.height, 0.5f, "...its size unchanged");
+            Assert.AreEqual(offset, Sheet.Stack.Scroll.scrollOffset.y, 1f, "the visitor keeps the place being read");
+            Assert.AreEqual(AvatarState.Cta, Sheet.Slots.Bar.Guide.State, "precondition: not recording, the bar's Guide starts");
+
+            Panels.Floating.Recorder.Pose(RecorderMode.Recording, 2f, new List<float> { 0.4f, 0.6f });
+            yield return Frames(4);
+            Assert.AreEqual(AvatarState.Listen, Sheet.Slots.Bar.Guide.State, "DC-193: recording, a tap on the bar's Guide stops: its badge says so");
+            Assert.AreEqual("stop", AvatarBadgeRule.Icon(Sheet.Slots.Bar.Guide.State));
+            Panels.Floating.Recorder.Pose(RecorderMode.Idle, 0f, new List<float>());
+            yield return Frames(4);
+            Assert.AreEqual(AvatarState.Cta, Sheet.Slots.Bar.Guide.State, "the recorder closed: back to start");
         }
 
         [UnityTest]

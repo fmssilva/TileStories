@@ -80,6 +80,13 @@ namespace TileStories.Card
             slots.Put(AvatarSlots.Mini, _owners?.MiniFace?.GuideButton);
         }
 
+        public void GuideTapDoes(AvatarState state)
+        {
+            if (Sheet == null) return;
+            foreach (var b in new[] { Sheet.Guide.Button, Sheet.Slots.Bar.Guide })
+                if (b != null && b.State != state) b.State = state;
+        }
+
         // Run one of the card's action items (the Guide) for `place`; false with no registry or when the action could not run
         public static bool RunAction(string key, string place, string from) =>
             Actions?.Invoke()?.Run(key, new ActionContext { Place = place ?? "", Host = "card", From = from ?? "" }) ?? false;

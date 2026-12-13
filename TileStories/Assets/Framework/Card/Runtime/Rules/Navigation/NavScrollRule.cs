@@ -99,6 +99,9 @@ namespace TileStories.Card
             return lineCannotReach || blockTop <= SpyLine(offset, viewportHeight);
         }
 
+        public static bool Reached(float top, float offset, float contentHeight, float viewportHeight) =>
+            !float.IsNaN(top) && !float.IsInfinity(top) && (IsAtEnd(offset, contentHeight, viewportHeight) || top <= SpyLine(offset, viewportHeight));
+
         // Where the spy line sits in the content at `offset`
         private static float SpyLine(float offset, float viewportHeight) => offset + viewportHeight * SpyLineFraction;
 

@@ -61,6 +61,19 @@ namespace TileStories.Card
         public string CurrentBlock { get; private set; }
         public event Action<string> CurrentBlockChanged;
 
+        public event Action Scrolled;
+
+        public bool InSections
+        {
+            get
+            {
+                if (Model == null || Model.Targets.Count == 0) return false;
+                var slot = ScrollingSlot(Model.Targets[0]);
+                return slot != null && NavScrollRule.Reached(_stack.LandingTop(slot), Scroll.scrollOffset.y,
+                    Scroll.contentContainer.layout.height, Scroll.contentViewport.layout.height);
+            }
+        }
+
         // Whether a jump is moving the stack now (the spy is frozen meanwhile)
         public bool IsJumping => _jumpBlock != null;
 
@@ -112,7 +125,7 @@ namespace TileStories.Card
             _raiseToFull = raiseToFull;
             // - the spy follows every scroll, and every size change of the content or the visible part (a sheet raised to another stop,
             //   a picture loading) that moves what sits under the spy line without a scroll event
-            Scroll.verticalScroller.valueChanged += _ => UpdateSpy();
+            Scroll.verticalScroller.valueChanged += _ => { UpdateSpy(); Scrolled?.Invoke(); };
             Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => UpdateSpy());
             Scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => UpdateSpy());
         }

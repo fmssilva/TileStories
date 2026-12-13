@@ -83,7 +83,13 @@ namespace TileStories.AppShell
                 sheet.SetHeroPiece(on ? OnCard : null, OnCard.Head, OnCard.FocusAsk, where == AskOptions.OverHero);
                 if (on)
                 {
-                    OnCard.Show(Moved(OnCard, StateFor(card.ShownPoiId, true)));
+                    var rest = StateFor(card.ShownPoiId, true);
+                    if (panelOpen && !_mini)
+                    {
+                        rest.Thread = new List<GuideThread.Line>();
+                        rest.ThreadVersion = 0;
+                    }
+                    OnCard.Show(Moved(OnCard, rest));
                     OnCard.FitCard();
                 }
             }

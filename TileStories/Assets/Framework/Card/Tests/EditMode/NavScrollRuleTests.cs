@@ -54,6 +54,17 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheFirstSection_IsReachedOnlyOnceTheLinePassesItsTop_OrAtTheEnd()
+        {
+            float at = Tops[0] - Viewport * NavScrollRule.SpyLineFraction;
+            Assert.IsFalse(NavScrollRule.Reached(Tops[0], 0f, Content, Viewport), "at the top the hero holds the line: no section yet");
+            Assert.IsFalse(NavScrollRule.Reached(Tops[0], at - 1f, Content, Viewport), "one unit before the line");
+            Assert.IsTrue(NavScrollRule.Reached(Tops[0], at, Content, Viewport), "the line on the first top");
+            Assert.IsTrue(NavScrollRule.Reached(Tops[3], NavScrollRule.Range(Content, Viewport), Content, Viewport), "at the end: reached");
+            Assert.IsFalse(NavScrollRule.Reached(float.NaN, 0f, Content, Viewport), "an unlaid slot is never reached");
+        }
+
+        [Test]
         public void AtTheEndOfTheRange_TheLastSectionIsNamed_EvenIfItsTopNeverReachesTheLine()
         {
             float range = NavScrollRule.Range(Content, Viewport);

@@ -365,7 +365,11 @@ namespace TileStories.Card
             };
             // - the content or the visible part changing size (a sheet dragged to another stop, a picture loading) can also
             //   leave nothing more to scroll to: the scroll offset alone would miss it
-            Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => UpdateContentSeen());
+            Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                if (BarTitleMoved()) UpdateBarTitle();
+                UpdateContentSeen();
+            });
             Scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => UpdateContentSeen());
         }
 
@@ -400,6 +404,13 @@ namespace TileStories.Card
 
         // Ask the card's reading again when something outside the stack's scroll was read (a section of the full view, bento)
         internal void ReadAgain() => UpdateContentSeen();
+
+        private bool BarTitleMoved()
+        {
+            var header = HeaderView;
+            var stop = _context?.Host?.Stop ?? SheetStopRule.Stop.Peek;
+            return header != null && HeroRule.BarShowsTitle(stop, Scroll.scrollOffset.y + TopInset, header.HeroTitleBottom()) != BarShowsTitle;
+        }
 
         // Show the title in the bar, or leave it to the hero, for the stop and the scroll now (HeroRule.BarShowsTitle): on every scroll,
         // and when the sheet changes stop (the sheet calls it). A header that is no HeaderBlockView keeps its own title

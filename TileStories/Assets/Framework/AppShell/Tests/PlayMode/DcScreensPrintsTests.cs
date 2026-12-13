@@ -1,5 +1,5 @@
-// U-DC25 prints: the 17 Visit-a-place screens per look, for the side-by-side sheet.
-// Prints: TestEvidence/U-DC25/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png.
+// The 17 Visit-a-place screens per look, for the side-by-side sheet (tools/sheet.py --unity-dir TestEvidence/<Folder>).
+// Prints: TestEvidence/<Folder>/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -22,7 +22,7 @@ namespace TileStories.Tests
     [Category("AppShell")]
     public class DcScreensPrintsTests : SearchSceneFixture
     {
-        private const string Painting = "painting", Poor = "lamp_military", Text = "block_21", Gallery = "block_5";
+        private const string Folder = "U-DC26", Painting = "painting", Poor = "lamp_military", Story = "block_19";
         private const string Asked = "When was the palace built?";
         private const string Answer = "King Manuel I moved the court here around 1500. Shall I show you the palace in the old drawing?";
         private const string Says = "For about 250 years the kings of Portugal lived by the river.";
@@ -81,7 +81,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 120 && Main?.Presence?.Jump != null && Main.Presence.Jump.Playing; i++) yield return null;
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC25", id + _suffix + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -163,7 +163,7 @@ namespace TileStories.Tests
             return Panels.Offer.Bubble;
         }
 
-        private void Log(string id, string what) => Debug.Log("[U-DC25] " + id + _suffix + ": " + what);
+        private void Log(string id, string what) => Debug.Log("[" + Folder + "] " + id + _suffix + ": " + what);
 
         private IEnumerator Screens(bool all)
         {
@@ -174,6 +174,8 @@ namespace TileStories.Tests
             var hero = Sheet.Stack.HeaderView;
             Log("dc-01", "eyebrow '" + hero.Eyebrow.text + "' line '" + hero.Line.Q<Label>(className: "card-hero__subtitle")?.text + "' symbol " + hero.LineSymbol.Key);
             yield return Print("dc-01-half-card");
+            Log("dc-12", "chosen place in view at Half");
+            yield return Print("dc-12-wall-frame");
             // dc-02 Full top, and the head's title in once the hero's title passed under it
             yield return Open(Painting, SheetStopRule.Stop.Full);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
@@ -212,30 +214,35 @@ namespace TileStories.Tests
             rec.Pose(RecorderMode.Recording, 7f, Enumerable.Range(0, 60).Select(i => 0.2f + 0.7f * Mathf.Abs(Mathf.Sin(i * 0.9f) * Mathf.Cos(i * 0.31f))).ToList());
             rec.GlowLevel = 0.6f;
             yield return Frames(8);
-            Log("dc-05", "veil " + rec.Veil.worldBound + " panel " + Panels.Floating.worldBound + " glow " + rec.Glow.worldBound);
+            Log("dc-05", "bar badge " + Sheet.Slots.Bar.Guide.State + " card panel thread " + Panels.OnCard.Thread.childCount + " veil " + rec.Veil.worldBound + " panel " + Panels.Floating.worldBound + " glow " + rec.Glow.worldBound);
             yield return Print("dc-05-recorder");
             rec.Pose(RecorderMode.Idle, 0f, null);
             yield return Reset();
             // dc-07 the guide reads a block; dc-08 it shows a detail; dc-09 the zoom
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return OpenPanel();
-            Assert.IsTrue(Card.ShowBlock(Painting, Text, CardShowMark.Mark.Block(), Says));
+            Card.ShowMark.Clear();
+            Assert.IsTrue(Card.ShowBlock(Painting, Story, CardShowMark.Mark.Block(), Says));
             yield return UntilShown();
             Log("dc-07", "mini " + Panels.Floating?.worldBound + " bar " + Sheet.Slots.Bar?.Root.resolvedStyle.visibility + " showing '" + Panels.Floating?.Showing.text + "' over " + Sheet.GuideOver + " bottom " + Sheet.Chrome.BottomShown + " area " + string.Join(",", Sheet.BottomArea.GetClasses())
                 + " display " + Sheet.Slots.Bar?.Root.resolvedStyle.display + " opacity " + Sheet.Slots.Bar?.Root.resolvedStyle.opacity + " barbox " + Sheet.Slots.Bar?.Root.worldBound + " place " + Card.FlowPlace);
             yield return Print("dc-07-reading");
-            Run(CardShowActions.ShowMedia, Painting, Gallery, "0", "0.3,0.35", "Here, on the left: the King's Tower over the river.");
+            Card.ShowMark.Clear();
+            Assert.IsTrue(Card.ShowBlock(Painting, Story, CardShowMark.Mark.Detail(0, new Rect(0.4f, 0.15f, 0.36f, 0.6f)), "Here: the palace in the old drawing, its tower by the river."));
             yield return UntilShown();
+            Log("dc-08", "zoomed " + Card.ShowMark.Zoomed + " on " + Card.ShowMark.On?.name);
             yield return Print("dc-08-show-detail");
             Card.ShowMark.Clear();
-            Assert.IsTrue(Card.ShowBlock(Painting, "block_10", CardShowMark.Mark.Detail(0, new Rect(0.46f, 0.4f, 0.08f, 0.14f))));
-            yield return CardTestInput.UntilStill(Sheet);
-            yield return new WaitForSecondsRealtime(2f);
+            Assert.IsTrue(Card.ShowBlock(Painting, Story, CardShowMark.Mark.Detail(0, new Rect(0.6f, 0.2f, 0.08f, 0.14f)), "Here: the palace in the old drawing, its tower by the river."));
+            yield return UntilShown();
+            yield return new WaitForSecondsRealtime(1.5f);
+            Log("dc-09", "zoomed " + Card.ShowMark.Zoomed + " scale " + Card.ShowMark.ZoomState.Scale);
             yield return Print("dc-09-zoom");
             yield return Reset();
             // dc-15 the card's bar at Full, About read
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return SectionAtTop("About");
+            Log("dc-15", "nav current " + Sheet.Nav.Current + " block " + Sheet.Nav.CurrentBlock + " chosen " + Sheet.Slots.Bar.Drawing.ChosenIndex + " entries " + Sheet.Slots.Bar.Entries.Count + " targets " + string.Join(",", Sheet.Nav.Model.Targets.Take(6)));
             yield return Print("dc-15-card-navbar");
             // dc-14 the Stories block
             var story = Sheet.Stack.BoundViews.OfType<ComposedBlockView>().FirstOrDefault();
@@ -245,8 +252,9 @@ namespace TileStories.Tests
                 yield return new WaitForSecondsRealtime(0.8f);
                 yield return Print("dc-14-stories-block");
             }
-            // dc-16 the offer
-            yield return Open();
+            // dc-16 the offer, at Full over the bar's Guide item
+            yield return Open(Painting, SheetStopRule.Stop.Full);
+            yield return SectionAtTop("Media");
             _tour.Threads.Clear();
             OpenOffer();
             yield return new WaitForSecondsRealtime(1.2f);
@@ -272,10 +280,12 @@ namespace TileStories.Tests
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return Frames(6);
             yield return Print("dc-17-poor-place");
+            yield return Print("dc-12-wall-frame-off");
             if (all)
             {
                 yield return Open(Poor, SheetStopRule.Stop.Full);
-                yield return OpenPanel();
+                Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                yield return new WaitForSecondsRealtime(0.5f);
                 yield return Print("dc-17-poor-full");
             }
             yield return Reset();
@@ -332,11 +342,11 @@ namespace TileStories.Tests
                 Assert.IsTrue(AppActions.Current.Run(GuideActions.Show, new ActionContext
                 {
                     Host = "main", From = "the guide", Place = Painting,
-                    Args = new Dictionary<string, string> { [GuideActions.TargetArg] = "poi:" + Painting + "/b:" + Text, [GuideActions.SaysArg] = Says },
+                    Args = new Dictionary<string, string> { [GuideActions.TargetArg] = "poi:" + Painting + "/b:" + Story, [GuideActions.SaysArg] = Says },
                 }), "the show runs");
-                for (int n = 0; n < 4; n++)
+                for (int n = 0; n < 12; n++)
                 {
-                    yield return new WaitForSecondsRealtime(0.45f);
+                    yield return new WaitForSecondsRealtime(0.2f);
                     Log("dc-10", "playing " + _tour.Shows.Playing);
                     yield return Print("dc-10-hand_" + n);
                 }

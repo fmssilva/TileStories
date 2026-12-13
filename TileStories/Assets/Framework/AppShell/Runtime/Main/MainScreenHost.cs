@@ -174,6 +174,7 @@ namespace TileStories.AppShell
                 PanelOpen = open,
                 Showing = _guidePanels.ShowsMini,
             };
+            _card?.GuideTapDoes(facts.RecorderOpen ? AvatarState.Listen : AvatarState.Cta);
             _azu.Tick(CardScene(), _slots, facts);
             facts.OnCard = _azu.Out;
             facts.OnWall = _azuWall != null && _azuWall.Out;

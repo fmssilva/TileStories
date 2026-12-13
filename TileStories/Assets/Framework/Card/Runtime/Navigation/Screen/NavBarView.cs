@@ -66,6 +66,7 @@ namespace TileStories.Card
             if (nav != null)
             {
                 nav.CurrentBlockChanged += OnCurrentBlockChanged;
+                nav.Scrolled += OnScrolled;
                 OnCurrentBlockChanged(nav.CurrentBlock);
             }
             else Drawing.Choose(-1);
@@ -73,7 +74,11 @@ namespace TileStories.Card
 
         public void Unbind()
         {
-            if (_nav != null) _nav.CurrentBlockChanged -= OnCurrentBlockChanged;
+            if (_nav != null)
+            {
+                _nav.CurrentBlockChanged -= OnCurrentBlockChanged;
+                _nav.Scrolled -= OnScrolled;
+            }
             _nav = null;
             _entries = new List<NavBarRule.Entry>();
             _actions = System.Array.Empty<ShownItem>();
@@ -160,8 +165,23 @@ namespace TileStories.Card
             };
         }
 
+        private void OnScrolled()
+        {
+            if (_nav == null || _nav.IsJumping) return;
+            if (!_nav.InSections)
+            {
+                if (Drawing.ChosenIndex >= 0) Drawing.Choose(-1);
+            }
+            else if (Drawing.ChosenIndex < 0) OnCurrentBlockChanged(_nav.CurrentBlock);
+        }
+
         private void OnCurrentBlockChanged(string block)
         {
+            if (_nav != null && !_nav.IsJumping && !_nav.InSections)
+            {
+                Drawing.Choose(-1);
+                return;
+            }
             int index = NavBarRule.EntryOf(_entries, block);
             if (index < 0 && block != null && Drawing.ChosenIndex >= 0) return;
             Drawing.Choose(index < 0 ? -1 : index + _actions.Count);

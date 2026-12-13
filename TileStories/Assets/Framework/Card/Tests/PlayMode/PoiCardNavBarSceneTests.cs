@@ -95,7 +95,7 @@ namespace TileStories.Tests
         private IEnumerator UntilSettled()
         {
             yield return CardTestInput.UntilSettled(Sheet, 2f);
-            Assert.IsFalse(Bar.Drawing.Sliding, "precondition: the indicator came to rest");
+            Assert.IsFalse(Bar.Drawing.Sliding, "precondition: the indicator came to rest (chosen " + Bar.Drawing.ChosenIndex + ", centre " + Bar.Drawing.Centre + ", in sections " + Sheet.Nav.InSections + ", offset " + Scroll.scrollOffset.y + ")");
         }
 
         private bool BottomShown => !Sheet.BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
@@ -184,7 +184,10 @@ namespace TileStories.Tests
             AreSame(Theme(Bar.Root, "--ts-bar"), Bar.Drawing.PaintedFill, "the fill");
             // - Raised + Filled at the App's Deformation (-1, NB-19/20): the edge sinks into a cradle under the chosen group, the disc
             //   riding up out of it
-            Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "a group is chosen");
+            Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "NB-02: at the hero's top no group is chosen");
+            Assert.LessOrEqual(Stack.HeaderView.Foot.worldBound.yMax, Band.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
+            yield return PastTheHero();
+            Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "past the hero the group in view is chosen");
             Assert.AreEqual(TsNavBar.DepthDefault, TsNavBar.AppDepth, "precondition: the App tab's default Deformation");
             Assert.Less(Bar.Drawing.BumpHeight, 0f, "the card's bar reads the App's Deformation: a cradle");
             Assert.AreEqual(Bar.Drawing.Room, Highest, 0.01f, "...no bell above the flat edge");
@@ -197,13 +200,27 @@ namespace TileStories.Tests
             // - the P3c review, second pass c: Chosen Colour's default is Group -- the disc in the chosen group's own colour
             AreSame(Theme(Bar.Root, Bar.Entries[Bar.Drawing.ChosenIndex].Item.ColorToken), Bar.Drawing.Disc.resolvedStyle.backgroundColor, "the disc in its group's colour");
             Assert.AreEqual(0f, Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Icon.resolvedStyle.opacity, 0.01f, "the chosen icon rides in the disc, not twice");
-            // - the hero's words (and its actions) finish above the bar and its disc
-            var header = Stack.HeaderView;
-            Assert.LessOrEqual(header.Foot.worldBound.yMax, Bar.Drawing.Disc.worldBound.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
             yield return Save("default_bottom_light_AtRest");
         }
 
         [Category("Core")]
+        [UnityTest]
+        public IEnumerator FromHalfToFull_TheSectionInViewIsChosen_TheHerosTopChoosesNone()
+        {
+            yield return Open();
+            Sheet.SetStop(SheetStopRule.Stop.Half);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+            Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "precondition: at Half no section is chosen (NB-02)");
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+            yield return PastTheHero();
+            Assert.IsTrue(Sheet.Nav.InSections, "precondition: past the hero a section holds the spy line");
+            Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "a section in view is chosen on the bar, not left from Half's none");
+            yield return ScrollTo(0f);
+            Assert.IsFalse(Sheet.Nav.InSections, "precondition: at the top the hero holds the spy line");
+            Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "at the hero's top no section is chosen");
+        }
+
         [UnityTest]
         public IEnumerator ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags()
         {
@@ -316,8 +333,8 @@ namespace TileStories.Tests
             bool renders = TestEvidence.IsOn("NavBar", "RENDERS");
             yield return Open(b => b.position = position);
             yield return Push(b => b.position = position);
-            Assert.AreEqual(0, Bar.Drawing.ChosenIndex, "precondition: at the top of the card the first group is chosen (" + position + ")");
-            var visited = new List<int> { 0 };
+            Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "precondition: at the top of the card no group is chosen, NB-02 (" + position + ")");
+            var visited = new List<int>();
             var checkedAtRest = new HashSet<int>();
             for (int stroke = 0; stroke < 100 && Bar.Drawing.ChosenIndex < Bar.Drawing.Items.Count - 1; stroke++)
             {
@@ -327,18 +344,18 @@ namespace TileStories.Tests
                 var drag = CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMax - 40f), new Vector2(0f, -reach.height * 0.15f));
                 while (drag.MoveNext())
                 {
-                    if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
+                    if (Bar.Drawing.ChosenIndex >= 0 && !visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                     yield return drag.Current;
                 }
                 var rest = CardTestInput.UntilStill(Sheet);
                 while (rest.MoveNext())
                 {
-                    if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
+                    if (Bar.Drawing.ChosenIndex >= 0 && !visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                     yield return rest.Current;
                 }
-                if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
+                if (Bar.Drawing.ChosenIndex >= 0 && !visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                 // - the indicators judged on each group the strokes come to REST on (once each)
-                if (!checkedAtRest.Add(Bar.Drawing.ChosenIndex)) continue;
+                if (Bar.Drawing.ChosenIndex < 0 || !checkedAtRest.Add(Bar.Drawing.ChosenIndex)) continue;
                 yield return UntilSettled();
                 var button = Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button;
                 float centre = button.worldBound.center.x - Bar.Root.worldBound.xMin;
