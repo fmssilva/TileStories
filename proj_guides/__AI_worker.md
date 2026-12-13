@@ -122,3 +122,9 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `U-DC23 · Visitar um lugar · Unity block (skin fixes)`
+Goal: every DC screen equal to the mockup. Audit rows assigned to U-DC23 in plans/AUDIT_maqueta_vs_unity.md: 2.1, 2.3, 2.5, 2.7, 3.2-3.5, 5.4-5.6, 6.1, 7.4, 7.6, 7.7, 8.2, 8.3, 9.1, 9.3, 9.4, 10.3, 10.4, 11.1-11.3, 11.6 + captures 3.7, 7.1, 8.4, 9.5, 10.7, 11.9, 15.3. Plus DC-01 at Full: paper under the head, the hero's title not twice, path ≥ 4.5:1 (U-AP1c print 02/06). The ⚠ rows are settled by «the latest decision wins» (developer, 13 Dec): 5.5 icon colours per section = the mockup; 5.6 the bar stays with the guide's Mini on top (LY2-09); 6.1 ✦ on a navy disc, white ✦, gold rim, «Guide» label (LY2 s11/s12); 2.5 Playful title face = the mockup's bold rounded. Replaces: each wrong look in place; nothing new.
+Packet: plans/U-DC/ packets of the blocks that built each screen (U-DC13, 15, 17, 18, 22) + plans/U-DC_visitar_um_lugar_plano.md. Decisions: decisions/detail-card.md, layouts.md (LY2-*), navbar.md NB-56/58; every audit row ticked.
+Look reference: proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/screens.json (17 canonical screens) + the audit sheets plans/audit_mu/*.jpg; the mockup prints each audit row cites. Editor nodes: none expected; any change → editor-rows.
+TEST PLAN: the fixtures of the touched views by name (list them in STEP 1); `python tools/sheet.py <dc3 screens.json> --unity-dir TestEvidence/U-DC23` with prints named <screen id>.png, + diff list per screen. Stop when: every row above is «igual» or names a later block. Out: Média pages, the item bar (U-MD3b/6b), the onWall icon (U-MD2b).
+Model: Opus. Report extras: the diff list per screen; contrast numbers.
