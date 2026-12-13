@@ -4,7 +4,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 ## 1. Order, per step
 1. **Implement** where ctx.py says; reuse first.
 2. **Compile clean:** zero `error CS`, assemblies rebuilt (`00` §4).
-3. **Visual walk:** every action, variant, format and Editor row printed and judged as design (skill `visual-check` §1); fix, recapture until right. A gate: its table goes in the report.
+3. **Visual walk:** every action, variant, format and Editor row printed and judged as design (skill `visual-check` §1); fix, recapture until right. A gate: its table goes in the report. Unity skin: + the mockup | Unity sheet and diff list (`visual-check` §1).
 4. **Automatic tests** against the accepted look: EditMode (pure rules) → PlayMode (real input) → the round's tier.
 - Never test a look about to change. Stop when verified.
 
@@ -34,10 +34,12 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 - **Phase A → B:** isolated gallery in `<Domain>/Dev/` (simplest variant first), then the real flow. B-only bug = data/integration. Single-state element: no gallery.
 
 ## 3. Tiers and caps
+- Worker runs exactly the brief's TEST PLAN. CORE, FULL and any whole EditMode run: only when the Architect orders them by name.
+
 | Tier | When | What | Cap |
 |---|---|---|---|
-| Feature | every round, each change | compile; EditMode half (no Live; full EditMode if the round touches an Editor live push); PlayMode fixtures of the changed code, named (own + every fixture a grep for the changed type/method/key finds) | ≤ 10 min |
-| CORE | every 4-5 rounds; end of a SHARED GROUND round | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | ~9 min (PlayMode ~3, EditMode ~6); **≤ 15 min** |
+| Feature | every round, each change | compile; EditMode half (no Live; full EditMode only if the TEST PLAN names it, e.g. an Editor live push); PlayMode fixtures of the changed code, named (own + every fixture a grep for the changed type/method/key finds) | ≤ 10 min |
+| CORE | every 4-5 rounds; a SHARED GROUND round (Architect orders) | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | ~9 min (PlayMode ~3, EditMode ~6); **≤ 15 min** |
 | FULL | after merged blocks (night/away); every 12-15 rounds; before close-out, device session, build | everything | **≤ 60 min** |
 
 - **Caps are hard.** Past a cap → fixed in the same round: faster fixtures (scene once per fixture, condition waits), shared scenes, or a check moved to a cheaper tier with one owner. Never by dropping a regression or contract guard.

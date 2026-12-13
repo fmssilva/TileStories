@@ -13,7 +13,7 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 
 ## 2. Prototype (per feature group, in the Lab)
 - List features + options; group by what's configured together. Per group: Editor node + rows, authoring Unity tool, fixed rules + reasons.
-- Spec the group, then a Lab round (`lab-round`).
+- Spec the group, then a mockup study on the domain's living page (`design-study`); a Lab round (`lab-round`) only to the fidelity table (Refresh §10.2). Lifecycle: `00` §6.
 - **80 %, foundations first:** main path, design + wow in every look, Unity path named. Shared foundations before features.
 - **Design, not polish:** no repair-only rounds (fold fixes into the next); no size/performance work (Unity's); media = drafts.
 
@@ -28,10 +28,10 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 - **Decisions file** `_4.2_TileStories_Lab/design_review/decisions/<domain>.md` (one line per decision, ID + [ ], `_index.md` rules), signed off on the decision page: data, Editor, flow, look, Unity path, open questions.
 
 ## 4. Plan doc and hand-over
-- Plan doc (lifecycle `00` §6): the v1 of features + design; Editor rows (node ids); data ontology (field, label, default, (i)); code paths; Phase A/B order; references. Link specs/Labs, never copy. Round-sized Unity steps → the block plan (`_6.15_Foundation_Review/plans/`).
+- Plan doc (lifecycle `00` §6): the v1 of features + design; Editor rows (node ids); data ontology (field, label, default, (i)); code paths; Phase A/B order; references. Link specs/Labs, never copy. Round-sized Unity steps → the implementation packets (`_6.15_Foundation_Review/plans/<domain>/`, `00` §6).
 - Patch `_0_work_plan.md`, `_6.0`, `EditorIndex.json`, other guides; say what changed. Add the `DOMAINS.md` row.
 - **Verify twice, fix in file:** (1) vs the discussion: every feature = a field or a named step, nothing vague; (2) vs itself: refs resolve, each behaviour has a mechanism traced through one example. Re-read after fixes.
-- Then the domain briefing (Architect §8). No kit: pure rules go to Unity with EditMode tests.
+- Then the doc final (`design-study` §2) for his validation. No kit: pure rules go to Unity with EditMode tests.
 
 ## Options (3 WHERE × 3 HOW)
 - For a new owner/service/pattern the brief, kit or an existing domain hasn't decided (else state the pattern).

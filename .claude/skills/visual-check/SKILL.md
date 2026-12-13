@@ -10,18 +10,19 @@ Rules: `40` §1, §5.
 - **Every action:** press each button and sub-button, open each state (open, selected, empty, loading, error, long text); one print each. Not "it renders": what happens when pressed?
 - **Every variant,** deepest on the likely finals (the defaults per style): Premium / Playful × light / dark.
 - **Four formats:** phone + tablet × portrait + landscape (§3).
-- **Lab:** by stage (`lab-round` §1): Stage 1 Base only (phone portrait, Premium + Playful, light, EN, M); the rest in Stage 2. Unity: every variant (the Lab decided them).
+- **Lab:** by stage (`lab-round` §1). **Unity:** every variant the looks + formats round decided.
 - **Every Editor row of the element** and of its sub-parts: change it, print the phone: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
-- **Judge each print as a designer** against `30` §3 (references §3.1; design serves use: an effect that costs reading or ease fails): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = solid, hand-drawn (irregular panels, brush line of varying width, a few rotated pieces), colour with meaning, depth; fun touches only now and then (`30` §3.2).
+- **Judge each print as a designer** against `30` §3 (references §3.1, looks §3.2); Premium never a dark blob or two boxes that read as a broken design:
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
   - one focal point; nothing clipped; contrast on the real pixels (`30` §3 glass rule); targets ≥ 44 pt;
   - UX along the flow: can the visitor see the state, find the action, leave, go back, stop, undo? Pieces over pictures light (glass), not black boxes.
 - **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.
 - **Report table (no table = round sent back):** action or row | variant | format | print | verdict | fixed or open.
-- **Unity skin = the mockup, pixel for pixel in layout** (dev 13 Dec): the reference is the decision doc + its approved mockup prints (+ validated looks/formats prints), never the Lab, never your idea.
+- **Unity skin = the mockup, pixel for pixel in layout** (the one home of this gate): the reference is the decision doc + its approved mockup prints (+ validated looks/formats prints), never the Lab, never your idea.
   - Report a **side-by-side sheet per screen: mockup print | Unity print**, and a diff list where every difference is (a) same, (b) not built yet → which block, or (c) wrong → fixed before commit.
-  - **No look adaptation by a worker or the Architect.** A layout that cannot match (missing piece, conflict) → stop, both prints side by side, 🔔 to the developer; never «adapt and report».
+  - **No look adaptation by a worker or the Architect.** A layout that cannot match (missing piece, conflict) → stop, both prints side by side, a question to the developer (via the Architect); never «adapt and report».
+  - The Architect checks the sheet before anything is shown or committed.
 - Only then tests: they pin the accepted look and add the edge cases; tag core / full (`40` §2).
 
 ## 2. Checklist
@@ -33,8 +34,7 @@ Rules: `40` §1, §5.
 - One capture per labelled grid, not per item.
 
 ## 3. Four formats
-- Phone 390×844 + 844×390; tablet portrait + landscape (pilot Samsung size).
-- Feature: 4 for changed screens · CORE: phone portrait + tablet landscape · FULL: 4 for all. One test owns it.
+- Phone 390×844 + 844×390; tablet portrait + landscape (breakpoints `30` §3.6). Per tier: `40` §5.
 - Tablet minimum: phone layout centred at max width doesn't break.
 
 ## 4. Capturing
@@ -43,6 +43,7 @@ Rules: `40` §1, §5.
 - Desktop captures read the screen: open each; another app = private → delete.
 - Unity placement is set by the Architect. Covered → finish pixel-free work, retry once, then record pending + say so.
 - Capture paths go in the report.
+- **Print/confirmation round:** ~10-15 min, only the prints asked (existing ones first); no extra side-by-sides or audits; no Lab capture beside a Unity one (shared lock).
 
 ## 5. Phase A / B
 - **A:** non-shipping scene `<Domain>/Dev/<Name>Gallery/`, fabricated data, no AR. Simplest case first, then each variant.

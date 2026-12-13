@@ -11,7 +11,8 @@ description: TileStories worker's final report template - changes, counts, gates
 2. **What changed:** per step, the behaviour now + main files. A failure you caused = the headline: visitor impact, then the fix.
 3. **Counts:** files added/changed/deleted; tests added; Editor rows by node; `--find` queries + hits.
 4. **Gates with times:** each run: tier, counts, wall time, Unity place ("background" only if both `[TestRun]` lines say behind). Name what ran: EditMode full/half; PlayMode fixtures one by one + why. Rounds since CORE/FULL. A failure an earlier selection should have caught → say so.
-5. **Looked at:** capture paths, each judged vs its checklist; pending visual items.
+5. **Looked at:** the visual-walk table (`visual-check` §1); Unity skin: the mockup | Unity sheet per screen + diff list; capture paths, each judged vs its checklist; pending visual items.
+5b. **Decisions checklist:** every ID of the named decisions files ticked (`__AI_worker.md` §2), each applied ID with the print or test that shows it.
 6. **Decisions taken:** once each + reason.
 7. **Questions:** feature in one sentence → decision → options + consequences → recommendation (taken). Include proposed index changes + rule conflicts.
 8. **ctx alerts:** every `> CTX ALERT` line `ctx.py` printed, verbatim (none → "none").

@@ -11,7 +11,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
 - Close capture/helper windows (they steal focus from real-click tests).
 - Before any run: `execute_code` `return TileStories.Editor.EditorAutomation.Preflight();` → `[Preflight] ready` or a refusal naming the scene / rig count / running job. Fix what it names; never save or clear for it. Every test run is unattended by itself (`TestRunBoundary`): questions answer Cancel and log.
-- Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait.
+- Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait. Low because idle `AssetImportWorker`s are back (a Library wipe resets it) → `execute_code`: `EditorUserSettings.desiredImportWorkerCount = 1; standbyImportWorkerCount = 0; idleImportWorkerShutdownDelayMilliseconds = 30000; AssetDatabase.ForceToDesiredWorkerCount()`.
 
 ## 2. Parameters
 - Feature EditMode half: `assembly_names: ["TileStories.Editor.Tests", "TileStories.LivingRoom.Editor.Tests"]` (no `...Tests.Live`; `PlayModeEntryRuleTests` keeps Play Mode fixtures there).
@@ -41,7 +41,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - EditMode half ~3.0 min (2207). Full EditMode ~7 min (3058; 6.9-7.7 with the Lab lane running). CardSmoke ~1.3 min (22).
 - CORE ~10.5 min (PlayMode 93 = 3.1 min, then full EditMode ~7 min). Cap 15. Slowest EditMode: `_Test_Suite_4.md` §2.
 - FULL: 52.8 min (PlayMode 38.9, 1198; EditMode 13.9 in an old Editor session), 2026-12-04.
-- **A full run suddenly far slower → restart Unity first** (packet §6): an Editor open for hours slowed window fixtures 2× (full EditMode 11.3 → 8.5 min after a restart, T3).
+- **A full run suddenly far slower → restart Unity first** (packet §6).
 
 ## 6. When things go wrong
 - No start / 0 tests / "running" with an empty log → console `error CS` first.

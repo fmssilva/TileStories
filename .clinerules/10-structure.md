@@ -6,8 +6,8 @@ Shared. Where things live. The map is generated (§0), never hand-written.
   - big picture: project + Editor tab, levels 1-2, one line each;
   - detail: the domain + its ancestors (with siblings), shared ground (Services, `Services/Ui`, LookKit, TestKit), lower domains it may reference, its Editor nodes + rows, the index head "Before you add an Editor row" + cell model, global tokens + role lines.
 - **Before creating:** `ctx.py --find "<words>"` (files, folders, types, members, Editor nodes/rows, tokens, guide headings) in ≥ 2 wordings + grep. List the queries in the plan.
-- **Descriptions:** code file → first header-comment line (`20` §3). Folders, non-code → `tools/structure/notes.tsv`. Third-party/Unity folders → folder level only. Creator writes it, same round. `ctx.py --check` at finish.
-- **`ctx.py` missing/failing:** GATE item. Fallback `--tree` → archived tree (until the trial ends) → Glob + §1. Say so.
+- **Descriptions:** code file → first header-comment line (`20` §3). Folders, non-code → `tools/notes.tsv`. Third-party/Unity folders → folder level only. Creator writes it, same round. `ctx.py --check` at finish.
+- **`ctx.py` missing/failing:** GATE item. Fallback `--tree` → `proj_guides/_archive/10-structure_tree_archive.md` → Glob + §1. Say so.
 - Spec: `tools/ctx_spec.md`.
 
 ## 1. Principles

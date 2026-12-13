@@ -1,5 +1,5 @@
 # 30 · UI, design, content
-Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (skill `editor-rows`); visitor UI → its guide + decisions file (`design_review/decisions/`).
+Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (skill `editor-rows`); visitor UI → its decision doc + mockup prints + decisions file (`design_review/decisions/`); never the Lab (`00` §6).
 
 ## 1. Tokens
 - **No literal colour, size, spacing, radius, font, duration** in C#, UXML, USS. Use `--ts-*` (ctx.py prints role lines).
@@ -18,7 +18,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 ## 3. Design quality (the bar every print is judged against)
 **First principle: design serves use.** Wow never costs readability, ease or speed; the use itself must feel satisfying and interesting. An effect that hides text, slows a task or confuses → redesign it.
 
-**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. Order for every feature: 1) use the App tab's elements as they are; 2) if better, override one of that element's configs; 3) if needed, propose a new element/skeleton for the App tab (for this feature and future ones). The developer decides 2 and 3. Check: no `ts-style-*` selector or style switch in the domain (ratchet `tools/theme_ratchet.py`).
+**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. Order for every feature: 1) use the App tab's elements as they are; 2) if better, override one of that element's configs; 3) if needed, propose a new element/skeleton for the App tab (for this feature and future ones). The developer decides 2 and 3. Check: no `ts-style-*` selector or style switch in the domain (Lab ratchet `lab_src/tools/theme_ratchet.py`).
 
 Design and decision mockups: skill `design-study` (recommended whole first, labelled options, "Recomendado").
 
@@ -69,4 +69,4 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 ### 3.6 Accessibility and formats
 - Text ≥ 4.5:1 (§3.5), light + dark, outdoors; taps ≥ 44 px; never colour alone (the glyph changes too); screen readers tested for real; text size + Reduce Motion honoured.
 - Every core feature works without the camera.
-- **User tests = the developer's Android tablet:** every screen is designed in four formats (phone + tablet × portrait + landscape), from one layout rule set on tokens (format classes on the root, breakpoints + safe areas as data; no per-screen hacks). Designed in the Lab first, then Unity.
+- **Four formats:** every screen in phone + tablet × portrait + landscape, from one layout rule set on tokens (format classes on the root, breakpoints + safe areas as data; no per-screen hacks). General breakpoints (short side ≥ 600 = tablet; wider than tall = landscape), never one device; nothing waits for a device session. Decided in the looks + formats round, then Unity.

@@ -1,5 +1,5 @@
 # Refresh do Arquiteto — a única fonte de acompanhamento
-Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a maneira de trabalhar (cada regra uma só vez; em caso de dúvida ganham as casas completas: `__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills). §10 = o quadro de tarefas. Sem diário: o registo é o chat.
+Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resumo da maneira de trabalhar (uma linha por regra; em caso de dúvida ganham as casas: `__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills). §10 = o quadro de tarefas. Sem diário: o registo é o chat.
 
 ## 0. Ciclo de um domínio (casa: `.clinerules/00` §6)
 1. **Maquetas** (skill `design-study`): Premium claro, telemóvel ao alto, só peças da tab App, numa cópia limpa do Lab (nada gravado no src). Recomendado primeiro (a maqueta integrada); as opções são variações dela.
@@ -15,7 +15,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 7. **Lab ~50 %:** só o necessário para continuar bom para testar em telemóvel ao alto (tabela §10.2); variantes verificadas automaticamente, só o que muda vai a ele.
 8. **Unity 100 %** (motor + todas as boas opções no Editor): plano enviado a ele (SendUserFile); limpezas entre domínios só com o OK dele. Cada bloco = motor (dados, regras puras com testes EditMode e mutação, serviços, linhas do Editor) + pele (vistas). O motor pode avançar antes da ronda de looks; a pele só depois. Sem kits: nunca escrever duas vezes.
 9. **Fechar o domínio só quando ele diz** («vamos ao próximo»; skill `domain-review`): `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info antiga.
-- **Um domínio de cada vez, bem feito uma vez** (Dev 08 dez). Lab à frente: o domínio seguinte decidido antes de o Unity acabar o atual.
+- **Um domínio de cada vez, bem feito uma vez.** Lab à frente: o domínio seguinte decidido antes de o Unity acabar o atual.
 - **Limites:** cada ronda tem um domínio; defeitos de outro domínio vão para o quadro desse domínio; uma página nunca mostra o que outro domínio vai refazer.
 - **Templates centrais, clientes instanciam:** um esqueleto por funcionalidade na tab App (world container, Media kit, «Lay it on the wall»); os clientes só entregam dados.
 - **Estilos = tokens da tab App:** transparência, volume, cor e brilho só nos tokens; nenhum componente afina a sua opacidade.
@@ -23,7 +23,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 - **Componente partilhado = plano inteiro primeiro:** todos os clientes e, por peça, as 4 dimensões; ele confirma; só depois construir.
 - **Ordem:** a base antes do conteúdo; no Unity um bloco só arranca se aquilo em que assenta já lá existir.
 - **Prioridade:** fazer bem → boa ordem → poucos tokens. As horas são estimativas, nunca metas.
-- **Comentários dele:** leio-os uma vez por ronda (`read_all_comments`, nunca os agentes) → cada um vira linha com ID em `decisions/<d>.md`, com as palavras dele, no mesmo dia → «Comentários lidos até <hora UTC>» no topo do ficheiro → a ronda seguinte só lê os mais recentes. Nunca apagar comentários.
+- **Comentários dele:** leio-os uma vez por ronda (`read_all_comments`, nunca os agentes) → cada um vira linha com ID em `decisions/<d>.md`, com as palavras dele, no mesmo dia → «Comentários lidos até <hora UTC>» no topo do ficheiro → a ronda seguinte só lê os mais recentes. Nunca apagar comentários. O que ele não comenta = aprovado (linha aceite no mesmo dia; nunca voltar a perguntar).
 
 ## 1. Falar com o developer
 - PT-PT, curto, bullets. Explicar uma vez, só com a resposta recomendada; uma linha por lançamento; cada ronda explicada uma vez, quando volta.
@@ -35,15 +35,15 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 - Docs e regras sempre v1: sem históricos nem changelogs.
 
 ## 2. Cada ronda
-**Início, por esta ordem** (casa: pacote do worker §0.5, §2-§3, §6):
+**Início, por esta ordem** (casa: `__AI_worker.md` §0.5, §2-§3; `__AI_Architect.md` §6):
 0. **Condições:** entradas decididas e estáveis (nenhuma página por validar de que dependa)? Senão, primeiro a base. Unity e Lab em paralelo só quando o Unity não depende do que o Lab ainda vai mudar.
 1. **Brief** `scratchpad/<ronda>_go.md`: nomeia `decisions/<d>.md`, as secções e imagens do doc de decisão a ver, e os testes que o agente corre; num bloco Unity, aponta o pacote do bloco (§0.6).
 2. **Base:** o que já existe (código, linhas do Editor, dados, páginas, com caminhos).
 3. **IDs marcados:** cada ID `[x] aplicado / mantido / N/A` ou `[!] conflito`; falta um → o plano volta.
 4. **Duplicações:** procurar pelo que a feature faz; já existe → estender, nunca um segundo; cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>».
-5. **Plan gate:** o plano volta para mim. Aprovo só se: (a) leu o ficheiro de decisões inteiro e todas as rondas do doc com os prints, não só o doc final; (b) lista por ecrã os bons detalhes de cada ronda e onde entram; (c) cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>»; (d) usa só tokens e peças da tab App e as peças do DC/WC já feitas. Falta uma → volta (dev 12 dez: completude acima de eficiência nestas rondas).
+5. **Plan gate:** o plano volta para mim. Aprovo só se: (a) leu o ficheiro de decisões inteiro e todas as rondas do doc com os prints, não só o doc final; (b) lista por ecrã os bons detalhes de cada ronda e onde entram; (c) cada passo diz «existe: <dono>» ou «nada encontrado: <pesquisas>»; (d) usa só tokens e peças da tab App e as peças do DC/WC já feitas. Falta uma → volta (completude acima de eficiência).
 6. **Go** (Unity: só com o doc final validado por ele, o pacote do bloco e o plano enviado; a pele só com a ronda de looks + formatos validada).
-7. **Pele = maqueta (dev 13 dez, ponto de validação fundamental):** o design no Unity é igual à maqueta e ao doc de decisão. Cada ronda de pele entrega folha lado a lado por ecrã (maqueta | Unity) + lista de diferenças: igual / ainda não feito → bloco / errado → corrigido antes do commit. Nenhuma adaptação de aspeto aprovada por mim ou pelo agente: não cabe → para, 🔔 a ele com os dois prints. Eu confiro a folha antes de mostrar.
+7. **Pele = maqueta (ponto de validação fundamental; casa `visual-check` §1):** o design no Unity é igual à maqueta e ao doc de decisão. Cada ronda de pele entrega folha lado a lado por ecrã (maqueta | Unity) + lista de diferenças: igual / ainda não feito → bloco / errado → corrigido antes do commit. Nenhuma adaptação de aspeto aprovada por mim ou pelo agente: não cabe → para, 🔔 a ele com os dois prints. Eu confiro a folha antes de mostrar.
 
 **Build:** implementar e compilar → **volta visual** (prints de cada ação, julgados como design; `visual-check`) → print feio bloqueia → testes da funcionalidade → commit.
 - O design serve o uso; só elementos da tab App (elemento → override → elemento novo que ele decide); imagens grandes atrás, volume, um ponto focal; contraste de texto ≥ 4,5:1 nos píxeis finais (vidro claro 82 %, escuro 92 %); cada toque responde, Reduzir movimento respeitado; uma só maneira de fazer cada coisa; Editor: cada linha muda a app, tudo dentro do seu componente.
@@ -55,14 +55,14 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 ## 3. Custos, paralelo e máquina
 - Nunca Fable. Opus para o difícil e o design; Sonnet para padrões; Haiku para pesquisas. Trabalho pequeno (ex.: arrumar este doc) faço eu.
 - Paralelo só se for seguro: um dono do Unity; um builder do Lab em `src/`; briefs, maquetas e páginas ao lado. E só com condições para acertar à primeira.
-- Rondas até ~350 mil tokens; parar um worker a ~450 mil.
+- Rondas planeadas até ~350 mil tokens (dividir as maiores); orçamento do worker: `__AI_worker.md` §4.
 - Uma coisa pesada de cada vez: lock `ts_heavy.lock`, ≥ 1,5 GB livres; nunca apagar o lock de outro. FULL do Unity só com as capturas do Lab paradas (turnos).
-- Unity aberto há mais de 12 h → reiniciar antes de uma ronda ou de testes pesados.
+- Unity aberto há mais de 12 h → o dono do Unity reinicia-o antes de uma ronda ou de testes pesados (receita: worker §6); nunca pedir ao developer.
 
 ## 4. Git e segurança
 - `git add -- <caminhos>` + `git commit -m "…" -- <caminhos>`, nunca `add -A`; nunca push; com o Unity aberto nunca mudar de branch: `git update-ref refs/heads/master HEAD`, nunca `git push .`.
 - Chaves: nunca imprimir, commitar ou publicar; procurar chaves antes de cada commit e publicação. Nunca publicar ficheiros que não li.
-- Não tocar: `___todo.md`, `___oliv.md`, `___meu.md`, `__cond.md`, `.claude/settings.local.json`, `IPCE/`.
+- Nunca stage/commit os ficheiros dele (lista: `__AI_Architect.md` §3); `___todo.md`: só os [DONE] que o brief nomeia.
 
 ## 5. Média gerada
 - Vozes: Azure F0, Ryan · Duarte, grátis: gravar sem perguntar e dizer os caracteres gastos. Outros média pagos: perguntar antes.
@@ -74,7 +74,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 - Línguas: PT (por «tu») e EN. Média toda dentro da app. Sessões exportadas sem fios. O Ask com o Claude entra nos testes.
 
 ## 7. Onde está cada coisa
-- **Plano:** `_6.0_Unity_Implementation_Plan.md` §4 (calendário §1). **Planos Unity:** `_6.15_Foundation_Review/plans/`.
+- **Plano:** `_6.0_Unity_Implementation_Plan.md` §4 (calendário §4.3). **Planos Unity:** `_6.15_Foundation_Review/plans/`.
 - **Decisões:** `_4.2_TileStories_Lab/design_review/decisions/<d>.md` (`_index.md`; uma linha por decisão, ID + [ ]). `_4.12` = folhas antigas, só fonte.
 - **Domínios:** `proj_guides/domains/<d>/` (`_<d>.md` plano, `_todo.md`, o resto arquivo).
 - **Páginas:** `_4.2_TileStories_Lab/design_review/`, publicadas como artifact (formato em `design-study` §2).
@@ -85,7 +85,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = a man
 Atualizado: 09 dez, tarde.
 
 ### 10.1 Big picture até à entrega da tese (março 2027)
-- **Calendário** (`_6.0` §1; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
+- **Calendário** (`_6.0` §4.3; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
 - **Depois dos testes:** M2c Editor e Publicar → M14a Chafariz → PUB (servidor intermédio do Ask) → M12a → M6 momentos → M7 jogos → M8 jogar em grupo → M9 a cidade hoje → M11 álbum → M12b → M14b → M15 lançamento.
 
 ### 10.2 Tabela de fidelidade (quando o Lab está «feito» para um domínio)

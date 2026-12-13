@@ -16,12 +16,13 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 4. **End with the final integrated mockup** (all recommendations together), plus the Lab build list and the Unity path per piece.
 
 ## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
-- **One living page per domain:** if the domain has a page, edit that file (new round = new section on top, new prints new names; old prints stay). Marks: green outline = decide now · dark-grey outline + «Visto» = decided · dark-grey + «Substituído por …» = overridden, kept.
+- **One living page per domain:** if the domain has a page, edit that file (new round = new section on top, new prints new names; old prints stay). Marks: green outline = decide now · dark-grey outline + «Visto» = decided · dark-grey + «Substituído por …» = overridden, kept. Sibling page merged in only after the main one is consolidated.
+- **Doc final** (from the living page + `decisions/<d>.md`): the whole flow in Premium light, the decisions in the 4 dimensions, the Unity plan by blocks (`00` §6); the developer validates it.
 ```
 # <Título do estudo>   (one line: what is decided, ~N min to read)
 ## <Ecrã ou feature X> · Versão recomendada
 - 3-6 short bullets: what to look at
-- [print(s): Premium | Playful side by side]
+- [print(s): Premium light; looks + formats round: Premium | Playful × light | dark side by side]
 ## <X> · Opções também analisadas
 ### Opção A (recomendada) · <name> — print
 ### Opção B · <name> — print — why not (one line)
@@ -65,19 +66,11 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 ## 3. Design principles (judge every mockup against them; full rule `30` §3)
 - **Fundamental: only the App tab's styles and elements.** Every piece in a mockup is a real App tab component/material/state (selected, pressed, open…), injected as is. A missing element is designed AS an App tab element (shown in the 1.2 tree on the page), never as a domain look. An improvement is offered as "novo default na tab App" or "override deste elemento" for the developer to pick.
 
-- **Design serves use** (`30` §3). Wow never costs reading, ease or speed.
-- **Look:** modern, immersive, minimal, with depth.
-  - Big images behind; pieces with volume on top (edge, soft shadow fitted to the piece); one focal point.
-  - The style is a skin over the same structure.
-  - Premium is calm (dense glass, `30` §3.5).
-  - Playful is lively: hand-drawn, irregular, brush-like lines of varying width, slightly rotated cards, more colour (role colours per button kind), solid with volume and depth. Occasional fun touches (balloon, sign post, tape). No small dots that read as status badges.
-  - Studies print only phone portrait · Premium light (dev 11 Dec); styles and formats come in the domain's looks + formats round.
-  - Playful stays minimal and light: drawn lines only on the few lead pieces (panel, CTA); the rest plain/Premium-like (e.g. the guide's chat); compact controls stay compact (a toggle stays a toggle).
-- **Contrast on the real pixels behind:** text ≥ 4.5:1 (target 5:1), the per-letter rule on the sun wall; Bright light.
-- **Motion and interaction:** every tap answers (scale, sound, haptic); pieces leave and return to where they come from; parallax and depth; short and interruptible; Reduce Motion respected.
-  - Show motion as a 3-4 frame strip (start, mid, end) or a short loop, with its preset name (from the V7e Effects library).
-  - Each template and component in the mockup names its effects (entry, press, page open, parallax, sound, haptic).
-- **UX:** control and freedom (enter, leave, back, undo, stop, minimise); the system state always visible; one way to do each thing; thumb reach; 44 px targets; world-space buttons never carry essential controls (they shrink with distance).
+- **Design, look, motion, UX, contrast:** `30` §3 (design serves use; Premium calm dense glass; Playful hand-drawn with meaning; contrast on the real pixels, per-letter, sun wall).
+- **Studies print only phone portrait · Premium light;** styles and formats come in the domain's looks + formats round.
+- Playful stays minimal: drawn lines only on the few lead pieces (panel, CTA); the rest plain/Premium-like (e.g. the guide's chat); compact controls stay compact (a toggle stays a toggle).
+- Motion shown as a 3-4 frame strip (start, mid, end) or a short loop, with its Effects-library preset name; each template/component names its effects (entry, press, page open, parallax, sound, haptic).
+- UX extras: thumb reach; world-space buttons never carry essential controls (they shrink with distance).
 - **Editor:** each option the mockup shows has a home row (lowest owner, domain-centric), edited in place. No per-field override buttons.
 
 ## 4. Capture method
@@ -88,10 +81,8 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
   - serve it on its own port.
   - Never use the repo's lab_src (a builder may be in it). Close the server when done.
 - **Mockups:** inject new pieces into the DOM by a capture script, using the real components and tokens. Never save to src.
-- **Lock:** take the heavy lock per batch (`%TEMP%/ts_heavy.lock`, owner "lab | study | <round> | time | token", ≥ 3 GB free). Release only your own token. Keep batches short.
-- **Prints:**
-  - Base: phone portrait, Premium + Playful, light, EN, M. Add dark only for new surfaces over the camera.
-  - JPEG for screens. Crop and zoom insets for small controls.
+- **Lock:** the heavy lock per batch (`__AI_worker.md` §4; owner "lab | study | <round> | time | token"; ≥ 1.5 GB available). Release only your own token. Keep batches short.
+- **Prints:** studies = phone portrait, Premium light, EN, M; the looks + formats round adds Playful, dark and the formats that change. Built from the decided state, never today's Lab. JPEG for screens; crop + zoom insets for small controls.
 
 ## 5. Return
 The page path; one line per decision with its recommendation; the Lab build list; the Unity path; open risks. Commit nothing (the Architect commits and publishes).

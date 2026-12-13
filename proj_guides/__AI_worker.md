@@ -2,7 +2,7 @@
 Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. This packet = the standing rules; the round's brief = the file the launch prompt names.
 
 ## 0. Start
-1. **Read in full:** the Refresh §0-§8 (`__Architect_Refresh.md`); this packet; `.clinerules/00`-`60`; your must-reads (§1).
+1. **Read in full:** the Refresh §0-§7 (`__Architect_Refresh.md`); this packet; `.clinerules/00`-`60`; your must-reads (§1).
 2. **Unity rounds:** run `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it. **Lab rounds:** the Lab `README.md` + `PROTOTYPE_STRUCTURE.md` instead.
 3. **Domain material:** its decisions files (§2), its plan doc (`proj_guides/domains/<domain>/_<domain>.md` or the `DOMAINS.md` row) + `_todo.md` + what the round names. Domain lifecycle: `00` §6.
 4. **After a compaction:** re-read the Refresh + this packet + the brief; rerun ctx.py. Your plan lives in your report draft + scratch (no shared tracker).
@@ -12,11 +12,15 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 | Round | Skills (`.claude/skills/<name>/SKILL.md`) |
 |---|---|
 | every round | `round-close` |
-| Unity block | `unity-test-run`, `unity-playmode-fixture`, `visual-check` |
+| Unity block (engine or skin) | its packet `_6.15_Foundation_Review/plans/<domain>/<block>.md` + `unity-test-run`, `unity-playmode-fixture`, `visual-check` (skin: §1 sheet + diff list) |
 | any round touching Editor rows, tables, popups (Lab or POI Editor) | `editor-rows` → `_5.1` "HOW TO USE" + its subjects |
 | … with a device build/session | `device-session` |
 | Lab round | `lab-round` |
-| review rounds | `domain-review` / `code-health-review` / `test-suite-review` |
+| mockup study, decision page, looks + formats round, doc final | `design-study` |
+| print/confirmation round | `visual-check` §4 |
+| new owner/service/pattern not decided | `domain-planning` "Options" |
+| domain lead (persistent planner of a big domain) | reads the whole history once; keeps `plans/<domain>/_ledger.md` (pieces built, names, owners, open points); writes each builder round's go-plan (harvested details, files, «existe: <dono>»); reviews builder diff + prints vs the history |
+| review rounds | `domain-review` / `code-health-review` / `test-suite-review` / `guidelines-review` |
 - On trigger: `subagents`. Report the skills followed.
 
 ## 2. GATE (report each)
@@ -27,9 +31,9 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - (Lab) `python build.py`, checks at 0.
 - **No opening test run** unless the TEST PLAN asks (last commit = green baseline).
 - **Decisions first, ticked:** the brief names your domain files in `_4.2_TileStories_Lab/design_review/decisions/` (one small domain each; every decision one line with an ID and `[ ]`). Read them whole before planning, plus the neighbours' IDs they link.
-  - **Unity block = its implementation packet** (`_6.15_Foundation_Review/plans/<domain>/<block>.md`): read it whole, then open every decision-doc section and image it names before planning. The look reference is that doc and its mockups (then the validated looks + formats prints), never the Lab. **The skin must equal the mockup** (dev 13 Dec): report a side-by-side sheet per screen (mockup | Unity) + diff list (same / not built yet → block / wrong → fixed); never adapt a look yourself: a layout that cannot match → stop and ask (`visual-check` §1).
+  - **Unity block = its implementation packet** (`_6.15_Foundation_Review/plans/<domain>/<block>.md`): read it whole, then open every decision-doc section and image it names before planning. Look reference = that doc + its mockups (then the validated looks + formats prints), never the Lab. **Skin = the mockup** (gate `visual-check` §1: sheet + diff list; never adapt a look; can't match → stop, ask).
   - The plan returns the checklist: every ID of those files with `[x] applied` / `[x] kept as is` / `[x] N/A: why` / `[!] conflicts: why`. A missing ID = the plan goes back. The report repeats it with the print or test that shows each applied ID.
-  - **Whole history, not only the final round** (dev 12 Dec): a doc final / last round simplifies. Before planning, read the whole decisions file (live AND superseded lines) and every round of the decision doc with its prints, oldest to newest; per screen list the good details each round had (a header button, a state, a gesture, a field) and carry each into your plan unless a later line overrides it (cite it). Missing detail found → a new ID line, never silently dropped. Completeness over speed.
+  - **Whole history, not only the final round:** a doc final / last round simplifies. Before planning, read the whole decisions file (live AND superseded lines) and every round of the decision doc with its prints, oldest to newest; per screen list the good details each round had (a header button, a state, a gesture, a field) and carry each into your plan unless a later line overrides it (cite it). Missing detail found → a new ID line, never silently dropped. Completeness over speed.
   - Never re-decide, revive a «Rejeitado» line or contradict one; a better idea → an option on the page, next to the decided one.
   - A decision you take or the developer gives → a new ID line in its domain file the same round (never only in code comments or a page).
 - **Tests = exactly the TEST PLAN.** Never widen on your own. **CORE and FULL are forbidden to workers** (a whole EditMode run, `run_tests --core`, a whole-tab Lab sweep beyond the named tabs all count); only the Architect orders them, by name in the brief. No extra suites. A reason to widen → write it in the report (the Architect decides). Each run in the report: tier, what, time.
@@ -37,12 +41,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 3. STEP 1 · Plan (concise; goes in the report)
 1. **Audit disk** for every file touched; summaries are unverified.
 2. **Search** (`--find`, 2 wordings + grep) per new type/file/mechanism; list queries.
-   - **Existing behaviour first (every round):**
-     - Search by what the feature does, not only by the brief's names. Read the domain's module headers (Lab: `PROTOTYPE_STRUCTURE.md`, `STATE_MAP.md`, each file's top comment; Unity: ctx.py).
-     - A mechanism the brief proposes, even from the Architect or the developer, is a hypothesis: check it against the code. If the behaviour already exists → extend it and say so; never a second mechanism.
-     - Report per step: "existing: <owner path + its rule>" or "none found: <queries>".
-     - E.g. "a route stop tells 2-3 steps" was planned while route-plan.js already fills the time by block importance + place rank.
-   - **Duplication audit (every round, Lab and Unity):** list every place the feature, element, function or component already lives (e.g. search, the Settings page, markers, top bar). One owner each; duplicates or split responsibilities → a merge/delete step first in the plan. Report: 'one home confirmed' per element, with paths.
+   - **Existing behaviour first:** search by what the feature does, not only the brief's names (Lab: `PROTOTYPE_STRUCTURE.md`, `STATE_MAP.md`, file top comments; Unity: ctx.py). A mechanism the brief proposes (even the Architect's or the developer's) is a hypothesis: exists → extend it, never a second (a "route stop tells 2-3 steps" was planned while route-plan.js already filled the time). Per step: "existing: <owner path + rule>" or "none found: <queries>".
+   - **Duplication audit:** every place the feature, element, function or component already lives; one owner each; duplicates or split responsibilities → a merge/delete step first. Report "one home confirmed" per element, with paths.
 3. **Per step:**
    - WHAT: behaviour + acceptance;
    - WHERE: folder (from ctx.py); Editor node per row; no fitting node → proposed index change, never invented;
@@ -55,11 +55,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 4. STEP 2 · Act
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
 - **`___todo.md`** items the brief names: [DONE] only when built, seen, tested (keep CRLF).
-- **Per step:** implement → compile → **visual walk** (skill `visual-check` §1; its table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good. The walk:
-  - **a) Design + UX:** the bar in `30` §3; every action and variant per skill `visual-check` §1 (Lab: by stages, `lab-round` §1).
-  - **b) Editor:** each config row changed gives the right result in the app; a sound hierarchy (inner configs never change the main ones); every good config offered, none irrelevant; domain-centric, no inner component or label outside its container.
-  - An ugly print blocks: fix it and go on.
-  - Tests: the feature's own and its edge cases; ask whether a CORE test another change may affect needs checking now (name it), else CORE waits for its 4-5-round turn.
+- **Per step:** implement → compile → **visual walk** (`visual-check` §1: design + UX vs `30` §3, every action/variant/format, every Editor row's effect (`editor-rows`); Unity skin: mockup sheet + diff list; table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good; an ugly print blocks: fix it and go on.
+  - Tests: the feature's own and its edge cases; a CORE test another change may affect → name it in the report (the Architect decides).
 - **Addendum mid-round** (SendMessage from the Architect): re-plan its part, keep going, list it in the report.
 - **Heavy lock** (`%TEMP%/ts_heavy.lock`, shared by every lane): take and release in one guarded block (`if mkdir "$L"; then … ; rm -rf "$L"; fi`): never a bare `rm -rf` after a `mkdir` that may have failed (it deletes another lane's lock). `owner.txt` = lane | tier | what | time. Hold it only while a build, run, capture or index write runs. After releasing, wait 10 s before re-taking. Waiting: poll every 1-2 s, one waiter, give up at 8 min, retry later.
 - **Keep going.** Stop only for: failed GATE, the round's stop condition, the budget. "Looks big" isn't a reason.
@@ -78,8 +75,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Unity only via the MCP; one job (`40` §4, `unity-test-run`).
 - Never `git checkout`/`switch` while Unity is open.
 - One heavy run; FULL/build only with ≥ 1.5 GB available; never build during a test run.
-- **Unity open > 12 h** (`Get-Process Unity` StartTime) before a heavy run → restart it first (window fixtures slow down 2× in an old session).
-- **Restart Unity:** File/Exit via `execute_menu_item` (`execute_code` blocks `Exit`) → relaunch detached (path below) → wait for `mcpforunity://editor/state`.
+- **Unity open > 12 h** (`Get-Process Unity` StartTime), runs suddenly slow, or before a heavy block → restart it yourself (window fixtures slow down 2× in an old session); never ask the developer.
+- **Restart Unity:** no run, compile, held lock or dirty scene → `execute_code` `EditorApplication.delayCall += () => EditorApplication.OpenProject(<project dir>)` → wait for `mcpforunity://editor/state`. MCP not back → relaunch detached (path below).
 - **Machine facts:**
   - MCP instance `TileStories@d41388e4a2b2ebd4`;
   - `"C:\Program Files\Unity\Hub\Editor\6000.3.19f1\Editor\Unity.exe" -projectPath C:\Users\franc\Desktop\TileStories\TileStories`;
@@ -95,7 +92,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ## 8. Rule map (one line per home)
 - `CLAUDE.md`: pointer to the Refresh + roles + never-lose lines [A edits].
-- `__Architect_Refresh.md` [A]: the way of working (§0-§8) + the one tracking doc §10 (big picture, fidelity table §10.2, active domains, queues, cadence).
+- `__Architect_Refresh.md` [A]: the way of working (§0-§7) + the one tracking doc §10 (big picture, fidelity table §10.2, active domains, queues, cadence).
 - `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere, domain lifecycle + folders (§6).
 - `10`: structure, ctx.py, levels.
 - `20`: code shape, names, headers, logs.
@@ -105,8 +102,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - `60`: done, guides, report.
 - `__AI_Architect.md` [A]: review, commit, brief template, recurring.
 - Skills (`.claude/skills/`):
-  - worker: `round-close`, `unity-test-run`, `unity-playmode-fixture`, `visual-check`, `editor-rows`, `device-session`, `lab-round`, `code-health-review`, `test-suite-review`, `domain-review` (A triggers);
-  - [A]: `domain-planning` (+ "Options", also W), `guidelines-review`, `lab-publish`;
+  - worker: `round-close`, `unity-test-run`, `unity-playmode-fixture`, `visual-check`, `editor-rows`, `device-session`, `lab-round`, `design-study`, `code-health-review`, `test-suite-review`, `domain-review` (A triggers);
+  - [A]: `domain-planning` (+ "Options", also W), `guidelines-review` (W when briefed), `lab-publish`;
   - both: `subagents`.
 - Scripts: `tools/ctx.py` (map, `--find`, `--check`, `--tree`, `--budget`; spec `tools/ctx_spec.md`).
 - Hooks: none.

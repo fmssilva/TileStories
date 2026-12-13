@@ -24,6 +24,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Git:** `status`, `log`, `diff --stat`.
 - **Code:** every new/heavily changed file: layer, owner, arrows (`10` §1); duplicates (rerun one `--find` in other words + grep); needless abstraction; size; literals; visitor strings in code; fixture identity fields.
 - **Visuals:** the report's visual-walk table present (none = sent back, no commit). Open every capture; check item by item (each action pressed, each variant, 4 formats (Lab: the stage's matrix, `lab-round` §1), each Editor row's effect; spread, scrim, contrast, clipping, taps) against `proj_guides/design_examples/`. An ugly or piled-up print = MUST before commit, never "next round".
+- **Skin = the mockup** (`visual-check` §1): check the mockup | Unity sheet + diff list myself before showing or committing; never approve a look adaptation; can't match → both prints to the developer.
 - **Tests:** would key asserts fail without the fix? Judge the selection (grep changed types if thin); a red an earlier selection should have caught → tighten the next TEST PLAN. Rerun doubtful claims when no worker runs (skill `unity-test-run`). Lab: rerun the round's own file once; never repeat the builder's runs.
 - **Docs:** decisions-file lines, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
 - **First open, as the developer:** open the feature at its default (fresh state, the Editor node's first row, the phone's first screen). Is the new thing what shows? An old model beside the new one = BLOCKER.
@@ -33,16 +34,15 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 3. Commit and merge
 - **Only when certain:** tier green as planned, selection judged, tree clean, no worker writing these paths. Doubt → no commit, say why.
-- **Pathspec always:** `git diff --cached --name-only`, then `git commit -m "<msg>" -- <paths>`. Never `add -A`/`add .`/`commit -a`. Never stage `___todo.md`, `___oliv.md`, `__cond.md`, `IPCE/`, `report/`. Mis-staged → `git reset -- <paths>`.
+- **Pathspec always:** `git diff --cached --name-only`, then `git commit -m "<msg>" -- <paths>`. Never `add -A`/`add .`/`commit -a`. Never stage `___todo.md`, `___oliv.md`, `___meu.md`, `__cond.md`, `.claude/settings.local.json`, `IPCE/`, `report/`. Mis-staged → `git reset -- <paths>`.
 - **Message:** one line, imperative, ~50-72 chars, no step codes/trailer. Name commits by message in chat.
 - **Branches:** one per Unity block, `git checkout -b unity/<block>` (fine with Unity open). **Unity open → never checkout/switch;** gate → `git update-ref refs/heads/master HEAD` (never `git push .`: its LFS hook uploads). CRLF noise blocks a merge → `git diff --ignore-cr-at-eol`; renormalise next block. Doc/kit work → master by paths.
 - Untracked: delete only certain scratch; else ask.
 
-## 4. Tests across rounds (`40` §3)
-- TEST PLAN names the tier and why (CORE: which shared-ground item). No baseline unless the tree moved since the last green commit; then the cheapest one (the fixtures that read what moved), never CORE by default.
+## 4. Tests across rounds (tiers, caps, cadence: `40` §3; counters: Refresh §10.8)
+- TEST PLAN names the tier and why (CORE: which shared-ground item) + the tests of whoever reads what changes (scope bar, part registry, static state, literal guards), so no repair round follows. No baseline unless the tree moved since the last green commit; then the cheapest one (the fixtures that read what moved), never CORE by default.
 - Per running worker, know its tier now (the heavy lock's `owner.txt` says it); tell the developer on request.
-- **Caps CORE ≤ 15, FULL ≤ 60 min.** Over → fixed in the same round (put it in the brief). Never again a 3-hour FULL.
-- **FULL after merged blocks,** night/away, main project, nothing else heavy. Reds → items of the running round, rerun alone.
+- A tier over its cap → fixed in the same round (put it in the brief).
 - Each answer: rounds since CORE, FULL, maintenance, self-review (one line).
 
 ## 5. Plan the next round
@@ -55,28 +55,22 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
   - Opus: the top rung: foundations others copy, plans, briefs, a new owner, cross-cutting refactor, 3D/AR/math/visual design;
   - Sonnet: pattern-following, fixes, Editor rows on a family drawer, fixtures, docs;
   - Haiku: mechanical, fully specified;
-  - Cost: as much work in parallel as is safe, each piece done the cheapest way that still comes out right (correct, well organised, good design, wow): the lightest model that does it well, tight briefs (verified file names, a short read-first list), rounds under ~350 k tokens, no planner when a brief exists, no idle lock waits (lanes that need the heavy lock are staggered; pixel-free work fills the wait); stop a worker that passes ~450 k.
+  - Cost: only what is next in the one focus (an idle lane stays idle; no filler rounds); each piece the cheapest way that still comes out right (correct, well organised, good design, wow): the lightest model that does it well, tight briefs (verified file names, a short read-first list), rounds planned under ~350 k tokens (split bigger ones), no planner when a brief exists, no idle lock waits (lanes that need the heavy lock are staggered; pixel-free work fills the wait). A worker's own budget: `__AI_worker.md` §4. Report tokens per round.
   - Feedback loop: a round that needed a fix pass for a thinking error → next similar round one rung up; two clean rounds → try one rung down.
   - effort Low mechanical · Medium default · High multi-fixture reds, layout/timing, visual tuning · Max after a failed High.
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
-- **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy; beside it only light work (maps, briefs, pages, publishing). Prepare the next brief and questions while a round runs.
-- **Unity only implements**: before Unity reaches a block, its Lab round is committed and decided, its decision page validated by him, and its brief written and through the plan gate. No kits: pure rules go straight to Unity as their own classes with EditMode tests. Unity = port, wire, verify. Parallelise everything else: Lab round, brief, critic.
+- **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy with what is next; beside it only light work (maps, briefs, pages, publishing). Prepare the next brief and questions while a round runs.
+- **Unity only implements** (lifecycle `00` §6): before Unity reaches a block, the doc final is validated by him, the block packet written, the plan sent to him, the brief through the plan gate. Engine (data, rules, services, Editor rows, tests) may start once data + rows are decided; skin only after the looks + formats round is validated. No kits: pure rules go straight to Unity with EditMode tests. Unity = port, wire, verify.
+- **Decisions ahead of Unity:** the next domain decided before Unity finishes the current one; "ahead" = 2 engines ready + 2 skins validated by him, counted apart; fewer → tell him at once what to open. Unity about to idle → a Unity-only round (test-suite, health, spike), never a half-ready block.
+- Technical blocks (AR, services, network, export, voice, surveys, tests): no page; a short chat orientation before launch and at return (what, how, existing reused, what is new).
+- ≤ 2 validation pages open for him at once, in Unity-queue order; every decision has a default.
 - **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (date: Refresh §10.8).
-- **Lab ahead of Unity**: Unity never waits on the Lab.
-- **Two blocks validated ahead**: ≥ 2 Unity blocks validated by him in the Lab at all times; fewer → alert him at once with what to open in the Lab. Order: I clean the block in the Lab (prints judged, fixed) → PT-PT validation page (artifact) with prints + what to check + where → his OK → only then the Unity brief. Every report: each M's status, the next 3 blocks, "validado por ti?" per block; round content in plain words, never bare codes.
-- **Engine and skin**: every Unity block = engine (data, kit rules, services, Editor rows, tests) + skin (views). Engine starts once data + rows are decided (my technical check); skin waits for his Base validation in the Lab.
-  - Technical blocks (AR, services, network, export, voice, surveys, tests): no page for him, but before launch a short chat orientation (what, how, existing reused, what is new; simple, no duplication) and the same at return. "Ahead" = 2 engines ready + 2 skins validated by him, counted apart.
-  - ≤ 2 validation pages open for him at once, in Unity-queue order; every decision has a default.
-  - Lab fidelity table: Refresh §10.2.
-- **Test cadence in briefs:** feature tests per round (after the visual walk: looks × formats × orientations × text S/M/L × PT/EN + Editor rows' effect); CORE every 4-5 rounds; FULL every 12-15 or before a device build. Never "one CORE" by default. Counters: Refresh §10.8.
-  - Lab round Ln (`_6.0` §5) done + decided + Mn brief written before Unity starts Mn; target 2 Lab rounds ahead.
-  - Next Lab brief written while the current Lab round runs; launch it the moment the last one is committed.
-  - Unity about to idle → a Unity-only round (test-suite, health, spike), never a half-ready block.
+- Every report ends with the status table (Refresh §1); round content in plain words, never bare codes.
 
 ## 6. Brief and launch
 - **The brief:** one file `scratchpad/<round>_go.md` (template below); the launch prompt names it. Standing rules never go there; a round's own instructions go only there (its decisions → the domain's decisions file).
-- **Round start, in order (every round, Lab and Unity):** base inventory → decisions ticked by ID (the brief names the `design_review/decisions/<domain>.md` files) → existing behaviour + duplicates → plan gate → the developer validates the decision page (and, for Unity, the plan) → go → build. Worker side: `__AI_worker.md` §0.5.
+- **Round start order:** `__AI_worker.md` §0.5; my gate checks: Refresh §2.
 - **Check the code before proposing:** before I propose a mechanism (to the developer or in a brief), I grep what the code already does for that behaviour; I write it as a hypothesis for the worker to verify. At the plan gate, I reject any step that has no "existing: …" or "none found: …" line (`__AI_worker.md` §3.2).
 - **Plan gate (default, every round but fixes):** the worker itself is the brief's critic. It does STEP 1, hands back the plan + the five answers (`__AI_worker.md` §3.5) and waits. Fix the brief's gaps, answer by SendMessage (its context and cache stay), it builds. Answer within the turn; never leave a worker waiting.
 - **Separate critic too** only for foundations and shared ground (F-rounds, a new pattern others copy): one fresh read-only subagent, before launch, same five questions. Its value = a third view; the worker's plan gate still runs.
@@ -90,7 +84,8 @@ Goal: <the decision/result, 2-4 lines>.
 Replaces: <the existing model/rows/code this takes over, and what happens to each: migrated | merged | deleted> | nothing.
 First open: <what the developer sees at the default, fresh state>.
 Decisions: <`design_review/decisions/<domain>.md` files; every ID ticked in the plan>.
-Read: `ctx.py <Domain> [--focus]` | Lab README + `PROTOTYPE_STRUCTURE.md`; <decision page + prints, guide sections>.
+Read: `ctx.py <Domain> [--focus]` | Lab README + `PROTOTYPE_STRUCTURE.md`; <block packet; decision-doc sections + prints, every round>.
+Look reference: <mockup + looks/formats print paths> (skin: sheet + diff list, `visual-check` §1) | none.
 Editor nodes: <ids | none>.
 Build: <numbered: WHAT + acceptance; HOW if decided; LOOK; TESTS>.
 TEST PLAN: baseline <none | why>; tier <Feature | CORE (item) | FULL>; gates <...>; (Lab) the console scenes to add or press.
@@ -119,14 +114,12 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 - **Process efficiency, at least once a day:** timeline of the day's rounds, time per phase (plan · build · walk · tests · lock waits), tokens, unrequested test runs (CORE/full/EditMode half not in the brief), repair-only rounds, idle lanes. One fix each, in the rules + chat; date in Refresh §10.8.
 - **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes; propose in chat; date in Refresh §10.8.
 - **Maintenance every 12-15 rounds** (+ before close-out): `test-suite-review` → `code-health-review` → `guidelines-review` FULL.
-- **FULL after merged blocks** (§4).
-- **Domain briefing before each Unity block** (`_6.0` §4): PT-PT page in `_7.0_Domain_Briefings/`: what the block builds; each feature as the visitor meets it + Lab scene/button + print; its Editor node id + row. His OK in the Lab first; gaps → short Lab round.
-- **Commit by pathspec while a builder works** (§3).
-- **Never checkout with Unity open;** `git update-ref refs/heads/master HEAD` (never `git push .`: its LFS hook uploads) (§3).
 - **Device build:** only the evening before a device session (`device-session`).
+- **Unity restart:** I restart it myself when useful (recipe `__AI_worker.md` §6), never while a worker drives it; never ask him.
 - **Guide voice lines:** after review, render new lines (Ryan · Duarte only), no asking; report characters. Other paid generation → ask.
 - **`___todo.md`** (his, untracked, CRLF): briefs name items; workers tick [DONE] when built, seen, tested; you verify ticks.
-- **Decisions:** his words → the domain's `design_review/decisions/<domain>.md` the same day (new ID line).
+- **Decisions:** his words → the domain's `design_review/decisions/<domain>.md` the same day (new ID line); uncommented = approved (`00` §6).
+- **Big domain** (history too big for one builder): a persistent Opus domain lead (SendMessage; role in `__AI_worker.md` §1); I approve its plans and verify results.
 - **Before store release:** "Before publishing" credits review (`30` §2).
 - **Lab artifact + publishing:** skill `lab-publish`.
 
