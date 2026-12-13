@@ -6,7 +6,7 @@
   {
    "id": "dc-01-half-card",
    "name": "Detail card, half screen",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-01-half-card.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-01-half-card.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s01_half_looks.jpg",
    "unity": "TileStories/TestEvidence/U-AP1b/01_root_card_half.png",
    "decisions": [
@@ -53,7 +53,7 @@
   {
    "id": "dc-02-full-card-top",
    "name": "Detail card, full screen, top",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-02-full-card-top.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-02-full-card-top.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s02_full_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC22/2_full_top_phone_premium_light.png",
    "decisions": [
@@ -90,7 +90,7 @@
   {
    "id": "dc-03-guide-panel-rest",
    "name": "Guide panel on the card (rest)",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-03-guide-panel-rest.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-03-guide-panel-rest.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s03_panel_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC18/udc18_full_panel_premium_light.png",
    "decisions": [
@@ -117,7 +117,7 @@
   {
    "id": "dc-04-chat",
    "name": "Chat (floating panel)",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-04-chat.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-04-chat.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s04_chat_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC13/udc13_4_chat_phone_premium_light.png",
    "decisions": [
@@ -135,7 +135,7 @@
   {
    "id": "dc-05-recorder",
    "name": "Recorder + live veil",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-05-recorder.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-05-recorder.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s05_rec_looks.jpg",
    "unity": null,
    "decisions": [
@@ -159,7 +159,7 @@
   {
    "id": "dc-06-mini",
    "name": "Mini on the wall + panel on top",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-06-mini.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-06-mini.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s06_mini_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC14/udc14_5_mini_phone_premium_light.png",
    "decisions": [
@@ -180,7 +180,7 @@
   {
    "id": "dc-07-reading",
    "name": "Guide reads a block",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-07-reading.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-07-reading.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s07_read_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC22/7_reading_phone_premium_light.png",
    "decisions": [
@@ -203,7 +203,7 @@
   {
    "id": "dc-08-show-detail",
    "name": "Guide shows a detail",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-08-show-detail.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-08-show-detail.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s08_show_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC14/udc14_7_block_phone_premium_light.png",
    "decisions": [
@@ -220,7 +220,7 @@
   {
    "id": "dc-09-zoom",
    "name": "Zoom",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-09-zoom.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-09-zoom.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s09_zoom_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC22/8_zoom_phone_premium_light.png",
    "decisions": [
@@ -236,7 +236,7 @@
   {
    "id": "dc-10-hand",
    "name": "The hand navigates",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-10-hand.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-10-hand.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s10_hand_looks.jpg",
    "unity": null,
    "decisions": [
@@ -251,7 +251,7 @@
   {
    "id": "dc-11-main-panel",
    "name": "Main AR screen + guide panel",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-11-main-panel.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-11-main-panel.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s11_one_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC22/4_main_panel_phone_premium_light.png",
    "decisions": [
@@ -273,7 +273,7 @@
   {
    "id": "dc-12-wall-frame",
    "name": "Wall frame / chosen place",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-12-wall-frame.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-12-wall-frame.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s12_wall_looks.jpg",
    "unity": "TileStories/TestEvidence/U-DC11/1_in_view_premium_light.png",
    "decisions": [
@@ -301,7 +301,7 @@
   {
    "id": "dc-13-about-body",
    "name": "Card body: About, Quick facts, Did you know",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-13-about-body.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-13-about-body.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/f04_about.jpg",
    "unity": "TileStories/TestEvidence/U-DC24/1_about_phone_premium_light.png",
    "decisions": [
@@ -323,7 +323,7 @@
   {
    "id": "dc-14-stories-block",
    "name": "Card body: Stories block",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-14-stories-block.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-14-stories-block.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/f05_stories.jpg",
    "unity": "TileStories/TestEvidence/U-DC24/3_stories_phone_premium_light.png",
    "decisions": [
@@ -339,7 +339,7 @@
   {
    "id": "dc-15-card-navbar",
    "name": "Card navigation bar",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-15-card-navbar.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-15-card-navbar.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/b01_bar_about.jpg",
    "unity": "TileStories/TestEvidence/U-DC18/udc18_full_bar_premium_light.png",
    "decisions": [
@@ -357,7 +357,7 @@
   {
    "id": "dc-16-offer",
    "name": "Guide offer (bubble)",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-16-offer.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-16-offer.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/r08_offer.jpg",
    "unity": "TileStories/TestEvidence/guide/udc10_offer_bar_phone_premium_light.png",
    "decisions": [
@@ -375,7 +375,7 @@
   {
    "id": "dc-17-poor-place",
    "name": "Place with little content",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/screens/dc-17-poor-place.jpg",
+   "mockup": "proj_guides/domains/detail-card/screens/dc-17-poor-place.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/11_poor_half.jpg",
    "unity": "TileStories/TestEvidence/guide/udc8_poor_half_phone_premium_light.png",
    "decisions": [

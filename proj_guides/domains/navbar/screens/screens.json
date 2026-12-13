@@ -6,7 +6,7 @@
   {
    "id": "ap-01-card-root",
    "name": "Card at the root (Home)",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-01-card-root.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-01-card-root.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1_card_root.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/02_root_card_full.png",
    "decisions": [
@@ -36,7 +36,7 @@
   {
    "id": "ap-02-card-link",
    "name": "Card reached by a link",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-02-card-link.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-02-card-link.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1_card_link.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/06_link_card_full.png",
    "decisions": [
@@ -63,7 +63,7 @@
   {
    "id": "ap-03-child-page",
    "name": "Child page head",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-03-child-page.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-03-child-page.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1b_head_R_child.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/04_section_page_depth2.png",
    "decisions": [
@@ -84,7 +84,7 @@
   {
    "id": "ap-04-link-page",
    "name": "Page reached by a link",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-04-link-page.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-04-link-page.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1b_head_R_link.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/07_page_depth4.png",
    "decisions": [
@@ -100,7 +100,7 @@
   {
    "id": "ap-05-guide-list",
    "name": "Guide page head",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-05-guide-list.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-05-guide-list.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1b_head_R_guide.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/11_guide_list.png",
    "decisions": [
@@ -114,7 +114,7 @@
   {
    "id": "ap-06-explore-head",
    "name": "Explore page head",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-06-explore-head.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-06-explore-head.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1b_head_R_explore.jpg",
    "unity": null,
    "decisions": [
@@ -127,7 +127,7 @@
   {
    "id": "ap-07-path-list",
    "name": "The path list (O teu caminho)",
-   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/screens/ap-07-path-list.jpg",
+   "mockup": "proj_guides/domains/navbar/screens/ap-07-path-list.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ap1_caminho_app/ap1_lines.jpg",
    "unity": "TileStories/TestEvidence/U-AP1c/08_path_list.png",
    "decisions": [
