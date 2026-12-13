@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-DC27 · Visitar um lugar · Unity block (skin: hero height)`
-Goal: DC-324: the card's hero at Half as tall as the mockup; the guide panel's head at rest starts at ~388 pt on the phone portrait (mockup `domains/detail-card/screens` dc-03, dc-07). One owner for the Half height rule; the other formats follow their own LY rules. Replaces: DC-125's Half height on that point.
-Packet: none; `plans/U-DC_visitar_um_lugar_plano.md` + `domains/detail-card/_todo.md`. Decisions: `decisions/detail-card.md` DC-125, DC-320, DC-324.
-Look reference: `proj_guides/domains/detail-card/screens/screens.json` dc-01, dc-03, dc-04, dc-07; sheet with `tools/sheet.py` + diff list per screen; no look adaptation.
-TEST PLAN: the card fixtures that measure Half (grep), `DcScreensPrintsTests` for those 4 screens, four looks. Stop when: the 4 sheets match on the hero/panel position. Out: other diffs (list them, not fixed).
-Model: Opus. Report extras: panel head y in pt before/after.
-
 ### `U-MD6b-2 · Média · Unity block (skin, part 2: the item page)`
 Goal: part 2 of `plans/U-MD/U-MD6b_go.md` exactly as written (MediaItemPage + MediaItemPanel opened by AppMediaHost; the three merges; the before_after MediaRecordsMove). Use the part-1 parts (PageView, TsPanelBar, TsItemBar, TsChevron, TsPointMarker, TsEmptyState, commit 95c1c8f). Also from part 1: the item head must match md-09 (the other-place disc icon and disc sizes), the then & now mark in the item bar as an icon, the Guide face in the item bar, «The path» row under Panel bar (MD-553). Replaces: per the go-plan.
 Packet: `plans/U-MD/U-MD6b_go.md` part 2 + `U-MD6.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-569 for the Mini inset.
 Look reference: `proj_guides/domains/media/screens/screens.json` md-09, 12, 07, 16, 17, 19, 23; `tools/sheet.py` + diff list per screen. Test media: the Castelo in `Apps/Panorama` (PanoramaDevScene) may be used for real content. No look adaptation: cannot match → stop and report both prints.
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: Mini logic (U-MD15), 3D/360 (U-MD8b), time kinds (U-MD7b).
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
+### `U-DC28 · Visitar um lugar · Unity block (fix: section strip at rest)`
+Goal: since U-DC27 (e02d2ae) the section's azulejo strip under the guide panel shows half turned at Full rest (dc-03): OpenSectionView's Reveal counts from the row's viewport place. At rest the strip must show whole, as in the mockup; the Reveal still plays when the visitor scrolls a section in. Also: the Header block's Editor help text still says «as tall as the Half stop shows» → say what HeroRule.Height does now (DC-325). Replaces: nothing.
+Packet: none; `domains/detail-card/_todo.md`. Decisions: DC-324, DC-325 and the strip/Reveal lines in `decisions/detail-card.md` (grep «reveal», «azulejo», «strip»).
+Look reference: `proj_guides/domains/detail-card/screens/screens.json` dc-03 (and every dc screen that shows a section strip); `tools/sheet.py` + diff list. No look adaptation.
+TEST PLAN: the fixtures that cover OpenSectionView's Reveal (grep) + `DcScreensPrintsTests.Prints_Screens_Phone` × 4 looks. Stop when: dc-03's strip is whole at rest in the 4 looks and a scroll-in still reveals. Out: other diffs (list them).
+Model: Opus. Report extras: none.
 
