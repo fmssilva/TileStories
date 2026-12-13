@@ -159,3 +159,6 @@ round-close + ID checklist + visual-walk table + the move's file table (from →
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-03, md-04, md-08, md-24. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 13 Dec · MD-L2 (binding over this packet)
+- Go-plan: `U-MD7b_go.md` (MD-573: new Media pieces; `VideoPanel`/`VideoBlockView`/`AudioGuideBlockView` stay Card clients; the Mini face = `CardMiniFace` extended). Look reference: md-03, 04, 08, 24, 23.

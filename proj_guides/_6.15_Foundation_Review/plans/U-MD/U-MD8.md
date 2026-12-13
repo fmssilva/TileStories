@@ -122,3 +122,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD8/` + 
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-05, md-06, md-27. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 13 Dec · MD-L2 (binding over this packet)
+- Go-plan: `U-MD8b_go.md`. Step 1 moves the preview owner and its rules from Card to Media (names + GUIDs kept, MD-574), replacing «the stage moves into the item page as a client» above. Look reference: md-05, 06, 16, 23; no print for Parts open, Tour, the mini-plan cone, Full/Step in.

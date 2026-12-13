@@ -133,3 +133,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD9/` + 
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-14, md-29. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 13 Dec · MD-L2 (binding over this packet)
+- Split (MD-575): **U-MD9a engine** now (`U-MD9a_go.md`: steps 1 without the 4.3 rows: `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, `animate` family order 32, 1.2.12 Filter · View rows); **U-MD9b skin** = steps 2-5 + the `animate` block kind, 4.3 rows and «New look…», after U-MD4b, U-MD7b and U-MD3b. Engines order: U-MD9a, then U-MD5a (MD-576).

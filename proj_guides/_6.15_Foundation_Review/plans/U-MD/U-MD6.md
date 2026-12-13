@@ -170,3 +170,6 @@ round-close + ID checklist + visual-walk table + merge before/after prints + `Me
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-03..09, md-12, md-16, md-17, md-19, md-23 (item page head: path from level 3, NB-95; type · date in the panel, MD-554). Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 13 Dec · MD-L2 (binding over this packet)
+- Go-plan: `U-MD6b_go.md` (two rounds: part 1 App tab page parts, part 2 the item page; MD-570..572). Look reference: md-09, 12, 07, 16, 17, 19, 23 (old heads read as md-09, MD-572). The Guide's Mini: MD-569 (U-MD15); the page exposes one bottom inset only.

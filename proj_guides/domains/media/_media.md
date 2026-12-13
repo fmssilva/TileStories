@@ -394,14 +394,14 @@ TileStories/Assets/Framework/
 | U-MD0 spike no tablet | espera tablet (não trava) | U-MD0.md |
 | U-MD1a dados · U-MD1b regras, serviço, Editor | construídos (68cfe37; 6db1b89, 2ba4ccc, 036f615) | U-MD1a_go / U-MD1b_go |
 | U-MD2a controlos (motor) · U-MD2b pele | 2a construído (a081fda) · 2b espera a pele | U-MD2.md |
-| U-MD3a uma folha (motor) · U-MD3b páginas (pele) | 3a construído (f775e94) · 3b por fazer | U-MD3.md |
+| U-MD3a uma folha (motor) · U-MD3b páginas (pele) | 3a construído (f775e94) · 3b por fazer (sem a parte do item, que passou ao U-MD6b, MD-570) | U-MD3.md |
 | U-MD16a pontos e links · U-MD16b Editor | construídos (9e4fca1, d1021ca) | U-MD16a_go / 16b_go |
 | U-MD4a galeria (motor) · U-MD4b pele | 4a construído (970ac03) · 4b espera as eras (MD-349) | U-MD4.md |
-| U-MD5 Timeline | por fazer | U-MD5.md |
-| U-MD6a item (motor) · U-MD6b pele | 6a construído (de608b7) · 6b a seguir (Panel bar, MD-281 → painel) | U-MD6.md |
-| U-MD7a tempo do item (motor) · U-MD7b pele | 7a construído (6250fb1) · 7b depois do 6b | U-MD7.md / U-MD7a_go |
-| U-MD8a 3D e 360 (motor) · U-MD8b pele | 8a construído (e0f3bf9) · 8b depois do 6b | U-MD8.md |
-| U-MD9 Animate | por fazer (depois do 4 e do 7) | U-MD9.md |
+| U-MD5 Timeline | por fazer · motor aberto, depois do U-MD9a (MD-576) | U-MD5.md |
+| U-MD6a item (motor) · U-MD6b pele | 6a construído (de608b7) · 6b go-plan pronto, duas rondas (peças da tab App; a página) | U-MD6.md / U-MD6b_go |
+| U-MD7a tempo do item (motor) · U-MD7b pele | 7a construído (6250fb1) · 7b go-plan pronto, depois do 6b | U-MD7.md / U-MD7a_go / U-MD7b_go |
+| U-MD8a 3D e 360 (motor) · U-MD8b pele | 8a construído (e0f3bf9) · 8b go-plan pronto, depois do 6b (o dono das pré-visualizações passa à Média, MD-574) | U-MD8.md / U-MD8b_go |
+| U-MD9a Animate (motor) · U-MD9b pele | 9a go-plan pronto (motor aberto, MD-575) · 9b depois do 4b, 7b e 3b | U-MD9.md / U-MD9a_go |
 | U-MD10 World page | porta: revisão do World container (MD-276) | U-MD10.md |
 | U-MD11 fora da parede | depois do U-MD10 | U-MD11.md |
 | U-MD12 cartão e entradas | depois do U-MD6 | U-MD12.md |
@@ -410,13 +410,13 @@ TileStories/Assets/Framework/
 | U-MD15 ronda DC | depois do U-MD10 | U-MD15.md |
 | U-AP1a/b/c o caminho da app (AppShell) | construídos (00070d0, 3492475, 2d30a49) | ../U-AP1/ |
 
-- **Próximos:** U-MD6b (a pele do item, que leva o Panel bar e o tipo · data no painel); depois U-MD7b e U-MD8b; U-MD4b quando as eras entrarem.
+- **Próximos:** U-MD6b parte 1 → parte 2; depois U-MD7b e U-MD8b (um de cada vez); U-MD9a quando o Unity estiver livre, depois U-MD5a (MD-576); U-MD4b quando as eras entrarem.
 - **Referência de pele:** os ecrãs deste ficheiro (`screens/`), nunca o Lab (CLAUDE.md 7; `visual-check` §1).
 
 ## 5. Conflitos encontrados e como ficaram
 - **Prints of the looks round vs later decisions:** the `ly_is_*` item prints (LY-MD, 12 Dec) predate MD18 (two rows, Panel bar), AP1b (path R) and NB-81 (type · date leaves the head). → 11 new integrated prints (md-01, 03..09, 13, 19, 27; md-12 = MD18 print, no tall photo in the Lab copy); the `ly_*` prints stay linked as looks + formats.
 - **NB-81 «path always» vs NB-95 «from the 3rd level» (dev 13 Dec):** NB-95 wins. The gallery (level 2) has no path; an item shows «Home › The Ribeira Palace › Media». MD-567.
-- **Guide's Mini place, MD-501 (12 Dec: replaces the item bar, «as on the card») vs the card rule of 13 Dec (U-DC23 row 5.6: the bar stays, the Guide's Mini on top):** the latest wins and one rule serves the whole app. The item bar stays and the Mini sits on top of it. MD-566 [!] (rec.; he confirms at the md-20 print).
+- **Guide's Mini place, MD-501 (12 Dec: replaces the item bar, «as on the card») vs the card rule of 13 Dec (U-DC23 row 5.6: the bar stays, the Guide's Mini on top):** the latest wins and one rule serves the whole app. The item bar stays and the Mini sits on top of it. MD-566 [!] (rec.; he confirms at the md-20 print). **Answered 13 Dec: MD-569** (reuse the Guide/DC Mini and panels; position by space: screen page with room → above the bar, the bar stays; world/dock with little space → over the main bar; owner `GuidePanelHost`, U-MD15).
 - **Point label MD-406 (MD17) → MD-484 (MD18):** no label; the number goes Selected and the panel goes to the entry.
 - **Not found MD-408 → MD-488/489:** «Coming soon» in the nearest that exists; MD-409 `Nearest` stays.
 - **Path forms:** MD-486 (crumb only after a link) → MD-514 (A) → MD-539 (D) → NB-79 (R, AppShell). MD-515 list → MD-540 + NB-92/93. `MediaTrailRule` (MD-521/522) never built; the router owns the path.
@@ -430,7 +430,7 @@ TileStories/Assets/Framework/
 
 ## 6. Para o developer
 1. **Look at the 11 new prints** (md-01, 03..09, 13, 19, 27; md-12 stays on the MD18 print). They join MD18 + AP1b + NB-81/95 on every item page. Recommended: approve; whatever is not commented counts as approved.
-2. **The Guide's Mini on Média pages (md-20, MD-566 [!]):**
+2. **The Guide's Mini on Média pages (md-20, MD-566 [!]) — answered 13 Dec, MD-569 (position by space):**
    - The 13 Dec card rule is that the bar stays and the Guide's Mini sits on top of it.
    - Recommended: the same in Média, where the item bar stays and the Mini sits on top. This replaces MD-501's «replaces the item bar».
 3. **Whole wall ★ (md-30):** the only print is in the R1 look. Recommended: a new print only when U-MD13 nears (not now).
@@ -1084,6 +1084,14 @@ Casa = ecrã md-NN, `item` (todas as páginas do item), D:design/editor/code/dat
 | [x] MD-563 | D:code | live | `ClipLengthReader` fica no Cartão (lê os campos de um bloco: `BlockFieldReader`, `ReadingT | U-MD7a (built/engine) |
 | [x] MD-564 | D:code | live | `audio_when_another_starts` (texto do Cartão) lê-se como bool num só sítio: `CardOptions.Q | U-MD7a (built/engine) |
 | [x] MD-565 | P:process | live | Plano final = domains/media/_media.md; screens/ mudou; plano U-MD = ponteiro | MD-F |
-| [x] MD-566 | md-20 | open [!] | Mini do Guia = regra do cartão (barra fica, Mini por cima) | MD-F |
+| [x] MD-566 | md-20 | superseded → MD-569 | Mini do Guia = regra do cartão (barra fica, Mini por cima) | MD-F |
 | [x] MD-567 | md-01 | live | Galeria sem caminho; item com caminho desde o nível 3 | MD-F |
 | [x] MD-568 | md-30 | live | md-30 precisa de print novo antes do U-MD13 | MD-F |
+| [x] MD-569 | md-20 | live | Mini do Guia = Mini e painéis do Guia/DC; posição pelo espaço (ecrã com espaço: acima da barra; mundo/doca: sobre a barra principal) | U-MD15 |
+| [x] MD-570 | item | live | U-MD6b leva a parte do item do U-MD3b; duas rondas (peças da tab App; a página) | U-MD6b |
+| [x] MD-571 | F:flows | live | A página do item é aberta pelo `AppMediaHost`; o cartão nunca a hospeda | U-MD6b |
+| [x] MD-572 | item | live | Prints com a cabeça antiga (md-12/16/17/23) leem-se com a cabeça do md-09 | U-MD6b/7b/8b |
+| [x] MD-573 | D:code | live | U-MD7b: peças novas da Média; vistas de vídeo/áudio do cartão ficam clientes; face Média do Mini = `CardMiniFace` | U-MD7b |
+| [x] MD-574 | D:code | live | U-MD8b passo 1: o dono das pré-visualizações passa do Cartão para a Média | U-MD8b |
+| [x] MD-575 | D:code | live | U-MD9 parte-se: 9a motor (regras, fonte, família, linhas) · 9b pele | U-MD9a/U-MD9b |
+| [x] MD-576 | P:process | live | Ordem dos motores: U-MD9a antes do U-MD5a, nunca juntos | U-MD9a/U-MD5 |

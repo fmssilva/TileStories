@@ -294,3 +294,6 @@ round-close + ID checklist + visual-walk table + before/after card prints + prin
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-10, md-15, md-18 (AP ap-04), md-28. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 13 Dec · MD-L2 (binding over this packet)
+- The item-page part of 3b (`PageView` from `TakeoverView`, `TsItemBar`, Panel bar head form, Chevron, Coming soon, Point marker) moved to **U-MD6b part 1** (`U-MD6b_go.md`, MD-570). U-MD3b keeps the sheet page, the dock, the `TsSheet` thin head, the world place and `TsOrnament`, and builds on `PageView`.
