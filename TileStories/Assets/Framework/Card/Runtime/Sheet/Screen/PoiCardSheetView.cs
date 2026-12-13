@@ -139,6 +139,7 @@ namespace TileStories.Card
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-sheet-top-gap");
         private static readonly CustomStyleProperty<float> HeroMinProperty = new("--ts-hero-min-height");
+        private static readonly CustomStyleProperty<float> HeroPieceFullProperty = new("--ts-hero-piece-full");
         private static readonly CustomStyleProperty<float> BarClearProperty = new("--ts-navbar-clear");
         private static readonly CustomStyleProperty<float> BarHeroMarginProperty = new("--ts-navbar-hero-margin");
         private readonly BlockRegistry _registry;
@@ -147,6 +148,10 @@ namespace TileStories.Card
         private float _topGap;
         // --ts-hero-min-height: the hero is never shorter than this, whatever the stops (HeroRule.Height)
         private float _heroMin;
+        // --ts-hero-piece-full: at Full, the hero with a piece after it is this share of the Full sheet (HeroRule.Height, DC-324)
+        private float _heroPieceFull = float.NaN;
+        // The stop the hero's height was last laid out for: a change of stop eases it (at the top) or keeps the scroll (scrolled)
+        private SheetStopRule.Stop _heroStop = SheetStopRule.Stop.Dismissed;
         // --ts-navbar-clear: what a Navigation Bar floating at the bottom from the start takes off the hero's foot (its words rise above it);
         // --ts-navbar-hero-margin: how far the hero must reach past the bar for the bar to lie on the picture (NavBarRule.OverHero)
         private float _barClear;
@@ -416,7 +421,7 @@ namespace TileStories.Card
         public float HeroPieceRoom => PieceBeside(out var at) ? CardBoxRule.PieceRoom(at.Foot, at.HeroTop, at.Least, at.PieceTop) : float.NaN;
 
         // The hero's most at these stops in this box, and with the piece after it on the compact side sheet (CardBoxRule.HeroBeside)
-        private float HeroMost => CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null));
+        private float HeroMost => CardBoxRule.Hero(Box, HeroRule.Height(Stops, _heroMin, HeroPiece != null, Stop, _heroPieceFull));
 
         private float HeroWithPiece(float most) =>
             PieceBeside(out var at) ? CardBoxRule.HeroBeside(most, at.HeroTop, at.PieceTop + SlotPiece.layout.height, at.Foot, at.Least) : most;
@@ -792,11 +797,28 @@ namespace TileStories.Card
             // - the words at the foot of what the visitor SEES at this stop (v6), above a Navigation Bar floating at the bottom from the start
             //   (a piece after the hero stands at its foot instead: it clears nothing more, its own room is --ts-hero-piece-room)
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
+            KeepReadingPlace(hero);
             Stack.HeaderView?.SetHeroLayout(hero, HeroRule.WordsBottom(hero, HeroRule.VisibleAt(Stops, Stop), barClear), Stack.TopInset);
             if (IsOpen && !Drag.IsDragging) ApplyHeight(Stops.HeightOf(Stop));
             // - the chrome's room is the stop's height: new stops can give it room, or take it
             Chrome?.Apply();
             UpdateBarOverHero();
+        }
+
+        // A new stop changes the hero's height (HeroRule.Height, DC-325): at the top of the card it eases with the sheet (--ts-duration);
+        // scrolled, it changes at once and the scroll moves with it, so what the visitor reads stays where it was
+        private void KeepReadingPlace(float hero)
+        {
+            var header = Stack.HeaderView;
+            bool stopChanged = _heroStop != Stop;
+            _heroStop = Stop;
+            if (header == null) return;
+            float was = header.HeroHeight;
+            bool change = stopChanged && !float.IsNaN(was) && !float.IsNaN(hero) && Mathf.Abs(hero - was) > HeroRule.Tolerance;
+            float scrolled = Stack.Scroll.scrollOffset.y;
+            bool atTop = float.IsNaN(scrolled) || scrolled <= HeroRule.Tolerance;
+            header.HeroEases = change && atTop;
+            if (change && !atTop) Stack.Scroll.scrollOffset = new Vector2(Stack.Scroll.scrollOffset.x, Mathf.Max(0f, scrolled + hero - was));
         }
 
         // The layer as the card's box in the screen's format (CardBoxRule): across, a centred column or a side sheet; its classes on the sheet
@@ -854,6 +876,11 @@ namespace TileStories.Card
             if (evt.customStyle.TryGetValue(HeroMinProperty, out float heroMin) && !Mathf.Approximately(heroMin, _heroMin))
             {
                 _heroMin = heroMin;
+                RecomputeStops();
+            }
+            if (evt.customStyle.TryGetValue(HeroPieceFullProperty, out float pieceFull) && !Mathf.Approximately(pieceFull, _heroPieceFull))
+            {
+                _heroPieceFull = pieceFull;
                 RecomputeStops();
             }
             // - a jump glides as long as the sheet takes to rise: both are --ts-duration (never read mid-drag, where the drag class zeroes it)

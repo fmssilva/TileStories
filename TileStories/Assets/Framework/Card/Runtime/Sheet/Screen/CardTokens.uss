@@ -29,6 +29,9 @@
     /* The piece after the hero (the guide's panel, DC-40): how far it rises over the hero picture's foot, and the hero's words' room for it */
     --ts-hero-piece-over: -96px;
     --ts-hero-piece-room: 96px;
+    /* ... and at Full the hero with that piece after it is this share of the Full sheet (DC-324, DC-325: the panel's head at ~388 of the
+       390 x 844 phone, as the mockup dc-03 / k01); at Half it stays what Half shows (DC-125). A plain number read by PoiCardSheetView */
+    --ts-hero-piece-full: 0.552;
 
     /* Sheet layout: the smallest tap target (WCAG 2.5.5 asks 44), the grabber bar, and the camera strip the full stop
        leaves above the sheet when the wall's Full Height is Leave A Camera Strip (To The Top leaves none, CardSheetOptions.FullTopGap).

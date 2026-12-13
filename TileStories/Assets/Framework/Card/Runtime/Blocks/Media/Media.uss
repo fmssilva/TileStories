@@ -39,14 +39,21 @@
 }
 
 /* ---- the header's hero (_3.3 R11 v3-v4, P4.4a): first in what scrolls -- the picture full width with the title, a line and the card's
-   actions ON it, over a graded scrim; the text looks draw it as a plain plate. Its height is set by the sheet (HeroRule.Height: what Half
-   shows under the bar); the frame, the moving media and the scrim fill it, the words and the actions sit at its foot ---- */
+   actions ON it, over a graded scrim; the text looks draw it as a plain plate. Its height is set by the sheet (HeroRule.Height, by the
+   stop); the frame, the moving media and the scrim fill it, the words and the actions sit at its foot ---- */
 
 .card-hero {
     flex-shrink: 0;
     justify-content: flex-end;
     overflow: hidden;
     margin: 0 0 var(--ts-block-gap) 0;
+}
+
+/* a change of stop at the card's top: the hero grows or shrinks with the sheet, in the sheet's own time (DC-325; Reduce Motion: 0s) */
+.card-hero--ease {
+    transition-property: min-height;
+    transition-duration: var(--ts-duration);
+    transition-timing-function: var(--ts-ease);
 }
 
 /* the picture's window: it clips the picture that pans, zooms and lags behind the scroll (transform only, from C#) */

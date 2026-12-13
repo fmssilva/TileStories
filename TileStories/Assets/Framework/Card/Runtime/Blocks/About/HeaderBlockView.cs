@@ -12,7 +12,7 @@ namespace TileStories.Card
     //     language, Menu or title length moves a stop; it shows the title only while the hero's does not (SetBarTitleShown)
     //   - the HERO (HeroPart, first in what scrolls -- BlockStackView places it): the eyebrow, the title in the display face, the subtitle
     //     and, at its foot, the card's actions (Actions: the stack binds them, HeroActionsRule). The picture looks draw it over the
-    //     picture, full width and the whole of Full's view tall (HeroRule.Height: the picture cropped to cover it), the words minimal on the
+    //     picture, full width, as tall as HeroRule.Height says (the picture cropped to cover it), the words minimal on the
     //     picture as Words On Picture says (HeroWordsOnPicture), ending where Half's view ends (HeroRule.WordsBottom); Text Only and Compact draw it as a plain plate (Compact: the title alone)
     //       image_parallax -- the picture moves as Hero Motion says (pan / zoom / none) and slower than the scroll (HeroMotionRule)
     //       split_then_now -- Picture (then) beside Second Picture (now), each with its CardStrings label
@@ -65,6 +65,8 @@ namespace TileStories.Card
         public const string PlateClass = "card-hero--plate";
         public const string CompactClass = "card-hero--compact";
         public const string NarrowClass = "card-hero--narrow";
+        // A new height the sheet asks with a change of stop at the card's top eases with the sheet (Media.uss, DC-325)
+        public const string EaseClass = "card-hero--ease";
 
         // What time it is for the pan / zoom (seconds): the real clock; a test sets its own
         public System.Func<float> Clock { get; set; } = () => Time.unscaledTime;
@@ -181,6 +183,8 @@ namespace TileStories.Card
 
         // The hero frame's height and where its words end (from its top) as the stops gave them last (NaN while it has none: the plate)
         public float HeroHeight { get; private set; } = float.NaN;
+        // Whether the next new height eases (the sheet's change of stop at the top) or lands at once; a same height leaves a running ease be
+        public bool HeroEases { get; set; }
         public float WordsBottom { get; private set; } = float.NaN;
 
         public string TitleText => _title.text;
@@ -244,7 +248,9 @@ namespace TileStories.Card
             bool shown = HasPicture && _heroHeight > 0f;
             HeroHeight = shown ? _heroHeight : float.NaN;
             WordsBottom = shown ? Mathf.Clamp(_wordsBottom, 0f, _heroHeight) : float.NaN;
-            HeroPart.style.minHeight = shown ? _heroHeight : new StyleLength(StyleKeyword.Null);
+            var minHeight = shown ? _heroHeight : new StyleLength(StyleKeyword.Null);
+            if (HeroPart.style.minHeight != minHeight) HeroPart.EnableInClassList(EaseClass, shown && HeroEases);
+            HeroPart.style.minHeight = minHeight;
             // - a picture rises under the floating bars (the stack's top inset): it starts at the sheet's top edge; a plate stays below them
             HeroPart.style.marginTop = shown ? -_underBars : new StyleLength(StyleKeyword.Null);
             Foot.style.marginBottom = shown ? _heroHeight - WordsBottom : new StyleLength(StyleKeyword.Null);

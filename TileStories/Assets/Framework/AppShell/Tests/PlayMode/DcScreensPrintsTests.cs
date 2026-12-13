@@ -22,7 +22,7 @@ namespace TileStories.Tests
     [Category("AppShell")]
     public class DcScreensPrintsTests : SearchSceneFixture
     {
-        private const string Folder = "U-DC26", Painting = "painting", Poor = "lamp_military", Story = "block_19";
+        private const string Folder = "U-DC27", Painting = "painting", Poor = "lamp_military", Story = "block_19";
         private const string Asked = "When was the palace built?";
         private const string Answer = "King Manuel I moved the court here around 1500. Shall I show you the palace in the old drawing?";
         private const string Says = "For about 250 years the kings of Portugal lived by the river.";

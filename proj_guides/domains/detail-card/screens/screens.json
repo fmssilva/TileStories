@@ -8,7 +8,7 @@
    "name": "Detail card, half screen",
    "mockup": "proj_guides/domains/detail-card/screens/dc-01-half-card.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s01_half_looks.jpg",
-   "unity": "TileStories/TestEvidence/U-AP1b/01_root_card_half.png",
+   "unity": "TileStories/TestEvidence/U-DC27/dc-01-half-card.png",
    "decisions": [
     "DC-01",
     "DC-125",
@@ -92,7 +92,7 @@
    "name": "Guide panel on the card (rest)",
    "mockup": "proj_guides/domains/detail-card/screens/dc-03-guide-panel-rest.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s03_panel_looks.jpg",
-   "unity": "TileStories/TestEvidence/U-DC18/udc18_full_panel_premium_light.png",
+   "unity": "TileStories/TestEvidence/U-DC27/dc-03-guide-panel-rest.png",
    "decisions": [
     "DC-58",
     "DC-67",
@@ -119,7 +119,7 @@
    "name": "Chat (floating panel)",
    "mockup": "proj_guides/domains/detail-card/screens/dc-04-chat.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s04_chat_looks.jpg",
-   "unity": "TileStories/TestEvidence/U-DC13/udc13_4_chat_phone_premium_light.png",
+   "unity": "TileStories/TestEvidence/U-DC27/dc-04-chat.png",
    "decisions": [
     "DC-41",
     "DC-104",
@@ -182,7 +182,7 @@
    "name": "Guide reads a block",
    "mockup": "proj_guides/domains/detail-card/screens/dc-07-reading.jpg",
    "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/ly2/s07_read_looks.jpg",
-   "unity": "TileStories/TestEvidence/U-DC22/7_reading_phone_premium_light.png",
+   "unity": "TileStories/TestEvidence/U-DC27/dc-07-reading.png",
    "decisions": [
     "DC-175",
     "DC-221",

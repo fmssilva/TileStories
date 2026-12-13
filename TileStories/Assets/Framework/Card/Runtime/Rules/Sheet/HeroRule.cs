@@ -7,7 +7,7 @@ namespace TileStories.Card
     // round buttons, pinned, never taller than that row -- and the HERO, first in what scrolls: the picture full-width with the title, one
     // line and the card's actions on it (a plain plate for the text-only looks). The view measures, these answer:
     //   - Height: the whole view Full shows under the bar (FullView: Full - Peek, the bar being all the peek stop holds; _3.3 S4a: the hero
-    //     is the screen, its picture cropped to cover it), never under the card's minimum
+    //     is the screen, its picture cropped to cover it), never under the card's minimum; with a piece after it, by the stop (DC-125, DC-324)
     //   - WordsBottom: the hero's words and actions end at the foot of what the visitor SEES of it (v6): at Full the hero's own foot, at
     //     Half the foot of the half sheet -- above a Navigation Bar floating at the bottom (its clearance)
     //   - BarShowsTitle: the bar shows the title only while the hero's title is not on screen -- at Peek (the hero is below the sheet's
@@ -38,10 +38,20 @@ namespace TileStories.Card
         public static float Height(SheetStopRule.Stops stops, float minHeight) =>
             Mathf.Max(Mathf.Max(0f, minHeight), float.IsNaN(stops.Full) ? 0f : stops.Full);
 
-        // ... with a piece right after the hero (the guide's panel, DC-19, DC-40; dc3 i01 / r01 / r02): the hero is what Half shows, so the
-        // piece's head peeks at Half's foot and follows the hero's words at Full, never under `minHeight`
-        public static float Height(SheetStopRule.Stops stops, float minHeight, bool pieceAfter) =>
-            !pieceAfter ? Height(stops, minHeight) : Mathf.Max(Mathf.Max(0f, minHeight), float.IsNaN(stops.Half) ? 0f : stops.Half);
+        // ... with a piece right after the hero (the guide's panel, DC-19, DC-40), by the stop the sheet rests at -- the one owner of this:
+        //   - Half, Peek and closed: what Half shows, so the piece's head peeks at Half's foot (DC-125; dc-01, r01)
+        //   - Full: `fullShare` of Full, never less than Half (DC-324, DC-325; dc-03, k01: the head at ~388 of the 390 x 844 phone). Held
+        //     sideways Half is Full (one stop), so the side sheet keeps its own; the format's cap (CardBoxRule.Hero) comes after
+        // never under `minHeight` (NaN-safe: the minimum before the stops are measured)
+        public static float Height(SheetStopRule.Stops stops, float minHeight, bool pieceAfter, SheetStopRule.Stop stop, float fullShare)
+        {
+            if (!pieceAfter) return Height(stops, minHeight);
+            float half = float.IsNaN(stops.Half) ? 0f : stops.Half;
+            float hero = half;
+            if (stop == SheetStopRule.Stop.Full && !float.IsNaN(stops.Full) && !float.IsNaN(fullShare))
+                hero = Mathf.Max(half, Mathf.Clamp01(fullShare) * stops.Full);
+            return Mathf.Max(Mathf.Max(0f, minHeight), hero);
+        }
 
         // Where the hero's words and actions end, from the hero's top: at its foot (Media.uss's --ts-hero-words-inset is the gap under them)
         public static float WordsBottom(float heroHeight) => Mathf.Max(0f, float.IsNaN(heroHeight) ? 0f : heroHeight);

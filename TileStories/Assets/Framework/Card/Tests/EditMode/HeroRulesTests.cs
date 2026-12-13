@@ -45,10 +45,26 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, 150f, 200f), 200f), 0.001f, "a tiny screen: never under the minimum");
             Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f), 0.001f, "not measured yet: the minimum");
             Assert.AreEqual(0f, HeroRule.Height(new SheetStopRule.Stops(0f, 0f, 0f), -5f), 0.001f, "nothing negative");
-            Assert.AreEqual(844f, HeroRule.Height(top, 200f, false), 0.001f, "no piece after it: the whole sheet");
-            Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true), 0.001f, "the guide's panel after it (DC-19): what Half shows, its head peeking");
-            Assert.AreEqual(400f, HeroRule.Height(top, 400f, true), 0.001f, "...never under the minimum");
-            Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f, true), 0.001f, "not measured: the minimum");
+            const float share = 0.552f;
+            foreach (var stop in new[] { SheetStopRule.Stop.Peek, SheetStopRule.Stop.Half, SheetStopRule.Stop.Full })
+                Assert.AreEqual(844f, HeroRule.Height(top, 200f, false, stop, share), 0.001f, "no piece after it: the whole sheet at " + stop);
+            // - the guide's panel after it: what Half shows at Half (DC-125, its head peeking) and at Peek (already where Half shows it)...
+            Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Half, share), 0.001f, "Half: what Half shows (DC-125)");
+            Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Peek, share), 0.001f, "Peek: Half's");
+            // - ...and the mockup's share of Full at Full (DC-324: the head at ~388 of 844)
+            Assert.AreEqual(share * 844f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Full, share), 0.001f, "Full: its share of Full (DC-324)");
+            Assert.AreEqual(500f, HeroRule.Height(new SheetStopRule.Stops(57f, 500f, 844f), 200f, true, SheetStopRule.Stop.Full, share), 0.001f,
+                "Full: never less than Half (a tall Half Height Max)");
+            Assert.AreEqual(390f, HeroRule.Height(new SheetStopRule.Stops(57f, 390f, 390f), 200f, true, SheetStopRule.Stop.Full, share), 0.001f,
+                "one stop (held sideways, Half is Full): the whole sheet, the format's cap after it");
+            Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true, SheetStopRule.Stop.Full, float.NaN), 0.001f, "no share read yet: Half's");
+            Assert.AreEqual(600f, HeroRule.Height(top, 600f, true, SheetStopRule.Stop.Full, share), 0.001f, "...never under the minimum");
+            Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f, true, SheetStopRule.Stop.Full, share), 0.001f,
+                "not measured: the minimum");
+            // - the tablet held up keeps its cap (LY-08: 40 % of 1180): Full's share is capped by the box
+            var column = new CardBoxRule.Box(CardBoxRule.Kind.Column, 90f, 640f, 472f, false);
+            Assert.AreEqual(472f, CardBoxRule.Hero(column, HeroRule.Height(new SheetStopRule.Stops(57f, 472f, 1132f), 200f, true, SheetStopRule.Stop.Full, share)),
+                0.001f, "tablet held up: the format's cap");
 
             Assert.AreEqual(337.6f - 57f, HeroRule.HalfView(top), 0.001f, "Half's view under the bar");
             Assert.AreEqual(844f, HeroRule.WordsBottom(844f), 0.001f, "the words end at the hero's foot");

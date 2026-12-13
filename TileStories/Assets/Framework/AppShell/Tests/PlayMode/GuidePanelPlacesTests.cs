@@ -119,6 +119,42 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass));
         }
 
+        // DC-324, DC-325 (mockups dc-01 / r01 and dc-03 / k01, the run's 390 x 844 phone): the hero follows the stop -- at Half its head
+        // peeks at the half sheet's foot as before, at Full it rests at ~388 pt from the screen's top; scrolled, a change of stop keeps
+        // what the visitor reads where it was (the hero's new height lands at once, the scroll moves with it)
+        [UnityTest]
+        public IEnumerator OnTheCard_TheHeroFollowsTheStop_TheHeadAt388AtFull_ScrolledTheReadingPlaceStays()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            var panel = Panels.OnCard;
+            Assert.AreSame(panel, Sheet.HeroPiece, "precondition: the guide's panel after the hero");
+            Rect view = Sheet.Stack.Scroll.contentViewport.worldBound;
+            float halfHead = panel.worldBound.yMin - Sheet.Root.worldBound.yMin;
+            Assert.IsTrue(Sheet.HeroPieceHeadInView, "Half: its head peeks (DC-125)");
+            Assert.That(halfHead, Is.InRange(view.height * 0.6f, view.height - 40f), "Half: the head near the half sheet's foot, at " + halfHead + " of " + view.height);
+
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return Frames(4);
+            Assert.AreEqual(0f, Sheet.Stack.Scroll.scrollOffset.y, 0.5f, "precondition: at the card's top");
+            float fullHead = panel.worldBound.yMin - Sheet.Root.worldBound.yMin;
+            Debug.Log("[U-DC27] head y Half " + halfHead + " (sheet top " + Sheet.Root.worldBound.yMin + "), Full " + fullHead + ", hero " + Sheet.Stack.HeaderView.HeroPart.worldBound);
+            Assert.AreEqual(388f, fullHead, 4f, "Full: the head where the mockup has it (DC-324)");
+            Assert.IsTrue(Sheet.HeroPieceHeadInView, "...in view");
+
+            // - scrolled at Full, then down to Half: the panel (what is read) stays at the same place in the sheet
+            Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 600f);
+            yield return Frames(6);
+            float before = panel.worldBound.yMin - Sheet.Root.worldBound.yMin;
+            Sheet.SetStop(SheetStopRule.Stop.Half);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return Frames(4);
+            Assert.Greater(Sheet.Stack.Scroll.scrollOffset.y, 0f, "precondition: still scrolled");
+            Assert.AreEqual(before, panel.worldBound.yMin - Sheet.Root.worldBound.yMin, 1f, "the reading place stays: the scroll moved with the hero");
+        }
+
         // DC-283, LY2-36: the rest panel's questions stand whole -- the first, then the shortest that fit; a hidden one would not have fitted
         [UnityTest]
         public IEnumerator OnTheCard_TheRestPanelShowsWholeQuestions_TheFirstThenTheShortestThatFit()
