@@ -121,3 +121,9 @@ Look reference: <exact mockup + looks/formats print paths> | none. Editor nodes:
 TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: <scope>.
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
+
+### `T-SC1 · Tooling · scripts`
+Goal: (1) `tools/sheet.py`: side-by-side mockup | Unity sheet per screen from `design_review/<d>/screens/screens.json` + a Unity print dir, with an empty diff-list table (igual / ainda não feito <bloco> / errado) as markdown next to it. (2) `tools/rules_check.py`: scans CLAUDE.md, `.clinerules/`, `.claude/skills/`, `proj_guides/__*.md` for each phrase in `tools/rules_banned.txt` (one per line, `#` comments; append-only, the code never changes) and for backticked repo paths that no longer exist; exit 1 + `file:line` list on a hit. (3) Canonical-screens scaffold `design_review/<d>/screens/screens.json` for DC (dc3), Média (md2) and AP1: screen → current print path, decision IDs, partial-override sources (from the audit `plans/AUDIT_maqueta_vs_unity.md` + the latest decided prints; copy, never move). Replaces: nothing.
+Packet: none. Decisions: Refresh §0 «Ecrãs canónicos». Look reference: none. Editor nodes: none.
+TEST PLAN: run both scripts once (sheet on 2 audit screens; rules_check must pass clean today); no Unity. Stop when: the three exist and run. Out: no Unity, no Lab src.
+Model: Sonnet. Report extras: screens per domain; banned phrases seeded.
