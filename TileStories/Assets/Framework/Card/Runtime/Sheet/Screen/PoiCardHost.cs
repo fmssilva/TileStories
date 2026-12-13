@@ -315,6 +315,9 @@ namespace TileStories.Card
             }
 
             _tapOutside?.Cancel();
+            // - the card's line on the app's path (NB-65: a base's control starts a path; an opener inside a page visited it already); a
+            //   rebind of the card shown (a live edit, a language switch) is no visit
+            if (Sheet == null || !Sheet.IsOpen || ShownPoiId != poiId) CardPath.Opened(poiId);
             _owners.PointChosen(poiId);
             // - the visitor's language, resolved once for the app (no profile service: the wall's fallback)
             var service = AppProfile.Service;
@@ -448,14 +451,15 @@ namespace TileStories.Card
             CardDemoRule.IsAllowed(Application.isEditor, Debug.isDebugBuild), ShownPoiId, Show, Sheet);
 
         // - every frame the tap-outside path sees the pointer (a press, its release, a waiting close falling due), and system Back reaches
-        //   the card: Escape is where Android's Back key arrives in a Unity player (the sheet and NavBackRule decide what it does)
+        //   the card when nobody else reads it: Escape is where Android's Back key arrives in a Unity player (the sheet and NavBackRule decide)
         private void Update()
         {
             if (Sheet == null) return;
             // - the Mini holds the Peek stop: the card's own strip stays out of sight until it rises (the sheet keeps its state)
             Sheet.Root.style.display = MiniHoldsPeek && _owners?.MiniDriver?.Shown == true ? DisplayStyle.None : DisplayStyle.Flex;
             _tapOutside.Poll(Pointer.current);
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
+            // - one reader of the key (Q2): the app's screens host when there is one (its router walks Back through the card's own steps)
+            if (ScreenRouter.Current?.OwnsBackKey != true && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
             _owners?.MiniDriver?.Tick();
             OnWall?.KeepOnTop();
         }

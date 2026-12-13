@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
             string mem = m == null ? "" : m.Visit + (m.How ? "/how" : "") + (m.Skipped ? "/skipped" : "") + (m.Entry != "" ? "/" + m.Entry + (m.EntryUsed ? "/used" : "") : "");
             string start = s.Router.View == RouterRule.Start ? "holds" + (s.StartHeld ? "H" : "") + (s.StartReady ? "R" : "") : "";
             string cam = AppFlowRule.CameraWord(s.Camera) + (s.CamLater ? "+later" : "");
-            return string.Join("|", s.Router.View, string.Join(",", s.Router.History), pages, AppFlowRule.PageNow(s, c).Id, cam,
+            return string.Join("|", s.Router.View, string.Join(",", s.Router.Screens), pages, AppFlowRule.PageNow(s, c).Id, cam,
                 (AppFlowRule.CameraOn(s, c) ? "1" : "0") + (AppFlowRule.ArOn(s, c) ? "1" : "0"), s.Asked ? 1 : 0, s.Audience, s.ConsentShowing ? 1 : 0, mem, start,
                 s.StartTimer ? 1 : 0, string.Join(" ", s.Events));
         }
@@ -128,7 +128,8 @@ namespace TileStories.Editor.Tests
             // P.gdVisitor.pages "earlier" stand-in is a Lab tool's; README §9: Unity runs them again when never done)
             AppFlowRule.Launch(s, c, true);
             Assert.AreEqual("start", s.Router.View);
-            Assert.IsEmpty(s.Router.History, "a relaunch starts a new history");
+            Assert.IsEmpty(s.Router.Screens, "a relaunch starts a new history");
+            Assert.IsEmpty(s.Router.History, "...and an empty path (MD-547)");
             Assert.IsEmpty(s.Router.Overlays, "and no overlay");
             Assert.IsTrue(s.StartFirst, "the pages were never done: a first run's Start");
             HandOver(s, c);

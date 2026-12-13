@@ -17,8 +17,10 @@ namespace TileStories.Card
     //     stands alone
     //   - the chips are ONE line clipped at the screen's width (NavStrip: the current chip is centred, so the next one is always a tap away), each a whole touch
     //     target named by its page; the current one is bold with a ring as well as filled -- never colour alone
-    //   - Back (the button, the system Back: GoBack) returns to what the view was opened over when its opener named it -- a picture's viewer
-    //     or a video's player opened from a block's page goes back to that page (_3.3 S2b); Close (a jump, the card closing) never returns
+    //   - each page is a line of the app's path when the opener names its address (CardPath, NB-61, 73): Back (the button, the system Back:
+    //     GoBack) is then the router's one line back -- a picture's viewer opened from a block's page goes back to that page at its scroll
+    //     (_3.3 S2b) through PageReturned; a sibling page turned keeps the same line, its address following (Q3); Close (a jump, the card
+    //     closing) never returns and takes the view's lines off the path. Without a router (dev scenes, Edit Mode) Back just closes
     // Plain C#: built into the layer it is handed; Media.uss styles it.
     public sealed class TakeoverView : ITakeoverPage
     {
@@ -71,11 +73,17 @@ namespace TileStories.Card
         private ScopedMediaSource _media;
         private TakeoverPageDrawer _draw;
         private Func<int, string> _nameOfPage;
-        // What Back returns to (null = the card): set by the opener of THIS opening, forgotten by any close
-        private Action _returnTo;
+        // Each page's address on the app's path (null: the opener named none, the view is no line)
+        private Func<int, string> _addressOfPage;
+        // The address of the page shown ("" closed or unnamed)
+        public string Address => IsOpen && PageIndex >= 0 && PageIndex < PageCount ? _addressOfPage?.Invoke(PageIndex) ?? "" : "";
+        // The card's own address under the view (where a close that is not the router's returns the path)
+        private string _card = "";
+        // True while the view takes its lines off the path (a close the router did not ask for): the card's PageReturned leaves it be
+        public bool Syncing { get; private set; }
+        // The app's path this view's pages are lines of (its card's CardPath: the router it listens to); null = off the path (Back closes)
+        public Func<IScreenRouter> PathRouter { get; set; }
 
-        // Whether Back returns to something over the card (a block's page) rather than to the card itself
-        public bool ReturnsToAPage => IsOpen && _returnTo != null;
 
         public TakeoverView(VisualElement layer)
         {
@@ -108,14 +116,15 @@ namespace TileStories.Card
         // each when more than one, named by its page), at `start`. No section until ShowSection names one. `iconOfPage` (optional) gives a
         // CardIcons key per page: such a chip shows that icon instead of a number, and the chip of the page being read adds the page's name
         // beside it (a block's siblings: its kind's icon says what each one is); null or a null key keeps the page number. `returnTo` (optional):
-        // what Back opens again once this view closes (the block's page it was opened over). `chrome` (optional): what the Page Chrome shows
-        // until a page of a block says otherwise (ApplyChrome); null = both parts
+        // each page's address on the app's path (CardPath; null: no line). `chrome` (optional): what the Page Chrome shows until a page of a
+        // block says otherwise (ApplyChrome); null = both parts
         public void Open(string title, Func<int, string> nameOfPage, int pageCount, int start, IMediaSource cardMedia, TakeoverPageDrawer draw,
-            CardStrings strings, Func<int, string> iconOfPage = null, Action returnTo = null, PageChromeChoice? chrome = null)
+            CardStrings strings, Func<int, string> iconOfPage = null, Func<int, string> addressOfPage = null, PageChromeChoice? chrome = null)
         {
-            Close();
+            Shut();
             if (pageCount <= 0 || draw == null) return;
-            _returnTo = returnTo;
+            _addressOfPage = addressOfPage;
+            _card = CardPath.CardOf(addressOfPage?.Invoke(0));
             _media = new ScopedMediaSource(cardMedia);
             _draw = draw;
             _nameOfPage = nameOfPage;
@@ -182,7 +191,11 @@ namespace TileStories.Card
         public void ShowPage(int page)
         {
             if (!IsOpen) return;
+            string was = Address;
             PageIndex = UnityEngine.Mathf.Clamp(page, 0, PageCount - 1);
+            // - a sibling page turned: the same line of the path, its address follows the page shown (Q3)
+            var router = PathRouter?.Invoke();
+            if (router != null && was != "" && router.Here == was && Address != was) router.Keep(was, null, Address);
             LeavePage();
             _media.ReleaseAll();
             Page.Clear();
@@ -221,19 +234,30 @@ namespace TileStories.Card
             foreach (var release in leaving) release();
         }
 
-        // The visitor's Back (the button, the system Back): the view closes, then what it was opened over opens again (a block's page), else
-        // the card shows as it was
+        // The visitor's Back (the button, the system Back): with the page on the app's path, the router's one line back (the page under it
+        // shows again through PageReturned: a block's page at its scroll, else the card); else the view closes and the card shows as it was
         public void GoBack()
         {
-            var returnTo = _returnTo;
-            Close();
-            returnTo?.Invoke();
+            var router = PathRouter?.Invoke();
+            if (router != null && Address != "" && router.Here == Address) router.Back();
+            else Close();
         }
 
-        // Back to the card: every file of the view given back, the card as it was (nothing reopened: a jump, the card closing)
+        // Back to the card: every file of the view given back, the card as it was (nothing reopened: a jump, the card closing); the view's
+        // lines leave the path (the card's line shows again, its state left as it is)
         public void Close()
         {
-            _returnTo = null;
+            var router = PathRouter?.Invoke();
+            bool online = router != null && Address != "" && router.Here == Address && _card != "";
+            Shut();
+            if (!online) return;
+            Syncing = true;
+            try { router.ReturnTo(_card); }
+            finally { Syncing = false; }
+        }
+
+        private void Shut()
+        {
             if (!IsOpen) return;
             IsOpen = false;
             LeavePage();
@@ -242,6 +266,7 @@ namespace TileStories.Card
             foreach (var chip in _chips) chip.RemoveFromHierarchy();
             _draw = null;
             _nameOfPage = null;
+            _addressOfPage = null;
             Root.style.display = DisplayStyle.None;
         }
     }

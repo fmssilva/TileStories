@@ -93,6 +93,8 @@ namespace TileStories.Card
         private bool _guideHeld;
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
+        // The card's pages on the app's path (its line, the full view's lines, what returns)
+        public CardPath Path { get; }
 
         // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
         // section bar while it shows; the stack scrolls under it and keeps room to reach its end
@@ -147,6 +149,9 @@ namespace TileStories.Card
         // The shown card's media source and texts: what the full-screen view loads through and words its way back with
         private BlockBindContext _context;
         internal BlockBindContext Context => _context;
+
+        // The card answers Back (its wall's Back Button is not None): the app's router asks before walking the card's lines
+        public bool BackStepsDown => NavBackRule.StepsDown(_context?.Settings?.navigation);
 
         // `navElements`: the navigation elements the slots can show (null = NavElementRegistry.Shared, the app's)
         public PoiCardSheetView(VisualElement parent, BlockRegistry registry, IEnumerable<StyleSheet> styleSheets, NavElementRegistry navElements = null)
@@ -243,6 +248,8 @@ namespace TileStories.Card
             Takeover = new TakeoverView(Layer);
             FullView = new BlockFullView(Takeover, Stack.Views);
             FullViewOpener = new CardFullViewOpener(this, registry);
+            Path = new CardPath(this);
+            Takeover.PathRouter = () => Path.Router;
             Overlay = new CardMenuOverlay(this);
             // - over the sheet, under the menu layer (an open drawer covers it) and the full view
             Floating.InsertUnder(Overlay);
@@ -610,10 +617,13 @@ namespace TileStories.Card
             if (IsOpen && WebLinkRule.IsOpenable(url)) UrlOpener?.Open(url.Trim());
         }
 
-        // A block asked to open another POI of the wall: through the one selection bus, like a marker tap
+        // A block asked to open another POI of the wall: a page reached from this one on the app's path (NB-61), then through the one
+        // selection bus, like a marker tap
         public void SelectPoi(string poiId)
         {
-            if (IsOpen && !string.IsNullOrEmpty(poiId)) SelectionEventBus.Select(poiId);
+            if (!IsOpen || string.IsNullOrEmpty(poiId)) return;
+            Path.OpenOther(poiId);
+            SelectionEventBus.Select(poiId);
         }
 
         public bool TryGetViewer(out Vector3 wallPosition)
@@ -643,6 +653,27 @@ namespace TileStories.Card
                 case NavBackRule.Step.LowerToPeek: SetStop(SheetStopRule.Stop.Peek); return true;
                 case NavBackRule.Step.CloseCard: RequestClose(); return true;
                 default: return false;
+            }
+        }
+
+        // The card's own steps when the app's router walks Back (MD-548 with Q1): what NavBackRule names -- the full view (off the path
+        // only), what is open over the card, an open row, Full → Half → Peek -- then the ROOT card closes as its X does (with its question
+        // while the guide talks); a card further up the path leaves its close to the router (one line back). Back Button = none keeps the
+        // key on the root card
+        public bool InnerBack(bool root)
+        {
+            switch (NavBackRule.Next(_context?.Settings?.navigation, Takeover.IsOpen, Overlay.IsOpen, Stack.OpenRows.Count > 0, Stop))
+            {
+                case NavBackRule.Step.CloseFullView: Takeover.GoBack(); return true;
+                case NavBackRule.Step.CloseOverlay: Overlay.Close(); return true;
+                case NavBackRule.Step.CollapseRow: Stack.Collapse(AccordionRule.ClosedByBack(Stack.OpenRows)); return true;
+                case NavBackRule.Step.LowerToHalf: SetStop(SheetStopRule.Stop.Half); return true;
+                case NavBackRule.Step.LowerToPeek: SetStop(SheetStopRule.Stop.Peek); return true;
+                case NavBackRule.Step.CloseCard:
+                    if (!root) return false;
+                    RequestClose();
+                    return true;
+                default: return root;
             }
         }
 

@@ -32,6 +32,18 @@ namespace TileStories.Media
         public float FullShownAt = -1f;
         public float PanelScroll;
         public float At;
+
+        // A copy kept on the app's path (the line's state, MD-550): the page comes back as it was, never sharing the live one
+        public MediaItemState Copy() => (MediaItemState)MemberwiseClone();
+    }
+
+    // A Media page's line on the app's path (MD-550, NB-63; memory only): its address (MediaAddressRule), its level's kind, subject and item,
+    // where the stack opened from, the page's own state (a copy) and the gallery's filter. MediaService.Return shows that page again
+    public sealed class MediaLineState
+    {
+        public string Address = "", Kind = "", Subject = "", Item = "", Origin = "";
+        public MediaItemState Page;
+        public GalleryFilter Filter;
     }
 
     // A link whose target is not there yet (MD-488, 523): the item level opens in this state. Target = the link's path; Nearest = what

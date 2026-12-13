@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using TileStories.Card;
+using TileStories.Guide;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -39,6 +40,7 @@ namespace TileStories.AppShell
         private WallSession _wall;
         private PoiCardHost _card;
         private PoiCardSheetView _sheet;
+        private System.IDisposable _media;
 
         public VisualElement Root => _document != null ? _document.rootVisualElement : null;
         public VisualElement ScreensLayer => _screens;
@@ -82,6 +84,9 @@ namespace TileStories.AppShell
             NoticesLayer = Layer(LayerClass);
             EntryLayer = Layer(LayerClass);
             AppScreens.Router.Changed += OnChanged;
+            // - the one reader of the Back key (Q2): the card's host reads it only where no owner does
+            AppScreens.Router.OwnsBackKey = true;
+            AppScreens.Router.InnerBack = CardInnerBack;
             AppFormatHost.Apply();
         }
 
@@ -95,8 +100,14 @@ namespace TileStories.AppShell
 
         private void OnDestroy()
         {
-            if (AppScreens.Router != null) AppScreens.Router.Changed -= OnChanged;
+            if (AppScreens.Router != null)
+            {
+                AppScreens.Router.Changed -= OnChanged;
+                AppScreens.Router.OwnsBackKey = false;
+                AppScreens.Router.InnerBack = null;
+            }
             if (_sheet != null) _sheet.StopChanged -= OnCardStop;
+            _media?.Dispose();
         }
 
         // The wall scene in use: its card tells the router its stop
@@ -105,6 +116,9 @@ namespace TileStories.AppShell
             _wall = session;
             _card = FindFirstObjectByType<PoiCardHost>();
             HookCard();
+            // - Media's pages on the app's path (MD-546): one link per wall session
+            _media?.Dispose();
+            _media = AppMediaHost.LinkPath(session, AppScreens.Router);
         }
 
         // Cover the wall with the page's ground before the first view shows (the launch reads its data under it)
@@ -126,7 +140,37 @@ namespace TileStories.AppShell
                 if (_card == null) _card = FindFirstObjectByType<PoiCardHost>();
                 HookCard();
             }
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && AppScreens.Router.Back() == null) ToBackground();
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) PressBack();
+        }
+
+        // The system Back (Android's key arrives as Escape): the visitor's Back ends a show the guide plays first (DC-199), then the router
+        // walks back (MD-548); with nothing to go back to the app goes to the background
+        public void PressBack()
+        {
+            var shows = _wall != null ? GuideTourHost.Of(_wall)?.Shows : null;
+            if (shows != null && shows.Playing) shows.Stop();
+            if (KeyKeptByCard()) return;
+            if (AppScreens.Router.Back() == null) ToBackground();
+        }
+
+        // The wall's Back Button = None: the system key leaves the open card and its pages as they are (its ‹ still goes back)
+        private bool KeyKeptByCard()
+        {
+            if (_sheet == null || !_sheet.IsOpen || _card == null || _sheet.BackStepsDown || AppScreens.Router.State.Overlays.Count > 0) return false;
+            string card = CardPath.AddressOf(_card.ShownPoiId), here = AppScreens.Router.Here;
+            return here == "" || here == card || here.StartsWith(card + "/");
+        }
+
+        // The shown card's own steps (Q1): only when the path's page on screen is this card -- its menu, an open row, Full → Half → Peek,
+        // then the root card closes as its X does (with its question while the guide talks); a card further up the path goes back a line
+        private bool CardInnerBack()
+        {
+            if (_sheet == null || !_sheet.IsOpen || _card == null) return false;
+            var path = AppScreens.Router.State.History;
+            if (path.Count < 2) return _sheet.Back();
+            var shown = path[path.Count - 1];
+            if (AppScreens.Router.View != shown.Screen || shown.Address != CardPath.AddressOf(_card.ShownPoiId)) return false;
+            return _sheet.InnerBack(path.Count == 2);
         }
 
         // The app has the focus again (back from the phone's Settings): the launch reads the camera's permission again
@@ -143,7 +187,14 @@ namespace TileStories.AppShell
             _sheet.StopChanged += OnCardStop;
         }
 
-        private void OnCardStop(SheetStopRule.Stop stop) => AppScreens.Router.SheetTo(StopName(stop));
+        // The card's stop to the router; the card closed (its X, Back at Peek, a tap outside: whatever closed it) ends a path it started (Q5)
+        private void OnCardStop(SheetStopRule.Stop stop)
+        {
+            var router = AppScreens.Router;
+            router.SheetTo(StopName(stop));
+            var path = router.State.History;
+            if (stop == SheetStopRule.Stop.Dismissed && path.Count >= 2 && path[1].Kind == CardPath.Kind) router.ClosePath();
+        }
 
         // The card sheet's stop as the router names it
         public static string StopName(SheetStopRule.Stop stop) =>

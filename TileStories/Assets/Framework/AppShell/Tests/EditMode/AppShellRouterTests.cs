@@ -35,7 +35,7 @@ namespace TileStories.Editor.Tests
                     else if (a[0] == "closeAll") changes = RouterRule.CloseAll(s, shell.Overlays);
                     else if (a[0] == "back") ret = RouterRule.Back(s, wall, shell.Screens, shell.Overlays, changes) ?? "null";
                     else if (a[0] == "wall") wall = a[1] == "1";
-                    string line = string.Join("|", s.View, s.Stop, string.Join(",", s.History), string.Join(",", s.Overlays), RouterRule.Top(s) ?? "", ret,
+                    string line = string.Join("|", s.View, s.Stop, string.Join(",", s.Screens), string.Join(",", s.Overlays), RouterRule.Top(s) ?? "", ret,
                         string.Join(" ", changes));
                     Assert.AreEqual(after[i], line, name + ", step " + (i + 1) + " (" + ops[i] + ")");
                 }

@@ -46,39 +46,48 @@ namespace TileStories.Card
         }
 
         // A block asked for the full-screen view: the breadcrumb starts with this card's title and ends with `name`
-        public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) =>
-            OpenPages(_ => name, pageCount, startPage, drawPage, returnTo: ReturnToThePageOpenNow());
+        // A block's own pages (a picture's viewer, a video's player) are one line of the path: "<the page or card under it>/m:<n>"
+        public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage)
+        {
+            string poi = _sheet.Context?.Poi?.id;
+            string under = _sheet.FullView.IsOpen ? CardPath.BlockAddress(poi, _sheet.FullView.BlockKey) : CardPath.AddressOf(poi);
+            OpenPages(_ => name, pageCount, startPage, drawPage, kind: CardPath.ViewerKind,
+                addressOfPage: page => under == "" ? "" : ShowTarget.Child(under, ShowTarget.Media, (page + 1).ToString()));
+        }
 
-        // The full-screen view with a name per page; no section in the breadcrumb until ShowCrumbSection names one. `returnTo`: what Back opens
-        // again once it closes (null: the card)
+        // The full-screen view with a name per page; no section in the breadcrumb until ShowCrumbSection names one. Each page is a line of the
+        // app's path (`addressOfPage`, `kind`): what it opens over keeps its state first (the card's scroll and stop, a block page's scroll)
         private void OpenPages(Func<int, string> nameOfPage, int pageCount, int startPage, TakeoverPageDrawer drawPage, Func<int, string> iconOfPage = null,
-            Action returnTo = null)
+            string kind = "", Func<int, string> addressOfPage = null)
         {
             var context = _sheet.Context;
             if (!_sheet.IsOpen || context == null) return;
+            var router = _sheet.Path.Router;
+            // - a page of the card always sits above the card's own line (a card shown without the host: dev scenes, a path left elsewhere)
+            string card = CardPath.AddressOf(context.Poi?.id);
+            if (router != null && card != "" && router.Here != card && !router.Here.StartsWith(card + "/")) CardPath.Opened(context.Poi.id);
+            if (router != null && _sheet.Takeover.IsOpen && _sheet.FullView.IsOpen && router.Here == _sheet.Takeover.Address)
+                router.Keep(_sheet.Takeover.Address, new CardFullPageState { Block = _sheet.FullView.BlockKey, Scroll = _sheet.FullView.Scroll.scrollOffset.y });
+            else if (!_sheet.Takeover.IsOpen) _sheet.Path.KeepCard();
             var stack = _sheet.Stack;
             string title = stack.BoundViews.Count > 0 && stack.BoundViews[0] is HeaderBlockView header ? header.TitleText : "";
             // - never stacked: the full view replaces what was open over the card
             _sheet.Overlay.Close();
             _crumbSection = -1;
-            _sheet.Takeover.Open(title, nameOfPage, pageCount, startPage, context.Media, drawPage, context.Strings, iconOfPage, returnTo,
+            _sheet.Takeover.Open(title, nameOfPage, pageCount, startPage, context.Media, drawPage, context.Strings, iconOfPage, addressOfPage,
                 PageChromeRule.Wall(context.Settings?.components));
+            if (router != null && _sheet.Takeover.IsOpen && _sheet.Takeover.Address != "") router.Visit(_sheet.Takeover.Address, kind);
         }
 
-        // What Back returns to when a block asks for the full-screen view from inside its page (_3.3 S2b: a story's picture opens its viewer, its
-        // video its player): that block's page again, at the scroll the visitor left it -- one level, never a chain. Null over the card itself
-        private Action ReturnToThePageOpenNow()
+        // The router returned to a block's page of this card (PageReturned): that page again, at the scroll the visitor left it -- one level
+        // (_3.3 S2b: a story's picture opened its viewer, its video its player)
+        public void ReturnToPage(string block, CardFullPageState state)
         {
-            var fullView = _sheet.FullView;
-            string block = fullView.IsOpen ? fullView.BlockKey : null;
-            if (block == null) return null;
-            float offset = fullView.Scroll.scrollOffset.y;
-            return () =>
-            {
-                OpenFullView(block);
-                if (fullView.BlockKey == block) fullView.ReturnTo(offset);
-            };
+            OpenFullView(block);
+            if (state != null && _sheet.FullView.IsOpen && _sheet.FullView.BlockKey == block) _sheet.FullView.ReturnTo(state.Scroll);
         }
+
+
 
         // A block asked for its full view (an open compact row's button): the page holds a second view of its kind, one page per
         // SIBLING (FullViewSiblingRule: its section's blocks that support the full view, a swipe or a chip away), each named by the words its
@@ -97,8 +106,11 @@ namespace TileStories.Card
             Func<string, string> words = context.Strings != null ? context.Strings.Get : null;
             var at = context.At;
             // - a page with siblings: each chip carries its block's KIND icon (a page alone has no chips to tell apart: its number stays)
+            string poi = context.Poi?.id;
+            var keys = pages.ConvertAll(p => p.Instance.key);
             OpenPages(page => CompactRowRule.Of(pages[page], _registry, at, words).Words, pages.Count, start,
-                _sheet.FullView.PagesFor(pages, context), page => pages[page].Definition?.IconKey);
+                _sheet.FullView.PagesFor(pages, context), page => pages[page].Definition?.IconKey,
+                CardPath.BlockKind, page => page >= 0 && page < keys.Count ? CardPath.BlockAddress(poi, keys[page]) : "");
             ShowCrumbSection(FullViewSiblingRule.SectionOf(_sheet.Nav.Model, blockKey));
             // - E5: the page zooms out of the block's preview on the card (the style's page role; Reduce Motion: a fade or a cut)
             if (_sheet.Takeover.IsOpen) UiEffects.OpenFromOriginWhenLaidOut(_sheet.Takeover.Root, stack.SlotOfBlock(blockKey));

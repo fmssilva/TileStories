@@ -274,7 +274,9 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(picture.panel, picture.Frame.Root.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(takeover.IsOpen && !_harness.Sheet.FullView.IsOpen, "the viewer replaced the page in the full-screen view");
-            Assert.IsTrue(takeover.ReturnsToAPage, "...and Back will return to the page");
+            var router = ScreenRouter.Current;
+            Assert.AreEqual(takeover.Address, router.Here, "the viewer is the path's page shown (U-AP1a)");
+            Assert.AreEqual(CardPath.BlockAddress(_harness.Sheet.Context.Poi.id, blockKey), router.List()[1].Address, "...and the page under it: Back returns to it");
             Assert.IsNotNull(takeover.Page.Q("card-gallery-full"), "the shared viewer's picture surface");
             var caption = takeover.Page.Q<Label>(className: "card-gallery__full-caption");
             StringAssert.Contains("the palace front", caption.text, "its caption under it");

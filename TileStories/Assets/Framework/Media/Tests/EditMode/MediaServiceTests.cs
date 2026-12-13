@@ -292,6 +292,73 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "a filter narrowing to one never jumps away from the grid");
         }
 
+        // The app's path (U-AP1a, NB-63, MD-549): each level's address and line; Return shows a level again as it was, never Followed, nothing plays
+        [Test]
+        public void Address_TheGalleryFromItsBlock_TheItemUnderThePlace()
+        {
+            var s = Service();
+            var set = new MediaSet("poi:p", s.Records);
+            Assert.AreEqual("", s.Address);
+            s.Open(set, "", new MediaOrigin("poi:p/b:block_3"));
+            Assert.AreEqual("poi:p/b:block_3", s.Address, "MD-549: the block it opened from");
+            s.Open(set, "m_2", null);
+            Assert.AreEqual(("poi:p/m:m_2", MediaDepthRule.Item, "poi:p/b:block_3"), (s.Line.Address, s.Line.Kind, s.Line.Origin));
+            s.Close();
+            s.Open(set, "", null);
+            Assert.AreEqual("poi:p/s:media", s.Address, "no block: the place's Media section");
+        }
+
+        [Test]
+        public void Return_ALevelStillOpen_ShownAgain_TheOnesAboveLeave_NoFollowed()
+        {
+            var s = Service();
+            var set = new MediaSet("poi:p", s.Records);
+            s.Open(set, "", null);
+            var gallery = s.Line;
+            s.Open(set, "m_2", null);
+            var events = new List<string>();
+            s.Opened += () => events.Add("opened");
+            s.Changed += () => events.Add("changed");
+            s.Followed += (a, b, c) => events.Add("followed");
+            Assert.IsTrue(s.Return(gallery));
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels);
+            CollectionAssert.AreEqual(new[] { "changed" }, events);
+            Assert.IsFalse(s.Return(null));
+        }
+
+        [Test]
+        public void Return_AfterClose_RebuiltAtTheItem_WithItsPageState_Paused()
+        {
+            var s = Service();
+            var set = new MediaSet("poi:p", s.Records);
+            MediaService.FilesOf = (place, settings) => new[] { new MediaFile("b.jpg", MediaRecordKinds.Picture) };
+            var player = new FakePlayer(true);
+            s.Play(player);
+            s.Open(set, "m_2", new MediaOrigin("poi:p/b:block_3"));
+            s.State.Page.Point = "d:a";
+            var line = s.Line;
+            s.State.Page.Point = "d:b";
+            Assert.AreEqual("d:a", line.Page.Point, "the line holds a copy");
+            s.Close();
+            int opened = 0;
+            s.Opened += () => opened++;
+            Assert.IsTrue(s.Return(line));
+            Assert.AreEqual(1, opened);
+            Assert.AreEqual(("m_2", "d:a", "poi:p/b:block_3"), (s.State.Item, s.State.Page.Point, s.Origin.Path));
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Item }, s.Levels, "a line beyond the stack: rebuilt at its level");
+            Assert.IsFalse(player.Playing, "MD-506: nothing plays on return");
+        }
+
+        [Test]
+        public void Return_AnItemNotThere_ComesBackMissing()
+        {
+            var s = Service();
+            Assert.IsTrue(s.Return(new MediaLineState { Address = "poi:p/m:zz", Kind = MediaDepthRule.Item, Subject = "poi:p", Item = "zz" }));
+            Assert.IsNotNull(s.State.Missing);
+            Assert.AreEqual("", s.State.Item);
+            Assert.AreEqual("poi:p/m:zz", s.Address, "the same line's address");
+        }
+
         [Test]
         public void EachLevel_KeepsItsPagesState_AnotherItemStartsFresh()
         {

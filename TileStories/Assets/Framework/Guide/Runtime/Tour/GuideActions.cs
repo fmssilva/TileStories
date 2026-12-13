@@ -56,8 +56,15 @@ namespace TileStories.Guide
                 var from = here != "" ? targets.Resolve(here, "", out _) : null;
                 return director.Play(from, targets.Expand(nodes), says);
             }
-            for (int i = 0; i < nodes.Count - 1; i++) nodes[i].Reach.Go();
-            return nodes[nodes.Count - 1].Show(says);
+            // - one landing line on the app's path for what the reaches open (NB-67)
+            var router = ScreenRouter.Current;
+            router?.BeginGuide();
+            try
+            {
+                for (int i = 0; i < nodes.Count - 1; i++) nodes[i].Reach.Go();
+                return nodes[nodes.Count - 1].Show(says);
+            }
+            finally { router?.EndGuide(); }
         }
 
         private static bool TogglePanel()

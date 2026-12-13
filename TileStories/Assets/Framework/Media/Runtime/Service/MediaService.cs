@@ -19,6 +19,10 @@ namespace TileStories.Media
     //     hands the origin back (the caller runs UiEffects.CloseToOrigin). Events: Opened, Changed, Closed, PlaybackChanged.
     //     A gallery that opens with one record opens that item at once when the kit says so (gallery.single_opens, MD-131, 525).
     //   - Each level keeps its page's own state (State.Page: MediaItemState, MD-528).
+    //   - The app's path (U-AP1, NB-73): Address = the top level's page (MediaAddressRule), Line = its state for the path; Return(line)
+    //     shows that page again -- the level popped back to, or the stack rebuilt at it when it left (≤ 4 levels, the path holds 20,
+    //     MD-517) -- as it was and paused (never plays, MD-506), raising Opened or Changed, never Followed. Close empties nothing of the
+    //     path (MD-523 by NB-78): AppShell's MediaPathLink reports the pages and hands the returns back.
     //   - Links (Follow, MD-523): a link replaces the top level (the stack never grows by a link); a place link (poi: alone, or into a
     //     card's block) closes the stack (the card takes over, MD-101); a target that is not there yet opens the item level in
     //     State.Missing (MD-488). Each link is a study event (link open | missing, MD-428) and raises Followed: the visitor's path
@@ -80,6 +84,10 @@ namespace TileStories.Media
         public MediaSet Set => _stack.Count > 0 ? _stack[_stack.Count - 1].Set : null;
         public IReadOnlyList<string> Levels => _stack.Select(l => l.Kind).ToList();
         public bool IsOpen => _stack.Count > 0;
+
+        // The top level's page on the app's path ("" nothing open) and its line state now
+        public string Address => _stack.Count > 0 ? AddressOf(_stack[_stack.Count - 1]) : "";
+        public MediaLineState Line => _stack.Count > 0 ? LineOf(_stack[_stack.Count - 1]) : null;
 
         public event Action Opened;
         public event Action Changed;
@@ -266,6 +274,57 @@ namespace TileStories.Media
             Changed?.Invoke();
             return null;
         }
+
+        // The app's path hands a page back (PageReturned, NB-63): the level at its address shown again (the ones above it leave), or the
+        // stack rebuilt at it when it left; its page state and the gallery's filter as they were; nothing plays (MD-506). False: no line
+        public bool Return(MediaLineState line)
+        {
+            if (line == null || string.IsNullOrEmpty(line.Address)) return false;
+            bool wasOpen = IsOpen;
+            int at = _stack.FindLastIndex(l => AddressOf(l) == line.Address);
+            Level level;
+            if (at >= 0)
+            {
+                _stack.RemoveRange(at + 1, _stack.Count - at - 1);
+                level = _stack[at];
+            }
+            else
+            {
+                var set = SetOf(line.Subject);
+                _stack.Clear();
+                Origin = new MediaOrigin(line.Origin);
+                level = new Level(line.Kind == "" ? MediaDepthRule.Item : line.Kind, set, line.Item ?? "");
+                level.List = CarouselRule.ListFor(set, "", false);
+                // - a page whose item is not there (a link's missing target) comes back in its Missing state
+                if (level.Item != "" && !set.Items.Any(r => CarouselRule.KeyOf(r) == level.Item))
+                {
+                    level.Missing = new MediaMissing(line.Address, new ShowNearest(null, line.Item, ""), "");
+                    level.Item = "";
+                }
+                _stack.Add(level);
+            }
+            if (line.Page != null) level.Page = line.Page.Copy();
+            if (line.Filter != null) State.Filter = line.Filter;
+            Show(level);
+            if (wasOpen) Changed?.Invoke();
+            else Opened?.Invoke();
+            return true;
+        }
+
+        private string AddressOf(Level level) =>
+            MediaAddressRule.Of(level.Kind, level.Set?.Subject, level.Missing != null ? ItemOf(level.Missing.Target) : level.Item, Origin?.Path);
+
+        private static string ItemOf(string target)
+        {
+            var segments = ShowTarget.Parse(MediaAddressRule.PageOf(target));
+            return segments != null && segments.Count >= 2 ? segments[1].Id : "";
+        }
+
+        private MediaLineState LineOf(Level level) => new MediaLineState
+        {
+            Address = AddressOf(level), Kind = level.Kind, Subject = level.Set?.Subject ?? "",
+            Item = level.Missing != null ? ItemOf(level.Missing.Target) : level.Item, Origin = Origin?.Path ?? "", Page = level.Page?.Copy(), Filter = State.Filter,
+        };
 
         // The visitor's place = this level's
         private void Show(Level level)

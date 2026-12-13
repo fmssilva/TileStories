@@ -52,6 +52,60 @@ namespace TileStories.Editor.Tests
             Assert.Throws<ArgumentException>(() => router.Go("nowhere"), "an unknown screen is an error naming it");
         }
 
+        // The path's port (U-AP1a, NB-73): Visit/Back raise PageReturned with the line's state; ✕ raises "" first; the page's own steps first
+        [Test]
+        public void ThePathPort_PageReturnedWithState_InnerStepsFirst_NamesAndRows()
+        {
+            var router = new AppRouter(AppScreens.Build()) { NameOf = a => a == RouterRule.Main ? "Home" : a.ToUpperInvariant() };
+            var returned = new List<string>();
+            router.PageReturned += (a, st) => returned.Add(a + "=" + (st ?? "null"));
+            router.Go("main", RouterRule.Half, true);
+            Assert.IsNull(router.Crumb(), "a base: no crumb");
+            router.Visit("poi:a", "card", start: true, state: "a0");
+            router.Keep("poi:a", "a1");
+            router.Visit("poi:a/b:k", "block");
+            Assert.AreEqual("poi:a/b:k", router.Here);
+            var crumb = router.Crumb();
+            Assert.AreEqual(("Home", "POI:A", "", 0, 2), (crumb.Base, crumb.Place, crumb.Previous, crumb.Skipped, crumb.Pages));
+            var rows = router.List();
+            Assert.AreEqual(new[] { "POI:A/B:K", "POI:A" }, rows.Select(r => r.Name).ToArray());
+            Assert.IsTrue(rows[0].Here && !rows[0].Start && rows[1].Start && !rows[1].Here);
+
+            int inner = 1;
+            router.InnerBack = () => inner-- > 0;
+            Assert.AreEqual("inner", router.Back(), "the shown page's own step first (Q1)");
+            Assert.AreEqual(3, router.State.History.Count);
+            router.Open("settings");
+            inner = 1;
+            Assert.AreEqual("settings", router.Back(), "an overlay before the page's own steps");
+            Assert.AreEqual(1, inner, "InnerBack not asked while an overlay is open");
+            inner = 0;
+            Assert.AreEqual(RouterRule.PageChange, router.Back());
+            CollectionAssert.AreEqual(new[] { "poi:a=a1" }, returned, "one line back: the root with its kept state");
+            Assert.AreEqual(RouterRule.PageChange, router.Back());
+            Assert.AreEqual("=null", returned.Last(), "the root's Back = ✕: the path closed");
+            Assert.AreEqual(RouterRule.Closed, router.Stop);
+            Assert.AreEqual("", router.Here);
+        }
+
+        [Test]
+        public void ReturnTo_RaisesPageReturned_ClosePath_GoesToTheBase()
+        {
+            var router = new AppRouter(AppScreens.Build());
+            var returned = new List<string>();
+            router.PageReturned += (a, st) => returned.Add(a);
+            router.Go("explore", RouterRule.Closed, true);
+            router.Visit("poi:a", "card", start: true);
+            router.Go("main", RouterRule.Full);
+            router.Visit("poi:b", "card");
+            router.Visit("poi:c", "card");
+            Assert.IsTrue(router.ReturnTo("poi:b"));
+            Assert.IsFalse(router.ReturnTo("poi:b"), "the page shown: nothing");
+            router.ClosePath();
+            CollectionAssert.AreEqual(new[] { "poi:b", "" }, returned);
+            Assert.AreEqual("explore", router.View, "✕ to the base the path started at (NB-71)");
+        }
+
         // Every public static Register(<registry>) of a *Registrations type in the shipping assemblies, as (owner, call)
         private static List<(string Owner, Action<T> Register)> Registers<T>()
         {

@@ -72,6 +72,8 @@ namespace TileStories.Guide
             _says = says ?? "";
             _showIt = showIt;
             Index = -1;
+            // - the pages the hand opens until the end are one landing line on the app's path (NB-67, MD-551)
+            ScreenRouter.Current?.BeginGuide();
             Next();
             return true;
         }
@@ -250,6 +252,7 @@ namespace TileStories.Guide
             _leaf = null;
             Index = -1;
             Now = Phase.Idle;
+            ScreenRouter.Current?.EndGuide();
             Ended?.Invoke(shown);
         }
 

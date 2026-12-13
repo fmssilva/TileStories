@@ -234,5 +234,51 @@ namespace TileStories.Services
         bool Close(string overlay);
         bool IsOpen(string overlay);
         string Back();
+
+        // ---- the app's path (NB-60..80): one line per page, owned by the router; each page's owner reports its pages ----
+        // A page opened: its show address, its kind (MD-549), how it was reached ("" a child step, "link", "guide", "place"), `start` = a
+        // base's own control opened it (a new path), its state now (optional)
+        void Visit(string address, string kind, string jump = "", bool start = false, object state = null);
+        // The page's state at rest, kept on its line (MD-550); `now`: the line's page shows another address (a carousel's next item)
+        void Keep(string address, object state, string now = null);
+        // A row of the path's list: back to that page; false when it is not in the path or already shown
+        bool ReturnTo(string address);
+        // ✕ (NB-71): the path empties and the base it started at shows
+        void ClosePath();
+        // The address of the page shown now ("" on a base)
+        string Here { get; }
+        // The head's path in names (null on a base); the list's rows, newest first
+        PathCrumbNames Crumb();
+        IReadOnlyList<PathRow> List();
+        // The guide shows something (MD-551): the pages its hand opens until EndGuide become one landing line
+        void BeginGuide();
+        void EndGuide();
+        // The app's Back key has an owner (AppShell's screens host): a domain host reads the key itself only when nobody does
+        bool OwnsBackKey { get; }
+        // A page shows again (Back, a list row, a loop erased) with its state: its owner shows it as it was, paused; the owners of pages
+        // above it close theirs. "" = the path closed: every owner closes its pages
+        event Action<string, object> PageReturned;
+    }
+
+    // The head's path in names (NB-79, resolved at read time, never stored, MD-518): the base's word, the root's place (else the root page's
+    // title), how many pages are skipped, the previous page ("" when it is the root or none) and the pages in the path
+    public sealed class PathCrumbNames
+    {
+        public string Base = "", Place = "", Previous = "";
+        public int Skipped, Pages;
+    }
+
+    // How a page of the path was reached (PathLine.Jump): a child step, a link, the guide's show (NB-67), another place's card
+    public static class PathJump
+    {
+        public const string Child = "", Link = "link", Guide = "guide", Place = "place";
+    }
+
+    // One row of the path's list (MD-515/540): the page's address and name, its kind, how it was reached, where from; Here = the page
+    // shown now; Start = where the path started (its root)
+    public sealed class PathRow
+    {
+        public string Address = "", Name = "", Kind = "", Jump = "", From = "";
+        public bool Here, Start;
     }
 }
