@@ -314,3 +314,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-321 · Com o chat a flutuar sobre o cartão, o painel do guia do próprio cartão fica em repouso (cabeça, TRY ASKING, campo), nunca repete a conversa; o visitante não perde o sítio (DC-20, DC-313) · rec. · U-DC26
 - [x] DC-322 · A gravar, o ✦ da barra e o botão Guia flutuante mostram ■ no azul (um toque para), como o gravador (DC-193) · Arquiteto GO (Q4) · U-DC26
 - [ ] DC-323 · O bloco «story» passa da família About para Stories (banda STORIES, a barra acende Stories): bloco próprio «Taxonomia: story → Stories», fora do U-DC26 · Arquiteto (Q1) · —
+- [ ] DC-324 · Altura da imagem a meio ecrã = a da maqueta (s03/k01): a cabeça do painel do guia em repouso começa a ~388 pt no telemóvel ao alto (não os ~260 pt da altura Half de DC-125); substitui DC-125 nesse ponto · dev 13 dez · bloco U-DC27
