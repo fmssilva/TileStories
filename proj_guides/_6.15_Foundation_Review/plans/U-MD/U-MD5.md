@@ -99,3 +99,7 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD5/` (S
 - New lines here: MD-339 (the panel of each period/date of the Timeline = the About block, composable, the common titles and separators; never its own panel), MD-337 for the Timeline's sticky row.
 - Lanes read each record's `when` (MD-348; `MediaWhenRule` gives the year), not a `depicts` string.
 - MD-338 and MD-340 are U-MD4's (MD-359); MD-346 previews are U-MD4/U-MD12's lists.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-11. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

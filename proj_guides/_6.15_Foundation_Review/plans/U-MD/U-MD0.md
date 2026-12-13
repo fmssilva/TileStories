@@ -78,3 +78,7 @@ round-close + the numbers table + recommendations for U-MD10 (snap area, tab siz
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - No new line here. MD-332 `size_m`/`stands` may be measured in the spike if a 3D is placed (optional).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-26, md-27 (what the spike measures against). Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

@@ -118,3 +118,7 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD8/` + 
 - **U-MD8a engine (now, `U-MD8a_go.md`, Sonnet):** `MediaViewRule`, `PartsOverlayRule`, `ModelTourRule` (no stops = the model's points), `PanoramaGroupRule` (views by group/order, label data, `IsPath`), `PanoramaPlanRule.Cone`; Card `TurntableRule.From` / `PanoramaViewRule.From`; `EquirectRule` delegates to `MediaPointRule.Angles` (MD-473); the panorama block reads the record's entry view, `start_heading` move as dry run (MD-468); 5.1 rows for 3D and 360 (MD-474). 3D/360 points are already in «Points & links» (U-MD16b).
 - **U-MD8b skin (after LY-MD / MD18):** everything in this packet's Steps 2-3 and walk, the parts palette, the move's Apply, the 1.2.12 «3D stage» row.
 - Superseded here: `MediaPart` gap (closed in U-MD1a); `p:` resolver (built in U-MD16a, not U-MD12); `PanoramaPlanRule` input = (north, yaw, fov), no plan box.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-05, md-06, md-27. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

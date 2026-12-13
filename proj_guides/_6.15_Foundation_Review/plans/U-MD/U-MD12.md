@@ -102,3 +102,7 @@ round-close + ID checklist + visual-walk table + the entries table as tested + p
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-346/352 (Best of tiles and «wow» blocks play the `preview` range; still = `preview.image`; autoplay off or Reduce Motion = still), MD-353 `focus` for the Best of crops.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-25. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

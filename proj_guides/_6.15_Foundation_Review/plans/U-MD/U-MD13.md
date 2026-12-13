@@ -98,3 +98,7 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD13/` +
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - MD-347 is not this block's (MD-359: Mini = U-MD7, Guide pieces = U-MD15). Pins «where it was» read `spot` = `MediaSpot` (lat/lon, or a model node, MD-354).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-30 (R1-era print; a new print first, MD-568). Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

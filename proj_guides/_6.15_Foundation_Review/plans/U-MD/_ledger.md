@@ -126,3 +126,7 @@ Law: `decisions/media.md` (MD-01..564; next free MD-565). Plan: `../U-MD_media_p
 - Carry-overs: MD-458 closed by U-MD8a (Card EquirectRule delegates); MD-459 stacked Points & links layout waits the developer's confirmation; Time domain TI-06 (empty axis in Fits).
 - MD18/MD19 approved (0ae76cf; dev «what I do not comment is approved»); U-MD6a_go.md written (MD-520..530). MD-515 list look = MD20; MD-501/506 Guide parts → U-MD15.
 - Name clash found: `MediaPathRule` exists (Services, asset paths) → trail = `MediaTrailRule` (MD-521).
+
+## Update 13 Dec · MD-F
+- Final plan: `proj_guides/domains/media/_media.md` (31 screens, 4 dimensions, flows, blocks; `U-MD_media_plano.md` = pointer). Canonical prints: `proj_guides/domains/media/screens/` + `screens.json`; every packet's look reference points there (MD-565).
+- Open: the Guide's Mini on Média pages = the card rule (bar stays, Mini on top), MD-566 [!]; gallery has no path, item path from level 3 (MD-567); md-30 new print before U-MD13 (MD-568).

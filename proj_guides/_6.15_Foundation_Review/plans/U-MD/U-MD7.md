@@ -155,3 +155,7 @@ round-close + ID checklist + visual-walk table + the move's file table (from →
 - `CardSoundCoordinator` is not folded into `MediaService` as a second copy: `MediaService`'s own loop (U-MD6a) and it merge into one plain C# `MediaPlayback` (MD-556). `CardAudioCoordinator` stays in Card (card comings/goings, `CardMiniFace`).
 - `AudioSwitchRule` takes a bool (`CardOptions` stays Card's). The look's «repeats» is U-MD9's; `AnimationViewRule.Loops` takes it as an argument (MD-559).
 - The 5.1 rows (Chapters, Transcript, Image of the audio) already exist (U-MD1b); only the «Scrolls to the list» row is new (MD-560).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-03, md-04, md-08, md-24. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

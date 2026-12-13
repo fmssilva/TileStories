@@ -129,3 +129,7 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD9/` + 
 - **Out of scope correction:** «Effect looks' authoring (Wall Life / 5.2, exists)» stays Wall Life's; this block only adds the «New look…» entry point that calls it.
 - **Open (to the Architect):** the developer said «App tab / Wall Life»; Unity keeps looks per wall (`wall-life.json`, WallDocumentScope.Wall) over a framework seed. Rec.: write to the wall's library now; an app-level look library is a Wall Life domain decision.
 - MD-346/352 previews of the Animate list rows (the look playing its preview range; Reduce Motion = still).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-14, md-29. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

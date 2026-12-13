@@ -183,3 +183,7 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD4/` + 
 - **Period = a `TimeTag`** (stop or moment), never a new date type (MD-447); eras arrive as a `TimeTag` era after the Time/Words port (MD-349, MD-362).
 - **U-MD4b skin (after LY-MD 2b + MD-388):** the page, the bar, every word (Summary waits MD-388), period keys, the rail's fit by width (MD-322, the Sub-row's rule), MD-323 timings, MD-337, MD-340/388, the look rows, tile previews' image, PlayMode scene tests, a period tap moving `TimeState`.
 - Packet text superseded: `Summary` moves to U-MD4b; `Fits(widths, width)` moves to the Sub-row (U-MD4b); `GridDensityRule` range 1-6 (not 1-4); `GridScaleRule` signature per MD-451.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-01, md-02, md-22. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

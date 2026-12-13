@@ -1,0 +1,1907 @@
+{
+ "_about": "Canonical screens: one current print per screen. 'mockup' = the screens/ copy of the decided mockup print (copied, originals stay); 'unity' = latest Unity print or null; 'decisions' = IDs in the domain decisions file; 'overrides' = later decided prints that replace only the named part of the mockup; 'audit' = rows of proj_guides/_6.15_Foundation_Review/plans/AUDIT_maqueta_vs_unity.md. Paths are repo-root relative. Home: proj_guides/domains/media/ (MD-F, 13 Dec); the plan is ../_media.md. new_integrated = composed for MD-F from the decided pieces (design-study, phone portrait Premium light). A new decision replaces the mockup print the same day. Run: python tools/sheet.py <this file> --out <scratch dir>.",
+ "domain": "Media (MD)",
+ "decisions_file": "proj_guides/_4.2_TileStories_Lab/design_review/decisions/media.md",
+ "plan": "proj_guides/domains/media/_media.md",
+ "screens": [
+  {
+   "id": "md-01",
+   "name": "Gallery · screen (Grid)",
+   "caption": "The place's media in the card: Grid ‖ Timeline + the one filter Field-button, the kinds rail, the grid; no path (level 2).",
+   "mockup": "proj_guides/domains/media/screens/md-01-gallery-s.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-5",
+    "MD-16",
+    "MD-19",
+    "MD-34",
+    "MD-40",
+    "MD-51",
+    "MD-75",
+    "MD-99",
+    "MD-107",
+    "MD-108",
+    "MD-109",
+    "MD-115",
+    "MD-120",
+    "MD-127",
+    "MD-129",
+    "MD-130",
+    "MD-131",
+    "MD-133",
+    "MD-148",
+    "MD-168",
+    "MD-184",
+    "MD-186",
+    "MD-282",
+    "MD-283",
+    "MD-322",
+    "MD-323",
+    "MD-337",
+    "MD-338",
+    "MD-340",
+    "MD-388"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "NB-95"
+   ],
+   "parts": [
+    {
+     "part": "filter bar, one line in every format/look",
+     "from": "MD18 §3 md18_g_rec"
+    },
+    {
+     "part": "grid, pinch 1-6, audio wide tile",
+     "from": "LY-MD ly_gal_s_pl, ly_gal_pinch_s"
+    },
+    {
+     "part": "kinds rail fade",
+     "from": "R13 m16_head, MD-322"
+    },
+    {
+     "part": "scroll: line 1 pinned under the compact strip",
+     "from": "ly_gal_scroll_s"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_pl_pl.jpg"
+   ],
+   "editor": [
+    "1.2.12 Media kit › Gallery",
+    "3.1.8 The wall's media",
+    "3.3.4 Media of the place"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-02",
+   "name": "Gallery · on the wall (dock)",
+   "caption": "The same gallery as a dock over the wall: filter + strip at rest, grid when pulled.",
+   "mockup": "proj_guides/domains/media/screens/md-02-gallery-wall.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-214",
+    "MD-215",
+    "MD-235"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "dock strip 74 pt + filter",
+     "from": "R10 m13_m_*, MD-214"
+    },
+    {
+     "part": "opens taller (440 pt) with the same filter line",
+     "from": "R11 MD-235"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_pl_pl.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Gallery",
+    "4.3 Dock height by family"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-03",
+   "name": "Item · video",
+   "caption": "One item page: Panel bar head with the path, the video, the segment bar, two rows (video row | common base bar), the panel with type · date first.",
+   "mockup": "proj_guides/domains/media/screens/md-03-item-video.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-10",
+    "MD-73",
+    "MD-83",
+    "MD-97",
+    "MD-231",
+    "MD-343"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [
+    "NB-79",
+    "NB-81",
+    "NB-95"
+   ],
+   "parts": [
+    {
+     "part": "two rows + Panel bar",
+     "from": "MD18 md18_rec_video"
+    },
+    {
+     "part": "path R in the head",
+     "from": "AP1b ap1b_head_R_child"
+    },
+    {
+     "part": "type · date → panel 1st line",
+     "from": "NB-81, MD-554"
+    },
+    {
+     "part": "segment bar, label 1 s",
+     "from": "R11 MD-231"
+    },
+    {
+     "part": "carousel above",
+     "from": "R6 MD-135"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_pl_pl.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Item page",
+    "5.1 a record › Chapters · Transcript"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-04",
+   "name": "Item · audio",
+   "caption": "Audio = the video page; the picture is the Effect (rings + bars), an image or a carousel; «Words», never «CC».",
+   "mockup": "proj_guides/domains/media/screens/md-04-item-audio.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-11",
+    "MD-64",
+    "MD-74",
+    "MD-92",
+    "MD-102",
+    "MD-288",
+    "MD-324"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [
+    "NB-81"
+   ],
+   "parts": [
+    {
+     "part": "Effect rings + bars",
+     "from": "R3 m6_au_playing, MD-324"
+    },
+    {
+     "part": "rows + head",
+     "from": "MD18 + AP1b"
+    },
+    {
+     "part": "transcript lit line",
+     "from": "MD-11"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_yd.jpg"
+   ],
+   "editor": [
+    "5.1 › Image of the audio",
+    "1.2.12 › Item page"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-05",
+   "name": "Item · 3D",
+   "caption": "The model on the stage; the turn glyph (cube in two arrows); Parts · Tour in the kind row.",
+   "mockup": "proj_guides/domains/media/screens/md-05-item-3d.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-12",
+    "MD-48",
+    "MD-56",
+    "MD-132",
+    "MD-252",
+    "MD-479"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "glyph B, rows",
+     "from": "MD18 md18_rec_m3d, MD-479"
+    },
+    {
+     "part": "stage options A-D: A recommended",
+     "from": "LY-MD ly_st_*"
+    },
+    {
+     "part": "parts list «On the model»",
+     "from": "MD-485"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_yd.jpg"
+   ],
+   "editor": [
+    "5.1 › 3D (entry view, size, parts, tour)",
+    "1.2.12 › Item page › Stage 3D"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-06",
+   "name": "Item · 360°",
+   "caption": "The 360 in a window, «Turn with the phone», views of the same group, the mini-plan cone.",
+   "mockup": "proj_guides/domains/media/screens/md-06-item-360.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-14",
+    "MD-254",
+    "MD-345"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "turn with the phone icon",
+     "from": "MD-345"
+    },
+    {
+     "part": "rows + head",
+     "from": "MD18 + AP1b"
+    },
+    {
+     "part": "screen print",
+     "from": "doc final mf_it_pano_s"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_yd.jpg"
+   ],
+   "editor": [
+    "5.1 › 360 (name, group, order, north, entry view)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-07",
+   "name": "Item · then and now",
+   "caption": "Slide ‖ Fade with the years on both sides; on the wall it lays over the tiles.",
+   "mockup": "proj_guides/domains/media/screens/md-07-item-then-now.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-110",
+    "MD-216"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "divider with years",
+     "from": "R1 09_then_now"
+    },
+    {
+     "part": "screen print",
+     "from": "doc final mf_it_then_s"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_yd.jpg"
+   ],
+   "editor": [
+    "5.1 › Then and now"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-08",
+   "name": "Item · animation",
+   "caption": "Animate in place: the first plays over the same picture, only the kind row swaps, the panel scrolls to «Watch it come alive · N».",
+   "mockup": "proj_guides/domains/media/screens/md-08-item-animation.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-79",
+    "MD-116",
+    "MD-119",
+    "MD-138",
+    "MD-139",
+    "MD-140",
+    "MD-153",
+    "MD-154"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "Animate in place, list in the panel",
+     "from": "R7 m10_a_play, MD-139/153"
+    },
+    {
+     "part": "rows + head",
+     "from": "MD18 + AP1b"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_yd.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Animation view",
+    "5.1 an animation › Effect preset · Loops"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-09",
+   "name": "Item · wide picture",
+   "caption": "A wide picture fills the stage edge to edge; zoom/pan; the same rows.",
+   "mockup": "proj_guides/domains/media/screens/md-09-item-wide.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-321"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "rows + head",
+     "from": "MD18 md18_rec_photo"
+    },
+    {
+     "part": "points on the picture",
+     "from": "MD18 §5"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pl_pl.jpg"
+   ],
+   "editor": [
+    "5.1 › Points & links"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-10",
+   "name": "Dock head (every tab)",
+   "caption": "The thin dock head: grip zone 12 pt, one 40 pt line; it swaps filters ↔ page commands with a 200 ms cross-fade.",
+   "mockup": "proj_guides/domains/media/screens/md-10-dock-head.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/m16_head.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-190",
+    "MD-192",
+    "MD-257",
+    "MD-264",
+    "MD-266",
+    "MD-267",
+    "MD-309"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "one line in every tab",
+     "from": "R13 m16_head"
+    },
+    {
+     "part": "swap 200 ms",
+     "from": "MD-309"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_yd.jpg"
+   ],
+   "editor": [
+    "1.2.8 Page templates › Page in a dock",
+    "4.3 Dock height"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-11",
+   "name": "Gallery · Timeline",
+   "caption": "The periods bar (Time domain stops and eras) with the media by date; a period's panel is the About block.",
+   "mockup": "proj_guides/domains/media/screens/md-11-timeline.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-6",
+    "MD-7",
+    "MD-21",
+    "MD-57",
+    "MD-93",
+    "MD-300",
+    "MD-318",
+    "MD-327",
+    "MD-349"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "TI-06"
+   ],
+   "parts": [
+    {
+     "part": "periods = Time stops + eras",
+     "from": "MD-327/349"
+    },
+    {
+     "part": "period panel = About",
+     "from": "MD-339"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_yd.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Gallery › Timeline",
+    "8.2 Terms (eras)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-12",
+   "name": "Item · photo (tall)",
+   "caption": "The base item page: a tall photo grows to the stage height, the rest filled by itself; See through, Animate, Compose, On the wall, Full. (MD18 print; head path + type · date in the panel as on md-03..09; the Lab copy has no tall-photo item, so no MD-F print.)",
+   "mockup": "proj_guides/domains/media/screens/md-12-item-photo.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md18_rec_photo.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-42",
+    "MD-43",
+    "MD-60",
+    "MD-100",
+    "MD-101",
+    "MD-233",
+    "MD-253"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "tall frame",
+     "from": "MD-321, R6 m9_k_tall"
+    },
+    {
+     "part": "rows + Panel bar",
+     "from": "MD18 md18_rec_photo"
+    },
+    {
+     "part": "path + panel 1st line",
+     "from": "AP1b, MD-554"
+    },
+    {
+     "part": "credit line under the title",
+     "from": "MD-320"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pl_pl.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Item page",
+    "5.1 a record"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-13",
+   "name": "Item on the wall · video",
+   "caption": "The video laid on the tiles; time line on the piece's edge; the capsule of commands under the piece; the dock below.",
+   "mockup": "proj_guides/domains/media/screens/md-13-item-wall-video.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_video_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-76",
+    "MD-77",
+    "MD-171",
+    "MD-172",
+    "MD-173",
+    "MD-174",
+    "MD-176",
+    "MD-179",
+    "MD-180",
+    "MD-188",
+    "MD-189",
+    "MD-191",
+    "MD-193",
+    "MD-194",
+    "MD-195",
+    "MD-196",
+    "MD-197",
+    "MD-198",
+    "MD-200",
+    "MD-207",
+    "MD-208",
+    "MD-209",
+    "MD-210",
+    "MD-213",
+    "MD-221",
+    "MD-226",
+    "MD-227",
+    "MD-228",
+    "MD-229",
+    "MD-232",
+    "MD-234",
+    "MD-237",
+    "MD-243",
+    "MD-249",
+    "MD-301",
+    "MD-329"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "capsule 40 pt under the piece",
+     "from": "R10/R11 MD-208/232"
+    },
+    {
+     "part": "time line on the edge, no names",
+     "from": "MD-231"
+    },
+    {
+     "part": "world prints",
+     "from": "doc final mf_*_w, ly_iw_*"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_video_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_video_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_video_yd.jpg"
+   ],
+   "editor": [
+    "1.2.11 In the world",
+    "5.1 › In the world (verb, spot)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-14",
+   "name": "Animate page",
+   "caption": "Animations by group: the wall first, then over the wall; the playing row marked.",
+   "mockup": "proj_guides/domains/media/screens/md-14-animate.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_ani_s_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-46",
+    "MD-49",
+    "MD-55",
+    "MD-68",
+    "MD-69",
+    "MD-80",
+    "MD-94",
+    "MD-117",
+    "MD-137",
+    "MD-199",
+    "MD-217",
+    "MD-218",
+    "MD-236",
+    "MD-255",
+    "MD-263",
+    "MD-265"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "by group A",
+     "from": "R13 m16_ani_s, MD-263"
+    },
+    {
+     "part": "on the wall + map",
+     "from": "ly_ani_w, ly_ani_map"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_ani_s_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_ani_s_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_ani_s_yd.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Animate",
+    "5.2 Effect presets (Wall Life)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-15",
+   "name": "About in the dock (same skeleton)",
+   "caption": "The About tab on the dock skeleton (Stories · Games the same); the item panel is «almost an About block».",
+   "mockup": "proj_guides/domains/media/screens/md-15-about.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-90",
+    "MD-339"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "About · Stories · Games on one skeleton",
+     "from": "R13 m16_abt_w, m16_sto_w, m16_gam_w"
+    },
+    {
+     "part": "guide in About",
+     "from": "MD19 md19_about"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_yd.jpg"
+   ],
+   "editor": [
+    "4.x card blocks (DC)",
+    "1.2.8 › Page in a dock"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-16",
+   "name": "Points and links",
+   "caption": "A point's number goes Selected and the panel goes to its entry; a point can open any show address.",
+   "mockup": "proj_guides/domains/media/screens/md-16-points-links.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md18_p_rec.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-403",
+    "MD-404",
+    "MD-405",
+    "MD-406",
+    "MD-407",
+    "MD-412",
+    "MD-414",
+    "MD-415",
+    "MD-484",
+    "MD-485"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "one «point with link» type",
+     "from": "MD17 md17_A, MD-403"
+    },
+    {
+     "part": "tap → panel to the entry",
+     "from": "MD18 §5 md18_p_rec, MD-484/485"
+    },
+    {
+     "part": "in the world",
+     "from": "md18_p_world"
+    }
+   ],
+   "looks": [],
+   "editor": [
+    "5.1 › Points & links (N)",
+    "9.6 Broken links",
+    "1.2.4 › Point marker"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-17",
+   "name": "Not found («not there yet»)",
+   "caption": "A link to a missing target opens the nearest that exists with the «Coming soon» state, calm, never blank.",
+   "mockup": "proj_guides/domains/media/screens/md-17-not-found.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md18_nf1.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-408",
+    "MD-488",
+    "MD-489",
+    "MD-490"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "Coming soon pill",
+     "from": "MD18 §7 md18_nf1, MD-488/489"
+    },
+    {
+     "part": "same in the world",
+     "from": "md18_nf_w, MD-490"
+    }
+   ],
+   "looks": [],
+   "editor": [
+    "1.2.4 › States › Empty · Coming soon"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-18",
+   "name": "The path in the head (owner: AppShell)",
+   "caption": "The app-wide path «Home › place › … › previous» (AP domain's canonical screen; Média shows it from level 3).",
+   "mockup": "proj_guides/domains/navbar/screens/ap-04-link-page.jpg",
+   "mockup_origin": "proj_guides/domains/navbar/screens/ap-04-link-page.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-486",
+    "MD-487",
+    "MD-514",
+    "MD-539",
+    "MD-544"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "NB-79",
+    "NB-80",
+    "NB-81",
+    "NB-95"
+   ],
+   "parts": [
+    {
+     "part": "path R",
+     "from": "AP1b, NB-79..83"
+    },
+    {
+     "part": "from level 3 only",
+     "from": "NB-95"
+    }
+   ],
+   "looks": [],
+   "editor": [
+    "1.2.4 › The path (read only)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-19",
+   "name": "Path list on a Média item",
+   "caption": "The list «Your path history» grows down from the item head (owner AppShell; ap-07 is the canonical, this is the Média instance).",
+   "mockup": "proj_guides/domains/media/screens/md-19-path-list.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md20_hist_a.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-515",
+    "MD-516",
+    "MD-517",
+    "MD-518",
+    "MD-519",
+    "MD-540",
+    "MD-541",
+    "MD-542",
+    "MD-543"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "NB-70",
+    "NB-92",
+    "NB-93"
+   ],
+   "parts": [
+    {
+     "part": "the head descends",
+     "from": "MD20 md20_hist_*, MD-540"
+    },
+    {
+     "part": "rows, words",
+     "from": "NB-92/93"
+    },
+    {
+     "part": "owner screen",
+     "from": "ap-07-path-list"
+    }
+   ],
+   "looks": [],
+   "editor": [],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-20",
+   "name": "The Guide in Média",
+   "caption": "The Guide's Mini on a Média page: ‹ folds it into the Guide button, ⌃ opens the chat; showing a media lands with the gold frame.",
+   "mockup": "proj_guides/domains/media/screens/md-20-guide.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md20_mini_a.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-162",
+    "MD-177",
+    "MD-212",
+    "MD-239",
+    "MD-258",
+    "MD-259",
+    "MD-260",
+    "MD-275",
+    "MD-499",
+    "MD-500",
+    "MD-501",
+    "MD-502",
+    "MD-503",
+    "MD-504",
+    "MD-505",
+    "MD-506",
+    "MD-507",
+    "MD-508",
+    "MD-509",
+    "MD-510",
+    "MD-511",
+    "MD-512",
+    "MD-513",
+    "MD-531",
+    "MD-532",
+    "MD-533",
+    "MD-534",
+    "MD-535",
+    "MD-536",
+    "MD-537",
+    "MD-538"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "DC-141",
+    "DC-192",
+    "DC-199"
+   ],
+   "parts": [
+    {
+     "part": "Mini exits ‹ ⌃",
+     "from": "MD20 md20_mini_*"
+    },
+    {
+     "part": "Mini place",
+     "from": "MD19 md19_mini_a, MD-501 [!] see conflicts"
+    },
+    {
+     "part": "show on a tile",
+     "from": "md19_show_tile"
+    },
+    {
+     "part": "chat over a video",
+     "from": "md19_chat_video"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gp_show_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gp_show_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_gp_show_yd.jpg"
+   ],
+   "editor": [
+    "7.1 › The guide's panel"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-21",
+   "name": "First-time help",
+   "caption": "The first visit shows a short help with a count pill; once only.",
+   "mockup": "proj_guides/domains/media/screens/md-21-first-help.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help1_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-240",
+    "MD-241",
+    "MD-242"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "help + count pill",
+     "from": "R11 m14_help_2, MD-240..242"
+    },
+    {
+     "part": "steps 1-4",
+     "from": "ly_help1..4"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_tp_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_tl_pl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_help3_pl_pl.jpg"
+   ],
+   "editor": [
+    "GuidanceCatalog (M5)"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-22",
+   "name": "Filters open",
+   "caption": "One panel that includes the top line: kinds, periods, order.",
+   "mockup": "proj_guides/domains/media/screens/md-22-filters-open.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md18_g_open.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-103",
+    "MD-128",
+    "MD-134",
+    "MD-147",
+    "MD-149",
+    "MD-150",
+    "MD-166",
+    "MD-167",
+    "MD-185",
+    "MD-480",
+    "MD-481"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "one panel with the top line",
+     "from": "MD18 §3, MD-481"
+    },
+    {
+     "part": "earlier panel",
+     "from": "R9 m12_f_open"
+    }
+   ],
+   "looks": [],
+   "editor": [
+    "1.2.12 › Gallery › Filters"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-23",
+   "name": "Full view and See through",
+   "caption": "Full: the picture edge to edge with the item bar; commands fade after 2 s. See through: the ruler on the piece.",
+   "mockup": "proj_guides/domains/media/screens/md-23-full-see-through.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_full_0_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-251",
+    "MD-286"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "full with the item bar",
+     "from": "MD-286"
+    },
+    {
+     "part": "See through board",
+     "from": "R11 m14_see_board, ly_see_w"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_full_0_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_full_0_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_full_0_yd.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Item page › Full screen commands"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-24",
+   "name": "Media Mini (leaving while playing)",
+   "caption": "Leaving an item while it plays: the Mini holds the sound with cover and chapter; a tap reopens at the same point.",
+   "mockup": "proj_guides/domains/media/screens/md-24-media-mini.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_mini_a_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-23",
+    "MD-35",
+    "MD-274",
+    "MD-287",
+    "MD-389",
+    "MD-491"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "the built Mini face",
+     "from": "MD-287/389, DC-85"
+    },
+    {
+     "part": "Floating video = option Off",
+     "from": "MD-274"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_mini_a_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_mini_a_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_mini_a_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_mini_a_tp_pl.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Item page › Leaving while playing",
+    "1.2.4 › Mini player"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-25",
+   "name": "Entries into Média",
+   "caption": "Three decided entries: the card's Best of block, the On tap row (6 tabs + heart; On tap is its own domain), the «on the wall» pill in a text.",
+   "mockup": "proj_guides/domains/media/screens/md-25-entries.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-112",
+    "MD-141",
+    "MD-142",
+    "MD-143",
+    "MD-156",
+    "MD-205",
+    "MD-206",
+    "MD-211",
+    "MD-319",
+    "MD-326"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [
+    "OT-*"
+   ],
+   "parts": [
+    {
+     "part": "Best of block",
+     "from": "LY-MD ly_best_pl, R7 m10_b_rec, MD-141/156"
+    },
+    {
+     "part": "On tap tabs",
+     "from": "R10 m13_ot_rec, MD-211 (OT)"
+    },
+    {
+     "part": "picture link pill",
+     "from": "R10 m13_lk_tap, MD-205/206"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_yd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_tp_pl.jpg"
+   ],
+   "editor": [
+    "5.2 Media looks › Best of",
+    "3.3.4 › Media blocks on the card",
+    "1.2.4 › Text link › Picture link"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-26",
+   "name": "Lay it on the wall",
+   "caption": "Snap with the helpers, then the victory: Premium gold seal · Playful confetti · Reduce motion still; off the wall = one question.",
+   "mockup": "proj_guides/domains/media/screens/md-26-lay-on-wall.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/m9_w_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-8",
+    "MD-9",
+    "MD-45",
+    "MD-47",
+    "MD-67",
+    "MD-85",
+    "MD-86",
+    "MD-87",
+    "MD-106",
+    "MD-121",
+    "MD-122",
+    "MD-123",
+    "MD-124",
+    "MD-126",
+    "MD-144",
+    "MD-157",
+    "MD-158",
+    "MD-159",
+    "MD-160",
+    "MD-161",
+    "MD-163",
+    "MD-250",
+    "MD-270",
+    "MD-305",
+    "MD-315",
+    "MD-325"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "snap + guide",
+     "from": "R5 m8_l_snap_pl"
+    },
+    {
+     "part": "victory P / Y / RM",
+     "from": "R6 m9_w_pl, m9_w_yl, m9_w_rm"
+    },
+    {
+     "part": "off-wall question",
+     "from": "R11 m14_off_q, ly_off_q"
+    },
+    {
+     "part": "helpers auto with w:",
+     "from": "MD-250"
+    },
+    {
+     "part": "printer flight",
+     "from": "MD-325"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_off_q_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_off_q_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_off_q_yd.jpg"
+   ],
+   "editor": [
+    "1.2.5 Effects › Celebration",
+    "1.2.11 In the world",
+    "5.1 › In the world"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-27",
+   "name": "Item on the wall · 3D",
+   "caption": "The model floats over its ring on the wall; Parts · Tour in the capsule; the most different world piece.",
+   "mockup": "proj_guides/domains/media/screens/md-27-item-wall-3d.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_pl.jpg",
+   "new_integrated": true,
+   "decisions": [
+    "MD-76",
+    "MD-77",
+    "MD-171",
+    "MD-172",
+    "MD-173",
+    "MD-174",
+    "MD-176",
+    "MD-179",
+    "MD-180",
+    "MD-188",
+    "MD-189",
+    "MD-191",
+    "MD-193",
+    "MD-194",
+    "MD-195",
+    "MD-196",
+    "MD-197",
+    "MD-198",
+    "MD-200",
+    "MD-207",
+    "MD-208",
+    "MD-209",
+    "MD-210",
+    "MD-213",
+    "MD-221",
+    "MD-226",
+    "MD-227",
+    "MD-228",
+    "MD-229",
+    "MD-232",
+    "MD-234",
+    "MD-237",
+    "MD-243",
+    "MD-249",
+    "MD-301",
+    "MD-329"
+   ],
+   "decisions_item_common": [
+    "MD-3",
+    "MD-22",
+    "MD-41",
+    "MD-44",
+    "MD-52",
+    "MD-53",
+    "MD-58",
+    "MD-59",
+    "MD-61",
+    "MD-62",
+    "MD-63",
+    "MD-65",
+    "MD-66",
+    "MD-71",
+    "MD-72",
+    "MD-81",
+    "MD-82",
+    "MD-84",
+    "MD-88",
+    "MD-89",
+    "MD-91",
+    "MD-95",
+    "MD-96",
+    "MD-98",
+    "MD-105",
+    "MD-111",
+    "MD-114",
+    "MD-118",
+    "MD-135",
+    "MD-136",
+    "MD-151",
+    "MD-230",
+    "MD-247",
+    "MD-272",
+    "MD-278",
+    "MD-281",
+    "MD-284",
+    "MD-304",
+    "MD-310",
+    "MD-320",
+    "MD-344",
+    "MD-346",
+    "MD-387",
+    "MD-475",
+    "MD-476",
+    "MD-477",
+    "MD-478",
+    "MD-554"
+   ],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "floats over the ring",
+     "from": "R11 m14_it_m3d_w"
+    },
+    {
+     "part": "world print",
+     "from": "doc final mf_it_m3d_w"
+    },
+    {
+     "part": "glyph",
+     "from": "MD-479"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_yd.jpg"
+   ],
+   "editor": [
+    "5.1 › 3D › stands, size"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-28",
+   "name": "The dock that shrinks",
+   "caption": "The dock gallery goes 4 columns → 3 → a strip as the dock gets lower; the visitor's pinch wins.",
+   "mockup": "proj_guides/domains/media/screens/md-28-dock-shrink.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-248",
+    "MD-268",
+    "MD-271",
+    "MD-280"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "440 / 300 / strip",
+     "from": "R12 m15_low_*"
+    },
+    {
+     "part": "pinch in both places",
+     "from": "MD-280"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_yd.jpg"
+   ],
+   "editor": [
+    "1.2.12 › Breakpoints"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-29",
+   "name": "The wall playing (head line)",
+   "caption": "An animation plays on the wall; the dock head line holds its controls.",
+   "mockup": "proj_guides/domains/media/screens/md-29-wall-playing.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_wall_w_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-256"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "head line",
+     "from": "R13 m16_wall_w, MD-256/267"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_wall_w_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_wall_w_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_wall_w_yd.jpg"
+   ],
+   "editor": [],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-30",
+   "name": "Whole wall ★ (the zone)",
+   "caption": "The whole wall as the city zone with every media pin and «Media · N» (oldest look: R1; a new print waits U-MD13).",
+   "mockup": "proj_guides/domains/media/screens/md-30-whole-wall.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md4_media_kit/11_wall_area.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-13",
+    "MD-15",
+    "MD-37",
+    "MD-39",
+    "MD-273"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "zone with pins",
+     "from": "R1 11_wall_area, 13_area, MD-15/39/273"
+    }
+   ],
+   "looks": [],
+   "editor": [
+    "3.1.8 The wall's media"
+   ],
+   "unity": null,
+   "audit": []
+  },
+  {
+   "id": "md-31",
+   "name": "Beside or off the wall (wall lost)",
+   "caption": "The piece leaves the band: beside = edge guide; lost = pieces fade after 1 s, the dock rises to Half, «Point at the wall to see it there».",
+   "mockup": "proj_guides/domains/media/screens/md-31-wall-lost.jpg",
+   "mockup_origin": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_aside_pl.jpg",
+   "new_integrated": false,
+   "decisions": [
+    "MD-175",
+    "MD-178"
+   ],
+   "decisions_item_common": [],
+   "other_domain": [],
+   "parts": [
+    {
+     "part": "aside states",
+     "from": "R10 m13_off_aside"
+    },
+    {
+     "part": "wall lost",
+     "from": "MD-175"
+    }
+   ],
+   "looks": [
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_aside_pd.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_aside_yl.jpg",
+    "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_aside_yd.jpg"
+   ],
+   "editor": [
+    "1.2.11 › Wall lost"
+   ],
+   "unity": null,
+   "audit": []
+  }
+ ]
+}

@@ -282,3 +282,7 @@ round-close + ID checklist + the Editor prints + XML + the record schema as buil
 - `MediaKitDefaults` columns 2, range 1-6 (MD-338, was 1-4).
 - 5.1 Editor «depicts (a pick of the wall's eras and years)» → «Depicts» row edits `when`: stops · years · moments; eras when the Time domain ports Era terms (MD-349).
 - 5.1 an animation › Effect preset: a picker of Wall Life looks + «New look…» that creates the look in the Wall Life library (MD-357); this row is U-MD1b read-only, made live in U-MD7/U-MD9.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): none (no skin); data meaning per screen in `_media.md` §2.4. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

@@ -311,3 +311,7 @@ round-close + ID checklist + visual-walk table + gallery prints `TestEvidence/U-
 - Split (MD-381): **U-MD2a** engine = `U-MD2a_go.md` (FadeEdgeRule, GestureMap + 1.2.12 Gestures + 1.2.11 link, AnimatedIconRule, ConfettiRule, cues snapped/snap_hint, glass roles media/stage/tab + 1.2.1 rows); **U-MD2b** skin = the rest of this packet, after LY-MD 2b prints.
 - Moved homes: `GestureMap` → `Services/Runtime/Rules/Gestures/`; `ConfettiRule` → `Services/Runtime/Rules/Effects/` (pure rules under Rules/). The `celebrate` role comes with `CelebrateEffect` in U-MD2b.
 - MD-382..386 fix the fade, the gesture table, the cue fallback, the glass values, the icon and confetti maths.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-10, md-16, md-22, md-28 + the component table `_media.md` §2.1. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

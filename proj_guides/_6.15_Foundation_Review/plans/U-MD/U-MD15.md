@@ -115,3 +115,7 @@ round-close + ID checklist + the DC pieces table ticked + visual-walk table + pr
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-347 (the Guide button always present and the DC Mini, checked before the skin), MD-358 (Animate family after Media; its place in the bar of 6 here, with DC-16 ↔ MD-228).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-20, md-25 (+ the card screens in `proj_guides/domains/detail-card/`). Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

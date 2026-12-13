@@ -290,3 +290,7 @@ round-close + ID checklist + visual-walk table + before/after card prints + prin
 - Split (MD-398): **U-MD3a** engine = `U-MD3a_go.md` (SheetStopRule to Services.Ui + CardSheetOptions, SnapFree, DockHeightRule, DockHeadRule, PagePlaceRule, dock data by family, 4.3 row, Live push proof); **U-MD3b** = the rest of this packet after LY-MD 2b validation.
 - MD-387 (commons in a right-hand bar with the item bar frame, kind commands loose above) changes `TsOrnament` / `CommandRowsRule` / `OrnamentAnchorRule`: re-plan them in U-MD3b from the validated LY-MD 2b prints.
 - Dock heights are by block family (MD-399); a block's own Dock height and On the wall rows are 3.3.6 (U-MD3b), not 4.3.
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-10, md-15, md-18 (AP ap-04), md-28. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).

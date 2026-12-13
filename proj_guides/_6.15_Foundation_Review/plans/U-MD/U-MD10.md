@@ -140,3 +140,7 @@ round-close + ID checklist + visual-walk table + the gate's 10 items with their 
 
 ## Update 12 Dec · Média lead (MD-330..359; dev 12 Dec lines; binding over this packet where they differ)
 - New lines here: MD-340 world part (the «● 6 of 13 have their own spot» line in the dock's top row, MD-359), MD-332 `model.size_m` + `stands` (a 3D placed at real scale, on the ground / against the wall / floating; `world.verb` still says where it goes, MD-356), MD-354 `spot.w` of a 360 view (its window on the wall).
+
+## Update 13 Dec · MD-F (binding over «Look source» above)
+- Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-13, md-26, md-27, md-28, md-29. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
+- Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
