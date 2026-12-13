@@ -129,3 +129,10 @@ Look reference: `proj_guides/domains/media/screens/screens.json` ids named in th
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: part 2 (MediaItemPage), Mini logic (U-MD15).
 Model: Opus. Report extras: the sheets' paths and each diff-list verdict.
 
+### `U-DC27 · Visitar um lugar · Unity block (skin: hero height)`
+Goal: DC-324: the card's hero at Half as tall as the mockup; the guide panel's head at rest starts at ~388 pt on the phone portrait (mockup `domains/detail-card/screens` dc-03, dc-07). One owner for the Half height rule; the other formats follow their own LY rules. Replaces: DC-125's Half height on that point.
+Packet: none; `domains/detail-card/_detail-card.md` (or its plan) + `_todo.md`. Decisions: `decisions/detail-card.md` DC-125, DC-320, DC-324.
+Look reference: `proj_guides/domains/detail-card/screens/screens.json` dc-01, dc-03, dc-04, dc-07; sheet with `tools/sheet.py` + diff list per screen; no look adaptation.
+TEST PLAN: the card fixtures that measure Half (grep), `DcScreensPrintsTests` for those 4 screens, four looks. Stop when: the 4 sheets match on the hero/panel position. Out: other diffs (list them, not fixed).
+Model: Opus. Report extras: panel head y in pt before/after.
+
