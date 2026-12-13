@@ -399,7 +399,7 @@ namespace TileStories.AppShell
             context = AskContextRule.Of(context);
             var thread = tour?.Threads.For(place?.id ?? "");
             var asks = SuggestedAsksRule.For(context, place, ask.generic_asks,
-                new[] { AppWords.Get(SuggestedAsksRule.GenericKey1), AppWords.Get(SuggestedAsksRule.GenericKey2) }, ask.questions_shown,
+                new[] { AppWords.Get(SuggestedAsksRule.GenericKey1), AppWords.Get(SuggestedAsksRule.GenericKey2) }, AskOptions.MostQuestions,
                 thread?.Lines.Where(l => l.Kind == GuideThread.Kind.Visitor).Select(l => l.Words));
             return new GuidePanelState
             {
@@ -410,6 +410,7 @@ namespace TileStories.AppShell
                 Minutes = Minutes(place, lang, audience),
                 Context = context,
                 Asks = asks.Select(a => a.Words).ToList(),
+                AsksMost = System.Math.Max(0, System.Math.Min(AskOptions.MostQuestions, ask.questions_shown)),
                 Avatar = !telling ? AvatarState.Cta : runner.Phase == TourPhase.Paused ? AvatarState.Pause : AvatarState.Talk,
                 Progress = telling ? GuideMiniRule.Progress(runner.Index, runner.Steps.Count) : 0f,
                 Lit = ask.look != AskOptions.Ink,

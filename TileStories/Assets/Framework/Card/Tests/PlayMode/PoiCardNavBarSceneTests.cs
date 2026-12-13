@@ -160,7 +160,7 @@ namespace TileStories.Tests
         [Category("CardSmoke")]
         [Category("Core")]
         [UnityTest]
-        public IEnumerator TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OverTheHero_TheHerosWordsClearOfIt()
+        public IEnumerator TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt()
         {
             yield return Open();
             Assert.AreEqual(NavBarView.ElementKey, Sheet.Slots.BottomKey, "the default bar is the bottom slot's element");
@@ -168,7 +168,10 @@ namespace TileStories.Tests
             Assert.IsNull(Sheet.Slots.MenuKey);
             Assert.GreaterOrEqual(Bar.Drawing.Items.Count, NavBarRule.MinEntries, "the card's groups");
             Assert.IsTrue(BottomShown, "Show Always: there at rest");
-            Assert.IsTrue(Bar.Drawing.OverHero, "at rest it lies on the hero's picture");
+            // U-DC25 (DC-310..312, NB-96/97; the LY2 s03 print): at rest the guide panel and "See it as" fill the hero's foot, so the bar floats
+            // over them on the page, not on the picture; it lies on the picture only while the hero reaches under it (scrolled up: the
+            // over-hero tests below)
+            Assert.IsFalse(Bar.Drawing.OverHero, "at rest the bar floats on the page's foot, below the picture");
             Assert.IsFalse(Bar.Drawing.OverImage, "Solid stays solid over the hero");
             // - it floats: inset by its side gap, over the stack's foot (the stack runs under it)
             var sheet = Sheet.Root.worldBound;
@@ -197,7 +200,7 @@ namespace TileStories.Tests
             // - the hero's words (and its actions) finish above the bar and its disc
             var header = Stack.HeaderView;
             Assert.LessOrEqual(header.Foot.worldBound.yMax, Bar.Drawing.Disc.worldBound.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
-            yield return Save("default_bottom_light_OverTheHero");
+            yield return Save("default_bottom_light_AtRest");
         }
 
         [Category("Core")]

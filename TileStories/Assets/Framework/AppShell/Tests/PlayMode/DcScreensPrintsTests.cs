@@ -1,5 +1,5 @@
-// U-DC23 prints: the 17 Visit-a-place screens per look, for the side-by-side sheet.
-// Prints: TestEvidence/U-DC23/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png.
+// U-DC25 prints: the 17 Visit-a-place screens per look, for the side-by-side sheet.
+// Prints: TestEvidence/U-DC25/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -81,7 +81,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 120 && Main?.Presence?.Jump != null && Main.Presence.Jump.Playing; i++) yield return null;
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC23", id + _suffix + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC25", id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -163,7 +163,7 @@ namespace TileStories.Tests
             return Panels.Offer.Bubble;
         }
 
-        private void Log(string id, string what) => Debug.Log("[U-DC23] " + id + _suffix + ": " + what);
+        private void Log(string id, string what) => Debug.Log("[U-DC25] " + id + _suffix + ": " + what);
 
         private IEnumerator Screens(bool all)
         {

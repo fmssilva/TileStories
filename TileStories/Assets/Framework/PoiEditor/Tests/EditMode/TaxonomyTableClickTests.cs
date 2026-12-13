@@ -119,6 +119,60 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(EditorGUIUtility.editingTextField, "clicking the left edge of the Category label cell must start editing it");
         }
 
+        // U-DC25 (DC-311): the categories table has the «Line symbol» column (the hero line's symbol), the badge table has not; a pick of the
+        // list writes the category's symbol key, None clears it
+        [UnityTest]
+        public IEnumerator CategoriesTable_HasALineSymbolColumn_BadgesHaveNot_APickWritesTheKey()
+        {
+            Open("_showGlobalMarker");
+            yield return WaitForRepaint();
+            Assert.IsTrue(_screenRects.ContainsKey("Line symbol#0"), "the categories table draws a Line symbol cell on its row");
+            int crown = System.Array.IndexOf(POIEditorToolWindow.LineSymbolNames, "bookOpen");
+            Assert.Greater(crown, 0, "precondition: the app's line icons are the list");
+            Assert.AreEqual("bookOpen", POIEditorToolWindow.LineSymbolOf(crown), "a pick writes the icon's key");
+            Assert.AreEqual("", POIEditorToolWindow.LineSymbolOf(0), "None clears it");
+            _screenRects.Clear();
+            _config.marker_use_badge = true;
+            _editor.GetType().GetField("_showGlobalMarker", Instance).SetValue(_editor, false);
+            _editor.GetType().GetField("_showGlobalBadge", Instance).SetValue(_editor, true);
+            yield return WaitForRepaint();
+            Assert.IsTrue(_screenRects.ContainsKey("Badge label#0"), "precondition: the badge table is drawn");
+            Assert.IsFalse(_screenRects.ContainsKey("Line symbol#0"), "badges have no line symbol");
+        }
+
+        // U-DC25 print (visual-check: the window's own pixels, GUIView.GrabPixels): the categories table with the Line symbol column; by name only
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Print_CategoriesTable_WithTheLineSymbolColumn()
+        {
+            Open("_showGlobalMarker");
+            _config.category_styles[0].symbol = "bookOpen";
+            _config.category_styles[0].label = PlaceText.Words("Religious");
+            yield return WaitForRepaint();
+            yield return WaitForRepaint();
+            var parent = typeof(EditorWindow).GetField("m_Parent", Instance).GetValue(_host);
+            var grab = parent.GetType().GetMethod("GrabPixels", BindingFlags.NonPublic | BindingFlags.Public | Instance);
+            float ppp = EditorGUIUtility.pixelsPerPoint;
+            int w = Mathf.RoundToInt(_host.position.width * ppp), h = Mathf.RoundToInt(_host.position.height * ppp);
+            var rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            grab.Invoke(parent, new object[] { rt, new Rect(0f, 0f, w, h) });
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+            RenderTexture.active = was;
+            var px = tex.GetPixels32();
+            var flipped = new Color32[px.Length];
+            for (int y = 0; y < h; y++) System.Array.Copy(px, y * w, flipped, (h - 1 - y) * w, w);
+            tex.SetPixels32(flipped);
+            tex.Apply();
+            string folder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/U-DC25");
+            System.IO.Directory.CreateDirectory(folder);
+            System.IO.File.WriteAllBytes(folder + "/editor_categories_line_symbol.png", tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            rt.Release();
+            Object.DestroyImmediate(rt);
+        }
+
         [UnityTest]
         public IEnumerator BadgeLabelCell_TakesAClickAtItsLeftEdge()
         {

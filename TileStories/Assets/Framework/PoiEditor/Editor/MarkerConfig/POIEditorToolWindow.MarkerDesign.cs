@@ -95,7 +95,9 @@ namespace TileStories.Editor
                 e => e.search_keywords,
                 (e, v) => e.search_keywords = v,
                 // Deleting a category POIs still reference orphans them, so ask first with the count
-                entry => TaxonomyRowKeys.CountReferences(_config.pois, TaxonomyRowKeys.PoiUsesCategory, entry.key));
+                entry => TaxonomyRowKeys.CountReferences(_config.pois, TaxonomyRowKeys.PoiUsesCategory, entry.key),
+                e => e.symbol,
+                (e, v) => e.symbol = v);
 
             DrawNamesPerLanguage("Category Names Per Language", CategoryNamesPerLanguageHelp, "Category name", _config.category_styles, e => e.key, e => e.label);
 

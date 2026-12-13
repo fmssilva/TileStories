@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Guide
@@ -16,7 +17,9 @@ namespace TileStories.Guide
         // The visit's minutes (0: none to tell, the line still invites)
         public int Minutes;
         public AskContext Context = new AskContext();
+        // The candidate questions in order (the first = the block in view) and how many may stand on the line (FitChipsRule picks)
         public List<string> Asks = new List<string>();
+        public int AsksMost = AskOptions.MostQuestions;
         // Cta (no tour: a tap starts it) | Talk (speaking: a tap pauses) | Pause (paused: a tap resumes)
         public AvatarState Avatar = AvatarState.Cta;
         public float Progress;
@@ -243,6 +246,8 @@ namespace TileStories.Guide
             _try.Words = AppWords.Get("ask_try");
             Show(_try, asks.Count > 0 && Place == GuidePanelPlace.Card && !chat);
             _chips.Clear();
+            _fitKey = null;
+            _most = s.AsksMost;
             foreach (string q in asks)
             {
                 string words = q;
@@ -306,17 +311,25 @@ namespace TileStories.Guide
             Show(_thread, _thread.childCount > 0);
         }
 
-        // LY2-36: a question that does not fit whole on the line stands aside (hidden, its place kept: no layout loop); never clipped
+        // LY2-36, DC-283: the questions that stand on the line are FitChipsRule's pick (the first, then the shortest that fit whole); the others
+        // wait after them, hidden (their place and width kept: nothing is cut, no layout loop)
+        private int _most = AskOptions.MostQuestions;
+        private string _fitKey;
+
         private void FitChips()
         {
             float room = _chips.contentRect.width;
-            if (float.IsNaN(room)) return;
-            for (int i = 0; i < _chips.childCount; i++)
-            {
-                var chip = _chips[i];
-                bool fits = i == 0 || chip.layout.xMax <= room + 0.5f;
-                chip.style.visibility = fits ? StyleKeyword.Null : Visibility.Hidden;
-            }
+            if (float.IsNaN(room) || room <= 0f || _chips.childCount == 0) return;
+            var chips = _chips.Children().ToList();
+            var widths = chips.Select(c => c.layout.width).ToList();
+            if (widths.Any(w => float.IsNaN(w) || w <= 0f)) return;
+            float gap = chips[0].resolvedStyle.marginRight;
+            var pick = FitChipsRule.Pick(widths, room, gap, _most);
+            string key = string.Join(",", pick) + "@" + (int)Math.Round(room);
+            if (key == _fitKey) return;
+            _fitKey = key;
+            for (int i = pick.Count - 1; i >= 0; i--) chips[pick[i]].SendToBack();
+            for (int i = 0; i < chips.Count; i++) chips[i].style.visibility = pick.Contains(i) ? StyleKeyword.Null : Visibility.Hidden;
         }
 
         // A suggested question: into the ask field, the visitor there to send or change it

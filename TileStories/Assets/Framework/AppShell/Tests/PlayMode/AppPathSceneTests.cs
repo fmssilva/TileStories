@@ -55,6 +55,59 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
+        // U-DC25: the path's contrast on the REAL pixels (not the style colours): the screenshot's pixels under each label that are clearly not
+        // its ink are the ground it is read against; the ratio of its ink to the worst (5th percentile) and the median ground pixel. Logged
+        // as "[contrast] ..." and asserted at 4.5:1 on the worst.
+        private static IEnumerator PixelContrast(string what, params TextElement[] labels)
+        {
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return new WaitForEndOfFrame();
+            var shot = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                var pixels = shot.GetPixels32();
+                foreach (var label in labels)
+                {
+                    if (label == null || label.resolvedStyle.display != DisplayStyle.Flex || string.IsNullOrEmpty(label.text)) continue;
+                    var origin = RuntimePanelUtils.ScreenToPanel(label.panel, Vector2.zero);
+                    float unit = RuntimePanelUtils.ScreenToPanel(label.panel, Vector2.right).x - origin.x;
+                    var r = label.worldBound;
+                    int x0 = Mathf.Clamp(Mathf.CeilToInt((r.xMin - origin.x) / unit), 0, shot.width), x1 = Mathf.Clamp(Mathf.FloorToInt((r.xMax - origin.x) / unit), 0, shot.width);
+                    int yTop = Mathf.Clamp(Mathf.CeilToInt((r.yMin - origin.y) / unit), 0, shot.height), yBottom = Mathf.Clamp(Mathf.FloorToInt((r.yMax - origin.y) / unit), 0, shot.height);
+                    Color32 ink = label.resolvedStyle.color;
+                    // - the ground: pixels with no ink-like pixel (an antialiased edge too) within 2 px
+                    int w = x1 - x0, h = yBottom - yTop, top = shot.height - yBottom;
+                    var near = new bool[w * h];
+                    for (int y = 0; y < h; y++)
+                        for (int x = 0; x < w; x++)
+                        {
+                            var c = pixels[(top + y) * shot.width + x0 + x];
+                            near[y * w + x] = Mathf.Abs(c.r - ink.r) + Mathf.Abs(c.g - ink.g) + Mathf.Abs(c.b - ink.b) <= 200;
+                        }
+                    var ground = new System.Collections.Generic.List<float>();
+                    for (int y = 2; y < h - 2; y++)
+                        for (int x = 2; x < w - 2; x++)
+                        {
+                            bool clear = true;
+                            for (int dy = -2; dy <= 2 && clear; dy++)
+                                for (int dx = -2; dx <= 2; dx++)
+                                    if (near[(y + dy) * w + x + dx]) { clear = false; break; }
+                            if (clear) ground.Add(Lum(pixels[(top + y) * shot.width + x0 + x]));
+                        }
+                    Assert.Greater(ground.Count, 20, what + " '" + label.text + "': ground pixels found");
+                    ground.Sort();
+                    float inkLum = Lum(ink), worst = Ratio(inkLum, inkLum > 0.5f ? ground[ground.Count - 1 - ground.Count / 20] : ground[ground.Count / 20]);
+                    float median = Ratio(inkLum, ground[ground.Count / 2]);
+                    UnityEngine.Debug.Log("[contrast] " + what + " '" + label.text + "': ink #" + ColorUtility.ToHtmlStringRGB(label.resolvedStyle.color) + ", worst " + worst.ToString("0.00") + ":1, median " + median.ToString("0.00") + ":1 (" + ground.Count + " ground px)");
+                    Assert.GreaterOrEqual(worst, UIAccessibility.MinRatioNormalText, what + " '" + label.text + "': >= 4.5:1 on the real pixels (worst)");
+                }
+            }
+            finally { Object.Destroy(shot); }
+        }
+
+        private static float Lum(Color32 c) => 0.2126f * Mathf.GammaToLinearSpace(c.r / 255f) + 0.7152f * Mathf.GammaToLinearSpace(c.g / 255f) + 0.0722f * Mathf.GammaToLinearSpace(c.b / 255f);
+        private static float Ratio(float a, float b) => (Mathf.Max(a, b) + 0.05f) / (Mathf.Min(a, b) + 0.05f);
+
         private static IEnumerator Tap(VisualElement e)
         {
             Assert.IsNotNull(e?.panel, "a live element");
@@ -183,6 +236,7 @@ namespace TileStories.Tests
                 if (part.resolvedStyle.display == DisplayStyle.Flex)
                     Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, Head.Path.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText,
                         part.text + ": >= 4.5:1 on the capsule");
+            yield return PixelContrast("link card at Half (capsule)", Head.Path.BaseLabel, Head.Path.PlaceLabel);
             yield return Print("05_link_card_half");
 
             Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -213,6 +267,7 @@ namespace TileStories.Tests
                     part.text + ": the path's link colour >= 4.5:1 on the head");
             if (!line.PreviousCut) Assert.IsTrue(line.PreviousLabel.text.IndexOf("<alpha", System.StringComparison.Ordinal) < 0, "a whole previous: no fade");
             else StringAssert.Contains("<alpha=#00>", line.PreviousLabel.text.Substring(line.PreviousLabel.text.Length - 40), "a cut previous fades to nothing at its end");
+            yield return PixelContrast("page at depth 4", line.BaseLabel, line.PreviousLabel);
             yield return Print("07_page_depth4");
 
             // - ‹ from that page: the lamp's card again; ‹ there: the painting's gallery page again

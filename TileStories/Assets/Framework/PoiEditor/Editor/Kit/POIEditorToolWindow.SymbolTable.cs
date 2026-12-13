@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Services;
@@ -125,6 +126,9 @@ namespace TileStories.Editor
             Func<T, List<string>> getSearchKeywords = null,
             Action<T, List<string>> setSearchKeywords = null,
             Func<T, int> countPoiReferences = null,
+            // The line symbol (CategoryStyleEntry.symbol, a UiIcons key) before the hero's category line; null = no such column (badges)
+            Func<T, string> getLineSymbol = null,
+            Action<T, string> setLineSymbol = null,
             // Test-observability seam only (default no-op, zero cost when unused): the
             // first data row reports its landmark rects (preview thumbnail, color
             // picker, color hex, keywords/Suggest-Edit button, delete button) so a real
@@ -162,6 +166,14 @@ namespace TileStories.Editor
 
                 // Group 3: Color
                 EditorGUILayout.LabelField("Color", EditorStyles.miniBoldLabel, GUILayout.Width(ColorGroupWidth));
+
+                // Group 3b: the line symbol (categories only)
+                if (getLineSymbol != null)
+                {
+                    GUILayout.Space(TableGapWithinGroup);
+                    EditorGUILayout.LabelField("Line symbol", EditorStyles.miniBoldLabel, GUILayout.Width(LineSymbolWidth));
+                    HelpInfoButton.Draw("Line symbol", LineSymbolHelp, 22f);
+                }
 
                 // Group 4: Search keywords -- second half of the row, spaced by the
                 // same between-groups gap so the Color group (or its placeholder) and
@@ -238,6 +250,15 @@ namespace TileStories.Editor
                         GUILayout.Space(ColorGroupWidth);
                     }
 
+                    // Group 3b: the line symbol, picked from the app's line icons ("None" = no symbol before the line)
+                    if (getLineSymbol != null)
+                    {
+                        GUILayout.Space(TableGapWithinGroup);
+                        DrawLineSymbolPicker(entry, getLineSymbol, setLineSymbol);
+                        ReportTableCellRect("Line symbol", i);
+                        GUILayout.Space(22f);
+                    }
+
                     GUILayout.Space(TableGapBetweenGroups);
 
                     // Group 4: Search keywords (optional, shown when showSearchKeywords is true).
@@ -306,6 +327,20 @@ namespace TileStories.Editor
             //   2) the real "+ Add ..." button, sized min(available, MaxRowWidth).
             DrawAddButtonRow(addButtonLabel, () => entries.Add(createNew()), out _, out Rect addRect);
             ReportTableCellRect(addButtonLabel, 0, addRect);
+        }
+
+        private const float LineSymbolWidth = 90f;
+        internal const string LineSymbolHelp = "The small line symbol drawn before this category's name on a place's card (above the picture's foot, e.g. 'symbol Category name'). None = no symbol. Used by every place of this category that has no subtitle of its own.";
+        internal static readonly string[] LineSymbolNames = new[] { "None" }.Concat(UiIcons.All.Keys.OrderBy(k => k, StringComparer.Ordinal)).ToArray();
+
+        // The key a pick of the list stands for (the first, None, is no symbol)
+        internal static string LineSymbolOf(int picked) => picked <= 0 || picked >= LineSymbolNames.Length ? "" : LineSymbolNames[picked];
+
+        private static void DrawLineSymbolPicker<T>(T entry, Func<T, string> get, Action<T, string> set)
+        {
+            int at = Mathf.Max(0, Array.IndexOf(LineSymbolNames, get(entry) ?? ""));
+            int picked = EditorGUILayout.Popup(at, LineSymbolNames, GUILayout.Width(LineSymbolWidth));
+            if (picked != at) set(entry, LineSymbolOf(picked));
         }
 
         // Draws the +Add button as a one-row pair: transparent spacer then real

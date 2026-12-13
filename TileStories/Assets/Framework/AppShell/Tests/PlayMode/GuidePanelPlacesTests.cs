@@ -118,6 +118,28 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass));
         }
 
+        // DC-283, LY2-36: the rest panel's questions stand whole -- the first, then the shortest that fit; a hidden one would not have fitted
+        [UnityTest]
+        public IEnumerator OnTheCard_TheRestPanelShowsWholeQuestions_TheFirstThenTheShortestThatFit()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            yield return Frames(4);
+            var panel = Panels.OnCard;
+            var all = panel.AskChips;
+            var shown = all.Where(c => c.resolvedStyle.visibility == Visibility.Visible).ToList();
+            Assert.GreaterOrEqual(shown.Count, 1, "the first always stands");
+            Assert.AreSame(all[0], shown[0], "the question for the block in view is first");
+            float room = panel.Chips.worldBound.xMax;
+            foreach (var c in shown.Skip(1)) Assert.LessOrEqual(c.worldBound.xMax, room + 0.5f, "a shown question is whole, never cut");
+            for (int i = 2; i < shown.Count; i++)
+                Assert.LessOrEqual(shown[i - 1].layout.width, shown[i].layout.width + 0.5f, "after the first, the shorter first");
+            float gap = shown[0].resolvedStyle.marginRight;
+            float used = shown.Sum(c => c.layout.width + gap);
+            if (shown.Count < Session.Config.guide.ask.questions_shown)
+                foreach (var hidden in all.Except(shown))
+                    Assert.Greater(used + hidden.layout.width, panel.Chips.contentRect.width + 0.5f, "a hidden question would not have fitted whole");
+        }
+
         [UnityTest]
         public IEnumerator Floating_TheFloatingGuideOpensThePanelOverTheCard_TheCardStaysPut_DownClosesIt()
         {
