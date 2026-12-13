@@ -53,27 +53,6 @@
             ]
           },
           {
-            "key": "subtitle",
-            "text": [
-              {
-                "key": "en|expert",
-                "value": "Royal palace, lost in 1755"
-              },
-              {
-                "key": "en|fun",
-                "value": "Royal palace, lost in 1755"
-              },
-              {
-                "key": "pt|expert",
-                "value": "Palácio real, perdido em 1755"
-              },
-              {
-                "key": "pt|fun",
-                "value": "Palácio real, perdido em 1755"
-              }
-            ]
-          },
-          {
             "asset": "images/ribeira_palace_hero.jpg",
             "key": "image"
           }
@@ -5927,7 +5906,7 @@
   "search_keywords": [
     "Paço da Ribeira"
   ],
-  "status_level_key": "intact",
+  "status_level_key": "lost",
   "summary": [
     {
       "key": "en",
@@ -6029,5 +6008,6 @@
         ]
       }
     ]
-  }
+  },
+  "status_pct": 100.0
 }

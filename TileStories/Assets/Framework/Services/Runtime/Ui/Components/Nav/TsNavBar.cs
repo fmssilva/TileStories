@@ -350,14 +350,15 @@ namespace TileStories.Services
             Color white = Colour("--ts-on-scrim");
             string chosenToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : "--ts-accent";
             Color chosenColour = overImage ? white : Colour(chosenToken ?? "--ts-accent");
-            Color idle = overImage ? white : Colour("--ts-ink-2");
+            Color lit = overImage ? white : Colour("--ts-accent-text");
             for (int i = 0; i < _looks.Count; i++)
             {
-                bool chosen = i == ChosenIndex;
+                bool chosen = i == ChosenIndex, hi = i == HighlightIndex && !chosen;
                 Color icon = overImage ? white : Colour(_looks[i].IconToken ?? "--ts-ink-2");
                 _icons.Tint(_items[i].Icon, chosen ? chosenColour : icon);
                 string wordsToken = _looks[i].ChosenWordsToken;
-                _items[i].Label.style.color = chosen ? (overImage ? white : wordsToken != null ? Colour(wordsToken) : chosenColour) : idle;
+                _items[i].Label.style.color = chosen ? (overImage ? white : wordsToken != null ? Colour(wordsToken) : chosenColour) : hi ? lit : icon;
+                _items[i].Label.style.unityFontStyleAndWeight = hi ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
             }
             string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";
             Color discInk = overImage ? Opaque(Colour("--ts-scrim-hero")) : Colour(inkToken ?? "--ts-on-accent");

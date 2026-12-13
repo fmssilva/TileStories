@@ -222,9 +222,10 @@ namespace TileStories.Tests
                 yield return UntilShown();
                 string tag = (width == 390 ? "phone" : "tablet");
                 yield return Print("bar_after_show_" + tag);
-                var hi = Sheet.Slots.Bar.Drawing.Hi;
-                Assert.IsTrue(Panels.ShowsMini, "precondition: the guide's Mini stands where the bar was");
-                Assert.AreEqual(Visibility.Hidden, hi.resolvedStyle.visibility, "the bar's lit Guide item goes with the bar: no arc over the Mini");
+                var bar = Sheet.Slots.Bar.Root;
+                Assert.IsTrue(Panels.ShowsMini, "precondition: the guide's Mini shows");
+                Assert.AreNotEqual(Visibility.Hidden, bar.resolvedStyle.visibility, "LY2-09: the bar stays under the Mini");
+                Assert.LessOrEqual(Panels.Floating.worldBound.yMax, bar.worldBound.yMin + 1f, "the Mini stands on top of the bar, never over it");
                 Assert.IsFalse(Sheet.Guide.IsShown && Sheet.Guide.Button.worldBound.Overlaps(Panels.Floating.worldBound), "nor the floating Guide button");
                 // - Up brings the chat back, and the bar with its lit item
                 yield return Tap(Panels.Floating.Up);

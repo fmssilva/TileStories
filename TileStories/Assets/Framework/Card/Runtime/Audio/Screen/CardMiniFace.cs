@@ -53,6 +53,7 @@ namespace TileStories.Card
 
         public string PlaceId { get; private set; } = "";
         public string PlaceName { get; private set; } = "";
+        public string PlaceLine { get; private set; } = "";
 
         // Raised with the point whose card should open on the screen (the audio's card, or the minimised card's own)
         public event Action<string> OpenRequested;
@@ -67,10 +68,11 @@ namespace TileStories.Card
         public void SetStrings(CardStrings strings) => _strings = strings;
 
         // The place the card shows now (id "" for none), its photo's path in `media`
-        public void Place(string poiId, string name, string photoPath, IMediaSource media)
+        public void Place(string poiId, string name, string line, string photoPath, IMediaSource media)
         {
             PlaceId = poiId ?? "";
             PlaceName = name ?? "";
+            PlaceLine = line ?? "";
             DropPhoto();
             _media = media;
             _photoPath = photoPath ?? "";
@@ -113,7 +115,7 @@ namespace TileStories.Card
             bool placed = IsMinimised;
             bool playing = _audio.State == CardAudioState.Playing;
             if (placed && _photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
-            string sub = "";
+            string sub = placed ? PlaceLine : "";
             if (active)
             {
                 float position = _audio.Position, length = _audio.Length;

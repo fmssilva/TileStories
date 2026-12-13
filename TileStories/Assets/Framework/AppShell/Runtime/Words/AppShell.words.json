@@ -363,7 +363,7 @@
     {
       "key": "main_bar_guide",
       "owner": "ap:main",
-      "where": "The action bar's middle slot: the guide's ✦ stands in it (its name for a screen reader).",
+      "where": "The action bar's middle slot: the label under the guide's ✦ (NB-100) and its name for a screen reader.",
       "cells": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}],
       "lab": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}]
     },

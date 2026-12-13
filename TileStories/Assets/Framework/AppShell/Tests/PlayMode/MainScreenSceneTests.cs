@@ -65,7 +65,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Main.Bar.HighlightIndex, "the star is the lit middle");
             Assert.IsTrue(Main.Bar.HighlightShown, "the lit disc is drawn");
             Assert.IsFalse(Main.Bar.HighlightChosen, "lit is not chosen");
-            Assert.AreEqual("", Main.Bar.Items[1].Label.text, "the star has no words");
+            Assert.AreEqual(AppWords.Get("main_bar_guide"), Main.Bar.Items[1].Label.text, "NB-100: the star says Guide");
 
             yield return Tap(BarButton(GuideActions.Panel));
             Assert.IsTrue(Router.IsOpen(GuideActions.Panel) && Main.PanelShown, "the star opens the guide's panel");

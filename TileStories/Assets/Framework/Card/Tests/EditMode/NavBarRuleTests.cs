@@ -343,8 +343,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void IconColour_GroupIconsReadOnTheBar_AndTheChosenDiscsInkReadsOnItsColour_InBothModes()
         {
-            Assert.AreEqual("--ts-family-media-text", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-family-media"));
-            Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-accent"), "a group coloured by the accent");
+            Assert.AreEqual("--ts-family-media", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-family-media"), "the section's own colour (DC3 b01)");
+            Assert.AreEqual("--ts-accent", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-accent"), "a group coloured by the accent");
             Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, ""), "a group with no colour: the idle ink");
             Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(CardOptions.NavBarIconAccent, "--ts-family-media"));
             Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconNeutral, "--ts-family-media"));

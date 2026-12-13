@@ -129,7 +129,7 @@ namespace TileStories.Editor.Tests
             var config = Shipped("per_type");
             var look = LookOf(config);
             var scale = CardStatusRule.Scale(Poi(config, "lamp_military"), look, config);
-            CollectionAssert.AreEqual(new[] { "intact", "partial_damage", "destroyed" }, scale.Select(s => s.Key), "by pct, no unknown row");
+            CollectionAssert.AreEqual(new[] { "intact", "partial_damage", "destroyed", "lost" }, scale.Select(s => s.Key), "by pct, no unknown row");
             foreach (var (key, step) in scale)
             {
                 var probe = new POIData { id = "p", category = "military", has_status = true, status_level_key = key, status_pct = step.Pct };

@@ -22,7 +22,7 @@ namespace TileStories.Services
 
         public static string IconToken(string iconColour, string groupColourToken) =>
             iconColour == IconAccent ? "--ts-accent-text"
-            : iconColour == IconGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken + "-text"
+            : iconColour == IconGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken
             : "--ts-ink-2";
 
         public static string InkOn(string colourToken) =>

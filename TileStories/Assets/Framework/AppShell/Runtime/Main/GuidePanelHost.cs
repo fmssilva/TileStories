@@ -98,7 +98,11 @@ namespace TileStories.AppShell
                 Offer.Sync(sheet, AppUnprompted.Host, () => StateFor(card.ShownPoiId, true), section, CardUp, speaking, panelOpen, _mini);
                 if (_floating != null) Offer.PutPending(_floating);
             }
-            if (sheet != null) sheet.GuideHeld = _mini && CardUp;
+            if (sheet != null)
+            {
+                sheet.GuideHeld = _mini && CardUp;
+                sheet.GuideOver = (panelOpen || _mini) && CardUp;
+            }
             if (mainShown) Main.Show(Moved(Main, StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false)));
             _chat = panelOpen && !_mini ? (_floating != null && CardUp ? _floating : mainShown ? Main : null) : null;
             var tour = Tour;
@@ -169,9 +173,13 @@ namespace TileStories.AppShell
                 // - DC-20, DC-43: it grows from the button at the card's bottom left (the style's panel-enter role; Reduce motion: a fade)
                 UiEffects.Enter(_floating, EffectRoles.EnterPanel, pivot: ButtonPivot);
             }
-            // - low over the card's foot: over the bar where it stands, else over the floating button's place
+            // - low over the card's foot: on top of the bar where it stands, else over the floating button's place
             float foot = sheet.BottomArea.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(sheet.BottomArea.worldBound.yMin) && sheet.BottomArea.worldBound.height > 0f
                 ? Mathf.Max(0f, sheet.Layer.worldBound.yMax - sheet.BottomArea.worldBound.yMin) : 0f;
+            var bar = sheet.Slots.Bar?.Root;
+            if (bar != null && bar.panel != null && sheet.Chrome.BottomShown && bar.resolvedStyle.display == DisplayStyle.Flex && bar.resolvedStyle.visibility == Visibility.Visible
+                && !float.IsNaN(bar.worldBound.yMin) && bar.worldBound.height > 0f)
+                foot = Mathf.Max(foot, sheet.Layer.worldBound.yMax - bar.worldBound.yMin);
             _floating.style.bottom = foot;
             var state = StateFor(_card().ShownPoiId, true);
             if (_mini)
@@ -181,6 +189,7 @@ namespace TileStories.AppShell
                 state.Collapsed = true;
                 state.Saying = _saying;
                 state.Avatar = player != null && player.Speaking ? player.Paused ? AvatarState.Pause : AvatarState.Talk : AvatarState.Cta;
+                if (state.Progress <= 0f && player != null && player.Speaking && player.Length > 0) state.Progress = (float)(player.Elapsed / player.Length);
             }
             _floating.Show(Moved(_floating, state));
             if (_mini) ClearOfTheMini(sheet);
@@ -388,9 +397,10 @@ namespace TileStories.AppShell
                 context.Here = CardShowTargets.Here(card);
             }
             context = AskContextRule.Of(context);
-            var asks = SuggestedAsksRule.For(context, place, ask.generic_asks,
-                new[] { AppWords.Get(SuggestedAsksRule.GenericKey1), AppWords.Get(SuggestedAsksRule.GenericKey2) }, ask.questions_shown);
             var thread = tour?.Threads.For(place?.id ?? "");
+            var asks = SuggestedAsksRule.For(context, place, ask.generic_asks,
+                new[] { AppWords.Get(SuggestedAsksRule.GenericKey1), AppWords.Get(SuggestedAsksRule.GenericKey2) }, ask.questions_shown,
+                thread?.Lines.Where(l => l.Kind == GuideThread.Kind.Visitor).Select(l => l.Words));
             return new GuidePanelState
             {
                 PlaceName = context.PlaceName,

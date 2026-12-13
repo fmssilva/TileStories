@@ -24,6 +24,7 @@ namespace TileStories.AppShell
             // - the card's Guide item and floating Guide button run through it too, their face the Guide's mascot (DC-43, DC-44)
             PoiCardHost.Actions = () => Current;
             PoiCardHost.DressGuideFace = face => MascotProfile.Dress(face);
+            SearchUIHost.VoiceElsewhere = () => { if (AppScreens.Router?.IsOpen(GuideActions.Panel) != true) Current.Run(GuideActions.Panel, new ActionContext { Host = "main", From = "the search's mic" }); };
         }
 
         // Every domain's actions, in the registry's order (the Editor's dropdown)

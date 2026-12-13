@@ -40,7 +40,9 @@ namespace TileStories.Card
         public HeroWordsOnPicture Words { get; }
         public VisualElement Text { get; }
         public VisualElement Actions { get; }
-        public Label Eyebrow { get; }
+        public TsText Eyebrow { get; }
+        public VisualElement Line { get; }
+        public TsIcon LineSymbol { get; }
         public Label HeroTitle { get; }
         // True once bound: every header has a hero (picture or plate)
         public bool HasHero { get; private set; }
@@ -116,16 +118,22 @@ namespace TileStories.Card
 
             Text = new VisualElement { name = "card-hero-text", pickingMode = PickingMode.Ignore };
             Text.AddToClassList("card-hero__text");
-            Eyebrow = new Label { name = "card-hero-eyebrow", pickingMode = PickingMode.Ignore };
+            Eyebrow = new TsText("", "eyebrow") { name = "card-hero-eyebrow", pickingMode = PickingMode.Ignore };
             Eyebrow.AddToClassList("card-hero__eyebrow");
             HeroTitle = new Label { name = "card-hero-title", pickingMode = PickingMode.Ignore };
             HeroTitle.AddToClassList("card-hero__title");
             _subtitle = new Label { name = "card-header-subtitle", pickingMode = PickingMode.Ignore };
             _subtitle.AddToClassList("card-header__subtitle");
             _subtitle.AddToClassList("card-hero__subtitle");
+            Line = new VisualElement { name = "card-hero-line", pickingMode = PickingMode.Ignore };
+            Line.AddToClassList("card-hero__line");
+            LineSymbol = new TsIcon("") { name = "card-hero-line-symbol", pickingMode = PickingMode.Ignore };
+            LineSymbol.AddToClassList("card-hero__line-symbol");
+            Line.Add(LineSymbol);
+            Line.Add(_subtitle);
             Text.Add(Eyebrow);
             Text.Add(HeroTitle);
-            Text.Add(_subtitle);
+            Text.Add(Line);
             Actions = new VisualElement { name = "card-hero-actions" };
             Actions.AddToClassList("card-hero__actions");
             Foot.Add(Text);
@@ -189,10 +197,14 @@ namespace TileStories.Card
             _reduceMotion = context.ReduceMotion;
 
             // - classes only, no inline display: the compact look hides the eyebrow and the subtitle through USS
-            Eyebrow.text = read.Text(BuiltInBlocks.HeaderEyebrowField);
-            Eyebrow.EnableInClassList("card-hero__eyebrow--empty", Eyebrow.text.Length == 0);
-            _subtitle.text = read.Text(BlockStackBuilder.HeaderSubtitleField);
+            Eyebrow.Words = read.Text(BuiltInBlocks.HeaderEyebrowField);
+            Eyebrow.EnableInClassList("card-hero__eyebrow--empty", Eyebrow.Words.Length == 0);
+            var line = HeroLineRule.Of(read.Text(BlockStackBuilder.HeaderSubtitleField), context.Poi, context.Taxonomy, context.Language);
+            _subtitle.text = line.Words;
+            LineSymbol.Key = line.Symbol;
+            LineSymbol.EnableInClassList("card-hero__line-symbol--none", line.Symbol.Length == 0);
             _subtitle.EnableInClassList("card-header__subtitle--empty", _subtitle.text.Length == 0);
+            Line.EnableInClassList("card-hero__line--empty", _subtitle.text.Length == 0);
             HeroPart.EnableInClassList(CompactClass, context.Variant == BuiltInBlocks.HeaderCompact);
 
             BindHero(instance, context, read);
@@ -205,8 +217,9 @@ namespace TileStories.Card
         {
             _title.text = "";
             HeroTitle.text = "";
-            Eyebrow.text = "";
+            Eyebrow.Words = "";
             _subtitle.text = "";
+            LineSymbol.Key = "";
             SetBarTitleShown(false);
             ClearHero();
             HasHero = false;

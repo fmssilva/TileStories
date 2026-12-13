@@ -327,7 +327,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator VoiceSearch_InTheEditor_SearchesTheTestPhrase()
         {
-            Assert.IsFalse(Host.SearchBar.MicShown, "voice off: no mic");
+            Assert.AreEqual(SearchUIHost.VoiceElsewhere != null, Host.SearchBar.MicShown, "voice off: the mic only where the app opens the guide for it (DC-314)");
             yield return ApplySearch(s => { s.voice.enabled = true; s.voice.indicator_style = "mic_text"; });
             Assert.IsTrue(Host.SearchBar.MicShown, "Enable Voice Search: the mic (the Editor has a test backend)");
             Press(Host.Root.Q<Button>("search-mic"));

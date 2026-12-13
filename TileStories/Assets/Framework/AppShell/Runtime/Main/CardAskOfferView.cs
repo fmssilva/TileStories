@@ -83,7 +83,7 @@ namespace TileStories.AppShell
             _bubble.style.position = Position.Absolute;
             _bubble.style.maxWidth = Length.Percent(80);
             _bubble.Add(new TsChip(_question, "suggestion", false, Taken) { name = ChipName });
-            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), "text", "s", () => Close(UnpromptedOutcome.NotNow)) { name = NotNowName };
+            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), "soft", "s", () => Close(UnpromptedOutcome.NotNow)) { name = NotNowName };
             _bubble.Add(notNow);
             _bubble.style.visibility = Visibility.Hidden;
             sheet.Layer.Add(_bubble);

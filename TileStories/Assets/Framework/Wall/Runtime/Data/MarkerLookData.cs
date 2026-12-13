@@ -23,6 +23,8 @@ namespace TileStories.Data
         // (colour-only circle), same as any other unlisted category.
         public string icon_key;
 
+        public string symbol;
+
         // Free-text note shown in the authoring tool's details popup. Not read by
         // runtime -- purely authoring metadata for this wall's taxonomy.
         [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]

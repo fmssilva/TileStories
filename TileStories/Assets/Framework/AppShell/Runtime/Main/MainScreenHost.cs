@@ -519,7 +519,7 @@ namespace TileStories.AppShell
             var look = new TsNavBar.Look { Fill = Bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised };
             Bar.Show(look, items.Select(it => new TsNavBar.ItemLook
             {
-                Words = it.Action == ActionBarRule.GuideKey ? "" : AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
+                Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
                 IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, Accent), ChosenToken = Accent, ChosenWordsToken = "--ts-ink",
                 DiscInkToken = NavBarLookRule.InkOn(Accent),
             }).ToList());

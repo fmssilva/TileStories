@@ -40,6 +40,7 @@ namespace TileStories.Find
         public SearchPanels Panels { get; private set; }
         public bool MinimapToggledOpen { get; private set; }
         public VoiceSearchController Voice { get; private set; }
+        public static System.Action VoiceElsewhere { get; set; }
         public VisualElement TopTrailing { get; private set; }
         private VisualElement _row;
         private System.Action _unrow;
@@ -130,7 +131,7 @@ namespace TileStories.Find
                 : null;
             var indicator = new VoiceActivityIndicatorView(settings.voice.indicator_style);
             if (Voice != null) Voice.StateChanged += s => SearchBar.ShowVoiceState(indicator, s);
-            SearchBar.Configure(settings.search, Voice != null && Voice.IsAvailable);
+            SearchBar.Configure(settings.search, Voice != null && Voice.IsAvailable || VoiceElsewhere != null);
 
             _recent = new RecentSearchesManager(settings.results.recent_count);
             var suggestions = new SuggestedSearchesManager { Source = SuggestedSearchesManager.ParseSource(settings.results.suggestion_source) };
@@ -177,7 +178,7 @@ namespace TileStories.Find
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
             SearchBar.Submitted += q => { _recent?.Add(q); LogTextSearch(q); };
             SearchBar.FiltersPressed += () => Tray.SetOpen(!Tray.IsOpen);
-            SearchBar.MicPressed += () => Voice?.StartVoiceSearch();
+            SearchBar.MicPressed += () => { if (Voice != null && Voice.IsAvailable) Voice.StartVoiceSearch(); else VoiceElsewhere?.Invoke(); };
             Tray.Changed += () => { AppMetrics.Log("search", "use", "filter"); Refresh(); };
             ViewModes.Changed += _ => ApplyPanels();
 

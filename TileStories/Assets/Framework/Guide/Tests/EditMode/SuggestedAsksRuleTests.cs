@@ -49,6 +49,15 @@ namespace TileStories.Editor.Tests
         private static List<string> Words(List<SuggestedAsksRule.Ask> asks) => asks.Select(a => a.Words).ToList();
 
         [Test]
+        public void AQuestionAlreadyAsked_IsNeverOfferedAgain_TheNextOneTakesItsPlace()
+        {
+            var asks = SuggestedAsksRule.For(At("block_2", "block_1", "block_2"), Rich(), null, Framework, 2, new[] { "When was the palace built?" });
+            CollectionAssert.AreEqual(new[] { "Who built it?", "What happened in 1755?" }, Words(asks), "DC-41: the follow-ups are new ones");
+            var generic = SuggestedAsksRule.For(At(null), new POIData { id = "poor" }, null, Framework, 2, new[] { Framework[0] });
+            CollectionAssert.AreEqual(new[] { Framework[1] }, Words(generic), "nor a generic one already asked");
+        }
+
+        [Test]
         public void TheBlockInView_ThenItsSection_ThenThePlace_ThreeAtMost()
         {
             var asks = SuggestedAsksRule.For(At("block_2", "block_1", "block_2"), Rich(), null, Framework, 3);

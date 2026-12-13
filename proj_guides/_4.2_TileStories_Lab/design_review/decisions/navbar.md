@@ -88,3 +88,6 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-96 · A faixa de topo por trás da fila ✕ · caminho · disco · ⌄/‹ tem o contentor em gradiente de opacidade 0 % (em baixo) → 90 % (no topo), na cor da folha; vale no cartão e nas páginas.
 - [ ] NB-97 · Cápsula de vidro do caminho sobre a imagem (AP1c A): aprovada por não comentada; no ecrã inteiro o caminho é texto simples (AP1 card_link).
 - [x] NB-98 · U-AP1c (worker, Q2–Q5 recomendações aceites): a fila do cartão usa o ✕ da folha como o seu ✕ (um só elemento; `PageTopBar(onClose: null)` no cartão); a cápsula só a meio ecrã (no ecrã inteiro o título + caminho não cabem numa cápsula de 48 pt); o corte por trás da fila é opaco (alfa 1, depois rampa a 0; LY2-32/41: nada da página por trás dos botões); «…» na sombra de toque (`--ts-press-shade`: `surface-2` = cor da página em Premium claro, a pílula sumia); a palavra `card_where_screen` fica para o disco no ecrã (U-MD2b) · código: `PageTopBar`, `CardFlowHeader`, `TopStripRule.Cut`, `Path.uss` · registo · U-AP1c
+
+- [x] NB-99 · Barra do cartão: ícones e etiquetas na cor da secção (tokens base, não -text; contraste ≥ 7:1 nos dois modos); o item aceso (Guia) com etiqueta em negrito no acento (LY2 s01..s08) · U-DC23
+- [x] NB-100 · Barra principal: o ✦ leva a etiqueta «Guide» (LY2 s11/s12) · U-DC23

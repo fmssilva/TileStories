@@ -681,7 +681,10 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition-property: opacity;
+    transition-duration: var(--ts-duration);
 }
+.ts-page-bar__title--out { opacity: 0; }
 
 /* The foot: two cards side by side at the end of the page */
 .ts-page-foot {

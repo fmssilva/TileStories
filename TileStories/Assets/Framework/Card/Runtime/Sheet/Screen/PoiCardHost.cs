@@ -384,7 +384,7 @@ namespace TileStories.Card
             }
             ShownPoiId = poiId;
             _owners.CardShown(poiId, context.Strings);
-            _owners.MiniFace?.Place(poiId, PlaceText.Name(poi), BlockMediaRule.PlacePhoto(poi), Media);
+            _owners.MiniFace?.Place(poiId, PlaceText.Name(poi), Sheet.Stack.HeaderView?.Eyebrow.Words ?? "", BlockMediaRule.PlacePhoto(poi), Media);
         }
 
         // The language, the audience, the Depth and the Reduce motion the open card was bound with
@@ -421,7 +421,7 @@ namespace TileStories.Card
             LogClose();
             ShownPoiId = null;
             ShowMark.Clear();
-            _owners?.MiniFace?.Place("", "", "", null);
+            _owners?.MiniFace?.Place("", "", "", "", null);
             _owners?.CardClosed();
         }
 

@@ -83,7 +83,8 @@
           "key": "pt",
           "value": "Governo Real"
         }
-      ]
+      ],
+      "symbol": "crown"
     },
     {
       "color_hex": "#CB80FF",
@@ -99,7 +100,8 @@
           "key": "pt",
           "value": "Religious"
         }
-      ]
+      ],
+      "symbol": "church"
     },
     {
       "color_hex": "#B44848",
@@ -115,7 +117,8 @@
           "key": "pt",
           "value": "Military"
         }
-      ]
+      ],
+      "symbol": "tower"
     },
     {
       "color_hex": "#FF9FFC",
@@ -131,7 +134,8 @@
           "key": "pt",
           "value": "Residential"
         }
-      ]
+      ],
+      "symbol": "home"
     },
     {
       "color_hex": "#8F5E48",
@@ -147,7 +151,8 @@
           "key": "pt",
           "value": "Economic"
         }
-      ]
+      ],
+      "symbol": "anchor"
     },
     {
       "color_hex": "#9DDEFF",
@@ -163,7 +168,8 @@
           "key": "pt",
           "value": "Infrastructure"
         }
-      ]
+      ],
+      "symbol": "bridge"
     }
   ],
   "effect_defaults": {},
@@ -280,6 +286,22 @@
         {
           "key": "pt",
           "value": "Destroyed"
+        }
+      ],
+      "line_style": "dash_short",
+      "pct": 100.0
+    },
+    {
+      "details": "Gone -- nothing of the building stands today.",
+      "key": "lost",
+      "label": [
+        {
+          "key": "en",
+          "value": "Lost"
+        },
+        {
+          "key": "pt",
+          "value": "Perdido"
         }
       ],
       "line_style": "dash_short",

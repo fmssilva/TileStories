@@ -66,6 +66,9 @@ namespace TileStories.Card
         // The page's name (the title)
         public void SetTitle(string words) => Title.text = words ?? "";
 
+        public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set => Title.EnableInClassList(TitleOutClass, !value); }
+        public const string TitleOutClass = RootClass + "__title--out";
+
         // The title shown or left out (the card at Half: its hero says it); the path a glass capsule over a picture, else plain text
         public void SetLook(bool title, bool capsule)
         {

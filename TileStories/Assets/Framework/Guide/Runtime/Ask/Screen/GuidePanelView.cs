@@ -202,11 +202,13 @@ namespace TileStories.Guide
             Live = s.Lit;
             SetMood(s.Mood, s.Level, s.ShowAt);
             if (LiveLayer != null) LiveLayer.Paused = s.Paused;
-            Avatar.State = s.Avatar;
+            bool answering = Answering(s);
+            var avatar = answering && s.Avatar == AvatarState.Cta ? AvatarState.Talk : s.Avatar;
+            Avatar.State = avatar;
             Avatar.Progress = s.Progress;
-            Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(s.Avatar));
+            Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(avatar));
             var line = AskContextRule.Line(s.Context);
-            string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()),
+            string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, answering, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()),
                 string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"),
                 s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, LinkInk());
             if (sig == _drawn) return;
@@ -223,7 +225,8 @@ namespace TileStories.Guide
             string head = AppWords.Get(s.Toured ? "ask_cta_line" : "ask_cta_line_poor").Replace("{place}", s.PlaceName ?? "");
             // - the invitation underlined as a link (DC-65; LY2 s03/c28: a thin line in the gold, DC-290); folded, the sentence being said in
             //   plain words (the read-along lights it)
-            _line.Words = s.Collapsed ? s.Saying ?? "" : (LinkInk() is string ink ? "<u color=#" + ink + ">" : "<u>") + head + "</u>";
+            _line.Words = s.Collapsed ? s.Saying ?? "" : answering ? AppWords.Get("ask_answering")
+                : (LinkInk() is string ink ? "<u color=#" + ink + ">" : "<u>") + head + "</u>";
             DrawThread(s.Thread);
             if (s.Collapsed)
             {
@@ -231,14 +234,14 @@ namespace TileStories.Guide
                 return;
             }
             string guide = AppWords.Get("fab_label").Replace("{name}", AppWords.Get(CardStrings.Keys.MascotCalled));
-            _sub.Words = s.Minutes > 0 ? AppWords.Get("ask_head_min").Replace("{0}", s.Minutes.ToString()) + " · " + guide : guide;
+            _sub.Words = s.Minutes > 0 && !answering ? AppWords.Get("ask_head_min").Replace("{0}", s.Minutes.ToString()) + " · " + guide : guide;
             _contextEyebrow.Words = line.EyebrowKey != "" ? AppWords.Get(line.EyebrowKey) : "";
             _contextWords.Words = line.Words;
-            Show(_context, line.Words != "");
-            // - the eyebrow over the questions on the card, where the context line is not there yet (r02); elsewhere the context leads (r03)
+            bool chat = s.Thread != null && s.Thread.Count > 0;
+            Show(_context, line.Words != "" && (Place != GuidePanelPlace.Card || chat));
             var asks = s.Asks ?? new List<string>();
             _try.Words = AppWords.Get("ask_try");
-            Show(_try, asks.Count > 0 && line.Words == "");
+            Show(_try, asks.Count > 0 && Place == GuidePanelPlace.Card && !chat);
             _chips.Clear();
             foreach (string q in asks)
             {
@@ -262,6 +265,9 @@ namespace TileStories.Guide
             Show(_rows, _rows.childCount > 0);
             Show(AskBar, s.Field);
         }
+
+        public static bool Answering(GuidePanelState s) =>
+            !s.Collapsed && s.Thread != null && s.Thread.Count > 0 && (s.Mood == GuideMood.Speak || s.Mood == GuideMood.Think);
 
         // The head's link line (DC-290): the Gold ink at LinkShare, as the LY2 mockup's thin gold line (RRGGBBAA; null unread: the words' ink)
         public const string LinkToken = "--ts-gold-ink";

@@ -136,6 +136,7 @@ namespace TileStories.Card
 
         // Whether the pinned bar shows the card's title now (HeroRule.BarShowsTitle: at Peek, or the hero's title scrolled away)
         public bool BarShowsTitle { get; private set; }
+        public event System.Action BarTitleChanged;
 
         // The views at the foot of the hero (the primary action)
         public IReadOnlyList<IBlockView> HeroActionViews
@@ -409,7 +410,8 @@ namespace TileStories.Card
             // - the hero's title is gone once it passed under the floating bars (their foot is TopInset down the view)
             BarShowsTitle = header == null || HeroRule.BarShowsTitle(stop, Scroll.scrollOffset.y + TopInset, header.HeroTitleBottom());
             header?.SetBarTitleShown(BarShowsTitle);
-            _sheetRoot.EnableInClassList(BarsOnHeroClass, header != null && header.HasPicture && !BarShowsTitle);
+            _sheetRoot.EnableInClassList(BarsOnHeroClass, header != null && header.HasPicture && !BarShowsTitle && stop != SheetStopRule.Stop.Full);
+            BarTitleChanged?.Invoke();
         }
 
         // Show these entries (BlockStackBuilder's output), each bound with `context` and its own variant -- a compact one (its own display, or

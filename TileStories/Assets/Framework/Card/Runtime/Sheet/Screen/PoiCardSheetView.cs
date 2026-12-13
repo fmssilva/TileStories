@@ -85,12 +85,21 @@ namespace TileStories.Card
             {
                 if (_guideHeld == value) return;
                 _guideHeld = value;
-                // - the guide's Mini stands where the bar was: the bar goes with its raised, lit Guide item (it peeked above the Mini as an arc)
-                if (Slots.Bar?.Root != null) Slots.Bar.Root.style.visibility = value ? Visibility.Hidden : StyleKeyword.Null;
                 PlaceGuide();
             }
         }
         private bool _guideHeld;
+        public bool GuideOver
+        {
+            get => _guideOver;
+            set
+            {
+                if (_guideOver == value) return;
+                _guideOver = value;
+                Chrome.Apply();
+            }
+        }
+        private bool _guideOver;
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
         // The card's pages on the app's path (its line, the full view's lines, what returns)
@@ -274,6 +283,7 @@ namespace TileStories.Card
             Stack.Scroll.verticalScroller.valueChanged += _ => UpdateBarOverHero();
             // - the floating Guide comes when the head of the card's guide panel leaves the view (DC-44): asked again on every scroll
             Stack.Scroll.verticalScroller.valueChanged += _ => PlaceGuide();
+            Stack.BarTitleChanged += () => Flow.TitleIn(Stack.BarShowsTitle);
             Slots.Bar.Intercept = key => key == CardNavBarSettings.GuideAction && FocusHeroPiece();
             Hide();
         }

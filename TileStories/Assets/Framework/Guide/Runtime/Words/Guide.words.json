@@ -3665,6 +3665,13 @@
       "lab": []
     },
     {
+      "key": "ask_answering",
+      "owner": "n:guideon",
+      "where": "The guide panel's head line in the chat while the guide answers the visitor (DC-291, LY2 s04); never the context.",
+      "cells": [{"key": "en", "value": "Answering you…"}, {"key": "pt", "value": "A responder-te…"}],
+      "lab": []
+    },
+    {
       "key": "ask_showing",
       "owner": "n:guideon",
       "where": "The guide's Mini while it shows a block of the card: the eyebrow over the sentence being said (DC-85).",

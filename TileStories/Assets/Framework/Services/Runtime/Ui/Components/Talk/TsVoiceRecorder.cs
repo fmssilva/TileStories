@@ -227,7 +227,7 @@ namespace TileStories.Services
         // The panel under the veil blurs this much while it shows (none while saving: the glass alone, DC-154)
         public const float BlurPx = 6f;
         // The light's size as times the button's, and its strength at silence and at the loudest
-        private const float GlowSize = 2.6f, GlowQuiet = 0.35f, GlowLoud = 0.9f;
+        private const float GlowSize = 3.4f, GlowQuiet = 0.6f, GlowLoud = 1f, GlowBand = 0.09f;
         private const int GlowBands = 10;
         public static Func<bool> Saving { get; set; } = SavingNow;
 
@@ -265,7 +265,7 @@ namespace TileStories.Services
             {
                 float t = 1f - (float)i / GlowBands;
                 var c = gold;
-                c.a = strength * (1f - t) * (1f - t) / GlowBands * 2.2f;
+                c.a = strength * GlowBand;
                 p.fillColor = c;
                 p.BeginPath();
                 p.Arc(r.center, r.width * 0.5f * t, 0f, 360f);

@@ -104,7 +104,7 @@ namespace TileStories.Card
                 HasTop = _sheet.Slots.TopView != null,
                 HasFooter = stack.Footer.childCount > 0,
                 HasBottomNav = _sheet.Slots.BottomView != null,
-                ScrollHidesBottom = Scroll.BottomHidden,
+                ScrollHidesBottom = Scroll.BottomHidden && !_sheet.GuideOver,
                 // - the REST height of the stop, never the animated one, so a rising sheet does not flip the chrome on its way
                 SheetHeight = _sheet.Stops.HeightOf(_sheet.Stop),
                 // - everything above the strip: the grab zone and the header (its pinned part sits inside it), in the sheet's own frame

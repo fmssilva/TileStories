@@ -145,10 +145,9 @@
     padding: 0 var(--ts-space-5);
 }
 
-.card-hero__eyebrow {
+.card-hero__text > .card-hero__eyebrow {
     font-size: var(--ts-hero-eyebrow-size);
     -unity-font-style: bold;
-    letter-spacing: 1px;
     color: var(--ts-on-scrim-2);
     text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
     /* a kicker: one line, cut only when it truly does not fit */
@@ -173,7 +172,31 @@
     font-size: var(--ts-size-hero-narrow);
 }
 
+.ts-style-balloons .card-hero__title {
+    -unity-font-style: normal;
+}
+
+.card-hero__line {
+    flex-direction: row;
+    align-items: center;
+}
+
+.card-hero__line-symbol {
+    width: var(--ts-hero-line-size);
+    height: var(--ts-hero-line-size);
+    flex-shrink: 0;
+    margin-right: var(--ts-space-2);
+    color: var(--ts-on-scrim);
+}
+
+.card-hero__line-symbol--none,
+.card-hero__line--empty,
+.card-hero--compact .card-hero__line {
+    display: none;
+}
+
 .card-hero__subtitle {
+    flex-shrink: 1;
     font-size: var(--ts-hero-line-size);
     color: var(--ts-on-scrim);
     text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
@@ -271,6 +294,10 @@
 
 .card-hero--plate .card-hero__subtitle {
     font-size: var(--ts-size-body);
+    color: var(--ts-ink-2);
+}
+
+.card-hero--plate .card-hero__line-symbol {
     color: var(--ts-ink-2);
 }
 

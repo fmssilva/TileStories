@@ -77,6 +77,7 @@ namespace TileStories.Card
 
         // The card's name (the title at Full)
         public void SetTitle(string words) => Bar.SetTitle(words);
+        public void TitleIn(bool on) => Bar.TitleIn = on;
 
         // The buttons' names for a screen reader (the card's language): the other place, ⌄, ‹; the path's words again
         public void Words(string wall, string down)
