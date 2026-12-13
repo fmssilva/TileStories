@@ -348,6 +348,9 @@ namespace TileStories.Tests
             }
 
             yield return UseLanguage("en");
+            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
+            CardHost.Of(Session).ApplyCardSettings(ReferenceCard.WithListenApart(ConfigCopy()));
+            yield return CardTestInput.Settle(0.3f);
             yield return OpenFull(Lamp);
             var listen = Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Guides);
             Assert.AreEqual(1, listen.Count, "precondition: Listen holds one block");

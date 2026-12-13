@@ -314,7 +314,9 @@ namespace TileStories.Tests
             var before = Nav.Model;
             float scrolled = Scroll.scrollOffset.y;
             string section = Nav.CurrentSection.Key;
-            int arBefore = before.Sections.Single(s => s.Key == BuiltInFamilies.Ar).Count;
+            // - DC-16: AR has no section of its own, its blocks are part of the group that joins it (Media)
+            string arSection = NavBarRule.DefaultJoins[BuiltInFamilies.Ar];
+            int arBefore = before.Sections.Single(s => s.Key == arSection).Count;
 
             yield return Push(c =>
             {
@@ -323,7 +325,7 @@ namespace TileStories.Tests
             });
 
             Assert.AreNotSame(before, Nav.Model, "the live edit rebuilt the model");
-            Assert.AreEqual(arBefore + 1, Nav.Model.Sections.Single(s => s.Key == BuiltInFamilies.Ar).Count, "the new block is a target of its family");
+            Assert.AreEqual(arBefore + 1, Nav.Model.Sections.Single(s => s.Key == arSection).Count, "the new block is a target of its family's section");
             Assert.IsTrue(Nav.Model.Sections.SelectMany(s => s.Targets).Contains("block_live_nav"));
             Assert.AreEqual(scrolled, Scroll.scrollOffset.y, 2f, "the stack kept its scroll");
             Assert.AreEqual(section, Nav.CurrentSection.Key, "and the spy the reader's section");
@@ -357,7 +359,8 @@ namespace TileStories.Tests
             Assert.IsTrue(Nav.Model.ShowsNavigation, "precondition: The Lamp's long card shows navigation");
             SelectionEventBus.Select("lamp_military");
             yield return CardTestInput.Settle();
-            Assert.AreEqual(4, Nav.Model.TargetCount, "Lamp - Military's own model: its 4 targets (_3.2 4.4)");
+            // - DC-02/DC-15: its audio guide is a block of the card now (no hero chip), a target like the other four
+            Assert.AreEqual(5, Nav.Model.TargetCount, "Lamp - Military's own model: its 5 targets (_3.2 4.4; DC-15)");
             Assert.IsFalse(Nav.Model.ShowsNavigation);
             Assert.AreEqual(0, Nav.Current, "a new point starts in its first section");
 

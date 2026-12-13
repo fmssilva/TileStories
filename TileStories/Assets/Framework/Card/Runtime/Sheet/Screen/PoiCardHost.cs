@@ -134,10 +134,22 @@ namespace TileStories.Card
             var layer = WorldLayer.Of(wallSession);
             var sheet = layer.Add(WorldRow.Control, () => Sheet != null && Sheet.IsOpen ? ScreenFrame.RectOf(Sheet.Root) : null);
             var mini = layer.Add(WorldRow.Control, () => Mini != null && Mini.Shown ? ScreenFrame.RectOf(Mini.Mini) : null);
-            _unrows = () => { sheet(); mini(); };
+            // - DC-289: the card's full-screen pieces cover the camera too (a block's page, «Your path history» with its veil): no world frame
+            //   or edge guide is ever drawn over them, whatever is guided under them
+            var cover = layer.Add(WorldRow.Control, Cover);
+            _unrows = () => { sheet(); mini(); cover(); };
         }
 
         private System.Action _unrows;
+
+        // The card's full-screen piece over the camera now (null: none): its page (the takeover), else the open path list
+        private ScreenRect? Cover()
+        {
+            if (Sheet == null || !Sheet.IsOpen) return null;
+            if (Sheet.Takeover.IsOpen) return ScreenFrame.RectOf(Sheet.Takeover.Root);
+            var list = PathListView.OpenOn(Sheet.Root);
+            return list != null ? ScreenFrame.RectOf(list) : null;
+        }
 
         private void Unsubscribe()
         {

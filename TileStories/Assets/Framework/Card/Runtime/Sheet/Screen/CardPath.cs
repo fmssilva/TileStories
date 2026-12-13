@@ -22,7 +22,8 @@ namespace TileStories.Card
     //   - a place's card = one line "poi:<id>" (kind card): visited when it opens -- a base's own control (a marker, an Explore or You row)
     //     starts a new path; an opener inside a page visits first with its jump (another place: "place"; a link: "link");
     //   - before a page opens from the card its state is kept on its line (scroll, stop; Screen ‖ Wall never: it follows the last place);
-    //   - the full view's pages: a block's page "poi:<id>/b:<key>" (kind block), a viewer "<the page or card under it>/m:<n>" (kind viewer);
+    //   - the full view's pages: a block's page "poi:<id>/b:<key>" (kind block), a viewer "<the page or card under it>/m:<n>" (kind viewer;
+    //     n 0-based, as every show target's m: is);
     //   - PageReturned: the card again (another place's card selected first) at its scroll and stop; a block's page again at its scroll;
     //     "" (the path closed) or a page of another owner closes the full view (and "" the card).
     // Without a router (dev scenes, Edit Mode fixtures) nothing is visited: the sheet behaves as before.
@@ -47,6 +48,10 @@ namespace TileStories.Card
         // "poi:<id>/b:<key>"
         public static string BlockAddress(string poiId, string blockKey) => ShowTarget.Child(AddressOf(poiId), ShowTarget.Block, blockKey ?? "");
 
+        // A viewer's page: picture `page` (0-based, the show targets' m:<n>) over `under` (a block's page or the card); "" under nothing
+        public static string ViewerAddress(string under, int page) =>
+            string.IsNullOrEmpty(under) ? "" : ShowTarget.Child(under, ShowTarget.Media, page.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
         // The card an address of the card's pages sits on ("poi:<id>" of "poi:<id>/b:x/m:1"); "" when it is not a place's
         public static string CardOf(string address)
         {
@@ -55,7 +60,7 @@ namespace TileStories.Card
         }
 
         // The picture of a card's page for the path's list (a media path, "" none: the row shows its kind's icon): a place's card = its photo,
-        // a block's page = the block's first picture, a viewer "<...>/m:<n>" = the block's picture n (1-based, as OpenTakeover names it)
+        // a block's page = the block's first picture, a viewer "<...>/m:<n>" = the block's picture n (0-based, ViewerAddress)
         public static string PictureOf(string address, System.Collections.Generic.IReadOnlyList<TileStories.Data.POIData> places)
         {
             var segments = ShowTarget.Parse(address ?? "");
@@ -68,7 +73,7 @@ namespace TileStories.Card
             foreach (var s in segments)
             {
                 if (s.Prefix == ShowTarget.Block) block = s.Id;
-                else if (s.Prefix == ShowTarget.Media && int.TryParse(s.Id, out int n)) item = n - 1;
+                else if (s.Prefix == ShowTarget.Media && int.TryParse(s.Id, out int n)) item = n;
             }
             if (block == null) return BlockMediaRule.PlacePhoto(place);
             var images = BlockMediaRule.Images(place.card?.blocks?.Find(b => b != null && b.key == block));

@@ -72,6 +72,8 @@ namespace TileStories.Tests
             // - the hero's pan and zoom stand at time 0, so a render of the card holds still
             Stack.HeaderView.Clock = () => 0f;
             Stack.HeaderView.Animate();
+            // - and the lights that came with the card (the guide's Live panel after the hero) stand at time 0 as well
+            CardTestInput.HoldTheWallStill(Sheet);
             yield return CardTestInput.UntilStill(Sheet);
             Assert.IsTrue(Sheet.Slots.TopKey == NavBarView.ElementKey || Sheet.Slots.BottomKey == NavBarView.ElementKey, "precondition: the bar is on the card");
             yield return UntilSettled();

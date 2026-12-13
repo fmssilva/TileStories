@@ -186,6 +186,46 @@ namespace TileStories.Tests
             Assert.IsTrue(Takeover.IsOpen, "‹ on the card: the page before");
         }
 
+        // NB-69: off the root ‹ takes ⌄'s place, but a real drag down on the card at Half still minimises it (the Mini), the path kept
+        [UnityTest]
+        public IEnumerator OffTheRoot_ARealDragDownAtHalf_StillMinimisesTheCard()
+        {
+            yield return LongPath();
+            Assert.AreEqual(DisplayStyle.None, Head.Down.resolvedStyle.display, "precondition: off the root, no ⌄");
+            Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "precondition: the card at Half");
+            string here = Router.Here;
+            var panel = Sheet.Root.panel;
+            // - the finger down on the card's top where no button is (the grab strip or the header under it), as a visitor's thumb
+            var strip = Sheet.Handle.worldBound;
+            Vector2 at = new(float.NaN, strip.center.y);
+            for (float x = strip.xMin + 2f; x < strip.xMax && float.IsNaN(at.x); x += 2f)
+            {
+                var picked = panel.Pick(new Vector2(x, strip.center.y));
+                if (picked == Sheet.Handle || picked == Sheet.Stack.HeaderSlot || Sheet.Stack.HeaderSlot.Contains(picked)) at.x = x;
+            }
+            Assert.IsFalse(float.IsNaN(at.x), "the card's top is open to a finger at Half " + strip);
+            // - slowly, most of the way from Half to the foot: the release snaps down, never back up
+            float now = 0f;
+            Sheet.Drag.Clock = () => now;
+            float down = (Sheet.Stops.Half - Sheet.Stops.Peek) * 0.8f;
+            CardTestInput.TouchDown(panel, at);
+            yield return null;
+            Assert.IsTrue(Sheet.Drag.IsDragging, "the card's top takes the finger at Half off the root");
+            for (int i = 1; i <= 6; i++)
+            {
+                now += 0.1f;
+                CardTestInput.TouchMove(panel, at + new Vector2(0f, down * i / 6f));
+                yield return null;
+            }
+            now += 0.1f;
+            CardTestInput.TouchUp(panel, at + new Vector2(0f, down));
+            Sheet.Drag.Clock = () => Time.unscaledTime;
+            yield return CardTestInput.UntilSettled(Sheet);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual(CardFlowRule.Place.Mini, Card.FlowPlace, "the drag down minimised the card (NB-69)");
+            Assert.AreEqual(here, Router.Here, "the path kept: the Mini is no line of it (NB-62)");
+        }
+
         [UnityTest]
         public IEnumerator PathTap_OpensTheList_RowsNewestFirst_HereChosen_StartMarked_ARowReturnsToItsPage()
         {

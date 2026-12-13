@@ -23,12 +23,15 @@ namespace TileStories.Tests
     [Category("AppShell")]
     public class ChosenPlaceGuideSceneTests : SearchSceneFixture
     {
-        private const string Place = "painting";
+        private const string Place = "painting", Lamp = "lamp";
 
         [UnityTearDown]
         public IEnumerator Leave()
         {
             WorldLayer.Of(Session)?.Chosen.Clear();
+            Card?.Sheet?.PathList?.Close();
+            if (Card?.Sheet?.Takeover != null && Card.Sheet.Takeover.IsOpen) Card.Sheet.Takeover.Close();
+            AppScreens.Router?.ClosePath();
             if (AppScreens.Router != null)
                 foreach (var o in AppScreens.Router.State.Overlays.ToList()) AppScreens.Router.Close(o);
             OnTap.Close(false);
@@ -44,12 +47,12 @@ namespace TileStories.Tests
             for (int i = 0; i < n; i++) yield return null;
         }
 
-        private static IEnumerator Print(string name)
+        private static IEnumerator Print(string name, string domain = "U-DC11")
         {
             yield return new WaitForSecondsRealtime(0.4f);
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC11", name + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(domain, name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -231,6 +234,86 @@ namespace TileStories.Tests
                 AppScreens.Router.Close(GuideActions.Panel);
                 GuideTourHost.Of(Session).Threads.Clear();
                 yield return CardTestInput.EffectsDone();
+            }
+        }
+
+        // DC-289 on the card's full-screen pieces (U-FX1): a block's page over the Half card and «Your path history» cover the camera, so the
+        // chosen place's corners, a shown wall target's frame and the edge guide all stay off them (the card's host registers them as
+        // WorldRow.Control: the band ends at their top, the screen's); closed, the corners are back
+        [UnityTest]
+        public IEnumerator ACardPageOrThePathList_CoversTheCamera_NoCornersNorEdgeGuideOverThem()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return FlatWall();
+                ARZoomState.SetZoom(2f, 1f, 12f);
+                yield return Frames(4);
+                var marker = Marker(Place);
+                yield return Put(marker, 0.5f, 0.3f);
+                Assert.IsTrue(OnTapHost.Tap(Session, Place), "On tap opened");
+                yield return new WaitForSecondsRealtime(0.8f);
+                yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card));
+                yield return Frames(8);
+                Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "On tap > About -> Half");
+                yield return Put(marker, 0.5f, 0.72f);
+                Assert.IsTrue(Guide.InView, "precondition: the corners on the chosen place above the card");
+
+                // - a block's page over the Half card: nothing of the guide over it
+                string gallery = Card.Sheet.Context.Poi.card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;
+                Card.Sheet.OpenFullView(gallery);
+                yield return CardTestInput.Settle(0.4f);
+                yield return CardTestInput.EffectsDone();
+                Assert.IsTrue(Card.Sheet.Takeover.IsOpen, "precondition: the gallery's page is open");
+                Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "precondition: the card still at Half under the page");
+                Assert.IsNull(Guide.FrameView.Target, "no corners over the page");
+                Assert.AreEqual(EdgeSide.None, Guide.Indicator.Side, "no edge guide over the page");
+                // - a shown wall target neither
+                var node = AppShowTargets.Build().Resolve("w:" + Place, "", out string error)?.Last();
+                Assert.IsNotNull(node, error);
+                Assert.IsTrue(node.Show(""), "shown");
+                yield return Frames(3);
+                Assert.IsNull(Guide.FrameView.Target, "a shown target's frame never over the page");
+                Assert.AreEqual(EdgeSide.None, Guide.Indicator.Side);
+                yield return Print("1_page_no_corners_premium_light", "U-FX1");
+
+                // - «Your path history» over the page (card › page: two lines): its veil and panel cover the camera too
+                Card.Sheet.Takeover.OpenList();
+                yield return CardTestInput.Settle(0.4f);
+                yield return CardTestInput.EffectsDone();
+                Assert.IsTrue(Card.Sheet.Takeover.List != null && Card.Sheet.Takeover.List.IsOpen, "precondition: the list is open");
+                Assert.IsNull(Guide.FrameView.Target, "no corners over the list");
+                Assert.AreEqual(EdgeSide.None, Guide.Indicator.Side, "no edge guide over the list");
+                yield return Print("2_list_no_corners_premium_light", "U-FX1");
+                Card.Sheet.Takeover.List.Close();
+                node.Clear();
+
+                // - the page closed (‹): the card at Half again, the corners back on the chosen place
+                Card.Sheet.Takeover.Close();
+                yield return CardTestInput.Settle(0.4f);
+                yield return Put(marker, 0.5f, 0.72f);
+                Assert.IsTrue(Guide.InView, "the page closed: the corners back");
+                Assert.IsTrue(Guide.FrameView.Target.HasValue);
+                yield return Print("3_page_closed_corners_back_premium_light", "U-FX1");
+
+                // - the list opened from the card's own path row at Half (painting's card › the lamp's card: two lines) covers the camera too
+                Card.Sheet.Path.OpenOther(Lamp);
+                SelectionEventBus.Select(Lamp);
+                yield return CardTestInput.UntilSettled(Card.Sheet);
+                Card.Sheet.SetStop(SheetStopRule.Stop.Half);
+                yield return CardTestInput.UntilSettled(Card.Sheet);
+                var lamp = Marker(Lamp);
+                yield return Put(lamp, 0.5f, 0.72f);
+                Assert.AreEqual(Lamp, Guide.Guiding, "precondition: the lamp is the chosen place");
+                Assert.IsTrue(Guide.InView, "precondition: the corners on the lamp");
+                Card.Sheet.OpenPathList();
+                yield return CardTestInput.Settle(0.4f);
+                yield return CardTestInput.EffectsDone();
+                Assert.IsTrue(Card.Sheet.PathList != null && Card.Sheet.PathList.IsOpen, "precondition: the card's list is open");
+                Assert.IsNull(Guide.FrameView.Target, "no corners over the card's list");
+                Assert.AreEqual(EdgeSide.None, Guide.Indicator.Side, "no edge guide over the card's list");
+                yield return Print("4_card_list_no_corners_premium_light", "U-FX1");
+                Card.Sheet.PathList.Close();
+                AppScreens.Router.ClosePath();
             }
         }
     }

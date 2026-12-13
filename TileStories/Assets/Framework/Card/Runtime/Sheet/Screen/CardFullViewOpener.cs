@@ -42,13 +42,13 @@ namespace TileStories.Card
         }
 
         // A block asked for the full-screen view: its pages are named `name`
-        // A block's own pages (a picture's viewer, a video's player) are one line of the path: "<the page or card under it>/m:<n>"
+        // A block's own pages (a picture's viewer, a video's player) are one line of the path: "<the page or card under it>/m:<n>" (0-based)
         public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage)
         {
             string poi = _sheet.Context?.Poi?.id;
             string under = _sheet.FullView.IsOpen ? CardPath.BlockAddress(poi, _sheet.FullView.BlockKey) : CardPath.AddressOf(poi);
             OpenPages(_ => name, pageCount, startPage, drawPage, kind: CardPath.ViewerKind,
-                addressOfPage: page => under == "" ? "" : ShowTarget.Child(under, ShowTarget.Media, (page + 1).ToString()));
+                addressOfPage: page => CardPath.ViewerAddress(under, page));
         }
 
         // The full-screen view with a name per page. Each page is a line of the

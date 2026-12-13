@@ -62,10 +62,17 @@ namespace TileStories.Tests
                 yield return new WaitForEndOfFrame();
                 var next = Grab(cropTo);
                 bool still = render != null && Same(render, next);
+                string moved = render != null && !still ? Moved(render, next) : "";
+                // - the last try: both grabs kept beside the failure (TestEvidence/ThemePixels/moving/), to see what moves
+                if (!still && render != null && attempt == MaxAttempts - 1)
+                {
+                    File.WriteAllBytes(TestEvidence.PathFor(Domain + "/moving", name + "_a.png"), render.EncodeToPNG());
+                    File.WriteAllBytes(TestEvidence.PathFor(Domain + "/moving", name + "_b.png"), next.EncodeToPNG());
+                }
                 if (render != null) Object.Destroy(render);
                 render = next;
                 if (still) break;
-                Assert.Less(attempt, MaxAttempts - 1, name + ": the picture never held still for " + StableFrames + " frames");
+                Assert.Less(attempt, MaxAttempts - 1, name + ": the picture never held still for " + StableFrames + " frames (moving: " + moved + ")");
             }
             done(render);
         }
@@ -88,6 +95,22 @@ namespace TileStories.Tests
                 return render;
             }
             finally { Object.Destroy(shot); }
+        }
+
+        // Where two grabs differ (px from the bottom-left, the count): what a failure names, so the moving piece is found from the message
+        private static string Moved(Texture2D a, Texture2D b)
+        {
+            if (a.width != b.width || a.height != b.height) return "the size";
+            Color32[] pa = a.GetPixels32(), pb = b.GetPixels32();
+            int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1, n = 0;
+            for (int i = 0; i < pa.Length; i++)
+            {
+                if (pa[i].r == pb[i].r && pa[i].g == pb[i].g && pa[i].b == pb[i].b && pa[i].a == pb[i].a) continue;
+                int x = i % a.width, y = i / a.width;
+                n++;
+                x0 = Mathf.Min(x0, x); y0 = Mathf.Min(y0, y); x1 = Mathf.Max(x1, x); y1 = Mathf.Max(y1, y);
+            }
+            return n + " px in x " + x0 + "-" + x1 + ", y " + y0 + "-" + y1 + " of " + a.width + "x" + a.height;
         }
 
         private static bool Same(Texture2D a, Texture2D b)

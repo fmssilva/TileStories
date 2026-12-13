@@ -435,6 +435,13 @@ namespace TileStories.Tests
             var light = sheet.Stack.Light;
             light.Clock = () => 0f;
             light.Tick();
+            // - the guide's Live panels on the card (DC-150: each its own TsLight, the comet and the lights) stand at time 0 too
+            sheet.Layer.panel?.visualTree.Query<TsPanel>().ForEach(p =>
+            {
+                if (p.Light == null) return;
+                p.Light.Clock = () => 0f;
+                p.Light.Tick();
+            });
             // - the chosen place's guide (U-DC11) blinks at the screen's edge while the card is at Half: off for a still picture
             var world = Object.FindAnyObjectByType<WorldLayer>();
             if (world != null) { world.Chosen.HalfTop = () => null; world.Chosen.Clear(); }
