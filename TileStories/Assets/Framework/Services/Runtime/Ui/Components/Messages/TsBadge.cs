@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -6,12 +7,15 @@ namespace TileStories.Services
     // The Badge: a state in small words, a count dot, or a picture's tag.
     // The Badge and tag (the Lab's components/messages.js "badge"): a badge counts or names a state (accent, soft, and correct for
     // answers only: its wash, its ring and a check, F18); a count dot on the notify colour; a tag names a picture (Tags on a picture:
-    // the Plate, which follows the mode, or the Dark glass; a tag on the hero's shade always takes the dark glass). Messages.uss.
+    // the Plate, which follows the mode, or the Dark glass; a tag on the hero's shade always takes the dark glass); Coming soon, the wall's
+    // gold at the tint wash with its sparkle (MD-489). Messages.uss.
     [UxmlElement]
     public partial class TsBadge : VisualElement
     {
         public const string Block = "ts-badge";
-        public static readonly string[] Forms = { "accent", "soft", "correct", "dot", "tag" };
+        public static readonly string[] Forms = { "accent", "soft", "correct", "dot", "tag", "soon" };
+        private static readonly CustomStyleProperty<Color> SoonToken = new("--ts-badge-soon-face");
+        private static readonly CustomStyleProperty<float> WashToken = new("--ts-badge-soon-wash");
 
         private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new("check") { name = "check" };
@@ -30,10 +34,26 @@ namespace TileStories.Services
             Add(_words);
             Words = words;
             Form = form;
+            RegisterCallback<CustomStyleResolvedEvent>(e =>
+            {
+                _soon = e.customStyle.TryGetValue(SoonToken, out var c) ? c : default;
+                _wash = e.customStyle.TryGetValue(WashToken, out float w) ? Mathf.Clamp01(w / 100f) : 0f;
+                Wash();
+            });
+        }
+
+        private Color _soon;
+        private float _wash;
+
+        private void Wash()
+        {
+            var face = _soon;
+            face.a *= _wash;
+            style.backgroundColor = _form == "soon" ? face : new StyleColor(StyleKeyword.Null);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
-        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "accent"; TsParts.Modifier(this, Block, Forms, _form); } }
+        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "accent"; TsParts.Modifier(this, Block, Forms, _form); _check.Key = _form == "soon" ? "sparkles" : "check"; Wash(); } }
 
         // A tag on the dark glass (the Dark glass option, or a tag on the hero's shade)
         [UxmlAttribute] public bool Glass { get => ClassListContains(Block + "--glass"); set => EnableInClassList(Block + "--glass", value); }

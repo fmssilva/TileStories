@@ -2556,6 +2556,56 @@
          "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
         },
         {
+         "id": "app.design-system.ui-components.panel-bar",
+         "name": "Panel bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Surfaces: Gradient (the page's colour fading to clear: from 90 % at the top bar's top, to 90 % at the bottom bar's foot), Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) or nothing over a picture. Forms: the Top bar (a round button at each end, the title in it or large under it) or a row it carries (the item page's head: ✕ · the title over the path · the other place · ‹ or ⌄).",
+         "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + PageTopBar (Components/Page), MD-482"
+        },
+        {
+         "id": "app.design-system.ui-components.item-bar",
+         "name": "Item bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: the item page's bar, in the place and at the height of the card's bar (66 pt), on the Navigation bar's frame: the Guide button first, then the list's thumbnails (the open one ringed in the accent, each with its kind's mark), then «3 of 12» (a filtered list counts only its own: «2 of 5»). A swipe goes to the next item, a tap on a thumbnail opens it; at the ends it stops (no wrap).",
+         "unity": "TsItemBar + ItemBarRule (Services/Ui/Components/Page, Nav), MD-247/272"
+        },
+        {
+         "id": "app.design-system.ui-components.chevron",
+         "name": "Chevron",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: one family of chevrons. Primary: the glass disc with its edge, raised (open or close a panel or a page). Secondary: the disc's face at 40 %, no edge, no shadow (open a row, the filters). Alert: the gold ring and a glow that breathes every 1.6 s (the way to a container in the world); under Reduce motion it stays still. Up, down, left or right.",
+         "unity": "TsChevron (Services/Ui/Components/Page), MD-483"
+        },
+        {
+         "id": "app.design-system.ui-components.point-marker",
+         "name": "Point marker",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: a point on a picture, a video (at its moment), a 360, a 3D model or the wall: the numbered disc in the section's colour with a white ring, in a 44 pt target; a point that opens another place wears the link badge; the chosen point an accent ring.",
+         "unity": "TsPointMarker (Services/Ui/Components/Page), MD-405; the card's hotspot pin joins it with MD-414"
+        },
+        {
+         "id": "app.design-system.ui-components.states-empty",
+         "name": "States › Empty",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: what a page shows when its target is not there yet. Form Coming soon: the theme's illustration, the light gold pill «Coming soon», the title, one line and the ways on (a main button, Back). Serves the Media and any target not yet published.",
+         "unity": "TsEmptyState + TsBadge soon (Services/Ui/Components/Page, Messages), MD-489"
+        },
+        {
          "id": "app.design-system.the-card-only-parts",
          "name": "The card-only parts",
          "kind": "ref",
@@ -2869,6 +2919,33 @@
          "mark": "new (round V7e)",
          "help": "Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen: each its name, every zone On or Off with its part, its entry, page open and close, hero parallax, list entry, and the pages that use it; + New template.",
          "unity": "PageTemplate (zone -> component, effects)"
+        },
+        {
+         "id": "app.design-system.templates.item-page-item-bar",
+         "name": "Item page › Item bar",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:tpl",
+         "block": "U-MD6b",
+         "mark": "new (U-MD6b-1)",
+         "data": "design.json › templates.item_page.item_bar",
+         "help": "Where the item page's Item bar stands: Bottom (in the card bar's place, the default), Top, or Arrows only (‹ n of 12 › without thumbnails). One place for every item page (Media, Stories, Games).",
+         "note": "Decided MD-247, MD-304. Unity: TsItemBar (Services/Ui/Components/Page); the setting is read when the item page is built (U-MD6b part 2).",
+         "options": [
+          {
+           "key": "bottom",
+           "name": "Bottom"
+          },
+          {
+           "key": "top",
+           "name": "Top"
+          },
+          {
+           "key": "arrows",
+           "name": "Arrows only"
+          }
+         ],
+         "default": "bottom"
         }
        ]
       },
@@ -19699,9 +19776,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 931,
+  "rows": 937,
   "rowsAddedFromLog": 96,
-  "decided": 827,
+  "decided": 833,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

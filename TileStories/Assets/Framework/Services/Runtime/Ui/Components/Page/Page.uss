@@ -1,0 +1,139 @@
+/* The page's App tab parts (Services/Runtime/Ui/Components/Page): the page head (PageTopBar). */
+
+/* The ONE head (AP1b/AP1c, NB-90, MD-95): one 48 pt row -- ✕ · the page's name over the app's path (Path.uss) · the other place's disc ·
+   ‹ or ⌄; the buttons are the App tab's glass Icon buttons (TsIconButton, a 36 pt disc in a 48 pt target); no line under it (the
+   mockup's head stands on the page's own colour) */
+.ts-page-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: var(--ts-touch-target);
+    padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
+}
+
+.ts-page-bar__button,
+.ts-page-bar__where {
+    flex-shrink: 0;
+}
+
+/* the title over the path: the column between the buttons, the row's height, each on ONE line */
+.ts-page-bar__head {
+    flex-grow: 1;
+    flex-shrink: 1;
+    align-self: stretch;
+    justify-content: center;
+    min-width: 0;
+    margin: 0 var(--ts-space-2) 0 var(--ts-space-2);
+    overflow: hidden;
+}
+
+.ts-page-bar__title {
+    margin: 0;
+    padding: 0;
+    font-size: var(--ts-size-heading);
+    -unity-font-style: bold;
+    color: var(--ts-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition-property: opacity;
+    transition-duration: var(--ts-duration);
+}
+.ts-page-bar__title--out { opacity: 0; }
+
+/* ----- Item bar (MD-247/272): the Guide, the thumbs (the open one ringed, a kind mark at its foot), "n of N" on the bar's frame ----- */
+.ts-itembar__content { flex-grow: 1; flex-direction: row; align-items: center; }
+.ts-itembar__guide { flex-shrink: 0; margin-right: var(--ts-space-3); }
+.ts-itembar__thumbs { flex-grow: 1; flex-shrink: 1; flex-direction: row; align-items: center; overflow: hidden; }
+.ts-itembar__thumb {
+    flex-shrink: 0;
+    width: var(--ts-itembar-thumb);
+    height: var(--ts-itembar-thumb);
+    margin: 0 var(--ts-itembar-gap) 0 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: var(--ts-itembar-thumb-radius);
+    background-color: var(--ts-surface-2);
+    overflow: hidden;
+}
+.ts-itembar__thumb--current { border-width: var(--ts-itembar-ring); border-color: var(--ts-accent); background-color: var(--ts-surface); }
+.ts-itembar__thumb--current > .ts-itembar__picture { left: var(--ts-itembar-ring-gap); top: var(--ts-itembar-ring-gap); right: var(--ts-itembar-ring-gap); bottom: var(--ts-itembar-ring-gap); border-radius: var(--ts-radius-s); }
+.ts-itembar__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
+.ts-itembar__mark {
+    position: absolute;
+    left: var(--ts-space-1);
+    bottom: var(--ts-space-1);
+    padding: 0 var(--ts-space-1);
+    margin: 0;
+    border-radius: var(--ts-radius-s);
+    background-color: var(--ts-surface);
+    color: var(--ts-ink);
+    font-size: var(--ts-itembar-mark-text);
+    -unity-font-style: bold;
+}
+.ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; font-size: var(--ts-size-body); color: var(--ts-ink); white-space: nowrap; }
+
+/* ----- Chevron (MD-483): Primary = the glass Icon button; Secondary = its face at 40 % (TsChevron), no edge, no shadow; Alert = the CTA ----- */
+.ts-chevron { align-items: center; justify-content: center; }
+.ts-chevron--secondary .ts-ibtn__disc { border-width: 0; }
+.ts-chevron--secondary .ts-ibtn__disc > .ts-frame, .ts-chevron--secondary .ts-ibtn__disc > .ts-volume, .ts-chevron--secondary .ts-ibtn__disc > .ts-ring { display: none; }
+
+/* ----- Point marker (MD-405): the numbered disc in the accent with its white ring, the link badge, the chosen ring, in a 44 pt target ----- */
+.ts-pointmarker {
+    width: var(--ts-touch-target);
+    height: var(--ts-touch-target);
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: var(--ts-clear);
+}
+.ts-pointmarker__disc {
+    width: var(--ts-point-marker);
+    height: var(--ts-point-marker);
+    border-radius: var(--ts-point-marker-radius);
+    border-width: var(--ts-point-marker-ring);
+    border-color: var(--ts-on-accent);
+    background-color: var(--ts-accent);
+    color: var(--ts-on-accent);
+    font-size: var(--ts-size-caption);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+.ts-pointmarker__badge {
+    display: none;
+    position: absolute;
+    top: var(--ts-point-marker-badge-shift);
+    right: var(--ts-point-marker-badge-shift);
+    width: var(--ts-point-marker-badge);
+    height: var(--ts-point-marker-badge);
+    border-radius: var(--ts-point-marker-badge-radius);
+    background-color: var(--ts-on-accent);
+    align-items: center;
+    justify-content: center;
+}
+.ts-pointmarker__arrow { width: var(--ts-point-marker-badge-icon); height: var(--ts-point-marker-badge-icon); color: var(--ts-accent); }
+.ts-pointmarker--link .ts-pointmarker__badge { display: flex; }
+.ts-pointmarker__chosen {
+    display: none;
+    position: absolute;
+    width: var(--ts-point-marker-chosen);
+    height: var(--ts-point-marker-chosen);
+    border-radius: var(--ts-point-marker-chosen-radius);
+    border-width: var(--ts-point-marker-chosen-ring);
+    border-color: var(--ts-accent);
+}
+.ts-pointmarker--chosen .ts-pointmarker__chosen { display: flex; }
+
+/* ----- States > Empty, Coming soon (MD-489): the illustration's slot, the gold pill, the title, one line, the ways on ----- */
+.ts-empty { align-items: stretch; }
+.ts-empty__illustration { align-self: center; }
+.ts-empty__pill { margin-bottom: var(--ts-space-3); }
+.ts-empty__title { margin: 0 0 var(--ts-space-2) 0; padding: 0; white-space: normal; }
+.ts-empty__line { margin: 0 0 var(--ts-space-4) 0; padding: 0; white-space: normal; }
+.ts-empty__actions { flex-direction: row; flex-wrap: wrap; }
+.ts-empty__actions > * { margin-right: var(--ts-space-3); }

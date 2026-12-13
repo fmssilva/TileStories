@@ -39,6 +39,8 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Recorder: return Recorder(backdrop);
                 case ComponentGalleryHarness.Page.Read: return Read(backdrop);
                 case ComponentGalleryHarness.Page.HelloRead: return HelloRead(backdrop);
+                case ComponentGalleryHarness.Page.PageBars: return PageBars(backdrop);
+                case ComponentGalleryHarness.Page.PageMarks: return PageMarks(backdrop);
                 default: return Kit();
             }
         }
@@ -326,14 +328,77 @@ namespace TileStories.DevTools
             return page;
         }
 
+        // ----- Page bars: the Panel bar's surfaces and sides, the item page's head on it, the Item bar (all, filtered) -----
+        private static VisualElement PageBars(Texture2D backdrop)
+        {
+            var page = Page();
+            var gradient = Picture(backdrop, "cg-shot cg-shot--top");
+            gradient.Add(new TsPanelBar("Ribeira Palace"));
+            var onPicture = Picture(backdrop, "cg-shot cg-shot--top");
+            onPicture.Add(new TsPanelBar(Head(), TsPanelBar.Gradient, TsPanelBar.Top));
+            var opaque = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Opaque, TsPanelBar.Top));
+            var band = El("cg-frame", new TsPanelBar("Ribeira Palace", "close", "settings", true, TsPanelBar.Glass));
+            var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
+            bottom.Add(new TsPanelBar(Row(new TsIconButton("expand", "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
+            page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient and on Opaque, Glass, Gradient at the foot", gradient, onPicture, opaque, band, bottom));
+            page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
+            page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
+            return page;
+        }
+
+        private static PageTopBar Head()
+        {
+            var head = new PageTopBar(() => { }, () => { }, () => { }, () => { });
+            head.SetTitle("The royal procession");
+            return head;
+        }
+
+        private static VisualElement ItemBarShot(Texture2D backdrop, int count, int current)
+        {
+            string[] marks = { "", "0:55", "3D", "360\u00b0", "\u21c6", "" };
+            var thumbs = new List<TsItemBar.Thumb>();
+            for (int i = 0; i < count; i++) thumbs.Add(new TsItemBar.Thumb(backdrop, marks[i % marks.Length]));
+            var bar = new TsItemBar();
+            bar.UseLook(new TsNavBar.Look { Fill = TsNavBar.FillGlass });
+            bar.Show(thumbs, current);
+            var shot = Picture(backdrop, "cg-shot cg-shot--foot cg-itembar");
+            shot.Add(bar);
+            return shot;
+        }
+
+        // ----- Page marks: the Chevron family, the Point marker on a picture, States > Empty (Coming soon) -----
+        private static VisualElement PageMarks(Texture2D backdrop)
+        {
+            var page = Page();
+            page.Add(Section("Chevron: Primary, Secondary, Alert",
+                Row(Labeled("Primary", new TsChevron(TsChevron.Down)), Labeled("Up", new TsChevron(TsChevron.Up)),
+                    Labeled("Secondary", new TsChevron(TsChevron.Down, TsChevron.Secondary)), Labeled("Alert", new TsChevron(TsChevron.Right, TsChevron.Alert)))));
+            var shot = Picture(backdrop, "cg-shot");
+            shot.Add(Marker(new TsPointMarker(1), "cg-marker cg-marker--a"));
+            shot.Add(Marker(new TsPointMarker(2, true), "cg-marker cg-marker--b"));
+            shot.Add(Marker(new TsPointMarker(3, true) { Chosen = true }, "cg-marker cg-marker--c"));
+            page.Add(Section("Point marker: plain, with a link, chosen", shot));
+            var empty = new TsEmptyState("The palace in 3D is still on its way", "This model isn't on this wall yet. Meanwhile, the Ribeira Palace has 11 more things to see.");
+            empty.Actions.Add(new TsButton("See the palace's 11") { Icon = "grid" });
+            empty.Actions.Add(new TsButton("Back", "glass") { Icon = "back" });
+            page.Add(Section("States > Empty: Coming soon", El("cg-frame", empty)));
+            return page;
+        }
+
+        private static VisualElement Marker(VisualElement marker, string cls)
+        {
+            foreach (string c in cls.Split(' ')) marker.AddToClassList(c);
+            return marker;
+        }
+
         // ----- Overlays: the top bar's three surfaces, the dialog, the sheet -----
         private static VisualElement Overlays(Texture2D backdrop)
         {
             var page = Page();
-            var onPage = El("cg-frame", new TsTopBar("Ribeira Palace"), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
-            var band = El("cg-frame", new TsTopBar("Ribeira Palace", "close", "settings", true, "glass"));
+            var onPage = El("cg-frame", new TsPanelBar("Ribeira Palace"), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
+            var band = El("cg-frame", new TsPanelBar("Ribeira Palace", "close", "settings", true, "glass"));
             var overPic = Picture(backdrop, "cg-shot cg-shot--top");
-            overPic.Add(new TsTopBar("", "close", "settings", false, "over-media"));
+            overPic.Add(new TsPanelBar("", "close", "settings", false, "over-media"));
             var dialogShot = El("cg-shot cg-shot--tall", new TsText("Behind the dialog", "body"));
             var dialog = new TsDialog("Stop the tour?", "You can pick it up later from where you left it.");
             dialog.Action("Stop", "text");

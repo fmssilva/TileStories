@@ -303,6 +303,20 @@
       "where": "The recorder's play button while paused: hear the take (screen readers).",
       "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Ouvir"}],
       "lab": []
+    },
+    {
+      "key": "item_bar_count",
+      "owner": "md:item_bar",
+      "where": "The item bar's count of the list the page opened with ({0} = this item, {1} = how many; filtered: only the filter's).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": []
+    },
+    {
+      "key": "soon_pill",
+      "owner": "md:empty",
+      "where": "The Coming soon pill over a target not yet published (States > Empty).",
+      "cells": [{"key": "en", "value": "Coming soon"}, {"key": "pt", "value": "Em breve"}],
+      "lab": []
     }
   ]
 }

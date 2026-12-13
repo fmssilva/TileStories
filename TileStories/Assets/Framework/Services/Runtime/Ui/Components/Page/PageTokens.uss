@@ -1,0 +1,36 @@
+/* The page parts' sizes: lengths on the app, numbers on their part.
+   TsItemBar, TsChevron, TsPointMarker, TsEmptyState: their lengths on .ts-app, the plain numbers a part reads on the part itself. */
+
+.ts-app {
+    /* the Item bar (MD-247): 44 pt thumbs 6 pt apart, the open one's 3 pt ring 2 pt off its picture */
+    --ts-itembar-thumb: 44px;
+    --ts-itembar-thumb-radius: 8px;
+    --ts-itembar-gap: 6px;
+    --ts-itembar-ring: 3px;
+    --ts-itembar-ring-gap: 2px;
+    --ts-itembar-mark-text: 11px;
+    /* the Point marker (MD-405): a 28 pt disc, its 2 pt white ring, the 14 pt link badge, the 40 pt chosen ring */
+    --ts-point-marker: 28px;
+    --ts-point-marker-radius: 14px;
+    --ts-point-marker-ring: 2px;
+    --ts-point-marker-badge: 14px;
+    --ts-point-marker-badge-radius: 7px;
+    --ts-point-marker-badge-icon: 10px;
+    --ts-point-marker-badge-shift: -5px;
+    --ts-point-marker-chosen: 40px;
+    --ts-point-marker-chosen-radius: 20px;
+    --ts-point-marker-chosen-ring: 3px;
+}
+
+/* the Item bar's thumb step (a thumb and its gap) and its swipe, read by TsItemBar */
+.ts-itembar {
+    --ts-itembar-thumb-step: 50;
+    --ts-itembar-swipe: 44;
+}
+
+/* the Chevron (MD-483): the Secondary's face (the glass disc's) at 40 %, the Alert's breath every 1.6 s, read by TsChevron */
+.ts-chevron {
+    --ts-chevron-face: var(--ts-glass-bar);
+    --ts-chevron-secondary-alpha: 0.4;
+    --ts-chevron-breath: 1.6;
+}

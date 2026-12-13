@@ -636,55 +636,13 @@
     margin-top: 0;
 }
 
-/* ---------------- the Page Chrome: the page's top bar and its foot (PageTopBar, PageFootView; _3.3 R17.5, S2c) ---------------- */
+/* ---------------- the Page Chrome's foot (PageFootView; _3.3 R17.5, S2c); its head is the App tab's PageTopBar (Services Page.uss) ---------------- */
 
-.ts-page-bar,
 .ts-page-foot {
     /* the foot's cards: least height and the gap between */
     --ts-page-card-min: 60px;
     --ts-page-card-gap: 10px;
 }
-
-/* The ONE head (AP1b/AP1c, NB-90, MD-95): one 48 pt row -- ✕ · the page's name over the app's path (Path.uss) · the other place's disc ·
-   ‹ or ⌄; the buttons are the App tab's glass Icon buttons (TsIconButton, a 36 pt disc in a 48 pt target); no line under it (the
-   mockup's head stands on the page's own colour) */
-.ts-page-bar {
-    flex-direction: row;
-    align-items: center;
-    flex-shrink: 0;
-    height: var(--ts-touch-target);
-    padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
-}
-
-.ts-page-bar__button,
-.ts-page-bar__where {
-    flex-shrink: 0;
-}
-
-/* the title over the path: the column between the buttons, the row's height, each on ONE line */
-.ts-page-bar__head {
-    flex-grow: 1;
-    flex-shrink: 1;
-    align-self: stretch;
-    justify-content: center;
-    min-width: 0;
-    margin: 0 var(--ts-space-2) 0 var(--ts-space-2);
-    overflow: hidden;
-}
-
-.ts-page-bar__title {
-    margin: 0;
-    padding: 0;
-    font-size: var(--ts-size-heading);
-    -unity-font-style: bold;
-    color: var(--ts-ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition-property: opacity;
-    transition-duration: var(--ts-duration);
-}
-.ts-page-bar__title--out { opacity: 0; }
 
 /* The foot: two cards side by side at the end of the page */
 .ts-page-foot {

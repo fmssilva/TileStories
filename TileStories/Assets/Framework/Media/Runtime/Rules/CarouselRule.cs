@@ -28,18 +28,17 @@ namespace TileStories.Media
         public static string Next(IReadOnlyList<string> list, string item, int step)
         {
             if (list == null || list.Count == 0) return "";
-            int at = -1;
-            for (int i = 0; i < list.Count; i++) if (list[i] == item) { at = i; break; }
-            if (at < 0) return list[0];
-            int to = at + step;
-            return list[to < 0 ? 0 : to >= list.Count ? list.Count - 1 : to];
+            int at = IndexOf(list, item);
+            return at < 0 ? list[0] : list[ItemBarRule.Next(at, list.Count, step)];
         }
 
         // «n of N» position, 1-based (0 when the item is not in the list)
-        public static int Position(IReadOnlyList<string> list, string item)
+        public static int Position(IReadOnlyList<string> list, string item) => ItemBarRule.Position(IndexOf(list, item), list?.Count ?? 0);
+
+        private static int IndexOf(IReadOnlyList<string> list, string item)
         {
-            for (int i = 0; i < (list?.Count ?? 0); i++) if (list[i] == item) return i + 1;
-            return 0;
+            for (int i = 0; i < (list?.Count ?? 0); i++) if (list[i] == item) return i;
+            return -1;
         }
 
         public static string Mark(MediaRecord r) => MediaKindsRule.KindOf(r) switch

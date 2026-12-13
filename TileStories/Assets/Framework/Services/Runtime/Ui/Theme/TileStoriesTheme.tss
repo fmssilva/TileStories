@@ -22,6 +22,8 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Balloon/Balloon.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Edge/Edge.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Show/Show.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Path/Path.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss");

@@ -87,3 +87,11 @@
 .cg-read-block > .ts-type--title { margin-top: var(--ts-space-1); margin-bottom: var(--ts-space-2); }
 .cg-read-cap { background-color: var(--ts-chrome-glass-hero); padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-read-cap .cg-read-cap__text { color: var(--ts-on-scrim); }
+
+/* Page bars and marks (U-MD6b-1): the Panel bar at the picture's foot, the Item bar on its own, the Point markers placed on the picture */
+.cg-shot--foot { justify-content: flex-end; padding: 0; }
+.cg-itembar { padding: var(--ts-space-2) 0; }
+.cg-marker { position: absolute; translate: -50% -50%; }
+.cg-marker--a { left: 20%; top: 30%; }
+.cg-marker--b { left: 50%; top: 55%; }
+.cg-marker--c { left: 80%; top: 35%; }

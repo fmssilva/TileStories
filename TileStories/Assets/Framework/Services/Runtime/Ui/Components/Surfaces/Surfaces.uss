@@ -98,14 +98,19 @@
     --hand-shine: "none";
 }
 
-/* ----- Top bar: a round button at each end, the title in the bar (compact) or large under it; fade, glass band or over a picture ----- */
-.ts-topbar { --ts-topbar-fade: var(--ts-top-fade); padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
-.ts-topbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-topbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
-.ts-topbar--glass > .ts-topbar__fade, .ts-topbar--over-media > .ts-topbar__fade { display: none; }
-.ts-topbar--over-media { padding: 0; }
-.ts-style-balloons .ts-topbar--glass { border-bottom-width: 0; }
-.ts-style-balloons .ts-topbar--glass > .ts-frame {
+/* ----- Panel bar (MD-482): the Top bar form (a round button at each end, the title in the bar or large under it) or a row; gradient, opaque, glass band or over a picture ----- */
+.ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --ts-panelbar-fade-from: 0.9; padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.ts-panelbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-panelbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
+.ts-panelbar--glass > .ts-panelbar__fade, .ts-panelbar--over-media > .ts-panelbar__fade { display: none; }
+.ts-panelbar--over-media { padding: 0; }
+.ts-panelbar--opaque { background-color: var(--ts-panel); }
+.ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
+.ts-panelbar--row { padding: 0; }
+.ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-space-5); }
+.ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
+.ts-style-balloons .ts-panelbar--glass { border-bottom-width: 0; }
+.ts-style-balloons .ts-panelbar--glass > .ts-frame {
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-m";
@@ -115,11 +120,11 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-shine: "none";
 }
-.ts-topbar__bar { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
-.ts-topbar__gap { width: var(--ts-touch-target); flex-shrink: 0; }
-.ts-topbar__mid { flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ts-topbar__title { padding: 0 var(--ts-space-2); margin: 0; }
-.ts-topbar__title--none { display: none; }
+.ts-panelbar__bar { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
+.ts-panelbar__gap { width: var(--ts-touch-target); flex-shrink: 0; }
+.ts-panelbar__mid { flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-panelbar__title { padding: 0 var(--ts-space-2); margin: 0; }
+.ts-panelbar__title--none { display: none; }
 
 /* ----- Dialog: the scrim, then its panel centred: title, words, one or two buttons (side by side, or stacked) ----- */
 .ts-dialog__scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; padding: var(--ts-space-4); background-color: var(--ts-scrim); }

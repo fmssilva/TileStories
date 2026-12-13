@@ -44,7 +44,7 @@ namespace TileStories.Tests
             public TsStamp StampS, StampL, StampSlot;
             public TsSheet Sheet;
             public TsDialog Dialog;
-            public TsTopBar Compact;
+            public TsPanelBar Compact;
             public TsBadge Correct;
             public TsMediaFrame Media, MediaArch;
             public TsMaskedImage LookMasked;
@@ -146,7 +146,7 @@ namespace TileStories.Tests
             l.Dialog.Action("Keep going");
             l.Dialog.Stacked = true;
             dialogBox.Add(l.Dialog);
-            l.Compact = new TsTopBar("Ribeira Palace", "close", "settings", true, "glass");
+            l.Compact = new TsPanelBar("Ribeira Palace", "close", "settings", true, "glass");
             l.Correct = new TsBadge("Right", "correct");
             l.Media = new TsMediaFrame(null, "A caption");
             l.MediaArch = new TsMediaFrame(null, "", "arch");

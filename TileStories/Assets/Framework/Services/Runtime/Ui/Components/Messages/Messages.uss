@@ -137,6 +137,9 @@
 .ts-badge--tag > .ts-badge__words { color: var(--ts-ink); }
 .ts-badge--tag.ts-badge--glass { background-color: var(--ts-chrome-glass-hero); }
 .ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-on-scrim); }
+.ts-badge--soon { --ts-badge-soon-face: var(--ts-wall-mark); --ts-badge-soon-wash: var(--ts-tint-wash); border-width: 0; padding: var(--ts-space-1) var(--ts-space-3); }
+.ts-badge--soon > .ts-badge__check { display: flex; color: var(--ts-gold-ink); }
+.ts-badge--soon > .ts-badge__words { color: var(--ts-gold-ink); }
 /* Playful: a badge is a hand pill on its lip, on the face its form gives (a dot and a tag stay flat) */
 .ts-style-balloons .ts-badge--accent, .ts-style-balloons .ts-badge--soft, .ts-style-balloons .ts-badge--correct { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-badge--accent > .ts-frame, .ts-style-balloons .ts-badge--soft > .ts-frame, .ts-style-balloons .ts-badge--correct > .ts-frame {
