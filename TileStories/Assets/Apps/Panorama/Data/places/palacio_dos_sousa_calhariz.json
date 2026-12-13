@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "palacio_dos_sousa_calhariz",
+  "category": "residential",
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Palácio dos Sousa (Calhariz)"
+    },
+    {
+      "key": "pt",
+      "value": "Palácio dos Sousa (Calhariz)"
+    }
+  ],
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 141 · section-local cm: centre 314.3, 49.8; box x 309-319.6, y 46.7-52.9",
+  "position": {
+    "x": 13.173,
+    "y": -0.498
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1312.0,
+          "y": 46.7
+        },
+        {
+          "x": 1322.6,
+          "y": 46.7
+        },
+        {
+          "x": 1322.6,
+          "y": 52.9
+        },
+        {
+          "x": 1312.0,
+          "y": 52.9
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Sousa Palace (Calhariz)"
+  ],
+  "soon": true
+}

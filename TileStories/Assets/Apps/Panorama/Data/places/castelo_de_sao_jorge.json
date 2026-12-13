@@ -1,0 +1,976 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "castelo_de_sao_jorge",
+  "badge_category": "partial_damage",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "eyebrow",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Lisbon · 11th century to today"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisbon · 11th century to today"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisbon · 11th century to today"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisbon · 11th century to today"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisboa · do século XI até hoje"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisboa · do século XI até hoje"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisboa · do século XI até hoje"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisboa · do século XI até hoje"
+              }
+            ]
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "St George's Castle"
+              },
+              {
+                "key": "|fun",
+                "value": "St George's Castle"
+              },
+              {
+                "key": "|expert",
+                "value": "St George's Castle"
+              },
+              {
+                "key": "|fun",
+                "value": "St George's Castle"
+              },
+              {
+                "key": "|expert",
+                "value": "Castelo de São Jorge"
+              },
+              {
+                "key": "|fun",
+                "value": "Castelo de São Jorge"
+              },
+              {
+                "key": "|expert",
+                "value": "Castelo de São Jorge"
+              },
+              {
+                "key": "|fun",
+                "value": "Castelo de São Jorge"
+              }
+            ]
+          },
+          {
+            "key": "subtitle",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Medieval castle and royal palace"
+              },
+              {
+                "key": "|fun",
+                "value": "Medieval castle and royal palace"
+              },
+              {
+                "key": "|expert",
+                "value": "Medieval castle and royal palace"
+              },
+              {
+                "key": "|fun",
+                "value": "Medieval castle and royal palace"
+              },
+              {
+                "key": "|expert",
+                "value": "Castelo medieval e paço real"
+              },
+              {
+                "key": "|fun",
+                "value": "Castelo medieval e paço real"
+              },
+              {
+                "key": "|expert",
+                "value": "Castelo medieval e paço real"
+              },
+              {
+                "key": "|fun",
+                "value": "Castelo medieval e paço real"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_hero.jpg",
+            "key": "image"
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "image_parallax"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "In pictures"
+              },
+              {
+                "key": "|fun",
+                "value": "In pictures"
+              },
+              {
+                "key": "|expert",
+                "value": "In pictures"
+              },
+              {
+                "key": "|fun",
+                "value": "In pictures"
+              },
+              {
+                "key": "|expert",
+                "value": "Em imagens"
+              },
+              {
+                "key": "|fun",
+                "value": "Em imagens"
+              },
+              {
+                "key": "|expert",
+                "value": "Em imagens"
+              },
+              {
+                "key": "|fun",
+                "value": "Em imagens"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "jad99, CC BY-SA 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "to lobato, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "key": "|expert",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|expert",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "key": "|fun",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_2",
+        "kind": "gallery",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "The castle, then and now"
+              },
+              {
+                "key": "|fun",
+                "value": "The castle, then and now"
+              },
+              {
+                "key": "|expert",
+                "value": "The castle, then and now"
+              },
+              {
+                "key": "|fun",
+                "value": "The castle, then and now"
+              },
+              {
+                "key": "|expert",
+                "value": "O castelo, antes e agora"
+              },
+              {
+                "key": "|fun",
+                "value": "O castelo, antes e agora"
+              },
+              {
+                "key": "|expert",
+                "value": "O castelo, antes e agora"
+              },
+              {
+                "key": "|fun",
+                "value": "O castelo, antes e agora"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_then.jpg",
+            "key": "before"
+          },
+          {
+            "asset": "images/castle_now.jpg",
+            "key": "after"
+          },
+          {
+            "key": "before_label",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Before 1755"
+              },
+              {
+                "key": "|fun",
+                "value": "Before 1755"
+              },
+              {
+                "key": "|expert",
+                "value": "Before 1755"
+              },
+              {
+                "key": "|fun",
+                "value": "Before 1755"
+              },
+              {
+                "key": "|expert",
+                "value": "Antes de 1755"
+              },
+              {
+                "key": "|fun",
+                "value": "Antes de 1755"
+              },
+              {
+                "key": "|expert",
+                "value": "Antes de 1755"
+              },
+              {
+                "key": "|fun",
+                "value": "Antes de 1755"
+              }
+            ]
+          },
+          {
+            "key": "after_label",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Today"
+              },
+              {
+                "key": "|fun",
+                "value": "Today"
+              },
+              {
+                "key": "|expert",
+                "value": "Today"
+              },
+              {
+                "key": "|fun",
+                "value": "Today"
+              },
+              {
+                "key": "|expert",
+                "value": "Hoje"
+              },
+              {
+                "key": "|fun",
+                "value": "Hoje"
+              },
+              {
+                "key": "|expert",
+                "value": "Hoje"
+              },
+              {
+                "key": "|fun",
+                "value": "Hoje"
+              }
+            ]
+          }
+        ],
+        "key": "block_3",
+        "kind": "before_after",
+        "variant": "slider"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "On film"
+              },
+              {
+                "key": "|fun",
+                "value": "On film"
+              },
+              {
+                "key": "|expert",
+                "value": "On film"
+              },
+              {
+                "key": "|fun",
+                "value": "On film"
+              },
+              {
+                "key": "|expert",
+                "value": "Em vídeo"
+              },
+              {
+                "key": "|fun",
+                "value": "Em vídeo"
+              },
+              {
+                "key": "|expert",
+                "value": "Em vídeo"
+              },
+              {
+                "key": "|fun",
+                "value": "Em vídeo"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "clip"
+          },
+          {
+            "asset": "video/lisbon_square_castle_poster.jpg",
+            "key": "poster"
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.vtt",
+            "asset_by_language": [
+              {
+                "value": "video/lisbon_square_castle_55s_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisboa, a praça e o castelo"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisboa, a praça e o castelo"
+              },
+              {
+                "key": "|expert",
+                "value": "Lisboa, a praça e o castelo"
+              },
+              {
+                "key": "|fun",
+                "value": "Lisboa, a praça e o castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_4",
+        "kind": "video",
+        "variant": "inline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Listen"
+              },
+              {
+                "key": "|fun",
+                "value": "Listen"
+              },
+              {
+                "key": "|expert",
+                "value": "Listen"
+              },
+              {
+                "key": "|fun",
+                "value": "Listen"
+              },
+              {
+                "key": "|expert",
+                "value": "Ouça"
+              },
+              {
+                "key": "|fun",
+                "value": "Ouça"
+              },
+              {
+                "key": "|expert",
+                "value": "Ouça"
+              },
+              {
+                "key": "|fun",
+                "value": "Ouça"
+              }
+            ]
+          },
+          {
+            "asset": "audio/guide_castle_en.mp3",
+            "asset_by_language": [
+              {
+                "value": "audio/guide_castle_pt.mp3"
+              }
+            ],
+            "key": "clip"
+          },
+          {
+            "asset": "audio/guide_castle_en.vtt",
+            "asset_by_language": [
+              {
+                "value": "audio/guide_castle_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "key": "|fun",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "key": "|expert",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "key": "|fun",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "key": "|expert",
+                "value": "Visita guiada ao castelo"
+              },
+              {
+                "key": "|fun",
+                "value": "Visita guiada ao castelo"
+              },
+              {
+                "key": "|expert",
+                "value": "Visita guiada ao castelo"
+              },
+              {
+                "key": "|fun",
+                "value": "Visita guiada ao castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_5",
+        "kind": "audio_guide",
+        "variant": "player"
+      },
+      {
+        "display": "takeover",
+        "fields": [
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "key": "|expert",
+                "value": "The stone arch"
+              },
+              {
+                "key": "|fun",
+                "value": "The stone arch"
+              },
+              {
+                "key": "|expert",
+                "value": "The stone arch"
+              },
+              {
+                "key": "|fun",
+                "value": "The stone arch"
+              },
+              {
+                "key": "|expert",
+                "value": "O arco de pedra"
+              },
+              {
+                "key": "|fun",
+                "value": "O arco de pedra"
+              },
+              {
+                "key": "|expert",
+                "value": "O arco de pedra"
+              },
+              {
+                "key": "|fun",
+                "value": "O arco de pedra"
+              }
+            ]
+          }
+        ],
+        "key": "block_6",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "asset": "default:tiled_room_360",
+            "key": "panorama"
+          }
+        ],
+        "key": "block_7",
+        "kind": "panorama_360",
+        "variant": "drag"
+      }
+    ],
+    "last_block_number": 7
+  },
+  "category": "military",
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "media": {
+    "items": [
+      "m_castelo_de_sao_jorge_1",
+      "m_castelo_de_sao_jorge_2",
+      "m_castelo_de_sao_jorge_3",
+      "m_castelo_de_sao_jorge_4",
+      "m_castelo_de_sao_jorge_5",
+      "m_castelo_de_sao_jorge_6",
+      "m_castelo_de_sao_jorge_7",
+      "m_castelo_de_sao_jorge_8",
+      "m_castelo_de_sao_jorge_9"
+    ]
+  },
+  "name": [
+    {
+      "key": "en",
+      "value": "Castelo de S. Jorge e Paço da Alcáçova"
+    },
+    {
+      "key": "pt",
+      "value": "Castelo de S. Jorge e Paço da Alcáçova"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 104 · face-local cm: centre 29.2, 6.2; box x 8.1-50.2, y 0.1-12.4 · sheet L1-C1 · 1755 badge: sourced · same id as the kit's places/ file: merge, do not duplicate · history: Walls gravely damaged in 1755, rebuilt in the 1940s; the Alcáçova royal palace severely damaged.",
+  "position": {
+    "x": 19.491,
+    "y": -0.062
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1928.0,
+          "y": 0.1
+        },
+        {
+          "x": 1970.3,
+          "y": 0.1
+        },
+        {
+          "x": 1970.3,
+          "y": 12.4
+        },
+        {
+          "x": 1928.0,
+          "y": 12.4
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "St George's Castle and the Alcáçova Palace",
+    "São Jorge Castle and the Alcáçova Palace"
+  ],
+  "status_level_key": "partial_damage",
+  "summary": [
+    {
+      "key": "en",
+      "value": "Lisbon's castle on its highest hill, with the Alcáçova royal palace inside its walls."
+    },
+    {
+      "key": "pt",
+      "value": "Lisbon's castle on its highest hill, with the Alcáçova royal palace inside its walls."
+    }
+  ],
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "St George's Castle"
+      },
+      {
+        "key": "pt",
+        "value": "o Castelo de São Jorge"
+      }
+    ],
+    "state": "altered"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "convento_de_sao_jose_de_ribamar",
+  "category": "religious",
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Convento de São José de Ribamar"
+    },
+    {
+      "key": "pt",
+      "value": "Convento de São José de Ribamar"
+    }
+  ],
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 69 · section-local cm: centre 31.2, 48.9; box x 0-68.3, y 29.5-68.3 · cut by the print's edge (partial)",
+  "position": {
+    "x": 2.434,
+    "y": -0.489
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 212.2,
+          "y": 29.5
+        },
+        {
+          "x": 280.5,
+          "y": 29.5
+        },
+        {
+          "x": 280.5,
+          "y": 68.3
+        },
+        {
+          "x": 212.2,
+          "y": 68.3
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Convent of São José de Ribamar"
+  ],
+  "soon": true
+}

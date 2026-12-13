@@ -25,6 +25,9 @@ namespace TileStories.Data
         // wrong distance"). 0 = not measured: the length is the plane's own (w x cm_per_unit)
         public bool scale_verified;
         public float measured_m;
+
+        // The wall's faces (WallFace): the dev wall's prints, the U's three arms; empty = one flat wall
+        public List<WallFace> faces = new();
     }
 
     // One face of the wall (wall.json faces[], 3.1.2; _6.0 decision 6: "one wall with a developed x and faces[]"). A face is one flat

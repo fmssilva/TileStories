@@ -42,7 +42,7 @@ namespace TileStories.Editor
             var pois = config?.pois ?? new List<POIData>();
             if (units == null || units.Width <= 0) return new List<WallPlaceFacts>();
             return pois.Where(p => p != null).Select(p => new WallPlaceFacts(p.id, units.ToUnits((p.position?.x ?? 0f) * 100.0),
-                units.ToUnits(-(p.position?.y ?? 0f) * 100.0), p.card?.blocks?.Count > 0, false, EditorNames.Poi(pois, p))).ToList();
+                units.ToUnits(-(p.position?.y ?? 0f) * 100.0), p.card?.blocks?.Count > 0, p.soon, EditorNames.Poi(pois, p))).ToList();
         }
     }
 }

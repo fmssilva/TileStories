@@ -808,3 +808,37 @@ TileStories/Assets/Framework/Media/Tests	Media's tests (the test assemblies by .
 TileStories/Assets/Framework/Media/Tests/EditMode	the record, the kit files and a place's set as data (TileStories.Editor.Tests by .asmref)
 TileStories/Assets/Framework/Media/Tests/PlayMode	MediaService on the real wall (TileStories.Tests.Runtime by .asmref)
 TileStories/Assets/Framework/Card/Runtime/Rules/Show	pure rules of the card's show targets: a picture's named details (RegionLookupRule, RegionRectRule)
+TileStories/Assets/Apps/Panorama	the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three posters on a plane wall; Editor only
+TileStories/Assets/Apps/Panorama/Content	the dev wall's Editor-only pictures (local, not committed: ask before LFS)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall	the whole-wall tiles and the posters' face pictures, drawn by WallPrintsBackdrop (import: full size, Clamp, mips, HQ)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/Faces	one picture per printed face (face_<face id>.png), the poster as printed
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/Tiles	the whole wall in 7 tiles; panorama_manifest.json gives each one's x range (cm)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_overview_16384.png	the whole wall at 16384 px wide, for an overview
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_manifest.json	the tiles' files and x ranges (cm), read by WallPrintsBackdrop
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_site_hotspots_panelframe.json	the research's site hotspots in panel cm (source of the drafted places)
+TileStories/Assets/Apps/Panorama/Data	the dev wall's authored data, written by tools/import_printed_wall.py, then one WallDataStore load + Save
+TileStories/Assets/Apps/Panorama/Data/card.json	the card's container (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/markers.json	LivingRoom's marker config plus the Panorama sizes 9/7/6/5/4 cm, the squares_landscape category and Portuguese labels
+TileStories/Assets/Apps/Panorama/Data/wall.json	the wall's identity, media path Panorama/CardMedia, plane (cm) with its three faces, place_order west to east
+TileStories/Assets/Apps/Panorama/Data/media	the Castelo's draft media records (one per kind)
+TileStories/Assets/Apps/Panorama/Data/media/*.json	one media record of the Castelo de Sao Jorge (draft media; files under Editor/Resources)
+TileStories/Assets/Apps/Panorama/Data/places	the 26 printed places and the kit's other 10 (36; the 10 shared ids merged)
+TileStories/Assets/Apps/Panorama/Data/places/*.json	one place (id = file name); position in metres from the left end, y up
+TileStories/Assets/Apps/Panorama/Data/words	the wall's word files (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/words/*.json	a word file (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/zones	the three printed sections (one per poster)
+TileStories/Assets/Apps/Panorama/Data/zones/*.json	one printed section: its band in panel cm
+TileStories/Assets/Apps/Panorama/Dev	the dev scene; never in Build Settings
+TileStories/Assets/Apps/Panorama/Dev/PanoramaDevScene.unity	LivingRoomScene's copy on the Panorama wall (no Immersal map) with WallPrintsBackdrop standing at a poster: fake AR in the Editor
+TileStories/Assets/Apps/Panorama/Editor	Editor-only assets of the dev wall
+TileStories/Assets/Apps/Panorama/Editor/Resources	Resources inside an Editor folder: loadable in the Editor, never in a build
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama	the wall's Resources root by name
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia	the Castelo's draft media (copies of LivingRoom's castle files; local, not committed)
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/audio	the castle narration EN/PT and captions
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/images	the castle pictures (hero wide, gallery_3 tall, then and now)
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/video	the 55 s castle video, its poster and captions
+TileStories/Assets/Apps/Panorama/Tests	the dev wall's tests (Panorama category)
+TileStories/Assets/Apps/Panorama/Tests/EditMode	data, face-cm mapping, markers, media records; device-build guard
+TileStories/Assets/Apps/Panorama/Tests/EditMode/TileStories.Panorama.Editor.Tests.asmdef	the dev wall's EditMode tests
+TileStories/Assets/Apps/Panorama/Tests/PlayMode	the dev scene's prints and the Castelo's media
+TileStories/Assets/Apps/Panorama/Tests/PlayMode/TileStories.Panorama.Tests.asmdef	the dev wall's PlayMode tests

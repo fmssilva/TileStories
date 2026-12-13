@@ -1,0 +1,72 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_castelo_de_sao_jorge_6",
+  "chapters": [
+    {
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The hill"
+        },
+        {
+          "key": "en|fun",
+          "value": "The hill"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A colina"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A colina"
+        }
+      ]
+    },
+    {
+      "at": 14.6,
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "Before Portugal"
+        },
+        {
+          "key": "en|fun",
+          "value": "Before Portugal"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Antes de Portugal"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Antes de Portugal"
+        }
+      ]
+    },
+    {
+      "at": 29.9,
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The first king"
+        },
+        {
+          "key": "en|fun",
+          "value": "The first king"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O primeiro rei"
+        },
+        {
+          "key": "pt|fun",
+          "value": "O primeiro rei"
+        }
+      ]
+    }
+  ],
+  "file": "audio/guide_castle_en.mp3",
+  "kind": "audio",
+  "name": "Audio guide with chapters"
+}

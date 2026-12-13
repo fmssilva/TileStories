@@ -1,0 +1,77 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "palacio_de_santos",
+  "badge_category": "unknown_damage",
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Palácio dos Condes de Vila Nova de Portimão (Marq. de Abrantes)"
+    },
+    {
+      "key": "pt",
+      "value": "Palácio dos Condes de Vila Nova de Portimão (Marq. de Abrantes)"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 35 · face-local cm: centre 72.9, 65.6; box x 65.1-80.7, y 62.2-69.0 · sheet L3-C2 · 1755 badge: TO RESEARCH · history: French Embassy: property of the French government since 1909.",
+  "position": {
+    "x": 9.671,
+    "y": -0.656
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 959.3,
+          "y": 62.2
+        },
+        {
+          "x": 974.9,
+          "y": 62.2
+        },
+        {
+          "x": 974.9,
+          "y": 69.0
+        },
+        {
+          "x": 959.3,
+          "y": 69.0
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Palace of the Marquises of Abrantes (Palácio de Santos)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "The palace of the Marquises of Abrantes; the French Embassy today."
+    },
+    {
+      "key": "pt",
+      "value": "The palace of the Marquises of Abrantes; the French Embassy today."
+    }
+  ],
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "the French Embassy (Palácio de Santos)"
+      },
+      {
+        "key": "pt",
+        "value": "a Embaixada de França (Palácio de Santos)"
+      }
+    ],
+    "state": "standing"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_castelo_de_sao_jorge_3",
+  "file": "images/castle_then.jpg",
+  "name": "Then: the castle on the Panorama",
+  "then_now": {
+    "now": "m_castelo_de_sao_jorge_4"
+  },
+  "when": [
+    {
+      "from": "1700",
+      "to": "1755"
+    }
+  ]
+}

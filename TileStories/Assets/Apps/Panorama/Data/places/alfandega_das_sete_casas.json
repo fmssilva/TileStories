@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "alfandega_das_sete_casas",
+  "category": "economic",
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Alfândega das Sete Casas"
+    },
+    {
+      "key": "pt",
+      "value": "Alfândega das Sete Casas"
+    }
+  ],
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 114 · section-local cm: centre 315.9, 77.9; box x 299-332.9, y 70.4-85.5",
+  "position": {
+    "x": 20.236,
+    "y": -0.779
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 2006.7,
+          "y": 70.4
+        },
+        {
+          "x": 2040.6,
+          "y": 70.4
+        },
+        {
+          "x": 2040.6,
+          "y": 85.5
+        },
+        {
+          "x": 2006.7,
+          "y": 85.5
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "The Seven Houses Customs House"
+  ],
+  "soon": true
+}

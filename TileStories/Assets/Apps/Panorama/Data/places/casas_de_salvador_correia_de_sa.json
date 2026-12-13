@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "casas_de_salvador_correia_de_sa",
+  "category": "residential",
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Casas de Salvador Correia de Sá e Benevides"
+    },
+    {
+      "key": "pt",
+      "value": "Casas de Salvador Correia de Sá e Benevides"
+    }
+  ],
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 159 · section-local cm: centre 236.3, 72.7; box x 224-248.6, y 69.1-76.2",
+  "position": {
+    "x": 12.393,
+    "y": -0.727
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1227.0,
+          "y": 69.1
+        },
+        {
+          "x": 1251.6,
+          "y": 69.1
+        },
+        {
+          "x": 1251.6,
+          "y": 76.2
+        },
+        {
+          "x": 1227.0,
+          "y": 76.2
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Houses of Salvador Correia de Sá e Benevides"
+  ],
+  "soon": true
+}

@@ -1,0 +1,77 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "mosteiro_de_sao_bento_da_saude",
+  "badge_category": "partial_damage",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "name": [
+    {
+      "key": "en",
+      "value": "Mosteiro de São Bento da Saúde"
+    },
+    {
+      "key": "pt",
+      "value": "Mosteiro de São Bento da Saúde"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 66 · face-local cm: centre 169.7, 54.7; box x 155.0-184.3, y 44.4-65.0 · sheet L2-C5 · 1755 badge: sourced · same id as the kit's places/ file: merge, do not duplicate · history: Extensive damage in 1755; the seat of Portugal's parliament since 1834 (today the Assembleia da República).",
+  "position": {
+    "x": 10.639,
+    "y": -0.547
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1049.2,
+          "y": 44.4
+        },
+        {
+          "x": 1078.5,
+          "y": 44.4
+        },
+        {
+          "x": 1078.5,
+          "y": 65.0
+        },
+        {
+          "x": 1049.2,
+          "y": 65.0
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Monastery of São Bento da Saúde",
+    "São Bento da Saúde Monastery"
+  ],
+  "soon": true,
+  "status_level_key": "partial_damage",
+  "summary": [
+    {
+      "key": "en",
+      "value": "The Benedictine monastery that became Portugal's parliament in 1834."
+    },
+    {
+      "key": "pt",
+      "value": "The Benedictine monastery that became Portugal's parliament in 1834."
+    }
+  ],
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "the Assembleia da República (São Bento Palace)"
+      },
+      {
+        "key": "pt",
+        "value": "a Assembleia da República (Palácio de São Bento)"
+      }
+    ],
+    "state": "altered"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "convento_do_bom_sucesso",
+  "badge_category": "unknown_damage",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Convento de N. Sra. do Bom Sucesso"
+    },
+    {
+      "key": "pt",
+      "value": "Convento de N. Sra. do Bom Sucesso"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 63 · face-local cm: centre 107.8, 66.0; box x 96.5-119.0, y 60.1-72.0 · sheet L3-C3 · 1755 badge: TO RESEARCH · same id as the kit's places/ file: merge, do not duplicate",
+  "position": {
+    "x": 4.116,
+    "y": -0.66
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 400.4,
+          "y": 60.1
+        },
+        {
+          "x": 422.9,
+          "y": 60.1
+        },
+        {
+          "x": 422.9,
+          "y": 72.0
+        },
+        {
+          "x": 400.4,
+          "y": 72.0
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Convent of N. Sra. do Bom Sucesso",
+    "Convent of Our Lady of Bom Sucesso"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "The convent of Nossa Senhora do Bom Sucesso, with its domed church."
+    },
+    {
+      "key": "pt",
+      "value": "The convent of Nossa Senhora do Bom Sucesso, with its domed church."
+    }
+  ]
+}

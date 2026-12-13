@@ -1,0 +1,76 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "conceicao_velha",
+  "badge_category": "destroyed",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Igreja da Conceição Velha"
+    },
+    {
+      "key": "pt",
+      "value": "Igreja da Conceição Velha"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 88 · face-local cm: centre 93.0, 49.4; box x 80.1-106.0, y 42.4-56.4 · sheet L2-C3 · 1755 badge: sourced · history: Almost completely destroyed in 1755; only the Manueline portal survived, reused in the rebuilt church.",
+  "position": {
+    "x": 20.133,
+    "y": -0.494
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 2000.3,
+          "y": 42.4
+        },
+        {
+          "x": 2026.3,
+          "y": 42.4
+        },
+        {
+          "x": 2026.3,
+          "y": 56.4
+        },
+        {
+          "x": 2000.3,
+          "y": 56.4
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Church of Conceição Velha"
+  ],
+  "soon": true,
+  "status_level_key": "destroyed",
+  "summary": [
+    {
+      "key": "en",
+      "value": "A Manueline church by the river; its portal is the part that survived 1755."
+    },
+    {
+      "key": "pt",
+      "value": "A Manueline church by the river; its portal is the part that survived 1755."
+    }
+  ],
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "the Church of Conceição Velha"
+      },
+      {
+        "key": "pt",
+        "value": "a Igreja da Conceição Velha"
+      }
+    ],
+    "state": "altered"
+  }
+}

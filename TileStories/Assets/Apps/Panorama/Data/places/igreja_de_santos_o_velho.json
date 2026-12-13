@@ -1,0 +1,64 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "igreja_de_santos_o_velho",
+  "badge_category": "unknown_damage",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Igreja de Santos-o-Velho"
+    },
+    {
+      "key": "pt",
+      "value": "Igreja de Santos-o-Velho"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 98 · face-local cm: centre 60.5, 60.2; box x 53.9-67.0, y 54.9-65.6 · sheet L3-C2 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 9.547,
+    "y": -0.602
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 948.1,
+          "y": 54.9
+        },
+        {
+          "x": 961.2,
+          "y": 54.9
+        },
+        {
+          "x": 961.2,
+          "y": 65.6
+        },
+        {
+          "x": 948.1,
+          "y": 65.6
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Church of Santos-o-Velho"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "The church of Santos-o-Velho."
+    },
+    {
+      "key": "pt",
+      "value": "The church of Santos-o-Velho."
+    }
+  ]
+}

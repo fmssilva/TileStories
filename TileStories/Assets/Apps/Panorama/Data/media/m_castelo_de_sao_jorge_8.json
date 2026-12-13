@@ -1,0 +1,28 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_castelo_de_sao_jorge_8",
+  "file": "default:tiled_room_360",
+  "kind": "panorama",
+  "name": "360 stand-in: a tiled room",
+  "panorama": {
+    "name": [
+      {
+        "key": "en|expert",
+        "value": "The tiled room"
+      },
+      {
+        "key": "en|fun",
+        "value": "The tiled room"
+      },
+      {
+        "key": "pt|expert",
+        "value": "A sala de azulejos"
+      },
+      {
+        "key": "pt|fun",
+        "value": "A sala de azulejos"
+      }
+    ]
+  }
+}

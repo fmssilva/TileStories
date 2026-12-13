@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "baluarte_da_porta_do_po",
+  "category": "military",
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Baluarte da Porta do Pó"
+    },
+    {
+      "key": "pt",
+      "value": "Baluarte da Porta do Pó"
+    }
+  ],
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 169 · section-local cm: centre 146.9, 94.9; box x 130.1-163.7, y 86.5-103.3",
+  "position": {
+    "x": 11.499,
+    "y": -0.949
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1133.1,
+          "y": 86.5
+        },
+        {
+          "x": 1166.7,
+          "y": 86.5
+        },
+        {
+          "x": 1166.7,
+          "y": 103.3
+        },
+        {
+          "x": 1133.1,
+          "y": 103.3
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Porta do Pó Bastion"
+  ],
+  "soon": true
+}

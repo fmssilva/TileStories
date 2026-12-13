@@ -1,0 +1,345 @@
+{
+  "format": "markers",
+  "version": 4,
+  "badge_categories": [
+    {
+      "color_hex": "#67FF90",
+      "details": "No visible damage -- building appears complete and maintained.",
+      "icon_key": "IconIntact",
+      "key": "intact",
+      "label": [
+        {
+          "key": "en",
+          "value": "Intact"
+        },
+        {
+          "key": "pt",
+          "value": "Intacto"
+        }
+      ]
+    },
+    {
+      "color_hex": "#FFFF9B",
+      "details": "Visible damage but structure largely standing.",
+      "icon_key": "IconPartialDamage",
+      "key": "partial_damage",
+      "label": [
+        {
+          "key": "en",
+          "value": "Partial Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Danos parciais"
+        }
+      ]
+    },
+    {
+      "color_hex": "#D97079",
+      "details": "Severely damaged or collapsed -- little original structure remains.",
+      "icon_key": "IconDestroyed",
+      "key": "destroyed",
+      "label": [
+        {
+          "key": "en",
+          "value": "Destroyed"
+        },
+        {
+          "key": "pt",
+          "value": "Destruído"
+        }
+      ]
+    },
+    {
+      "color_hex": "#71717A",
+      "details": "Damage state not assessed or data unavailable.",
+      "icon_key": "IconUnknownDamage",
+      "key": "unknown_damage",
+      "label": [
+        {
+          "key": "en",
+          "value": "Unknown Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Danos por saber"
+        }
+      ]
+    }
+  ],
+  "badge_shape": "circle",
+  "category_styles": [
+    {
+      "color_hex": "#FFC786",
+      "details": "Royal & Government buildings",
+      "icon_key": "IconRoyal&Government",
+      "key": "royal_government",
+      "label": [
+        {
+          "key": "en",
+          "value": "Royal Government"
+        },
+        {
+          "key": "pt",
+          "value": "Governo Real"
+        }
+      ],
+      "symbol": "crown"
+    },
+    {
+      "color_hex": "#CB80FF",
+      "details": "Sacred Architecture (includes christian, jew, muslim and pagan)",
+      "icon_key": "IconReligious",
+      "key": "religious",
+      "label": [
+        {
+          "key": "en",
+          "value": "Religious"
+        },
+        {
+          "key": "pt",
+          "value": "Religioso"
+        }
+      ],
+      "symbol": "church"
+    },
+    {
+      "color_hex": "#B44848",
+      "details": "Defense & Fortifications",
+      "icon_key": "IconMilitary",
+      "key": "military",
+      "label": [
+        {
+          "key": "en",
+          "value": "Military"
+        },
+        {
+          "key": "pt",
+          "value": "Militar"
+        }
+      ],
+      "symbol": "tower"
+    },
+    {
+      "color_hex": "#FF9FFC",
+      "details": "Noble & Private Housing",
+      "icon_key": "IconNobel&PrivateResidence",
+      "key": "residential",
+      "label": [
+        {
+          "key": "en",
+          "value": "Residential"
+        },
+        {
+          "key": "pt",
+          "value": "Residencial"
+        }
+      ],
+      "symbol": "home"
+    },
+    {
+      "color_hex": "#8F5E48",
+      "details": "Trade, Industry & Harbor",
+      "icon_key": "IconIndustry&Trade",
+      "key": "economic",
+      "label": [
+        {
+          "key": "en",
+          "value": "Economic"
+        },
+        {
+          "key": "pt",
+          "value": "Económico"
+        }
+      ],
+      "symbol": "anchor"
+    },
+    {
+      "color_hex": "#9DDEFF",
+      "details": "Public Utilities & Works",
+      "icon_key": "IconInfrastructures",
+      "key": "infrastructure",
+      "label": [
+        {
+          "key": "en",
+          "value": "Infrastructure"
+        },
+        {
+          "key": "pt",
+          "value": "Infraestrutura"
+        }
+      ],
+      "symbol": "bridge"
+    },
+    {
+      "color_hex": "#78C878",
+      "details": "Squares, quays, crosses and arches: open spaces and landmarks",
+      "icon_key": "IconAnchor",
+      "key": "squares_landscape",
+      "label": [
+        {
+          "key": "en",
+          "value": "Squares & landmarks"
+        },
+        {
+          "key": "pt",
+          "value": "Praças e marcos"
+        }
+      ],
+      "symbol": "anchor"
+    }
+  ],
+  "effect_defaults": {},
+  "hierarchy_levels": [
+    {
+      "halo_effect": "halo_ring",
+      "key": "level_1",
+      "level_name": "Hub",
+      "priority": 1,
+      "pulse": true,
+      "reveal_duration_s": 0.5,
+      "ripple_effect": "ripple_discs",
+      "rotate_contour": true,
+      "show_label": true,
+      "size_cm": 9.0
+    },
+    {
+      "halo_effect": "halo_ring",
+      "key": "level_2",
+      "level_name": "2",
+      "priority": 2,
+      "pulse": true,
+      "reveal_delay_s": 0.2,
+      "reveal_duration_s": 0.4,
+      "ripple_effect": "ripple_discs",
+      "rotate_contour": true,
+      "size_cm": 7.0
+    },
+    {
+      "halo_effect": "halo_disc",
+      "key": "level_3",
+      "level_name": "3",
+      "priority": 3,
+      "pulse": true,
+      "reveal_delay_s": 0.5,
+      "reveal_duration_s": 0.35,
+      "ripple_effect": "ripple_rings",
+      "rotate_contour": true,
+      "size_cm": 6.0
+    },
+    {
+      "halo_effect": "halo_disc",
+      "key": "level_4",
+      "level_name": "4",
+      "priority": 4,
+      "pulse": true,
+      "reveal_delay_s": 0.8,
+      "reveal_duration_s": 0.3,
+      "rotate_contour": true,
+      "size_cm": 5.0
+    },
+    {
+      "halo_effect": "beacon",
+      "key": "level_5",
+      "level_name": "5",
+      "priority": 5,
+      "pulse": true,
+      "reveal_delay_s": 1.0,
+      "reveal_duration_s": 0.25,
+      "rotate_contour": true,
+      "size_cm": 4.0
+    }
+  ],
+  "label_font_key": "oswald_bold",
+  "label_font_size_ratio": 0.311,
+  "label_gap_ratio": 0.272,
+  "marker_outline_mode": "uniform",
+  "orientation_settings": {
+    "badge_vertical_alignment_mode": "screen_up",
+    "cluster_vertical_alignment_mode": "screen_up",
+    "facing_mode": "wall_fixed",
+    "label_vertical_alignment_mode": "screen_up"
+  },
+  "outline_levels": [
+    {
+      "details": "No visible damage -- structure appears complete and maintained.",
+      "key": "intact",
+      "label": [
+        {
+          "key": "en",
+          "value": "Intact"
+        },
+        {
+          "key": "pt",
+          "value": "Intacto"
+        }
+      ],
+      "line_style": "solid"
+    },
+    {
+      "details": "Minor to moderate damage -- small cracks or chips.",
+      "key": "partial_damage",
+      "label": [
+        {
+          "key": "en",
+          "value": "Partial Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Danos parciais"
+        }
+      ],
+      "line_style": "dash_long",
+      "pct": 20.0
+    },
+    {
+      "details": "Severely damaged or collapsed -- little original structure remains.",
+      "key": "destroyed",
+      "label": [
+        {
+          "key": "en",
+          "value": "Destroyed"
+        },
+        {
+          "key": "pt",
+          "value": "Destruído"
+        }
+      ],
+      "line_style": "dash_short",
+      "pct": 100.0
+    },
+    {
+      "details": "Gone -- nothing of the building stands today.",
+      "key": "lost",
+      "label": [
+        {
+          "key": "en",
+          "value": "Lost"
+        },
+        {
+          "key": "pt",
+          "value": "Perdido"
+        }
+      ],
+      "line_style": "dash_short",
+      "pct": 100.0
+    },
+    {
+      "color_hex": "#71717A",
+      "details": "Damage state not assessed or data unavailable.",
+      "key": "unknown",
+      "label": [
+        {
+          "key": "en",
+          "value": "Unknown"
+        },
+        {
+          "key": "pt",
+          "value": "Por saber"
+        }
+      ],
+      "line_style": "dotted",
+      "pct": 100.0
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_castelo_de_sao_jorge_1",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The castle's towers and walls on the hill."
+    },
+    {
+      "key": "en|fun",
+      "value": "The castle's towers and walls on the hill."
+    },
+    {
+      "key": "pt|expert",
+      "value": "As torres e as muralhas do castelo na colina."
+    },
+    {
+      "key": "pt|fun",
+      "value": "As torres e as muralhas do castelo na colina."
+    }
+  ],
+  "file": "images/castle_hero.jpg",
+  "name": "Wide photo: towers and walls",
+  "regions": [
+    {
+      "id": "d1a0001",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The Cathedral below"
+        },
+        {
+          "key": "en|fun",
+          "value": "The Cathedral below"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A Sé, lá em baixo"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A Sé, lá em baixo"
+        }
+      ],
+      "opens": "poi:se_de_lisboa",
+      "rect": [
+        0.62,
+        0.55,
+        0.2,
+        0.3
+      ]
+    },
+    {
+      "id": "d1a0002",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "See it on film"
+        },
+        {
+          "key": "en|fun",
+          "value": "See it on film"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Ver em vídeo"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Ver em vídeo"
+        }
+      ],
+      "opens": "poi:castelo_de_sao_jorge/m:m_castelo_de_sao_jorge_5",
+      "rect": [
+        0.2,
+        0.2,
+        0.25,
+        0.3
+      ]
+    }
+  ]
+}

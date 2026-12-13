@@ -14,10 +14,10 @@ It is a hand-off, not a plan: the Architect decides the block that uses it.
 ## 2 · Where the files are
 | Path (under `TileStories/`) | Git | What |
 |---|---|---|
-| `Assets/Apps/LivingRoom/Content/PanoramaWall/Tiles/panorama_panel_NN_x<a>-<b>cm.png` | **untracked**, LFS by `.gitattributes` (`*.png`) | 7 textures, 8,192 × 2,508 px (the 7th 3,460), 265 MB in total. Together 52,612 × 2,508 px = 2,391.5 × 114 cm |
-| `Assets/Apps/LivingRoom/Content/PanoramaWall/panorama_overview_16384.png` | untracked, LFS | The same wall in one texture, 16,384 × 781 px (6.85 px/cm) |
-| `Assets/Apps/LivingRoom/Content/PanoramaWall/panorama_manifest.json` | untracked | Frame, px size, each tile's `px` and `x_cm` range |
-| `Assets/Apps/LivingRoom/Content/PanoramaWall/panorama_site_hotspots_panelframe.json` | untracked | The site's 150 monuments: `bbox_cm`, `center_cm`, `polygon_cm` in the panel frame. Reference only: the app's places are the kit's |
+| `Assets/Apps/Panorama/Content/PanoramaWall/Tiles/panorama_panel_NN_x<a>-<b>cm.png` | **untracked**, LFS by `.gitattributes` (`*.png`) | 7 textures, 8,192 × 2,508 px (the 7th 3,460), 265 MB in total. Together 52,612 × 2,508 px = 2,391.5 × 114 cm |
+| `Assets/Apps/Panorama/Content/PanoramaWall/panorama_overview_16384.png` | untracked, LFS | The same wall in one texture, 16,384 × 781 px (6.85 px/cm) |
+| `Assets/Apps/Panorama/Content/PanoramaWall/panorama_manifest.json` | untracked | Frame, px size, each tile's `px` and `x_cm` range |
+| `Assets/Apps/Panorama/Content/PanoramaWall/panorama_site_hotspots_panelframe.json` | untracked | The site's 150 monuments: `bbox_cm`, `center_cm`, `polygon_cm` in the panel frame. Reference only: the app's places are the kit's |
 | `SourceMedia/Panorama/wall_full/` | ignored (`/SourceMedia/`) | The masters: `raw/panorama_raw_51500x2603.png` (the site's image, lossless, 240 MB), the same tiles, overview and JSON, `preview_1-8.jpg`, `README.md`, `tools/rectify_full.py` |
 
 - **Not committed.** The `Assets/` copies have no `.meta` yet, so Unity creates them on its next import. Committing is the developer's call: about 293 MB of LFS, well inside GitHub Free's 10 GiB.

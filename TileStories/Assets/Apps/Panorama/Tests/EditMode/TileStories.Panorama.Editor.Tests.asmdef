@@ -1,0 +1,25 @@
+{
+    "name": "TileStories.Panorama.Editor.Tests",
+    "rootNamespace": "TileStories.Panorama.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "TileStories.Editor",
+        "TileStories.DevTools",
+        "TileStories.Media",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

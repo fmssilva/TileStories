@@ -193,7 +193,7 @@ namespace TileStories.Editor.Tests
         {
             "BadgeCategoryEntry.details", "BlockKindSetting.details", "CardSettings.block_templates", "CategoryStyleEntry.details",
             "HierarchyLevelEntry.details", "LodBandEntry.details", "OutlineLevelEntry.details", "POICardData.last_block_number",
-            "SearchFieldDefinition.details",
+            "POIData.note", "SearchFieldDefinition.details",
         };
 
         [Test]

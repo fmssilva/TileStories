@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "armazens_da_companhia_geral_do_comercio",
+  "category": "economic",
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Armazéns da Junta da Comp.ª Geral do Comércio"
+    },
+    {
+      "key": "pt",
+      "value": "Armazéns da Junta da Comp.ª Geral do Comércio"
+    }
+  ],
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 115 · section-local cm: centre 272.1, 100.1; box x 225.7-318.4, y 87.3-112.9",
+  "position": {
+    "x": 12.751,
+    "y": -1.001
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1228.7,
+          "y": 87.3
+        },
+        {
+          "x": 1321.4,
+          "y": 87.3
+        },
+        {
+          "x": 1321.4,
+          "y": 112.9
+        },
+        {
+          "x": 1228.7,
+          "y": 112.9
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Warehouses of the General Trade Company"
+  ],
+  "soon": true
+}

@@ -1,0 +1,65 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "terreiro_do_trigo",
+  "badge_category": "unknown_damage",
+  "category": "squares_landscape",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Terreiro do Trigo"
+    },
+    {
+      "key": "pt",
+      "value": "Terreiro do Trigo"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 127 · face-local cm: centre 94.5, 63.2; box x 81.8-107.2, y 60.0-66.5 · sheet L3-C3 · 1755 badge: TO RESEARCH · same id as the kit's places/ file: merge, do not duplicate",
+  "position": {
+    "x": 20.147,
+    "y": -0.632
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 2002.0,
+          "y": 60.0
+        },
+        {
+          "x": 2027.5,
+          "y": 60.0
+        },
+        {
+          "x": 2027.5,
+          "y": 66.5
+        },
+        {
+          "x": 2002.0,
+          "y": 66.5
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Terreiro do Trigo (grain market square)",
+    "Wheat Yard (Terreiro do Trigo)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "The grain market square by the river."
+    },
+    {
+      "key": "pt",
+      "value": "The grain market square by the river."
+    }
+  ]
+}

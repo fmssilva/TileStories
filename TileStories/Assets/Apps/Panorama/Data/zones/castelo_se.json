@@ -1,0 +1,26 @@
+{
+  "format": "zone",
+  "version": 1,
+  "id": "castelo_se",
+  "name": [
+    {
+      "key": "en",
+      "value": "The Castle and the Cathedral"
+    },
+    {
+      "key": "pt",
+      "value": "Castelo e Sé"
+    }
+  ],
+  "shape": {
+    "knots": [
+      {
+        "x": 1919.9
+      },
+      {
+        "x": 2040.3,
+        "y": 114.0
+      }
+    ]
+  }
+}

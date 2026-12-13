@@ -1,0 +1,64 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "tercenas_de_santos",
+  "badge_category": "unknown_damage",
+  "category": "economic",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Tercenas de Santos"
+    },
+    {
+      "key": "pt",
+      "value": "Tercenas de Santos"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 180 · face-local cm: centre 31.5, 78.5; box x 4.3-58.8, y 76.5-80.5 · sheet L3-C1 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 9.258,
+    "y": -0.785
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 898.5,
+          "y": 76.5
+        },
+        {
+          "x": 953.0,
+          "y": 76.5
+        },
+        {
+          "x": 953.0,
+          "y": 80.5
+        },
+        {
+          "x": 898.5,
+          "y": 80.5
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Tercenas de Santos (riverside stores)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "Riverside stores (tercenas) at Santos."
+    },
+    {
+      "key": "pt",
+      "value": "Riverside stores (tercenas) at Santos."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "format": "words",
+  "version": 2,
+  "strings": [
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Credit card"
+        },
+        {
+          "key": "pt",
+          "value": "Cartão de crédito"
+        }
+      ],
+      "key": "living_room_object_credit_card",
+      "where": "The name written under the credit card drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "2 euro coin"
+        },
+        {
+          "key": "pt",
+          "value": "Moeda de 2 euros"
+        }
+      ],
+      "key": "living_room_object_two_euro_coin",
+      "where": "The name written under the 2 euro coin drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Smartphone"
+        },
+        {
+          "key": "pt",
+          "value": "Telemóvel"
+        }
+      ],
+      "key": "living_room_object_smartphone",
+      "where": "The name written under the smartphone drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "A4 sheet"
+        },
+        {
+          "key": "pt",
+          "value": "Folha A4"
+        }
+      ],
+      "key": "living_room_object_sheet_a4",
+      "where": "The name written under the A4 sheet drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Size"
+        },
+        {
+          "key": "pt",
+          "value": "Tamanho"
+        }
+      ],
+      "key": "living_room_kind_size_comparison",
+      "where": "The name of the Size Comparison block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Lisbon · before 1755"
+        },
+        {
+          "key": "pt",
+          "value": "Lisboa · antes de 1755"
+        }
+      ],
+      "key": "start_eyebrow",
+      "lab": [
+        {
+          "key": "en",
+          "value": "Lisbon · before 1755"
+        },
+        {
+          "key": "pt",
+          "value": "Lisboa · antes de 1755"
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "The city before the earthquake, on twenty metres of tiles."
+        },
+        {
+          "key": "pt",
+          "value": "A cidade antes do terramoto, em vinte metros de azulejos."
+        }
+      ],
+      "key": "start_line",
+      "lab": [
+        {
+          "key": "en",
+          "value": "The city before the earthquake, on twenty metres of tiles."
+        },
+        {
+          "key": "pt",
+          "value": "A cidade antes do terramoto, em vinte metros de azulejos."
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "I know every story in Lisbon's tiles, from before the earthquake."
+        },
+        {
+          "key": "pt",
+          "value": "Conheço todas as histórias dos azulejos de Lisboa, de antes do terramoto."
+        }
+      ],
+      "key": "gd_pg_hello",
+      "lab": [
+        {
+          "key": "en",
+          "value": "I know every story in Lisbon's tiles, from before the earthquake."
+        },
+        {
+          "key": "pt",
+          "value": "Conheço todas as histórias dos azulejos de Lisboa, de antes do terramoto."
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Welcome to the Grande Panorama"
+        },
+        {
+          "key": "pt",
+          "value": "Bem-vindo ao Grande Panorama"
+        }
+      ],
+      "key": "onb_eyebrow",
+      "lab": [
+        {
+          "key": "en",
+          "value": "Welcome to the Grande Panorama"
+        },
+        {
+          "key": "pt",
+          "value": "Bem-vindo ao Grande Panorama"
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en|expert",
+          "value": "Make the visit yours"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Faz a visita à tua medida"
+        },
+        {
+          "key": "en|fun",
+          "value": "Ready to explore Lisbon?"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Pronto para explorar Lisboa?"
+        }
+      ],
+      "key": "onb_title",
+      "lab": [
+        {
+          "key": "en|expert",
+          "value": "Make the visit yours"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Faz a visita à tua medida"
+        },
+        {
+          "key": "en|fun",
+          "value": "Ready to explore Lisbon?"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Pronto para explorar Lisboa?"
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en|expert",
+          "value": "The Grande Panorama"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O Grande Panorama"
+        },
+        {
+          "key": "en|fun",
+          "value": "Hello, explorer!"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Olá, explorador!"
+        }
+      ],
+      "key": "you_title",
+      "lab": [
+        {
+          "key": "en|expert",
+          "value": "The Grande Panorama"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O Grande Panorama"
+        },
+        {
+          "key": "en|fun",
+          "value": "Hello, explorer!"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Olá, explorador!"
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Lisbon before 1755 · your visit today"
+        },
+        {
+          "key": "pt",
+          "value": "Lisboa antes de 1755 · a tua visita de hoje"
+        }
+      ],
+      "key": "you_line",
+      "lab": [
+        {
+          "key": "en",
+          "value": "Lisbon before 1755 · your visit today"
+        },
+        {
+          "key": "pt",
+          "value": "Lisboa antes de 1755 · a tua visita de hoje"
+        }
+      ],
+      "where": "the wall's own word over the app's"
+    }
+  ]
+}

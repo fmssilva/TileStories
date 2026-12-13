@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "palacio_dos_duques_de_aveiro",
+  "category": "residential",
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Palácio dos Duques de Aveiro"
+    },
+    {
+      "key": "pt",
+      "value": "Palácio dos Duques de Aveiro"
+    }
+  ],
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 33 · section-local cm: centre 31.3, 78.1; box x 24.8-37.7, y 71.6-84.7",
+  "position": {
+    "x": 10.343,
+    "y": -0.781
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1027.8,
+          "y": 71.6
+        },
+        {
+          "x": 1040.7,
+          "y": 71.6
+        },
+        {
+          "x": 1040.7,
+          "y": 84.7
+        },
+        {
+          "x": 1027.8,
+          "y": 84.7
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Palace of the Dukes of Aveiro"
+  ],
+  "soon": true
+}

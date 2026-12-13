@@ -1,0 +1,29 @@
+{
+    "name": "TileStories.Panorama.Tests.Runtime",
+    "rootNamespace": "TileStories.Panorama.Tests",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "references": [
+        "TileStories.Tests.Runtime",
+        "nunit",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "TileStories.DevTools",
+        "TileStories.Card",
+        "TileStories.Media",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
+        "TileStories.Services",
+        "TileStories.LookKit",
+        "TileStories.AppShell"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

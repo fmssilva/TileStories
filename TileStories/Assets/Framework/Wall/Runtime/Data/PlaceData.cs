@@ -106,6 +106,16 @@ namespace TileStories.Data
         public int lost_in;
         public PlaceToday today = new();
 
+        // Coming soon (place.schema.json soon; On tap's "soon" tag): the place shows on the wall with no card yet
+        public bool soon;
+
+        // Its region shapes, in wall units (3.3.2 Region shapes and knots; place.schema.json regions): its outline and named parts
+        public List<WallShape> regions = new();
+
+        // The author's note: where the place was taken from, its checks, its print (place.schema.json note); never shown
+        [AuthorOnly("an author's note on the place (sources, checks); no runtime code reads it")]
+        public string note = "";
+
         public void OnBeforeSerialize()
         {
         }
@@ -138,6 +148,8 @@ namespace TileStories.Data
             media.items ??= new List<string>();
             built ??= new List<int>();
             today ??= new PlaceToday();
+            today.name ??= new List<ScopeCell>();
+            regions ??= new List<WallShape>();
         }
     }
 
@@ -147,6 +159,10 @@ namespace TileStories.Data
     {
         // PlaceTodayStates: standing, altered (in part), gone; empty = not said
         public string state = "";
+
+        // What it is called today, per language (place.schema.json today.name): "o Castelo de São Jorge"
+        [VisitorText, Scoped(ScopeKind.Ui)]
+        public List<ScopeCell> name = new();
     }
 
     // The words a place's Today state holds

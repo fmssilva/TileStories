@@ -17,7 +17,7 @@ Written 2026-12-13 in a planning chat for the project's agents. It is the entry 
 | **Draft data** (26 places, 3 sections, 3 faces) | `…/printed_dev_wall/drafts/` (`places/*.json`, `zones/*.json`, `faces_draft.json`) | untracked |
 | How the POIs were chosen and checked, and the 1755 sources | `…/printed_dev_wall/README.md` | untracked |
 | The full-wall images and how they were made | `proj_guides/_6.5_Panorama_Dev_Wall/full_wall_images.md` | untracked |
-| **Each print exactly as printed** (fake AR of a poster) | `TileStories/Assets/Apps/LivingRoom/Content/PanoramaWall/Faces/face_print_v1_c.png` (2640 × 2508), `face_print_v2_a.png`, `face_print_v2_b.png` (5280 × 2508), 22 px/cm | untracked, LFS |
+| **Each print exactly as printed** (fake AR of a poster) | `TileStories/Assets/Apps/Panorama/Content/PanoramaWall/Faces/face_print_v1_c.png` (2640 × 2508), `face_print_v2_a.png`, `face_print_v2_b.png` (5280 × 2508), 22 px/cm | untracked, LFS |
 | The whole wall, rectified (fake AR of the full panel) | `…/Content/PanoramaWall/Tiles/` (7 × 8192 px) + `panorama_overview_16384.png` + `panorama_manifest.json` | untracked, LFS |
 | The site's 150 monuments in panel cm | `…/Content/PanoramaWall/panorama_site_hotspots_panelframe.json` | untracked |
 | Masters (raw 51,500 × 2,603 px, the same tiles, the scripts) | `TileStories/SourceMedia/Panorama/wall_full/`; face masters in `TileStories/SourceMedia/Panorama/printed_faces/` | ignored |

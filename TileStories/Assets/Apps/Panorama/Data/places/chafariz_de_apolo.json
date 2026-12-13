@@ -1,0 +1,50 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "chafariz_de_apolo",
+  "category": "infrastructure",
+  "hierarchy_level_key": "level_3",
+  "name": [
+    {
+      "key": "en",
+      "value": "Chafariz de Apolo"
+    },
+    {
+      "key": "pt",
+      "value": "Chafariz de Apolo"
+    }
+  ],
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 130 · section-local cm: centre 182, 75; box x 177-187.1, y 68-81.9",
+  "position": {
+    "x": 18.897,
+    "y": -0.75
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1884.7,
+          "y": 68.0
+        },
+        {
+          "x": 1894.8,
+          "y": 68.0
+        },
+        {
+          "x": 1894.8,
+          "y": 81.9
+        },
+        {
+          "x": 1884.7,
+          "y": 81.9
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Apollo Fountain"
+  ],
+  "soon": true
+}

@@ -1,0 +1,102 @@
+{
+  "format": "wall",
+  "version": 3,
+  "media_resources_path": "Panorama/CardMedia",
+  "place_order": [
+    "convento_de_sao_jose_de_ribamar",
+    "ponte_do_ribeiro_de_alges",
+    "torre_de_belem",
+    "quinta_do_duque_de_cadaval",
+    "casa_do_governador_da_torre",
+    "convento_do_bom_sucesso",
+    "ermida_de_santo_cristo",
+    "quinta_da_praia",
+    "mosteiro_dos_jeronimos",
+    "quinta_condes_de_santa_cruz",
+    "tercenas_de_santos",
+    "cruz_de_buenos_aires",
+    "igreja_de_santos_o_velho",
+    "palacio_de_santos",
+    "convento_das_bernardas",
+    "convento_da_esperanca",
+    "palacio_dos_duques_de_aveiro",
+    "mosteiro_de_sao_bento_da_saude",
+    "palacio_almada_carvalhais",
+    "noviciado_da_cotovia",
+    "baluarte_da_porta_do_po",
+    "casas_de_salvador_correia_de_sa",
+    "armazens_da_companhia_geral_do_comercio",
+    "palacio_dos_sousa_calhariz",
+    "forte_de_sao_joao",
+    "chafariz_de_apolo",
+    "tribunal_da_vedoria",
+    "se_de_lisboa",
+    "castelo_de_sao_jorge",
+    "casa_das_carnes",
+    "limoeiro",
+    "convento_de_santa_monica",
+    "conceicao_velha",
+    "terreiro_do_trigo",
+    "alfandega_das_sete_casas",
+    "sao_vicente_de_fora"
+  ],
+  "plane": {
+    "faces": [
+      {
+        "id": "print_v2_a",
+        "h_cm": 114.0,
+        "name": [
+          {
+            "key": "en",
+            "value": "Belém"
+          },
+          {
+            "key": "pt",
+            "value": "Belém"
+          }
+        ],
+        "section": "belem_torre_jeronimos",
+        "w_cm": 240.0,
+        "x0_cm": 303.9
+      },
+      {
+        "id": "print_v2_b",
+        "h_cm": 114.0,
+        "name": [
+          {
+            "key": "en",
+            "value": "Santos, Madragoa and Cotovia"
+          },
+          {
+            "key": "pt",
+            "value": "Santos, Madragoa e Cotovia"
+          }
+        ],
+        "section": "santos_sao_bento",
+        "w_cm": 240.0,
+        "x0_cm": 894.2
+      },
+      {
+        "id": "print_v1_c",
+        "h_cm": 114.0,
+        "name": [
+          {
+            "key": "en",
+            "value": "The Castle and the Cathedral"
+          },
+          {
+            "key": "pt",
+            "value": "Castelo e Sé"
+          }
+        ],
+        "section": "castelo_se",
+        "w_cm": 120.4,
+        "x0_cm": 1919.9
+      }
+    ],
+    "h": 114.0,
+    "w": 2393.4
+  },
+  "wall_id": "panorama",
+  "wall_name": "Grande Panorama de Lisboa (printed dev wall)"
+}

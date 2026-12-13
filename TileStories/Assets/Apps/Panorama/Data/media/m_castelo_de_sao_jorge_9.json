@@ -1,0 +1,13 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_castelo_de_sao_jorge_9",
+  "animation": {
+    "base": {
+      "p": "castelo_de_sao_jorge"
+    },
+    "preset": "wl_flow_sky"
+  },
+  "kind": "animation",
+  "name": "Animation: the sky breathes"
+}

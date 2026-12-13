@@ -1,0 +1,65 @@
+{
+  "format": "place",
+  "version": 3,
+  "id": "quinta_do_duque_de_cadaval",
+  "badge_category": "unknown_damage",
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": [
+    {
+      "key": "en",
+      "value": "Quinta do Duque de Cadaval (Pedrouços)"
+    },
+    {
+      "key": "pt",
+      "value": "Quinta do Duque de Cadaval (Pedrouços)"
+    }
+  ],
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 42 · face-local cm: centre 50.0, 52.5; box x 21.4-78.7, y 38.2-66.8 · sheet L2-C2 · 1755 badge: TO RESEARCH · same id as the kit's places/ file: merge, do not duplicate",
+  "position": {
+    "x": 3.539,
+    "y": -0.525
+  },
+  "regions": [
+    {
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 325.3,
+          "y": 38.2
+        },
+        {
+          "x": 382.6,
+          "y": 38.2
+        },
+        {
+          "x": 382.6,
+          "y": 66.8
+        },
+        {
+          "x": 325.3,
+          "y": 66.8
+        }
+      ],
+      "role": "outline"
+    }
+  ],
+  "search_keywords": [
+    "Quinta of the Duke of Cadaval (Pedrouços)",
+    "The Duke of Cadaval's Estate (Pedrouços)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": [
+    {
+      "key": "en",
+      "value": "A country estate of the Dukes of Cadaval, at Pedrouços."
+    },
+    {
+      "key": "pt",
+      "value": "A country estate of the Dukes of Cadaval, at Pedrouços."
+    }
+  ]
+}
