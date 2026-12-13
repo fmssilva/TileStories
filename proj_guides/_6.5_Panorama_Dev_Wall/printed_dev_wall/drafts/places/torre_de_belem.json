@@ -1,0 +1,61 @@
+{
+  "badge_category": "partial_damage",
+  "category": "military",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "id": "torre_de_belem",
+  "name": "Torre de S. Vicente (ou de Belém)",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 112 · face-local cm: centre 45.0, 82.0; box x 22.1-68.0, y 65.0-99.0 · sheet L3-C2 · 1755 badge: sourced · same id as the kit's places/ file: merge, do not duplicate · history: Survived 1755; the barracks over its inner cloister were destroyed. Used by Pombal to control ships after the quake.",
+  "position": {
+    "x": 348.9,
+    "y": 82.0
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 326.0,
+          "y": 65.0
+        },
+        {
+          "x": 371.9,
+          "y": 65.0
+        },
+        {
+          "x": 371.9,
+          "y": 99.0
+        },
+        {
+          "x": 326.0,
+          "y": 99.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Belém Tower"
+  ],
+  "soon": true,
+  "status_level_key": "partial_damage",
+  "summary": "The fortified tower that guarded the entrance to the Tagus.",
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "Belém Tower"
+      },
+      {
+        "key": "pt",
+        "value": "a Torre de Belém"
+      }
+    ],
+    "state": "standing"
+  },
+  "version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "format": "zone",
+  "id": "belem_torre_jeronimos",
+  "kind": "section",
+  "name": [
+    {
+      "key": "en",
+      "value": "Belém: the Tower and the Jerónimos"
+    },
+    {
+      "key": "pt",
+      "value": "Belém: a Torre e os Jerónimos"
+    }
+  ],
+  "shape": {
+    "knots": [
+      [
+        303.9,
+        0.0
+      ],
+      [
+        543.9,
+        114.0
+      ]
+    ],
+    "type": "rect"
+  },
+  "version": 1
+}

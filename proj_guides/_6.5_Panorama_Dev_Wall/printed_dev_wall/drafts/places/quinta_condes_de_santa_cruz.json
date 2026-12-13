@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "residential",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "id": "quinta_condes_de_santa_cruz",
+  "name": "Qta. dos Condes de Sta. Cruz (Dqs. de Aveiro)",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 45 · face-local cm: centre 218.7, 44.3; box x 204.0-233.4, y 36.1-52.5 · sheet L2-C6 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 522.6,
+    "y": 44.3
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 507.9,
+          "y": 36.1
+        },
+        {
+          "x": 537.3,
+          "y": 36.1
+        },
+        {
+          "x": 537.3,
+          "y": 52.5
+        },
+        {
+          "x": 507.9,
+          "y": 52.5
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Quinta of the Counts of Santa Cruz (Dukes of Aveiro)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "The estate of the Counts of Santa Cruz, later of the Dukes of Aveiro.",
+  "version": 1
+}

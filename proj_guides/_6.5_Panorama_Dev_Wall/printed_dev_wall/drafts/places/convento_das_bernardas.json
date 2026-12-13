@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "religious",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "id": "convento_das_bernardas",
+  "name": "Convento de N. Sra. da Nazaré (ou das Bernardas)",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 50 · face-local cm: centre 93.5, 60.6; box x 86.2-100.8, y 57.6-63.6 · sheet L3-C3 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 987.7,
+    "y": 60.6
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 980.4,
+          "y": 57.6
+        },
+        {
+          "x": 995.0,
+          "y": 57.6
+        },
+        {
+          "x": 995.0,
+          "y": 63.6
+        },
+        {
+          "x": 980.4,
+          "y": 63.6
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Convent of the Bernardas (N. Sra. da Nazaré)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "The convent of the Bernardas (Nossa Senhora da Nazaré).",
+  "version": 1
+}

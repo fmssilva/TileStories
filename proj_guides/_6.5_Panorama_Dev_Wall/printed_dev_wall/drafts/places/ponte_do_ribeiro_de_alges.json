@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "infrastructure",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "id": "ponte_do_ribeiro_de_alges",
+  "name": "Ponte do Ribeiro de Algés",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 134 · face-local cm: centre 20.9, 77.8; box x 10.3-31.4, y 76.1-79.4 · sheet L3-C1 · 1755 badge: TO RESEARCH · same id as the kit's places/ file: merge, do not duplicate",
+  "position": {
+    "x": 324.8,
+    "y": 77.8
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 314.2,
+          "y": 76.1
+        },
+        {
+          "x": 335.3,
+          "y": 76.1
+        },
+        {
+          "x": 335.3,
+          "y": 79.4
+        },
+        {
+          "x": 314.2,
+          "y": 79.4
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Bridge over the Algés stream"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "A bridge over the Algés stream.",
+  "version": 1
+}

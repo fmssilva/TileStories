@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "economic",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "id": "casa_das_carnes",
+  "name": "Casa das Carnes e Açougue Real",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 175 · face-local cm: centre 58.5, 59.7; box x 53.2-63.7, y 55.7-63.7 · sheet L3-C2 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 1978.5,
+    "y": 59.7
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1973.3,
+          "y": 55.7
+        },
+        {
+          "x": 1983.8,
+          "y": 55.7
+        },
+        {
+          "x": 1983.8,
+          "y": 63.7
+        },
+        {
+          "x": 1973.3,
+          "y": 63.7
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Casa das Carnes and Royal Butchery"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "The meat market and royal butchery by the river.",
+  "version": 1
+}

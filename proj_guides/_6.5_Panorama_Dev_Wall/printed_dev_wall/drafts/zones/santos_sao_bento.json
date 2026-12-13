@@ -1,0 +1,29 @@
+{
+  "format": "zone",
+  "id": "santos_sao_bento",
+  "kind": "section",
+  "name": [
+    {
+      "key": "en",
+      "value": "Santos, Madragoa and São Bento"
+    },
+    {
+      "key": "pt",
+      "value": "Santos, Madragoa e São Bento"
+    }
+  ],
+  "shape": {
+    "knots": [
+      [
+        894.2,
+        0.0
+      ],
+      [
+        1134.2,
+        114.0
+      ]
+    ],
+    "type": "rect"
+  },
+  "version": 1
+}

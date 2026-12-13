@@ -1,0 +1,48 @@
+{
+  "badge_category": "partial_damage",
+  "category": "religious",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "id": "sao_vicente_de_fora",
+  "name": "Mosteiro de São Vicente de Fora",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 80 · face-local cm: centre 108.0, 24.2; box x 96.1-120, y 12.1-36.4 · sheet L1-C3 · 1755 badge: sourced · partial: cut by the print's edge · history: Damaged in 1755.",
+  "position": {
+    "x": 2028.3,
+    "y": 24.2
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 2016.3,
+          "y": 12.1
+        },
+        {
+          "x": 2040.3,
+          "y": 12.1
+        },
+        {
+          "x": 2040.3,
+          "y": 36.4
+        },
+        {
+          "x": 2016.3,
+          "y": 36.4
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Monastery of São Vicente de Fora"
+  ],
+  "soon": true,
+  "status_level_key": "partial_damage",
+  "summary": "The monastery church of São Vicente de Fora, east of the castle.",
+  "version": 1
+}

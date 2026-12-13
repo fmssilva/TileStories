@@ -1,0 +1,61 @@
+{
+  "badge_category": "partial_damage",
+  "category": "religious",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "id": "se_de_lisboa",
+  "name": "Sé",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 102 · face-local cm: centre 24.6, 33.5; box x 13.6-35.5, y 23.5-43.4 · sheet L2-C1 · 1755 badge: sourced · box x tightened to the towers (INTERPOLADO); site box x 13.6-60.7 · same id as the kit's places/ file: merge, do not duplicate · history: Damaged in 1755 and rebuilt.",
+  "position": {
+    "x": 1944.5,
+    "y": 33.5
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1933.5,
+          "y": 23.5
+        },
+        {
+          "x": 1955.5,
+          "y": 23.5
+        },
+        {
+          "x": 1955.5,
+          "y": 43.4
+        },
+        {
+          "x": 1933.5,
+          "y": 43.4
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Lisbon Cathedral (Sé)"
+  ],
+  "soon": true,
+  "status_level_key": "partial_damage",
+  "summary": "Lisbon's cathedral, with its two front towers.",
+  "today": {
+    "name": [
+      {
+        "key": "en",
+        "value": "Lisbon Cathedral"
+      },
+      {
+        "key": "pt",
+        "value": "a Sé de Lisboa"
+      }
+    ],
+    "state": "altered"
+  },
+  "version": 1
+}

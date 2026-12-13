@@ -1,0 +1,898 @@
+{
+ "faces": [
+  {
+   "id": "print_v2_a",
+   "name": [
+    {
+     "key": "en",
+     "value": "Belém"
+    },
+    {
+     "key": "pt",
+     "value": "Belém"
+    }
+   ],
+   "x0_cm": 303.9,
+   "w_cm": 240.0,
+   "h_cm": 114.0,
+   "print_pdf": "TileStories_v2_ZonaA_A3_24folhas.pdf",
+   "panel_w_cm": 240.0,
+   "rectified": true,
+   "match_score": 0.988
+  },
+  {
+   "id": "print_v2_b",
+   "name": [
+    {
+     "key": "en",
+     "value": "Santos, Madragoa and Cotovia"
+    },
+    {
+     "key": "pt",
+     "value": "Santos, Madragoa e Cotovia"
+    }
+   ],
+   "x0_cm": 894.2,
+   "w_cm": 240.0,
+   "h_cm": 114.0,
+   "print_pdf": "TileStories_v2_ZonaB_A3_24folhas.pdf",
+   "panel_w_cm": 240.0,
+   "rectified": true,
+   "match_score": 0.977
+  },
+  {
+   "id": "print_v1_c",
+   "name": [
+    {
+     "key": "en",
+     "value": "The Castle and the Cathedral"
+    },
+    {
+     "key": "pt",
+     "value": "Castelo e Sé"
+    }
+   ],
+   "x0_cm": 1919.9,
+   "w_cm": 120.0,
+   "h_cm": 114.0,
+   "print_pdf": "TileStories_ZonaC_A3_12folhas.pdf",
+   "panel_w_cm": 120.4,
+   "rectified": false,
+   "match_score": 0.83
+  }
+ ],
+ "places": [
+  {
+   "face": "print_v1_c",
+   "id": "castelo_de_sao_jorge",
+   "site_id": 104,
+   "name_pt": "Castelo de S. Jorge e Paço da Alcáçova",
+   "name_en": "St George's Castle and the Alcáçova Palace",
+   "category": "military",
+   "level": "level_1",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 8.1,
+    "x1": 50.2,
+    "y0": 0.1,
+    "y1": 12.4,
+    "cx": 29.2,
+    "cy": 6.2
+   },
+   "panel_cm": {
+    "x0": 1928.0,
+    "x1": 1970.3,
+    "y0": 0.1,
+    "y1": 12.4,
+    "cx": 1949.1,
+    "cy": 6.2
+   },
+   "sheet": "L1-C1",
+   "history": "Walls gravely damaged in 1755, rebuilt in the 1940s; the Alcáçova royal palace severely damaged.",
+   "why": "Hero; top of the print, small box (12 cm tall)",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "se_de_lisboa",
+   "site_id": 102,
+   "name_pt": "Sé",
+   "name_en": "Lisbon Cathedral (Sé)",
+   "category": "religious",
+   "level": "level_1",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 13.6,
+    "x1": 35.5,
+    "y0": 23.5,
+    "y1": 43.4,
+    "cx": 24.6,
+    "cy": 33.5
+   },
+   "panel_cm": {
+    "x0": 1933.5,
+    "x1": 1955.5,
+    "y0": 23.5,
+    "y1": 43.4,
+    "cx": 1944.5,
+    "cy": 33.5
+   },
+   "sheet": "L2-C1",
+   "history": "Damaged in 1755 and rebuilt.",
+   "why": "Hero; box tightened to the two towers (see note)",
+   "note": "box x tightened to the towers (INTERPOLADO); site box x 13.6-60.7"
+  },
+  {
+   "face": "print_v1_c",
+   "id": "sao_vicente_de_fora",
+   "site_id": 80,
+   "name_pt": "Mosteiro de São Vicente de Fora",
+   "name_en": "Monastery of São Vicente de Fora",
+   "category": "religious",
+   "level": "level_2",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": true,
+   "face_cm": {
+    "x0": 96.1,
+    "x1": 120,
+    "y0": 12.1,
+    "y1": 36.4,
+    "cx": 108.0,
+    "cy": 24.2
+   },
+   "panel_cm": {
+    "x0": 2016.3,
+    "x1": 2040.3,
+    "y0": 12.1,
+    "y1": 36.4,
+    "cx": 2028.3,
+    "cy": 24.2
+   },
+   "sheet": "L1-C3",
+   "history": "Damaged in 1755.",
+   "why": "Hero in the plan; PARTIAL on this print (cut at the right edge)",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "conceicao_velha",
+   "site_id": 88,
+   "name_pt": "Igreja da Conceição Velha",
+   "name_en": "Church of Conceição Velha",
+   "category": "religious",
+   "level": "level_2",
+   "badge_1755": "destroyed",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 80.1,
+    "x1": 106.0,
+    "y0": 42.4,
+    "y1": 56.4,
+    "cx": 93.0,
+    "cy": 49.4
+   },
+   "panel_cm": {
+    "x0": 2000.3,
+    "x1": 2026.3,
+    "y0": 42.4,
+    "y1": 56.4,
+    "cx": 2013.3,
+    "cy": 49.4
+   },
+   "sheet": "L2-C3",
+   "history": "Almost completely destroyed in 1755; only the Manueline portal survived, reused in the rebuilt church.",
+   "why": "The 'destroyed' badge case",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "limoeiro",
+   "site_id": 151,
+   "name_pt": "Limoeiro",
+   "name_en": "The Limoeiro (royal prison)",
+   "category": "royal_government",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 70.9,
+    "x1": 77.6,
+    "y0": 16.1,
+    "y1": 26.0,
+    "cx": 74.2,
+    "cy": 21.1
+   },
+   "panel_cm": {
+    "x0": 1991.0,
+    "x1": 1997.8,
+    "y0": 16.1,
+    "y1": 26.0,
+    "cx": 1994.4,
+    "cy": 21.1
+   },
+   "sheet": "L1-C2",
+   "history": "",
+   "why": "Small, clear tower",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "terreiro_do_trigo",
+   "site_id": 127,
+   "name_pt": "Terreiro do Trigo",
+   "name_en": "Terreiro do Trigo (grain market square)",
+   "category": "squares_landscape",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 81.8,
+    "x1": 107.2,
+    "y0": 60.0,
+    "y1": 66.5,
+    "cx": 94.5,
+    "cy": 63.2
+   },
+   "panel_cm": {
+    "x0": 2002.0,
+    "x1": 2027.5,
+    "y0": 60.0,
+    "y1": 66.5,
+    "cx": 2014.7,
+    "cy": 63.2
+   },
+   "sheet": "L3-C3",
+   "history": "",
+   "why": "An open space, not a building",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "casa_das_carnes",
+   "site_id": 175,
+   "name_pt": "Casa das Carnes e Açougue Real",
+   "name_en": "Casa das Carnes and Royal Butchery",
+   "category": "economic",
+   "level": "level_4",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 53.2,
+    "x1": 63.7,
+    "y0": 55.7,
+    "y1": 63.7,
+    "cx": 58.5,
+    "cy": 59.7
+   },
+   "panel_cm": {
+    "x0": 1973.3,
+    "x1": 1983.8,
+    "y0": 55.7,
+    "y1": 63.7,
+    "cx": 1978.5,
+    "cy": 59.7
+   },
+   "sheet": "L3-C2",
+   "history": "",
+   "why": "Economic category on this print",
+   "note": ""
+  },
+  {
+   "face": "print_v1_c",
+   "id": "convento_de_santa_monica",
+   "site_id": 53,
+   "name_pt": "Convento de Santa Mónica",
+   "name_en": "Convent of Santa Mónica",
+   "category": "religious",
+   "level": "level_4",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 77.6,
+    "x1": 91.7,
+    "y0": 21.8,
+    "y1": 28.0,
+    "cx": 84.7,
+    "cy": 24.9
+   },
+   "panel_cm": {
+    "x0": 1997.8,
+    "x1": 2011.9,
+    "y0": 21.8,
+    "y1": 28.0,
+    "cx": 2004.8,
+    "cy": 24.9
+   },
+   "sheet": "L1-C3",
+   "history": "",
+   "why": "Neighbour of the Limoeiro: a near pair",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "torre_de_belem",
+   "site_id": 112,
+   "name_pt": "Torre de S. Vicente (ou de Belém)",
+   "name_en": "Belém Tower",
+   "category": "military",
+   "level": "level_1",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 22.1,
+    "x1": 68.0,
+    "y0": 65.0,
+    "y1": 99.0,
+    "cx": 45.0,
+    "cy": 82.0
+   },
+   "panel_cm": {
+    "x0": 326.0,
+    "x1": 371.9,
+    "y0": 65.0,
+    "y1": 99.0,
+    "cx": 348.9,
+    "cy": 82.0
+   },
+   "sheet": "L3-C2",
+   "history": "Survived 1755; the barracks over its inner cloister were destroyed. Used by Pombal to control ships after the quake.",
+   "why": "Hero",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "mosteiro_dos_jeronimos",
+   "site_id": 62,
+   "name_pt": "Mosteiro de Santa Maria de Belém (Jerónimos)",
+   "name_en": "Jerónimos Monastery",
+   "category": "religious",
+   "level": "level_1",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 134.6,
+    "x1": 181.3,
+    "y0": 38.6,
+    "y1": 51.9,
+    "cx": 157.9,
+    "cy": 45.2
+   },
+   "panel_cm": {
+    "x0": 438.5,
+    "x1": 485.2,
+    "y0": 38.6,
+    "y1": 51.9,
+    "cx": 461.8,
+    "cy": 45.2
+   },
+   "sheet": "L2-C4",
+   "history": "Withstood 1755 without much damage (balustrade and part of the high choir ruined, soon repaired).",
+   "why": "Hero; wide box (47 cm)",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "quinta_do_duque_de_cadaval",
+   "site_id": 42,
+   "name_pt": "Quinta do Duque de Cadaval (Pedrouços)",
+   "name_en": "Quinta of the Duke of Cadaval (Pedrouços)",
+   "category": "residential",
+   "level": "level_2",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 21.4,
+    "x1": 78.7,
+    "y0": 38.2,
+    "y1": 66.8,
+    "cx": 50.0,
+    "cy": 52.5
+   },
+   "panel_cm": {
+    "x0": 325.3,
+    "x1": 382.6,
+    "y0": 38.2,
+    "y1": 66.8,
+    "cx": 353.9,
+    "cy": 52.5
+   },
+   "sheet": "L2-C2",
+   "history": "",
+   "why": "Large, clear estate",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "convento_do_bom_sucesso",
+   "site_id": 63,
+   "name_pt": "Convento de N. Sra. do Bom Sucesso",
+   "name_en": "Convent of N. Sra. do Bom Sucesso",
+   "category": "religious",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 96.5,
+    "x1": 119.0,
+    "y0": 60.1,
+    "y1": 72.0,
+    "cx": 107.8,
+    "cy": 66.0
+   },
+   "panel_cm": {
+    "x0": 400.4,
+    "x1": 422.9,
+    "y0": 60.1,
+    "y1": 72.0,
+    "cx": 411.6,
+    "cy": 66.0
+   },
+   "sheet": "L3-C3",
+   "history": "",
+   "why": "Domed church, easy to see",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "casa_do_governador_da_torre",
+   "site_id": 119,
+   "name_pt": "Casa do Governador da Torre de S. Vicente [ou de Belém]",
+   "name_en": "House of the Governor of the Tower",
+   "category": "royal_government",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 70.1,
+    "x1": 84.1,
+    "y0": 70.0,
+    "y1": 75.8,
+    "cx": 77.1,
+    "cy": 72.9
+   },
+   "panel_cm": {
+    "x0": 374.0,
+    "x1": 388.0,
+    "y0": 70.0,
+    "y1": 75.8,
+    "cx": 381.0,
+    "cy": 72.9
+   },
+   "sheet": "L3-C2",
+   "history": "",
+   "why": "Right beside the Tower: a near pair",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "quinta_condes_de_santa_cruz",
+   "site_id": 45,
+   "name_pt": "Qta. dos Condes de Sta. Cruz (Dqs. de Aveiro)",
+   "name_en": "Quinta of the Counts of Santa Cruz (Dukes of Aveiro)",
+   "category": "residential",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 204.0,
+    "x1": 233.4,
+    "y0": 36.1,
+    "y1": 52.5,
+    "cx": 218.7,
+    "cy": 44.3
+   },
+   "panel_cm": {
+    "x0": 507.9,
+    "x1": 537.3,
+    "y0": 36.1,
+    "y1": 52.5,
+    "cx": 522.6,
+    "cy": 44.3
+   },
+   "sheet": "L2-C6",
+   "history": "",
+   "why": "Upper right, away from the river",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "quinta_da_praia",
+   "site_id": 21,
+   "name_pt": "Quinta da Praia (Condes de S. Lourenço)",
+   "name_en": "Quinta da Praia (Counts of São Lourenço)",
+   "category": "residential",
+   "level": "level_4",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 136.9,
+    "x1": 158.4,
+    "y0": 59.6,
+    "y1": 71.1,
+    "cx": 147.7,
+    "cy": 65.3
+   },
+   "panel_cm": {
+    "x0": 440.8,
+    "x1": 462.3,
+    "y0": 59.6,
+    "y1": 71.1,
+    "cx": 451.5,
+    "cy": 65.3
+   },
+   "sheet": "L3-C4",
+   "history": "",
+   "why": "Just below the Jerónimos: cluster test",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "ponte_do_ribeiro_de_alges",
+   "site_id": 134,
+   "name_pt": "Ponte do Ribeiro de Algés",
+   "name_en": "Bridge over the Algés stream",
+   "category": "infrastructure",
+   "level": "level_4",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 10.3,
+    "x1": 31.4,
+    "y0": 76.1,
+    "y1": 79.4,
+    "cx": 20.9,
+    "cy": 77.8
+   },
+   "panel_cm": {
+    "x0": 314.2,
+    "x1": 335.3,
+    "y0": 76.1,
+    "y1": 79.4,
+    "cx": 324.8,
+    "cy": 77.8
+   },
+   "sheet": "L3-C1",
+   "history": "",
+   "why": "Thin, low (3 cm tall)",
+   "note": ""
+  },
+  {
+   "face": "print_v2_a",
+   "id": "ermida_de_santo_cristo",
+   "site_id": 86,
+   "name_pt": "Ermida de Santo Cristo",
+   "name_en": "Chapel of Santo Cristo",
+   "category": "religious",
+   "level": "level_5",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 137.9,
+    "x1": 140.7,
+    "y0": 32.5,
+    "y1": 36.2,
+    "cx": 139.3,
+    "cy": 34.4
+   },
+   "panel_cm": {
+    "x0": 441.8,
+    "x1": 444.6,
+    "y0": 32.5,
+    "y1": 36.2,
+    "cx": 443.2,
+    "cy": 34.4
+   },
+   "sheet": "L2-C4",
+   "history": "",
+   "why": "Tiny (3 x 4 cm): smallest-target test",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "mosteiro_de_sao_bento_da_saude",
+   "site_id": 66,
+   "name_pt": "Mosteiro de São Bento da Saúde",
+   "name_en": "Monastery of São Bento da Saúde",
+   "category": "religious",
+   "level": "level_1",
+   "badge_1755": "partial_damage",
+   "badge_evidence": "sourced",
+   "partial": false,
+   "face_cm": {
+    "x0": 155.0,
+    "x1": 184.3,
+    "y0": 44.4,
+    "y1": 65.0,
+    "cx": 169.7,
+    "cy": 54.7
+   },
+   "panel_cm": {
+    "x0": 1049.2,
+    "x1": 1078.5,
+    "y0": 44.4,
+    "y1": 65.0,
+    "cx": 1063.9,
+    "cy": 54.7
+   },
+   "sheet": "L2-C5",
+   "history": "Extensive damage in 1755; the seat of Portugal's parliament since 1834 (today the Assembleia da República).",
+   "why": "Hub of this print; then-and-now story",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "noviciado_da_cotovia",
+   "site_id": 79,
+   "name_pt": "Noviciado da Cotovia",
+   "name_en": "Jesuit Novitiate of Cotovia",
+   "category": "religious",
+   "level": "level_2",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 221.6,
+    "x1": 235.6,
+    "y0": 27.0,
+    "y1": 33.0,
+    "cx": 228.6,
+    "cy": 30.0
+   },
+   "panel_cm": {
+    "x0": 1115.8,
+    "x1": 1129.8,
+    "y0": 27.0,
+    "y1": 33.0,
+    "cx": 1122.8,
+    "cy": 30.0
+   },
+   "sheet": "L2-C6",
+   "history": "After the Jesuits' expulsion (1759): the Royal College of Nobles (1761), then the Escola Politécnica (1838).",
+   "why": "Then-and-now story",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "palacio_de_santos",
+   "site_id": 35,
+   "name_pt": "Palácio dos Condes de Vila Nova de Portimão (Marq. de Abrantes)",
+   "name_en": "Palace of the Marquises of Abrantes (Palácio de Santos)",
+   "category": "residential",
+   "level": "level_2",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 65.1,
+    "x1": 80.7,
+    "y0": 62.2,
+    "y1": 69.0,
+    "cx": 72.9,
+    "cy": 65.6
+   },
+   "panel_cm": {
+    "x0": 959.3,
+    "x1": 974.9,
+    "y0": 62.2,
+    "y1": 69.0,
+    "cx": 967.1,
+    "cy": 65.6
+   },
+   "sheet": "L3-C2",
+   "history": "French Embassy: property of the French government since 1909.",
+   "why": "Then-and-now story",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "igreja_de_santos_o_velho",
+   "site_id": 98,
+   "name_pt": "Igreja de Santos-o-Velho",
+   "name_en": "Church of Santos-o-Velho",
+   "category": "religious",
+   "level": "level_2",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 53.9,
+    "x1": 67.0,
+    "y0": 54.9,
+    "y1": 65.6,
+    "cx": 60.5,
+    "cy": 60.2
+   },
+   "panel_cm": {
+    "x0": 948.1,
+    "x1": 961.2,
+    "y0": 54.9,
+    "y1": 65.6,
+    "cx": 954.7,
+    "cy": 60.2
+   },
+   "sheet": "L3-C2",
+   "history": "",
+   "why": "Clear church on the slope",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "convento_das_bernardas",
+   "site_id": 50,
+   "name_pt": "Convento de N. Sra. da Nazaré (ou das Bernardas)",
+   "name_en": "Convent of the Bernardas (N. Sra. da Nazaré)",
+   "category": "religious",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 86.2,
+    "x1": 100.8,
+    "y0": 57.6,
+    "y1": 63.6,
+    "cx": 93.5,
+    "cy": 60.6
+   },
+   "panel_cm": {
+    "x0": 980.4,
+    "x1": 995.0,
+    "y0": 57.6,
+    "y1": 63.6,
+    "cx": 987.7,
+    "cy": 60.6
+   },
+   "sheet": "L3-C3",
+   "history": "",
+   "why": "Mid-print",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "convento_da_esperanca",
+   "site_id": 47,
+   "name_pt": "Convento de N. Sra. da Piedade da Esperança",
+   "name_en": "Convent of N. Sra. da Piedade da Esperança",
+   "category": "religious",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 122.0,
+    "x1": 151.5,
+    "y0": 58.5,
+    "y1": 69.1,
+    "cx": 136.8,
+    "cy": 63.8
+   },
+   "panel_cm": {
+    "x0": 1016.2,
+    "x1": 1045.7,
+    "y0": 58.5,
+    "y1": 69.1,
+    "cx": 1031.0,
+    "cy": 63.8
+   },
+   "sheet": "L3-C4",
+   "history": "",
+   "why": "Dense cluster with 4 neighbours: displacement test",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "tercenas_de_santos",
+   "site_id": 180,
+   "name_pt": "Tercenas de Santos",
+   "name_en": "Tercenas de Santos (riverside stores)",
+   "category": "economic",
+   "level": "level_3",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 4.3,
+    "x1": 58.8,
+    "y0": 76.5,
+    "y1": 80.5,
+    "cx": 31.5,
+    "cy": 78.5
+   },
+   "panel_cm": {
+    "x0": 898.5,
+    "x1": 953.0,
+    "y0": 76.5,
+    "y1": 80.5,
+    "cx": 925.8,
+    "cy": 78.5
+   },
+   "sheet": "L3-C1",
+   "history": "",
+   "why": "Long and thin (55 x 4 cm)",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "palacio_almada_carvalhais",
+   "site_id": 23,
+   "name_pt": "Palácio Almada Carvalhais",
+   "name_en": "Almada Carvalhais Palace",
+   "category": "residential",
+   "level": "level_4",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 219.9,
+    "x1": 234.5,
+    "y0": 69.0,
+    "y1": 81.9,
+    "cx": 227.2,
+    "cy": 75.5
+   },
+   "panel_cm": {
+    "x0": 1114.1,
+    "x1": 1128.7,
+    "y0": 69.0,
+    "y1": 81.9,
+    "cx": 1121.4,
+    "cy": 75.5
+   },
+   "sheet": "L3-C6",
+   "history": "",
+   "why": "Clear portal, right side",
+   "note": ""
+  },
+  {
+   "face": "print_v2_b",
+   "id": "cruz_de_buenos_aires",
+   "site_id": 137,
+   "name_pt": "Cruz de Buenos Aires",
+   "name_en": "Cross of Buenos Aires",
+   "category": "squares_landscape",
+   "level": "level_5",
+   "badge_1755": "unknown_damage",
+   "badge_evidence": "TO RESEARCH",
+   "partial": false,
+   "face_cm": {
+    "x0": 34.8,
+    "x1": 37.8,
+    "y0": 21.6,
+    "y1": 25.9,
+    "cx": 36.3,
+    "cy": 23.8
+   },
+   "panel_cm": {
+    "x0": 929.0,
+    "x1": 932.0,
+    "y0": 21.6,
+    "y1": 25.9,
+    "cx": 930.5,
+    "cy": 23.8
+   },
+   "sheet": "L1-C1",
+   "history": "",
+   "why": "Tiny landmark on the skyline",
+   "note": ""
+  }
+ ]
+}

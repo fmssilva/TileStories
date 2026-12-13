@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "religious",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "id": "ermida_de_santo_cristo",
+  "name": "Ermida de Santo Cristo",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_a (section belem_torre_jeronimos) · site id 86 · face-local cm: centre 139.3, 34.4; box x 137.9-140.7, y 32.5-36.2 · sheet L2-C4 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 443.2,
+    "y": 34.4
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 441.8,
+          "y": 32.5
+        },
+        {
+          "x": 444.6,
+          "y": 32.5
+        },
+        {
+          "x": 444.6,
+          "y": 36.2
+        },
+        {
+          "x": 441.8,
+          "y": 36.2
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Chapel of Santo Cristo"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "A small hilltop chapel of Santo Cristo.",
+  "version": 1
+}

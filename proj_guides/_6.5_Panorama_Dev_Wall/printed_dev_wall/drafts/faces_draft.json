@@ -1,0 +1,82 @@
+{
+  "faces": [
+    {
+      "id": "print_v2_a",
+      "name": [
+        {
+          "key": "en",
+          "value": "Belém"
+        },
+        {
+          "key": "pt",
+          "value": "Belém"
+        }
+      ],
+      "x0_cm": 303.9,
+      "w_cm": 240.0,
+      "h_cm": 114.0,
+      "section": "belem_torre_jeronimos",
+      "joins": "",
+      "turn_deg": 0.0,
+      "map": "",
+      "print": {
+        "pdf": "TileStories_v2_ZonaA_A3_24folhas.pdf",
+        "printed_w_cm": 240.0,
+        "rectified": true,
+        "face_image": "Content/PanoramaWall/Faces/face_print_v2_a.png"
+      }
+    },
+    {
+      "id": "print_v2_b",
+      "name": [
+        {
+          "key": "en",
+          "value": "Santos, Madragoa and Cotovia"
+        },
+        {
+          "key": "pt",
+          "value": "Santos, Madragoa e Cotovia"
+        }
+      ],
+      "x0_cm": 894.2,
+      "w_cm": 240.0,
+      "h_cm": 114.0,
+      "section": "santos_sao_bento",
+      "joins": "",
+      "turn_deg": 0.0,
+      "map": "",
+      "print": {
+        "pdf": "TileStories_v2_ZonaB_A3_24folhas.pdf",
+        "printed_w_cm": 240.0,
+        "rectified": true,
+        "face_image": "Content/PanoramaWall/Faces/face_print_v2_b.png"
+      }
+    },
+    {
+      "id": "print_v1_c",
+      "name": [
+        {
+          "key": "en",
+          "value": "The Castle and the Cathedral"
+        },
+        {
+          "key": "pt",
+          "value": "Castelo e Sé"
+        }
+      ],
+      "x0_cm": 1919.9,
+      "w_cm": 120.4,
+      "h_cm": 114.0,
+      "section": "castelo_se",
+      "joins": "",
+      "turn_deg": 0.0,
+      "map": "",
+      "print": {
+        "pdf": "TileStories_ZonaC_A3_12folhas.pdf",
+        "printed_w_cm": 120.0,
+        "rectified": false,
+        "face_image": "Content/PanoramaWall/Faces/face_print_v1_c.png"
+      }
+    }
+  ]
+}

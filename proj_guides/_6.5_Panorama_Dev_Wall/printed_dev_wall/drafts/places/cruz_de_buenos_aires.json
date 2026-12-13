@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "squares_landscape",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "id": "cruz_de_buenos_aires",
+  "name": "Cruz de Buenos Aires",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v2_b (section santos_sao_bento) · site id 137 · face-local cm: centre 36.3, 23.8; box x 34.8-37.8, y 21.6-25.9 · sheet L1-C1 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 930.5,
+    "y": 23.8
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 929.0,
+          "y": 21.6
+        },
+        {
+          "x": 932.0,
+          "y": 21.6
+        },
+        {
+          "x": 932.0,
+          "y": 25.9
+        },
+        {
+          "x": 929.0,
+          "y": 25.9
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Cross of Buenos Aires"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "A cross on the hill of Buenos Aires.",
+  "version": 1
+}

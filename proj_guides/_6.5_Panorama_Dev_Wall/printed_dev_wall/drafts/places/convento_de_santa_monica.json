@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "religious",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "id": "convento_de_santa_monica",
+  "name": "Convento de Santa Mónica",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 53 · face-local cm: centre 84.7, 24.9; box x 77.6-91.7, y 21.8-28.0 · sheet L1-C3 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 2004.8,
+    "y": 24.9
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1997.8,
+          "y": 21.8
+        },
+        {
+          "x": 2011.9,
+          "y": 21.8
+        },
+        {
+          "x": 2011.9,
+          "y": 28.0
+        },
+        {
+          "x": 1997.8,
+          "y": 28.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Convent of Santa Mónica"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "The convent of Santa Mónica.",
+  "version": 1
+}

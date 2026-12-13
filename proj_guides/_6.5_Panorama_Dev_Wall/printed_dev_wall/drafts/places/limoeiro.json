@@ -1,0 +1,49 @@
+{
+  "badge_category": "unknown_damage",
+  "category": "royal_government",
+  "format": "place",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "id": "limoeiro",
+  "name": "Limoeiro",
+  "note": "DRAFT 2026-12-13 · printed dev wall · face print_v1_c (section castelo_se) · site id 151 · face-local cm: centre 74.2, 21.1; box x 70.9-77.6, y 16.1-26.0 · sheet L1-C2 · 1755 badge: TO RESEARCH",
+  "position": {
+    "x": 1994.4,
+    "y": 21.1
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1991.0,
+          "y": 16.1
+        },
+        {
+          "x": 1997.8,
+          "y": 16.1
+        },
+        {
+          "x": 1997.8,
+          "y": 26.0
+        },
+        {
+          "x": 1991.0,
+          "y": 26.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "The Limoeiro (royal prison)"
+  ],
+  "soon": true,
+  "status_level_key": "unknown",
+  "status_unknown": true,
+  "summary": "The Limoeiro, the city's prison.",
+  "version": 1
+}
