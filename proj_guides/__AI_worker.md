@@ -121,10 +121,3 @@ Look reference: <exact mockup + looks/formats print paths> | none. Editor nodes:
 TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: <scope>.
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
-
-### `U-DC26 · Visitar um lugar · Unity block (sheet sweep)`
-Goal: the last skin diffs of DC, found screen by screen. Make the 17 sheets `python tools/sheet.py proj_guides/domains/detail-card/screens/screens.json --unity-dir TileStories/TestEvidence/U-DC26` (fresh Unity prints named <id>.png, Premium light, phone portrait), open EVERY sheet, write the full diff list, and fix each «errado» that is skin. Known now from dc-15: the bar item of the section in view is lit (About = brown disc while About is in view; Unity keeps Guide lit — scroll spy); the section sub-row under the head at Full; the ground behind the card body (mockup: the wall picture showing through; Unity: paper + a big «Ribeira Pa…» watermark) — check which decision wins and cite it. Data differences (fact count, «The» in the name, chip words) are not skin: list them only. Replaces: nothing.
-Packet: none. Decisions: detail-card.md (whole, live + superseded for each row you touch), layouts.md LY2-*, navbar.md NB-*.
-Look reference: proj_guides/domains/detail-card/screens/ (the 17 canonical prints + screens.json overrides). Editor nodes: none expected.
-TEST PLAN: the fixtures of the touched views by name (list them); sheets + diff list per screen; contrast on real pixels for any changed text. Stop when: every sheet reads «igual» or each diff names a later block/domain. Out: «SEE IT AS» (own block), Média.
-Model: Opus. Report extras: the diff list per screen.
