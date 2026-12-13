@@ -32,9 +32,11 @@ def font(size):
     return ImageFont.load_default()
 
 
-def load(path, label_missing):
+def load(path, label_missing, crop_looks=False):
     if path and (ROOT / path).is_file():
         im = Image.open(ROOT / path).convert("RGB")
+        if crop_looks and im.width > 1.6 * im.height:  # a 4-look strip: judge the Premium light quarter
+            im = im.crop((0, 0, im.width // 4, im.height))
         k = min(H / im.height, W / im.width)  # fit a box: a head strip stays readable
         return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     im = Image.new("RGB", (int(H * 0.46), H), (200, 200, 200))
@@ -55,7 +57,7 @@ def find_unity(sc, unity_dir):
 
 
 def make(sc, unity_dir, out):
-    left = load(sc.get("mockup"), "no mockup print")
+    left = load(sc.get("mockup"), "no mockup print", crop_looks=True)
     upath = find_unity(sc, unity_dir)
     right = load(upath, "no Unity print")
     w = left.width + right.width + GAP * 3
