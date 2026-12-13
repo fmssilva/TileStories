@@ -19,6 +19,10 @@ namespace TileStories.LookKit
     {
         public const float RootShare = 0.30f;
 
+        // NB-95: the path shows from the 3rd page on (an item or a page inside a section); the card (1) and its section's page (2) show none
+        public const int ShownFrom = 3;
+        public static bool Shown(int pages) => pages >= ShownFrom;
+
         // Widths are natural (what each needs whole; 0 = not there). `shareOf` = the line the place's share is taken of (≤ 0: `available`)
         public static PathCrumbFit Fit(float baseWidth, float place, float previous, float ellipsis, float separator, float available,
             bool hasSkipped, float shareOf = 0f, float rootShare = RootShare)

@@ -14,8 +14,7 @@ namespace TileStories.Tests
 {
     // Phase B of the premium target's chrome (_3.3 S4 third round, v5; _Test_Suite_1.md F2) on the REAL LivingRoomScene: the X and the
     // settings marks read at 7:1 against what they are drawn over -- measured on the real Game view's render, not on token arithmetic: over
-    // the hero's picture (white marks on the dark hero glass, the top shade above the picture) and after it (the card's ink on the light
-    // glass), for every hero picture of the test wall (its darkest and its lightest among them), light and dark, at every stop. Each
+    // the hero's picture and after it (the card's ink on the light glass both, audit 1.7: the top strip is its ground over the picture), for every hero picture of the test wall (its darkest and its lightest among them), light and dark, at every stop. Each
     // stop's render is the evidence the visual check reads (TestEvidence/Premium/P1/). After the hero the chrome row sits on one dense band
     // (no text through it, the title bare and at 7:1; TestEvidence/Premium/P2/).
     [Category("Card")]
@@ -167,8 +166,8 @@ namespace TileStories.Tests
             if (fade)
             {
                 Assert.AreEqual(0f, band.resolvedStyle.borderBottomWidth, 0.001f, "Fade: no hairline, no edge");
-                // - the page's cut (LY2-32 under LY2-38): the card's own colour, never denser than the card, solid to 12 pt under the
-                //   buttons' lowest point, then 22 pt to nothing
+                // - the page's cut (LY2-32/41 under LY2-38): the card's own colour, opaque to 12 pt under the buttons' lowest point (no text
+                //   behind them), then 22 pt to nothing
                 var stops = Sheet.TopFade.Options.Stops;
                 Assert.Greater(stops.Count, 1, "precondition: Fade draws the cut");
                 Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
@@ -176,7 +175,7 @@ namespace TileStories.Tests
                 float strip = TopStripRule.Height(Sheet.ButtonsFoot());
                 Assert.GreaterOrEqual(strip, rowFoot + TopStripRule.Margin - OnePixel, "the cut's solid part reaches 12 pt under the row");
                 var tint = LookKit.FadeRule.ColourAt(stops, strip - 1f);
-                Assert.AreEqual(card.a, tint.a, 0.01f, "the card's own alpha: never denser than the card");
+                Assert.AreEqual(1f, tint.a, 0.01f, "opaque under the row: no text behind the buttons (LY2-41)");
                 Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
                 Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + TopStripRule.CutRamp, below: false).a, 0.02f, "then 22 pt to nothing");
                 Assert.AreEqual(strip + TopStripRule.CutRamp, row.height, OnePixel, "the band as tall as the cut");

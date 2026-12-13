@@ -165,8 +165,7 @@ namespace TileStories.Tests
             // - 4 Full: nothing guides (no camera left), a shown target neither
             yield return Put(marker, 0.5f, 0.72f);
             Assert.IsTrue(Guide.InView);
-            var screen = Card.Sheet.Flow.Toggle.Items[CardFlowRule.ScreenSegment];
-            yield return CardTestInput.Tap(screen.panel, screen.worldBound.center);
+            Card.Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return Frames(10);
             Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace);
             Assert.IsNull(Guide.Guiding, "Full: no chosen-place guide");

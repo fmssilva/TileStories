@@ -11,11 +11,6 @@
     overflow: hidden;
 }
 
-/* the whole line is one target once there is a page before (MD-539): a finger's height, the line centred in it */
-.ts-path--target {
-    min-height: var(--ts-touch-target);
-}
-
 .ts-path__part {
     flex-shrink: 0;
     margin: 0;
@@ -29,20 +24,41 @@
 
 .ts-path__step {
     flex-shrink: 0;
-    width: var(--ts-size-caption);
-    height: var(--ts-size-caption);
-    margin: 0 var(--ts-space-1);
+    margin: 0 var(--ts-space-1) 0 var(--ts-space-1);
+    padding: 0;
+    font-size: var(--ts-size-caption);
+    -unity-font-style: bold;
     color: var(--ts-accent-text);
 }
 
-/* the pages between: a small grey pill, never a target of its own */
+/* the pages between: a small grey pill (NB-79), never a target of its own; the press shade = the mockup's grey on every ground
+   (surface-2 is the page's own colour in Premium light, the pill vanished) */
 .ts-path__pill {
-    padding: 0 var(--ts-space-2);
+    padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
     border-top-left-radius: var(--ts-pill-radius);
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface-2);
+    background-color: var(--ts-press-shade);
+}
+
+/* over a picture (the card at Half, NB-97): a light glass capsule as wide as its words, the words in ink (ap1c_half_A_link); the line
+   stays a finger's height to the press (PathLineView.ContainsPoint) */
+.ts-path--capsule {
+    align-self: flex-start;
+    padding: var(--ts-space-1) var(--ts-space-3) var(--ts-space-1) var(--ts-space-3);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-chrome-glass);
+}
+
+.ts-path--capsule .ts-path__part,
+.ts-path--capsule .ts-path__step {
+    color: var(--ts-ink);
 }
 
 /* ---- the list: the veil under the head, the panel growing from the head's foot (one Opaque surface with it) ---- */
@@ -78,7 +94,11 @@
     margin: var(--ts-space-4) 0 var(--ts-space-2) var(--ts-space-2);
 }
 
-/* the page shown: a whole card of its own, Chosen (the row's wash and its accent edge), not a target */
+/* the page shown: a whole card of its own, Chosen by its accent edge on a white face (MD-540: not the row's wash), not a target */
+.ts-path-list__here.ts-row--chosen {
+    background-color: var(--ts-surface);
+}
+
 .ts-path-list__here {
     padding: var(--ts-space-2) var(--ts-space-3);
     border-top-width: var(--ts-line-width);

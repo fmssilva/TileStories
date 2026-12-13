@@ -9,8 +9,10 @@ namespace TileStories.Services
 {
     // The app's path under a page's title (NB-79..81, MD-539/544): «<base> › <place> › … › <previous>», one line, from the router's Crumb.
     // The base is never cut; the place keeps ≤ 30 % or joins «…» (PathCrumbFitRule); a cut part fades at its end (FadeEdgeRule's Mask,
-    // 36 pt, drawn as each glyph's alpha), never an ellipsis; the current page is never in it (the title says it). The whole line is one
-    // target (Tapped: the path's list, NB-70) once the path has 2 pages; on the root page it reads the base alone and is no target.
+    // 36 pt, drawn as each glyph's alpha), never an ellipsis; the current page is never in it (the title says it). It shows from the 3rd
+    // page on (NB-95: none on the card or its section's page); then the whole line is one target (Tapped: the path's list, NB-70), a
+    // finger's height even where it is drawn slimmer. Text `›` steps, «…» a small grey pill (NB-79); plain text under a title, or a glass
+    // capsule over a picture (Capsule: the card at Half, NB-97).
     // Every page head hosts one (the card's head, the full view's page bar; Media's item head in U-MD6b). Redrawn when the path changes,
     // the line's width changes or Refresh is asked (the language). Path.uss styles it on the App tab's tokens.
     public sealed class PathLineView : VisualElement
@@ -35,6 +37,11 @@ namespace TileStories.Services
         public List<string> Parts { get; private set; } = new List<string>();
         // The line opens the list (≥ 2 pages); the pages in the path (0: none, 1: its root)
         public bool IsTarget => ClassListContains(TargetClass);
+        // The line shows (the path reached its 3rd page, NB-95)
+        public bool Shown => style.display == DisplayStyle.Flex;
+        // The glass capsule over a picture (NB-97) instead of plain text under a title
+        public const string CapsuleClass = Block + "--capsule";
+        public bool Capsule { get => ClassListContains(CapsuleClass); set => EnableInClassList(CapsuleClass, value); }
         public int Pages => _crumb?.Pages ?? 0;
         // Whether the place / the previous page is cut now (and fades at its end)
         public bool PlaceCut { get; private set; }
@@ -107,11 +114,11 @@ namespace TileStories.Services
         private void Lay()
         {
             var c = _crumb;
-            bool any = c != null && c.Pages >= 1;
+            bool any = c != null && PathCrumbFitRule.Shown(c.Pages);
             style.display = any ? DisplayStyle.Flex : DisplayStyle.None;
-            EnableInClassList(TargetClass, any && c.Pages >= 2);
-            // - not a target: the line takes no press (a drag on the card's head under it still moves the card)
-            pickingMode = any && c.Pages >= 2 ? PickingMode.Position : PickingMode.Ignore;
+            EnableInClassList(TargetClass, any);
+            // - not shown: the line takes no press (a drag on the card's head under it still moves the card)
+            pickingMode = any ? PickingMode.Position : PickingMode.Ignore;
             PlaceCut = PreviousCut = false;
             if (!any)
             {
@@ -120,7 +127,10 @@ namespace TileStories.Services
             }
             bool root = c.Pages <= 1;
             string place = root ? "" : c.Place ?? "", previous = root ? "" : c.Previous ?? "";
-            float room = layout.width;
+            // - the capsule is as wide as its words: its room is its parent's, less its own padding and rim
+            float room = Capsule && parent != null
+                ? parent.contentRect.width - resolvedStyle.paddingLeft - resolvedStyle.paddingRight - resolvedStyle.borderLeftWidth - resolvedStyle.borderRightWidth
+                : layout.width;
             float baseW = Width(_base, c.Base), placeW = Width(_place, place), previousW = Width(_previous, previous);
             float step = StepWidth(), pill = PillWidth();
             // - not laid out yet: everything whole (the next geometry change fits it)
@@ -168,16 +178,30 @@ namespace TileStories.Services
         // Rich text is on for the fade: a name's own "<" is shown as written
         private static string Escape(string words) => words.Replace("<", "<noparse><</noparse>");
 
+        // A hidden part resolves its margins and padding to 0: they are read from a shown one and kept, else the fit flips each layout
+        // (the place's step hidden -> the line seems to fit whole -> shown -> it no longer fits: a layout loop)
+        private float _stepMargins = float.NaN, _pillPadding = float.NaN;
+
         private float StepWidth()
         {
-            var r = _toPlace.resolvedStyle;
-            float w = r.width + r.marginLeft + r.marginRight;
+            foreach (var step in new[] { _toPlace, _toEllipsis, _toPrevious })
+                if (step.resolvedStyle.display == DisplayStyle.Flex && step.panel != null)
+                {
+                    float m = step.resolvedStyle.marginLeft + step.resolvedStyle.marginRight;
+                    if (!float.IsNaN(m) && m > 0f) { _stepMargins = m; break; }
+                }
+            float w = Width((Label)_toPlace, StepWords) + (float.IsNaN(_stepMargins) ? 0f : _stepMargins);
             return float.IsNaN(w) || w < 0f ? 0f : w;
         }
 
         private float PillWidth()
         {
-            float w = Width(_ellipsis, PathCrumbFitRule.Ellipsis) + _ellipsis.resolvedStyle.paddingLeft + _ellipsis.resolvedStyle.paddingRight;
+            if (_ellipsis.resolvedStyle.display == DisplayStyle.Flex && _ellipsis.panel != null)
+            {
+                float p = _ellipsis.resolvedStyle.paddingLeft + _ellipsis.resolvedStyle.paddingRight;
+                if (!float.IsNaN(p) && p > 0f) _pillPadding = p;
+            }
+            float w = Width(_ellipsis, PathCrumbFitRule.Ellipsis) + (float.IsNaN(_pillPadding) ? 0f : _pillPadding);
             return float.IsNaN(w) ? 0f : w;
         }
 
@@ -192,12 +216,26 @@ namespace TileStories.Services
             return label;
         }
 
-        // The step between two parts: the kit's chevron (a drawing, not a word)
+        // The step between two parts: a text `›` set close to the words (NB-79, ap1b_head_R_*)
+        public const string StepWords = "›";
+
         private VisualElement Step()
         {
-            var icon = new TsIcon("chev") { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList(Block + "__step");
-            return icon;
+            var step = new Label(StepWords) { pickingMode = PickingMode.Ignore };
+            step.AddToClassList(Block + "__step");
+            return step;
         }
+
+        // A target is a finger's height (48 pt) even where the line is drawn slimmer (the capsule): the press band grows round its middle
+        public override bool ContainsPoint(Vector2 localPoint)
+        {
+            if (!IsTarget) return base.ContainsPoint(localPoint);
+            var r = layout;
+            float grow = Mathf.Max(0f, (MinTarget - r.height) * 0.5f);
+            return localPoint.x >= 0f && localPoint.x <= r.width && localPoint.y >= -grow && localPoint.y <= r.height + grow;
+        }
+
+        // the theme's --ts-touch-target (WCAG 2.5.5)
+        public const float MinTarget = 48f;
     }
 }

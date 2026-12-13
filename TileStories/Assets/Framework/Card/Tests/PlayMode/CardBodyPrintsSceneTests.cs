@@ -75,8 +75,7 @@ namespace TileStories.Tests
             yield return CardTestInput.EffectsDone();
             if (Card.FlowPlace != CardFlowRule.Place.Full)
             {
-                var screen = Sheet.Flow.Toggle.Items[CardFlowRule.ScreenSegment];
-                yield return CardTestInput.Tap(screen.panel, screen.worldBound.center);
+                Sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             }
             yield return CardTestInput.EffectsDone();

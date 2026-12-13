@@ -640,50 +640,35 @@
 
 .ts-page-bar,
 .ts-page-foot {
-    /* ✕ and ‹: round targets (WCAG 2.5.5: 44) and their radius, half of it; the foot's cards: least height and the gap between */
-    --ts-page-back: 44px;
-    --ts-page-back-radius: 22px;
+    /* the foot's cards: least height and the gap between */
     --ts-page-card-min: 60px;
     --ts-page-card-gap: 10px;
 }
 
-/* The page's head (AP1b, MD-95): ✕ at the left, the page's name over the app's path (Path.uss), ‹ at the right */
+/* The ONE head (AP1b/AP1c, NB-90, MD-95): one 48 pt row -- ✕ · the page's name over the app's path (Path.uss) · the other place's disc ·
+   ‹ or ⌄; the buttons are the App tab's glass Icon buttons (TsIconButton, a 36 pt disc in a 48 pt target); no line under it (the
+   mockup's head stands on the page's own colour) */
 .ts-page-bar {
     flex-direction: row;
     align-items: center;
     flex-shrink: 0;
-    padding: var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2);
-    border-bottom-width: var(--ts-line-width);
-    border-bottom-color: var(--ts-hair);
+    height: var(--ts-touch-target);
+    padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
 }
 
-/* ✕ and ‹: round targets on the page's surface */
-.ts-page-bar__button {
+.ts-page-bar__button,
+.ts-page-bar__where {
     flex-shrink: 0;
-    width: var(--ts-page-back);
-    height: var(--ts-page-back);
-    margin: 0;
-    padding: 0;
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-page-back-radius);
-    background-color: var(--ts-surface-2);
-    align-items: center;
-    justify-content: center;
 }
 
-.ts-page-bar__glyph {
-    width: var(--ts-icon-size);
-    height: var(--ts-icon-size);
-    color: var(--ts-ink);
-}
-
-/* the title over the path: the column between the buttons, each on ONE line */
+/* the title over the path: the column between the buttons, the row's height, each on ONE line */
 .ts-page-bar__head {
     flex-grow: 1;
     flex-shrink: 1;
+    align-self: stretch;
+    justify-content: center;
     min-width: 0;
-    margin: 0 var(--ts-space-3);
+    margin: 0 var(--ts-space-2) 0 var(--ts-space-2);
     overflow: hidden;
 }
 

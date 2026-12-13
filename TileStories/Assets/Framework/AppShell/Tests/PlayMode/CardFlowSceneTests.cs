@@ -101,8 +101,8 @@ namespace TileStories.Tests
         {
             Assert.AreEqual(place, Card.FlowPlace, why);
             bool header = place == CardFlowRule.Place.Half || place == CardFlowRule.Place.Full;
-            Assert.AreEqual(header, Header.Shown, why + ": the header's toggle and Down " + (header ? "shown" : "hidden"));
-            if (header) Assert.AreEqual(CardFlowRule.ToggleChosen(place), Header.Toggle.Chosen, why + ": the toggle's pick (none at Half, NB-02)");
+            Assert.AreEqual(header, Header.Shown, why + ": the head's disc and Down " + (header ? "shown" : "hidden"));
+            if (header) Assert.AreEqual(DisplayStyle.Flex, Header.Where.resolvedStyle.display, why + ": the other place's disc (MD-284)");
             bool mini = place == CardFlowRule.Place.Tablet || place == CardFlowRule.Place.Mini;
             Assert.AreEqual(mini, Card.Mini.Shown, why + ": the Mini " + (mini ? "shown" : "hidden"));
             if (mini) Assert.AreEqual(DisplayStyle.Flex, Mini.EndButton.resolvedStyle.display, why + ": Up on the Mini");
@@ -141,9 +141,10 @@ namespace TileStories.Tests
                 Assert.Less(Header.Root.worldBound.yMin - Card.Sheet.Root.worldBound.yMin, 8f, "WP-112: the header row close to the sheet's top");
                 Debug.Log("[CardFlow] zoom at Half " + ARZoomState.ZoomFactor + " cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position));
                 yield return Print("half" + look);
-                yield return Tap(Header.Toggle.Items[CardFlowRule.ScreenSegment]);
+                // - Half -> Full by the sheet's own rise (MD-284: the head's one disc goes to the wall)
+                Card.Sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return Frames(10);
-                AssertAt(CardFlowRule.Place.Full, "Screen -> Full");
+                AssertAt(CardFlowRule.Place.Full, "Half -> Full");
                 // - no ghost zoom pill through the Full card (U-WC4): the pill hides under it (shown only while zoomed)
                 var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
                 Debug.Log("[CardFlow] full: zoom " + ARZoomState.ZoomFactor + " pill " + zoomView?.Pill?.resolvedStyle.display + " " + zoomView?.Pill?.resolvedStyle.visibility);
@@ -166,7 +167,7 @@ namespace TileStories.Tests
                 AssertAt(CardFlowRule.Place.Half, "Full: Down -> Half");
                 Debug.Log("[CardFlow] zoom before Wall " + ARZoomState.ZoomFactor);
                 yield return Reframe(anchor.PoiId, TabletZoom);
-                yield return Tap(Header.Toggle.Items[CardFlowRule.WallSegment]);
+                yield return Tap(Header.Where);
                 yield return Frames(10);
                 Debug.Log("[CardFlow] tablet " + look + ": stage " + Card.OnWall.Panel?.Guide?.Stage + " box " + Card.OnWall.Panel?.Box + " scale " + Card.OnWall.Panel?.Scale.ToString("F2") + " zoom " + ARZoomState.ZoomFactor + " anchor " + Card.OnWall.Panel?.AnchorId + " seen " + Card.OnWall.Panel?.AnchorSeen + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " screen " + Screen.width + "x" + Screen.height + " cam " + Cam.transform.position + " dist " + Card.OnWall.Panel?.DistanceM.ToString("F2"));
                 AssertAt(CardFlowRule.Place.Tablet, "Wall -> Tablet + Mini");
@@ -328,9 +329,9 @@ namespace TileStories.Tests
                     }
 
                     // - Full: the strip above the section bar while it shows
-                    yield return Tap(Header.Toggle.Items[CardFlowRule.ScreenSegment]);
+                    Card.Sheet.SetStop(SheetStopRule.Stop.Full);
                     yield return Frames(12);
-                    Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Screen -> Full");
+                    Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Half -> Full");
                     Assert.IsTrue(Card.Sheet.FootPieceShown, "WP-123: the strip at Full");
                     var bar = Card.Sheet.Slots.Bar;
                     bool barShown = bar?.Drawing != null && bar.Root.resolvedStyle.display == DisplayStyle.Flex;
@@ -435,7 +436,7 @@ namespace TileStories.Tests
                     yield return Tap(Mini.EndButton);
                     yield return Frames(6);
                     yield return Reframe(place.id, TabletZoom);
-                    yield return Tap(Header.Toggle.Items[CardFlowRule.WallSegment]);
+                    yield return Tap(Header.Where);
                     yield return Frames(10);
                     Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "Wall -> Tablet + Mini");
                 }

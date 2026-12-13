@@ -38,15 +38,13 @@ namespace TileStories.Editor.Tests
         public void Next_OneStop_DownFromFullIsTheMini(P now, M move, P next) => Assert.AreEqual(next, CardFlowRule.Next(now, move, oneStop: true));
 
         [Test]
-        public void TheHeader_ToggleNoneAtHalf_ScreenAtFull_DownOnBoth_UpOnlyOnTheMini()
+        public void TheHead_WhereDiscAndDownOnHalfAndFull_UpOnlyOnTheMini()
         {
-            Assert.AreEqual(CardFlowRule.NoSegment, CardFlowRule.ToggleChosen(P.Half), "NB-02: none chosen at Half");
-            Assert.AreEqual(CardFlowRule.ScreenSegment, CardFlowRule.ToggleChosen(P.Full));
-            foreach (var p in new[] { P.Half, P.Full }) Assert.IsTrue(CardFlowRule.ToggleShown(p) && CardFlowRule.DownShown(p) && !CardFlowRule.UpShown(p), p.ToString());
-            foreach (var p in new[] { P.Tablet, P.Mini }) Assert.IsTrue(!CardFlowRule.ToggleShown(p) && !CardFlowRule.DownShown(p) && CardFlowRule.UpShown(p), p.ToString());
+            foreach (var p in new[] { P.Half, P.Full }) Assert.IsTrue(CardFlowRule.WhereShown(p) && CardFlowRule.DownShown(p) && !CardFlowRule.UpShown(p), p.ToString());
+            foreach (var p in new[] { P.Tablet, P.Mini }) Assert.IsTrue(!CardFlowRule.WhereShown(p) && !CardFlowRule.DownShown(p) && CardFlowRule.UpShown(p), p.ToString());
         }
 
-        // AP1b (NB-89): off the path's root ‹ stands where ⌄ stood; the root keeps ⌄; the Mini shows neither
+        // NB-69: off the path's root ‹ stands where ⌄ stood; the root keeps ⌄; the Mini shows neither
         [Test]
         public void BackReplacesDown_OffTheRoot_AtHalfAndFull_NeitherOnTheMini()
         {

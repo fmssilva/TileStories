@@ -86,5 +86,16 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(f.PlaceInEllipsis);
             Assert.Greater(f.Previous, left);
         }
+
+        // NB-95: no path on the card (1) or its section's page (2); from the 3rd page on (an item inside a section) it shows
+        [Test]
+        public void Nb95_PathShows_FromTheThirdPage()
+        {
+            Assert.IsFalse(PathCrumbFitRule.Shown(0), "no path");
+            Assert.IsFalse(PathCrumbFitRule.Shown(1), "the card");
+            Assert.IsFalse(PathCrumbFitRule.Shown(2), "the section's page");
+            Assert.IsTrue(PathCrumbFitRule.Shown(3), "an item inside it");
+            Assert.IsTrue(PathCrumbFitRule.Shown(20));
+        }
     }
 }

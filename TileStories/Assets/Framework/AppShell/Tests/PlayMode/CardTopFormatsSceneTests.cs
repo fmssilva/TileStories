@@ -92,24 +92,23 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
         }
 
-        // The Full card from the header's Screen (the flow's own way there)
+        // The Full card (the sheet's own rise: the head's one disc goes to the wall, MD-284)
         private IEnumerator Full()
         {
             yield return Open();
             if (Card.FlowPlace != CardFlowRule.Place.Full)
             {
-                var screen = Sheet.Flow.Toggle.Items[CardFlowRule.ScreenSegment];
-                yield return CardTestInput.Tap(screen.panel, screen.worldBound.center);
+                Sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return CardTestInput.UntilSettled(Sheet, 0.6f);
                 yield return Frames(8);
             }
         }
 
-        // The lowest point of the top row's buttons (X · Screen | Wall · Down), in the sheet's space
+        // The lowest point of the top row (X · the head: disc, Down), in the sheet's space
         private float ButtonsFoot()
         {
             float foot = Sheet.CloseButton.layout.yMax;
-            foreach (var e in new VisualElement[] { Sheet.Flow.Toggle, Sheet.Flow.Down })
+            foreach (var e in new VisualElement[] { Sheet.Flow.Root, Sheet.Flow.Where, Sheet.Flow.Down })
                 if (e != null && e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null)
                     foot = Mathf.Max(foot, Sheet.Root.WorldToLocal(e.worldBound.max).y);
             return foot;
@@ -133,7 +132,7 @@ namespace TileStories.Tests
 
         private void LogTop(string tag)
         {
-            Debug.Log("[U-DC22] " + tag + ": close " + Sheet.CloseButton.worldBound + " toggle " + Sheet.Flow.Toggle.worldBound + " down "
+            Debug.Log("[U-DC22] " + tag + ": close " + Sheet.CloseButton.worldBound + " head " + Sheet.Flow.Root.worldBound + " down "
                 + Sheet.Flow.Down.worldBound + " foot " + ButtonsFoot() + " strip " + Sheet.TopShade.worldBound + " band " + Sheet.ChromeBand.worldBound
                 + " sheet " + Sheet.Root.worldBound + " scroll " + Sheet.Stack.Scroll.contentViewport.worldBound);
         }
@@ -153,8 +152,9 @@ namespace TileStories.Tests
                 Assert.AreEqual(foot + TopStripRule.Margin, Sheet.TopShade.layout.height, 0.5f, where + ": 12 pt under the buttons' lowest point");
                 Assert.AreEqual(1f, Sheet.TopShade.resolvedStyle.opacity, 0.01f, where + ": shown");
                 var stops = Sheet.TopStrip.Options.Stops;
-                Assert.AreEqual(card.a, LookKit.FadeRule.ColourAt(stops, 0f).a, 0.01f, where + ": the card's colour at the top, never denser");
-                Assert.AreEqual(card.a * 0.5f, LookKit.FadeRule.ColourAt(stops, Sheet.TopShade.layout.height / 2f).a, 0.01f, where + ": linear");
+                float top = Mathf.Min(card.a, TopStripRule.TopAlpha);
+                Assert.AreEqual(top, LookKit.FadeRule.ColourAt(stops, 0f).a, 0.01f, where + ": the card's colour at 90 % at the top (NB-96), never denser");
+                Assert.AreEqual(top * 0.5f, LookKit.FadeRule.ColourAt(stops, Sheet.TopShade.layout.height / 2f).a, 0.01f, where + ": linear");
                 Assert.Less(LookKit.FadeRule.ColourAt(stops, Sheet.TopShade.layout.height, below: false).a, 0.01f, where + ": nothing at its foot");
             }
             AssertStrip("Half");
@@ -168,7 +168,7 @@ namespace TileStories.Tests
             AssertStrip("Full, past the hero");
             var cut = Sheet.TopFade.Options.Stops;
             float strip = Sheet.TopShade.layout.height;
-            Assert.AreEqual(card.a, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "the page cut solid under the row, the card's own alpha");
+            Assert.AreEqual(1f, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "the page cut opaque under the row: no text behind the buttons (LY2-41)");
             Assert.Less(LookKit.FadeRule.ColourAt(cut, strip + TopStripRule.CutRamp, below: false).a, 0.01f, "then 22 pt to nothing");
             Assert.AreEqual(1f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "the cut shows past the hero");
         }

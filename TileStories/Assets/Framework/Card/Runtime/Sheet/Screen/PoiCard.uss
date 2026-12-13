@@ -85,7 +85,8 @@
     position: absolute;
 }
 
-/* after the hero: v5's light glass (smoked in dark), a hairline round it, the mark in the card's ink */
+/* v5's light glass (smoked in dark), a hairline round it, the mark in the card's ink -- over the hero too (the mockup's ✕, audit 1.7):
+   the top strip behind the row is its ground there */
 .poi-card__mark-disc {
     width: var(--ts-chrome-disc);
     height: var(--ts-chrome-disc);
@@ -103,17 +104,6 @@
     width: var(--ts-chrome-mark);
     height: var(--ts-chrome-mark);
     color: var(--ts-ink);
-}
-
-/* over the hero's picture: white marks on a DARK glass disc with v5's light rim -- the disc, not the picture, is what a mark reads
-   against (no backdrop blur in UI Toolkit: a white mark keeps 7:1 over a white sky only on a dark ground, measured on the render) */
-.poi-card--bars-on-hero .poi-card__mark-disc {
-    background-color: var(--ts-chrome-glass-hero);
-    border-color: var(--ts-chrome-line-hero);
-}
-
-.poi-card--bars-on-hero .poi-card__mark {
-    color: var(--ts-on-scrim);
 }
 
 /* The top row's one strip (LY2-38, TopStripRule): Half and Full, over the hero and past it -- the card's colour at the sheet's top fading
@@ -170,7 +160,6 @@
     opacity: 0;
 }
 
-.poi-card--bars-on-hero .poi-card__close-bar,
 .poi-card--bars-on-hero .poi-card__menu-button .card-icon__bar,
 .poi-card--bars-on-hero .poi-card__menu-button .card-icon__dot {
     background-color: var(--ts-on-scrim);
@@ -864,38 +853,16 @@
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__groove,
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__shadow { display: none; }
 
-/* The card's flow controls (WP-110, CardFlowHeader): on the X's line between the X and the settings; the Screen | Wall toggle centred on
-   the screen, the chevron Down at the row's right. Placed by C# (the X's and the settings' boxes) */
-.poi-card-flow {
+/* The card's head beside the X (CardFlowHeader: the one PageTopBar, placed by C# on the X's line): no inset of its own (the X's inset
+   is the row's at both ends) */
+.poi-card-flow.ts-page-bar {
     position: absolute;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    padding: 0;
 }
 
-.poi-card-flow__where {
-    flex-grow: 0;
-    flex-shrink: 1;
-    /* ~176 pt on a phone: a share of the header row (the X's inset at both ends), no literal px */
-    width: 49%;
-}
-
-.poi-card-flow__down {
-    position: absolute;
-    right: 0;
-}
-
-/* the app's path right under the X's line, at the X's inset (AP1b, NB-89; placed by C#): on the card's own surface as a pill, as wide as
-   its words, so the link reads over a hero picture that runs up behind the head */
-.poi-card-flow__path {
-    position: absolute;
-    margin-top: var(--ts-space-1);
-    padding: 0 var(--ts-space-3);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface);
+/* while the head shows, its title is the card's name: the sheet's slim bar title stays out (CardFlowHeader.ShownClass) */
+.poi-card--flow-head .card-header__title {
+    display: none;
 }
 
 /* The foot piece (WP-123: the guide's strip): over the card's foot, above the section bar while it shows (PlaceFootPiece sets bottom) */

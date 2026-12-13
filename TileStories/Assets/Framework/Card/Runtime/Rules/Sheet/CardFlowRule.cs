@@ -4,8 +4,8 @@ namespace TileStories.Card
 {
     // The card's five states and how one goes to another (WP-110; the Lab's card/chrome.js CARD_TOP_ACT, card/mini-player.js,
     // world/card-wall.js; plan U-DC1). Two senses never mixed: the chevrons are the size (Mini Up Half Up Full, Full Down Half Down Mini), the
-    // Screen | Wall toggle is where (Screen = the sheet, Wall = the tablet + Mini). Half is the common point: the toggle with NEITHER chosen
-    // (NB-02), Down and X, no Up (Screen does it). Full: X, the toggle with Screen chosen, Down. The Mini (with or without the tablet): X and Up
+    // other place's disc is where (MD-284: on the screen it puts the card on the wall = the tablet + Mini). Half is the common point: the disc,
+    // Down and X, no Up (the sheet's drag raises it to Full). Full: X, the disc, Down. The Mini (with or without the tablet): X and Up
     // (a tap on it too), Up always to Half. X closes everything in every state. Entries: On tap > About -> Half, On tap > Guide -> Tablet.
     // Pure; the host (PoiCardHost) holds the state as the sheet's stop and whether the card stands on the wall.
     public static class CardFlowRule
@@ -52,8 +52,8 @@ namespace TileStories.Card
 
         public static bool OnWall(Place place) => place == Place.Tablet;
 
-        // The card's header (Half, Full): the toggle and Down; the Mini (Tablet, Mini): Up
-        public static bool ToggleShown(Place place) => place == Place.Half || place == Place.Full;
+        // The card's head (Half, Full): the other place's disc (MD-284) and Down; the Mini (Tablet, Mini): Up
+        public static bool WhereShown(Place place) => place == Place.Half || place == Place.Full;
         public static bool DownShown(Place place) => place == Place.Half || place == Place.Full;
         // Off the path's root (a card reached from another page) ‹ stands where Down stood (AP1b): one page back
         public static bool DownShown(Place place, bool isRoot) => DownShown(place) && isRoot;
@@ -66,10 +66,6 @@ namespace TileStories.Card
         // there) -- and only while the head of the card's guide panel is out of view (the head is the guide then)
         public static bool GuideFloats(SheetStopRule.Stop stop, bool barShown, bool panelHeadInView = false) =>
             !panelHeadInView && (stop == SheetStopRule.Stop.Half || stop == SheetStopRule.Stop.Full && !barShown);
-
-        // The toggle's chosen segment: 0 Screen at Full, none (-1) at Half (NB-02: never a default pick)
-        public const int ScreenSegment = 0, WallSegment = 1, NoSegment = -1;
-        public static int ToggleChosen(Place place) => place == Place.Full ? ScreenSegment : NoSegment;
 
         // On tap's entries: About opens the card at Half, the guide on the wall (it explains the tablet)
         public const string EntryAbout = "card", EntryGuide = "guide";

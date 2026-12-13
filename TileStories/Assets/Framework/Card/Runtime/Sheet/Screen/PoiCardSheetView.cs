@@ -237,7 +237,7 @@ namespace TileStories.Card
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow
             //   (PoiCard.uss) and drawn over the scroll, the round buttons over them -- so the stack starts at the sheet's top, the hero's
             //   picture runs up behind the bars and nothing jumps when the strip comes
-            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root, Flow.Path })
+            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
                 floating.BringToFront();
 
             Layer.Add(Root);
@@ -718,7 +718,7 @@ namespace TileStories.Card
             if (router == null || !IsOpen) return;
             // - the list grows down from the head: the card rises to Full first, so its rows have the screen (the panel follows the head up)
             if (Stop == SheetStopRule.Stop.Half) SetStop(SheetStopRule.Stop.Full);
-            PathList = PathListView.Open(Flow.Path, TopShade, router, Context?.Media) ?? PathList;
+            PathList = PathListView.Open(Flow.Root, TopShade, router, Context?.Media) ?? PathList;
         }
 
         // A block asked for the full-screen view: its pages are named `name`
@@ -871,13 +871,14 @@ namespace TileStories.Card
         }
     
         // The Top Band's fade in the theme's colour for the mode shown, its solid line and its foot (none under Glass: the band is the glass)
-        // The lowest point of the top row's buttons (X · Screen | Wall · Down, as shown), in the sheet's space; NaN before the row is laid out
+        // The lowest point of the top row (the X and the head beside it: its disc, ⌄/‹, the path's capsule), in the sheet's space; NaN before
+        // the row is laid out
         public float ButtonsFoot()
         {
             float foot = CloseButton.layout.yMax;
             if (float.IsNaN(foot) || foot <= 0f) return float.NaN;
             if (Flow != null && Flow.Shown)
-                foreach (var e in new VisualElement[] { Flow.Toggle, Flow.Down, Flow.Back, Flow.Path })
+                foreach (var e in new VisualElement[] { Flow.Root, Flow.Where, Flow.Down, Flow.Back, Flow.Path })
                     if (e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null && !float.IsNaN(e.worldBound.yMax))
                         foot = Mathf.Max(foot, Root.WorldToLocal(e.worldBound.max).y);
             return foot;

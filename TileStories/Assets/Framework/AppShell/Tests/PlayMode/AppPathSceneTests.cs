@@ -1,4 +1,4 @@
-// The app's path, seen (U-AP1b) on the real LivingRoom scene with real taps: the card's path row and ‹, a page's head, «Your path history».
+// The app's path, seen (U-AP1c) on the real LivingRoom scene with real taps: the one head (card and pages), its path, «Your path history».
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -15,17 +15,17 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // NB-79..94, MD-539/540 on the shipped wall, phone portrait, Premium light:
-    //   - the root card: «Home» alone under the ✕ row, ⌄ kept; a block's page: ✕ · its name · «Home › <place>» · ‹
-    //   - a longer path (a page, another place's card, its page): «Home › <place> › … › <previous>», the current page never in it; that card
-    //     shows ‹ where ⌄ was and ‹ returns to the page before
+    // NB-79..97, MD-284/539/540 on the shipped wall, phone portrait, Premium light; one 48 pt row ✕ · title over path · disc · ⌄/‹:
+    //   - the root card and a section page: no path (NB-95); the card's title only at Full; ⌄ kept on the root
+    //   - from the 3rd page on: «Home › <place> › … › <previous>», a glass capsule at Half, plain under the title at Full and on pages;
+    //     the current page never in it; that card shows ‹ where ⌄ was and ‹ returns to the page before
     //   - the list: opened by a tap on the path or ‹ held (not going back), rows newest first, «You are here», the start and the guide marked;
     //     a row returns to its page; Cancel, the veil and Back close it; ✕ empties the path to its base (Home, Explore)
-    // Prints: TestEvidence/U-AP1b/*.png
+    // Prints: TestEvidence/U-AP1c/*.png
     [Category("AppShell")]
     public class AppPathSceneTests : SearchSceneFixture
     {
-        private const string Evidence = "U-AP1b";
+        private const string Evidence = "U-AP1c";
         private const string Painting = "painting", Lamp = "lamp";
 
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -106,73 +106,114 @@ namespace TileStories.Tests
             Assert.AreEqual(3, Router.Crumb().Pages, "precondition: card › page › card");
         }
 
-        [UnityTest]
-        public IEnumerator RootCard_ShowsHomeAlone_AndDown()
+        // One 48 pt row, centred on the ✕ (12.2): every shown button and the head column on the same middle
+        private static void AssertOneRow(PageTopBar bar, VisualElement close, string where)
         {
-            yield return OpenCard(Painting);
-            Assert.IsTrue(Head.PathShown, "the path row shows at Half");
-            CollectionAssert.AreEqual(new[] { AppWords.Get("main_bar_wall") }, Head.Path.Parts, "the root card: the base alone");
-            Assert.AreEqual("Home", Head.Path.Text, "the main screen is «Home» (NB-82)");
-            Assert.IsFalse(Head.Path.IsTarget, "one page: the line opens nothing");
-            Assert.AreEqual(DisplayStyle.Flex, Head.Down.resolvedStyle.display, "⌄ kept on the root");
-            Assert.AreEqual(DisplayStyle.None, Head.Back.resolvedStyle.display, "no ‹ on the root");
-            var close = Sheet.CloseButton.worldBound;
-            Assert.AreEqual(close.xMin, Head.Path.worldBound.xMin, 1f, "the row starts at the ✕'s inset");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(Head.Path.BaseLabel.resolvedStyle.color, Head.Path.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText,
-                "the path's link >= 4.5:1 on its own pill (over any hero picture)");
-            Assert.GreaterOrEqual(Head.Path.worldBound.yMin, close.yMax - 0.5f, "under the ✕ row");
-            Assert.GreaterOrEqual(Sheet.ButtonsFoot() + 0.5f, Sheet.Root.WorldToLocal(Head.Path.worldBound.max).y, "the top strip reaches the path row (DC-96)");
-            Assert.AreEqual(AppWords.Get("path_close_main"), Sheet.CloseButton.tooltip, "✕: «Back to Home»");
-            yield return Print("01_root_card_half");
+            Assert.AreEqual(48f, bar.worldBound.height, 0.5f, where + ": one 48 pt row");
+            float middle = close.worldBound.center.y;
+            foreach (var b in new VisualElement[] { bar.Where, bar.Back, bar.Down, bar.Head })
+                if (b.resolvedStyle.display == DisplayStyle.Flex)
+                    Assert.AreEqual(middle, b.worldBound.center.y, 1f, where + ": " + b.name + " on the ✕'s line");
+            Assert.IsTrue(bar.Title.ClassListContains(ElementStyle.DisplayClass), where + ": the title in the app's serif (NB-90)");
         }
 
         [UnityTest]
-        public IEnumerator ChildPage_ShowsTitle_HomeAndPlace_CloseLeft_BackRight()
+        public IEnumerator RootCard_NoPath_TheDiscAndDown_TheTitleOnlyAtFull()
         {
             yield return OpenCard(Painting);
-            string place = Router.Crumb().Place;
+            Assert.IsTrue(Head.Shown, "the head at Half");
+            Assert.IsFalse(Head.PathShown, "one page: no path (NB-95)");
+            Assert.IsFalse(Head.Path.IsTarget, "no path: the line takes no press");
+            Assert.AreEqual(DisplayStyle.None, Head.Title.resolvedStyle.display, "Half: the hero says the name, no title in the head");
+            Assert.AreEqual(DisplayStyle.Flex, Head.Where.resolvedStyle.display, "ONE other-place disc (MD-284)");
+            Assert.IsTrue(Head.Where.Cta, "the disc raised (the CTA volume)");
+            Assert.AreEqual(DisplayStyle.Flex, Head.Down.resolvedStyle.display, "⌄ kept on the root");
+            Assert.AreEqual(DisplayStyle.None, Head.Back.resolvedStyle.display, "no ‹ on the root");
+            var close = Sheet.CloseButton;
+            AssertOneRow(Head.Bar, close, "root card");
+            Assert.Less(close.worldBound.xMax, Head.Where.worldBound.xMin, "✕ at the left, the disc after it");
+            Assert.Less(Head.Where.worldBound.xMax, Head.Down.worldBound.xMin + 0.5f, "⌄ at the right end");
+            Assert.GreaterOrEqual(Sheet.ButtonsFoot() + 0.5f, Sheet.Root.WorldToLocal(Head.Root.worldBound.max).y, "the top strip reaches the head (NB-96)");
+            Assert.AreEqual(AppWords.Get("path_close_main"), close.tooltip, "✕: «Back to Home»");
+            yield return Print("01_root_card_half");
+
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual(DisplayStyle.Flex, Head.Title.resolvedStyle.display, "Full: the title in the head");
+            Assert.AreEqual(Sheet.Stack.HeaderView.TitleText, Head.Title.text, "the card's name");
+            Assert.IsFalse(Head.PathShown, "still one page: no path");
+            AssertOneRow(Head.Bar, close, "root card at Full");
+            yield return Print("02_root_card_full");
+        }
+
+        [UnityTest]
+        public IEnumerator SectionPage_TitleAlone_CloseLeft_BackRight_OneRow()
+        {
+            yield return OpenCard(Painting);
             yield return OpenPage(BuiltInBlocks.GalleryKind);
             var bar = Takeover.Bar;
             Assert.AreEqual(Takeover.NameOf(Takeover.PageIndex), Takeover.TitleText, "the page's name is its title");
-            CollectionAssert.AreEqual(new[] { "Home", place }, bar.Path.Parts, "«Home › <place>»: the current page is never in it");
-            Assert.IsTrue(bar.Path.IsTarget, "two pages: the whole line opens the list");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(bar.Path.worldBound.width, bar.Path.worldBound.height), "the line is a whole target");
+            Assert.AreEqual(2, Router.Crumb().Pages, "precondition: card › page");
+            Assert.IsFalse(bar.Path.Shown, "two pages: no path (NB-95)");
+            AssertOneRow(bar, bar.Close, "section page");
             Assert.Less(bar.Close.worldBound.xMax, bar.Head.worldBound.xMin + 0.5f, "✕ at the left");
             Assert.Less(bar.Head.worldBound.xMax, bar.Back.worldBound.xMin + 0.5f, "‹ at the right");
-            Assert.GreaterOrEqual(bar.Path.worldBound.yMin, bar.Title.worldBound.yMax - 0.5f, "the path under the title");
             Assert.AreEqual(AppWords.Get("path_close_main"), bar.Close.tooltip);
             Assert.AreEqual(AppWords.Get("path_back"), bar.Back.tooltip);
-            foreach (var part in new[] { bar.Path.BaseLabel, bar.Path.PlaceLabel })
-                Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, CardTestInput.EffectiveBackground(part)), UIAccessibility.MinRatioNormalText,
-                    part.text + ": the path's link colour >= 4.5:1 on the head");
-            yield return Print("02_child_page");
+            yield return Print("04_section_page_depth2");
         }
 
         [UnityTest]
-        public IEnumerator LinkPath_SkipsTheMiddle_TheCardShowsBackForDown_AndBackReturnsToThePageBefore()
+        public IEnumerator LinkPath_CapsuleAtHalf_PlainAtFull_SkipsTheMiddle_BackReturnsToThePageBefore()
         {
             yield return LongPath();
-            var crumb = Router.Crumb();
+            Assert.IsTrue(Head.PathShown, "the 3rd page: the path (NB-95)");
+            Assert.IsTrue(Head.Path.Capsule, "Half: the path a glass capsule over the hero (NB-97)");
+            Assert.Greater(Head.Path.resolvedStyle.backgroundColor.a, 0.5f, "the capsule's glass");
             Assert.AreEqual("Home", Head.Path.Parts[0], "Home first, never cut");
+            Assert.IsTrue(Head.Path.IsTarget);
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Head.Path.worldBound.width, PathLineView.MinTarget), "the line a whole target");
             Assert.AreEqual(DisplayStyle.None, Head.Down.resolvedStyle.display, "off the root: no ⌄");
             Assert.AreEqual(DisplayStyle.Flex, Head.Back.resolvedStyle.display, "‹ where ⌄ was");
+            AssertOneRow(Head.Bar, Sheet.CloseButton, "link card");
             Assert.AreEqual(Sheet.CloseButton.worldBound.xMin - Sheet.Root.worldBound.xMin, Sheet.Root.worldBound.xMax - Head.Back.worldBound.xMax, 1f,
                 "‹ at the row's right end, the ✕'s inset from the edge");
-            Assert.IsTrue(Head.Path.IsTarget);
-            yield return Print("06a_link_card_back");
+            foreach (var part in new[] { Head.Path.BaseLabel, Head.Path.PlaceLabel })
+                if (part.resolvedStyle.display == DisplayStyle.Flex)
+                    Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, Head.Path.resolvedStyle.backgroundColor), UIAccessibility.MinRatioNormalText,
+                        part.text + ": >= 4.5:1 on the capsule");
+            yield return Print("05_link_card_half");
+
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsFalse(Head.Path.Capsule, "Full: plain text under the title (NB-97)");
+            Assert.AreEqual(DisplayStyle.Flex, Head.Title.resolvedStyle.display);
+            Assert.GreaterOrEqual(Head.Path.worldBound.yMin, Head.Title.worldBound.yMax - 0.5f, "the path under the title");
+            yield return Print("06_link_card_full");
+            Sheet.SetStop(SheetStopRule.Stop.Half);
+            yield return CardTestInput.UntilSettled(Sheet);
 
             yield return OpenPage(BuiltInBlocks.GalleryKind);
             var line = Takeover.Bar.Path;
-            crumb = Router.Crumb();
+            var crumb = Router.Crumb();
             Assert.AreEqual(4, crumb.Pages);
             Assert.AreEqual(1, crumb.Skipped, "one page between the place and the previous");
+            Assert.IsFalse(line.Capsule, "a page: plain text under the title");
             Assert.AreEqual("Home", line.Parts[0]);
             CollectionAssert.DoesNotContain(line.Parts, Takeover.TitleText, "the current page is never in the path");
             Assert.AreEqual(crumb.Previous, line.Parts.Last(), "it ends with the page before");
             Assert.IsTrue(line.Parts.Contains(PathCrumbFitRule.Ellipsis), "the skipped page as «…»");
+            Assert.Greater(line.EllipsisPill.resolvedStyle.backgroundColor.a, 0f, "«…» in its grey pill (NB-79)");
+            Assert.AreNotEqual(CardTestInput.EffectiveBackground(Takeover.Bar), line.EllipsisPill.resolvedStyle.backgroundColor, "the pill seen on the head");
+            AssertOneRow(Takeover.Bar, Takeover.Bar.Close, "link page");
+            foreach (var part in new[] { line.BaseLabel, line.PreviousLabel })
+                Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, CardTestInput.EffectiveBackground(part)), UIAccessibility.MinRatioNormalText,
+                    part.text + ": the path's link colour >= 4.5:1 on the head");
             if (!line.PreviousCut) Assert.IsTrue(line.PreviousLabel.text.IndexOf("<alpha", System.StringComparison.Ordinal) < 0, "a whole previous: no fade");
             else StringAssert.Contains("<alpha=#00>", line.PreviousLabel.text.Substring(line.PreviousLabel.text.Length - 40), "a cut previous fades to nothing at its end");
-            yield return Print("03_link_page");
+            yield return Print("07_page_depth4");
 
             // - ‹ from that page: the lamp's card again; ‹ there: the painting's gallery page again
             yield return Tap(Takeover.Back);
@@ -244,7 +285,7 @@ namespace TileStories.Tests
             StringAssert.Contains(AppWords.Get("path_started"), PathListView.LineOf(rows.Last()), "the root: «Where you started»");
             Assert.IsTrue(Takeover.Bar.ClassListContains(PathListView.OpenGroundClass) || Takeover.Root.ClassListContains(PathListView.OpenGroundClass), "the head turns Opaque");
             Assert.GreaterOrEqual(list.Panel.worldBound.yMin, Takeover.Bar.worldBound.yMax - 1f, "the panel grows from the head's foot");
-            yield return Print("07a_list_from_path");
+            yield return Print("08_path_list");
 
             // - the oldest row: the painting's card, the path cut back to it
             yield return Tap(list.PageRows[2]);
@@ -269,7 +310,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(list, "‹ held: the list");
             Assert.IsTrue(list.IsOpen);
             Assert.AreEqual(here, Router.Here, "the long press did not go back");
-            yield return Print("07b_list_from_long_press");
+            yield return Print("08b_list_from_long_press");
             yield return Tap(list.Cancel);
             Assert.IsFalse(list.IsOpen, "Cancel closes it");
             Assert.AreEqual(here, Router.Here);
@@ -303,7 +344,7 @@ namespace TileStories.Tests
             Assert.AreEqual(PathJump.Guide, rows[1].Jump, "precondition: the gallery is the guide's landing");
             StringAssert.Contains(AppWords.Get("path_guide"), PathListView.LineOf(rows[1]), "a page the guide opened reads «Azu showed you»");
             StringAssert.DoesNotContain(AppWords.Get("path_guide"), PathListView.LineOf(rows[2]));
-            yield return Print("04_guide_list");
+            yield return Print("11_guide_list");
         }
 
         [UnityTest]
@@ -324,7 +365,7 @@ namespace TileStories.Tests
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.UntilSettled(Sheet);
             yield return CardTestInput.Settle(0.3f);
-            Assert.AreEqual(AppWords.Get("explore_title"), Head.Path.Parts.FirstOrDefault(), "a path started in Explore says so");
+            Assert.AreEqual(AppWords.Get("explore_title"), Router.Crumb().Base, "a path started in Explore says so");
             Assert.AreEqual(AppWords.Get("path_close_explore"), Sheet.CloseButton.tooltip, "✕: «Back to Explore»");
         }
 
@@ -335,12 +376,13 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
             yield return OpenCard(Painting);
             yield return OpenPage(BuiltInBlocks.GalleryKind);
-            Assert.AreEqual("Início", Takeover.Bar.Path.Parts[0], "«Início» in Portuguese");
+            yield return OpenPage(BuiltInBlocks.StoryKind);
+            Assert.AreEqual("Início", Takeover.Bar.Path.Parts[0], "«Início» in Portuguese (the 3rd page: the path shows)");
             Assert.AreEqual("Voltar ao Início", Takeover.Bar.Close.tooltip);
             Assert.AreEqual("Voltar uma página", Takeover.Bar.Back.tooltip);
             yield return Tap(Takeover.Bar.Path);
             StringAssert.StartsWith("O teu caminho", Takeover.List.Title.Words);
-            yield return Print("10_pt_list");
+            yield return Print("12_pt_list");
         }
     }
 }

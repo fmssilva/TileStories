@@ -368,7 +368,8 @@ namespace TileStories.Card
             context.ReduceMotion |= _shownReduce;
             (_shownEntries, _shownContext, _shownSettings) = (stack.Entries, context, settings);
             Sheet.Show(stack.Entries, context, CardSheetOptions.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
-            Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereScreen) ?? "", context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
+            Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
+            Sheet.Flow.SetTitle(Sheet.Stack.HeaderView?.TitleText ?? "");
             if (OnWall != null && OnWall.Shown && OnWall.PoiId == poiId) OnWall.Open(wallSession, poiId, stack.Entries, context, settings);
             FlowChanged();
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
