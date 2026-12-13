@@ -1,7 +1,7 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..530; next free MD-531). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..560; next free MD-561). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
-## Status per block (12 Dec)
+## Status per block (13 Dec)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
@@ -13,13 +13,15 @@ Law: `decisions/media.md` (MD-01..530; next free MD-531). Plan: `../U-MD_media_p
 | U-MD16a points & links · engine | built + committed 9e4fca1 (MD-430..436) | — | Opus |
 | U-MD16b points & links · Editor | built + committed d1021ca (MD-453..459) | — | Sonnet |
 | U-MD4a gallery · engine | built + committed 970ac03 (MD-460..465; TI-06 in time.md) | — | Sonnet |
-| U-MD8a 3D/360 · engine | **brief ready** `U-MD8a_go.md` (MD-466..474): entry views, parts, tour, 360 groups, cone, one equirect maths, 5.1 rows | Architect launch | Sonnet |
-| U-MD6a item frame · engine | **brief ready** `U-MD6a_go.md` (MD-520..530): item state, buttons per kind (ids), single_opens, Follow + MediaTrailRule, Missing, point tap, voice in PlaybackRule, 4 pure rules, ZoomPanRule move, 2 kit rows | after U-MD8a (HasTour; both edit EditorIndex) | Opus |
+| U-MD8a 3D/360 · engine | built + committed e0f3bf9 (MD-493..498: `has_view`, `BlockBindContext.MediaRecords`) | U-MD8b skin after U-MD6b | Sonnet |
+| U-MD6a item frame · engine | built + committed de608b7 (state, kind commands, Follow + `Followed` seam, Missing, voice); `MediaTrailRule` NOT built (NB-60/72: the router owns the path) | — | Opus |
+| **U-AP1 app path (AppShell)** | **brief ready** `../U-AP1/U-AP1_go.md` (NB-60..84, MD-546..554): U-AP1a engine · U-AP1b skin | Architect review; before U-MD6b | Opus · Opus |
+| U-MD7a item time · engine | **brief ready** `U-MD7a_go.md` (MD-555..560): the move into `Media/Runtime/Playback`, `MediaPlayback` one loop, 3 pure rules, 2 rows | after U-AP1a (both touch the card host) | Opus |
 | U-MD3b pages · skin | waits LY-MD 2b validation (MD-387..393) + MD17 («not found» in PageView) | brief after 3a + validation | Opus |
 | U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
 | U-MD5 Timeline | packet + MD-339 | after U-MD4 | Sonnet |
 | U-MD6 item frame | packet | after U-MD3, 4 | Opus |
-| U-MD7 item time | packet + MD-343/347/357 | after U-MD6 | Opus |
+| U-MD7b item time · skin | packet + MD-343/347/357; pieces, Mini face, MD-303 run | after U-MD6b + LY-MD | Opus |
 | U-MD8 3D/360 | packet + data rewritten (MD-331/332/350/351) | after U-MD6 | Opus |
 | U-MD9 Animate | packet + dev 12 Dec (MD-357/358) | after U-MD4, 7 | Opus |
 | U-MD10 World page | gate WC review (MD-276) | after U-MD3, 6 | Opus |
@@ -36,6 +38,19 @@ Law: `decisions/media.md` (MD-01..530; next free MD-531). Plan: `../U-MD_media_p
 - U-MD1b built (12 Dec): `Media/Runtime/Rules` (PlaybackRule N players, RegionLookupRule moved, Carousel, Depth, Highlights, Kinds, When, KitRule), `Runtime/Sets` (MediaFile, PlaceMediaSource, WallMediaSource), `Runtime/Service` (MediaService one reader, MediaSet+MediaOrigin, MediaState, IMediaPlayer), `Services/Runtime/Media/IMediaPort` + `MediaPort`, `AppMediaHost`, `Card/.../CardMediaFilesRule` + `BlockFieldDefinition.InMediaSet`, `Media/Editor` (MediaKitRows 1.2.12/3.1.8, MediaRecordRows 5.1/3.3.4, MediaRecordsMove dry run, LivePlayModeMediaApplier), `WallTime/Editor/TimeTagPicker`; index 1.2.12 + 3.1.8 nodes.
 
 - U-MD16a built (9e4fca1): `MediaPoint` + rect/time, `MediaRegion : MediaPoint`, `Media/Runtime/Rules` MediaPointRule · BacklinkRule · LinkCheckRule, `Media/Runtime/Show/MediaShowTargets` (m, d, p), `ShowTargetRegistry.Nearest` → `ShowNearest`, `ShowTarget.Absolute`, `ShowNode.Asset/Within`, `CardShowTargets.BlockPicture`, events link/show declared, RegionDrawer keyed by `Host.Key`, `item.point_label` data only, `MediaOrigin.Point`.
+
+- U-MD8a built (e0f3bf9): entry views, parts, tour, 360 groups, cone, one equirect maths (Card `EquirectRule` delegates, MD-458), 5.1 rows.
+- U-MD6a built (de608b7): `KindCommandsRule`, `CommonSlotsRule`, `PointTapRule`, `SeeThroughRule`, `FullViewRule`, `ItemFrameRule`, `InviteBlocksRule`, `ZoomPanRule` moved; `MediaService.Follow` + `event Followed(from, to, missing)` + `MediaMissing` + per-level `MediaItemState` (+ `PanelScroll`, `At`, MD-545); voice in `PlaybackRule`. No `Followed` subscriber yet (U-AP1a wires it in `AppMediaHost`).
+
+## U-AP1 · O caminho da app (AppShell; brief `../U-AP1/U-AP1_go.md`, 13 Dec)
+- Status: brief ready; no builder until the Architect reviews. Dev accepted AP1 (12 Dec) + AP1b (13 Dec): NB-60..84; media.md line «Dev 13 dez» (MD-281 → item panel 1st line; MD-486 → NB-79..81).
+- Owner `RouterRule` (AppShell): `RouterState.Screens` (today's list renamed) + `History` = `PathLine {Screen, Address, Kind, Jump, From, State}`; `MaxLines 20`, `RootShare 0.30`; pure Visit · Keep · Back line · ReturnTo · ClosePath · Crumb · List · Begin/EndGuide (MD-547..551).
+- Port `IScreenRouter` + Visit · Keep · ReturnTo · ClosePath · Crumb · List · Begin/EndGuide · `PageReturned(address, state)`; `AppRouter` names through `ShowTargetRegistry` (MD-518).
+- Clients: Media via `AppMediaHost` (`Opened`/`Followed`/`Changed` → Visit/Keep; `PageReturned` → new `MediaService.Return`); Card (root `Visit`, `Keep`, `TakeoverView._returnTo` merged, one system Back, ✕ → `ClosePath`); Guide (`ShowPath` wrapped).
+- Skin U-AP1b: `PageTopBar` path R (always off the bases; root card «Home» + ⌄), `PageCrumbFitRule.Path` (NB-83 cases), ‹ in ⌄'s place off the root (`CardFlowHeader`), list = `CardMenuOverlay` pattern + `TsList`/`TsListRow` + `TsButton`; words (MD-552); Editor 1.2.4 «The path» read only (MD-553).
+- Looks decided: phone portrait Premium light only (ap1b_head_R_*, MD20 list); others from LY.
+- Cross-domain (approved): Média (`Return`, subtitle → U-MD6b), Card (head, takeover, Back, `soon_back`), Guide (show wrap, `wt_back`), ar-screen/bar (`main_bar_wall`, `explore_wall`), Stories (`st_back`).
+- Open: Back order reading (MD-548), `Screens`/`History` split (MD-547), gallery address (MD-549), ✕ names per base (MD-552): all rec., need the Architect's nod.
 
 ## The record (decided 12 Dec, U-MD1a)
 - id, kind (picture · video · audio · model · panorama · animation), file, name, alt, caption, credit, when (`List<TimeTag>`), highlight, focus, length, chapters {at, name, part}, transcript (+by language), audio_picture + picture[], then_now {now}, preview {image, from, to}, spot `MediaSpot {w, model, node, lat, lon, facing_deg}`, world {verb, w, depth, path: WallKnot[]}, about (BlockInstanceData[]), regions, model {entry_view, size_m, stands, parts[], points[], tour}, panorama {name, group, order, entry_view, north, links[], points[]}, animation {base {m,p,w}, owner, preset (Wall Life look id), styles[] (look ids), loops}.
@@ -94,7 +109,12 @@ Law: `decisions/media.md` (MD-01..530; next free MD-531). Plan: `../U-MD_media_p
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
 
-## Changes 12 Dec (this round)
+## Changes 13 Dec
+- U-MD8a (e0f3bf9) and U-MD6a (de608b7) built; `MediaTrailRule` dropped (NB-60/72).
+- AP1/AP1b accepted → `plans/U-AP1/U-AP1_go.md` written (58 verbatim lines; engine/skin split; walk 11; exists table); media.md MD-546..554.
+- Next Média package: `U-MD7a_go.md` (engine: the move, `MediaPlayback`, `SegmentBarRule`/`AudioPictureRule`/`AnimationViewRule`, 2 rows); media.md MD-555..560; U-MD7.md «Update 13 Dec»; plan trace rows 531-560.
+
+## Changes 12 Dec
 - media.md MD-348..359 appended; U-MD1a_go.md written; every packet + _README got «Update 12 Dec · Média lead»; plan trace rows for 281-289, 330-359.
 - U-MD1b_go.md written (60 verbatim lines, exists table, engine shapes, index lines the worker applies, walk 8, tests, stop); media.md MD-362..364; ledger updated.
 - U-MD1b done (E/F/fix); U-MD2a_go.md written (engine only: FadeEdgeRule, ConfettiRule, GestureMap, AnimatedIconRule, cue ids, glass roles + rows, Gestures table); media.md MD-381..386.

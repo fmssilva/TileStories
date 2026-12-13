@@ -147,4 +147,8 @@ Lei: `design_review/decisions/media.md` (MD-01..280 + MD-300..329; «Conjunto at
 | 493-498 | U-MD8a (Arquiteto/como planeado) |
 | 499-519 | MD19 (aceite; 514 → opção D, 515 desenho do MD20) → U-MD6a (506 motor, 514-518 dados) + U-MD15 (Guia) + U-MD6b |
 | 520-530 | U-MD6a (`U-MD6a_go.md`); U-MD6b = a pele do U-MD6 |
+| 531-538 | MD20 Guia (Mini ‹ dobra · ⌃ abre, Mini da visita, `GuideShowRule.Fold`, ordem DC-199) → U-MD15 |
+| 539-545 | MD20 caminho → U-AP1 (AppShell, NB-60..84; `../U-AP1/U-AP1_go.md`); 545 construído no U-MD6a |
+| 546-554 | U-AP1 (leituras do líder; 554 → U-MD6b: tipo · data na 1.ª linha do painel) |
+| 555-560 | U-MD7a (`U-MD7a_go.md`); U-MD7b = a pele do U-MD7 |
 - Um ID pode aparecer noutro pacote como «em parte» (ex.: MD-124 cues no U-MD2, disparo no U-MD10; MD-229 e MD-280 citados no U-MD3); a casa é a desta tabela.
