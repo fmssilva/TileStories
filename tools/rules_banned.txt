@@ -1,0 +1,7 @@
+# Banned phrases for tools/rules_check.py: one per line, case-insensitive, '#' = comment.
+# Append-only: add a line when a rule or word is retired so it never creeps back. The code never changes.
+# Scanned: CLAUDE.md, .clinerules/, .claude/skills/, proj_guides/__*.md
+DECISIONS.md
+night diary
+__night_diary
+MVP
