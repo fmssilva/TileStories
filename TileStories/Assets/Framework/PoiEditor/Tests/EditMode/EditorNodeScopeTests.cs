@@ -58,7 +58,14 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotNull(title.Title, number + ": the outline draws its title (" + string.Join(" / ", seen.Select(t => t.Title)) + ")");
                 Assert.AreEqual(chip, title.Chip, number + ": its chip");
             }
-            Assert.IsTrue(seen.Any(t => t.Title.Contains("planned") && t.Chip == "Editor"), "9.7 is a dimmed line and still carries its chip");
+            var dimmed = seen.Where(t => t.Title.Contains("  --  planned")).ToList();
+            Assert.IsNotEmpty(dimmed, "precondition: the Publish tab draws dimmed lines (" + string.Join(" / ", seen.Select(t => t.Title)) + ")");
+            var nodes = EditorIndex.Shared.AllNodes().ToList();
+            foreach (var line in dimmed)
+            {
+                var node = nodes.First(n => line.Title.StartsWith(n.Number + " "));
+                Assert.AreEqual(EditorIndex.ScopeName(node.Scope), line.Chip, node.Number + ": a dimmed line still carries its chip");
+            }
         }
     }
 }

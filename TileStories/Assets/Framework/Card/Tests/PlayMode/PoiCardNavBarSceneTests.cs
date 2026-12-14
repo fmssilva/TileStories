@@ -171,7 +171,9 @@ namespace TileStories.Tests
             // U-DC25 (DC-310..312, NB-96/97; the LY2 s03 print): at rest the guide panel and "See it as" fill the hero's foot, so the bar floats
             // over them on the page, not on the picture; it lies on the picture only while the hero reaches under it (scrolled up: the
             // over-hero tests below)
-            Assert.IsFalse(Bar.Drawing.OverHero, "at rest the bar floats on the page's foot, below the picture");
+            Assert.IsFalse(Bar.Drawing.OverHero, "at rest the bar floats on the page's foot, below the picture (hero foot "
+                + Stack.HeaderView.HeroPart.worldBound.yMax.ToString("F1") + ", bar top " + Band.yMin.ToString("F1") + ", sheet top "
+                + Sheet.Root.worldBound.yMin.ToString("F1") + ")");
             Assert.IsFalse(Bar.Drawing.OverImage, "Solid stays solid over the hero");
             // - it floats: inset by its side gap, over the stack's foot (the stack runs under it)
             var sheet = Sheet.Root.worldBound;
@@ -186,6 +188,7 @@ namespace TileStories.Tests
             //   riding up out of it
             Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "NB-02: at the hero's top no group is chosen");
             Assert.LessOrEqual(Stack.HeaderView.Foot.worldBound.yMax, Band.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
+            yield return Save("default_bottom_light_AtRest_Top");
             yield return PastTheHero();
             Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "past the hero the group in view is chosen");
             Assert.AreEqual(TsNavBar.DepthDefault, TsNavBar.AppDepth, "precondition: the App tab's default Deformation");

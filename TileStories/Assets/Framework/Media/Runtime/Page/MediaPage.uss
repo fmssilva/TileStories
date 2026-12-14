@@ -93,7 +93,7 @@
 .md-soon__tile, .md-soon__hole { width: var(--md-soon-tile); height: var(--md-soon-tile); margin: var(--md-soon-gap) 0 0 var(--md-soon-gap); }
 .md-soon__tile { background-color: var(--ts-surface); color: var(--ts-accent); border-radius: var(--ts-radius-s); }
 .md-soon__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
-.md-soon__flying { position: absolute; left: var(--md-soon-hole-at); top: var(--md-soon-hole-at); transition-property: translate, rotate; transition-duration: 1.2s; }
+.md-soon__flying { position: absolute; left: var(--md-soon-hole-at); top: var(--md-soon-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }
 
 /* the panel: glass under the plate, its grabber and ⌄, one scroll, one inset at its foot (MD-569) */
 .md-panel { flex-grow: 1; flex-shrink: 1; margin-top: var(--ts-space-2); padding: var(--ts-space-2) 0 0 0; }

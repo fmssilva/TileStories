@@ -5,13 +5,14 @@ using TileStories.Services;
 namespace TileStories.Media
 {
     // Coming soon's picture (md-17; MD-489, V1): a 3 x 3 grid of azulejos with its middle tile missing (a dashed gold outline) and the
-    // missing tile flying in from the top right -- it lands for FlyS every LoopS and lifts away again; under Reduce motion it stays
-    // where it waits. Each tile is drawn (quarter circles at its corners, a dot in its middle, in the accent) so it reads in every look.
+    // missing tile flying in from the top right -- it lands for its flight (--ts-duration-blink) every LoopS and lifts away again;
+    // under Reduce motion it stays where it waits. Each tile is drawn (quarter circles at its corners, a dot in its middle, in the
+    // accent) so it reads in every look.
     // Plain C#: the page adds Root.
     public sealed class ComingSoonPiece
     {
         public const string Block = "md-soon";
-        public const float LoopS = 6f, FlyS = 1.2f;
+        public const float LoopS = 6f;
 
         public VisualElement Root { get; }
         public VisualElement Grid { get; }
@@ -49,7 +50,14 @@ namespace TileStories.Media
         {
             if (ThemeController.Motion == MotionLevel.Reduced) { Land(false); return; }
             _t = (_t + seconds) % LoopS;
-            Land(_t >= LoopS - FlyS);
+            Land(_t >= LoopS - FlySeconds());
+        }
+
+        private float FlySeconds()
+        {
+            foreach (var d in Flying.resolvedStyle.transitionDuration)
+                return d.unit == TimeUnit.Millisecond ? d.value / 1000f : d.value;
+            return 0f;
         }
 
         private void Land(bool landed)

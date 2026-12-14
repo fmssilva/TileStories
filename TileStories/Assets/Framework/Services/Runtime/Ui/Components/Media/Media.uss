@@ -73,13 +73,6 @@
 
 /* The time bar (TsSegmentBar; MD-343, 477, 561): a 32 pt touch band round the line, >= 12 pt clear under it; segments 3 pt apart (the
    caller's spans), the current one taller and lit; the numbered names under them; the touched name over the band. */
-.ts-app {
-    --ts-scrub-band: 32px;
-    --ts-scrub-clear: 12px;
-    --ts-segbar-names: 24px;
-    --ts-segbar-knob: 16px;
-    --ts-segbar-mark: 2px;
-}
 .ts-segbar { flex-shrink: 0; margin-bottom: var(--ts-scrub-clear); }
 .ts-segbar__band { height: var(--ts-scrub-band); justify-content: center; }
 .ts-segbar__track { height: var(--ts-progress-height); }

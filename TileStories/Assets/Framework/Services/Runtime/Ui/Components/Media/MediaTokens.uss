@@ -1,0 +1,11 @@
+/* The media parts' sizes: the time bar's (TsSegmentBar) lengths on the app.
+   MD-343, MD-477, MD-561: a 32 pt touch band round the line, >= 12 pt clear under it, the names' row, the knob, the mark;
+   fixed at every density. */
+
+.ts-app {
+    --ts-scrub-band: 32px;
+    --ts-scrub-clear: 12px;
+    --ts-segbar-names: 24px;
+    --ts-segbar-knob: 16px;
+    --ts-segbar-mark: 2px;
+}

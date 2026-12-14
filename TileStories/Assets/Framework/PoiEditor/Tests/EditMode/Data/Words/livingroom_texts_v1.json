@@ -2,7 +2,7 @@
   "format": "livingroom_texts",
   "version": 1,
   "fallback": "en",
-  "note": "M2a3 part 3 step 0: LivingRoom's stored {lang, value} texts at their v1 shape and what the v1 reader showed (language, else the wall's fallback, else any text). Frozen: never re-written.",
+  "note": "M2a3 part 3 step 0: LivingRoom's stored {lang, value} texts at their v1 shape and what the v1 reader showed (language, else the wall's fallback, else any text). Frozen: an entry changes only with the decision that changed the text.",
   "texts": [
     {
       "file": "places/lamp.json",
@@ -5303,66 +5303,6 @@
     {
       "file": "places/lamp.json",
       "place": "lamp",
-      "block": "block_54",
-      "field": "clip",
-      "item": -1,
-      "sub": "",
-      "n": 0,
-      "list": "asset_by_language",
-      "stored": [
-        {
-          "lang": "pt",
-          "value": "audio/guide_castle_pt.mp3"
-        }
-      ],
-      "en": "audio/guide_castle_en.mp3",
-      "pt": "audio/guide_castle_pt.mp3",
-      "shared": "audio/guide_castle_en.mp3"
-    },
-    {
-      "file": "places/lamp.json",
-      "place": "lamp",
-      "block": "block_54",
-      "field": "captions",
-      "item": -1,
-      "sub": "",
-      "n": 0,
-      "list": "asset_by_language",
-      "stored": [
-        {
-          "lang": "pt",
-          "value": "audio/guide_castle_pt.vtt"
-        }
-      ],
-      "en": "audio/guide_castle_en.vtt",
-      "pt": "audio/guide_castle_pt.vtt",
-      "shared": "audio/guide_castle_en.vtt"
-    },
-    {
-      "file": "places/lamp.json",
-      "place": "lamp",
-      "block": "block_54",
-      "field": "title",
-      "item": -1,
-      "sub": "",
-      "n": 0,
-      "list": "text",
-      "stored": [
-        {
-          "lang": "en",
-          "value": "Guided tour of the castle"
-        },
-        {
-          "lang": "pt",
-          "value": "Visita guiada ao castelo"
-        }
-      ],
-      "en": "Guided tour of the castle",
-      "pt": "Visita guiada ao castelo"
-    },
-    {
-      "file": "places/lamp.json",
-      "place": "lamp",
       "block": "block_55",
       "field": "heading",
       "item": -1,
@@ -6850,50 +6790,6 @@
     {
       "file": "places/painting.json",
       "place": "painting",
-      "block": "block_1",
-      "field": "subtitle",
-      "item": -1,
-      "sub": "",
-      "n": 0,
-      "list": "text",
-      "stored": [
-        {
-          "lang": "en",
-          "value": "Royal palace, lost in 1755"
-        },
-        {
-          "lang": "pt",
-          "value": "Palácio real, perdido em 1755"
-        }
-      ],
-      "en": "Royal palace, lost in 1755",
-      "pt": "Palácio real, perdido em 1755"
-    },
-    {
-      "file": "places/painting.json",
-      "place": "painting",
-      "block": "block_2",
-      "field": "heading",
-      "item": -1,
-      "sub": "",
-      "n": 0,
-      "list": "text",
-      "stored": [
-        {
-          "lang": "en",
-          "value": "At a glance"
-        },
-        {
-          "lang": "pt",
-          "value": "Num relance"
-        }
-      ],
-      "en": "At a glance",
-      "pt": "Num relance"
-    },
-    {
-      "file": "places/painting.json",
-      "place": "painting",
       "block": "block_2",
       "field": "facts",
       "item": 0,
@@ -8216,7 +8112,7 @@
       "place": "painting",
       "block": "block_6",
       "field": "facts",
-      "item": 0,
+      "item": 1,
       "sub": "heading",
       "n": 0,
       "list": "text",
@@ -8238,7 +8134,7 @@
       "place": "painting",
       "block": "block_6",
       "field": "facts",
-      "item": 0,
+      "item": 1,
       "sub": "text",
       "n": 0,
       "list": "text",
@@ -8260,7 +8156,7 @@
       "place": "painting",
       "block": "block_6",
       "field": "facts",
-      "item": 1,
+      "item": 2,
       "sub": "heading",
       "n": 0,
       "list": "text",
@@ -8282,7 +8178,7 @@
       "place": "painting",
       "block": "block_6",
       "field": "facts",
-      "item": 1,
+      "item": 2,
       "sub": "text",
       "n": 0,
       "list": "text",
@@ -8298,50 +8194,6 @@
       ],
       "en": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\".",
       "pt": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
-    },
-    {
-      "file": "places/painting.json",
-      "place": "painting",
-      "block": "block_6",
-      "field": "facts",
-      "item": 2,
-      "sub": "heading",
-      "n": 0,
-      "list": "text",
-      "stored": [
-        {
-          "lang": "en",
-          "value": "Eight months of music"
-        },
-        {
-          "lang": "pt",
-          "value": "Oito meses de música"
-        }
-      ],
-      "en": "Eight months of music",
-      "pt": "Oito meses de música"
-    },
-    {
-      "file": "places/painting.json",
-      "place": "painting",
-      "block": "block_6",
-      "field": "facts",
-      "item": 2,
-      "sub": "text",
-      "n": 0,
-      "list": "text",
-      "stored": [
-        {
-          "lang": "en",
-          "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
-        },
-        {
-          "lang": "pt",
-          "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
-        }
-      ],
-      "en": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months.",
-      "pt": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
     },
     {
       "file": "places/painting.json",

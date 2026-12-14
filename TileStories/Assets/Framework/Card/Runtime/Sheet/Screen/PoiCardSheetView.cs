@@ -286,6 +286,8 @@ namespace TileStories.Card
             Slots.Top.RegisterCallback<GeometryChangedEvent>(_ => RecomputeStops());
             // - the Navigation Bar turns white on dark glass while it lies on the hero's picture: asked again on every scroll
             Stack.Scroll.verticalScroller.valueChanged += _ => UpdateBarOverHero();
+            Root.RegisterCallback<GeometryChangedEvent>(_ => UpdateBarOverHero());
+            Stack.Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => UpdateBarOverHero());
             // - the floating Guide comes when the head of the card's guide panel leaves the view (DC-44): asked again on every scroll
             Stack.Scroll.verticalScroller.valueChanged += _ => PlaceGuide();
             Stack.BarTitleChanged += () => Flow.TitleIn(Stack.BarShowsTitle);

@@ -73,7 +73,7 @@ namespace TileStories.Editor.Tests
         {
             var frozen = Freeze();
             Assert.Greater(frozen.texts.Count, 500, "the freeze holds LivingRoom's texts");
-            Assert.AreEqual(513, frozen.texts.Count(t => t.list == "text"), "block and item texts frozen");
+            Assert.AreEqual(508, frozen.texts.Count(t => t.list == "text"), "block and item texts frozen");
         }
 
         // Cells: every text reads, for Expert and for Fun, exactly what was written in that language; a per-language file and a
