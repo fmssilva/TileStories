@@ -66,6 +66,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-62 · Dev 14 dez: rótulos da barra principal/cartão na cor do seu botão; contorno de escolhido = desfoque suave (vem do MD-687).
 - [ ] AT-63 · Dev 14 dez: as cores dos grupos da barra (About, Media, Animate, Stories, Games, Visit; Guide dourado) escolhe o Arquiteto: intuitivas para cada domínio e bem distintas entre si (substitui a cor da maqueta md-14 do Animate, ≈ Games).
 - [ ] AT-64 · Dev 14 dez: Playful = divertido mas minimalista. Os contornos desenhados à mão deixam de ser duas linhas desfasadas ~1 mm com falhas onde começam; um contorno bem feito para botão, barra e painel, em versão normal e bold, usado sempre a partir da tab App.
+- [ ] AT-65 · Dev 14 dez: a barra de topo de painéis e páginas é um elemento global da tab App: slot de botão à esquerda · título (+ caminho opcional por baixo) · 1 ou 2 botões à direita; construída de baixo (tokens) para cima; moderna, minimalista, premium, com transparência, volume e brilho e um degradê testado sobre imagens diferentes e sobre página a rolar com botões.
 
 ## Rejeitado / substituído
 - [ ] AT-22 · Selecionado neutro (face tingida lisa, nunca acento) e CTA = acento aceso · ❌ substituído por AT-25 (Dev 07 dez: Selecionado é o pintado forte; CTA = brilho dourado) · OT2 · —
