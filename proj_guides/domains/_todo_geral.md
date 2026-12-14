@@ -22,3 +22,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - Editor: the «Eras» foldout title uses the shell's default colour, Glossary/Texts check are gold (legacy Detail Card colour) — decide one rule for part titles.
 - Editor.log size reads stale on this machine (U-FX3): wait with get_test_job wait_timeout, not the log size → check unity-test-run skill.
 - Code-health: LiveSync completeness guard could skip `[AuthorOnly]` fields on its own (reason already on the attribute) instead of one `Excluded` line each (U-FX5 Q1).
+- Test infra (own round + CORE): `CardTestInput.WatchTransitions` listens on the panel root, but UI Toolkit transition events stay on their element, so `UntilSettled` never waits for USS fades (U-FX5 Q1). Fix: register on the transitioning elements or poll resolvedStyle; U-FX5 used a local `UntilFaded`.

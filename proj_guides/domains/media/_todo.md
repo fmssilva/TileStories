@@ -34,3 +34,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - Gold «In place» chip on the gold seal: contrast not measured.
 - [developer, print] Dock head «Roomy» (MD-264 «Thin · Roomy»): no print exists and the R12 halves are «never build». U-MD3b builds Thin only. Rec: drop Roomy, or get a print.
 - Test data: the 6 LivingRoom media records have no `when`, so the Timeline (U-MD5a/5b) has no lanes there. Before U-MD5b prints: give a few draft records dates (Castelo test media or LivingRoom drafts), matching md-11 lanes.
+- [developer, print] Playful compact Segmented with counts: «Any time» still fades («Any tim»), and the count on the accent fill uses `--ts-on-accent`; no Playful mockup with counts (`scratchpad/ufx5/looks_after.png`). Rec: accept as built or give a Playful print.
