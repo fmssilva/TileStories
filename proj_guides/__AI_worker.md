@@ -122,11 +122,12 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `T-FULL · all domains · test run (FULL + red triage)`
-Goal: one FULL run on HEAD (eed7b66) per `unity-test-run` (PlayMode then EditMode, whole suites, under the heavy lock, cap 60 min), then a triage of every red: test name, assertion, cause by `git log -S`/`git show` (no checkout), the commit and round that made it red, owner domain, and a verdict (stale test vs decision / real regression / flake: rerun alone once). Fix nothing. Replaces: nothing.
-Packet: none. Decisions: only those a red quotes. Look reference: none.
-TEST PLAN: FULL, nothing else. Stop when: every red triaged. Out: any fix.
-Model: Sonnet. Report extras: totals and times per suite; the red table; the slowest 10 fixtures; flakes.
+### `U-FX6 · all domains · Unity block (T-FULL reds)`
+Goal: every red in `plans/U-FX/U-FX6_reds.md` green or listed as out. S rows: the test follows the decision (quote the ID). R rows: fix the code (statics reset, [Category], --ts-accent-text, index row, pinned defaults via a migration step or pin update per `DefaultsPinned`'s own rule). ? rows: print or measure first against the mockup/decision; then S or R; if neither is clear, stop that row and ask in the report. Panorama rows are out (another lane). Replaces: nothing.
+Packet: `plans/U-FX/U-FX6_reds.md`. Decisions: the IDs each row quotes.
+Look reference: `proj_guides/domains/detail-card/screens/` for the ✕ ink and strip rows. Editor nodes: none new.
+TEST PLAN: each touched fixture alone, then the PlayMode half whole with no other lane active (flake check). Stop when: the table is all green/out. Out: Panorama content, new features.
+Model: Opus. Report extras: per row, the verdict and the commit; the PlayMode-half time.
 
 ### `MD-L4 · Média + card · plans (lead, no Unity)`
 Goal: go-plans for the next blocks, so Unity never waits: (1) refresh `U-MD12_go.md` with the MD-Q answers (media.md line «Arq 14 dez», provisional: MD-602 1+2, MD-605 optional short_name, MD-597 lightbox until U-MD4b); (2) `U-MD9b_go.md` Animate skin (colour md-14 rgb(147,50,34), MD-255/263/267/357); (3) `U-MD5b_go.md` Timeline skin, its step 1 = dated draft media records for the LivingRoom + Castelo (data only, `when` per TimeTag; the todo's U-MD5b view notes); (4) `U-DC28_go.md` card skin round from `domains/detail-card/_todo.md` (dc-03 hero runs under the guide panel and «SEE IT AS» to the tile strip as in the mockup, DC-04 «SEE IT AS», the head-row title per AP1c, U-FX2 strips to the edges). Each go-plan per the U-MD template: whole decision history read (not only the final doc), «existe: <dono>» per step, exact look-reference print paths, side-by-side sheet list, TEST PLAN. Replaces: nothing.
