@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `MD-Q · Média + card · study (morning decision sheet)`
+Goal: one decision sheet for the developer covering every open «[developer]» question in `domains/media/_todo.md` and `domains/detail-card/_todo.md`: Best of 1+2 vs 1+3 (MD-602), short_name (MD-605), Selected ✓ (MD-607), «Explore all N» (MD-597), mini-plan tile (MD-617), inline 360 at 90° (MD-620), parts palette (MD-612), Animate family colour, inner-line top line (MD-483 vs md-22), Roomy head, Playful Segmented with counts, card strips to the screen edges (U-FX2). For each: one image showing the options side by side (existing mockup prints + the Unity prints already in TestEvidence/scratchpad; make a new mockup only where an option has no picture, Premium light phone, in the design-study style), the question in one plain line, the options, the recommendation first. Nothing in Assets/, no Unity. Replaces: nothing.
+Packet: none. Decisions: the IDs above in `decisions/media.md` + `detail-card.md`; the two todos.
+Look reference: `proj_guides/domains/{media,detail-card}/screens/`; the prints named in the todos.
+Output: `proj_guides/_4.2_TileStories_Lab/design_review/md_q/` — `q01_*.jpg` … + `index.html` section in the Média doc's existing style (Architect publishes it). Stop when: every question has its image + options + rec.
+Model: Sonnet. Report extras: the list of questions with recommendation.
+
 ### `U-MD5a · Média · Unity block (timeline engine)`
 Goal: `plans/U-MD/U-MD5a_go.md` exactly as written: lanes from the wall's Years stops, the now lane, the clock link — rules only, no view, no Editor row. Build on U-TI-ERA (fea7f31: `EraRule`, `TimeTagRule.Fits` TI-06). Replaces: per the go-plan.
 Packet: `plans/U-MD/U-MD5a_go.md` + `U-MD5.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-576, MD-597..629, TI-06..12 read.
 Look reference: none (engine). Editor nodes: none.
 TEST PLAN: per go-plan. Stop when: its stop condition. Out: U-MD5b (skin), U-MD4b.
 Model: Sonnet. Report extras: none.
-
-### `U-FX5 · Services + Card + data · Unity fix round (compact Segmented, 3 reds)`
-Goal: (1) the compact `TsSegmented` with counts («Wall 3 · Pictures 4 · 3D 1») is ~263 pt wide in Unity against ~215 pt in md-10 R13, and its counts must be lighter (regular weight, softer ink) — match the print, so «Any time» fits whole (sheet: `scratchpad/umd3b_md10/md-10_R13_vs_unity.png`); (2) `PoiCardSceneTests.ScrollingTheHeroAway_…` (bar title opacity 0.83/0.86) and `SelectingAnotherPoi_…` («no subtitle authored» but one shows), red on ff7cb7e too; (3) `LiveSyncFieldMatrixTests.EveryConfigField_…` misses `category_styles[].symbol`, `pois[].soon`, `pois[].note`, `pois[].regions[].*`, `pois[].today.name[]` (PW1 0251415, U-MD16a). Each: cause by `git log`/`git show`, fix at the owner; stale test vs decision → fix the test and quote the decision; a look regression → fix the code. Replaces: nothing.
-Packet: none. Decisions: `media.md` MD-264/480/627, `detail-card.md` DC-300..327 (incl. DC-311 subtitle), `domains/_todo_geral.md`, `domains/media/_todo.md`.
-Look reference: md-10 R13 half (`proj_guides/domains/media/screens/md-10-dock-head.jpg`), dc prints for the card reds; `tools/sheet.py` + diff list, Unity side ×2 pt for pt. No look adaptation.
-TEST PLAN: the 3 fixtures + SegmentedTests / MediaControlsGalleryTests / FieldButtonStateTests (grep for TsSegmented users). Stop when: all green with causes named, md-10 head sheet judged. Out: anything else.
-Model: Opus. Report extras: cause + commit per red; width before/after in pt.
 
