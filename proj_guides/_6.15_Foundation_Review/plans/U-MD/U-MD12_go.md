@@ -1,0 +1,226 @@
+# U-MD12 · The card and the entries: the Best of block, the wow block, entries by origin, then the card merges · M+M · skin (two rounds)
+Brief for two worker rounds, one file (**Opus · Opus**).
+- **Part 1 (entries):** the card's Best of block with its motion, the wow block and the poor strip, the entries into Média by origin, the guide's `show m:`, and `short_name`.
+- **Part 2 (merges):** the card's media frame onto `TsMediaFrame`; the card's video bar onto `TsSegmentBar`; the 4.6 caption and speed rows into 1.2.12; About blocks in the item panel.
+
+Read it whole first. Then read:
+- `U-MD12.md` (the packet, with «Update 12 Dec» and «Update 13 Dec»: binding where they differ; this brief is binding over all);
+- `U-MD6b_go.md` and `U-MD7b_go.md` (the item page and the time pieces you open and reuse);
+- `U-MD8b_go.md` (the preview owner now in `Media/Runtime/Preview`);
+- `_ledger.md`; `domains/media/_todo.md`; `decisions/media.md`: the lines below and MD-597..606 (MD-L3); `navbar.md` NB-60..100 (the path owns ‹ and ✕); `detail-card.md` DC-300..327 (the card as built, DC-327 = media on the text column).
+
+Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
+
+**ctx:**
+- `python tools/ctx.py Card --focus Runtime/Blocks/Media Runtime/Elements Runtime/Show Runtime/Navigation`
+- `python tools/ctx.py Media --focus Runtime/Rules Runtime/Service Runtime/Show Runtime/Page Runtime/Preview`
+- `python tools/ctx.py AppShell --focus Runtime`
+
+Never a bare `ctx.py Media`; never raise a cap.
+
+**Runs after** U-MD8b-1 and U-MD8b-2 are committed (MD-603). The Best of 3D and 360 tiles use the preview owner that U-MD8b-1 moves into Media. This round never edits `Media/Runtime/Preview`, `Media/Runtime/Rules/Preview` or `Media/Runtime/Page/Pieces`: it only reads them. A change there that it needs → stop, report. Never together with U-MD5a, U-MD3b or U-MD2b (one Unity owner).
+
+## Look reference (`tools/sheet.py`; the mockup is the skin, never the Lab)
+- Canonical print **md-25** (`proj_guides/domains/media/screens/md-25-entries.jpg`), left panel only. It shows:
+  - the Media block on the card: overline «MEDIA · 12»;
+  - the sentence «Discover every video, animation, 3D model and more about the Ribeira Palace» in the title face;
+  - the big tile playing, with the «Playing» tag and the «Comes alive · 3» chip;
+  - two small tiles, 3D (with the 1.5 s count) and 360°, each with its kind chip;
+  - the row link «Explore all 12 ›».
+- The middle panel (On tap row) is OT's. The right panel (picture link in a text, the dock) is U-MD10/U-MD11's. Neither is built here.
+- Looks + formats: `_media.md` §1 md-25: `ly_best_pd`, `ly_best_yl`, `ly_best_yd`, `ly_best_tp_pl` (tablet).
+- Sheet: `python tools/sheet.py proj_guides/domains/media/screens/screens.json --unity-dir <your prints> --out <scratch> --only md-25`. Diff list per element: same / not yet → block / wrong → fixed before the report.
+- **md-25 shows 1 big + 2.** MD-156 says «1 grande + 3». The print wins for the layout of a set with 3 wow kinds. With a 4th highlight, the second small tile slot splits in two (rec., MD-602). Print both cases and mark the 4-highlight print [!] for the developer.
+- **No current print:**
+  - the wow block «Comes alive · 3» on its own;
+  - the poor-place strip;
+  - Reduce Motion (the still poster).
+  Build each from its lines and mark it «no print: lines X» in the report.
+- Part 2 has no new look. Card prints before/after must be identical except the decided merges.
+
+## Goal · part 1 (entries)
+- **`MediaEntryRule`** (Media/Runtime/Rules, pure, MD-326 as now read):
+  - `(MediaOrigin.Kind, item?) → Lands {Gallery | Item | Tab}` + `List {All | Filtered | Spot}`.
+  - The Back and ✕ columns of MD-326 are **not** Media's any more. ‹ = `RouterRule.Back` (one line), ✕ = `ClosePath` (NB-69/71/85, MD-601). The rule carries no back or close targets.
+- **`MediaOrigin.Kind`** (`Media/Runtime/Service/MediaSet.cs`): `CardBar · CardBlock · SeeAll · OnTap · GuideShow · Link · WallPin · TourStop · GalleryTile`, plus `None` (today's opens). One field, no second origin type.
+- **Best of** = a look `best_of` of the card's Gallery block (MD-141/145/156; no new block kind):
+  - picks: `MediaHighlightsRule.Pick` (built; MD-319 order);
+  - which blocks: `MediaHighlightsRule.Blocks(set, cardBlocks, place.media.blocks)` (built; MD-142: Auto · Best of only · None);
+  - the auto block sits first in the place's Media section (MD-604);
+  - words: overline «MEDIA · N» (DC-305 overline style), the sentence (8.2 Terms; `{place}` = the place's name), «Explore all N ›» as a row link.
+  - **Motion:**
+    - the big tile plays the record's `preview` range in a muted loop (`MediaPreviewRule.Range`, MD-346/352). A video plays through `Media/Runtime/Playback`. An animation without a painter shows its `preview.image` (MD-588) and the report names it.
+    - The `TsDemoHand` turns the 3D tile and pans the 360 tile for 3 s, then rests (`DemoHandRule`). The tiles draw through the preview owner (read only).
+    - Reduce Motion or 1.2.12 autoplay Off = the still poster (`preview.image`, else the frame).
+    - Paused when off screen (the card's scroll).
+    - Autoplay over 5 s has pause and stop through Reduce Motion and the autoplay row (WCAG 2.2.2; packet «Risks»).
+  - Crops keep `focus` (MD-353).
+- **Wow block** (at most 1; MD-142): «Comes alive · N» (or the kind's words), the same tile look with that kind's records.
+- **Poor strip** (< 4 media): one row of the set's tiles, no sentence.
+- **Entries wired now:**
+  - **Best of or wow tile** → `MediaService.Open(set, item, CardBlock)`. The item page opens (`AppMediaHost` mounts it, MD-571); the router line is the card's child.
+  - **«Explore all N ›»** → today's card gallery behaviour until U-MD4b (MD-597): the `PictureViewer` lightbox over the place's pictures, from the first. U-MD4b swaps that one call for `Open(set, "", SeeAll)`.
+  - **Guide `show m:<id>` / a link** → the item, through `MediaService.Follow` (built). `MediaShowTargets` gains Reach for `m:` under `poi:`:
+    - when the record is a Best of tile: the steps `BarItem` (the card bar's Media) › the tile;
+    - otherwise: `Link` (it lands on the item). The gallery tile step comes with U-MD4b.
+    - `d:` under `m:` frames the detail with `TsShowFrame` (built).
+- **Not wired, the table only** (each named with its block): `CardBar`, `OnTap` and `GalleryTile` (U-MD4b, OT); `WallPin` (U-MD10/U-MD13); `TourStop` (U-MD15, MD-503).
+- **`short_name`** (MD-605; the developer's 14 Dec Q3): an optional, per-language visitor field on the place (`POIData.short_name`, Places 3.3.1 › Its name, under Name). The Coming soon CTA uses it: «See the palace's 11» (md-17) when set, else today's «See all 11». **Never in the path** (MD-518 kept: the path cuts the full name). Empty = today's words, so every wall stays the same.
+
+## Goal · part 2 (merges; after part 1 is committed)
+- **`MediaFrame` → client of `TsMediaFrame`** (MD-311, DC-224; left by U-MD6b-2).
+  - The card element keeps its classes and numbers. Card prints at Half and Full are identical before and after (U-FX2 4e2188d / DC-327: media on the text column).
+  - Not identical → stop, report both prints.
+- **The card's video chapter bar → `TsSegmentBar`** (left by U-MD7b; `SegmentBarRule` is the one rule). Card video prints identical, or the decided difference named.
+- **4.6 card rows «Captions at start» and «Speeds»** → read from 1.2.12 › Item page (`item.captions`, `item.speeds`; MD-591).
+  - The card rows become `moved` index entries.
+  - The card reads the Media kit through `MediaService.Settings`. One value, two readers.
+- **About blocks in the item panel** (MD-579): `AppMediaHost` gives `MediaItemPanel.About` the card's block views. Without it, caption + credit (as now).
+
+## Decisions (verbatim; tick each in the plan: applied / later block / [!])
+- [ ] MD-112, MD-141, MD-142, MD-143, MD-156, MD-319, MD-326: verbatim in `U-MD12.md` «Decisions»; tick each there.
+- [ ] MD-145 · Templates globais (revisão): (…) Best of = look do bloco Gallery (4.3) · rec. · MD9
+- [ ] MD-205 · Link «↑ on the wall» = pílula no texto (…) · MD13: element built (MD-582); the pill in a text is U-MD11 → later.
+- [ ] MD-211 (OT) · On tap = as abas do cartão: OT's; On tap Media → gallery = U-MD4b.
+- [ ] MD-311 · Regra «reutilizar e fundir» (…) moldura = `TsMediaFrame` (o `MediaFrame` do cartão passa a cliente, DC-224, U-MD6) (…) · U-MD1/U-MD3/U-MD6/U-MD7
+- [ ] MD-346 · Pré-visualização a mexer nas listas (…) `preview {image, from, to}` · dev 12 dez · U-MD1 (dados) + U-MD5
+- [ ] MD-352 · `preview {image, from, to}`: vídeo, áudio e animação em segundos; 3D e 360 em graus de yaw do varrimento; 0/0 = o da framework (…)
+- [ ] MD-353 · (…) `focus` [x, y] 0-1 (o ponto que todo o recorte guarda: mosaicos, capas) (…)
+- [ ] MD-503 · Visita guiada pára num item (MD-259): abre a página do item no sítio da tabela de entrada (MD-326) (…) → U-MD15.
+- [ ] MD-518 · Nomes longos: no caminho cortam no fim com «…» (…); sem campo novo «nome curto» · rec. · MD19 → kept for the path; `short_name` lives outside it (MD-605).
+- [ ] MD-537 · Mostrar um azulejo da galeria (MD-510) = cantos dourados (`TsShowFrame`) (…) → the Best of tile shown by the guide gets the gold corners.
+- [ ] MD-571 · (…) o bloco galeria do cartão mantém o `PictureViewer` até ao U-MD12 (entradas) · U-MD6b
+- [ ] MD-579 · Blocos About no painel do item (…) o About fica para o U-MD12 (diferença nomeada) · U-MD6b
+- [ ] MD-588 · As animações desenham-se por uma costura (`AnimationOverlay.Painter`); sem pintor o quadro fica parado (…) · U-MD7b/U-MD9b
+- [ ] MD-591 · (…) as linhas 4.6 do cartão ficam até ao U-MD12 · U-MD7b/U-MD12
+- [ ] MD-597, MD-601, MD-602, MD-603, MD-604, MD-605 (MD-L3; media.md).
+- [ ] NB-69, NB-71, NB-73, NB-85: ‹ / ✕ / Visit belong to the router.
+
+### How the lines land here
+- **Applied (part 1):**
+  - MD-141/156 (Best of look, motion, poster, «Explore all N ›»), MD-142, MD-145, MD-319, MD-346/352/353.
+  - MD-326's «lands / list» columns (`MediaEntryRule`); MD-112/143 live parts (block → item; guide `show` → item + frame).
+  - MD-537 (gold corners on a shown tile), MD-571 (the Best of leaves `PictureViewer`; «Explore all» keeps it, MD-597), MD-601..605.
+- **Applied (part 2):** MD-311 (frame), MD-579 (About), MD-591 (4.6 rows).
+- **N/A, superseded:** MD-326 «‹/✕ targets» (→ NB-69/71/85, MD-601); MD-112 «passos da Sub-row» (→ MD-129); MD-141 «See all N» words (→ MD-156 «Explore all N ›»).
+- **Later:**
+  - U-MD4b: gallery landings (`CardBar`, `SeeAll` swap, `GalleryTile`, filtered → All step).
+  - OT: `OnTap`.
+  - U-MD10/U-MD13: `WallPin`.
+  - U-MD15: `TourStop` (MD-503).
+  - U-MD11: the picture-link pill in a text.
+- **Options kept as records:** MD-156 B «Hero reel», C «Peek carousel». Not built (no canonical print); only Best of is built.
+
+## What exists
+| Piece | State |
+|---|---|
+| `MediaHighlightsRule.Pick/Blocks` (MD-142/319) + tests | existe: Media/Runtime/Rules (U-MD1b) |
+| `PlaceMediaSet.blocks` + 3.3.4 «Media blocks on the card» row | existe: Media/Runtime/Data/MediaSets.cs; Media/Editor/MediaRecordRows.cs `places.a-poi.media.media-blocks` |
+| `MediaPreviewRule.Range` | existe: Media/Runtime/Rules |
+| `MediaService.Open/Follow`, `MediaOrigin {Path, Element, Point}` | existe: Media/Runtime/Service (no Kind yet) |
+| `MediaShowTargets` (m:, d:, p:; Reach None) | existe: Media/Runtime/Show (U-MD16a) |
+| Item page mount on Open | existe: AppShell/Runtime/AppMediaHost.cs `MediaPageMount` (U-MD6b) |
+| `GalleryBlockView` (4 looks, `PictureViewer`) | existe: Card/Runtime/Blocks/Media/GalleryBlockView.cs |
+| `BlockStackBuilder` (the card's stack) | existe: Card/Runtime/Blocks/BlockStackBuilder.cs |
+| `TsDemoHand` + `DemoHandRule`, `TsShowFrame`, `GuideShowDirector` | existe: Services/Runtime/Ui/Show, Guide/Runtime/Show |
+| Preview owner (`CardPreviewService`, `PanoramaViewRule`, `TurntableRule`, …) | existe after U-MD8b-1: Media/Runtime/Preview, Media/Runtime/Rules/Preview (read only here) |
+| Playback (`CardVideoService`, `MediaPlayback`) | existe: Media/Runtime/Playback (U-MD7a) |
+| `MediaFrame` (card), `TsMediaFrame` (App tab) | existe: Card/Runtime/Elements/MediaFrame.cs; Services/Runtime/Ui/Components/Media/TsMediaFrame.cs |
+| `TsSegmentBar` + `SegmentBarRule` | existe: Services/Runtime/Ui/Components/Media; Media/Runtime/Rules (U-MD7a/b) |
+| `MediaItemPanel` (no About drawer wired) | existe: Media/Runtime/Page/MediaItemPanel.cs |
+| `md_soon_see_all` («See all {0}») | existe: Media/Runtime/Words/Media.words.json |
+| `MediaEntryRule`, `MediaOrigin.Kind`, `best_of` look, `short_name` | nada encontrado: `class MediaEntryRule\|OriginKind\|best_of\|BestOfLook\|short_name` under `Framework/**` (only `MediaHighlightsRule.BestOf` const) |
+
+## Files
+- **Part 1:**
+  - create: `Media/Runtime/Rules/MediaEntryRule.cs`; tests `MediaEntryRuleTests`, `MediaEntriesSceneTests` (AppShell PlayMode, beside `MediaItemPageSceneTests`).
+  - change:
+    - `Media/Runtime/Service/MediaSet.cs` (`MediaOrigin.Kind`);
+    - `Media/Runtime/Show/MediaShowTargets.cs` (Reach for `m:`);
+    - `Card/Runtime/Blocks/Media/GalleryBlockView.cs` (look `best_of`, wow, strip; card styles in its USS);
+    - `Card/Runtime/Blocks/BlockStackBuilder.cs` (the auto block);
+    - `Card/Runtime/Blocks/Media/BuiltInBlocks.Media.cs` (the look option);
+    - the place data (`POIData.short_name`) and 3.3.1 row; Terms words; `Media.words.json` (`md_soon_see_short`);
+    - 1.2.12 › Gallery › autoplay / hand demo rows if absent (check `MediaKitData` first);
+    - EditorIndex lines below.
+- **Part 2:** change `Card/Runtime/Elements/MediaFrame.cs`; the card video view that draws the chapter bar (find it: `ChapterRule` callers in Card); the 4.6 rows (moved); `AppShell/Runtime/AppMediaHost.cs` (About drawer).
+
+## Index change (applied by the Architect at the go)
+- `library.media-looks.the-presentation.gallery-best-of` (Best of: Autoplay On · Hand demo On; help names MD-156).
+- `places.a-poi.its-name.short-name` (Short name, optional, per language; help: «Used in a sentence, never in the path»).
+- 4.6 `card.card-controls.*captions*` and `*speeds*` → `moved` to `app.design-system.media-kit.item-page.captions` and `.speeds` (part 2).
+- Counts + `EDITOR_INDEX.md` (render_index.py).
+
+## Steps
+- **Part 1:**
+  1. `MediaEntryRule` + tests (every MD-326 row; ‹/✕ absent).
+  2. `MediaOrigin.Kind`; `MediaShowTargets` Reach + tests.
+  3. Best of look (still first), then motion, the wow block and the poor strip.
+  4. Wiring: tiles → Open; «Explore all» (MD-597); guide `show m:`.
+  5. `short_name` data + row + words.
+  6. Sheet md-25 + diff list; walk; tests.
+- **Part 2:**
+  1. `MediaFrame` → `TsMediaFrame` behind card before/after prints.
+  2. Video bar → `TsSegmentBar` behind card video prints.
+  3. 4.6 rows → 1.2.12 readers.
+  4. About drawer.
+  5. Walk; tests.
+
+## Visual walk (phone portrait, Premium light first, then the four looks; **dark skin** for Editor rows)
+- **Part 1:**
+  1. md-25 sheet: overline, sentence, 1 big + 2 (and the 4-highlight case), chips, «Explore all 12 ›». [sheet + diff list]
+  2. The big tile loops muted; the hand turns the 3D 3 s then rests; the 360 pans; RM = poster; scrolled off = paused. [strip ×3]
+  3. Highlights order (animation · 3D · then & now · 360 · video · ☆ photos). [print]
+  4. Wow block only when `Blocks` says; poor place = strip. [prints ×2, «no print» marked]
+  5. A tile by a real tap → the item page; ‹ returns to the card at the same scroll; ✕ empties the path to the base (router). [yes/no ×3]
+  6. «Explore all 12 ›» → today's lightbox (MD-597). [print]
+  7. Guide `show m:<id>` on a Best of record: the hand taps Media, then the tile; the item opens; `d:` framed with gold corners. [strip]
+  8. Coming soon with and without `short_name`. [prints ×2]
+- **Part 2:**
+  1. Card media blocks before/after (picture, video, zoom, before/after) at Half and Full: identical. [diff per print]
+  2. Card video chapter bar before/after. [diff]
+  3. Item panel with an About block. [print]
+  4. 1.2.12 Captions / Speeds rows change the card video. [yes/no]
+
+## Tests (feature tier)
+- **Part 1:**
+  - EditMode, new: `MediaEntryRuleTests`. Changed: `MediaShowTargetsTests` (Reach).
+  - EditMode, kept: `MediaHighlightsRuleTests`, `ShowTargetRegistryTests`, `GuideShowRuleTests`, `DemoHandRuleTests`, `CardNavModelTests`, `BlockStackBuilderTests`, `RulePurityTests`, `AssemblyLevelTests`, `CompositionRootGuardTests`, `EditorRowBindingTests`, `LiteralGuardSpecTests`.
+  - PlayMode, new: `MediaEntriesSceneTests` (real taps: tile → item, ‹, ✕, «Explore all», guide show).
+  - PlayMode, kept: `CardGalleryTests`, `GuideShowSceneTests`, `PoiCardSceneTests`, `MediaItemPageSceneTests`.
+  - **Planted break, seen red once:** `MediaEntryRule` lands a `CardBlock` tile on the gallery → `MediaEntryRuleTests` red.
+  - Filters:
+    - EditMode: `test_names: ["TileStories.Editor.Tests.MediaEntryRuleTests","TileStories.Editor.Tests.MediaShowTargetsTests","TileStories.Editor.Tests.MediaHighlightsRuleTests","TileStories.Editor.Tests.ShowTargetRegistryTests","TileStories.Editor.Tests.GuideShowRuleTests","TileStories.Editor.Tests.DemoHandRuleTests","TileStories.Editor.Tests.CardNavModelTests","TileStories.Editor.Tests.BlockStackBuilderTests","TileStories.Editor.Tests.RulePurityTests","TileStories.Editor.Tests.AssemblyLevelTests","TileStories.Editor.Tests.CompositionRootGuardTests","TileStories.Editor.Tests.EditorRowBindingTests","TileStories.Editor.Tests.LiteralGuardSpecTests"]`
+    - PlayMode: `test_names: ["TileStories.Tests.MediaEntriesSceneTests","TileStories.Tests.CardGalleryTests","TileStories.Tests.GuideShowSceneTests","TileStories.Tests.PoiCardSceneTests","TileStories.Tests.MediaItemPageSceneTests"]`
+- **Part 2:**
+  - EditMode, kept: `SegmentBarRuleTests`, `ItemFrameRuleTests`, `MediaKitRowsTests`, `EditorRowBindingTests`, `LiveSyncFieldMatrixTests`.
+  - PlayMode, kept: `CardGalleryTests`, `PoiCardSceneTests`, `MediaItemPageSceneTests`, plus the card video fixture that draws the chapter bar (name it from the search; it is in the filter).
+  - **Planted break, seen red once:** the card frame reads its own aspect again (not `ItemFrameRule`) → the frame test red.
+- Check each name's namespace in its file before a run (some EditMode fixtures sit in `TileStories.Tests`, e.g. `SectionSheetRuleTests`, `GlassRoleGuardTests`).
+
+## Out of scope
+- U-MD4b (the gallery page, its landings, the filtered → All step).
+- OT's tabs.
+- U-MD10/11/13 (world, picture link in text, wall pins).
+- U-MD15 (tour stops, the bar of 6).
+- The other gallery looks off the lightbox (developer's call).
+- Hero reel and Peek carousel.
+
+## Stop condition
+- **Part 1:** stop and report when the md-25 sheet is judged, the walk is all yes or named, and the filters are green.
+- **Part 2:** stop and report when the card prints are identical (or each difference decided), the walk is yes, and the filters are green.
+- Any card print changes without a decision → stop, report both prints.
+- A preview file must change → stop (U-MD8b's files).
+
+## Report
+`round-close`, plus:
+- the ID checklist;
+- the md-25 sheet path and its diff list;
+- the entries table as tested (origin → lands, list; ‹/✕ = router);
+- before/after card prints (part 2);
+- planted-break evidence; XML paths; learning notes.
+
+## Open questions (recommendation taken; go on)
+1. The auto Best of block sits first in the place's Media section (rec., MD-604) vs last.
+2. 4 highlights: the second small slot splits in two (rec., MD-602) vs 1 + 2 always (md-25 exactly). Print both; [!] for the developer.
+3. «Explore all N ›» counts all media while the lightbox shows pictures only. Rec.: keep MD-597 as the Architect said and name the difference. Alternative: open the item page on the first item with the All list (the item bar walks all N), which is closer to the gallery. That is the developer's call; the print goes with the question.

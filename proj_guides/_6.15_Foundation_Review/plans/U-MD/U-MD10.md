@@ -144,3 +144,6 @@ round-close + ID checklist + visual-walk table + the gate's 10 items with their 
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-13, md-26, md-27, md-28, md-29. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 14 Dec · MD-L3
+- Takes from U-MD3b (MD-599): `TsOrnament` + `OrnamentAnchorRule` (anchors `PieceBottom` · `DockHead`) + `CommandRowsRule` (world tab only; MD-475 rules the screen) and the World host (`CardOnWallView` → `PageView` in `PagePlace.World`). Re-read MD-229, 251, 253, 256, 267 against MD-475/482 when its go-plan is written.

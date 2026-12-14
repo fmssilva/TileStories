@@ -1,6 +1,6 @@
 # Média de um lugar (MD) · plano final v1 (13 dez)
 O plano final da Média, como se o planeamento fechasse hoje. Ganha a decisão mais recente; uma decisão que vence só em parte fica com a parte que vale (a parte e o print dizem-se em cada ecrã). Abre com Ctrl+Shift+V.
-- **Lei:** `../../_4.2_TileStories_Lab/design_review/decisions/media.md` (MD-01..568; «Conjunto atual» no topo) + as linhas NB/DC/LY/OT citadas.
+- **Lei:** `../../_4.2_TileStories_Lab/design_review/decisions/media.md` (MD-01..608; «Conjunto atual» no topo) + as linhas NB/DC/LY/OT citadas.
 - **Ecrãs canónicos:** `screens/` (um print por ecrã) + `screens/screens.json` (ecrã → print, IDs, partes de outras rondas, looks, Editor). `python tools/sheet.py proj_guides/domains/media/screens/screens.json` faz a folha maqueta | Unity.
 - **Histórico:** `md2_media.html` (R1..R13, doc final, MD17..MD20, looks LY-MD) + `ap1_caminho_app.html` (o caminho, dono AppShell). O estudo antigo da Fase A está em `archive/_media_faseA.md`.
 - **Pacotes Unity:** `../../_6.15_Foundation_Review/plans/U-MD/` (um por bloco) + `_ledger.md` (o líder da Média). Este ficheiro substitui `U-MD_media_plano.md`.
@@ -389,28 +389,28 @@ TileStories/Assets/Framework/
     - fora da parede: a pergunta «You're not pointing at the wall.».
 
 ## 4. Blocos Unity (substitui `U-MD_media_plano.md`)
-| Bloco | Estado (13 dez) | Pacote |
+| Bloco | Estado (14 dez) | Pacote |
 |---|---|---|
 | U-MD0 spike no tablet | espera tablet (não trava) | U-MD0.md |
 | U-MD1a dados · U-MD1b regras, serviço, Editor | construídos (68cfe37; 6db1b89, 2ba4ccc, 036f615) | U-MD1a_go / U-MD1b_go |
-| U-MD2a controlos (motor) · U-MD2b pele | 2a construído (a081fda) · 2b espera a pele | U-MD2.md |
-| U-MD3a uma folha (motor) · U-MD3b páginas (pele) | 3a construído (f775e94) · 3b por fazer (sem a parte do item, que passou ao U-MD6b, MD-570) | U-MD3.md |
+| U-MD2a controlos (motor) · U-MD2b pele | 2a construído (a081fda) · 2b go-plan pronto (porta MD-565, MD-598; MD-607/608) | U-MD2.md / U-MD2b_go |
+| U-MD3a uma folha (motor) · U-MD3b pele | 3a construído (f775e94) · 3b go-plan pronto: o cartão no `TsSheet`, a doca, Sheet page, linhas 3.3.6; aba de botões e anfitrião do mundo → U-MD10 (MD-599) | U-MD3.md / U-MD3b_go |
 | U-MD16a pontos e links · U-MD16b Editor | construídos (9e4fca1, d1021ca) | U-MD16a_go / 16b_go |
-| U-MD4a galeria (motor) · U-MD4b pele | 4a construído (970ac03) · 4b espera as eras (MD-349) | U-MD4.md |
-| U-MD5 Timeline | por fazer · motor aberto, depois do U-MD9a (MD-576) | U-MD5.md |
-| U-MD6a item (motor) · U-MD6b pele | 6a construído (de608b7) · 6b go-plan pronto, duas rondas (peças da tab App; a página) | U-MD6.md / U-MD6b_go |
-| U-MD7a tempo do item (motor) · U-MD7b pele | 7a construído (6250fb1) · 7b go-plan pronto, depois do 6b | U-MD7.md / U-MD7a_go / U-MD7b_go |
-| U-MD8a 3D e 360 (motor) · U-MD8b pele | 8a construído (e0f3bf9) · 8b go-plan pronto, depois do 6b (o dono das pré-visualizações passa à Média, MD-574) | U-MD8.md / U-MD8b_go |
+| U-MD4a galeria (motor) · U-MD4b pele | 4a construído (970ac03) · 4b espera o porte das eras (MD-349) | U-MD4.md |
+| U-MD5a Timeline (motor) · U-MD5b pele | 5a go-plan pronto, depois do U-MD9a (MD-576, MD-600) · 5b depois do U-MD4b | U-MD5.md / U-MD5a_go |
+| U-MD6a item (motor) · U-MD6b pele | construídos (de608b7; 95c1c8f, 2f44b20, 1ab4d4c) | U-MD6.md / U-MD6b_go |
+| U-MD7a tempo do item (motor) · U-MD7b/7c pele | construídos (6250fb1; 94886b8, 79514e5) | U-MD7.md / U-MD7a_go / U-MD7b_go |
+| U-MD8a 3D e 360 (motor) · U-MD8b pele | 8a construído (e0f3bf9) · 8b a correr: 8b-1 (mudança + 3D) → 8b-2 (360 + `start_heading`) | U-MD8.md / U-MD8b_go |
 | U-MD9a Animate (motor) · U-MD9b pele | 9a go-plan pronto (motor aberto, MD-575) · 9b depois do 4b, 7b e 3b | U-MD9.md / U-MD9a_go |
-| U-MD10 World page | porta: revisão do World container (MD-276) | U-MD10.md |
+| U-MD10 World page | porta: revisão do World container (MD-276); leva a aba de botões e o anfitrião do mundo (MD-599) | U-MD10.md |
 | U-MD11 fora da parede | depois do U-MD10 | U-MD11.md |
-| U-MD12 cartão e entradas | depois do U-MD6 | U-MD12.md |
+| U-MD12 cartão e entradas | go-plan pronto, duas partes (entradas + Best of + `short_name`; fusões do cartão), depois do U-MD8b (MD-603) | U-MD12.md / U-MD12_go |
 | U-MD13 parede inteira ★ | depois da zona do Geo; precisa de print novo | U-MD13.md |
 | U-MD14 ajuda da 1.ª vez | porta M5 `GuidanceCatalog` | U-MD14.md |
 | U-MD15 ronda DC | depois do U-MD10 | U-MD15.md |
 | U-AP1a/b/c o caminho da app (AppShell) | construídos (00070d0, 3492475, 2d30a49) | ../U-AP1/ |
 
-- **Próximos:** U-MD6b parte 1 → parte 2; depois U-MD7b e U-MD8b (um de cada vez); U-MD9a quando o Unity estiver livre, depois U-MD5a (MD-576); U-MD4b quando as eras entrarem.
+- **Próximos (MD-606):** U-MD8b-1 → U-MD8b-2 → U-MD2b → U-MD3b; U-MD12 depois do U-MD8b; U-MD9a quando o Unity estiver livre, depois U-MD5a; o porte das eras → U-MD4b → U-MD5b, U-MD9b.
 - **Referência de pele:** os ecrãs deste ficheiro (`screens/`), nunca o Lab (CLAUDE.md 7; `visual-check` §1).
 
 ## 5. Conflitos encontrados e como ficaram
@@ -1095,3 +1095,35 @@ Casa = ecrã md-NN, `item` (todas as páginas do item), D:design/editor/code/dat
 | [x] MD-574 | D:code | live | U-MD8b passo 1: o dono das pré-visualizações passa do Cartão para a Média | U-MD8b |
 | [x] MD-575 | D:code | live | U-MD9 parte-se: 9a motor (regras, fonte, família, linhas) · 9b pele | U-MD9a/U-MD9b |
 | [x] MD-576 | P:process | live | Ordem dos motores: U-MD9a antes do U-MD5a, nunca juntos | U-MD9a/U-MD5 |
+| [x] MD-577 | item | live | Discos da cabeça da página: o tamanho é do cliente (`PageTopBar.SetDiscs`), M (44 pt) na página do item da… | U-MD6b |
+| [x] MD-578 | D:design | live | Ícones da página do item à frente do Lab no `UiIcons`: «on_wall» (placa + seta, o `onWall` da maqueta LY-MD… | U-MD6b |
+| [x] MD-579 | item | live | Blocos About no painel do item: a Média não referencia o Cartão; o `AppMediaHost` dá ao `MediaItemPanel` um… | U-MD6b |
+| [x] MD-580 | D:data | live | `MediaRecordsMove` ganha um filtro de tipos (before_after agora; audio_guide no U-MD7b; o `start_heading` d… | U-MD6b |
+| [x] MD-581 | md-07 | live | Um só deslizador de então e agora: `ThenNowRule` (Média, puro: posição da pega, limites, quantidade do Fade… | U-MD6b |
+| [x] MD-582 | D:design | live | `TsPictureLink` (MD-205) entra no Services.Ui na forma por omissão (miniatura | U-MD6b |
+| [x] MD-583 | D:code | live | A página do item monta-se numa camada de páginas do `AppScreensHost` (por cima dos ecrãs, por baixo das sob… | U-MD6b |
+| [x] MD-584 | D:code | live | Palavras da Média num ficheiro próprio `Media/Runtime/Words/Media.words.json` (tipos, comandos, «In this pi… | U-MD6b |
+| [x] MD-585 | D:design | live | Rótulos dos botões (MD-478): «Always» fixo por agora; a opção «When they fit» e a linha 1.2 Buttons › Label… | U-MD6b/U-MD7b |
+| [x] MD-586 | md-03 | live | O rótulo «0:21 / 0:55» sempre visível (MD-231) é substituído pelas maquetas integradas (MD-F): as linhas do… | U-MD7b |
+| [x] MD-587 | md-03 | live | A velocidade é um comando `speed` do `KindCommandsRule` (vídeo e áudio, primeiro da linha, só no ecrã); o v… | U-MD7b |
+| [x] MD-588 | md-08 | live | As animações desenham-se por uma costura (`AnimationOverlay.Painter`); sem pintor o quadro fica parado e o… | U-MD7b/U-MD9b |
+| [x] MD-589 | D:design | live | `TsListRow` ganha Expanded, About e Progress (a lista «Watch it come alive | U-MD7b |
+| [x] MD-590 | md-24 | live | As faixas da Média levam uma marca (`AudioTrack/VideoTrack.Media`) e sobrevivem ao `CardShown`/`CardClosed`… | U-MD7b |
+| [x] MD-591 | D:editor | live | Words no áudio liga a transcrição no painel (linha acesa); CC no vídeo liga a legenda sobre o quadro; as le… | U-MD7b/U-MD12 |
+| [x] MD-592 | D:data | live | O movimento audio_guide (MD-303) escreve o título EN do bloco no `name` do registo; um lugar mais tarde com… | U-MD7b |
+| [x] MD-593 | md-04 | live | O disco do Effect mostra `preview.image`, senão um material; o vídeo flutuante (`FloatingVideo`, camada das… | U-MD7b |
+| [x] MD-594 | md-03 | live | Uma tecla do tempo ligada (CC, Words) usa o aspeto escolhido da maqueta (anel no acento, fundo claro, ✓ ant… | U-MD7b |
+| [x] MD-595 | md-23 | live | Full de um tipo do tempo: uma linha, 1x ‹10 ▶ 10› CC + Full; Compose e On the wall voltam ao sair do Full | U-MD7c |
+| [x] MD-596 | md-04 | live | A transcrição mostra as linhas do capítulo até à acesa (as seguintes esperam) e o painel segue a linha aces… | U-MD7c |
+| [x] MD-597 | md-25 | live | «Explore all N ›» do bloco Best of mantém o comportamento de hoje da galeria do cartão (o `PictureViewer` s… | U-MD12/U-MD4b |
+| [x] MD-598 | P:process | live | A porta de pele do U-MD2b e do U-MD3b = MD-565 (os ecrãs canónicos de `domains/media/screens/` são a referê… | U-MD2b/U-MD3b |
+| [x] MD-599 | D:code | live | U-MD3b sem a aba de botões: `TsOrnament`, `OrnamentAnchorRule`, `CommandRowsRule` e o anfitrião da World pa… | U-MD3b/U-MD10 |
+| [x] MD-600 | md-11 | live | U-MD5 parte-se: **U-MD5a motor** = `TimelineLanesRule` (as faixas = `PeriodBarRule.Points`, os itens por `G… | U-MD5a/U-MD5b |
+| [x] MD-601 | F:flows | live | A coluna ‹/✕ da tabela de entradas (MD-326) é do caminho da app: ‹ = `RouterRule.Back` (uma linha), ✕ = `Cl… | U-MD12 |
+| [x] MD-602 | md-25 | live | Best of com 4 destaques: a maqueta md-25 mostra 1 grande + 2 (não os «1 + 3» da MD-156); com um 4.º destaqu… | U-MD12 |
+| [x] MD-603 | P:process | live | O U-MD12 corre depois do U-MD8b-1 e do U-MD8b-2 (os mosaicos 3D e 360 do Best of usam o dono das pré-visual… | U-MD12 |
+| [x] MD-604 | md-25 | live | O bloco Best of automático (`MediaHighlightsRule.Blocks`, `media.blocks` vazio = Auto) fica em 1.º na secçã… | U-MD12 |
+| [x] MD-605 | D:data | live | `short_name` (pergunta 3 de 14 dez): campo opcional do lugar, por língua, palavras do visitante (Places 3.3… | U-MD12 |
+| [x] MD-606 | P:process | live | Ordem dos próximos blocos da Média (um dono do Unity): U-MD8b-1 → U-MD8b-2 → U-MD2b (mexe também na `MediaI… | all next blocks |
+| [x] MD-607 | D:design | live | Selecionado da maqueta (md-08 Animate, md-23 Full, md-24 ❚❚, as teclas CC/Words da MD-594: anel no acento,… | U-MD2b |
+| [x] MD-608 | D:code | live | U-MD2b não refaz o que já existe: `TsPictureLink` (forma por omissão), `TsListRow` Expanded/About/Progress,… | U-MD2b |

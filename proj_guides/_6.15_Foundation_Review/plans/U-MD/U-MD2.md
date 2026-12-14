@@ -315,3 +315,6 @@ round-close + ID checklist + visual-walk table + gallery prints `TestEvidence/U-
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-10, md-16, md-22, md-28 + the component table `_media.md` §2.1. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 14 Dec · MD-L3 (binding over this packet)
+- Go-plan: `U-MD2b_go.md`. Skin gate = MD-565 (MD-598). Pieces built since by U-MD6b/7b/2a are not redone (MD-608). Selected «Checked» form (MD-607, [!] for the developer). Runs after U-MD8b-2, before U-MD3b (MD-606).

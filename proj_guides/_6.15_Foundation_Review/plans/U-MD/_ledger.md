@@ -1,14 +1,14 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..564; next free MD-565). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..608; next free MD-609). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
-## Status per block (13 Dec)
+## Status per block (14 Dec)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
 | U-MD1a data | built + committed 68cfe37 (61/61; MD-360/361) | — | Sonnet |
 | U-MD1b rules · service · Editor | built + committed (E 6db1b89, F 2ba4ccc, StaticState fix 036f615; MD-365..380) | carry-overs below | Opus |
 | U-MD2a App tab controls · engine | built + committed a081fda (EditMode 156/156; MD-394..397) | — | Sonnet |
-| U-MD2b App tab controls · skin | waits LY-MD 2b validated prints | brief after 2a + LY-MD 2b | Opus |
+| U-MD2b App tab controls · skin | **go-plan ready** `U-MD2b_go.md` (MD-598 gate = MD-565; MD-607 Checked [!]; MD-608 scope) | after U-MD8b-2, before U-MD3b (MD-606) | Opus |
 | U-MD3a one sheet · engine | built + committed f775e94 (MD-417..422) | — | Sonnet |
 | U-MD16a points & links · engine | built + committed 9e4fca1 (MD-430..436) | — | Opus |
 | U-MD16b points & links · Editor | built + committed d1021ca (MD-453..459) | — | Sonnet |
@@ -17,16 +17,16 @@ Law: `decisions/media.md` (MD-01..564; next free MD-565). Plan: `../U-MD_media_p
 | U-MD6a item frame · engine | built + committed de608b7 (state, kind commands, Follow + `Followed` seam, Missing, voice); `MediaTrailRule` NOT built (NB-60/72: the router owns the path) | — | Opus |
 | U-AP1 app path (AppShell) | built + committed (U-AP1a 00070d0, U-AP1b 3492475, U-AP1c 2d30a49) | — | Opus · Opus |
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
-| U-MD3b pages · skin | the item-page part moved to U-MD6b (MD-570); keeps sheet page, dock, `TsSheet` thin head, world place, `TsOrnament` | brief after U-MD6b | Opus |
-| U-MD4 gallery | packet + **gate MD-349 (eras)** | after U-MD1b, 2, 3 | Opus |
-| U-MD5 Timeline | packet + MD-339; engine gate open, after U-MD9a (MD-576) | U-MD5a go-plan next | Sonnet |
-| U-MD6b item page · skin | **go-plan ready** `U-MD6b_go.md` (MD-570..572): part 1 App tab page parts (`PageTopBar`→Services.Ui, `PageView`, `TsItemBar`, Panel bar, Chevron, Coming soon, Point marker) · part 2 `MediaItemPage` + panel, merges, before_after run | next (after U-MD7a, U-AP1c: both built) | Opus · Opus |
-| U-MD7b item time · skin | **go-plan ready** `U-MD7b_go.md` (MD-573): pieces, segment bar, transcript, Animate list, Mini face, audio_guide run | after U-MD6b part 2 | Opus |
-| U-MD8b 3D/360 · skin | **go-plan ready** `U-MD8b_go.md` (MD-574): preview owner → Media, stage, Parts, Tour, 360, cone, thresholds, `start_heading` Apply | after U-MD6b part 2 (never with U-MD7b) | Opus |
+| U-MD3b one sheet · skin | **go-plan ready** `U-MD3b_go.md`: card on `TsSheet`, dock parts, Sheet page, 3.3.6 rows; ornament + World host → U-MD10 (MD-599) | after U-MD2b (MD-606) | Opus |
+| U-MD4b gallery · skin | **gate: the eras port** (MD-349/362; proposal in MD-L3 report) · switches «Explore all» (MD-597) and the gallery landings | after the eras port, U-MD2b, U-MD3b | Opus |
+| U-MD5a Timeline · engine | **go-plan ready** `U-MD5a_go.md` (MD-600: lanes, now lane, clock) · U-MD5b skin after U-MD4b | after U-MD9a (MD-576) | Sonnet · Opus |
+| U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
+| U-MD7b/7c item time · skin | built + committed (94886b8, 79514e5; MD-586..596) | — | Opus |
+| U-MD8b 3D/360 · skin | running: 8b-1 (move + PreviewSurface + TapRule + 3D) → 8b-2 (360 + `start_heading` Apply) | holds Unity | Opus |
 | U-MD9a Animate · engine | **go-plan ready** `U-MD9a_go.md` (MD-575/576): `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, `animate` family (order 32), kit rows · U-MD9b skin after U-MD4b, 7b, 3b | any time Unity is free | Sonnet |
-| U-MD10 World page | gate WC review (MD-276) | after U-MD3, 6 | Opus |
+| U-MD10 World page | gate WC review (MD-276); takes `TsOrnament`/anchor/command rows + World host (MD-599) | after U-MD3b, 6 | Opus |
 | U-MD11 off the wall | packet | after U-MD10 | Sonnet |
-| U-MD12 card + entries | packet + previews | after U-MD1b, 6 | Sonnet |
+| U-MD12 card + entries | **go-plan ready** `U-MD12_go.md` (part 1 entries + Best of + `short_name`; part 2 card merges; MD-597, 601..605) | after U-MD8b (MD-603) | Opus · Opus |
 | U-MD13 whole wall | packet | after Geo zone | Sonnet |
 | U-MD14 first-time help | gate M5 `GuidanceCatalog` | — | Sonnet |
 | U-MD15 DC round | packet + MD-347/358 | after U-MD10 | Opus |
@@ -110,6 +110,12 @@ Law: `decisions/media.md` (MD-01..564; next free MD-565). Plan: `../U-MD_media_p
 
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
+
+## Changes 14 Dec · MD-L3 (go-plans)
+- Written: `U-MD5a_go.md` (engine), `U-MD12_go.md` (two parts), `U-MD3b_go.md`, `U-MD2b_go.md`; packet updates «14 Dec · MD-L3» in U-MD2, 3, 5, 10, 12.
+- media.md MD-597..608: «Explore all» keeps the lightbox until U-MD4b (597, Architect Q2); skin gate 2b/3b = MD-565 (598, Q1); ornament + World host → U-MD10 (599); U-MD5 split (600); ‹/✕ = router (601); Best of 1 + 2 (602 [!]); U-MD12 after U-MD8b (603); auto Best of first (604); `short_name` (605, waits his OK); order (606); Selected Checked form (607 [!]); U-MD2b scope (608).
+- Gates: U-MD5a open (after U-MD9a); U-MD12 open (after U-MD8b; gallery landings wait U-MD4b); U-MD2b, U-MD3b open on MD-565. Closed: U-MD4b, U-MD5b, U-MD9b (the eras port, then 4b).
+- Found: `MediaShowTargets` exists (U-MD16a) → U-MD12 adds Reach only; `MediaHighlightsRule.Pick/Blocks` + the 3.3.4 «Media blocks» row exist → U-MD12 is skin + wiring; MD-518 «no short name» is the path's → `short_name` lives outside it; `AnimatedIconRule` has only the Animate def.
 
 ## Changes 13 Dec · MD-L2 (go-plans)
 - Written: `U-MD6b_go.md` (two rounds), `U-MD7b_go.md`, `U-MD8b_go.md`, `U-MD9a_go.md` (engine). Each names its canonical screens for `tools/sheet.py` and its screens with no current print.

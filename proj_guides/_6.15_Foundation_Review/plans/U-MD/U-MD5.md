@@ -103,3 +103,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD5/` (S
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-11. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 14 Dec · MD-L3 (binding over this packet)
+- Split (MD-600): **U-MD5a** engine = `U-MD5a_go.md` (`TimelineLanesRule`, `TimelineNowRule`, `TimelineClockRule`); **U-MD5b** skin after U-MD4b = `TsTimeline`, the gallery view, the Stories client, MD-337/339, the 1.2.3 row. Lanes are stops, never eras: the eras port does not gate 5a.

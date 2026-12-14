@@ -106,3 +106,6 @@ round-close + ID checklist + visual-walk table + the entries table as tested + p
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-25. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 14 Dec · MD-L3 (binding over this packet)
+- Go-plan: `U-MD12_go.md`, two parts (entries; card merges). ‹/✕ belong to the router (MD-601); «Explore all N ›» keeps the lightbox until U-MD4b (MD-597); 1 big + 2 per md-25 (MD-602); after U-MD8b (MD-603); auto Best of first in the Media section (MD-604); `short_name` (MD-605).

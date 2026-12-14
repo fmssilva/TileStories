@@ -297,3 +297,6 @@ round-close + ID checklist + visual-walk table + before/after card prints + prin
 
 ## Update 13 Dec · MD-L2 (binding over this packet)
 - The item-page part of 3b (`PageView` from `TakeoverView`, `TsItemBar`, Panel bar head form, Chevron, Coming soon, Point marker) moved to **U-MD6b part 1** (`U-MD6b_go.md`, MD-570). U-MD3b keeps the sheet page, the dock, the `TsSheet` thin head, the world place and `TsOrnament`, and builds on `PageView`.
+
+## Update 14 Dec · MD-L3 (binding over this packet)
+- Go-plan: `U-MD3b_go.md`. Skin gate = MD-565 (MD-598). `TsOrnament`, `OrnamentAnchorRule`, `CommandRowsRule` and the World host move to U-MD10 (MD-599). U-MD3b = the card on `TsSheet`, the dock parts, the Sheet page, the 3.3.6 block rows. Runs after U-MD2b (MD-606).
