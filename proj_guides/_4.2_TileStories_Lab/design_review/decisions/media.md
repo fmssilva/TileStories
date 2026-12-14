@@ -713,3 +713,6 @@ Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a q
 - [ ] MD-677 · Arq 14 dez (provisório, U-MD4b p1): a galeria aberta pela barra do cartão ou por «Explore all» faz parte do cartão — a cabeça mostra o ⌄ do cartão, não o ‹ do caminho (MD-326); fecha com outro grupo da barra ou o ⌄. Enquanto a página está aberta, o cartão mostra a sua faixa compacta por baixo da cabeça, como no md-01.
 - [ ] MD-678 · Arq 14 dez (provisório): na grelha, um vídeo alto ocupa a altura de dois e leva dois mosaicos empilhados ao lado (como no md-01); depois pares; o áudio é uma linha larga.
 - [ ] MD-679 · Arq 14 dez (provisório): o palco dos mosaicos 3D/360° é bege claro em todos os looks, também no escuro, como na maqueta; um só token de tema.
+- [ ] MD-680 · Arq 14 dez (provisório): o disco do ponto escolhido mede ~30 pt como no md-22 (print sobre a MD-185), um token de tema.
+- [ ] MD-681 · Arq 14 dez (provisório): o mosaico grande da galeria é o primeiro destaque com estrela, de qualquer tipo, senão o primeiro registo (um só leitor das estrelas, MediaHighlightsRule.Lead); o vídeo alto (MD-678) é um vídeo mais abaixo, sem reordenar a lista do autor.
+- [ ] MD-682 · Arq 14 dez (provisório): o look «Titled sections» só acrescenta os títulos Kind · When · Order; a ordem continua num só botão no pé (MD-639).
