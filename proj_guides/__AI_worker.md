@@ -135,3 +135,17 @@ Packet: `plans/U-MD/U-MD12.md` + `U-MD12_go.md`. Decisions: the go-plan's ID lis
 Look reference: the go-plan's prints; one side-by-side sheet per screen + the diff list (visual-check §1); no look adaptation.
 TEST PLAN: per the go-plan. Stop when: both parts green + committed, sheets in the report. Out: the gallery skin (U-MD4b).
 Model: Opus. Report extras: the sheets' paths.
+
+### `MD21 · Média · study (preferences, plan, cover/preview/resume, regions, nav bar)`
+Goal: decide MD-642..648 with prints, one recommended whole first, then ≥ 2 options each (design-study skill): (1) the visitor-preferences owner (MD-643: what is saved, where, reset, how a page reads it — code, Editor read-only row, data); (2) the 360 plan as a flexible mini-map (MD-642/644: floors, parts, a square's corners, a single viewpoint; 2026 research with sources); (3) cover + preview + start per item type and the resume ask (MD-645/646: Editor rows and data per type); (4) parts/details = number+colour disc on every item type with the Editor's highlight mode (MD-647: outline, shade, ≥ 2 more modern modes, researched); (5) the configurable nav bar in the Editor (MD-648). Phone portrait, Premium light only. Reuse App-tab tokens and skeletons; check what exists first (write «existe: <dono>» or «nada encontrado»). Replaces: nothing.
+Packet: none. Decisions: `decisions/media.md` (read it whole, chronologically; MD-642..650 are the asks), `decisions/time.md`, `decisions/editor.md`.
+Look reference: `proj_guides/domains/media/screens/` + its index. Editor nodes: the ones the study proposes.
+TEST PLAN: none (study); every print looked at. Stop when: the section is at the top of `design_review/md2_media.html` with prints, the 4 dimensions per point and the new MD lines (next free MD-651). Out: Unity code.
+Model: Opus. Report extras: print paths, sources list, open questions with recommendation.
+
+### `GU1 · Guide · study (review and close the Guide domain)`
+Goal: one plan for the whole Guide (DC-333..338): every entry point (RA screen, card, Média gallery, item page, dock, world) and what the Guide button opens there; the context panel; the settings button and the progressive questions; the guide history; the AR-first rule. Start from what is decided and built (the DC guide decisions, MD-501/531/566/569, the Unity guide panels: Mini, panel, offer, recorder) and only adapt; no new panels unless a gap is proven. Recommended whole first, then ≥ 2 options per open point; the flow graph from the RA screen to the item page. Phone portrait, Premium light only. Replaces: nothing.
+Packet: none. Decisions: `decisions/detail-card.md` (all guide lines, chronologically), `decisions/media.md` (guide lines), `decisions/guide-voice.md`, `decisions/settings-explore-you.md`, `decisions/navbar.md` (NB-79..81).
+Look reference: `proj_guides/domains/detail-card/screens/` + `proj_guides/domains/media/screens/`. Editor nodes: 7.x Guide rows the study proposes.
+TEST PLAN: none (study); every print looked at. Stop when: the section is at the top of `design_review/dc3_visitar_um_lugar.html` (or its current page) with prints, the 4 dimensions, the flow graph and new DC lines (next free DC-339). Out: Unity code. Runs after MD21 (one mockup browser at a time while Unity builds).
+Model: Opus. Report extras: print paths, open questions with recommendation.
