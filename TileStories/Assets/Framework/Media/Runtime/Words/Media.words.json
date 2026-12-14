@@ -1,0 +1,245 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Media",
+  "words": [
+    {
+      "key": "md_kind_picture",
+      "owner": "md:item_page",
+      "where": "The item page's first line and head: a picture's kind word.",
+      "cells": [{"key": "en", "value": "Photo"}, {"key": "pt", "value": "Foto"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_then_now",
+      "owner": "md:item_page",
+      "where": "The first line: a then and now's kind word.",
+      "cells": [{"key": "en", "value": "Then & now"}, {"key": "pt", "value": "Antes e agora"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_video",
+      "owner": "md:item_page",
+      "where": "The first line: a video's kind word.",
+      "cells": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_audio",
+      "owner": "md:item_page",
+      "where": "The first line: an audio's kind word.",
+      "cells": [{"key": "en", "value": "Audio"}, {"key": "pt", "value": "Áudio"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_model",
+      "owner": "md:item_page",
+      "where": "The first line: a 3D model's kind word.",
+      "cells": [{"key": "en", "value": "3D"}, {"key": "pt", "value": "3D"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_panorama",
+      "owner": "md:item_page",
+      "where": "The first line: a 360's kind word.",
+      "cells": [{"key": "en", "value": "360°"}, {"key": "pt", "value": "360°"}],
+      "lab": []
+    },
+    {
+      "key": "md_kind_animation",
+      "owner": "md:item_page",
+      "where": "The first line: an animation's kind word.",
+      "cells": [{"key": "en", "value": "Animation"}, {"key": "pt", "value": "Animação"}],
+      "lab": []
+    },
+    {
+      "key": "md_line",
+      "owner": "md:item_page",
+      "where": "The first line and the head's second line: the kind word, then its date ({0} kind, {1} date).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_slot_animate",
+      "owner": "md:base_bar",
+      "where": "The base bar's Animate (a picture's animations; the count after it).",
+      "cells": [{"key": "en", "value": "Animate"}, {"key": "pt", "value": "Animar"}],
+      "lab": []
+    },
+    {
+      "key": "md_slot_compose",
+      "owner": "md:base_bar",
+      "where": "The base bar's Compose.",
+      "cells": [{"key": "en", "value": "Compose"}, {"key": "pt", "value": "Compor"}],
+      "lab": []
+    },
+    {
+      "key": "md_slot_on_the_wall",
+      "owner": "md:base_bar",
+      "where": "The base bar's On the wall (gold ring: the page's main action) and the head's disc name.",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": []
+    },
+    {
+      "key": "md_slot_full",
+      "owner": "md:base_bar",
+      "where": "The base bar's Full (the picture over the whole screen).",
+      "cells": [{"key": "en", "value": "Full"}, {"key": "pt", "value": "Inteiro"}],
+      "lab": []
+    },
+    {
+      "key": "md_slot_step_in",
+      "owner": "md:base_bar",
+      "where": "The base bar's Step in (a 360's full view).",
+      "cells": [{"key": "en", "value": "Step in"}, {"key": "pt", "value": "Entrar"}],
+      "lab": []
+    },
+    {
+      "key": "md_count",
+      "owner": "md:base_bar",
+      "where": "A command with its count: Animate · 3 ({0} the command, {1} how many).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_see_through",
+      "owner": "md:kind_row",
+      "where": "The picture's See through (the camera through the picture; a tap opens its ruler).",
+      "cells": [{"key": "en", "value": "See through"}, {"key": "pt", "value": "Ver através"}],
+      "lab": []
+    },
+    {
+      "key": "md_see_through_done",
+      "owner": "md:kind_row",
+      "where": "The ruler's check that closes it back into the button (screen readers).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": []
+    },
+    {
+      "key": "md_slide",
+      "owner": "md:kind_row",
+      "where": "Then and now: the handle slides between the two pictures.",
+      "cells": [{"key": "en", "value": "Slide"}, {"key": "pt", "value": "Deslizar"}],
+      "lab": []
+    },
+    {
+      "key": "md_fade",
+      "owner": "md:kind_row",
+      "where": "Then and now: the old picture fades over the new one.",
+      "cells": [{"key": "en", "value": "Fade"}, {"key": "pt", "value": "Fundir"}],
+      "lab": []
+    },
+    {
+      "key": "md_today",
+      "owner": "md:then_now",
+      "where": "Then and now: the now picture's year tag when it is today's.",
+      "cells": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}],
+      "lab": []
+    },
+    {
+      "key": "md_in_this_picture",
+      "owner": "md:points",
+      "where": "The panel's list of the picture's points ({0} how many).",
+      "cells": [{"key": "en", "value": "In this picture · {0}"}, {"key": "pt", "value": "Nesta imagem · {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_point_of",
+      "owner": "md:points",
+      "where": "The raised point's place in the list ({0} this one, {1} how many).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_invite_comes_alive",
+      "owner": "md:invites",
+      "where": "The invitation row: the picture's animations ({0} how many).",
+      "cells": [{"key": "en", "value": "Watch it come alive · {0}"}, {"key": "pt", "value": "Vê-la ganhar vida · {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_invite_on_its_tiles",
+      "owner": "md:invites",
+      "where": "The invitation card's eyebrow: lay the picture on the wall.",
+      "cells": [{"key": "en", "value": "On its tiles"}, {"key": "pt", "value": "Nos seus azulejos"}],
+      "lab": []
+    },
+    {
+      "key": "md_invite_on_its_tiles_line",
+      "owner": "md:invites",
+      "where": "The invitation card's line under On its tiles.",
+      "cells": [{"key": "en", "value": "Lay it where it was painted"}, {"key": "pt", "value": "Pô-la onde foi pintada"}],
+      "lab": []
+    },
+    {
+      "key": "md_invite_make_it_yours",
+      "owner": "md:invites",
+      "where": "The invitation card's eyebrow: compose with the picture.",
+      "cells": [{"key": "en", "value": "Make it yours"}, {"key": "pt", "value": "Torná-la sua"}],
+      "lab": []
+    },
+    {
+      "key": "md_invite_make_it_yours_line",
+      "owner": "md:invites",
+      "where": "The invitation card's line under Make it yours.",
+      "cells": [{"key": "en", "value": "Stickers, words, or you in the picture"}, {"key": "pt", "value": "Autocolantes, palavras, ou você na imagem"}],
+      "lab": []
+    },
+    {
+      "key": "md_soon_title",
+      "owner": "md:soon",
+      "where": "Coming soon: the title ({0} the target's name).",
+      "cells": [{"key": "en", "value": "{0} is still on its way"}, {"key": "pt", "value": "{0} ainda vem a caminho"}],
+      "lab": []
+    },
+    {
+      "key": "md_soon_line",
+      "owner": "md:soon",
+      "where": "Coming soon: the line ({0} the place, {1} how many more things it has).",
+      "cells": [{"key": "en", "value": "It isn't on this wall yet. Meanwhile, {0} has {1} more things to see."}, {"key": "pt", "value": "Ainda não está nesta parede. Entretanto, {0} tem mais {1} coisas para ver."}],
+      "lab": []
+    },
+    {
+      "key": "md_soon_see_all",
+      "owner": "md:soon",
+      "where": "Coming soon: the button to the place's media ({0} how many).",
+      "cells": [{"key": "en", "value": "See all {0}"}, {"key": "pt", "value": "Ver as {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_soon_back",
+      "owner": "md:soon",
+      "where": "Coming soon: back to where the link was.",
+      "cells": [{"key": "en", "value": "Back"}, {"key": "pt", "value": "Voltar"}],
+      "lab": []
+    },
+    {
+      "key": "md_soon_from",
+      "owner": "md:soon",
+      "where": "Coming soon: where the link came from (then its name).",
+      "cells": [{"key": "en", "value": "The link came from"}, {"key": "pt", "value": "A ligação veio de"}],
+      "lab": []
+    },
+    {
+      "key": "md_close",
+      "owner": "md:item_page",
+      "where": "The head's close (screen readers).",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": []
+    },
+    {
+      "key": "md_back",
+      "owner": "md:item_page",
+      "where": "The head's back (screen readers).",
+      "cells": [{"key": "en", "value": "Back"}, {"key": "pt", "value": "Voltar"}],
+      "lab": []
+    },
+    {
+      "key": "md_show_controls",
+      "owner": "md:full",
+      "where": "Full: the up arrow that brings the commands back (screen readers).",
+      "cells": [{"key": "en", "value": "Show the controls"}, {"key": "pt", "value": "Mostrar os comandos"}],
+      "lab": []
+    }
+  ]
+}

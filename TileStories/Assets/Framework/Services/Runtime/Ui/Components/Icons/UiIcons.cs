@@ -1,7 +1,8 @@
 // The UI icons' drawings, generated from the Lab's UI_ICONS.
 // The UI icons' drawings, GENERATED from the Lab's components/registry.js UI_ICONS (re-export when the Lab's set moves).
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
-// pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled) and Lock (DC-84).
+// pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled), Lock (DC-84), and the item page's
+// On the wall, Compose (the mockup's lymd.js) and Animate (drawn to md-09; MD-578).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -103,6 +104,9 @@ namespace TileStories.Services
             ["navArrow"] = "<path d=\"M12 3l6.5 15.5L12 15l-6.5 3.5z\"/>",
             ["trash"] = "<path d=\"M9 3h6l1 2h4v2H4V5h4z\"/><path d=\"M5.5 8.5h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z\"/>",
             ["lock"] = "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>",
+            ["onWall"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
+            ["compose"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2l.75 1.75 1.75.75-1.75.75-.75 1.75-.75-1.75-1.75-.75 1.75-.75z\"/><path d=\"M5.2 2.8l.55 1.25 1.25.55-1.25.55-.55 1.25-.55-1.25-1.25-.55 1.25-.55z\"/>",
+            ["animate"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><path d=\"M7.5 14l3-2.6 2.2 1.8 1.8-1.3 2 1.6\"/>",
         };
 
         // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead

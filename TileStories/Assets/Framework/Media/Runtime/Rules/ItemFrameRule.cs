@@ -4,7 +4,7 @@ namespace TileStories.Media
 {
     // The item page's frame (MD-42, 321, 529), pure: the frame follows the picture's shape inside the stage, never black bars (MD-03).
     //   - wider than the stage: the frame fills the width at the picture's height; flatter than 2:1 it keeps a 2:1 frame and the picture's
-    //     own blur fills above and below (the same 2:1 as the card's ElementMediaRule.WidestAspect: one merge in U-MD6b)
+    //     own blur fills above and below (the card's ElementMediaRule reads the same 2:1 through Clamped, MD-311)
     //   - taller than the stage: the frame grows to the stage's height and the picture's own blur fills the sides
     // Picture = the picture's size inside the frame (contained: ZoomPanRule.FitSize at scale 1).
     public static class ItemFrameRule
@@ -26,6 +26,9 @@ namespace TileStories.Media
                 Fill = fill;
             }
         }
+
+        // A frame's width / height for a picture of `aspect`: never flatter than WidestAspect, never taller than `tallest`
+        public static float Clamped(float aspect, float tallest) => Mathf.Clamp(aspect, tallest, WidestAspect);
 
         // `aspect` = the picture's width / height; the stage in points
         public static Frame Of(float aspect, float stageW, float stageH)

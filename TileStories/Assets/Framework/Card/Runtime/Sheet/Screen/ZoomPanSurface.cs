@@ -11,8 +11,8 @@ namespace TileStories.Card
     // does the same on a desktop (a trackpad pinch arrives as exactly that), one finger moves an enlarged picture.
     // At 1x a one-finger drag is not the surface's -- in a scrolling card the stack scrolls -- unless the surface pages
     // (Swipes on): then a sideways drag turns the page (SwipePageRule). The AR camera never sees these fingers
-    // (ARZoomGestureInput leaves screen-UI touches alone). ZoomPanRule decides every position; this only follows the
-    // pointers and places the picture. Plain C#: the owner adds Frame where it wants it.
+    // (ARZoomGestureInput leaves screen-UI touches alone). PinchRule turns the spread into a scale (MD-311), ZoomPanRule decides
+    // every position; this only follows the pointers and places the picture. Plain C#: the owner adds Frame where it wants it.
     public sealed class ZoomPanSurface
     {
         public VisualElement Frame { get; }
@@ -123,7 +123,7 @@ namespace TileStories.Card
             if (_pointers.Count >= 2)
             {
                 float distance = PinchDistance();
-                if (_lastPinchDistance > 0f && distance > 0f) ZoomAbout(distance / _lastPinchDistance, PinchMidpoint());
+                if (_lastPinchDistance > 0f && distance > 0f) ZoomAbout(PinchFactor(distance), PinchMidpoint());
                 _lastPinchDistance = distance;
                 evt.StopPropagation();
             }
@@ -165,6 +165,9 @@ namespace TileStories.Card
             ZoomAbout(Mathf.Pow(2f, -evt.delta.y / WheelNotchesPerDoubling), evt.localMousePosition);
             evt.StopPropagation();
         }
+
+        private float PinchFactor(float distance) =>
+            (float)PinchRule.Zoom(State.Scale, _lastPinchDistance, distance, 1f, ZoomPanRule.MaxScale) / Mathf.Max(State.Scale, 1e-4f);
 
         private float PinchDistance()
         {

@@ -135,7 +135,7 @@ namespace TileStories.Media
         }
 
         // An item by its author's name, else its file's name, else its id
-        private static string ItemName(MediaRecord r)
+        internal static string ItemName(MediaRecord r)
         {
             if (!string.IsNullOrWhiteSpace(r.name)) return r.name;
             string file = RegionLookupRule.Key(r.file);

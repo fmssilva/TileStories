@@ -1,0 +1,252 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.AppShell;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Media;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Tests
+{
+    // The Media item page on the REAL LivingRoom (U-MD6b-2): opened through MediaService, mounted by AppMediaHost on the pages layer.
+    // Real taps: a point chooses it (gold corners, the panel's raised entry) and the same point again lets it go; See through opens its
+    // ruler at 50 % and ✓ closes it; Full shows its commands, they hide after FullViewRule's seconds and a touch brings them back; a swipe
+    // on the Item bar opens the next item; ‹ goes one page back through the router. The prints (Explicit) are the seven screens' Unity
+    // side for tools/sheet.py: TestEvidence/U-MD6b/part2/<screen>[_<style>_<mode>].png.
+    [Category("Media")]
+    public class MediaItemPageSceneTests : SearchSceneFixture
+    {
+        private const string Folder = "U-MD6b/part2", Place = "painting";
+        private static AppScreensHost Screens => Object.FindFirstObjectByType<AppScreensHost>();
+        private MediaService Media => MediaService.Of(Session);
+        private VisualElement Page => Screens.PagesLayer.Q("md-item");
+        private string _suffix = "";
+
+        private static MediaRecord Picture(string id, string file, string name, string year, string kind = MediaRecordKinds.Picture) =>
+            new MediaRecord
+            {
+                id = id, kind = kind, file = file, name = name,
+                when = year == "" ? new List<TimeTag>() : new List<TimeTag> { new TimeTag { from = year, to = year } },
+                caption = new List<ScopeCell> { new ScopeCell("en", "The painter stood where the square opens today: the procession crosses it on its way to the chapel.") },
+                credit = new List<ScopeCell> { new ScopeCell("en", "Dirk Stoop, about 1662") },
+            };
+
+        private static List<MediaRecord> Records()
+        {
+            var procession = Picture("m_procession", "images/paco_hotspots.jpg", "The royal procession", "1662");
+            procession.world = new MediaWorld { verb = MediaWorldVerbs.Fit };
+            procession.regions = new List<MediaRegion>
+            {
+                new MediaRegion { id = "d1", rect = new[] { 0.05f, 0.3f, 0.2f, 0.3f }, name = { new ScopeCell("en", "The twin-tower church") }, text = { new ScopeCell("en", "Closes the square on the left") } },
+                new MediaRegion { id = "d2", rect = new[] { 0.72f, 0.38f, 0.26f, 0.3f }, name = { new ScopeCell("en", "The Torre\u00e3o") }, text = { new ScopeCell("en", "Terzi's tower on the river, lost in 1755. Turn it in the 3D model and see it from the square.") }, opens = "m:m_palace_3d" },
+            };
+            var video = Picture("m_square", "images/paco_gallery_2.jpg", "The square at dusk", "", MediaRecordKinds.Video);
+            video.length = 55;
+            var then = Picture("m_palace_then", "images/paco_before_1755.jpg", "The palace and the square", "1750");
+            then.then_now = new MediaThenNow { now = "m_palace_now" };
+            then.world = new MediaWorld { verb = MediaWorldVerbs.Fit };
+            var now = Picture("m_palace_now", "images/paco_after_today.jpg", "The square today", "");
+            var tall = Picture("m_tower", "images/castle_photo_1.jpg", "The castle's tower", "1900");
+            var list = new List<MediaRecord> { procession, video, then, tall, now };
+            for (int i = 1; i <= 3; i++)
+                list.Add(new MediaRecord { id = "m_anim_" + i, kind = MediaRecordKinds.Animation, animation = new MediaAnimation { @base = new MediaAnimationBase { m = "m:m_procession" } } });
+            return list;
+        }
+
+        private MediaSet Set(List<MediaRecord> records) => new MediaSet(MediaSet.PlacePrefix + Place, records.Where(r => r.kind != MediaRecordKinds.Animation && r.id != "m_palace_now").ToList());
+
+        [UnityTearDown]
+        public IEnumerator Restore()
+        {
+            if (Media.IsOpen) Media.Close();
+            AppScreens.Router?.ClosePath();
+            CardHost.Of(Session)?.UseMedia(null);
+            Look("premium", "light");
+            yield return null;
+        }
+
+        private IEnumerator Open(string item, bool path)
+        {
+            for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
+            var records = Records();
+            Media.UseRecords(records);
+            var set = Set(records);
+            if (path)
+            {
+                SelectionEventBus.Select(Place);
+                yield return CardTestInput.UntilSettled(Card.Sheet);
+                Media.Open(set, "", new MediaOrigin("poi:" + Place));
+            }
+            Media.Open(set, item, new MediaOrigin("poi:" + Place));
+            yield return Frames(6);
+            Assert.IsNotNull(Page, "the item page is mounted on the pages layer");
+            Assert.AreEqual(DisplayStyle.Flex, Page.resolvedStyle.display);
+        }
+
+        private static IEnumerator Frames(int n)
+        {
+            for (int i = 0; i < n; i++) yield return null;
+        }
+
+        private static Vector2 Middle(VisualElement e) => e.worldBound.center;
+
+        [UnityTest]
+        public IEnumerator APoint_ChoosesIt_AndTheSamePointAgainLetsItGo()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", false);
+                var marker = Page.Q<TsPointMarker>("point-2");
+                yield return CardTestInput.Tap(Page.panel, Middle(marker));
+                yield return Frames(3);
+                Assert.AreEqual("d:d2", Media.State.Page.Point);
+                Assert.IsTrue(marker.Chosen, "its marker ringed");
+                Assert.IsNotNull(Page.Q<TsShowFrame>("chosen").Target, "its box in gold corners");
+                Assert.IsTrue(Page.Q("entry-2").ClassListContains(MediaItemPanel.Block + "__raised"), "the panel's raised entry");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                yield return Frames(3);
+                Assert.AreEqual("", Media.State.Page.Point, "the same point again: none");
+                Assert.IsNull(Page.Q<TsShowFrame>("chosen").Target);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", false);
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("see-through")));
+                yield return Frames(3);
+                Assert.AreEqual((SeeThroughRule.Mode.Slider, SeeThroughRule.First), (Media.State.Page.SeeThrough.Mode, Media.State.Page.SeeThrough.Value));
+                Assert.Less(Page.Q("md-picture").Q("frame").resolvedStyle.opacity, 0.99f, "the camera shows through the picture");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("check")));
+                yield return Frames(3);
+                Assert.AreEqual(SeeThroughRule.Mode.Button, Media.State.Page.SeeThrough.Mode);
+                Assert.IsTrue(Media.State.Page.SeeThrough.Selected, "See through stays on");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", false);
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                yield return Frames(3);
+                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--full"));
+                Assert.IsFalse(Page.ClassListContains(MediaItemPage.Block + "--bare"), "the commands show first");
+                float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
+                yield return new WaitForSecondsRealtime(wait + 0.4f);
+                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--bare"), "then only \u2303 stays");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("stage")));
+                yield return Frames(3);
+                Assert.IsFalse(Page.ClassListContains(MediaItemPage.Block + "--bare"), "a touch brings them back");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ASwipeOnTheItemBar_OpensTheNextItem_AndBackGoesOnePageBack()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", true);
+                var bar = Page.Q<TsItemBar>("item-bar");
+                yield return CardTestInput.TouchDrag(Page.panel, Middle(bar.Strip), new Vector2(-120f, 0f));
+                yield return Frames(4);
+                Assert.AreEqual("m_square", Media.State.Item, "the next item");
+                Assert.AreEqual(1, Page.Q<TsItemBar>("item-bar").Current, "the bar rings it");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("ts-page-back")));
+                yield return Frames(4);
+                Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.LastOrDefault(), "\u2039 went one page back: the gallery's level");
+                Assert.AreEqual(DisplayStyle.None, Page.resolvedStyle.display, "the gallery is not this page's (U-MD4b)");
+            }
+        }
+
+        private static string Look(string style, string mode)
+        {
+            ThemeController.SetTheme(style);
+            ThemeController.SetMode(mode);
+            return style + "_" + mode;
+        }
+
+        private IEnumerator Print(string id)
+        {
+            yield return Frames(4);
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        private IEnumerator Screens7()
+        {
+            yield return Open("m_procession", true);
+            yield return Print("md-09");
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<PageTopBar>().Path));
+            yield return Frames(4);
+            yield return Print("md-19");
+            Page.panel.visualTree.Query<PathListView>().ForEach(l => l.Close());
+            yield return Frames(4);
+            Media.Close();
+            AppScreens.Router.ClosePath();
+            yield return Open("m_procession", false);
+            yield return Print("md-12");
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+            yield return Print("md-16");
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPictureLink>("link")));
+            yield return Frames(4);
+            yield return Print("md-17");
+            Media.Close();
+            AppScreens.Router.ClosePath();
+            yield return Open("m_procession", false);
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+            yield return Print("md-23");
+            Media.Close();
+            yield return Open("m_palace_then", true);
+            yield return Print("md-07");
+            Media.Close();
+            AppScreens.Router.ClosePath();
+            yield return Open("m_tower", false);
+            yield return Print("md-12-tall");
+            Media.Close();
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Screens_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _suffix = look == "premium_light" ? "" : "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return Screens7();
+            }
+            _suffix = "";
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Tablet()
+        {
+            Look("premium", "light");
+            _suffix = "_tablet";
+            using (new CardTestInput.FixedGameViewSize(820, 1180))
+            {
+                yield return null;
+                yield return Open("m_procession", true);
+                yield return Print("md-09");
+                Media.Close();
+            }
+            _suffix = "";
+        }
+    }
+}

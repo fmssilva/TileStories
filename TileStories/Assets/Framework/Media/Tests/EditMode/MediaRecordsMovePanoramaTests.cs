@@ -77,7 +77,7 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             var docs = new WallDocumentSet { Config = config };
             string before = Text(docs);
-            var plans = MediaRecordsMove.Plan(docs);
+            var plans = MediaRecordsMove.Plan(docs, MediaRecordsMove.Moves.StartHeading);
             Assert.AreEqual(before, Text(docs), "the LivingRoom's data is untouched by the dry run");
             var lines = plans.SelectMany(p => p.Lines).ToList();
             Assert.AreEqual(1, lines.Count, string.Join(" | ", lines));

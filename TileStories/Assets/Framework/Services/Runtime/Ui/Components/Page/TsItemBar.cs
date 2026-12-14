@@ -8,7 +8,8 @@ namespace TileStories.Services
     // The Item bar: the Guide, the list's thumbs, the open one ringed, "n of N".
     // The App tab's Item bar (1.2.4, MD-247/272): on the Navigation bar's frame with no items, in the card bar's place and height; the
     // Guide's Avatar button first (slot "bar"), then the thumbs that fit, kept round the open item (ItemBarRule), then the count of the list
-    // the page opened with (filtered: "2 of 5"). A swipe steps to the next item, a thumb tap opens its item (GestureMap's item_bar row).
+    // the page opened with (filtered: "2 of 5"). A thumb's kind mark is its words ("0:55", "3D") or an icon (then and now: compare). A
+    // swipe steps to the next item, a thumb tap opens its item (GestureMap's item_bar row).
     [UxmlElement]
     public partial class TsItemBar : VisualElement
     {
@@ -21,11 +22,13 @@ namespace TileStories.Services
         {
             public readonly Texture2D Picture;
             public readonly string Mark;
+            public readonly string Icon;
 
-            public Thumb(Texture2D picture, string mark)
+            public Thumb(Texture2D picture, string mark, string icon = "")
             {
                 Picture = picture;
                 Mark = mark ?? "";
+                Icon = icon ?? "";
             }
         }
 
@@ -127,12 +130,21 @@ namespace TileStories.Services
         {
             var thumb = new Button(() => { if (GestureMap.Action(Surface, "tap") == "open_item") Open(index); }) { name = "thumb-" + index, text = "" };
             thumb.AddToClassList(Block + "__thumb");
+            // - the thumb's press holds the finger (its click), so a swipe that starts on it is followed here too
+            thumb.RegisterCallback<PointerUpEvent>(e => Release(e.position.x));
             thumb.EnableInClassList(Block + "__thumb--current", index == _current);
             var pic = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
             pic.AddToClassList(Block + "__picture");
             if (_thumbs[index].Picture != null) pic.style.backgroundImage = _thumbs[index].Picture;
             thumb.Add(pic);
-            if (_thumbs[index].Mark != "")
+            if (_thumbs[index].Icon != "")
+            {
+                var icon = new TsIcon(_thumbs[index].Icon) { name = "mark", pickingMode = PickingMode.Ignore };
+                icon.AddToClassList(Block + "__mark");
+                icon.AddToClassList(Block + "__mark--icon");
+                thumb.Add(icon);
+            }
+            else if (_thumbs[index].Mark != "")
             {
                 var mark = new Label(_thumbs[index].Mark) { name = "mark", pickingMode = PickingMode.Ignore };
                 mark.AddToClassList(Block + "__mark");

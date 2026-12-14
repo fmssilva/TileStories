@@ -9,8 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaRecordsMove's dry run (MD-303): a place's Audio Guide and Before / after become records (the clip with its captions as the
-    // transcript; the before with then_now on the after's record) and the place's list in the card's order; Plan writes nothing
+    // MediaRecordsMove (MD-303, 580): a place's Audio Guide and Before / after become records (the clip with its captions as the transcript;
+    // the before with then_now on the after's record), only for the kinds asked; Plan writes nothing, Apply never writes the place's list
     [Category("Media")]
     public class MediaRecordsMoveTests
     {
@@ -49,11 +49,20 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(after.id, then.then_now.now, "the before shows the after as its now");
             Assert.AreEqual(3, plan.Added.Count);
             Assert.IsTrue(plan.Added.All(r => r.id.StartsWith("m_quay_")), "the place's new ids");
-            var shown = CardMediaFilesRule.Files(plan.Place, documents.Config.card_settings, BlockRegistry.Shared).Select(f => f.File).ToList();
-            CollectionAssert.AreEquivalent(new[] { "audio/quay_en.mp3", "images/quay_1750.jpg" }, shown, "precondition: the card shows the clip and the before");
-            CollectionAssert.AreEqual(shown.Select(f => f == audio.file ? audio.id : then.id).ToList(), plan.Items,
-                "the card's shown order; the after is reached through the before");
             Assert.IsEmpty(plan.Changed);
+            MediaRecordsMove.Apply(documents, plans);
+            Assert.IsTrue(plan.Place.media == null || plan.Place.media.items.Count == 0,
+                "the place's list is never written (MD-580): its implicit set finds the records by file");
+            Assert.AreEqual(3, documents.Items(WallRegistrations.Media).Count, "the records join the wall's");
+        }
+
+        [Test]
+        public void Plan_MovesOnlyTheKindsAsked()
+        {
+            var plan = MediaRecordsMove.Plan(Documents(), MediaRecordsMove.Moves.BeforeAfter).Single();
+            Assert.IsTrue(plan.Added.All(r => r.kind == MediaRecordKinds.Picture), "no audio record: the Audio Guide waits for U-MD7b");
+            Assert.AreEqual(2, plan.Added.Count);
+            Assert.IsEmpty(MediaRecordsMove.Plan(Documents(), MediaRecordsMove.Moves.StartHeading), "no 360 here");
         }
 
         [Test]

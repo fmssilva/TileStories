@@ -1,5 +1,5 @@
 // The one-time move of the card's Audio Guide and Before / after blocks into media records (MD-303).
-// Run by U-MD6 (then & now) and U-MD7 (audio), never before: this round has its dry run (Plan) only.
+// Each kind runs in the block that changes its view (MD-580): Before / after in U-MD6b, the Audio Guide in U-MD7b, the 360's heading in U-MD8b.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -14,25 +14,29 @@ namespace TileStories.Editor
     // A place's audio_guide and before_after blocks hold media the records will own (as WorldDocumentMove moved world.json's rules):
     //   - an audio_guide's clip → an audio record, its captions file as the record's transcript;
     //   - a before_after's after → a picture record; its before → a picture record whose then_now.now is the after's;
-    //   - the place's media.items = its set in the card's shown order (CardMediaFilesRule), each by its record's id.
-    // A file that already has a record keeps it (a before's record gains its then_now). Plan reads and writes nothing; Apply writes the
-    // plan into the Editor's documents (one Undo step, Save keeps it), and only the block that changes the view calls it.
+    //   - a 360's authored Start Heading → its record's entry view.
+    // A file that already has a record keeps it (a before's record gains its then_now). The place's media.items is never written (MD-580):
+    // its implicit set finds the new records by file, and a list of only the recorded files would drop the card's other pictures. Plan
+    // reads and writes nothing; Apply writes the plan into the documents handed in (the caller saves), for the kinds asked only.
     public static class MediaRecordsMove
     {
-        // One place's move: the records made or changed, and its new list
+        // The kinds a run moves (each in its own block, MD-580)
+        [System.Flags]
+        public enum Moves { AudioGuide = 1, BeforeAfter = 2, StartHeading = 4, All = AudioGuide | BeforeAfter | StartHeading }
+
+        // One place's move: the records made or changed
         public sealed class PlacePlan
         {
             public POIData Place;
             public readonly List<MediaRecord> Added = new List<MediaRecord>();
             public readonly List<MediaRecord> Changed = new List<MediaRecord>();
-            public readonly List<string> Items = new List<string>();
-            // What the move says about a 360's Start Heading, in words (the place's name, never an id)
+            // What the move does, in words (the place's name, never an id)
             public readonly List<string> Lines = new List<string>();
         }
 
-        // The move, read only: every place with an Audio Guide or a Before / after block, in the wall's order. The records handed back
-        // are copies (a changed record is a changed copy): the documents are never touched
-        public static List<PlacePlan> Plan(WallDocumentSet documents)
+        // The move, read only: every place with a block of the kinds asked, in the wall's order. The records handed back are copies (a
+        // changed record is a changed copy): the documents are never touched
+        public static List<PlacePlan> Plan(WallDocumentSet documents, Moves moves = Moves.All)
         {
             var plans = new List<PlacePlan>();
             var config = documents?.Config;
@@ -47,7 +51,7 @@ namespace TileStories.Editor
                 foreach (var block in place.card.blocks)
                 {
                     if (block == null) continue;
-                    if (block.kind == BuiltInBlocks.AudioGuideKind)
+                    if (block.kind == BuiltInBlocks.AudioGuideKind && (moves & Moves.AudioGuide) != 0)
                     {
                         string clip = Asset(block, BuiltInBlocks.AudioGuideClipField);
                         if (clip == "") continue;
@@ -55,16 +59,21 @@ namespace TileStories.Editor
                         string captions = Asset(block, BuiltInBlocks.AudioGuideCaptionsField);
                         if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Mark(plan, r, media); }
                     }
-                    else if (block.kind == BuiltInBlocks.BeforeAfterKind)
+                    else if (block.kind == BuiltInBlocks.BeforeAfterKind && (moves & Moves.BeforeAfter) != 0)
                     {
                         string before = Asset(block, BuiltInBlocks.BeforeAfterBeforeField), after = Asset(block, BuiltInBlocks.BeforeAfterAfterField);
                         if (before == "" || after == "") continue;
+                        bool hadThen = RegionLookupRule.RecordOf(work, before) != null;
                         var now = Record(work, plan, place.id, after, MediaRecordKinds.Picture, media);
                         var then = Record(work, plan, place.id, before, MediaRecordKinds.Picture, media);
                         then.then_now ??= new MediaThenNow();
-                        if (then.then_now.now != now.id) { then.then_now.now = now.id; Mark(plan, then, media); }
+                        if (then.then_now.now == now.id) continue;
+                        then.then_now.now = now.id;
+                        Mark(plan, then, media);
+                        plan.Lines.Add(PlaceText.EditorName(place) + " \u00b7 Before / after: " + then.file + (hadThen ? " (its record)" : " (new record)")
+                            + " now " + now.file);
                     }
-                    else if (block.kind == BuiltInBlocks.Panorama360Kind)
+                    else if (block.kind == BuiltInBlocks.Panorama360Kind && (moves & Moves.StartHeading) != 0)
                     {
                         // - an authored Start Heading (the field is on the block, 0 included) becomes the record's entry view (MD-350, 468)
                         string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
@@ -81,18 +90,12 @@ namespace TileStories.Editor
                     }
                 }
                 if (plan.Added.Count == 0 && plan.Changed.Count == 0) continue;
-                foreach (var f in CardMediaFilesRule.Files(place, config.card_settings, BlockRegistry.Shared))
-                {
-                    var r = RegionLookupRule.RecordOf(work, f.File);
-                    if (r != null && !plan.Items.Contains(r.id)) plan.Items.Add(r.id);
-                }
                 plans.Add(plan);
             }
             return plans;
         }
 
-        // Write a plan into the documents: the new records join the wall's, the changed ones replace theirs, each place gets its list.
-        // Never called in U-MD1b
+        // Write a plan into the documents: the new records join the wall's, the changed ones replace theirs (the places are not touched)
         public static void Apply(WallDocumentSet documents, List<PlacePlan> plans)
         {
             var media = documents.Items(WallRegistrations.Media);
@@ -104,8 +107,6 @@ namespace TileStories.Editor
                     if (at >= 0) media[at] = changed;
                 }
                 media.AddRange(plan.Added);
-                plan.Place.media ??= new PlaceMediaSet();
-                plan.Place.media.items = plan.Items.ToList();
             }
         }
 

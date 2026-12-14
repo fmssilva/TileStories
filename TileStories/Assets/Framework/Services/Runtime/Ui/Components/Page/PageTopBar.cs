@@ -7,10 +7,11 @@ namespace TileStories.Services
     // The ONE head of the card and of its pages (AP1/AP1b/AP1c prints ap1_card_root/link, ap1b_head_R_*, ap1b_page_R, ap1c_half_A_*): one
     // 48 pt row of ✕ (light glass disc, always; back to where the path started, NB-71) · the page's name as its title (the app's display
     // face, one line, «…») over the app's path (PathLineView: from the 3rd page on, NB-95; the whole line opens «Your path history», NB-70)
-    // · the other place's raised disc (MD-284; only where the host gives it) · ‹ one page back (a long press opens the list too, NB-69) or
+    // · the other place's raised disc (MD-284, the On the wall icon, MD-578; only where the host gives it) · ‹ one page back (a long press opens the list too, NB-69) or
     // ⌄ (the card at its root). The card at Half (AP1c A) shows no title; over a picture the path is a glass capsule (NB-97). The buttons draw no
     // word: their tooltips are their accessible names. Host-agnostic (R15.2): the callbacks are the host's; a null one leaves its button
-    // out (the card's ✕ is the sheet's own, shown at every stop). Styled by Page.uss (the row) and Path.uss (the line).
+    // out (the card's ✕ is the sheet's own, shown at every stop). The discs' size is the client's (SetDiscs: the card S, Media's item
+    // page M, MD-577). Styled by Page.uss (the row) and Path.uss (the line).
     public sealed class PageTopBar : VisualElement
     {
         public const string RootClass = "ts-page-bar";
@@ -37,8 +38,8 @@ namespace TileStories.Services
             Func<bool> wasHeld = () => false;
             Back = Round("ts-page-back", "back", () => { if (!wasHeld()) onBack?.Invoke(); });
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
-            // - the other place's disc: the App tab's Icon button lit as the CTA (raised, MD-284); the "tablet" icon until U-MD2b's arrow
-            Where = new TsIconButton("tablet", "glass", "m", () => onWhere?.Invoke()) { name = "ts-page-where", Cta = true };
+            // - the other place's disc: the App tab's Icon button lit as the CTA (raised, MD-284), On the wall's icon (MD-578)
+            Where = new TsIconButton("onWall", "glass", "m", () => onWhere?.Invoke()) { name = "ts-page-where", Cta = true };
             Where.AddToClassList(RootClass + "__where");
             Down = Round("ts-page-down", "down", onDown);
 
@@ -84,6 +85,12 @@ namespace TileStories.Services
         {
             Back.style.display = back ? DisplayStyle.Flex : DisplayStyle.None;
             Down.style.display = down && !back ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        // The discs' size: s (the card) or m (Media's item page, md-09's 44 pt)
+        public void SetDiscs(string size)
+        {
+            foreach (var b in new[] { Close, Back, Down, Where }) b.Size = size;
         }
 
         // The buttons' accessible names (and tooltips)

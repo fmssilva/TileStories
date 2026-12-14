@@ -115,6 +115,8 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheWallsSet_AddsAndRemovesRecordsByName()
         {
             yield return Open("places", WallNode);
+            // - the wall may carry records of its own (the LivingRoom's then and now, U-MD6b-2): count from what it has
+            int had = Host.Documents.Items(WallRegistrations.Media).Count;
             Host.Documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_wall_1", name = "Ribeira Palace", file = "images/a.jpg" });
             Host.Documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_wall_2", file = "images/the_square.jpg" });
             yield return _window.WaitForRepaint();
@@ -125,7 +127,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "m_wall_1", "m_wall_2" }, Host.Record(MediaRegistrations.Kit).set.items);
             Press("Remove: the_square");
             CollectionAssert.AreEqual(new[] { "m_wall_1" }, Host.Record(MediaRegistrations.Kit).set.items, "the record stays in 5.1");
-            Assert.AreEqual(2, Host.Documents.Items(WallRegistrations.Media).Count);
+            Assert.AreEqual(had + 2, Host.Documents.Items(WallRegistrations.Media).Count);
         }
 
         [UnityTest]

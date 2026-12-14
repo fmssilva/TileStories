@@ -137,3 +137,6 @@
 .ts-empty__line { margin: 0 0 var(--ts-space-4) 0; padding: 0; white-space: normal; }
 .ts-empty__actions { flex-direction: row; flex-wrap: wrap; }
 .ts-empty__actions > * { margin-right: var(--ts-space-3); }
+
+/* a kind mark drawn as an icon (then and now: compare), on the same chip */
+.ts-itembar__mark--icon { width: var(--ts-icon-size); height: var(--ts-icon-size); padding: 0; color: var(--ts-ink); }

@@ -5,7 +5,7 @@ namespace TileStories.Services
     // A two-finger gesture's size and move, and the double tap, pure.
     // The wall panel's pinch (the Lab's wall-panel.js wpGestures; plan WC, PinchRule): the size follows the fingers' spread from the
     // gesture's start, inside its limits; the move follows the fingers' middle; a second tap inside DoubleTapSeconds is a double tap.
-    // The panel's only for now: ARZoomMath's pinch and ZoomPanRule's zoom about a point join it later (WC W8, the developer's OK first).
+    // The card's and the item page's ZoomPanSurface pinch reads it too (MD-311); ARZoomMath's pinch joins it later (WC W8).
     public static class PinchRule
     {
         // Two taps closer than this are a double tap (the Lab's 320 ms)

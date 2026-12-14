@@ -71,6 +71,9 @@ namespace TileStories.AppShell
 
         public static MainScreenHost Current => FindFirstObjectByType<MainScreenHost>();
 
+        // A domain's page covers the main screen (Media's item page, MD-583): the chrome and the top row give way to it
+        public static System.Func<bool> PageOver { get; set; }
+
         private void OnEnable() => AppWords.Changed += Redraw;
         private void OnDisable() => AppWords.Changed -= Redraw;
 
@@ -112,12 +115,13 @@ namespace TileStories.AppShell
             var sheet = _card?.Sheet;
             float side = sheet != null && sheet.IsOpen && sheet.Box.OneStop && sheet.Stop != SheetStopRule.Stop.Peek ? sheet.Box.Width : 0f;
             bool wide = format != null && format.wide;
+            bool page = PageOver?.Invoke() == true;
             bool barShows = ActionBarRule.BarShows(state, AppLaunchHost.WallHome, tourOn, AppScreens.Current.Overlays, wide && side > 0f) && AppLaunchHost.Host.EntryPage == null;
             _layer.style.right = wide && side > 0f ? side : StyleKeyword.Null;
             SyncMini(main.miniPlayer);
             SyncGuideStrip(tourOn);
             bool mini = _card?.Mini?.Shown == true && ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
-            _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
+            _layer.style.display = barShows && !page ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(GuideActions.Panel) ? DisplayStyle.Flex : DisplayStyle.None;
             // - over the card at Half or Full the panel floats over the card (GuidePanelHost); the main one is the one off the card
@@ -128,7 +132,7 @@ namespace TileStories.AppShell
             SyncPresence(panelOpen);
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
-            _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays, wide));
+            _search?.SetTopCoveredByCard(page || !ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays, wide));
             // - the top row keeps clear of the rail and of a tablet's side card at the right (LY-05, LY-18), and a tablet's column card
             //   keeps it room above its Full stop (LY-18)
             float railRoom = PlaceRail();

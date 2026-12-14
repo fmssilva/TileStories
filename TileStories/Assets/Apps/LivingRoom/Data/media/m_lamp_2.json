@@ -1,0 +1,9 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_2",
+  "file": "images/paco_before_1755.jpg",
+  "then_now": {
+    "now": "m_lamp_1"
+  }
+}

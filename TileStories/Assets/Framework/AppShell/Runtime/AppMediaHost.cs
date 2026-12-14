@@ -1,15 +1,18 @@
 using System;
+using System.Linq;
+using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.AppShell
 {
     // Media's composition at boot (AppBoot): the port the domains below Media open it through (MediaPort.Resolve: a session's object →
     // its MediaService), the card's files of a place for the implicit set (MediaService.FilesOf: CardMediaFilesRule over the shared
     // block registry) and the app's show targets for links (MediaService.Targets, MD-523). The one place that names both Card and Media
-    // for this, and the path's link (MediaPathLink).
+    // for this, the path's link (MediaPathLink) and the item page's mount (MediaPageMount).
     public static class AppMediaHost
     {
         public static void Compose()
@@ -19,9 +22,34 @@ namespace TileStories.AppShell
             MediaService.Targets = () => AppShowTargets.Current;
         }
 
-        // Media's pages on the app's path for one wall session (the screens host holds it while the wall is in use; null: nothing to link)
-        public static IDisposable LinkPath(WallSession session, IScreenRouter router) =>
-            session == null || router == null ? null : new MediaPathLink(MediaService.Of(session), router);
+        // Media's pages on the app's path for one wall session, and its item page on `pages` over the card's media (the screens host holds
+        // them while the wall is in use; null: nothing to link)
+        public static IDisposable LinkPath(WallSession session, IScreenRouter router, VisualElement pages = null, PoiCardHost card = null)
+        {
+            if (session == null || router == null) return null;
+            var media = MediaService.Of(session);
+            var link = new MediaPathLink(media, router);
+            if (pages == null) return link;
+            return new Both(link, new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
+                () => session.Config?.card_settings?.media_resources_path ?? ""));
+        }
+
+        private sealed class Both : IDisposable
+        {
+            private readonly IDisposable _a, _b;
+
+            public Both(IDisposable a, IDisposable b)
+            {
+                _a = a;
+                _b = b;
+            }
+
+            public void Dispose()
+            {
+                _a.Dispose();
+                _b.Dispose();
+            }
+        }
     }
 
     // Media's pages on the app's path (NB-73, MD-546; Media stays below AppShell: this is the one place naming both for it):
@@ -119,6 +147,88 @@ namespace TileStories.AppShell
         {
             _shown = _media.Address;
             _depth = _media.Levels.Count;
+        }
+    }
+
+    // Media's item page on the app's pages layer (MD-546, 583): an item level opened or changed → its MediaItemPage on one PageView (a
+    // turn along the list keeps the view, its files go back); the gallery level and a closed stack → the page shuts. ✕ ends the path and ‹
+    // is the router's (MediaPathLink hands the step to Media); off the path the page's close closes Media. The page loads over the card's
+    // media (the wall's media folder before any card); the Item bar's Guide wears the guide's face (PoiCardHost.DressGuideFace). While it shows, the main screen's chrome gives way
+    // (MainScreenHost.PageOver) and the card under it waits out of sight.
+    public sealed class MediaPageMount : IDisposable
+    {
+        private readonly MediaService _media;
+        private readonly Func<TimeRule> _time;
+        private readonly PoiCardHost _card;
+        private readonly Func<string> _filesRoot;
+        private ResourcesMediaSource _files;
+
+        public PageView View { get; }
+        public MediaItemPage Page { get; private set; }
+
+        public MediaPageMount(MediaService media, IScreenRouter router, VisualElement layer, PoiCardHost card, Func<TimeRule> time, Func<string> filesRoot = null)
+        {
+            _media = media;
+            _filesRoot = filesRoot;
+            _card = card;
+            _time = time;
+            View = new PageView(layer, "md-item", "md-item-page") { PathRouter = () => router };
+            View.CloseAllRequested += () => { if (_media.IsOpen) _media.Close(); };
+            MainScreenHost.PageOver = () => View.IsOpen;
+            if (_media == null) return;
+            _media.Opened += Show;
+            _media.Changed += Show;
+            _media.Closed += Shut;
+        }
+
+        public void Dispose()
+        {
+            if (_media != null)
+            {
+                _media.Opened -= Show;
+                _media.Changed -= Show;
+                _media.Closed -= Shut;
+            }
+            Shut();
+            View.Root.RemoveFromHierarchy();
+            MainScreenHost.PageOver = null;
+        }
+
+        private void Show()
+        {
+            if (!_media.IsOpen || _media.Levels.LastOrDefault() != MediaDepthRule.Item) { Shut(); return; }
+            string item = _media.State.Item;
+            if (Page != null && View.IsOpen && Page.Record?.id == item && _media.State.Page == Page.State) return;
+            string was = View.Address;
+            if (View.IsOpen) View.Clear(was);
+            else View.Open(Files(), () => _media.Address, "");
+            var record = _media.Set?.Items.FirstOrDefault(r => r?.id == item) ?? _media.Records.FirstOrDefault(r => r?.id == item);
+            Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke());
+            PoiCardHost.DressGuideFace?.Invoke(Page.ItemBar.Guide.Face);
+            Cover(true);
+        }
+
+        // The card's media when a card has loaded them, else the wall's own media folder (a page opened before any card)
+        private IMediaSource Files()
+        {
+            if (_card != null && _card.Media != null) return _card.Media;
+            string root = _filesRoot?.Invoke() ?? "";
+            if (_files == null || _files.Root != root) _files = new ResourcesMediaSource(root);
+            return _files;
+        }
+
+        private void Shut()
+        {
+            Page = null;
+            View.Shut();
+            Cover(false);
+        }
+
+        // The card under the page waits out of sight (it comes back as it was when the page closes)
+        private void Cover(bool on)
+        {
+            var sheet = _card != null ? _card.Sheet : null;
+            if (sheet != null) sheet.Root.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
         }
     }
 }

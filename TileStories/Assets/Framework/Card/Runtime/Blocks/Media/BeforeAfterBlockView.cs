@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 
 namespace TileStories.Card
@@ -8,7 +9,8 @@ namespace TileStories.Card
     // The before_after block (_3.1 Tier 2), slider: the After picture fills the frame, the Before picture lies over it cut
     // off at the handle -- Before shows left of the handle, After right of it. A press anywhere on the frame moves the
     // handle there and a drag follows the finger (pointer capture, so the stack does not scroll meanwhile). The labels
-    // are the block's own words, else CardStrings' Before / After. Position (0..1) is view state, reset on every bind.
+    // are the block's own words, else CardStrings' Before / After. Position (0..1) is view state, reset on every bind; ThenNowRule
+    // places it, the item page's then & now reads the same rule (MD-581).
     // Only classes here; Media.uss holds every size and colour (the cut is a percentage of the frame, from the position).
     public sealed class BeforeAfterBlockView : IBlockView
     {
@@ -87,7 +89,7 @@ namespace TileStories.Card
         // Put the handle at `position` (clamped to 0..1)
         public void SetPosition(float position)
         {
-            Position = Mathf.Clamp01(position);
+            Position = ThenNowRule.Clamp(position);
             BeforeClip.style.width = Length.Percent(Position * 100f);
             Handle.style.left = Length.Percent(Position * 100f);
         }
@@ -118,10 +120,6 @@ namespace TileStories.Card
             evt.StopPropagation();
         }
 
-        private void Follow(float localX)
-        {
-            float width = Frame.layout.width;
-            if (width > 0f) SetPosition(localX / width);
-        }
+        private void Follow(float localX) => SetPosition(ThenNowRule.At(localX, Frame.layout.width, Position));
     }
 }

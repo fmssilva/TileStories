@@ -2375,17 +2375,6 @@
          "shows": "D.card.ctl"
         },
         {
-         "id": "app.design-system.ui-components.the-path",
-         "name": "The path (read only)",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.0",
-         "mark": "new (U-AP1b)",
-         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
-         "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); moves under the Panel bar with MD-482."
-        },
-        {
          "id": "app.design-system.ui-components.components-pointer",
          "name": "Pointer",
          "kind": "ref",
@@ -2564,6 +2553,17 @@
          "mark": "new (U-MD6b-1)",
          "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Surfaces: Gradient (the page's colour fading to clear: from 90 % at the top bar's top, to 90 % at the bottom bar's foot), Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) or nothing over a picture. Forms: the Top bar (a round button at each end, the title in it or large under it) or a row it carries (the item page's head: ✕ · the title over the path · the other place · ‹ or ⌄).",
          "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + PageTopBar (Components/Page), MD-482"
+        },
+        {
+         "id": "app.design-system.ui-components.the-path",
+         "name": "The path (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.0",
+         "mark": "new (U-AP1b)",
+         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
+         "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553)."
         },
         {
          "id": "app.design-system.ui-components.item-bar",
@@ -3748,7 +3748,7 @@
          "status": "decided",
          "owner": "media",
          "part": "ap:media",
-         "help": "The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block."
+         "help": "The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. Every page is on the visitor's path (1.2.4 › Panel bar › The path): ‹ goes one page back, ✕ back to where the path started; a page that comes back (‹, or from the path's list) shows as it was left, paused, nothing playing."
         },
         {
          "id": "app.design-system.media-kit.presentations",

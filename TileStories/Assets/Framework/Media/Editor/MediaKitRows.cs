@@ -265,6 +265,8 @@ namespace TileStories.Editor
                 POIEditorToolWindow.DrawReadOnlyField("Pages deep", "At most " + MediaDepthRule.Max + " (Gallery, Item, On the wall, Compose; Animate never stacks)", row.Help);
                 POIEditorToolWindow.DrawReadOnlyField("Playback", "One at a time: what just started plays, the others pause");
                 POIEditorToolWindow.DrawReadOnlyField("Per place", MediaEditorWords.Ranges());
+                POIEditorToolWindow.DrawReadOnlyField("The path", "Every page is on it (1.2.4 Panel bar > The path): \u2039 one page back, \u2715 back to its start");
+                POIEditorToolWindow.DrawReadOnlyField("A page that comes back", "As it was left, paused: nothing plays");
             }
         }
 

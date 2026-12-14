@@ -48,3 +48,25 @@
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-media--shape-arch > .ts-media__frame > .ts-frame { display: none; }
+
+/* ----- Picture link (MD-582): a capsule on the field's edge, the target's picture in its round left end, its kind tag, its name, › ----- */
+.ts-plink {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: 0 var(--ts-space-3) 0 0;
+    min-height: var(--ts-touch-target);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-ink-3);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-surface);
+    overflow: hidden;
+}
+.ts-plink__picture { width: var(--ts-touch-target); align-self: stretch; background-size: cover; background-color: var(--ts-surface-2); }
+.ts-plink__picture--none { display: none; }
+.ts-plink__tag { margin: 0 0 0 var(--ts-space-3); padding: 0; font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
+.ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-accent-text); }
+.ts-plink__next { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); }

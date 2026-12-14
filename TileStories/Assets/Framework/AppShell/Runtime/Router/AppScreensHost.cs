@@ -19,7 +19,8 @@ namespace TileStories.AppShell
     // The app's screens on one boot-made UIDocument over the wall's.
     // The app's screens on one boot-made UIDocument over the wall's: three layers, each view made lazily by key.
     // Made at the first wall scene's load on the scene's own PanelSettings (no scene edit), sort order 10 over the wall's documents
-    // (0-2), kept across scenes. Its root is a marked app root (theme, look, format). Layers: screens, overlays, notices, entry. While the
+    // (0-2), kept across scenes. Its root is a marked app root (theme, look, format). Layers: screens, pages (Media's item page over the
+    // wall, MD-583), overlays, notices, entry. While the
     // router's screen is not the wall's, an opaque ground covers the wall and takes every tap (the wall's documents and its markers
     // get none); on the wall's screen nothing here picks. A view enters and leaves through UiMotion: a leaving view's words go first
     // (IScreenLeave), then the view fades, and on the way to the wall the ground clears with it; under Calm and Reduce Motion it all
@@ -44,6 +45,8 @@ namespace TileStories.AppShell
 
         public VisualElement Root => _document != null ? _document.rootVisualElement : null;
         public VisualElement ScreensLayer => _screens;
+        // The domains' pages over the wall (Media's item page): over the screens, under the overlays; only its pages pick
+        public VisualElement PagesLayer { get; private set; }
         public VisualElement OverlaysLayer { get; private set; }
         // The system notices' layer (AppNoticesHost's dock): over the overlays, under the first pages; only its notices pick
         public VisualElement NoticesLayer { get; private set; }
@@ -80,6 +83,7 @@ namespace TileStories.AppShell
             _ground = Layer(GroundClass);
             _ground.pickingMode = PickingMode.Position;
             _screens = Layer(LayerClass);
+            PagesLayer = Layer(LayerClass);
             OverlaysLayer = Layer(LayerClass);
             NoticesLayer = Layer(LayerClass);
             EntryLayer = Layer(LayerClass);
@@ -118,7 +122,7 @@ namespace TileStories.AppShell
             HookCard();
             // - Media's pages on the app's path (MD-546): one link per wall session
             _media?.Dispose();
-            _media = AppMediaHost.LinkPath(session, AppScreens.Router);
+            _media = AppMediaHost.LinkPath(session, AppScreens.Router, PagesLayer, _card);
         }
 
         // Cover the wall with the page's ground before the first view shows (the launch reads its data under it)
