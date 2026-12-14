@@ -232,7 +232,7 @@ namespace TileStories.Card
             _jumpSection = sectionIndex >= 0 ? sectionIndex : SectionAtOffset(Landing(ScrollingSlot(blockKey)));
             _jumpTarget = TargetFrozenFor(blockKey, ScrollingSlot(blockKey));
             SetCurrent(_jumpSection);
-            SetCurrentBlock(_jumpTarget);
+            SetCurrentBlock(_jumpTarget, announceAgain: true);
             Report(blockKey, sectionKey, elementKey);
             Jumped?.Invoke();
             // - the first step runs now (an instant jump is done by it); a glide goes on every panel update until it lands
@@ -351,10 +351,12 @@ namespace TileStories.Card
             return -1;
         }
 
-        private void SetCurrentBlock(int index)
+        // `announceAgain`: a jump says its block even when the reader is already there -- a bar that stood neutral at that block (the hero's top)
+        // must choose the group a tap names; nothing else moves, so no one is told twice for a move
+        private void SetCurrentBlock(int index, bool announceAgain = false)
         {
             string key = Model != null && index >= 0 && index < Model.Targets.Count ? Model.Targets[index] : null;
-            if (key == CurrentBlock) return;
+            if (key == CurrentBlock && !(announceAgain && key != null)) return;
             CurrentBlock = key;
             CurrentBlockChanged?.Invoke(key);
         }

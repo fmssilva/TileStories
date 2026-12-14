@@ -96,6 +96,15 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text == "Overview");
                 Assert.AreEqual("Overview", sheet.Slots.Bar.Drawing.Items[sheet.Slots.Bar.Actions.Count].Label.text, "the open card's bar shows the typed name");
 
+                // - DC-319: at the hero's top no section is chosen; a real tap on the first group chooses it (the pill marks a chosen item)
+                if (sheet.Slots.Bar.Drawing.ChosenIndex < 0)
+                {
+                    Assert.IsTrue(sheet.Slots.Bar.Tap(0), "a real tap on the bar's first group chooses it");
+                    // the jump lands before anything else edits the card
+                    yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.ChosenIndex >= 0 && !sheet.Nav.IsJumping);
+                    yield return Frames(10);
+                }
+                Assert.GreaterOrEqual(sheet.Slots.Bar.Drawing.ChosenIndex, 0, "precondition: a group is chosen (ChosenIndex " + sheet.Slots.Bar.Drawing.ChosenIndex + ")");
                 // - Indicator: Pill, through the window's own edit path: the open card draws a pill, no bump
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
                     new object[] { (Action)(() => _window.Config.card_settings.navigation.bar.indicator = CardOptions.NavBarIndicatorPill), false });

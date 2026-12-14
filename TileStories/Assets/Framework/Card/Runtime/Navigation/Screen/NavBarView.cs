@@ -68,12 +68,15 @@ namespace TileStories.Card
                 nav.CurrentBlockChanged += OnCurrentBlockChanged;
                 nav.Scrolled += OnScrolled;
                 OnCurrentBlockChanged(nav.CurrentBlock);
+                // - the stack may not be laid out yet (a rebind from a config edit): read again once the bar has its size
+                Drawing.RegisterCallback<GeometryChangedEvent>(OnLaidOut);
             }
             else Drawing.Choose(-1);
         }
 
         public void Unbind()
         {
+            Drawing.UnregisterCallback<GeometryChangedEvent>(OnLaidOut);
             if (_nav != null)
             {
                 _nav.CurrentBlockChanged -= OnCurrentBlockChanged;
@@ -163,6 +166,13 @@ namespace TileStories.Card
                 ChosenWordsToken = selected == CardOptions.NavBarColourGroup ? "--ts-ink" : null,
                 DiscInkToken = selected == CardOptions.NavBarColourInk ? "--ts-surface" : NavBarLookRule.InkOn(chosen),
             };
+        }
+
+        // The first layout after a Bind: choose again what the card's position says, as a scroll would (OnScrolled)
+        private void OnLaidOut(GeometryChangedEvent _)
+        {
+            Drawing.UnregisterCallback<GeometryChangedEvent>(OnLaidOut);
+            OnScrolled();
         }
 
         private void OnScrolled()
