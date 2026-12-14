@@ -716,3 +716,8 @@ Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a q
 - [ ] MD-680 · Arq 14 dez (provisório): o disco do ponto escolhido mede ~30 pt como no md-22 (print sobre a MD-185), um token de tema.
 - [ ] MD-681 · Arq 14 dez (provisório): o mosaico grande da galeria é o primeiro destaque com estrela, de qualquer tipo, senão o primeiro registo (um só leitor das estrelas, MediaHighlightsRule.Lead); o vídeo alto (MD-678) é um vídeo mais abaixo, sem reordenar a lista do autor.
 - [ ] MD-682 · Arq 14 dez (provisório): o look «Titled sections» só acrescenta os títulos Kind · When · Order; a ordem continua num só botão no pé (MD-639).
+- [ ] MD-683 · Dev 14 dez (Revisão Unity U-MD4b p1b): os tipos no painel de filtros seguem a ordem da maqueta md-22: All · 3D · 360° · Animations · Then & Now · Photos · Videos · Audio.
+- [ ] MD-684 · Dev 14 dez: o bloco «Best of» inteiro abre a galeria da Média, não só «Explore all N ›» (o toque no mosaico continua a abrir esse item).
+- [ ] MD-685 · Dev 14 dez: os anéis do movimento (TsDemoRing) do 3D/360° no «Best of» mais transparentes.
+- [ ] MD-686 · Dev 14 dez: o painel de filtros lê-se como UM painel com volume e sombra (o «When» elevado, MD-ver md-22), não botões soltos; vem dos tokens de painel da tab App.
+- [ ] MD-687 · Dev 14 dez → tab App (AT-61): rótulos da barra do cartão na cor do seu botão (Guide dourado escuro; o escolhido na cor do grupo e a negrito); contorno do ponto escolhido em desfoque suave, não duas linhas; a Sub-row = DC-82, sem desenho local.

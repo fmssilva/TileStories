@@ -49,6 +49,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] SE-44 · Não agora: o grupo «Later» (SE-32) e as barras de pormenor de «Names on the wall» / «Arrows to places off the screen» chegam com o domínio LOD; nota só, sem maqueta · decidido (dev 14 dez) · ST1c · —
 - [ ] SE-45 · Light or dark: Light · Dark · Auto (= o do telemóvel, por omissão); a página muda ao tocar, sem miniatura; Text size e Reduce motion também seguem o telemóvel por omissão (Apple HIG: respeitar as definições do sistema) · rec. · ST1c (st1c_06) · —
 - [ ] SE-46 · Editor, código e dados (muda o SE-36): 1.2.4 + Setting preview; 1.3.3 + Settings › Most used, Areas › cor = família da secção; 7.1 + Visitor may choose the guide; código `Services/Ui/Components/Settings/SettingPreview` (novo), `SettingsView` com Most used + cartões de área (FamilyTint); dados `settings.most_used[]`, `areas[].family`, guide `visitor_may_choose`, perfil `mascot` (vazio = o da parede), `mode` por omissão auto · rec. · ST1c · —
+- [ ] SE-47 · Dev 14 dez: v1 = Definições simples, como no plano U-ST sugerido; a ontologia final das definições fica para perto do fim da v1.
+- [ ] SE-48 · Dev 14 dez: um .md simples com TODAS as configurações da app por domínio (partindo das que já existem no Lab You/Settings, onboarding, ⚙ Home, Guia, Média), cada uma com [SIM]/[X] = entra ou não nas Definições; é a base para pensar e atualizar.
+- [ ] SE-49 · Dev 14 dez: «Most used» = o onboarding em compacto: Premium/Playful, Light/Dark; conteúdo: duração, Expert/Fun, EN/PT; depois «All settings». «Look and reading» repete o desenho do onboarding.
 
 ## Rejeitado / substituído
 
