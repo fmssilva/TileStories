@@ -129,10 +129,10 @@ Look reference: `proj_guides/domains/media/screens/screens.json` md-05, 06, 16, 
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged; card prints identical after the preview move. Out: Mini logic (U-MD15), Animate (U-MD9).
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
 
-### `MD-L3 · Média · lead round (next go-plans)`
-Goal: as the Média lead, write the go-plans for the blocks after U-MD8b/U-MD9a, in build order: `U-MD5a` (Timeline engine), `U-MD12` (card entries + previews: Best of, `short_name`), `U-MD3b` (sheet page, dock, thin head, world place) and `U-MD2b` (App tab controls skin) — each only if its gate is open; a closed gate → say which and what opens it. Same method as MD-L2: whole decision history in order (latest wins, partial overrides kept), «existe: <dono>» per piece, App-tab parts and Guide/DC panels reused (MD-569: no new skeleton), exact print per screen from `domains/media/screens/`. Update `_ledger.md`, `_media.md`. Replaces: nothing.
-Packet: `plans/U-MD/U-MDn.md` per block + `_ledger.md` + `domains/media/_media.md` + `_todo.md`. Decisions: `decisions/media.md` whole, `navbar.md` NB-60..100, `detail-card.md` DC-300..327.
-Look reference: `proj_guides/domains/media/screens/screens.json`. Editor nodes: per packet.
-TEST PLAN: none (planning; no Unity — U-MD8b holds it). Stop when: the go-plans written + gates named. Out: code.
-Model: Opus. Report extras: per block gate state; new MD lines.
+### `U-TI-ERA · Time · Unity block (eras port, engine + Editor)`
+Goal: port the Lab's eras so the Média gallery (U-MD4b) can read them: `terms.json › terms[] {key, kind:"era", name (EN/PT), short, from, to}` (eras only), a pure `EraRule` in WallTime (`Of(year)`, eras over a set of years; from inclusive, to exclusive, open ends), `TimeTag.era` read by `TimeTagRule.Fits` (decide TI-06 there), Editor 8.2 Terms › Eras table, file-map key + live-sync row. Source: Lab `terms.js` (`termEraOf`, `TermEntry`) and the lead's proposal in `plans/U-MD/_ledger.md` («Changes 14 Dec») / `scratchpad/MD-L3_handoff.md`. Replaces: the `{from,to}` stand-in of MD-349 (migrate its readers).
+Packet: none (this entry + MD-349, MD-185/327, TI-06 in `decisions/time.md`). Decisions: `decisions/time.md`, `media.md` MD-185/327/349.
+Look reference: none (Editor rows only, `editor-rows` skill). Editor nodes: 8.2.
+TEST PLAN: EditMode only (new `EraRuleTests`, `TimeTagRule` tests, file-map/live-sync guards by grep). Stop when: rules + Editor table green, rows print-checked in both Editor themes. Out: gallery skin (U-MD4b).
+Model: Sonnet. Report extras: the Lab era list ported (count), TI-06 choice.
 

@@ -9,3 +9,10 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - **U-MD7b (14 dez):** MD-11 evento de parte (o Mini ou a página dizem «parte 2») e MD-415/437 pontos no tempo → ronda própria. Fundir a barra do cartão com o `TsSegmentBar` → U-MD12. Pergunta ao dev: MD-231 (MD-586). Pergunta ao dev: o estado «Selected ✓» (disco claro com ✓, md-08 Animate e md-24 ❚❚) não existe no kit; Unity usa Strong (rec.: estado novo no TsIconButton, junto com o Full da md-23). Mini por cima da barra de navegação vs maqueta que a substitui → MD-569/U-MD15. Linhas 1.2.12 «Captions at start»/«Speeds» ao nível da parede, a linha 1.2 Buttons › Labels, páginas da galeria do `TsSegmentBar` e do `TsListRow` → por fazer. U-MD7c: Full do tempo e transcrição até à acesa feitos (MD-595/596). Data de década: `MediaWhenRule.Span` só repete o texto do `when`; «1580s» é a forma de autor que o Tempo já lê (ParseDate), por isso os dados escrevem «1580s»; mostrar um intervalo 1580-1589 como «1580s» seria regra do domínio Tempo → não mudado.
 - **U-MD7c:** md-04: o título do capítulo é maior que na maqueta e o painel rola, cortando «Read by…» no topo → tipo do painel (6b/U-MD12). Borda do «1x» mais escura e grossa que a maqueta.
 - **MD-L3 (14 dez):** go-plans U-MD5a, U-MD12 (2 partes), U-MD3b, U-MD2b; MD-597..608. Para ele: MD-602 (Best of 1 + 2 vs 1 + 3), MD-605 (`short_name`, pergunta 3), MD-607 (Selecionado com ✓ = forma Checked; pergunta 1). Porta fechada: porte das eras (MD-349) → U-MD4b → U-MD5b/U-MD9b; proposta do bloco no relatório do MD-L3.
+
+## Questions for the developer from MD-L3 (14 dez; recommendation taken, prints in the morning)
+- Best of layout: mockup md-25 = 1 big + 2, MD-156 = 1 + 3. Rec MD-602: a 4th highlight splits the 2nd small slot.
+- short_name (per language, optional, never in the path) for «See the palace's 11» (MD-605).
+- Selected ✓ = «Checked» form of Selected; default changes only with his OK (MD-607).
+- «Explore all N» opens the picture lightbox until U-MD4b although N counts all media (MD-597).
+- Eras port block U-TI-ERA (Time domain) proposed to open U-MD4b/5b/9b — queued after U-MD8b.
