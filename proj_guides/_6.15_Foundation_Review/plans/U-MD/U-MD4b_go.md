@@ -236,3 +236,5 @@ Never a bare `ctx.py Media`; never raise a cap.
 4. **Filter bar look options** (MD-150): only Default (md-22) and Titled sections (`m10_f_d2`) have a print in a frame MD-481 keeps; Tabs and Dark header (MD-127) only in the hanging-panel frame (superseded). Rec.: the row lists the two with a print; Tabs and Dark header wait for a print (MD-641).
 5. **The Timeline segment before U-MD5b**: shown (the print) and lands on the «Coming soon» state (rec.) vs hidden until U-MD5b.
 6. **Order control**: one button that steps Story order → Oldest first → Newest first (rec., the print shows one button) vs a small menu.
+
+> Arq 14 dez: `MediaTileView` (Media/Runtime/Page) é construído no U-MD12 (Best of = 1.º cliente). O U-MD4b estende-o (tamanhos da grelha, pontos dourados); não cria um segundo mecanismo de movimento de mosaico.
