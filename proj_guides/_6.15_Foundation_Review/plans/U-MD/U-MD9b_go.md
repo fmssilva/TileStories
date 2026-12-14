@@ -82,6 +82,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - Reduce Motion: the look's `calm`/`reduced` (MD-357); pins and chips still.
 
 ## After 8833ed2 (Média lead, 14 Dec · MD-L6)
+**U-AT3 (MD-L7):** the bar labels in their button's colour (AT-62, MD-687: the chosen label in the group colour and bold, the Guide dark gold), the chosen contour (soft blur) and the Checked ring's rim follow the **App-tab default (U-AT3)**, never a local style. Part 1 adds only the Animate family's colour tokens; the label and contour drawing is U-AT3's. Part 1 runs after U-AT3. The Checked form stays part 1's (MD-607); if U-AT3 already redraws the Selected states (AT-61 «botões nos 4 estados»), part 1 adds the Checked form on top of U-AT3's states and swaps the stand-ins.
 **Part 1**
 - **More stand-ins to swap** (U-MD4b p1 ran first, its question 1 case): md-22 «All» on the kinds rail and the chosen kind (`GalleryFilterBar.cs`, Strong stand-in) wear the Checked form; the gallery's chips and the rail read the same form (one check). Sheet: md-22 before | after | mockup (beside the six of «Goal · part 1»).
 - **The bar:** the card bar's Media now opens the gallery through `PoiCardHost.OpenGalleryFromBar` (8833ed2). Part 1 adds the `animate` family but, as written, no bar entry until part 2 (no empty section); `OpenGalleryFromBar` stays Media-only in part 1.
@@ -94,7 +95,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - **Data:** the picture bases are the dated `m_painting_*` records (8833ed2); the 3D base needs a record for the arch model (none exists): write it here (one record per file, MD-311), with `when` from the 3D block's caption, and say so. `TsDemoRing` (the Best of's hand demo) is not used here.
 - **The dock half** (rest pins, md-29 wall playing) needs U-MD4b part 2's dock mount: if part 2 has not been committed, stop after the screen half and report.
 
- and `U-MD9a_go.md` unless quoted here; tick each in the plan: applied / later block / [!])
+## Decisions (verbatim in `U-MD9.md` and `U-MD9a_go.md` unless quoted here; tick each in the plan: applied / later block / [!])
 - [ ] MD-68, MD-79, MD-80, MD-199, MD-236, MD-255, MD-256, MD-263, MD-265, MD-328: verbatim in `U-MD9.md` «Decisions».
 - [ ] MD-267, MD-357, MD-358, MD-575, MD-576: verbatim in `U-MD9a_go.md` «Decisions».
 - [ ] MD-137 · Ícone Animate novo = bola a saltar numa moldura de filme (6 fotogramas, 0,9 s, 2 voltas e para no 3.º; Reduzir movimento = fotograma parado); usado no botão Animate, no filtro Animations, nas miniaturas e na lista (em vez de ▶) · (…) · rec. · MD9 (comentário 8)

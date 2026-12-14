@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..682; next free MD-683; DC next free DC-368). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..687; next free MD-688; DC next free DC-368). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (14 Dec, MD-L6)
 | Block | Status | Brief / next | Model |
@@ -19,6 +19,7 @@ Law: `decisions/media.md` (MD-01..682; next free MD-683; DC next free DC-368). P
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
 | U-MD3b one sheet · skin | built + committed c6a4bc7 (TsSheet dock: head states, ControlRow, progress edge; ornament + World host → U-MD10, MD-599) | — | Opus |
 | U-MD4b gallery · skin | part 1 built in part 8833ed2 (MD-676 Best of 3 tiles + 45° turn + Expandable auto Best of; the page in the card's `PageSlot` via `MediaGalleryMount`, `GalleryFilterBar`, `GalleryTileRule`, `SubRowFitRule`, words, cube glyph, dated media); **p1b running** (collapse, pinch, previews, 3 rows, MD-677..679, disc MD-680); part 2 (dock) go-plan refreshed MD-L6 «Part 2 after 8833ed2» | part 2 after p1b | Opus · Opus |
+| U-MD4c gallery · fixes | **go-plan ready** `U-MD4c_go.md` (MD-683..686: kinds order, whole Best of → gallery, rings, one panel) | after U-AT3; before U-MD4b part 2 | Opus |
 | U-MD5a Timeline · engine | built + committed eed7b66 | — | Sonnet |
 | U-MD5b Timeline · skin | **go-plan ready, refreshed MD-L6** `U-MD5b_go.md` (step 1 mostly done by 8833ed2 → check + fill; the view replaces the gallery's Soon state; dock half waits U-MD4b p2) | after U-MD4b p1b | Opus |
 | U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
@@ -120,6 +121,11 @@ Law: `decisions/media.md` (MD-01..682; next free MD-683; DC next free DC-368). P
 - `U-MD9b_go.md` part 1 refreshed: MD-648/666 (bar defaults; the Editor warns above 6 entries with the Guide, never blocks).
 - New blocks needed (no go-plan yet): **prefs** (MD-643/651..654, MD-670 `place.last`; Services «prefs» slice + registry; waits ST1 / MD-668) · **cover** (MD-645/659..661, MD-670 0:05: `preview.cover_at`, `path[]`, `start_at`, 5.1 rows; after U-MD4b) · **resume** (MD-646/662/670: «Continue?» card, `ts.media.resume.<id>` slice, 1.2.12 › Ask to continue; video, audio, animation, 3D tour, 360 tour) · **360 plan** (MD-642/644/655..657: Plan button, the author's plans, `media.plans[]`, `panorama.on_plan`; MD-642 names it U-MD10b) · **points look** (MD-647/663..665/667: one numbered disc in the part colour, regions in every kind, `points_look`; waits MD-671). MD-658 = App tab, later. MD-668 = ST1 (Settings lead).
 - MD-667 cites DC-160/DC-213 for the camera frame; the frame's line is DC-200 (`TsShowFrame`, MD-121): wrong-ID slip, for the Architect to correct.
+
+## Changes 14 Dec · MD-L7 (developer's p1b review, MD-683..687, AT-61/62)
+- Written: `U-MD4c_go.md`, a short screen-fix block: MD-683 kinds order (found: the page passes an empty `kit.kinds_order`, so the rail falls back to set order; the fix is the `MediaKitDefaults.KindsOrder` fallback), MD-684 whole Best of → gallery (tile taps excepted), MD-685 lighter demo rings (`DemoHandRule.RingOpacity` 0.9, measured from m10_b_motion; the value is U-AT3's if its sheet covers rings), MD-686 one filter panel on U-AT3's panel tokens.
+- Global (AT-61/62, U-AT3, the App-tab lead's): the Sub-row DC-82, labels in their button colour, the chosen contour as a soft blur, panels and rings. U-MD4b p2, U-MD4c, U-MD5b, U-MD6c and U-MD9b now say «use the App-tab default (U-AT3)» and gate on U-AT3.
+- Order now: U-AT3 → U-MD4c → U-MD4b part 2; U-MD9b part 1 / U-MD6c / U-MD5b after U-AT3, one at a time; U-MD9b part 2 last.
 
 ## Changes 14 Dec · MD-L6 (re-check after 8833ed2, MD-672..682)
 - Built since MD-L5: U-MD12c 32f25aa (gaps → MD-676 + U-MD6c); U-MD4b p1 in part 8833ed2 (MD-676 Best of, the gallery in the card's `PageSlot` via `MediaGalleryMount`, `MediaGalleryPage` + `GalleryFilterBar`, `GalleryTileRule` (Tall, MD-678), `SubRowFitRule`, `Summary`/`OnWall`/`Eras`/`Lead`, words `md_gal_*`, cube glyph `model3d`, `TsBadge.Icon`, stage token MD-679, `m_painting_1..9` + `when`, Castelo spans); p1b running.

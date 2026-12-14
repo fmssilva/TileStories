@@ -62,6 +62,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - **By date:** not built (its domain); named only.
 
 ## After 8833ed2 (Média lead, 14 Dec · MD-L6)
+- **U-AT3 (MD-L7):** runs after U-AT3 and U-MD4c. The open lane's card and the raised pill rows use the **App-tab default (U-AT3)** panel and raised tokens (MD-339 already says «App tab pieces»), the now-lane ring uses U-AT3's chosen contour, and the sticky row uses the Sub-row default. Never a local style; the diff list says «App-tab default (U-AT3)».
 - **Step 1 now = check + fill.** 8833ed2 wrote `m_painting_1..9` (8 pictures + the square video `m_painting_8`) and gave `when` to `m_lamp_1` (today), `m_lamp_2` (quake), `m_lamp_4` (c1700, the 360), and spans to Castelo `_1/_2/_4/_5/_8` (from 2000). Lanes today (by file): y1580 · 1, c1700 · 5, quake · 3, today · 3 = 12 (md-11: c. 1500 · 1, 1580s · 2, c. 1700 · 3, 1755 · 3, 1758 · 1, Today · 2). Do only:
   - log `TimelineLanesRule.Lanes` for the painting first (lanes, counts);
   - `when` on the palace audio `m_lamp_economic_1` (it has none; the audio row of md-11's c. 1700 lane, if the file says so);

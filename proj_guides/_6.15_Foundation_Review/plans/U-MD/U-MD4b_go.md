@@ -87,6 +87,10 @@ Never a bare `ctx.py Media`; never raise a cap.
 
 **Not in part 2:** the tile's flight and the wall's gold dots (U-MD10), the dock head's page commands swap (U-MD9b part 2 builds the first PageControls use).
 
+### U-AT3 and U-MD4c (Média lead, 14 Dec · MD-L7; binding over every part 2 line)
+- **Gates added:** U-AT3 (App tab, AT-61/62) and U-MD4c (MD-683..686, the screen fixes) both run before part 2. The dock inherits the fixed kinds order, the one panel and the Best of tap.
+- **Global elements = App-tab default (U-AT3), never a local style:** the Sub-row (DC-82, MD-649: line 65's «fix it at the App tab level once» is now U-AT3's job, not this round's), the bar and card-bar labels in their button colour, the chosen contour (soft blur, not two lines; the chosen point disc of MD-680 included), the panel face, volume and shadow, the rings. The diff list says «App-tab default (U-AT3)» for each one. If one is missing, stop and report.
+
 ### Part 2 after 8833ed2 (Média lead, 14 Dec · MD-L6; binding over the part 2 lines above where they differ)
 Part 1 is built in part (8833ed2) and finished by p1b (collapse, pinch, previews, rows, MD-677..679). Part 2 starts from what they built; it never rebuilds it.
 - **Gate:** p1b committed (collapse, pinch and the previews are the same in the dock, MD-280). Started before = wrong order: stop.

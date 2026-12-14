@@ -10,7 +10,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + d
 
 **ctx:** `python tools/ctx.py Media --focus Runtime/Page Runtime/Words Runtime/Rules` · `python tools/ctx.py AppShell --focus Runtime` (only `AppMediaHost.cs` and the path).
 
-**Order and gates:** after U-MD4b p1b (one Unity owner); never together with U-MD9b part 1 (both touch the item page's buttons), U-MD5b or U-AT2. Soft gate U-MD9b part 1: «Turn with the phone» Checked (md-06) is its; until it runs, the diff list says «not yet → U-MD9b p1».
+**Order and gates:** after U-MD4b p1b (one Unity owner); never together with U-MD9b part 1 (both touch the item page's buttons), U-MD5b or U-AT2. Gate U-AT3 (MD-L7): runs after it; the credit's ⓘ, the invite card and the CTAs use the **App-tab default (U-AT3)**, never a local style. Soft gate U-MD9b part 1: «Turn with the phone» Checked (md-06) is its; until it runs, the diff list says «not yet → U-MD9b p1».
 
 ## Look reference (`tools/sheet.py --only <id>`; ×2; the mockup is the skin, never the Lab)
 - **md-04** (`proj_guides/domains/media/screens/md-04-item-audio.jpg`): the panel at rest shows its first line «Audio · 1580s · 3:11» fully, then «TRANSCRIPT · CHAPTER 2», the chapter title, the transcript (the lit line in its band), the «MAKE IT YOURS» invite card (picture · overline · «Stickers, words, or you in the picture» · the Compose disc), the credit line «ⓘ Read by Ana Lima · TileStories · How we know ›».
