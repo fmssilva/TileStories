@@ -89,7 +89,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 
 ## 10. Quadro (só o que falta; atualizado a cada ronda)
 Atualizado: 14 dez, meio-dia.
-### 10.0 EM CURSO AGORA (ler primeiro depois de compactar)
+### 10.0 EM CURSO AGORA (14 dez, tarde): U-FX6 ✓ 5f1959f. A correr: U-MD12 (STEP 1 plano → GO → lock), GU1b (merge GU1×DC, DC-352..358), ST1 (Settings & You, MD-668). Fila Unity depois: U-MD9b p1 → U-MD4b p1/p2 (MD-649/650/667) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27. Perguntas ao dev: MD21 (MD-402 lembrar ecrã/parede; cantos dourados só Guia; capa vídeo 0:05; retomar 3D sim/360 não), U-FX6 Q-A (navbar tap) e Q-B (grupo de voz por parede). Livres: MD-669 · DC-359.
 - **Unity:** U-FX6 (agente Opus, ID ab82f61ef5b10eb10) retomado após reboot; edições por commitar na árvore; corre a PlayMode half SOZINHO. Ao relatório: contar XML, ver prints antes/depois, key-scan, commit, registar restos. Depois §9 U-MD12 (STEP 1 só plano → GO → «lock free») → U-MD9b p1 → U-MD4b p1/p2 (aplicar MD-649 Sub-row DC-82 + MD-650 cabeça fina +6 pt; o líder Média refresca o go-plan) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27.
 - **Cada bloco de aspeto:** publicar as folhas maqueta|Unity no doc MD2 numa secção «Revisão Unity»; decidir pela maqueta sem parar; marcar o provisório.
 - **Estudos publicados à espera do dev:** MD21 (doc MD2, MD-651..666; 🔔 MD-402 ecrã/parede guardado, MD-484 cantos dourados só do Guia, capa 0:05, retomar no tour 3D não no 360) · GU1 (doc DC3 v 1797246507-774c, DC-339..351; 🔔 `VisitorProfile.include[]`, fundir GuideCardStrip no GuideMiniFace).
