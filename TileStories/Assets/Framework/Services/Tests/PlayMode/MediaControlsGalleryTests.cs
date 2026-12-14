@@ -91,6 +91,32 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheCompactSegmented_AsMd10_TheThumbFlush_TheCountsLighterAndSmaller()
+        {
+            yield return null;
+            var media = Find<TsSegmented>("md10-media-seg");
+            var animate = Find<TsSegmented>("md10-wall-seg");
+            Debug.Log("[U-FX5] compact widths: Grid|Timeline " + media.layout.width + " pt, Wall 3|Pictures 4|3D 1 " + animate.layout.width + " pt");
+            // - md-10 R13 (2 px per pt): the chosen thumb flush with the track, 12 pt each side of a segment's words; the widths are judged on
+            //   the x2 print beside the mockup (text measured at x1 runs ~1 % wider than at the print's x2)
+            Assert.AreEqual(0f, animate.resolvedStyle.paddingLeft + animate.resolvedStyle.paddingTop, 0.01f, "no track padding: the thumb flush");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-space-3"), animate.Items[1].resolvedStyle.paddingLeft, 0.01f, "12 pt each side of the words");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-size-chip"), animate.Items[1].Q<Label>("words").resolvedStyle.fontSize, 0.01f, "the words at the chip size");
+            var chosen = animate.Items[0];
+            Assert.AreEqual(animate.layout.height - animate.resolvedStyle.borderTopWidth - animate.resolvedStyle.borderBottomWidth, chosen.layout.height, 1f, "the chosen thumb fills the track's height (flush, md-10)");
+            Assert.AreEqual((3, 4, 1), (animate.CountOf(0), animate.CountOf(1), animate.CountOf(2)), "the counts after the words");
+            Assert.AreEqual(-1, media.CountOf(0), "no count given: none shown");
+            var words = chosen.Q<Label>("words");
+            var count = chosen.Q<Label>("count");
+            Assert.AreEqual("Wall", words.text);
+            Assert.AreEqual(FontStyle.Bold, words.resolvedStyle.unityFontStyleAndWeight, "precondition: the words bold");
+            Assert.AreEqual(FontStyle.Normal, count.resolvedStyle.unityFontStyleAndWeight, "the count in the regular weight");
+            Assert.Less(count.resolvedStyle.fontSize, words.resolvedStyle.fontSize, "the count smaller than its words");
+            Assert.AreEqual(animate.Items[1].Q<Label>("words").resolvedStyle.color, count.resolvedStyle.color, "the count in the softer ink, chosen or not");
+            Assert.Greater(count.worldBound.xMin, words.worldBound.xMax, "after its words");
+        }
+
+        [UnityTest]
         public IEnumerator TheFadingField_TheWordsLoseTheirAlpha_NoBandOverThem()
         {
             var field = Find<TsField>("field-fading");
@@ -194,6 +220,14 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(AnimatedIconRule.Animate.Rest, icon.Frame, "rests on its frame (the 3rd)");
             Assert.AreEqual("animate_" + AnimatedIconRule.Animate.Rest, icon.Key);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_MediaControlsPage()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.MediaControls }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-FX5] " + written);
         }
     }
 }

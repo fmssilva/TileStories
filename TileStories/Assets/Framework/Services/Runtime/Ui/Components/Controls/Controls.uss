@@ -86,6 +86,8 @@
     transition-duration: var(--ts-duration);
 }
 .ts-seg__words { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink-2); white-space: normal; -unity-text-align: middle-center; padding: 0; margin: 0; flex-shrink: 1; }
+.ts-seg__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-1); padding: 0; font-size: var(--ts-size-eyebrow); -unity-font-style: normal; color: var(--ts-ink-2); white-space: nowrap; }
+.ts-seg__count--none { display: none; }
 .ts-seg__item > .ts-icon { display: none; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
 .ts-seg__item--on { background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); }
 .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
@@ -93,7 +95,7 @@
 .ts-style-glass .ts-seg__item--on > .ts-volume { display: flex; --vol: "chosen"; }
 .ts-style-glass .ts-seg--list .ts-seg__item--on > .ts-volume, .ts-style-glass .ts-seg--selected-fill .ts-seg__item--on > .ts-volume { display: none; }
 .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { background-color: var(--ts-accent); border-width: 0; }
-.ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon,
+.ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon, .ts-seg--selected-fill .ts-seg__item--on > .ts-seg__count, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__count,
 .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
 .ts-seg--selected-fill .ts-seg__item--on > .ts-icon, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { display: flex; }
 /* the list of rows (G22): one row a choice, the chosen one with its check */
@@ -106,10 +108,10 @@
 .ts-seg.ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
 .ts-seg--list .ts-seg__words, .ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-motion-reduced .ts-seg__item { transition-duration: var(--ts-duration-fade); transition-timing-function: linear; }
-/* Size compact (MD-186, 264, 480): one 40 pt pill row, each segment its words' width; never the list */
-.ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: var(--ts-space-1); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
-.ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-4); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
-.ts-seg--compact .ts-seg__words { white-space: nowrap; font-size: var(--ts-size-body); }
+/* Size compact (MD-186, 264, 480): one 40 pt pill row, the chosen thumb flush with the track (md-10 R13), each segment its words' width; never the list */
+.ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: 0; border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-3); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-seg--compact .ts-seg__words { white-space: nowrap; }
 /* Playful: the track a hand-drawn box, the chosen segment a hand-drawn pill on it (TsRoughFrame); the box unchanged */
 .ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg > .ts-frame {

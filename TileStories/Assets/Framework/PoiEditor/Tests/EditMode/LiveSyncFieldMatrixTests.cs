@@ -403,6 +403,13 @@ namespace TileStories.Editor.Tests
             // The place media set (U-MD1a data; found red before U-MD3a): no live-sync row yet, its push is for the media lead to decide
             { "pois[].media.items", "a place's own media items: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
             { "pois[].media.blocks", "a place's own media block overrides: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
+            // The hero line's symbol (DC-311/317, U-DC23 8fae468): not drawn on markers; the card reads it when it binds (HeroLineRuleTests)
+            { "category_styles[].symbol", "the hero line's symbol, read when the card binds (HeroLineRuleTests; 8fae468): not drawn on markers" },
+            // The printed wall's place fields (PW1 0251415): no running wall reads them yet
+            { "pois[].soon", "Coming soon: only the Editor's zone rows read it (ZoneDocumentRules; PW1 0251415), no running reader yet" },
+            { "pois[].note", "[AuthorOnly] the author's note, never read at runtime (PW1 0251415)" },
+            { "pois[].regions", "a place's region shapes: no running reader until regions are drawn on the wall (PW1 0251415)" },
+            { "pois[].today.name", "a place's name today: no running reader yet, normalised at load only (PW1 0251415)" },
         };
 
         [Test]

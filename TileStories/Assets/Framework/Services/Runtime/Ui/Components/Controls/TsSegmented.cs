@@ -9,7 +9,8 @@ namespace TileStories.Services
     // raised thumb (Selected: Raised thumb, Premium's), on the accent with a check (Accent fill, Playful's own), or the look's own pick (auto: the thumb, the fill under Playful); a group whose words do
     // not fit is drawn as a list of rows with the check (ts-seg--list, call 25 G22). Plain Buttons, not Unity's ToggleButtonGroup: its
     // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame. Size compact
-    // (MD-186, 264, 480): one 40 pt pill row, each segment its words' width, never the list, no hand stroke in Playful.
+    // (MD-186, 264, 480): one 40 pt pill row, each segment its words' width, never the list, no hand stroke in Playful. A segment may
+    // carry a count after its words (MD-265 "Wall 3"): lighter and smaller than the words (md-10 R13).
     [UxmlElement]
     public partial class TsSegmented : VisualElement
     {
@@ -27,11 +28,13 @@ namespace TileStories.Services
 
         public TsSegmented() : this(new[] { "One", "Two" }) { }
 
-        public TsSegmented(IReadOnlyList<string> words, int chosen = 0, string selected = "thumb")
+        public TsSegmented(IReadOnlyList<string> words, int chosen = 0, string selected = "thumb") : this(words, null, chosen, selected) { }
+
+        public TsSegmented(IReadOnlyList<string> words, IReadOnlyList<int> counts, int chosen = 0, string selected = "thumb")
         {
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
-            for (int i = 0; i < words.Count; i++) AddSegment(words[i]);
+            for (int i = 0; i < words.Count; i++) AddSegment(words[i], counts != null && i < counts.Count ? counts[i] : -1);
             Selected = selected;
             Size = "regular";
             Choose(chosen);
@@ -76,7 +79,18 @@ namespace TileStories.Services
             for (int i = 0; i < _items.Count; i++) _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
         }
 
-        private void AddSegment(string words)
+        public void SetCount(int index, int count)
+        {
+            if (index < 0 || index >= _items.Count) return;
+            var label = _items[index].Q<Label>("count");
+            label.text = count < 0 ? "" : count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            label.EnableInClassList(Block + "__count--none", count < 0);
+        }
+
+        public int CountOf(int index) =>
+            index >= 0 && index < _items.Count && int.TryParse(_items[index].Q<Label>("count").text, out int n) ? n : -1;
+
+        private void AddSegment(string words, int count)
         {
             int index = _items.Count;
             var item = new Button(() => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
@@ -88,8 +102,12 @@ namespace TileStories.Services
             var label = new Label(words) { name = "words", pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__words");
             item.Add(label);
+            var number = new Label { name = "count", pickingMode = PickingMode.Ignore };
+            number.AddToClassList(Block + "__count");
+            item.Add(number);
             _items.Add(item);
             Add(item);
+            SetCount(index, count);
         }
 
         // A segment's words wrap only at a space; one word wider than its segment turns the group into a list of rows (measured on the

@@ -44,7 +44,7 @@ namespace TileStories.DevTools
 
         internal static VisualElement Head3()
         {
-            var seg = new TsSegmented(new[] { "Wall 3", "Pictures 4", "3D 1" }, 0, "auto") { Size = "compact", name = "md10-wall-seg" };
+            var seg = new TsSegmented(new[] { "Wall", "Pictures", "3D" }, new[] { 3, 4, 1 }, 0, "auto") { Size = "compact", name = "md10-wall-seg" };
             var field = new TsField("button") { Lead = "Any time", Size = "compact", name = "md10-wall-field" };
             return El("cg-md-head", seg, field);
         }

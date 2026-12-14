@@ -133,6 +133,17 @@ namespace TileStories.Tests
 
         private void SetStopFull() => Sheet.SetStop(SheetStopRule.Stop.Full);
 
+        // The bar title's fade (--ts-duration, 0.22 s) with room for a slow frame; whole = within a hundredth
+        private const float TitleFadeCap = 1f;
+        private const float OpacityTolerance = 0.01f;
+
+        // UI Toolkit sends a transition's events to its element only: UntilSettled never hears the title's fade, so wait for the fade itself
+        private static IEnumerator UntilFaded(VisualElement title, float opacity)
+        {
+            for (float end = Time.realtimeSinceStartup + TitleFadeCap; Mathf.Abs(title.resolvedStyle.opacity - opacity) > OpacityTolerance && Time.realtimeSinceStartup < end;)
+                yield return null;
+        }
+
         // _3.3 P4.4a (was _3.1 6C's collapse): the pinned header is the BAR -- one row that never changes size. At the top of Full the hero
         // carries the title and the bar shows none; a real wheel scroll that takes the hero's title away hands it to the bar, and the top
         // gives it back. Neither ever moves a stop or the bar's height
@@ -148,7 +159,8 @@ namespace TileStories.Tests
             Assert.IsTrue(CardTestInput.IsShown(headerView.HeroTitle, stack.Scroll.contentViewport), "the hero's title is in view");
             var title = headerView.Root.Q<Label>("card-header-title");
             Assert.AreEqual(WhiteSpace.NoWrap, title.resolvedStyle.whiteSpace, "the bar's title is one line: a long title is cut, never wrapped");
-            Assert.Less(title.resolvedStyle.opacity, 0.01f, "the bar's title is not shown");
+            yield return UntilFaded(title, 0f);
+            Assert.Less(title.resolvedStyle.opacity, OpacityTolerance, "the bar's title is not shown");
 
             float heroTitleBottom = headerView.HeroTitleBottom();
             for (int i = 0; i < 12 && stack.Scroll.scrollOffset.y < heroTitleBottom + 20f; i++)
@@ -160,7 +172,8 @@ namespace TileStories.Tests
             Assert.Greater(stack.Scroll.scrollOffset.y, headerView.HeroTitleBottom(), "precondition: the real wheel scrolled the hero's title away (offset "
                 + stack.Scroll.scrollOffset.y + ", title bottom " + headerView.HeroTitleBottom() + ")");
             Assert.IsTrue(headerView.BarTitleShown && stack.BarShowsTitle, "the bar carries the title now");
-            Assert.AreEqual(1f, title.resolvedStyle.opacity, 0.01f, "...shown whole");
+            yield return UntilFaded(title, 1f);
+            Assert.AreEqual(1f, title.resolvedStyle.opacity, OpacityTolerance, "...shown whole");
             Assert.AreEqual("St George's Castle", headerView.TitleText, "the same title");
             Assert.AreSame(headerView, Header, "the same header view, no second header");
             Assert.AreEqual(bar, stack.HeaderSlot.worldBound.height, 0.5f, "the bar never changes size");
@@ -268,7 +281,12 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "switching POIs keeps the stop");
             Assert.AreEqual("lamp_military", Card.ShownPoiId);
             Assert.AreEqual("Castle Keep", Header.TitleText);
-            Assert.IsFalse(Header.SubtitleShown, "no subtitle authored: none shown");
+            // - DC-311 (U-DC23 8fae468): no Subtitle of its own, so the hero line says its category and condition
+            var keep = Session.Config.pois.Single(p => p.id == "lamp_military");
+            string line = HeroLineRule.Of("", keep, Session.Config, "en").Words;
+            Assert.IsNotEmpty(line, "precondition: the Castle Keep has a category");
+            Assert.IsTrue(Header.SubtitleShown, "no subtitle authored: the category line shows");
+            Assert.AreEqual(line, Header.SubtitleText, "...its category and condition, not the lamp's line");
             Assert.IsTrue(Header.HasPicture, "its Video Loop hero draws over its poster");
             Assert.AreEqual(built, Sheet.Stack.CreatedViewCount, "the header view was reused, not rebuilt");
         }
