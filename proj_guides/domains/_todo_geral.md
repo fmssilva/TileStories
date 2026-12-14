@@ -19,3 +19,6 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - U-TI-ERA (14 dez): Eras list under 8.2 has no heading of its own (part inline) — sits beside Glossary unlabelled → add an «Eras» heading in U-FX3. New unnamed era shows er_new in the warning.
 - Architect, after U-MD8b-2 commit: `.gitattributes` eol=lf for `TileStories/Assets/Apps/**/Data/**/*.json` (core.autocrlf=true makes data json CRLF on checkout → byte-identity tests break). Renormalize carefully (Unity open: no checkout).
 - WallTime round: a new unnamed era shows its key er_new in the warning (editor-rows §4 names-not-ids).
+- LivingRoomTextsFreezeTests red on HEAD (U-FX3 found): frozen texts gone/changed in lamp.json block_54 and painting.json blocks 1/2/6 after U-DC23/24 + the media move → reconcile/re-freeze livingroom_texts_v1.json (own small round; quote the decisions that changed the texts).
+- Editor: the «Eras» foldout title uses the shell's default colour, Glossary/Texts check are gold (legacy Detail Card colour) — decide one rule for part titles.
+- Editor.log size reads stale on this machine (U-FX3): wait with get_test_job wait_timeout, not the log size → check unity-test-run skill.
