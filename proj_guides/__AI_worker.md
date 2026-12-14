@@ -139,10 +139,3 @@ Goal: AT1's engine part (accepted 14 Dec): AT-46 the «chosen» guard (exception
 Packet: `design_review/at1_app_tab.html` (§A.5, §B). Decisions: AT-44..60, ED-12..17. Look reference: none changes (prints before/after must match). Editor nodes: none move.
 TEST PLAN: the new guards red on a planted case, green after; EditMode CORE. Stop when: green + commit-ready. Out: the per-domain fix blocks (they ride each domain's next round).
 Model: Opus. Report extras: the guards' exception lists.
-
-### `U-FX7 · Navbar · Unity block (real tap on bar group 0)`
-Goal: U-FX6 Q-A. A real `bar.Tap(0)` leaves `ChosenIndex` at −1. First print the bar and the tap point under the pinned frame; then decide code (the tap path) or test (the tap misses) and fix that one; then `TheAppsDeformation…` (`.Max()` on empty) in the same check. Probe diff: scratchpad `navbar_probe.diff`. Runs after U-MD12 (one Unity job). Replaces: nothing.
-Packet: none. Decisions: `decisions/navbar.md`. Look reference: `proj_guides/domains/navbar/screens/`. Editor nodes: none.
-TEST PLAN: the navbar fixtures alone, before/after. Stop when: both tests green or the cause reported. Out: other reds.
-Model: Sonnet. Report extras: the tap-point print.
-
