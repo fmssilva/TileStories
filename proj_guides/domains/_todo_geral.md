@@ -16,3 +16,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - WallDataBakeTests: bake writes media/m_lamp_*.json (10 record files now) — expectation not extended.
 - WallDataStoreTests ×2: a save writes places/painting.json, not byte-identical (PW1 place fields?).
 - Lane rule learned: a saved file must compile while another lane holds Unity.
+- U-TI-ERA (14 dez): Eras list under 8.2 has no heading of its own (part inline) — sits beside Glossary unlabelled → add an «Eras» heading in U-FX3. New unnamed era shows er_new in the warning.
