@@ -21,3 +21,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - WallTime round: a new unnamed era shows its key er_new in the warning (editor-rows §4 names-not-ids).
 - Editor: the «Eras» foldout title uses the shell's default colour, Glossary/Texts check are gold (legacy Detail Card colour) — decide one rule for part titles.
 - Editor.log size reads stale on this machine (U-FX3): wait with get_test_job wait_timeout, not the log size → check unity-test-run skill.
+- Code-health: LiveSync completeness guard could skip `[AuthorOnly]` fields on its own (reason already on the attribute) instead of one `Excluded` line each (U-FX5 Q1).
