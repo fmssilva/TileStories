@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>AT1 · A tab App: auditoria, ordem das tabs e lista antes de cada peça</title>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>AT1–AT2 · Tab App: auditoria, cores, contorno, barra de topo, Editor</title>
+<meta name="claude:search" content="A design review page in Portuguese for an app design system. It compares mockups of navigation bar colours, hand-drawn outlines, a page top bar over different backgrounds and a compact editor toolbar, each with a recommended option, measured contrast and implementation notes. Below sits an earlier audit of shared interface elements.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
@@ -19,9 +20,176 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{b
 .opt.r{border:2px solid #1f6f43}
 figure{margin:10px 0;background:#fff;border-radius:10px;padding:8px}figure img{max-width:100%;display:block;border-radius:6px}figcaption{font-size:13px;color:#5a5246;margin-top:4px}
 code{font-size:12.5px}
+.mf.seen{border-color:#555}.pend.seen{background:#555}
 </style></head><body><main>
 
-<section class="mf" id="at1"><h1><span class="pend">DECIDE AGORA</span>AT1 · A tab App: auditoria, ordem das tabs e lista antes de cada peça</h1>
+<section class="mf" id="at2"><h1><span class="pend">DECIDE AGORA</span>AT2 · Cores da barra, contorno Playful, barra de topo e topo do Editor</h1>
+<p class="lead">Quatro estudos pedidos a 14 dez (AT-63, AT-64, AT-65, ED-18/19). Cada um com a versão recomendada primeiro e as outras opções a seguir. As recomendações entram no U-AT3 parte 1 (Unity) e no U-AT2 (Editor). Linhas: AT-66..69 e ED-20/21 (aceites pelo Arquiteto até decidires). ~8 min.</p>
+
+<div class="dec"><b>🔔 O que decides aqui (tudo com recomendação):</b><ul>
+<li><b>Q1 · Cores dos grupos (AT-63).</b> → <b>Recomendado: Guide dourado · About azul-petróleo · Media azul · Animate magenta · Stories sépia · Games vermelho-coral · Visit verde</b>. Medido: em cada estilo, cada par de cores está a ΔE ≥ 0,093 (OKLab) e cada rótulo a ≥ 7:1 na barra.</li>
+<li><b>Q2 · Contorno Playful (AT-64).</b> → <b>Recomendado: A · uma linha fechada, sem costura</b>. Normal 2,1 pt, bold 3,4 pt. Sem segunda linha e sem falhas.</li>
+<li><b>Q3 · Barra de topo (AT-65).</b> → <b>Recomendado: uma peça só, que escolhe a superfície sozinha</b>. Sobre uma página: vidro denso (94 %) e um degradê suave de 22 pt. Sobre uma imagem: discos escuros e o título numa cápsula (NB-97).</li>
+<li><b>Q4 · Tabs do Editor (ED-18).</b> → <b>Recomendado: A · separador ligado ao painel</b>. As tabs ficam neutras. A escolhida fica clara, em negrito, com uma linha azul em cima, e liga-se ao painel.</li>
+<li><b>Q5 · Topo do Editor (ED-19).</b> → <b>Recomendado: A · uma linha</b>. À esquerda DEV, aberta, com «Wall» e «Load» por baixo. Ao meio o resumo «Edit as», que abre com um clique. À direita ↶ ↷ Save, ▶ Preview e ⚙. Por baixo, as tabs. São 3 linhas em vez de 8.</li>
+</ul></div>
+
+<h2>1 · Cores dos grupos da barra (AT-63) · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+<li>Cada grupo tem uma cor que se lê como o seu domínio: About (informação) azul-petróleo, Media azul (pedido teu), Animate magenta, Stories sépia (papel antigo), Games vermelho-coral, Visit verde (ir lá). Guide fica dourado.</li>
+<li>Hoje o Animate e os Games estão a ΔE 0,014: lêem-se como a mesma cor (1.ª fila de cada estilo).</li>
+<li>Repouso: o ícone e o rótulo na cor do grupo. Escolhido: o disco na cor do grupo, o rótulo na mesma cor e em negrito (AT-62), e a barra afunda sob o disco (berço, NB-101). O contorno do disco é uma sombra suave na cor do grupo, nunca duas linhas.</li>
+<li>Barra principal: os ícones ficam neutros e o escolhido fica na cor do acento, em negrito. Nos modos escuros o acento é o dourado do Guide (ver Q-A).</li>
+</ul>
+<figure><img src="at2/at2_bar_colours.jpg" alt="Cores da barra, 4 estilos"><figcaption><span class="rec">RECOMENDADO</span> Barra do cartão e barra principal nos 4 estilos. 1.ª fila de cada estilo: hoje (Animate escolhido, ao lado dos Games). Depois: em repouso, e cada grupo escolhido.</figcaption></figure>
+<h3>Valores (tokens <code>--ts-family-*</code>, base; o Playful usa os mesmos do seu modo)</h3>
+<table><tr><th>Grupo · token</th><th>Claro (Premium + Playful)</th><th>Escuro (Premium + Playful)</th><th>Hoje claro · escuro</th></tr>
+<tr><td>Guide · <code>--ts-gold-ink</code> / <code>--ts-wall-mark</code></td><td>rgb(158,119,47) · Playful rgb(160,120,69)</td><td>rgb(242,181,68)</td><td>igual (DC-106)</td></tr>
+<tr><td>About · <code>--ts-family-about</code></td><td>rgb(9,93,97)</td><td>rgb(86,212,218)</td><td>rgb(126,66,6) · rgb(232,168,90)</td></tr>
+<tr><td>Media · <code>--ts-family-media</code></td><td>rgb(11,83,159)</td><td>rgb(155,198,253)</td><td>rgb(30,78,140) · rgb(141,184,234)</td></tr>
+<tr><td>Animate · <code>--ts-family-animate</code></td><td>rgb(140,43,124)</td><td>rgb(255,166,235)</td><td>rgb(147,50,34) · rgb(233,164,145)</td></tr>
+<tr><td>Stories · <code>--ts-family-stories</code></td><td>rgb(115,74,46)</td><td>rgb(207,194,158)</td><td>rgb(122,46,92) · rgb(227,163,200)</td></tr>
+<tr><td>Games · <code>--ts-family-play</code></td><td>rgb(163,30,18)</td><td>rgb(254,173,174)</td><td>rgb(154,47,31) · rgb(242,163,143)</td></tr>
+<tr><td>Visit · <code>--ts-family-visit</code></td><td>rgb(10,97,26)</td><td>rgb(135,212,137)</td><td>rgb(90,74,138) · rgb(195,181,240)</td></tr></table>
+<table><tr><th>Medida</th><th>Premium claro</th><th>Premium escuro</th><th>Playful claro</th><th>Playful escuro</th></tr>
+<tr><td>ΔE OKLab, par mais perto (alvo ≥ 0,08)</td><td>0,107 About–Visit</td><td>0,093 Animate–Games</td><td>0,107 About–Visit</td><td>0,093 Animate–Games</td></tr>
+<tr><td>Hoje, par mais perto</td><td>0,014 Animate–Games</td><td>0,014</td><td>0,014</td><td>0,014</td></tr>
+<tr><td>Rótulo na barra, mínimo (NB-99: 7:1)</td><td>7,00</td><td>9,99</td><td>7,23</td><td>7,00</td></tr>
+<tr><td>Guide dourado na barra</td><td>3,75 (negrito, NB-56)</td><td>9,70</td><td>3,78 (negrito)</td><td>6,80</td></tr>
+<tr><td>Ícone no disco escolhido, mínimo</td><td>7,31</td><td>10,42</td><td>7,31</td><td>10,42</td></tr></table>
+<p class="note">Método: para cada grupo, o tom do nome no OKLCh, a maior cor que cabe no sRGB, e a luz mais clara (no claro) ou mais escura (no escuro) que ainda passa os 7:1 nas duas faces do seu modo. Faces: vidro Premium composto sobre a página, papel Playful, azul-noite Playful. No escuro, o sépia e o coral ficavam a 0,046 um do outro. Foram afastados (sépia mais pálido, tom 90; coral mais rosa, tom 18) até 0,093.</p>
+<h3>1 · Decisões a confirmar</h3>
+<ul>
+<li>As 6 cores acima, nos dois modos → <b>Recomendado: sim</b>. Cada par fica a ≥ 0,093, todos os rótulos a ≥ 7:1, e cada cor lê-se como o seu domínio.</li>
+<li>As famílias que se juntam a um grupo levam a cor do grupo: AR e Guides → Media; Community → Games. Com as novas cores, o AR ficaria a 0,013 do About e os Guides a 0,033 do Visit. → <b>Recomendado: sim</b> (um grupo = uma cor).</li>
+<li>Os tons derivados de cada família (<code>-text</code>, <code>-light</code>, <code>-light-2</code>, <code>-glass</code>) mudam com ela. → <b>Recomendado: o U-AT3 volta a gerá-los</b> a partir da nova cor, pela mesma regra que gerou os de hoje (7:1 para <code>-text</code>).</li>
+<li>Q-A · Nos modos escuros, o escolhido da barra principal (acento dourado) fica igual ao Guide aceso. → <b>Recomendado: aceitar por agora</b>. O Guide distingue-se pela forma (CTA ⅓ acima, aro dourado). Revê-se se a barra principal tiver mais de 3 botões.</li>
+<li>Q-B · No Playful, o disco escolhido passa do balão marigold de hoje para um balão na cor do grupo. → <b>Recomendado: sim</b> (uma regra em todos os estilos, AT-62).</li>
+</ul>
+
+<h2>2 · Contorno desenhado à mão (AT-64) · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+<li><b>Uma linha só, fechada:</b> as ondas do traço usam frequências inteiras, por isso a linha fecha sobre si sem costura e sem falhas. A espessura varia ±20 % ao longo do contorno. Não há segunda linha («lábio»).</li>
+<li><b>Duas espessuras:</b> normal 2,1 pt (barra, painel, botão normal, Sub-row, disco) e bold 3,4 pt (CTA, disco escolhido).</li>
+<li><b>Só nas peças que lideram:</b> botão, barra, painel ou folha, a linha do Sub-row e os discos da barra de topo. Ficam sem linha à mão: os chevrons secundários e o ⌄ do Sub-row, os balões de conversa do guia, as fichas e filtros, os segmentados, interruptores, sliders e campos, as linhas de lista, as miniaturas de média, os ícones, as etiquetas e os badges.</li>
+<li><b>Unity:</b> um só pintor no dono, <code>HandShapeRule</code> + <code>TsRoughFrame</code> (Services/Ui/Components/Surfaces). Muda isto: <code>Breaks</code> passa a 0 por omissão, o <code>Lip</code> deixa de desenhar o segundo traço (o lábio passa a face cheia, ou nada) e a espessura varia menos (0,8–1,22). As ondas já usam frequências inteiras: não há costura quando não há falhas. Nenhum domínio desenha uma linha à mão por conta própria (o guarda do U-AT3 vigia isso).</li>
+</ul>
+<figure><img src="at2/at2_contour_rec.jpg" alt="Contorno A, claro e escuro"><figcaption><span class="rec">RECOMENDADO</span> A · Uma linha fechada, em Playful claro e escuro, em peças reais, e as duas espessuras.</figcaption></figure>
+<h2>2 · Opções também analisadas</h2>
+<figure><img src="at2/at2_contour_options.jpg" alt="Contorno: hoje e 3 opções"><figcaption>Hoje · duas linhas desfasadas e com falhas (o que o Unity desenha). A <span class="rec">RECOMENDADO</span> · uma linha fechada. B · linha + sombra cheia: tem volume, mas fica pesada numa barra e num painel grandes. C · traço de pincel que se sobrepõe ao início: é bonito num botão, mas nos painéis o fino-grosso lê-se como uma falha.</figcaption></figure>
+<h3>2 · Decisões a confirmar</h3>
+<ul>
+<li>Contorno = A, normal 2,1 e bold 3,4 → <b>Recomendado: sim</b> (minimalista, sem costuras, sem segunda linha).</li>
+<li>Os elementos sem linha à mão (lista acima) → <b>Recomendado: sim</b> (Playful divertido mas minimalista; os controlos compactos ficam compactos).</li>
+<li>O volume no Playful vem da face (sombra suave ou face mais funda), não de uma segunda linha → <b>Recomendado: sim</b>.</li>
+</ul>
+
+<h2>3 · Barra de topo de painéis e páginas (AT-65) · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+<li><b>A peça:</b> uma ranhura à esquerda (✕ ou ‹) · o título (letra display, uma linha, «…») com o caminho opcional por baixo (NB-79..81, 95) · 1 ou 2 botões à direita (o outro lugar como CTA dourado; ‹ ou ⌄). Linha de 48 pt, margem de 8 pt (DC-69), discos S 36 (M 44 na Média, MD-577). Sem linha por baixo.</li>
+<li><b>Superfície automática.</b> Sobre a página: vidro denso na cor da folha (94 % Premium, 96 % Playful), até 6 pt abaixo dos botões, depois uma rampa suave de 22 pt (94 → 52 % → 0). Sobre uma imagem: sem faixa, só os discos escuros (80 %) e uma cápsula com o título e o caminho (NB-97), mais um véu de 38 % só atrás da hora.</li>
+<li><b>Porque não há vidro desfocado:</b> o UI Toolkit não tem desfocagem de fundo. Por isso a transparência é só alfa + degradê. A faixa é densa para nenhum texto da página se ler através dela (como <code>--ts-chrome-band</code>).</li>
+<li><b>Contraste no pior fundo (branco ou preto), medido:</b> título ≥ 12,8:1 e caminho ≥ 6,7:1 na página; título branco ≥ 9,9:1 e caminho ≥ 8,7:1 sobre imagem. O Unity mistura em luz linear, por isso o U-AT3 volta a medir no render.</li>
+<li><b>Premium:</b> discos de vidro com volume (<code>--ts-glass-volume/drop</code>) e 1 pt de brilho no topo. O CTA tem aro e brilho dourados. <b>Playful:</b> discos com o contorno A (CTA bold). A faixa não tem linha à mão.</li>
+</ul>
+<figure><img src="at2/at2_topbar_phones.jpg" alt="Barra de topo, página a rolar, 4 estilos"><figcaption><span class="rec">RECOMENDADO</span> A página a rolar sob a barra, nos 4 estilos (telemóvel ao alto, os 520 pt de cima). O título e os botões da página passam por baixo e somem no degradê.</figcaption></figure>
+<figure><img src="at2/at2_topbar_looks.jpg" alt="Barra de topo, 4 estilos x 5 fundos"><figcaption><span class="rec">RECOMENDADO</span> Nos 4 estilos × 5 fundos: gravura clara, escuro, azulejos cheios, pintura e página a rolar.</figcaption></figure>
+<figure><img src="at2/at2_topbar_tokens.jpg" alt="Barra de topo, tokens"><figcaption>De baixo para cima: os tokens e depois a peça. Os nomes ficam no §3 do U-AT3.</figcaption></figure>
+<h2>3 · Opções também analisadas</h2>
+<figure><img src="at2/at2_topbar_variants.jpg" alt="Barra de topo, 5 variantes"><figcaption>Premium claro × 5 fundos. V1 · degradê 90 → 0 (MD-482/NB-96): o título perde-se sobre a gravura e sobre a página. V2 · vidro denso + degradê: é o melhor sobre a página, mas tapa a imagem. V3 · ilha flutuante: é pesada e as letras da página aparecem dos lados. V4 · opaco + corte (DC-292): limpo, mas sem transparência. V5 · discos + cápsula: é o melhor sobre a imagem, mas numa página a cápsula fica a boiar sobre o texto. <span class="rec">RECOMENDADO</span> · V2 na página e V5 sobre a imagem: uma só peça que troca sozinha.</figcaption></figure>
+<h3>3 · Decisões a confirmar</h3>
+<ul>
+<li>A superfície troca sozinha: V2 sobre a página, V5 sobre a imagem → <b>Recomendado: sim</b>. Substitui a NB-96 (90 → 0) e o DC-292 36 % → 0. O corte opaco do Full (LY2-32) passa a ser o V2.</li>
+<li>Um só dono: <code>TsPanelBar</code>, forma Topo (Services/Ui). O <code>PageTopBar</code> fica como cliente do caminho (MD-570). Usam-no o cartão, as páginas da Média, as Definições e o painel do Guia → <b>Recomendado: sim</b> (elemento E0 do U-AT3 parte 1).</li>
+<li>Os tokens novos: <code>--ts-topbar-alpha</code>, <code>--ts-topbar-fade</code>, <code>--ts-topbar-sheen</code>, <code>--ts-topbar-over-media</code> (mais os existentes: <code>--ts-glass-sheet</code>, <code>--ts-glass-volume/drop</code>, <code>--ts-touch-target</code>, <code>--ts-size-heading</code>) → <b>Recomendado: sim</b>.</li>
+</ul>
+
+<h2>4 · Topo do Editor (ED-18/19) · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+<li><b>Tabs neutras (ED-18):</b> o texto das tabs fica cinzento e sem fundo. A escolhida tem o fundo do painel, letra branca a negrito e uma linha azul de 2 pt em cima, e liga-se ao painel por baixo. A moldura colorida do painel (<code>TabColorOf</code>) passa a cinzenta.</li>
+<li><b>Uma linha de topo (ED-19):</b> à esquerda ▾ DEV, aberta por omissão, com uma linha «Wall [parede ▾] · Load &amp; Populate Rig · Clear Rig · ⋯ pasta, prefab, malha». Ao meio o resumo «Edit as · Premium · Light · EN · Expert · Normal ▾»: um clique abre as opções por baixo. À direita ↶ ↷ Save, ▶ Preview (entra no modo de jogo) ▾ (as opções do telemóvel) e ⚙ (preferências). Por baixo, as tabs.</li>
+<li>Passa de 8 linhas para 3 antes do conteúdo, a 620 pt (2 com DEV fechada). O DEV abre por omissão; a escolha fica guardada (EditorPrefs).</li>
+</ul>
+<figure><img src="at2/at2_editor_top.jpg" alt="Topo do Editor"><figcaption>Hoje (Unity, 620 pt) · A <span class="rec">RECOMENDADO</span> uma linha + DEV aberta · A com «Edit as» aberto · B «Edit as» sempre aberto (5 linhas antes das tabs: não é compacto) · A a 900 pt com DEV fechada.</figcaption></figure>
+<figure><img src="at2/at2_editor_tabs.jpg" alt="Tabs do Editor"><figcaption>Hoje · A <span class="rec">RECOMENDADO</span> separador ligado ao painel · B segmentado azul (igual às opções do «Edit as», por isso a tab parece uma opção) · C sublinhado (a escolhida distingue-se pouco de relance).</figcaption></figure>
+<h3>4 · Decisões a confirmar</h3>
+<ul>
+<li>Tabs = A, sem cor por tab → <b>Recomendado: sim</b>.</li>
+<li>Topo = A: DEV à esquerda (aberta), «Edit as» como resumo ao meio, ↶ ↷ Save + ▶ Preview + ⚙ à direita → <b>Recomendado: sim</b>. O ↶ ↷ Save entra nesta linha para não somar uma linha.</li>
+<li>«Preview only» (Text size, Reduce motion) e «Phone preview» passam para o ▾ do Preview → <b>Recomendado: sim</b>.</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<p class="note">As quatro recomendações juntas: a página a rolar sob a barra de topo (§3, folha acima), a barra do cartão com as novas cores e o berço (§1), o contorno A no Playful (§2) e o topo do Editor (§4). Nenhuma peça foi desenhada por um domínio: todas vêm da tab App.</p>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>As cores dos grupos mudam nos valores dos tokens. As linhas onde se editam são as mesmas (1.2.1 Tokens).</li>
+<li>O contorno: 1.2.10 Materials › Balloon. «Line thin» passa a «Line normal» e «Line thick» a «Line bold»; «Line breaks» sai.</li>
+<li>A barra de topo: 1.2.4 Components › Panel bar ganha a forma Topo (ranhuras, superfície Auto · Página · Sobre imagem). As linhas «Top bar» e «Top bar buttons» do 4.6 passam a referências para a 1.2.4.</li>
+<li>O topo do Editor (tab 0): 0.1 Editing, 0.2 The scope bar, 0.4 Phone preview, 0.6 Editor navigation, 0.7 DEV e 0.10 Editor preferences mudam de sítio. Nenhum guarda dados novos.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree"><span class="chg">▾ 0 Editor tools</span>
+  <span class="chg">0.1 Editing (↶ ↷ Save → na linha de topo, à direita)</span> · <span class="chg">0.2 The scope bar (→ resumo «Edit as» ao meio)</span> · <span class="chg">0.4 Phone preview (→ ▾ do ▶ Preview)</span>
+  <span class="chg">0.6 Editor navigation (tabs neutras, a escolhida ligada ao painel)</span> · <span class="chg">0.7 Unity's developer chrome = DEV (à esquerda, aberta)</span> · <span class="chg">0.10 Editor preferences (→ ⚙)</span>
+▾ 1 App
+  ▾ 1.2 Styles
+    <span class="chg">▸ 1.2.1 Tokens (valores <code>--ts-family-*</code>; + <code>--ts-topbar-*</code>)</span>
+    ▾ 1.2.4 Components
+      <span class="chg">Panel bar · + forma Topo: ranhura esquerda · título + caminho · 1–2 botões · superfície Auto</span>
+    ▾ 1.2.10 Materials › Balloon
+      <span class="chg">Line thin → Line normal</span> · <span class="chg">Line thick → Line bold</span> · <span class="old">Line breaks</span>
+  ▸ 1.1 · 1.3 … 1.9
+▸ 2 Marker Config  ▸ 3 Detail Card (4.6 Top bar · Top bar buttons → <span class="chg">referências para 1.2.4</span>)  ▸ 4 … 9</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Cores: só os valores em <code>Theme.default.asset</code> (gerado <code>Theme.default.uss</code>), mais os tons derivados de cada família. <code>NavBarView</code> e <code>TsNavBar.Paint</code> passam a dar ao rótulo a cor do ícone, e ao escolhido a cor do grupo em negrito (E5).</li>
+<li>Contorno: <code>Gaps</code> fica vazio por omissão (<code>Breaks</code> 0), <code>Build</code> deixa de desenhar o segundo <code>Ribbon</code> e <code>Lo</code>/<code>Hi</code> passam a 0,8/1,22. <code>Centre</code> não muda: já usa frequências inteiras. Os números do Lab (<code>hand_shape_lab.json</code>) voltam a ser gerados: o teste <code>HandShapeRuleTests</code> é contra eles.</li>
+<li>Barra de topo: <code>TsPanelBar</code> forma Topo, com a superfície escolhida pelo que está por baixo (o cliente diz «sobre imagem» até onde a imagem chega). <code>PageTopBar</code> e <code>CardFlowHeader</code> usam-no; <code>TopStripRule</code>/<code>FadePainter</code> passam a pintar a rampa V2.</li>
+<li>Editor: <code>POIEditorToolWindow.OnGUI</code> (a ordem), <code>EditorTopLine.Draw</code> (a linha única), <code>ScopeBar</code> (o resumo que abre), <code>Shell/POIEditorToolWindow.Outline.cs</code> <code>DrawTabBar</code>/<code>TabColorOf</code>/<code>TabButtonStyle</code>, e as cores das tabs em <code>POIEditorToolWindow.Constants.cs</code>.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+  ▸ AppShell/  ▸ Card/ (<span class="chg">Navigation/Screen/NavBarView.cs</span> · <span class="chg">Sheet/Screen/CardFlowHeader.cs</span> · <span class="chg">Rules/Sheet/TopStripRule.cs</span>)  ▸ Media/ (<span class="chg">Page head → TsPanelBar</span>)
+  ▾ Services/Runtime/Ui/
+    ▾ Components/
+      ▾ Nav/        <span class="chg">TsNavBar.cs</span>  <span class="chg">Nav.uss</span>
+      ▾ Page/       <span class="chg">PageTopBar.cs</span>  <span class="chg">Page.uss</span>
+      ▾ Surfaces/   <span class="chg">TsPanelBar.cs</span>  <span class="chg">HandShapeRule.cs</span>  <span class="chg">TsRoughFrame.cs</span>
+    ▾ Theme/        <span class="chg">Theme.default.asset</span> → Generated/<span class="chg">Theme.default.uss</span>
+  ▾ PoiEditor/Editor/
+    <span class="chg">POIEditorToolWindow.cs</span>  <span class="chg">POIEditorToolWindow.Constants.cs</span>
+    ▾ Top/    <span class="chg">EditorTopLine.cs</span>  <span class="chg">PhonePreview.cs</span>  <span class="chg">EditorPreferencesPart.cs</span>
+    ▾ Scope/  <span class="chg">ScopeBar.cs</span>
+    ▾ Shell/  <span class="chg">POIEditorToolWindow.Outline.cs</span>
+lab_src/src/components/  <span class="chg">frames.js (handShape: as mesmas três mudanças)</span>  <span class="chg">surfaces.js (topBar)</span></div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Por omissão do framework: os valores do tema (<code>Theme.default.asset</code>). Se a app já mudou uma cor de família na 1.2.1, essa escolha fica (vazio = herda).</li>
+<li>Editor: só preferências deste computador (EditorPrefs: DEV aberta). Nenhum ficheiro de app ou de parede muda.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/Framework/Services/Runtime/Ui/Theme/
+  <span class="chg">Theme.default.asset › colours[--ts-family-about|media|animate|stories|play|visit] (light, dark)</span>
+  <span class="new">Theme.default.asset › + --ts-topbar-alpha · --ts-topbar-fade · --ts-topbar-sheen · --ts-topbar-over-media</span>
+  Generated/Theme.default.uss (gerado, nunca editado)
+Assets/Apps/&lt;App&gt;/Data/app/design.json › theme.cells[…] (sem mudança: as escolhas da app ficam)</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li><b>Unity:</b> U-AT3 parte 1. E0 barra de topo (novo, o primeiro), E4 contorno do escolhido, E5 rótulos + cores dos grupos, E13 contorno Playful (novo). O topo do Editor vai no U-AT2 (adenda ED-18/19).</li>
+<li><b>Lab:</b> as mesmas três mudanças do traço em <code>frames.js</code> e as cores no tema do Lab, quando o líder do Lab o pedir (a referência é esta página, não o Lab).</li>
+<li>Depois de aprovar, atualizar: <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (1.2.10 renomeia, 4.6 → referência, tab 0), <code>PROTOTYPE_STRUCTURE.md</code>, e a estrutura Unity no plano do bloco.</li>
+</ul>
+</section>
+
+<section class="mf seen" id="at1"><h1><span class="pend seen">VISTO</span>AT1 · A tab App: auditoria, ordem das tabs e lista antes de cada peça</h1>
 <p class="lead">Três coisas: (A) cada peça global decidida até hoje, comparada com o Unity (um dono? onde se usa? cópias locais? segue a decisão?); (B) a ordem das tabs do Editor; (C) a lista que cada líder corre antes de criar uma peça. Página técnica: sem maquetas novas, só folhas já feitas. ~8 min.</p>
 
 <div class="dec"><b>🔔 O que decides aqui (tudo com recomendação):</b><ul>
