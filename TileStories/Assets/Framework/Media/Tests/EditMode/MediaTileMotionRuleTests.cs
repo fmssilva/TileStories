@@ -80,5 +80,29 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, Mathf.DeltaAngle(0f, MediaTileMotionRule.Pan(PanoramaViewState.Start, 1f, 100f).Yaw), 1e-3f,
                 "a leftward drag turns the view right, ending on the entry view (the door in the middle)");
         }
+
+        // The gallery (U-MD4b p1b step 5): a video or painted animation loops, a 3D or 360 turns and keeps turning, Reduce Motion = still
+        [Test]
+        public void InGallery_VideoLoops_ModelAndPanoramaTurn_ReduceMotionStill()
+        {
+            Assert.AreEqual(MediaTileMotionRule.Motion.Loop, MediaTileMotionRule.InGallery(MediaRecordKinds.Video, false, false));
+            Assert.AreEqual(MediaTileMotionRule.Motion.Turn, MediaTileMotionRule.InGallery(MediaRecordKinds.Model, false, false));
+            Assert.AreEqual(MediaTileMotionRule.Motion.Turn, MediaTileMotionRule.InGallery(MediaRecordKinds.Panorama, false, false));
+            Assert.AreEqual(MediaTileMotionRule.Motion.Still, MediaTileMotionRule.InGallery(MediaRecordKinds.Animation, false, false), "no painter yet");
+            Assert.AreEqual(MediaTileMotionRule.Motion.Loop, MediaTileMotionRule.InGallery(MediaRecordKinds.Animation, false, true));
+            Assert.AreEqual(MediaTileMotionRule.Motion.Still, MediaTileMotionRule.InGallery(MediaRecordKinds.Picture, false, true));
+            foreach (string kind in new[] { MediaRecordKinds.Video, MediaRecordKinds.Model, MediaRecordKinds.Panorama })
+                Assert.AreEqual(MediaTileMotionRule.Motion.Still, MediaTileMotionRule.InGallery(kind, true, true), kind + ": Reduce Motion");
+        }
+
+        [Test]
+        public void Turning_GoesOnAtTurnDegreesPerSecond()
+        {
+            var start = TurntableState.Start;
+            float one = MediaTileMotionRule.Turning(start, 1f).Yaw - start.Yaw;
+            float two = MediaTileMotionRule.Turning(start, 2f).Yaw - start.Yaw;
+            Assert.AreEqual(MediaTileMotionRule.TurnDegreesPerSecond, Mathf.Abs(one), 0.01f, "one second turns TurnDegreesPerSecond");
+            Assert.AreEqual(2f * one, two, 0.01f, "and keeps turning");
+        }
     }
 }

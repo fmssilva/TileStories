@@ -4035,6 +4035,72 @@
            ]
           },
           {
+           "id": "app.design-system.media-kit.gallery-filter-bar-look",
+           "name": "Filter bar look",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.filter_bar_look",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: Sub-row.",
+           "mark": "new (MD-127/150/682, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "subrow",
+             "name": "Sub-row"
+            },
+            {
+             "key": "titled",
+             "name": "Titled sections"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-periods-look",
+           "name": "Periods look",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.periods.look",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: Header row.",
+           "mark": "new (MD-120/134, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "header",
+             "name": "Header row"
+            },
+            {
+             "key": "tabs",
+             "name": "Tabs"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-second-line",
+           "name": "Periods: second line",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.periods.inner_open",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: Closed.",
+           "mark": "new (MD-147, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "closed",
+             "name": "Closed"
+            },
+            {
+             "key": "open",
+             "name": "Open"
+            }
+           ]
+          },
+          {
            "id": "app.design-system.media-kit.gallery-autoplay",
            "name": "Best of: Autoplay",
            "kind": "row",
@@ -10531,6 +10597,72 @@
             {
              "key": "off",
              "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-filter-bar-look",
+           "name": "Gallery > Filter bar look",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.filter_bar_look",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-127/150/682, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "subrow",
+             "name": "Sub-row"
+            },
+            {
+             "key": "titled",
+             "name": "Titled sections"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-periods-look",
+           "name": "Gallery > Periods look",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.periods.look",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-120/134, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "header",
+             "name": "Header row"
+            },
+            {
+             "key": "tabs",
+             "name": "Tabs"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-second-line",
+           "name": "Gallery > Periods: second line",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.periods.inner_open",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-147, U-MD4b p1b)",
+           "options": [
+            {
+             "key": "closed",
+             "name": "Closed"
+            },
+            {
+             "key": "open",
+             "name": "Open"
             }
            ]
           },
@@ -20348,9 +20480,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 968,
+  "rows": 974,
   "rowsAddedFromLog": 96,
-  "decided": 864,
+  "decided": 870,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

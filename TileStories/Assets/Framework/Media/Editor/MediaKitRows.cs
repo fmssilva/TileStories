@@ -65,6 +65,12 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "gallery-columns")] private static void WallColumns(EditorPartContext c, EditorIndex.Row r) => Columns(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-collapse")] private static void AppCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-collapse")] private static void WallCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-filter-bar-look")] private static void AppBarLook(EditorPartContext c, EditorIndex.Row r) => BarLook(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-filter-bar-look")] private static void WallBarLook(EditorPartContext c, EditorIndex.Row r) => BarLook(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-periods-look")] private static void AppPeriodsLook(EditorPartContext c, EditorIndex.Row r) => PeriodsLook(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-periods-look")] private static void WallPeriodsLook(EditorPartContext c, EditorIndex.Row r) => PeriodsLook(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-second-line")] private static void AppSecondLine(EditorPartContext c, EditorIndex.Row r) => SecondLine(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-second-line")] private static void WallSecondLine(EditorPartContext c, EditorIndex.Row r) => SecondLine(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-autoplay")] private static void AppAutoplay(EditorPartContext c, EditorIndex.Row r) => Autoplay(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-autoplay")] private static void WallAutoplay(EditorPartContext c, EditorIndex.Row r) => Autoplay(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-hand-demo")] private static void AppHandDemo(EditorPartContext c, EditorIndex.Row r) => HandDemo(c, r, Level.App);
@@ -98,6 +104,16 @@ namespace TileStories.Editor
 
         private static void Collapse(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.collapse", s => s.gallery.collapse, (s, v) => s.gallery.collapse = v, r => r.gallery.collapse);
+
+        private static void BarLook(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.filter_bar_look", s => s.gallery.filter_bar_look, (s, v) => s.gallery.filter_bar_look = v, r => r.gallery.filter_bar_look);
+
+        private static void PeriodsLook(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.periods.look", s => s.gallery.periods.look, (s, v) => s.gallery.periods.look = v, r => r.gallery.periods.look);
+
+        private static void SecondLine(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.periods.inner_open", s => s.gallery.periods.inner_open, (s, v) => s.gallery.periods.inner_open = v,
+                r => r.gallery.periods.inner_open);
 
         private static void Autoplay(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.autoplay", s => s.gallery.autoplay, (s, v) => s.gallery.autoplay = v, r => r.gallery.autoplay);

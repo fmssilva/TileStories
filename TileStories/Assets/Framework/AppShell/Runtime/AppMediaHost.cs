@@ -64,7 +64,9 @@ namespace TileStories.AppShell
     //     over: its line, the block inside it its state);
     //   - Changed at rest → Keep(the page's state); the carousel's next item = the same line, its address following (Q3); a level popped
     //     by Media's own Back (no router step) = the path returned to it;
-    //   - PageReturned: a Media page's line → MediaService.Return (paused, MD-506); any other page or the path closed → Media closes.
+    //   - PageReturned: a Media page's line → MediaService.Return (paused, MD-506); any other page or the path closed → Media closes;
+    //   - MD-677: a gallery opened from inside the card (the bar's Media, «Explore all») is part of the card: no line of its own (the card's
+    //     head keeps its ⌄); an item over it visits as usual, and the card's line handed back (its ‹) steps Media back to that gallery.
     public sealed class MediaPathLink : IDisposable
     {
         private readonly MediaService _media;
@@ -72,6 +74,9 @@ namespace TileStories.AppShell
         private string _shown = "";
         private int _depth;
         private bool _returning;
+        // The gallery level that lives in the card (MD-677) and the card's line it lives on
+        private bool _inCard;
+        private string _cardAddress = "";
 
         public MediaPathLink(MediaService media, IScreenRouter router)
         {
@@ -97,6 +102,13 @@ namespace TileStories.AppShell
 
         private void OnOpened()
         {
+            if (!_returning && InCardGallery())
+            {
+                _inCard = true;
+                _cardAddress = _router.Here ?? "";
+                Remember();
+                return;
+            }
             if (!_returning)
             {
                 var line = _media.Line;
@@ -125,6 +137,12 @@ namespace TileStories.AppShell
             if (_returning || !_media.IsOpen) return;
             var line = _media.Line;
             int depth = _media.Levels.Count;
+            if (_inCard && depth == 1)
+            {
+                if (depth < _depth) Quietly(() => _router.ReturnTo(_cardAddress));
+                Remember();
+                return;
+            }
             if (depth < _depth) _router.ReturnTo(line.Address);
             else if (line.Address != _shown && depth == _depth && _shown != "") _router.Keep(_shown, line, line.Address);
             else _router.Keep(line.Address, line);
@@ -133,6 +151,8 @@ namespace TileStories.AppShell
 
         private void OnClosed()
         {
+            _inCard = false;
+            _cardAddress = "";
             _shown = "";
             _depth = 0;
         }
@@ -142,11 +162,26 @@ namespace TileStories.AppShell
             _returning = true;
             try
             {
-                if (state is MediaLineState line) _media.Return(line);
+                if (_inCard && _media.IsOpen && address == _cardAddress && _cardAddress != "")
+                    while (_media.Levels.Count > 1) _media.Back();
+                else if (state is MediaLineState line) _media.Return(line);
                 else if (_media.IsOpen) _media.Close();
             }
             finally { _returning = false; }
             Remember();
+        }
+
+        private bool InCardGallery()
+        {
+            var way = _media.Origin?.Way ?? MediaOrigin.Kind.None;
+            return _media.Levels.Count == 1 && _media.Levels[0] == MediaDepthRule.Gallery && (way == MediaOrigin.Kind.CardBar || way == MediaOrigin.Kind.SeeAll);
+        }
+
+        private void Quietly(Action step)
+        {
+            _returning = true;
+            try { step(); }
+            finally { _returning = false; }
         }
 
         private void Remember()
@@ -267,13 +302,15 @@ namespace TileStories.AppShell
     // Media's gallery page in the card (md-01, MD-638; U-MD4b): while the stack holds a gallery level and a card is there, its
     // MediaGalleryPage sits in the card's page slot over the blocks (PoiCardSheetView.PageSlot: the card's head, tile strip and bar stay);
     // an item over it keeps it under the item page (MediaPageMount covers the card), Back finds it as it was; a stack with no gallery
-    // level, or closed, takes it away. The page loads over the card's media.
+    // level, or closed, takes it away. The page loads over the card's media. A gallery that lives in the card (MD-677: the bar's Media,
+    // «Explore all») closes when the card moves (its ⌄) or closes.
     public sealed class MediaGalleryMount : IDisposable
     {
         private readonly MediaService _media;
         private readonly PoiCardHost _card;
         private readonly Func<TimeRule> _time;
         private readonly Func<TimeState> _clock;
+        private PoiCardSheetView _hooked;
 
         public MediaGalleryPage Page { get; private set; }
         // The mount now (one per app; tests read its page)
@@ -294,6 +331,14 @@ namespace TileStories.AppShell
             _media.Closed += Shut;
         }
 
+        private void CardMoved(CardFlowRule.Move move) => CardClosed();
+
+        private void CardClosed()
+        {
+            var way = _media?.Origin?.Way ?? MediaOrigin.Kind.None;
+            if (Page != null && _media.IsOpen && (way == MediaOrigin.Kind.CardBar || way == MediaOrigin.Kind.SeeAll)) _media.Close();
+        }
+
         public void Dispose()
         {
             if (_media != null)
@@ -301,6 +346,11 @@ namespace TileStories.AppShell
                 _media.Opened -= Show;
                 _media.Changed -= Show;
                 _media.Closed -= Shut;
+            }
+            if (_hooked != null)
+            {
+                _hooked.Flow.Moved -= CardMoved;
+                _hooked.CloseRequested -= CardClosed;
             }
             Shut();
             if (Current == this) Current = null;
@@ -311,9 +361,16 @@ namespace TileStories.AppShell
             var sheet = _card != null ? _card.Sheet : null;
             if (sheet == null || !_media.IsOpen || !_media.Levels.Contains(MediaDepthRule.Gallery)) { Shut(); return; }
             if (Page != null) return;
+            if (_hooked == null)
+            {
+                _hooked = sheet;
+                sheet.Flow.Moved += CardMoved;
+                sheet.CloseRequested += CardClosed;
+            }
             Page = new MediaGalleryPage(_media, _card.Media, _time, _clock);
+            Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId);
             sheet.PageSlot.Add(Page.Root);
-            sheet.ShowPage(true);
+            sheet.ShowPage(true, BuiltInFamilies.Media);
         }
 
         private void Shut()

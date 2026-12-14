@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Guide;
 using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
@@ -87,7 +88,7 @@ namespace TileStories.Tests
             Assert.IsTrue(GalleryFilterRule.IsAll(Media.State.Filter), "All");
             Assert.AreEqual(Media.Set.Items.Count, Page.Tiles.Count, "every record of the set is a tile");
             Assert.AreEqual(TileShape.Big, Page.Tiles[0].TileShape, "the big tile first (MD-131)");
-            Assert.AreEqual(MediaHighlightsRule.Pick(Media.Set).First(), Page.Tiles[0].Record, "the highlights' first (one reader)");
+            Assert.AreEqual(MediaHighlightsRule.Lead(Media.Set), Page.Tiles[0].Record, "the gallery's lead: the first star (MD-681, one reader)");
             Assert.Greater(Page.Root.worldBound.height, 0f, "the page shows");
             Assert.AreEqual(Visibility.Hidden, Card.Sheet.Stack.Scroll.resolvedStyle.visibility, "the blocks under it out of sight");
             Assert.Greater(Card.Sheet.Slots.Bar.Drawing.worldBound.height, 0f, "the card's bar stays");
@@ -100,6 +101,170 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.5f);
             Assert.IsFalse(Media.IsOpen, "another group closes the gallery");
             Assert.IsFalse(Card.Sheet.PageShown, "the page slot empties");
+        }
+
+        // MD-677: the gallery opened from the card's bar or See all is the card's own page -- no line on the router's path, the card's head
+        // keeps its down (no back), an item opened from a tile returns to the gallery on the card's address, and the card's down closes it.
+        // DC-190/192: the page over the blocks puts no Azu in the hidden stack, so the bar's Guide still wears his face (not the out mark)
+        [UnityTest]
+        public IEnumerator TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu()
+        {
+            yield return OpenCard();
+            var router = AppScreens.Router;
+            string here = router.Here;
+            int rows = router.List().Count;
+            yield return TapBarMedia();
+            Assert.IsNotNull(Page, "the gallery shows");
+            Debug.Log("[U-MD4b] in-card gallery: here '" + router.Here + "' rows " + router.List().Count + " flow " + Card.Sheet.Flow.Shown);
+            Assert.AreEqual(here, router.Here, "no page on the path (MD-677)");
+            Assert.AreEqual(rows, router.List().Count, "the path's list unchanged");
+            if (Card.Sheet.Flow.Shown)
+            {
+                Assert.AreEqual(DisplayStyle.Flex, Card.Sheet.Flow.Down.resolvedStyle.display, "the card's down stays");
+                Assert.AreNotEqual(DisplayStyle.Flex, Card.Sheet.Flow.Back.resolvedStyle.display, "no back in the head");
+            }
+            var strip = Card.Sheet.PageStrip;
+            Assert.AreEqual(DisplayStyle.Flex, strip.resolvedStyle.display, "the card's compact strip shows over the page (MD-677, md-01)");
+            Assert.Greater(strip.worldBound.height, 0f);
+            Assert.AreEqual(Card.Sheet.TopShade.worldBound.yMax - TopStripRule.Margin, strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
+            Assert.AreEqual(Card.Sheet.Root.worldBound.yMin, Card.Sheet.PageSlot.worldBound.yMin, 1f, "the page's paper from the card's top: nothing behind the card under the head's fade");
+            var presence = MainScreenHost.Current.Presence;
+            Assert.AreNotEqual(MascotPlace.Out, presence.Place, "Azu is not out over the gallery");
+            Assert.IsNotNull(presence.Holder, "a button wears his face");
+            Assert.IsTrue(AvatarSlots.Seen(presence.Holder) && !presence.Holder.Out, "the holder shows Azu, not the out mark (DC-190)");
+
+            yield return Tap(Page.Tiles[0].Root);
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.Last(), "a tile opens its item (the big video: its Play disc is a mark, the tap is the tile's)");
+            Media.Back();
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "back on the gallery");
+            Assert.AreEqual(here, router.Here, "on the card's address again");
+
+            if (Card.Sheet.Flow.Shown) yield return Tap(Card.Sheet.Flow.Down);
+            else yield return Tap(Card.Sheet.CloseButton);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.IsFalse(Media.IsOpen, "the card's down closes the gallery");
+            Assert.IsFalse(Card.Sheet.PageShown, "the page slot empties");
+        }
+
+        // MD-130/323/450 (GalleryCollapseRule): a scroll down pins the top line flush at the page's top; its Field opens the panel Over
+        // the page with the veil; the veil closes it to Collapsed; the top again = the line back in the page's flow
+        [UnityTest]
+        public IEnumerator Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens()
+        {
+            yield return OpenGallery();
+            Assert.AreEqual(GalleryBar.Open, Page.Bar);
+            Page.Scroll.scrollOffset = new Vector2(0f, 300f);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(GalleryBar.Collapsed, Page.Bar, "a scroll down collapses the bar");
+            Assert.AreSame(Page.Pinned, Page.Line.parent, "the top line is pinned");
+            Assert.AreEqual(Page.Root.worldBound.yMin, Page.Pinned.worldBound.yMin, 1f, "flush at the page's top, under the head's strip");
+            Assert.Greater(Page.Top.resolvedStyle.minHeight.value, 0f, "its place in the flow kept (no jump)");
+            yield return Tap(Page.Field);
+            Assert.AreEqual(GalleryBar.Over, Page.Bar, "the Field opens the panel over the page");
+            Assert.IsTrue(Page.FiltersOpen);
+            Assert.AreEqual(DisplayStyle.Flex, Page.Veil.resolvedStyle.display, "with the veil");
+            yield return Tap(Page.Veil);
+            Assert.AreEqual(GalleryBar.Collapsed, Page.Bar, "the veil closes it");
+            Assert.IsFalse(Page.FiltersOpen);
+            Page.Scroll.scrollOffset = Vector2.zero;
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(GalleryBar.Open, Page.Bar, "the top opens it");
+            Assert.AreSame(Page.Top, Page.Line.parent, "the line back in the flow");
+            Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display);
+        }
+
+        // MD-133/323/338 (GridDensityRule): two fingers apart = fewer columns, together = more; the density dots show while they move and
+        // DensityShownMs after; the columns stay for the session (ColumnsPinned); MarkOnly from 4. The steps of TwoFingerPinch (Begin /
+        // Spread / End) are its fingers' (two-finger input is not simulated here)
+        [UnityTest]
+        public IEnumerator Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned()
+        {
+            yield return OpenGallery();
+            Assert.AreEqual(2, Page.Columns);
+            Page.Pinch.Begin();
+            Page.Pinch.Spread(0.5f);
+            yield return null;
+            Assert.AreEqual(DisplayStyle.Flex, Page.Density.resolvedStyle.display, "the dots show while the fingers move");
+            Assert.AreEqual(4, Page.Density.Children().Count(d => d.ClassListContains(MediaGalleryPage.Block + "__density-dot--on")), "4 lit");
+            Page.Pinch.End();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.AreEqual(4, Page.Columns, "the lift sets 4 columns");
+            Assert.AreEqual(4, Media.State.Columns);
+            Assert.IsTrue(Media.State.ColumnsPinned, "pinned for the session");
+            Assert.IsTrue(Page.Tiles.All(t => t.TileShape == TileShape.Square), "4 columns: squares, marks only");
+            foreach (var t in Page.Tiles)
+                Assert.AreEqual((t.Chip.Words, t.Chip.resolvedStyle.display == DisplayStyle.Flex), ("", MediaTileView.MarkOf(t.Kind).Length > 0),
+                    t.Kind + ": the mark alone, no words; a picture none (no empty plate)");
+            Assert.AreEqual(1f, Page.Grid.resolvedStyle.opacity, 0.01f, "faded in");
+            yield return new WaitForSecondsRealtime(MediaGalleryPage.DensityShownMs / 1000f + 0.3f);
+            Assert.AreEqual(DisplayStyle.None, Page.Density.resolvedStyle.display, "the dots go after DensityShownMs");
+            Page.Pinch.Begin();
+            Page.Pinch.Spread(4f);
+            Page.Pinch.End();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.AreEqual(1, Page.Columns, "apart: one column");
+            Media.State.Columns = 0;
+            Media.State.ColumnsPinned = false;
+        }
+
+        // The tiles' previews (step 5): the first video loops through the card's one video player, any other video keeps its cover; Reduce
+        // Motion = all still; a tile off screen is paused
+        [UnityTest]
+        public IEnumerator Previews_FirstVideoLoops_ReduceMotionStill_OffScreenPaused()
+        {
+            yield return OpenGallery();
+            var videos = Page.Motions.Where(m => m.Kind == MediaRecordKinds.Video).ToList();
+            Assert.IsNotEmpty(videos, "the painting's set has a video");
+            Assert.AreEqual(MediaTileMotionRule.Motion.Loop, videos[0].Motion, "the first video loops");
+            Assert.IsNotNull(videos[0].Loop, "...through the card's video player");
+            Assert.IsTrue(videos.Skip(1).All(m => m.Loop == null), "one video player: the others keep their cover");
+            var lead = videos[0];
+            Page.Scroll.scrollOffset = new Vector2(0f, 100000f);
+            yield return CardTestInput.Settle(0.4f);
+            if (!lead.Tile.Root.worldBound.Overlaps(Page.Scroll.contentViewport.worldBound))
+            {
+                lead.Tick(0.1f);
+                Assert.IsTrue(lead.Paused, "off screen = paused");
+            }
+            Page.UseMotion(null, Card.VideoService, true, Place);
+            yield return null;
+            Assert.IsTrue(Page.Motions.All(m => m.Motion == MediaTileMotionRule.Motion.Still), "Reduce Motion: every tile still");
+        }
+
+        // 1.2.12 Gallery looks (step 7): Periods look Header (default, md-22) = each era key over its own points, the keys spanning the
+        // points' row; Tabs = plain tabs; Titled sections (MD-682) = the titles Kind / When / Order only, the order one button in the foot
+        [UnityTest]
+        public IEnumerator Looks_HeaderSpansTheEraKeys_TabsAndTitledSections()
+        {
+            yield return OpenGallery();
+            var (app, wall) = (Media.App, Media.Kit);
+            try
+            {
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.3f);
+                var rows = Page.Filters.Rows;
+                Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--keys-header"), "Header row by default (md-22)");
+                var keys = rows.Query(className: SubRowView.Block + "__key").ToList();
+                Assume.That(keys.Count, Is.GreaterThan(1), "the painting has eras");
+                var dots = rows.Q(className: SubRowView.Block + "__dots").worldBound;
+                Assert.Greater(keys.Sum(k => k.worldBound.width), dots.width * 0.8f, "the keys span the points' row");
+                Assert.IsEmpty(Page.Filters.Titles, "Sub-row: no titles");
+
+                Media.UseKit(app, new MediaKitDocument { changes = new MediaKitSettings { gallery = new MediaGallerySettings
+                    { filter_bar_look = "titled", periods = new MediaPeriodsSettings { look = "tabs" } } } });
+                Page.ShowFilters(true);
+                yield return CardTestInput.Settle(0.3f);
+                rows = Page.Filters.Rows;
+                Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--keys-tabs"), "Tabs");
+                Assert.That(Page.Filters.Titles.OrderBy(t => t.worldBound.y).Select(t => t.text).ToArray(), Is.EqualTo(new[] { AppWords.Get("md_gal_title_kind"),
+                    AppWords.Get("md_gal_title_when"), AppWords.Get("md_gal_title_order") }).IgnoreCase, "Kind / When / Order, top to bottom (MD-682)");
+                Assert.AreEqual(1, Page.Filters.Root.Query<TsButton>(className: GalleryFilterBar.Block + "__order").ToList().Count, "the order stays one button");
+            }
+            finally
+            {
+                Media.UseKit(app, wall);
+            }
         }
 
         [UnityTest]
@@ -135,8 +300,36 @@ namespace TileStories.Tests
             Assert.AreNotEqual(before, after, "the wall's clock moves (MD-51/75)");
             Assert.AreEqual(TimeRule.StopIndex(Clock.Rule.YearsAxis, stop), after, 1e-6, "...to the period");
             Assert.IsNotEmpty(Page.Field.Rest, "the Field says the period");
+            var disc = Page.Filters.Rows.PeriodDots[at].Q(className: SubRowView.Block + "__dot");
+            Assert.AreEqual(30f, disc.worldBound.width, 1f, "the chosen disc ~30 pt (MD-680)");
             yield return Tap(Page.Filters.Rows.PeriodDots[Page.Filters.Points.ToList().FindIndex(s => s.id == stop)]);
             Assert.IsNull(Media.State.Filter.Period, "tapped again = all time");
+
+            int quake = Page.Filters.Points.ToList().FindIndex(s => s.id == "quake");
+            Assume.That(quake, Is.GreaterThanOrEqualTo(0), "the painting has the quake moment");
+            yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+            var stops = Page.Filters.MomentStops;
+            Assert.Greater(stops.Count, 1, "the moment's second line");
+            var line = stops[0].parent.Q(className: SubRowView.Block + "__track-line");
+            Assert.IsNotNull(line, "the moment's stops on their own track");
+            foreach (var m in stops)
+                Assert.AreEqual(line.worldBound.center.y, m.Q(className: SubRowView.Block + "__dot").worldBound.center.y, 1.5f, m.name + " sits on the track");
+        }
+
+        // MD-282 (md-01): the audio record = one wide row; its kind line over its one-line title, both inside the row
+        [UnityTest]
+        public IEnumerator TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow()
+        {
+            yield return OpenGallery();
+            var row = Page.Tiles.FirstOrDefault(t => t.TileShape == TileShape.Wide);
+            Assume.That(row, Is.Not.Null, "the painting has an audio record");
+            Page.Scroll.ScrollTo(row.Root);
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsNotEmpty(row.WideLine.text, "the kind line");
+            var box = row.Root.worldBound;
+            foreach (var part in new VisualElement[] { row.WideLine, row.WideTitle })
+                Assert.IsTrue(part.worldBound.yMin >= box.yMin - 0.5f && part.worldBound.yMax <= box.yMax + 0.5f, part.name + " inside the row " + part.worldBound + " " + box);
+            Assert.Less(row.WideLine.worldBound.yMax, row.WideTitle.worldBound.yMin + 0.5f, "the line over the title");
         }
 
         [UnityTest]
@@ -185,6 +378,22 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
+        // The card's own Media section start (the tile row the gallery's strip copies, MD-677): the reference print before the strip
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_CardsMediaSectionStart()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return OpenCard();
+                var media = Card.Sheet.Stack.Sheets.All.First(x => x.Family != null && x.Family.Key == BuiltInFamilies.Media);
+                var start = media.Open?.StartTiles;
+                Debug.Log("[U-MD4b] media section: start " + (start != null ? start.worldBound + " " + start.resolvedStyle.display : "none") + " root " + media.Root.layout);
+                Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, media.Root.layout.y - 120f);
+                yield return CardTestInput.Settle(1f);
+                yield return Print("card_media_start_pl");
+            }
+        }
+
         // md-01 in the four looks, then md-22 (the panel open) and the Field's states
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Gallery()
@@ -212,6 +421,33 @@ namespace TileStories.Tests
                         yield return Print("filters_quake_pl");
                         Page.Scroll.scrollOffset = new Vector2(0f, 200f);
                         yield return Print("filters_quake_low_pl");
+                        Page.ShowFilters(false);
+                        Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                        yield return CardTestInput.Settle(0.3f);
+                        Page.Scroll.scrollOffset = new Vector2(0f, 400f);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("scroll_pl");
+                        yield return Tap(Page.Field);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("over_pl");
+                        yield return Tap(Page.Veil);
+                        Page.Scroll.scrollOffset = Vector2.zero;
+                        yield return CardTestInput.Settle(0.4f);
+                        Page.Pinch.Begin();
+                        Page.Pinch.Spread(0.67f);
+                        yield return CardTestInput.Settle(0.2f);
+                        yield return Print("pinch_dots_pl");
+                        Page.Pinch.End();
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("pinch3_pl");
+                        foreach (int columns in new[] { 1, 4, 6 })
+                        {
+                            Page.SetColumns(columns);
+                            yield return CardTestInput.Settle(0.6f);
+                            yield return Print("columns" + columns + "_pl");
+                        }
+                        Media.State.Columns = 0;
+                        Media.State.ColumnsPinned = false;
                     }
                     Media.Close();
                     yield return CardTestInput.Settle(0.3f);

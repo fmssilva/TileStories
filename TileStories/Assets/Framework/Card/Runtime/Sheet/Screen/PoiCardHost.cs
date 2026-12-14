@@ -265,6 +265,8 @@ namespace TileStories.Card
         }
 
         private System.Collections.Generic.IReadOnlyList<BlockStackBuilder.Entry> _shownEntries;
+        // The card shown keeps still pictures (the wall's switch or the visitor's Reduce motion): a page over it (Media's gallery) follows
+        public bool ReduceMotionShown => _shownContext?.ReduceMotion ?? ProfileReduce;
         private BlockBindContext _shownContext;
         private CardSettings _shownSettings;
 

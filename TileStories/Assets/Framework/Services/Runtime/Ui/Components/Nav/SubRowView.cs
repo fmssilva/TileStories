@@ -15,8 +15,10 @@ namespace TileStories.Services
     // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js), only at the
     // container's edge when there is no room (OT-117), the kind it cuts fading itself (OT-113); the kinds close together (OT-117).
     // U-MD2b (MD-148, 166, 167, 185, 336, 392, 483): the well's look (raised, sunk, glow) and the period keys' look (raised,
-    // glow_underline, outline: 2 pt gaps, 22 pt dots, the chosen in accent, the moment in CTA gold), app picks or per row; the inner line
-    // (four round corners, its up a Secondary TsChevron on the tab glass, centred on its accent top line). The well is the When block
+    // glow_underline, outline: 2 pt gaps, 22 pt dots, the chosen in accent and ~30 pt (MD-680), the moment in CTA gold), app picks or per
+    // row; every dot sits in a cell the chosen's size, so the dates keep one line and the track runs through the dots' centres; the inner
+    // line (four round corners, its up a Secondary TsChevron on the tab glass, centred on its accent top line; its stops = AddInnerDot, on
+    // their own track). The well is the When block
     // (keys, dots, inner line; MD-148/166). Head (md-22, MD-481): the open filters' panel head, no long line nor chevron, its kinds round
     // discs over their words, the chosen ringed in accent with its check (ChosenKind), a CTA kind lit gold.
     [UxmlElement]
@@ -98,7 +100,7 @@ namespace TileStories.Services
             Slide.horizontalScroller.valueChanged += _ => Measure();
             TsParts.Volume(_periods);
             _periods.Add(_keys);
-            _dots.Add(Part("track"));
+            _dots.Add(Track());
             _periods.Add(_dots);
             _row.Add(_periods);
             Chevron = new TsIconButton("up", "glass", "s", Close) { name = "subrow-close" };
@@ -172,12 +174,7 @@ namespace TileStories.Services
             var stop = new Button(clicked) { name = "period-dot-" + _periodDots.Count };
             stop.RemoveFromClassList(Button.ussClassName);
             stop.AddToClassList(Block + "__stop");
-            var dot = Part("dot");
-            dot.Add(new TsRing());
-            stop.Add(dot);
-            var label = new Label(words) { pickingMode = PickingMode.Ignore };
-            label.AddToClassList(Block + "__stop-words");
-            stop.Add(label);
+            Dot(stop, words);
             _periodDots.Add(stop);
             _dots.Add(stop);
             ShowPeriods();
@@ -199,6 +196,52 @@ namespace TileStories.Services
             _periods.Add(inner);
             EnableInClassList(Block + "--periods", true);
             return body;
+        }
+
+        // A stop on an inner line's body (the moment's zoom stops): the period dots' look, on the body's own track (added with the first)
+        public Button AddInnerDot(VisualElement body, string words, bool on, Action clicked = null)
+        {
+            if (body.childCount == 0) body.Add(Track());
+            var stop = new Button(clicked);
+            stop.RemoveFromClassList(Button.ussClassName);
+            stop.AddToClassList(Block + "__stop");
+            stop.EnableInClassList(Block + "__stop--on", on);
+            Dot(stop, words);
+            body.Add(stop);
+            return stop;
+        }
+
+        private static void Dot(VisualElement stop, string words)
+        {
+            var cell = Part("dot-cell");
+            var dot = Part("dot");
+            dot.Add(new TsRing());
+            cell.Add(dot);
+            stop.Add(cell);
+            var label = new Label(words) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(Block + "__stop-words");
+            stop.Add(label);
+        }
+
+        private static VisualElement Track()
+        {
+            var track = Part("track");
+            track.Add(Part("track-line"));
+            return track;
+        }
+
+        // The era keys' layout (MD-120/134, 1.2.12 Periods look): Header = each key over its own points, its share of the row (SpanKey;
+        // md-22), Tabs = the eras as plain tabs with a line between them; KeyLayout "" = the keys centred (the App tab's Sub-row)
+        public static readonly string[] KeyLayouts = { "header", "tabs" };
+
+        public void UseKeyLayout(string layout)
+        {
+            foreach (string l in KeyLayouts) EnableInClassList(Block + "--keys-" + l, l == layout);
+        }
+
+        public void SpanKey(int index, int points)
+        {
+            if (index >= 0 && index < _periodKeys.Count) _periodKeys[index].style.flexGrow = points < 1 ? 1 : points;
         }
 
         public static void UseWellLook(string look) => AppWellLook = Array.IndexOf(WellLooks, look) >= 0 ? look : WellLooks[0];

@@ -23,7 +23,8 @@
     border-radius: var(--ts-radius-xl);
 }
 
-.md-gallery__top--open {
+.md-gallery__top--open,
+.md-gallery__pinned--over {
     padding: var(--ts-space-2);
     background-color: var(--ts-glass-panel);
     border-width: var(--ts-line-width);
@@ -48,6 +49,8 @@
 
 .md-gallery__grid {
     margin-top: var(--ts-space-3);
+    transition-property: opacity;
+    transition-duration: var(--ts-duration-fade);
 }
 
 .md-gallery__row {
@@ -110,4 +113,60 @@
 .md-filters__moment {
     flex-direction: row;
     justify-content: space-between;
+}
+
+/* the bar collapsed (MD-130, GalleryCollapseRule): the top line pinned flush at the page's top on the sheet's paper, rising in over
+   --ts-duration-fade (Reduce Motion: 0, a cut); Over: the panel opens there over the page, the veil under it closes it */
+.md-gallery__pinned {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: var(--ts-space-2) var(--ts-space-4);
+    background-color: var(--ts-glass-sheet);
+    translate: 0 -100%;
+    transition-property: translate;
+    transition-duration: var(--ts-duration-fade);
+}
+
+.md-gallery__pinned--in {
+    translate: 0 0;
+}
+
+.md-gallery__veil {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--ts-veil);
+}
+
+/* the pinch (MD-133/323): the density dots over the grid's top while the fingers move (lit = the columns), the grid fading in at its
+   new density over --ts-duration-fade (Reduce Motion: a cut) */
+.md-gallery__density {
+    position: absolute;
+    top: var(--ts-space-6);
+    align-self: center;
+    flex-direction: row;
+    padding: var(--ts-space-2) var(--ts-space-3);
+    border-radius: var(--ts-pill-radius);
+    background-color: var(--ts-glass-panel);
+}
+
+.md-gallery__density-dot {
+    width: var(--ts-space-2);
+    height: var(--ts-space-2);
+    margin: 0 var(--ts-space-1);
+    border-radius: var(--ts-radius-round);
+    background-color: var(--ts-ink-3);
+}
+
+.md-gallery__density-dot--on {
+    background-color: var(--ts-accent);
+}
+
+.md-gallery__grid--swap {
+    opacity: 0;
+    transition-duration: 0s;
 }

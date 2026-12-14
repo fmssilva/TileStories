@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
                     to.Add(keep.token != null ? new TokenDef(d.Name, d.Kind, keep.value, d.State) : d);
                 }
                 if (unityNamed && mode != null)
-                    foreach (var add in ThemeTableImport.UnityAdds.Where(a => a.mode == mode)) to.Add(new TokenDef(add.token, TokenKind.Colours, add.value));
+                    foreach (var add in ThemeTableImport.UnityAdds.Where(a => a.mode == mode)) to.Add(new TokenDef(add.token, ThemeTableImport.KindOf(add.value), add.value));
             }
             Copy(lab.Shared, t.Shared, "");
             Copy(lab.Card, t.Card, "card");

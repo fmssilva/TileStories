@@ -143,11 +143,6 @@
        A USS length cannot be negated, so the pair is checked by PoiCardHeroSceneTests (the hero's top on the strip's bottom) */
     --ts-hero-strip-pull: -12px;
     --ts-grid-cell-height: 120px;
-    /* the Best of block's mosaic (md-25): its height, and the big tile's share of the width against the column of two (a plain number) */
-    --ts-best-of-height: 212px;
-    /* the wow block's one wide tile (ly_best_c2) and its accent disc */
-    --ts-wow-height: 150px;
-    --ts-wow-disc: 44px;
     --ts-print-offset: 10px;
     --ts-print-tilt: 3deg;
     --ts-spotlight-ring: 56px;

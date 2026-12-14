@@ -181,6 +181,12 @@
     --ts-edge-small-photo: 52px;
     --ts-edge-small-pad: 6px;
     --ts-edge-small-gap: 8px;
+    /* MD-676 the card's Best of mosaic (md-25): its height, the big tile beside two of 102 pt and a gap of 8 */
+    --ts-best-of-height: 212px;
+    /* MD-142 the wow block's one wide tile (ly_best_c2) */
+    --ts-wow-height: 150px;
+    /* MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22) */
+    --ts-subrow-dot-chosen: 30px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -612,6 +618,8 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
+    /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
+    --ts-media-stage: rgb(226, 218, 205);
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
     --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
@@ -736,6 +744,9 @@
     --ts-edge-small-photo: 52px;
     --ts-edge-small-pad: 6px;
     --ts-edge-small-gap: 8px;
+    --ts-best-of-height: 212px;
+    --ts-wow-height: 150px;
+    --ts-subrow-dot-chosen: 30px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1046,6 +1057,7 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
+    --ts-media-stage: rgb(206, 198, 185);
     --ts-live-comet-width: 2px;
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;

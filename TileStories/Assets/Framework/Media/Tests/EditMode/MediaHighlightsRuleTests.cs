@@ -112,5 +112,17 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "a", "b", "c", "d" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.Strip).Select(r => r.id).ToArray());
             Assert.IsEmpty(MediaHighlightsRule.Tiles(null, MediaHighlightsRule.BestOf));
         }
+
+        // MD-681: the gallery's big tile = the first starred highlight of any kind, else the first record; the Best of keeps Pick
+        [Test]
+        public void Lead_TheFirstStarredOfAnyKind_ElseTheFirstRecord()
+        {
+            var starred = new MediaSet("poi:p", new List<MediaRecord> { R("a", MediaRecordKinds.Video), R("b", MediaRecordKinds.Picture, true), R("c", MediaRecordKinds.Animation, true) });
+            Assert.AreEqual("b", MediaHighlightsRule.Lead(starred).id, "the first star, a picture: no kind wins over the author's star");
+            Assert.AreEqual("c", MediaHighlightsRule.Pick(starred)[0].id, "the Best of's big tile is still the starred one that moves");
+            var plain = new MediaSet("poi:p", new List<MediaRecord> { R("x", MediaRecordKinds.Picture), R("y", MediaRecordKinds.Video) });
+            Assert.AreEqual("x", MediaHighlightsRule.Lead(plain).id, "no star: the first record");
+            Assert.IsNull(MediaHighlightsRule.Lead(MediaSet.Empty));
+        }
     }
 }

@@ -16,9 +16,9 @@ namespace TileStories.Media
     // period's words; chosen = !IsAll; open = the panel shows). The Field opens the one filter panel (GalleryFilterBar, MD-481): the
     // top line becomes its head, the panel's glass round both. A pick filters through MediaService.Filter (the list the item page keeps,
     // MD-111) and a period moves the wall's clock (TimeState.SetTime / SetZoom, TimeMover.Visitor, MD-51/75).
-    // The grid (MD-131/282): MediaTileView tiles shaped by GalleryTileRule (the big tile first: the highlights' first while the filter is
-    // All in story order, MediaHighlightsRule.Pick; md-01's tall tile with two beside it; audio one wide row), each tile's height from
-    // its width; a tap opens the item with the filtered list (GalleryTile); the big tile's corner disc opens it in Full (Q8).
+    // The grid (MD-131/282): MediaTileView tiles shaped by GalleryTileRule (the big tile first: the gallery's lead while the filter is
+    // All in story order, MediaHighlightsRule.Lead, MD-681; md-01's tall video with two beside it, MD-678; audio one wide row), each
+    // tile's height from its width; a tap opens the item with the filtered list (GalleryTile); the big tile's corner disc opens it in Full (Q8).
     // Plain C#: AppShell mounts Root (MD-571: the card never builds it) and Disposes it; the page follows MediaService.Changed.
     public sealed class MediaGalleryPage : IDisposable
     {
@@ -29,6 +29,28 @@ namespace TileStories.Media
         public VisualElement Overline { get; }
         // The top line and, while open, the panel under it (one panel, MD-481)
         public VisualElement Top { get; }
+        // The bar on scroll (MD-130/323/450, GalleryCollapseRule): Collapsed pins the top line flush at the page's top (it rises in over
+        // --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page with the veil; the top again = Open in flow
+        public GalleryBar Bar { get; private set; } = GalleryBar.Open;
+        public VisualElement Pinned { get; }
+        public VisualElement Veil { get; }
+        private float _lastY;
+        // The pinch as columns (MD-133/323/338/451, GridDensityRule): two fingers on the grid; while they move the density dots show the
+        // columns they would give (lit = the count), held DensityShownMs after the lift; the lift sets the columns (pinned for the session,
+        // MediaState.ColumnsPinned) and the grid fades in at its new density over --ts-duration-fade
+        public TwoFingerPinch Pinch { get; } = new TwoFingerPinch();
+        // The tiles' previews (UseMotion; MediaTileMotion in gallery mode): a video loops, a 3D or 360 turns; Reduce Motion = still; off
+        // screen = paused. The card's ONE video player plays the first video tile only (the others show their cover)
+        public IReadOnlyList<MediaTileMotion> Motions => _motions;
+        private readonly List<MediaTileMotion> _motions = new();
+        private ICardPreview _preview;
+        private ICardVideo _video;
+        private bool _reduceMotion;
+        private string _poiId = "";
+        public VisualElement Density { get; }
+        public const long DensityShownMs = 1000;
+        private int _pinchFrom;
+        private IVisualElementScheduledItem _densityOff;
         public VisualElement Line { get; }
         public TsSegmented Views { get; }
         public TsField Field { get; }
@@ -82,14 +104,18 @@ namespace TileStories.Media
             Views.Picked += _ => ShowView();
             Field = new TsField("button") { Size = "compact", name = "field" };
             Field.AddToClassList(Block + "__field");
-            Field.Clicked += () => ShowFilters(!FiltersOpen);
+            Field.Clicked += () =>
+            {
+                if (Bar == GalleryBar.Open) ShowFilters(!FiltersOpen);
+                else Step(Bar == GalleryBar.Over ? GalleryBarEvent.VeilTap : GalleryBarEvent.FieldTap);
+            };
             Line.Add(Views);
             Line.Add(Field);
             Top.Add(Line);
             Filters = new GalleryFilterBar();
             Filters.Root.style.display = DisplayStyle.None;
             Filters.Picked += Pick;
-            Filters.Closed += () => ShowFilters(false);
+            Filters.Closed += () => { if (Bar == GalleryBar.Over) Step(GalleryBarEvent.VeilTap); else ShowFilters(false); };
             Top.Add(Filters.Root);
             Scroll.Add(Top);
 
@@ -105,6 +131,31 @@ namespace TileStories.Media
             Soon.Add(_soonTitle);
             Soon.Add(_soonLine);
             Scroll.Add(Soon);
+
+            Veil = new VisualElement { name = "veil" };
+            Veil.AddToClassList(Block + "__veil");
+            Veil.style.display = DisplayStyle.None;
+            Veil.RegisterCallback<ClickEvent>(_ => Step(GalleryBarEvent.VeilTap));
+            Root.Add(Veil);
+            Pinned = new VisualElement { name = "pinned" };
+            Pinned.AddToClassList(Block + "__pinned");
+            Pinned.style.display = DisplayStyle.None;
+            Root.Add(Pinned);
+            Scroll.verticalScroller.valueChanged += _ => Step(GalleryBarEvent.Scroll);
+            Density = new VisualElement { name = "density", pickingMode = PickingMode.Ignore };
+            Density.AddToClassList(Block + "__density");
+            for (int i = 0; i < GridDensityRule.Max; i++)
+            {
+                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                dot.AddToClassList(Block + "__density-dot");
+                Density.Add(dot);
+            }
+            Density.style.display = DisplayStyle.None;
+            Root.Add(Density);
+            Grid.AddManipulator(Pinch);
+            Pinch.Began += () => { _pinchFrom = Columns; _densityOff?.Pause(); ShowDensity(Columns); };
+            Pinch.Changed += scale => ShowDensity(GridDensityRule.Columns(_pinchFrom, scale));
+            Pinch.Ended += scale => SetColumns(GridDensityRule.Columns(_pinchFrom, scale));
 
             var kit = media?.Settings?.gallery;
             Columns = media != null && media.State.Columns > 0 ? media.State.Columns : kit != null && kit.columns > 0 ? kit.columns : 2;
@@ -140,6 +191,94 @@ namespace TileStories.Media
             ShowView();
         }
 
+        // The card's preview and video owners for the tiles' motion (AppShell, MD-571: the card never builds the page); the grid redrawn
+        public void UseMotion(ICardPreview preview, ICardVideo video, bool reduceMotion, string poiId)
+        {
+            (_preview, _video, _reduceMotion, _poiId) = (preview, video, reduceMotion, poiId ?? "");
+            Refresh();
+        }
+
+        private void StartMotions()
+        {
+            if (_preview == null && _video == null) return;
+            bool videoGiven = false;
+            foreach (var tile in _tiles)
+            {
+                bool video = tile.Kind == MediaRecordKinds.Video && !videoGiven;
+                videoGiven |= video;
+                _motions.Add(new MediaTileMotion(tile, "gal:" + tile.Record?.id, _poiId, _preview, video ? _video : null, _media?.Settings,
+                    _reduceMotion, "", () => Root.panel != null && Root.resolvedStyle.display != DisplayStyle.None, true));
+            }
+        }
+
+        private void ShowDensity(int columns)
+        {
+            Density.style.display = DisplayStyle.Flex;
+            for (int i = 0; i < Density.childCount; i++) Density[i].EnableInClassList(Block + "__density-dot--on", i < columns);
+        }
+
+        // The pinch's columns: pinned for the session, the grid drawn again and faded in; the dots go DensityShownMs later
+        public void SetColumns(int columns)
+        {
+            ShowDensity(columns);
+            _densityOff?.Pause();
+            _densityOff = Density.schedule.Execute(() => Density.style.display = DisplayStyle.None).StartingIn(DensityShownMs);
+            if (_media != null)
+            {
+                _media.State.Columns = columns;
+                _media.State.ColumnsPinned = true;
+            }
+            if (columns == Columns) return;
+            Columns = columns;
+            Grid.AddToClassList(Block + "__grid--swap");
+            Refresh();
+            Grid.schedule.Execute(() => Grid.RemoveFromClassList(Block + "__grid--swap"));
+        }
+
+        private bool CollapseOn
+        {
+            get
+            {
+                string on = _media?.Settings?.gallery?.collapse ?? "";
+                return (on == "" ? MediaKitDefaults.Collapse : on) == MediaKitDefaults.On;
+            }
+        }
+
+        // One scroll moment or tap through GalleryCollapseRule
+        public void Step(GalleryBarEvent e)
+        {
+            float y = Scroll.scrollOffset.y;
+            var next = GalleryCollapseRule.Next(Bar, CollapseOn, y, _lastY, e);
+            _lastY = y;
+            if (next != Bar) Place(next);
+        }
+
+        private void Place(GalleryBar next)
+        {
+            var was = Bar;
+            Bar = next;
+            if (FiltersOpen && (was == GalleryBar.Open || next != GalleryBar.Over)) ShowFilters(false);
+            if (next == GalleryBar.Open)
+            {
+                Top.Insert(0, Line);
+                Top.Add(Filters.Root);
+                Top.style.minHeight = StyleKeyword.Null;
+                Pinned.RemoveFromClassList(Block + "__pinned--in");
+                Pinned.style.display = DisplayStyle.None;
+            }
+            else if (was == GalleryBar.Open)
+            {
+                Top.style.minHeight = Line.layout.height;
+                Pinned.Add(Line);
+                Pinned.Add(Filters.Root);
+                Pinned.style.display = DisplayStyle.Flex;
+                Pinned.schedule.Execute(() => Pinned.EnableInClassList(Block + "__pinned--in", Bar != GalleryBar.Open));
+            }
+            if (next == GalleryBar.Over) ShowFilters(true);
+            Pinned.EnableInClassList(Block + "__pinned--over", next == GalleryBar.Over);
+            Veil.style.display = next == GalleryBar.Over ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         public void ShowFilters(bool open)
         {
             FiltersOpen = open;
@@ -154,7 +293,9 @@ namespace TileStories.Media
         {
             var kit = _media.Settings.gallery;
             string cta = MediaKindsRule.KindOf(MediaHighlightsRule.Pick(set).FirstOrDefault());
-            Filters.Show(set, filter, time, kit.kinds_order, cta, shown, (kit.periods?.inner_open ?? MediaKitDefaults.PeriodsInnerOpen) != MediaKitDefaults.PeriodsInnerOpen);
+            Filters.Show(set, filter, time, kit.kinds_order, cta, shown, (string.IsNullOrEmpty(kit.periods?.inner_open) ? MediaKitDefaults.PeriodsInnerOpen : kit.periods.inner_open) == "open",
+                string.IsNullOrEmpty(kit.filter_bar_look) ? MediaKitDefaults.FilterBarLook : kit.filter_bar_look,
+                string.IsNullOrEmpty(kit.periods?.look) ? MediaKitDefaults.PeriodsLook : kit.periods.look);
         }
 
         // A pick in the panel: the gallery filters; a new period moves the wall's clock there
@@ -192,12 +333,12 @@ namespace TileStories.Media
             return TimeControlRule.TickWord(time, time.YearsAxis?.stops?.FirstOrDefault(s => s.id == id), lang, AppWords.Audience);
         }
 
-        // The filtered list's records; the highlights' first leads while the filter is All in story order (one reader: MediaHighlightsRule)
+        // The filtered list's records; the gallery's lead (MD-681) leads while the filter is All in story order (one reader: MediaHighlightsRule)
         private List<MediaRecord> Records(MediaSet set, GalleryFilter filter)
         {
             var items = set?.Items ?? new List<MediaRecord>();
             var records = _media.State.List.Select(k => items.FirstOrDefault(r => CarouselRule.KeyOf(r) == k)).Where(r => r != null).ToList();
-            if (GalleryFilterRule.IsAll(filter) && filter.Order == GalleryFilterRule.Story && MediaHighlightsRule.Pick(set).FirstOrDefault() is { } first
+            if (GalleryFilterRule.IsAll(filter) && filter.Order == GalleryFilterRule.Story && MediaHighlightsRule.Lead(set) is { } first
                 && records.Remove(first)) records.Insert(0, first);
             return records;
         }
@@ -215,7 +356,7 @@ namespace TileStories.Media
         {
             ClearTiles();
             Grid.Clear();
-            var shapes = records.Select((r, i) => GalleryTileRule.Shape(MediaKindsRule.KindOf(r), i, Columns, GridLayout.Grid)).ToList();
+            var shapes = GalleryTileRule.Shapes(records.Select(MediaKindsRule.KindOf).ToList(), Columns, GridLayout.Grid);
             bool markOnly = GridDensityRule.MarkOnly(Columns);
             foreach (var row in GalleryTileRule.Rows(shapes, Columns))
             {
@@ -243,6 +384,7 @@ namespace TileStories.Media
                     line.Add(hole);
                 }
             }
+            StartMotions();
         }
 
         private MediaTileView Tile(MediaRecord record, TileShape shape, bool markOnly)
@@ -310,8 +452,10 @@ namespace TileStories.Media
             }
         }
 
+        // The audio row's kind line (MD-282): its length and chapters; a record with no length yet says only its kind
         private static string AudioLine(MediaRecord record)
         {
+            if (record.length <= 0f) return AppWords.Get("md_rail_" + MediaRecordKinds.Audio);
             string length = AudioTimeRule.Format(record.length);
             int chapters = record.chapters?.Count ?? 0;
             return chapters > 0 ? string.Format(AppWords.Get("md_audio_line"), length, chapters) : string.Format(AppWords.Get("md_audio_line_short"), length);
@@ -319,6 +463,8 @@ namespace TileStories.Media
 
         private void ClearTiles()
         {
+            foreach (var motion in _motions) motion.Stop();
+            _motions.Clear();
             foreach (var tile in _tiles)
             {
                 tile.Root.RemoveFromClassList(Block + "__tile--next");

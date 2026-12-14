@@ -120,10 +120,27 @@ namespace TileStories.Card
         // A tap on a bar group: true = a page took it (Media's gallery for the Media family), the jump skipped
         public Func<NavBarRule.Entry, bool> GroupTapped { get; set; }
 
-        public void ShowPage(bool on)
+        // The card's compact strip over a page (MD-677, md-01): the page's family's section Start tile row -- the same painter, its
+        // colours, whole (not its Reveal) -- first in the slot, flush under the buttons (the top strip's foot less TopStripRule.Margin; the band's
+        // cut, made for blocks entering under it, steps aside: md-01, the strip is the head's edge); none when that section starts with
+        // no tile row
+        public VisualElement PageStrip { get; }
+        private readonly TileRowPainter _pageStrip = new(new TileRowOptions());
+
+        public void ShowPage(bool on, string family = null)
         {
+            OpenSectionView start = null;
+            if (on && family != null)
+                foreach (var sheet in Stack.Sheets.All)
+                    if (sheet.Family != null && sheet.Family.Key == family) { start = sheet.Open; break; }
+            bool tiled = start != null && start.StartTiles.style.display == DisplayStyle.Flex;
+            var tiles = start?.StartTileOptions;
+            if (tiled) _pageStrip.Options = new TileRowOptions { Colour = tiles.Colour, Paper = tiles.Paper, Size = tiles.Size, Joint = tiles.Joint };
+            PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
-            PageSlot.style.top = Stack.LandingInset;
+            float strip = TopShade.layout.height;
+            PageSlot.style.paddingTop = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - TopStripRule.Margin;
+            ChromeBand.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
         }
@@ -262,6 +279,13 @@ namespace TileStories.Card
             PageSlot.AddToClassList(PageSlotClass);
             Stack.Scroll.parent.Insert(Stack.Scroll.parent.IndexOf(Stack.Scroll) + 1, PageSlot);
             PageSlot.style.display = DisplayStyle.None;
+            PageStrip = new VisualElement { name = "poi-card-page-strip", pickingMode = PickingMode.Ignore };
+            PageStrip.AddToClassList(OpenSectionView.StartClass + "-tiles");
+            var stripRow = new VisualElement { pickingMode = PickingMode.Ignore };
+            stripRow.AddToClassList(OpenSectionView.StartClass + "-tiles-row");
+            stripRow.AddManipulator(_pageStrip);
+            PageStrip.Add(stripRow);
+            PageSlot.Add(PageStrip);
 
             // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, a small glass DISC with a thin mark inside a whole
             //   touch target (the button); no words: the name (tooltip) comes from CardStrings. No settings here (WP-113: the gear by the search)
@@ -512,12 +536,13 @@ namespace TileStories.Card
             return _barTopAtRest;
         }
 
-        // Whether the piece's head is in the stack's view now (wholly hidden behind the top bars or below the sheet's foot = out)
+        // Whether the piece's head is in the stack's view now (wholly hidden behind the top bars or below the sheet's foot, or a page over
+        // the blocks, = out: the one Azu then stays on the bar's Guide, DC-192)
         public bool HeroPieceHeadInView
         {
             get
             {
-                if (HeroPiece == null || HeroPieceAway || _heroPieceHead == null || !IsOpen || HeroPiece.panel == null || HeroPiece.resolvedStyle.display == DisplayStyle.None) return false;
+                if (HeroPiece == null || HeroPieceAway || PageShown || _heroPieceHead == null || !IsOpen || HeroPiece.panel == null || HeroPiece.resolvedStyle.display == DisplayStyle.None) return false;
                 Rect head = _heroPieceHead.worldBound, view = Stack.Scroll.contentViewport.worldBound;
                 if (float.IsNaN(head.height) || head.height <= 0f) return false;
                 float top = Flow.Shown && !float.IsNaN(Flow.Root.worldBound.yMax) ? Mathf.Max(view.yMin, Flow.Root.worldBound.yMax) : view.yMin;

@@ -508,6 +508,27 @@
       "lab": []
     },
     {
+      "key": "md_gal_title_kind",
+      "owner": "md:gallery",
+      "where": "The panel's Titled sections look (MD-682): the kinds' title.",
+      "cells": [{"key": "en", "value": "Kind"}, {"key": "pt", "value": "Tipo"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_title_when",
+      "owner": "md:gallery",
+      "where": "The panel's Titled sections look (MD-682): the periods' title.",
+      "cells": [{"key": "en", "value": "When"}, {"key": "pt", "value": "Quando"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_title_order",
+      "owner": "md:gallery",
+      "where": "The panel's Titled sections look (MD-682): the order's title.",
+      "cells": [{"key": "en", "value": "Order"}, {"key": "pt", "value": "Ordem"}],
+      "lab": []
+    },
+    {
       "key": "md_order_story",
       "owner": "md:gallery",
       "where": "The panel's order button: the author's order.",

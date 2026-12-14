@@ -3,11 +3,12 @@ using TileStories.Data;
 
 namespace TileStories.Media
 {
-    // A gallery tile's shape (MD-131, MD-282), pure. The big tile (the first, MD-131) spans the full width of a 2-column grid; the next
-    // one stands two tiles tall with the two after it stacked beside it (md-01: the print, no line yet); an audio record is one wide row
-    // (cover, kind line, title, play) while the tiles carry words (a Grid under MarkOnlyFrom columns), and a square with its mark in the
-    // Strip and from MarkOnlyFrom columns up; every other tile is a square. Rows: the grid's rows from the shapes, in order (a big or
-    // wide tile alone; a tall one with up to two squares beside it; squares by the columns). Height: a tile's height for its width.
+    // A gallery tile's shape (MD-131, MD-282, MD-678), pure. The big tile (the first, MD-131) spans the full width of a 2-column grid; an
+    // audio record is one wide row (cover, kind line, title, play) while the tiles carry words (a Grid under MarkOnlyFrom columns), and a
+    // square with its mark in the Strip and from MarkOnlyFrom columns up; every other tile is a square. Shapes: the whole list's shapes --
+    // at 2 columns the first video that starts a row with two squares after it stands two tiles tall, the two stacked beside it (MD-678,
+    // md-01; one tall video, then pairs; the author's order is kept). Rows: the grid's rows from the shapes, in order (a big or wide tile
+    // alone; a tall one with up to two squares beside it; squares by the columns). Height: a tile's height for its width.
     public enum TileShape { Square, Big, Wide, Tall }
 
     public static class GalleryTileRule
@@ -21,8 +22,25 @@ namespace TileStories.Media
             bool grid = layout == GridLayout.Grid;
             if (grid && kind == MediaRecordKinds.Audio && !GridDensityRule.MarkOnly(columns)) return TileShape.Wide;
             if (grid && index == 0 && columns == 2) return TileShape.Big;
-            if (grid && index == 1 && columns == 2) return TileShape.Tall;
             return TileShape.Square;
+        }
+
+        public static List<TileShape> Shapes(IReadOnlyList<string> kinds, int columns, GridLayout layout)
+        {
+            var shapes = new List<TileShape>();
+            for (int i = 0; i < (kinds?.Count ?? 0); i++) shapes.Add(Shape(kinds[i], i, columns, layout));
+            if (layout != GridLayout.Grid || columns != 2) return shapes;
+            for (int i = 0; i < shapes.Count;)
+            {
+                if (shapes[i] != TileShape.Square) { i++; continue; }
+                if (kinds[i] == MediaRecordKinds.Video && i + 2 < shapes.Count && shapes[i + 1] == TileShape.Square && shapes[i + 2] == TileShape.Square)
+                {
+                    shapes[i] = TileShape.Tall;
+                    break;
+                }
+                i += i + 1 < shapes.Count && shapes[i + 1] == TileShape.Square ? 2 : 1;
+            }
+            return shapes;
         }
 
         public static List<List<int>> Rows(IReadOnlyList<TileShape> shapes, int columns)

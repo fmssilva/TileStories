@@ -41,6 +41,9 @@ namespace TileStories.Editor
         // them as named differences): mode, token, Unity's value as the Lab writes it, reason
         private const string CardSheetGlass = "the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family " +
             "glass with V7a: out when the card's restyle moves the sheets onto a material";
+        private const string MediaStage = "MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd)";
+        // A Unity add is a length when it is written in px (mode "": every mode), else a colour of its mode
+        public static TokenKind KindOf(string value) => value != null && value.EndsWith("px") ? TokenKind.Lengths : TokenKind.Colours;
         public static readonly (string mode, string token, string value, string reason)[] UnityAdds =
         {
             ("light", "--ts-family-meta-glass", "#DFDAD0@0.55", CardSheetGlass),
@@ -63,6 +66,11 @@ namespace TileStories.Editor
             ("dark", "--ts-family-community-glass", "#332915@0.7", CardSheetGlass),
             ("light", "--ts-family-navigation-glass", "#DDDEC2@0.55", CardSheetGlass),
             ("dark", "--ts-family-navigation-glass", "#262915@0.7", CardSheetGlass),
+            ("light", "--ts-media-stage", "#E2DACD", MediaStage),
+            ("dark", "--ts-media-stage", "#CEC6B9", MediaStage),
+            ("", "--ts-best-of-height", "212px", "MD-676 the card's Best of mosaic (md-25): its height, the big tile beside two of 102 pt and a gap of 8"),
+            ("", "--ts-wow-height", "150px", "MD-142 the wow block's one wide tile (ly_best_c2)"),
+            ("", "--ts-subrow-dot-chosen", "30px", "MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22)"),
         };
 
         // Replace the asset's values with the table's
@@ -80,9 +88,12 @@ namespace TileStories.Editor
             }
             foreach (var add in UnityAdds)
             {
-                var set = modes.First(m => m.key == add.mode).tokens;
-                if (set.colours.Any(t => t.name == add.token)) throw new ArgumentException("Unity adds " + add.token + ", which the table now holds: drop it from UnityAdds");
-                set.colours.Add(new ThemeToken<Color> { name = add.token, value = Colour(new TokenDef(add.token, TokenKind.Colours, add.value)), note = add.reason });
+                var set = add.mode == "" ? shared : modes.First(m => m.key == add.mode).tokens;
+                if (set.colours.Any(t => t.name == add.token) || set.lengths.Any(t => t.name == add.token))
+                    throw new ArgumentException("Unity adds " + add.token + ", which the table now holds: drop it from UnityAdds");
+                var def = new TokenDef(add.token, KindOf(add.value), add.value);
+                if (def.Kind == TokenKind.Lengths) set.lengths.Add(new ThemeToken<ThemeLength> { name = add.token, value = Length(def), note = add.reason });
+                else set.colours.Add(new ThemeToken<Color> { name = add.token, value = Colour(def), note = add.reason });
             }
             var knobs = table.Knobs.Where(o => o.Knob != "style").Select(o => new ThemeKnobOption
             {

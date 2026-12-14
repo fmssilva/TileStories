@@ -4,8 +4,9 @@ using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
-    // GalleryTileRule (MD-131, MD-282): audio = one wide row at 1-3 columns, a square at 4+ and in the Strip; the first tile is big at
-    // 2 columns, the next tall with two stacked beside it (md-01); every other tile a square; the rows from the shapes.
+    // GalleryTileRule (MD-131, MD-282, MD-678): audio = one wide row at 1-3 columns, a square at 4+ and in the Strip; the first tile is
+    // big at 2 columns; the first video that starts a row with two squares after it stands tall, the two stacked beside it (md-01; one
+    // tall video, then pairs, the author's order kept); every other tile a square; the rows from the shapes.
     [Category("Media")]
     public class GalleryTileRuleTests
     {
@@ -22,10 +23,28 @@ namespace TileStories.Editor.Tests
         public void TheFirstTile_IsBigAtTwoColumns_TheOthersSquare()
         {
             Assert.AreEqual(TileShape.Big, GalleryTileRule.Shape(MediaRecordKinds.Video, 0, 2, GridLayout.Grid));
-            Assert.AreEqual(TileShape.Tall, GalleryTileRule.Shape(MediaRecordKinds.Video, 1, 2, GridLayout.Grid), "md-01: the next stands two tall");
+            Assert.AreEqual(TileShape.Square, GalleryTileRule.Shape(MediaRecordKinds.Video, 1, 2, GridLayout.Grid), "one tile alone is never tall (MD-678: Shapes)");
             Assert.AreEqual(TileShape.Square, GalleryTileRule.Shape(MediaRecordKinds.Video, 2, 2, GridLayout.Grid));
             Assert.AreEqual(TileShape.Square, GalleryTileRule.Shape(MediaRecordKinds.Video, 0, 4, GridLayout.Grid));
             Assert.AreEqual(TileShape.Square, GalleryTileRule.Shape(MediaRecordKinds.Picture, 0, 0, GridLayout.Strip));
+        }
+
+        private static string Of(params string[] kinds) =>
+            string.Join(",", GalleryTileRule.Shapes(kinds, 2, GridLayout.Grid).ConvertAll(x => x.ToString()[0].ToString()));
+
+        // MD-678: the first video starting a row with two squares after it stands tall (S square, B big, T tall, W wide)
+        [Test]
+        public void Shapes_TheFirstVideoStartingARow_WithTwoSquaresAfter_StandsTall_Once()
+        {
+            const string P = MediaRecordKinds.Picture, V = MediaRecordKinds.Video, A = MediaRecordKinds.Audio;
+            Assert.AreEqual("B,T,S,S,S,S", Of(P, V, P, P, P, P), "md-01: the video after the big tile");
+            Assert.AreEqual("B,S,S,T,S,S", Of(P, P, P, V, P, P), "a video further down starts its row: tall, the author's order kept");
+            Assert.AreEqual("B,S,S,T,S,S", Of(P, P, V, V, P, P), "a video second in its pair stays square; the next, starting its row, stands");
+            Assert.AreEqual("B,T,S,S,S,S,S", Of(P, V, P, P, V, P, P), "one tall video, then pairs");
+            Assert.AreEqual("B,S,W,S", Of(P, V, A, P), "no two squares after it: square");
+            Assert.AreEqual("B,S,S", Of(P, P, P), "no video: no tall tile");
+            CollectionAssert.AreEqual(new[] { TileShape.Square, TileShape.Square, TileShape.Square },
+                GalleryTileRule.Shapes(new[] { V, P, P }, 3, GridLayout.Grid), "3 columns: squares only");
         }
 
         [Test]

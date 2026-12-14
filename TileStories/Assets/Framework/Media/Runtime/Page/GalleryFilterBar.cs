@@ -18,6 +18,9 @@ namespace TileStories.Media
     //   - the When block (MD-147/166/185): the era keys (PeriodBarRule.Eras), the points (PeriodBarRule.Points) with their dates under
     //     them, the chosen in accent; a point with a moment (MomentOf) wears the CTA gold and a chevron, and once chosen its second line
     //     shows the moment's zoom stops (open at once when the kit says Open: periods.inner_open);
+    //   - Titled sections (1.2.12 Filter bar look, MD-150/682): the titles Kind / When / Order over the rail, the When block and the foot,
+    //     nothing else changes (the order stays one button in the foot, MD-639); the era keys' layout = 1.2.12 Periods look (header: each
+    //     key over its own points, md-22; tabs);
     //   - the foot (MD-639): the order button stepping Story order -> Oldest first -> Newest first (MD-449), "N shown" and the close
     //     chevron (the Secondary chevron, MD-483).
     // A tap hands the next filter to Picked (the page filters and moves the wall's clock). Plain C#: the page adds Root.
@@ -46,6 +49,8 @@ namespace TileStories.Media
         private readonly List<string> _eras = new();
         private readonly List<TimeStop> _points = new();
         private readonly List<Button> _momentStops = new();
+        private readonly List<TsText> _titles = new();
+        public IReadOnlyList<TsText> Titles => _titles;
         private GalleryFilter _filter = new();
 
         public GalleryFilterBar()
@@ -54,7 +59,7 @@ namespace TileStories.Media
             Root.AddToClassList(Block);
             Foot = new VisualElement { name = "foot" };
             Foot.AddToClassList(Block + "__foot");
-            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = "lines" };
+            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = "order" };
             Order.AddToClassList(Block + "__order");
             Shown = new TsText("", "caption") { name = "shown", pickingMode = PickingMode.Ignore };
             Shown.AddToClassList(Block + "__shown");
@@ -67,10 +72,15 @@ namespace TileStories.Media
         }
 
         // Draw the panel for `set` under `filter`: `ctaKind` the place's highlight kind, `shown` the filtered count
-        public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen)
+        // `look`: the Filter bar look (subrow, titled: MD-682 the titles Kind / When / Order only); `periodsLook`: header (each era key
+        // over its own points, md-22) or tabs
+        public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen,
+            string look = MediaKitDefaults.FilterBarLook, string periodsLook = MediaKitDefaults.PeriodsLook)
         {
             _filter = filter ?? new GalleryFilter();
             Rows?.RemoveFromHierarchy();
+            foreach (var title in _titles) title.RemoveFromHierarchy();
+            _titles.Clear();
             _kinds.Clear();
             _eras.Clear();
             _points.Clear();
@@ -115,6 +125,13 @@ namespace TileStories.Media
                 dot.EnableInClassList(Block + "__stop--open", open);
                 if (open) { chosenMoment = moment; momentStop = stop; }
             }
+            Rows.UseKeyLayout(periodsLook);
+            for (int e = 0; e < _eras.Count; e++)
+            {
+                var era = PeriodBarRule.Era(_eras[e]);
+                Rows.SpanKey(e, _points.Count(p => (set?.Items ?? new List<MediaRecord>()).Any(r => r != null
+                    && GalleryFilterRule.Fits(r, era, time) && GalleryFilterRule.Fits(r, PeriodBarRule.Stop(axis, p.id), time))));
+            }
             Rows.MomentDot = momentDot;
             int chosenDot = _points.FindIndex(s => s.id == chosenStop);
             if (chosenDot < 0 && chosenMoment != null) chosenDot = _points.IndexOf(momentStop);
@@ -122,14 +139,28 @@ namespace TileStories.Media
             if (chosenMoment != null || (innerOpen && momentDot >= 0)) AddMoment(set, time, chosenMoment ?? PeriodBarRule.MomentOf(_points[momentDot], time),
                 momentStop ?? _points[momentDot], axis, lang, audience);
 
+            if (look == "titled")
+            {
+                Title(Rows.SecondRow, 0, "md_gal_title_kind");
+                Title(Rows.SecondRow, Rows.SecondRow.IndexOf(Rows.Periods), "md_gal_title_when");
+                Title(Root, Root.IndexOf(Foot), "md_gal_title_order");
+            }
             Order.Words = AppWords.Get("md_order_" + _filter.Order);
             Shown.text = string.Format(AppWords.Get("md_gal_shown"), shown);
             Rows.RegisterCallback<GeometryChangedEvent>(MeasureFit);
         }
 
+        private void Title(VisualElement into, int at, string key)
+        {
+            var title = new TsText(AppWords.Get(key), "eyebrow") { name = key, pickingMode = PickingMode.Ignore };
+            title.AddToClassList(Block + "__title");
+            into.Insert(at < 0 ? 0 : at, title);
+            _titles.Add(title);
+        }
+
         private bool MomentChosen(TimeHighlight moment) => _filter.Period != null && _filter.Period.zoom == moment.id;
 
-        // The moment's second line: its day and count, its zoom stops as discs (the chosen in accent)
+        // The moment's second line: its day and count, its zoom stops as discs on their track (the chosen in accent; SubRowView.AddInnerDot)
         private void AddMoment(MediaSet set, TimeRule time, TimeHighlight moment, TimeStop stop, string axis, string lang, string audience)
         {
             var stops = moment?.zoom?.stops;
@@ -142,18 +173,8 @@ namespace TileStories.Media
             foreach (var z in stops)
             {
                 string id = z.id;
-                var dot = new Button(() => Pick(PeriodBarRule.Tap(_filter, PeriodBarRule.Moment(moment.id, id)))) { name = "moment-" + id };
-                dot.RemoveFromClassList(Button.ussClassName);
-                dot.AddToClassList(SubRowView.Block + "__stop");
-                dot.EnableInClassList(SubRowView.Block + "__stop--on", id == chosen);
-                var disc = new VisualElement { pickingMode = PickingMode.Ignore };
-                disc.AddToClassList(SubRowView.Block + "__dot");
-                disc.Add(new TsRing());
-                dot.Add(disc);
-                var label = new Label(TimeWords.Ui(z.at, lang)) { pickingMode = PickingMode.Ignore };
-                label.AddToClassList(SubRowView.Block + "__stop-words");
-                dot.Add(label);
-                body.Add(dot);
+                var dot = Rows.AddInnerDot(body, TimeWords.Ui(z.at, lang), id == chosen, () => Pick(PeriodBarRule.Tap(_filter, PeriodBarRule.Moment(moment.id, id))));
+                dot.name = "moment-" + id;
                 _momentStops.Add(dot);
             }
         }
@@ -194,8 +215,7 @@ namespace TileStories.Media
         public static string RailIcon(string kind) => kind switch
         {
             MediaRecordKinds.Picture => "image",
-            MediaRecordKinds.Audio => "headphones",
-            _ => MediaTileView.IconOf(kind) is { Length: > 0 } icon ? icon : "image",
+            _ => MediaTileView.MarkOf(kind) is { Length: > 0 } icon ? icon : "image",
         };
     }
 }

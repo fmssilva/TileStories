@@ -19,7 +19,7 @@ namespace TileStories.Data
     }
 
     // The gallery page (MD-128..134, 147, 248). subrow: the card's Media Sub-row (MD-129); single_opens: a single item opens at once
-    // (MD-131); kinds_order: the kinds in the filter's rail (MD-128); filter_bar_look: subrow · tabs · dark_header (MD-127, 150);
+    // (MD-131); kinds_order: the kinds in the filter's rail (MD-128); filter_bar_look: subrow · titled (MD-127, 150, 682);
     // collapse: the bar collapses on scroll (MD-130); columns: 1-6 (MD-133, 338); world_breaks: the dock heights in pt where the grid
     // gains a column and where it becomes a strip (MD-248; two numbers)
     [Serializable]
@@ -113,8 +113,11 @@ namespace TileStories.Data
         public const string SingleOpens = Off;                 // MD-131
         public static readonly string[] KindsOrder = { MediaRecordKinds.Model, MediaRecordKinds.Panorama, MediaRecordKinds.Animation, "then_now", "picture", MediaRecordKinds.Video, MediaRecordKinds.Audio };  // MD-128
         public const string FilterBarLook = "subrow";          // MD-127
+        public static readonly string[] FilterBarLooks = { "subrow", "titled" };  // MD-150, 682
         public const string PeriodsLook = "header";            // MD-120, 134
+        public static readonly string[] PeriodsLooks = { "header", "tabs" };
         public const string PeriodsInnerOpen = "closed";       // MD-147
+        public static readonly string[] PeriodsInnerOpens = { "closed", "open" };
         public static readonly float[] WorldBreaks = { 400f, 280f };  // MD-248
         public const string Collapse = On;                     // MD-130
         public const int Columns = 2, ColumnsMin = 1, ColumnsMax = 6;  // MD-133, 338

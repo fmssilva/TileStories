@@ -11,7 +11,8 @@ namespace TileStories.Media
     // 3D or 360 through the card's preview owner (its own slot) and, the first time the tile is wholly in view, a TsDemoRing drags across
     // it for 3 s (a dashed arc over a 3D while it runs); the subject follows, then the ring fades and the tile rests where it stopped.
     // Off screen (no part of the tile in its scroll's view, or the sheet hides the blocks) = paused. Still: nothing moves; a 3D or 360
-    // with no cover picture shows its entry view rendered once.
+    // with no cover picture shows its entry view rendered once. In the gallery (`gallery`, MediaTileMotionRule.InGallery): a video
+    // loops, a 3D or 360 turns slowly while any of it is in view (Turn; paused off screen), Reduce Motion = Still.
     public sealed class MediaTileMotion
     {
         public const string ArcClass = "md-tile__arc";
@@ -49,7 +50,7 @@ namespace TileStories.Media
 
         // `key`: the preview slot's (unique per tile); `playing`: the tag's words; `revealed`: the sheet shows the blocks now
         public MediaTileMotion(MediaTileView tile, string key, string poiId, ICardPreview preview, ICardVideo video, MediaKitSettings kit,
-            bool reduceMotion, string playing, Func<bool> revealed)
+            bool reduceMotion, string playing, Func<bool> revealed, bool gallery = false)
         {
             Tile = tile;
             var record = tile.Record;
@@ -59,7 +60,8 @@ namespace TileStories.Media
             _video = video;
             _playing = playing ?? "";
             _revealed = revealed ?? (() => true);
-            var motion = MediaTileMotionRule.Of(Kind, kit, reduceMotion, AnimationOverlay.Painter != null);
+            var motion = gallery ? MediaTileMotionRule.InGallery(Kind, reduceMotion, AnimationOverlay.Painter != null)
+                : MediaTileMotionRule.Of(Kind, kit, reduceMotion, AnimationOverlay.Painter != null);
             // - one loop holds the card's one video player: a video tile given no player stays still
             Motion = motion == MediaTileMotionRule.Motion.Loop && Kind == MediaRecordKinds.Video && video == null ? MediaTileMotionRule.Motion.Still : motion;
             var entry = MediaViewRule.EntryOf(record);
@@ -70,7 +72,7 @@ namespace TileStories.Media
 
             bool turned = Kind == MediaRecordKinds.Model || Kind == MediaRecordKinds.Panorama;
             bool hasCover = !string.IsNullOrEmpty(record?.preview?.image) || (record?.picture?.Count ?? 0) > 0;
-            if (turned && preview != null && !string.IsNullOrEmpty(record?.file) && (Motion == MediaTileMotionRule.Motion.Ring || !hasCover))
+            if (turned && preview != null && !string.IsNullOrEmpty(record?.file) && (Motion == MediaTileMotionRule.Motion.Ring || Motion == MediaTileMotionRule.Motion.Turn || !hasCover))
             {
                 Slot = preview.Request(key, Kind == MediaRecordKinds.Model ? MediaKind.Model : MediaKind.Panorama, record.file);
                 preview.Changed += Render;
@@ -156,6 +158,16 @@ namespace TileStories.Media
                 Render();
                 return;
             }
+            if (Motion == MediaTileMotionRule.Motion.Turn)
+            {
+                Paused = !seen || !IsReady;
+                if (Paused) return;
+                Seconds = Mathf.Max(0f, Seconds) + deltaSeconds;
+                if (Kind == MediaRecordKinds.Model) Turntable = MediaTileMotionRule.Turning(_turnStart, Seconds);
+                else Panorama = MediaTileMotionRule.Panning(_panStart, Seconds, Mathf.Min(Tile.Root.contentRect.width, Tile.Root.contentRect.height));
+                Render();
+                return;
+            }
             if (Rested || !IsReady) { Paused = true; return; }
             if (Seconds < 0f && !whole) { Paused = true; return; }
             Paused = !seen;
@@ -197,7 +209,7 @@ namespace TileStories.Media
         {
             var size = Tile.Root.contentRect.size;
             if (Slot != null && size.x >= 1f && size.y >= 1f) Slot.Resize(Mathf.RoundToInt(size.x), Mathf.RoundToInt(size.y));
-            if (Seconds >= 0f) At(Seconds);
+            if (Seconds >= 0f && Motion == MediaTileMotionRule.Motion.Ring) At(Seconds);
             else
             {
                 var (from, _) = MediaTileMotionRule.PathOf(Kind);
@@ -213,10 +225,10 @@ namespace TileStories.Media
             Arc.style.display = arc > 0f ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // The tile against its scroll's view: any of it seen, all of it seen (no scroll: both); the sheet hiding the blocks: neither
+        // The tile against its scroll's view: any of it seen, all of it seen (no scroll: both); the sheet hiding the blocks: neither (also out of sight under a page over them: the one video player goes to the page's tile)
         private (bool Seen, bool Whole) InView()
         {
-            if (Tile.Root.panel == null || !_revealed()) return (false, false);
+            if (Tile.Root.panel == null || !_revealed() || Tile.Root.resolvedStyle.visibility != Visibility.Visible) return (false, false);
             var scroll = Tile.Root.GetFirstAncestorOfType<ScrollView>();
             if (scroll == null) return (true, true);
             var view = scroll.contentViewport.worldBound;

@@ -66,7 +66,7 @@
 /* The Demo hand's drag form (TsDemoRing, MD-156): a ring of white glass with a dark rim; its place and opacity are DemoHandRule.Drag's */
 .ts-demo-ring {
     border-radius: 50%;
-    border-width: 2px;
+    border-width: var(--ts-chosen-border);
     border-color: var(--ts-chrome-glass-hero);
     background-color: var(--ts-on-scrim);
 }

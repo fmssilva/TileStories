@@ -3,7 +3,7 @@
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
 // pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled), Lock (DC-84), and the item page's
 // On the wall, Compose (the mockup's lymd.js) and Animate (drawn to md-09; MD-578), their animated frames <key>_0..5 (TsAnimatedIcon;
-// MD-137, 341, 626) and To the screen, the pair of On the wall (md-28's head; MD-625).
+// MD-137, 341, 626), To the screen, the pair of On the wall (md-28's head; MD-625), and Order (md-22's foot: down and up arrows).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -112,6 +112,7 @@ namespace TileStories.Services
             ["turn3d"] = "<path d=\"M12 7.5l3.9 2.25v4.5L12 16.5l-3.9-2.25v-4.5z\"/><path d=\"M8.1 9.75L12 12l3.9-2.25M12 12v4.5\"/><path d=\"M4.2 9.2A8.3 8.3 0 0 1 18.2 6\"/><path d=\"M18.6 2.8v3.4h-3.4\"/><path d=\"M19.8 14.8A8.3 8.3 0 0 1 5.8 18\"/><path d=\"M5.4 21.2v-3.4h3.4\"/>",
             ["turnPhone"] = "<rect x=\"8.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.8\"/><path d=\"M11 17.2h2\"/><path d=\"M5.2 8.6a8 8 0 0 0 0 6.8\"/><path d=\"M3.6 13.9l1.6 1.6 1.6-1.6\"/><path d=\"M18.8 15.4a8 8 0 0 0 0-6.8\"/><path d=\"M20.4 10.1l-1.6-1.6-1.6 1.6\"/>",
             ["toScreen"] = "<rect x=\"10.4\" y=\"1.8\" width=\"8.2\" height=\"13\" rx=\"1.8\"/><path d=\"M13.5 4.4h2\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
+            ["order"] = "<path d=\"M8 4v16M4.5 16.5 8 20l3.5-3.5M16 20V4M12.5 7.5 16 4l3.5 3.5\"/>",
         };
 
         public static readonly IReadOnlyDictionary<string, string> Frames = new Dictionary<string, string>

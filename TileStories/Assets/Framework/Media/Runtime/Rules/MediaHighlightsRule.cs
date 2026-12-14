@@ -10,6 +10,8 @@ namespace TileStories.Media
     //                      video, else the first starred highlight of any kind, else the first picture;
     //       top right    = the next starred highlight, else the first 3D, else the first 360, then the first then & now, else the next
     //                      picture; bottom right = the same fallbacks; never a record twice (any record last, so a set of 3+ gives 3).
+    //   - Lead: the gallery's big tile (MD-681) = the first starred highlight of any kind, else the first record (the Best of's own big
+    //     tile stays Pick's).
     //   - Blocks: what the card adds for the set (the place's media.blocks: "" auto · best_of · none). Auto = the Best of, plus at most
     //     one extra wow block (a kind the place has >= 2 of) when the card has <= 6 blocks; a poor place (< 4 media) = a simple strip.
     //   - Tiles: the records a look shows, in order: best_of = Pick; wow = the first 2 of its kind; strip = the whole set.
@@ -51,6 +53,12 @@ namespace TileStories.Media
                 Take(Free(r => r.highlight) ?? Free(r => Is(r, MediaRecordKinds.Model)) ?? Free(r => Is(r, MediaRecordKinds.Panorama))
                     ?? Free(r => Is(r, MediaKindsRule.ThenNow)) ?? Free(r => Is(r, MediaRecordKinds.Picture)) ?? Free(r => true));
             return picked;
+        }
+
+        public static MediaRecord Lead(MediaSet set)
+        {
+            var items = (set?.Items ?? new List<MediaRecord>()).Where(r => r != null).ToList();
+            return items.FirstOrDefault(r => r.highlight) ?? items.FirstOrDefault();
         }
 
         public static List<MediaRecord> Tiles(MediaSet set, string look, string wowKind = "")

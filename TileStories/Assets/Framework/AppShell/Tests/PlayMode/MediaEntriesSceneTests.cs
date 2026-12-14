@@ -16,7 +16,7 @@ namespace TileStories.Tests
 {
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
-    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll); the guide's show of a Best of
+    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll; the card's own page, MD-677); the guide's show of a Best of
     // record (one of its 3 tiles, MD-676) walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best
     // of's motion (MD-156, U-MD12c): the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
     [Category("AppShell")]
@@ -137,10 +137,15 @@ namespace TileStories.Tests
         public IEnumerator ExploreAll_OpensMediasGallery_AsASeeAllEntry()
         {
             yield return OpenCardAtTheBestOf();
+            string here = AppScreens.Router.Here;
+            int rows = AppScreens.Router.List().Count;
             yield return Tap(Look.Q("explore"));
             Assert.IsTrue(Media.IsOpen, "Explore all opens Media");
             Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (MediaEntryRule: SeeAll)");
             Assert.AreEqual(MediaOrigin.Kind.SeeAll, Media.Origin.Way);
+            Assert.AreEqual(here, AppScreens.Router.Here, "MD-677: the gallery is the card's own page, no line on the path");
+            Assert.AreEqual(rows, AppScreens.Router.List().Count);
+            if (Card.Sheet.Flow.Shown) Assert.AreNotEqual(DisplayStyle.Flex, Card.Sheet.Flow.Back.resolvedStyle.display, "the card's down, no back (MD-677)");
             Assert.IsFalse(Card.Sheet.Takeover.IsOpen, "no lightbox any more");
             var page = MediaGalleryMount.Current?.Page;
             Assert.IsNotNull(page, "MD-597 (U-MD4b): the gallery page mounts");
@@ -178,6 +183,9 @@ namespace TileStories.Tests
             yield return Until(() => model.IsReady && pano.IsReady, 10f);
             Assert.IsTrue(model.IsReady && pano.IsReady, "both tiles have their subject through the preview owner");
             Assert.AreEqual(DisplayStyle.Flex, model.Tile.Live.resolvedStyle.display, "the 3D tile shows its model");
+            Color stage = new Color32(0xE2, 0xDA, 0xCD, 0xFF);
+            Assert.AreEqual(stage, model.Tile.Root.resolvedStyle.backgroundColor, "the 3D on the beige stage (MD-679, --ts-media-stage light)");
+            Assert.AreEqual(stage, pano.Tile.Root.resolvedStyle.backgroundColor, "the 360 too");
             yield return Until(() => model.Seconds > 1f, 5f);
             Assert.Greater(model.Seconds, 1f, "the ring started once the tile was wholly in view");
             Assert.AreEqual(model.Seconds, pano.Seconds, 0.2f, "both run together, as the print");

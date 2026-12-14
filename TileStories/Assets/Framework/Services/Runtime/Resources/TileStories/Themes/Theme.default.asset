@@ -801,6 +801,29 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-best-of-height
+      value:
+        value: 212
+        unit: 0
+      role: 
+      state: 1
+      note: 'MD-676 the card''s Best of mosaic (md-25): its height, the big tile
+        beside two of 102 pt and a gap of 8'
+    - name: --ts-wow-height
+      value:
+        value: 150
+        unit: 0
+      role: 
+      state: 1
+      note: MD-142 the wow block's one wide tile (ly_best_c2)
+    - name: --ts-subrow-dot-chosen
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 1
+      note: 'MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over
+        MD-185''s 22)'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -2733,6 +2756,12 @@ MonoBehaviour:
         role: --ts-app-glass
         state: 3
         note: 
+      - name: --ts-media-stage
+        value: {r: 0.8862745, g: 0.85490197, b: 0.8039216, a: 1}
+        role: 
+        state: 1
+        note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
+          the mockup (md-01, ly_gal_s_pd/yd)'
       lengths:
       - name: --ts-live-comet-width
         value:
@@ -4160,6 +4189,12 @@ MonoBehaviour:
         role: --ts-app-glass
         state: 3
         note: 
+      - name: --ts-media-stage
+        value: {r: 0.80784315, g: 0.7764706, b: 0.7254902, a: 1}
+        role: 
+        state: 1
+        note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
+          the mockup (md-01, ly_gal_s_pd/yd)'
       lengths:
       - name: --ts-live-comet-width
         value:

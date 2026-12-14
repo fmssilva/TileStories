@@ -184,6 +184,69 @@ namespace TileStories.Editor.Tests
             Print("umd12c_318_gallery_620");
         }
 
+        // The three 1.2.12 Gallery look rows (U-MD4b p1b step 7; MD-127/150/682, MD-120/134, MD-147) and their 3.1.8 mirrors: each writes
+        // only its own field, one Undo step; the wall's own wins; Reset inherits again
+        [UnityTest]
+        public IEnumerator GalleryLookRows_FilterBarPeriodsSecondLine_OwnField_WallWins_ResetInherits()
+        {
+            var rows = new[] { ("Filter bar look", "gallery.filter_bar_look", "titled", "subrow"), ("Periods look", "gallery.periods.look", "tabs", "header"),
+                ("Periods: second line", "gallery.periods.inner_open", "open", "closed") };
+            foreach (var (label, field, appValue, wallValue) in rows)
+            {
+                yield return Open("app", AppNode);
+                var app = Host.Record(MediaRegistrations.AppMedia);
+                Assert.IsFalse(MediaKitRule.IsSet(app, field), label + ": precondition inherited");
+                int undo = _window.UndoStepsLeft;
+                Pick(label, appValue);
+                app = Host.Record(MediaRegistrations.AppMedia);
+                CollectionAssert.AreEqual(new[] { field }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), label + ": only that field");
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, label + ": one Undo step");
+                Assert.AreEqual(appValue, Value(MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)), field));
+
+                yield return Open("places", WallNode);
+                Pick(label, wallValue);
+                Assert.AreEqual(wallValue, Value(MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)), field), label + ": the wall's own wins");
+                Pick(label, "reset");
+                Assert.AreEqual(appValue, Value(MediaKitRule.Resolve(app, Host.Record(MediaRegistrations.Kit)), field), label + ": Reset, the App tab's again");
+                yield return Open("app", AppNode);
+                Pick(label, "reset");
+                Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, label + ": Reset inherits again");
+            }
+        }
+
+        private static string Value(MediaKitSettings s, string field) => field switch
+        {
+            "gallery.filter_bar_look" => s.gallery.filter_bar_look,
+            "gallery.periods.look" => s.gallery.periods.look,
+            _ => s.gallery.periods.inner_open,
+        };
+
+        [UnityTest, Explicit("print walk: run by name")]
+        public IEnumerator PrintWalk_GalleryLookRows_DarkSkin_DefaultAnd620()
+        {
+            Assert.IsTrue(UnityEditor.EditorGUIUtility.isProSkin, "the developer's dark skin");
+            FoldTo(AppNode);
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 560f));
+            yield return _window.WaitForRepaint();
+            Print("umd4b_1212_looks_default");
+            yield return _window.Resize(620f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 620f));
+            yield return _window.WaitForRepaint();
+            Print("umd4b_1212_looks_620");
+            yield return Open("places", WallNode);
+            FoldTo(WallNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 440f));
+            yield return _window.WaitForRepaint();
+            Print("umd4b_318_looks_default");
+            yield return _window.Resize(620f);
+            yield return _window.WaitForRepaint();
+            Print("umd4b_318_looks_620");
+        }
+
         [UnityTest]
         public IEnumerator CollapseOnScroll_IsOnUntilSet_OneUndoStep_AndResetInheritsAgain()
         {
