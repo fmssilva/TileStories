@@ -20,3 +20,6 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 
 ## MD-L4 (14 dez) — go-plan U-DC29
 - `plans/U-DC/U-DC29_go.md` (DC-328..331): parte 1 o herói até à faixa (dc-03), legendas na coluna, prints tablet/deitado; parte 2 «See it as». O título na fila da cabeça do dc-03 = decidido pelo DC-312 (DC-330), não se constrói.
+
+## MD-L5 (14 dez)
+- DC-331 = (a) termos de kind `interest` (escolha provisória do Arquiteto, DC-332; o dev revê às 10:00): escrito na parte 2 do `U-DC29_go.md`; se mudar, a parte 2 refaz só o passo 1.

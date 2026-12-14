@@ -1,7 +1,7 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..641; next free MD-642; DC next free DC-333). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
-## Status per block (14 Dec, MD-L4)
+## Status per block (14 Dec, MD-L5)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
@@ -18,7 +18,7 @@ Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). P
 | U-AP1 app path (AppShell) | built + committed (U-AP1a 00070d0, U-AP1b 3492475, U-AP1c 2d30a49) | — | Opus · Opus |
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
 | U-MD3b one sheet · skin | built + committed c6a4bc7 (TsSheet dock: head states, ControlRow, progress edge; ornament + World host → U-MD10, MD-599) | — | Opus |
-| U-MD4b gallery · skin | **no go-plan yet** (eras port done fea7f31: gate closed) · switches «Explore all» (MD-597) and the gallery landings · gates U-MD5b and U-MD9b part 2 | next lead round writes it | Opus |
+| U-MD4b gallery · skin | **go-plan ready** `U-MD4b_go.md` (MD-636..641): part 1 the page on the screen (md-01, md-22: row + Field words, tiles + previews, one panel with rail fit, eras/points/second line, order foot, collapse, pinch, 3 look rows; landings CardBar · «Explore all» swap MD-597 · GalleryTile · filtered → All); part 2 the dock (md-02, md-10, md-28) · gate MD-565 closed (MD-598) · gates U-MD5b and U-MD9b part 2 | after U-MD12 (gate: `MediaOrigin.Kind`, `MediaEntryRule`) and U-MD9b part 1 (soft: Checked form); step 0 = U-MD5b step 1 data if not run | Opus · Opus |
 | U-MD5a Timeline · engine | built + committed eed7b66 | — | Sonnet |
 | U-MD5b Timeline · skin | **go-plan ready** `U-MD5b_go.md` (MD-634/635: step 1 dated records on the painting place; `TsTimeline`, `MediaTimelineView`, Stories client) | after U-MD4b (step 1 data may run alone earlier) | Opus |
 | U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
@@ -29,7 +29,7 @@ Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). P
 | U-MD10 World page | gate WC review (MD-276); takes `TsOrnament`/anchor/command rows + World host (MD-599) | after U-MD3b, 6 | Opus |
 | U-MD11 off the wall | packet | after U-MD10 | Sonnet |
 | U-MD12 card + entries | **go-plan ready, refreshed** `U-MD12_go.md` (MD-Q answers in; MD-631: + md-06 Half caption, md-04 panel type) | after U-FX6 (gate MD-603 open) | Opus · Opus |
-| U-DC29 card at rest (dc-03) + «See it as» | **go-plan ready** `../U-DC/U-DC29_go.md` (DC-328..331; U-DC28 name taken) | after U-FX6; part 2 after part 1 (DC-331 home: Architect's nod) | Opus · Opus |
+| U-DC29 card at rest (dc-03) + «See it as» | **go-plan ready** `../U-DC/U-DC29_go.md` (DC-328..331; U-DC28 name taken) | after U-FX6; part 2 after part 1 (DC-331 = (a), Architect's provisional choice, DC-332; dev reviews 10:00) | Opus · Opus |
 | U-MD13 whole wall | packet | after Geo zone | Sonnet |
 | U-MD14 first-time help | gate M5 `GuidanceCatalog` | — | Sonnet |
 | U-MD15 DC round | packet + MD-347/358 | after U-MD10 | Opus |
@@ -65,7 +65,7 @@ Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). P
 - U-MD16a: 351, 380, 403, 404, 409, 410, 411, 413, 423-436 (406/407 data-state only; 414 nothing). U-MD16b: 404 (Linked from), 412, 437-445 (3D click → U-MD8, bar moment → U-MD7).
 - U-MD6b: 226, 247, 272, 281→554, 303 (before_after), 311, 33/390, 405, 475/476/478, 482, 483, 484/485, 488, 489, 511, 530 (merges), 553, 567, 570-572. U-MD7b: 102, 274, 287, 288, 303 (audio_guide), 324, 343, 347, 389, 477, 559, 561, 562, 573. U-MD8b (go-plan): 252, 311, 345, 405 shape, 415, 469 palette, 472 drawing, 479, 485, 494, 497, 574. U-MD9a: 199, 265 (data), 328, 358, 255/265 kit rows, 575, 576; U-MD9b: 255 page, 263, 267, 357.
 - U-MD8a: 12/14/48/56 (live data part), 132, 307, 331, 332, 350, 351, 356, 405 (data), 458, 466-474. U-MD8b: stage, paint, palette, Tour beat, gyro (345), Step in, plan drawing, 405 shape, 415, 252.
-- U-MD4a: 05, 103, 111, 128, 130, 131, 133, 149, 155 (states), 248, 268, 280, 323 (snap/state), 327, 338, 346/352 (range), 348, 368, 446-452. U-MD4b: 107, 120/134/147 rows, 168/184/185/388, 322, 323 timings, 337, 340. Eras: after the port (349/362).
+- U-MD4a: 05, 103, 111, 128, 130, 131, 133, 149, 155 (states), 248, 268, 280, 323 (snap/state), 327, 338, 346/352 (range), 348, 368, 446-452. U-MD4b: 107, 120/134/147 rows, 166/167, 168/184/185/388, 282, 283, 322, 323 timings, 326 landings, 337, 340, 480/481, 597, 636-641; eras ported (349/362 closed by fea7f31).
 - U-MD3a: 164, 191, 194, 226/278/284/301 (place rule), 257/264/266/267 (head state), 311 (sheet), 398-402. U-MD3b: the rest of U-MD3 + 387-393.
 - U-MD2a: 60, 65, 100, 124 (cue ids), 137 (timing), 144/305 (ConfettiRule), 170 (rule only), 2/252/312 (glass roles), 280, 306, 307, 316, 341 (timing), 381-386. U-MD2b: the rest of the U-MD2 packet + 334/335/336/345/285.
 - U-MD1b: 24, 27, 28, 30 (port), 31, 109, 110/317 (KindOf), 111, 114→226, 128/129/131/140/252/274/338 (1.2.12 rows), 141/142/319, 244, 272/281/348 (MediaWhenRule), 273, 302, 303 (dry run), 311, 313, 353, 357 (ro picker), 361 (Resolve), 362-364.
@@ -113,6 +113,12 @@ Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). P
 
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
+
+## Changes 14 Dec · MD-L5 (go-plan U-MD4b; DC-331 (a))
+- Written: `U-MD4b_go.md` (two parts; MD-636..641); `../U-DC/U-DC29_go.md` part 2 now builds DC-331 (a) (DC-332: the Architect's provisional choice, the developer reviews at 10:00; a change redoes step 1 only); packet update «14 Dec · MD-L5» in U-MD4; todos media + detail-card.
+- Order now (one Unity owner): U-FX6 → U-MD12 (1, 2) → U-MD9b part 1 → U-MD4b part 1 → part 2 → U-MD5b / U-MD9b part 2; U-DC29 slots after U-FX6 between Média blocks.
+- Found: the engine already filters by era (`GalleryFilterRule.Fits` + `PeriodBarRule.Era`, fea7f31) but nothing lists the eras for the bar (→ `PeriodBarRule.Eras`); `MediaOrigin` has no Kind yet (U-MD12 adds it); `MediaPageMount` shuts on a gallery level (no gallery page anywhere); the card bar jumps inside one scroll while md-01 shows the gallery inside the card (question 1, MD-638); the three look fields exist in `MediaGallerySettings` without rows; no LivingRoom record has `when` (step 0); md-01's Field says «All · 12» (MD-480) and md-02's «All · 12 · all time · ● 6» (MD-388) → MD-637; md-01's big tile ↗ has no line (question 2).
+- Gates still open: U-MD12 not built (U-MD4b's hard gate); U-MD9b part 1 (soft); U-FX6 holds Unity; the developer's 10:00 review of «Arq 14 dez» (MD-597/483/607) and of DC-331 (a).
 
 ## Changes 14 Dec · MD-L4 (go-plans)
 - Written: `U-MD12_go.md` refreshed (MD-631), `U-MD9b_go.md` (MD-632/633), `U-MD5b_go.md` (MD-634/635), `../U-DC/U-DC29_go.md` (DC-328..331); packet updates «14 Dec · MD-L4» in U-MD5, 9, 12; todos media + detail-card.

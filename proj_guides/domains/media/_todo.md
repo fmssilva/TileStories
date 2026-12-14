@@ -40,3 +40,8 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 ## MD-L4 (14 dez) — go-plans
 - Escritos: `U-MD12_go.md` refrescado (MD-631), `U-MD9b_go.md` (MD-632/633), `U-MD5b_go.md` (MD-634/635), `plans/U-DC/U-DC29_go.md` (DC-328..331; o nome U-DC28 já existia).
 - Portas abertas: U-MD4b sem go-plan (a porta das eras já fechou, fea7f31) → trava U-MD5b e a parte 2 do U-MD9b; U-MD12 depois do U-FX6; U-DC29 depois do U-FX6. Para o Arquiteto: casa dos interesses do «See it as» (DC-331, rec. `TermEntry` kind interest).
+
+## MD-L5 (14 dez) — go-plan U-MD4b
+- Escrito `U-MD4b_go.md` (duas partes; MD-636..641). Os pontos do U-MD2b para o U-MD4b (disco escolhido ~30 pt vs 22 pt, trilho, 2.ª linha, «1755 ⌃», Story order, prints ×2, miniaturas 360 vazias) estão no plano.
+- [Dev, print] Onde fica a galeria no ecrã (MD-638, rec. dentro do cartão como md-01); o ↗ do azulejo grande do md-01 não tem linha (rec. Full do item); Filter bar look só com os 2 looks com print (MD-641).
+- Portas abertas: U-MD12 por construir (porta dura do U-MD4b); U-MD9b parte 1 (porta mole: Checked); U-FX6 segura o Unity; revisão das 10:00 (MD-597/483/607, DC-331 (a)).

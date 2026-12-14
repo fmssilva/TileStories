@@ -1,7 +1,7 @@
 # U-DC29 · The card at rest as dc-03: the hero runs under the guide panel and «See it as» to the tile strip, «See it as» (the lens), the head-row title, the strips · M+M · skin (two rounds)
 Brief for two worker rounds, one file (**Opus · Opus**). Named U-DC29 because U-DC28 is taken (f5e934f, DC-326; DC-328).
 - **Part 1 (the card's skin at rest):** the hero picture runs on under the guide panel and «See it as» and fades at the section's tile strip (dc-03, DC-324); the head-row title checked against AP1c (DC-312: no change, a decided difference); the strips and captions on the 24 pt column (U-FX2 open points); tablet and landscape prints of the media frames.
-- **Part 2 («See it as», DC-04):** the wall's interests (8.2 kind Interest), the lens rule, the chip row under the guide panel, what a lens does to the card, the guide's steps and the ask context; 4.7 rows; draft interests on the LivingRoom.
+- **Part 2 («See it as», DC-04):** the wall's interests (8.2 kind Interest: **DC-331 = (a)**, the Architect's provisional choice of 14 Dec, the developer reviews it at 10:00; DC-332), the lens rule, the chip row under the guide panel, what a lens does to the card, the guide's steps and the ask context; 4.7 rows; draft interests on the LivingRoom.
 
 Read it whole first. Then read:
 - `plans/U-DC_visitar_um_lugar_plano.md` (the domain's Unity plan) and `domains/detail-card/_todo.md` (blocks «Do U-DC26», «Do U-DC27», «U-FX2 (14 dec)», «U-FX4 (14 dec)», «SEE IT AS»);
@@ -9,7 +9,7 @@ Read it whole first. Then read:
 - `plans/AUDIT_maqueta_vs_unity.md` rows 3.1-3.8 (3.7 = «SEE IT AS»);
 - the Lab's lens behaviour, as behaviour only (never the look): `_4.2_TileStories_Lab/lab_src/src/audiences/lenses.js` (`lensOn`, `lensHere`, `fitsLens`, `lensApply`, the click keeping the first core block in place, `stepFits.ok`, the 4.7 rows' help).
 
-Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`; part 2 also `domain-planning` «Options» only if the Architect's answer on the interests' home (question 1) differs from the recommendation.
+Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`; part 2 also `domain-planning` «Options» only if the developer's 10:00 review changes DC-331 (a) (question 1).
 
 **ctx:**
 - `python tools/ctx.py Card --focus Runtime/Sheet Runtime/Rules/Sheet Runtime/Blocks/About Runtime/Navigation Runtime/Data Editor`
@@ -49,7 +49,7 @@ Never a bare ctx on Card or Guide (both over their caps); never raise a cap.
 
 ## Goal · part 2 («See it as», DC-04; index 4.7 `card.see-it-as`, decided)
 - **The wall's interests** (8.2 Languages & Terms, kind Interest; index `words.terms`: «Each term has a Kind; the interests (kind Interest) are the wall's interests, read by 3.3.1, 4.7, 6.1 and 2.6»; unity column `TermEntry`):
-  - `TermKinds.Interest = "interest"` beside `Era`; the interests are `TermEntry` rows of that kind in the wall's terms list (today `eras.json`, WallTime: `TermEntry` already says «the wall's shared vocabulary … eras only for now»); a reader `InterestRule.Of(terms)` beside `EraRule` (rec., DC-331; question 1).
+  - `TermKinds.Interest = "interest"` beside `Era`; the interests are `TermEntry` rows of that kind in the wall's terms list (today `eras.json`, WallTime: `TermEntry` already says «the wall's shared vocabulary … eras only for now»); a reader `InterestRule.Of(terms)` beside `EraRule` (DC-331 (a), the Architect's provisional choice, DC-332; question 1).
   - 8.2 › Interests foldout beside Eras (`EraTermRows` is the precedent): one foldout per interest (EN · PT name, «N tagged on this place»), «+ Add an interest», Remove (index `words.terms.add-an-interest`).
 - **The lens rule** (Services; `ShownRule` is the one reader of `ShownTags`, so the lens is read there): `ShownRule.FitsLens(ShownTags tags, string lens)` = no lens, or no interests on the item (core: always shown), or the item carries the lens. `ShownRule.LensHere(items' tags, interests)` = the interests the open card's blocks (and story rows, steps) carry, in the wall's order. `LensOn(settings, taggedCount)` = settings on and tagged ≥ min.
 - **Card settings** `card.json › lens {on: true, story: true, min: 2}` (the Lab's `D.card.lensCfg`) + 4.7 rows: Lenses (On · Off), On the story page too (Yes · No), Shown from (2 · 3 · 4 tagged), «The wall's interests» (passive line → 8.2). Words of the help: the Lab's 4.7 help text (behaviour words, app-agnostic).
@@ -79,11 +79,12 @@ Never a bare ctx on Card or Guide (both over their caps); never raise a cap.
 - [ ] DC-328 · U-DC29 = the card at rest as dc-03, two rounds: part 1 hero under its followers to the strip, captions on the column, tablet/landscape frame prints; part 2 «See it as»; the name U-DC28 is taken (f5e934f) · líder Média (MD-L4) · U-DC29
 - [ ] DC-329 · DC-324 read with dc-03: the hero picture runs on behind the guide panel and «See it as» to the top of the first section's tile strip and fades into the card's paper; the words and the panel keep their places (head ~387 pt); one owner `HeroRule` · rec. · líder Média (MD-L4) · U-DC29
 - [ ] DC-330 · dc-03's title in the head row at rest is older than AP1c/DC-312 (10 vs 13 Dec): not built; the diff list marks it «decided: DC-312» · rec. · líder Média (MD-L4) · U-DC29
-- [ ] DC-331 · «See it as» home: the interests = `TermEntry` of kind `interest` in the wall's terms (index `words.terms` → `TermEntry`), read by `InterestRule` beside `EraRule`; the lens read by `ShownRule.FitsLens` (the one reader of `ShownTags`); the row = `LensBarView` (Card) on `TsChipRow`/`TsChip`; settings `card.json › lens` (4.7) · rec. (Architect's nod: cross-domain) · líder Média (MD-L4) · U-DC29
+- [ ] DC-331 · «See it as» home: the interests = `TermEntry` of kind `interest` in the wall's terms (index `words.terms` → `TermEntry`), read by `InterestRule` beside `EraRule`; the lens read by `ShownRule.FitsLens` (the one reader of `ShownTags`); the row = `LensBarView` (Card) on `TsChipRow`/`TsChip`; settings `card.json › lens` (4.7) · rec. → (a) adopted provisionally by the Architect 14 Dec (DC-332; the developer reviews at 10:00) · líder Média (MD-L4) · U-DC29
+- [ ] DC-332 · DC-331 = (a), termos de kind `interest` na lista de termos da parede (`TermEntry`, hoje `eras.json` do WallTime), lidos pelo `InterestRule` ao lado do `EraRule`: escolha provisória do Arquiteto (14 dez); o dev revê às 10:00; se mudar, a parte 2 refaz só o passo 1 (onde moram os interesses) e o resto (regra da lente, fila, 4.7) fica · Arquiteto (MD-L5) · U-DC29
 
 ### How the lines land here
 - **Applied, part 1:** DC-324/325 + DC-329 (picture extent and fade), DC-03/296 (scroll kept), DC-318 (bar), DC-326 (strip whole), DC-327 + Arq 14 dez (strips, captions on the column), DC-312/NB-86 + DC-330 (title: no change, printed).
-- **Applied, part 2:** DC-04 (the row after the hero's followers; it filters the whole card), DC-46 (lens in the ask context), DC-331.
+- **Applied, part 2:** DC-04 (the row after the hero's followers; it filters the whole card), DC-46 (lens in the ask context), DC-331 (a) + DC-332 (provisional, the developer reviews at 10:00).
 - **Kept as is:** DC-125 at Half, DC-320, LY ceilings, the panel's content lines.
 - **Later:** onboarding Interests (AppShell), interest routes and markers (Explore, Markers), the 3.3.1 roll-up row.
 
@@ -161,13 +162,13 @@ Never a bare ctx on Card or Guide (both over their caps); never raise a cap.
 - **Part 1:** stop and report when the dc-03 sheet matches on the picture, the five sheets are judged, DC-312 is printed both ways, the captions sit on the column, and the filters are green.
   - The picture's run changes the panel's head position or a card print other than dc-03's picture → stop, report both prints.
 - **Part 2:** stop and report when the row matches dc-03, a lens filters as the walk says, and the filters are green.
-  - The Architect's answer on the interests' home differs from DC-331 → follow it; if it needs a new document family, stop after step 1's plan and report.
+  - DC-331 (a) is the Architect's provisional choice (DC-332): build it. If the developer's 10:00 review picks (b) or (c) before part 2 starts → follow it; if it needs a new document family, stop after step 1's plan and report. If the change arrives after step 1 is built → redo step 1 only (the interests' home and its reader); the lens rule, the row and the 4.7 rows stay.
 
 ## Report
 `round-close`, plus: the ID checklist; the dc-03 sheets (before/after, 4 looks) + diff lists; the fade token value; the DC-312 prints; the caption measures; the lens walk (prints, logs, the anchor y); planted-break evidence; XML paths; learning notes.
 
 ## Open questions (recommendation taken; go on)
-1. **Where the wall's interests live** (part 2). Options: (a) `TermEntry` kind `interest` in the wall's terms (today `eras.json`, WallTime; the index's 8.2 unity column already names `TermEntry`; the file's name is a Time domain clean-up) · (b) a new `interests.json` family in Services (Profile) · (c) the card's glossary `terms.json` (Card; the onboarding and the guide would read the card's file). Rec. (a), DC-331: one 8.2 list with kinds, as decided; every reader (Card, Guide through Card's caller, AppShell) already references WallTime.
+1. **Where the wall's interests live** (part 2). Options: (a) `TermEntry` kind `interest` in the wall's terms (today `eras.json`, WallTime; the index's 8.2 unity column already names `TermEntry`; the file's name is a Time domain clean-up) · (b) a new `interests.json` family in Services (Profile) · (c) the card's glossary `terms.json` (Card; the onboarding and the guide would read the card's file). Rec. (a), DC-331: one 8.2 list with kinds, as decided; every reader (Card, Guide through Card's caller, AppShell) already references WallTime. **Answered 14 Dec: (a), the Architect's provisional choice (DC-332); the developer reviews it at 10:00.** Build (a); a change at 10:00 redoes step 1 only.
 2. The hero's fade length: from the print (rec.) vs a fixed 1/3 of the picture's run.
 3. dc-03's head title (DC-330): not built (rec.: DC-312 is newer) vs the print. If the developer wants the print, it is a reversal of AP1c A: his call.
 4. The chosen chip: the `TsChip` check until the Checked form exists (MD-607; U-MD9b part 1), then the form (rec.) vs waiting for the form.

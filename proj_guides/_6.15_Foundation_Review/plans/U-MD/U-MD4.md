@@ -187,3 +187,8 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD4/` + 
 ## Update 13 Dec · MD-F (binding over «Look source» above)
 - Look reference = the canonical screens in `proj_guides/domains/media/screens/` (one print per screen, `screens.json`): md-01, md-02, md-22. Looks + formats stay linked per screen in `proj_guides/domains/media/_media.md` §1; the old `md2_media/screens/` moved there.
 - Plan home: `proj_guides/domains/media/_media.md` (replaces `plans/U-MD_media_plano.md`, now a pointer).
+
+## Update 14 Dec · MD-L5 (go-plan; binding over this packet where they differ)
+- Go-plan: `U-MD4b_go.md`, two parts: the page on the screen (md-01, md-22) and in the dock (md-02, md-10, md-28). Gate MD-565 closed (MD-598: LY-MD 2b is no longer a gate); hard gate U-MD12 (`MediaOrigin.Kind`, `MediaEntryRule`); soft gate U-MD9b part 1 (Checked «All»); step 0 = `U-MD5b_go.md` step 1 (dated draft records) if not run.
+- Superseded here: the panel hanging under the row (→ MD-481, one panel with the top line); Playful icons-only Grid ‖ Timeline (→ MD-480); «story order» in the Field's words (→ MD-637); the old walk's «notch» and «blue line» (→ MD-481/483). Eras: ported (fea7f31); the bar lists them through `PeriodBarRule.Eras` (new).
+- New lines: MD-636 (split, order), MD-637 (the Field's words per place), MD-638 (the gallery inside the card on the screen; question 1), MD-639 (the panel's foot), MD-640 (gold dots only in the world), MD-641 (Filter bar look = the two printed looks).
