@@ -1,5 +1,5 @@
 # U-MD9b · Animate, the skin: the family and its colour, the Checked form, the Animate page by group, Over the wall, the wall playing in the dock head · M+M · skin (two rounds)
-Brief for two worker rounds, one file (**Opus · Opus**).
+Brief for two worker rounds, one file (**Opus · Opus**). **Refreshed 14 Dec (MD-L5b):** part 1 gains MD-648/666 (the card bar's defaults and the Editor's > 6 warning); MD-669 (Best of in About) and MD-649/650 touch part 2 only through U-MD4b's page and the dock head (read U-MD4b_go's refresh). Nothing else in MD-642..671 lands here.
 - **Part 1 (App tab + card pieces; no page):** the `animate` card family with its colour, the `animate` block kind and its 4.3 rows, the Checked form of Selected (MD-607) with the stand-ins it replaces, «New look…» in 5.1. Runs as soon as Unity is free after U-MD12 (it needs no gallery page).
 - **Part 2 (the page):** step 1 the LivingRoom's draft Animate data; then `AnimatePage` (md-14), Over the wall + Real map, the wall playing (md-29), a screen row → the item page playing. **Runs after U-MD4b** (`AnimatePage` = `MediaGalleryPage` in List view, MD-255: never a second page shell).
 
@@ -44,6 +44,7 @@ Never a bare `ctx.py Media`; never raise a cap.
   - **Unity ahead:** one line per token in `design_review/unity_ahead_tokens.md` and in `ThemeParityTests.UnityAhead` (MD-623 + «Arq 14 dez»).
   - Contrast on the final pixels: bar icon and label ≥ 7:1 in both modes (NB-99); text variant ≥ 4.5:1; icons ≥ 3:1. Fails → stop and report the pixels (never adapt).
   - The bar never shows an empty family (`CardNavModel`): a place with no animation has no Animate entry.
+- **The card bar's defaults** (MD-648, MD-666; the bar is already configurable: 4.2 › Each section › On the bar / Bar Groups + Actions; 1.2.4 Navigation bar; `CardNavBarSettings.icon_color`, `NavBarRule.IconColour`): default Icon colour = Group (check `CardOptions.NavBarIconGroup` is the default: it is today), the Guide lit gold (as built), Animate in `--ts-family-animate`. **New: an Editor notice** on the bar rows when the bar would hold more than 6 entries with the Guide (MD-228): it warns, never blocks (find the bar rows' notice pattern in `editor-rows`; one notice, behaviour words, app-agnostic). Index line: the notice on `card.card-controls.navigation-bar-actions` / Bar Groups.
 - **Block kind `animate`** (MD-575): the card's Animate section = one block of kind `animate` (look List; its page = `AnimatePage` in part 2; until part 2 the block draws nothing and the family stays out of the bar: no empty section). 4.3 Blocks › Animate › Filter (By group (default) · Chips · List ‖ Map) · View (List (default) · Grid): `card:blocks[animate].filter`, `.view`; empty = 1.2.12 › Animate (inherit, as built in U-MD9a; never a second value).
 - **Checked form of Selected** (MD-607, adopted «Arq 14 dez»; MD-629 notes):
   - `TsIconButton` Selected gets a form `Checked` (no 5th state; `ButtonStateRule` keeps 4): icon buttons = a ✓ badge on the disc's top right + the accent ring (md-08, md-23, md-24, md-29); word buttons = ✓ before the word + accent ring on a light face (MD-594, md-22 «All», `ly_ani_map_pl` «Real map»).
@@ -95,6 +96,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - [ ] MD-594, MD-607, MD-629 · the Checked form (part 1).
 - [ ] MD-621, MD-622, MD-623 · U-MD9a (built; MD-623 lands here).
 - [ ] MD-630 · Segmented compact with counts (built U-FX5).
+- [ ] MD-648, MD-666 (verbatim in `media.md`): the card bar's defaults + the > 6 warning (part 1).
 - [ ] Arq 14 dez (media.md line 35) · «cor do Animate = md-14 rgb(147,50,34)» · «MD-607 Checked ✓» (provisional; a change at 10:00 redoes only that part).
 - [ ] NB-99 · bar icons and labels in the section colour, ≥ 7:1.
 - [ ] MD-632 · U-MD9b in two rounds (MD-L4): part 1 (family + colour, block kind, Checked form + stand-ins, «New look…») runs before U-MD4b; part 2 (data step, page, wall playing) after U-MD4b · líder Média (MD-L4) · U-MD9b
@@ -197,7 +199,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 ## Stop condition
 - **Part 1:** stop and report when the family, the Checked form (+ every stand-in sheet), the block kind rows and «New look…» are done and the filters are green.
   - The family colour fails contrast in a look → stop, report the pixels and the four values tried.
-  - A 6th bar entry does not fit at 390 pt without changing the bar's look → stop, print, ask (no adaptation).
+  - More than 6 entries with the Guide: the Editor warns (MD-666), the runtime does not change. If the 6 entries (5 families + Guide) do not fit at 390 pt without changing the bar's look → stop, print, ask (no adaptation).
 - **Part 2:** stop and report when md-14 and md-29 sheets are judged, the walk is all yes or named, and the filters are green.
   - Started before U-MD4b is committed = wrong order: stop.
   - Playing a wall animation needs a Wall change beyond calling `EffectDirector.Told` → stop, report.

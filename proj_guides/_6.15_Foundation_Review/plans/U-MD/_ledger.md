@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..641; next free MD-642; DC next free DC-333). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..671; next free MD-672; DC next free DC-359). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (14 Dec, MD-L5)
 | Block | Status | Brief / next | Model |
@@ -18,7 +18,7 @@ Law: `decisions/media.md` (MD-01..641; next free MD-642; DC next free DC-333). P
 | U-AP1 app path (AppShell) | built + committed (U-AP1a 00070d0, U-AP1b 3492475, U-AP1c 2d30a49) | — | Opus · Opus |
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
 | U-MD3b one sheet · skin | built + committed c6a4bc7 (TsSheet dock: head states, ControlRow, progress edge; ornament + World host → U-MD10, MD-599) | — | Opus |
-| U-MD4b gallery · skin | **go-plan ready** `U-MD4b_go.md` (MD-636..641): part 1 the page on the screen (md-01, md-22: row + Field words, tiles + previews, one panel with rail fit, eras/points/second line, order foot, collapse, pinch, 3 look rows; landings CardBar · «Explore all» swap MD-597 · GalleryTile · filtered → All); part 2 the dock (md-02, md-10, md-28) · gate MD-565 closed (MD-598) · gates U-MD5b and U-MD9b part 2 | after U-MD12 (gate: `MediaOrigin.Kind`, `MediaEntryRule`) and U-MD9b part 1 (soft: Checked form); step 0 = U-MD5b step 1 data if not run | Opus · Opus |
+| U-MD4b gallery · skin | **go-plan ready** `U-MD4b_go.md` (MD-636..641): part 1 the page on the screen (md-01, md-22: row + Field words, tiles + previews, one panel with rail fit, eras/points/second line, order foot, collapse, pinch, 3 look rows; landings CardBar · «Explore all» swap MD-597 · GalleryTile · filtered → All); part 2 the dock (md-02, md-10, md-28) · gate MD-565 closed (MD-598) · gates U-MD5b and U-MD9b part 2 | after U-MD12 (gate: `MediaOrigin.Kind`, `MediaEntryRule`, `MediaTileView`) and U-MD9b part 1 (soft: Checked form); step 0 = U-MD5b step 1 data if not run; refreshed MD-L5b (MD-649/650/659/660/667/669/670) | Opus · Opus |
 | U-MD5a Timeline · engine | built + committed eed7b66 | — | Sonnet |
 | U-MD5b Timeline · skin | **go-plan ready** `U-MD5b_go.md` (MD-634/635: step 1 dated records on the painting place; `TsTimeline`, `MediaTimelineView`, Stories client) | after U-MD4b (step 1 data may run alone earlier) | Opus |
 | U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
@@ -113,6 +113,12 @@ Law: `decisions/media.md` (MD-01..641; next free MD-642; DC next free DC-333). P
 
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
+
+## Changes 14 Dec · MD-L5b (refresh after the MD-Q answers + MD21)
+- `U-MD4b_go.md` refreshed: MD-649 (second lines = the Sub-row's DC-82 design, over md-22 and over «MD-483 follows the print»), MD-650 (thin head + 6 pt, content at 66 pt, every dock tab), MD-659/660 (cover 0:05 once `cover_at` exists; preview 3-6 s), MD-667/671 (`TsShowFrame` only for the Guide's show of a tile), MD-669 (‹ from «Explore all» back to About), MD-670/654 (screen ↔ wall as last chosen; `ColumnsPinned` stays one field until the prefs block); `MediaTileView` = U-MD12's, extended (Arq 14 dez).
+- `U-MD9b_go.md` part 1 refreshed: MD-648/666 (bar defaults; the Editor warns above 6 entries with the Guide, never blocks).
+- New blocks needed (no go-plan yet): **prefs** (MD-643/651..654, MD-670 `place.last`; Services «prefs» slice + registry; waits ST1 / MD-668) · **cover** (MD-645/659..661, MD-670 0:05: `preview.cover_at`, `path[]`, `start_at`, 5.1 rows; after U-MD4b) · **resume** (MD-646/662/670: «Continue?» card, `ts.media.resume.<id>` slice, 1.2.12 › Ask to continue; video, audio, animation, 3D tour, 360 tour) · **360 plan** (MD-642/644/655..657: Plan button, the author's plans, `media.plans[]`, `panorama.on_plan`; MD-642 names it U-MD10b) · **points look** (MD-647/663..665/667: one numbered disc in the part colour, regions in every kind, `points_look`; waits MD-671). MD-658 = App tab, later. MD-668 = ST1 (Settings lead).
+- MD-667 cites DC-160/DC-213 for the camera frame; the frame's line is DC-200 (`TsShowFrame`, MD-121): wrong-ID slip, for the Architect to correct.
 
 ## Changes 14 Dec · MD-L5 (go-plan U-MD4b; DC-331 (a))
 - Written: `U-MD4b_go.md` (two parts; MD-636..641); `../U-DC/U-DC29_go.md` part 2 now builds DC-331 (a) (DC-332: the Architect's provisional choice, the developer reviews at 10:00; a change redoes step 1 only); packet update «14 Dec · MD-L5» in U-MD4; todos media + detail-card.
