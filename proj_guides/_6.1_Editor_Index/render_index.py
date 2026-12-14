@@ -718,16 +718,19 @@ def scan_sources():
                 covered.update(re.findall(r'"([^"]+)"', m.group(2)))
             rows.update(m.group(1) for m in EDITOR_ROW.finditer(text))
             rows.update(const_rows(text))
+            drawers.update(const_rows(text, EDITOR_PART_EXPR))
     return drawers, covered, rows, files
 
 
 CONST_DECL = re.compile(r'const\s+string\s+([^;]+);')
 EDITOR_ROW_EXPR = re.compile(r'\[EditorRow\(\s*([^)"]*?[A-Za-z_][^)]*?)\s*\)\]')
+EDITOR_PART_EXPR = re.compile(r'\[EditorPart\(\s*([A-Za-z_][\w.]*)\s*[,)]')
 
 
-def const_rows(text):
-    """[EditorRow(Name)] / [EditorRow(Name + ".x")] over the file's own `const string` declarations (WorldRows' row ids): each resolved
-    by joining its literals and constants; an expression it cannot resolve (a method call) is left out, as before"""
+def const_rows(text, pattern=EDITOR_ROW_EXPR):
+    """[EditorRow(Name)] / [EditorRow(Name + ".x")] (or, with EDITOR_PART_EXPR, [EditorPart(PartId)]) over the file's own `const string`
+    declarations (WorldRows' row ids, EraTermRows' part id): each resolved by joining its literals and constants; an expression it
+    cannot resolve (a method call) is left out"""
     consts = {}
     for m in CONST_DECL.finditer(text):
         for part in re.split(r',(?=\s*\w+\s*=)', m.group(1)):
@@ -750,7 +753,7 @@ def const_rows(text):
         return out
 
     found = set()
-    for m in EDITOR_ROW_EXPR.finditer(text):
+    for m in pattern.finditer(text):
         v = value(m.group(1))
         if v:
             found.add(v)

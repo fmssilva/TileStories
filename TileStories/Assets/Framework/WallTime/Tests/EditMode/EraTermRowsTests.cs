@@ -8,7 +8,8 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
-    // 8.2 Terms > Eras in the real POI Editor window, on the shipped wall's copy: the eras of eras.json as an accordion, each Name
+    // 8.2 Terms > Eras in the real POI Editor window, on the shipped wall's copy: the eras under their own "Eras" foldout beside
+    // Glossary (TI-12), the eras of eras.json as an accordion, each Name
     // typed into the scope's language cell, From and To typed, + Add an era (it starts where the last ends) and Remove, each one real
     // input, one Undo step, the wall unsaved (EraTermRows).
     [Category("WallTime")]
@@ -20,6 +21,8 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
+            EditorPartContext.FoldoutProbe = null;
+            EditorPartContext.InlineProbe = null;
             foreach (string key in Opened) EditorPartContext.SetOpen(EraTermRows.PartId, key, false);
             _window?.Close();
             _window = null;
@@ -53,6 +56,28 @@ namespace TileStories.Editor.Tests
         {
             _window.Click(probe);
             yield return _window.WaitForRepaint();
+        }
+
+        [UnityTest]
+        public IEnumerator TheEras_SitUnderTheirOwnErasFoldout_ClosedItHidesTheList()
+        {
+            var foldouts = new System.Collections.Generic.List<(string Part, string Title)>();
+            var inline = new System.Collections.Generic.List<string>();
+            EditorPartContext.FoldoutProbe = (part, title) => foldouts.Add((part, title));
+            EditorPartContext.InlineProbe = part => inline.Add(part);
+            bool ListShown() => _window.ScreenRects.Keys.Any(k => k.StartsWith(EraTermRows.Probe + "|"));
+
+            EditorPartContext.SetOpen(EraTermRows.PartId, null, false);
+            yield return Open();
+            Assert.Contains((EraTermRows.PartId, "Eras"), foldouts, "precondition: 8.2 drew the eras' part");
+            CollectionAssert.DoesNotContain(inline, EraTermRows.PartId, "the eras are not drawn as 8.2's own body");
+            Assert.IsFalse(ListShown(), "closed, the heading hides the eras and + Add an era");
+
+            EditorPartContext.SetOpen(EraTermRows.PartId, null, true);
+            yield return _window.WaitForRepaint();
+            _window.ScreenRects.Clear();
+            _window.PaintNow();
+            Assert.IsTrue(ListShown(), "open, the eras and + Add an era show under it");
         }
 
         [UnityTest]

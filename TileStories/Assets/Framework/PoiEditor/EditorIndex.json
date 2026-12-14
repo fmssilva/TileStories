@@ -17468,8 +17468,7 @@
        "id": "w2:eras",
        "name": "Eras",
        "status": "decided",
-       "lab": [],
-       "inline": true
+       "lab": []
       }
      ],
      "rows": [
@@ -17533,7 +17532,7 @@
        "kind": "list",
        "status": "decided",
        "owner": "time",
-       "data": "D.wall.terms",
+       "data": "eras.json › terms",
        "part": "w2:eras",
        "help": "The wall's eras, each a span of years (the gallery's period keys, a media's or a place's When): an accordion, each Name, Short name, From and To; Remove; + Add an era. Problems (a date that does not read, an end before its start, two eras sharing a year) show as a warning.",
        "cell": "none",
@@ -17575,7 +17574,14 @@
        "part": "w2:eras",
        "help": "The year the era starts, inside it (a year, a decade like 1580s, c. 1500). Empty: no start, it runs back for ever.",
        "cell": "none",
-       "default": ""
+       "default": "",
+       "note": "Free text (a year, a decade like 1580s, c. 1500), empty = open; EraRule reads it; no options.",
+       "range": {
+        "min": 1000,
+        "max": 2100,
+        "step": 1,
+        "unit": "year"
+       }
       },
       {
        "id": "words.terms.an-era-s-to",
@@ -17587,7 +17593,14 @@
        "part": "w2:eras",
        "help": "The year the era ends, outside it: the next era starts here. Empty: no end, it runs on to today.",
        "cell": "none",
-       "default": ""
+       "default": "",
+       "note": "Free text (a year, a decade like 1580s, c. 1500), empty = open; EraRule reads it; no options.",
+       "range": {
+        "min": 1000,
+        "max": 2100,
+        "step": 1,
+        "unit": "year"
+       }
       },
       {
        "id": "words.terms.add-an-era",
@@ -19889,9 +19902,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 939,
+  "rows": 944,
   "rowsAddedFromLog": 96,
-  "decided": 835,
+  "decided": 840,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

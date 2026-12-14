@@ -14,6 +14,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] TI-09 · Média lê eras: `when` com `era` = o seu intervalo (fim aberto = este ano; início aberto = só o fim); um período «era» da galeria (`PeriodBarRule.Era`) serve os registos com essa era ou com data própria dentro dela; a pele é do U-MD4b · decidido · U-TI-ERA · líder Média, U-MD4b
 - [ ] TI-10 · Editor 8.2 Terms › Eras (parte `w2:eras`): acordeão no sítio, Nome e Nome curto (célula da língua do alvo), From, To, Remove, + Add an era (começa onde a última acaba); a chave nunca se mostra · decidido · U-TI-ERA (14 dez; Arquiteto Q3) · —
 - [ ] TI-11 · As eras vivem em `eras.json`, família própria `eras` (WallTime, versão 1): `terms.json` já é a família de nós de config `terms` (glossário + `synonym_groups`) e o registo recusa dois donos de um caminho; sem campo novo em `WallConfigData` (`.clinerules/10-structure.md`), sem versão nova de `terms.json`. Bloco futuro «terms.json → família de registo» pode juntá-los · decidido · U-TI-ERA (14 dez; Arquiteto) · —
+- [ ] TI-12 · Editor 8.2 Terms: as eras têm o seu próprio título, o desdobrável «Eras» ao lado de «Glossary» (parte `w2:eras` deixa de ser `inline`; fechado esconde a lista e o «+ Add an era»); o índice já recusava dois inline no 8.2 · decidido · U-FX3 (14 dez; Arquiteto Q1a) · —
 
 ## Rejeitado / substituído
 

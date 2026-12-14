@@ -8,12 +8,12 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
-    // U-TI-ERA print walk (visual-check: the window's own pixels via GUIView.GrabPixels; run by name only): 8.2 Terms > Eras
+    // 8.2 Terms > Eras print walk, run by name only (visual-check: the window's own pixels via GUIView.GrabPixels)
     [Category("WallTime")]
     public class EraEditorPrints
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string PrintFolder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/U-TI-ERA");
+        private static readonly string PrintFolder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/U-FX3");
         private PoiEditorWindowHost _window;
 
         [TearDown]
@@ -29,6 +29,13 @@ namespace TileStories.Editor.Tests
         public IEnumerator PrintWalk_Eras()
         {
             string skin = UnityEditor.EditorGUIUtility.isProSkin ? "dark" : "light";
+            EditorPartContext.SetOpen(EraTermRows.PartId, null, false);
+            _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "words");
+            yield return _window.WaitForRepaint();
+            yield return _window.Resize(900f);
+            Print("eras_heading_closed_" + skin + "_900");
+            _window.Close();
             EditorPartContext.SetOpen(EraTermRows.PartId, null, true);
             EditorPartContext.SetOpen(EraTermRows.PartId, "er_manueline", true);
             _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");

@@ -65,8 +65,14 @@ namespace TileStories.Editor.Tests
         {
             var result = WallDataBaker.Bake(TestPaths.WallData, TestPaths.Wall, Out);
             Assert.IsFalse(result.Refused);
-            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path, WallTimeRegistrations.Eras.Path, "geo.json", "app/screens.json", "app/feedback.json" }, result.RecordFiles,
-                "the wall's time, its eras, its georeference (M4), the app's screens (Start's picture) and the app's feedback record (M13: the exit and context questions): its record families with a file");
+            var media = Directory.GetFiles(Path.Combine(TestPaths.WallData, WallRegistrations.Media.Path), "*.json")
+                .Select(p => WallRegistrations.Media.Path + "/" + Path.GetFileName(p)).OrderBy(k => k, StringComparer.Ordinal).ToList();
+            Assert.GreaterOrEqual(media.Count, 5, "precondition: the LivingRoom's media records were read");
+            CollectionAssert.AreEqual(media.Concat(new[] { WallTimeRegistrations.Time.Path, WallTimeRegistrations.Eras.Path, "geo.json", "app/screens.json", "app/feedback.json" }), result.RecordFiles,
+                "the wall's media records (its own folder), its time, its eras, its georeference (M4), the app's screens (Start's picture) and the app's feedback record (M13: the exit and context questions): its record families with a file");
+            CollectionAssert.AreEqual(media.Select(k => Path.GetFileNameWithoutExtension(k)),
+                WallDataSources.ItemIds(File.ReadAllText(Path.Combine(Out, WallDataSources.ItemsListOf(WallRegistrations.Media.Path)))),
+                "a folder of records also gets its list of ids, read as the device reads it (a device cannot list a folder)");
             string authored = File.ReadAllText(Path.Combine(TestPaths.WallData, WallTimeRegistrations.Time.Path));
             string baked = File.ReadAllText(Path.Combine(Out, WallTimeRegistrations.Time.Path));
             Assert.AreEqual(JsonTree.Parse(authored).ToCompact(), baked, "the authored document without its white space");

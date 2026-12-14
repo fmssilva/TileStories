@@ -5907,6 +5907,7 @@
     "Paço da Ribeira"
   ],
   "status_level_key": "lost",
+  "status_pct": 100.0,
   "summary": [
     {
       "key": "en",
@@ -6008,6 +6009,5 @@
         ]
       }
     ]
-  },
-  "status_pct": 100.0
+  }
 }
