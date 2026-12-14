@@ -71,7 +71,7 @@ namespace TileStories.Services
         public override bool ContainsPoint(Vector2 localPoint) =>
             localPoint.x >= -_slop.x && localPoint.x <= layout.width + _slop.x && localPoint.y >= -_slop.y && localPoint.y <= layout.height + _slop.y;
 
-        [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && value == "play"; } }
+        [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && (value == "play" || value == "pause"); } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
         [UxmlAttribute] public string Context { get => ClassListContains(Block + "--in-field") ? "field" : "chrome"; set => EnableInClassList(Block + "--in-field", value == "field"); }

@@ -49,7 +49,7 @@ namespace TileStories.Tests
                 id = "m_audio", kind = MediaRecordKinds.Audio, file = "audio/guide_paco_en.mp3", name = "The Palace Yard", length = 191,
                 transcript = "audio/guide_paco_en.vtt", preview = new MediaPreview { image = "images/paco_gallery_2.jpg" },
                 chapters = new List<MediaChapter> { Chapter(0, "The palace on the water"), Chapter(19, "The king moves down"), Chapter(90, "The earthquake") },
-                credit = En("Read by Ryan \u00b7 TileStories"), when = new List<TimeTag> { new TimeTag { from = "1580", to = "1589" } },
+                credit = En("Read by Ryan \u00b7 TileStories"), when = new List<TimeTag> { new TimeTag { from = "1580s" } },
                 world = new MediaWorld { verb = MediaWorldVerbs.Fit },
             };
             var image = new MediaRecord
@@ -186,13 +186,19 @@ namespace TileStories.Tests
             Assert.AreEqual("speed back_10 play forward_10 words", string.Join(" ", ItemPage.Keys.Keys), "md-04: Words, never CC (MD-288)");
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Transcript.resolvedStyle.display, "the transcript shows with Words on");
             yield return Play();
+            // - md-04: the lines said so far show (the later ones wait): chapter 2 past its fourth line, then back to its third
+            ItemPage.Playback.Seek(40f);
+            yield return Frames(4);
             var third = ItemPage.Panel.Lines[2];
             third.GetFirstAncestorOfType<ScrollView>().ScrollTo(third);
             yield return Frames(2);
             yield return Tap(third);
             yield return Frames(4);
-            Assert.AreEqual(13.33f, ItemPage.Playback.Position, 1f, "a tap on the third line seeks to its start (0:13)");
+            Assert.AreEqual(34.0f, ItemPage.Playback.Position, 1f, "a tap on the third line seeks to its start (0:34)");
             Assert.AreEqual(2, ItemPage.Panel.LitLine, "and that line lights");
+            Assert.IsTrue(ItemPage.Panel.Lines.Take(3).All(l => l.resolvedStyle.display == DisplayStyle.Flex), "the lines up to the lit one show");
+            Assert.Greater(ItemPage.Panel.Lines.Count, 3, "precondition: chapter 2 has more lines");
+            Assert.IsTrue(ItemPage.Panel.Lines.Skip(3).All(l => l.resolvedStyle.display == DisplayStyle.None), "the later ones wait (md-04)");
             yield return Tap(Page.Q("key-words"));
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.Transcript.resolvedStyle.display, "Words off hides the transcript");
         }
@@ -284,7 +290,7 @@ namespace TileStories.Tests
             yield return Close();
             yield return Open("m_audio", null, true);
             yield return Play();
-            ItemPage.Playback.Seek(26f);
+            ItemPage.Playback.Seek(35f);
             yield return Seconds(1.2f);
             yield return Print("md-04");
             Media.Close();

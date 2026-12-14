@@ -90,6 +90,8 @@
 /* md-23: the five labels share one row: a label's own side margins go, the row's free room parts them */
 .md-page--full .md-page__commands .ts-ibtn__label { margin-left: 0; margin-right: 0; }
 .md-page--full .md-page__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+/* a time kind's Full: one row, 1x <10 play 10> CC + Full; Compose and On the wall come back on leaving Full (U-MD7c) */
+.md-page--full .md-page__slot--off-full { display: none; }
 #md-item.md-page--full > .md-page__head { position: absolute; left: var(--md-side); right: var(--md-side); top: var(--md-side); overflow: hidden; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .md-page--bare .md-page__head, .md-page--bare .md-page__commands, .md-page--bare .md-page__itembar { opacity: 0; }
 .md-page--bare .md-page__full-up { display: flex; }
@@ -103,7 +105,6 @@
 .md-page__kinds--time { justify-content: space-between; }
 /* a time key that is on (CC, Words): the chosen look, the accent's ring on its light fill (md-03, md-04) */
 .ts-btn--outline.md-page__key--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.md-page__key--on > .ts-btn__words, .md-page__key--on > .ts-icon { color: var(--ts-accent-text); }
 .md-page__key { flex-shrink: 0; }
 .md-video, .md-audio { overflow: hidden; background-color: var(--ts-video-letterbox); }
 .md-video__poster, .md-video__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }

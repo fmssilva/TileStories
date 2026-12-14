@@ -37,6 +37,7 @@ namespace TileStories.Media
         public TsText TranscriptHeading { get; }
         public List<TsText> Lines { get; } = new();
         public int LitLine { get; private set; } = -1;
+        private bool _follow;
         public VisualElement Animations { get; }
         public TsText AnimationsTitle { get; }
         public List<TsListRow> AnimationRows { get; } = new();
@@ -198,6 +199,12 @@ namespace TileStories.Media
             }
         }
 
+        // The lines said so far (md-04): the chapter's lines up to `last` show, the later ones wait (-1: none yet)
+        public void ShowLinesTo(int last)
+        {
+            for (int i = 0; i < Lines.Count; i++) Lines[i].style.display = i <= last ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         // Light line `index` (-1: none): the read-along lights it whole on its band (md-04)
         public void LightLine(int index)
         {
@@ -209,9 +216,21 @@ namespace TileStories.Media
                     TsReadAlong.Of(Lines[LitLine])?.Clear();
                 }
                 LitLine = index;
-                if (index >= 0 && index < Lines.Count) Lines[index].AddToClassList(Block + "__line--lit");
+                if (index >= 0 && index < Lines.Count)
+                {
+                    Lines[index].AddToClassList(Block + "__line--lit");
+                    _follow = true;
+                }
             }
             if (index < 0 || index >= Lines.Count) return;
+            // - the lit line in sight (md-04): once per new line, when laid out, the panel follows it down if it falls under the fold
+            var lit = Lines[index];
+            float bottom = lit.worldBound.yMax, fold = Scroll.contentViewport.worldBound.yMax;
+            if (_follow && lit.panel != null && !float.IsNaN(bottom) && lit.layout.height > 0f)
+            {
+                _follow = false;
+                if (bottom > fold) Scroll.scrollOffset += new Vector2(0f, bottom - fold);
+            }
             var along = TsReadAlong.On(Lines[index]);
             if (along == null) return;
             along.Mode = ReadAlongBandRule.Mode.Sentence;

@@ -101,7 +101,7 @@ namespace TileStories.Media
         public void BuildRow(VisualElement row)
         {
             row.Clear();
-            PlayKey = new TsIconButton("pause", "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play") };
+            PlayKey = new TsIconButton("pause", "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
             PlayKey.AddToClassList(MediaItemPage.Block + "__key");
             row.Add(PlayKey);
             Progress = new TsSlider("", 0f) { name = "progress", ValueHidden = true };

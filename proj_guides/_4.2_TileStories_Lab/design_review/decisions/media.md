@@ -622,3 +622,5 @@ Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a q
 - [ ] MD-592 · O movimento audio_guide (MD-303) escreve o título EN do bloco no `name` do registo; um lugar mais tarde com o mesmo clip completa o registo e mantém a sua linha no plano · Arquiteto (U-MD7b Q11) · U-MD7b
 - [ ] MD-593 · O disco do Effect mostra `preview.image`, senão um material; o vídeo flutuante (`FloatingVideo`, camada das páginas, canto de cima à direita sob a pesquisa) é opção e começa desligado · Arquiteto (U-MD7b Q12/Q15) · U-MD7b
 - [ ] MD-594 · Uma tecla do tempo ligada (CC, Words) usa o aspeto escolhido da maqueta (anel no acento, fundo claro, ✓ antes da palavra), classe da página `md-page__key--on` · U-MD7b (folhas md-03/04) · U-MD7b
+- [ ] MD-595 · Full de um tipo do tempo: uma linha, 1x ‹10 ▶ 10› CC + Full; Compose e On the wall voltam ao sair do Full · Arquiteto (U-MD7b Q1 → U-MD7c) · U-MD7c
+- [ ] MD-596 · A transcrição mostra as linhas do capítulo até à acesa (as seguintes esperam) e o painel segue a linha acesa quando ela passa a dobra (md-04) · U-MD7c · U-MD7c

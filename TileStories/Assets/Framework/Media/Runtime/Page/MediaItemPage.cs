@@ -270,10 +270,14 @@ namespace TileStories.Media
                 Panel.ShowTranscript(transcript, title, name, _cues.Where(c => c.Start >= start - 0.01f && c.Start < end).ToList());
             }
             if (!transcript) return;
-            int lit = -1;
+            int lit = -1, said = -1;
             var lines = _cues.Where(c => c.Start >= start - 0.01f && c.Start < end).ToList();
             for (int i = 0; i < lines.Count; i++)
+            {
+                if (now >= lines[i].Start - 0.01f) said = i;
                 if (now >= lines[i].Start && now < lines[i].End) lit = i;
+            }
+            Panel.ShowLinesTo(said);
             Panel.LightLine(lit);
         }
 
@@ -507,12 +511,9 @@ namespace TileStories.Media
             // - the head floats over the picture in Full (drawn after the page), back in the flow above it otherwise
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
             foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full) s.Strong = IsFull;
-            // - a time kind's Full is one row of eight (md-23): its discs a size down
-            bool tight = IsFull && Playback != null;
-            foreach (var key in Keys)
-                if (key.Value is TsIconButton disc) disc.Size = key.Key == KindCommandsRule.Play ? (tight ? "m" : "l") : tight ? "s" : "m";
-                else if (key.Value is TsButton pill) pill.Size = "s";
-            foreach (var slot in Slots) slot.Size = tight ? "s" : "m";
+            // - a time kind's Full is one row: its keys and Full alone (Compose, On the wall back on leaving Full; U-MD7c)
+            bool time = IsFull && Playback != null;
+            foreach (var slot in Slots) slot.EnableInClassList(Block + "__slot--off-full", time && slot.name != "slot-" + CommonSlotsRule.Full);
             Bare = false;
             View.Root.RemoveFromClassList(Block + "--bare");
             Fit();

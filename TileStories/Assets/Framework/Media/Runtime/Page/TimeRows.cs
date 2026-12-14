@@ -65,7 +65,8 @@ namespace TileStories.Media
                 VisualElement button;
                 if (key.Pill)
                 {
-                    var pill = new TsButton(key.Words, "glass", "s", () => tapped?.Invoke(id)) { name = "key-" + id };
+                    // - md-03/04: 1x an outlined pill; CC / Words glass while off (ShowOn)
+                    var pill = new TsButton(key.Words, id == KindCommandsRule.Speed ? "outline" : "glass", "s", () => tapped?.Invoke(id)) { name = "key-" + id };
                     if (key.Icon != "") pill.Icon = key.Icon;
                     button = pill;
                 }
@@ -76,6 +77,8 @@ namespace TileStories.Media
                     button = disc;
                 }
                 button.AddToClassList(MediaItemPage.Block + "__key");
+                // - a tapped key never keeps the focus ring (md-03: the play disc stays plain after a tap)
+                button.focusable = false;
                 if (key.Main) button.AddToClassList(MediaItemPage.Block + "__key--main");
                 row.Add(button);
                 made[id] = button;
