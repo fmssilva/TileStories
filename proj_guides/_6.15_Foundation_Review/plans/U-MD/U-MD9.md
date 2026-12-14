@@ -136,3 +136,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD9/` + 
 
 ## Update 13 Dec · MD-L2 (binding over this packet)
 - Split (MD-575): **U-MD9a engine** now (`U-MD9a_go.md`: steps 1 without the 4.3 rows: `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, `animate` family order 32, 1.2.12 Filter · View rows); **U-MD9b skin** = steps 2-5 + the `animate` block kind, 4.3 rows and «New look…», after U-MD4b, U-MD7b and U-MD3b. Engines order: U-MD9a, then U-MD5a (MD-576).
+
+## Update 14 Dec · MD-L4 (binding over this packet)
+- U-MD9a built (af3b988). **U-MD9b** = `U-MD9b_go.md`, two rounds (MD-632): part 1 (family `animate` + colour md-14 rgb(147,50,34), block kind + 4.3 rows, the Checked form + stand-ins, «New look…») before U-MD4b; part 2 (draft data MD-633, `AnimatePage`, Over the wall, the wall playing in the dock head) after U-MD4b.

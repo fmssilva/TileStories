@@ -106,3 +106,6 @@ round-close + ID checklist + visual-walk table + prints `TestEvidence/U-MD5/` (S
 
 ## Update 14 Dec · MD-L3 (binding over this packet)
 - Split (MD-600): **U-MD5a** engine = `U-MD5a_go.md` (`TimelineLanesRule`, `TimelineNowRule`, `TimelineClockRule`); **U-MD5b** skin after U-MD4b = `TsTimeline`, the gallery view, the Stories client, MD-337/339, the 1.2.3 row. Lanes are stops, never eras: the eras port does not gate 5a.
+
+## Update 14 Dec · MD-L4 (binding over this packet)
+- U-MD5a built (eed7b66). **U-MD5b** = `U-MD5b_go.md` after U-MD4b: step 1 dated draft records (MD-634), `TsTimeline`, `MediaTimelineView`, the Stories client, MD-337 (the gallery's collapse), MD-339 read as MD-635.

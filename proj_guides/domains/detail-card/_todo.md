@@ -17,3 +17,6 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 ## U-FX4 (14 dez, ff7cb7e) — open
 - dc-03 sheet (`TileStories/TestEvidence/U-FX4/dc-03-guide-panel-rest.jpg`): in the mockup the hero picture runs on under the guide panel and «SEE IT AS», fading out at the tile strip; in Unity it ends just below the panel's head (foot 467 pt). The developer chose «altura da imagem como na maqueta» (DC-324), so this is a wrong vs the mockup → next card skin round (with «SEE IT AS», DC-04). Not a developer question.
 - dc-03: the head row's title ("The Ribeira Palace" beside ✕) is missing in Unity; check against AP1c (A) in the next card skin round.
+
+## MD-L4 (14 dez) — go-plan U-DC29
+- `plans/U-DC/U-DC29_go.md` (DC-328..331): parte 1 o herói até à faixa (dc-03), legendas na coluna, prints tablet/deitado; parte 2 «See it as». O título na fila da cabeça do dc-03 = decidido pelo DC-312 (DC-330), não se constrói.

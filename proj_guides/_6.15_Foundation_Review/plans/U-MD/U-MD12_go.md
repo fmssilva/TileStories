@@ -1,7 +1,13 @@
 # U-MD12 · The card and the entries: the Best of block, the wow block, entries by origin, then the card merges · M+M · skin (two rounds)
 Brief for two worker rounds, one file (**Opus · Opus**).
 - **Part 1 (entries):** the card's Best of block with its motion, the wow block and the poor strip, the entries into Média by origin, the guide's `show m:`, and `short_name`.
-- **Part 2 (merges):** the card's media frame onto `TsMediaFrame`; the card's video bar onto `TsSegmentBar`; the 4.6 caption and speed rows into 1.2.12; About blocks in the item panel.
+- **Part 2 (merges):** the card's media frame onto `TsMediaFrame`; the card's video bar onto `TsSegmentBar`; the 4.6 caption and speed rows into 1.2.12; About blocks in the item panel; two item-panel fixes left here by U-MD8b and U-MD7c (MD-631).
+
+**Refreshed 14 Dec · MD-L4 (binding over the rest of this file):**
+- The MD-Q answers are in (media.md line «Arq 14 dez», provisional; the developer reviews at 10:00): MD-602 Best of 1 + 2, a 4th highlight splits the second small slot · MD-605 `short_name` optional (no longer «waits his OK») · MD-597 «Explore all» keeps the lightbox until U-MD4b. If the developer changes one at 10:00, only that part is redone (the line says so).
+- The gate MD-603 is open: U-MD8b-1 (a7a4e6c) and U-MD8b-2 (adad682) are committed. U-MD2b (a6d7ec5) and U-MD3b (c6a4bc7) are committed too.
+- **Runs after U-FX6** (the T-FULL reds, `plans/U-FX/U-FX6_reds.md`): `CardGalleryTests` (in this round's filter) has stale and flaky rows that U-FX6 owns. Start only when U-FX6 is committed; a `CardGalleryTests` row still red at the start = say so, never fix it here.
+- `StaticStateGuardTests` and `DomainCategoryGuardTests` cover the Media statics and fixtures (U-FX6 adds the resets and `[Category]`): every new static or fixture of this round follows them from the start.
 
 Read it whole first. Then read:
 - `U-MD12.md` (the packet, with «Update 12 Dec» and «Update 13 Dec»: binding where they differ; this brief is binding over all);
@@ -30,7 +36,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - The middle panel (On tap row) is OT's. The right panel (picture link in a text, the dock) is U-MD10/U-MD11's. Neither is built here.
 - Looks + formats: `_media.md` §1 md-25: `ly_best_pd`, `ly_best_yl`, `ly_best_yd`, `ly_best_tp_pl` (tablet).
 - Sheet: `python tools/sheet.py proj_guides/domains/media/screens/screens.json --unity-dir <your prints> --out <scratch> --only md-25`. Diff list per element: same / not yet → block / wrong → fixed before the report.
-- **md-25 shows 1 big + 2.** MD-156 says «1 grande + 3». The print wins for the layout of a set with 3 wow kinds. With a 4th highlight, the second small tile slot splits in two (rec., MD-602). Print both cases and mark the 4-highlight print [!] for the developer.
+- **md-25 shows 1 big + 2.** MD-156 says «1 grande + 3». The print wins for the layout of a set with 3 wow kinds. With a 4th highlight, the second small tile slot splits in two (MD-602, adopted 14 Dec, provisional). Print both cases; the 4-highlight print goes in the report for the developer's 10:00 review (no [!] any more unless he changes it).
 - **No current print:**
   - the wow block «Comes alive · 3» on its own;
   - the poor-place strip;
@@ -65,7 +71,7 @@ Never a bare `ctx.py Media`; never raise a cap.
     - otherwise: `Link` (it lands on the item). The gallery tile step comes with U-MD4b.
     - `d:` under `m:` frames the detail with `TsShowFrame` (built).
 - **Not wired, the table only** (each named with its block): `CardBar`, `OnTap` and `GalleryTile` (U-MD4b, OT); `WallPin` (U-MD10/U-MD13); `TourStop` (U-MD15, MD-503).
-- **`short_name`** (MD-605; the developer's 14 Dec Q3): an optional, per-language visitor field on the place (`POIData.short_name`, Places 3.3.1 › Its name, under Name). The Coming soon CTA uses it: «See the palace's 11» (md-17) when set, else today's «See all 11». **Never in the path** (MD-518 kept: the path cuts the full name). Empty = today's words, so every wall stays the same.
+- **`short_name`** (MD-605; the developer's 14 Dec Q3, adopted 14 Dec): an optional, per-language visitor field on the place (`POIData.short_name`, Places 3.3.1 › Its name, under Name). The Coming soon CTA uses it: «See the palace's 11» (md-17) when set, else today's «See all 11». **Never in the path** (MD-518 kept: the path cuts the full name). Empty = today's words, so every wall stays the same.
 
 ## Goal · part 2 (merges; after part 1 is committed)
 - **`MediaFrame` → client of `TsMediaFrame`** (MD-311, DC-224; left by U-MD6b-2).
@@ -76,6 +82,10 @@ Never a bare `ctx.py Media`; never raise a cap.
   - The card rows become `moved` index entries.
   - The card reads the Media kit through `MediaService.Settings`. One value, two readers.
 - **About blocks in the item panel** (MD-579): `AppMediaHost` gives `MediaItemPanel.About` the card's block views. Without it, caption + credit (as now).
+- **Two item-panel fixes left here** (MD-631; both are the panel's type and order, never a piece in `Media/Runtime/Page/Pieces`):
+  - **md-06 (360) at Half:** the panel shows the caption with the ① point chip, as the print; today it shows the «In this picture» list at Half (U-MD8b todo). The list stays for Full. Its empty thumbnails are U-MD4b's (tile previews), not this round's.
+  - **md-04 (audio):** the chapter title is larger than the print and the panel scrolls, cutting «Read by…» at its top (U-MD7c todo). The title takes the print's size (a token of `MediaPageTokens.uss`); the panel's first line stays in view at rest.
+  - Sheets md-04 and md-06 before/after; only these two differences change.
 
 ## Decisions (verbatim; tick each in the plan: applied / later block / [!])
 - [ ] MD-112, MD-141, MD-142, MD-143, MD-156, MD-319, MD-326: verbatim in `U-MD12.md` «Decisions»; tick each there.
@@ -94,6 +104,9 @@ Never a bare `ctx.py Media`; never raise a cap.
 - [ ] MD-588 · As animações desenham-se por uma costura (`AnimationOverlay.Painter`); sem pintor o quadro fica parado (…) · U-MD7b/U-MD9b
 - [ ] MD-591 · (…) as linhas 4.6 do cartão ficam até ao U-MD12 · U-MD7b/U-MD12
 - [ ] MD-597, MD-601, MD-602, MD-603, MD-604, MD-605 (MD-L3; media.md).
+- [ ] Arq 14 dez (media.md line 35) · MD-Q q01..q12 adopted provisionally: here MD-602, MD-605, MD-597 (and U-FX2 «strips to the edges»: the Best of is not a strip; its tiles sit on the text column, DC-327).
+- [ ] MD-631 · U-MD12 refreshed (MD-L4): runs after U-FX6; part 2 takes md-06 at Half (caption + ① chip) and the md-04 panel type (left by U-MD8b, U-MD7c) · líder Média (MD-L4) · U-MD12
+- [ ] MD-617/620 (U-MD8b, read only here): the 360 page as built; nothing in `Pieces` changes.
 - [ ] NB-69, NB-71, NB-73, NB-85: ‹ / ✕ / Visit belong to the router.
 
 ### How the lines land here
@@ -101,7 +114,7 @@ Never a bare `ctx.py Media`; never raise a cap.
   - MD-141/156 (Best of look, motion, poster, «Explore all N ›»), MD-142, MD-145, MD-319, MD-346/352/353.
   - MD-326's «lands / list» columns (`MediaEntryRule`); MD-112/143 live parts (block → item; guide `show` → item + frame).
   - MD-537 (gold corners on a shown tile), MD-571 (the Best of leaves `PictureViewer`; «Explore all» keeps it, MD-597), MD-601..605.
-- **Applied (part 2):** MD-311 (frame), MD-579 (About), MD-591 (4.6 rows).
+- **Applied (part 2):** MD-311 (frame), MD-579 (About), MD-591 (4.6 rows), MD-631 (md-06 Half caption + ① chip; md-04 panel type).
 - **N/A, superseded:** MD-326 «‹/✕ targets» (→ NB-69/71/85, MD-601); MD-112 «passos da Sub-row» (→ MD-129); MD-141 «See all N» words (→ MD-156 «Explore all N ›»).
 - **Later:**
   - U-MD4b: gallery landings (`CardBar`, `SeeAll` swap, `GalleryTile`, filtered → All step).
@@ -127,7 +140,8 @@ Never a bare `ctx.py Media`; never raise a cap.
 | Playback (`CardVideoService`, `MediaPlayback`) | existe: Media/Runtime/Playback (U-MD7a) |
 | `MediaFrame` (card), `TsMediaFrame` (App tab) | existe: Card/Runtime/Elements/MediaFrame.cs; Services/Runtime/Ui/Components/Media/TsMediaFrame.cs |
 | `TsSegmentBar` + `SegmentBarRule` | existe: Services/Runtime/Ui/Components/Media; Media/Runtime/Rules (U-MD7a/b) |
-| `MediaItemPanel` (no About drawer wired) | existe: Media/Runtime/Page/MediaItemPanel.cs |
+| `MediaItemPanel` (no About drawer wired; 360 «In this picture» list at Half; the audio chapter title) | existe: Media/Runtime/Page/MediaItemPanel.cs, TimeRows.cs, MediaPageTokens.uss |
+| `CardGalleryTests` reds (stale/flaky) | owner: U-FX6 (`plans/U-FX/U-FX6_reds.md`), before this round |
 | `md_soon_see_all` («See all {0}») | existe: Media/Runtime/Words/Media.words.json |
 | `MediaEntryRule`, `MediaOrigin.Kind`, `best_of` look, `short_name` | nada encontrado: `class MediaEntryRule\|OriginKind\|best_of\|BestOfLook\|short_name` under `Framework/**` (only `MediaHighlightsRule.BestOf` const) |
 
@@ -143,7 +157,7 @@ Never a bare `ctx.py Media`; never raise a cap.
     - the place data (`POIData.short_name`) and 3.3.1 row; Terms words; `Media.words.json` (`md_soon_see_short`);
     - 1.2.12 › Gallery › autoplay / hand demo rows if absent (check `MediaKitData` first);
     - EditorIndex lines below.
-- **Part 2:** change `Card/Runtime/Elements/MediaFrame.cs`; the card video view that draws the chapter bar (find it: `ChapterRule` callers in Card); the 4.6 rows (moved); `AppShell/Runtime/AppMediaHost.cs` (About drawer).
+- **Part 2:** change `Card/Runtime/Elements/MediaFrame.cs`; the card video view that draws the chapter bar (find it: `ChapterRule` callers in Card); the 4.6 rows (moved); `AppShell/Runtime/AppMediaHost.cs` (About drawer); `Media/Runtime/Page/MediaItemPanel.cs`, `TimeRows.cs`, `MediaPageTokens.uss` (MD-631 fixes).
 
 ## Index change (applied by the Architect at the go)
 - `library.media-looks.the-presentation.gallery-best-of` (Best of: Autoplay On · Hand demo On; help names MD-156).
@@ -164,7 +178,8 @@ Never a bare `ctx.py Media`; never raise a cap.
   2. Video bar → `TsSegmentBar` behind card video prints.
   3. 4.6 rows → 1.2.12 readers.
   4. About drawer.
-  5. Walk; tests.
+  5. md-06 Half caption + ① chip; md-04 chapter title and panel top (sheets before/after).
+  6. Walk; tests.
 
 ## Visual walk (phone portrait, Premium light first, then the four looks; **dark skin** for Editor rows)
 - **Part 1:**
@@ -181,6 +196,8 @@ Never a bare `ctx.py Media`; never raise a cap.
   2. Card video chapter bar before/after. [diff]
   3. Item panel with an About block. [print]
   4. 1.2.12 Captions / Speeds rows change the card video. [yes/no]
+  5. md-06 at Half: caption + ① chip, no list; at Full the list. [sheet md-06 + diff list]
+  6. md-04: chapter title at the print's size; «Read by…» in view at rest. [sheet md-04 + diff list]
 
 ## Tests (feature tier)
 - **Part 1:**
@@ -208,7 +225,8 @@ Never a bare `ctx.py Media`; never raise a cap.
 
 ## Stop condition
 - **Part 1:** stop and report when the md-25 sheet is judged, the walk is all yes or named, and the filters are green.
-- **Part 2:** stop and report when the card prints are identical (or each difference decided), the walk is yes, and the filters are green.
+- **Part 2:** stop and report when the card prints are identical (or each difference decided), the md-04/md-06 sheets show only the two MD-631 changes, the walk is yes, and the filters are green.
+- Started before U-FX6 is committed = wrong order: stop.
 - Any card print changes without a decision → stop, report both prints.
 - A preview file must change → stop (U-MD8b's files).
 
@@ -220,7 +238,10 @@ Never a bare `ctx.py Media`; never raise a cap.
 - before/after card prints (part 2);
 - planted-break evidence; XML paths; learning notes.
 
-## Open questions (recommendation taken; go on)
-1. The auto Best of block sits first in the place's Media section (rec., MD-604) vs last.
-2. 4 highlights: the second small slot splits in two (rec., MD-602) vs 1 + 2 always (md-25 exactly). Print both; [!] for the developer.
-3. «Explore all N ›» counts all media while the lightbox shows pictures only. Rec.: keep MD-597 as the Architect said and name the difference. Alternative: open the item page on the first item with the All list (the item bar walks all N), which is closer to the gallery. That is the developer's call; the print goes with the question.
+## Open questions
+Answered 14 Dec (MD-Q, «Arq 14 dez», provisional until the developer's 10:00 review):
+1. The auto Best of block sits first in the place's Media section (MD-604; not in MD-Q, stays rec.).
+2. 4 highlights: the second small slot splits in two (MD-602, adopted). Print both cases for the review.
+3. «Explore all N ›» keeps the lightbox until U-MD4b (MD-597, adopted); the report names the difference (N counts all media, the lightbox shows pictures).
+4. `short_name` optional, per language, never in the path (MD-605, adopted).
+- New (recommendation taken; go on): the md-06 Half caption keeps the ① chip of the first point only (as the print); with no point, the caption alone.

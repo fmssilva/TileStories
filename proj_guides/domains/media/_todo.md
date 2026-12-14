@@ -36,3 +36,7 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - Test data: the 6 LivingRoom media records have no `when`, so the Timeline (U-MD5a/5b) has no lanes there. Before U-MD5b prints: give a few draft records dates (Castelo test media or LivingRoom drafts), matching md-11 lanes.
 - [developer, print] Playful compact Segmented with counts: «Any time» still fades («Any tim»), and the count on the accent fill uses `--ts-on-accent`; no Playful mockup with counts (`scratchpad/ufx5/looks_after.png`). Rec: accept as built or give a Playful print.
 - U-MD5b (from U-MD5a eed7b66): on a visitor drag the view calls `TimeSweepRunner.Stop()` before `TimelineClockRule.OnScroll(..., sweeping:false)`, passes `LaneStopAt(wallV, laneStops)` as `wallIndex`, and sets `wroteIt` around its own `SetTime`.
+
+## MD-L4 (14 dez) — go-plans
+- Escritos: `U-MD12_go.md` refrescado (MD-631), `U-MD9b_go.md` (MD-632/633), `U-MD5b_go.md` (MD-634/635), `plans/U-DC/U-DC29_go.md` (DC-328..331; o nome U-DC28 já existia).
+- Portas abertas: U-MD4b sem go-plan (a porta das eras já fechou, fea7f31) → trava U-MD5b e a parte 2 do U-MD9b; U-MD12 depois do U-FX6; U-DC29 depois do U-FX6. Para o Arquiteto: casa dos interesses do «See it as» (DC-331, rec. `TermEntry` kind interest).

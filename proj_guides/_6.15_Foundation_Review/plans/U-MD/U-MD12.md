@@ -109,3 +109,6 @@ round-close + ID checklist + visual-walk table + the entries table as tested + p
 
 ## Update 14 Dec · MD-L3 (binding over this packet)
 - Go-plan: `U-MD12_go.md`, two parts (entries; card merges). ‹/✕ belong to the router (MD-601); «Explore all N ›» keeps the lightbox until U-MD4b (MD-597); 1 big + 2 per md-25 (MD-602); after U-MD8b (MD-603); auto Best of first in the Media section (MD-604); `short_name` (MD-605).
+
+## Update 14 Dec · MD-L4
+- `U-MD12_go.md` refreshed with the MD-Q answers (MD-631): gate MD-603 open; runs after U-FX6; part 2 adds the md-06 Half caption and the md-04 panel type.

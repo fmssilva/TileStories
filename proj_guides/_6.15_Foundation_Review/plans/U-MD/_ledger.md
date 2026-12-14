@@ -1,14 +1,14 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..608; next free MD-609). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..635; next free MD-636; DC next free DC-332). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
-## Status per block (14 Dec)
+## Status per block (14 Dec, MD-L4)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
 | U-MD1a data | built + committed 68cfe37 (61/61; MD-360/361) | — | Sonnet |
 | U-MD1b rules · service · Editor | built + committed (E 6db1b89, F 2ba4ccc, StaticState fix 036f615; MD-365..380) | carry-overs below | Opus |
 | U-MD2a App tab controls · engine | built + committed a081fda (EditMode 156/156; MD-394..397) | — | Sonnet |
-| U-MD2b App tab controls · skin | **go-plan ready** `U-MD2b_go.md` (MD-598 gate = MD-565; MD-607 Checked [!]; MD-608 scope) | after U-MD8b-2, before U-MD3b (MD-606) | Opus |
+| U-MD2b App tab controls · skin | built + committed a6d7ec5 (MD-624..629; Checked form not built, MD-629 → U-MD9b part 1) | — | Opus |
 | U-MD3a one sheet · engine | built + committed f775e94 (MD-417..422) | — | Sonnet |
 | U-MD16a points & links · engine | built + committed 9e4fca1 (MD-430..436) | — | Opus |
 | U-MD16b points & links · Editor | built + committed d1021ca (MD-453..459) | — | Sonnet |
@@ -17,16 +17,19 @@ Law: `decisions/media.md` (MD-01..608; next free MD-609). Plan: `../U-MD_media_p
 | U-MD6a item frame · engine | built + committed de608b7 (state, kind commands, Follow + `Followed` seam, Missing, voice); `MediaTrailRule` NOT built (NB-60/72: the router owns the path) | — | Opus |
 | U-AP1 app path (AppShell) | built + committed (U-AP1a 00070d0, U-AP1b 3492475, U-AP1c 2d30a49) | — | Opus · Opus |
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
-| U-MD3b one sheet · skin | **go-plan ready** `U-MD3b_go.md`: card on `TsSheet`, dock parts, Sheet page, 3.3.6 rows; ornament + World host → U-MD10 (MD-599) | after U-MD2b (MD-606) | Opus |
-| U-MD4b gallery · skin | **gate: the eras port** (MD-349/362; proposal in MD-L3 report) · switches «Explore all» (MD-597) and the gallery landings | after the eras port, U-MD2b, U-MD3b | Opus |
-| U-MD5a Timeline · engine | **go-plan ready** `U-MD5a_go.md` (MD-600: lanes, now lane, clock) · U-MD5b skin after U-MD4b | after U-MD9a (MD-576) | Sonnet · Opus |
+| U-MD3b one sheet · skin | built + committed c6a4bc7 (TsSheet dock: head states, ControlRow, progress edge; ornament + World host → U-MD10, MD-599) | — | Opus |
+| U-MD4b gallery · skin | **no go-plan yet** (eras port done fea7f31: gate closed) · switches «Explore all» (MD-597) and the gallery landings · gates U-MD5b and U-MD9b part 2 | next lead round writes it | Opus |
+| U-MD5a Timeline · engine | built + committed eed7b66 | — | Sonnet |
+| U-MD5b Timeline · skin | **go-plan ready** `U-MD5b_go.md` (MD-634/635: step 1 dated records on the painting place; `TsTimeline`, `MediaTimelineView`, Stories client) | after U-MD4b (step 1 data may run alone earlier) | Opus |
 | U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
 | U-MD7b/7c item time · skin | built + committed (94886b8, 79514e5; MD-586..596) | — | Opus |
-| U-MD8b 3D/360 · skin | running: 8b-1 (move + PreviewSurface + TapRule + 3D) → 8b-2 (360 + `start_heading` Apply) | holds Unity | Opus |
-| U-MD9a Animate · engine | **go-plan ready** `U-MD9a_go.md` (MD-575/576): `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, `animate` family (order 32), kit rows · U-MD9b skin after U-MD4b, 7b, 3b | any time Unity is free | Sonnet |
+| U-MD8b 3D/360 · skin | built + committed a7a4e6c, adad682, d756d30 (MD-609..620) | — | Opus |
+| U-MD9a Animate · engine | built + committed af3b988 (MD-621..623; family → U-MD9b) | — | Sonnet |
+| U-MD9b Animate · skin | **go-plan ready** `U-MD9b_go.md` (MD-632/633): part 1 family + colour, block kind, Checked form + stand-ins, «New look…»; part 2 data, `AnimatePage`, Over the wall, wall playing | part 1 after U-MD12; part 2 after U-MD4b | Opus · Opus |
 | U-MD10 World page | gate WC review (MD-276); takes `TsOrnament`/anchor/command rows + World host (MD-599) | after U-MD3b, 6 | Opus |
 | U-MD11 off the wall | packet | after U-MD10 | Sonnet |
-| U-MD12 card + entries | **go-plan ready** `U-MD12_go.md` (part 1 entries + Best of + `short_name`; part 2 card merges; MD-597, 601..605) | after U-MD8b (MD-603) | Opus · Opus |
+| U-MD12 card + entries | **go-plan ready, refreshed** `U-MD12_go.md` (MD-Q answers in; MD-631: + md-06 Half caption, md-04 panel type) | after U-FX6 (gate MD-603 open) | Opus · Opus |
+| U-DC29 card at rest (dc-03) + «See it as» | **go-plan ready** `../U-DC/U-DC29_go.md` (DC-328..331; U-DC28 name taken) | after U-FX6; part 2 after part 1 (DC-331 home: Architect's nod) | Opus · Opus |
 | U-MD13 whole wall | packet | after Geo zone | Sonnet |
 | U-MD14 first-time help | gate M5 `GuidanceCatalog` | — | Sonnet |
 | U-MD15 DC round | packet + MD-347/358 | after U-MD10 | Opus |
@@ -110,6 +113,12 @@ Law: `decisions/media.md` (MD-01..608; next free MD-609). Plan: `../U-MD_media_p
 
 ## Left to other domains
 - Time/Words: Era terms (MD-349). Library/credits (5.x): rights fields (MD-353). Wall Life: looks library scope, new-look authoring (MD-357). Album: Compose. Games: «Put it in place». Guide: snap voice, tour stops (MD-259). WC: snap aids, flight, Place in the world (MD-276, 329). OT/NB/DC: see plan «Fora daqui».
+
+## Changes 14 Dec · MD-L4 (go-plans)
+- Written: `U-MD12_go.md` refreshed (MD-631), `U-MD9b_go.md` (MD-632/633), `U-MD5b_go.md` (MD-634/635), `../U-DC/U-DC29_go.md` (DC-328..331); packet updates «14 Dec · MD-L4» in U-MD5, 9, 12; todos media + detail-card.
+- Built since MD-L3 (read from git): U-TI-ERA fea7f31 (eras port), U-MD8b, U-MD9a, U-MD2b, U-MD3b, U-FX2..5, U-MD5a, U-DC27/28. U-FX6 (T-FULL reds) holds Unity now.
+- Order now (one Unity owner): U-FX6 → U-MD12 (1, 2) → U-MD9b part 1 → [U-MD4b, go-plan to write] → U-MD5b / U-MD9b part 2; U-DC29 slots after U-FX6 between Média blocks.
+- Found: no `wall-life.json` in any app (Animate needs draft data, MD-633); the painting place has 15 card media files (md-11's 12 lanes fit, MD-634); the Panorama wall has no `time.json`; «See it as» has index rows (4.7, 8.2 Interest) and `ShownTags.interests` but no data, rule or view; `TourPlanRule.Told(…, fits)` exists for the guide's lens.
 
 ## Changes 14 Dec · MD-L3 (go-plans)
 - Written: `U-MD5a_go.md` (engine), `U-MD12_go.md` (two parts), `U-MD3b_go.md`, `U-MD2b_go.md`; packet updates «14 Dec · MD-L3» in U-MD2, 3, 5, 10, 12.
