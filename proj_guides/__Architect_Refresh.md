@@ -88,14 +88,15 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - **Lab:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc · kits antigos só referência: `_6.8`, `_6.9`, `_6.10`.
 
 ## 10. Quadro (só o que falta; atualizado a cada ronda)
-Atualizado: 14 dez, meio-dia.
-### 10.0 EM CURSO AGORA (14 dez, tarde): U-FX6 ✓ 5f1959f. A correr: U-MD12 (STEP 1 plano → GO → lock), GU1b (merge GU1×DC, DC-352..358), ST1 (Settings & You, MD-668). Fila Unity depois: U-MD9b p1 → U-MD4b p1/p2 (MD-649/650/667) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27. Perguntas ao dev: MD21 (MD-402 lembrar ecrã/parede; cantos dourados só Guia; capa vídeo 0:05; retomar 3D sim/360 não), U-FX6 Q-A (navbar tap) e Q-B (grupo de voz por parede). Livres: MD-669 · DC-359.
-- **Unity:** U-FX6 (agente Opus, ID ab82f61ef5b10eb10) retomado após reboot; edições por commitar na árvore; corre a PlayMode half SOZINHO. Ao relatório: contar XML, ver prints antes/depois, key-scan, commit, registar restos. Depois §9 U-MD12 (STEP 1 só plano → GO → «lock free») → U-MD9b p1 → U-MD4b p1/p2 (aplicar MD-649 Sub-row DC-82 + MD-650 cabeça fina +6 pt; o líder Média refresca o go-plan) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27.
+Atualizado: 14 dez, tarde.
+### 10.0 EM CURSO AGORA (ler primeiro depois de compactar)
+- **Unity:** U-FX6 ✓ 5f1959f. U-MD12 em STEP 1 (plano → GO → «lock free»). Fila: U-MD9b p1 → U-MD4b p1/p2 (+MD-649/650/667) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27.
+- **Estudos a correr (≤ 2 navegadores):** GU1b (merge GU1 × decisões DC; DC-352..358; publicar em DC3) · ST1 Settings & You (MD-668; página nova st1_settings.html para publicar).
 - **Cada bloco de aspeto:** publicar as folhas maqueta|Unity no doc MD2 numa secção «Revisão Unity»; decidir pela maqueta sem parar; marcar o provisório.
-- **Estudos publicados à espera do dev:** MD21 (doc MD2, MD-651..666; 🔔 MD-402 ecrã/parede guardado, MD-484 cantos dourados só do Guia, capa 0:05, retomar no tour 3D não no 360) · GU1 (doc DC3 v 1797246507-774c, DC-339..351; 🔔 `VisitorProfile.include[]`, fundir GuideCardStrip no GuideMiniFace).
-- **Regra nova 14 dez (32 GB):** lock só do Unity; estudos/capturas ao lado (≤ 2 navegadores); FULL e build de telemóvel sozinhos; ≥ 4 GB.
-- **Pontas soltas:** EditorIndex.json nós 0.10/1.2.12/3.1.8 sem `lab.node` (build.py falha; `_todo_geral`) · pastas temporárias C:/tsgu1 e C:/tsmd21 para o dev apagar (a verificação de segurança bloqueou) · conteúdo Panorama (LFS) por commitar só com OK dele · revisão da suite (FULL > 60 min; partir CardGalleryTests) · code-health (Guide ctx acima do teto, Services ctx).
-- **IDs livres:** MD-667 · DC-352 · NB-101 · SU-07 · TI-13.
+- **🔔 ao dev:** MD21 (MD-402 lembrar ecrã/parede; MD-484 cantos dourados só do Guia; capa de vídeo 0:05; retomar no tour 3D, não no 360) · U-FX6 Q-A (tap real da barra) e Q-B (grupo de voz por parede, rec. (a)).
+- **Regra 32 GB (14 dez):** lock só do Unity; estudos/capturas ao lado (≤ 2 navegadores); FULL e build de telemóvel sozinhos; ≥ 4 GB.
+- **Pontas soltas:** `_todo_geral` (EditorIndex lab.node; sobras U-FX6) · pastas C:/tsgu1 e C:/tsmd21 para o dev apagar · Panorama LFS só com OK.
+- **IDs livres:** MD-669 · DC-359 · NB-101 · SU-07 · TI-13.
 ### 10.1 Big picture até à entrega da tese (março 2027)
 - **Calendário** (`_6.0` §4.3; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
 - **Depois dos testes:** M2c Editor e Publicar → M14a Chafariz → PUB (servidor intermédio do Ask) → M12a → M6 momentos → M7 jogos → M8 jogar em grupo → M9 a cidade hoje → M11 álbum → M12b → M14b → M15 lançamento.
