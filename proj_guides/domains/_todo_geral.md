@@ -7,3 +7,12 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - **Antigos, por confirmar:** descrições com mais de 15 palavras (953) → STRICT · renomes pequenos (POISearchIndex → SearchIndex…) · regravar `rt_ambient` · Places tab só linhas visíveis · Sentry · `TsMediaFrame`/`TsMaskedImage` (→ Média) · kit M3 depois da L2c (kits só referência: largar?).
 - **PW1 (13 dez):** (a) LFS: `Apps/Panorama/Content/PanoramaWall/**` (324 MB) e `Apps/Panorama/Editor/Resources/Panorama/CardMedia/**` (12 MB) não estão no git; sem eles os testes Panorama falham num clone limpo → pergunta ao dev. (b) Ícone de `squares_landscape` = âncora provisória → decisão de aspeto. (c) Cartão do Castelo no dev scene: o painel do guia tapa o título e o caminho mostra «360 stand-in…» depois de media.Close() → ver em U-MD15 / caminho. (d) v2-A/v2-B no retrato: marcadores pequenos a ~4,5 m (só vista dev).
 
+- **Esquemas gerados (14 dez):** `_6.3_M1_Data_Kit/schemas/*.schema.json` por regenerar com os outros (o gerador `livingroom_split.py --schemas` está desatualizado face ao modelo C#); falta o de `eras` (família nova `eras.json`).
+- **terms.json → família de registo (14 dez):** mover glossário + `synonym_groups` para fora de `WallConfigData` — bloco próprio; depois decidir se as eras (`eras.json`) se juntam.
+
+## Reds found by U-TI-ERA's EditMode run (14 dez ~03:00) — fix round U-FX3 after U-MD8b-2
+- DefaultsPinnedTests: pinned list lacks TileStories.Data.WallFace (PW1, 0251415).
+- EditorPartRegistryTests: index owners U-MD2a / U-MD3a extra (Média lane).
+- WallDataBakeTests: bake writes media/m_lamp_*.json (10 record files now) — expectation not extended.
+- WallDataStoreTests ×2: a save writes places/painting.json, not byte-identical (PW1 place fields?).
+- Lane rule learned: a saved file must compile while another lane holds Unity.
