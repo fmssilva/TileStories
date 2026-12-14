@@ -32,3 +32,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - 3D kind shows the «spark» stand-in: UiIcons has no cube glyph (add with the icon round).
 - Gallery prints come out at ×1 on a 780-wide layout: a small harness change to print at ×2 (390 pt on 780 px), so sheets are pt for pt.
 - Gold «In place» chip on the gold seal: contrast not measured.
+- [developer, print] Dock head «Roomy» (MD-264 «Thin · Roomy»): no print exists and the R12 halves are «never build». U-MD3b builds Thin only. Rec: drop Roomy, or get a print.
