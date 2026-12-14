@@ -19,6 +19,7 @@ namespace TileStories.Tests
 {
     // The 3D and 360 item pages on the real LivingRoom (U-MD8b).
     // Real drag, wheel pinch, double tap, Parts tap, Tour, points, path, gyro, Step in; prints for the sheets.
+    [Category("AppShell")]
     [Category("Media")]
     public class MediaItemPreviewSceneTests : SearchSceneFixture
     {

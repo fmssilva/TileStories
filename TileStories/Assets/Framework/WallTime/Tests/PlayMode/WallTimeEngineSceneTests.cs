@@ -64,6 +64,7 @@ namespace TileStories.Tests
             // - two of the wall's places given a life (in memory: the scene reloads for the next test)
             var pois = Session.Config.pois.Where(p => p != null).ToList();
             Assert.GreaterOrEqual(pois.Count, 2, "precondition: the wall has places");
+            foreach (var other in pois.Skip(2)) { other.built = new List<int>(); other.lost_in = 0; other.today = new TileStories.Data.PlaceToday(); }
             var (late, lost) = (pois[0], pois[1]);
             late.built = new List<int> { 1720 };
             lost.built = new List<int> { 1147 };

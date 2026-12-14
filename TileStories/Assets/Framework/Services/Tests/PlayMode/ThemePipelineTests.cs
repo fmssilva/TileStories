@@ -91,7 +91,8 @@ namespace TileStories.Tests
             Assert.AreEqual(CardOptions.NavBarSolid, NavBarRule.Fill(bar.Settings), "precondition: the framework default bar is Solid");
             AssertPaints(bar.Drawing.PaintedFill, "--ts-bar", "the Navigation Bar's fill");
             AssertPaints(bar.Drawing.PaintedLine, "--ts-hair", "the Navigation Bar's hairline");
-            AssertPaints(sheet.Stack.Scroll.resolvedStyle.unityBackgroundImageTintColor, "--ts-glass-ground", "the glass between blocks");
+            Assert.IsTrue(CardTokenColours.TryResolve(sheet.Root, "--ts-glass-sheet", out var paper), "precondition: the card's theme holds --ts-glass-sheet");
+            Assert.AreEqual((Color32)paper, (Color32)sheet.Stack.Scroll.resolvedStyle.backgroundColor, "the stack between blocks paints --ts-glass-sheet as the card's style resolves it (DC-10)");
             Assert.IsTrue(MiniProbe.Of(Card).Root.ClassListContains("ts-panel--glass"), "the Mini is the kit's glass panel (the kit's own paints are ComponentKitViewTests')");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");
             AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-bg", "the full view");

@@ -314,12 +314,16 @@ namespace TileStories.Tests
             yield return Frames(3);
             Assert.AreEqual(1, layer.Rows(WorldRow.Top).Count, "the search row registered itself");
             Assert.AreEqual(1, layer.Rows(WorldRow.Bar).Count, "the bar registered itself");
-            // - the zoom column is an obstacle only when the wall picks it (WP-101): none under the default None + pill, one under Column
-            Assert.AreEqual(0, layer.Rows(WorldRow.Side).Count, "no zoom column under None + pill");
+            // - the zoom column is an obstacle only when the wall picks it (WP-101): none under the default None + pill, one under Column;
+            //   the time chip and its open control are Side pieces of their own (DC-304)
+            var strip = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Select(d => d.rootVisualElement?.Q("zoom-button-strip")).FirstOrDefault(e => e != null);
+            Assert.IsNotNull(strip, "precondition: the zoom view's column exists");
+            Assert.IsFalse(strip.resolvedStyle.display == DisplayStyle.Flex && strip.worldBound.width > 0f && strip.worldBound.height > 0f, "no zoom column under None + pill");
+            int others = layer.Rows(WorldRow.Side).Count;
             _zoomBefore = Session.ZoomSettings;
             Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
             yield return Frames(3);
-            Assert.AreEqual(1, layer.Rows(WorldRow.Side).Count, "the zoom column registered itself");
+            Assert.AreEqual(others + 1, layer.Rows(WorldRow.Side).Count, "the zoom column registered itself");
             var band = layer.Band(f);
             Assert.GreaterOrEqual(v.Box.Y, band.Y0 - 0.5, "under the top row");
             Assert.LessOrEqual(v.Box.Y + v.Box.H, band.Y1 + 0.5, "above the bar");

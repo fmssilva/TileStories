@@ -20,6 +20,7 @@ namespace TileStories.Tests
     // its chapter, a transcript line seeks to its start and lights, Animate plays the first over the picture, swaps the kind row and
     // scrolls the panel to the list, leaving with the sound on hands it to the Mini and Up brings the page back at the same point. The
     // prints (Explicit) are the Unity side of md-03, 04, 08, 24, 23 for tools/sheet.py: TestEvidence/U-MD7b/<screen>[_<style>_<mode>].png.
+    [Category("AppShell")]
     [Category("Media")]
     public class MediaItemTimeSceneTests : SearchSceneFixture
     {

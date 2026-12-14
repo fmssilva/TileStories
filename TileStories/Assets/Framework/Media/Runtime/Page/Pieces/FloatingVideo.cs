@@ -15,6 +15,8 @@ namespace TileStories.Media
 
         public static FloatingVideo Current { get; private set; }
 
+        public static void ResetStaticState() => Current = null;
+
         public TsPanel Root { get; }
         public Image Frame { get; }
         public TsIconButton PlayKey { get; }

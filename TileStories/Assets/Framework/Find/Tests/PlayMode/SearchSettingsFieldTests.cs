@@ -543,7 +543,7 @@ namespace TileStories.Tests
         {
             yield return Demo();
             yield return ApplySearch(s => s.voice.enabled = false);
-            Assert.IsFalse(Host.SearchBar.MicShown, "off: no mic");
+            Assert.AreEqual(SearchUIHost.VoiceElsewhere != null, Host.SearchBar.MicShown, "off: the mic only where the app opens the guide for it (DC-314)");
             string saved = DebugTranscriber.EditorPhrase;
             try
             {

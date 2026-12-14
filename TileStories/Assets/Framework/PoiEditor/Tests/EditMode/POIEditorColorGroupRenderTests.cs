@@ -96,7 +96,7 @@ namespace TileStories.Tests
                             entries, createNew, getPrimary, setPrimary, getIcon, setIcon,
                             getColor, setColor, getDetails, setDetails, showColorPicker,
                             "+ Add category", "Category", "", "", true, getKeywords, setKeywords,
-                            countRefs, capture
+                            countRefs, null, null, capture
                         });
                     }
                     finally

@@ -116,7 +116,7 @@
     align-items: center;
     justify-content: center;
 }
-.ts-pointmarker__arrow { width: var(--ts-point-marker-badge-icon); height: var(--ts-point-marker-badge-icon); color: var(--ts-accent); }
+.ts-pointmarker__arrow { width: var(--ts-point-marker-badge-icon); height: var(--ts-point-marker-badge-icon); color: var(--ts-accent-text); }
 .ts-pointmarker--link .ts-pointmarker__badge { display: flex; }
 .ts-pointmarker__chosen {
     display: none;

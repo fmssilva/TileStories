@@ -7,6 +7,9 @@ namespace TileStories.Card
     // are stretched so that a WHOLE number of them, with their gaps, fills the visible strip, and since every cell is the same width the end
     // of the swipe ends on one too. With Peek Next Card (card_settings.container.peek_next_card, 15.4.6) the strip at rest instead holds the
     // whole cells and a SLICE of the next one (`peek` wide) -- the "there is more" cue -- and the swipe still ends on a whole last cell.
+    // A strip in an open section runs to the screen's edges with its first and last cells on the text column (DC-327): its content starts
+    // `start` in and ends `end` before its end (CellWidthInset). Cells that all fit fill what lies between the insets (nothing to swipe);
+    // more cells fill what lies after the start inset at rest (or that less the slice), and the swipe ends with the last one on the column.
     // Pure, so a test calls it with any numbers.
     public static class CardTrackRule
     {
@@ -38,6 +41,13 @@ namespace TileStories.Card
         {
             if (!Peeks(viewport, minCell, gap, peek, cellCount)) return CellWidth(viewport, minCell, gap);
             return CellWidth(viewport - peek, minCell, gap);
+        }
+
+        public static float CellWidthInset(float viewport, float start, float end, float minCell, float gap, float peek, int cellCount)
+        {
+            float between = viewport - start - end;
+            if (cellCount <= WholeCells(between, minCell, gap)) return CellWidth(between, minCell, gap);
+            return CellWidth(viewport - start, minCell, gap, peek, cellCount);
         }
     }
 }

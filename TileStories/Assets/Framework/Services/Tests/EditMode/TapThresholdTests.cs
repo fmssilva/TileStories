@@ -6,6 +6,7 @@ using UnityEngine;
 namespace TileStories.Editor.Tests
 {
     // MD-415's tap: little movement and short; the card's tap outside reads the same two numbers.
+    [Category("Services")]
     [Category("Media")]
     public class TapThresholdTests
     {

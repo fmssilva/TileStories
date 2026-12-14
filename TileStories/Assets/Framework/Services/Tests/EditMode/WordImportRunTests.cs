@@ -60,7 +60,7 @@ namespace TileStories.Editor.Tests
         public void EachFile_ReadBackByJsonUtility_AndWrittenAgain_IsTheSameBytes()
         {
             var paths = WordImportMenu.WordFilePaths(FrameworkPaths.Framework);
-            Assert.AreEqual(Domains.Length, paths.Count, "precondition: the project's word files");
+            Assert.AreEqual(Domains.Length + 1, paths.Count, "precondition: the project's word files (the CSV's domains + Media's own, written by its rounds)");
             foreach (string path in paths)
             {
                 string text = File.ReadAllText(path, Encoding.UTF8);

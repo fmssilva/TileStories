@@ -20,6 +20,7 @@ namespace TileStories.Tests
     // ruler at 50 % and ✓ closes it; Full shows its commands, they hide after FullViewRule's seconds and a touch brings them back; a swipe
     // on the Item bar opens the next item; ‹ goes one page back through the router. The prints (Explicit) are the seven screens' Unity
     // side for tools/sheet.py: TestEvidence/U-MD6b/part2/<screen>[_<style>_<mode>].png.
+    [Category("AppShell")]
     [Category("Media")]
     public class MediaItemPageSceneTests : SearchSceneFixture
     {

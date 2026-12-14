@@ -62,8 +62,8 @@ namespace TileStories.Editor.Tests
             // - new objects every call: an edit of one never reaches the code's
             BlockTemplates.RowsOf(Magazine);
             var first = BlockTemplates.BuiltIn(Elements)[0];
-            new ElementRow(BlockTemplates.RowsOf(first)[0]).SetValue(BuiltInElements.WidthStyle, BuiltInElements.WidthInset);
-            Assert.AreEqual(BuiltInElements.WidthFullBleed, new ElementRow(BlockTemplates.RowsOf(Magazine)[0]).Value(BuiltInElements.WidthStyle));
+            new ElementRow(BlockTemplates.RowsOf(first)[0]).SetValue(BuiltInElements.WidthStyle, BuiltInElements.WidthFullBleed);
+            Assert.AreEqual(BuiltInElements.WidthInset, new ElementRow(BlockTemplates.RowsOf(Magazine)[0]).Value(BuiltInElements.WidthStyle));
         }
 
         [Test]

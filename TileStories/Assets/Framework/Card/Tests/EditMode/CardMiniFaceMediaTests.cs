@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // mark, the title, «2 of 3 · 1:28», play/pause, Up back to the page, the chapter marks at the foot; it wants the Mini only while the
     // coordinator says the Media sound shows (no page, no card: MiniPlayerRule.MediaShows) and something is held; back to the held item
     // needs a line.
+    [Category("Card")]
     [Category("Media")]
     public class CardMiniFaceMediaTests
     {

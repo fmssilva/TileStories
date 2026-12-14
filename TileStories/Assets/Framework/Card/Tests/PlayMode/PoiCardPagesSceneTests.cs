@@ -368,7 +368,7 @@ namespace TileStories.Tests
             yield return UsePages();
             yield return OpenFull(Lamp);
             int count = Nav.Model.Sections.Count;
-            Assert.AreEqual(8, count, "precondition: The Lamp's eight sections are eight pages");
+            Assert.AreEqual(5, count, "precondition: The Lamp's five sections (DC-15: Listen joined Media; U-DC7 families) are five pages");
 
             float shortSwipe = Pager.PageWidth * SwipePageRule.MinTravelShare * 0.6f;
             float shortFollowed = 0f;

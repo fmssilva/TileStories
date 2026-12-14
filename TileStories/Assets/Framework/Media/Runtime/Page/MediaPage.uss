@@ -91,7 +91,7 @@
 .md-soon { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-glass-tab); }
 .md-soon__grid { width: var(--md-soon-grid); flex-direction: row; flex-wrap: wrap; }
 .md-soon__tile, .md-soon__hole { width: var(--md-soon-tile); height: var(--md-soon-tile); margin: var(--md-soon-gap) 0 0 var(--md-soon-gap); }
-.md-soon__tile { background-color: var(--ts-surface); color: var(--ts-accent); border-radius: var(--ts-radius-s); }
+.md-soon__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
 .md-soon__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
 .md-soon__flying { position: absolute; left: var(--md-soon-hole-at); top: var(--md-soon-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }
 
@@ -161,7 +161,7 @@
 .md-audio__ring--3 { width: var(--md-ring-3); height: var(--md-ring-3); border-width: var(--md-ring-line); opacity: 0.25; }
 .md-audio__disc { width: var(--md-disc); height: var(--md-disc); border-radius: var(--ts-radius-round); border-width: var(--md-ring-1-line); border-color: var(--ts-on-accent); background-size: cover; background-color: var(--ts-surface); }
 .md-audio__disc--material { background-color: var(--ts-accent); }
-.md-audio__wave { position: absolute; bottom: var(--ts-space-2); width: var(--md-wave-w); height: var(--md-wave-h); align-self: center; color: var(--ts-accent); }
+.md-audio__wave { position: absolute; bottom: var(--ts-space-2); width: var(--md-wave-w); height: var(--md-wave-h); align-self: center; color: var(--ts-accent-text); }
 .md-audio__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-audio__dots { position: absolute; bottom: var(--ts-space-3); flex-direction: row; align-self: center; }
 .md-audio__dot { width: var(--md-dot); height: var(--md-dot); margin: 0 var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-on-scrim); opacity: 0.5; }

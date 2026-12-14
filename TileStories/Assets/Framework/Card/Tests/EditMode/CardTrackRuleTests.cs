@@ -108,6 +108,20 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void OnTheTextColumn_CellsThatAllFitStayBetweenTheInsets_MoreFillToTheStripsEdge_TheSliceToo()
+        {
+            const float phone = 390f, gutter = 24f;
+            float whole = CardTrackRule.CellWidthInset(phone, gutter, gutter, 140f, 12f, 0f, 9);
+            Assert.AreEqual(phone, gutter + 2 * (whole + 12f), 0.001f, "DC-327, no peek, at rest: the column's inset, then two whole cards with their gaps to the edge");
+            float peeking = CardTrackRule.CellWidthInset(phone, gutter, gutter, 140f, 12f, Peek, 9);
+            Assert.AreEqual(phone, gutter + 2 * (peeking + 12f) + Peek, 0.001f, "with a slice: the inset, two whole cards, the slice to the strip's edge");
+            float fits = CardTrackRule.CellWidthInset(phone, gutter, gutter, 140f, 12f, Peek, 2);
+            Assert.AreEqual(phone, gutter + 2 * (fits + 12f) + gutter, 0.001f, "every card fits between the insets: no slice, nothing to swipe");
+            Assert.AreEqual(CardTrackRule.CellWidth(Strip, 140f, 12f, Peek, 9), CardTrackRule.CellWidthInset(Strip, 0f, 0f, 140f, 12f, Peek, 9), 0.001f,
+                "no inset: the strip rule as it was");
+        }
+
+        [Test]
         public void NoSizeYet_KeepsTheMinimum_AndNeverReturnsZeroOrNegative()
         {
             Assert.AreEqual(1, CardTrackRule.WholeCells(0f, 160f, 0f));

@@ -114,8 +114,9 @@ namespace TileStories.Tests
             Assert.AreEqual(entry.Title, header.TitleText);
             // - _3.3 P4.4a: the header names no category (Quick Facts > Show Category does)
             Assert.IsNull(header.Root.Q(className: "card-chip"), "no category chip in the header");
-            bool subtitleExpected = entry.Variant != BuiltInBlocks.HeaderCompact && entry.Subtitle.Length > 0;
-            Assert.AreEqual(subtitleExpected, header.SubtitleShown, "compact never shows a subtitle; every other look does");
+            var line = HeroLineRule.Of(entry.Subtitle, sheet.Context.Poi, sheet.Context.Taxonomy, sheet.Context.Language);
+            bool subtitleExpected = entry.Variant != BuiltInBlocks.HeaderCompact && line.Words.Length > 0;
+            Assert.AreEqual(subtitleExpected, header.SubtitleShown, "compact never shows the hero's line; every other look does when it has words (DC-311: no Subtitle = category and condition)");
             // - the picture looks: a hero first in the scroll, its picture really loaded; without a picture, the text-only look
             bool pictureLook = System.Array.IndexOf(BuiltInBlocks.HeaderImageVariants, entry.Variant) >= 0 || entry.Variant == BuiltInBlocks.HeaderVideoLoop || entry.Variant == BuiltInBlocks.HeaderModelTurntable;
             bool heroExpected = pictureLook && entry.Content != CardGalleryDefinitions.NoPicture;
@@ -161,9 +162,8 @@ namespace TileStories.Tests
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(sheet.CloseButton.worldBound.width, sheet.CloseButton.worldBound.height),
                 "the X is " + sheet.CloseButton.worldBound.size + ", below 44x44");
             Assert.AreEqual("Close", sheet.CloseButton.tooltip, "the X is named from the framework string table");
-            // - _3.3 S4 third round (v5): the X is a thin mark in a 36 pt glass disc centred in its touch target. Over the hero's picture the
-            //   white mark on the DARK hero glass (its 7:1 over the picture is measured on renders, PoiCardChromeMarksSceneTests); elsewhere
-            //   the card's ink on the light glass
+            // - _3.3 S4 third round (v5): the X is a thin mark in a 36 pt glass disc centred in its touch target; the card's ink on that glass
+            //   everywhere, over the hero's picture too (mockup dc-01)
             bool onHero = sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass);
             var disc = sheet.CloseGlyph.parent;
             Assert.IsTrue(disc.ClassListContains(PoiCardSheetView.MarkDiscClass), "the X sits in its disc");
@@ -171,8 +171,9 @@ namespace TileStories.Tests
             Assert.AreEqual(sheet.CloseButton.worldBound.center.x, disc.worldBound.center.x, 0.5f, "centred in its touch target");
             if (onHero)
             {
-                Assert.AreEqual(Color.white, sheet.CloseGlyph.resolvedStyle.color, "over the picture: the white mark");
-                Assert.AreEqual(1f, sheet.TopShade.resolvedStyle.opacity, 0.01f, "...under the top shade");
+                Assert.IsTrue(CardTokenColours.TryResolve(sheet.Root, "--ts-ink", out var ink), "precondition: the card's ink resolves");
+                Assert.AreEqual((Color32)ink, (Color32)sheet.CloseGlyph.resolvedStyle.color, "over the picture too: the mark in the card's ink on its glass disc (mockup dc-01, NB-98)");
+                Assert.AreEqual(1f, sheet.TopShade.resolvedStyle.opacity, 0.01f, "...under the top strip");
             }
 
             // - the contrast as SEEN on the render, over the darkest and the lightest camera behind the card: since _3.3 P4.4b the bar is clear
@@ -186,8 +187,7 @@ namespace TileStories.Tests
             var sub = header.HeroPart.Q<Label>("card-header-subtitle");
             if (!header.HasPicture && CardTestInput.IsShown(sub, sheet.Root) && CardTestInput.VisibleStack(sheet).Contains(sub.worldBound.center))
                 seen.Add((sub, sub));
-            // - off the hero the X on its glass at 7:1 (D1); over the picture its white mark on the dark hero glass is measured on the wall's
-            //   renders (PoiCardChromeMarksSceneTests)
+            // - off the hero the X on its glass at 7:1 (D1); over the picture it is measured on the wall's renders (PoiCardChromeMarksSceneTests)
             if (!onHero) seen.Add((sheet.CloseGlyph, disc));
             if (seen.Count > 0)
             {

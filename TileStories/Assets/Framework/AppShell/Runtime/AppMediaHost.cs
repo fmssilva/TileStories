@@ -170,6 +170,8 @@ namespace TileStories.AppShell
         // The mount now (one per app; tests and the Mini read its page)
         public static MediaPageMount Current { get; private set; }
 
+        public static void ResetStaticState() => Current = null;
+
         public MediaPageMount(MediaService media, IScreenRouter router, VisualElement layer, PoiCardHost card, Func<TimeRule> time, Func<string> filesRoot = null,
             Action<bool> hideUnder = null)
         {

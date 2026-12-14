@@ -128,11 +128,11 @@ namespace TileStories.Tests
             Assert.IsNotNull(picture.Frame.Image.Texture, "...loaded from the wall's media folder");
             Assert.IsFalse(picture.OpensViewer, "on the preview the picture takes no finger: the whole block opens the page");
             Assert.AreEqual(DisplayStyle.None, picture.Words.Root.resolvedStyle.display, "a summary: the picture without its caption (the page has it)");
-            // - full bleed on the card: edge to edge of the block frame's inner edge, past the text's margins on both sides
+            // - inset on the card (U-DC24, DC-327, mockup dc-14): the picture on the text column, as wide as the block
             float margin = preview.Rows.resolvedStyle.paddingLeft;
             Assert.Greater(margin, 0f, "precondition: the rows keep the text's margin");
-            Assert.AreEqual(preview.Root.worldBound.width + 2f * margin, picture.Frame.Root.worldBound.width, 1f, "the hero runs to the frame's edges");
-            Assert.AreEqual(preview.Root.worldBound.xMin - margin, picture.Frame.Root.worldBound.xMin, 1f, "...from its left edge");
+            Assert.AreEqual(preview.Root.worldBound.width, picture.Frame.Root.worldBound.width, 1f, "the hero stands on the text column (inset)");
+            Assert.AreEqual(preview.Root.worldBound.xMin, picture.Frame.Root.worldBound.xMin, 1f, "...from the column's left edge");
             // - the words on the card's text column (C1: open sections, the default, once left them on the bleed's edge, 24 px out of it):
             //   where the block itself starts and its Open Row stands; the cut fades into the open sheet's paper it lies on
             Assert.IsTrue(SectionStyleRule.IsOpen(CardHost.Of(Session).CardSettings.container), "precondition: the framework default -- the blocks open");

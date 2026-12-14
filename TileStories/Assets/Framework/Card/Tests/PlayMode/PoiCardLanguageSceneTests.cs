@@ -25,6 +25,7 @@ namespace TileStories.Tests
         protected override bool TheCardsOwnPeek => true;
 
         private PoiCardSheetView Sheet => Card.Sheet;
+        private const string CloseEn = "Back to Home", ClosePt = "Voltar ao Início";
 
         private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
 
@@ -54,6 +55,8 @@ namespace TileStories.Tests
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(late));
             yield return CardTestInput.Settle(0.2f);
         }
+
+        private string KindName() => Sheet.Context.Strings.Get(CardStrings.Keys.KindQuickFacts);
 
         private string FactsHeading() => Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).Words;
 
@@ -90,7 +93,7 @@ namespace TileStories.Tests
             yield return TapTheChip();
             Assert.AreEqual("pt", AppProfile.Service.Profile.lang, "the tap is the visitor's profile's language now");
             Assert.AreEqual(portuguese, FactsHeading(), "the open card now speaks Portuguese");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "and so do the card's own words");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "and so do the card's own words");
             Assert.AreEqual("pt", Sheet.Context.Language, "the card is in Portuguese now");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the sheet kept its stop");
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 2f, "and the reader kept their place");
@@ -100,7 +103,7 @@ namespace TileStories.Tests
             yield return TapTheChip();
             Assert.AreEqual("en", AppProfile.Service.Profile.lang);
             Assert.AreEqual(english, FactsHeading(), "a second tap: English again");
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip);
+            Assert.AreEqual(CloseEn, Sheet.CloseButton.tooltip);
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 2f, "the place is still kept");
         }
 
@@ -110,20 +113,20 @@ namespace TileStories.Tests
             UseMemoryState();
             yield return OpenFull("lamp");
             yield return TapTheChip();
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "precondition: Portuguese");
 
             var other = FindHost.Of(Session).SearchPois.First(p => p.id != "lamp" && p.card?.blocks != null && p.card.blocks.Count > 0);
             SelectionEventBus.Select(other.id);
             yield return CardTestInput.Settle();
             Assert.AreEqual(other.id, Card.ShownPoiId, "another point's card is open");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "it speaks Portuguese too: the pick is the visitor's, not a point's");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "it speaks Portuguese too: the pick is the visitor's, not a point's");
             Assert.AreEqual("pt", Sheet.Context.Language);
 
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
             SelectionEventBus.Select("lamp");
             yield return CardTestInput.Settle();
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "closing the card and opening it again keeps it");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "closing the card and opening it again keeps it");
         }
 
         [UnityTest]
@@ -132,18 +135,18 @@ namespace TileStories.Tests
             UseMemoryState();
             yield return OpenFull("lamp");
             yield return TapTheChip();
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "precondition: Portuguese");
 
             yield return Push(c => SetHeading(Facts(c), ("en", "English wall words")));
-            Assert.AreEqual("", FactsHeading(), "no Portuguese heading: nothing (no other language stands in; the block keeps its facts)");
+            Assert.AreEqual(KindName(), FactsHeading(), "no Portuguese heading: the kind's own name in Portuguese (DC-305), no other language stands in");
 
             yield return TapTheChip();
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "precondition: English");
+            Assert.AreEqual(CloseEn, Sheet.CloseButton.tooltip, "precondition: English");
             yield return Push(c => SetHeading(Facts(c), ("pt", "Palavras so em portugues")));
-            Assert.AreEqual("", FactsHeading(), "no English heading: nothing");
+            Assert.AreEqual(KindName(), FactsHeading(), "no English heading: the kind's own name in English (DC-305)");
 
             yield return Push(c => SetHeading(Facts(c)));
-            Assert.AreEqual("", FactsHeading(), "a heading with no text in any language shows nothing, as before");
+            Assert.AreEqual(KindName(), FactsHeading(), "a heading with no text in any language: the kind's own name (DC-305)");
         }
 
         // The card opens in the wall's fallback (the stand-in phone has no language); the POI Editor's scope bar picks Portuguese: the open
@@ -153,16 +156,16 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             yield return OpenFull("lamp");
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "precondition: English, the wall's fallback");
+            Assert.AreEqual(CloseEn, Sheet.CloseButton.tooltip, "precondition: English, the wall's fallback");
             Assert.AreEqual(("en", LanguageWhy.Fallback), (AppProfile.Service.Language.Lang, AppProfile.Service.Language.Why));
 
             AppProfile.Service.Set(ProfileService.Lang, "pt", ProfileService.BarSource);
             yield return CardTestInput.UntilSettled(Card.Sheet);
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "the bar's pick opens the card in Portuguese, live");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "the bar's pick opens the card in Portuguese, live");
             Assert.AreEqual("pt", Sheet.Context.Language);
 
             yield return TapTheChip();
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "the visitor's tap: English");
+            Assert.AreEqual(CloseEn, Sheet.CloseButton.tooltip, "the visitor's tap: English");
             Assert.AreEqual("en", AppProfile.Service.Profile.lang);
         }
 
@@ -173,9 +176,9 @@ namespace TileStories.Tests
             // - Portuguese first: it is the fallback now, and the chip offers English
             Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
             yield return Push(c => SetHeading(Facts(c), ("en", "English only"), ("es", "Solo espanol")));
-            Assert.AreEqual("", FactsHeading(), "no pt text: nothing, whatever languages the field has");
+            Assert.AreEqual(KindName(), FactsHeading(), "no pt text: the kind's own name in Portuguese (DC-305), whatever languages the field has");
             yield return Push(c => SetHeading(Facts(c), ("es", "Solo espanol"), ("pt", "Só português")));
             Assert.AreEqual("Só português", FactsHeading(), "its own language's words");
         }
@@ -195,7 +198,7 @@ namespace TileStories.Tests
             });
             Assert.IsTrue(Sheet.Stack.TryGetEntryOfBlock(key, out _), "precondition: English, the block is shown");
             yield return TapTheChip();
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
+            Assert.AreEqual(ClosePt, Sheet.CloseButton.tooltip, "precondition: Portuguese");
             Assert.IsFalse(Sheet.Stack.TryGetEntryOfBlock(key, out _), "no Portuguese words in its required text: the block is left out");
             var built = BlockStackBuilder.Build(FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp"), CardHost.Of(Session).CardSettings, BlockRegistry.Shared,
                 null, AppProfile.Service.Scope);

@@ -207,7 +207,7 @@ namespace TileStories.Editor.Tests
                 float scrolled = sheet.Stack.Scroll.scrollOffset.y;
                 Assert.Greater(scrolled, 300f, "precondition: the card is scrolled well down");
                 int blocksBefore = sheet.Stack.BoundViews.Count;
-                string closeBefore = sheet.CloseButton.tooltip;
+                string closeBefore = sheet.Context.Strings.Get(CardStrings.Keys.Close);
                 string headingBefore = sheet.Stack.HeadingOf(mapView).Words;
                 yield return Shot("LiveEdit_1_before");
 
@@ -222,11 +222,11 @@ namespace TileStories.Editor.Tests
                 System.Action reword = () => _window.Config.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } });
                 typeof(POIEditorToolWindow).GetMethod("ApplyPopupEdit", Instance).Invoke(_window.Editor, new object[] { reword });
                 yield return _window.WaitForRepaint();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.CloseButton.tooltip == "Dismiss", 10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Context.Strings.Get(CardStrings.Keys.Close) == "Dismiss", 10);
                 System.Func<CardSettings, string> wording = s => s.strings.FirstOrDefault(w => w.key == CardStrings.Keys.Close)?.cells.FirstOrDefault(c => c.key == "en")?.value ?? "";
                 Assert.AreEqual("Dismiss", wording(_window.Config.card_settings), "the window's own config holds the wording");
                 Assert.AreEqual("Dismiss", wording(CardHost.Of(session).CardSettings), "the running wall holds it (the push reached WallSession)");
-                Assert.AreEqual("Dismiss", sheet.CloseButton.tooltip, "the typed wording reached the open card (" + closeBefore + " -> Dismiss)");
+                Assert.AreEqual("Dismiss", sheet.Context.Strings.Get(CardStrings.Keys.Close), "the typed wording reached the open card, its X off the path (" + closeBefore + " -> Dismiss; on the path the X keeps its base's name, NB-71)");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the card kept its stop");
                 Assert.AreEqual(scrolled, sheet.Stack.Scroll.scrollOffset.y, 2f, "and its scroll");
                 Assert.AreEqual("lamp", card.ShownPoiId, "and its point");
@@ -290,8 +290,8 @@ namespace TileStories.Editor.Tests
                 yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words == headingBefore, 10);
                 Assert.AreEqual(headingBefore, sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).Words, "Ctrl+Z: the old heading is back");
                 yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.CloseButton.tooltip == closeBefore, 10);
-                Assert.AreEqual(closeBefore, sheet.CloseButton.tooltip, "Ctrl+Z: the framework's wording is back on the close button");
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Context.Strings.Get(CardStrings.Keys.Close) == closeBefore, 10);
+                Assert.AreEqual(closeBefore, sheet.Context.Strings.Get(CardStrings.Keys.Close), "Ctrl+Z: the framework's wording is back on the open card");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "through all of it the card kept its stop");
                 Assert.AreEqual(scrolled, sheet.Stack.Scroll.scrollOffset.y, 2f, "...and its scroll");
                 yield return Shot("LiveEdit_4_after_undo");

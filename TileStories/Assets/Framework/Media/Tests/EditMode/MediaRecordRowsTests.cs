@@ -138,7 +138,8 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
             var host = (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
             var media = host.Documents.Items(WallRegistrations.Media);
-            Assert.AreEqual(0, media.Count, "precondition: the LivingRoom has no records");
+            int shipped = media.Count;
+            Assert.IsFalse(media.Any(r => r.file == Gallery1), "precondition: the painting's gallery picture has no record yet (the LivingRoom ships " + shipped + ")");
             Assert.IsFalse(_window.Unsaved, "drawn open and untouched: nothing written");
 
             int undo = _window.UndoStepsLeft;
@@ -146,10 +147,11 @@ namespace TileStories.Editor.Tests
             _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
             POIEditorToolWindow.PopupPickForTest = null;
             media = host.Documents.Items(WallRegistrations.Media);
-            Assert.AreEqual(1, media.Count, "its first edit writes its record");
-            Assert.AreEqual((Gallery1, MediaWorldVerbs.Float), (media[0].file, media[0].world.verb));
-            StringAssert.StartsWith("m_", media[0].id, "with a real id");
-            Assert.IsTrue(EditorPartContext.IsOpen(MediaRecordRows.RecordsPart, media[0].id), "its foldout stays open under the id");
+            Assert.AreEqual(shipped + 1, media.Count, "its first edit writes its record");
+            var made = media.Single(r => r.file == Gallery1);
+            Assert.AreEqual(MediaWorldVerbs.Float, made.world.verb);
+            StringAssert.StartsWith("m_", made.id, "with a real id");
+            Assert.IsTrue(EditorPartContext.IsOpen(MediaRecordRows.RecordsPart, made.id), "its foldout stays open under the id");
             Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
         }
     }

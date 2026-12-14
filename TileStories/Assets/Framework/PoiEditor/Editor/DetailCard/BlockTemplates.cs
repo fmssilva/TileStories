@@ -30,12 +30,12 @@ namespace TileStories.Editor
         // ---------------- the templates ----------------
 
         // The framework's built-in templates, new objects each call (an edit of one never reaches the code's): "Story -- magazine", the
-        // shipped story's structure with its looks (a picture full bleed, eyebrow, title, lede, a drop-cap paragraph, headed parts, a callout,
+        // shipped story's structure with its looks (a picture on the text column, eyebrow, title, lede, a drop-cap paragraph, headed parts, a callout,
         // a pull quote, a pair, a tile ornament, a carousel, a video); "Story -- short": title, lede, paragraph, picture
         public static List<BlockTemplateData> BuiltIn(ElementRegistry elements)
         {
             var magazine = NewTemplate(MagazineKey, "Story -- magazine", BuiltInBlocks.StoryKind);
-            AddRow(magazine, elements, BuiltInElements.Picture, (BuiltInElements.WidthStyle, BuiltInElements.WidthFullBleed));
+            AddRow(magazine, elements, BuiltInElements.Picture, (BuiltInElements.WidthStyle, BuiltInElements.WidthInset));
             AddRow(magazine, elements, BuiltInElements.Eyebrow);
             AddRow(magazine, elements, BuiltInElements.Title);
             AddRow(magazine, elements, BuiltInElements.Lede);

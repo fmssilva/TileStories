@@ -68,13 +68,15 @@ namespace TileStories.Tests
             }
         }
 
-        // Some cell ends exactly where the strip does (the gap after a card is part of the strip it fills)
+        // Some cell ends exactly where the strip does, or on the text column at its end (the gap after a card is part of the strip it fills;
+        // DC-327: the strip's content ends on the column)
         private static void AssertStripEndsOnACard(ScrollView track, IReadOnlyList<VisualElement> cells, float gap, string when)
         {
             Rect strip = track.contentViewport.worldBound;
             float tol = CardGalleryChecks.OnePixel(track) * 2f + 0.5f;
-            Assert.IsTrue(cells.Any(c => Mathf.Abs(c.worldBound.xMax + gap - strip.xMax) <= tol),
-                when + ": the strip's right edge (" + strip.xMax + ") is a card's edge; the cards end at " + string.Join(", ", cells.Select(c => c.worldBound.xMax)));
+            float column = strip.xMax - track.contentContainer.resolvedStyle.paddingRight;
+            Assert.IsTrue(cells.Any(c => Mathf.Abs(c.worldBound.xMax + gap - strip.xMax) <= tol || Mathf.Abs(c.worldBound.xMax + gap - column) <= tol),
+                when + ": the strip's right edge (" + strip.xMax + ") or its column (" + column + ", DC-327) is a card's edge; the cards end at " + string.Join(", ", cells.Select(c => c.worldBound.xMax)));
         }
 
         private static IEnumerator ScrollToEnd(ScrollView track)
@@ -141,7 +143,7 @@ namespace TileStories.Tests
             AssertNoneCut(track, boxes, "at the end of the swipe");
             AssertStripEndsOnACard(track, boxes, 0f, "at the end of the swipe");
             Rect strip = track.contentViewport.worldBound;
-            Assert.AreEqual(strip.xMax, boxes.Last().worldBound.xMax, CardGalleryChecks.OnePixel(track) * 2f + 0.5f, "the swipe ends on the last event, whole");
+            Assert.AreEqual(strip.xMax - track.contentContainer.resolvedStyle.paddingRight, boxes.Last().worldBound.xMax, CardGalleryChecks.OnePixel(track) * 2f + 0.5f, "the swipe ends on the last event, whole, on the text column (DC-327)");
             yield return CardGalleryChecks.Render("Card_" + name + "_end");
         }
 
@@ -197,7 +199,7 @@ namespace TileStories.Tests
 
             yield return ScrollToEnd(track);
             Rect strip = track.contentViewport.worldBound;
-            Assert.AreEqual(strip.xMax, cells.Last().worldBound.xMax + gap, onePixel * 2f + 0.5f, "the swipe ends on the last card, whole");
+            Assert.AreEqual(strip.xMax - track.contentContainer.resolvedStyle.paddingRight, cells.Last().worldBound.xMax + gap, onePixel * 2f + 0.5f, "the swipe ends on the last card, whole, on the text column (DC-327)");
             yield return CardGalleryChecks.Render("Card_" + name + "_peek_end");
         }
 

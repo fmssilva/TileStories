@@ -28,6 +28,8 @@ namespace TileStories.Editor.Tests
             ["WallDataFiles.DefaultTrees"] = "a cache of each data record's fresh JsonUtility tree by type (its initializers): the same for every wall",
             ["OnTapHost.Actions"] = "On tap's composition hook: set once at boot by AppActions.Boot (the app's one registry), as PoiCardHost.DemoFactory",
             ["PoiCardHost.Actions"] = "the card's composition hook (its Guide item and floating Guide button): set once at boot by AppActions.Boot, as OnTapHost.Actions",
+            ["SearchUIHost.VoiceElsewhere"] = "the search's composition hook (its mic opens the guide's panel, DC-314): set once at boot by AppActions.Boot, as OnTapHost.Actions",
+            ["AnimationOverlay.Painter"] = "Media's composition hook for the Wall Life renderer (U-MD9b sets it at boot); no visit state, nothing sets it per visit",
             ["PoiCardHost.DressGuideFace"] = "the card's composition hook: the Guide's MascotProfile.Dress, set once at boot by AppActions.Boot (the card never names the Guide)",
             ["GuideActions.Targets"] = "the guide's composition hook (the app's show-target registry): set once at boot by AppShowTargets.Boot, as PoiCardHost.Actions",
             ["GuideActions.ShownPath"] = "the guide's composition hook (the path of what the card shows): set once at boot by AppShowTargets.Boot (the guide never names the card)",

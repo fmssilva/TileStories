@@ -74,6 +74,8 @@ namespace TileStories.AppShell
         // A domain's page covers the main screen (Media's item page, MD-583): the chrome and the top row give way to it
         public static System.Func<bool> PageOver { get; set; }
 
+        public static void ResetStaticState() => PageOver = null;
+
         private void OnEnable() => AppWords.Changed += Redraw;
         private void OnDisable() => AppWords.Changed -= Redraw;
 

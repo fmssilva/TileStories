@@ -236,9 +236,9 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenTheStory("row/el_12", "row/el_12/Look", "row/el_12/Motion", "row/el_12/Tap");
             int steps = _window.UndoStepsLeft;
-            Assert.AreEqual(BuiltInElements.WidthFullBleed, Row("el_12").Value(BuiltInElements.WidthStyle), "precondition: the shipped hero is edge to edge");
-            yield return Click("Story page look width 0#0");
-            Assert.AreEqual(BuiltInElements.WidthInset, Row("el_12").Value(BuiltInElements.WidthStyle), "Inset picked");
+            Assert.AreEqual(BuiltInElements.WidthInset, Row("el_12").Value(BuiltInElements.WidthStyle), "precondition: the shipped hero stands on the text column (U-DC24, DC-327)");
+            yield return Click("Story page look width 1#0");
+            Assert.AreEqual(BuiltInElements.WidthFullBleed, Row("el_12").Value(BuiltInElements.WidthStyle), "Full Bleed picked");
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "width: its own step");
             yield return Click("Story page look frame 1#0");
             Assert.AreEqual(BuiltInElements.FrameArch, Row("el_12").Value(BuiltInElements.FrameStyle));
@@ -261,7 +261,7 @@ namespace TileStories.Editor.Tests
             for (int i = 0; i < 5; i++) yield return _window.PressUndo();
             Assert.AreEqual(ElementOptions.TapOpenViewer, ElementRules.TapOf(Row("el_12"), picture), "Ctrl+Z x5: the tap...");
             Assert.AreEqual(ElementOptions.MotionAuto, Row("el_12").Motion, "...the motion...");
-            Assert.AreEqual(BuiltInElements.WidthFullBleed, Row("el_12").Value(BuiltInElements.WidthStyle), "...and the look are back");
+            Assert.AreEqual(BuiltInElements.WidthInset, Row("el_12").Value(BuiltInElements.WidthStyle), "...and the look are back");
         }
 
         [UnityTest]

@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // memory (nothing is written to the LivingRoom's Data): the App tab's column count (app/media.json, 1.2.12) reaches the session's
     // MediaService.Settings, this wall's own (media-kit.json, 3.1.8) wins over it, and clearing the wall's gives the App tab's back
     // (the U-MD1b carry-over: the push into Settings, proved in Play Mode)
+    [Category("Card")]
     [Category("Media")]
     public class LivePlayModeMediaSettingsTests
     {

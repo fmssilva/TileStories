@@ -43,6 +43,8 @@ namespace TileStories.Editor.Tests
             BlockMediaRule.Images(config.pois.Single(p => p.id == "painting").card.blocks.Single(b => b.key == Gallery))[1];
 
         private List<MediaRecord> Media => _docs.Items(WallRegistrations.Media);
+        private readonly HashSet<string> _added = new();
+        private List<MediaRecord> Ours => Media.Where(m => _added.Contains(m.id)).ToList();
 
         // The window on the shipped wall with these records, `open` shown (one open record at a time: the probes are by part name)
         private IEnumerator Open(string tab, string open, params MediaRecord[] records)
@@ -52,6 +54,8 @@ namespace TileStories.Editor.Tests
             var host = (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
             _docs = host.Documents;
             _docs.Items(WallRegistrations.Media).AddRange(records);
+            _added.Clear();
+            foreach (var r in records) _added.Add(r.id);
             OutlineFolds.SetNodeOpen("library.all-media", true);
             OutlineFolds.SetNodeOpen("publish.data-checks", true);
             EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, null, true);
@@ -129,16 +133,16 @@ namespace TileStories.Editor.Tests
             int steps = _window.UndoStepsLeft;
 
             yield return Drag(At(0.5f, 0.5f), At(0.5f, 0.5f), 0);
-            var point = Media.Single().regions.Single();
+            var point = Ours.Single().regions.Single();
             var box = MediaPointRule.RectOf(point);
             Assert.AreEqual((RegionRectRule.MinSide, RegionRectRule.MinSide), (box.width, box.height), "the minimum box");
             Assert.AreEqual(0.5f, box.center.x, 0.011f);
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "a click is ONE undo step");
             yield return _window.PressUndo();
-            Assert.IsEmpty(Media.Single().regions, "Ctrl+Z takes the point away");
+            Assert.IsEmpty(Ours.Single().regions, "Ctrl+Z takes the point away");
 
             yield return Drag(At(0.2f, 0.3f), At(0.6f, 0.7f));
-            var drawn = MediaPointRule.RectOf(Media.Single().regions.Single());
+            var drawn = MediaPointRule.RectOf(Ours.Single().regions.Single());
             Assert.AreEqual(0.4f, drawn.width, 0.011f, "a drag draws the box");
             Assert.AreEqual(0.4f, drawn.height, 0.011f);
         }
@@ -154,14 +158,14 @@ namespace TileStories.Editor.Tests
             int steps = _window.UndoStepsLeft;
 
             yield return Drag(At(0.75f, 0.25f), At(0.75f, 0.25f), 0);
-            var point = Media.Single().panorama.points.Single();
+            var point = Ours.Single().panorama.points.Single();
             // a click lands on a whole pixel, so allow 1 degree (one pixel at the picture's width)
             Assert.AreEqual(90f, point.yaw, 1f, "x 0.75 = yaw 90"); Assert.AreEqual(45f, point.pitch, 1f, "y 0.25 = pitch 45");
             StringAssert.StartsWith("p", point.id);
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one undo step");
 
             yield return Drag(At(0.75f, 0.25f), At(0.25f, 0.5f));
-            point = Media.Single().panorama.points.Single();
+            point = Ours.Single().panorama.points.Single();
             Assert.AreEqual(-90f, point.yaw, 1f, "a drag on its dot moves it"); Assert.AreEqual(0f, point.pitch, 1f, "a drag on its dot moves it");
         }
 
@@ -176,12 +180,12 @@ namespace TileStories.Editor.Tests
             int steps = _window.UndoStepsLeft;
 
             Pick("detail 1 opens", pick.Path);
-            Assert.AreEqual(pick.Path, Media.Single().regions[0].opens, "the absolute path, no section");
+            Assert.AreEqual(pick.Path, Ours.Single().regions[0].opens, "the absolute path, no section");
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one undo step");
             yield return _window.WaitForRepaint();
 
             Pick("detail 1 opens", RegionPicker.NothingKey);
-            Assert.AreEqual("", Media.Single().regions[0].opens, "«(nothing: a label only)» writes empty");
+            Assert.AreEqual("", Ours.Single().regions[0].opens, "«(nothing: a label only)» writes empty");
             foreach (var t in targets) StringAssert.DoesNotContain("/s:", t.Path, "written without its section");
         }
 
@@ -208,16 +212,16 @@ namespace TileStories.Editor.Tests
             yield return _window.ReplaceText("detail 1 text en", "Terzi's tower");
             yield return _window.ReplaceText("detail 1 en", "The old tower");
             yield return _window.ClickAway();
-            var point = Media.Single().regions.Single();
+            var point = Ours.Single().regions.Single();
             Assert.AreEqual(("The old tower", "Terzi's tower"), (WordAt.OwnCell(point.name, "en"), WordAt.OwnCell(point.text, "en")));
             Assert.IsNull(WordAt.OwnCell(point.text, "pt"), "an untouched language writes no empty cell");
 
             string whole = JsonUtility.ToJson(point);
             _window.Click("detail 1 delete");
             yield return _window.WaitForRepaint();
-            Assert.IsEmpty(Media.Single().regions, "deleted at once");
+            Assert.IsEmpty(Ours.Single().regions, "deleted at once");
             yield return _window.PressUndo();
-            Assert.AreEqual(whole, JsonUtility.ToJson(Media.Single().regions.Single()), "Ctrl+Z: the point back, words and box");
+            Assert.AreEqual(whole, JsonUtility.ToJson(Ours.Single().regions.Single()), "Ctrl+Z: the point back, words and box");
         }
 
         [UnityTest]

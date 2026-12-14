@@ -330,8 +330,8 @@ namespace TileStories.Tests
             //   guess -- with a pinned block this tall, a looser ratio can already be clamped up to peek, so "smaller" is not
             //   always true; "exactly what the formula says" always is (--ts-sheet-top-gap is 48, DraggingUp_GoesToHalf's own check)
             float expectedHalfAfter = SheetStopRule.Compute(Sheet.Layer.layout.height, Sheet.Stops.Peek, CardContainerSettings.HalfMaxRatioMin, 48f).Half;
-            string closeBefore = Sheet.CloseButton.tooltip;
-            Assert.AreEqual("Close", closeBefore, "precondition: the framework's wording");
+            Assert.AreEqual("Close", Sheet.Context.Strings.Get(CardStrings.Keys.Close), "precondition: the framework's wording");
+            Assert.AreEqual("Back to Home", Sheet.CloseButton.tooltip, "precondition: on the path the X is named for its base (NB-71)");
             Assert.Greater(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Count(), 0, "precondition: The Lamp shows quick facts");
 
             yield return Push(c =>
@@ -340,7 +340,8 @@ namespace TileStories.Tests
                 c.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } });
                 c.card_settings.kinds.Add(new BlockKindSetting { kind = "quick_facts", enabled = false });
             });
-            Assert.AreEqual("Dismiss", Sheet.CloseButton.tooltip, "the wall's Card Texts wording reached the close button");
+            Assert.AreEqual("Dismiss", Sheet.Context.Strings.Get(CardStrings.Keys.Close), "the wall's Card Texts wording reached the open card (its X off the path)");
+            Assert.AreEqual("Back to Home", Sheet.CloseButton.tooltip, "on the path the X keeps its base's name (NB-71)");
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "the stop is kept");
             Assert.AreEqual(expectedHalfAfter, Sheet.Stops.Half, 1f, "the Half Height Max is the new one (SheetStopRule.Compute over the unchanged peek content)");
             Assert.AreEqual(0, Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Count(), "the Block Library switched the kind off: its blocks are gone");

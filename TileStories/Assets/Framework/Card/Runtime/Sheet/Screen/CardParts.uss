@@ -95,7 +95,7 @@
     right: 0;
     bottom: 0;
     display: none;
-    color: var(--ts-accent);
+    color: var(--ts-accent-text);
 }
 
 .card-icon--kit .card-icon__kit {

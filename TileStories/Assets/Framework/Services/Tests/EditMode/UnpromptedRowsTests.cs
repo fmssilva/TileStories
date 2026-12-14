@@ -50,7 +50,7 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
             var drawn = _rows.FirstOrDefault(r => r.Id == Id);
             Assert.AreEqual(Id, drawn.Id, "the row is drawn on its index part");
-            Assert.AreEqual(("passive", Row.Name, Row.Help, "13 things"), (drawn.Family, drawn.Label, drawn.Help, drawn.Value), "the index's name and (i)");
+            Assert.AreEqual(("passive", Row.Name, Row.Help, AppUnprompted.Build().InOrder.Count + " things"), (drawn.Family, drawn.Label, drawn.Help, drawn.Value), "the index's name and (i), the count of the composed registry");
             StringAssert.DoesNotContain("Lab", drawn.Help);
             Assert.IsFalse(_window.Unsaved, "drawing writes nothing");
 

@@ -17,7 +17,7 @@ namespace TileStories.Tests
     // LivingRoomScene with real wheel scrolls and real taps, a fresh in-memory card state (nothing read before). The Lamp's true / false
     // question (block_44, Show After Reading) waits for the card to be read:
     //   - scroll: the end of the one stack is the end of the card (unchanged): half way it waits, at the end it shows
-    //   - pages: one section at a time -- the end of a SHORT section (Listen: one block, it fits) is not the card; only once every
+    //   - pages: one section at a time -- the end of the SHORTEST section is not the card; only once every
     //     section was read to its end does the question show. Tabs park sections the same way (CardLayoutView.Reading): the rule's case by
     //     case is CardLocalStateTests.TheCard_IsRead_WhenTheShownPartIsAtItsEnd_AndEverySectionSetAsideWasReadToItsEnd
     [Category("Card")]
@@ -102,19 +102,19 @@ namespace TileStories.Tests
             Assert.AreEqual(index, Sheet.Layout.ShownSection, "precondition: the chevrons turned to page " + index);
         }
 
-        // In a layout of one section at a time: the SHORT section first (it fits: its end is reached at once), then every other one read to its
+        // In a layout of one section at a time: the shortest section first, then every other one read to its
         // end, the question waiting until the last
         private IEnumerator ReadSectionBySection(Func<int, IEnumerator> show)
         {
             var sections = Nav.Model.Sections;
-            int listen = sections.ToList().FindIndex(s => s.Key == BuiltInFamilies.Guides);
-            Assert.GreaterOrEqual(listen, 0, "precondition: The Lamp has its one-block Listen section");
-            yield return show(listen);
-            yield return ReadToTheEnd("the Listen section");
+            Assert.Greater(sections.Count, 1, "precondition: The Lamp has more than one section");
+            int shortest = Enumerable.Range(0, sections.Count).OrderBy(i => sections[i].Count).First();
+            yield return show(shortest);
+            yield return ReadToTheEnd("the shortest section (" + sections[shortest].Key + "; DC-15: Listen joined Media)");
             Assert.IsFalse(QuestionShows, "the end of ONE short section is not the end of the card: the question still waits");
             Assert.IsFalse(Stack.ContentSeen, "the card is not read");
 
-            var order = Enumerable.Range(0, sections.Count).Where(i => i != listen).ToList();
+            var order = Enumerable.Range(0, sections.Count).Where(i => i != shortest).ToList();
             for (int n = 0; n < order.Count; n++)
             {
                 yield return show(order[n]);
