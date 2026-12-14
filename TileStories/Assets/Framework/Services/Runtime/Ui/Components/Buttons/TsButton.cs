@@ -66,6 +66,11 @@ namespace TileStories.Services
         public ButtonStateRule.State State => ButtonStateRule.Of(_cta || _kind == "cta", _selected);
         private bool _cta, _selected;
 
+        [UxmlAttribute] public string Form { get => _form; set { _form = value == ButtonStateRule.FormChecked ? value : ButtonStateRule.FormStrong; ShowState(); } }
+        public bool Checked => _form == ButtonStateRule.FormChecked && _selected;
+        private string _form = ButtonStateRule.FormStrong;
+        private TsIcon _check;
+
         // The icon before the words (a UiIcons key), "" for none
         [UxmlAttribute]
         public string Icon
@@ -75,10 +80,15 @@ namespace TileStories.Services
             {
                 _iconKey = value ?? "";
                 if (_iconKey == "") { _icon?.RemoveFromHierarchy(); _icon = null; return; }
-                _icon ??= new TsIcon();
+                if (_icon == null)
+                {
+                    _icon = new TsIcon();
+                    _icon.AddToClassList(Block + "__icon");
+                }
                 _icon.Key = _iconKey;
                 // - once placed it stays before the words (a second insert at the words' index would move it after them)
                 if (_icon.parent != this) Insert(IndexOf(_words), _icon);
+                ShowCheck();
             }
         }
 
@@ -89,7 +99,29 @@ namespace TileStories.Services
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 
-        private void ShowState() => ButtonStates.Show(this, Block, this, State, _role, TsHalo.Pill, _words, _icon);
+        private void ShowState()
+        {
+            bool check = Checked;
+            ButtonStates.Show(this, Block, this, check ? ButtonStateRule.Of(_cta || _kind == "cta", false) : State, _role, TsHalo.Pill, _words, _icon);
+            EnableInClassList(Block + "--checked", check);
+            ShowCheck();
+        }
+
+        private void ShowCheck()
+        {
+            bool check = Checked;
+            if (check && _check == null)
+            {
+                _check = new TsIcon { name = "check", Key = "check", pickingMode = PickingMode.Ignore };
+                _check.AddToClassList(Block + "__check");
+            }
+            if (_check != null)
+            {
+                if (_check.parent != this) Insert(IndexOf(_words), _check);
+                _check.style.display = check ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+            if (_icon != null) _icon.style.display = check ? DisplayStyle.None : DisplayStyle.Flex;
+        }
 
         private static string Pick(string[] values, string value, string fallback) => Array.IndexOf(values, value) >= 0 ? value : fallback;
     }

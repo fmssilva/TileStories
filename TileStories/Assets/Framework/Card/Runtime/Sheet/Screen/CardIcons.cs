@@ -49,16 +49,17 @@ namespace TileStories.Card
         public const string Chart = "chart";
         // Games (the play family, DC-16): a star the four parts cannot draw -- the App tab's line icon of that key, drawn in the same box
         public const string Star = "star";
+        public const string Animate = "animate";
 
         // The keys the four parts cannot draw: the App tab's own line icon (UiIcons) of the same key, in the same glyph box and colour
-        public static readonly IReadOnlyList<string> KitKeys = new[] { Star };
+        public static readonly IReadOnlyList<string> KitKeys = new[] { Star, Animate };
         private const string KitClass = "card-icon--kit";
 
         // Every key the set draws
         public static readonly IReadOnlyList<string> All = new[]
         {
             ShowOnWall, Time, Access, Location, Info, Ticket, Light, OpenBlock, Picture, Listen, Book, Play, People, Sources, More, Menu, Grid,
-            Split, Zoom, Cube, Panorama, Video, Timeline, Chat, Chart, Star,
+            Split, Zoom, Cube, Panorama, Video, Timeline, Chat, Chart, Star, Animate,
         };
 
         // A new icon element (no key yet: SetKey picks the drawing)

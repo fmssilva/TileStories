@@ -462,6 +462,8 @@ namespace TileStories.DevTools
                 new TsText("Pill, the accent, glass over the picture", "caption"), overPic,
                 new TsText("Underline, full width, words on the chosen, plain", "caption"),
                 NavBar(new TsNavBar.Look { Shape = TsNavBar.FullWidth, Indicator = TsNavBar.IndicatorUnderline, Labels = NavBarLookRule.LabelsSelectedOnly, ChosenFilled = false }, 2, null),
+                new TsText("The card bar: Animate beside Games, each chosen", "caption"),
+                El("cg-navbar-pair", NavBar(new TsNavBar.Look(), 1, null, FamilyPair), NavBar(new TsNavBar.Look(), 2, null, FamilyPair)),
                 new TsText("Pointer", "title"),
                 new TsText("Chip by kind (Playful tints it), the target, pressed", "caption"), Pointers(backdrop),
                 new TsText("Sub-row", "title"),
@@ -616,11 +618,14 @@ namespace TileStories.DevTools
         private static readonly (string words, string icon, string family)[] NavItems =
             { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "camera", "media"), ("Listen", "music", "guides"), ("Play", "question", "play") };
 
-        private static VisualElement NavBar(TsNavBar.Look look, int chosen, string colour)
+        private static readonly (string words, string icon, string family)[] FamilyPair =
+            { ("Media", "camera", "media"), ("Animate", "animate", "animate"), ("Games", "star", "play") };
+
+        private static VisualElement NavBar(TsNavBar.Look look, int chosen, string colour, (string words, string icon, string family)[] entries = null)
         {
             var bar = new TsNavBar();
             var items = new List<TsNavBar.ItemLook>();
-            foreach (var (words, icon, family) in NavItems)
+            foreach (var (words, icon, family) in entries ?? NavItems)
             {
                 string token = colour ?? "--ts-family-" + family;
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, token),

@@ -47,8 +47,8 @@ namespace TileStories.Media
                     case KindCommandsRule.Back10: keys.Add(new Key(command.Id, "back10", "", false, false)); break;
                     case KindCommandsRule.Play: keys.Add(new Key(command.Id, "play", "", false, true)); break;
                     case KindCommandsRule.Forward10: keys.Add(new Key(command.Id, "fwd10", "", false, false)); break;
-                    case KindCommandsRule.Captions: keys.Add(new Key(command.Id, "check", AppWords.Get("md_cc"), true, false)); break;
-                    case KindCommandsRule.Words: keys.Add(new Key(command.Id, "check", AppWords.Get("md_words"), true, false)); break;
+                    case KindCommandsRule.Captions: keys.Add(new Key(command.Id, "", AppWords.Get("md_cc"), true, false)); break;
+                    case KindCommandsRule.Words: keys.Add(new Key(command.Id, "", AppWords.Get("md_words"), true, false)); break;
                 }
             }
             return keys;
@@ -86,16 +86,13 @@ namespace TileStories.Media
             return made;
         }
 
-        // A pill's on state (CC, Words: its check shows while on; 1x: never)
-        public const string On = "md-page__key--on";
-
+        // A pill's on state (CC, Words: the kit's Checked form, MD-594/607; 1x: never)
         public static void ShowOn(VisualElement button, bool on)
         {
             if (!(button is TsButton pill)) return;
+            pill.Form = ButtonStateRule.FormChecked;
             pill.Kind = on ? "outline" : "glass";
-            pill.Icon = on ? "check" : "";
-            // - on = the chosen look (md-03/04: the accent's ring on its light fill), the page's own class over the outline
-            pill.EnableInClassList(On, on);
+            pill.Selected = on;
         }
     }
 }

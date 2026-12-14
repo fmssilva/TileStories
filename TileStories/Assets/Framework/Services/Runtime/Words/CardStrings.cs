@@ -169,6 +169,7 @@ namespace TileStories.Services
             // because its only kind is the audio guide, and `meta` reads "Sources" (its own key stays what it is).
             public const string FamilyAbout = "family_about";
             public const string FamilyMedia = "family_media";
+            public const string FamilyAnimate = "family_animate";
             public const string FamilyGuides = "family_guides";
             public const string FamilyStories = "family_stories";
             public const string FamilyAr = "family_ar";
@@ -203,6 +204,7 @@ namespace TileStories.Services
             public const string KindZoomImage = "kind_zoom_image";
             public const string KindHotspotImage = "kind_hotspot_image";
             public const string KindVideo = "kind_video";
+            public const string KindAnimate = "kind_animate";
             public const string KindModel3D = "kind_model_3d";
             public const string KindPanorama360 = "kind_panorama_360";
             public const string KindAudioGuide = "kind_audio_guide";
@@ -303,10 +305,10 @@ namespace TileStories.Services
                 MiniPlayerStop, VideoFullScreen, VideoUnavailable, VideoChapters, Model3DHint, Model3DLoading,
                 Panorama360DragHint, Panorama360GyroHint, Panorama360Loading, PlaceInArButton, PlaceInArRemove, PlaceInArPlaced, PlaceInArNotLocalised,
                 LanguageSwitch, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, FactsCategory,
-                FamilyAbout, FamilyMedia, FamilyGuides, FamilyStories, FamilyAr, FamilyPlay, FamilyVisit, FamilyCommunity, FamilyNavigation, FamilyMeta,
+                FamilyAbout, FamilyMedia, FamilyAnimate, FamilyGuides, FamilyStories, FamilyAr, FamilyPlay, FamilyVisit, FamilyCommunity, FamilyNavigation, FamilyMeta,
                 FormatRead, FormatLook, FormatWatch, FormatListen, FormatModel, FormatInteract,
                 KindHeader, KindStatus, KindQuickFacts, KindRichText, KindFunFact, KindPullQuote, KindProcessSteps, KindSwatches,
-                KindActions, KindGallery, KindBeforeAfter, KindZoomImage, KindHotspotImage, KindVideo, KindModel3D, KindPanorama360,
+                KindActions, KindGallery, KindBeforeAfter, KindZoomImage, KindHotspotImage, KindVideo, KindModel3D, KindPanorama360, KindAnimate,
                 KindAudioGuide, KindTimeline, KindPerson, KindStoryChapters, KindComparePoints, KindDialogue, KindShowOnWall, KindPlaceInAr,
                 KindKnowledgeCheck, KindPoll, KindCollect, KindPracticalInfo, KindWallLocator, KindTodayMap, KindRelated, KindFeedback,
                 KindNavContents, KindSources, KindStory, OpenRowStory, OpenRowMeta, MediaBadge,

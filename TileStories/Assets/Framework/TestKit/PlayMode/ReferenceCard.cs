@@ -41,6 +41,7 @@ namespace TileStories.Tests
         public static readonly IReadOnlyDictionary<string, string> KeptOffTheGoldenCard = new Dictionary<string, string>
         {
             { BuiltInBlocks.NavContentsKind, "Contents, kept for a later rebuild (_3.3 TODOs); its edge card is Edge.NoHeader" },
+            { BuiltInBlocks.AnimateKind, "Animate, drawn by no card until its page (U-MD9b part 2); the golden card takes it then" },
         };
 
         // A fresh copy of the shipped wall (a test may edit it)

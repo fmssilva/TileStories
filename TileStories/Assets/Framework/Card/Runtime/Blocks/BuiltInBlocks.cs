@@ -44,6 +44,7 @@ namespace TileStories.Card
             registry.Register(Video, () => new VideoBlockView());
             registry.Register(Model3D, () => new ModelTurntableBlockView());
             registry.Register(Panorama360, () => new PanoramaBlockView());
+            registry.Register(Animate, () => new AnimateBlockView());
             registry.Register(WallLocator, () => new WallLocatorBlockView());
             registry.Register(TodayMap, () => new TodayMapBlockView());
             registry.Register(Related, () => new RelatedBlockView());

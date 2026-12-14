@@ -13,6 +13,17 @@ namespace TileStories.Editor
 {
     internal static class NavigationWarningRule
     {
+        public const int ComfortableEntries = 6;
+
+        public static int ShownActions(CardNavigationSettings nav)
+        {
+            int n = 0;
+            if (nav?.bar?.actions != null) foreach (var a in nav.bar.actions) if (a != null && a.on) n++;
+            return n;
+        }
+
+        public static bool Crowded(int groups, int actions) => groups + actions > ComfortableEntries;
+
         // The card of the wall with the most sections, among the cards that show navigation at all (a shorter card only scrolls)
         internal readonly struct BusiestCard
         {

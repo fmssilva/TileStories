@@ -112,7 +112,7 @@ namespace TileStories.Card
         public void Bind(TsMini mini)
         {
             _mini = mini;
-            _play = new TsIconButton("play", "glass", "s", OnPlay) { name = AudioButtonName };
+            _play = new TsIconButton("play", "glass", "s", OnPlay) { name = AudioButtonName, Form = ButtonStateRule.FormChecked };
             mini.Controls.Add(_play);
             _guide = new TsAvatarButton(AvatarBadgeRule.S, OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
             _guide.AddToClassList(GuideButtonClass);

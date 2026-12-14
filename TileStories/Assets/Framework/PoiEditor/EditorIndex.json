@@ -2581,6 +2581,16 @@
          "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
         },
         {
+         "id": "app.design-system.ui-components.buttons-selected-form",
+         "name": "Buttons › Selected › Form",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD9b)",
+         "help": "Read only: how a selected button shows, chosen by where it is used, never per wall. Strong (the app's default): the face painted in the accent or its role's tone (the App tab, the bars). Checked: the accent ring on a light face with a ✓ badge on the disc's corner, or a ✓ before the words (the gallery's kinds, the item page's Animate, Full, See through, Turn with the phone, Parts, Tour, CC and Words, the Mini's pause). Thumb: the Segmented's sliding thumb, no ✓. Selected stays one of the four states (Normal, CTA, Selected, CTA + Selected).",
+         "unity": "TsIconButton.Form / TsButton.Form + ButtonStateRule (Services/Ui/Components/Buttons), MD-607"
+        },
+        {
          "id": "app.design-system.ui-components.voice-recorder",
          "name": "Voice recorder",
          "kind": "passive",
@@ -12605,6 +12615,66 @@
        "note": "Decided MD-674. Resolver: MediaKitRule.Captions."
       },
       {
+       "id": "card.blocks.animate-filter",
+       "name": "Animate › Filter",
+       "kind": "row",
+       "status": "decided",
+       "owner": "card",
+       "data": "pois[].card.blocks[].fields.filter",
+       "part": "s3",
+       "block": "U-MD9b",
+       "mark": "new (U-MD9b)",
+       "options": [
+        {
+         "key": "",
+         "name": "As the media kit"
+        },
+        {
+         "key": "by_group",
+         "name": "By group"
+        },
+        {
+         "key": "chips",
+         "name": "Chips"
+        },
+        {
+         "key": "list_map",
+         "name": "List / Map"
+        }
+       ],
+       "default": "",
+       "help": "How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.12 Animate > Filter), named in the row.",
+       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
+      },
+      {
+       "id": "card.blocks.animate-view",
+       "name": "Animate › View",
+       "kind": "row",
+       "status": "decided",
+       "owner": "card",
+       "data": "pois[].card.blocks[].fields.view",
+       "part": "s3",
+       "block": "U-MD9b",
+       "mark": "new (U-MD9b)",
+       "options": [
+        {
+         "key": "",
+         "name": "As the media kit"
+        },
+        {
+         "key": "list",
+         "name": "List"
+        },
+        {
+         "key": "grid",
+         "name": "Grid"
+        }
+       ],
+       "default": "",
+       "help": "The place's animations as a list or a grid. Empty: as the media kit (1.2.12 Animate > View), named in the row.",
+       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
+      },
+      {
        "id": "card.blocks.audio-guide-speeds",
        "name": "Audio guide › Speeds",
        "kind": "row",
@@ -13899,7 +13969,7 @@
            "status": "decided",
            "owner": "media",
            "part": "ml:all",
-           "help": "Comes with Animate (U-MD9): creates the look in this wall's Wall Life library.",
+           "help": "Makes a new look in this wall's Wall Life library from the look this animation has (or a quiet one that stays still under Calm and Reduce motion), names it Look N and picks it. One Ctrl+Z takes both back.",
            "block": "U-MD1b",
            "mark": "new (MD-357, U-MD1b)"
           }

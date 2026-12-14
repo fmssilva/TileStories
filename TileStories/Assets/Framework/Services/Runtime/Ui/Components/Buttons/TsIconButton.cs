@@ -103,7 +103,7 @@ namespace TileStories.Services
             _icon = moving;
             ShowState();
         }
-        public string Status { get => _dot.Status; set => _dot.Status = value; }
+        public string Status { get => _dot.Status; set { _status = value ?? ""; ShowState(); } }
         public TsStatusDot Dot => _dot;
 
         // The action's role colour (story, guide, save, media, play; TsButton.Roles), "" for none: the Normal face's tint when the look's
@@ -130,12 +130,22 @@ namespace TileStories.Services
         private bool _cta, _strong;
         private string _role = "";
 
+        [UxmlAttribute] public string Form { get => _form; set { _form = value == ButtonStateRule.FormChecked ? value : ButtonStateRule.FormStrong; ShowState(); } }
+        public bool Checked => _form == ButtonStateRule.FormChecked && _strong;
+        private string _form = ButtonStateRule.FormStrong, _status = "";
+
         // A field's tool that is on (the search box's Filters): the field's own look (Fields.uss), not the App tab's Selected
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
         // The lit gold's shape round the face: a disc, or the balloon's pear when the face wears it (a Full balloon, OT-112/116)
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
         private string _haloShape = TsHalo.Disc;
-        private void ShowState() => ButtonStates.Show(this, Block, _disc, State, _role, _haloShape, _icon);
+        private void ShowState()
+        {
+            bool check = Checked;
+            ButtonStates.Show(this, Block, _disc, check ? ButtonStateRule.Of(_cta, false) : State, _role, _haloShape, _icon);
+            EnableInClassList(Block + "--checked", check);
+            _dot.Status = check ? "chosen" : _status;
+        }
 
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }

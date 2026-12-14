@@ -101,7 +101,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("headphones", mini.Pic.Q<TsIcon>("mini-mark").Key, "an audio wears the headphones");
             var play = mini.Controls.Q<TsIconButton>(CardMiniFace.AudioButtonName);
             Assert.AreEqual("pause", play.Icon, "playing: pause, Selected");
-            Assert.IsTrue(play.Strong);
+            Assert.IsTrue(play.Checked, "md-24: Selected in the Checked form (MD-607)");
             Assert.AreEqual("up", mini.EndButton.Icon, "Up brings the page back");
             Assert.AreEqual(DisplayStyle.Flex, mini.EndButton.style.display.value);
             Assert.AreEqual(DisplayStyle.Flex, mini.Foot.style.display.value, "the time bar at the foot");

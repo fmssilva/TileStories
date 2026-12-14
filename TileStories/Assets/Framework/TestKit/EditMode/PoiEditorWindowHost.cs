@@ -131,6 +131,32 @@ namespace TileStories.Editor.Tests
         // This host, painted now (see the static PaintNow)
         public void PaintNow() => PaintNow(_host);
 
+        public void SavePrint(string path)
+        {
+            PaintNow();
+            var parent = typeof(EditorWindow).GetField("m_Parent", Instance).GetValue(_host);
+            var grab = parent.GetType().GetMethod("GrabPixels", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
+            float ppp = EditorGUIUtility.pixelsPerPoint;
+            int w = Mathf.RoundToInt(_host.position.width * ppp), h = Mathf.RoundToInt(_host.position.height * ppp);
+            var rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            grab.Invoke(parent, new object[] { rt, new Rect(0f, 0f, w, h) });
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+            RenderTexture.active = was;
+            var px = tex.GetPixels32();
+            var flipped = new Color32[px.Length];
+            for (int y = 0; y < h; y++) System.Array.Copy(px, y * w, flipped, (h - 1 - y) * w, w);
+            tex.SetPixels32(flipped);
+            tex.Apply();
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+            System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            rt.Release();
+            Object.DestroyImmediate(rt);
+        }
+
         // Where Unity's focus is, for a precondition's message: a gesture that went wrong says what happened around it
         public static string FocusNow => "Unity " + (UnityEditorInternal.InternalEditorUtility.isApplicationActive ? "active" : "not active")
             + ", focused window " + (EditorWindow.focusedWindow != null ? EditorWindow.focusedWindow.GetType().Name : "none");

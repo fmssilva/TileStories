@@ -72,11 +72,11 @@ namespace TileStories.Editor.Tests
             var all = row.AddKind("All", "grid");
             var cube = row.AddKind("3D", "spark");
             row.ChosenKind = 0;
-            Assert.IsTrue(all.ClassListContains("ts-subrow__kind--on"));
+            Assert.IsTrue(all.Checked, "MD-607: the kit's Checked form, the accent ring");
             Assert.AreEqual(("chosen", "check"), (all.Status, all.Dot.Q<TsIcon>("mark").Key), "the chosen's badge: the disc's dot with its check");
             Assert.AreEqual("", cube.Status, "the others: no badge");
             row.ChosenKind = 1;
-            Assert.IsFalse(all.ClassListContains("ts-subrow__kind--on"), "one chosen at a time");
+            Assert.IsFalse(all.Checked, "one chosen at a time");
             Assert.AreEqual(("", "chosen"), (all.Status, cube.Status));
             Assert.IsNotNull(row.Periods.Q<TsVolume>(), "the When block wears the raised volume");
         }

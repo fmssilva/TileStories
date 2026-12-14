@@ -27,6 +27,9 @@ namespace TileStories.Services
 
         public enum State { Normal = 0, Cta = 1, Selected = 2, CtaSelected = 3 }
 
+        public const string FormStrong = "strong";
+        public const string FormChecked = "checked";
+
         // The state a button shows (the hierarchy is the enum's order)
         public static State Of(bool cta, bool selected) => selected ? (cta ? State.CtaSelected : State.Selected) : (cta ? State.Cta : State.Normal);
 

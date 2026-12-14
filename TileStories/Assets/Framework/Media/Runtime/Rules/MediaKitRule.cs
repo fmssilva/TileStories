@@ -65,6 +65,8 @@ namespace TileStories.Media
         {
             "item.captions" => s?.item?.captions ?? "",
             "item.speeds" => s?.item?.speeds ?? "",
+            "animate.filter" => s?.animate?.filter ?? "",
+            "animate.view" => s?.animate?.view ?? "",
             _ => "",
         };
 

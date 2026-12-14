@@ -271,6 +271,13 @@ namespace TileStories.Editor
             + AvatarBadgeRule.RingWidth(0f) + "-" + AvatarBadgeRule.RingWidth(1f) + " pt, face up to "
             + UnityEngine.Mathf.RoundToInt(AvatarBadgeRule.FaceVoice * 100f) + " % with the voice";
 
+        [EditorRow("app.design-system.ui-components.buttons-selected-form")]
+        private static void DrawSelectedForm(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, SelectedFormLine());
+
+        public static string SelectedFormLine() =>
+            "Strong (default): the face painted . Checked: the accent ring + its check badge, or a check before the words . Thumb: the Segmented's thumb; Selected stays one of "
+            + System.Enum.GetNames(typeof(ButtonStateRule.State)).Length + " states";
+
         [EditorRow("app.design-system.ui-components.voice-recorder")]
         private static void DrawVoiceRecorder(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, VoiceRecorderLine());
 

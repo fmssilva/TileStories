@@ -129,8 +129,13 @@ namespace TileStories.Editor.Tests
                         AssertReadsBack(new BlockFieldReader(back, new WordAt(lang, "expert")), f, lang, kindKey);
 
                 var built = BlockStackBuilder.Build(loaded.pois[0], loaded.card_settings, BlockRegistry.Shared, loaded.pois);
-                CollectionAssert.IsEmpty(built.Skipped, kindKey + ": a block with every field filled is shown");
-                if (kind.Key != BuiltInBlocks.HeaderKind) Assert.AreEqual(kind.Key, built.Entries.Last().Definition.Key);
+                if (kind.Key == BuiltInBlocks.AnimateKind)
+                    Assert.AreEqual(1, built.Skipped.Count, kindKey + ": waits for the Animate page (U-MD9b part 2), skipped with its note");
+                else
+                {
+                    CollectionAssert.IsEmpty(built.Skipped, kindKey + ": a block with every field filled is shown");
+                    if (kind.Key != BuiltInBlocks.HeaderKind) Assert.AreEqual(kind.Key, built.Entries.Last().Definition.Key);
+                }
 
                 var view = BlockRegistry.Shared.CreateView(kind.Key);
                 view.Bind(back, new BlockBindContext { Poi = loaded.pois[0], Taxonomy = loaded, Variant = back.variant, Language = "pt" });

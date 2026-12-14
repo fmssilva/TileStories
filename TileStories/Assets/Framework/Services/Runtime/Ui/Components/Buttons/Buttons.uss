@@ -147,6 +147,11 @@
 .ts-style-balloons .ts-btn--cta { scale: 1.08 1.08; }
 /* CTA + Selected (UAR1 #10a, like the Lab): the thick ink ring around the drawn frame, on top of the gold light */
 .ts-style-balloons .ts-btn--cta.ts-btn--strong > .ts-frame { --hand-ring: var(--ts-outline); }
+.ts-btn.ts-btn--checked { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
+.ts-btn--checked > .ts-btn__words, .ts-btn--checked > .ts-icon { color: var(--ts-ink); }
+.ts-style-balloons .ts-btn.ts-btn--checked { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-btn--checked > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-btn--checked > .ts-btn__words, .ts-style-balloons .ts-btn--checked > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn:active > .ts-frame, .ts-style-balloons .ts-btn.ts--pressed > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn.ts--pressed { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
 .ts-style-balloons .ts-btn--outline.ts--pressed { translate: 0 0; }
@@ -256,6 +261,12 @@
 .ts-style-balloons .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: 1.1 1.1; }
 .ts-style-balloons .ts-ibtn--cta.ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-outline); }
+.ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
+.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
+.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-ink); }
+.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-bg); }
+.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-ibtn__dot > .ts-ibtn__dot-mark { color: var(--ts-on-accent); }
 /* colour = role (Button colours: Soft or Bold): the Normal face in its role tone; Selected takes the strong tone (ButtonStates) */
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }

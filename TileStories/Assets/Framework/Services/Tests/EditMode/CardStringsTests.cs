@@ -111,8 +111,10 @@ namespace TileStories.Editor.Tests
 
         private static Before ReadBefore() => JsonUtility.FromJson<Before>(File.ReadAllText(BeforePath));
 
-        // Keys retired since the freeze, each by a decision: page_back (the page's ‹ is named by the app's path words, NB-90)
+        // Keys retired since the freeze, each by a decision: page_back (the page's ‹ is named by the app's path words, NB-90);
+        // keys added since, each by a decision: family_animate, kind_animate (MD-623, the Animate family and block)
         private static readonly string[] Retired = { "page_back" };
+        private static readonly string[] Added = { "family_animate", "kind_animate" };
 
         // Every key CardStrings.asset held reads the same English and Portuguese text through the word files, for both audiences (a retired
         // key is gone from the card's keys)
@@ -122,7 +124,7 @@ namespace TileStories.Editor.Tests
             var before = ReadBefore();
             Assert.AreEqual(183, before.words.Count, "precondition: the frozen answers");
             var kept = before.words.Where(w => !Retired.Contains(w.key)).ToList();
-            CollectionAssert.AreEquivalent(CardStrings.Keys.All, kept.Select(w => w.key).ToList(), "the frozen list is the card's keys");
+            CollectionAssert.AreEquivalent(CardStrings.Keys.All, kept.Select(w => w.key).Concat(Added).ToList(), "the frozen list and the keys added since are the card's keys");
             foreach (string retired in Retired) CollectionAssert.DoesNotContain(CardStrings.Keys.All, retired, retired + " is retired");
             foreach (string audience in new[] { "expert", "fun" })
                 foreach (var word in kept)

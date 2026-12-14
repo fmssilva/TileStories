@@ -2762,6 +2762,48 @@ MonoBehaviour:
         state: 1
         note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
           the mockup (md-01, ly_gal_s_pd/yd)'
+      - name: --ts-family-animate
+        value: {r: 0.5764706, g: 0.19607843, b: 0.13333334, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-ink
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-text
+        value: {r: 0.36078432, g: 0.11764706, b: 0.07450981, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-light
+        value: {r: 0.8392157, g: 0.38039216, b: 0.28235295, a: 0.54901963}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-light-2
+        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.4509804}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-sweep
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-glass
+        value: {r: 0.8980392, g: 0.8156863, b: 0.77254903, a: 0.55}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
       lengths:
       - name: --ts-live-comet-width
         value:
@@ -4195,6 +4237,48 @@ MonoBehaviour:
         state: 1
         note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
           the mockup (md-01, ly_gal_s_pd/yd)'
+      - name: --ts-family-animate
+        value: {r: 0.9137255, g: 0.6431373, b: 0.5686275, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-ink
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-text
+        value: {r: 0.92941177, g: 0.8039216, b: 0.7764706, a: 1}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-light
+        value: {r: 0.8392157, g: 0.38039216, b: 0.28235295, a: 0.41960785}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-light-2
+        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.29803923}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-sweep
+        value: {r: 0.90588236, g: 0.67058825, b: 0.3647059, a: 0.4509804}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
+      - name: --ts-family-animate-glass
+        value: {r: 0.18039216, g: 0.11764706, b: 0.09803922, a: 0.7}
+        role: 
+        state: 0
+        note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
+          variants keep the Games family''s OKLab relation'
       lengths:
       - name: --ts-live-comet-width
         value:

@@ -17,6 +17,7 @@ namespace TileStories.Card
     {
         public const string About = "about";
         public const string Media = "media";
+        public const string Animate = "animate";
         public const string Guides = "guides";
         public const string Stories = "stories";
         public const string Ar = "ar";
@@ -31,10 +32,14 @@ namespace TileStories.Card
         {
             // - the order a card reads in and its Navigation Bar shows (DC-04, DC-16): About, Stories, Media, Games, Visit -- AR and the
             //   audio guide right after Media and Community right after Play, the families the bar's default groups take in
-            //   (NavBarRule.DefaultJoins), so a group's blocks stay one run of the scroll, one section
+            //   (NavBarRule.DefaultJoins), so a group's blocks stay one run of the scroll, one section; Animate is no bar group until its
+            //   page (MD-623, U-MD9b part 2)
             registry.RegisterFamily(Family(About, 10, CardStrings.Keys.FamilyAbout, CardIcons.Info));
             registry.RegisterFamily(Family(Stories, 20, CardStrings.Keys.FamilyStories, CardIcons.Book));
             registry.RegisterFamily(Family(Media, 30, CardStrings.Keys.FamilyMedia, CardIcons.Picture));
+            var animate = Family(Animate, 32, CardStrings.Keys.FamilyAnimate, CardIcons.Animate);
+            animate.InNav = false;
+            registry.RegisterFamily(animate);
             // - the AR family's icon is the target the show-on-wall button already wears: "see it there"
             registry.RegisterFamily(Family(Ar, 35, CardStrings.Keys.FamilyAr, CardIcons.ShowOnWall));
             // - the audio guide's family: no section of its own (DC-15), it joins Media. The KEY stays `guides` (data identity).

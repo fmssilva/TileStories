@@ -271,7 +271,7 @@ namespace TileStories.Services
         // A kind in the second row, the compact size: its icon over its word (one line; 32 pt seen, 44 pt to the touch)
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
-            var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words };
+            var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words, Form = ButtonStateRule.FormChecked };
             kind.AddToClassList(Block + "__kind");
             _subs.Add(kind);
             _kinds.Add(kind);
@@ -358,11 +358,7 @@ namespace TileStories.Services
 
         private void ShowKinds()
         {
-            for (int i = 0; i < _kinds.Count; i++)
-            {
-                _kinds[i].EnableInClassList(Block + "__kind--on", i == _chosenKind);
-                _kinds[i].Status = i == _chosenKind ? "chosen" : "";
-            }
+            for (int i = 0; i < _kinds.Count; i++) _kinds[i].Strong = i == _chosenKind;
         }
 
         private void Show()

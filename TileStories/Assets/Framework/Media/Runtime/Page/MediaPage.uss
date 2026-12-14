@@ -145,8 +145,6 @@
    picture, the panel's transcript and its lit line, Watch it come alive's rows, the floating video. */
 .md-page__timebar { margin-top: var(--md-bar-lift); padding: 0 var(--ts-space-3); }
 .md-page__kinds--time { justify-content: space-between; }
-/* a time key that is on (CC, Words): the chosen look, the accent's ring on its light fill (md-03, md-04) */
-.ts-btn--outline.md-page__key--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .md-page__key { flex-shrink: 0; }
 .md-page__kinds > .md-page__key { margin-right: var(--ts-space-2); }
 .md-video, .md-audio { overflow: hidden; background-color: var(--ts-video-letterbox); }

@@ -1777,7 +1777,7 @@ namespace TileStories.Editor.Tests
             var rowName = typeof(POIEditorToolWindow).GetMethod("FamilyRowName", Instance);
             var familyRows = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation)
                 .Select(f => (string)rowName.Invoke(_window.Editor, new object[] { f })).ToList();
-            Assert.AreEqual(10, familyRows.Count, "precondition: the table lists the ten registered families");
+            Assert.AreEqual(11, familyRows.Count, "precondition: the table lists the eleven registered families (MD-623: Animate)");
             // - one Repaint pass draws each (i) once: the count is per pass
             Assert.AreEqual(1, drawn.Count(d => d.Title == "Families"), "exactly one (i) for the table");
             CollectionAssert.IsEmpty(drawn.Where(d => familyRows.Contains(d.Title)).Select(d => d.Title).ToList(), "no (i) on a family's own row");

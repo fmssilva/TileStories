@@ -46,6 +46,13 @@
       "lab": []
     },
     {
+      "key": "family_animate",
+      "owner": "",
+      "where": "The words a visitor reads for the Animate family, which holds the place's animations: the wall coming alive, pictures and models that move. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Animate"}, {"key": "pt", "value": "Animar"}],
+      "lab": []
+    },
+    {
       "key": "family_guides",
       "owner": "",
       "where": "The words a visitor reads for the Guides family. It reads Listen because the family holds the audio guide. A navigation element shows it as the name of that section.",
@@ -933,6 +940,13 @@
       "where": "The name of a video block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
       "cells": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}],
       "lab": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}]
+    },
+    {
+      "key": "kind_animate",
+      "owner": "",
+      "where": "The name of an animate block as one kind of block: the place's animations as a list. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Animate"}, {"key": "pt", "value": "Animar"}],
+      "lab": []
     },
     {
       "key": "kind_model_3d",

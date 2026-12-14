@@ -86,7 +86,7 @@ namespace TileStories.Editor.Tests
         {
             var registry = new BlockRegistry();
             BuiltInBlocks.Register(registry);
-            CollectionAssert.AreEqual(new[] { "about", "stories", "media", "ar", "guides", "play", "community", "visit", "navigation", "meta" },
+            CollectionAssert.AreEqual(new[] { "about", "stories", "media", "animate", "ar", "guides", "play", "community", "visit", "navigation", "meta" },
                 registry.Ordered.Select(k => k.Family).Distinct(), "the canvas order of _3.2 section 2.2");
             var families = registry.Ordered.Select(k => k.Family).ToList();
             var seen = new System.Collections.Generic.List<string>();

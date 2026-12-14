@@ -38,8 +38,6 @@ namespace TileStories.Editor
         private static ActionRegistry BarActions => _barActions ??= TileStories.AppShell.AppActions.Build();
         // The groups the developer unfolded in the Bar Groups table (by key; a session's view state, never saved)
         private readonly HashSet<string> _openBarGroups = new HashSet<string>();
-        // Wider than this many groups, a phone gives each one under 60 points (390 / 7): the words of a group crowd
-        internal const int NavBarComfortableGroups = 6;
 
         // The component: its title, Enabled, and -- while on -- its four sub-components
         private void DrawNavigationBarComponent(CardNavigationSettings nav)
@@ -306,12 +304,13 @@ namespace TileStories.Editor
                         notes.Add("The group " + BarGroupName(row, language) + " has no families: it leads nowhere, so no card shows it. Pick its "
                             + "Families.");
             // - a card shows only the groups it has blocks of: the busiest card says whether the bar crowds (built only for a long table)
-            if (items.Count > NavBarComfortableGroups)
+            int actions = NavigationWarningRule.ShownActions(nav);
+            if (NavigationWarningRule.Crowded(items.Count, actions))
             {
                 var busiest = NavigationWarningRule.BusiestBar(_config.card_settings, _config.pois, BlockRegistry.Shared);
-                if (busiest.Sections > NavBarComfortableGroups)
-                    notes.Add(NavigationCardName(busiest.PoiIndex) + " shows " + busiest.Sections + " groups: on a phone each gets under 60 points, so "
-                        + "their words crowd. Hide a group, merge two, or set Labels to Icon Only.");
+                if (NavigationWarningRule.Crowded(busiest.Sections, actions))
+                    notes.Add(NavigationCardName(busiest.PoiIndex) + " shows " + busiest.Sections + " groups" + (actions > 0 ? " and " + actions + (actions == 1 ? " action" : " actions") : "")
+                        + ": on a phone each gets under 60 points, so their words crowd. Hide a group or an action, merge two groups, or set Labels to Icon Only.");
             }
             return notes;
         }

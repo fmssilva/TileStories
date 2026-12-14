@@ -620,6 +620,20 @@
     --ts-glass-tab: var(--ts-app-glass);
     /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
     --ts-media-stage: rgb(226, 218, 205);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate: rgb(147, 50, 34);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-ink: rgb(255, 255, 255);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-text: rgb(92, 30, 19);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-light: rgba(214, 97, 72, 0.549019635);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-light-2: rgba(231, 171, 93, 0.4509804);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-sweep: rgb(255, 255, 255);
+    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
+    --ts-family-animate-glass: rgba(229, 208, 197, 0.55);
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
     --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
@@ -1058,6 +1072,13 @@
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
     --ts-media-stage: rgb(206, 198, 185);
+    --ts-family-animate: rgb(233, 164, 145);
+    --ts-family-animate-ink: rgb(20, 17, 13);
+    --ts-family-animate-text: rgb(237, 205, 198);
+    --ts-family-animate-light: rgba(214, 97, 72, 0.419607848);
+    --ts-family-animate-light-2: rgba(231, 171, 93, 0.298039228);
+    --ts-family-animate-sweep: rgba(231, 171, 93, 0.4509804);
+    --ts-family-animate-glass: rgba(46, 30, 25, 0.7);
     --ts-live-comet-width: 2px;
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;

@@ -27,5 +27,18 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(NavigationWarningRule.CardShowsNavigation(config.card_settings, config.pois, -1, BlockRegistry.Shared));
             Assert.IsFalse(NavigationWarningRule.CardShowsNavigation(config.card_settings, config.pois, config.pois.Count, BlockRegistry.Shared));
         }
+
+        [Test]
+        public void TheBarCrowds_AboveSixEntries_CountingTheShownActions()
+        {
+            var nav = new CardNavigationSettings();
+            Assert.AreEqual(1, NavigationWarningRule.ShownActions(nav), "the Guide, on by default");
+            Assert.IsFalse(NavigationWarningRule.Crowded(5, NavigationWarningRule.ShownActions(nav)), "5 groups + the Guide = 6: fits");
+            Assert.IsTrue(NavigationWarningRule.Crowded(6, NavigationWarningRule.ShownActions(nav)), "6 groups + the Guide = 7: warns");
+            nav.bar.actions[0].on = false;
+            Assert.AreEqual(0, NavigationWarningRule.ShownActions(nav), "an action turned off is no entry");
+            Assert.IsFalse(NavigationWarningRule.Crowded(6, NavigationWarningRule.ShownActions(nav)), "6 groups alone fit");
+            Assert.IsFalse(NavigationWarningRule.Crowded(0, NavigationWarningRule.ShownActions(null)), "no settings: nothing to count");
+        }
     }
 }

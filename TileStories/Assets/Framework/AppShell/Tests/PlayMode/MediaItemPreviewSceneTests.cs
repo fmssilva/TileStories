@@ -265,7 +265,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.PartsKey));
             yield return Frames(4);
             Assert.IsTrue(Model.PartsOn);
-            Assert.IsTrue(ItemPage.PartsKey.ClassListContains("md-page__key--on"), "Parts on wears the on look (Q7 stand-in)");
+            Assert.IsTrue(ItemPage.PartsKey.Checked, "Parts on wears the kit's Checked form (MD-607)");
             Assert.AreEqual(4, Model.Chips.Query<TsChip>().ToList().Count(c => c.resolvedStyle.display == DisplayStyle.Flex), "every part named on the model");
             Assert.AreNotEqual(Model.ColourOf(Model.Parts[0]), Model.ColourOf(Model.Parts[1]), "each part its own section colour");
             yield return CardTestInput.Tap(Page.panel, PartAt("p_pillars"));
@@ -380,7 +380,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
                 yield return Frames(2);
                 Assert.IsTrue(Pano.GyroOn);
-                Assert.IsTrue(ItemPage.TurnKey.Strong, "on wears the kit's Strong look (Q7 stand-in)");
+                Assert.IsTrue(ItemPage.TurnKey.Checked, "on wears the kit's Checked form (MD-607)");
                 InputSystem.QueueDeltaStateEvent(sensor.attitude, TurnedRight(0f));
                 for (int i = 0; i < 120 && !Pano.IsFollowingSensor; i++) yield return null;
                 Assert.IsTrue(Pano.IsFollowingSensor, "the piece's timer read the sensor");

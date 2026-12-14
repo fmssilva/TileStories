@@ -239,7 +239,7 @@ namespace TileStories.Media
         {
             if (on && Model.Stop >= 0) Model.Tour(-1);
             Model.UseParts(on);
-            if (PartsKey != null) PartsKey.EnableInClassList(Block + "__key--on", on);
+            if (PartsKey != null) PartsKey.Selected = on;
             if (!on) ShowPart(null);
             ShowPartsList();
         }
@@ -262,7 +262,7 @@ namespace TileStories.Media
 
         private void ShowStop(int index)
         {
-            TourKey?.EnableInClassList(Block + "__key--on", index >= 0);
+            if (TourKey != null) TourKey.Selected = index >= 0;
             Panel.ShowStop(index, Model.Stops.Count, index >= 0 ? Model.Stops[index].Text : "");
             if (index >= 0) { Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
         }
@@ -516,15 +516,14 @@ namespace TileStories.Media
                     bool parts = command.Id == KindCommandsRule.Parts;
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
                     var key = new TsButton(words, "outline", "s", parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
-                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? "grid" : "play" };
+                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? "grid" : "play", Form = ButtonStateRule.FormChecked };
                     key.AddToClassList(Block + "__key");
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
-                    // - selected = the kit's Strong look, a stand-in until the Selected question is decided (Q7)
-                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone") };
+                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked };
                     TurnKey.AddToClassList(Block + "__key");
                     KindRow.Add(TurnKey);
                 }
@@ -548,7 +547,7 @@ namespace TileStories.Media
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
                 var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn ? ToggleFull : null)
-                    { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall };
+                    { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Form = ButtonStateRule.FormChecked };
                 if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
                 button.AddToClassList(Block + "__slot");
                 Slots.Add(button);

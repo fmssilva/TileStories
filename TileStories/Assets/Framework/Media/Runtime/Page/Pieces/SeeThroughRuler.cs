@@ -27,7 +27,7 @@ namespace TileStories.Media
         {
             Root = new VisualElement { name = "md-seethrough" };
             Root.AddToClassList(Block);
-            Button = new TsIconButton("eye", "glass", "m", () => Step(SeeThroughRule.Event.Tap)) { name = "see-through", Label = AppWords.Get("md_see_through") };
+            Button = new TsIconButton("eye", "glass", "m", () => Step(SeeThroughRule.Event.Tap)) { name = "see-through", Label = AppWords.Get("md_see_through"), Form = ButtonStateRule.FormChecked };
             Button.AddToClassList(Block + "__button");
             Root.Add(Button);
             Ruler = new VisualElement { name = "ruler" };

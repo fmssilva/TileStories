@@ -84,21 +84,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheBuiltInFamilies_AreTheTenOfTheCanvas_InOrder_OnlyMetaClosesTheCard_AndNavigationIsNoTarget()
+        public void TheBuiltInFamilies_AreTheElevenOfTheCanvas_InOrder_OnlyMetaClosesTheCard_AndNavigationIsNoTarget()
         {
             var registry = new BlockRegistry();
             BuiltInFamilies.Register(registry);
 
             CollectionAssert.AreEqual(
-                new[] { "about", "stories", "media", "ar", "guides", "play", "community", "visit", "navigation", "meta" },
-                registry.Families.Select(f => f.Key), "the ten families that have kinds today, in canvas order");
-            CollectionAssert.AreEqual(new[] { 10, 20, 30, 35, 40, 60, 65, 70, 85, 90 }, registry.Families.Select(f => f.Order),
+                new[] { "about", "stories", "media", "animate", "ar", "guides", "play", "community", "visit", "navigation", "meta" },
+                registry.Families.Select(f => f.Key), "the eleven families, in canvas order (MD-358/623: Animate after Media)");
+            CollectionAssert.AreEqual(new[] { 10, 20, 30, 32, 35, 40, 60, 65, 70, 85, 90 }, registry.Families.Select(f => f.Order),
                 "gaps of ten, so an app can slot its own family between any two; navigation (step 11a) at 85, between community and meta");
 
             CollectionAssert.AreEqual(new[] { "meta" }, registry.Families.Where(f => f.AtEnd).Select(f => f.Key),
                 "only the credits close the card");
-            CollectionAssert.AreEqual(new[] { "navigation", "meta" }, registry.Families.Where(f => !f.InNav).Select(f => f.Key),
-                "the credits and the nav blocks are no navigation target: a nav block never becomes a section of any element");
+            CollectionAssert.AreEqual(new[] { "animate", "navigation", "meta" }, registry.Families.Where(f => !f.InNav).Select(f => f.Key),
+                "the credits and the nav blocks are no navigation target: a nav block never becomes a section of any element; Animate none until its page (U-MD9b part 2)");
             foreach (var family in registry.Families)
                 Assert.IsTrue(CardStrings.Keys.All.Contains(family.LabelKey), family.Key + " labels itself with a known card text key");
         }

@@ -52,15 +52,15 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("key-forward_10", made[KindCommandsRule.Forward10].name, "named for the real taps (MediaItemTimeSceneTests)");
             var cc = (TsButton)made[KindCommandsRule.Captions];
             TimeRows.ShowOn(cc, false);
-            Assert.AreEqual("", cc.Icon, "off: no check");
+            Assert.IsFalse(cc.Checked, "off: no check");
             TimeRows.ShowOn(cc, true);
-            Assert.AreEqual("check", cc.Icon, "on: the check");
+            Assert.IsTrue(cc.Checked, "on: the kit's Checked form (MD-594/607)");
             Assert.AreEqual("outline", cc.Kind, "on: the outlined pill (md-03)");
-            Assert.IsTrue(cc.ClassListContains(TimeRows.On), "on: the chosen look (md-03)");
+            Assert.IsTrue(cc.ClassListContains("ts-btn--checked"), "on: the chosen look (md-03)");
             TimeRows.ShowOn(cc, true);
-            Assert.Less(cc.IndexOf(cc.Q<TsIcon>()), cc.IndexOf(cc.Q(className: "ts-btn__words")), "shown every tick, the check stays before the words (md-04's Words)");
+            Assert.Less(cc.IndexOf(cc.Q<TsIcon>("check")), cc.IndexOf(cc.Q(className: "ts-btn__words")), "shown every tick, the check stays before the words (md-04's Words)");
             TimeRows.ShowOn(cc, false);
-            Assert.IsFalse(cc.ClassListContains(TimeRows.On), "off again: the glass pill");
+            Assert.IsFalse(cc.ClassListContains("ts-btn--checked"), "off again: the glass pill");
         }
     }
 }

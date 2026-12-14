@@ -41,6 +41,7 @@ namespace TileStories.Editor
         // them as named differences): mode, token, Unity's value as the Lab writes it, reason
         private const string CardSheetGlass = "the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family " +
             "glass with V7a: out when the card's restyle moves the sheets onto a material";
+        private const string AnimateFamily = "MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation";
         private const string MediaStage = "MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd)";
         // A Unity add is a length when it is written in px (mode "": every mode), else a colour of its mode
         public static TokenKind KindOf(string value) => value != null && value.EndsWith("px") ? TokenKind.Lengths : TokenKind.Colours;
@@ -66,6 +67,20 @@ namespace TileStories.Editor
             ("dark", "--ts-family-community-glass", "#332915@0.7", CardSheetGlass),
             ("light", "--ts-family-navigation-glass", "#DDDEC2@0.55", CardSheetGlass),
             ("dark", "--ts-family-navigation-glass", "#262915@0.7", CardSheetGlass),
+            ("light", "--ts-family-animate", "#933222", AnimateFamily),
+            ("dark", "--ts-family-animate", "#E9A491", AnimateFamily),
+            ("light", "--ts-family-animate-ink", "#FFFFFF", AnimateFamily),
+            ("dark", "--ts-family-animate-ink", "#14110D", AnimateFamily),
+            ("light", "--ts-family-animate-text", "#5C1E13", AnimateFamily),
+            ("dark", "--ts-family-animate-text", "#EDCDC6", AnimateFamily),
+            ("light", "--ts-family-animate-light", "#D66148@0.549019635", AnimateFamily),
+            ("dark", "--ts-family-animate-light", "#D66148@0.419607848", AnimateFamily),
+            ("light", "--ts-family-animate-light-2", "#E7AB5D@0.4509804", AnimateFamily),
+            ("dark", "--ts-family-animate-light-2", "#E7AB5D@0.298039228", AnimateFamily),
+            ("light", "--ts-family-animate-sweep", "#FFFFFF", AnimateFamily),
+            ("dark", "--ts-family-animate-sweep", "#E7AB5D@0.4509804", AnimateFamily),
+            ("light", "--ts-family-animate-glass", "#E5D0C5@0.55", AnimateFamily),
+            ("dark", "--ts-family-animate-glass", "#2E1E19@0.7", AnimateFamily),
             ("light", "--ts-media-stage", "#E2DACD", MediaStage),
             ("dark", "--ts-media-stage", "#CEC6B9", MediaStage),
             ("", "--ts-best-of-height", "212px", "MD-676 the card's Best of mosaic (md-25): its height, the big tile beside two of 102 pt and a gap of 8"),

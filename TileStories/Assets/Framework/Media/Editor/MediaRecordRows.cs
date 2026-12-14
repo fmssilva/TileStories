@@ -292,7 +292,16 @@ namespace TileStories.Editor
         }
 
         [EditorRow(P + "new-look")]
-        private static void DrawNewLook(EditorPartContext ctx, EditorIndex.Row row) => ActionRow(row.Name, row.Help, row.Help, false);
+        private static void DrawNewLook(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (!(R(ctx) is MediaRecord r) || !ActionRow(row.Name, row.Help, row.Help, true)) return;
+            var life = ctx.Record(WallRegistrations.Life);
+            life.looks ??= new List<EffectDefinition>();
+            r.animation ??= new MediaAnimation();
+            var look = NewLookRule.Make(life.looks, r.animation.preset);
+            life.looks.Add(look);
+            r.animation.preset = look.id;
+        }
 
         // A button in the value column, its (i) in the column every row's sits in; true when pressed (or a test presses its label)
         public static bool ActionRow(string label, string tip, string help, bool enabled)
