@@ -1,0 +1,13 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_4",
+  "file": "default:tiled_room_360",
+  "kind": "panorama",
+  "panorama": {
+    "entry_view": {
+      "has_view": true,
+      "yaw": 90.0
+    }
+  }
+}

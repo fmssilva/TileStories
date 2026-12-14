@@ -128,6 +128,11 @@
     border-color: var(--ts-accent);
 }
 .ts-pointmarker--chosen .ts-pointmarker__chosen { display: flex; }
+/* the path form (MD-405): a 360 point to another view of its group = a glass pill, the view's name then the arrow, no disc */
+.ts-pointmarker--path { width: auto; }
+.ts-pointmarker--path > .ts-pointmarker__disc, .ts-pointmarker--path > .ts-pointmarker__chosen { display: none; }
+.ts-pointmarker__path { flex-direction: row-reverse; margin: 0; }
+.ts-pointmarker__path > .ts-icon { margin-right: 0; margin-left: var(--ts-space-2); }
 
 /* ----- States > Empty, Coming soon (MD-489): the illustration's slot, the gold pill, the title, one line, the ways on ----- */
 .ts-empty { align-items: stretch; }

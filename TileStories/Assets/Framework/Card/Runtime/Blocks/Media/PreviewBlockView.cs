@@ -115,7 +115,7 @@ namespace TileStories.Card
         protected abstract string SubjectField { get; }
         protected abstract string FallbackField { get; }
         protected abstract string TitleField { get; }
-        // The bound instance's own starting state (a model's Start pose and Auto Spin; a panorama's Start Heading and look)
+        // The bound instance's own starting state (a model's Start pose and Auto Spin; a panorama's entry view and look)
         protected abstract void ResetState(BlockFieldReader read);
         // Whether the timer should run while this view is shown (Auto Spin on; the gyro look)
         protected abstract bool WantsTicks { get; }

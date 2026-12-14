@@ -138,21 +138,6 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator StartHeading_TurnsTheFirstView_AndTheRenderDiffersFromTheDefault()
-        {
-            PanoramaBlockView view = null;
-            yield return ShowBlock("panorama_360_drag_default", v => view = v);
-            yield return null;
-            Color ahead = PreviewPixels.Average(view.Texture);
-
-            yield return ShowBlock("panorama_360_drag_start-heading", v => view = v);
-            yield return null;
-            Assert.AreEqual(90f, view.State.Yaw, 0.01f, "the authored Start Heading is where the view opens");
-            Assert.AreEqual(90f, view.StartHeading, 0.01f);
-            Assert.Greater(Difference(ahead, PreviewPixels.Average(view.Texture)), 0.01f, "a quarter turn right looks at another wall of the room");
-        }
-
-        [UnityTest]
         public IEnumerator GyroLook_WithNoSensor_FallsBackToDragging_AndSaysSo()
         {
             Assert.IsFalse(DeviceAttitude.Available, "precondition: no attitude sensor on this machine");

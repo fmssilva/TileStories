@@ -14,8 +14,9 @@ namespace TileStories.Tests
 {
     // Phase B of panorama_360 (_3.1 step 10A.4.3): the REAL LivingRoomScene, its shipped config and the real CardPreviewStage behind PoiCardHost.
     // The Lamp holds two panorama blocks on the Framework's default `default:tiled_room_360`: block_60, the drag look, Display Inline (a real
-    // drag turns the view right on the card), and block_61, the gyro look with Start Heading 90, Display Takeover (a teaser on the card, the
+    // drag turns the view right on the card), and block_61, the gyro look, Display Takeover (a teaser on the card, the
     // viewer full screen through a second slot; this machine has no attitude sensor, so the gyro look behaves as dragging and says so).
+    // Both open at the file's record's entry view, yaw 90 (block_61's Start Heading moved there, U-MD8b; one record = one entry view, MD-350/494).
     // Closing the card releases every slot (PreviewService.ReleaseAll through PoiCardHost.Close): nothing of a sphere is left behind.
     [Category("Card")]
     public class PoiCardPanoramaSceneTests : SearchSceneFixture
@@ -56,6 +57,7 @@ namespace TileStories.Tests
             Assert.IsFalse(inline.IsGyroLook, "block_60 is the drag look");
             Assert.IsTrue(inline.ShowsPanorama, "the real CardPreviewStage drew the default panorama");
             Assert.AreEqual("Drag to look around, pinch to zoom", inline.Hint.text);
+            Assert.AreEqual(90f, inline.State.Yaw, 0.01f, "the inline view opens at the record's entry view too (MD-350/494)");
             yield return Capture("Panorama_Drag_Idle");
             Color before = PreviewPixels.Average(inline.Texture);
             float yaw = inline.State.Yaw;
@@ -71,7 +73,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
             Assert.AreEqual(CardOptions.DisplayTakeover, takeover.Display, "block_61's real config display");
             Assert.IsTrue(takeover.IsGyroLook, "block_61 is the gyro look");
-            Assert.AreEqual(90f, takeover.StartHeading, 0.01f, "with the authored Start Heading");
+            Assert.AreEqual(90f, takeover.StartHeading, 0.01f, "at the record's entry view");
             Assert.AreEqual(90f, takeover.State.Yaw, 0.01f);
             Assert.AreEqual("The tiled room", takeover.TeaserName.text, "the authored English title");
             Assert.IsTrue(takeover.ShowsPanorama);
@@ -106,7 +108,7 @@ namespace TileStories.Tests
             var full = teaser.FullScreenView;
             Assert.IsNotNull(full);
             Assert.IsTrue(full.ShowsPanorama);
-            Assert.AreEqual(90f, full.State.Yaw, 0.01f, "the page opens at the same Start Heading");
+            Assert.AreEqual(90f, full.State.Yaw, 0.01f, "the page opens at the same entry view");
             Assert.AreEqual("Drag to look around, pinch to zoom", full.Hint.text, "no sensor here: the drag words, not 'move your phone'");
             yield return Capture("Panorama_Takeover_FullScreen");
 

@@ -24,6 +24,7 @@ namespace TileStories.Media
         public TsChevron Chevron { get; }
         public ScrollView Scroll { get; }
         public Label FirstLine { get; }
+        public TsText Group { get; }
         public TsText Caption { get; }
         public TsText Credit { get; }
         public VisualElement Points { get; }
@@ -81,6 +82,10 @@ namespace TileStories.Media
             FirstLine = new Label { name = "first-line", pickingMode = PickingMode.Ignore };
             FirstLine.AddToClassList(Block + "__first");
             Scroll.Add(FirstLine);
+            Group = new TsText("", "eyebrow") { name = "group", pickingMode = PickingMode.Ignore };
+            Group.AddToClassList(Block + "__group");
+            Group.style.display = DisplayStyle.None;
+            Scroll.Add(Group);
             Feature = new VisualElement { name = "feature" };
             Feature.AddToClassList(Block + "__feature");
             Feature.style.display = DisplayStyle.None;
@@ -134,6 +139,9 @@ namespace TileStories.Media
             Words(Credit, PlaceText.Visitor.Of(record?.credit));
         }
 
+        // A 360's «{group} · n of N» ("" hides it)
+        public void ShowGroup(string words) => Words(Group, words);
+
         // «In this picture · N»: one row per point, the chosen one raised. `picture` crops each row's thumb; `link` names a point's target
         public void ShowPoints(MediaRecord record, string chosen, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link)
         {
@@ -146,7 +154,8 @@ namespace TileStories.Media
             {
                 var (point, home) = all[i];
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var entry = address == chosen ? Raised(point, i, all.Count, picture, link) : Row(point, i, picture);
+                var box = BoxOf(point, home);
+                var entry = address == chosen ? Raised(point, i, all.Count, picture, link, box) : Row(point, i, picture, box);
                 entry.name = "entry-" + (i + 1);
                 entry.RegisterCallback<ClickEvent>(_ => EntryTapped?.Invoke(address));
                 Entries.Add(entry);
@@ -395,12 +404,24 @@ namespace TileStories.Media
             t.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        private VisualElement Row(MediaPoint point, int index, Texture2D picture)
+        // A 360's point crops its thumb round its direction on the picture (MediaPointRule.UvOf); the rest their box
+        private static Rect BoxOf(MediaPoint point, MediaPointRule.Home home)
+        {
+            if (MediaPointRule.Where(point, home) != MediaPointRule.Place.Direction) return MediaPointRule.RectOf(point);
+            var uv = MediaPointRule.UvOf(point.yaw, point.pitch);
+            float w = ThumbShare / EquirectAspect, h = ThumbShare;
+            return new Rect(Mathf.Clamp(uv.x - w / 2f, 0f, 1f - w), Mathf.Clamp(uv.y - h / 2f, 0f, 1f - h), w, h);
+        }
+
+        // A 360 point's thumb: this share of the picture's height round its direction, square on the 2:1 picture
+        private const float ThumbShare = 0.25f, EquirectAspect = 2f;
+
+        private VisualElement Row(MediaPoint point, int index, Texture2D picture, Rect box)
         {
             var row = new VisualElement();
             row.AddToClassList(Block + "__entry");
             row.Add(new TsPointMarker(index + 1) { pickingMode = PickingMode.Ignore });
-            row.Add(Thumb(picture, MediaPointRule.RectOf(point)));
+            row.Add(Thumb(picture, box));
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__entry-words");
             words.Add(new TsText(PlaceText.Visitor.Of(point.name), "heading") { pickingMode = PickingMode.Ignore });
@@ -410,14 +431,14 @@ namespace TileStories.Media
             return row;
         }
 
-        private VisualElement Raised(MediaPoint point, int index, int count, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link)
+        private VisualElement Raised(MediaPoint point, int index, int count, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link, Rect box)
         {
             var card = new TsPanel("solid");
             card.AddToClassList(Block + "__raised");
             var head = new VisualElement { pickingMode = PickingMode.Ignore };
             head.AddToClassList(Block + "__raised-head");
             head.Add(new TsPointMarker(index + 1) { Chosen = true, pickingMode = PickingMode.Ignore });
-            head.Add(Thumb(picture, MediaPointRule.RectOf(point)));
+            head.Add(Thumb(picture, box));
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__entry-words");
             words.Add(new TsText(string.Format(AppWords.Get("md_point_of"), index + 1, count), "eyebrow") { pickingMode = PickingMode.Ignore });

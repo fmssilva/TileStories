@@ -87,6 +87,7 @@ namespace TileStories.Card
         public const string Panorama360Gyro = "gyro";
         public const string Panorama360PanoramaField = "panorama";
         public const string Panorama360FallbackField = "fallback";
+        // Left the block (MD-494's exit, U-MD8b): the view opens at its record's entry view; only MediaRecordsMove reads an old instance's value
         public const string Panorama360StartHeadingField = "start_heading";
         public const string Panorama360TitleField = "title";
 
@@ -364,7 +365,7 @@ namespace TileStories.Card
             DisplayName = "360 Panorama",
             Help = "A 360 degree picture the visitor looks around in. Drag look: drag to turn the view, pinch to zoom. Gyro look: " +
                    "turn the phone to look around (where the device has no motion sensor, the Editor for one, it falls back to " +
-                   "dragging). Start Heading sets where the view points when it opens. The Fallback Picture shows while the " +
+                   "dragging). It opens where its media record's entry view says (Library 5.1). The Fallback Picture shows while the " +
                    "panorama loads and if it cannot be loaded. Display Takeover shows only a teaser (the picture, the name, an " +
                    "open-full-screen button); a tap opens the panorama full screen. Back returns to the card where it was.",
             Variants = new[] { Panorama360Drag, Panorama360Gyro },
@@ -382,13 +383,6 @@ namespace TileStories.Card
                 {
                     Key = Panorama360FallbackField, Type = BlockFieldType.Asset, Media = MediaKind.Image, Label = "Fallback Picture",
                     Help = "Shown while the panorama loads and if it cannot be loaded. " + PictureHelp,
-                },
-                new BlockFieldDefinition
-                {
-                    Key = Panorama360StartHeadingField, Type = BlockFieldType.Number, Label = "Start Heading", NumberMin = 0f, NumberMax = 360f,
-                    Help = "Where the view points when it opens, in degrees turned to the right from the middle of the picture " +
-                           "(0 = the middle, 90 = a quarter turn right, 180 = the picture's edge, straight behind). With the Gyro look " +
-                           "it is the direction the visitor faces when the viewer opens.",
                 },
                 new BlockFieldDefinition
                 {

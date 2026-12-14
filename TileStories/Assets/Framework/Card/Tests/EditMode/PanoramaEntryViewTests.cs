@@ -57,17 +57,18 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void WithNoSetEntryView_TheStartHeadingApplies_AsBefore()
+        public void WithNoSetEntryView_TheViewOpensAtThePicturesMiddle_AnOldStartHeadingIsNotRead()
         {
+            // - the block's Start Heading left it (MD-494, U-MD8b): an old instance's value moved to the record (MediaRecordsMove)
             Bind(new[] { Record(new MediaView { yaw = 40f }) }, startHeading: 90f);
-            Assert.AreEqual(90f, _view.State.Yaw, "numbers without the flag: not set");
+            Assert.AreEqual(0f, _view.State.Yaw, "numbers without the flag: not set");
             Assert.AreEqual(PanoramaViewState.DefaultFov, _view.State.Fov);
             Bind(new List<MediaRecord>(), startHeading: 90f);
-            Assert.AreEqual(90f, _view.State.Yaw, "no record for the file");
+            Assert.AreEqual(0f, _view.State.Yaw, "no record for the file");
             Bind(new[] { Record(new MediaView { has_view = true, yaw = 10f }, file: "images/other.jpg") }, startHeading: 90f);
-            Assert.AreEqual(90f, _view.State.Yaw, "another file's record");
+            Assert.AreEqual(0f, _view.State.Yaw, "another file's record");
             Bind(null, startHeading: 90f);
-            Assert.AreEqual(90f, _view.State.Yaw, "a host with no records");
+            Assert.AreEqual(0f, _view.State.Yaw, "a host with no records");
         }
     }
 }

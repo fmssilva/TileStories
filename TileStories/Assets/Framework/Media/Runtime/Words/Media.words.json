@@ -401,6 +401,20 @@
       "where": "The tour's next-stop chevron (screen readers).",
       "cells": [{"key": "en", "value": "Next stop"}, {"key": "pt", "value": "Paragem seguinte"}],
       "lab": []
+    },
+    {
+      "key": "md_turn_with_phone",
+      "owner": "md:item_page",
+      "where": "A 360's kind row: the view turns with the phone (MD-345).",
+      "cells": [{"key": "en", "value": "Turn with the phone"}, {"key": "pt", "value": "Rodar com o telemóvel"}],
+      "lab": []
+    },
+    {
+      "key": "md_group_of",
+      "owner": "md:item_page",
+      "where": "A 360's panel: its group and place ({0} the group, {1} this view, {2} how many; MD-331, 471).",
+      "cells": [{"key": "en", "value": "{0} · {1} of {2}"}, {"key": "pt", "value": "{0} · {1} de {2}"}],
+      "lab": []
     }
   ]
 }

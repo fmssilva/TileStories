@@ -174,11 +174,7 @@ namespace TileStories.Card
                 withDefault.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = MediaPathRule.PathForDefaultKey("tiled_room_360") });
                 list.Add(new Entry(BuiltInBlocks.Panorama360Kind, variant, "default", withDefault));
 
-                // - Start Heading turns the first view a quarter to the right
-                var startHeading = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.Panorama360Kind, variant = variant };
-                startHeading.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = MediaPathRule.PathForDefaultKey("tiled_room_360") });
-                startHeading.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360StartHeadingField, number = 90f });
-                list.Add(new Entry(BuiltInBlocks.Panorama360Kind, variant, "start-heading", startHeading));
+                // - (the Start Heading entry left with the field, MD-494: the view opens at its record's entry view, PanoramaEntryViewTests)
 
                 // - a picture that is not there: the authored Fallback Picture shows instead
                 var missingWithFallback = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.Panorama360Kind, variant = variant };

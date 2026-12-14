@@ -63,13 +63,17 @@ namespace TileStories.Editor.Tests
             InputSystem.Update();
         }
 
+        // `startHeading`: the yaw of the picture's record's entry view (the block's own Start Heading left it, MD-494); 0 = no record
         private void Bind(string variant, string display = CardOptions.DisplayInline, float startHeading = 0f)
         {
+            string file = MediaPathRule.PathForDefaultKey("tiled_room_360");
             var instance = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.Panorama360Kind, variant = variant, display = display };
-            instance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = MediaPathRule.PathForDefaultKey("tiled_room_360") });
-            if (startHeading != 0f) instance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360StartHeadingField, number = startHeading });
+            instance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = file });
+            var records = startHeading == 0f ? null : new[] { new MediaRecord { id = "m_room", kind = MediaRecordKinds.Panorama, file = file,
+                panorama = new MediaPanorama { entry_view = new MediaView { has_view = true, yaw = startHeading } } } };
             _view.Bind(instance, new BlockBindContext
             {
+                MediaRecords = records,
                 Poi = new POIData { id = "p" },
                 Language = "en",
                 Variant = variant,

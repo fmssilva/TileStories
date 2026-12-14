@@ -61,6 +61,18 @@ namespace TileStories.Media
         public static PanoramaViewState Gyro(PanoramaViewState state, float yaw, float pitch) =>
             Clamp(new PanoramaViewState(yaw, pitch, state.Fov));
 
+        // Where a direction (a 360 point's yaw, pitch; EquirectRule's convention) sits on a stage `aspect` wide per unit of height, seen at
+        // `state`: 0..1 from the top left, outside 0..1 when off the stage; null when it is behind the viewer
+        public static Vector2? ScreenOf(PanoramaViewState state, float aspect, float yaw, float pitch)
+        {
+            var camera = Quaternion.Euler(-state.Pitch, state.Yaw, 0f);
+            var local = Quaternion.Inverse(camera) * (Quaternion.Euler(-pitch, yaw, 0f) * Vector3.forward);
+            if (local.z <= 1e-4f) return null;
+            float tan = Mathf.Tan(VerticalFov(state.Fov, aspect) * 0.5f * Mathf.Deg2Rad);
+            float a = aspect > 0f ? aspect : 1f;
+            return new Vector2(0.5f + local.x / (local.z * tan * a) * 0.5f, 0.5f - local.y / (local.z * tan) * 0.5f);
+        }
+
         private static PanoramaViewState Clamp(PanoramaViewState s) =>
             new(Mathf.Repeat(s.Yaw, 360f), Mathf.Clamp(s.Pitch, MinPitch, MaxPitch), Mathf.Clamp(s.Fov, MinFov, MaxFov));
     }

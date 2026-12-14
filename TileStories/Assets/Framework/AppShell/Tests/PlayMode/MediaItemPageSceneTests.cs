@@ -123,9 +123,11 @@ namespace TileStories.Tests
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return Open("m_procession", true);
-                // - the app's own parts but the pages and the layers over them: the screens, the main chrome, the mascot's (Azu in the world)
+                // - the app's own parts but the pages and the layers over them: the screens, the main chrome, the mascot's (Azu in the world);
+                //   never the path list, an overlay the host leaves alone (AppScreensHost; a card's earlier one may still hang there, closed)
                 var host = Screens;
-                var others = host.PagesLayer.parent.Children().Where(e => e != host.PagesLayer && e != host.OverlaysLayer && e != host.NoticesLayer && e != host.EntryLayer).ToList();
+                var others = host.PagesLayer.parent.Children().Where(e => e != host.PagesLayer && e != host.OverlaysLayer && e != host.NoticesLayer && e != host.EntryLayer
+                    && !(e is PathListView)).ToList();
                 Assert.IsTrue(others.Any(e => e.name == "azu-world"), "precondition: Azu in the world hangs on the app's root");
                 foreach (var e in others) Assert.AreEqual(Visibility.Hidden, e.resolvedStyle.visibility, "under the page: " + e.name + " " + string.Join(".", e.GetClasses()));
                 // - the card's document and the time control's: drawn under the app's screens, out of sight under the page

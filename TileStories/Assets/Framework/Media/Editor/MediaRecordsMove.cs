@@ -14,10 +14,11 @@ namespace TileStories.Editor
     // A place's audio_guide and before_after blocks hold media the records will own (as WorldDocumentMove moved world.json's rules):
     //   - an audio_guide's clip → an audio record, its captions file as the record's transcript;
     //   - a before_after's after → a picture record; its before → a picture record whose then_now.now is the after's;
-    //   - a 360's authored Start Heading → its record's entry view.
+    //   - a 360's authored Start Heading → its record's entry view, and the field leaves the block (MD-494's exit, U-MD8b).
     // A file that already has a record keeps it (a before's record gains its then_now). The place's media.items is never written (MD-580):
-    // its implicit set finds the new records by file, and a list of only the recorded files would drop the card's other pictures. Plan
-    // reads and writes nothing; Apply writes the plan into the documents handed in (the caller saves), for the kinds asked only.
+    // its implicit set finds the new records by file, and a list of only the recorded files would drop the card's other pictures; the
+    // one place change is a moved Start Heading's field, taken off its block. Plan reads and writes nothing; Apply writes the plan into
+    // the documents handed in (the caller saves), for the kinds asked only.
     public static class MediaRecordsMove
     {
         // The kinds a run moves (each in its own block, MD-580)
@@ -34,6 +35,8 @@ namespace TileStories.Editor
             public readonly List<string> Lines = new List<string>();
             // It filled in a record an earlier place of this run made (that place's Added holds the record)
             public bool Touched;
+            // The panorama_360 blocks whose Start Heading leaves them on Apply (the documents' own blocks)
+            public readonly List<BlockInstanceData> Headings = new List<BlockInstanceData>();
         }
 
         // The move, read only: every place with a block of the kinds asked, in the wall's order. The records handed back are copies (a
@@ -90,14 +93,19 @@ namespace TileStories.Editor
                         bool existed = RegionLookupRule.RecordOf(work, file) != null;
                         var r = Record(work, plan, place.id, file, MediaRecordKinds.Panorama, media);
                         r.panorama ??= new MediaPanorama();
-                        if (MediaViewRule.IsSet(r.panorama.entry_view)) continue;
+                        plan.Headings.Add(block);
+                        if (MediaViewRule.IsSet(r.panorama.entry_view))
+                        {
+                            plan.Lines.Add(PlaceText.EditorName(place) + " · 360 view: Start Heading leaves the block (its record's entry view stands)");
+                            continue;
+                        }
                         r.panorama.entry_view = new MediaView { has_view = true, yaw = Mathf.Repeat(heading.number, 360f) };
                         Mark(plan, r, media);
                         plan.Lines.Add(PlaceText.EditorName(place) + " · 360 view: entry view yaw " + Mathf.Round(r.panorama.entry_view.yaw * 10f) / 10f
                             + (existed ? " (its record)" : " (new record)"));
                     }
                 }
-                if (plan.Added.Count == 0 && plan.Changed.Count == 0 && !plan.Touched) continue;
+                if (plan.Added.Count == 0 && plan.Changed.Count == 0 && !plan.Touched && plan.Headings.Count == 0) continue;
                 plans.Add(plan);
             }
             return plans;
@@ -115,6 +123,7 @@ namespace TileStories.Editor
                     if (at >= 0) media[at] = changed;
                 }
                 media.AddRange(plan.Added);
+                foreach (var block in plan.Headings) block.fields?.RemoveAll(f => f != null && f.key == BuiltInBlocks.Panorama360StartHeadingField);
             }
         }
 

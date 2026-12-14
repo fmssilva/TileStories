@@ -46,6 +46,21 @@
 
 /* the 3D's stage (md-05, ModelPiece): 4:3 to the stage's width; the parts' automatic colours are the section colours in order, the
    faded parts the hair line's (MD-469 [!] for the developer) */
+.md-pano {
+    --md-pano-aspect: 1.4286;
+}
+
+/* the mini-plan (MD-472): its tile's drawing, the cone a veil of the accent */
+.md-plan {
+    --md-plan-size: 64px;
+    --md-plan-line: var(--ts-accent);
+    --md-plan-cone: var(--ts-accent);
+    --md-plan-cone-alpha: 0.3;
+    --md-plan-dot: var(--ts-accent);
+    --md-plan-ring: 2px;
+    --md-plan-dot-size: 8px;
+}
+
 .md-model {
     --md-model-aspect: 1.3333;
     --md-part-1: var(--ts-family-stories);

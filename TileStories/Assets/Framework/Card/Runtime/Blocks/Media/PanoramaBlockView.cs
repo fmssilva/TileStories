@@ -9,7 +9,7 @@ namespace TileStories.Card
     // turns the view so the scene follows the finger (the drag is scaled by the field of view and the stage's shorter side, so a drag across
     // the stage turns the view by exactly the field of view), two fingers pinch the field of view within PanoramaViewRule's limits.
     // Gyro look: the phone's own attitude (DeviceAttitude, through the Input System) turns the view, anchored so the direction the
-    // visitor faces when the viewer appears is the authored Start Heading; where the device has no attitude sensor (the Editor) it
+    // visitor faces when the viewer appears is the record's entry view (its yaw: the start heading); where the device has no attitude sensor (the Editor) it
     // behaves as the drag look, and its hint says so. The timer only reads the sensor; a render is asked for only when the view moved.
     public sealed class PanoramaBlockView : PreviewBlockView
     {
@@ -22,7 +22,7 @@ namespace TileStories.Card
         public bool IsGyroLook { get; private set; }
         // The Gyro look AND a sensor was read on the last tick: drags are then ignored, the phone turns the view
         public bool IsFollowingSensor { get; private set; }
-        // The authored Start Heading of the bound instance, degrees turned right from the picture's middle
+        // Where the view starts, degrees turned right from the picture's middle: the record's entry view, else the middle (MD-494)
         public float StartHeading { get; private set; }
 
         // A sensor reading that moved the view by less than this many degrees is noise: no new frame (a still phone draws nothing)
@@ -45,19 +45,11 @@ namespace TileStories.Card
         {
             IsGyroLook = Context.Variant == BuiltInBlocks.Panorama360Gyro;
             IsFollowingSensor = false;
-            // - the record's entry view when the author set one (MD-468), else the block's own Start Heading
+            // - the record's entry view when the author set one (MD-468), else the picture's middle (the block's Start Heading left, MD-494)
             var record = RegionLookupRule.RecordOf(Context?.MediaRecords, read.ValidAsset(SubjectField, SubjectKind));
             var entry = MediaViewRule.EntryOf(record);
-            if (entry != null)
-            {
-                State = PanoramaViewRule.From(entry);
-                StartHeading = State.Yaw;
-            }
-            else
-            {
-                StartHeading = Mathf.Repeat(read.Number(Kind.Field(BuiltInBlocks.Panorama360StartHeadingField)), 360f);
-                State = new PanoramaViewState(StartHeading, 0f, PanoramaViewState.DefaultFov);
-            }
+            State = entry != null ? PanoramaViewRule.From(entry) : PanoramaViewState.Start;
+            StartHeading = State.Yaw;
             _follower = new PanoramaGyroFollower(StartHeading);
         }
 

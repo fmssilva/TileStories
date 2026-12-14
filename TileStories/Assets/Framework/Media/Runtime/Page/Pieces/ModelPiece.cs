@@ -10,7 +10,7 @@ using TileStories.Wall;
 namespace TileStories.Media
 {
     // A 3D item on the page (md-05).
-    // The model on the stage glass, turned, its parts painted, its tour.
+    // The model on the stage glass, turned, its parts painted, its tour, its points (md-16).
     public sealed class ModelPiece
     {
         public const string Block = "md-model";
@@ -28,6 +28,8 @@ namespace TileStories.Media
         public VisualElement Surface { get; }
         public TsButton Hint { get; }
         public VisualElement Chips { get; }
+        public VisualElement Points { get; }
+        public List<TsPointMarker> Markers { get; } = new();
         public PreviewSurface Gestures { get; }
         public TurntableState State { get; private set; }
         public TurntableState Entry { get; }
@@ -43,9 +45,12 @@ namespace TileStories.Media
         // A part chosen (null: none), a tour stop shown (-1: the tour ended)
         public event Action<MediaPart> PartChosen;
         public event Action<int> StopShown;
+        // A point tapped (its address, p:<id>)
+        public event Action<string> PointTapped;
 
         private readonly ICardPreview _preview;
         private readonly Dictionary<string, TsChip> _chips = new();
+        private readonly List<(string Address, MediaPoint Point)> _points = new();
         private IVisualElementScheduledItem _ease;
         private TurntableState _target;
         private float _aspect = 4f / 3f;
@@ -71,6 +76,23 @@ namespace TileStories.Media
             Chips = new VisualElement { name = "part-chips", pickingMode = PickingMode.Ignore };
             Chips.AddToClassList(Block + "__chips");
             Root.Add(Chips);
+            Points = new VisualElement { name = "model-points", pickingMode = PickingMode.Ignore };
+            Points.AddToClassList(Block + "__points");
+            Root.Add(Points);
+            var all = MediaPointRule.All(record);
+            for (int i = 0; i < all.Count; i++)
+            {
+                var (point, home) = all[i];
+                var where = MediaPointRule.Where(point, home);
+                if (home != MediaPointRule.Home.Model || (where != MediaPointRule.Place.At && where != MediaPointRule.Place.Part)) continue;
+                string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
+                var marker = new TsPointMarker(i + 1, !string.IsNullOrEmpty(point.opens), () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
+                marker.AddToClassList(Block + "__marker");
+                marker.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
+                Markers.Add(marker);
+                _points.Add((address, point));
+                Points.Add(marker);
+            }
             Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = "turn3d", pickingMode = PickingMode.Ignore };
             Hint.AddToClassList(Block + "__hint");
             // - a hint, not a key: the drag starts on it too
@@ -116,6 +138,12 @@ namespace TileStories.Media
             Paint();
             Render();
             PartChosen?.Invoke(Parts.FirstOrDefault(p => p != null && p.id == ChosenPart));
+        }
+
+        // The chosen point ("" none): its marker ringed
+        public void ChoosePoint(string address)
+        {
+            for (int i = 0; i < _points.Count; i++) Markers[i].Chosen = _points[i].Address == address;
         }
 
         // Show tour stop `index` (-1 ends the tour): its view eased in, its part lit
@@ -201,6 +229,25 @@ namespace TileStories.Media
             PlaceChips();
         }
 
+        // The points' markers where their place or part sits now (hidden behind the model's back or off the stage)
+        private void PlacePoints()
+        {
+            var parts = Slot?.Parts;
+            var size = Root.contentRect.size;
+            for (int i = 0; i < _points.Count; i++)
+            {
+                var p = _points[i].Point;
+                Vector2? at = parts == null || !(size.x > 0f) ? null
+                    : p.at != null && p.at.Length >= 3 && string.IsNullOrEmpty(p.part) ? parts.PlaceAt(State, new Vector3(p.at[0], p.at[1], p.at[2]))
+                    : parts.Place(State, path => PartsOverlayRule.PartOf(Parts, path)?.id == p.part);
+                bool shown = at != null && at.Value.x >= 0f && at.Value.x <= 1f && at.Value.y >= 0f && at.Value.y <= 1f;
+                Markers[i].style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!shown) continue;
+                Markers[i].style.left = at.Value.x * size.x;
+                Markers[i].style.top = at.Value.y * size.y;
+            }
+        }
+
         private void PlaceChips()
         {
             var parts = Slot?.Parts;
@@ -242,6 +289,8 @@ namespace TileStories.Media
             ShowsModel = IsReady && Slot.Texture != null;
             Surface.style.backgroundImage = ShowsModel ? new StyleBackground(Background.FromRenderTexture(Slot.Texture)) : StyleKeyword.Null;
             if (!ShowsModel) return;
+            // - the item page's own light: the side the visitor looks at is lit (Q-A; the card keeps its fixed rig)
+            if (Slot.Parts != null) Slot.Parts.ViewerLight = true;
             Paint();
             Render();
         }
@@ -252,6 +301,7 @@ namespace TileStories.Media
             Slot.RenderNow(State, default);
             Surface.MarkDirtyRepaint();
             PlaceChips();
+            PlacePoints();
         }
 
         private void Resize(float width, float height)

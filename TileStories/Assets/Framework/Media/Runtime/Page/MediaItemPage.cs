@@ -13,7 +13,7 @@ namespace TileStories.Media
     // The Media item page (md-09, 12, 07, 16, 17, 23; MD-475..489, 529, 553, 569), drawn on the app's PageView, one per open item:
     //   - head: the page's head (PageTopBar, M discs, MD-577) on a top Panel bar (gradient): ✕, the item's name over the app's path (or,
     //     with no path, its kind and date, NB-95), the On the wall disc, ‹;
-    //   - plate (glass): the piece -- the picture by ItemFrameRule with its points, the then and now, or Coming soon -- its kind row
+    //   - plate (glass): the piece -- the picture by ItemFrameRule with its points, the then and now, a 3D (ModelPiece), a 360 (PanoramaPiece) or Coming soon -- its kind row
     //     (KindCommandsRule: See through and its ruler, Slide ‖ Fade) and the base bar's four slots right-aligned (CommonSlotsRule,
     //     On the wall the CTA);
     //   - panel (MediaItemPanel) and the Item bar (TsItemBar: the open list's thumbs, then and now marked by its icon, the Guide's face
@@ -60,6 +60,8 @@ namespace TileStories.Media
         public ModelPiece Model { get; private set; }
         public TsButton PartsKey { get; private set; }
         public TsButton TourKey { get; private set; }
+        public PanoramaPiece Panorama { get; private set; }
+        public TsIconButton TurnKey { get; private set; }
 
         private readonly MediaService _media;
         private readonly TimeRule _time;
@@ -150,16 +152,18 @@ namespace TileStories.Media
             if (kind == MediaKindsRule.ThenNow) DrawThenNow();
             else if (kind == MediaRecordKinds.Video || kind == MediaRecordKinds.Audio) DrawTime(kind);
             else if (kind == MediaRecordKinds.Model) DrawModel();
+            else if (kind == MediaRecordKinds.Panorama) DrawPanorama();
             else DrawPicture();
             DrawKinds();
             DrawSlots();
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             Panel.ShowWords(Record, "");
-            Panel.ShowPoints(Record, State.Point, Picture?.Picture, Link);
+            Panel.ShowPoints(Record, State.Point, PointsPicture, Link);
+            if (Panorama != null) Panel.ShowGroup(GroupLine());
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture);
             Panel.EntryTapped += address => Apply(PointTapRule.EntryTap(Record, address, State.PanelStop, State.StopBeforePoint));
-            if (Model != null) Panel.ShowParts(Model.Parts, "");
+            if (Model != null) ShowPartsList();
             Panel.StopChosen += stop => State.PanelStop = stop;
             DrawAnimations();
             DrawItemBar();
@@ -192,7 +196,43 @@ namespace TileStories.Media
             };
             Panel.PartOpened += opens => _media?.Follow(opens, _media.Line?.Address ?? "");
             Panel.StopStepped += step => Model.Tour(ModelTourRule.Next(Model.Stops.Count, Model.Stop, step));
+            Model.PointTapped += TapPoint;
+            Model.ChoosePoint(State.Point);
             Stage.Add(Model.Root);
+        }
+
+        // A 360 (md-06, MD-14): the view in its window over the stage glass; a point = its text in the panel, a path point = the other
+        // view of the group (the page moves to it); Turn with the phone in the kind row; Step in = Full of the same page
+        private void DrawPanorama()
+        {
+            Panorama = new PanoramaPiece(_preview, Record, _media?.Set, Find, PlaceText.Visitor);
+            Plate.AddToClassList(Block + "__plate--pano");
+            Panorama.PointTapped += TapPoint;
+            Panorama.PathTapped += id => _media?.Go(id);
+            Panorama.Choose(State.Point);
+            Stage.Add(Panorama.Root);
+        }
+
+        private void TapPoint(string address) =>
+            Apply(PointTapRule.Tap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint, _media?.Settings.item.point_label ?? ""));
+
+        // «Upper floor · 1 of 5» (PanoramaGroupRule.Label; "" when the view has no group)
+        private string GroupLine()
+        {
+            var label = PanoramaGroupRule.Label(_media?.Set, Record);
+            return label == null ? "" : string.Format(AppWords.Get("md_group_of"), label.Value.Group, label.Value.N, label.Value.Count);
+        }
+
+        // «On the model» lists the parts while Parts is on (Q-D: never at the panel's resting Half)
+        private void ShowPartsList() => Panel.ShowParts(Model.PartsOn ? Model.Parts : new List<MediaPart>(), Model.ChosenPart);
+
+        // The picture a point's row crops its thumb from: the picture's, or a 360's own
+        private Texture2D PointsPicture => Picture?.Picture ?? (Panorama != null ? Load(Record.file) : null);
+
+        private void UseGyro()
+        {
+            Panorama.UseGyro(!Panorama.GyroOn);
+            if (TurnKey != null) TurnKey.Strong = Panorama.GyroOn;
         }
 
         private void UseParts(bool on)
@@ -201,6 +241,7 @@ namespace TileStories.Media
             Model.UseParts(on);
             if (PartsKey != null) PartsKey.EnableInClassList(Block + "__key--on", on);
             if (!on) ShowPart(null);
+            ShowPartsList();
         }
 
         private void ToggleTour()
@@ -215,7 +256,7 @@ namespace TileStories.Media
             if (Model == null || Model.Stop >= 0) return;
             string when = part != null && part.when != null && part.when.Count > 0 ? part.when[0].from ?? "" : "";
             Panel.ShowPart(part, when, part == null ? "" : PartsOverlayRule.Opens(part));
-            Panel.ShowParts(Model.Parts, Model.ChosenPart);
+            ShowPartsList();
             if (part != null) { State.PanelStop = Stop.Half; Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
         }
 
@@ -477,6 +518,13 @@ namespace TileStories.Media
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
+                else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
+                {
+                    // - selected = the kit's Strong look, a stand-in until the Selected question is decided (Q7)
+                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone") };
+                    TurnKey.AddToClassList(Block + "__key");
+                    KindRow.Add(TurnKey);
+                }
                 else if (command.Id == KindCommandsRule.SlideFade && ThenNow != null)
                 {
                     SlideFade = new TsSegmented(new[] { AppWords.Get("md_slide"), AppWords.Get("md_fade") }) { name = "slide-fade" };
@@ -496,7 +544,7 @@ namespace TileStories.Media
                 if (slot.IsEmpty) { BaseBar.Add(Part(null, "slot-gap")); continue; }
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
-                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full ? ToggleFull : null)
+                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn ? ToggleFull : null)
                     { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall };
                 button.AddToClassList(Block + "__slot");
                 Slots.Add(button);
@@ -525,7 +573,9 @@ namespace TileStories.Media
             State.PanelStop = result.PanelStop;
             State.StopBeforePoint = result.StopBefore;
             Picture?.Choose(State.Point);
-            Panel.ShowPoints(Record, State.Point, Picture?.Picture, Link);
+            Panorama?.Choose(State.Point);
+            Model?.ChoosePoint(State.Point);
+            Panel.ShowPoints(Record, State.Point, PointsPicture, Link);
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             int entry = result.Entry;
             if (entry >= 0) Panel.Scroll.schedule.Execute(() => Panel.Reveal(entry));
@@ -553,7 +603,8 @@ namespace TileStories.Media
             float need = 0f;
             foreach (var row in new[] { KindRow, BaseBar })
                 foreach (var child in row.Children())
-                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width))
+                    // - an empty slot's gap never shows in Full (its style may not have resolved yet at this frame)
+                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(Block + "__slot-gap"))
                         need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
             float room = Commands.contentRect.width;
             if (float.IsNaN(room) || room <= 0f) return;
@@ -577,7 +628,7 @@ namespace TileStories.Media
             Head.Surface = IsFull ? TsPanelBar.Glass : TsPanelBar.Gradient;
             // - the head floats over the picture in Full (drawn after the page), back in the flow above it otherwise
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
-            foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full) s.Strong = IsFull;
+            foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full || s.name == "slot-" + CommonSlotsRule.StepIn) s.Strong = IsFull;
             // - a time kind's Full is one row: its keys and Full alone (Compose, On the wall back on leaving Full; U-MD7c)
             bool time = IsFull && Playback != null;
             foreach (var slot in Slots) slot.EnableInClassList(Block + "__slot--off-full", time && slot.name != "slot-" + CommonSlotsRule.Full);
@@ -623,12 +674,12 @@ namespace TileStories.Media
             float tallest = IsFull ? View.Page.contentRect.height : View.Page.customStyle.TryGetValue(TallestToken, out float t) ? t : 0f;
             // - the style not resolved yet: try again next frame (a few times)
             if (tallest <= 0f) { if (_fitTries++ < 30) Stage.schedule.Execute(Fit); return; }
-            if (IsFull) { Picture?.Cover(w, tallest); Model?.Cover(w, tallest); }
-            else { Picture?.Fit(w, tallest); Model?.Fit(w, tallest); }
+            if (IsFull) { Picture?.Cover(w, tallest); Model?.Cover(w, tallest); Panorama?.Cover(w, tallest); }
+            else { Picture?.Fit(w, tallest); Model?.Fit(w, tallest); Panorama?.Fit(w, tallest); }
             ThenNow?.Fit(w, tallest);
             if (IsFull) { Video?.Cover(w, tallest); Audio?.Cover(w, tallest); }
             else { Video?.Fit(w, tallest); Audio?.Fit(w, tallest); }
-            if (IsFull && (Playback != null || Model != null) && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
+            if (IsFull && (Playback != null || Model != null || Panorama != null) && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
         }
 
         // The head's second line: the path when it has one, else the kind and date; the panel says the kind and date under a path
@@ -662,6 +713,7 @@ namespace TileStories.Media
             if (_loop != null) _videoOwner?.StopLoop(_loop);
             Animation?.Stop();
             Model?.Leave();
+            Panorama?.Leave();
             View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
             View.Root.RemoveFromClassList(Block + "--full");
             View.Root.RemoveFromClassList(Block + "--bare");

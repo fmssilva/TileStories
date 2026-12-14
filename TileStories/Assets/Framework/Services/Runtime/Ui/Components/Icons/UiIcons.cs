@@ -108,6 +108,7 @@ namespace TileStories.Services
             ["compose"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2l.75 1.75 1.75.75-1.75.75-.75 1.75-.75-1.75-1.75-.75 1.75-.75z\"/><path d=\"M5.2 2.8l.55 1.25 1.25.55-1.25.55-.55 1.25-.55-1.25-1.25-.55 1.25-.55z\"/>",
             ["animate"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><path d=\"M7.5 14l3-2.6 2.2 1.8 1.8-1.3 2 1.6\"/>",
             ["turn3d"] = "<path d=\"M12 7.5l3.9 2.25v4.5L12 16.5l-3.9-2.25v-4.5z\"/><path d=\"M8.1 9.75L12 12l3.9-2.25M12 12v4.5\"/><path d=\"M4.2 9.2A8.3 8.3 0 0 1 18.2 6\"/><path d=\"M18.6 2.8v3.4h-3.4\"/><path d=\"M19.8 14.8A8.3 8.3 0 0 1 5.8 18\"/><path d=\"M5.4 21.2v-3.4h3.4\"/>",
+            ["turnPhone"] = "<rect x=\"8.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.8\"/><path d=\"M11 17.2h2\"/><path d=\"M5.2 8.6a8 8 0 0 0 0 6.8\"/><path d=\"M3.6 13.9l1.6 1.6 1.6-1.6\"/><path d=\"M18.8 15.4a8 8 0 0 0 0-6.8\"/><path d=\"M20.4 10.1l-1.6-1.6-1.6 1.6\"/>",
         };
 
         // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead

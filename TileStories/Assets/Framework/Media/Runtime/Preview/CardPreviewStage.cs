@@ -121,7 +121,8 @@ namespace TileStories.Media
             return texture;
         }
 
-        private void RenderModel(RenderTexture texture, TurntableState turntable, ModelFit fit)
+        // `viewerLight`: the lights turn with the camera (the item page's stage), else the card's fixed rig
+        private void RenderModel(RenderTexture texture, TurntableState turntable, ModelFit fit, bool viewerLight)
         {
             float distance = fit.DistanceAt(turntable.Pitch) / Mathf.Max(TurntableRule.MinZoom, turntable.Zoom);
             float reach = fit.Radius * SubjectMarginRatio;
@@ -130,8 +131,19 @@ namespace TileStories.Media
             _camera.farClipPlane = distance + reach;
             var (eye, rotation) = ModelPose(turntable, fit);
             _camera.transform.SetPositionAndRotation(eye, rotation);
-            Render(texture);
+            var turn = viewerLight ? rotation : Quaternion.identity;
+            _key.transform.rotation = turn * KeyLightTurn;
+            _fill.transform.rotation = turn * FillLightTurn;
+            if (!viewerLight) { Render(texture); return; }
+            // - URP lights the subject with its one main light (the scene's sun), never this rig's own
+            //   directionals; the viewer light is the key standing in as that sun for this one render
+            var sun = RenderSettings.sun;
+            RenderSettings.sun = _key;
+            try { Render(texture); }
+            finally { RenderSettings.sun = sun; }
         }
+
+        private static readonly Quaternion KeyLightTurn = Quaternion.Euler(40f, -30f, 0f), FillLightTurn = Quaternion.Euler(30f, 150f, 0f);
 
         // Where the model camera stands and looks for `turntable` (a render and a part's pick or place read the same pose)
         private (Vector3 Eye, Quaternion Rotation) ModelPose(TurntableState turntable, ModelFit fit)
@@ -184,7 +196,7 @@ namespace TileStories.Media
 
             var keyGo = new GameObject("CardPreviewKeyLight");
             keyGo.transform.SetParent(_rig, false);
-            keyGo.transform.rotation = Quaternion.Euler(40f, -30f, 0f);
+            keyGo.transform.rotation = KeyLightTurn;
             _key = keyGo.AddComponent<Light>();
             _key.type = LightType.Directional;
             _key.cullingMask = 1 << _previewLayer;
@@ -192,7 +204,7 @@ namespace TileStories.Media
 
             var fillGo = new GameObject("CardPreviewFillLight");
             fillGo.transform.SetParent(_rig, false);
-            fillGo.transform.rotation = Quaternion.Euler(30f, 150f, 0f);
+            fillGo.transform.rotation = FillLightTurn;
             _fill = fillGo.AddComponent<Light>();
             _fill.type = LightType.Directional;
             _fill.cullingMask = 1 << _previewLayer;

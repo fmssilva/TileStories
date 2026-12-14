@@ -166,9 +166,14 @@ namespace TileStories.Media
             }
 
             protected override void Draw(RenderTexture texture, TurntableState turntable, PanoramaViewState panorama) =>
-                Stage.RenderModel(texture, turntable, _fit);
+                Stage.RenderModel(texture, turntable, _fit, ViewerLight);
 
             // ---- the parts (IPreviewParts, MD-469) ----
+
+            public bool ViewerLight { get; set; }
+
+            public Vector2? PlaceAt(TurntableState state, Vector3 at) =>
+                Root == null || Root.transform.childCount == 0 ? null : Project(state, Root.transform.GetChild(0).TransformPoint(at));
 
             public IReadOnlyList<IReadOnlyList<string>> Nodes => NodeList().ConvertAll(n => n.Path);
 
@@ -210,9 +215,15 @@ namespace TileStories.Media
                 Bounds? box = null;
                 foreach (var (path, renderer) in NodeList())
                     if (renderer != null && held(path)) { var b = renderer.bounds; if (box == null) box = b; else { var u = box.Value; u.Encapsulate(b); box = u; } }
-                if (box == null) return null;
+                return box == null ? null : Project(state, box.Value.center);
+            }
+
+            // A world point on the stage at `state` (0..1 from the top left); null: behind the camera
+            private Vector2? Project(TurntableState state, Vector3 world)
+            {
+                if (Texture == null) return null;
                 var (eye, rotation) = Stage.ModelPose(state, _fit);
-                var local = Quaternion.Inverse(rotation) * (box.Value.center - eye);
+                var local = Quaternion.Inverse(rotation) * (world - eye);
                 if (local.z <= 0f) return null;
                 float tan = Mathf.Tan(ModelFieldOfView * 0.5f * Mathf.Deg2Rad), aspect = (float)Texture.width / Texture.height;
                 return new Vector2(0.5f + local.x / (local.z * tan * aspect) * 0.5f, 0.5f - local.y / (local.z * tan) * 0.5f);
