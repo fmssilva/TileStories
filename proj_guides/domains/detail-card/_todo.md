@@ -7,3 +7,9 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - **Folhas dc-11/dc-15 do U-DC25** geradas mas não abertas pelo worker; vê-las na próxima ronda de pele.
 - **Do U-DC26 (13 dez):** bloco DC-323 (story → família Stories; a barra acende Stories) · legenda do Mini ~16 % mais larga que a maqueta (3 linhas vs 2) · frase acesa no texto do bloco e não só no Mini (ReadAlongPlaceRule) · «Read the story · 4 min ›» chevron · contraste ✕/⌄ sobre a imagem a meio ecrã por medir · `CardTopFormatsSceneTests.Prints_ChosenPlace` NRE no teardown do SearchSceneFixture (explícito, não CORE) · altura do herói no ecrã inteiro com o painel (Q-A, pergunta ao dev).
 - **Do U-DC27 (13 dez):** ✓ herói por paragem (cabeça 387 pt no ecrã inteiro, DC-325) · ✓ faixa de azulejos da secção inteira em repouso (DC-326, U-DC28) · «SEE IT AS» por baixo do painel (DC-04, bloco próprio) · ✓ texto de ajuda do Header diz a altura por paragem (U-DC28) · o esvair Half ↔ Full sem prints em movimento.
+
+## U-FX2 (14 dez, 4e2188d) — open
+- Strips in an open section (gallery strip, Nearby): taken (a) scroll to the screen edges, first item on the 24 pt column. No mockup shows it → confirm with the developer (print). Alt (b): clip to the column.
+- Captions under hotspot/zoom start ≈28 pt and the video time row 36 pt, not on the 24 pt column → card-body skin round.
+- full_bleed element option: its PlayMode test is Ignored (M2b); still runs to the edges.
+- Tablet/landscape prints of the media frames not taken.
