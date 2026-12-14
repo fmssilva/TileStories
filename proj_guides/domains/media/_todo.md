@@ -24,3 +24,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - «Turn with the phone» / Parts / Tour on = Strong stand-in until the Selected ✓ answer.
 - 360 item panel shows «In this picture» list at Half (mockup: caption with ① chip) → U-MD12. List thumbnails empty → U-MD4b.
 - 8b-1's "card prints pixel-identical" was alpha-only; corrected RGB comparison in 8b-2 (run-noise baseline). Card «fill» light never acted under URP (scene sun only) — card look unchanged.
+- Animate family colour (U-MD9a → U-MD9b): a new family needs --ts-family-animate + its 6 variants per mode (theme asset, contrast 3:1). md-14 shows a dark-red Animate bar button; no token values exist. Ask the developer with the print (rec: sample from md-14, check contrast). Family registration deferred to U-MD9b (InNav until then: not registered).
