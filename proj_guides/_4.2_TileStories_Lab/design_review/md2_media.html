@@ -25,7 +25,7 @@ table.mfs td{font-size:12.5px}tr.mfh td{background:#e9f3ec;font-weight:700;color
 .mfbox{border:2px solid #1f6f43;border-radius:12px;background:#fff;padding:4px 16px 12px;margin:20px 0}.note{color:#5a5246;font-size:13.5px}
 </style></head><body><main>
 <h1>MD2 · A Média de um lugar sobre a câmara — maquetas</h1>
-<p class="lead">Como se visita a Média de um lugar sem esquecer que se está diante da parede: Timeline ligada ao relógio da parede, visualizadores em vidro transparente, 3D com divisões e 360, a zona no mapa da parede. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira sobre a parede impressa (a câmara) · peças reais da tab App injetadas numa cópia limpa. ~10 min. Estudo completo: <code>proj_guides/domains/media/_media.md</code>; decisões <code>decisions/media.md</code> MD-01..544.</p>
+<p class="lead">Como se visita a Média de um lugar sem esquecer que se está diante da parede: Timeline ligada ao relógio da parede, visualizadores em vidro transparente, 3D com divisões e 360, a zona no mapa da parede. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira sobre a parede impressa (a câmara) · peças reais da tab App injetadas numa cópia limpa. ~10 min. Estudo completo: <code>proj_guides/domains/media/_media.md</code>; decisões <code>decisions/media.md</code> MD-01..666.</p>
 <style>
 #mdq .mdq-q{border:3px solid #1f6f43;border-radius:16px;padding:6px 18px 16px;margin:18px 0 34px;background:#fbfaf7}
 #mdq .mdq-q h2{border:0;margin:10px 0 2px}
@@ -37,6 +37,201 @@ table.mfs td{font-size:12.5px}tr.mfh td{background:#e9f3ec;font-weight:700;color
 #mdq .mdq-tag{display:inline-block;background:#b5651d;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
 #mdq table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}#mdq td,#mdq th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
 </style>
+<section class="mf" id="md21">
+<h1><span class="pend">DECIDE AGORA</span>MD21 · Média · as escolhas do visitante, a planta do 360, capa e retomar, o disco das partes, a barra</h1>
+<p class="lead">Os teus pedidos de 14 dez (MD-642..648). Cinco pontos, cada um com a versão recomendada primeiro, depois as opções, as decisões a confirmar e as 4 dimensões (desenho · Editor · código · dados). Telemóvel ao alto · Premium claro · EN · M · prints canónicas md-03/05/06/14/16 com peças reais da tab App injetadas numa cópia limpa do Lab. Plantas e quadrado <b>desenhados para a maqueta</b> (marcados «RASCUNHO» na print). Nada foi construído. ~8 min. MD-651..666.</p>
+
+<h2>Maqueta final integrada · as 5 recomendações juntas</h2>
+<div class="mfp">
+<figure><img src="md2_media/md21_whole_360.jpg"><figcaption><span class="rec">RECOMENDADO</span> 1·2 · 360 com «Plan» ligado (lembrado) e a planta no vidro em baixo à esquerda</figcaption></figure>
+<figure><img src="md2_media/md21_pref_settings.jpg"><figcaption><span class="rec">RECOMENDADO</span> 1 · Settings › «How you like to view»: só leitura + um botão de repor</figcaption></figure>
+<figure><img src="md2_media/md21_resume_a.jpg"><figcaption><span class="rec">RECOMENDADO</span> 3 · Retomar: cartão de vidro, nada toca até escolher</figcaption></figure>
+<figure><img src="md2_media/md21_disc_photo.jpg"><figcaption><span class="rec">RECOMENDADO</span> 4 · Um disco = número na cor da parte; região em contorno na mesma cor</figcaption></figure>
+<figure><img src="md2_media/md21_nav_bars.jpg"><figcaption><span class="rec">RECOMENDADO</span> 5 · Barra do cartão: já existe; omissão «Group» (A)</figcaption></figure>
+</div>
+
+<h2>1 · As escolhas do visitante (MD-643)</h2>
+<h3>Versão recomendada</h3>
+<ul>
+<li><b>Dono: a fatia «prefs» que já existe</b> (Services, <code>visitor.sounds</code> / <code>visitor.vibration</code>), alargada com um pequeno registo: cada domínio declara a sua escolha (chave <code>visitor.view.*</code>, dono, valores, omissão, palavras). Uma só fatia, um só «New visitor».</li>
+<li>Cada botão fica <b>no seu ecrã</b> (Plan no 360, CC no vídeo, velocidade, colunas, lista/mapa); tocar nele grava e passa ao item seguinte, à página seguinte, ao lugar seguinte e à visita seguinte, até «New visitor».</li>
+<li>Settings › Your visit ganha uma lista <b>só de leitura</b> «How you like to view» + «Back to how the app starts» (repõe só estas).</li>
+<li>A omissão da app continua na sua linha (ex.: «Captions at start»); a escolha do visitante, quando existe, ganha.</li>
+<li>Uma página lê sempre por um sítio: <code>valor do visitante ?? omissão da app</code>.</li>
+</ul>
+<div class="mfp"><figure><img src="md2_media/md21_pref_settings.jpg"><figcaption><span class="rec">RECOMENDADO</span> Settings › How you like to view</figcaption></figure></div>
+<h3>Quem guarda hoje o seu próprio estado de vista (pedido 5 do Arquiteto)</h3>
+<table class="mfs">
+<tr><th>Quem</th><th>O que guarda</th><th>Passa para a fatia única?</th></tr>
+<tr><td>CardLocalState (Card, <code>ts.card.</code>)</td><td>o que já leu / viu</td><td>Não: é histórico, fica na fatia «card»</td></tr>
+<tr><td>ViewModeControl (Find, <code>TileStories.last_result_view</code>)</td><td>lista ou mapa nos resultados</td><td><b>Sim</b>: é uma escolha de vista</td></tr>
+<tr><td>RecentSearchesManager (Find)</td><td>pesquisas recentes</td><td>Não: histórico</td></tr>
+<tr><td>MediaState.ColumnsPinned (MD-465)</td><td>colunas da galeria, só na sessão</td><td><b>Sim</b>: passa a gravada</td></tr>
+<tr><td>PagePlaceRule place.last (MD-402)</td><td>«no ecrã / na parede», só na sessão</td><td><b>Sim</b>: passa a gravada (muda o MD-402)</td></tr>
+<tr><td>PanoramaPiece.GyroOn</td><td>nada (volta a desligado)</td><td><b>Sim</b>: nova escolha</td></tr>
+<tr><td>Velocidade (PlaybackRule / AudioSpeedRule)</td><td>nada</td><td><b>Sim</b>: nova escolha</td></tr>
+<tr><td>Legendas ligadas</td><td>omissão da app <code>item.captions</code></td><td><b>Sim</b> o valor do visitante; a omissão fica</td></tr>
+<tr><td>MediaItemState / See through</td><td>estado de uma página</td><td>Não: é da página</td></tr>
+<tr><td>Guia TourPlaceKey · AzuOnCardView HintKey</td><td>histórico · «já viu a dica»</td><td>Não</td></tr>
+<tr><td>Posição para retomar (ponto 3)</td><td>novo</td><td>Não: fatia nova da Média «media» (<code>ts.media.resume.*</code>), também limpa por New visitor</td></tr>
+</table>
+<h3>Opções também analisadas</h3>
+<div class="mfp"><figure><img src="md2_media/md21_pref_opt_b.jpg"><figcaption>Opção B · todos os botões também em Settings: duas casas para o mesmo botão; a HIG da Apple põe as opções de uma tarefa no seu ecrã</figcaption></figure></div>
+<p class="note">Opção C · memória por item (cada vídeo lembra as suas legendas): contraria o teu «passa ao seguinte». Não desenhada.</p>
+<h3>Decisões a confirmar</h3>
+<ul><li>«Media opens: On the wall / On screen» passa a ser lembrado entre visitas (MD-402 dizia «só na sessão»)? <b>Recomendado: sim</b>, é o pedido.</li>
+<li>Settings mostra a lista só para ler, não para mudar? <b>Recomendado: sim</b> + um botão de repor.</li></ul>
+<p class="decl">Recomendado: a fatia «prefs» como dona única, botões no seu ecrã, lista de leitura em Settings.</p>
+
+<h2>2 · A planta do 360 como mini-mapa flexível (MD-642 / MD-644)</h2>
+<h3>Versão recomendada</h3>
+<ul>
+<li>«Plan» é o 1.º botão da linha do 360, <b>Selecionado por omissão</b>, e lembrado (ponto 1).</li>
+<li>O vidro em baixo à esquerda (MD-617) mostra a planta com os pontos das vistas e o cone. <b>Pisos</b>: chips 1 / 2 só quando há 2 ou mais plantas. <b>Partes</b>: uma planta pode ser uma divisão ou uma ala. <b>Quadrado</b>: uma planta com as 4 esquinas. <b>Uma só vista</b>: só a bússola.</li>
+<li>Tocar no vidro abre a planta grande por cima da janela, com nomes; tocar num ponto vai para essa vista. Escondida no Full.</li>
+<li>Sem planta no registo = bússola (como hoje). A planta é uma imagem do autor (MD-617 adiou <code>plan {file, box}</code>: agora entra).</li>
+</ul>
+<div class="mfp">
+<figure><img src="md2_media/md21_whole_360.jpg"><figcaption><span class="rec">RECOMENDADO</span> Piso 2 de 2 no vidro (RASCUNHO)</figcaption></figure>
+<figure><img src="md2_media/md21_plan_open.jpg"><figcaption>Tocar → planta grande com nomes; Ground / Upper</figcaption></figure>
+<figure><img src="md2_media/md21_plan_square.jpg"><figcaption>Um quadrado: 4 esquinas, 4 vistas (só o vidro muda)</figcaption></figure>
+<figure><img src="md2_media/md21_plan_single.jpg"><figcaption>Uma só vista: bússola + cone</figcaption></figure>
+<figure><img src="md2_media/md21_plan_off.jpg"><figcaption>«Plan» desligado: nada no canto</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="mfp">
+<figure><img src="md2_media/md21_plan_opt_b.jpg"><figcaption>Opção B · lista das vistas no painel: sem desenho, mas perde «onde estou»</figcaption></figure>
+<figure style="width:340px"><img src="md2_media/md21_plan_opt_c.jpg" style="width:340px"><figcaption style="max-width:340px">Opção C · um só elemento «Mini-map» da tab App para a Pesquisa e o 360</figcaption></figure>
+</div>
+<p class="note"><b>Mini-mapa da Pesquisa vs planta do 360 (verificado no disco):</b> a regra <b>não</b> é a mesma. <code>Find/Runtime/Rules/MinimapLayout.cs</code> projeta posições de lugares no mundo (parede / chão / auto); <code>Media/Runtime/Rules/PanoramaPlanRule.cs</code> só faz o cone (norte, rumo, campo de visão) sobre uma bússola. Partilhável é só a <b>vista</b> (vidro, pontos, cone, chips de piso). Recomendado: A agora; o elemento comum C como melhoria da tab App mais tarde, com as duas regras separadas. Não construído.</p>
+<p class="note">Fontes (2026): 3DVista radar sobre plantas; Matterport (botões de piso só quando há vários níveis; dollhouse); Google Maps seletor de piso interior; Tourmkr planta multi-nível; Kuula floor plan. Nada encontrado sobre o tamanho ou um botão lembrado: a nossa escolha.</p>
+<h3>Decisões a confirmar</h3>
+<ul><li>«Plan» ligado por omissão? <b>Recomendado: sim</b> quando há planta; sem planta o botão não aparece.</li>
+<li>A planta é uma imagem do autor (não desenhada pela app)? <b>Recomendado: sim</b>, com pontos colocados no Editor.</li></ul>
+<p class="decl">Recomendado: A · a planta no vidro, pisos em chips, tocar para abrir.</p>
+
+<h2>3 · Capa, pré-visualização e início por tipo; e «continuar?» (MD-645 / MD-646)</h2>
+<h3>Versão recomendada</h3>
+<table class="mfs">
+<tr><th>Tipo</th><th>Capa</th><th>Pré-visualização (galeria)</th><th>Começa em</th></tr>
+<tr><td>Foto</td><td>a foto</td><td>—</td><td>—</td></tr>
+<tr><td>Vídeo · Animação</td><td>um momento (omissão 0:05) ou uma imagem</td><td>de–até, 3–6 s, sem som (existe: <code>preview {from, to}</code>)</td><td>início · a capa · um momento</td></tr>
+<tr><td>Áudio</td><td>a imagem do áudio (existe)</td><td>—</td><td>início · um momento</td></tr>
+<tr><td>3D</td><td>a vista de entrada ou uma imagem</td><td>volta lenta (hoje) · um caminho de vistas · uma imagem</td><td>a vista de entrada (existe)</td></tr>
+<tr><td>360</td><td>a vista de entrada ou uma imagem</td><td>volta lenta · caminho · imagem</td><td>a vista de entrada (existe)</td></tr>
+</table>
+<ul>
+<li><b>Continuar?</b> Quando o visitante volta a um vídeo, áudio, animação ou visita guiada do 3D que deixou a meio: um cartão de vidro sobre a média, nada toca até escolher — «Continue» (principal) / «From the start» (tonal).</li>
+<li>Só pergunta se parou depois de 5 s (ou 5 %) e antes de 95 %; acima de 95 % começa do início (como o YouTube). Guardado por item na fatia nova «media», limpo por New visitor.</li>
+</ul>
+<div class="mfp">
+<figure><img src="md2_media/md21_resume_a.jpg"><figcaption><span class="rec">RECOMENDADO</span> Vídeo: «You stopped at 1:12 · Chapter 2»</figcaption></figure>
+<figure><img src="md2_media/md21_resume_3d.jpg"><figcaption>3D: «Tour stop 2 of 4 · The arch»</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="mfp">
+<figure><img src="md2_media/md21_resume_b.jpg"><figcaption>Opção B · diálogo: bloqueia a página por uma pergunta pequena</figcaption></figure>
+<figure><img src="md2_media/md21_resume_c.jpg"><figcaption>Opção C · continua sozinho + aviso (YouTube, Netflix): pediste uma pergunta</figcaption></figure>
+</div>
+<p class="note">Pré-visualização do 3D/360: volta lenta (hoje, MD-452) ou uma imagem parada são as alternativas ao caminho. Fontes: YouTube retoma (não quando quase visto); Netflix; Kindle «furthest page read» (pergunta); App Store poster frame (omissão 5 s) e pré-visualização 15–30 s; model-viewer (poster, auto-rotate 3 s); Sketchfab (autospin). Os 5 % / 95 % são escolha nossa (sem fonte).</p>
+<h3>Decisões a confirmar</h3>
+<ul><li>Capa omissão do vídeo = 0:05? <b>Recomendado: sim</b> (o 1.º fotograma costuma ser negro).</li>
+<li>O «continuar?» também na visita guiada do 3D? <b>Recomendado: sim</b>; no 360 não (só a vista).</li></ul>
+<p class="decl">Recomendado: capa + pré-visualização + início por tipo como na tabela; perguntar com o cartão de vidro (A).</p>
+
+<h2>4 · Partes e pormenores: número + cor num disco, em todos os tipos; o modo de realce (MD-647)</h2>
+<h3>Versão recomendada</h3>
+<ul>
+<li><b>Um só sinal</b>: o disco numerado pintado na cor da parte (paleta MD-612, as cores das secções por ordem). No painel, o mesmo disco.</li>
+<li>Regiões em <b>todos os tipos</b>: caixa na foto; caixa + entrada/saída no vídeo e na animação (segue o tempo, como o ponto num momento); sítio no 360; nós no 3D.</li>
+<li><b>Modo de realce</b> por item, com omissão da app: <b>Automático</b> = 3D tinta + fantasma (como está); os outros = <b>contorno na cor com halo branco</b> (≥ 3:1, WCAG 1.4.11).</li>
+<li>Os cantos dourados ficam só para o «mostrar» do Guia (muda o MD-484).</li>
+</ul>
+<div class="mfp">
+<figure><img src="md2_media/md21_disc_photo.jpg"><figcaption><span class="rec">RECOMENDADO</span> Foto: ① ② nas cores das partes; ② escolhido em contorno</figcaption></figure>
+<figure><img src="md2_media/md21_hl_video.jpg"><figcaption>Vídeo: ③ só de 0:40 a 0:52, marcado na barra</figcaption></figure>
+<figure><img src="md2_media/md21_disc_3d.jpg"><figcaption>3D: 4 partes, 4 cores</figcaption></figure>
+</div>
+<h3>Opções também analisadas · os modos</h3>
+<img class="mfw" src="md2_media/md21_hl_modes.jpg">
+<p class="note">Sombra fora (o teu pedido «sombra»), Holofote suave, Tinta da cor, Brilho a pulsar (2 vezes e para; «Reduzir movimento» = parado, WCAG 2.2.2 / 2.3.3), Levantar (como o «Lift subject» do iOS). Todos ficam como valores do mesmo campo. Fontes: WCAG 2.2 (1.4.11, 2.2.2, 2.3.3); MDN prefers-reduced-motion; Apple WWDC23 «lift subject»; model-viewer annotations; Sketchfab annotation_cycle; Vuforia destaque de partes.</p>
+<h3>Decisões a confirmar</h3>
+<ul><li>Nome do campo: <code>highlight</code> já é o ☆ Best-of; <b>Recomendado: <code>points_look</code></b>.</li>
+<li>A cor de um ponto: da sua parte, ou automática pela ordem? <b>Recomendado: automática pela ordem</b>, com escolha no Editor.</li></ul>
+<p class="decl">Recomendado: um disco na cor da parte; Automático (3D tinta, outros contorno); os outros modos à escolha por item.</p>
+
+<h2>5 · A barra do cartão configurável no Editor (MD-648)</h2>
+<h3>Versão recomendada</h3>
+<ul>
+<li><b>Já existe</b>: a tabela «Bar Groups» (4.2 Sections › Each section «On the bar» / Navigation › Bar Groups: nome, ícone, cor, famílias, mostrar) + «Actions» (o Guia primeiro, aceso) + 1.2.4 Navigation bar › Highlight. Não se faz uma segunda lista.</li>
+<li>Omissões: Guia aceso a dourado; cada grupo na cor da sua família; Animate com a cor da md-14 (U-MD9b).</li>
+<li>Quantos: as linhas mostradas, até 6 com o Guia (MD-228); o Editor avisa acima disso.</li>
+</ul>
+<img class="mfw" src="md2_media/md21_nav_bars.jpg">
+<p class="note">Opções B (Neutral) e C (Accent) são os valores que a linha «Icon colour» já tem; esquema por filtro. Fontes: Android Compose navigation bar (3–5 destinos); Apple HIG tab bars.</p>
+<h3>Decisões a confirmar</h3>
+<ul><li>Aviso a partir de 7 botões (não bloqueio)? <b>Recomendado: sim</b>, aviso.</li></ul>
+<p class="decl">Recomendado: nada novo além do token Animate e do aviso.</p>
+
+<h2>No Editor</h2>
+<img class="mfw" src="md2_media/md21_editor_rows.jpg">
+<div class="tree">▸ 0 Editor tools
+▾ 1 App
+  ▾ 1.2 Styles
+    ▾ 1.2.4 Navigation bar        (existe: Deformation · Highlight · Highlight look)
+    ▾ 1.2.12 Media kit › Item page
+        Leaving while playing · 3D stage · Point label · Full screen commands · Captions at start · Speeds
+        <span class="new">Points look</span>
+        <span class="new">Ask to continue</span>
+  ▾ 1.3 Screens
+    ▾ 1.3.3 Settings and You
+        What the app remembers     (só leitura, existe)
+        <span class="new">How visitors like to view (só leitura)</span>
+▸ 2 Marker Config
+▾ 3 Places
+  ▾ 3.1 The wall › The wall's media  <span class="new">Plans (nome, imagem, ordem)</span>
+▾ 4 Detail Card
+  ▾ 4.2 Sections › Each section › On the bar   (existe: Bar Groups + Actions)
+▾ 5 Library
+  ▾ 5.1 All media › &lt;item&gt;
+      <span class="chg">Preview</span> (+ caminho no 3D/360)
+      <span class="new">Cover</span> · <span class="new">Starts at</span> · <span class="new">Points look</span>
+      ▾ Points &amp; links › &lt;ponto&gt;  <span class="new">Colour</span> · <span class="new">Shown (de–até)</span>
+      ▾ 360 view  <span class="new">On the plan (planta, x, y)</span>
+▸ 6 Experiences ▸ 7 Guide ▸ 8 Languages &amp; Terms ▸ 9 Publish</div>
+
+<h2>Na estrutura do código</h2>
+<div class="tree">TileStories/Assets/Framework/
+  Services/Runtime/ServicesRegistrations.cs        fatia «prefs» (existe) <span class="chg">+ VisitorPrefRegistry</span>
+  Services/Runtime/Rules/Saves/SaveSliceRegistry.cs (existe)
+  AppShell/Runtime/AppSaveSlices.cs                 <span class="chg">+ fatia «media»</span>
+  Find/Runtime/Screen/Minimap/MinimapView.cs        (existe) · Find/Runtime/Rules/MinimapLayout.cs (existe)
+  Find/…/ViewModeControl                            <span class="chg">lê/grava pela fatia prefs</span>
+  Media/Runtime/Data/MediaKinds.cs                  <span class="chg">MediaPreview + cover_at, path · MediaPoint + color · MediaPlan</span>
+  Media/Runtime/Data/MediaRecords.cs                <span class="chg">+ start_at, points_look</span>
+  Media/Runtime/Rules/PanoramaPlanRule.cs           <span class="chg">+ pontos na planta, piso</span>
+  Media/Runtime/Rules/MediaPreviewRule.cs           <span class="chg">+ capa, caminho</span>
+  Media/Runtime/Rules/<span class="new">ResumeRule.cs</span>                   5 % / 95 %
+  Media/Runtime/Rules/<span class="new">PointLookRule.cs</span>                modo → desenho; Reduzir movimento
+  Media/Runtime/Page/Pieces/MiniPlanView.cs         <span class="chg">+ planta, pontos, chips de piso</span>
+  Card/Runtime/Data/CardConfigData.cs               CardNavBarSettings (existe)</div>
+
+<h2>Nos dados</h2>
+<table class="mfs">
+<tr><th>Camada</th><th>O que entra</th></tr>
+<tr><td>Framework</td><td>registo de escolhas do visitante; regras ResumeRule, PointLookRule; MediaPlan; token <code>--ts-family-animate</code></td></tr>
+<tr><td>App</td><td>Media kit › Item page: <code>points_look</code> omissão, <code>ask_to_continue</code>; omissões que já existem (captions, speeds)</td></tr>
+<tr><td>Parede</td><td><code>media.plans[] {id, name, image, order}</code>; por item <code>preview {image, from, to, cover_at, path[]}</code>, <code>start_at</code>, <code>points_look</code>; ponto <code>color</code>, região <code>time</code>; panorama <code>on_plan {plan, x, y}</code></td></tr>
+<tr><td>Visitante</td><td>fatia «prefs» <code>visitor.view.*</code> (plan, captions, speed, gyro, place, columns, results); fatia «media» <code>ts.media.resume.&lt;id&gt;</code></td></tr>
+</table>
+
+<h2>O que construir (Lab) · Caminho Unity</h2>
+<ul>
+<li>Lab: registo de escolhas em <code>src/services/slices.js</code> + Settings «How you like to view»; vidro da planta com pisos; cartão «continue»; disco na cor da parte + modo de realce; linhas do Editor acima.</li>
+<li>Unity: (1) VisitorPrefRegistry + mover ViewModeControl, ColumnsPinned, place.last; (2) MediaPlan + MiniPlanView com planta; (3) Cover/StartsAt + ResumeRule + fatia «media»; (4) PointLookRule + cor do ponto; (5) aviso &gt; 6 na barra + token Animate (U-MD9b).</li>
+</ul>
+</section>
+
 <section class="mf" id="mdq">
 <h1><span class="pend">DECIDE AGORA</span>MD-Q · Média + cartão — 12 perguntas para decidir de manhã</h1>
 <p class="mdq-lead">~10 min a ler. Cada pergunta: uma imagem com as opções lado a lado (a recomendada primeiro, contorno verde), a pergunta numa linha, as opções, a recomendação. Nenhuma coisa aqui foi construída por causa desta página: o que já existe no Unity fica como está até responderes. Imagens: maquetas existentes, prints do Unity já tiradas, e desenhos novos (marcados «desenho novo» / «esquema») onde uma opção não tinha imagem.</p>
