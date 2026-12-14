@@ -135,3 +135,10 @@ Look reference: `proj_guides/domains/{media,detail-card}/screens/` + the prints 
 TEST PLAN: none (plans). Stop when: the 4 go-plans + ledger rows are written. Out: Unity, Assets/.
 Model: Opus. Report extras: per go-plan, the gates still open.
 
+### `U-MD9a · Média · Unity block (Animate engine)`
+Goal: the Animate engine per `plans/U-MD/U-MD9a_go.md` (MD-575/576): `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, the `animate` card family (order 32), kit rows. Media animations reuse Wall Life looks and uses (MD-328); a new look goes to the central Wall Life library. Starts after T-FULL frees Unity. Replaces: nothing.
+Packet: `plans/U-MD/U-MD9.md` + `U-MD9a_go.md`. Decisions: `decisions/media.md` (every ID in the go-plan ticked).
+Look reference: none (engine). Editor nodes: per the go-plan.
+TEST PLAN: per the go-plan (EditMode rule tests + a planted break seen red; reader tests for new rows). Stop when: green + committed. Out: the Animate skin (U-MD9b).
+Model: Sonnet. Report extras: test counts read from the XML.
+
