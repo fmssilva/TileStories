@@ -5,7 +5,7 @@ What it does:
 - The item page's CC and 1× become the visitor's remembered choices (MD-651/652/654, SE-26).
 - Their first global save says the one-time line (U-ST3's host).
 - Both stay visible in every item mode that has them (SE-38).
-- The **wall half** (1× on the world row, CC as a word) is **pending dev (a)**. Its code is the world row's, which is U-MD10's (not in `Media/Runtime/Page` today), so here it is only the rule's list.
+- The **wall half** (1× on the world row, CC as a word) follows SE-38 as recommended (ST1c Q1). Its code is the world row's, which is U-MD10's (not in `Media/Runtime/Page` today), so here it is only the rule's list.
 
 Read it whole first. Then read:
 - `_ledger.md`, `U-ST1_go.md`, `U-ST3_go.md` (as built);
@@ -20,7 +20,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `unity-playmod
 **Order and gates:** after U-ST1 (the registry) and U-ST3 (the line host), and **after U-MD6c**: both touch the item page's buttons; one Unity owner. It may run before U-ST4/5.
 
 ## Look reference
-- `screens.json` **st-13** (the one-time line) and **st-14** (left half: the screen row as built, unchanged; right half: the wall row, pending dev (a)).
+- `screens.json` **st-13** (the one-time line) and **st-14** (left half: the screen row as built, unchanged; right half: the wall row, SE-38).
 - Video: `1× · −10 · ❚❚ · +10 · ✓ CC`. Audio: `1× · −10 · ❚❚ · +10 · ✓ Words`.
 - Canonical prints: `proj_guides/domains/media/screens/md-03-item-video.jpg`, `md-04-item-audio.jpg` must stay identical on screen.
 
@@ -36,7 +36,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `unity-playmod
    - the second line «Change it any time in Settings › Sound and motion».
 4. **Always visible:**
    - `KindCommandsRule` keeps speed and captions for every video/audio item on screen (as today).
-   - **Pending dev (a):** remove the «world leaves 1× out» rule (MD-230), so the world row lists `speed` and `captions` as a word. The world row's view is U-MD10's: if it does not exist yet, this is only the rule's output + its test, named «view → U-MD10».
+   - **SE-38:** remove the «world leaves 1× out» rule (MD-230), so the world row lists `speed` and `captions` as a word. The world row's view is U-MD10's: if it does not exist yet, this is only the rule's output + its test, named «view → U-MD10».
    - When the kit's `speeds` is off, the 1× pill hides (the author's choice): keep it, named.
 5. Words for the line: the new keys in `Media.words.json` (EN + PT).
 
@@ -53,17 +53,17 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `unity-playmod
 ## Index change (the Architect applies at the go)
 - 1.2.12 › Item page › «Captions at start» help: «the visitor's own choice wins once they tap CC».
 - 1.3.3 «How visitors like to view» lists Captions and Speed (MD-653).
-- (a) 1.2.12 world row: 1× stays.
+- 1.2.12 world row: 1× stays (SE-38).
 
 ## Steps
 1. Declarations + reads (prints md-03/md-04 identical).
 2. Writes + the one-time line (st-13).
-3. (a) Rule change + test, if accepted.
+3. Rule change + test (SE-38).
 4. Walk: CC off on one video → the next video starts without captions; relaunch keeps it; New visitor → the kit's default again.
 
 ## Tests
 - PlayMode, changed: `MediaItemTimeSceneTests` (CC off persists across items and a relaunch; 1.5× likewise; the line shows once).
-- EditMode, changed: `KindCommandsRuleTests` ((a): world lists speed).
+- EditMode, changed: `KindCommandsRuleTests` (world lists speed, SE-38).
 - Kept: `MediaItemPageSceneTests`, `RulePurityTests`.
 - **Planted break, seen red once:** the item reads the kit only (the visitor's choice ignored) → `MediaItemTimeSceneTests` red; revert.
 

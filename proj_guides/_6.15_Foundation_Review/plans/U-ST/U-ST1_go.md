@@ -1,9 +1,9 @@
 # U-ST1 · Choices and settings rows, the engine (Services) · M · engine (one round)
-Brief for one worker round (**Sonnet**). Written 14 Dec by the Settings lead. It covers what every later U-ST block reads. Everything here is plain C# with EditMode tests: no view, no USS, no print.
+Brief for one worker round (**Sonnet**). Written 14 Dec by the Settings lead; simplified 14 Dec for simple v1 (SE-47..49). It covers what every later U-ST block reads. Everything here is plain C# with EditMode tests: no view, no USS, no print.
 
 Read it whole first. Then read:
 - `_ledger.md` (this folder): what exists, the cross-domain list.
-- `decisions/settings-explore-you.md`: SE-10, 16, 19, 21, 23, 31, 34, 36, 45, 46.
+- `decisions/settings-explore-you.md`: SE-10, 16, 19, 21, 23, 31, 34, 36, 45, 46, 47, 48; the ontology `proj_guides/domains/settings/settings_ontology.md`.
 - `decisions/media.md`: MD-651..654.
 - `decisions/detail-card.md`: DC-344, DC-361.
 - The study's data and code trees: `design_review/st1_settings.html`, `#st1c` «No Editor · no código · nos dados», `#st1b` (same title) and ST1 «Na estrutura do código / Nos dados». The newest one wins where they differ.
@@ -27,7 +27,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `unity-test-run`, `round-close
    - `ResetViews()` clears only `visitor.view.*` («Back to how the app starts», MD-653). `VisitorReset.NewVisitor` already clears the prefs slice: check that it still does.
 2. **Settings rows (SE-23, SE-36).**
    - Areas stay in the **existing `SectionRegistry` host "settings"** (extend it, never a second area registry).
-   - New `SettingRowRegistry`: `RowDecl {key, area, words, kind (switch · segmented · chips · link · choice · action), reads (profile field | choice key | action id), keywords[], preview (none · sentence · picture · wall · swatches), node}`.
+   - New `SettingRowRegistry`: `RowDecl {key, area, words, kind (switch · segmented · chips · link · choice · action), reads (profile field | choice key | action id), keywords[], node}` (no preview field in v1: SE-42 dropped).
    - A domain registers its rows. The view never knows the domains.
    - **No rows** for the three drops (SE-34): Exploring together, Tips stay, Azu's place.
 3. **Pure rules (Services/Runtime/Rules/Settings):**
@@ -41,7 +41,8 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `unity-test-run`, `round-close
    - `areas` = guide · look · sound · wall · visit · help (SE-30). `downloads` folds into visit (SE-18) and `ambience` becomes a sub-row (SE-19).
    - `page_sheets {wall, guide}` (SE-36).
    - `areas[].family` (SE-41).
-   - `most_used[]` (≤ 4; SE-40, **pending dev (b)**: data only, so it costs nothing if refused).
+   - **No `most_used[]`.** «Most used» = the onboarding's questions (SE-49), so U-ST5 reads `D.app.onboarding`'s list (the `ask*` switches), not a new list.
+   - **Rows = the `[SIM]` lines** of `proj_guides/domains/settings/settings_ontology.md` (SE-48). Declare no row for an `[X]` line.
    - Migrate today's asset values. `AppShellRegistryTests` checks the list.
 
 ## What exists (from `_ledger.md`; never rebuild)
