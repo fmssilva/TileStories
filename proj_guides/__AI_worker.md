@@ -122,17 +122,16 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `T-FULL · all domains · test run (FULL + red triage)`
+Goal: one FULL run on HEAD (eed7b66) per `unity-test-run` (PlayMode then EditMode, whole suites, under the heavy lock, cap 60 min), then a triage of every red: test name, assertion, cause by `git log -S`/`git show` (no checkout), the commit and round that made it red, owner domain, and a verdict (stale test vs decision / real regression / flake: rerun alone once). Fix nothing. Replaces: nothing.
+Packet: none. Decisions: only those a red quotes. Look reference: none.
+TEST PLAN: FULL, nothing else. Stop when: every red triaged. Out: any fix.
+Model: Sonnet. Report extras: totals and times per suite; the red table; the slowest 10 fixtures; flakes.
+
 ### `MD-Q · Média + card · study (morning decision sheet)`
 Goal: one decision sheet for the developer covering every open «[developer]» question in `domains/media/_todo.md` and `domains/detail-card/_todo.md`: Best of 1+2 vs 1+3 (MD-602), short_name (MD-605), Selected ✓ (MD-607), «Explore all N» (MD-597), mini-plan tile (MD-617), inline 360 at 90° (MD-620), parts palette (MD-612), Animate family colour, inner-line top line (MD-483 vs md-22), Roomy head, Playful Segmented with counts, card strips to the screen edges (U-FX2). For each: one image showing the options side by side (existing mockup prints + the Unity prints already in TestEvidence/scratchpad; make a new mockup only where an option has no picture, Premium light phone, in the design-study style), the question in one plain line, the options, the recommendation first. Nothing in Assets/, no Unity. Replaces: nothing.
 Packet: none. Decisions: the IDs above in `decisions/media.md` + `detail-card.md`; the two todos.
 Look reference: `proj_guides/domains/{media,detail-card}/screens/`; the prints named in the todos.
 Output: `proj_guides/_4.2_TileStories_Lab/design_review/md_q/` — `q01_*.jpg` … + `index.html` section in the Média doc's existing style (Architect publishes it). Stop when: every question has its image + options + rec.
 Model: Sonnet. Report extras: the list of questions with recommendation.
-
-### `U-MD5a · Média · Unity block (timeline engine)`
-Goal: `plans/U-MD/U-MD5a_go.md` exactly as written: lanes from the wall's Years stops, the now lane, the clock link — rules only, no view, no Editor row. Build on U-TI-ERA (fea7f31: `EraRule`, `TimeTagRule.Fits` TI-06). Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD5a_go.md` + `U-MD5.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-576, MD-597..629, TI-06..12 read.
-Look reference: none (engine). Editor nodes: none.
-TEST PLAN: per go-plan. Stop when: its stop condition. Out: U-MD5b (skin), U-MD4b.
-Model: Sonnet. Report extras: none.
 
