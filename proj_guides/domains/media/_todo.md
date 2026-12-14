@@ -25,3 +25,10 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - 360 item panel shows «In this picture» list at Half (mockup: caption with ① chip) → U-MD12. List thumbnails empty → U-MD4b.
 - 8b-1's "card prints pixel-identical" was alpha-only; corrected RGB comparison in 8b-2 (run-noise baseline). Card «fill» light never acted under URP (scene sun only) — card look unchanged.
 - Animate family colour (U-MD9a → U-MD9b): a new family needs --ts-family-animate + its 6 variants per mode (theme asset, contrast 3:1). md-14 shows a dark-red Animate bar button; no token values exist. Ask the developer with the print (rec: sample from md-14, check contrast). Family registration deferred to U-MD9b (InNav until then: not registered).
+
+## U-MD2b (a6d7ec5) open md-22 points
+- [developer, print] MD-483 says the inner line has an accent top line; md-22 print shows none. Rec: follow the print. Line kept until he decides.
+- U-MD4b: chosen dot ~30 pt in the print vs 22 pt (MD-185) → one theme token; the dots' track pale accent grey (print) vs beige `--ts-progress-track`; the inner line's own dots, «1755 ⌃», Story order row.
+- 3D kind shows the «spark» stand-in: UiIcons has no cube glyph (add with the icon round).
+- Gallery prints come out at ×1 on a 780-wide layout: a small harness change to print at ×2 (390 pt on 780 px), so sheets are pt for pt.
+- Gold «In place» chip on the gold seal: contrast not measured.
