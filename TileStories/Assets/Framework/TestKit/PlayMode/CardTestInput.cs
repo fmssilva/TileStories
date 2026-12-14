@@ -396,13 +396,19 @@ namespace TileStories.Tests
             Assert.AreEqual(3, still, "precondition: the stack comes to rest (offset " + scroll.scrollOffset.y.ToString("F1") + ")");
         }
 
-        // Where a picture at the card's top can be read bare: under the top shade's foot (_3.3 S4a: a dark fade behind the floating bars over
-        // the hero's top), or the element's own top when no shade shows
+        // Where a picture at the card's top can be read bare: under the top strip's foot (_3.3 S4a, LY2-38: the fade behind the floating
+        // row over the hero's top) and, at Full, under the page's cut (DC-312: the head stands on paper, the cut's ramp ends under the strip),
+        // or the element's own top when neither shows
         public static float UnderTheTopShade(VisualElement e)
         {
-            var shade = e.panel.visualTree.Q("poi-card-top-shade");
-            bool shown = shade != null && shade.resolvedStyle.display == DisplayStyle.Flex && shade.resolvedStyle.opacity > 0f;
-            return shown ? Mathf.Max(e.worldBound.yMin, shade.worldBound.yMax) : e.worldBound.yMin;
+            float top = e.worldBound.yMin;
+            foreach (string name in new[] { "poi-card-top-shade", "poi-card-chrome-band" })
+            {
+                var layer = e.panel.visualTree.Q(name);
+                if (layer != null && layer.resolvedStyle.display == DisplayStyle.Flex && layer.resolvedStyle.opacity > 0f)
+                    top = Mathf.Max(top, layer.worldBound.yMax);
+            }
+            return top;
         }
 
         // A real tap on an element of the card's stack, brought where a finger reaches first (IntoReach)

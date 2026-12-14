@@ -24,10 +24,24 @@ namespace TileStories.Card
         // A picture, carousel, strip or track runs edge to edge to the frame's inner edge (P4.4b part 2, App-Store-card style): words keep
         // the frame's padding, media gets its whole width back (the frame's padding is undone by --ts-frame-bleed, PoiCard.uss)
         public const string BleedClass = "card-block-bleed";
+        // In an OPEN section (no frame) a block's one picture, video or stage stands on the text column, rounded on both sides (DC-327,
+        // mockups dc-13, dc-14, md-01); a strip that slides and a full-bleed row still run to the screen's edges (PoiCard.uss)
+        public const string ColumnClass = "card-block-bleed--column";
         private const string EmphasisClassPrefix = "card-block-slot--";
 
-        // Mark one region of a block (its track, strip or picture stage) to run to the frame's inner edge; outside a frame it changes nothing
+        // Mark one region of a block (its track, strip or composed clip) to run to the frame's inner edge -- in an open section to the
+        // screen's edges; outside a frame and a section it changes nothing
         public static void Bleed(VisualElement region) => region.AddToClassList(BleedClass);
+
+        // Mark a block's one picture, video or stage: to the frame's inner edge in a frame, on the text column in an open section (DC-327)
+        public static void BleedOnColumn(VisualElement region) => SetBleedOnColumn(region, true);
+
+        // The same mark on or off (a block whose look decides whether its stage bleeds)
+        public static void SetBleedOnColumn(VisualElement region, bool on)
+        {
+            region.EnableInClassList(BleedClass, on);
+            region.EnableInClassList(ColumnClass, on);
+        }
 
         // Add the frame's parts at the back of a new slot (hidden by the stylesheet until the slot is framed)
         public static void Build(VisualElement slot)

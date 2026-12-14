@@ -47,6 +47,8 @@ namespace TileStories.Tests
             ["Wall/Runtime/OnTap/World/OnTapView.cs | " + UitkInWorld] = "On tap fills its panel's UI document (OT-31, WP-69)",
             ["Card/Runtime/OnWall/World/CardOnWallView.cs | " + UitkInWorld] = "the card on the wall fills its panel's UI document (WP-110, WP-106)",
             ["Wall/Runtime/OnTap/World/OnTapHost.cs | " + UitkInWorld] = "holds On tap's element hidden until its entrance (style.opacity; OT-31, WP-69)",
+            ["Wall/Runtime/Panel/World/ChosenPlaceGuide.cs | " + UitkInWorld] = "the chosen place's Show frame and edge guide, drawn on the WorldLayer's UI Toolkit host (DC-88, UP-10)",
+            ["Wall/Runtime/Panel/World/AzuWorldView.cs | " + UitkInWorld] = "Azu's figure on the wall, drawn on the WorldLayer's UI Toolkit host (DC-178, UP-10)",
         };
 
         // The folders of each render target under a root; a violation is reported as "path relative to the root | rule"

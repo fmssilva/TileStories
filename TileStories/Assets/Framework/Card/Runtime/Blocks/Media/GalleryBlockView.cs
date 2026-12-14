@@ -73,7 +73,7 @@ namespace TileStories.Card
             Dots.AddToClassList("card-gallery__dots");
             Main = new CardImage("card-gallery__main");
             Main.Root.AddToClassList("card-tap");
-            BlockFrame.Bleed(Main.Root);
+            BlockFrame.BleedOnColumn(Main.Root);
             Main.Root.AddManipulator(new Clickable(() => OpenLightbox(Current)));
             MainCaption = new Label();
             MainCaption.AddToClassList("card-gallery__caption");
@@ -98,8 +98,9 @@ namespace TileStories.Card
                     read.ItemText(item, BuiltInBlocks.GalleryCaptionField), read.ItemText(item, BuiltInBlocks.GalleryCreditField)));
             }
 
-            // - the grid runs to the frame's edge like any picture; the stack keeps its own inset (its prints' offset IS the look)
-            Grid.EnableInClassList(BlockFrame.BleedClass, context.Variant == BuiltInBlocks.GalleryGrid);
+            // - the grid runs to the frame's edge like any picture (on the text column in an open section, DC-327); the stack keeps its own
+            //   inset (its prints' offset IS the look)
+            BlockFrame.SetBleedOnColumn(Grid, context.Variant == BuiltInBlocks.GalleryGrid);
             switch (context.Variant)
             {
                 case BuiltInBlocks.GalleryGrid:

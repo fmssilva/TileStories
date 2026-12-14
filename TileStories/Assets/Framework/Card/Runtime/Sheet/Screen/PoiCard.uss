@@ -828,6 +828,19 @@
     margin-right: var(--ts-open-bleed);
 }
 
+/* DC-327 (mockups dc-13, dc-14, md-01): in an open section a block's one picture, video or stage stands on the text column, rounded on
+   both sides -- only a strip that slides, a composed block's clip and a full-bleed row run to the screen's edges (BlockFrame.BleedOnColumn) */
+.card-block-slot--open .card-block-bleed--column {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ...and a strip that slides to the screen's edges starts and ends on that column: its first item never sits on the glass's edge */
+.card-block-slot--open .card-block-bleed .unity-scroll-view__content-container {
+    padding-left: var(--ts-open-gutter);
+    padding-right: var(--ts-open-gutter);
+}
+
 /* The time chip (WallTime's clock, the Lab's world/time-card.js C3): under the hero while the wall shows another year; its x takes the
    wall home. A filter chip on the sheet, in the block column's inset */
 .ts-card-time-chip {

@@ -31,7 +31,7 @@ namespace TileStories.Tests
         private GuidePanelHost Panels => Main.GuidePanels;
         private PoiCardSheetView Sheet => Card.Sheet;
         private GuideTourHost _tour;
-        private string _suffix = "";
+        private string _suffix = "", _folder = Folder;
 
         private static readonly (string Style, string Mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -81,7 +81,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 120 && Main?.Presence?.Jump != null && Main.Presence.Jump.Playing; i++) yield return null;
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(_folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -302,6 +302,33 @@ namespace TileStories.Tests
                 yield return null;
                 yield return Screens(look == "premium_light");
             }
+        }
+
+        // U-FX2 (DC-327): every media block of The Painting at Full, one print each -- a picture, video or stage on the text column, a strip
+        // to the screen's edges -- in the four looks: TestEvidence/U-FX2/fx2-<kind>[_<look>].png
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_MediaFrames_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _suffix = look == "premium_light" ? "" : "_" + look;
+            _folder = "U-FX2";
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return Open(Painting, SheetStopRule.Stop.Full);
+                foreach (var view in Sheet.Stack.BoundViews.Where(v => v is VideoBlockView || v is ZoomImageBlockView || v is BeforeAfterBlockView
+                    || v is HotspotImageBlockView || v is GalleryBlockView || v is PreviewBlockView || v is TimelineBlockView || v is RelatedBlockView).ToList())
+                {
+                    yield return ScrollTo(Sheet.Stack.SlotOf(view));
+                    string kind = view.GetType().Name.Replace("BlockView", "");
+                    var bleed = view.Root.Query(className: BlockFrame.BleedClass).ToList();
+                    Log("U-FX2", kind + ": " + string.Join(" | ", bleed.Select(b => b.ClassListContains(BlockFrame.ColumnClass) + " " + b.worldBound)));
+                    yield return Print("fx2-" + kind);
+                }
+            }
+            yield return Reset();
+            _folder = Folder;
         }
 
         // 15.3: the card, the chat and the main panel in phone landscape and tablet portrait (Premium light)
