@@ -11,7 +11,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `editor-rows`,
 
 **ctx:** `python tools/ctx.py Services --focus Runtime/Ui/Components Runtime/Settings` · `python tools/ctx.py Guide --focus Runtime/Mascot Runtime/Data` · `python tools/ctx.py AppShell --focus Runtime/Settings`.
 
-**Order and gates:** after U-ST4. If the dev refuses (b), skip step 3, the band and its test; nothing else changes. **Cross-domain:** Guide (the 7.1 row «Visitor may choose the guide»; the catalogue).
+**Order and gates:** after U-ST4. If the dev refuses (b), skip step 3, the band and its test; nothing else changes. **Cross-domain:** Guide (reads the 7.1 row «Visitor may choose the guide», built by **U-GU7b**, plans/U-GU/; gate: U-GU7b before step 4; the catalogue).
 
 ## Look reference (sheets: `screens.json` st-03 top band, st-04 wall preview, st-05, st-06 mascot cards + heard sample, st-09 the kept preview in a result)
 - **Most used (st-03; pending dev (b)):** a 2×2 grid of 18 pt-radius cards on surface-2:
@@ -60,13 +60,13 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `editor-rows`,
 ## Index change (the Architect applies at the go)
 - 1.2.4 + `setting-preview` «Setting preview» (4 forms; clients listed).
 - 1.3.3 + «Most used» (pending dev (b)).
-- 7.1.1 + «Visitor may choose the guide» (Off).
+- 7.1 «Visitor may choose the guide»: **not here**, U-GU7b's (U-ST5 only reads it).
 
 ## Steps
 1. `TsSettingPreview` four forms on a specimen host → prints.
 2. Wire the clients in the page (st-04, 05, 06, 09).
 3. Most used band (st-03), if (b) is accepted.
-4. Mascot picker + 7.1 row (with a 2-mascot test stock; LivingRoom data only if the Guide lead adds a 2nd mascot).
+4. Mascot picker reading U-GU7b's 7.1 row (with a 2-mascot test stock; LivingRoom data only if the Guide lead adds a 2nd mascot). If U-GU7b is not in: the picker stays hidden, named «row → U-GU7b».
 5. Walk; tests.
 
 ## Tests

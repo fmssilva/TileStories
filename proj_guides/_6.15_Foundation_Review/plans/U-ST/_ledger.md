@@ -102,4 +102,5 @@ U-ST6 can run as soon as U-ST1 and U-MD6c are in, before U-ST2..5. It brings the
 - **Q2** DC-344 `include[]` needs the dev's OK. Rec.: build it in U-ST1 behind the decision; if refused, the row reads DC-361 sections and saves nothing.
 - **Q3** Mascot «may change»: code default true vs SE-43 Off. Rec.: Off (SE-43), read from the wall's 7.1; U-ST5 only shows the picker when the stock has more than one mascot and the wall allows it.
 - **Q4** SE-46 proposed a profile `mascot` field, but `ts.guide.mascot` already exists. Rec.: use the existing key (SE-46 corrected in U-ST5).
+- **14 Dec (Guide lead, plans/U-GU 8957832):** the 7.1 row «Visitor may choose the guide» is built by **U-GU7b**; U-ST5 only reads it (step 4 gated on U-GU7b).
 - **Q5** Order vs the Média queue: as the table above (U-ST6 right after U-MD6c).
