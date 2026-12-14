@@ -129,8 +129,9 @@ Look reference: `proj_guides/domains/detail-card/screens/` for the ✕ ink and s
 TEST PLAN: each touched fixture alone, then the PlayMode half whole with no other lane active (flake check). Stop when: the table is all green/out. Out: Panorama content, new features.
 Model: Opus. Report extras: per row, the verdict and the commit; the PlayMode-half time.
 
-### `MD-L5 · Média · plans (lead, no Unity)`
-Goal: `U-MD4b_go.md` (gallery skin: MD-565 gate, «Explore all» MD-597, the gallery landings, MD-107/120/134/147/168/184/185/388/322/323/337/340; eras port done fea7f31) in the same go-plan form as MD-L4, with exact look-reference prints and the sheet list. DC-331 = (a) terms of kind `interest` (Architect, provisional; dev reviews 10:00): write it into U-DC29 part 2. Replaces: nothing.
-Packet: `plans/U-MD/U-MD4.md`. Decisions: `decisions/media.md`. Look reference: `proj_guides/domains/media/screens/`.
-TEST PLAN: none (plans). Stop when: the go-plan + ledger row are committed. Out: Unity.
-Model: Opus. Report extras: gates still open.
+### `U-MD12 · Média + card · Unity block (card entries + Best of)`
+Goal: per `plans/U-MD/U-MD12_go.md` (both parts, one at a time): entries, Best of 1+2, optional `short_name`, «Explore all» lightbox, `MediaOrigin.Kind`, `MediaEntryRule`; part 2 card merges + the md-06/md-04 panel fixes. Starts after U-FX6 is committed. MD-Q answers are provisional (dev reviews 10:00); keep each in one place so a change redoes only it. Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD12.md` + `U-MD12_go.md`. Decisions: the go-plan's ID list, every ID ticked.
+Look reference: the go-plan's prints; one side-by-side sheet per screen + the diff list (visual-check §1); no look adaptation.
+TEST PLAN: per the go-plan. Stop when: both parts green + committed, sheets in the report. Out: the gallery skin (U-MD4b).
+Model: Opus. Report extras: the sheets' paths.
