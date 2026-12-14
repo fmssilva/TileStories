@@ -91,3 +91,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 
 - [x] NB-99 · Barra do cartão: ícones e etiquetas na cor da secção (tokens base, não -text; contraste ≥ 7:1 nos dois modos); o item aceso (Guia) com etiqueta em negrito no acento (LY2 s01..s08) · U-DC23
 - [x] NB-100 · Barra principal: o ✦ leva a etiqueta «Guide» (LY2 s11/s12) · U-DC23
+- [x] NB-101 · Barra principal: mantém a forma que deforma no grupo escolhido (TsNavBar, profundidade −1..1); fica −1 = berço: a barra afunda por baixo do disco e deixa um anel de espaço entre a barra e o botão (já é o DepthDefault = −1 no Unity) · dev 14 dez.
