@@ -122,17 +122,10 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-MD3b · Média · Unity block (one sheet, the skin)`
-Goal: `plans/U-MD/U-MD3b_go.md` exactly as written: the card's sheet becomes a client of `TsSheet` (one sheet, dev 12 Dec), the dock's thin head + free height, the Sheet page. Build on U-MD2b (a6d7ec5: Segmented Compact, Field button, Sub-row Head form) and U-FX4 (it changes `PoiCardSheetView.UpdateBarOverHero` triggers — keep them through the merge). Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD3b_go.md` + `U-MD3.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..629 and DC-300..327 read.
-Look reference: per the go-plan (md-10 R13 halves; the card's prints identical before/after); `tools/sheet.py` + diff list per screen, the Unity side printed pt for pt (×2, 390 pt on 780 px). No look adaptation.
-TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: U-MD12, U-MD5a, U-MD10's parts (MD-599).
-Model: Opus. Report extras: sheets' paths, each diff-list verdict, the card before/after RGB compare.
-
-### `U-FX4 · Card + data · Unity fix round (nav bar at rest, frozen texts)`
-Goal: two reds on HEAD, cause by `git log`/`git show` (no checkout), fixed at the owner: (1) `PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt` («Bar.Drawing.OverHero» True; suspects U-DC27 DC-324 taller hero, U-FX2 DC-327) — judge against the mockup prints dc-* (a stale test vs a decision → fix the test and quote it; a real look regression → fix the code); (2) `LivingRoomTextsFreezeTests` (lamp.json block_54, painting.json blocks 1/2/6 changed by U-DC23/24 + the media move) → reconcile `livingroom_texts_v1.json` with the decisions that changed the texts. Replaces: nothing.
-Packet: none. Decisions: `detail-card.md` DC-300..327, the lines the tests quote; `domains/_todo_geral.md`.
-Look reference: `proj_guides/domains/detail-card/screens/` (the dc print the test's state matches); sheet + diff list.
-TEST PLAN: the 2 fixtures + PoiCardSectionsSceneTests, PoiCardPageChromeSceneTests (grep). Stop when: both green with the cause named. Out: anything else.
-Model: Opus. Report extras: cause + commit per red.
+### `U-FX5 · Services + Card + data · Unity fix round (compact Segmented, 3 reds)`
+Goal: (1) the compact `TsSegmented` with counts («Wall 3 · Pictures 4 · 3D 1») is ~263 pt wide in Unity against ~215 pt in md-10 R13, and its counts must be lighter (regular weight, softer ink) — match the print, so «Any time» fits whole (sheet: `scratchpad/umd3b_md10/md-10_R13_vs_unity.png`); (2) `PoiCardSceneTests.ScrollingTheHeroAway_…` (bar title opacity 0.83/0.86) and `SelectingAnotherPoi_…` («no subtitle authored» but one shows), red on ff7cb7e too; (3) `LiveSyncFieldMatrixTests.EveryConfigField_…` misses `category_styles[].symbol`, `pois[].soon`, `pois[].note`, `pois[].regions[].*`, `pois[].today.name[]` (PW1 0251415, U-MD16a). Each: cause by `git log`/`git show`, fix at the owner; stale test vs decision → fix the test and quote the decision; a look regression → fix the code. Replaces: nothing.
+Packet: none. Decisions: `media.md` MD-264/480/627, `detail-card.md` DC-300..327 (incl. DC-311 subtitle), `domains/_todo_geral.md`, `domains/media/_todo.md`.
+Look reference: md-10 R13 half (`proj_guides/domains/media/screens/md-10-dock-head.jpg`), dc prints for the card reds; `tools/sheet.py` + diff list, Unity side ×2 pt for pt. No look adaptation.
+TEST PLAN: the 3 fixtures + SegmentedTests / MediaControlsGalleryTests / FieldButtonStateTests (grep for TsSegmented users). Stop when: all green with causes named, md-10 head sheet judged. Out: anything else.
+Model: Opus. Report extras: cause + commit per red; width before/after in pt.
 
