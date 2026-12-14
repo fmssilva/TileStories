@@ -32,6 +32,8 @@ namespace TileStories.Editor
             public readonly List<MediaRecord> Changed = new List<MediaRecord>();
             // What the move does, in words (the place's name, never an id)
             public readonly List<string> Lines = new List<string>();
+            // It filled in a record an earlier place of this run made (that place's Added holds the record)
+            public bool Touched;
         }
 
         // The move, read only: every place with a block of the kinds asked, in the wall's order. The records handed back are copies (a
@@ -55,9 +57,15 @@ namespace TileStories.Editor
                     {
                         string clip = Asset(block, BuiltInBlocks.AudioGuideClipField);
                         if (clip == "") continue;
+                        bool had = RegionLookupRule.RecordOf(work, clip) != null;
                         var r = Record(work, plan, place.id, clip, MediaRecordKinds.Audio, media);
                         string captions = Asset(block, BuiltInBlocks.AudioGuideCaptionsField);
-                        if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Mark(plan, r, media); }
+                        if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Mark(plan, r, media); plan.Touched = true; }
+                        // - the record's name is the block's English title (U-MD7b Q11): the item page's head and the Mini show it
+                        string title = English(block, BuiltInBlocks.AudioGuideTitleField);
+                        if (title != "" && string.IsNullOrEmpty(r.name)) { r.name = title; Mark(plan, r, media); plan.Touched = true; }
+                        plan.Lines.Add(PlaceText.EditorName(place) + " \u00b7 Audio guide: " + r.file + (had ? " (its record)" : " (new record)")
+                            + (r.transcript != "" ? ", transcript " + r.transcript : "") + (r.name != "" ? ", named \u00ab" + r.name + "\u00bb" : ""));
                     }
                     else if (block.kind == BuiltInBlocks.BeforeAfterKind && (moves & Moves.BeforeAfter) != 0)
                     {
@@ -89,7 +97,7 @@ namespace TileStories.Editor
                             + (existed ? " (its record)" : " (new record)"));
                     }
                 }
-                if (plan.Added.Count == 0 && plan.Changed.Count == 0) continue;
+                if (plan.Added.Count == 0 && plan.Changed.Count == 0 && !plan.Touched) continue;
                 plans.Add(plan);
             }
             return plans;
@@ -136,6 +144,14 @@ namespace TileStories.Editor
             string own = (f.asset ?? "").Trim();
             if (own != "") return own;
             return (f.asset_by_language ?? new List<ScopeCell>()).Select(c => (c?.value ?? "").Trim()).FirstOrDefault(v => v != "") ?? "";
+        }
+
+        // A text field's English words ("" none): its "en" cell, else its first written one
+        private static string English(BlockInstanceData block, string key)
+        {
+            var cells = block.fields?.Find(x => x != null && x.key == key)?.text ?? new List<ScopeCell>();
+            var en = cells.FirstOrDefault(c => c != null && (c.key == "en" || (c.key ?? "").StartsWith("en|")) && !string.IsNullOrWhiteSpace(c.value));
+            return (en ?? cells.FirstOrDefault(c => c != null && !string.IsNullOrWhiteSpace(c.value)))?.value?.Trim() ?? "";
         }
 
         private static MediaRecord Copy(MediaRecord r) => UnityEngine.JsonUtility.FromJson<MediaRecord>(UnityEngine.JsonUtility.ToJson(r));

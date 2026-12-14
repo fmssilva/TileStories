@@ -240,6 +240,104 @@
       "where": "Full: the up arrow that brings the commands back (screen readers).",
       "cells": [{"key": "en", "value": "Show the controls"}, {"key": "pt", "value": "Mostrar os comandos"}],
       "lab": []
+    },
+    {
+      "key": "md_cc",
+      "owner": "md:time",
+      "where": "The video's captions key on the item page (a pill with a check while on, MD-97).",
+      "cells": [{"key": "en", "value": "CC"}, {"key": "pt", "value": "Legendas"}],
+      "lab": []
+    },
+    {
+      "key": "md_words",
+      "owner": "md:time",
+      "where": "The audio's transcript key on the item page: never CC (MD-288).",
+      "cells": [{"key": "en", "value": "Words"}, {"key": "pt", "value": "Palavras"}],
+      "lab": []
+    },
+    {
+      "key": "md_key_back_10",
+      "owner": "md:time",
+      "where": "The time kinds' key: back 10 seconds (screen readers).",
+      "cells": [{"key": "en", "value": "Back 10 seconds"}, {"key": "pt", "value": "Recuar 10 segundos"}],
+      "lab": []
+    },
+    {
+      "key": "md_key_forward_10",
+      "owner": "md:time",
+      "where": "The time kinds' key: forward 10 seconds (screen readers).",
+      "cells": [{"key": "en", "value": "Forward 10 seconds"}, {"key": "pt", "value": "Avançar 10 segundos"}],
+      "lab": []
+    },
+    {
+      "key": "md_key_play",
+      "owner": "md:time",
+      "where": "The time kinds' main key: play or pause (screen readers).",
+      "cells": [{"key": "en", "value": "Play or pause"}, {"key": "pt", "value": "Tocar ou pausar"}],
+      "lab": []
+    },
+    {
+      "key": "md_chapter_of",
+      "owner": "md:time",
+      "where": "The panel's chapter line of a video or audio ({0} the chapter, {1} how many, {2} its name).",
+      "cells": [{"key": "en", "value": "Chapter {0} of {1} · {2}"}, {"key": "pt", "value": "Capítulo {0} de {1} · {2}"}],
+      "lab": []
+    },
+    {
+      "key": "md_transcript",
+      "owner": "md:time",
+      "where": "The transcript's title in the panel (no chapters).",
+      "cells": [{"key": "en", "value": "Transcript"}, {"key": "pt", "value": "Transcrição"}],
+      "lab": []
+    },
+    {
+      "key": "md_transcript_chapter",
+      "owner": "md:time",
+      "where": "The transcript's title in the panel ({0} the chapter playing).",
+      "cells": [{"key": "en", "value": "Transcript · Chapter {0}"}, {"key": "pt", "value": "Transcrição · Capítulo {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_anim_loops",
+      "owner": "md:animate",
+      "where": "A row of Watch it come alive: its length, it loops ({0} the length).",
+      "cells": [{"key": "en", "value": "{0} · loops"}, {"key": "pt", "value": "{0} · repete"}],
+      "lab": []
+    },
+    {
+      "key": "md_anim_once",
+      "owner": "md:animate",
+      "where": "A row of Watch it come alive: its length, it plays once ({0} the length).",
+      "cells": [{"key": "en", "value": "{0} · plays once"}, {"key": "pt", "value": "{0} · uma vez"}],
+      "lab": []
+    },
+    {
+      "key": "md_again",
+      "owner": "md:animate",
+      "where": "The end of an animation that plays once: play it again.",
+      "cells": [{"key": "en", "value": "Again"}, {"key": "pt", "value": "Outra vez"}],
+      "lab": []
+    },
+    {
+      "key": "md_style",
+      "owner": "md:animate",
+      "where": "The animation's Style key: its other looks.",
+      "cells": [{"key": "en", "value": "Style"}, {"key": "pt", "value": "Estilo"}],
+      "lab": []
+    },
+    {
+      "key": "md_n_of",
+      "owner": "md:mini",
+      "where": "The Mini's line for a Media item: its place in the list ({0} which, {1} how many).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_floating_close",
+      "owner": "md:floating",
+      "where": "The floating video's close (screen readers): stops the video.",
+      "cells": [{"key": "en", "value": "Stop the video"}, {"key": "pt", "value": "Parar o vídeo"}],
+      "lab": []
     }
   ]
 }

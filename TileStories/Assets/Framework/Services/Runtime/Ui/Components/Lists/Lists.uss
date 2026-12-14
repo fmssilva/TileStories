@@ -28,6 +28,10 @@
 .ts-row__words { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-row__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-row__end { margin-left: var(--ts-space-3); flex-shrink: 0; }
+/* expanded (MD-154): the About words under the line; the progress line of a playing row under the words */
+.ts-row__about { font-size: var(--ts-size-caption); color: var(--ts-ink); padding: 0; margin: var(--ts-space-2) 0 0 0; white-space: normal; }
+.ts-row__progress { height: var(--ts-segment-height); margin-top: var(--ts-space-2); border-radius: var(--ts-radius-s); overflow: hidden; background-color: var(--ts-progress-track); }
+.ts-row__progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
 
 /* ----- Tile: a thumb, a name and a line on the surface, the whole tile one button; Playful on the stitched frame ----- */
 .ts-tile {

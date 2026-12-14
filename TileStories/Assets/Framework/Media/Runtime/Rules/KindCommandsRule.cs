@@ -7,13 +7,14 @@ namespace TileStories.Media
     // The item page's kind commands (the top floor, MD-475, 230, 524), pure: which commands a record's kind has, in order, as ids only
     // (words, icons, sizes and rows are the skin's, U-MD6b). Count = the number a command carries («Parts · 4», «Tour · 4»; 0 none).
     //   - picture [see_through] · then & now [slide_fade, see_through]
-    //   - video [back_10, play, forward_10, captions with a transcript] · audio [back_10, play, forward_10, words with a transcript]
+    //   - video [speed, back_10, play, forward_10, captions with a transcript] · audio [speed, back_10, play, forward_10, words with one]
     //   - 3D [parts with parts, tour with a tour (ModelTourRule.HasTour)] · 360 [turn_with_phone] · animation [play, style with styles]
-    // «Drag to turn» on a 3D is a hint on the media, never a command; the 1× speed of a video or audio lives in Full (MD-230).
+    // «Drag to turn» on a 3D is a hint on the media, never a command; the 1× speed is the screen's (md-03, U-MD7b Q1): the world's rows
+    // leave it out (MD-230).
     public static class KindCommandsRule
     {
         public const string SeeThrough = "see_through", SlideFade = "slide_fade", Back10 = "back_10", Play = "play", Forward10 = "forward_10",
-            Captions = "captions", Words = "words", Parts = "parts", Tour = "tour", TurnWithPhone = "turn_with_phone", Style = "style";
+            Captions = "captions", Words = "words", Speed = "speed", Parts = "parts", Tour = "tour", TurnWithPhone = "turn_with_phone", Style = "style";
 
         public readonly struct Command
         {
@@ -46,6 +47,7 @@ namespace TileStories.Media
                     break;
                 case MediaRecordKinds.Video:
                 case MediaRecordKinds.Audio:
+                    list.Add(new Command(Speed));
                     list.Add(new Command(Back10));
                     list.Add(new Command(Play));
                     list.Add(new Command(Forward10));

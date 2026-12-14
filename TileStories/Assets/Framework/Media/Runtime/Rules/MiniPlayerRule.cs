@@ -12,5 +12,18 @@ namespace TileStories.Media
         // stops with the card; audio that belongs to the card now being shown is never stopped
         public static bool StopsWithCard(bool keepAudioOnClose, string audioPoiId, string cardPoiIdNowShown) =>
             !keepAudioOnClose && audioPoiId != null && audioPoiId != cardPoiIdNowShown;
+
+        // A Media item's sound left playing (MD-274, 287, 389): the Mini shows it while no item page and no card is open (under the card it
+        // plays on with no Mini, MD-491)
+        public static bool MediaShows(bool mediaActive, bool pageOpen, bool cardOpen) => mediaActive && !pageOpen && !cardOpen;
+
+        // The Mini's line for a Media item: «2 of 3 · 1:28» (the item's place in its list, `ofFormat` = "{0} of {1}"), only the time for
+        // an item alone or out of its list
+        public static string MediaLine(int index, int count, float position, string ofFormat)
+        {
+            string time = Services.AudioTimeRule.Format(position);
+            if (count < 2 || index < 0 || index >= count || string.IsNullOrEmpty(ofFormat)) return time;
+            return string.Format(ofFormat, index + 1, count) + " \u00b7 " + time;
+        }
     }
 }

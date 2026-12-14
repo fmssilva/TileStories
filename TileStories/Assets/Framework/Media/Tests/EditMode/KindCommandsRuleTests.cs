@@ -18,8 +18,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("see_through", Ids(new MediaRecord { kind = MediaRecordKinds.Picture }));
             Assert.AreEqual("see_through", Ids(new MediaRecord { kind = "" }), "an empty kind is a picture");
             Assert.AreEqual("slide_fade see_through", Ids(new MediaRecord { kind = MediaRecordKinds.Picture, then_now = { now = "now.jpg" } }));
-            Assert.AreEqual("back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Video }));
-            Assert.AreEqual("back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Audio }), "audio without a transcript");
+            Assert.AreEqual("speed back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Video }));
+            Assert.AreEqual("speed back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Audio }), "audio without a transcript");
             Assert.AreEqual("", Ids(new MediaRecord { kind = MediaRecordKinds.Model }), "a 3D with no parts and no tour: none (drag to turn is a hint)");
             Assert.AreEqual("turn_with_phone", Ids(new MediaRecord { kind = MediaRecordKinds.Panorama }));
             Assert.AreEqual("play", Ids(new MediaRecord { kind = MediaRecordKinds.Animation }));
@@ -29,8 +29,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCommandsThatNeedData_ComeWithIt_AndCarryTheirCounts()
         {
-            Assert.AreEqual("back_10 play forward_10 captions", Ids(new MediaRecord { kind = MediaRecordKinds.Video, transcript = "v.vtt" }));
-            Assert.AreEqual("back_10 play forward_10 words", Ids(new MediaRecord { kind = MediaRecordKinds.Audio, transcript = "a.vtt" }));
+            Assert.AreEqual("speed back_10 play forward_10 captions", Ids(new MediaRecord { kind = MediaRecordKinds.Video, transcript = "v.vtt" }));
+            Assert.AreEqual("speed back_10 play forward_10 words", Ids(new MediaRecord { kind = MediaRecordKinds.Audio, transcript = "a.vtt" }));
             var model = new MediaRecord { kind = MediaRecordKinds.Model };
             for (int i = 0; i < 4; i++) model.model.parts.Add(new MediaPart { id = "part" + i });
             model.model.points.Add(new MediaPoint { id = "p1" });

@@ -59,6 +59,7 @@ namespace TileStories.Editor.Tests
             public bool PlayingLoop => false;
             public float Position => 0f;
             public float Length => 0f;
+            public float Speed => 1f;
             public bool HasFrame => false;
             public UnityEngine.Texture Texture => null;
             public event Action Changed { add { } remove { } }
@@ -67,6 +68,7 @@ namespace TileStories.Editor.Tests
             public void Pause() { }
             public void Resume() { }
             public void Seek(float seconds) { }
+            public void SetSpeed(float speed) { }
             public void Stop() { }
             public void PlayLoop(VideoTrack loop) { }
             public void StopLoop(VideoTrack loop) { }

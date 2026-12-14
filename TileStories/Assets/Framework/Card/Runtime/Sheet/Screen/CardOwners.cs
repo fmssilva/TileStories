@@ -47,6 +47,15 @@ namespace TileStories.Card
             audioPlayer.PollForOutputLoss = () => settings()?.container.audio_android_output_poll ?? false;
             var playback = wall != null ? MediaService.Of(wall).Playback : new MediaPlayback();
             var owners = new CardOwners(audioPlayer, videoPlayer, layer, settings, cardOpen, openAudiosCard, playback);
+            if (wall != null)
+            {
+                var service = MediaService.Of(wall);
+                owners.MediaOf = () => service;
+                owners._mediaService = service;
+                service.Opened += owners.RefreshMini;
+                service.Changed += owners.RefreshMini;
+                service.Closed += owners.RefreshMini;
+            }
             owners.UseAudio(new CardAudioService(audioPlayer.CreateOutput(), media, clock, () => CardOptions.QueuesAudio(settings()?.container.audio_when_another_starts)));
             owners.UseVideo(new CardVideoService(videoPlayer.CreateOutput(), media));
             owners.UsePreview(new CardPreviewService(ComponentOn<CardPreviewStage>(host), media));
@@ -65,6 +74,13 @@ namespace TileStories.Card
         // The Mini's shell and driver (the card's face is the audio coordinator's; the app's guide face joins the driver)
         public MiniDriver MiniDriver { get; private set; }
         public CardMiniFace MiniFace => AudioCoordinator?.Mini;
+
+        // The wall's Media service (what an item page left playing, whether a Media page covers the screen); null: none
+        public Func<MediaService> MediaOf { get; set; }
+
+        private MediaService _mediaService;
+
+        private void RefreshMini() => AudioCoordinator?.Refresh();
 
         // Raised when X on the Mini closes the card
         public event Action CloseRequested;
@@ -100,7 +116,10 @@ namespace TileStories.Card
             face.CloseRequested += () => CloseRequested?.Invoke();
             MiniDriver.Add(face);
             face.Changed += MiniDriver.Tick;
-            AudioCoordinator = new CardAudioCoordinator(service, face, _settings, _cardOpen);
+            face.Media = MediaOf;
+            AudioCoordinator = new CardAudioCoordinator(service, face, _settings, _cardOpen)
+                { PageOpen = () => MediaOf?.Invoke() != null && MediaOf().IsOpen };
+            AudioCoordinator.Video = Video;
             _playback.Play(service);
         }
 
@@ -111,6 +130,7 @@ namespace TileStories.Card
             _playback.Release(Video);
             _videoPlayer.Service = service;
             Video = service;
+            if (AudioCoordinator != null) AudioCoordinator.Video = service;
             _playback.Play(service);
         }
 
@@ -162,6 +182,12 @@ namespace TileStories.Card
         {
             _playback.Release(AudioCoordinator?.Audio as IMediaPlayer);
             _playback.Release(Video);
+            if (_mediaService != null)
+            {
+                _mediaService.Opened -= RefreshMini;
+                _mediaService.Changed -= RefreshMini;
+                _mediaService.Closed -= RefreshMini;
+            }
             ArPlacement?.Dispose();
             _arWall?.Dispose();
         }

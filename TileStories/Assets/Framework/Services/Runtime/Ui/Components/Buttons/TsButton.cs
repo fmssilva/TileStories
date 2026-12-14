@@ -77,7 +77,8 @@ namespace TileStories.Services
                 if (_iconKey == "") { _icon?.RemoveFromHierarchy(); _icon = null; return; }
                 _icon ??= new TsIcon();
                 _icon.Key = _iconKey;
-                Insert(IndexOf(_words), _icon);
+                // - once placed it stays before the words (a second insert at the words' index would move it after them)
+                if (_icon.parent != this) Insert(IndexOf(_words), _icon);
             }
         }
 

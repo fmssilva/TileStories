@@ -20,6 +20,23 @@
     --md-soon-hole-at: 68px;
     /* Full: the commands' row over the Item bar */
     --md-full-commands-at: 100px;
+    /* the time kinds (md-03, 04): the time bar's line on the frame's foot (half its touch band over the frame); the Effect's disc and
+       rings; the carousel's dots; the floating video (07_video_small) under the search at the right */
+    --md-bar-lift: -16px;
+    --md-disc: 80px;
+    --md-ring-1: 96px;
+    --md-ring-2: 128px;
+    --md-ring-3: 152px;
+    --md-ring-1-line: 4px;
+    --md-ring-line: 2px;
+    --md-wave-w: 160px;
+    --md-wave-h: 32px;
+    --md-dot: 6px;
+    --md-float-w: 176px;
+    --md-float-h: 99px;
+    --md-float-top: 112px;
+    --md-full-bar-at: 172px;
+    --md-full-caption-at: 240px;
 }
 
 /* the stage's tallest picture frame (ItemFrameRule's stage height), read by MediaItemPage */

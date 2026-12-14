@@ -18,12 +18,15 @@ namespace TileStories.Media
         public readonly string PoiId;
         public readonly string ClipPath;
         public readonly string Title;
+        // A Media item's audio (the item page started it): it outlives the card's comings and goings
+        public readonly bool Media;
 
-        public AudioTrack(string poiId, string clipPath, string title)
+        public AudioTrack(string poiId, string clipPath, string title, bool media = false)
         {
             PoiId = poiId ?? "";
             ClipPath = clipPath ?? "";
             Title = title ?? "";
+            Media = media;
         }
 
         public bool SameAudio(AudioTrack other) => other != null && PoiId == other.PoiId && ClipPath == other.ClipPath;

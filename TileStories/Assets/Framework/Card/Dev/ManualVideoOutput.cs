@@ -21,6 +21,7 @@ namespace TileStories.Card
         public bool HasFrame { get; private set; }
         public bool Muted { get; set; }
         public bool Looping { get; set; }
+        public float Speed { get; set; } = 1f;
         public VideoClip Clip => _clip;
         public float Length => _clip != null ? (float)_clip.length : 0f;
         public Texture Texture => _texture;
@@ -90,7 +91,7 @@ namespace TileStories.Card
         public void Advance(float seconds)
         {
             if (!IsPlaying || _clip == null) return;
-            _time += seconds;
+            _time += seconds * Speed;
             if (_time >= Length)
             {
                 if (Looping && Length > 0f) _time %= Length;

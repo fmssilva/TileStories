@@ -77,5 +77,29 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", documents.Items(WallRegistrations.Media)[0].then_now.now, "the wall's record itself is untouched");
             Assert.IsFalse(plan.Added.Any(r => r.id == "m_quay_1"), "a new id never repeats one");
         }
+
+        // U-MD7b (Q11): the record's name is the block's English title; a later place with the same clip fills in what the first lacked
+        [Test]
+        public void AudioGuide_NamesTheRecordFromTheEnglishTitle_AndALaterPlaceWithTheSameClipKeepsItsLine()
+        {
+            var first = new POIData { id = "fair" };
+            var bare = Block("block_1", BuiltInBlocks.AudioGuideKind, (BuiltInBlocks.AudioGuideClipField, "audio/paco_en.mp3"));
+            bare.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideTitleField,
+                text = new List<ScopeCell> { new ScopeCell("pt|expert", "O pa\u00e7o"), new ScopeCell("en|expert", "The palace") } });
+            first.card.blocks.Add(bare);
+            var second = new POIData { id = "palace" };
+            second.card.blocks.Add(Block("block_1", BuiltInBlocks.AudioGuideKind,
+                (BuiltInBlocks.AudioGuideClipField, "audio/paco_en.mp3"), (BuiltInBlocks.AudioGuideCaptionsField, "audio/paco_en.vtt")));
+            var documents = new WallDocumentSet { Config = new WallConfigData { pois = new List<POIData> { first, second } } };
+
+            var plans = MediaRecordsMove.Plan(documents, MediaRecordsMove.Moves.AudioGuide);
+            Assert.AreEqual(2, plans.Count, "the second place keeps its line though the record is the first's");
+            var record = plans[0].Added.Single();
+            Assert.AreEqual(("The palace", "audio/paco_en.vtt"), (record.name, record.transcript), "the English title (any of its profiles), the later captions");
+            Assert.IsEmpty(plans[1].Added);
+            StringAssert.Contains("(its record), transcript audio/paco_en.vtt", plans[1].Lines.Single());
+            MediaRecordsMove.Apply(documents, plans);
+            Assert.AreEqual(1, documents.Items(WallRegistrations.Media).Count, "one record for the one clip");
+        }
     }
 }

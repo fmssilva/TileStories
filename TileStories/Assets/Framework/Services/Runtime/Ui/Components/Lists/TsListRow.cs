@@ -18,6 +18,8 @@ namespace TileStories.Services
         private TsIcon _icon;
         private VisualElement _picture;
         private VisualElement _trailing;
+        private Label _about;
+        private VisualElement _progress;
 
         public TsListRow() : this("") { }
 
@@ -79,6 +81,51 @@ namespace TileStories.Services
                 if (_picture == null) { _picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore }; _picture.AddToClassList(Block + "__pic"); Insert(0, _picture); }
                 _picture.style.backgroundImage = new StyleBackground(value);
             }
+        }
+
+        // Expanded (MD-154): the row shows its About text under its line (a chevron in Trailing says it; the host flips it on a tap)
+        [UxmlAttribute] public bool Expanded { get => ClassListContains(Block + "--expanded"); set { EnableInClassList(Block + "--expanded", value); ShowAbout(); } }
+
+        // The words an expanded row shows under its line ("" none)
+        [UxmlAttribute]
+        public string About
+        {
+            get => _about?.text ?? "";
+            set
+            {
+                if (string.IsNullOrEmpty(value)) { _about?.RemoveFromHierarchy(); _about = null; return; }
+                if (_about == null) { _about = new Label { name = "about", pickingMode = PickingMode.Ignore }; _about.AddToClassList(Block + "__about"); _text.Add(_about); }
+                _about.text = value;
+                ShowAbout();
+            }
+        }
+
+        // How far the row's item has played, 0..1, a thin line under its words (MD-154: the playing row); below 0 removes it
+        [UxmlAttribute]
+        public float Progress
+        {
+            get => _progress == null ? -1f : _progress[0].style.width.value.value / 100f;
+            set
+            {
+                if (value < 0f) { _progress?.RemoveFromHierarchy(); _progress = null; return; }
+                if (_progress == null)
+                {
+                    _progress = new VisualElement { name = "progress", pickingMode = PickingMode.Ignore };
+                    _progress.AddToClassList(Block + "__progress");
+                    var fill = new VisualElement { pickingMode = PickingMode.Ignore };
+                    fill.AddToClassList(Block + "__progress-fill");
+                    _progress.Add(fill);
+                    _text.Add(_progress);
+                }
+                _progress[0].style.width = Length.Percent(System.Math.Min(1f, value) * 100f);
+            }
+        }
+
+        private void ShowAbout()
+        {
+            if (_about == null) return;
+            _about.style.display = Expanded ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_progress != null) _progress.BringToFront();
         }
 
         // The part at the row's end (a switch, a chip, a value); null removes it

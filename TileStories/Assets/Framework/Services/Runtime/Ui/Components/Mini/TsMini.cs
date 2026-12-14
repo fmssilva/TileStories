@@ -21,6 +21,7 @@ namespace TileStories.Services
         private readonly VisualElement _controls = new() { name = "mini-controls" };
         private readonly TsIconButton _end = new("pin", "glass", "s") { name = "mini-end" };
         private readonly Label _caption = new() { name = "mini-caption", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _foot = new() { name = "mini-foot" };
         private readonly Button _pop = new() { name = "mini-pop" };
         private readonly VisualElement _popPic = new() { name = "mini-pop-pic", pickingMode = PickingMode.Ignore };
         private readonly Label _popEyebrow = new() { name = "mini-pop-eyebrow", pickingMode = PickingMode.Ignore };
@@ -54,6 +55,8 @@ namespace TileStories.Services
             _end.clicked += () => _endTapped?.Invoke();
             row.Add(_end);
             Add(row);
+            _foot.AddToClassList(Block + "__foot");
+            Add(_foot);
             _caption.AddToClassList(Block + "__caption");
             Add(_caption);
             _pop.RemoveFromClassList(Button.ussClassName);
@@ -77,6 +80,8 @@ namespace TileStories.Services
         public TsIconButton CloseButton => _close;
         public Button OpenButton => _open;
         public VisualElement Controls => _controls;
+        // Row 1's foot: a face's line under the row (a Media item's time bar with its chapter marks, MD-389); empty = hidden
+        public VisualElement Foot => _foot;
         public TsIconButton EndButton => _end;
         public Button PopButton => _pop;
         public Label CaptionLabel => _caption;
@@ -123,9 +128,14 @@ namespace TileStories.Services
             _popTitle.text = title ?? "";
         }
 
-        // Nothing drawn: no caption, no picture box, no controls, no trailing button
+        // Show or hide row 1's foot (what is in it is the face's)
+        public void ShowFoot(bool on) => _foot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+
+        // Nothing drawn: no caption, no picture box, no controls, no foot, no trailing button
         public void Clear()
         {
+            _foot.Clear();
+            ShowFoot(false);
             Name("", "", null);
             Caption("");
             Pop(null, "", "");

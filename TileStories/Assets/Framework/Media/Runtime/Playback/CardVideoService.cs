@@ -28,6 +28,7 @@ namespace TileStories.Media
         private float _lastPosition;
         // Paused by the app going to the background (not by the visitor): it resumes when the app comes back
         private bool _heldByApp;
+        private float _speed = 1f;
 
         // `media`: the card's media source now (asked at every start: the wall's media folder may change)
         public CardVideoService(IVideoOutput output, Func<IMediaSource> media)
@@ -45,6 +46,7 @@ namespace TileStories.Media
         bool IMediaPlayer.Playing => _state == CardVideoState.Playing && !_playingLoop;
         bool IMediaPlayer.IsVideo => true;
         public float Length => _current != null ? _length : 0f;
+        public float Speed => _speed;
         public float Position => _state == CardVideoState.Idle ? 0f : _state == CardVideoState.Playing && !_heldByApp ? _output.Time : _lastPosition;
         public bool HasFrame => _current != null && _output.HasFrame;
         public Texture Texture => _output.Texture;
@@ -94,6 +96,15 @@ namespace TileStories.Media
             Changed?.Invoke();
         }
 
+        // The visitor's video plays at `speed` (this one and the next; a loop keeps its own pace)
+        public void SetSpeed(float speed)
+        {
+            if (!(speed > 0f)) return;
+            _speed = speed;
+            if (_current != null && !_playingLoop) _output.Speed = speed;
+            Changed?.Invoke();
+        }
+
         public void Stop()
         {
             if (_current == null || _playingLoop) return;
@@ -127,13 +138,13 @@ namespace TileStories.Media
 
         public void CardShown(string poiId)
         {
-            if (_current != null && !_playingLoop && _current.PoiId != poiId) Stop();
+            if (_current != null && !_playingLoop && !_current.Media && _current.PoiId != poiId) Stop();
         }
 
         public void CardClosed()
         {
             _loopRequest = null;
-            if (_current == null) return;
+            if (_current == null || (_current.Media && !_playingLoop)) return;
             LetGoOfCurrent();
             Changed?.Invoke();
         }
@@ -190,6 +201,7 @@ namespace TileStories.Media
             _output.Load(clip);
             _output.Muted = loop;
             _output.Looping = loop;
+            _output.Speed = loop ? 1f : _speed;
             _output.Play();
             _current = track;
             _playingLoop = loop;

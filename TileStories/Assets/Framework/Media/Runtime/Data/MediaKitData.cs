@@ -60,8 +60,12 @@ namespace TileStories.Data
         public string point_label = "";
         // Full screen: how long the commands show before only the up arrow stays, 1-3 s (MD-72, 529; -1 inherit)
         public float full_controls_s = -1f;
+        // A video's captions as the page opens: on · off (MD-10; U-MD7b Q8)
+        public string captions = "";
+        // The 1x button's speeds: narration · wide · off (AudioSpeedRule's presets; off = no 1x button)
+        public string speeds = "";
 
-        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "" && point_label == "" && full_controls_s < 0f;
+        public bool IsEmpty => leaving == "" && stage_3d == "" && invitations == "" && point_label == "" && full_controls_s < 0f && captions == "" && speeds == "";
     }
 
     // The Animate page: filter: by_group · chips · list_map (MD-265); view: list · grid (MD-255); plays_first: the first animation plays
@@ -119,6 +123,8 @@ namespace TileStories.Data
         public const string PointLabel = "entry";              // MD-485
         public static readonly string[] PointLabels = { "entry", "controls", "point", "panel" };
         public const float FullControlsS = 2f, FullControlsMin = 1f, FullControlsMax = 3f;  // MD-72
+        public const string Captions = On;                     // MD-10
+        public const string Speeds = "narration";              // MD-73 (U-MD7b Q8)
 
         // Animate page
         public const string AnimateFilter = "by_group";        // MD-265

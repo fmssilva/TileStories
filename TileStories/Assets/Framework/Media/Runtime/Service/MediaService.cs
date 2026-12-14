@@ -370,6 +370,25 @@ namespace TileStories.Media
         // Let a player go (its page closed)
         public void Release(IMediaPlayer player) => Playback.Release(player);
 
+        // What an item page left playing (MD-274, 389): its record, its line to come back to it, its cover and its place in the list;
+        // the Mini's Media face reads it while the card's owner still plays that item's track (null: none yet)
+        public sealed class Held
+        {
+            public MediaRecord Record;
+            public MediaLineState Line;
+            public Texture2D Cover;
+            public int Index = -1;
+            public int Count;
+        }
+
+        public Held Holding { get; private set; }
+
+        // An item page started its sound: hold what the Mini needs to show it and to come back to it
+        public void Hold(Held held) => Holding = held;
+
+        // Back to the held item at the same point (the Mini's name or Up; the sound plays on): false with nothing held
+        public bool ReturnToHeld() => Holding != null && Return(Holding.Line);
+
         private void OnDestroy() => Playback.Dispose();
     }
 }

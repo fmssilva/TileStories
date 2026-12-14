@@ -1,0 +1,9 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_military_1",
+  "file": "audio/lamp_tone.wav",
+  "kind": "audio",
+  "name": "A short test tone",
+  "transcript": "audio/lamp_tone.vtt"
+}

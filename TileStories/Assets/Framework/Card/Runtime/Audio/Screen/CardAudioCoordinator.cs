@@ -30,7 +30,7 @@ namespace TileStories.Card
         // A card was shown for `poiId` in `strings`' language: audio that belongs to another point stops with Keep Audio Playing off
         public void CardShown(string poiId, CardStrings strings)
         {
-            if (MiniPlayerRule.StopsWithCard(KeepAudio(), Audio.Current?.PoiId, poiId)) Audio.Stop();
+            if (!HoldsMedia && MiniPlayerRule.StopsWithCard(KeepAudio(), Audio.Current?.PoiId, poiId)) Audio.Stop();
             Mini.SetStrings(strings);
             Refresh();
         }
@@ -38,7 +38,7 @@ namespace TileStories.Card
         // The card closed: with Keep Audio Playing off its audio stops; otherwise the mini-player takes over
         public void CardClosed()
         {
-            if (MiniPlayerRule.StopsWithCard(KeepAudio(), Audio.Current?.PoiId, null)) Audio.Stop();
+            if (!HoldsMedia && MiniPlayerRule.StopsWithCard(KeepAudio(), Audio.Current?.PoiId, null)) Audio.Stop();
             Refresh();
         }
 
@@ -49,8 +49,35 @@ namespace TileStories.Card
             Refresh();
         }
 
-        // Tell the Mini's card face whether the audio shows there, as the audio and the card stand
-        public void Refresh() => Mini.AudioVisible = MiniPlayerRule.IsVisible(Audio.State != CardAudioState.Idle, KeepAudio(), _cardOpen());
+        // Set by the host: the card's video owner (a Media item's video holds the Mini too) and whether a Media item page is open
+        public ICardVideo Video
+        {
+            get => _video;
+            set
+            {
+                if (_video != null) _video.Changed -= Refresh;
+                _video = value;
+                if (_video != null) _video.Changed += Refresh;
+                Mini.Video = value;
+                Refresh();
+            }
+        }
+
+        public Func<bool> PageOpen { get; set; }
+
+        private ICardVideo _video;
+
+        // A Media item's audio holds the audio owner (it outlives the card's comings and goings, MD-274)
+        private bool HoldsMedia => Audio.Current != null && Audio.Current.Media;
+
+        // Tell the Mini's card face whether the audio, or a Media item's sound, shows there, as the sound, the card and the page stand
+        public void Refresh()
+        {
+            bool audio = Audio.State != CardAudioState.Idle;
+            Mini.AudioVisible = !HoldsMedia && MiniPlayerRule.IsVisible(audio, KeepAudio(), _cardOpen());
+            bool video = _video != null && _video.State != CardVideoState.Idle && _video.Current != null && _video.Current.Media;
+            Mini.MediaVisible = MiniPlayerRule.MediaShows((audio && HoldsMedia) || video, PageOpen != null && PageOpen(), _cardOpen());
+        }
 
         private bool KeepAudio() => _settings()?.container.keep_audio_on_close ?? true;
     }

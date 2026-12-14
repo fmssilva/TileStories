@@ -1,0 +1,9 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_3",
+  "file": "audio/guide_castle_en.mp3",
+  "kind": "audio",
+  "name": "Guided tour of the castle",
+  "transcript": "audio/guide_castle_en.vtt"
+}

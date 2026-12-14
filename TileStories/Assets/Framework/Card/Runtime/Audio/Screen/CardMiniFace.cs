@@ -10,6 +10,9 @@ namespace TileStories.Card
     // card on the screen), the card's audio read-out and play / pause while an audio plays, X (closes the card; with no card open it ends
     // the audio). It wants the Mini while the card stands minimised (the app: the card's Peek stop) or an audio started in a card plays on
     // after it closed (MiniPlayerRule). It draws what the audio owner and the host say, and holds no audio state.
+    // The Media face (MD-287, 389, 573): a Media item's sound left playing (MediaVisible) shows its cover with the kind's mark (headphones,
+    // or play for a video), its title on one line, «2 of 3 · 1:28» (MiniPlayerRule.MediaLine), play/pause (Selected while it plays), the
+    // Guide, Up (back to the item page at the same point) and the time bar with its chapter marks at the foot; X ends that sound.
     public sealed class CardMiniFace : IMiniFace
     {
         public const string AudioButtonName = "mini-audio-play", GuideButtonName = "mini-guide";
@@ -22,6 +25,8 @@ namespace TileStories.Card
         private IMediaSource _media;
         private string _photoPath = "";
         private Texture2D _photo;
+        private TsIcon _mark;
+        private TsSegmentBar _bar;
 
         public CardMiniFace(ICardAudio audio) => _audio = audio;
 
@@ -40,6 +45,29 @@ namespace TileStories.Card
         }
 
         private bool _audioVisible;
+
+        // Set by the coordinator: a Media item's sound plays with no page and no card open to show it (MiniPlayerRule.MediaShows)
+        public bool MediaVisible
+        {
+            get => _mediaVisible;
+            set
+            {
+                if (_mediaVisible == value) return;
+                _mediaVisible = value;
+                Changed?.Invoke();
+            }
+        }
+
+        private bool _mediaVisible;
+
+        // Set by the host: the card's video owner (a Media item's video) and the wall's Media service (what the item page left playing)
+        public ICardVideo Video { get; set; }
+        public Func<MediaService> Media { get; set; }
+
+        private MediaService.Held Held => Media?.Invoke()?.Holding;
+
+        // The Media face shows: a Media sound is left playing, its item is held and the floating video does not stand for it
+        public bool MediaShown => MediaVisible && !IsMinimised && Held != null && FloatingVideo.Current == null;
 
         // Raised when the audio's wish for the Mini changed: the driver draws at once, as the card's own bar always did
         public event Action Changed;
@@ -61,7 +89,7 @@ namespace TileStories.Card
         // Raised when X is tapped with a card open: the host closes it
         public event Action CloseRequested;
 
-        public bool Wants => AudioVisible || IsMinimised;
+        public bool Wants => AudioVisible || IsMinimised || MediaShown;
 
         private bool IsMinimised => Minimised != null && Minimised() && PlaceId != "";
 
@@ -93,6 +121,11 @@ namespace TileStories.Card
             mini.Controls.Add(_guide);
             mini.OpenTapped += OnOpen;
             mini.CloseTapped += OnClose;
+            _mark = new TsIcon { name = "mini-mark", pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            _mark.AddToClassList(TsMini.Block + "__mark");
+            mini.Pic.Add(_mark);
+            _bar = new TsSegmentBar { name = "mini-bar", Marks = true, pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            mini.Foot.Add(_bar);
             if (_photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
         }
 
@@ -104,12 +137,20 @@ namespace TileStories.Card
             _play = null;
             _guide?.RemoveFromHierarchy();
             _guide = null;
+            _mark?.RemoveFromHierarchy();
+            _mark = null;
+            _bar?.RemoveFromHierarchy();
+            _bar = null;
             DropPhoto();
             _mini = null;
         }
 
         public void Tick(TsMini mini)
         {
+            _mark.style.display = UnityEngine.UIElements.DisplayStyle.None;
+            if (MediaShown) { TickMedia(mini); return; }
+            mini.ShowFoot(false);
+            _play.Strong = false;
             var current = _audio.Current;
             bool active = current != null && _audio.State != CardAudioState.Idle;
             bool placed = IsMinimised;
@@ -132,6 +173,36 @@ namespace TileStories.Card
             mini.End(placed ? "up" : null, _strings?.Get(CardStrings.Keys.FlowUp) ?? "", placed ? OnOpen : null);
         }
 
+        // The Media face: what the item page left playing, read from its owner (the card's audio, else its video)
+        private void TickMedia(TsMini mini)
+        {
+            var held = Held;
+            bool audio = _audio.Current != null && _audio.Current.Media;
+            bool playing = audio ? _audio.State == CardAudioState.Playing : Video != null && Video.State == CardVideoState.Playing;
+            float position = audio ? _audio.Position : Video?.Position ?? 0f;
+            float length = audio ? _audio.Length : Video?.Length ?? 0f;
+            string line = MiniPlayerRule.MediaLine(held.Index, held.Count, position, AppWords.Get("md_n_of"));
+            mini.Name(MediaItemPage.Name(held.Record), line, held.Cover);
+            mini.Pic.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
+            _mark.Key = audio ? "headphones" : "play";
+            _mark.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
+            _play.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
+            _play.Icon = playing ? "pause" : "play";
+            _play.Strong = playing;
+            _play.tooltip = AppWords.Get("md_key_play");
+            _guide.style.display = GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
+            mini.OpenButton.tooltip = MediaItemPage.Name(held.Record);
+            mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
+            mini.End("up", _strings?.Get(CardStrings.Keys.FlowUp) ?? "", OnOpen);
+            var segments = SegmentBarRule.Layout(ItemPlayback.ChaptersOf(held.Record, length), length, _bar.Width, 3f, position);
+            var spans = new System.Collections.Generic.List<TsSegmentBar.Span>();
+            foreach (var g in segments) spans.Add(new TsSegmentBar.Span(g.X, g.Width, g.Current, g.Fill, ""));
+            _bar.Show(spans, false);
+            mini.ShowFoot(true);
+        }
+
+        private bool MediaAudio => _audio.Current != null && _audio.Current.Media;
+
         // The guide's button: the guide's panel over the Mini (the card's Guide action, as the bar's item and the floating button run it)
         private void OnGuide() => PoiCardHost.RunAction(CardNavBarSettings.GuideAction, PlaceId, "the Mini's Guide button");
 
@@ -139,18 +210,31 @@ namespace TileStories.Card
 
         private void OnPlay()
         {
+            if (MediaShown && !MediaAudio && Video != null)
+            {
+                if (Video.State == CardVideoState.Playing) Video.Pause();
+                else Video.Resume();
+                return;
+            }
             if (_audio.Current != null) _audio.Toggle(_audio.Current);
         }
 
         // The name or Up: the card on the screen again (the minimised card's own at Half, else the audio's card)
         private void OnOpen()
         {
+            if (MediaShown) { Media?.Invoke()?.ReturnToHeld(); return; }
             string id = IsMinimised ? PlaceId : _audio.Current?.PoiId;
             if (!string.IsNullOrEmpty(id)) OpenRequested?.Invoke(id);
         }
 
         private void OnClose()
         {
+            if (MediaShown)
+            {
+                if (MediaAudio) _audio.Stop();
+                else Video?.Stop();
+                return;
+            }
             if (IsMinimised) CloseRequested?.Invoke();
             else _audio.Stop();
         }

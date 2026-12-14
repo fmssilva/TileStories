@@ -31,6 +31,15 @@ namespace TileStories.Media
         public List<VisualElement> Entries { get; } = new();
         public VisualElement Invites { get; }
         public TsEmptyState Soon { get; private set; }
+        public TsText Chapter { get; }
+        public VisualElement Transcript { get; }
+        public TsText TranscriptTitle { get; }
+        public TsText TranscriptHeading { get; }
+        public List<TsText> Lines { get; } = new();
+        public int LitLine { get; private set; } = -1;
+        public VisualElement Animations { get; }
+        public TsText AnimationsTitle { get; }
+        public List<TsListRow> AnimationRows { get; } = new();
         public Stop Stop { get; private set; } = Stop.Half;
 
         public event Action<string> EntryTapped;
@@ -38,6 +47,10 @@ namespace TileStories.Media
         public event Action<string> Invited;
         // A point's picture link was tapped: its opens (the page follows it through MediaService, MD-523)
         public event Action<string> LinkTapped;
+        // A transcript line was tapped: its start in seconds (the page seeks there, MD-11)
+        public event Action<float> LineTapped;
+        // A row of Watch it come alive was tapped (its index in the list)
+        public event Action<int> AnimationTapped;
 
         public MediaItemPanel()
         {
@@ -59,6 +72,7 @@ namespace TileStories.Media
             FirstLine = new Label { name = "first-line", pickingMode = PickingMode.Ignore };
             FirstLine.AddToClassList(Block + "__first");
             Scroll.Add(FirstLine);
+            Chapter = Text("chapter", "eyebrow");
             Caption = Text("caption", "body");
             Credit = Text("credit", "caption");
             Points = new VisualElement { name = "points" };
@@ -66,6 +80,21 @@ namespace TileStories.Media
             PointsTitle = new TsText("", "eyebrow") { name = "points-title", pickingMode = PickingMode.Ignore };
             Points.Add(PointsTitle);
             Scroll.Add(Points);
+            Transcript = new VisualElement { name = "transcript" };
+            Transcript.AddToClassList(Block + "__transcript");
+            TranscriptTitle = new TsText("", "eyebrow") { name = "transcript-title", pickingMode = PickingMode.Ignore };
+            Transcript.Add(TranscriptTitle);
+            TranscriptHeading = new TsText("", "title") { name = "transcript-heading", pickingMode = PickingMode.Ignore };
+            TranscriptHeading.AddToClassList(Block + "__transcript-heading");
+            Transcript.Add(TranscriptHeading);
+            Transcript.style.display = DisplayStyle.None;
+            Scroll.Add(Transcript);
+            Animations = new VisualElement { name = "animations" };
+            Animations.AddToClassList(Block + "__animations");
+            AnimationsTitle = new TsText("", "eyebrow") { name = "animations-title", pickingMode = PickingMode.Ignore };
+            Animations.Add(AnimationsTitle);
+            Animations.style.display = DisplayStyle.None;
+            Scroll.Add(Animations);
             Invites = new VisualElement { name = "invites" };
             Invites.AddToClassList(Block + "__invites");
             Scroll.Add(Invites);
@@ -140,8 +169,121 @@ namespace TileStories.Media
         // Bring the chosen point's list into view: from the list's head
         public void Reveal(int index)
         {
-            // - md-16: the list reads from its head («In this picture · n»), the rows before the raised one above it
+            // - md-16: the list reads from its head (Â«In this picture Â· nÂ»), the rows before the raised one above it
             if (index >= 0 && index < Entries.Count) Scroll.scrollOffset = new Vector2(0f, Points.layout.y);
+        }
+
+        // The time kinds' chapter line (CHAPTER 2 OF 4 \u00b7 THE SQUARE; "" hides it)
+        public void ShowChapter(string words) => Words(Chapter, words);
+
+        // The transcript (md-04, MD-11): its title, the chapter's name, the chapter's lines; the lit line follows the time (TsReadAlong
+        // on it, its words lit as said); a tap on a line seeks there. `on` false hides it (Words off)
+        public void ShowTranscript(bool on, string title, string heading, IReadOnlyList<VttRule.Cue> cues)
+        {
+            Transcript.style.display = on && cues != null && cues.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            TranscriptTitle.Words = title ?? "";
+            Words(TranscriptHeading, heading);
+            foreach (var l in Lines) { TsReadAlong.Of(l)?.Detach(); l.RemoveFromHierarchy(); }
+            Lines.Clear();
+            LitLine = -1;
+            if (cues == null) return;
+            foreach (var cue in cues)
+            {
+                float start = cue.Start;
+                var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1) };
+                line.AddToClassList(Block + "__line");
+                line.RegisterCallback<ClickEvent>(_ => LineTapped?.Invoke(start));
+                Transcript.Add(line);
+                Lines.Add(line);
+            }
+        }
+
+        // Light line `index` (-1: none): the read-along lights it whole on its band (md-04)
+        public void LightLine(int index)
+        {
+            if (index != LitLine)
+            {
+                if (LitLine >= 0 && LitLine < Lines.Count)
+                {
+                    Lines[LitLine].RemoveFromClassList(Block + "__line--lit");
+                    TsReadAlong.Of(Lines[LitLine])?.Clear();
+                }
+                LitLine = index;
+                if (index >= 0 && index < Lines.Count) Lines[index].AddToClassList(Block + "__line--lit");
+            }
+            if (index < 0 || index >= Lines.Count) return;
+            var along = TsReadAlong.On(Lines[index]);
+            if (along == null) return;
+            along.Mode = ReadAlongBandRule.Mode.Sentence;
+            int count = Mathf.Max(1, (Lines[index].Words ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length);
+            // - md-04: the line being said lit whole, on its band (the head at its end)
+            along.Pose(count);
+        }
+
+        // Watch it come alive \u00b7 N (md-08; MD-138, 154): one row per animation over the item -- its thumb, its name, its line
+        // (0:20 \u00b7 loops), its words when expanded; the playing row marked (Chosen), its progress under it, pause in the accent
+        public void ShowAnimations(IReadOnlyList<(string Name, string Line, string About, Texture2D Thumb)> rows)
+        {
+            foreach (var r in AnimationRows) r.RemoveFromHierarchy();
+            AnimationRows.Clear();
+            Animations.style.display = rows != null && rows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (rows == null) return;
+            AnimationsTitle.Words = string.Format(AppWords.Get("md_invite_comes_alive"), rows.Count);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                int index = i;
+                var row = new TsListRow(rows[i].Name, rows[i].Line) { name = "anim-" + (i + 1), About = rows[i].About };
+                row.AddToClassList(Block + "__anim");
+                if (rows[i].Thumb != null) row.Picture = rows[i].Thumb;
+                row.Tapped += () => AnimationTapped?.Invoke(index);
+                Animations.Add(row);
+                AnimationRows.Add(row);
+            }
+        }
+
+        // The playing row (-1 none) and how far it played; `play` = its key's tap, `expand` = its chevron's
+        public void MarkAnimation(int playing, float progress, bool paused, Action<int> play, Action<int> expand)
+        {
+            for (int i = 0; i < AnimationRows.Count; i++)
+            {
+                var row = AnimationRows[i];
+                bool on = i == playing;
+                row.Progress = on ? progress : -1f;
+                int index = i;
+                var end = row.Trailing;
+                if (end == null)
+                {
+                    end = new VisualElement { name = "end" };
+                    end.AddToClassList(Block + "__anim-end");
+                    end.Add(new TsIconButton("animate", "glass", "m", () => play?.Invoke(index)) { name = "anim-play" });
+                    if (row.About != "") end.Add(new TsChevron(TsChevron.Down, TsChevron.Secondary, () => expand?.Invoke(index)) { name = "anim-expand" });
+                    row.Trailing = end;
+                }
+                var key = end.Q<TsIconButton>("anim-play");
+                key.Kind = on ? "main" : "glass";
+                key.Icon = on && !paused ? "pause" : "animate";
+                var chevron = end.Q<TsChevron>("anim-expand");
+                if (chevron != null) chevron.Direction = row.Expanded ? TsChevron.Up : TsChevron.Down;
+            }
+        }
+
+        // Scroll to Watch it come alive over `ms` (MD-153: a 300 ms ease; 0 = at once)
+        public void RevealAnimations(long ms)
+        {
+            if (Animations.style.display == DisplayStyle.None) return;
+            float to = Animations.layout.y;
+            if (float.IsNaN(to)) return;
+            float from = Scroll.scrollOffset.y;
+            if (ms <= 0) { Scroll.scrollOffset = new Vector2(0f, to); return; }
+            double start = Time.realtimeSinceStartupAsDouble;
+            IVisualElementScheduledItem item = null;
+            item = Scroll.schedule.Execute(() =>
+            {
+                float t = Mathf.Clamp01((float)((Time.realtimeSinceStartupAsDouble - start) * 1000.0 / ms));
+                float eased = 1f - Mathf.Pow(1f - t, 3f);
+                Scroll.scrollOffset = new Vector2(0f, Mathf.Lerp(from, to, eased));
+                if (t >= 1f) item.Pause();
+            }).Every(16);
         }
 
         private void Toggle()

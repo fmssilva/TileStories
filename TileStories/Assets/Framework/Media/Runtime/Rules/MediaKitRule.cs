@@ -17,7 +17,7 @@ namespace TileStories.Media
         {
             "gallery.subrow", "gallery.single_opens", "gallery.kinds_order", "gallery.filter_bar_look", "gallery.periods.look",
             "gallery.periods.inner_open", "gallery.world_breaks", "gallery.collapse", "gallery.columns",
-            "item.leaving", "item.stage_3d", "item.invitations", "item.point_label", "item.full_controls_s",
+            "item.leaving", "item.stage_3d", "item.invitations", "item.point_label", "item.full_controls_s", "item.captions", "item.speeds",
             "animate.filter", "animate.view", "animate.plays_first", "animate.scroll_to_list",
         };
 
@@ -40,6 +40,8 @@ namespace TileStories.Media
             r.item.invitations = Pick(wall?.item?.invitations, app?.item?.invitations, MediaKitDefaults.Invitations);
             r.item.point_label = Pick(wall?.item?.point_label, app?.item?.point_label, MediaKitDefaults.PointLabel);
             r.item.full_controls_s = Seconds(PickSeconds(wall?.item?.full_controls_s, app?.item?.full_controls_s, MediaKitDefaults.FullControlsS));
+            r.item.captions = Pick(wall?.item?.captions, app?.item?.captions, MediaKitDefaults.Captions);
+            r.item.speeds = Pick(wall?.item?.speeds, app?.item?.speeds, MediaKitDefaults.Speeds);
             r.animate.filter = Pick(wall?.animate?.filter, app?.animate?.filter, MediaKitDefaults.AnimateFilter);
             r.animate.view = Pick(wall?.animate?.view, app?.animate?.view, MediaKitDefaults.AnimateView);
             r.animate.plays_first = Pick(wall?.animate?.plays_first, app?.animate?.plays_first, MediaKitDefaults.PlaysFirst);
@@ -72,6 +74,8 @@ namespace TileStories.Media
                 "item.invitations" => Has(s.item?.invitations),
                 "item.point_label" => Has(s.item?.point_label),
                 "item.full_controls_s" => (s.item?.full_controls_s ?? -1f) >= 0f,
+                "item.captions" => Has(s.item?.captions),
+                "item.speeds" => Has(s.item?.speeds),
                 "animate.filter" => Has(s.animate?.filter),
                 "animate.view" => Has(s.animate?.view),
                 "animate.plays_first" => Has(s.animate?.plays_first),

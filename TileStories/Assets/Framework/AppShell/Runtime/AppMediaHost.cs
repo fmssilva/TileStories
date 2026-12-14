@@ -167,6 +167,8 @@ namespace TileStories.AppShell
 
         public PageView View { get; }
         public MediaItemPage Page { get; private set; }
+        // The mount now (one per app; tests and the Mini read its page)
+        public static MediaPageMount Current { get; private set; }
 
         public MediaPageMount(MediaService media, IScreenRouter router, VisualElement layer, PoiCardHost card, Func<TimeRule> time, Func<string> filesRoot = null,
             Action<bool> hideUnder = null)
@@ -177,6 +179,7 @@ namespace TileStories.AppShell
             _card = card;
             _time = time;
             View = new PageView(layer, "md-item", "md-item-page") { PathRouter = () => router };
+            Current = this;
             View.CloseAllRequested += () => { if (_media.IsOpen) _media.Close(); };
             MainScreenHost.PageOver = () => View.IsOpen;
             if (_media == null) return;
@@ -196,6 +199,7 @@ namespace TileStories.AppShell
             Shut();
             View.Root.RemoveFromHierarchy();
             MainScreenHost.PageOver = null;
+            if (Current == this) Current = null;
         }
 
         private void Show()
@@ -207,7 +211,9 @@ namespace TileStories.AppShell
             if (View.IsOpen) View.Clear(was);
             else View.Open(Files(), () => _media.Address, "");
             var record = _media.Set?.Items.FirstOrDefault(r => r?.id == item) ?? _media.Records.FirstOrDefault(r => r?.id == item);
-            Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke());
+            // - a video or an audio plays through the card's owners (the sound outlives the page: the Mini takes it, MD-274)
+            Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke(), _card != null ? _card.Audio : null,
+                _card != null ? _card.VideoService : null);
             PoiCardHost.DressGuideFace?.Invoke(Page.ItemBar.Guide.Face);
             Cover(true);
         }

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 using TileStories.WallTime;
 using Stop = TileStories.Services.SheetStopRule.Stop;
 
@@ -47,16 +48,39 @@ namespace TileStories.Media
         public bool IsFull => State.FullShownAt >= 0f;
         public bool Bare { get; private set; }
         public IReadOnlyList<MediaRecord> List { get; }
+        public VideoPiece Video { get; private set; }
+        public AudioPiece Audio { get; private set; }
+        public AnimationOverlay Animation { get; private set; }
+        public ItemPlayback Playback { get; private set; }
+        public TsSegmentBar TimeBar { get; private set; }
+        public Dictionary<string, VisualElement> Keys { get; private set; } = new();
+        public bool WordsOn { get; private set; } = true;
+        public IReadOnlyList<MediaRecord> Animations => _animations;
+        public int AnimationPlaying { get; private set; } = -1;
 
         private readonly MediaService _media;
         private readonly TimeRule _time;
         private readonly IVisualElementScheduledItem _clock;
         private float _lastTick;
+        private readonly ICardAudio _audioOwner;
+        private readonly ICardVideo _videoOwner;
+        private IReadOnlyList<VttRule.Cue> _cues = new List<VttRule.Cue>();
+        private List<SegmentBarRule.Segment> _segments = new();
+        private List<MediaRecord> _animations = new();
+        private VideoTrack _loop;
+        private int _chapterShown = -2;
+        private string _touchedName = "";
+        private float _touchedAt = -1f, _touchedX;
 
-        public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time)
+        // `audio`, `video`: the session's owners a video or audio item plays through (null: its keys show, nothing plays)
+        public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time, ICardAudio audio = null,
+            ICardVideo video = null)
         {
             _media = media;
             _time = time;
+            _audioOwner = audio;
+            _videoOwner = video;
+            FloatingVideo.Current?.Close(false);
             Record = record;
             State = state ?? new MediaItemState();
             View = view;
@@ -70,7 +94,7 @@ namespace TileStories.Media
             view.Bar.Where.tooltip = AppWords.Get("md_slot_on_the_wall");
             view.Bar.SetTitle(Name(record));
             HeadLine = view.Bar.Head.Q<Label>("md-page-line") ?? Line(view);
-            HeadLine.text = FirstLine(record, time, media?.Records);
+            HeadLine.text = LineOf();
 
             Column = Part(view.Page, "column");
             Plate = new TsPanel("glass") { name = "plate" };
@@ -118,6 +142,7 @@ namespace TileStories.Media
             if (Record == null || _media?.State.Missing != null) { DrawSoon(); DrawItemBar(); return; }
             var kind = MediaKindsRule.KindOf(Record);
             if (kind == MediaKindsRule.ThenNow) DrawThenNow();
+            else if (kind == MediaRecordKinds.Video || kind == MediaRecordKinds.Audio) DrawTime(kind);
             else DrawPicture();
             DrawKinds();
             DrawSlots();
@@ -128,6 +153,7 @@ namespace TileStories.Media
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture);
             Panel.EntryTapped += address => Apply(PointTapRule.EntryTap(Record, address, State.PanelStop, State.StopBeforePoint));
             Panel.StopChosen += stop => State.PanelStop = stop;
+            DrawAnimations();
             DrawItemBar();
             ShowFull();
             View.Page.schedule.Execute(ShowLines);
@@ -142,6 +168,190 @@ namespace TileStories.Media
             Picture.Choose(State.Point);
             Stage.Add(Picture.Root);
         }
+
+        // A video or an audio (md-03, 04): its piece, the time bar under the frame, the kind row of TimeRows, the panel's chapter line
+        // and transcript; it plays through the card's owners (ItemPlayback), so leaving it playing hands the sound to the Mini (MD-274)
+        private void DrawTime(string kind)
+        {
+            var vtt = string.IsNullOrEmpty(Record.transcript) ? null : View.Media?.Load<TextAsset>(Record.transcript);
+            _cues = vtt != null ? VttRule.Parse(vtt.text) : new List<VttRule.Cue>();
+            Playback = new ItemPlayback(Record, _audioOwner, _videoOwner);
+            Playback.Changed += ShowTime;
+            if (kind == MediaRecordKinds.Video)
+            {
+                Video = new VideoPiece(Load(PosterOf(Record)), _cues, (_media?.Settings.item.captions ?? MediaKitDefaults.On) != MediaKitDefaults.Off);
+                Stage.Add(Video.Root);
+            }
+            else
+            {
+                Audio = new AudioPiece(Record, Load);
+                Stage.Add(Audio.Root);
+                if (Audio.LoopClip != "" && _videoOwner != null) _videoOwner.PlayLoop(_loop = new VideoTrack(ItemPlayback.PoiOf(Record), Audio.LoopClip, "", true));
+            }
+            TimeBar = new TsSegmentBar { name = "time-bar" };
+            TimeBar.AddToClassList(Block + "__timebar");
+            Plate.Insert(Plate.IndexOf(Commands), TimeBar);
+            TimeBar.Resized += _ => ShowTime();
+            TimeBar.Touched += BarTouched;
+            Panel.LineTapped += at => { Playback.Seek(at); ShowTime(); };
+        }
+
+        private void BarTouched(float x)
+        {
+            var (chapter, at) = SegmentBarRule.Hit(_segments, x, Playback.Length);
+            if (chapter < 0) return;
+            Playback.Seek(at);
+            var touched = _segments.FirstOrDefault(s => s.Index == chapter);
+            _touchedName = touched.Caption;
+            _touchedX = touched.X + touched.Width / 2f;
+            _touchedAt = Time.realtimeSinceStartup;
+            ShowTime();
+        }
+
+        private void KeyTapped(string id)
+        {
+            switch (id)
+            {
+                case KindCommandsRule.Speed: Playback.NextSpeed(Speeds); break;
+                case KindCommandsRule.Back10: Playback.Step(-ItemPlayback.Skip); break;
+                case KindCommandsRule.Forward10: Playback.Step(ItemPlayback.Skip); break;
+                case KindCommandsRule.Play:
+                    Playback.Toggle();
+                    if (Playback.Playing) Hold();
+                    break;
+                case KindCommandsRule.Captions: Video?.UseCaptions(!Video.CaptionsOn); break;
+                case KindCommandsRule.Words:
+                    WordsOn = !WordsOn;
+                    _chapterShown = -2;
+                    break;
+            }
+            ShowTime();
+        }
+
+        private string Speeds => _media?.Settings.item.speeds ?? MediaKitDefaults.Speeds;
+
+        // The time kinds now: the bar, the keys, the piece, the panel's chapter line, transcript and lit line
+        private void ShowTime() => ShowTime(0f);
+
+        private void ShowTime(float dt)
+        {
+            if (Playback == null) return;
+            float length = Playback.Length, now = Playback.Position;
+            var chapters = ItemPlayback.ChaptersOf(Record, length);
+            _segments = SegmentBarRule.Layout(chapters, length, TimeBar.Width, 3f, now);
+            bool names = SegmentBarRule.NamesFit(_segments, TimeBar.Measure);
+            TimeBar.Show(_segments.Select(g => new TsSegmentBar.Span(g.X, g.Width, g.Current, g.Fill, g.Caption)).ToList(), names);
+            TimeBar.ShowKnob(TimeBar.Width > 0f && length > 0f ? SegmentBarRule.XAt(_segments, now) : -1f);
+            bool touched = !names && _touchedName != "" && Time.realtimeSinceStartup - _touchedAt < SegmentBarRule.NameSeconds;
+            TimeBar.ShowTouched(touched ? _touchedName : "", _touchedX);
+            if (Keys.TryGetValue(KindCommandsRule.Play, out var play) && play is TsIconButton disc) disc.Icon = Playback.Playing ? "pause" : "play";
+            if (Keys.TryGetValue(KindCommandsRule.Speed, out var speed) && speed is TsButton pill) pill.Words = AudioSpeedRule.Label(Playback.Speed);
+            if (Keys.TryGetValue(KindCommandsRule.Captions, out var cc)) TimeRows.ShowOn(cc, Video != null && Video.CaptionsOn);
+            if (Keys.TryGetValue(KindCommandsRule.Words, out var words)) TimeRows.ShowOn(words, WordsOn);
+            Video?.Show(Playback.Frame, now);
+            Audio?.Show(now, Playback.Playing, _loop != null && _videoOwner != null && _videoOwner.IsCurrent(_loop) && _videoOwner.HasFrame ? _videoOwner.Texture : null,
+                ThemeController.Motion == MotionLevel.Reduced, dt);
+            ShowChapter(chapters, now);
+        }
+
+        private void ShowChapter(IReadOnlyList<ChapterRule.Chapter> chapters, float now)
+        {
+            int at = ChapterRule.IndexAt(chapters, now);
+            float start = at >= 0 ? chapters[at].Start : 0f;
+            float end = at >= 0 && at + 1 < chapters.Count ? chapters[at + 1].Start : float.MaxValue;
+            if (chapters.Count > 0 && at < 0) end = chapters[0].Start;
+            bool transcript = Record.kind == MediaRecordKinds.Audio && WordsOn && _cues.Count > 0;
+            if (at != _chapterShown)
+            {
+                _chapterShown = at;
+                string name = at >= 0 ? chapters[at].Label : "";
+                Panel.ShowChapter(at >= 0 && !transcript ? string.Format(AppWords.Get("md_chapter_of"), at + 1, chapters.Count, name) : "");
+                string title = at >= 0 ? string.Format(AppWords.Get("md_transcript_chapter"), at + 1) : AppWords.Get("md_transcript");
+                Panel.ShowTranscript(transcript, title, name, _cues.Where(c => c.Start >= start - 0.01f && c.Start < end).ToList());
+            }
+            if (!transcript) return;
+            int lit = -1;
+            var lines = _cues.Where(c => c.Start >= start - 0.01f && c.Start < end).ToList();
+            for (int i = 0; i < lines.Count; i++)
+                if (now >= lines[i].Start && now < lines[i].End) lit = i;
+            Panel.LightLine(lit);
+        }
+
+        // The sound plays on after the page: the Mini (or the floating video) shows it and brings the page back (MD-274, 287, 389)
+        private void Hold()
+        {
+            if (_media == null || Record == null) return;
+            int index = List.ToList().FindIndex(r => r.id == Record.id);
+            _media.Hold(new MediaService.Held { Record = Record, Line = _media.Line, Cover = Load(PosterOf(Record)), Index = index, Count = List.Count });
+        }
+
+        // The animations that play over this picture (MD-138): Animate plays the first at once, the panel lists them all
+        private void DrawAnimations()
+        {
+            if (Record == null || MediaKindsRule.KindOf(Record) == MediaRecordKinds.Animation) return;
+            _animations = (_media?.Records ?? new List<MediaRecord>()).Where(r => r != null && r.kind == MediaRecordKinds.Animation
+                && BaseOf(r) == Record.id).ToList();
+            if (_animations.Count == 0) return;
+            Animation = new AnimationOverlay();
+            Animation.Layer.AddToClassList(Block + "__overlay");
+            Stage.Add(Animation.Layer);
+            var thumb = Load(PictureOf(Record));
+            Panel.ShowAnimations(_animations.Select(a => (Name(a), AnimationLine(a, _time, _media?.Records), PlaceText.Visitor.Of(a.caption), thumb)).ToList());
+            Panel.AnimationTapped += PlayAnimation;
+            foreach (var slot in Slots) if (slot.name == "slot-" + CommonSlotsRule.Animate) slot.clicked += Animate;
+            MarkAnimations();
+        }
+
+        // An animation's base picture id (base.m, with or without m:, as CommonSlotsRule.AnimationsOver reads it)
+        private static string BaseOf(MediaRecord a)
+        {
+            string m = a.animation?.@base?.m ?? "";
+            return m.StartsWith("m:") ? m.Substring(2) : m;
+        }
+
+        // «0:20 · loops», «0:24 · plays once · 1 Nov 1755» (its date when it has one)
+        private static string AnimationLine(MediaRecord a, TimeRule time, IReadOnlyList<MediaRecord> records)
+        {
+            string length = AudioTimeRule.Format(a.length > 0f ? a.length : AnimationOverlay.DefaultLength);
+            bool loops = AnimationViewRule.Loops(a.animation?.loops ?? "", null);
+            string line = string.Format(AppWords.Get(loops ? "md_anim_loops" : "md_anim_once"), length);
+            string date = a.when != null && a.when.Count > 0 ? MediaWhenRule.HeadDate(a, time, records) : "";
+            return date == "" ? line : string.Format(AppWords.Get("md_line"), line, date);
+        }
+
+        // Animate (MD-559): the first plays over the same frame, the kind row swaps, the panel scrolls to the list (300 ms)
+        public void Animate()
+        {
+            var settings = _media?.Settings.animate;
+            var opened = AnimationViewRule.OnAnimate(_animations, (settings?.plays_first ?? MediaKitDefaults.On) != MediaKitDefaults.Off,
+                (settings?.scroll_to_list ?? MediaKitDefaults.On) != MediaKitDefaults.Off);
+            if (opened.Playing != "") PlayAnimation(_animations.FindIndex(a => a.id == opened.Playing));
+            foreach (var slot in Slots) if (slot.name == "slot-" + CommonSlotsRule.Animate) slot.Strong = opened.AnimateSelected;
+            if (opened.ScrollToList) Panel.Scroll.schedule.Execute(() => Panel.RevealAnimations(300));
+        }
+
+        // Play animation `index` over the picture (the row's key; the playing one's key pauses it)
+        public void PlayAnimation(int index)
+        {
+            if (index < 0 || index >= _animations.Count) return;
+            if (index == AnimationPlaying) { Animation.Toggle(); MarkAnimations(); return; }
+            AnimationPlaying = index;
+            Animation.Use(_animations[index]);
+            Animation.BuildRow(KindRow);
+            KindRow.style.display = DisplayStyle.Flex;
+            MarkAnimations();
+        }
+
+        private void Expand(int index)
+        {
+            if (index < 0 || index >= Panel.AnimationRows.Count) return;
+            Panel.AnimationRows[index].Expanded = !Panel.AnimationRows[index].Expanded;
+            MarkAnimations();
+        }
+
+        private void MarkAnimations() =>
+            Panel.MarkAnimation(AnimationPlaying, Animation != null && Animation.Record != null ? Animation.At / Animation.Length : -1f,
+                Animation == null || !Animation.Playing, PlayAnimation, Expand);
 
         private void DrawThenNow()
         {
@@ -180,6 +390,14 @@ namespace TileStories.Media
 
         private void DrawKinds()
         {
+            if (Playback != null)
+            {
+                Keys = TimeRows.Build(KindRow, TimeRows.Keys(Record, Speeds, Playback.Speed), KeyTapped);
+                KindRow.AddToClassList(Block + "__kinds--time");
+                KindRow.style.display = KindRow.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+                ShowTime();
+                return;
+            }
             foreach (var command in KindCommandsRule.Of(Record))
             {
                 if (command.Id == KindCommandsRule.SeeThrough)
@@ -256,8 +474,28 @@ namespace TileStories.Media
             Picture?.SeeThrough(amount);
         }
 
+        // Full's one row (md-23) with a time kind's keys: the labels show when they fit (1.2 Buttons > Labels, MD-585: When they fit),
+        // decided once each time Full opens, with the labels on
+        private void DecideLabels()
+        {
+            if (!IsFull || _labelsDecided) return;
+            float need = 0f;
+            foreach (var row in new[] { KindRow, BaseBar })
+                foreach (var child in row.Children())
+                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width))
+                        need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
+            float room = Commands.contentRect.width;
+            if (float.IsNaN(room) || room <= 0f) return;
+            _labelsDecided = true;
+            View.Root.EnableInClassList(Block + "--no-labels", need > room);
+        }
+
+        private bool _labelsDecided;
+
         private void ToggleFull()
         {
+            _labelsDecided = false;
+            View.Root.RemoveFromClassList(Block + "--no-labels");
             State.FullShownAt = IsFull ? -1f : Time.realtimeSinceStartup;
             ShowFull();
         }
@@ -269,6 +507,12 @@ namespace TileStories.Media
             // - the head floats over the picture in Full (drawn after the page), back in the flow above it otherwise
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
             foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full) s.Strong = IsFull;
+            // - a time kind's Full is one row of eight (md-23): its discs a size down
+            bool tight = IsFull && Playback != null;
+            foreach (var key in Keys)
+                if (key.Value is TsIconButton disc) disc.Size = key.Key == KindCommandsRule.Play ? (tight ? "m" : "l") : tight ? "s" : "m";
+                else if (key.Value is TsButton pill) pill.Size = "s";
+            foreach (var slot in Slots) slot.Size = tight ? "s" : "m";
             Bare = false;
             View.Root.RemoveFromClassList(Block + "--bare");
             Fit();
@@ -288,6 +532,8 @@ namespace TileStories.Media
             _lastTick = now;
             SeeThrough?.Tick(dt);
             Soon?.Tick(dt);
+            if (Playback != null) ShowTime(dt);
+            if (Animation != null && Animation.Playing) { Animation.Tick(dt); MarkAnimations(); }
             if (IsFull) Step(false);
         }
 
@@ -312,6 +558,9 @@ namespace TileStories.Media
             if (IsFull) Picture?.Cover(w, tallest);
             else Picture?.Fit(w, tallest);
             ThenNow?.Fit(w, tallest);
+            if (IsFull) { Video?.Cover(w, tallest); Audio?.Cover(w, tallest); }
+            else { Video?.Fit(w, tallest); Audio?.Fit(w, tallest); }
+            if (IsFull && Playback != null && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
         }
 
         // The head's second line: the path when it has one, else the kind and date; the panel says the kind and date under a path
@@ -319,16 +568,31 @@ namespace TileStories.Media
         {
             bool path = View.Bar.PathText != "";
             HeadLine.style.display = path ? DisplayStyle.None : DisplayStyle.Flex;
-            Panel.ShowWords(Record, path ? FirstLine(Record, _time, _media?.Records) : "");
+            Panel.ShowWords(Record, path ? LineOf() : "");
         }
 
         private int _fitTries;
 
         private void Restyled(CustomStyleResolvedEvent _) => Fit();
 
+        // The first line (MediaWhenRule.HeadDate already ends a video's or an audio's with its length: «Video · today · 0:55», md-03)
+        private string LineOf() => FirstLine(Record, _time, _media?.Records);
+
         private void Leave()
         {
             _clock.Pause();
+            if (Playback != null)
+            {
+                Playback.Changed -= ShowTime;
+                if (Playback.Playing)
+                {
+                    if (Playback.IsVideo && _media?.Settings.item.leaving == FloatingVideo.Option && View.Root.parent != null)
+                        FloatingVideo.Show(View.Root.parent, _videoOwner, _media, Load(PosterOf(Record)));
+                }
+                Playback.Dispose();
+            }
+            if (_loop != null) _videoOwner?.StopLoop(_loop);
+            Animation?.Stop();
             View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
             View.Root.RemoveFromClassList(Block + "--full");
             View.Root.RemoveFromClassList(Block + "--bare");
@@ -341,6 +605,10 @@ namespace TileStories.Media
 
         // A year tag: a date, or Today for today's (none: today's too, a then and now's now is the present)
         private static string Year(string date) => date == "" || date == MediaWhenRule.Today ? AppWords.Get("md_today") : date;
+
+        // A video's poster: its preview, else its first picture ("" none: the frame stays dark until the first frame)
+        private static string PosterOf(MediaRecord r) =>
+            !string.IsNullOrEmpty(r.preview?.image) ? r.preview.image : r.picture != null && r.picture.Count > 0 ? r.picture[0] : "";
 
         private static string PictureOf(MediaRecord r) =>
             !string.IsNullOrEmpty(r.preview?.image) ? r.preview.image : r.picture != null && r.picture.Count > 0 ? r.picture[0] : r.file;

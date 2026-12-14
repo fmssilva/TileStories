@@ -66,6 +66,12 @@ namespace TileStories.Media
             set => _player.isLooping = value;
         }
 
+        public float Speed
+        {
+            get => _player.playbackSpeed;
+            set => _player.playbackSpeed = value > 0f ? value : 1f;
+        }
+
         public void Load(VideoClip clip)
         {
             _player.Stop();

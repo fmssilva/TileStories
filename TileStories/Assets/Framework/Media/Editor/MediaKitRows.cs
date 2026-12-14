@@ -75,6 +75,8 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "item-point-label")] private static void WallPointLabel(EditorPartContext c, EditorIndex.Row r) => PointLabel(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-full-controls")] private static void AppFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.App);
         [EditorRow(WallChanges + "item-full-controls")] private static void WallFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "item-captions")] private static void AppCaptions(EditorPartContext c, EditorIndex.Row r) => Captions(c, r, Level.App);
+        [EditorRow(AppPrefix + "item-speeds")] private static void AppSpeeds(EditorPartContext c, EditorIndex.Row r) => Speeds(c, r, Level.App);
         [EditorRow(AppPrefix + "animate-plays-first")] private static void AppPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.App);
         [EditorRow(WallChanges + "animate-plays-first")] private static void WallPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.Wall);
         [EditorRow(AppPrefix + "animate-scrolls-to-list")] private static void AppScrolls(EditorPartContext c, EditorIndex.Row r) => ScrollsToList(c, r, Level.App);
@@ -97,6 +99,12 @@ namespace TileStories.Editor
 
         private static void PointLabel(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "item.point_label", s => s.item.point_label, (s, v) => s.item.point_label = v, r => r.item.point_label);
+
+        private static void Captions(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "item.captions", s => s.item.captions, (s, v) => s.item.captions = v, r => r.item.captions);
+
+        private static void Speeds(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "item.speeds", s => s.item.speeds, (s, v) => s.item.speeds = v, r => r.item.speeds);
 
         private static void PlaysFirst(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "animate.plays_first", s => s.animate.plays_first, (s, v) => s.animate.plays_first = v, r => r.animate.plays_first);

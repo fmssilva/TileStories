@@ -41,6 +41,11 @@
 .ts-mini__sub { font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); padding: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ts-mini__controls { flex-direction: row; flex-shrink: 0; align-items: center; }
 .ts-mini__end { flex-shrink: 0; margin: 0; }
+/* row 1's foot: a face's line under the row (a Media item's time bar, its chapter marks) */
+.ts-mini__foot { padding: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); }
+/* the cover's kind mark (a Media item: headphones for an audio, play for a video) on the picture's corner */
+.ts-mini__pic { justify-content: flex-end; align-items: flex-start; background-color: var(--ts-surface-2); }
+.ts-mini__mark { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-glass-panel); color: var(--ts-ink); }
 .ts-mini__caption {
     font-size: var(--ts-size-caption);
     color: var(--ts-ink);

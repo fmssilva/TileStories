@@ -4014,6 +4014,54 @@
             "step": 0.5,
             "unit": "s"
            }
+          },
+          {
+           "id": "app.design-system.media-kit.item-captions",
+           "name": "Captions at start",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.captions",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "A video with captions opens with them on (CC lit) or off; the visitor's CC tap changes it for that video. Empty: On.",
+           "mark": "new (MD-10, U-MD7b)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.item-speeds",
+           "name": "Speeds",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.item.speeds",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "The speeds the 1x button steps through on a video or audio item: the narration set, a wider set, or Off (no 1x button). Empty: Narration.",
+           "mark": "new (MD-73, U-MD7b)",
+           "options": [
+            {
+             "key": "narration",
+             "name": "Narration"
+            },
+            {
+             "key": "wide",
+             "name": "Wide"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
           }
          ]
         },
@@ -19776,9 +19824,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 937,
+  "rows": 939,
   "rowsAddedFromLog": 96,
-  "decided": 833,
+  "decided": 835,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

@@ -21,6 +21,8 @@ namespace TileStories.Media
         // No sound (a header loop)
         bool Muted { get; set; }
         bool Looping { get; set; }
+        // How fast the clip plays (1 = its own pace)
+        float Speed { get; set; }
         // Make `clip` the loaded clip, at its start, not playing
         void Load(VideoClip clip);
         void Play();
