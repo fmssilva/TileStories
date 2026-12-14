@@ -30,6 +30,8 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**.
 4. On wake: `get_test_job` once. (`editor/state` reads don't nudge.)
 - "Background" only if both `TestRunBoundary` lines say `(Unity behind)`; "(in front)" = green but proves nothing about focus.
+- While a run goes, edit only outside `Assets/` (a saved `.cs` recompiles when a Live test enters Play Mode → "Unexpected assembly reload", run lost).
+- Full EditMode: confirm the end with `get_test_job` once; a Live test's `[TestRun] ended` mid-run is not the run's end.
 
 ## 4. After
 - **Copy `TestResults.xml`** to the scratchpad now (all failures; job shows 25; next run overwrites). Per-fixture times: `TestEvidence/Harness/fixture_times.csv`.
