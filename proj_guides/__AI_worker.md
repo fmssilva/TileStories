@@ -129,17 +129,8 @@ Look reference: `proj_guides/domains/detail-card/screens/` for the ✕ ink and s
 TEST PLAN: each touched fixture alone, then the PlayMode half whole with no other lane active (flake check). Stop when: the table is all green/out. Out: Panorama content, new features.
 Model: Opus. Report extras: per row, the verdict and the commit; the PlayMode-half time.
 
-### `MD-L4 · Média + card · plans (lead, no Unity)`
-Goal: go-plans for the next blocks, so Unity never waits: (1) refresh `U-MD12_go.md` with the MD-Q answers (media.md line «Arq 14 dez», provisional: MD-602 1+2, MD-605 optional short_name, MD-597 lightbox until U-MD4b); (2) `U-MD9b_go.md` Animate skin (colour md-14 rgb(147,50,34), MD-255/263/267/357); (3) `U-MD5b_go.md` Timeline skin, its step 1 = dated draft media records for the LivingRoom + Castelo (data only, `when` per TimeTag; the todo's U-MD5b view notes); (4) `U-DC28_go.md` card skin round from `domains/detail-card/_todo.md` (dc-03 hero runs under the guide panel and «SEE IT AS» to the tile strip as in the mockup, DC-04 «SEE IT AS», the head-row title per AP1c, U-FX2 strips to the edges). Each go-plan per the U-MD template: whole decision history read (not only the final doc), «existe: <dono>» per step, exact look-reference print paths, side-by-side sheet list, TEST PLAN. Replaces: nothing.
-Packet: `plans/U-MD/*`, `domains/{media,detail-card}/_todo.md`. Decisions: `decisions/media.md`, `detail-card.md`, `navbar.md`.
-Look reference: `proj_guides/domains/{media,detail-card}/screens/` + the prints each todo line names. Editor nodes: per block.
-TEST PLAN: none (plans). Stop when: the 4 go-plans + ledger rows are written. Out: Unity, Assets/.
-Model: Opus. Report extras: per go-plan, the gates still open.
-
-### `U-MD9a · Média · Unity block (Animate engine)`
-Goal: the Animate engine per `plans/U-MD/U-MD9a_go.md` (MD-575/576): `AnimateSetSource`, `AnimateGroupRule`, `OverTheWallRule`, the `animate` card family (order 32), kit rows. Media animations reuse Wall Life looks and uses (MD-328); a new look goes to the central Wall Life library. Starts after T-FULL frees Unity. Replaces: nothing.
-Packet: `plans/U-MD/U-MD9.md` + `U-MD9a_go.md`. Decisions: `decisions/media.md` (every ID in the go-plan ticked).
-Look reference: none (engine). Editor nodes: per the go-plan.
-TEST PLAN: per the go-plan (EditMode rule tests + a planted break seen red; reader tests for new rows). Stop when: green + committed. Out: the Animate skin (U-MD9b).
-Model: Sonnet. Report extras: test counts read from the XML.
-
+### `MD-L5 · Média · plans (lead, no Unity)`
+Goal: `U-MD4b_go.md` (gallery skin: MD-565 gate, «Explore all» MD-597, the gallery landings, MD-107/120/134/147/168/184/185/388/322/323/337/340; eras port done fea7f31) in the same go-plan form as MD-L4, with exact look-reference prints and the sheet list. DC-331 = (a) terms of kind `interest` (Architect, provisional; dev reviews 10:00): write it into U-DC29 part 2. Replaces: nothing.
+Packet: `plans/U-MD/U-MD4.md`. Decisions: `decisions/media.md`. Look reference: `proj_guides/domains/media/screens/`.
+TEST PLAN: none (plans). Stop when: the go-plan + ledger row are committed. Out: Unity.
+Model: Opus. Report extras: gates still open.
