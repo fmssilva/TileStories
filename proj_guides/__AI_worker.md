@@ -128,10 +128,10 @@ Packet: none. Decisions: only those a red quotes. Look reference: none.
 TEST PLAN: FULL, nothing else. Stop when: every red triaged. Out: any fix.
 Model: Sonnet. Report extras: totals and times per suite; the red table; the slowest 10 fixtures; flakes.
 
-### `MD-Q · Média + card · study (morning decision sheet)`
-Goal: one decision sheet for the developer covering every open «[developer]» question in `domains/media/_todo.md` and `domains/detail-card/_todo.md`: Best of 1+2 vs 1+3 (MD-602), short_name (MD-605), Selected ✓ (MD-607), «Explore all N» (MD-597), mini-plan tile (MD-617), inline 360 at 90° (MD-620), parts palette (MD-612), Animate family colour, inner-line top line (MD-483 vs md-22), Roomy head, Playful Segmented with counts, card strips to the screen edges (U-FX2). For each: one image showing the options side by side (existing mockup prints + the Unity prints already in TestEvidence/scratchpad; make a new mockup only where an option has no picture, Premium light phone, in the design-study style), the question in one plain line, the options, the recommendation first. Nothing in Assets/, no Unity. Replaces: nothing.
-Packet: none. Decisions: the IDs above in `decisions/media.md` + `detail-card.md`; the two todos.
-Look reference: `proj_guides/domains/{media,detail-card}/screens/`; the prints named in the todos.
-Output: `proj_guides/_4.2_TileStories_Lab/design_review/md_q/` — `q01_*.jpg` … + `index.html` section in the Média doc's existing style (Architect publishes it). Stop when: every question has its image + options + rec.
-Model: Sonnet. Report extras: the list of questions with recommendation.
+### `MD-L4 · Média + card · plans (lead, no Unity)`
+Goal: go-plans for the next blocks, so Unity never waits: (1) refresh `U-MD12_go.md` with the MD-Q answers (media.md line «Arq 14 dez», provisional: MD-602 1+2, MD-605 optional short_name, MD-597 lightbox until U-MD4b); (2) `U-MD9b_go.md` Animate skin (colour md-14 rgb(147,50,34), MD-255/263/267/357); (3) `U-MD5b_go.md` Timeline skin, its step 1 = dated draft media records for the LivingRoom + Castelo (data only, `when` per TimeTag; the todo's U-MD5b view notes); (4) `U-DC28_go.md` card skin round from `domains/detail-card/_todo.md` (dc-03 hero runs under the guide panel and «SEE IT AS» to the tile strip as in the mockup, DC-04 «SEE IT AS», the head-row title per AP1c, U-FX2 strips to the edges). Each go-plan per the U-MD template: whole decision history read (not only the final doc), «existe: <dono>» per step, exact look-reference print paths, side-by-side sheet list, TEST PLAN. Replaces: nothing.
+Packet: `plans/U-MD/*`, `domains/{media,detail-card}/_todo.md`. Decisions: `decisions/media.md`, `detail-card.md`, `navbar.md`.
+Look reference: `proj_guides/domains/{media,detail-card}/screens/` + the prints each todo line names. Editor nodes: per block.
+TEST PLAN: none (plans). Stop when: the 4 go-plans + ledger rows are written. Out: Unity, Assets/.
+Model: Opus. Report extras: per go-plan, the gates still open.
 
