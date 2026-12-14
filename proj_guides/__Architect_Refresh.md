@@ -91,7 +91,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 Atualizado: 14 dez, tarde.
 ### 10.0 EM CURSO AGORA (ler primeiro depois de compactar)
 - **Unity:** U-FX6 ✓ 5f1959f. U-MD12 em STEP 1 (plano → GO → «lock free»). Fila: U-MD9b p1 → U-MD4b p1/p2 (+MD-649/650/667) → U-MD5b → U-MD9b p2 → U-DC29 p1 → U-DC27.
-- **A correr também:** DA1 (onde vivem os dados: App vs parede; sem navegador). Fila Unity: U-FX7 (tap da barra) depois do U-MD12.
+- **DA1 publicado:** https://claude.ai/artifact/We52V14TBiR7Sc825TvoMA (slug f006057f-35d4-468c-a843-677e39feba31; DH-01..15; 🔔 Q1 regra B AppData, Q2 voz por app). Blocos DA1-1/DA1-2 depois do U-FX7. Fila Unity: U-FX7 (tap da barra) depois do U-MD12.
 - **Estudos a correr (≤ 2 navegadores):** GU1b (merge GU1 × decisões DC; DC-352..358; publicar em DC3) · ST1 Settings & You (MD-668; página nova st1_settings.html para publicar).
 - **Cada bloco de aspeto:** publicar as folhas maqueta|Unity no doc MD2 numa secção «Revisão Unity»; decidir pela maqueta sem parar; marcar o provisório.
 - **🔔 ao dev:** MD21 (MD-402 lembrar ecrã/parede; MD-484 cantos dourados só do Guia; capa de vídeo 0:05; retomar no tour 3D, não no 360) · U-FX6 Q-A (tap real da barra) e Q-B (grupo de voz por parede, rec. (a)).
