@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>ST1 · Definições e Tu — um só domínio</title>
+<meta name="claude:search" content="Estudo em português do domínio global Definições e Tu da app TileStories: inventário de todas as definições do visitante, definições contra filtros, painéis de definições por página com «All settings», a página inteira das Definições em dois níveis, o Tu, contagens por painel e as quatro dimensões.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:16px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:16px;flex-wrap:wrap}.pics img{width:200px;border-radius:12px;display:block}
+.wide img{width:100%;max-width:1100px;border-radius:12px}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:8px;max-width:210px}
+.mk-new img{outline:4px solid #1f9d55;outline-offset:3px}.mk-seen img{outline:4px solid #3b3b3b;outline-offset:3px}
+.t{font-size:11px;padding:2px 6px;border-radius:6px;color:#fff;white-space:nowrap}
+.t-new{background:#1f9d55}.t-seen{background:#3b3b3b}.t-rec{background:#1f6f43}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.ids{font-size:12.5px;color:#5a5246;margin-top:8px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{border:1px solid #e3dccd;padding:5px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.bell{background:#fff7e0;border-left:4px solid #d99a00;border-radius:8px;padding:10px 14px;margin:10px 0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+code{font-size:12.5px}
+</style></head><body><main>
+<h1>ST1 · Definições e Tu — um só domínio</h1>
+<p class="lead">Junta todas as definições do visitante (entrada, ⚙ do ecrã RA, Tu, as escolhas de vista MD-643/651, o ⚙ do Guia DC-334/343) num só domínio global. Decide: definição vs filtro · o ⚙ de cada página mostra as definições dessa página, sempre com «All settings ›» · a página inteira das Definições · o Tu · nunca demasiadas de uma vez. Telemóvel ao alto · Premium claro · EN · M · peças da tab App (sheet, segmented, switch, list, chip, icon button) injetadas numa cópia limpa do Lab. ~12 min. Decisões novas: SE-10..SE-25.</p>
+<div class="legend"><span><span class="t t-new">verde</span> decide agora</span><span><span class="t t-seen">cinzento</span> Visto = já decidido</span><span><span class="t t-rec">RECOMENDADO</span> a opção por omissão</span></div>
+
+<h2>0 · O que existe hoje (inventário)</h2>
+<ul>
+<li><b>Lab:</b> as Definições são uma só lista longa: <b>35 controlos</b> em 7 áreas (O guia sozinho tem 11). O ⚙ do ecrã RA abre essa lista inteira. As escolhas vivem em 5 sítios (<code>P.profile</code>, <code>P.prefs</code>, <code>P.vis</code>, <code>P.guide</code>, <code>P.gdVisitor.prefs</code>).</li>
+<li><b>Unity:</b> o perfil do visitante está feito (<code>VisitorProfile</code> + <code>ProfileService</code>, uma fatia JSON por dono; «New visitor» = <code>VisitorReset</code>). <b>Ainda não há</b> vista Definições nem Tu: só as áreas registadas (<code>SettingsScreenSettings.areas</code>), as palavras, o <code>DownloadsView</code> e as perguntas da entrada (<code>ChooseView</code>).</li>
+</ul>
+<div class="scr"><div class="pics">
+<figure class="mk-seen"><img src="st1s/st1_00a_today_ar.jpg"><figcaption><span class="t t-seen">hoje</span> Ecrã RA: ⚙ = definições · ⚌ na pesquisa = filtros (AR-05).</figcaption></figure>
+<figure class="mk-seen"><img src="st1s/st1_00b_today_settings.jpg"><figcaption><span class="t t-seen">hoje</span> O ⚙ abre a lista inteira (Your visit em cima).</figcaption></figure>
+<figure class="mk-seen"><img src="st1s/st1_00c_today_settings_mid.jpg"><figcaption><span class="t t-seen">hoje</span> A meio: Downloads e O guia (11 linhas). ~7 ecrãs de rolar.</figcaption></figure>
+<figure class="mk-seen"><img src="st1s/st1_00d_today_you.jpg"><figcaption><span class="t t-seen">Visto · V3</span> Tu: fichas (Expert · Normal · Premium) que abrem as Definições.</figcaption></figure>
+</div></div>
+<table>
+<tr><th>#</th><th>Definição (palavras do visitante)</th><th>Dono (Lab / Unity)</th><th>Onde aparece hoje</th><th>Guardada (Unity)</th><th>Omissão</th><th>Tipo · útil?</th><th>Casa recomendada</th></tr>
+<tr><td>1</td><td>Style (Premium / Playful)</td><td><code>P.profile.theme</code> / <code>VisitorProfile.theme</code></td><td>entrada, Definições</td><td>fatia profile</td><td>o tema da parede</td><td>definição · sim</td><td>Look and reading</td></tr>
+<tr><td>2</td><td>Light or dark</td><td><code>.mode</code></td><td>entrada, ação rápida, Definições</td><td>profile</td><td>o do telemóvel</td><td>definição · sim</td><td>Look and reading</td></tr>
+<tr><td>3</td><td>Text size</td><td><code>.text</code></td><td>entrada, ação rápida, Definições</td><td>profile</td><td>o do telemóvel</td><td>definição · sim (nunca escondida)</td><td>Look and reading</td></tr>
+<tr><td>4</td><td>Language</td><td><code>.lang</code></td><td>entrada, ficha da entrada, ação, Definições</td><td>profile</td><td>«Opens in» da parede</td><td>definição · sim (2+ línguas)</td><td>Look and reading</td></tr>
+<tr><td>5</td><td>How I talk (Fun / Expert)</td><td><code>.audience</code></td><td>entrada, cartão, Definições, ⚙ Guia</td><td>profile</td><td>expert</td><td>definição · sim</td><td>Your guide</td></tr>
+<tr><td>6</td><td>How deep (Quick / Normal / Deep)</td><td><code>.length</code> (Lab «classic»)</td><td>entrada, pergunta no tour, Definições, ⚙ Guia</td><td>profile</td><td>normal</td><td>definição · sim</td><td>Your guide</td></tr>
+<tr><td>7</td><td>What you like</td><td><code>.interests[]</code></td><td>entrada/tour, Definições, ⚙ Guia</td><td>profile (sem escritor no Unity)</td><td>tudo</td><td>definição · sim</td><td>Your guide</td></tr>
+<tr><td>8</td><td>What I include</td><td><code>VisitorProfile.include[]</code> (DC-344, novo)</td><td>⚙ Guia</td><td>profile</td><td>tudo</td><td>definição · sim</td><td>Your guide</td></tr>
+<tr><td>9</td><td>Exploring together?</td><td><code>P.profile.together</code> (só Lab)</td><td>Definições › Your visit</td><td>—</td><td>não</td><td>definição · <b>drop?</b></td><td>Your visit (se ficar)</td></tr>
+<tr><td>10</td><td>Reduce motion</td><td><code>.motion</code></td><td>Definições (Lab)</td><td>profile</td><td>o do telemóvel</td><td>definição · sim (nunca escondida)</td><td>Sound and motion</td></tr>
+<tr><td>11</td><td>Sounds</td><td><code>P.vis.sounds</code> / <code>UiCueService</code></td><td>Definições</td><td>prefs <code>visitor.sounds</code></td><td>on</td><td>definição · sim</td><td>Sound and motion</td></tr>
+<tr><td>12</td><td>Vibration</td><td><code>P.vis.vibration</code> / <code>UiCueService</code></td><td>Definições</td><td>prefs <code>visitor.vibration</code></td><td>on</td><td>definição · sim</td><td>Sound and motion</td></tr>
+<tr><td>13</td><td>Sound of the place</td><td><code>P.vis.ambience</code> (só Lab)</td><td>Definições</td><td>—</td><td>on</td><td>definição · sim</td><td>Sound and motion › por baixo de Sounds</td></tr>
+<tr><td>14</td><td>Names on the wall · Arrows off screen · Life on the tiles</td><td><code>P.prefs.labels/pointers/life</code> (só Lab)</td><td>Definições</td><td>—</td><td>on</td><td>definição · sim</td><td>On the wall (⚙ do ecrã RA)</td></tr>
+<tr><td>15</td><td>Wall mini-map (Auto / Always / Off)</td><td><code>P.prefs.minimap</code> (só Lab)</td><td>Definições</td><td>—</td><td>auto</td><td>definição · sim</td><td>On the wall (⚙ do ecrã RA)</td></tr>
+<tr><td>16</td><td>The wall's photo, not the camera</td><td><code>P.prefs.arOff</code> (só Lab)</td><td>Definições › On the wall (AR-21)</td><td>—</td><td>câmara</td><td>definição · sim</td><td>On the wall</td></tr>
+<tr><td>17</td><td>Azu's place (button / left / right)</td><td><code>P.prefs.azuHome</code> (só Lab)</td><td>Botão do Guia</td><td>—</td><td>—</td><td>definição · <b>drop?</b></td><td>—</td></tr>
+<tr><td>18</td><td>Voice · Speed (do Guia)</td><td><code>P.guide.voice/speed</code> / <code>VisitorVoice</code> (sem chave)</td><td>Definições › O guia</td><td>—</td><td>a do autor</td><td>definição · sim</td><td>Your guide (Speed em More)</td></tr>
+<tr><td>19</td><td>Captions</td><td><code>P.guide.captions</code> + CC da Média (MD-591/654)</td><td>Definições › O guia; CC no item</td><td>— (MD-654: prefs)</td><td>on</td><td>definição · sim · <b>uma só</b></td><td>Sound and motion</td></tr>
+<tr><td>20</td><td>Music + volume</td><td><code>P.guide.music</code></td><td>Definições › O guia</td><td>—</td><td>a do autor</td><td>definição · pouco usada</td><td>Your guide › More</td></tr>
+<tr><td>21</td><td>Mascot on / off</td><td><code>P.guide.mascot</code> / <code>ts.guide.mascot</code></td><td>Definições › O guia</td><td>fatia guide</td><td>escondida</td><td>definição · só se a parede deixar</td><td>Your guide › More</td></tr>
+<tr><td>22</td><td>Tips · Tips stay until I tap them</td><td><code>P.gdVisitor.prefs</code></td><td>Definições › O guia</td><td>guidance</td><td>all · off</td><td>Tips sim · «stay» <b>drop?</b></td><td>Your guide</td></tr>
+<tr><td>23</td><td>Games on the tour · Quiz along · Suggestions</td><td><code>P.gdVisitor.prefs.games</code>, <code>P.prefs.rallyAlong/suggest</code></td><td>Definições › O guia</td><td>—</td><td>on · off · visit</td><td>definição · pouco usada</td><td>Your guide › More</td></tr>
+<tr><td>24</td><td>Maps app</td><td><code>P.prefs.maps</code> (só Lab)</td><td>Definições › Your visit</td><td>—</td><td>ask</td><td>definição · sim</td><td>Your visit</td></tr>
+<tr><td>25</td><td>Downloads (the visit pack)</td><td><code>P.packs</code> / <code>PackService</code> + <code>DownloadsView</code></td><td>Definições › Downloads</td><td>packs (fica no New visitor)</td><td>não</td><td>ação + estado · sim</td><td>Your visit</td></tr>
+<tr><td>26</td><td>Escolhas de vista: Media opens, Plan in 360°, CC, Speed, colunas, lista/mapa, giroscópio</td><td>MD-651..654: registo <code>visitor.view.*</code> (Find já grava; <code>place.last</code> passa a gravado)</td><td>cada uma no seu ecrã (MD-652)</td><td>prefs</td><td>a da app</td><td>escolha lembrada · sim</td><td>no seu ecrã + Your visit › How you like to view (só leitura)</td></tr>
+<tr><td>27</td><td>Ações: See the welcome again · Show tips and questions again · Privacy · About · How to use the card · New visitor · código da sessão</td><td>Lab Help and about; Unity <code>VisitorReset</code> só em dev</td><td>Definições</td><td>—</td><td>—</td><td>ação · sim</td><td>Help and about</td></tr>
+<tr><td>28</td><td>Memórias (não definições): resume (MD-662), told[] (DC-347), My list, recentes, consent</td><td>as suas fatias</td><td>no sítio / 7.5 só leitura</td><td>as suas fatias</td><td>—</td><td>memória · não é definição</td><td>Help › What the app remembers (Editor)</td></tr>
+</table>
+<p class="ids">Fontes: Lab <code>phone/settings.js:61-96</code>, <code>screen/you.js</code>, <code>screen/choose.js</code>, <code>core/slices.js</code>; Unity <code>Services/Runtime/Records/VisitorProfile.cs</code>, <code>AppShell/Runtime/Data/AppShellSettings.cs:70-81</code>, <code>Services/Runtime/Saves/VisitorReset.cs</code>; Editor 1.3.3. Contagem medida no Lab: Your visit 5 · Look and reading 4 · On the wall 5 · Sound and motion 4 · Downloads 1 · The guide 11 · Help 5 = 35.</p>
+
+<h2>1 · Definição vs filtro · Versão recomendada</h2>
+<ul>
+<li><b>Definição</b> = como a app se comporta; fica gravada e vale em todo o lado até a mudares (⚙, roda dentada).</li>
+<li><b>Filtro</b> = o que vejo agora nesta página; nunca passa desta visita à página (⚌, sliders). Ex.: tipos e «When» da Média, categorias da pesquisa.</li>
+<li><b>Escolha lembrada</b> (MD-651/652) = um botão no seu ecrã (CC, Plan, Ecrã ‖ Parede) que grava a escolha: é uma definição tocada no sítio, e o ⚙ da página mostra-a.</li>
+<li>Nunca na mesma folha. Ícones com o significado conhecido (30 §3.4; a guia Android acaba com «filters are contextual to the current content»).</li>
+</ul>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="st1s/st1_03_media_sheet.jpg"><figcaption><span class="t t-rec">RECOMENDADO</span> Opção A · Dois botões, duas casas: ⚌ «All · 12» filtra; ⚙ abre «Media» (Captions · Speed · Media opens) + «All settings ›».</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_03b_media_mixed.jpg"><figcaption>Opção B · Uma folha com «Show now · this page» por cima e «Always · every place» por baixo. Só onde há um único botão (ex.: linha de comandos do 360).</figcaption></figure>
+</div></div>
+<h3>Decisões a confirmar</h3>
+<ul><li>Definição vs filtro → <b>Recomendado: A</b> (um ícone, um significado; B só como exceção escrita, quando a página tem um só botão).</li></ul>
+
+<h2>2 · O ⚙ de cada página · Versão recomendada</h2>
+<ul>
+<li>Cada ⚙ abre <b>as definições da página onde estás</b>, no máximo 5 linhas, e acaba sempre com <b>«All settings ›»</b>.</li>
+<li>Peça nova na tab App: <b>«Page settings sheet»</b> (1.2.4) = o Sheet da tab App, painel sólido, título = o nome da área, ⌄ fecha, teto DC-342 (o topo nunca acima de 40 % do ecrã: RA 43 %, Média 47 %).</li>
+<li>Ecrã RA ⚙ → <b>On the wall</b>: Names · Arrows · Life on the tiles · Wall mini-map (Q2). A foto da parede fica em Definições › On the wall (AR-21).</li>
+<li>Guia ⚙ → <b>Your guide</b> (DC-343, como está) + «All settings ›».</li>
+<li>Média ⚙ → <b>Media</b>: Captions · Speed · Media opens. O ⚙ fica no fim da linha Grid | Timeline, como o ⚙ do DC-343 no fim do «TRY ASKING».</li>
+</ul>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="st1s/st1_01_ar_sheet.jpg"><figcaption><span class="t t-rec">RECOMENDADO</span> Opção A · Folha da página: ⚙ do ecrã RA = «On the wall», 4 linhas, a parede à vista.</figcaption></figure>
+<figure class="mk-seen"><img src="st1s/st1_02_guide_sheet.jpg"><figcaption><span class="t t-seen">Visto · DC-343</span> ⚙ do Guia = «Your guide»; só ganha «All settings ›» no pé.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_03_media_sheet.jpg"><figcaption><span class="t t-rec">RECOMENDADO</span> ⚙ da Média = «Media», 3 linhas.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_01b_ar_popover.jpg"><figcaption>Opção B · Menu pequeno junto ao ⚙. Porque não: tapa o topo da parede; Mini-map e a foto precisam de um 2.º toque; longe do polegar.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_00b_today_settings.jpg"><figcaption>Opção C · ⚙ abre as Definições inteiras (hoje). Porque não: perde a parede e o sítio (o mesmo motivo do DC-343 B); 35 linhas para mudar uma.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_03c_media_header_gear.jpg"><figcaption>Média · Opção B · ⚙ na cabeça da página. Porque não: a cabeça já tem ✕ · título · Na parede · ⌄; o título perde espaço.</figcaption></figure>
+</div></div>
+<h3>Decisões a confirmar</h3>
+<ul>
+<li>Forma do ⚙ da página → <b>Recomendado: A, folha da página</b> (a parede fica à vista, linhas grandes, um toque por escolha).</li>
+<li>⚙ da Média → <b>Recomendado: no fim da linha Grid | Timeline</b> (o mesmo sítio que o ⚙ do cartão em repouso).</li>
+<li>Linhas do ⚙ RA → <b>Recomendado: as 4 da parede</b>; claro/escuro e tamanho do texto ficam nas ações rápidas que já existem.</li>
+</ul>
+
+<h2>3 · As Definições inteiras · Versão recomendada</h2>
+<ul>
+<li><b>Dois níveis:</b> uma vista geral com 6 áreas, e cada área com os seus valores numa linha (guia Android: 15 ou mais definições → sub-ecrãs; NN/g: mais de 2 níveis perde o visitante).</li>
+<li>Áreas, por ordem: <b>Your guide · Look and reading · Sound and motion · On the wall · Your visit · Help and about</b>. A área tem o mesmo nome da folha da página que a abre.</li>
+<li><b>Uma só casa por campo do perfil:</b> profundidade, interesses, público e «include» passam para Your guide (as linhas do DC-343). Your visit deixa de os repetir.</li>
+<li><b>Your visit</b> = Downloads (deixa de ser área própria) · Maps app · «How you like to view» (MD-653, só leitura) + «Back to how the app starts».</li>
+<li><b>Sound and motion:</b> Sounds com «Sound of the place» por baixo (Q5) · Vibration · <b>Captions</b> = uma só preferência para vídeos, áudio e o Guia (Q3) · Reduce motion.</li>
+<li>Your guide = 6 linhas + <b>More</b> (Speed, Music, Games, Quiz, Suggestions, Mascot). «Show me tips and questions again» passa para Help and about. O pé mantém a linha da sessão (SU-01).</li>
+</ul>
+<div class="scr"><div class="pics">
+<figure class="mk-new"><img src="st1s/st1_04_settings_overview.jpg"><figcaption><span class="t t-rec">RECOMENDADO</span> Opção A · Vista geral, 6 áreas com os valores.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_04b_area_guide.jpg"><figcaption>A · Your guide: as linhas do DC-343 + Voice + Tips + More.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_04d_area_sound.jpg"><figcaption>A · Sound and motion: Sound of the place por baixo de Sounds; Captions uma só.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_04c_area_visit.jpg"><figcaption>A · Your visit: Downloads, Maps app, How you like to view (MD-653), «Exploring together?» marcado <b>drop?</b>.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_00c_today_settings_mid.jpg"><figcaption>Opção B · Uma lista longa com títulos (hoje). Porque não: 35 linhas, ~7 ecrãs; o visitante não encontra uma escolha.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_04e_settings_search.jpg"><figcaption>Opção C · Pesquisa por cima. Porque não: com ~30 linhas em 2 níveis não é preciso (a guia Android só a pede em hierarquias fundas); é mais um campo de texto.</figcaption></figure>
+</div></div>
+<h3>Contagens por painel (nunca demais)</h3>
+<table><tr><th>Painel</th><th>Hoje</th><th>Recomendado</th><th>Teto</th></tr>
+<tr><td>⚙ ecrã RA (On the wall)</td><td>35 (a lista inteira)</td><td>4 + All settings</td><td>5</td></tr>
+<tr><td>⚙ Guia (Your guide, DC-343)</td><td>4</td><td>4 + All settings</td><td>5</td></tr>
+<tr><td>⚙ Média</td><td>—</td><td>3 + All settings</td><td>5</td></tr>
+<tr><td>Definições · vista geral</td><td>7 áreas numa lista</td><td>6 áreas</td><td>7</td></tr>
+<tr><td>Your guide</td><td>11 (O guia)</td><td>6 + More (6)</td><td>6 + More</td></tr>
+<tr><td>Look and reading · Sound and motion · On the wall</td><td>4 · 4 · 5</td><td>4 · 5 · 5</td><td>6</td></tr>
+<tr><td>Your visit · Help and about</td><td>5 · 5</td><td>4 (+ drop?) · 6</td><td>6</td></tr>
+</table>
+<h3>Decisões a confirmar</h3>
+<ul>
+<li>Forma das Definições → <b>Recomendado: A, vista geral + páginas de área</b>.</li>
+<li>Casa do público, profundidade e interesses → <b>Recomendado: Your guide</b> (o DC-343 já diz «as mesmas linhas em Definições › O guia»; assim deixam de estar em duas áreas).</li>
+<li>Captions → <b>Recomendado: uma só preferência</b> em Sound and motion, lida pela Média e pelo Guia (Q3).</li>
+<li>Sound of the place → <b>Recomendado: sub-linha de Sounds</b> (Q5).</li>
+</ul>
+<div class="bell">🔔 <b>drop?</b> (decides tu): três escolhas que nenhuma linha de decisão defende, procuradas em <code>decisions/*.md</code>.
+<ul>
+<li><b>Exploring together?</b> (<code>P.profile.together</code>): sem ID; só muda uma dica.</li>
+<li><b>Tips stay until I tap them</b>: sem ID.</li>
+<li><b>Azu's place</b> (botão / esquerda / direita): sem ID. Só o GV-10 (a dica de arrastar o Azu), e o DC-170..199 / DC-353 fixam um só Azu.</li>
+</ul>
+<b>Recomendado: tirar as três.</b></div>
+
+<h2>4 · Tu · Versão recomendada</h2>
+<ul>
+<li>Fica como está (V3): cabeça com as fichas, números, My list, linha Settings.</li>
+<li>Cada ficha abre a sua área: Expert e Normal → Your guide; Premium → Look and reading. «Change» → a vista geral.</li>
+</ul>
+<div class="scr"><div class="pics">
+<figure class="mk-seen"><img src="st1s/st1_00d_today_you.jpg"><figcaption><span class="t t-rec">RECOMENDADO</span> <span class="t t-seen">Visto · V3</span> Opção A · Fichas = atalhos para a área.</figcaption></figure>
+<figure class="mk-new"><img src="st1s/st1_05b_you_inplace.jpg"><figcaption>Opção B · A ficha muda no sítio. Porque não: tapa os números; uma 2.ª maneira de mudar a mesma coisa (30 §3.4).</figcaption></figure>
+</div></div>
+<h3>Decisões a confirmar</h3>
+<ul><li>Fichas do Tu → <b>Recomendado: A, atalhos para a área</b>.</li></ul>
+
+<h2>5 · Perguntar aos poucos (nunca muitas de uma vez)</h2>
+<ul>
+<li><b>Entrada</b> (EN-01, como está): o teu estilo + a tua visita.</li>
+<li><b>Na visita</b> (DC-345): uma pergunta por momento (profundidade, depois os interesses, depois o tom).</li>
+<li><b>Na página</b> (DC-346): de vez em quando uma pergunta da página.</li>
+<li><b>Definições:</b> tudo, para quem procura.</li>
+<li>A pesquisa diz «escolhas de aspeto não pertencem à entrada» (NN/g, Apple HIG «Postpone nonessential setup»). Fica como opção ao lado do EN-01: tirar o passo do estilo da entrada e deixar só a pergunta da criança, que já põe Playful (EN-05). Recomendado: manter o EN-01 (decidido).</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<div class="scr wide"><img src="st1s/st1_06_flow.jpg"></div>
+<ul><li>⚙ na parede → «On the wall» (4 linhas) → «All settings ›» → vista geral → Your guide = as mesmas linhas do ⚙ do Guia. Toques: 1 para mudar uma definição da página; 3 para qualquer outra.</li></ul>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>1.3.3 «Settings and You» passa a ter: <b>Areas</b> (as 6, ordem e On) · <b>Page settings sheets</b> (por página: On e as linhas, tetos 5) · «How visitors like to view» (MD-653, só leitura) ao lado de «What the app remembers».</li>
+<li>As linhas de cada área ficam no seu domínio (7.1 o guia, 1.4 som e háptica, 8.1 a língua, 1.3.4 a parede, 1.2.12 a Média); 1.3.3 só as mostra como referência (como hoje).</li>
+<li>Propostas para o Arquiteto (EditorIndex): tirar a linha velha «Settings button on the card's top bar» (<code>D.card.ctl.top.settings</code>; <code>card/chrome.js:7</code> diz «Settings left the card») e a sua mãe «The settings panel»; nomear «Normal» em todo o lado (o Lab diz «classic»).</li>
+<li>Fluxo do autor: tab App › 1.3 › 1.3.3 › Page settings sheets › «Media» › ligar/desligar uma linha = 4 cliques, vê-se logo no telemóvel.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">1 · App
+ ▸ 1.1 Profiles
+ ▾ 1.2 Styles
+    ▸ 1.2.1 Tokens · 1.2.3 Elements · 1.2.7 Panels · 1.2.9 Effect defaults · 1.2.8 Page templates · 1.2.10 Materials · 1.2.5 Effects · 1.2.11 In the world · 1.2.12 Media kit · 1.2.6 Lab tools
+    ▾ 1.2.4 Components
+       <span class="new">+ Page settings sheet (the Sheet, solid; title = area; ⌄ closes; «All settings ›» foot; max 5 rows; DC-342 ceiling)</span>
+ ▾ 1.3 Screens
+    ▸ 1.3.1 Actions · 1.3.2 Start and first run · 1.3.4 Main AR screen · 1.3.6 Explore and Today's city · 1.3.7 Find
+    ▾ 1.3.3 Settings and You
+       Settings shows (read only)
+       <span class="chg">~ Settings › Areas: Your guide · Look and reading · Sound and motion · On the wall · Your visit · Help and about</span>
+       <span class="new">+ Page settings sheets: On the wall (Main AR) · Your guide (7.5) · Media (1.2.12) — On, rows</span>
+       <span class="del">The settings panel › Settings button on the card's top bar</span>
+       › Visitor may change the language
+       You › Stats · My list
+       <span class="chg">~ Your visit › Exploring together (drop?) · Maps app · Downloads (moved in)</span>
+       <span class="chg">~ Sound and motion › Sounds › Sound of the place (sub-row) · Vibration · Captions (one preference)</span>
+       <span class="chg">~ Help and about › + Show me tips and questions again (moved from The guide)</span>
+       <span class="new">+ How visitors like to view (read only, MD-653)</span>
+       What the app remembers (read only)
+ ▸ 1.4 Sound and haptics · 1.5 Policy · 1.6 On every wall · 1.7 Feedback · 1.8 Together · 1.9 After the visit
+7 · Guide: ▸ 7.1 › the visitor's rows stay (voice, speed, music, mascot); <span class="del">Azu's place (drop?)</span></div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>Dois donos só:</b> «quem és» = <code>ProfileService</code> (o perfil, já existe); «como gostas» = o registo de escolhas do MD-651 na fatia <code>prefs</code> (cada domínio declara chave, valores, omissão, palavras). Captions passa a <code>visitor.view.captions</code>.</li>
+<li><b>Áreas como registo:</b> cada domínio regista as suas linhas numa área (<code>SettingsAreaRegistry</code>, o mesmo padrão do registo de secções, EN-15, e do <code>SaveSliceRegistry</code>). A vista nunca conhece os domínios.</li>
+<li>Vistas novas: <code>SettingsView</code> (vista geral + área) e <code>YouView</code> no AppShell; <code>PageSettingsSheet</code> em Services/Ui/Components. O ⚙ de uma página pede ao registo as linhas da sua área.</li>
+<li>Fluxo: toque numa linha → <code>ProfileService.Set</code> ou <code>Prefs.Set</code> → evento → a página redesenha (por evento, nunca por frame).</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+ ▸ Album · Card · DevTools · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime
+ ▾ AppShell/Runtime/
+    ▸ Explore · Format · Haptics · Main · Notices · Onboarding · Router · Rules · Words
+    ▾ Data/AppShellSettings.cs          <span class="chg">~ SettingsScreenSettings.areas = guide, look, sound, wall, visit, help; + page_sheets</span>
+    <span class="new">+ Settings/Screen/SettingsView.cs · SettingsAreaView.cs</span>
+    <span class="new">+ You/Screen/YouView.cs</span>
+ ▾ Services/Runtime/
+    ▾ Profile/ProfileService.cs         (existe: o perfil)
+    ▾ Records/VisitorProfile.cs         <span class="chg">~ + include[] (DC-344)</span>
+    ▾ Saves/ServicesSaveKeys.cs         <span class="chg">~ + visitor.view.* (MD-651)</span>
+    ▾ Rules/
+       <span class="new">+ Settings/SettingsAreaRegistry.cs (pura: área → linhas, ordem, tetos)</span>
+    ▾ Ui/Components/
+       <span class="new">+ Settings/PageSettingsSheet.cs</span>
+    ▸ Ui/Packs/DownloadsView.cs         (existe: entra em Your visit)
+Lab: lab_src/src/
+ ▾ phone/settings.js   <span class="chg">~ áreas novas, página de área, folha da página</span>
+ ▸ screen/you.js · screen/choose.js · core/profile.js (<span class="chg">classic → normal</span>)</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>Framework</b> (<code>AppShellSettings</code>): as áreas, a ordem, as folhas por página e os tetos por omissão.</li>
+<li><b>App</b> (<code>Apps/LivingRoom/Data/app/screens.json</code> › <code>settings</code>, hoje vazio): o Editor só escreve o que muda (vazio = herda).</li>
+<li><b>Parede:</b> nada novo; o que o visitante pode mudar continua nos seus domínios (ex.: «Visitor may change the language», 8.1; a mascote, 7.1).</li>
+<li><b>Visitante:</b> a fatia <code>profile</code> (+ <code>include[]</code>) e a fatia <code>prefs</code> (Sounds, Vibration, a parede, <code>visitor.view.*</code>, Captions). «New visitor» limpa as duas; «Back to how the app starts» limpa só <code>visitor.view.*</code>.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+ ▾ Framework/AppShell/Runtime/Data/AppShellSettings.cs   settings.areas[] · <span class="new">settings.page_sheets{wall,guide,media}.rows[]</span>
+ ▾ Apps/LivingRoom/Data/app/screens.json                <span class="new">settings › areas · page_sheets (só o que muda)</span>
+ ▾ persistentDataPath/ (visitante, uma fatia por ficheiro)
+    profile   theme · mode · text · lang · audience · length · interests[] · <span class="new">include[]</span> · motion · asked
+    prefs     visitor.sounds · visitor.vibration · <span class="new">visitor.wall.{labels,pointers,life,minimap,photo}</span> · <span class="new">visitor.view.{captions,speed,place,plan,columns,results}</span></div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li><b>Lab (~50 %):</b> 1) a folha da página (uma peça) no ⚙ RA, Guia e Média; 2) as Definições em vista geral + área; 3) Captions uma só; 4) <code>classic → normal</code>.</li>
+<li><b>Unity, por blocos:</b> U-ST1 motor (<code>SettingsAreaRegistry</code>, registo de escolhas MD-651 com Captions e as linhas da parede, testes EditMode) → U-ST2 pele das Definições + Tu → U-ST3 folhas das páginas (depende do U-MD (escolhas) e do Guia GU1b).</li>
+<li><b>Depois de aprovado, atualizar:</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (regras do índice), <code>PROTOTYPE_STRUCTURE.md</code>, e a estrutura Unity em <code>_6.0_Unity_Implementation_Plan.md</code> / o plano do bloco.</li>
+</ul>
+<h3>Fontes (pesquisa 2026)</h3>
+<ul>
+<li>Android · Settings pattern («Don't include frequently accessed actions… contextual», «Closed Captioning settings can be placed on a video player», «For 15 or more settings… subscreen», «Settings versus filters»): <a href="https://developer.android.com/design/ui/mobile/guides/patterns/settings">developer.android.com/…/patterns/settings</a></li>
+<li>Apple HIG · Settings («Minimize the number of settings»; definições de uma tarefa dentro da tarefa): <a href="https://developer.apple.com/design/human-interface-guidelines/settings">developer.apple.com/…/settings</a></li>
+<li>Apple HIG · Onboarding («Postpone nonessential setup flows or customization steps»): <a href="https://developer.apple.com/design/human-interface-guidelines/onboarding">developer.apple.com/…/onboarding</a></li>
+<li>NN/g · Progressive disclosure (mais de 2 níveis = pouca usabilidade): <a href="https://www.nngroup.com/articles/progressive-disclosure/">nngroup.com/articles/progressive-disclosure</a></li>
+<li>NN/g · The power of defaults: <a href="https://www.nngroup.com/articles/the-power-of-defaults/">nngroup.com/articles/the-power-of-defaults</a> · Mobile onboarding (o aspeto não pertence à entrada): <a href="https://www.nngroup.com/articles/mobile-app-onboarding/">nngroup.com/articles/mobile-app-onboarding</a></li>
+<li>CMU CyLab 2025 (3-7 definições por ecrã preferidas): <a href="https://cylab.cmu.edu/news/2025/11/14-beyond-the-fine-print.html">cylab.cmu.edu/news/2025/11/14-beyond-the-fine-print</a></li>
+<li>Bloomberg Connects (guia de museu: tamanho do texto e legendas seguem o telemóvel; legendas por item): <a href="https://support.bloombergconnects.org/article/265-an-app-for-all-abilities">support.bloombergconnects.org/…/265</a></li>
+<li>WCAG 2.2 · 2.3.3 Animation from interactions: <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">w3.org/…/animation-from-interactions</a> · 1.4.4 Resize text: <a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html">w3.org/…/resize-text</a></li>
+</ul>
+</main></body></html>
