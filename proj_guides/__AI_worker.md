@@ -129,10 +129,10 @@ Look reference: `proj_guides/domains/media/screens/screens.json` md-05, 06, 16, 
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged; card prints identical after the preview move. Out: Mini logic (U-MD15), Animate (U-MD9).
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
 
-### `U-TI-ERA · Time · Unity block (eras port, engine + Editor)`
-Goal: port the Lab's eras so the Média gallery (U-MD4b) can read them: `terms.json › terms[] {key, kind:"era", name (EN/PT), short, from, to}` (eras only), a pure `EraRule` in WallTime (`Of(year)`, eras over a set of years; from inclusive, to exclusive, open ends), `TimeTag.era` read by `TimeTagRule.Fits` (decide TI-06 there), Editor 8.2 Terms › Eras table, file-map key + live-sync row. Source: Lab `terms.js` (`termEraOf`, `TermEntry`) and the lead's proposal in `plans/U-MD/_ledger.md` («Changes 14 Dec») / `scratchpad/MD-L3_handoff.md`. Replaces: the `{from,to}` stand-in of MD-349 (migrate its readers).
-Packet: none (this entry + MD-349, MD-185/327, TI-06 in `decisions/time.md`). Decisions: `decisions/time.md`, `media.md` MD-185/327/349.
-Look reference: none (Editor rows only, `editor-rows` skill). Editor nodes: 8.2.
-TEST PLAN: EditMode only (new `EraRuleTests`, `TimeTagRule` tests, file-map/live-sync guards by grep). Stop when: rules + Editor table green, rows print-checked in both Editor themes. Out: gallery skin (U-MD4b).
-Model: Sonnet. Report extras: the Lab era list ported (count), TI-06 choice.
+### `U-FX3 · Data + Editor · Unity fix round (EditMode reds after PW1 / Média / eras)`
+Goal: the reds listed in `proj_guides/domains/_todo_geral.md` «Reds found by U-TI-ERA's EditMode run» — find each cause by `git log`/`git show` (no checkout), fix at its owner: a stale expectation vs a decision → fix the test and quote the decision; a real regression → fix the code. Plus the «Eras» heading under 8.2 (same todo). Replaces: nothing.
+Packet: none. Decisions: the lines each test quotes; PW1 notes in `_todo_geral.md`.
+Look reference: Editor 8.2 print, both themes (heading only).
+TEST PLAN: DefaultsPinnedTests, EditorPartRegistryTests, WallDataBakeTests, WallDataStoreTests, EraTermRowsTests + grep neighbours. Stop when: all green with the cause per test. Out: anything else.
+Model: Opus. Report extras: cause + commit per red.
 
