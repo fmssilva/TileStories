@@ -99,11 +99,21 @@ namespace TileStories.Editor.Tests
         }
 
         // A real left click 4 px inside the cell's reserved left edge, vertically centred
-        private void ClickLeftEdge(string table)
+        private IEnumerator ClickLeftEdge(string table)
         {
             Assert.IsTrue(_screenRects.TryGetValue(table + "#0", out Rect screenRect),
                 "precondition: the '" + table + "' cell must have been drawn (probe saw no rect)");
+            float y = screenRect.center.y - Host.RootScreen.y;
+            if (y < 20f || y > _host.position.height - 40f)
+            {
+                var field = typeof(POIEditorToolWindow).GetField("_scrollPos", Instance);
+                var scroll = (Vector2)field.GetValue(_editor);
+                field.SetValue(_editor, new Vector2(scroll.x, Mathf.Max(0f, scroll.y + y - _host.position.height * 0.4f)));
+                yield return WaitForRepaint();
+                screenRect = _screenRects[table + "#0"];
+            }
             Vector2 local = new Vector2(screenRect.x + 4f, screenRect.center.y) - Host.RootScreen;
+            Assert.That(local.y, Is.InRange(20f, _host.position.height - 40f), "the cell is inside the host as the screen sized it: " + _host.position);
             GUIUtility.keyboardControl = 0;
             EditorGUIUtility.editingTextField = false;
             _host.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = local });
@@ -115,7 +125,7 @@ namespace TileStories.Editor.Tests
         {
             Open("_showGlobalMarker");
             yield return WaitForRepaint();
-            ClickLeftEdge("Category label");
+            yield return ClickLeftEdge("Category label");
             Assert.IsTrue(EditorGUIUtility.editingTextField, "clicking the left edge of the Category label cell must start editing it");
         }
 
@@ -178,7 +188,7 @@ namespace TileStories.Editor.Tests
         {
             Open("_showGlobalBadge");
             yield return WaitForRepaint();
-            ClickLeftEdge("Badge label");
+            yield return ClickLeftEdge("Badge label");
             Assert.IsTrue(EditorGUIUtility.editingTextField, "clicking the left edge of the Badge label cell must start editing it");
         }
 
@@ -187,7 +197,7 @@ namespace TileStories.Editor.Tests
         {
             Open("_showGlobalOutline");
             yield return WaitForRepaint();
-            ClickLeftEdge("Outline label");
+            yield return ClickLeftEdge("Outline label");
             Assert.IsTrue(EditorGUIUtility.editingTextField, "clicking the left edge of the Outline label cell must start editing it");
         }
     }

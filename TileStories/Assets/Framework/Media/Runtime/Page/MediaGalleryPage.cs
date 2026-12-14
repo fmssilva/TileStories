@@ -314,8 +314,9 @@ namespace TileStories.Media
             if (clock == null || reading == null) return;
             bool moved = reading.Zoom is { } zoom ? clock.SetZoom(zoom.HighlightId, zoom.V, TimeMover.Visitor)
                 : clock.SetTime(string.IsNullOrEmpty(period.axis) ? time.YearsId : period.axis, reading.ValueOf(string.IsNullOrEmpty(period.axis) ? time.YearsId : period.axis), TimeMover.Visitor);
-            Debug.Log("[U-MD4b] period " + (period.stops?.FirstOrDefault() ?? period.era) + ": the wall's clock " + (moved ? "moved" : "stays") + " (years "
-                + clock.ValueOf(time.YearsId) + (clock.Zoom is { } z ? ", zoom " + z.HighlightId + " " + z.V : "") + ")");
+            if (DevLog.IsOn(LogDomain.Card))
+                DevLog.Detail(LogDomain.Card, "[Media] period " + (period.stops?.FirstOrDefault() ?? period.era) + ": the wall's clock " + (moved ? "moved" : "stays") + " (years "
+                    + clock.ValueOf(time.YearsId) + (clock.Zoom is { } z ? ", zoom " + z.HighlightId + " " + z.V : "") + ")");
         }
 
         private static bool SamePeriod(TimeTag a, TimeTag b) => a != null && b != null && a.axis == b.axis && a.zoom == b.zoom && a.era == b.era

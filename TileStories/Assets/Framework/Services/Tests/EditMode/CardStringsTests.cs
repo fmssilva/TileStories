@@ -112,9 +112,9 @@ namespace TileStories.Editor.Tests
         private static Before ReadBefore() => JsonUtility.FromJson<Before>(File.ReadAllText(BeforePath));
 
         // Keys retired since the freeze, each by a decision: page_back (the page's ‹ is named by the app's path words, NB-90);
-        // keys added since, each by a decision: family_animate, kind_animate (MD-623, the Animate family and block)
+        // keys added since, each by a decision: family_animate, kind_animate (MD-623, the Animate family and block); best_of_* (MD-142/676, the card's Best of and wow blocks, md-25)
         private static readonly string[] Retired = { "page_back" };
-        private static readonly string[] Added = { "family_animate", "kind_animate" };
+        private static readonly string[] Added = { "family_animate", "kind_animate", "best_of_overline", "best_of_line", "best_of_explore", "best_of_playing", "best_of_comes_alive", "best_of_and_more" };
 
         // Every key CardStrings.asset held reads the same English and Portuguese text through the word files, for both audiences (a retired
         // key is gone from the card's keys)

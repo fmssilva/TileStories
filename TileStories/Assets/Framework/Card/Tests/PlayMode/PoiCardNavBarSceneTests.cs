@@ -938,7 +938,7 @@ namespace TileStories.Tests
             string first = Sheet.Nav.Model.Targets.First(t =>
             {
                 Sheet.Nav.TryGetEntry(t, out var e);
-                return e.Definition.Family == BuiltInFamilies.Media || e.Definition.Family == BuiltInFamilies.Guides;
+                return e.Family == BuiltInFamilies.Media || e.Family == BuiltInFamilies.Guides;
             });
             Assert.AreEqual(first, Bar.Entries[0].FirstTarget, "the merged group lands on the first block of either family");
 

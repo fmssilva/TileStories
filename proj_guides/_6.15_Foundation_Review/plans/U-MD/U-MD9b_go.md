@@ -42,7 +42,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - **Family `animate`** (MD-358, MD-623; the developer's colour: md-14 rgb(147,50,34), «Arq 14 dez»):
   - `BuiltInFamilies.Animate = "animate"`, order 32 (after Media 30, before AR 35), `InNav` on, words `family_animate` («Animate» / «Animar»), icon = the Animate icon (`TsAnimatedIcon` key; it rests on its still glyph in the bar).
   - The theme gains `--ts-family-animate` and its variants `-ink`, `-text`, `-light`, `-light-2`, `-sweep`, `-glass` in light and dark, as every family has (find the six in `theme.json` for `--ts-family-media`). Base = rgb(147,50,34) in Premium light; every other value derived the way the media family's are derived from its base (read the relation, never guess).
-  - **Unity ahead:** one line per token in `design_review/unity_ahead_tokens.md` and in `ThemeParityTests.UnityAhead` (MD-623 + «Arq 14 dez»).
+  - **Unity ahead:** one line per token in `design_review/unity_ahead_tokens.md` and in `ThemeTableImport.UnityAhead` (MD-623 + «Arq 14 dez»).
   - Contrast on the final pixels: bar icon and label ≥ 7:1 in both modes (NB-99); text variant ≥ 4.5:1; icons ≥ 3:1. Fails → stop and report the pixels (never adapt).
   - The bar never shows an empty family (`CardNavModel`): a place with no animation has no Animate entry.
 - **The card bar's defaults** (MD-648, MD-666; the bar is already configurable: 4.2 › Each section › On the bar / Bar Groups + Actions; 1.2.4 Navigation bar; `CardNavBarSettings.icon_color`, `NavBarRule.IconColour`): default Icon colour = Group (check `CardOptions.NavBarIconGroup` is the default: it is today), the Guide lit gold (as built), Animate in `--ts-family-animate`. **New: an Editor notice** on the bar rows when the bar would hold more than 6 entries with the Guide (MD-228): it warns, never blocks (find the bar rows' notice pattern in `editor-rows`; one notice, behaviour words, app-agnostic). Index line: the notice on `card.card-controls.navigation-bar-actions` / Bar Groups.
@@ -142,7 +142,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 | `TimeSweepRunner`, `TimeState` | existe: WallTime/Runtime/State |
 | `BuiltInFamilies` (no `animate`; colour token `--ts-family-<key>`) | existe: Card/Runtime/Navigation/BuiltInFamilies.cs |
 | Family tokens (`--ts-family-media` + 5 variants per mode) | existe: Services/Editor/Theme/LabExport/theme.json → the generated theme |
-| `ThemeParityTests.UnityAhead`, `unity_ahead_tokens.md` | existe |
+| `ThemeTableImport.UnityAhead`, `unity_ahead_tokens.md` | existe |
 | `MediaGalleryPage` (Grid ‖ Timeline `Views`, Field, `GalleryFilterBar`, grid of `MediaTileView` shaped by `GalleryTileRule`; no List view) | existe: Media/Runtime/Page (U-MD4b p1 8833ed2); the List view is this part's |
 | `MediaGalleryMount` (the page in the card's `PoiCardSheetView.PageSlot`), `PoiCardHost.OpenGalleryFromBar` (`GroupTapped` → `NavBarView.GroupIntercept`) | existe: AppShell/Runtime/AppMediaHost.cs, Card/Runtime/Sheet/Screen, Card/Runtime/Navigation/Screen (8833ed2): the Media family only today |
 | The gallery in the dock | not yet: U-MD4b part 2 (this part's dock gate) |

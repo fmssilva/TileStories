@@ -38,8 +38,8 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Update §5 when a time moves > ~10 %.
 
 ## 5. Run times
-- EditMode half ~3.0 min (2207). Full EditMode ~7 min (3058; 6.9-7.7 with the Lab lane running). CardSmoke ~1.3 min (22).
-- CORE ~10.5 min (PlayMode 93 = 3.1 min, then full EditMode ~7 min). Cap 15. Slowest EditMode: `_Test_Suite_4.md` §2.
+- EditMode half ~3.0 min (2207). Full EditMode ~12.5 min in a fresh Editor (4257, U-FX8); 36.5 min in an 11-h-old one (CORE-14). Over the CORE cap either way: next test-suite review. CardSmoke ~1.3 min (22).
+- CORE ~16 min fresh (PlayMode 93 = 3.1 min, then full EditMode ~12.5 min). Cap 15. Slowest EditMode: `_Test_Suite_4.md` §2.
 - FULL: 52.8 min (PlayMode 38.9, 1198; EditMode 13.9 in an old Editor session), 2026-12-04.
 - **A full run suddenly far slower → restart Unity first** (packet §6).
 

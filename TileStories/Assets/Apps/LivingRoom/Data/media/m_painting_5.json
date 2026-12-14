@@ -2,8 +2,6 @@
   "format": "media",
   "version": 1,
   "id": "m_painting_5",
-  "file": "images/paco_gallery_4.jpg",
-  "name": "The square from the river today",
   "caption": [
     {
       "key": "en|expert",
@@ -22,6 +20,8 @@
       "value": "A Praça do Comércio vista do rio, hoje."
     }
   ],
+  "file": "images/paco_gallery_4.jpg",
+  "name": "The square from the river today",
   "when": [
     {
       "axis": "years",

@@ -53,6 +53,7 @@ namespace TileStories.Editor.Tests
             _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
             var host = (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
             _docs = host.Documents;
+            _docs.Items(WallRegistrations.Media).RemoveAll(m => records.Any(r => r.id == m.id));
             _docs.Items(WallRegistrations.Media).AddRange(records);
             _added.Clear();
             foreach (var r in records) _added.Add(r.id);
@@ -66,8 +67,13 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
         }
 
-        private static MediaRecord Picture(string file, params MediaRegion[] regions) =>
-            new MediaRecord { id = "m_painting_1", file = file, name = "Before 1755", regions = regions.ToList() };
+        private static MediaRecord Picture(string file, params MediaRegion[] regions)
+        {
+            var shipped = WallDataStore.LoadAuthoring(TestPaths.WallData, null).Documents.Items(WallRegistrations.Media).SingleOrDefault(m => m.file == file);
+            Assert.IsNotNull(shipped, "precondition: the wall ships a record of " + file);
+            Assert.IsEmpty(shipped.regions, "precondition: the shipped record has no points");
+            return new MediaRecord { id = shipped.id, file = file, name = "Before 1755", regions = regions.ToList() };
+        }
 
         private static MediaRegion Region(string id, string name, string opens = "") =>
             new MediaRegion { id = id, name = new List<ScopeCell> { new("en", name) }, rect = new[] { 0.1f, 0.2f, 0.3f, 0.4f }, opens = opens };
@@ -246,7 +252,7 @@ namespace TileStories.Editor.Tests
             var source = new MediaRecord
             {
                 id = "m_lamp_3d", kind = MediaRecordKinds.Model, file = "lamp.glb", name = "Lamp",
-                model = new MediaModel { points = new List<MediaPoint> { new MediaPoint { id = "p8c01d2", name = new List<ScopeCell> { new("en", "Look up") }, opens = "poi:painting/m:m_painting_1/d:dtower" } } },
+                model = new MediaModel { points = new List<MediaPoint> { new MediaPoint { id = "p8c01d2", name = new List<ScopeCell> { new("en", "Look up") }, opens = "poi:painting/m:" + target.id + "/d:dtower" } } },
             };
             yield return Open("library", target.id, target, source);
             Assert.IsFalse(EditorPartContext.IsOpen(MediaRecordRows.RecordsPart, source.id), "precondition: the source is closed");

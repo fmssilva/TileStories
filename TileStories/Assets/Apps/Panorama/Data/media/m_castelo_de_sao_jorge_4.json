@@ -6,8 +6,7 @@
   "name": "Now: the castle hill from the river",
   "when": [
     {
-      "from": "2000",
-      "to": ""
+      "from": "2000"
     }
   ]
 }

@@ -8,8 +8,7 @@
   "name": "Short video",
   "when": [
     {
-      "from": "2000",
-      "to": ""
+      "from": "2000"
     }
   ]
 }

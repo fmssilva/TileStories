@@ -36,6 +36,7 @@ namespace TileStories.Editor
             ['\u2713'] = "the check mark of AppShell's st_heard: an icon when that screen is built",
             ['\u2726'] = "the star of Guide's settings_tips_off_note: an icon when the guide's tips are built",
             ['\u23F8'] = "the pause sign of Guide's gd_tryhow_pause: an icon when the guide's try-how is built",
+            ['\u25CF'] = "the on-the-wall dot of Media's md_gal_dock: the amber wall dot (an element) when the dock is built (U-MD4b part 2)",
         };
 
         // The character -> where it was first met. Throws when a source is missing (a list built without it would be silently short).

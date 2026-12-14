@@ -129,17 +129,21 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator UntouchedRecord_WritesNothing_ItsFirstEditGivesItsRecord()
         {
-            _window = new PoiEditorWindowHost(TestWall.Load(), "_showPoiCardContent");
+            var config = TestWall.Load();
+            var records = WallDataStore.LoadAuthoring(TestPaths.WallData, null).Documents.Items(WallRegistrations.Media);
+            string file = MediaRecordRows.Listed(config, records).Select(x => x.Record).FirstOrDefault(r => r.id == "" && r.kind == MediaRecordKinds.Picture)?.file;
+            Assert.IsNotNull(file, "precondition: a card picture has no record yet (the LivingRoom ships " + records.Count + ")");
+            _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
             OutlineFolds.SetNodeOpen("library.all-media", true);
             EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, null, true);
-            EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, "file:" + Gallery1, true);
+            EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, "file:" + file, true);
             _window.SetWindowField("_selectedTab", "library");
             yield return _window.WaitForRepaint();
             _window.PaintNow();
             var host = (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
             var media = host.Documents.Items(WallRegistrations.Media);
             int shipped = media.Count;
-            Assert.IsFalse(media.Any(r => r.file == Gallery1), "precondition: the painting's gallery picture has no record yet (the LivingRoom ships " + shipped + ")");
+            Assert.IsFalse(media.Any(r => r.file == file), "precondition: " + file + " has no record yet (the LivingRoom ships " + shipped + ")");
             Assert.IsFalse(_window.Unsaved, "drawn open and untouched: nothing written");
 
             int undo = _window.UndoStepsLeft;
@@ -148,7 +152,7 @@ namespace TileStories.Editor.Tests
             POIEditorToolWindow.PopupPickForTest = null;
             media = host.Documents.Items(WallRegistrations.Media);
             Assert.AreEqual(shipped + 1, media.Count, "its first edit writes its record");
-            var made = media.Single(r => r.file == Gallery1);
+            var made = media.Single(r => r.file == file);
             Assert.AreEqual(MediaWorldVerbs.Float, made.world.verb);
             StringAssert.StartsWith("m_", made.id, "with a real id");
             Assert.IsTrue(EditorPartContext.IsOpen(MediaRecordRows.RecordsPart, made.id), "its foldout stays open under the id");

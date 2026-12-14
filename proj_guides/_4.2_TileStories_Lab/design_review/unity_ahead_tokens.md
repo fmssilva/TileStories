@@ -1,5 +1,5 @@
 # Unity-ahead tokens (U-AT1, 2026-12-08)
-Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhead` (TileStories/Assets/Framework/Services/Tests/EditMode/ThemeParityTests.cs); values from `Theme.default.asset` / the generated `Theme.default.uss`. The Lab catches up by writing each into `lab_src/src/core/theme.js`; then delete it from `UnityAhead`.
+Tokens a Unity round decided before the Lab. Source: `ThemeTableImport.UnityAhead` (TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; the import keeps every row of them, the parity test reads the list); values from `Theme.default.asset` / the generated `Theme.default.uss`. The Lab catches up by writing each into `lab_src/src/core/theme.js`; then delete it from `ThemeTableImport.UnityAhead`.
 - Selectors are under `.ts-app.ts-theme-default`; "base" = the mode set every style starts from; Premium = `ts-style-glass`, Playful = `ts-style-balloons`.
 
 | token | why (decision) | Unity value |

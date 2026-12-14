@@ -88,10 +88,113 @@ namespace TileStories.Editor
             ("", "--ts-subrow-dot-chosen", "30px", "MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22)"),
         };
 
+        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
+        public static readonly IReadOnlyCollection<string> UnityAhead = new HashSet<string> { "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass" };
+
+        public static IEnumerable<(string place, ThemeTokenSet set)> SetsOf(ThemeTokenSet shared, ThemeTokenSet card, IEnumerable<ThemeMode> modes,
+            IEnumerable<ThemeKnobOption> knobs, IEnumerable<ThemeStyle> styles)
+        {
+            yield return ("shared", shared);
+            yield return ("card", card);
+            foreach (var m in modes) yield return ("mode:" + m.key, m.tokens);
+            foreach (var k in knobs)
+            {
+                string at = "knob:" + k.knob + "/" + k.option + (string.IsNullOrEmpty(k.style) ? "" : "@" + k.style) + "/";
+                yield return (at + "shared", k.shared);
+                foreach (var m in k.modes) yield return (at + "mode:" + m.key, m.tokens);
+                yield return (at + "cut", k.cut);
+            }
+            foreach (var st in styles)
+            {
+                string at = "style:" + st.key + "/";
+                yield return (at + "palette", st.palette);
+                yield return (at + "shared", st.shared);
+                foreach (var m in st.modes) yield return (at + "mode:" + m.key, m.tokens);
+            }
+        }
+
+        public static IEnumerable<(string place, ThemeTokenSet set)> SetsOf(ThemeAsset asset) =>
+            SetsOf(asset.Shared, asset.Card, asset.Modes, asset.Knobs, asset.Styles);
+
+        public readonly struct AheadRow
+        {
+            public readonly string Place, Kind, Name, Text;
+            public readonly object Token;
+            public AheadRow(string place, string kind, string name, object token)
+            {
+                Place = place; Kind = kind; Name = name; Token = token;
+                Text = token switch
+                {
+                    ThemeToken<Color> c => c.role + "|" + c.state + "|" + c.value.ToString("F6"),
+                    ThemeToken<ThemeLength> l => l.role + "|" + l.state + "|" + l.value.value.ToString(CultureInfo.InvariantCulture) + l.value.unit,
+                    ThemeToken<float> f => f.role + "|" + f.state + "|" + f.value.ToString(CultureInfo.InvariantCulture),
+                    ThemeToken<EasingMode> e => e.role + "|" + e.state + "|" + e.value,
+                    ThemeToken<FontStyle> s => s.role + "|" + s.state + "|" + s.value,
+                    ThemeToken<string> s => s.role + "|" + s.state + "|" + s.value,
+                    _ => token.ToString(),
+                };
+            }
+        }
+
+        public static List<AheadRow> AheadRows(IEnumerable<(string place, ThemeTokenSet set)> sets)
+        {
+            var adds = new HashSet<string>(UnityAdds.Select(a => a.token));
+            bool Ahead(string name) => UnityAhead.Contains(name) && !adds.Contains(name);
+            var rows = new List<AheadRow>();
+            foreach (var (place, s) in sets)
+            {
+                if (s == null) continue;
+                rows.AddRange(s.colours.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.colours), t.name, t)));
+                rows.AddRange(s.lengths.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.lengths), t.name, t)));
+                rows.AddRange(s.numbers.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.numbers), t.name, t)));
+                rows.AddRange(s.durations.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.durations), t.name, t)));
+                rows.AddRange(s.easings.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.easings), t.name, t)));
+                rows.AddRange(s.fontStyles.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.fontStyles), t.name, t)));
+                rows.AddRange(s.tints.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.tints), t.name, t)));
+                rows.AddRange(s.shadows.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.shadows), t.name, t)));
+                rows.AddRange(s.gradients.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.gradients), t.name, t)));
+            }
+            return rows;
+        }
+
+        private static void KeepAhead(List<AheadRow> rows, IEnumerable<(string place, ThemeTokenSet set)> sets)
+        {
+            var byPlace = sets.Where(p => p.set != null).GroupBy(p => p.place).ToDictionary(g => g.Key, g => g.First().set);
+            foreach (var row in rows)
+            {
+                if (!byPlace.TryGetValue(row.Place, out var s))
+                    throw new ArgumentException("Unity keeps " + row.Name + " in " + row.Place + ", a set the table no longer has");
+                switch (row.Token)
+                {
+                    case ThemeToken<Color> c: Put(s, s.colours, c); break;
+                    case ThemeToken<ThemeLength> l: Put(s, s.lengths, l); break;
+                    case ThemeToken<float> f when row.Kind == nameof(s.numbers): Put(s, s.numbers, f); break;
+                    case ThemeToken<float> f when row.Kind == nameof(s.durations): Put(s, s.durations, f); break;
+                    case ThemeToken<float> f: Put(s, s.tints, f); break;
+                    case ThemeToken<EasingMode> e: Put(s, s.easings, e); break;
+                    case ThemeToken<FontStyle> fs: Put(s, s.fontStyles, fs); break;
+                    case ThemeToken<string> t when row.Kind == nameof(s.shadows): Put(s, s.shadows, t); break;
+                    case ThemeToken<string> t: Put(s, s.gradients, t); break;
+                }
+            }
+        }
+
+        private static void Put<T>(ThemeTokenSet s, List<ThemeToken<T>> list, ThemeToken<T> row)
+        {
+            int at = list.FindIndex(t => t.name == row.name);
+            if (at >= 0) { list[at] = row; return; }
+            string name = row.name;
+            s.colours.RemoveAll(t => t.name == name); s.lengths.RemoveAll(t => t.name == name); s.numbers.RemoveAll(t => t.name == name);
+            s.durations.RemoveAll(t => t.name == name); s.easings.RemoveAll(t => t.name == name); s.fontStyles.RemoveAll(t => t.name == name);
+            s.tints.RemoveAll(t => t.name == name); s.shadows.RemoveAll(t => t.name == name); s.gradients.RemoveAll(t => t.name == name);
+            list.Add(row);
+        }
+
         // Replace the asset's values with the table's
         public static void Apply(ThemeAsset asset, ThemeTable table)
         {
             if (asset == null || table == null) throw new ArgumentNullException(asset == null ? nameof(asset) : nameof(table));
+            var ahead = AheadRows(SetsOf(asset));
             var notes = NotesOf(asset);
             var shared = SetOf(table.Shared, notes);
             var card = SetOf(table.Card, notes);
@@ -143,6 +246,7 @@ namespace TileStories.Editor
                 glass = m.Glass,
                 options = m.Options.Select(o => new ThemeMaterialOption { key = o.Key, name = o.Name, values = o.Values.ToList(), value = o.Value }).ToList(),
             }).ToList();
+            KeepAhead(ahead, SetsOf(shared, card, modes, knobs, styles));
             Undo.RecordObject(asset, "Import the Lab's theme");
             asset.ReplaceValues(shared, card, modes, knobs, styles, themes, materials,
                 table.HandLines.Select(h => new ThemeHandLine { key = h.key, lo = h.lo, hi = h.hi, breaks = h.breaks }).ToList());

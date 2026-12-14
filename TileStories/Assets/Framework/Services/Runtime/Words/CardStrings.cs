@@ -293,7 +293,8 @@ namespace TileStories.Services
             {
                 Close, FunFactLabel, FunFactHint, StatusHeading, StatusUnknownMark, StatusUnknown, StatusPercent,
                 SourcesHeading, SourcesVerified, SourcesDraft, TimelineNow, StoryChapterOf, StoryPrevious, StoryNext, CompareHeading,
-                MediaUnavailable, HeaderThen, HeaderNow, BeforeLabel, AfterLabel, GalleryName, GalleryCount, PagePrevious, PageNext, ZoomHint,
+                MediaUnavailable, HeaderThen, HeaderNow, BeforeLabel, AfterLabel, GalleryName, GalleryCount,
+                BestOfOverline, BestOfLine, BestOfExplore, BestOfPlaying, BestOfComesAlive, BestOfAndMore, PagePrevious, PageNext, ZoomHint,
                 HotspotHint, WallLocatorHeading, WallLocatorYou,
                 TodayMapHeading, TodayMapDirections, TodayMapThen, TodayMapNow, TodayMapCoordinates, RelatedHeading,
                 KnowledgeCheckHeading, KnowledgeQuestionOf, KnowledgeCorrect, KnowledgeWrong, KnowledgeTrue, KnowledgeFalse, KnowledgeSwipeHint,

@@ -206,8 +206,9 @@ namespace TileStories.Media
             var fit = SubRowFitRule.Fits(widths, width, gap);
             if (fit == Fit) return;
             Fit = fit;
-            Debug.Log("[U-MD4b] rail fit: " + widths.Count + " kinds [" + string.Join(", ", widths.Select(w => w.ToString("0"))) + "] gap " + gap.ToString("0")
-                + " in " + width.ToString("0") + " -> whole " + fit.Whole + ", half " + fit.Half);
+            if (DevLog.IsOn(LogDomain.Card))
+                DevLog.Detail(LogDomain.Card, "[Media] rail fit: " + widths.Count + " kinds [" + string.Join(", ", widths.Select(w => w.ToString("0"))) + "] gap " + gap.ToString("0")
+                    + " in " + width.ToString("0") + " -> whole " + fit.Whole + ", half " + fit.Half);
         }
 
         private static string Length() => AppProfile.Service != null ? AppProfile.Service.Resolved.Options.Length ?? "" : "";

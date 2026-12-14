@@ -2,8 +2,6 @@
   "format": "media",
   "version": 1,
   "id": "m_painting_1",
-  "file": "images/ribeira_palace_hero.jpg",
-  "name": "Ribeira Palace before 1755",
   "caption": [
     {
       "key": "en|expert",
@@ -22,6 +20,8 @@
       "value": "Paço da Ribeira"
     }
   ],
+  "file": "images/ribeira_palace_hero.jpg",
+  "name": "Ribeira Palace before 1755",
   "when": [
     {
       "axis": "years",

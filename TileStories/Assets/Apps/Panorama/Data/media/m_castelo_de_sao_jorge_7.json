@@ -4,13 +4,13 @@
   "id": "m_castelo_de_sao_jorge_7",
   "file": "default:azulejo_arch",
   "kind": "model",
-  "name": "3D stand-in: the stone arch",
   "model": {
     "entry_view": {
       "has_view": true,
-      "yaw": 158.0,
       "pitch": 14.0,
+      "yaw": 158.0,
       "zoom": 1.0
     }
-  }
+  },
+  "name": "3D stand-in: the stone arch"
 }

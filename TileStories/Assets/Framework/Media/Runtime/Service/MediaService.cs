@@ -193,7 +193,7 @@ namespace TileStories.Media
             if (fromGallery && kind == MediaDepthRule.Item && way != MediaOrigin.Kind.None && MediaEntryRule.Of(way, item).List == MediaEntryRule.List.All && !State.List.Contains(item ?? "")
                 && !GalleryFilterRule.IsAll(State.Filter))
             {
-                Debug.Log("[Media] " + way + " to " + item + ": hidden by the gallery's filter, the filter goes to All first (MD-326)");
+                DevLog.Detail(LogDomain.Card, "[Media] " + way + " to " + item + ": hidden by the gallery's filter, the filter goes to All first (MD-326)");
                 Filter(new GalleryFilter { Order = State.Filter.Order }, null, DateTime.Now.Year);
             }
             bool keepFiltered = way == MediaOrigin.Kind.None ? fromGallery : MediaEntryRule.Of(way, item).List == MediaEntryRule.List.Filtered && fromGallery;

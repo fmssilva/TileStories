@@ -2,8 +2,6 @@
   "format": "media",
   "version": 1,
   "id": "m_painting_6",
-  "file": "images/paco_hotspots.jpg",
-  "name": "The painting to explore",
   "caption": [
     {
       "key": "en|expert",
@@ -22,6 +20,8 @@
       "value": "Explore a pintura"
     }
   ],
+  "file": "images/paco_hotspots.jpg",
+  "name": "The painting to explore",
   "when": [
     {
       "axis": "years",
