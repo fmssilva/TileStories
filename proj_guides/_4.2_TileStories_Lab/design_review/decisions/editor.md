@@ -13,6 +13,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] ED-08 · Escolhas por omissão: «Opens at», altura Half/Full deitado ficam só com ajuda · decidido (página) · V1 (03 dez); DEC:278 · —
 - [ ] ED-09 · Sem botão por campo; texto guia por elemento; contagem de cliques · decidido (página) · memória (editor-*); DEC:279 · —
 - [ ] ED-10 · Um separador de 1.2 com um só nó (Materials, Effects, Templates) abre-o sozinho (Aurora a 3 cliques) · decidido (página) · V7h0 ponto aberto (V7h1); DEC:359 · —
+- [ ] ED-11 · A tab 1 App edita `Apps/AppData/` (partilhada por todas as paredes), as outras a parede aberta; override vazio = «da App: <valor>» · rec. · DA1 → `data-homes.md` DH-14 · —
 
 ## Rejeitado / substituído
 

@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DA1 · Onde vivem os dados: a app e as paredes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:28px 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:18px 0 8px}
+.lead{color:#5a5246}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.decl{margin:10px 0 0;font-weight:600;color:#1f6f43}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}th{background:#f1ece2}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.old{color:#8a8378;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+.mf{border:3px solid #1f6f43;border-radius:16px;padding:6px 18px 18px;margin:18px 0 40px;background:#fbfaf7}
+.pend{display:inline-block;background:#1f6f43;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.warn{color:#b5651d;font-weight:600}.note{color:#5a5246;font-size:13.5px}
+.k-app{background:#e4f1e8}.k-ov{background:#fbefdc}.k-wall{background:#e8edf6}
+.opt{background:#fff;border-radius:12px;padding:10px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.opt.r{border:2px solid #1f6f43}
+</style></head><body><main>
+
+<section class="mf" id="da1"><h1><span class="pend">DECIDE AGORA</span>DA1 · Onde vivem os dados: a app e as paredes</h1>
+<p class="lead">Uma regra para cada tipo de dado: é da app (igual em todas as paredes), da parede, ou da app com override da parede. A tua ideia: <code>Apps/AppData/</code> ao lado de <code>Apps/LivingRoom/</code> e <code>Apps/Panorama/</code>. Página técnica, sem maquetas (só árvores e tabelas). ~6 min.</p>
+
+<div class="dec"><b>🔔 O que decides aqui (tudo com recomendação):</b><ul>
+<li><b>Q1 · A regra.</b> As definições da app (tema, perfis, ecrãs, política…) ficam hoje dentro de cada parede: o LivingRoom tem as suas, o Panorama nenhumas (corre com os valores por omissão). → <b>Recomendado: B, <code>Apps/AppData/</code></b>: uma só cópia para todas as paredes; a parede só muda o que tem override. <span class="warn">⚠ Isto muda a linha do <code>_6.0</code> §9 «cada pasta em Apps/ é a sua app até M14b» e a Decisão 1 do <code>I_data_and_assets</code> (DH-C1).</span></li>
+<li><b>Q2 · As vozes do guia.</b> As falas gravadas do Azu. Hoje o importador faz um pacote por parede no mesmo grupo e <b>ganha a última parede</b>: no grupo pt estão os 13 ficheiros do Panorama e 0 dos 15 do LivingRoom; as falas iguais chegam pelo clip do Panorama, mas ao LivingRoom faltam 3 falas pt e 2 en (passam à voz ao vivo). → <b>Recomendado: um pacote por app</b> (DH-08): junta as falas de todas as paredes; a mesma frase dá o mesmo clip (a chave é o texto), por isso nada se perde.</li>
+</ul></div>
+
+<h2>Versão recomendada · B · <code>Apps/AppData/</code> <span class="rec">RECOMENDADO</span></h2>
+<ul>
+<li><b>Quatro camadas, sempre esta ordem:</b> framework (por omissão, só leitura) → app (<code>Apps/AppData/</code>) → parede (<code>Apps/&lt;Wall&gt;/</code>) → visitante (no telemóvel). Vazio = herda a camada de baixo.</li>
+<li><b>AppData tem a forma de uma parede</b> sem o que é da parede: <code>Data/</code> (os ficheiros da tab App) + <code>Content/</code> (vozes, média da app). Sem <code>wall.json</code>, por isso nunca é tratada como parede.</li>
+<li><b>Override só onde já existe o par</b> app + parede (contentor no mundo, kit de média, feedback) ou onde um domínio o decidir. Nunca um botão de exceção por campo (ED-02, ED-09).</li>
+<li><b>Um só dono da procura:</b> <code>WallDocumentScopes.Root(scope, wall)</code> diz a pasta de cada família pelo seu âmbito (App / Wall), que já existe em cada família.</li>
+<li><b>O que se descobriu:</b> os Addressables são do projeto inteiro: <b>cada grupo entra em cada build</b> (os 7, incluindo os vídeos de spike). Os binários já se comportam como «da app»; só os textos estão por parede. B alinha as duas coisas.</li>
+</ul>
+
+<h2>Cada tipo de dado · a sua casa</h2>
+<p class="note"><span class="k-app">&nbsp;verde = só app&nbsp;</span> · <span class="k-ov">&nbsp;laranja = app + override da parede&nbsp;</span> · <span class="k-wall">&nbsp;azul = só parede&nbsp;</span>. «Hoje» = visto no disco a 14 dez.</p>
+<table>
+<tr><th style="width:15%">Dado</th><th>Framework (por omissão)</th><th>App · <code>Apps/AppData/</code></th><th>Parede · <code>Apps/&lt;Wall&gt;/</code></th><th>Visitante</th><th style="width:22%">Hoje</th></tr>
+<tr class="k-app"><td>Tema e design</td><td><code>Theme.default.asset</code></td><td><code>Data/design.json</code></td><td>—</td><td>Estilo · Modo escolhidos</td><td>em cada parede <code>Data/app/design.json</code> (só quando preenchido)</td></tr>
+<tr class="k-app"><td>Perfis, política, ecrãs, On tap, som</td><td>valores dos records (C#)</td><td><code>Data/{profiles,policy,screens,on-tap,sound}.json</code></td><td>—</td><td>prefs</td><td>LivingRoom: <code>app/screens.json</code>; Panorama: nada</td></tr>
+<tr class="k-app"><td>Vozes do guia</td><td>—</td><td><code>Content/Voice/&lt;set&gt;/&lt;lang&gt;/</code> (gerado, fora do git), um grupo por conjunto × língua</td><td>—</td><td>—</td><td>por parede; <b>ganha a última</b> (Q2)</td></tr>
+<tr class="k-app"><td>Mascote (modelo, clips)</td><td><code>Guide/Runtime/Mascot/</code></td><td>o modelo novo (6 jan) entra aqui se for da app</td><td>—</td><td>—</td><td>só na framework</td></tr>
+<tr class="k-app"><td>Média da app (arranque, onboarding)</td><td><code>CardMediaLibrary.asset</code></td><td><code>Content/Media/app/</code> + records <code>Data/media/app.json</code></td><td>—</td><td>—</td><td>ainda em <code>Resources</code> (migração M2a)</td></tr>
+<tr class="k-ov"><td>Contentor no mundo</td><td>record</td><td><code>Data/world.json</code></td><td><code>Data/world.json</code> (vazio = da app)</td><td>—</td><td>par já existe</td></tr>
+<tr class="k-ov"><td>Kit de média</td><td>record</td><td><code>Data/media.json</code></td><td><code>Data/media-kit.json</code></td><td>—</td><td>par já existe</td></tr>
+<tr class="k-ov"><td>Feedback / estudo</td><td>record</td><td><code>Data/feedback.json</code></td><td><code>Data/feedback.json</code> (perguntas)</td><td>consent</td><td>par já existe</td></tr>
+<tr class="k-ov"><td>Palavras de interface</td><td><code>&lt;Domain&gt;.words.json</code> (16)</td><td><code>Data/words/&lt;domain&gt;.json</code></td><td><code>Data/words/&lt;domain&gt;.json</code></td><td>língua</td><td>camada da app planeada, <b>sem leitor</b></td></tr>
+<tr class="k-ov"><td>Conjunto de voz</td><td><code>azure-ryan-duarte</code></td><td>a app escolhe (linha nova, M5a)</td><td><code>guide.json › voice.set</code> pode mudar</td><td>—</td><td>só na parede</td></tr>
+<tr class="k-ov"><td>Tema da parede</td><td>—</td><td>(o tema da app)</td><td>override no <code>wall.json</code> (planeado)</td><td>—</td><td>não existe ainda</td></tr>
+<tr class="k-wall"><td>Identidade, línguas, plano, tracking</td><td>—</td><td>—</td><td><code>wall.json</code> + <code>Content/Tracking/*.bytes</code></td><td>—</td><td>igual</td></tr>
+<tr class="k-wall"><td>Lugares, zonas, guião</td><td>—</td><td>—</td><td><code>places/</code>, <code>zones/</code>, <code>guide.json</code></td><td>lido, respostas</td><td>LivingRoom 26 lugares, Panorama 36 + 3 zonas</td></tr>
+<tr class="k-wall"><td>Aspeto dos marcadores</td><td>prefabs e bibliotecas em <code>Markers/World/</code></td><td>—</td><td><code>markers.json</code> (cada parede a sua escala)</td><td>—</td><td>igual</td></tr>
+<tr class="k-wall"><td>Símbolos (ícones, letras)</td><td>a biblioteca da framework</td><td>—</td><td><code>Content/Symbols/</code>, endereço <code>&lt;wall id&gt;/symbols/*</code></td><td>—</td><td>igual + um grupo solto <code>symbols-Wall</code></td></tr>
+<tr class="k-wall"><td>Tempo, eras, geo, termos, cartão</td><td>records</td><td>—</td><td><code>time</code>, <code>eras</code>, <code>geo</code>, <code>terms</code>, <code>card</code>.json</td><td>—</td><td>igual</td></tr>
+<tr class="k-wall"><td>Fundos só do Editor</td><td>backdrops das galerias</td><td>—</td><td><code>Dev/Backdrops/</code> (nunca na build)</td><td>—</td><td>Panorama: em <code>Content/PanoramaWall/</code></td></tr>
+<tr><td>Guardado do visitante</td><td colspan="3">uma fatia por ficheiro em <code>persistentDataPath</code>, da app; com várias paredes numa app (M14b), as fatias com ids da parede (cartão, guia, percursos, álbum) levam o id da parede (DH-11)</td><td>todas</td><td>sem chave de parede</td></tr>
+</table>
+
+<h2>Opções também analisadas</h2>
+<div class="opt r"><h3><span class="rec">RECOMENDADO</span> B · <code>Apps/AppData/</code> ao lado das paredes</h3>
+<ul><li>Uma cópia de cada definição da app; o Panorama e o Chafariz (fevereiro) herdam sem copiar.</li>
+<li>Uma função muda (<code>Root</code>), os dados movem-se uma vez; nenhuma cena, nenhum caminho de teste muda.</li>
+<li>Bate com o que a build já faz com os binários (Addressables do projeto).</li></ul></div>
+<div class="opt"><h3>A · Cada parede é a sua app (hoje) + correção das vozes</h3>
+<ul><li>Os grupos de voz passam a ter o id da parede (<code>voice-&lt;wall&gt;-&lt;set&gt;-&lt;lang&gt;</code>), como os símbolos.</li>
+<li><b>Porque não:</b> cada definição da app escrita 2-3 vezes (já divergem: o Panorama não tem nenhuma), e cada build continua a levar os pacotes de todas as paredes.</li></ul></div>
+<div class="opt"><h3>C · <code>Apps/&lt;App&gt;/</code> com várias paredes dentro (<code>Apps/TileStories/{Data, Walls/&lt;Wall&gt;}</code>)</h3>
+<ul><li>O alvo M14 da revisão <code>I_data_and_assets</code>; permitiria várias apps num projeto.</li>
+<li><b>Porque não:</b> move cenas, caminhos de teste e LFS para o mesmo resultado; há uma só app (<code>pt.tilestories.app</code>).</li></ul></div>
+<p class="decl">Recomendado: B (DH-01).</p>
+
+<h2>Decisões a confirmar</h2>
+<ul>
+<li>A regra das camadas → <b>Recomendado: B, <code>Apps/AppData/</code></b> (DH-01, DH-C1) <span class="warn">⚠ muda <code>_6.0</code> §9 e a Decisão 1</span></li>
+<li>Vozes → <b>Recomendado: um pacote por app</b> (DH-08, DH-C2)</li>
+<li>Grupos de spike/dev → <b>Recomendado: nunca numa build de lançamento</b> (DH-09)</li>
+<li>Fundos do Panorama → <b>Recomendado: <code>Apps/Panorama/Dev/</code></b> (DH-12; precisa do teu OK: são ficheiros LFS por commitar)</li>
+<li>Guardado do visitante → <b>Recomendado: chave de parede só quando uma app tiver duas paredes</b> (DH-11)</li>
+</ul>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>A tab 1 App edita <code>Apps/AppData/</code> seja qual for a parede aberta no topo; as outras tabs editam a parede aberta (ED-11, DH-14).</li>
+<li>Uma linha com override mostra, vazia, «da App: &lt;valor&gt;»; escrever nela cria o valor da parede; apagar volta à App. Zero cliques extra.</li>
+<li>O chip de âmbito de cada nó vem do <code>scope</code> do índice (hoje 61 linhas app, 38 parede, 10 editor).</li>
+<li>1.6 «On every wall» (M14) deixa de esperar pela 2.ª parede para a média da app: a casa já existe.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools        <span class="chg">(topo: escolher parede só muda as tabs 2-9)</span>
+▾ 1 App                 <span class="chg">→ edita Apps/AppData/Data/</span>
+   ▸ 1.1 Profiles  ▸ 1.2 Styles  ▸ 1.3 Screens  ▸ 1.4 Sound and haptics  ▸ 1.5 Policy
+   ▸ 1.6 On every wall  <span class="chg">(média da app: Apps/AppData/Content/Media/app/)</span>
+   ▸ 1.7 Feedback  ▸ 1.8 Together  ▸ 1.9 After the visit
+▸ 2 Marker Config       (misto: On tap = App, o resto = parede)
+▾ 3 Places
+   ▾ 3.1 The wall
+      ▸ 3.1.1 Identity and theme   <span class="chg">(override do tema: vazio = «da App»)</span>
+      ▸ 3.1.2 … 3.1.7
+      ▸ 3.1.8 The wall's media     (já: vazio = do kit da App)
+▸ 4 Detail Card  ▸ 5 Library  ▸ 6 Experiences
+▾ 7 Guide
+   ▾ 7.1 The mascot ▸ 7.1.2 Voice and guide   <span class="chg">(conjunto de voz: App, a parede pode mudar)</span>
+▸ 8 Languages & Terms  ▸ 9 Publish</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>Dono da procura:</b> <code>WallDocumentScopes.Root(scope, wall)</code> em Wall (<code>WallDocumentFamily.cs</code>), função pura; App → <code>Apps/AppData/Data</code>, Wall → <code>Apps/&lt;Wall&gt;/Data</code>. Os caminhos das famílias App perdem o <code>app/</code>.</li>
+<li><b>Quem passa a ler por ela:</b> <code>WallDataStore</code>, <code>WallDataValidator</code>, <code>WallDataMigrator</code>, <code>WallDataBaker</code> / <code>WallDataBakeStep</code>, <code>LivePlayModeConfigDispatcher</code>, <code>WallDataSource</code> (Editor e baked), <code>VoicePackImporter</code>, <code>WallWordImportMenu</code>, <code>ShippedTextCharacters</code>.</li>
+<li><b>Varrer paredes:</b> «uma pasta de <code>Apps/</code> com <code>Data/wall.json</code>» numa só função; os guardas (<code>WallDocumentFamilyTests</code>, <code>NoNewResourcesFolderTests</code>, <code>VisitorStateIsolationTests</code>, <code>TestPaths</code>) leem AppData como âmbito App.</li>
+<li><b>Vozes:</b> o importador junta as falas de todas as paredes por conjunto × língua e escreve um manifesto-união em AppData; o leitor (<code>VoicePackLoader</code>) não muda: os endereços já são <code>&lt;set&gt;/&lt;lang&gt;/&lt;hash&gt;</code>.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/
+├─ Framework/
+│  ├─ Album/ AppShell/ Card/ DevTools/ Feedback/ Find/ Games/ Geo/ Media/ Routes/ Services/ SharedPlay/ Stories/ TestKit/ WallTime/
+│  ├─ Guide/Editor/VoicePackImporter.cs              <span class="chg">junta as paredes → AppData</span>
+│  ├─ PoiEditor/Editor/Documents/
+│  │  ├─ WallDataStore.cs  Validation/  Migrations/   <span class="chg">pasta por Root</span>
+│  │  └─ Bake/WallDataBaker.cs  WallDataBakeStep.cs   <span class="chg">+ StreamingAssets/app/</span>
+│  └─ Wall/Runtime/
+│     ├─ Session/WallSession.cs                      <span class="chg">sem "LivingRoom" por omissão</span>
+│     └─ WallData/WallDocumentFamily.cs              <span class="new">+ WallDocumentScopes.Root</span>
+│                 WallDataSource.cs                  <span class="chg">famílias App de app/</span>
+├─ AddressableAssetsData/AssetGroups/
+│  ├─ voice-&lt;set&gt;-&lt;lang&gt;                          <span class="chg">um por app (gerado)</span>
+│  ├─ symbols-living_room
+│  ├─ <span class="old">symbols-Wall</span>
+│  └─ spike-video-lz4 / -raw                         <span class="chg">fora da build de lançamento</span>
+└─ Apps/  (ver «Nos dados»)</div>
+<p class="note">Lab: nada muda (o Lab tem uma só parede; <code>D.app</code> já é a camada da app).</p>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Os ficheiros de <code>LivingRoom/Data/app/</code> (<code>feedback.json</code>, <code>screens.json</code>) mudam para <code>AppData/Data/</code> com o seu <code>.meta</code>; o Panorama passa a ler os mesmos.</li>
+<li>O Editor escreve uma célula no ficheiro da app ou da parede, nunca no valor da framework; vazio = herda.</li>
+<li>Gerados, nunca editados nem no git: <code>AppData/Content/Voice/**</code>, os grupos de voz, <code>StreamingAssets/**</code>.</li>
+<li>Bake: <code>StreamingAssets/app/</code> uma vez + <code>StreamingAssets/&lt;Wall&gt;/</code> por parede da build.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/Apps/
+├─ <span class="new">AppData/</span>                          a app à volta de todas as paredes (sem wall.json)
+│  ├─ <span class="new">Data/</span>  design.json profiles.json screens.json policy.json on-tap.json world.json
+│  │         media.json feedback.json sound.json words/&lt;domain&gt;.json media/app.json
+│  └─ <span class="new">Content/</span>
+│     ├─ Voice/&lt;set&gt;/&lt;lang&gt;/&lt;hash&gt;.mp3 + manifest.json   (gerado, fora do git)
+│     └─ Media/app/                                     (M2a)
+├─ LivingRoom/
+│  ├─ Data/  <span class="old">app/</span>  wall.json markers.json card.json time.json eras.json geo.json terms.json
+│  │         places/ media/ words/card.json  (+ world.json media-kit.json feedback.json = overrides)
+│  ├─ Content/ Symbols/ Tracking/ <span class="old">Voice/</span>  SpikeMedia/ (dev)
+│  └─ LivingRoomScene.unity
+└─ Panorama/
+   ├─ Data/  wall.json markers.json card.json places/ zones/ media/ words/
+   ├─ Content/ <span class="old">Voice/</span>  <span class="old">PanoramaWall/</span>
+   └─ Dev/  PanoramaDevScene.unity  <span class="new">Backdrops/</span> (faces + tiles, nunca na build)
+Assets/StreamingAssets/  <span class="new">app/</span>  &lt;Wall&gt;/        (gerado no build)</div>
+
+<h1>Migrações · por ordem</h1>
+<table><tr><th>#</th><th>O quê</th><th>Prova</th><th>Quando</th></tr>
+<tr><td>1</td><td><code>WallDocumentScopes.Root</code> + todos os leitores passam por ela; dados ainda no sítio de hoje</td><td>bake byte a byte igual; testes dos documentos verdes</td><td>bloco DA1-1 (motor)</td></tr>
+<tr><td>2</td><td>Criar <code>Apps/AppData/</code>; mover <code>LivingRoom/Data/app/*</code> (com .meta); <code>Root(App)</code> → AppData; guardas saltam pastas sem <code>wall.json</code></td><td>LivingRoom igual; Panorama lê os mesmos ecrãs</td><td>DA1-1</td></tr>
+<tr><td>3</td><td>Bake: <code>StreamingAssets/app/</code> uma vez; o runtime lê as famílias App daí</td><td>teste do bake com duas paredes</td><td>DA1-1</td></tr>
+<tr><td>4</td><td>Vozes: importador junta as paredes em AppData, manifesto-união; apagar <code>Apps/*/Content/Voice</code> (gerado); .gitignore</td><td>grupo pt = união de 15 clips (14 LivingRoom + 1 só do Panorama), en = 15; hoje faltam 3 pt + 2 en ao LivingRoom; fecha U-FX6 Q-B</td><td>DA1-2</td></tr>
+<tr><td>5</td><td>Addressables: grupos de spike fora da build de lançamento; <code>symbols-Wall</code> e <code>Wall_IconLibrary</code> fora (já na lista AC)</td><td>relatório de tamanho da build</td><td>DA1-2</td></tr>
+<tr><td>6</td><td><code>WallSession</code> sem parede por omissão</td><td>cada cena diz a sua</td><td>DA1-2</td></tr>
+<tr><td>7</td><td>Fundos do Panorama → <code>Apps/Panorama/Dev/Backdrops/</code></td><td>nenhum na build</td><td>com o teu OK</td></tr>
+<tr><td>8</td><td>Depois, cada um no seu bloco: leitor da camada de palavras da app · média da app em <code>Content/Media/app/</code> (M2a) · conjunto de voz como linha da App (M5a) · fatias com chave de parede (M14b)</td><td>no bloco</td><td>no bloco</td></tr>
+</table>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Lab: nada.</li>
+<li>Unity: blocos DA1-1 (passos 1-3) e DA1-2 (passos 4-6), depois do U-MD12 e do U-FX7 (um trabalho Unity de cada vez).</li>
+<li><b>Depois da aprovação, atualizar:</b> <code>_6.0</code> §1, §3 e §9; <code>I_data_and_assets</code> §2; <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (1.6, 7.1.2, 3.1.1); <code>10-structure</code> §1.1 e §3.</li>
+</ul>
+</section>
+</main></body></html>

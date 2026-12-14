@@ -31,6 +31,7 @@ Resto (divisão mecânica do DECISIONS.md; dono Lab por preencher na ronda de ca
 - `settings-explore-you.md` · SE · Definições, Explorar, Tu
 - `surveys.md` · SU · inquéritos e estudo
 - `editor.md` · ED · Editor e índice
+- `data-homes.md` · DH · onde vive cada dado: framework → app (`Apps/AppData/`) → parede → visitante (DA1)
 - `unity-plans.md` · UP · planos Unity
 
 Auditorias: `_audit_v2c.md` (V2c contra `ontap.md` e `wall-panel.md`).
