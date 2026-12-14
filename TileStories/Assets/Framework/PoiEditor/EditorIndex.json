@@ -4117,6 +4117,54 @@
              "name": "Off"
             }
            ]
+          },
+          {
+           "id": "app.design-system.media-kit.animate-filter",
+           "name": "Filter",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.animate.filter",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: By group.",
+           "mark": "new (MD-265, MD-255, U-MD9a)",
+           "options": [
+            {
+             "key": "by_group",
+             "name": "By group"
+            },
+            {
+             "key": "chips",
+             "name": "Chips"
+            },
+            {
+             "key": "list_map",
+             "name": "List / Map"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.animate-view",
+           "name": "View",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.animate.view",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "How the Animate page lays out its animations: a list or a grid. Empty: List.",
+           "mark": "new (MD-265, MD-255, U-MD9a)",
+           "options": [
+            {
+             "key": "list",
+             "name": "List"
+            },
+            {
+             "key": "grid",
+             "name": "Grid"
+            }
+           ]
           }
          ]
         },
@@ -10453,6 +10501,54 @@
             {
              "key": "off",
              "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-animate-filter",
+           "name": "Animate > Filter",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.animate.filter",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-265, MD-255, U-MD9a)",
+           "options": [
+            {
+             "key": "by_group",
+             "name": "By group"
+            },
+            {
+             "key": "chips",
+             "name": "Chips"
+            },
+            {
+             "key": "list_map",
+             "name": "List / Map"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-animate-view",
+           "name": "Animate > View",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.animate.view",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "How the Animate page lays out its animations: a list or a grid. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-265, MD-255, U-MD9a)",
+           "options": [
+            {
+             "key": "list",
+             "name": "List"
+            },
+            {
+             "key": "grid",
+             "name": "Grid"
             }
            ]
           }
@@ -19902,9 +19998,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 944,
+  "rows": 948,
   "rowsAddedFromLog": 96,
-  "decided": 840,
+  "decided": 844,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,
