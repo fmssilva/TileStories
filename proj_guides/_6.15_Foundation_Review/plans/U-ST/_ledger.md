@@ -85,7 +85,7 @@ U-ST6 can run as soon as U-ST1 and U-MD6c are in, before U-ST2..5. It brings the
 - **Card:** `OpenRowView` → client of `TsOpenRow` (U-ST2; card prints identical); `NavTint` → App tab (U-ST4).
 
 ## Decisions by block (IDs; full text in the decisions files)
-- **U-ST1:** SE-10, SE-16, SE-19 (captions one key), SE-21 (ceilings as data), SE-23, SE-31 (rule), SE-36, SE-46 (data), MD-651..654 (registry; Média keys declared by U-ST6), DC-344 (`include[]`, ⚠ dev OK), SE-34 (no rows for the drops), SE-45 (`mode` auto).
+- **U-ST1:** SE-10, SE-16, SE-19 (captions one key), SE-21 (ceilings as data), SE-23, SE-31 (rule), SE-36, SE-46 (data), MD-651..654 (registry; Média keys declared by U-ST6), DC-344/DC-361 (`include[]`, decided 14 Dec; owner = Guide, U-GU1 reads it), SE-34 (no rows for the drops), SE-45 (`mode` auto).
 - **U-ST2:** AT-45 (chevron), AT-48, SE-11 → SE-28, SE-29, SE-37, DC-342 (ceiling), AT-54 (44 pt).
 - **U-ST3:** SE-12, SE-26 (one-time line), SE-27, SE-28, SE-29, SE-37, AR-21 (photo stays in Settings).
 - **U-ST4:**
@@ -106,7 +106,7 @@ U-ST6 can run as soon as U-ST1 and U-MD6c are in, before U-ST2..5. It brings the
 
 ## Open (lead's recommendation in each go-plan)
 - **Q1** Who builds the MD-651 registry? Rec.: U-ST1 (Services), with Média as a client in U-ST6.
-- **Q2** DC-344 `include[]` needs the dev's OK. Rec.: build it in U-ST1 behind the decision; if refused, the row reads DC-361 sections and saves nothing.
+- **Q2** (resolved 14 Dec) `include[]`: DC-361 decided it (the place's real sections, from `CardNavModel`). U-ST1 builds the field; the Guide owns the setting (U-GU plans).
 - **Q3** (v1: no picker, SE-43 dropped) Mascot «may change»: code default true vs SE-43 Off. Rec. for later: Off (SE-43), read from the wall's 7.1; the picker only shows when the stock has more than one mascot and the wall allows it.
 - **Q4** SE-46 proposed a profile `mascot` field, but `ts.guide.mascot` already exists. Rec.: use the existing key when the picker comes (after v1).
 - **14 Dec (Guide lead, plans/U-GU 8957832):** the 7.1 row «Visitor may choose the guide» is built by **U-GU7b**. U-ST reads it only when the picker comes back (not in v1).

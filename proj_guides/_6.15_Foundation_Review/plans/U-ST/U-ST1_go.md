@@ -35,7 +35,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `unity-test-run`, `round-close
    - `SavedForEveryRule.ShouldSay(key, seen)`. It is true on the first global save of a key, and once only (SE-26); the «seen» set lives in the prefs slice under `visitor.once.saved_for_every`.
    - `SettingsOpenRule.OpenArea(sourceScreen, areas)`. It returns the area of the screen you came from, else none (SE-30; no memory).
 4. **Profile:**
-   - `include[]` on `VisitorProfile` (DC-344). The values are the place's real sections per DC-361: stories · media · games · questions; empty = all. It goes behind the dev's OK (see question 2).
+   - `include[]` on `VisitorProfile` (DC-344). The values are the place's real sections per DC-361: stories · media · games · questions; empty = all. Decided by DC-361 (dev, 14 Dec): no gate. The setting's owner is the Guide; U-GU1 reads the field.
    - `mode` gets the value `auto` = the phone's (SE-45). Check `ProfileRule` resolves it from `IDeviceAppearance`.
 5. **Data** (`AppShellSettings.SettingsScreenSettings`, `AppShellSettings.cs:68-81`):
    - `areas` = guide · look · sound · wall · visit · help (SE-30). `downloads` folds into visit (SE-18) and `ambience` becomes a sub-row (SE-19).
@@ -80,12 +80,12 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `unity-test-run`, `round-close
 - **Planted break, seen red once:** `SettingsSearchRule` ignores keywords → «text» finds only Text size → `SettingsSearchRuleTests` red; revert.
 
 ## Stop condition
-Stop when the filters are green and the slice test shows the prefs keys are unchanged for an old save (`visitor.sounds` still read). Also stop and report if `include[]` is still waiting on the dev at the go: build all the rest and leave `include` out, named.
+Stop when the filters are green and the slice test shows the prefs keys are unchanged for an old save (`visitor.sounds` still read).
 
 ## Report
 `round-close` + the final prefs-slice key list + the row registry's public API (for U-ST3..6).
 
 ## Open questions (recommendation taken; go on)
 1. The MD-651 registry is «U-MD (escolhas)» in `media.md`, but no Média block plans it. Rec.: build it here (its owner by MD-651 is the Services prefs slice); Média declares its keys in U-ST6.
-2. DC-344 `include[]` waits for the dev's OK. Rec.: build it (the panel and Settings both need it); if refused, the row only reads DC-361's sections and saves nothing.
+2. (resolved) `include[]`: decided by DC-361 (14 Dec), built here for U-GU1.
 3. `visitor.wall.*` has no Unity readers (Lab only). Rec.: declare them now; each reader is the Wall/AR domain's.

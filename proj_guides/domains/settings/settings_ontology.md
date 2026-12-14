@@ -34,7 +34,7 @@ No topo das Definições, as mesmas perguntas e o mesmo desenho da entrada (onbo
 - [SIM] **How long / How deep** (Quick · Normal · Deep, com minutos). Entrada (`askLength`, no tour); pergunta no painel (DC-345); Lab Settings › Your visit; Unity `.length` (o Lab diz `classic`, SE-25). Em «Most used».
 - [SIM] **How I talk** (Expert · Fun = o público). Entrada (`askAudience`, «Who's exploring»); cartão; Lab Settings › Your visit; Unity `.audience`. Em «Most used».
 - [SIM] **What you like** (interesses). Entrada (`askInterests`, no tour); painel; Lab Settings › Your visit; Unity `.interests[]`. `falta` em Unity: quem o escreve fora da entrada.
-- [SIM] **What I include** (Stories · Media · Games · Questions for you; DC-361). ⚙ do Guia (DC-343). Unity: `falta` o campo `include[]` (DC-344, à espera do teu OK).
+- [SIM] **What I include** (Stories · Media · Games · Questions for you; DC-361). ⚙ do Guia (DC-343). Dono = Guia: as secções que o lugar tem mesmo, lidas do `CardNavModel` (DC-361, decidido 14 Dez). O campo `include` e o seu uso estão nos planos U-GU (U-GU1; o campo é criado em U-ST1).
 - [SIM] **Voice** (Recorded · This phone's voice). Lab Settings › The guide (`P.guide.voice`). Unity `VisitorVoice` sem chave gravada: `falta`.
 - [SIM] **Tips** (All · Essentials only · Off). Lab Settings › The guide (`P.gdVisitor.prefs`). Unity guidance.
 - [SIM] **Speed** do guia (em «More»). Lab `P.guide.speed`. Unity `falta` (gravada).
@@ -125,6 +125,5 @@ No topo das Definições, as mesmas perguntas e o mesmo desenho da entrada (onbo
   - Captions e Speed do visitante;
   - On the wall ‖ On screen, Plan, giroscópio.
 - A maior parte resolve-se com o registo de escolhas do U-ST1; os leitores ficam com cada domínio.
-- `include[]` espera o teu OK (DC-344).
 - Interesses: falta quem os escreva em Unity fora da entrada.
 - Vistas Unity em falta: Settings, Tu, Downloads montado, New visitor.
