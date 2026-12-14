@@ -64,6 +64,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [x] AT-60 · Índice: 5.2 «Media looks» e o visualizador do 4.6 passam a «Edit in 1.2.12 ›» (MD-31); a linha «Mini player» de 1.2.4 passa a built (`TsMini` existe) · proposta de índice · rec. · AT1 · EditorIndex.json
 - [ ] AT-61 · Dev 14 dez (prioridade): cada elemento global da tab App (Sub-row DC-82, chevrons, botões nos 4 estados, segmentado, chips, painéis/véus, barra principal e rótulos, moldura, anéis) tem o desenho final da maqueta como omissão; uma folha Unity por elemento × 4 looks contra os prints decididos; os domínios só usam, override só com decisão.
 - [ ] AT-62 · Dev 14 dez: rótulos da barra principal/cartão na cor do seu botão; contorno de escolhido = desfoque suave (vem do MD-687).
+- [ ] AT-63 · Dev 14 dez: as cores dos grupos da barra (About, Media, Animate, Stories, Games, Visit; Guide dourado) escolhe o Arquiteto: intuitivas para cada domínio e bem distintas entre si (substitui a cor da maqueta md-14 do Animate, ≈ Games).
+- [ ] AT-64 · Dev 14 dez: Playful = divertido mas minimalista. Os contornos desenhados à mão deixam de ser duas linhas desfasadas ~1 mm com falhas onde começam; um contorno bem feito para botão, barra e painel, em versão normal e bold, usado sempre a partir da tab App.
 
 ## Rejeitado / substituído
 - [ ] AT-22 · Selecionado neutro (face tingida lisa, nunca acento) e CTA = acento aceso · ❌ substituído por AT-25 (Dev 07 dez: Selecionado é o pintado forte; CTA = brilho dourado) · OT2 · —

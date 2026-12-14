@@ -20,6 +20,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [x] ED-15 · Antes de criar qualquer peça, o líder corre a lista da AT1 §C (procurar na tab App; «existe: <dono>» ou «nada encontrado: <pesquisas>»; 2.º cliente sobe, nunca se copia; sem estados, chevrons, fades ou cantos locais) · rec. · AT1 · —
 - [x] ED-16 · Open row: a casa passa de 4.6 para 1.2.4 (AT-48); 4.6 fica com a referência · proposta de índice · rec. · AT1 · —
 - [x] ED-17 · Índice: 5.2 e o visualizador do 4.6 → referências para 1.2.12 (MD-31, AT-60) · proposta de índice · rec. · AT1 · —
+- [ ] ED-18 · Dev 14 dez: as tabs do Editor perdem as cores fortes (ou ficam muito neutras); a tab escolhida tem de se distinguir claramente das outras.
+- [ ] ED-19 · Dev 14 dez: ao abrir o Editor, no topo e no mínimo de linhas: à esquerda a tab DEV (carregar a parede), aberta por omissão; ao meio o modo/perfil do Editor; à direita a pré-visualização (modo de jogo). Por baixo, as tabs que configuram a app. Compacto é critério principal.
 
 ## Rejeitado / substituído
 
