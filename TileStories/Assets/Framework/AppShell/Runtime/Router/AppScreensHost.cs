@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -122,7 +123,53 @@ namespace TileStories.AppShell
             HookCard();
             // - Media's pages on the app's path (MD-546): one link per wall session
             _media?.Dispose();
-            _media = AppMediaHost.LinkPath(session, AppScreens.Router, PagesLayer, _card);
+            _media = AppMediaHost.LinkPath(session, AppScreens.Router, PagesLayer, _card, HideUnderPages);
+        }
+
+        // A page on the pages layer covers the app (MD-583, U-MD6b-3): every part of this document but the pages and the layers over them
+        // (the ground, the main chrome, the screens, and what the mascot hangs on the root: Azu on the card, the AR pop, Azu in the world,
+        // the mascot's jump), every screen-space document drawn under this one (the card, the time control, search, the tour step) and the
+        // wall's markers step out of sight; only the wall and the camera stay behind the page's glass. The path list a page's head opens stays (it lives on the
+        // root, over the page). Off = each comes back as it was.
+        public void HideUnderPages(bool on)
+        {
+            foreach (var (e, was, wasOpacity) in _hidden)
+            {
+                e.style.visibility = was;
+                e.style.opacity = wasOpacity;
+            }
+            _hidden.Clear();
+            foreach (var c in _canvases) if (c != null) c.enabled = true;
+            _canvases.Clear();
+            if (!on) return;
+            // - the wall's markers (their world-space canvases: the symbol, its rings, the place's name) leave the camera's picture too
+            foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                if (c.enabled && c.isRootCanvas && c.renderMode == RenderMode.WorldSpace) { c.enabled = false; _canvases.Add(c); }
+            var root = _document.rootVisualElement;
+            foreach (var e in root.Children().ToList())
+                if (e != PagesLayer && e != OverlaysLayer && e != NoticesLayer && e != EntryLayer && !(e is PathListView)) Hide(e);
+            foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+                if (doc != _document && doc.rootVisualElement != null && Under(doc)) Hide(doc.rootVisualElement);
+        }
+
+        // A screen-space document drawn under this one: on the same panel, a lower sorting order; on another panel, a lower panel
+        private bool Under(UIDocument doc)
+        {
+            var own = _document.panelSettings;
+            var its = doc.panelSettings;
+            if (its == null || its.renderMode == PanelRenderMode.WorldSpace || its.targetTexture != null) return false;
+            return its == own ? doc.sortingOrder < _document.sortingOrder : its.sortingOrder < own.sortingOrder;
+        }
+
+        private readonly List<(VisualElement Element, StyleEnum<Visibility> Was, StyleFloat WasOpacity)> _hidden = new();
+        private readonly List<Canvas> _canvases = new();
+
+        // - out of sight and out of reach: hidden (no taps), and clear (a child that sets its own visibility still draws nothing)
+        private void Hide(VisualElement e)
+        {
+            _hidden.Add((e, e.style.visibility, e.style.opacity));
+            e.style.visibility = Visibility.Hidden;
+            e.style.opacity = 0f;
         }
 
         // Cover the wall with the page's ground before the first view shows (the launch reads its data under it)

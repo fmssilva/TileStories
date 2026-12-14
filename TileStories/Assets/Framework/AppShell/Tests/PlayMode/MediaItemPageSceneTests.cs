@@ -118,6 +118,33 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator WhileThePageIsOpen_NothingUnderThePagesLayerShows_AndItAllComesBack()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", true);
+                // - the app's own parts but the pages and the layers over them: the screens, the main chrome, the mascot's (Azu in the world)
+                var host = Screens;
+                var others = host.PagesLayer.parent.Children().Where(e => e != host.PagesLayer && e != host.OverlaysLayer && e != host.NoticesLayer && e != host.EntryLayer).ToList();
+                Assert.IsTrue(others.Any(e => e.name == "azu-world"), "precondition: Azu in the world hangs on the app's root");
+                foreach (var e in others) Assert.AreEqual(Visibility.Hidden, e.resolvedStyle.visibility, "under the page: " + e.name + " " + string.Join(".", e.GetClasses()));
+                // - the card's document and the time control's: drawn under the app's screens, out of sight under the page
+                var under = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Where(d => d.name == "PoiCard" || d.name == "TimeControl").ToList();
+                Assert.AreEqual(2, under.Count, "precondition: the card and the time control are documents of their own");
+                Assert.IsTrue(under.All(d => d.rootVisualElement.resolvedStyle.visibility == Visibility.Hidden && d.rootVisualElement.resolvedStyle.opacity == 0f),
+                    "every document under the page is out of sight (clear too: the time control's entry sets its own visibility)");
+                var markers = Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None).Where(c => c.isRootCanvas && c.renderMode == RenderMode.WorldSpace).ToList();
+                CollectionAssert.IsNotEmpty(markers, "precondition: the wall's markers are world canvases");
+                Assert.IsTrue(markers.All(c => !c.enabled), "the wall's markers leave the camera's picture");
+                Media.Close();
+                yield return Frames(3);
+                foreach (var e in others) Assert.AreEqual(Visibility.Visible, e.resolvedStyle.visibility, "back: " + e.name);
+                Assert.IsTrue(under.All(d => d.rootVisualElement.resolvedStyle.visibility == Visibility.Visible), "every document back");
+                Assert.IsTrue(markers.All(c => c == null || c.enabled), "the markers back");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
@@ -202,7 +229,11 @@ namespace TileStories.Tests
             yield return Print("md-12");
             yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
             yield return Print("md-16");
-            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPictureLink>("link")));
+            // - the raised entry's link may sit under the panel's fold (the list reads from its head): bring it into view first
+            var link = Page.Q<TsPictureLink>("link");
+            link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
+            yield return Frames(2);
+            yield return CardTestInput.Tap(Page.panel, Middle(link));
             yield return Frames(4);
             yield return Print("md-17");
             Media.Close();

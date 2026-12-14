@@ -24,14 +24,15 @@ namespace TileStories.AppShell
 
         // Media's pages on the app's path for one wall session, and its item page on `pages` over the card's media (the screens host holds
         // them while the wall is in use; null: nothing to link)
-        public static IDisposable LinkPath(WallSession session, IScreenRouter router, VisualElement pages = null, PoiCardHost card = null)
+        public static IDisposable LinkPath(WallSession session, IScreenRouter router, VisualElement pages = null, PoiCardHost card = null,
+            Action<bool> hideUnder = null)
         {
             if (session == null || router == null) return null;
             var media = MediaService.Of(session);
             var link = new MediaPathLink(media, router);
             if (pages == null) return link;
             return new Both(link, new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => session.Config?.card_settings?.media_resources_path ?? ""));
+                () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder));
         }
 
         private sealed class Both : IDisposable
@@ -161,14 +162,17 @@ namespace TileStories.AppShell
         private readonly Func<TimeRule> _time;
         private readonly PoiCardHost _card;
         private readonly Func<string> _filesRoot;
+        private readonly Action<bool> _hideUnder;
         private ResourcesMediaSource _files;
 
         public PageView View { get; }
         public MediaItemPage Page { get; private set; }
 
-        public MediaPageMount(MediaService media, IScreenRouter router, VisualElement layer, PoiCardHost card, Func<TimeRule> time, Func<string> filesRoot = null)
+        public MediaPageMount(MediaService media, IScreenRouter router, VisualElement layer, PoiCardHost card, Func<TimeRule> time, Func<string> filesRoot = null,
+            Action<bool> hideUnder = null)
         {
             _media = media;
+            _hideUnder = hideUnder;
             _filesRoot = filesRoot;
             _card = card;
             _time = time;
@@ -229,6 +233,8 @@ namespace TileStories.AppShell
         {
             var sheet = _card != null ? _card.Sheet : null;
             if (sheet != null) sheet.Root.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
+            // - and everything under the pages layer (the screens host's: only the wall and the camera behind the page)
+            _hideUnder?.Invoke(on);
         }
     }
 }

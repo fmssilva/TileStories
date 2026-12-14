@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // The Item bar: the Guide, the list's thumbs, the open one ringed, "n of N".
-    // The App tab's Item bar (1.2.4, MD-247/272): on the Navigation bar's frame with no items, in the card bar's place and height; the
+    // The App tab's Item bar (1.2.4, MD-247/272): on the Navigation bar's frame with no items (glass, as wide as its holder: md-09), in
+    // the card bar's place and height; the
     // Guide's Avatar button first (slot "bar"), then the thumbs that fit, kept round the open item (ItemBarRule), then the count of the list
     // the page opened with (filtered: "2 of 5"). A thumb's kind mark is its words ("0:55", "3D") or an icon (then and now: compare). A
     // swipe steps to the next item, a thumb tap opens its item (GestureMap's item_bar row).
@@ -45,7 +46,7 @@ namespace TileStories.Services
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             Bar = new TsNavBar { name = "frame" };
-            UseLook(new TsNavBar.Look());
+            UseLook(new TsNavBar.Look { Fill = TsNavBar.FillGlass });
             Add(Bar);
             Content = new VisualElement { name = "content", pickingMode = PickingMode.Position };
             Content.AddToClassList(Block + "__content");

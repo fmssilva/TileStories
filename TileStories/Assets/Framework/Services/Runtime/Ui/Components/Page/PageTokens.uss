@@ -22,8 +22,12 @@
     --ts-point-marker-chosen-ring: 3px;
 }
 
-/* the Item bar's thumb step (a thumb and its gap) and its swipe, read by TsItemBar */
+/* the Item bar's thumb step (a thumb and its gap) and its swipe, read by TsItemBar; its frame (md-09): as wide as its holder (no
+   floating inset or gap: the page's column gives the sides and the foot), on the panels' glass */
 .ts-itembar {
+    --ts-navbar-inset: 0;
+    --ts-navbar-float-gap: 0;
+    --ts-navbar-glass: var(--ts-glass-panel);
     --ts-itembar-thumb-step: 50;
     --ts-itembar-swipe: 44;
 }

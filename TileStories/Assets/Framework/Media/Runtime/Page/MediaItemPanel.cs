@@ -137,10 +137,11 @@ namespace TileStories.Media
             return Soon;
         }
 
-        // Scroll to the chosen point's row
+        // Bring the chosen point's list into view: from the list's head
         public void Reveal(int index)
         {
-            if (index >= 0 && index < Entries.Count) Scroll.ScrollTo(Entries[index]);
+            // - md-16: the list reads from its head («In this picture · n»), the rows before the raised one above it
+            if (index >= 0 && index < Entries.Count) Scroll.scrollOffset = new Vector2(0f, Points.layout.y);
         }
 
         private void Toggle()
