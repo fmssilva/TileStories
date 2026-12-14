@@ -3,8 +3,9 @@ using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The 14 effect roles each style gives a default (App > 1.2.9).
-    // Nine motion roles (enter content, panel, list; exit; press; attention; page open and close; carousel turn; parallax), three
+    // The 15 effect roles each style gives a default (App > 1.2.9).
+    // Ten motion roles (enter content, panel, list; exit; press; attention; page open and close; carousel turn; parallax; the
+    // celebration, MD-144/624: CelebrateEffect plays it), three
     // sounds (tap, open, success), two haptics (press, success). A part picks a preset per role or takes its style's. The domain cues
     // (collect, wrong, page) are not roles: they stay the domain's (CueRegistry, later).
     public static class EffectRoles
@@ -18,6 +19,7 @@ namespace TileStories.Services
         public const string Page = "page";
         public const string CarouselTurn = "carousel_turn";
         public const string Parallax = "parallax";
+        public const string Celebrate = "celebrate";
         public const string TapSound = "tap_sound";
         public const string OpenSound = "open_sound";
         public const string SuccessSound = "success_sound";
@@ -27,7 +29,7 @@ namespace TileStories.Services
         // Every role, in the 1.2.9 table's order
         public static readonly IReadOnlyList<string> All = new[]
         {
-            EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax,
+            EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax, Celebrate,
             TapSound, OpenSound, SuccessSound, PressHaptic, SuccessHaptic,
         };
 
@@ -45,6 +47,7 @@ namespace TileStories.Services
                 case Page: return "A page opens";
                 case CarouselTurn: return "A carousel turns";
                 case Parallax: return "Parallax";
+                case Celebrate: return "Celebration";
                 case TapSound: return "Tap sound";
                 case OpenSound: return "Open sound";
                 case SuccessSound: return "Success sound";
@@ -55,7 +58,7 @@ namespace TileStories.Services
         }
 
         // The motion roles, in order (the gallery's rows)
-        public static readonly IReadOnlyList<string> Motion = new[] { EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax };
+        public static readonly IReadOnlyList<string> Motion = new[] { EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax, Celebrate };
 
         // What a role plays through
         public static EffectChannel ChannelOf(string role)
@@ -85,6 +88,7 @@ namespace TileStories.Services
                 case Page: return MotionFamily.Page;
                 case CarouselTurn: return MotionFamily.Carousel;
                 case Parallax: return MotionFamily.Parallax;
+                case Celebrate: return MotionFamily.Celebrate;
                 default: throw new ArgumentException("effects: \"" + role + "\" is no motion role (EffectRoles.Motion)");
             }
         }

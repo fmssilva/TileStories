@@ -30,3 +30,19 @@
 }
 
 :focus > .ts-ring, .ts--focus > .ts-ring, :focus > .ts-ibtn__disc > .ts-ring, .ts--focus > .ts-ibtn__disc > .ts-ring { display: flex; }
+
+/* The celebration's layer (CelebrateEffect, MD-144, 624): the gold seal's line width, the "In place" chip, Playful's "Yes!" stamp */
+.ts-celebrate { align-items: center; justify-content: flex-end; border-top-width: var(--ts-chosen-border); border-color: var(--ts-clear); }
+.ts-celebrate__chip {
+    margin: 0 0 var(--ts-space-2) 0;
+    padding: var(--ts-space-1) var(--ts-space-3);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-wall-mark);
+    color: var(--ts-gold-ink);
+    font-size: var(--ts-size-caption);
+    -unity-font-style: bold;
+}
+.ts-celebrate__stamp { position: absolute; top: var(--ts-space-3); align-self: center; rotate: -8deg; padding: var(--ts-space-1) var(--ts-space-3); border-width: var(--ts-outline-width); border-color: var(--ts-outline); background-color: var(--ts-accent); color: var(--ts-on-accent); font-size: var(--ts-size-title); -unity-font-style: bold; }

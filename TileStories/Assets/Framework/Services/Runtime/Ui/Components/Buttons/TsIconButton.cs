@@ -6,17 +6,18 @@ namespace TileStories.Services
 {
     // The Icon button: a glass, solid or main disc in a 48 pt target.
     // The Icon button (the Lab's components/buttons.js "iconButton"): a disc in a 48 pt target, glass or solid, S 36 / M 44 / L 52, the
-    // main action's accent disc, over a picture; an optional label under it. Buttons.uss draws it on the theme's tokens.
+    // main action's accent disc, plain (the glyph with no disc ground), over a picture; an optional label under it; an animated glyph
+    // (TsAnimatedIcon) in place of the still one. Buttons.uss draws it on the theme's tokens.
     [UxmlElement]
     public partial class TsIconButton : Button
     {
         public const string Block = "ts-ibtn";
-        public static readonly string[] Kinds = { "glass", "solid", "main" };
+        public static readonly string[] Kinds = { "glass", "solid", "main", "plain" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Contexts = { "chrome", "field" };
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _icon = new();
+        private TsIcon _icon = new();
         private readonly TsStatusDot _dot = new() { name = "dot" };
         private Label _label;
         private string _kind = "glass", _size = "m";
@@ -92,6 +93,16 @@ namespace TileStories.Services
 
         // The glyph on the disc (a client that fills it: the recorder's pause and play)
         public TsIcon Glyph => _icon;
+        public TsAnimatedIcon Animated => _icon as TsAnimatedIcon;
+
+        public void Animate(string glyph)
+        {
+            var moving = new TsAnimatedIcon(glyph);
+            _disc.Insert(_disc.IndexOf(_icon), moving);
+            _icon.RemoveFromHierarchy();
+            _icon = moving;
+            ShowState();
+        }
         public string Status { get => _dot.Status; set => _dot.Status = value; }
         public TsStatusDot Dot => _dot;
 

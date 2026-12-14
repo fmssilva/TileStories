@@ -6,7 +6,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The Effects library's roles and picks: defaults per style, own picks, overshoot.
-    // 14 roles, every style a default for each, a part's own pick first, a pick from another shelf an error; the nine shared presets are EnterExitPresetRule's; Glass never overshoots, Balloons'
+    // 15 roles (the Celebration, MD-624), every style a default for each, a part's own pick first, a pick from another shelf an error; the nine shared presets are EnterExitPresetRule's; Glass never overshoots, Balloons'
     // entrances do.
     [Category("Services")]
     public class EffectRoleRuleTests
@@ -15,11 +15,11 @@ namespace TileStories.Editor.Tests
         private static readonly string[] Styles = { EffectLibraryDefaults.Glass, EffectLibraryDefaults.Balloons };
 
         [Test]
-        public void FourteenRoles_NineMotion_ThreeSounds_TwoHaptics()
+        public void FifteenRoles_TenMotion_ThreeSounds_TwoHaptics()
         {
-            Assert.AreEqual(14, EffectRoles.All.Count);
+            Assert.AreEqual(15, EffectRoles.All.Count);
             Assert.AreEqual(EffectRoles.All.Count, EffectRoles.All.Distinct().Count(), "each role once");
-            Assert.AreEqual(9, EffectRoles.All.Count(r => EffectRoles.ChannelOf(r) == EffectChannel.Motion));
+            Assert.AreEqual(10, EffectRoles.All.Count(r => EffectRoles.ChannelOf(r) == EffectChannel.Motion));
             Assert.AreEqual(3, EffectRoles.All.Count(r => EffectRoles.ChannelOf(r) == EffectChannel.Sound));
             Assert.AreEqual(2, EffectRoles.All.Count(r => EffectRoles.ChannelOf(r) == EffectChannel.Haptic));
             CollectionAssert.AreEqual(EffectRoles.All.Where(r => EffectRoles.ChannelOf(r) == EffectChannel.Motion), EffectRoles.Motion);
@@ -47,9 +47,9 @@ namespace TileStories.Editor.Tests
         public void TheV7eDefaults_GlassCalm_BalloonsBouncy()
         {
             string Of(string style, string role) => EffectRoleRule.Resolve(Lib, style, role).Key;
-            CollectionAssert.AreEqual(new[] { "rise", "grow", "rise", "exit_fade", "dim_shrink", "shine", "zoom_preview", "swipe", "parallax", "tick", "open", "found", "selection_tick", "success" },
+            CollectionAssert.AreEqual(new[] { "rise", "grow", "rise", "exit_fade", "dim_shrink", "shine", "zoom_preview", "swipe", "parallax", "gold_seal", "tick", "open", "found", "selection_tick", "success" },
                 EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Glass, r)));
-            CollectionAssert.AreEqual(new[] { "bounce_in", "bounce_anchor", "side", "shrink_away", "lip_down", "wiggle", "pop_page", "card_deck", "parallax_soft", "pop", "boop", "reward_chime", "light", "reward" },
+            CollectionAssert.AreEqual(new[] { "bounce_in", "bounce_anchor", "side", "shrink_away", "lip_down", "wiggle", "pop_page", "card_deck", "parallax_soft", "confetti_pop", "pop", "boop", "reward_chime", "light", "reward" },
                 EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Balloons, r)));
         }
 

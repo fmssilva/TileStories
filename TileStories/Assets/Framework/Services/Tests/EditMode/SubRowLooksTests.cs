@@ -1,0 +1,84 @@
+using NUnit.Framework;
+using TileStories.Services;
+using UnityEngine.UIElements;
+
+namespace TileStories.Editor.Tests
+{
+    // The Sub-row's looks: the well and the period keys, app picks or per row; the inner line.
+    // MD-148, 166, 167, 185, 483. The app's picks reach every row that has none of its own and go back to raised with the domain (StaticState).
+    [Category("Services")]
+    public class SubRowLooksTests
+    {
+        [TearDown]
+        public void TearDown() => SubRowView.ResetStaticState();
+
+        [Test]
+        public void TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn()
+        {
+            var row = new SubRowView();
+            Assert.AreEqual(("raised", "raised"), (row.ShownWellLook, row.ShownPeriodLook), "the defaults: raised (today's look)");
+            Assert.IsTrue(row.ClassListContains("ts-subrow--well-raised"));
+            SubRowView.UseWellLook("glow");
+            SubRowView.UsePeriodLook("outline");
+            var picked = new SubRowView();
+            Assert.IsTrue(picked.ClassListContains("ts-subrow--well-glow"), "the app's well pick");
+            Assert.IsTrue(picked.ClassListContains("ts-subrow--period-outline"), "the app's period pick");
+            picked.WellLook = "sunk";
+            Assert.IsTrue(picked.ClassListContains("ts-subrow--well-sunk"), "the row's own over the app's");
+            Assert.IsFalse(picked.ClassListContains("ts-subrow--well-glow"), "one well look at a time");
+            SubRowView.UseWellLook("nope");
+            Assert.AreEqual("raised", SubRowView.AppWellLook, "an unknown pick: raised");
+            SubRowView.ResetStaticState();
+            Assert.AreEqual(("raised", "raised"), (SubRowView.AppWellLook, SubRowView.AppPeriodLook), "a fresh domain");
+        }
+
+        [Test]
+        public void PeriodKeysAndDots_TheChosenInAccent_TheMomentInGold()
+        {
+            var row = new SubRowView { Alone = true, Shown = true };
+            Assert.IsFalse(row.ClassListContains("ts-subrow--periods"), "no keys: no periods part");
+            foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) row.AddPeriodKey(era);
+            foreach (string year in new[] { "1128", "1755", "Today" }) row.AddPeriodDot(year);
+            row.ChosenKey = 1;
+            row.ChosenDot = 1;
+            row.MomentDot = 2;
+            Assert.IsTrue(row.ClassListContains("ts-subrow--periods"));
+            Assert.IsTrue(row.PeriodKeys[1].ClassListContains("ts-subrow__key--on"));
+            Assert.IsFalse(row.PeriodKeys[0].ClassListContains("ts-subrow__key--on"));
+            Assert.IsTrue(row.PeriodDots[1].ClassListContains("ts-subrow__stop--on"), "the chosen dot");
+            Assert.IsTrue(row.PeriodDots[2].ClassListContains("ts-subrow__stop--moment"), "the moment");
+            Assert.IsNotNull(row.PeriodDots[2].Q(className: "ts-subrow__dot").Q<TsRing>(), "the moment's gold ring");
+        }
+
+        [Test]
+        public void TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron()
+        {
+            var row = new SubRowView { Alone = true, Shown = true };
+            int closed = 0;
+            var body = row.AddInner("1 NOVEMBER 1755", () => closed++);
+            Assert.AreEqual(0, closed);
+            var inner = body.parent;
+            var up = inner.Q<TsChevron>();
+            Assert.IsNotNull(up, "its up is the App tab's Chevron");
+            Assert.AreEqual((TsChevron.Up, TsChevron.Secondary), (up.Direction, up.Form), "MD-483: Secondary, up");
+            Assert.IsNotNull(inner.Q(className: "ts-subrow__inner-rule"), "its accent top line");
+        }
+
+        [Test]
+        public void TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime()
+        {
+            var row = new SubRowView { Alone = true, Shown = true, Head = true };
+            Assert.IsTrue(row.ClassListContains("ts-subrow--head"), "md-22: the panel head form");
+            var all = row.AddKind("All", "grid");
+            var cube = row.AddKind("3D", "spark");
+            row.ChosenKind = 0;
+            Assert.IsTrue(all.ClassListContains("ts-subrow__kind--on"));
+            Assert.AreEqual(("chosen", "check"), (all.Status, all.Dot.Q<TsIcon>("mark").Key), "the chosen's badge: the disc's dot with its check");
+            Assert.AreEqual("", cube.Status, "the others: no badge");
+            row.ChosenKind = 1;
+            Assert.IsFalse(all.ClassListContains("ts-subrow__kind--on"), "one chosen at a time");
+            Assert.AreEqual(("", "chosen"), (all.Status, cube.Status));
+            Assert.IsNotNull(row.Periods.Q<TsVolume>(), "the When block wears the raised volume");
+        }
+    }
+}

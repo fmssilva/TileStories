@@ -12,7 +12,7 @@ namespace TileStories.Services
     // the Driver plays it. A play that interrupts another in the Motion slot starts from where that one stood (no jump), and only the
     // newer one's done fires. The style's picks are the theme's (ThemeStyle.effects, App > 1.2.9) over the Framework's defaults. Press
     // = the press role's motion + the tap cue through the style's sound and haptic roles (Feedback); UiMotion and every screen play
-    // through here.
+    // through here. The Celebrate family plays CelebrateEffect (MD-624).
     public static class UiEffects
     {
         // The player (tests inject one on their own clock) and the library (the Framework's until a wall's lands)
@@ -37,6 +37,7 @@ namespace TileStories.Services
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
             var preset = Resolve(el, role, pick).Motion;
+            if (preset.Family == MotionFamily.Celebrate) return CelebrateEffect.Play(el, preset.Key, Floor(FormOf(el, preset), floor), done);
             if (preset.Keyframes.Count == 0)
                 throw new ArgumentException("effects: " + preset.Name + " is played by its own call (OpenFromOrigin, Turn, Parallax), not Play");
             var form = Floor(FormOf(el, preset), floor);

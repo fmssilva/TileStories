@@ -317,6 +317,34 @@
       "where": "The Coming soon pill over a target not yet published (States > Empty).",
       "cells": [{"key": "en", "value": "Coming soon"}, {"key": "pt", "value": "Em breve"}],
       "lab": []
+    },
+    {
+      "key": "pill_closes_in",
+      "owner": "ap:comp",
+      "where": "The Countdown pill's words while it counts down ({0} = the seconds left; MD-241).",
+      "cells": [{"key": "en", "value": "Closes in {0}"}, {"key": "pt", "value": "Fecha em {0}"}],
+      "lab": []
+    },
+    {
+      "key": "pill_keep_open",
+      "owner": "ap:comp",
+      "where": "The Countdown pill's button: the panel stays open (MD-241).",
+      "cells": [{"key": "en", "value": "Keep open"}, {"key": "pt", "value": "Manter aberto"}],
+      "lab": []
+    },
+    {
+      "key": "celebrate_in_place",
+      "owner": "ap:motion",
+      "where": "The Celebration's words in Premium and under Reduce Motion: the piece is in its place (MD-144).",
+      "cells": [{"key": "en", "value": "In place"}, {"key": "pt", "value": "No lugar"}],
+      "lab": []
+    },
+    {
+      "key": "celebrate_yes",
+      "owner": "ap:motion",
+      "where": "The Celebration's stamp in Playful: the piece is in its place (MD-144).",
+      "cells": [{"key": "en", "value": "Yes!"}, {"key": "pt", "value": "Boa!"}],
+      "lab": []
     }
   ]
 }

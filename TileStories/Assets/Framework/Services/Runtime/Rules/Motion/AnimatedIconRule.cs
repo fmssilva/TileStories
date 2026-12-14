@@ -3,8 +3,8 @@ using System;
 namespace TileStories.Services
 {
     // The timing of an animated icon (MD-137, 341, 386): which frame shows at time t.
-    // Frames per cycle, the cycle's length, how many loops, and the frame it rests on. Reduce Motion shows the rest frame at once. The
-    // other icons' definitions (On the wall, Compose) come with their skin in U-MD2b. Pure.
+    // Frames per cycle, the cycle's length, how many loops, and the frame it rests on. Reduce Motion shows the rest frame at once. On the
+    // wall and Compose move like the Animate (MD-626) and rest on their still glyph (frame 0). Pure.
     public readonly struct AnimatedIcon
     {
         public readonly int Frames;
@@ -25,6 +25,8 @@ namespace TileStories.Services
     {
         // The Animate icon: a ball bouncing in a film frame, 6 frames, 0.9 s, 2 loops, resting on the 3rd
         public static readonly AnimatedIcon Animate = new AnimatedIcon(6, 0.9f, 2, 2);
+        public static readonly AnimatedIcon OnTheWall = new AnimatedIcon(6, 0.9f, 2, 0);
+        public static readonly AnimatedIcon Compose = new AnimatedIcon(6, 0.9f, 2, 0);
 
         // When the icon stops moving
         public static float Ends(AnimatedIcon icon) => icon.Cycle * icon.Loops;

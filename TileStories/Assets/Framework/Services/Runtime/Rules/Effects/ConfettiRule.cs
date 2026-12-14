@@ -13,6 +13,8 @@ namespace TileStories.Services
         public const float ConfettiLife = 1.2f, SparkLife = 1.0f, ConfettiSpeed = 320f, SparkSpeed = ConfettiSpeed / 4f, SealSeconds = 1f;
         // A spark floats: a tenth of the gravity
         public const float SparkGravity = 0.1f;
+        // The pull a confetto falls by (points per second squared)
+        public const float Gravity = 900f;
 
         public readonly struct Piece
         {

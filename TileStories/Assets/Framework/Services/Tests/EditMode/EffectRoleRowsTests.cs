@@ -39,7 +39,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEquivalent(lib.Sound.Select(s => s.Key), EffectRoleRows.ShelfOf(lib, EffectRoles.TapSound).Select(o => o.Key));
             CollectionAssert.AreEquivalent(lib.Haptic.Select(s => s.Key), EffectRoleRows.ShelfOf(lib, EffectRoles.SuccessHaptic).Select(o => o.Key));
             Assert.IsTrue(EffectRoleRows.ShelfOf(lib, EffectRoles.EnterContent).All(o => lib.FindMotion(o.Key).Family == MotionFamily.Enter), "entrances only");
-            Assert.AreEqual(14, EffectRoles.All.Select(EffectRoles.NameOf).Distinct().Count(), "every line named as people say it");
+            Assert.AreEqual(15, EffectRoles.All.Select(EffectRoles.NameOf).Distinct().Count(), "every line named as people say it");
         }
     }
 }

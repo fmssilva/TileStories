@@ -14,6 +14,11 @@ namespace TileStories.Services
     // Row: the end of its long line, which stops short of it; Scroll: the top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
     // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js), only at the
     // container's edge when there is no room (OT-117), the kind it cuts fading itself (OT-113); the kinds close together (OT-117).
+    // U-MD2b (MD-148, 166, 167, 185, 336, 392, 483): the well's look (raised, sunk, glow) and the period keys' look (raised,
+    // glow_underline, outline: 2 pt gaps, 22 pt dots, the chosen in accent, the moment in CTA gold), app picks or per row; the inner line
+    // (four round corners, its up a Secondary TsChevron on the tab glass, centred on its accent top line). The well is the When block
+    // (keys, dots, inner line; MD-148/166). Head (md-22, MD-481): the open filters' panel head, no long line nor chevron, its kinds round
+    // discs over their words, the chosen ringed in accent with its check (ChosenKind), a CTA kind lit gold.
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -25,6 +30,21 @@ namespace TileStories.Services
         public static readonly string[] LayoutValues = { "row", "scroll" };
 
         public static string AppLines { get; private set; } = "both";
+
+        public const string WellOption = "well";
+        public static readonly string[] WellLooks = { "raised", "sunk", "glow" };
+        public const string PeriodOption = "period";
+        public static readonly string[] PeriodLooks = { "raised", "glow_underline", "outline" };
+        public static string AppWellLook { get; private set; } = "raised";
+        public static string AppPeriodLook { get; private set; } = "raised";
+
+        private string _wellLook = "", _periodLook = "";
+        private readonly VisualElement _periods = Part("periods");
+        private readonly VisualElement _keys = Part("keys");
+        private readonly VisualElement _dots = Part("dots");
+        private readonly List<Button> _periodKeys = new();
+        private readonly List<Button> _periodDots = new();
+        private int _chosenKey = -1, _chosenDot = -1, _momentDot = -1, _chosenKind = -1;
 
         private readonly VisualElement _main = Part("main");
         private readonly VisualElement _row = Part("row");
@@ -76,6 +96,11 @@ namespace TileStories.Services
             Slide.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             _subs.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             Slide.horizontalScroller.valueChanged += _ => Measure();
+            TsParts.Volume(_periods);
+            _periods.Add(_keys);
+            _dots.Add(Part("track"));
+            _periods.Add(_dots);
+            _row.Add(_periods);
             Chevron = new TsIconButton("up", "glass", "s", Close) { name = "subrow-close" };
             Chevron.AddToClassList(Block + "__close");
             _row.Add(Chevron);
@@ -104,6 +129,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); } }
 
+        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set => EnableInClassList(Block + "--head", value); }
+
         // Only the second row: the client's own buttons open it (Shown)
         [UxmlAttribute] public bool Alone { get => _alone; set { _alone = value; Show(); } }
         public bool Shown { get => _alone ? _shown : _open >= 0; set { _shown = value; Show(); } }
@@ -111,6 +138,71 @@ namespace TileStories.Services
         [UxmlAttribute] public string Lines { get => _lines; set { _lines = Array.IndexOf(LinesValues, value) >= 0 ? value : ""; ShowLines(); } }
 
         public string ShownLines => _lines != "" ? _lines : AppLines;
+
+        [UxmlAttribute] public string WellLook { get => _wellLook; set { _wellLook = Array.IndexOf(WellLooks, value) >= 0 ? value : ""; ShowLooks(); } }
+        [UxmlAttribute] public string PeriodLook { get => _periodLook; set { _periodLook = Array.IndexOf(PeriodLooks, value) >= 0 ? value : ""; ShowLooks(); } }
+        public string ShownWellLook => _wellLook != "" ? _wellLook : AppWellLook;
+        public string ShownPeriodLook => _periodLook != "" ? _periodLook : AppPeriodLook;
+
+        public VisualElement Periods => _periods;
+        public IReadOnlyList<Button> PeriodKeys => _periodKeys;
+        public IReadOnlyList<Button> PeriodDots => _periodDots;
+        public int ChosenKey { get => _chosenKey; set { _chosenKey = value; ShowPeriods(); } }
+        public int ChosenDot { get => _chosenDot; set { _chosenDot = value; ShowPeriods(); } }
+        public int MomentDot { get => _momentDot; set { _momentDot = value; ShowPeriods(); } }
+        public int ChosenKind { get => _chosenKind; set { _chosenKind = value; ShowKinds(); } }
+
+        public Button AddPeriodKey(string words, Action clicked = null)
+        {
+            var key = new Button(clicked) { name = "period-key-" + _periodKeys.Count };
+            key.RemoveFromClassList(Button.ussClassName);
+            key.AddToClassList(Block + "__key");
+            key.Add(TsParts.Frame());
+            var label = new Label(words) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(Block + "__key-words");
+            key.Add(label);
+            _periodKeys.Add(key);
+            _keys.Add(key);
+            ShowPeriods();
+            return key;
+        }
+
+        public Button AddPeriodDot(string words, Action clicked = null)
+        {
+            var stop = new Button(clicked) { name = "period-dot-" + _periodDots.Count };
+            stop.RemoveFromClassList(Button.ussClassName);
+            stop.AddToClassList(Block + "__stop");
+            var dot = Part("dot");
+            dot.Add(new TsRing());
+            stop.Add(dot);
+            var label = new Label(words) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(Block + "__stop-words");
+            stop.Add(label);
+            _periodDots.Add(stop);
+            _dots.Add(stop);
+            ShowPeriods();
+            return stop;
+        }
+
+        public VisualElement AddInner(string title, Action closed = null)
+        {
+            var inner = Part("inner");
+            inner.Add(Part("inner-rule"));
+            var head = new Label(title) { name = "inner-title", pickingMode = PickingMode.Ignore };
+            head.AddToClassList(Block + "__inner-title");
+            inner.Add(head);
+            var body = Part("inner-body");
+            inner.Add(body);
+            var up = new TsChevron(TsChevron.Up, TsChevron.Secondary, () => { inner.style.display = DisplayStyle.None; closed?.Invoke(); }) { name = "inner-close" };
+            up.AddToClassList(Block + "__inner-close");
+            inner.Add(up);
+            _periods.Add(inner);
+            EnableInClassList(Block + "--periods", true);
+            return body;
+        }
+
+        public static void UseWellLook(string look) => AppWellLook = Array.IndexOf(WellLooks, look) >= 0 ? look : WellLooks[0];
+        public static void UsePeriodLook(string look) => AppPeriodLook = Array.IndexOf(PeriodLooks, look) >= 0 ? look : PeriodLooks[0];
 
         public TsButton AddButton(string words, string icon = "", string role = "")
         {
@@ -140,6 +232,7 @@ namespace TileStories.Services
             kind.AddToClassList(Block + "__kind");
             _subs.Add(kind);
             _kinds.Add(kind);
+            ShowKinds();
             return kind;
         }
 
@@ -153,7 +246,12 @@ namespace TileStories.Services
 
         public static void UseLines(string lines) => AppLines = Array.IndexOf(LinesValues, lines) >= 0 ? lines : LinesValues[0];
 
-        public static void ResetStaticState() => AppLines = LinesValues[0];
+        public static void ResetStaticState()
+        {
+            AppLines = LinesValues[0];
+            AppWellLook = WellLooks[0];
+            AppPeriodLook = PeriodLooks[0];
+        }
 
         private void Toggle(int index)
         {
@@ -192,7 +290,37 @@ namespace TileStories.Services
             _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW, soft) }, true);
         }
 
-        private void ShowLines() => TsParts.Option(this, Block, LinesOption, LinesValues, ShownLines);
+        private void ShowLines()
+        {
+            TsParts.Option(this, Block, LinesOption, LinesValues, ShownLines);
+            ShowLooks();
+        }
+
+        private void ShowLooks()
+        {
+            TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
+            TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
+        }
+
+        private void ShowPeriods()
+        {
+            EnableInClassList(Block + "--periods", _periodKeys.Count > 0 || _periodDots.Count > 0 || _periods.Q(className: Block + "__inner") != null);
+            for (int i = 0; i < _periodKeys.Count; i++) _periodKeys[i].EnableInClassList(Block + "__key--on", i == _chosenKey);
+            for (int i = 0; i < _periodDots.Count; i++)
+            {
+                _periodDots[i].EnableInClassList(Block + "__stop--on", i == _chosenDot);
+                _periodDots[i].EnableInClassList(Block + "__stop--moment", i == _momentDot);
+            }
+        }
+
+        private void ShowKinds()
+        {
+            for (int i = 0; i < _kinds.Count; i++)
+            {
+                _kinds[i].EnableInClassList(Block + "__kind--on", i == _chosenKind);
+                _kinds[i].Status = i == _chosenKind ? "chosen" : "";
+            }
+        }
 
         private void Show()
         {

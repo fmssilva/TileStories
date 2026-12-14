@@ -1,17 +1,18 @@
-// The status dot on an icon button: ok, look, limited, gone, error or off; it beats while looking.
+// The status dot on an icon button: ok, look, limited, gone, error, off or chosen.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The status dot on an icon button's disc (the AR button): colour, shape, mark and motion say the state.
+    // The status dot on an icon button's disc (the AR button): colour, shape, mark and motion say the state; chosen (a
+    // Sub-row kind, md-22): the accent with its check.
     [UxmlElement]
     public partial class TsStatusDot : VisualElement
     {
         public const string Block = "ts-ibtn__dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
-        public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off" };
+        public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
 
         private readonly VisualElement _half = new() { name = "half", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _mark = new() { name = "mark", pickingMode = PickingMode.Ignore };
@@ -45,7 +46,7 @@ namespace TileStories.Services
                 style.display = _status == "" ? DisplayStyle.None : DisplayStyle.Flex;
                 TsParts.Modifier(this, Block, Statuses, _status);
                 _half.style.display = _status == "look" || _status == "limited" ? DisplayStyle.Flex : DisplayStyle.None;
-                _mark.Key = _status == "gone" ? "info" : _status == "error" ? "close" : "";
+                _mark.Key = _status == "gone" ? "info" : _status == "error" ? "close" : _status == "chosen" ? "check" : "";
                 _mark.style.display = _mark.Key != "" ? DisplayStyle.Flex : DisplayStyle.None;
                 _mark.style.rotate = _status == "gone" ? new Rotate(180f) : new Rotate(0f);
                 Retime();

@@ -1,0 +1,79 @@
+using System.Linq;
+using NUnit.Framework;
+using TileStories.LookKit;
+using TileStories.Services;
+using UnityEngine.UIElements;
+
+namespace TileStories.Editor.Tests
+{
+    // The Field button: one target, ButtonStateRule's states, the words fading by their own alpha.
+    // MD-168, 184, 264, 480. The fade is the words' alpha (FadeEdgeRule Mask), never a band laid over them: whole inside, falling to nothing under the icon.
+    [Category("Services")]
+    public class FieldButtonStateTests
+    {
+        private static float Width(string markup) => System.Text.RegularExpressions.Regex.Replace(markup, "<[^>]*>", "").Length * 10f;
+
+        [Test]
+        public void TheWordsFade_ByTheirOwnAlpha_WholeInside_NothingPastTheRoom()
+        {
+            string markup = TsField.FadeMarkup("All \u00b7 12", " \u00b7 all time \u00b7 story", Width, 150f, FadeEdgeRule.Width(0f));
+            var alphas = TsField.AlphasOf(markup);
+            Assert.AreEqual(27, alphas.Length, "every letter carries its alpha");
+            Assert.AreEqual(1f, alphas[0], 1e-3f, "the first letter whole");
+            Assert.AreEqual(1f, alphas[9], 1e-3f, "inside the room, before the fade: whole");
+            for (int i = 1; i < alphas.Length; i++) Assert.LessOrEqual(alphas[i], alphas[i - 1] + 1e-3f, "falling toward the icon, never rising (letter " + i + ")");
+            Assert.Greater(alphas[13], 0f, "inside the fade: partly seen");
+            Assert.Less(alphas[13], 1f, "inside the fade: partly gone");
+            Assert.AreEqual(0f, alphas.Last(), 1e-3f, "past the room: nothing");
+            StringAssert.StartsWith("<b>", markup, "the lead words bold");
+        }
+
+        [Test]
+        public void WordsThatFit_ShowWhole_NoAlpha()
+        {
+            string markup = TsField.FadeMarkup("Any time", "", Width, 200f, FadeEdgeRule.Width(0f));
+            Assert.AreEqual("<b>Any time</b>", markup);
+            Assert.AreEqual(0, TsField.AlphasOf(markup).Length);
+        }
+
+        [Test]
+        public void States_NormalChosenOpen_ThroughButtonStateRule_TheIconLosesItsDisc()
+        {
+            var f = new TsField("button") { Lead = "All \u00b7 12", Size = "compact" };
+            Assert.AreEqual(ButtonStateRule.State.Normal, f.ButtonState);
+            Assert.IsTrue(f.Box.ClassListContains("ts-field--compact"), "compact: 40 pt");
+            Assert.IsTrue(f.ClassListContains("ts-field-group--button"), "sized to its words");
+            Assert.IsInstanceOf<TsIcon>(f.FilterIcon, "a plain icon, no disc of its own");
+            Assert.AreEqual("sliders", f.FilterIcon.Key);
+            Assert.AreEqual(DisplayStyle.None, f.Input.style.display.value, "no text input in button mode");
+
+            f.Chosen = true;
+            Assert.AreEqual(ButtonStateRule.State.Selected, f.ButtonState);
+            Assert.IsTrue(f.Box.ClassListContains("ts-field--chosen"), "the chosen ring");
+            Assert.IsNull(f.OpenRing.parent, "no ring outside while only chosen");
+
+            f.Open = true;
+            Assert.AreEqual(ButtonStateRule.State.CtaSelected, f.ButtonState);
+            Assert.AreEqual("up", f.FilterIcon.Key, "open: the up");
+            Assert.AreSame(f.Box, f.OpenRing.parent, "open: the ring outside it");
+            Assert.IsNull(f.Box.Q(className: "ts-field__notch"), "no notch (MD-481)");
+
+            f.Open = false;
+            f.Chosen = false;
+            Assert.AreEqual(ButtonStateRule.State.Normal, f.ButtonState);
+            Assert.IsNull(f.OpenRing.parent);
+        }
+
+        [Test]
+        public void TheWholeBox_IsOneTarget()
+        {
+            int clicks = 0;
+            var f = new TsField("button") { Lead = "All" };
+            f.Clicked += () => clicks++;
+            Assert.AreEqual(0, f.Box.Children().OfType<Button>().Count(b => b.style.display != DisplayStyle.None), "no inner button shown in the box");
+            Assert.AreEqual(0, clicks, "precondition: nothing clicked");
+            f.Kind = "text";
+            Assert.AreEqual(DisplayStyle.Flex, f.Input.style.display.value, "back to a text field");
+        }
+    }
+}

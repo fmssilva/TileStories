@@ -14,6 +14,7 @@ namespace TileStories.Services
     {
         public const string Glass = "glass";
         public const string Balloons = "balloons";
+        public const string CelebrateOff = "celebrate_off";
 
         // Built once; nothing writes it
         public static readonly EffectLibrary Shared = Build();
@@ -112,6 +113,10 @@ namespace TileStories.Services
                 new MotionPreset("parallax", "Parallax 0.18", MotionFamily.Parallax, "scroll effect", null, "", "", factor: 0.18),
                 new MotionPreset("parallax_soft", "Parallax soft 0.10", MotionFamily.Parallax, "scroll effect", null, "", "", factor: 0.10,
                     provisional: true),
+                // Celebrate (MD-144, 624): CelebrateEffect plays them, their seconds ConfettiRule's
+                new MotionPreset(ConfettiRule.GoldSeal, "Gold seal", MotionFamily.Celebrate, "feedback", null, "", ""),
+                new MotionPreset(ConfettiRule.ConfettiPop, "Confetti pop", MotionFamily.Celebrate, "feedback", null, "", ""),
+                new MotionPreset(CelebrateOff, "Off", MotionFamily.Celebrate, "feedback", null, "", ""),
             };
         }
 
@@ -148,6 +153,7 @@ namespace TileStories.Services
                     [EffectRoles.EnterContent] = "rise", [EffectRoles.EnterPanel] = "grow", [EffectRoles.EnterList] = "rise",
                     [EffectRoles.Exit] = "exit_fade", [EffectRoles.Press] = "dim_shrink", [EffectRoles.Attention] = "shine",
                     [EffectRoles.Page] = "zoom_preview", [EffectRoles.CarouselTurn] = "swipe", [EffectRoles.Parallax] = "parallax",
+                    [EffectRoles.Celebrate] = ConfettiRule.GoldSeal,
                     [EffectRoles.TapSound] = "tick", [EffectRoles.OpenSound] = "open", [EffectRoles.SuccessSound] = "found",
                     [EffectRoles.PressHaptic] = "selection_tick", [EffectRoles.SuccessHaptic] = "success",
                 },
@@ -156,6 +162,7 @@ namespace TileStories.Services
                     [EffectRoles.EnterContent] = "bounce_in", [EffectRoles.EnterPanel] = "bounce_anchor", [EffectRoles.EnterList] = "side",
                     [EffectRoles.Exit] = "shrink_away", [EffectRoles.Press] = "lip_down", [EffectRoles.Attention] = "wiggle",
                     [EffectRoles.Page] = "pop_page", [EffectRoles.CarouselTurn] = "card_deck", [EffectRoles.Parallax] = "parallax_soft",
+                    [EffectRoles.Celebrate] = ConfettiRule.ConfettiPop,
                     [EffectRoles.TapSound] = "pop", [EffectRoles.OpenSound] = "boop", [EffectRoles.SuccessSound] = "reward_chime",
                     [EffectRoles.PressHaptic] = "light", [EffectRoles.SuccessHaptic] = "reward",
                 },

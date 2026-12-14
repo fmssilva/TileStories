@@ -1,15 +1,21 @@
 using System;
+using System.Text;
+using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Text field and search box: a TextField in the kit's box, its in-field tools, the clear X and its message.
+    // The Text field, search box and Field button: the kit's box, tools, clear X, message.
+    // The Field button (MD-168, 184, 264, 480): the whole box one target, bold lead words + the rest fading under the filter icon by
+    // their own alpha (FadeEdgeRule Mask, never a band), sized to its words; pressed 97 % sunk, chosen ring + accent words, open = chosen
+    // + the accent ring outside it + up (md-22; no notch: MD-481); Size regular (the touch target) / compact 40 pt.
     [UxmlElement]
     public partial class TsField : VisualElement
     {
         public const string Block = "ts-field";
-        public static readonly string[] Kinds = { "text", "search" };
+        public static readonly string[] Kinds = { "text", "search", "button" };
+        public static readonly string[] Sizes = { "regular", "compact" };
         public static readonly string[] Forms = { "plain", "outlined" };
         public static readonly string[] Contexts = { "content", "chrome" };
         public static readonly string[] Materials = { "glass", "solid" };
@@ -29,6 +35,12 @@ namespace TileStories.Services
         private string _placeholder = "", _placeholderShort = "";
         private int _lines = FieldLinesRule.One;
         private TsIconButton _ask;
+        private readonly VisualElement _wordsBox = new() { name = "words-box", pickingMode = PickingMode.Ignore };
+        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
+        private readonly TsIcon _filter = new("sliders") { name = "filter" };
+        private readonly Clickable _press;
+        private string _lead = "", _rest = "", _size = "regular";
+        private bool _chosen, _open;
         private Action<string> _send;
 
         public TsField() : this("text") { }
@@ -55,6 +67,14 @@ namespace TileStories.Services
             _box.Add(_spinner);
             _box.Add(_clear);
             _box.Add(_tools);
+            _wordsBox.AddToClassList(Block + "__words-box");
+            _words.AddToClassList(Block + "__words");
+            _filter.AddToClassList(Block + "__filter");
+            _wordsBox.Add(_words);
+            _box.Add(_wordsBox);
+            _box.Add(_filter);
+            _wordsBox.RegisterCallback<GeometryChangedEvent>(_ => ShowWords());
+            _press = new Clickable(() => { if (_kind == "button" && _state != "disabled") Clicked?.Invoke(); });
             _message.AddToClassList(Block + "__msg");
             _message.Add(new TsIcon("info"));
             _message.Add(_messageWords);
@@ -69,7 +89,85 @@ namespace TileStories.Services
             Kind = kind;
             Form = "";
             Context = "content";
+            Size = "regular";
             ShowParts();
+        }
+
+        public event Action Clicked;
+        public Label Words => _words;
+        public TsIcon FilterIcon => _filter;
+        public TsRing OpenRing { get; } = new() { name = "open-ring" };
+        public ButtonStateRule.State ButtonState => ButtonStateRule.Of(_open, _chosen || _open);
+
+        [UxmlAttribute] public string Lead { get => _lead; set { _lead = value ?? ""; ShowWords(); } }
+        [UxmlAttribute] public string Rest { get => _rest; set { _rest = value ?? ""; ShowWords(); } }
+        [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "regular"; TsParts.Modifier(_box, Block, Sizes, _size); } }
+        [UxmlAttribute] public bool Chosen { get => _chosen; set { _chosen = value; ShowButtonState(); } }
+        [UxmlAttribute] public bool Open { get => _open; set { _open = value; ShowButtonState(); } }
+        public bool ShowPressed { get => _box.ClassListContains(TsParts.PressedClass); set => _box.EnableInClassList(TsParts.PressedClass, value); }
+        public float FadeWidth => FadeEdgeRule.Width(0f);
+
+        public static string FadeMarkup(string lead, string rest, Func<string, float> widthOf, float room, float fade)
+        {
+            lead ??= "";
+            rest ??= "";
+            string all = lead + rest;
+            float total = widthOf(Prefix(lead, rest, all.Length));
+            var edges = float.IsNaN(room) || room <= 0f ? FadeEdges.None : FadeEdgeRule.Edges(0f, room, total);
+            if (edges == FadeEdges.None) return Prefix(lead, rest, all.Length);
+            var sb = new StringBuilder();
+            float before = 0f;
+            for (int i = 0; i < all.Length; i++)
+            {
+                float after = widthOf(Prefix(lead, rest, i + 1));
+                float a = FadeEdgeRule.AlphaAt((before + after) / 2f, room, edges, fade);
+                if (i == 0 && lead.Length > 0) sb.Append("<b>");
+                if (i == lead.Length && lead.Length > 0) sb.Append("</b>");
+                sb.Append("<alpha=#").Append(Mathf.RoundToInt(Mathf.Clamp01(a) * 255f).ToString("X2")).Append('>');
+                sb.Append(all[i] == '<' ? "<noparse><</noparse>" : all[i].ToString());
+                if (i == all.Length - 1 && i < lead.Length) sb.Append("</b>");
+                before = after;
+            }
+            return sb.ToString();
+        }
+
+        public static float[] AlphasOf(string markup)
+        {
+            var found = new System.Collections.Generic.List<float>();
+            int at = 0;
+            while ((at = markup.IndexOf("<alpha=#", at, StringComparison.Ordinal)) >= 0)
+            {
+                found.Add(Convert.ToInt32(markup.Substring(at + 8, 2), 16) / 255f);
+                at += 8;
+            }
+            return found.ToArray();
+        }
+
+        private static string Prefix(string lead, string rest, int count)
+        {
+            int l = Mathf.Min(count, lead.Length), r = Mathf.Clamp(count - lead.Length, 0, rest.Length);
+            return (l > 0 ? "<b>" + Escape(lead.Substring(0, l)) + "</b>" : "") + Escape(rest.Substring(0, r));
+        }
+
+        private static string Escape(string words) => words.Replace("<", "<noparse><</noparse>");
+
+        private void ShowWords()
+        {
+            if (_kind != "button") return;
+            float room = _wordsBox.contentRect.width;
+            _words.text = _words.panel == null
+                ? Prefix(_lead, _rest, _lead.Length + _rest.Length)
+                : FadeMarkup(_lead, _rest, m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room, FadeWidth);
+        }
+
+        private void ShowButtonState()
+        {
+            var state = ButtonState;
+            _box.EnableInClassList(Block + "--chosen", ButtonStateRule.Strong(state));
+            _box.EnableInClassList(Block + "--open", _open);
+            _filter.Key = _open ? "up" : "sliders";
+            if (ButtonStateRule.Lit(state) && OpenRing.parent == null) _box.Insert(0, OpenRing);
+            if (!ButtonStateRule.Lit(state)) OpenRing.RemoveFromHierarchy();
         }
 
         public event Action<string> Changed;
@@ -80,7 +178,7 @@ namespace TileStories.Services
         public TsIconButton ClearButton => _clear;
         public VisualElement Message => _message;
 
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "text"; TsParts.Modifier(_box, Block, Kinds, _kind); ShowParts(); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "text"; TsParts.Modifier(_box, Block, Kinds, _kind); EnableInClassList(Block + "-group--button", _kind == "button"); ShowParts(); } }
         [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : ""; TsParts.Option(_box, Block, "form", Forms, _form); } }
         [UxmlAttribute] public string Context { get => _context; set { _context = Array.IndexOf(Contexts, value) >= 0 ? value : "content"; TsParts.Modifier(_box, Block, Contexts, _context); } }
         [UxmlAttribute] public string Material { get => _material; set { _material = Array.IndexOf(Materials, value) >= 0 ? value : ""; TsParts.Option(_box, Block, "material", Materials, _material); } }
@@ -160,10 +258,16 @@ namespace TileStories.Services
         private void ShowParts()
         {
             bool loading = _state == "loading";
+            bool button = _kind == "button";
+            _input.style.display = button ? DisplayStyle.None : DisplayStyle.Flex;
+            _wordsBox.style.display = button ? DisplayStyle.Flex : DisplayStyle.None;
+            _filter.style.display = button ? DisplayStyle.Flex : DisplayStyle.None;
+            if (button) _box.AddManipulator(_press); else _box.RemoveManipulator(_press);
+            if (button) ShowWords();
             _glass.style.display = _kind == "search" ? DisplayStyle.Flex : DisplayStyle.None;
             _label.style.display = _kind == "text" && _label.text != "" ? DisplayStyle.Flex : DisplayStyle.None;
             _spinner.style.display = loading ? DisplayStyle.Flex : DisplayStyle.None;
-            _clear.style.display = _ask == null && !loading && _state != "disabled" && !string.IsNullOrEmpty(_input.value) ? DisplayStyle.Flex : DisplayStyle.None;
+            _clear.style.display = !button && _ask == null && !loading && _state != "disabled" && !string.IsNullOrEmpty(_input.value) ? DisplayStyle.Flex : DisplayStyle.None;
             _message.style.display = _error != "" ? DisplayStyle.Flex : DisplayStyle.None;
             if (_ask == null) return;
             bool send = FieldLinesRule.SendShown(_input.value);

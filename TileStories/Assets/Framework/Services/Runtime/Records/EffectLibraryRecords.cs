@@ -33,6 +33,7 @@ namespace TileStories.Services
         Page,
         Carousel,
         Parallax,
+        Celebrate,
     }
 
     // What a role plays through: a motion, a sound or a haptic

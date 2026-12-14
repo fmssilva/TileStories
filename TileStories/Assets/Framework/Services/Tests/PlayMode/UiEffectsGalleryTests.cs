@@ -204,6 +204,23 @@ namespace TileStories.Tests
                     AssertAtRest(picture, role + " " + style + ": unbound");
                     yield break;
                 }
+                case MotionFamily.Celebrate:
+                {
+                    var el = Box(stage, "subject", 100, 300, 160, 100);
+                    yield return null;
+                    var h = UiEffects.Play(el, role, done: () => done++);
+                    double d = h.DurationS;
+                    Assert.Greater(d, 0, "precondition: " + role + "'s seconds (ConfettiRule)");
+                    At(0, d, 0.3);
+                    yield return null;
+                    Assert.IsNotNull(CelebrateEffect.LayerOf(el), role + " " + style + ": its layer over the element at 30 %");
+                    At(0, d, 1);
+                    yield return null;
+                    Assert.AreEqual(1, done, "done once");
+                    Assert.IsNull(CelebrateEffect.LayerOf(el), "its layer gone at the end");
+                    AssertAtRest(el, role + " " + style);
+                    yield break;
+                }
                 default:
                 {
                     var el = Box(stage, "subject", 100, 300, 160, 100);

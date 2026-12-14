@@ -840,3 +840,4 @@ TileStories/Assets/Apps/Panorama/Tests/EditMode	data, face-cm mapping, markers, 
 TileStories/Assets/Apps/Panorama/Tests/EditMode/TileStories.Panorama.Editor.Tests.asmdef	the dev wall's EditMode tests
 TileStories/Assets/Apps/Panorama/Tests/PlayMode	the dev scene's prints and the Castelo's media
 TileStories/Assets/Apps/Panorama/Tests/PlayMode/TileStories.Panorama.Tests.asmdef	the dev wall's PlayMode tests
+TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Celebrate	The Celebration's layer (CelebrateEffect): Premium's gold seal, Playful's confetti, the still form; played through UiEffects.Play's Celebrate role (U-MD2b).

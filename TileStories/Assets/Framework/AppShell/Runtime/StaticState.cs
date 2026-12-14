@@ -50,7 +50,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppShowTargets), AppShowTargets.ResetStaticState, "Current"),
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
-            new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines"),
+            new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines", "AppWellLook", "AppPeriodLook"),
             new Entry(typeof(TsNavBar), TsNavBar.ResetStaticState, "AppHighlight", "AppHiLook", "AppDepth"),
             // - the Live light's app picks (Live light, Aurora) and the Live surfaces' readings of Saving and Reduce Motion (a test may pin them)
             new Entry(typeof(TsLight), TsLight.ResetStaticState, "LiveLight", "Aurora", "Reduced", "Saving"),

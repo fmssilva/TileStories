@@ -33,6 +33,9 @@ namespace TileStories.Services
         // App-state notices' look: "disc" Status disc | "edge" Edge strip | "tile" Icon tile (TsNotice.Looks)
         public string notice = "disc";
         public string subRow = "both";
+        // The Sub-row's well "raised" | "sunk" | "glow" and its period keys "raised" | "glow_underline" | "outline" (MD-166, 167)
+        public string wellLook = "raised";
+        public string periodLook = "raised";
         // the Navigation bar's lit button: "one" | "none"; its look "raised" | "lit"
         public string navHighlight = "one";
         public string navHiLook = "raised";

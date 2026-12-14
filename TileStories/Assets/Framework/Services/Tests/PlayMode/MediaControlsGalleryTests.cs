@@ -1,0 +1,199 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.DevTools;
+using TileStories.Services;
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
+
+namespace TileStories.Tests
+{
+    // U-MD2b's pieces on the Component Gallery's Media controls page, real taps on the real panel (Premium light).
+    // The Field button takes one tap anywhere on it; the compact Segmented stands 40 pt on one row; the Sub-row's keys keep 2 pt between
+    // them and its dots are 22 pt; a tap in the pill's panel ends the pill; the animated icon rests on its still frame.
+    [Category("Services")]
+    public class MediaControlsGalleryTests
+    {
+        private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
+        private ComponentGalleryHarness _harness;
+        private VisualElement _root;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+#if UNITY_EDITOR
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Needs the Editor to load the gallery scene by path.");
+#endif
+            for (int i = 0; i < 60 && _harness == null; i++)
+            {
+                _harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
+                yield return null;
+            }
+            Assert.IsNotNull(_harness, "the gallery scene holds ComponentGalleryHarness");
+            _harness.Show(ComponentGalleryHarness.Page.MediaControls, 0);
+            _root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            for (int i = 0; i < 4; i++) yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterMediaControlsGalleryTest"));
+            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
+        private T Find<T>(string name) where T : VisualElement
+        {
+            var e = _root.Q<T>(name);
+            Assert.IsNotNull(e, "precondition: the page shows " + name);
+            return e;
+        }
+
+        [UnityTest]
+        public IEnumerator TheFieldButton_OneTapAnywhere_ClicksOnce()
+        {
+            var field = Find<TsField>("field-normal");
+            int clicks = 0;
+            field.Clicked += () => clicks++;
+            var scroll = _root.Q<ScrollView>();
+            yield return CardTestInput.TapInView(scroll, field.Box);
+            Assert.AreEqual(1, clicks, "the box's middle");
+            var icon = field.FilterIcon.worldBound.center;
+            yield return CardTestInput.Tap(field.panel, icon);
+            Assert.AreEqual(2, clicks, "on the icon: the same one target");
+            var words = field.Words.worldBound;
+            yield return CardTestInput.Tap(field.panel, new Vector2(words.xMin + 2f, words.center.y));
+            Assert.AreEqual(3, clicks, "on the words");
+        }
+
+        [UnityTest]
+        public IEnumerator TheCompactRow_40Pt_OneLine_TheFieldNoWiderThanItsWords()
+        {
+            var seg = Find<TsSegmented>("md10-media-seg");
+            var field = Find<TsField>("md10-media-field");
+            float compact = CardTestInput.TokenPx("--ts-button-height-s");
+            Assert.AreEqual(compact, seg.layout.height, 1f, "the Segmented: 40 pt");
+            Assert.AreEqual(compact, field.Box.layout.height, 1f, "the Field: 40 pt");
+            Assert.IsFalse(seg.IsList, "compact never becomes the list");
+            Assert.AreEqual(seg.Items[0].worldBound.center.y, seg.Items[1].worldBound.center.y, 1f, "one row");
+            var wide = Find<TsField>("md10-animate-field");
+            Assert.Less(field.layout.width, field.parent.layout.width * 0.75f, "sized to its words, not the row (MD-480)");
+            Assert.AreEqual(field.parent.contentRect.xMax, field.layout.xMax, 2f, "right-aligned");
+            Assert.Greater(wide.layout.width, 0f);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheFadingField_TheWordsLoseTheirAlpha_NoBandOverThem()
+        {
+            var field = Find<TsField>("field-fading");
+            yield return null;
+            var alphas = TsField.AlphasOf(field.Words.text);
+            Assert.Greater(alphas.Length, 0, "precondition: too long, the words fade");
+            Assert.AreEqual(1f, alphas[0], 1e-3f, "the first letter whole");
+            Assert.Less(alphas[alphas.Length - 1], 0.05f, "gone under the icon");
+            foreach (var child in field.Box.Children())
+                Assert.IsFalse(child.resolvedStyle.backgroundColor.a > 0.01f && child.worldBound.Overlaps(field.Words.worldBound) && child != field.Words.parent,
+                    "no painted band over the words: " + child.name);
+        }
+
+        [UnityTest]
+        public IEnumerator SubRowKeysAndDots_2PtGaps_22PtDots()
+        {
+            var row = Find<SubRowView>("period-raised");
+            float gap = CardTestInput.TokenPx("--ts-subrow-kind-gap");
+            float dot = CardTestInput.TokenPx("--ts-subrow-kind-disc-h");
+            Assert.AreEqual(2f, gap, 0.01f, "precondition: the gap token");
+            var a = row.PeriodKeys[0].worldBound;
+            var b = row.PeriodKeys[1].worldBound;
+            Assert.AreEqual(gap, b.xMin - a.xMax, 0.6f, "2 pt between keys");
+            var d = row.PeriodDots[0].Q(className: "ts-subrow__dot").layout;
+            Assert.AreEqual((dot, dot), (d.width, d.height), "22 pt dots");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheFiltersPanelHead_NoLineNorChevron_RoundKinds_ThePrintsWordSizes_ARaisedWhen()
+        {
+            var row = Find<SubRowView>("md22-subrow");
+            Assert.AreEqual(DisplayStyle.None, row.Rule.resolvedStyle.display, "MD-481: no long line");
+            Assert.AreEqual(DisplayStyle.None, row.Chevron.resolvedStyle.display, "no close chevron: the field closes it");
+            float disc = CardTestInput.TokenPx("--ts-chrome-disc");
+            var all = row.Kinds[0].Q(className: "ts-ibtn__disc");
+            Assert.AreEqual((disc, disc), (all.layout.width, all.layout.height), "round discs, the chrome size");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-chosen-border"), all.resolvedStyle.borderTopWidth, 0.01f, "the chosen's accent ring");
+            Assert.AreEqual(DisplayStyle.Flex, row.Kinds[0].Dot.resolvedStyle.display, "its check badge");
+            Assert.IsTrue(row.Kinds[0].Q(className: "ts-ibtn__label").worldBound.yMin >= all.worldBound.yMax, "the word under its disc");
+            Assert.IsNotNull(row.Kinds[3].Q<TsHalo>(), "the CTA kind lit gold");
+            float words = CardTestInput.TokenPx("--ts-size-caption"), caps = CardTestInput.TokenPx("--ts-size-eyebrow");
+            Assert.AreEqual((14f, 13f), (words, caps), "precondition: the print's sizes, pt for pt");
+            Assert.AreEqual(caps, row.PeriodKeys[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "key words (capitals)");
+            Assert.AreEqual(words, row.PeriodDots[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "dot words");
+            Assert.AreEqual(words, row.Kinds[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "kind words");
+            var volume = row.Periods.Q<TsVolume>();
+            Assert.AreEqual(("raised", DisplayStyle.Flex), (volume.Kind, volume.resolvedStyle.display), "the When block: the raised card");
+            Assert.Greater(volume.LayerCount, 0, "its raised shadow drawn");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheCountdownPill_ATapInItsPanel_EndsIt_KeepOpenToo()
+        {
+            var panel = Find<VisualElement>("md22-subrow");
+            var host = panel.parent;
+            var pill = new TsCountdownPill(8f);
+            host.Add(pill);
+            pill.Clock = () => 0;
+            TsCountdownPill.EndReason? why = null;
+            pill.Ended += r => why = r;
+            pill.Start(host);
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Closes in 8", pill.Words.text, "precondition: counting");
+            var scroll = _root.Q<ScrollView>();
+            yield return CardTestInput.TapInView(scroll, pill.KeepOpen);
+            Assert.AreEqual(TsCountdownPill.EndReason.KeepOpen, why, "Keep open, not a panel tap");
+            Assert.IsNull(pill.parent, "gone");
+
+            var second = new TsCountdownPill(8f);
+            host.Add(second);
+            second.Clock = () => 0;
+            TsCountdownPill.EndReason? why2 = null;
+            second.Ended += r => why2 = r;
+            second.Start(host);
+            yield return null;
+            var sub = (SubRowView)panel;
+            yield return CardTestInput.TapInView(scroll, sub.PeriodKeys[0]);
+            Assert.AreEqual(TsCountdownPill.EndReason.PanelTap, why2, "any tap in its panel");
+            Assert.IsNull(second.parent);
+        }
+
+        [UnityTest]
+        public IEnumerator TheAnimatedIcon_EndsOnItsRestFrame()
+        {
+            var button = Find<TsIconButton>("animated-animate");
+            var icon = button.Animated;
+            Assert.IsNotNull(icon, "precondition: the moving glyph");
+            double now = 0;
+            icon.Clock = () => now;
+            icon.Play();
+            Assert.AreEqual(0, icon.Frame, "starts on frame 0");
+            now = 0.3;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(AnimatedIconRule.FrameAt(0.3f, AnimatedIconRule.Animate, false), icon.Frame, "frame by the rule");
+            now = AnimatedIconRule.Ends(AnimatedIconRule.Animate) + 0.1;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(AnimatedIconRule.Animate.Rest, icon.Frame, "rests on its frame (the 3rd)");
+            Assert.AreEqual("animate_" + AnimatedIconRule.Animate.Rest, icon.Key);
+        }
+    }
+}

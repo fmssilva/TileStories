@@ -58,6 +58,8 @@ namespace TileStories.AppShell
             BrightLightReader.Apply(design.bright_light);
             TsNotice.UseLook(design.components != null ? design.components.notice : null);
             SubRowView.UseLines(design.components != null ? design.components.subRow : null);
+            SubRowView.UseWellLook(design.components != null ? design.components.wellLook : null);
+            SubRowView.UsePeriodLook(design.components != null ? design.components.periodLook : null);
             TsNavBar.UseHighlight(design.components != null ? design.components.navHighlight : null, design.components != null ? design.components.navHiLook : null);
             TsNavBar.UseDepth(design.components != null ? design.components.navDepth : float.NaN);
             TsLight.LiveLight = design.components?.liveLight ?? LiveStateRule.LightComet;

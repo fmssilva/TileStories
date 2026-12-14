@@ -2,7 +2,8 @@
 // The UI icons' drawings, GENERATED from the Lab's components/registry.js UI_ICONS (re-export when the Lab's set moves).
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
 // pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled), Lock (DC-84), and the item page's
-// On the wall, Compose (the mockup's lymd.js) and Animate (drawn to md-09; MD-578).
+// On the wall, Compose (the mockup's lymd.js) and Animate (drawn to md-09; MD-578), their animated frames <key>_0..5 (TsAnimatedIcon;
+// MD-137, 341, 626) and To the screen, the pair of On the wall (md-28's head; MD-625).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -109,6 +110,29 @@ namespace TileStories.Services
             ["animate"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><path d=\"M7.5 14l3-2.6 2.2 1.8 1.8-1.3 2 1.6\"/>",
             ["turn3d"] = "<path d=\"M12 7.5l3.9 2.25v4.5L12 16.5l-3.9-2.25v-4.5z\"/><path d=\"M8.1 9.75L12 12l3.9-2.25M12 12v4.5\"/><path d=\"M4.2 9.2A8.3 8.3 0 0 1 18.2 6\"/><path d=\"M18.6 2.8v3.4h-3.4\"/><path d=\"M19.8 14.8A8.3 8.3 0 0 1 5.8 18\"/><path d=\"M5.4 21.2v-3.4h3.4\"/>",
             ["turnPhone"] = "<rect x=\"8.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.8\"/><path d=\"M11 17.2h2\"/><path d=\"M5.2 8.6a8 8 0 0 0 0 6.8\"/><path d=\"M3.6 13.9l1.6 1.6 1.6-1.6\"/><path d=\"M18.8 15.4a8 8 0 0 0 0-6.8\"/><path d=\"M20.4 10.1l-1.6-1.6-1.6 1.6\"/>",
+            ["toScreen"] = "<rect x=\"10.4\" y=\"1.8\" width=\"8.2\" height=\"13\" rx=\"1.8\"/><path d=\"M13.5 4.4h2\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
+        };
+
+        public static readonly IReadOnlyDictionary<string, string> Frames = new Dictionary<string, string>
+        {
+            ["animate_0"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"7.8\" cy=\"13.9\" r=\"1.2\"/>",
+            ["animate_1"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"9.6\" cy=\"11.3\" r=\"1.2\"/>",
+            ["animate_2"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"11.4\" cy=\"10.2\" r=\"1.2\"/>",
+            ["animate_3"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"13.2\" cy=\"11.3\" r=\"1.2\"/>",
+            ["animate_4"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"15\" cy=\"13.9\" r=\"1.2\"/>",
+            ["animate_5"] = "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6 6.2h1.4M10 6.2h1.4M14 6.2h1.4M17.6 6.2h.4M6 17.8h1.4M10 17.8h1.4M14 17.8h1.4M17.6 17.8h.4\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"16.6\" cy=\"12.4\" r=\"1.2\"/>",
+            ["onWall_0"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
+            ["onWall_1"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M3.8 20.2l7.2-7.2\"/><path d=\"M5.6 13h5.4v5.4\"/>",
+            ["onWall_2"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M5 19l7.2-7.2\"/><path d=\"M6.8 11.8h5.4v5.4\"/>",
+            ["onWall_3"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M6.2 17.8l7.2-7.2\"/><path d=\"M8 10.6h5.4v5.4\"/>",
+            ["onWall_4"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M5 19l7.2-7.2\"/><path d=\"M6.8 11.8h5.4v5.4\"/>",
+            ["onWall_5"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M3.8 20.2l7.2-7.2\"/><path d=\"M5.6 13h5.4v5.4\"/>",
+            ["compose_0"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2L20.15 14.95L21.9 15.7L20.15 16.45L19.4 18.2L18.65 16.45L16.9 15.7L18.65 14.95z\"/><path d=\"M5.2 2.8L5.74 4.06L7 4.6L5.74 5.14L5.2 6.4L4.66 5.14L3.4 4.6L4.66 4.06z\"/>",
+            ["compose_1"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 14.2L19.85 15.25L20.9 15.7L19.85 16.15L19.4 17.2L18.95 16.15L17.9 15.7L18.95 15.25z\"/><path d=\"M5.2 2.44L5.85 3.95L7.36 4.6L5.85 5.25L5.2 6.76L4.55 5.25L3.04 4.6L4.55 3.95z\"/>",
+            ["compose_2"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 14.95L19.62 15.47L20.15 15.7L19.62 15.92L19.4 16.45L19.17 15.92L18.65 15.7L19.17 15.47z\"/><path d=\"M5.2 2.8L5.74 4.06L7 4.6L5.74 5.14L5.2 6.4L4.66 5.14L3.4 4.6L4.66 4.06z\"/>",
+            ["compose_3"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 14.2L19.85 15.25L20.9 15.7L19.85 16.15L19.4 17.2L18.95 16.15L17.9 15.7L18.95 15.25z\"/><path d=\"M5.2 3.52L5.52 4.28L6.28 4.6L5.52 4.92L5.2 5.68L4.88 4.92L4.12 4.6L4.88 4.28z\"/>",
+            ["compose_4"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2L20.15 14.95L21.9 15.7L20.15 16.45L19.4 18.2L18.65 16.45L16.9 15.7L18.65 14.95z\"/><path d=\"M5.2 4.06L5.36 4.44L5.74 4.6L5.36 4.76L5.2 5.14L5.04 4.76L4.66 4.6L5.04 4.44z\"/>",
+            ["compose_5"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 12.7L20.3 14.8L22.4 15.7L20.3 16.6L19.4 18.7L18.5 16.6L16.4 15.7L18.5 14.8z\"/><path d=\"M5.2 3.52L5.52 4.28L6.28 4.6L5.52 4.92L5.2 5.68L4.88 4.92L4.12 4.6L4.88 4.28z\"/>",
         };
 
         // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
@@ -118,6 +142,8 @@ namespace TileStories.Services
         public static bool IsSolid(string key) => key != null && Solid.Contains(key);
 
         // The drawing of `key`, or "" when the set has none
-        public static string Of(string key) => key != null && All.TryGetValue(key, out var v) ? v : "";
+        public static string Of(string key) => key == null ? "" : All.TryGetValue(key, out var v) ? v : Frames.TryGetValue(key, out var f) ? f : "";
+
+        public static string FrameKey(string key, int frame) => key + "_" + frame;
     }
 }

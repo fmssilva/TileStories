@@ -7937,6 +7937,8 @@ MonoBehaviour:
       preset: swipe
     - role: parallax
       preset: parallax
+    - role: celebrate
+      preset: gold_seal
     - role: tap_sound
       preset: tick
     - role: open_sound
@@ -9190,6 +9192,8 @@ MonoBehaviour:
       preset: card_deck
     - role: parallax
       preset: parallax_soft
+    - role: celebrate
+      preset: confetti_pop
     - role: tap_sound
       preset: pop
     - role: open_sound

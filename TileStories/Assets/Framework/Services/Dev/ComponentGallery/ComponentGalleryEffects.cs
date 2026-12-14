@@ -192,6 +192,7 @@ namespace TileStories.DevTools
                 case EffectRoles.Page: return "Page open · close";
                 case EffectRoles.CarouselTurn: return "Carousel turn";
                 case EffectRoles.Parallax: return "Parallax";
+                case EffectRoles.Celebrate: return "Celebration";
                 case EffectRoles.TapSound: return "Tap sound";
                 case EffectRoles.OpenSound: return "Open sound";
                 case EffectRoles.SuccessSound: return "Success sound";

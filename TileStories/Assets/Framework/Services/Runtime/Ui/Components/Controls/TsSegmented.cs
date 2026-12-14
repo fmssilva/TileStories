@@ -8,16 +8,19 @@ namespace TileStories.Services
     // The Segmented control (the Lab's components/controls.js "segmented"): 2-5 segments in a 40 pt track, the chosen one bold on a
     // raised thumb (Selected: Raised thumb, Premium's), on the accent with a check (Accent fill, Playful's own), or the look's own pick (auto: the thumb, the fill under Playful); a group whose words do
     // not fit is drawn as a list of rows with the check (ts-seg--list, call 25 G22). Plain Buttons, not Unity's ToggleButtonGroup: its
-    // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame.
+    // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame. Size compact
+    // (MD-186, 264, 480): one 40 pt pill row, each segment its words' width, never the list, no hand stroke in Playful.
     [UxmlElement]
     public partial class TsSegmented : VisualElement
     {
         public const string Block = "ts-seg";
         public static readonly string[] Selections = { "thumb", "fill", "auto" };
+        public static readonly string[] Sizes = { "regular", "compact" };
 
         private readonly List<Button> _items = new();
         private int _chosen;
         private string _selected = "thumb";
+        private string _size = "regular";
 
         // Raised when the visitor picks a segment (its index)
         public event Action<int> Picked;
@@ -30,6 +33,7 @@ namespace TileStories.Services
             TsParts.AddFrameAndRing(this);
             for (int i = 0; i < words.Count; i++) AddSegment(words[i]);
             Selected = selected;
+            Size = "regular";
             Choose(chosen);
             RegisterCallback<GeometryChangedEvent>(_ => Fit());
         }
@@ -46,6 +50,18 @@ namespace TileStories.Services
             {
                 _selected = Array.IndexOf(Selections, value) >= 0 ? value : "thumb";
                 TsParts.Option(this, Block, "selected", Selections, _selected);
+            }
+        }
+
+        [UxmlAttribute]
+        public string Size
+        {
+            get => _size;
+            set
+            {
+                _size = Array.IndexOf(Sizes, value) >= 0 ? value : "regular";
+                TsParts.Modifier(this, Block, Sizes, _size);
+                if (_size == "compact") RemoveFromClassList(Block + "--list");
             }
         }
 
@@ -80,7 +96,7 @@ namespace TileStories.Services
         // panel only, 20 S1)
         private void Fit()
         {
-            if (panel == null || IsList) return;
+            if (panel == null || IsList || _size == "compact") return;
             foreach (var item in _items)
             {
                 var label = item.Q<Label>("words");

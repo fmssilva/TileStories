@@ -56,6 +56,31 @@
 .ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }
 
+/* The Field button (MD-168, 184, 264, 480): sized to its words, one target; the words fade by their own alpha under the filter icon */
+.ts-field-group--button { width: auto; flex-shrink: 1; min-width: 0; }
+.ts-field--button {
+    width: auto;
+    padding: 0 var(--ts-space-4) 0 var(--ts-space-4);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-control-edge);
+    background-color: var(--ts-sheet-open);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    transition-property: scale, background-color, border-color;
+    transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration);
+}
+.ts-field--compact { min-height: var(--ts-button-height-s); }
+.ts-field__words-box { flex-shrink: 1; min-width: 0; overflow: hidden; }
+.ts-field__words { margin: 0; padding: 0; white-space: nowrap; text-overflow: clip; font-size: var(--ts-size-body); color: var(--ts-ink); -unity-text-align: middle-left; }
+.ts-field__filter { flex-shrink: 0; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-left: var(--ts-space-2); color: var(--ts-ink); }
+.ts-field--button:active, .ts-field--button.ts--pressed { scale: 0.97 0.97; background-color: var(--ts-surface-2); }
+.ts-field--button.ts-field--chosen { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
+.ts-field--chosen > .ts-field__words-box > .ts-field__words, .ts-field--chosen > .ts-field__filter { color: var(--ts-accent-text); }
+.ts-field--open > .ts-ring { display: flex; color: var(--ts-accent-ring); }
+.ts-motion-reduced .ts-field--button:active, .ts-motion-reduced .ts-field--button.ts--pressed { scale: 1 1; }
+
 /* Lines (DC-90): up to three, the words from the top, the tools and the glass at the foot */
 .ts-field--multiline { align-items: flex-end; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
 .ts-field--multiline > .ts-field__glass { align-self: flex-start; margin-top: var(--ts-space-3); }
@@ -81,6 +106,12 @@
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-field--search > .ts-frame { --hand: "pill"; }
+.ts-style-balloons .ts-field--button > .ts-frame { --hand: "pill"; --hand-face: var(--ts-sheet-open); }
+.ts-style-balloons .ts-field--button:active > .ts-frame, .ts-style-balloons .ts-field--button.ts--pressed > .ts-frame { --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-field--button.ts-field--chosen { border-color: var(--ts-clear); }
+.ts-style-balloons .ts-field--button.ts-field--chosen > .ts-frame { --hand-ink: var(--ts-accent); }
+.ts-style-balloons .ts-field--open > .ts-ring { display: none; }
+.ts-style-balloons .ts-field--button.ts-field--open > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-field--lift-raised { background-color: var(--ts-field-raised); }
 .ts-style-balloons .ts-field--lift-raised > .ts-frame { display: none; }
 .ts-style-balloons .ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }

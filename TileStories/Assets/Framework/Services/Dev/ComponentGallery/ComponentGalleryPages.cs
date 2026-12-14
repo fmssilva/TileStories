@@ -41,6 +41,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.HelloRead: return HelloRead(backdrop);
                 case ComponentGalleryHarness.Page.PageBars: return PageBars(backdrop);
                 case ComponentGalleryHarness.Page.PageMarks: return PageMarks(backdrop);
+                case ComponentGalleryHarness.Page.MediaControls: return ComponentGalleryMediaControls.Build(backdrop);
                 default: return Kit();
             }
         }

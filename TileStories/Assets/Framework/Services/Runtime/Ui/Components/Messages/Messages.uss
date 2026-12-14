@@ -264,3 +264,22 @@
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-recon--kind-imagined > .ts-frame { --hand-face: var(--ts-accent); }
+/* The Countdown pill (MD-241): ring, words, Keep open in one pill; Reduce Motion or Calm: the number only */
+.ts-countdown {
+    flex-direction: row;
+    align-items: center;
+    align-self: center;
+    padding: var(--ts-space-1) var(--ts-space-1) var(--ts-space-1) var(--ts-space-2);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-control-edge);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-sheet-open);
+}
+.ts-countdown__ring { flex-shrink: 0; margin-right: var(--ts-space-2); }
+.ts-countdown__words { margin: 0 var(--ts-space-3) 0 0; padding: 0; font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink); }
+.ts-countdown--still > .ts-countdown__ring { display: none; }
+.ts-style-balloons .ts-countdown { border-width: var(--ts-outline-width); border-color: var(--ts-outline); }
+.ts-countdown__ring .ts-progress__ring { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }

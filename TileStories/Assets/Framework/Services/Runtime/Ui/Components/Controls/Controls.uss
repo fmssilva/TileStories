@@ -106,6 +106,10 @@
 .ts-seg.ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
 .ts-seg--list .ts-seg__words, .ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-motion-reduced .ts-seg__item { transition-duration: var(--ts-duration-fade); transition-timing-function: linear; }
+/* Size compact (MD-186, 264, 480): one 40 pt pill row, each segment its words' width; never the list */
+.ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: var(--ts-space-1); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-4); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-seg--compact .ts-seg__words { white-space: nowrap; font-size: var(--ts-size-body); }
 /* Playful: the track a hand-drawn box, the chosen segment a hand-drawn pill on it (TsRoughFrame); the box unchanged */
 .ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg > .ts-frame {
@@ -123,6 +127,9 @@
 .ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }
 .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-frame { --hand: "none"; }
+.ts-style-balloons .ts-seg--compact > .ts-frame { --hand: "pill"; --hand-ink: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-frame { --hand-ink: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-icon { display: none; }
 
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }

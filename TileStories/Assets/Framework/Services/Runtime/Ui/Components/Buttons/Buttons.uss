@@ -191,6 +191,8 @@
 .ts-ibtn--main > .ts-ibtn__disc { width: var(--ts-icon-button-main); height: var(--ts-icon-button-main); background-color: var(--ts-accent); border-width: 0; }
 .ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
+/* plain (MD-628, the Lab's P3.4a2): the glyph on its panel with no disc ground */
+.ts-ibtn--plain > .ts-ibtn__disc, .ts-ibtn--plain.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: 0.92; }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
@@ -219,6 +221,7 @@
 .ts-ibtn__dot--error { background-color: var(--ts-dot-error); }
 .ts-ibtn__dot--look, .ts-ibtn__dot--limited { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-look); }
 .ts-ibtn__dot--off { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-off); }
+.ts-ibtn__dot--chosen { background-color: var(--ts-accent); }
 .ts-ibtn__dot-half { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background-color: var(--ts-dot-look); }
 .ts-ibtn__dot-mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
 .ts-ibtn__dot--ok.ts-ibtn__dot--beat { scale: 1.22 1.22; }
@@ -243,6 +246,7 @@
 .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--s > .ts-ibtn__disc > .ts-frame { --hand-lw: 0.85; }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--plain > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); }

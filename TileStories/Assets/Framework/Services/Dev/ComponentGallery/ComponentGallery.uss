@@ -95,3 +95,10 @@
 .cg-marker--a { left: 20%; top: 30%; }
 .cg-marker--b { left: 50%; top: 55%; }
 .cg-marker--c { left: 80%; top: 35%; }
+/* U-MD2b: the md-10 head row on the dock's glass, the md-22 panel, the celebration stages */
+.cg-md-head { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--ts-space-2) var(--ts-space-4); margin-bottom: var(--ts-space-2); background-color: var(--ts-glass-sheet); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+.cg-md-head > .ts-seg { margin-right: var(--ts-space-3); }
+.cg-md-panel { padding: var(--ts-space-3); background-color: var(--ts-glass-panel); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
+.cg-md-panel > .cg-md-head { background-color: var(--ts-clear); padding: 0 0 var(--ts-space-2) 0; }
+.cg-cell > .cg-fx-stage { flex-grow: 0; flex-basis: auto; width: var(--ts-pill-min-width); height: var(--ts-pill-min-width); }
+.cg-narrow { width: 50%; }

@@ -15,7 +15,7 @@ namespace TileStories.Media
     //     with no path, its kind and date, NB-95), the On the wall disc, ‹;
     //   - plate (glass): the piece -- the picture by ItemFrameRule with its points, the then and now, a 3D (ModelPiece), a 360 (PanoramaPiece) or Coming soon -- its kind row
     //     (KindCommandsRule: See through and its ruler, Slide ‖ Fade) and the base bar's four slots right-aligned (CommonSlotsRule,
-    //     On the wall the CTA);
+    //     On the wall the CTA; Animate, Compose and On the wall play their animated glyph, MD-626);
     //   - panel (MediaItemPanel) and the Item bar (TsItemBar: the open list's thumbs, then and now marked by its icon, the Guide's face
     //     dressed by the host; a swipe or a thumb opens the next item through MediaService);
     //   - Full (MD-72): the picture over the whole page, the commands in one glass row; after FullViewRule's seconds only ⌃ stays.
@@ -546,6 +546,7 @@ namespace TileStories.Media
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
                 var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn ? ToggleFull : null)
                     { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall };
+                if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
                 button.AddToClassList(Block + "__slot");
                 Slots.Add(button);
                 BaseBar.Add(button);
