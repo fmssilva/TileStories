@@ -65,6 +65,10 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "gallery-columns")] private static void WallColumns(EditorPartContext c, EditorIndex.Row r) => Columns(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-collapse")] private static void AppCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-collapse")] private static void WallCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-autoplay")] private static void AppAutoplay(EditorPartContext c, EditorIndex.Row r) => Autoplay(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-autoplay")] private static void WallAutoplay(EditorPartContext c, EditorIndex.Row r) => Autoplay(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-hand-demo")] private static void AppHandDemo(EditorPartContext c, EditorIndex.Row r) => HandDemo(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-hand-demo")] private static void WallHandDemo(EditorPartContext c, EditorIndex.Row r) => HandDemo(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-world-breaks")] private static void AppBreaks(EditorPartContext c, EditorIndex.Row r) => Breakpoints(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-world-breaks")] private static void WallBreaks(EditorPartContext c, EditorIndex.Row r) => Breakpoints(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-leaving")] private static void AppLeaving(EditorPartContext c, EditorIndex.Row r) => Leaving(c, r, Level.App);
@@ -94,6 +98,12 @@ namespace TileStories.Editor
 
         private static void Collapse(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.collapse", s => s.gallery.collapse, (s, v) => s.gallery.collapse = v, r => r.gallery.collapse);
+
+        private static void Autoplay(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.autoplay", s => s.gallery.autoplay, (s, v) => s.gallery.autoplay = v, r => r.gallery.autoplay);
+
+        private static void HandDemo(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.hand_demo", s => s.gallery.hand_demo, (s, v) => s.gallery.hand_demo = v, r => r.gallery.hand_demo);
 
         private static void Leaving(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "item.leaving", s => s.item.leaving, (s, v) => s.item.leaving = v, r => r.item.leaving);

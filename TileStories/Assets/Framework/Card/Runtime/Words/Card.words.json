@@ -396,6 +396,13 @@
       "lab": [{"key": "en", "value": "Comes alive · {0}"}, {"key": "pt", "value": "Ganha vida · {0}"}]
     },
     {
+      "key": "best_of_and_more",
+      "owner": "bd:gallery",
+      "where": "The wow block's tile plate ({0} = the first one's name, {1} = how many more of that kind).",
+      "cells": [{"key": "en", "value": "{0} · and {1} more"}, {"key": "pt", "value": "{0} · e mais {1}"}],
+      "lab": [{"key": "en", "value": "{0} · and {1} more"}, {"key": "pt", "value": "{0} · e mais {1}"}]
+    },
+    {
       "key": "page_previous",
       "owner": "s5prevnext",
       "where": "The small label of the Previous card at the foot of a block page (above the neighbouring block's name).",

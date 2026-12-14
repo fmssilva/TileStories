@@ -394,6 +394,10 @@
                 "value": "Um som de teste"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_5",

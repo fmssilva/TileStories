@@ -152,6 +152,10 @@
                 "value": "O castelo em vídeo"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_4",
@@ -211,6 +215,10 @@
                 "value": "Um padrão de azulejos em movimento"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_7",

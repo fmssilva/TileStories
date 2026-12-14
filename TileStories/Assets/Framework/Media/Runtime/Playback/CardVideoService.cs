@@ -161,6 +161,8 @@ namespace TileStories.Media
                 StartLoopIfWanted();
                 return;
             }
+            // - a loop with a span goes back to its start at the span's end
+            if (_playingLoop && _current.HasSpan && _output.Time >= _current.LoopTo) _output.Time = _current.LoopFrom;
             _lastPosition = _output.Time;
             Changed?.Invoke();
         }
@@ -202,6 +204,7 @@ namespace TileStories.Media
             _output.Muted = loop;
             _output.Looping = loop;
             _output.Speed = loop ? 1f : _speed;
+            if (loop && track.HasSpan) _output.Time = track.LoopFrom;
             _output.Play();
             _current = track;
             _playingLoop = loop;

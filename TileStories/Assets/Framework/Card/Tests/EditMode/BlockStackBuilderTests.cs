@@ -565,14 +565,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TwoOfAWowKind_AddTheWowBlock_InMedia_AfterTheAboutRun()
+        public void TwoOfAWowKind_AddTheWowBlock_InAbout_RightAfterTheBestOf()
         {
             var entries = WithMedia(MediaPoi(true), Set("animation", "animation", "model", "picture"));
-            Assert.AreEqual("b_fun", entries[entries.Count - 2].Instance.key, "About stays one run: the wow block comes after it");
-            var wow = entries[entries.Count - 1];
-            Assert.AreEqual(BlockStackBuilder.MediaWowKey + "_animation", wow.Instance.key);
+            CollectionAssert.AreEqual(new[] { "b_head", "b_text", "b_facts", BlockStackBuilder.MediaMainKey, BlockStackBuilder.MediaWowKey + "_animation", "b_fun" },
+                entries.Select(e => e.Instance.key).ToArray(), "the wow block follows the Best of (ly_best_c2)");
+            var wow = entries[4];
             Assert.AreEqual(BuiltInBlocks.GalleryWow, wow.Variant);
-            Assert.AreEqual(BuiltInFamilies.Media, wow.Family);
+            Assert.AreEqual(BuiltInFamilies.About, wow.Family, "About stays one run");
+            Assert.IsTrue(wow.Synthesized);
             Assert.AreEqual("animation", BlockStackBuilder.WowKindOf(wow.Instance));
         }
     }

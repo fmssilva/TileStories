@@ -36,6 +36,8 @@ namespace TileStories.Media
         public const float AutoSpinSpeed = 12f;
         // A touch must have lifted this long before auto-spin resumes
         public const float AutoSpinResumeAfter = 2f;
+        // Degrees one point of drag turns the model (the drag's sensitivity; the Best of ring demo reads it)
+        public const float DegreesPerPoint = 0.3f;
 
         // The state an author's entry view starts the model in (MD-467): its yaw and pitch, its zoom factor (0 = 1) inside the limits, not spinning
         public static TurntableState From(MediaView view) =>

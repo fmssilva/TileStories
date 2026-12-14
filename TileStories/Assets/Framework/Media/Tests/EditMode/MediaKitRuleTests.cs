@@ -84,5 +84,44 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "picture", "video" }, app.gallery.kinds_order);
             Assert.IsFalse(MediaKitRule.IsSet(app, "no.such.field"));
         }
+
+        // MD-674: a card block's «Captions on at start» and «Speeds»: its own value wins; empty = As the media kit (the kit as resolved)
+        [Test]
+        public void ABlocksCaptions_OwnOnOrOff_ElseTheKits()
+        {
+            var on = MediaKitRule.Resolve(null, null);
+            var off = MediaKitRule.Resolve(JsonUtility.FromJson<AppMediaDocument>("{\"item\":{\"captions\":\"off\"}}"), null);
+            Assert.IsTrue(MediaKitRule.Captions("", on), "empty = the kit: the framework's On (MD-10)");
+            Assert.IsFalse(MediaKitRule.Captions("", off), "empty = the kit: the App tab's Off");
+            Assert.IsFalse(MediaKitRule.Captions("off", on), "a block's Off wins over the kit's On");
+            Assert.IsTrue(MediaKitRule.Captions("on", off), "a block's On wins over the kit's Off");
+            Assert.IsTrue(MediaKitRule.Captions("", null), "no kit = the framework's");
+        }
+
+        [Test]
+        public void ABlocksSpeeds_OwnPreset_ElseTheKits()
+        {
+            var framework = MediaKitRule.Resolve(null, null);
+            var wide = MediaKitRule.Resolve(JsonUtility.FromJson<AppMediaDocument>("{\"item\":{\"speeds\":\"wide\"}}"), null);
+            Assert.AreEqual(MediaKitDefaults.Speeds, MediaKitRule.Speeds("", framework), "empty = the kit: Narration");
+            Assert.AreEqual("wide", MediaKitRule.Speeds("", wide), "empty = the App tab's Wide");
+            Assert.AreEqual("off", MediaKitRule.Speeds("off", wide), "a block's own preset wins");
+            Assert.AreEqual((MediaKitDefaults.Captions, "wide", ""),
+                (MediaKitRule.ItemValue(framework, "item.captions"), MediaKitRule.ItemValue(wide, "item.speeds"), MediaKitRule.ItemValue(wide, "item.other")));
+        }
+
+        // MD-156: the Best of tiles' Autoplay and Hand demo, On unless a layer says Off (WCAG 2.2.2: the author can stop the loop)
+        [Test]
+        public void BestOfAutoplayAndHandDemo_OnByDefault_TheWallsOffWins()
+        {
+            var s = MediaKitRule.Resolve(null, null);
+            Assert.AreEqual((MediaKitDefaults.On, MediaKitDefaults.On), (s.gallery.autoplay, s.gallery.hand_demo));
+            var app = JsonUtility.FromJson<AppMediaDocument>("{\"gallery\":{\"autoplay\":\"off\"}}");
+            var kit = new MediaKitDocument { changes = { gallery = { hand_demo = "off", autoplay = "on" } } };
+            s = MediaKitRule.Resolve(app, kit);
+            Assert.AreEqual(("on", "off"), (s.gallery.autoplay, s.gallery.hand_demo));
+            Assert.AreEqual((MediaKitRule.ThisWall, MediaKitRule.AppTab), (MediaKitRule.Where(app, kit, "gallery.hand_demo"), MediaKitRule.Where(app, null, "gallery.autoplay")));
+            Assert.IsFalse(app.gallery.IsEmpty, "a set autoplay is not empty");
+        }
     }
 }

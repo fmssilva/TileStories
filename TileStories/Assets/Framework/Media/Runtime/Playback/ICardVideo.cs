@@ -20,14 +20,20 @@ namespace TileStories.Media
         public readonly string Title;
         // A Media item's video (the item page started it): it outlives the card's comings and goings
         public readonly bool Media;
+        // A loop's span in seconds (MD-346: a Best of tile's chosen part); To <= From = the whole clip
+        public readonly float LoopFrom, LoopTo;
 
-        public VideoTrack(string poiId, string clipPath, string title, bool media = false)
+        public VideoTrack(string poiId, string clipPath, string title, bool media = false, float loopFrom = 0f, float loopTo = 0f)
         {
             PoiId = poiId ?? "";
             ClipPath = clipPath ?? "";
             Title = title ?? "";
             Media = media;
+            LoopFrom = loopFrom;
+            LoopTo = loopTo;
         }
+
+        public bool HasSpan => LoopTo > LoopFrom;
 
         public bool SameVideo(VideoTrack other) => other != null && PoiId == other.PoiId && ClipPath == other.ClipPath;
     }

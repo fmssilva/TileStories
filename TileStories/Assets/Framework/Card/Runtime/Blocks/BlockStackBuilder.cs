@@ -26,8 +26,8 @@ namespace TileStories.Card
     // each family one contiguous run, by its effective order -- Sources, last of them, still close the card).
     // Given the place's media set (AddMedia, after Build), the card adds what MediaHighlightsRule.Blocks says, as synthesized Gallery blocks (MD-142, 156):
     // the Best of (or the poor strip) in About right after Quick Facts, else right after the header (MD-669, the prints); the wow block
-    // after the last Media block, else after the About run the Best of sits in (never splitting About). Both are in no config and never Skipped; an Entry's Family is its kind's unless
-    // the stack names another (the Best of in About); a wow block's key names its kind (WowKindOf).
+    // in About right after the Best of (ly_best_c2). Both are in no config and never Skipped; an Entry's Family is its kind's unless
+    // the stack names another (both in About); a wow block's key names its kind (WowKindOf).
     public static class BlockStackBuilder
     {
         public enum SkipReason { UnknownKind, KindDisabled, NotForThisPoint, MissingRequired, NoCompleteRow, InvalidMedia, ExtraHeader }
@@ -151,11 +151,9 @@ namespace TileStories.Card
             if (at == 0) at = entries.Count > 0 && entries[0].Definition.Key == BuiltInBlocks.HeaderKind ? 1 : 0;
             entries.Insert(at, new Entry(MediaBlock(MediaMainKey), gallery, blocks.Main, synthesized: true, family: BuiltInFamilies.About));
             if (blocks.Extra == "") return;
-            int after = entries.FindLastIndex(e => e.Family == BuiltInFamilies.Media) + 1;
-            if (after == 0)
-                for (after = at + 1; after < entries.Count && entries[after].Family == BuiltInFamilies.About; after++) { }
-            entries.Insert(after, new Entry(MediaBlock(MediaWowKey + "_" + blocks.Extra), gallery,
-                BuiltInBlocks.GalleryWow, synthesized: true));
+            // - the wow block follows the Best of in About (ly_best_c2, U-MD12c Q4)
+            entries.Insert(at + 1, new Entry(MediaBlock(MediaWowKey + "_" + blocks.Extra), gallery,
+                BuiltInBlocks.GalleryWow, synthesized: true, family: BuiltInFamilies.About));
         }
 
         private static BlockInstanceData MediaBlock(string key) =>

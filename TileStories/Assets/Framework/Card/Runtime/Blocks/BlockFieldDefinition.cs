@@ -43,6 +43,9 @@ namespace TileStories.Card
         // Block Library (card_settings.kinds[].field_defaults: an option, or "true" / "false" for a Toggle, which is off otherwise); a block's
         // own value still wins (BlockLibraryRule.Choice / Flag)
         public bool LibraryDefault;
+        // Choice only: empty = the media kit's value of this field (MD-674: "item.captions", "item.speeds"); the Editor names it
+        // «As the media kit (On)» and the view reads it through MediaKitRule
+        public string KitField;
         // Items only: the sub-fields of one row (never Items themselves)
         public IReadOnlyList<BlockFieldDefinition> ItemFields;
         // Asset only: what the file must be (MediaPathRule checks the stored path against it)

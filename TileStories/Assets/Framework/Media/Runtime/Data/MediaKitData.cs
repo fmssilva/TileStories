@@ -33,9 +33,12 @@ namespace TileStories.Data
         public float[] world_breaks = new float[0];
         public string collapse = "";
         public int columns = -1;
+        // The card's Best of tiles (MD-156): autoplay: a video or animation loops in its tile; hand_demo: the ring turns a 3D, pans a 360
+        public string autoplay = "";
+        public string hand_demo = "";
 
         public bool IsEmpty => subrow == "" && single_opens == "" && (kinds_order?.Count ?? 0) == 0 && filter_bar_look == "" && (periods?.IsEmpty ?? true)
-            && (world_breaks?.Length ?? 0) == 0 && collapse == "" && columns < 0;
+            && (world_breaks?.Length ?? 0) == 0 && collapse == "" && columns < 0 && autoplay == "" && hand_demo == "";
     }
 
     // The periods bar (MD-120, 134, 147): look: header · tabs (brackets later); inner_open: the second line of a moment, closed · open
@@ -115,6 +118,8 @@ namespace TileStories.Data
         public static readonly float[] WorldBreaks = { 400f, 280f };  // MD-248
         public const string Collapse = On;                     // MD-130
         public const int Columns = 2, ColumnsMin = 1, ColumnsMax = 6;  // MD-133, 338
+        public const string Autoplay = On;                     // MD-156
+        public const string HandDemo = On;                     // MD-156
 
         // Item page
         public const string Leaving = "mini";                  // MD-274

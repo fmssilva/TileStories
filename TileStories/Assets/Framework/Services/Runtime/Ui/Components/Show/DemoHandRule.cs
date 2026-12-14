@@ -26,6 +26,8 @@ namespace TileStories.Services
         public const float PillLow = 0.74f, PillHigh = 0.2f;
         public const float ScrollMinMs = 500f, ScrollMaxMs = 1200f, ScrollBaseMs = 450f, ScrollMsPerPt = 0.75f;
         public const float EdgeMargin = 4f, EdgeCost = 40f, OrderCost = 0.5f, TurnShare = 0.6f, MaxTurn = 45f;
+        // The drag form (MD-156, the Best of's 3D and 360 tiles): a 40 pt ring drags for 3 s, then fades in the lift's time
+        public const float RingSize = 40f, DragS = 3f, RingOpacity = 0.9f;
 
         // The start angles tried, in order (degrees, 0 = right, 90 = below): below right first
         public static readonly IReadOnlyList<float> Angles = new[] { 55f, 125f, 25f, 155f, 90f, -35f, -145f, 0f, 180f, -90f };
@@ -127,6 +129,15 @@ namespace TileStories.Services
         }
 
         public static float LiftOpacity(float u) => MaxOpacity * (1f - Mathf.Clamp01(u));
+
+        // The drag form at share u of DragS (past 1: the fade): the ring eased in-out from `from` to `to`, whole while it drags, then
+        // fading out in LiftS (the lift's curve, from full); at rest on `to`
+        public static (Vector2 Position, float Opacity) Drag(Vector2 from, Vector2 to, float u)
+        {
+            var at = Vector2.Lerp(from, to, InOutCubic(u));
+            if (u <= 1f) return (at, 1f);
+            return (at, LiftOpacity((u - 1f) * DragS / LiftS) / MaxOpacity);
+        }
 
         // A scroll the app makes for the hand, by its distance (pt): seconds
         public static float ScrollSeconds(float distance) =>

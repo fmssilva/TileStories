@@ -14,7 +14,7 @@ namespace TileStories.Card
         public const string AudioGuideCaptionsField = "captions";
         public const string AudioGuideTitleField = "title";
         public const string AudioGuideSpeedsField = "speeds";
-        public const string AudioGuideCaptionsOnField = "captions_on";
+        public const string AudioGuideCaptionsStartField = "captions_start";
 
         // Tier 4: one clip the visitor listens to. Every player drives the card's ONE audio owner, so two players that name the same clip
         // show one playing state.
@@ -59,15 +59,17 @@ namespace TileStories.Card
                 },
                 new BlockFieldDefinition
                 {
-                    Key = AudioGuideSpeedsField, Type = BlockFieldType.Choice, Label = "Speeds",
+                    Key = AudioGuideSpeedsField, Type = BlockFieldType.Choice, Label = "Speeds", KitField = "item.speeds",
                     Options = AudioSpeedRule.Presets, OptionLabels = AudioSpeedRule.PresetLabels,
-                    Help = "The speeds the speed chip cycles through. Off: no chip, normal speed only. Empty: Narration. A faster speed also " +
+                    Help = "The speeds the speed chip cycles through. Off: no chip, normal speed only. Empty: as the media kit (App > Media kit > Item page > Speeds). A faster speed also " +
                            "raises the voice (Unity plays speed as pitch).",
                 },
                 new BlockFieldDefinition
                 {
-                    Key = AudioGuideCaptionsOnField, Type = BlockFieldType.Toggle, Label = "Captions On By Default",
-                    Help = "Show the caption line as soon as the card opens (the visitor can still switch it off). Needs a Captions file.",
+                    Key = AudioGuideCaptionsStartField, Type = BlockFieldType.Choice, Label = "Captions on at start", KitField = "item.captions",
+                    Options = CaptionsStartOptions, OptionLabels = CaptionsStartLabels,
+                    Help = "Whether the caption line shows as soon as the card opens (the visitor can still switch it). Empty: as the " +
+                           "media kit (App > Media kit > Item page > Captions at start). Needs a Captions file.",
                 },
             },
         };

@@ -4799,6 +4799,10 @@
                 "value": "Lisboa, a praça e o castelo"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_56",
@@ -4959,6 +4963,10 @@
               }
             ],
             "key": "chapters"
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_57",
@@ -6293,6 +6301,10 @@
                 "value": "Visita guiada ao castelo"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_55",

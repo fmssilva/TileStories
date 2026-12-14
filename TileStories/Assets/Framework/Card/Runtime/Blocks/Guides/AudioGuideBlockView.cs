@@ -125,11 +125,11 @@ namespace TileStories.Card
             var captions = captionsPath.Length > 0 ? context.Media?.Load<TextAsset>(captionsPath) : null;
             Cues = captions != null ? VttRule.Parse(captions.text) : System.Array.Empty<VttRule.Cue>();
 
-            string preset = read.Value(BuiltInBlocks.AudioGuideSpeedsField);
+            string preset = MediaKitRule.Speeds(read.Value(BuiltInBlocks.AudioGuideSpeedsField), context.MediaKit);
             _speeds = AudioSpeedRule.OptionsOf(preset);
             SpeedChip.style.display = AudioSpeedRule.OffersChoice(preset) && ClipAvailable ? DisplayStyle.Flex : DisplayStyle.None;
             CaptionsButton.style.display = Cues.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            CaptionsShown = Cues.Count > 0 && read.Flag(BuiltInBlocks.AudioGuideCaptionsOnField);
+            CaptionsShown = Cues.Count > 0 && MediaKitRule.Captions(read.Value(BuiltInBlocks.AudioGuideCaptionsStartField), context.MediaKit);
 
             Title.text = title;
             TimeText.style.display = StyleKeyword.Null;

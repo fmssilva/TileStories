@@ -130,6 +130,60 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(had + 2, Host.Documents.Items(WallRegistrations.Media).Count);
         }
 
+        // MD-156 (U-MD12c): the Best of's Autoplay and Hand demo, On until set; each writes only its field in one Undo; the wall's own wins
+        [UnityTest]
+        public IEnumerator BestOfAutoplayAndHandDemo_AreOnUntilSet_OneUndoEach_TheWallsOwnWins_ResetInherits()
+        {
+            yield return Open("app", AppNode);
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            Assert.AreEqual(("", ""), (app.gallery.autoplay, app.gallery.hand_demo), "precondition: inherited (On)");
+            int undo = _window.UndoStepsLeft;
+            Pick("Best of: Autoplay", "off");
+            app = Host.Record(MediaRegistrations.AppMedia);
+            CollectionAssert.AreEqual(new[] { "gallery.autoplay" }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), "only that field");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Pick("Best of: Hand demo", "off");
+            Assert.AreEqual(("off", "off"), (Host.Record(MediaRegistrations.AppMedia).gallery.autoplay, Host.Record(MediaRegistrations.AppMedia).gallery.hand_demo));
+
+            yield return Open("places", WallNode);
+            Pick("Best of: Hand demo", "on");
+            Assert.AreEqual("on", Host.Record(MediaRegistrations.Kit).changes.gallery.hand_demo);
+            var resolved = MediaKitRule.Resolve(Host.Record(MediaRegistrations.AppMedia), Host.Record(MediaRegistrations.Kit));
+            Assert.AreEqual(("off", "on"), (resolved.gallery.autoplay, resolved.gallery.hand_demo), "the wall's own wins, the rest from the App tab");
+            Pick("Best of: Hand demo", "reset");
+            Assert.AreEqual("", Host.Record(MediaRegistrations.Kit).changes.gallery.hand_demo);
+            yield return Open("app", AppNode);
+            Pick("Best of: Autoplay", "reset");
+            Pick("Best of: Hand demo", "reset");
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "Reset: inherits again");
+        }
+
+        [UnityTest, Explicit("print walk: run by name")]
+        public IEnumerator PrintWalk_BestOfRows_DarkSkin_DefaultAnd620()
+        {
+            Assert.IsTrue(UnityEditor.EditorGUIUtility.isProSkin, "the developer's dark skin");
+            FoldTo(AppNode);
+            yield return Open("app", AppNode);
+            FoldTo(AppNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 620f));
+            yield return _window.WaitForRepaint();
+            Print("umd12c_1212_gallery_default");
+            yield return _window.Resize(620f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 680f));
+            yield return _window.WaitForRepaint();
+            Print("umd12c_1212_gallery_620");
+            yield return Open("places", WallNode);
+            FoldTo(WallNode);
+            yield return _window.Resize(900f);
+            _window.SetWindowField("_scrollPos", new Vector2(0f, 500f));
+            yield return _window.WaitForRepaint();
+            Print("umd12c_318_gallery_default");
+            yield return _window.Resize(620f);
+            yield return _window.WaitForRepaint();
+            Print("umd12c_318_gallery_620");
+        }
+
         [UnityTest]
         public IEnumerator CollapseOnScroll_IsOnUntilSet_OneUndoStep_AndResetInheritsAgain()
         {

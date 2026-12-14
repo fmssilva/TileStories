@@ -1186,9 +1186,31 @@
     height: var(--ts-best-of-height);
 }
 
-.card-media-look--wow .card-media-look__mosaic,
 .card-media-look--strip .card-media-look__mosaic {
     height: var(--ts-grid-cell-height);
+}
+
+/* the wow block (ly_best_c2): one wide tile, «<title> · and N more» on its light plate, the Animate disc in the accent at its foot right */
+.card-media-look--wow .card-media-look__mosaic {
+    height: var(--ts-wow-height);
+}
+
+.card-media-look__wow-disc {
+    position: absolute;
+    right: var(--ts-space-3);
+    bottom: var(--ts-space-3);
+    width: var(--ts-wow-disc);
+    height: var(--ts-wow-disc);
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ts-accent);
+}
+
+.card-media-look__wow-disc > .ts-icon {
+    width: var(--ts-space-5);
+    height: var(--ts-space-5);
+    color: var(--ts-on-accent);
 }
 
 .card-media-look__column {
@@ -1234,6 +1256,17 @@
 }
 
 .md-tile__picture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+/* the moving frames (MediaTileMotion: a loop, a 3D or 360 rendered at the tile's size) and the 3D's dashed arc, both over the picture */
+.md-tile__live,
+.md-tile__arc {
     position: absolute;
     left: 0;
     top: 0;

@@ -369,7 +369,7 @@ namespace TileStories.Card
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
-                PlaceMedia = placeMedia, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile,
+                PlaceMedia = placeMedia, MediaKit = MediaService.Of(wallSession).Settings, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile,
                     string.IsNullOrEmpty(record) ? MediaOrigin.Kind.SeeAll : MediaOrigin.Kind.CardBlock),
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,

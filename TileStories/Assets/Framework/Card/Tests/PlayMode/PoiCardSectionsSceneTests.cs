@@ -140,8 +140,9 @@ namespace TileStories.Tests
             foreach (string target in Sheet.Nav.Model.Targets)
             {
                 Assert.IsTrue(Sheet.Nav.TryGetEntry(target, out var entry), "precondition: target " + target + " is bound");
-                int group = NavBarRule.ItemOfFamily(items, entry.Definition.Family);
-                string key = group >= 0 ? items[group].Key : entry.Definition.Family;
+                // - the entry's own family: a block the stack places names it (the Best of and the wow block in About, MD-669 / U-MD12c)
+                int group = NavBarRule.ItemOfFamily(items, entry.Family);
+                string key = group >= 0 ? items[group].Key : entry.Family;
                 if (expected.Count == 0 || expected[^1] != key) expected.Add(key);
             }
             // - a section that holds no navigation target (the meta family's Sources, "always last", which the bar does not take you to) is

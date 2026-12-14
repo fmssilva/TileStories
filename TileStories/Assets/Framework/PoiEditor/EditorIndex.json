@@ -4035,6 +4035,50 @@
            ]
           },
           {
+           "id": "app.design-system.media-kit.gallery-autoplay",
+           "name": "Best of: Autoplay",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.autoplay",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: On.",
+           "mark": "new (MD-156, U-MD12c)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-hand-demo",
+           "name": "Best of: Hand demo",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.hand_demo",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: On.",
+           "mark": "new (MD-156, U-MD12c)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
            "id": "app.design-system.media-kit.gallery-world-breaks",
            "name": "Breakpoints",
            "kind": "row",
@@ -10491,6 +10535,50 @@
            ]
           },
           {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-autoplay",
+           "name": "Gallery > Best of: Autoplay",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.autoplay",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-156, U-MD12c)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-hand-demo",
+           "name": "Gallery > Best of: Hand demo",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.hand_demo",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: the App tab's (1.2.12).",
+           "mark": "new (MD-156, U-MD12c)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
            "id": "places.the-wall.the-wall-s-media.changes-gallery-world-breaks",
            "name": "Gallery > Breakpoints",
            "kind": "row",
@@ -12327,6 +12415,94 @@
        "part": "s3",
        "help": "Offered, default variant, its options and declared properties, default words (Aa), its preview, its full page, its demo; every option a row with its ▶.",
        "block": "M1"
+      },
+      {
+       "id": "card.blocks.video-captions-on-at-start",
+       "name": "Video › Captions on at start",
+       "kind": "row",
+       "status": "decided",
+       "owner": "card",
+       "data": "pois[].card.blocks[].fields.captions_start",
+       "part": "s3",
+       "block": "U-MD12c",
+       "mark": "new (U-MD12c)",
+       "options": [
+        {
+         "key": "",
+         "name": "As the media kit"
+        },
+        {
+         "key": "on",
+         "name": "On"
+        },
+        {
+         "key": "off",
+         "name": "Off"
+        }
+       ],
+       "default": "",
+       "help": "Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file.",
+       "note": "Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions."
+      },
+      {
+       "id": "card.blocks.audio-guide-captions-on-at-start",
+       "name": "Audio guide › Captions on at start",
+       "kind": "row",
+       "status": "decided",
+       "owner": "card",
+       "data": "pois[].card.blocks[].fields.captions_start",
+       "part": "s3",
+       "block": "U-MD12c",
+       "mark": "new (U-MD12c)",
+       "options": [
+        {
+         "key": "",
+         "name": "As the media kit"
+        },
+        {
+         "key": "on",
+         "name": "On"
+        },
+        {
+         "key": "off",
+         "name": "Off"
+        }
+       ],
+       "default": "",
+       "help": "Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file.",
+       "note": "Decided MD-674. Resolver: MediaKitRule.Captions."
+      },
+      {
+       "id": "card.blocks.audio-guide-speeds",
+       "name": "Audio guide › Speeds",
+       "kind": "row",
+       "status": "decided",
+       "owner": "card",
+       "data": "pois[].card.blocks[].fields.speeds",
+       "part": "s3",
+       "block": "U-MD12c",
+       "mark": "new (U-MD12c)",
+       "options": [
+        {
+         "key": "",
+         "name": "As the media kit"
+        },
+        {
+         "key": "narration",
+         "name": "Narration"
+        },
+        {
+         "key": "wide",
+         "name": "Wide"
+        },
+        {
+         "key": "off",
+         "name": "Off"
+        }
+       ],
+       "default": "",
+       "help": "The speed button's steps on this player. Empty: as the media kit (1.2.12 Item page > Speeds), named in the row.",
+       "note": "Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were."
       },
       {
        "id": "card.blocks.in-the-world",
@@ -20172,9 +20348,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 961,
+  "rows": 968,
   "rowsAddedFromLog": 96,
-  "decided": 857,
+  "decided": 864,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

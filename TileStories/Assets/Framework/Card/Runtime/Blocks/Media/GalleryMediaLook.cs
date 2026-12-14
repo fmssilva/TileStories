@@ -15,7 +15,8 @@ namespace TileStories.Card
     //              mosaic (MediaHighlightsRule.Pick: the big tile, then a column of two; a 4th pick splits the column's second slot in
     //              two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
     //              answered 14 Dec)
-    //   wow     -- the overline of one wow kind ("Comes alive . N") and two tiles of that kind (BlockStackBuilder.WowKindOf)
+    //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
+    //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
     //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
     // The tiles are MediaHighlightsRule.Tiles. Each tile wears card-image, so the card's show targets and show mark find it as a picture
     // of the block (m:<record>, the gold corners: MD-537). Only classes here; Media.uss holds every size and colour.
@@ -29,13 +30,19 @@ namespace TileStories.Card
         public TsText Sentence { get; }
         public VisualElement Mosaic { get; }
         public TsListRow Explore { get; }
+        // The wow tile's Animate disc (its icon plays once, resting on the still glyph; Reduce Motion: still)
+        public VisualElement WowDisc { get; }
+        public TsAnimatedIcon WowIcon { get; }
         public IReadOnlyList<MediaTileView> Tiles => _shown;
         public IReadOnlyList<MediaRecord> Picks => _picks;
+        // The tiles' motion (MediaTileMotion: Best of and wow; the strip stays still)
+        public IReadOnlyList<MediaTileMotion> Motions => _motions;
 
         private readonly List<MediaTileView> _pool = new();
         private readonly List<MediaTileView> _shown = new();
         private readonly List<MediaRecord> _picks = new();
         private readonly List<VisualElement> _columns = new();
+        private readonly List<MediaTileMotion> _motions = new();
         private BlockBindContext _context;
         private string _variantClass;
 
@@ -59,9 +66,19 @@ namespace TileStories.Card
             Explore.AddToClassList(Block + "__explore");
             Explore.Trailing = new TsIcon("chev");
             Explore.Tapped += () => _context?.OpenMedia?.Invoke("", Explore);
+            WowDisc = new VisualElement { name = "wow-disc", pickingMode = PickingMode.Ignore };
+            WowDisc.AddToClassList(Block + "__wow-disc");
+            WowIcon = new TsAnimatedIcon("animate") { pickingMode = PickingMode.Ignore };
+            WowDisc.Add(WowIcon);
         }
 
         public void Bind(BlockBindContext context, BlockInstanceData instance)
+        {
+            BindTiles(context, instance);
+            if (context.Variant != BuiltInBlocks.GalleryStrip) StartMotions(context, instance);
+        }
+
+        private void BindTiles(BlockBindContext context, BlockInstanceData instance)
         {
             Unbind();
             _context = context;
@@ -76,10 +93,12 @@ namespace TileStories.Card
             if (variant == BuiltInBlocks.GalleryWow)
             {
                 string kind = BlockStackBuilder.WowKindOf(instance);
-                _picks.AddRange(MediaHighlightsRule.Tiles(set, variant, kind));
-                OverlineWords.Words = OverlineOf(kind, MediaKindsRule.Count(set, kind), Get);
+                _picks.AddRange(MediaHighlightsRule.Tiles(set, variant, kind).Take(1));
+                int count = MediaKindsRule.Count(set, kind);
+                OverlineWords.Words = OverlineOf(kind, count, Get);
                 Root.Add(Mosaic);
                 AddColumn(_picks, 0, _picks.Count, row: true);
+                if (_shown.Count > 0) Wow(_shown[0], count, Get);
                 return;
             }
             OverlineWords.Words = string.Format(Get(CardStrings.Keys.BestOfOverline), items.Count);
@@ -107,6 +126,9 @@ namespace TileStories.Card
 
         public void Unbind()
         {
+            foreach (var motion in _motions) motion.Stop();
+            _motions.Clear();
+            WowDisc.RemoveFromHierarchy();
             foreach (var tile in _shown)
             {
                 tile.Root.RemoveFromClassList(MediaTileView.Block + "--big");
@@ -125,6 +147,37 @@ namespace TileStories.Card
         }
 
         public MediaTileView TileOf(string record) => _shown.FirstOrDefault(t => t.Record?.id == record);
+
+        // The wow tile (ly_best_c2): its plate «<name> · and N more» (the name alone when it is the only one), and the Animate disc
+        private void Wow(MediaTileView tile, int count, System.Func<string, string> get)
+        {
+            string name = tile.Record?.name ?? "";
+            tile.Chip.Words = count > 1 ? string.Format(get(CardStrings.Keys.BestOfAndMore), name, count - 1) : name;
+            tile.Chip.Icon = "";
+            tile.Chip.style.display = tile.Chip.Words.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            WowDisc.RemoveFromHierarchy();
+            tile.Root.Add(WowDisc);
+            WowIcon.Play();
+        }
+
+        public MediaTileMotion MotionOf(string record) => _motions.FirstOrDefault(m => m.Tile.Record?.id == record);
+
+        // Each tile's motion (MD-156): its own preview slot, keyed by the block and the record; the card's one video player goes to the
+        // first video tile only
+        private void StartMotions(BlockBindContext context, BlockInstanceData instance)
+        {
+            string playing = context.Strings?.Get(CardStrings.Keys.BestOfPlaying) ?? "";
+            var host = context.Host;
+            bool Revealed() => host == null || SheetStopRule.RevealsBlocks(host.Stop);
+            bool videoGiven = false;
+            foreach (var tile in _shown)
+            {
+                bool video = tile.Kind == MediaRecordKinds.Video && !videoGiven;
+                videoGiven |= video;
+                _motions.Add(new MediaTileMotion(tile, "bo:" + (instance?.key ?? "") + ":" + tile.Record?.id, context.Poi?.id ?? "", context.Preview,
+                    video ? context.Video : null, context.MediaKit, context.ReduceMotion, playing, Revealed));
+            }
+        }
 
         private static string OverlineOf(string kind, int count, System.Func<string, string> get) =>
             kind == MediaRecordKinds.Animation ? string.Format(get(CardStrings.Keys.BestOfComesAlive), count)

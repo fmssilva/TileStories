@@ -91,5 +91,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(-45f, DemoHandRule.Turn(new Vector2(200f, 100f), new Vector2(100f, 100f)), 1e-3f, "from the right: 0.6 x -90 = -54 -> -45");
             Assert.AreEqual(45f, DemoHandRule.Turn(new Vector2(0f, 100f), new Vector2(100f, 100f)), 1e-3f);
         }
+
+        // MD-156: the drag form (the Best of's ring): eased in-out from start to end in DragS, whole, then fading in the lift's time
+        [Test]
+        public void TheDragForm_EasesAcross_StaysWhole_ThenFadesInTheLiftsTime()
+        {
+            var from = new Vector2(10f, 60f);
+            var to = new Vector2(110f, 60f);
+            Assert.AreEqual((from, 1f), DemoHandRule.Drag(from, to, 0f));
+            Assert.AreEqual(60f, DemoHandRule.Drag(from, to, 0.5f).Position.x, 1e-3f, "half way at half time");
+            Assert.Less(DemoHandRule.Drag(from, to, 0.25f).Position.x, 35f, "slow at first (in-out)");
+            Assert.AreEqual((to, 1f), DemoHandRule.Drag(from, to, 1f));
+            float half = 1f + DemoHandRule.LiftS / DemoHandRule.DragS / 2f;
+            Assert.AreEqual(0.5f, DemoHandRule.Drag(from, to, half).Opacity, 1e-3f);
+            Assert.AreEqual((to, 0f), DemoHandRule.Drag(from, to, 2f), "gone, resting on its end");
+            Assert.AreEqual(40f, DemoHandRule.RingSize);
+        }
     }
 }

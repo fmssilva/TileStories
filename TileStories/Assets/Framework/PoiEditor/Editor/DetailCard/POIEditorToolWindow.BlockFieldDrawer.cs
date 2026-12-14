@@ -14,6 +14,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -65,7 +66,8 @@ namespace TileStories.Editor
                 else if (field.Type == BlockFieldType.Choice)
                     DrawChoiceRow(field, IndentLevel1, "Block field " + field.Key, blockIndex,
                         () => ChoiceValue(block, field.Key), value => SetChoiceValue(block, field.Key, value),
-                        BlockChoiceDefaultLabel(field, BlockLibraryRule.ChoiceDefault(_config.card_settings, definition, field)));
+                        BlockChoiceDefaultLabel(field, BlockLibraryRule.ChoiceDefault(_config.card_settings, definition, field))
+                        ?? BlockChoiceKitLabel(field, MediaKitRule.Resolve(Documents.Record(MediaRegistrations.AppMedia), Documents.Record(MediaRegistrations.Kit))));
                 else if (field.Type == BlockFieldType.Color)
                     DrawColorRow(field, IndentLevel1, "Block field " + field.Key, blockIndex,
                         () => ChoiceValue(block, field.Key), value => SetChoiceValue(block, field.Key, value));

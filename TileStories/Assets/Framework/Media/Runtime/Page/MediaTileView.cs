@@ -7,7 +7,7 @@ using TileStories.Services;
 namespace TileStories.Media
 {
     // One media tile (MD-141, 156, 353): a record's picture cropped round its focus (the point every crop keeps; none = the middle), a
-    // kind chip at its foot (TsChip over the media) and a tag at its top ("Playing" while it moves), the whole tile one tap. Born for the
+    // kind chip at its foot (a light TsChip plate) and a tag at its top ("Playing" while it moves), the whole tile one tap. Born for the
     // card's Best of, wow block and strip (U-MD12); the gallery page's tiles are its next client (U-MD4b). Its looks are the host's sheet:
     // md-tile, md-tile--big, md-tile__picture, md-tile__chip, md-tile__tag. Plain C#: the host adds Root and loads the picture
     // (PictureOf: the record's preview picture, else its first picture, else its file when that is a picture:
@@ -18,6 +18,8 @@ namespace TileStories.Media
 
         public VisualElement Root { get; }
         public VisualElement Picture { get; }
+        // The moving frames over the picture (a loop's video, a 3D or 360 rendered; MediaTileMotion), hidden while none
+        public VisualElement Live { get; }
         public TsChip Chip { get; }
         public TsChip Tag { get; }
         public MediaRecord Record { get; private set; }
@@ -33,10 +35,15 @@ namespace TileStories.Media
             Picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
             Picture.AddToClassList(Block + "__picture");
             Root.Add(Picture);
+            Live = new VisualElement { name = "live", pickingMode = PickingMode.Ignore };
+            Live.AddToClassList(Block + "__live");
+            Root.Add(Live);
+            ShowLive(null);
             Tag = new TsChip("", "suggestion") { name = "tag", OverMedia = true, pickingMode = PickingMode.Ignore, focusable = false };
             Tag.AddToClassList(Block + "__tag");
             Root.Add(Tag);
-            Chip = new TsChip("", "suggestion") { name = "chip", OverMedia = true, pickingMode = PickingMode.Ignore, focusable = false };
+            // - the kind chip is a light plate (md-25, ly_best_c2); the «Playing» tag stays dark glass
+            Chip = new TsChip("", "suggestion") { name = "chip", pickingMode = PickingMode.Ignore, focusable = false };
             Chip.AddToClassList(Block + "__chip");
             Root.Add(Chip);
         }
@@ -63,8 +70,18 @@ namespace TileStories.Media
             Tag.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
+        // Draw `frames` over the picture (null: the picture again)
+        public void ShowLive(Texture frames)
+        {
+            Live.style.backgroundImage = frames is RenderTexture rt ? new StyleBackground(Background.FromRenderTexture(rt))
+                : frames is Texture2D t ? new StyleBackground(t) : new StyleBackground(StyleKeyword.None);
+            Live.style.display = frames != null ? DisplayStyle.Flex : DisplayStyle.None;
+            Live.MarkDirtyRepaint();
+        }
+
         public void Unbind()
         {
+            ShowLive(null);
             Record = null;
             Kind = "";
             Picture.style.backgroundImage = new StyleBackground(StyleKeyword.None);

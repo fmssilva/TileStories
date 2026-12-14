@@ -1382,7 +1382,7 @@ namespace TileStories.Editor.Tests
             _window.RectOf("Block field clip#0");
             _window.RectOf("Block field captions#0");
             _window.RectOf("Block field speeds#0");
-            _window.RectOf("Block field captions_on#0");
+            _window.RectOf("Block field captions_start#0");
             BlockInstanceData Audio() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
             Assert.IsFalse(_window.Unsaved);

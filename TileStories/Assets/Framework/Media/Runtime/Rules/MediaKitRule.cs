@@ -17,6 +17,7 @@ namespace TileStories.Media
         {
             "gallery.subrow", "gallery.single_opens", "gallery.kinds_order", "gallery.filter_bar_look", "gallery.periods.look",
             "gallery.periods.inner_open", "gallery.world_breaks", "gallery.collapse", "gallery.columns",
+            "gallery.autoplay", "gallery.hand_demo",
             "item.leaving", "item.stage_3d", "item.invitations", "item.point_label", "item.full_controls_s", "item.captions", "item.speeds",
             "animate.filter", "animate.view", "animate.plays_first", "animate.scroll_to_list",
         };
@@ -35,6 +36,8 @@ namespace TileStories.Media
             g.world_breaks = PickBreaks(wall?.gallery?.world_breaks, app?.gallery?.world_breaks);
             g.collapse = Pick(wall?.gallery?.collapse, app?.gallery?.collapse, MediaKitDefaults.Collapse);
             g.columns = Clamp(PickNumber(wall?.gallery?.columns, app?.gallery?.columns, MediaKitDefaults.Columns));
+            g.autoplay = Pick(wall?.gallery?.autoplay, app?.gallery?.autoplay, MediaKitDefaults.Autoplay);
+            g.hand_demo = Pick(wall?.gallery?.hand_demo, app?.gallery?.hand_demo, MediaKitDefaults.HandDemo);
             r.item.leaving = Pick(wall?.item?.leaving, app?.item?.leaving, MediaKitDefaults.Leaving);
             r.item.stage_3d = Pick(wall?.item?.stage_3d, app?.item?.stage_3d, MediaKitDefaults.Stage3d);
             r.item.invitations = Pick(wall?.item?.invitations, app?.item?.invitations, MediaKitDefaults.Invitations);
@@ -48,6 +51,22 @@ namespace TileStories.Media
             r.animate.scroll_to_list = Pick(wall?.animate?.scroll_to_list, app?.animate?.scroll_to_list, MediaKitDefaults.ScrollToList);
             return r;
         }
+
+        // A card block's «Captions on at start» (MD-674): its own "on" · "off", else ("" = As the media kit) the kit's item.captions
+        public static bool Captions(string blockValue, MediaKitSettings kit) =>
+            (Has(blockValue) ? blockValue : Pick(kit?.item?.captions, null, MediaKitDefaults.Captions)) == MediaKitDefaults.On;
+
+        // A card block's «Speeds» (MD-674): its own preset (narration · wide · off), else ("" = As the media kit) the kit's item.speeds
+        public static string Speeds(string blockValue, MediaKitSettings kit) =>
+            Has(blockValue) ? blockValue : Pick(kit?.item?.speeds, null, MediaKitDefaults.Speeds);
+
+        // An item field's resolved value by its path ("item.captions", "item.speeds"; any other: "")
+        public static string ItemValue(MediaKitSettings s, string field) => field switch
+        {
+            "item.captions" => s?.item?.captions ?? "",
+            "item.speeds" => s?.item?.speeds ?? "",
+            _ => "",
+        };
 
         // The layer a field's value comes from: «this wall» · «the App tab» · «the framework»
         public static string Where(AppMediaDocument app, MediaKitDocument kit, string field) =>
@@ -69,6 +88,8 @@ namespace TileStories.Media
                 "gallery.world_breaks" => (g?.world_breaks?.Length ?? 0) == 2,
                 "gallery.collapse" => Has(g?.collapse),
                 "gallery.columns" => (g?.columns ?? -1) >= 0,
+                "gallery.autoplay" => Has(g?.autoplay),
+                "gallery.hand_demo" => Has(g?.hand_demo),
                 "item.leaving" => Has(s.item?.leaving),
                 "item.stage_3d" => Has(s.item?.stage_3d),
                 "item.invitations" => Has(s.item?.invitations),

@@ -62,7 +62,7 @@ namespace TileStories.Card
             if (captions != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideCaptionsField, asset = captions });
             if (title != null) block.fields.Add(Text(BuiltInBlocks.AudioGuideTitleField, title));
             if (speeds != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideSpeedsField, value = speeds });
-            if (captionsOn) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideCaptionsOnField, flag = true });
+            if (captions != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.AudioGuideCaptionsStartField, value = captionsOn ? "on" : "off" });
             return block;
         }
     }

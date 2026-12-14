@@ -94,7 +94,7 @@ namespace TileStories.Card
             string captionsPath = read.ValidAsset(BuiltInBlocks.VideoCaptionsField, MediaKind.Captions);
             var captions = captionsPath.Length > 0 ? context.Media?.Load<TextAsset>(captionsPath) : null;
             _cues = captions != null ? VttRule.Parse(captions.text) : System.Array.Empty<VttRule.Cue>();
-            _captionsOn = read.Flag(BuiltInBlocks.VideoCaptionsOnField);
+            _captionsOn = MediaKitRule.Captions(read.Value(BuiltInBlocks.VideoCaptionsStartField), context.MediaKit);
             _chapters = Variant == BuiltInBlocks.VideoChapters ? ChaptersOf(read, _clipLength) : System.Array.Empty<ChapterRule.Chapter>();
 
             // - in the full view the panel takes the page's height, as the teaser's own full-screen panel does

@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
+using TileStories.Data;
 using TileStories.Media;
 
 namespace TileStories.Editor
@@ -18,6 +19,7 @@ namespace TileStories.Editor
         private const string BlockChoiceNoneLabel = "(none)";
         // The empty entry of a Choice that has a default: it says which option the card will use ("Default: Yaw Safe")
         private const string BlockChoiceDefaultPrefix = "Default: ";
+        private const string BlockChoiceKitPrefix = "As the media kit (";
         // GUILayout's own gap between two controls on one row (the colour picker and its hex field)
         private const float BlockRowControlGap = 3f;
 
@@ -128,6 +130,16 @@ namespace TileStories.Editor
             for (int i = 0; i < field.Options.Count; i++) if (field.Options[i] == defaultValue) at = i;
             if (at < 0) return null;
             return BlockChoiceDefaultPrefix + (field.OptionLabels != null ? field.OptionLabels[at] : field.Options[at]);
+        }
+
+        // The empty entry's label of a Choice that follows the media kit (MD-674): "As the media kit (On)", naming the kit's value now
+        internal static string BlockChoiceKitLabel(BlockFieldDefinition field, MediaKitSettings kit)
+        {
+            if (string.IsNullOrEmpty(field?.KitField) || field.Options == null) return null;
+            string value = MediaKitRule.ItemValue(kit, field.KitField);
+            int at = -1;
+            for (int i = 0; i < field.Options.Count; i++) if (field.Options[i] == value) at = i;
+            return BlockChoiceKitPrefix + (at < 0 ? value : field.OptionLabels != null ? field.OptionLabels[at] : field.Options[at]) + ")";
         }
 
         // The popup of a Choice field: its values and, in the same order, what the Editor shows for them

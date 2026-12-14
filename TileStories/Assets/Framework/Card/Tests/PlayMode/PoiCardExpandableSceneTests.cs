@@ -209,7 +209,7 @@ namespace TileStories.Tests
             // - the default Navigation Bar floats at the bottom: Sticky Action Automatic leaves the sticky CTA
             //   out of the card (no footer, no hero pill, _3.3 P3d)
             Assert.IsFalse(NavBarRule.StickyActionShown(Live.navigation), "precondition: the default bar leaves the sticky call to action out");
-            Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view");
+            Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view (bound: " + string.Join(", ", Stack.BoundViews.Select(v => v.GetType().Name)) + ")");
             CollectionAssert.IsEmpty(Stack.HeroActionViews, "and the hero none (DC-02: no Listen)");
             foreach (string key in rows)
             {

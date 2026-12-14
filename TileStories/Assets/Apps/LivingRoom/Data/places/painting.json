@@ -4095,6 +4095,10 @@
                 "value": "Lisboa, a praça e o castelo"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_30",
@@ -4330,6 +4334,10 @@
                 "value": "Visita guiada ao Paço da Ribeira"
               }
             ]
+          },
+          {
+            "key": "captions_start",
+            "value": "off"
           }
         ],
         "key": "block_7",

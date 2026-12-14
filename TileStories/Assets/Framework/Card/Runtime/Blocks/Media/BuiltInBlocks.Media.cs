@@ -54,7 +54,10 @@ namespace TileStories.Card
         public const string VideoPosterField = "poster";
         public const string VideoCaptionsField = "captions";
         public const string VideoTitleField = "title";
-        public const string VideoCaptionsOnField = "captions_on";
+        public const string VideoCaptionsStartField = "captions_start";
+        // «Captions on at start» (MD-674), video + audio guide; getters, as the partials initialise in any order
+        public static string[] CaptionsStartOptions => new[] { "on", "off" };
+        public static string[] CaptionsStartLabels => new[] { "On", "Off" };
         public const string VideoChaptersField = "chapters";
         public const string VideoChapterTimeField = "t";
         public const string VideoChapterLabelField = "label";
@@ -278,8 +281,10 @@ namespace TileStories.Card
                 },
                 new BlockFieldDefinition
                 {
-                    Key = VideoCaptionsOnField, Type = BlockFieldType.Toggle, Label = "Captions On By Default",
-                    Help = "Show the caption line as soon as the video is shown (the visitor can still switch it off). Needs a Captions file.",
+                    Key = VideoCaptionsStartField, Type = BlockFieldType.Choice, Label = "Captions on at start", KitField = "item.captions",
+                    Options = CaptionsStartOptions, OptionLabels = CaptionsStartLabels,
+                    Help = "Whether the caption line shows as soon as the video is shown (the visitor can still switch it). Empty: as the " +
+                           "media kit (App > Media kit > Item page > Captions at start). Needs a Captions file.",
                 },
                 new BlockFieldDefinition
                 {

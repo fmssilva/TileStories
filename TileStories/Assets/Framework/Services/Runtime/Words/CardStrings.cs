@@ -57,7 +57,7 @@ namespace TileStories.Services
             // ({0} = the place's name), the row link "Explore all {0}", the big tile's "Playing" tag, the animations' "Comes alive . {0}"
             public const string GalleryCount = "gallery_count";
             public const string BestOfOverline = "best_of_overline", BestOfLine = "best_of_line", BestOfExplore = "best_of_explore",
-                BestOfPlaying = "best_of_playing", BestOfComesAlive = "best_of_comes_alive";
+                BestOfPlaying = "best_of_playing", BestOfComesAlive = "best_of_comes_alive", BestOfAndMore = "best_of_and_more";
             // The Page Chrome's two foot cards (the page's ‹ and ✕ are named by the app's path words, AppShell)
             public const string PagePrevious = "page_previous";
             public const string PageNext = "page_next";

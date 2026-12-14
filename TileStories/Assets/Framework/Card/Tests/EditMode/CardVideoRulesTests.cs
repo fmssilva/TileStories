@@ -218,6 +218,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, _media.HeldCount);
         }
 
+        // MD-346 (U-MD12c): a Best of tile's loop plays its chosen part only: it starts at the span's start, and at its end goes back
+        [Test]
+        public void ALoopWithASpan_StartsAtItsStart_AndGoesBackAtItsEnd_AVisitorsVideoIsNeverCut()
+        {
+            _video.PlayLoop(new VideoTrack(Poi, "long.mp4", "", loopFrom: 2f, loopTo: 5f));
+            Assert.AreEqual(2f, _videoOut.Time, 1e-3f, "the loop starts at its span's start");
+            AdvanceVideo(2f);
+            Assert.AreEqual(4f, _video.Position, 1e-3f, "inside the span it plays on");
+            AdvanceVideo(1.5f);
+            Assert.AreEqual(2f, _video.Position, 1e-3f, "past the span's end: back to its start");
+            _video.Toggle(Visitor("long.mp4", "poi_other"));
+            AdvanceVideo(4f);
+            Assert.AreEqual(4f, _video.Position, 1e-3f, "the visitor's video has no span");
+        }
+
         // ---------------- the two owners together ----------------
 
         [Test]

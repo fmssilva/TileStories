@@ -76,7 +76,7 @@ namespace TileStories.Card
             if (poster != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoPosterField, asset = poster });
             if (captions != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoCaptionsField, asset = captions });
             if (title != null) block.fields.Add(Text(BuiltInBlocks.VideoTitleField, title));
-            if (captionsOn) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoCaptionsOnField, flag = true });
+            if (captions != null) block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.VideoCaptionsStartField, value = captionsOn ? "on" : "off" });
             if (chapters != null)
             {
                 var rows = new BlockFieldValue { key = BuiltInBlocks.VideoChaptersField };

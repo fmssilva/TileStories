@@ -17,7 +17,8 @@ namespace TileStories.Tests
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
     // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll); the guide's show of a Best of
-    // record walks the card (its section, the block) to the tile, and the tile's Go opens the item.
+    // record walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best of's motion (MD-156, U-MD12c):
+    // the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaEntriesSceneTests : SearchSceneFixture
@@ -35,9 +36,24 @@ namespace TileStories.Tests
             new MediaRecord { id = "m_e_then", file = "images/paco_before_1755.jpg" },
         };
 
+        private static List<MediaRecord> MotionRecords() => new List<MediaRecord>
+        {
+            new MediaRecord { id = "m_e_anim", kind = MediaRecordKinds.Animation, name = "Lights on at dusk", preview = new MediaPreview { image = "images/paco_hotspots.jpg" } },
+            new MediaRecord { id = "m_e_model", kind = MediaRecordKinds.Model, file = "default:azulejo_arch" },
+            new MediaRecord { id = "m_e_pano", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" },
+            new MediaRecord { id = "m_e_anim_2", kind = MediaRecordKinds.Animation, preview = new MediaPreview { image = "images/paco_gallery_2.jpg" } },
+            new MediaRecord { id = "m_e_procession", file = "images/paco_hotspots.jpg" },
+            new MediaRecord { id = "m_e_tower", file = "images/castle_photo_1.jpg" },
+        };
+
+        private bool _reduceBefore;
+        private bool _reduceSet;
+
         [UnityTearDown]
         public IEnumerator Restore()
         {
+            if (_reduceSet) Session.Config.card_settings.container.reduce_motion = _reduceBefore;
+            _reduceSet = false;
             if (Media.IsOpen) Media.Close();
             AppScreens.Router?.ClosePath();
             CardHost.Of(Session)?.UseMedia(null);
@@ -46,10 +62,10 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        private IEnumerator OpenCardAtTheBestOf()
+        private IEnumerator OpenCardAtTheBestOf(List<MediaRecord> records = null)
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
-            var records = Records();
+            records ??= Records();
             CardHost.Of(Session).UseMedia(records);
             var place = Session.Config.pois.First(p => p != null && p.id == Place);
             _before = place.media;
@@ -64,6 +80,21 @@ namespace TileStories.Tests
         }
 
         private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: GalleryMediaLook.Block);
+
+        private GalleryMediaLook BestOf => Card.Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Select(v => v.MediaLook)
+            .First(l => l != null && l.Root.ClassListContains(GalleryMediaLook.Block + "--" + BuiltInBlocks.GalleryBestOf));
+
+        private static IEnumerator Until(System.Func<bool> done, float seconds)
+        {
+            float until = Time.realtimeSinceStartup + seconds;
+            while (!done() && Time.realtimeSinceStartup < until) yield return null;
+        }
+
+        private static IEnumerator For(float seconds)
+        {
+            float until = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < until) yield return null;
+        }
 
         private static IEnumerator Tap(VisualElement e)
         {
@@ -126,6 +157,80 @@ namespace TileStories.Tests
             Assert.IsTrue(full.Last().Reach.Go());
             yield return CardTestInput.Settle(0.5f);
             Assert.IsTrue(Media.IsOpen, "the hand's tap on the tile opens the item");
+        }
+
+        // ---- the Best of's motion (MD-156, m10_b_motion) ----
+
+        [UnityTest]
+        public IEnumerator The3DAnd360Tiles_GetTheRingOnce_FollowIt_ThenRest_AndTheStillAnimationHasNoTag()
+        {
+            yield return OpenCardAtTheBestOf(MotionRecords());
+            var model = BestOf.MotionOf("m_e_model");
+            var pano = BestOf.MotionOf("m_e_pano");
+            Assert.AreEqual((MediaTileMotionRule.Motion.Ring, MediaTileMotionRule.Motion.Ring), (model.Motion, pano.Motion));
+            yield return Until(() => model.IsReady && pano.IsReady, 10f);
+            Assert.IsTrue(model.IsReady && pano.IsReady, "both tiles have their subject through the preview owner");
+            Assert.AreEqual(DisplayStyle.Flex, model.Tile.Live.resolvedStyle.display, "the 3D tile shows its model");
+            yield return Until(() => model.Seconds > 1f, 5f);
+            Assert.Greater(model.Seconds, 1f, "the ring started once the tile was wholly in view");
+            Assert.AreEqual(model.Seconds, pano.Seconds, 0.2f, "both run together, as the print");
+            Assert.AreEqual(DisplayStyle.Flex, model.Ring.resolvedStyle.display, "the ring shows while it drags");
+            Assert.AreEqual(DisplayStyle.Flex, model.Arc.resolvedStyle.display, "the dashed arc over the 3D while it turns");
+            Assert.Greater(model.Turntable.Yaw, 0.5f, "the model follows the ring");
+            yield return Until(() => model.Rested && pano.Rested, 6f);
+            Assert.IsTrue(model.Rested && pano.Rested, "after 3 s and the fade, both rest");
+            Assert.AreEqual(DisplayStyle.None, model.Ring.resolvedStyle.display, "the ring has gone");
+            Assert.AreEqual(DisplayStyle.None, model.Arc.resolvedStyle.display);
+            var size = model.Tile.Root.contentRect.size;
+            Assert.AreEqual(MediaTileMotionRule.Dragged(MediaRecordKinds.Model, size, 4f) * TurntableRule.DegreesPerPoint, model.Turntable.Yaw, 0.5f,
+                "the model rests where the ring left it (the real drag maths, never a snap back)");
+            float rest = model.Turntable.Yaw;
+            yield return For(0.6f);
+            Assert.AreEqual(rest, model.Turntable.Yaw, 1e-3f, "once per card opening: no repeat");
+            var anim = BestOf.MotionOf("m_e_anim");
+            Assert.AreEqual(MediaTileMotionRule.Motion.Still, anim.Motion, "an animation with no painter yet stays still (U-MD9b)");
+            Assert.AreEqual(DisplayStyle.None, anim.Tile.Tag.resolvedStyle.display, "no «Playing» tag while nothing moves (MD-588)");
+        }
+
+        [UnityTest]
+        public IEnumerator OffScreen_TheRingPauses_BackInView_ItFinishesAndRests()
+        {
+            yield return OpenCardAtTheBestOf(MotionRecords());
+            var model = BestOf.MotionOf("m_e_model");
+            yield return Until(() => model.Seconds > 0.6f, 10f);
+            Assert.Greater(model.Seconds, 0.6f, "precondition: the ring runs");
+            var scroll = Card.Sheet.Stack.Scroll;
+            var back = scroll.scrollOffset;
+            scroll.scrollOffset = back + new Vector2(0f, 2000f);
+            yield return For(0.2f);
+            float at = model.Seconds;
+            yield return For(0.6f);
+            Assert.IsFalse(model.Tile.Root.worldBound.Overlaps(scroll.contentViewport.worldBound), "precondition: the tile left the view");
+            Assert.IsTrue(model.Paused, "off screen: paused");
+            Assert.AreEqual(at, model.Seconds, 1e-3f, "its clock stood still");
+            Debug.Log("[U-MD12c] off screen: paused at " + at.ToString("0.00") + " s");
+            scroll.scrollOffset = back;
+            yield return Until(() => model.Rested, 6f);
+            Assert.IsTrue(model.Rested, "back in view: the cut-short demo finishes and rests");
+            Debug.Log("[U-MD12c] back in view: rested, yaw " + model.Turntable.Yaw.ToString("0.0"));
+        }
+
+        [UnityTest]
+        public IEnumerator ReduceMotion_KeepsEveryTileStill_NoRing_The3DShowsItsEntryView()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            _reduceBefore = Session.Config.card_settings.container.reduce_motion;
+            _reduceSet = true;
+            Session.Config.card_settings.container.reduce_motion = true;
+            yield return OpenCardAtTheBestOf(MotionRecords());
+            var model = BestOf.MotionOf("m_e_model");
+            Assert.AreEqual(MediaTileMotionRule.Motion.Still, model.Motion);
+            Assert.IsNull(model.Ring, "no ring");
+            Assert.IsNull(model.Tile.Root.Q<TsDemoRing>(), "none on the tile");
+            yield return Until(() => model.IsReady, 10f);
+            yield return For(1f);
+            Assert.AreEqual(DisplayStyle.Flex, model.Tile.Live.resolvedStyle.display, "a 3D with no cover picture shows its entry view");
+            Assert.AreEqual(0f, model.Turntable.Yaw, 1e-3f, "and never turns");
         }
     }
 }

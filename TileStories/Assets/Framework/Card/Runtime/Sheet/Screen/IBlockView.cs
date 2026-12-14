@@ -36,6 +36,8 @@ namespace TileStories.Card
         // (MediaService.Open: a record = CardBlock, "" = the gallery, SeeAll; null = no open)
         public System.Collections.Generic.IReadOnlyList<MediaRecord> MediaRecords;
         public TileStories.Media.MediaSet PlaceMedia;
+        // The media kit the wall runs with (MediaService.Settings): a block's «As the media kit» choices read it (MD-674); null = the framework's
+        public MediaKitSettings MediaKit;
         public System.Action<string, UnityEngine.UIElements.VisualElement> OpenMedia;
         // The card's UI texts in this card's language (framework defaults + the wall's own wording)
         public CardStrings Strings;
