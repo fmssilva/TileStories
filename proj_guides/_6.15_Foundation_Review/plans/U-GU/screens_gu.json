@@ -1,0 +1,283 @@
+{
+ "_about": "U-GU look reference (Guide lead, 14 Dec): one entry per binding print; 'overrides' = a later decided print that replaces only the named part. Paths repo-root relative. The Minis follow DC-367 A: never gu1b_10b_mini_show.jpg / gu1b_11_three_minis.jpg for the Mini's buttons. Run: python tools/sheet.py proj_guides/_6.15_Foundation_Review/plans/U-GU/screens_gu.json --unity-dir <prints> --out <scratch> --only <id>.",
+ "domain": "guide",
+ "decisions_file": "proj_guides/_4.2_TileStories_Lab/design_review/decisions/detail-card.md",
+ "screens": [
+  {
+   "id": "gu-01",
+   "name": "AR screen · context panel",
+   "block": "U-GU3",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_01_ra_list.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-339",
+    "DC-340",
+    "DC-342",
+    "DC-352",
+    "DC-360",
+    "DC-365",
+    "DC-366"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-01q",
+   "name": "AR screen · chips and field (GU1)",
+   "block": "U-GU3",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_01_ra_rec.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-313",
+    "DC-339"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-02",
+   "name": "Card at Full · floating panel with page actions",
+   "block": "U-GU4a",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_02_card_reading.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-339",
+    "DC-341",
+    "DC-365"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-02r",
+   "name": "Card at rest · ⚙ in the TRY ASKING row",
+   "block": "U-GU4a",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_02b_card_rest_gear.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-343"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/domains/detail-card/screens/dc-03-guide-panel-rest.jpg",
+     "part": "the whole panel at rest (unchanged)",
+     "decisions": [
+      "DC-125"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-03",
+   "name": "Média gallery · Guide panel",
+   "block": "U-GU4b",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_03_gallery.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-341",
+    "MD-500"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_04_item.jpg",
+     "part": "the bar's Guide item (✦ Out + Selected)",
+     "decisions": [
+      "DC-365"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-04",
+   "name": "Média item page · Guide panel",
+   "block": "U-GU4b",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_04_item.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-341",
+    "DC-365",
+    "MD-500"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-05",
+   "name": "Dock in the world · short panel",
+   "block": "U-GU4b",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_05_dock_world.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-341",
+    "MD-569"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_04_item.jpg",
+     "part": "the bar's Guide item",
+     "decisions": [
+      "DC-365"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-06",
+   "name": "⚙ Guide settings on the card",
+   "block": "U-GU7a",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_06_settings_place.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-343",
+    "DC-361"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/st1s/st1c_01_all_settings_button.jpg",
+     "part": "the «⚙ All settings» button in the title row",
+     "decisions": [
+      "SE-37"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-06b",
+   "name": "⚙ Guide settings on the AR screen",
+   "block": "U-GU7a",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_06b_settings_inview.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-343",
+    "DC-361"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/st1s/st1b_08_guide_sheet_link.jpg",
+     "part": "the title «Guide settings»",
+     "decisions": [
+      "SE-29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-07",
+   "name": "First visit · one question",
+   "block": "U-GU8",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_07_first_step.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-345"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_01_ra_list.jpg",
+     "part": "the panel's frame, bar, Azu badge, comet",
+     "decisions": [
+      "DC-365"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-08",
+   "name": "Page question · gallery",
+   "block": "U-GU8",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_08_page_question.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-346"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-09",
+   "name": "Repeat step · we saw it earlier",
+   "block": "U-GU8",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_09_history.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-347"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-10",
+   "name": "Chat at full height",
+   "block": "U-GU5",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_10_chat.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-313",
+    "DC-342",
+    "DC-362"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "gu-10s",
+   "name": "Chat grabber · 4 frames",
+   "block": "U-GU5",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1b_10s_chat_snap_strip.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-362",
+    "DC-363"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1c_11b_minis_optA.jpg",
+     "part": "frame 4's Mini buttons (A, not the strip's B)",
+     "decisions": [
+      "DC-367"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-10b",
+   "name": "Show me on the wall · Guide Mini A + corners",
+   "block": "U-GU5/U-GU6",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1c_10b_mini_show_optA.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-348",
+    "DC-367",
+    "MD-531"
+   ],
+   "overrides": [
+    {
+     "source": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1_10b_shown_on_wall.jpg",
+     "part": "the gold corners on the wall",
+     "decisions": [
+      "DC-197"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gu-11",
+   "name": "The three Minis + md-24 (DC-367 A)",
+   "block": "U-GU6",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/dc3/gu1c_11b_minis_optA.jpg",
+   "unity": null,
+   "decisions": [
+    "DC-357",
+    "DC-364",
+    "DC-367",
+    "MD-531",
+    "MD-532"
+   ],
+   "overrides": []
+  },
+  {
+   "id": "md20-fold",
+   "name": "Mini folded into the Guide button",
+   "block": "U-GU6",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/md2_media/md20_mini_fold.jpg",
+   "unity": null,
+   "decisions": [
+    "MD-531",
+    "MD-533"
+   ],
+   "overrides": []
+  }
+ ]
+}
