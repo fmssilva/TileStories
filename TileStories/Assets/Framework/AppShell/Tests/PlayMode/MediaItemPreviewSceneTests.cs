@@ -345,6 +345,9 @@ namespace TileStories.Tests
         public IEnumerator ThreeSixty_APointRaisesItsText_ThePathPointGoesToItsView()
         {
             yield return Open("m_room");
+            // - md-06 at rest (MD-631): the caption opens on the first point's chip, no list; a chosen point brings the list
+            Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.CaptionPoint.resolvedStyle.display, "the caption's (1) chip at rest");
+            Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.Points.resolvedStyle.display, "no \u00abIn this picture\u00bb list at rest");
             var point = Pano.Markers.First(m => m.Path == "");
             var path = Pano.Markers.First(m => m.Path != "");
             Assert.AreEqual("Chapel", path.Path, "a point to another view of the group takes the path form (MD-405)");
@@ -353,6 +356,8 @@ namespace TileStories.Tests
             yield return Frames(4);
             Assert.AreEqual("p:p36001", ItemPage.State.Point, "a real tap chose the point");
             Assert.IsTrue(point.Chosen);
+            Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Points.resolvedStyle.display, "the chosen point lists the points, its entry raised");
+            Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.CaptionPoint.resolvedStyle.display);
             yield return CardTestInput.Tap(Page.panel, Middle(path));
             for (int i = 0; i < 60 && ItemPage?.Record?.id != "m_chapel"; i++) yield return null;
             yield return Drawn();

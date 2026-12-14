@@ -638,7 +638,8 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // The POI's Name and Summary in every wall language (the card's text boxes' idiom): the name one cell per language, the summary
+        // The POI's Name, Short name and Summary in every wall language (the card's text boxes' idiom): the names one cell per language (the
+        // short one optional, for a sentence, never the path: MD-605), the summary
         // its language's words at the scope bar's audience (WordCellRule); shown on its card and searched (below its own keywords)
         private void DrawPoiSummaryRows(POIData poi)
         {
@@ -647,6 +648,10 @@ namespace TileStories.Editor
             DrawLocalizedRows(name, languages, 0f, "Place name", 0,
                 lang => LanguageEntryValue(poi.name, lang),
                 (lang, text) => SetLanguageEntry(poi.name ??= new List<ScopeCell>(), lang, text));
+            var shortName = new BlockFieldDefinition { Key = "short_name", Label = "Short name", Type = BlockFieldType.LocalizedText, Help = PoiShortNameHelp };
+            DrawLocalizedRows(shortName, languages, 0f, "Place short name", 0,
+                lang => LanguageEntryValue(poi.short_name, lang),
+                (lang, text) => SetLanguageEntry(poi.short_name ??= new List<ScopeCell>(), lang, text));
             var summary = new BlockFieldDefinition { Key = "summary", Label = "Summary", Type = BlockFieldType.LocalizedLongText, Help = PoiSummaryHelp };
             DrawLocalizedRows(summary, languages, 0f, "Place summary", 0,
                 lang => WordValue(poi.summary, lang, BarAudience),

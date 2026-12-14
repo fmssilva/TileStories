@@ -230,6 +230,10 @@ namespace TileStories.Editor
             "What visitors call this point, in each of the wall's languages: the marker's label, the card's title, the results and the " +
             "minimap. A language left empty shows no name there (Publish > Data checks names it); the Editor's lists show the English one.";
 
+        private static readonly string PoiShortNameHelp =
+            "Optional: a shorter name for this point, in each of the wall's languages, used inside a sentence (\"See the palace's 11\"). " +
+            "Never in the path, which cuts the full name. A language left empty keeps the sentence that needs no name.";
+
         private static readonly string PoiKeywordFieldHelp =
             "This point's keywords for one of your Keyword Fields (App > Find > Keywords & " +
             "Synonyms), comma-separated. With that field's Filter ticked, each keyword is also a filter value visitors " +

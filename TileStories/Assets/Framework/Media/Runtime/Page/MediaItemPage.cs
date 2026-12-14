@@ -158,7 +158,7 @@ namespace TileStories.Media
             DrawSlots();
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             Panel.ShowWords(Record, "");
-            Panel.ShowPoints(Record, State.Point, PointsPicture, Link);
+            Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
             if (Panorama != null) Panel.ShowGroup(GroupLine());
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture);
@@ -579,11 +579,14 @@ namespace TileStories.Media
             Picture?.Choose(State.Point);
             Panorama?.Choose(State.Point);
             Model?.ChoosePoint(State.Point);
-            Panel.ShowPoints(Record, State.Point, PointsPicture, Link);
+            Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             int entry = result.Entry;
             if (entry >= 0) Panel.Scroll.schedule.Execute(() => Panel.Reveal(entry));
         }
+
+        // A 360 at rest (not Full, no point chosen) lists no points: its caption opens on the first point's chip (md-06, MD-631)
+        private bool PointsListed => Panorama == null || IsFull || !string.IsNullOrEmpty(State.Point);
 
         private (string Tag, string Words, Texture2D Thumb) Link(string opens)
         {
@@ -629,6 +632,7 @@ namespace TileStories.Media
         private void ShowFull()
         {
             View.Root.EnableInClassList(Block + "--full", IsFull);
+            if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
             Head.Surface = IsFull ? TsPanelBar.Glass : TsPanelBar.Gradient;
             // - the head floats over the picture in Full (drawn after the page), back in the flow above it otherwise
             if (IsFull) Head.BringToFront(); else Head.SendToBack();

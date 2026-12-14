@@ -170,9 +170,13 @@
 .md-anim__again { align-self: center; }
 .md-anim__progress { flex-grow: 1; margin: 0 var(--ts-space-3); }
 .md-anim__time { margin: 0 var(--ts-space-3) 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.md-panel__caption-row { flex-direction: row; align-items: flex-start; }
+.md-panel__caption-point { margin-right: var(--ts-space-2); flex-shrink: 0; }
+.md-panel__caption-row > .md-panel__caption { flex-shrink: 1; flex-grow: 1; }
 .md-panel__chapter { margin: 0 0 var(--ts-space-2) 0; }
 .md-panel__transcript { margin-top: var(--ts-space-3); }
 .md-panel__transcript-heading { margin: var(--ts-space-1) 0 var(--ts-space-2) 0; }
+.md-panel .md-panel__transcript-heading { font-size: var(--ts-size-heading); }
 .md-panel__line { margin: 0; padding: var(--ts-space-1) 0; color: var(--ts-ink-2); }
 .md-panel__line--lit { color: var(--ts-ink); }
 .md-panel__animations { margin-top: var(--ts-space-3); }

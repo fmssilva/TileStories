@@ -186,6 +186,13 @@ namespace TileStories.Tests
             yield return Open("m_audio");
             Assert.AreEqual("speed back_10 play forward_10 words", string.Join(" ", ItemPage.Keys.Keys), "md-04: Words, never CC (MD-288)");
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Transcript.resolvedStyle.display, "the transcript shows with Words on");
+            var credit = ItemPage.Panel.Credit;
+            Assert.Greater(credit.parent.IndexOf(credit), credit.parent.IndexOf(ItemPage.Panel.Transcript), "md-04: \u00abRead by...\u00bb closes the panel, under the lines (MD-631)");
+            var heading = new TsText("x", "heading");
+            ItemPage.Panel.Transcript.Add(heading);
+            yield return Frames(2);
+            Assert.AreEqual(heading.resolvedStyle.fontSize, ItemPage.Panel.TranscriptHeading.resolvedStyle.fontSize, 0.5f, "md-04: the chapter's title at the heading size");
+            heading.RemoveFromHierarchy();
             yield return Play();
             // - md-04: the lines said so far show (the later ones wait): chapter 2 past its fourth line, then back to its third
             ItemPage.Playback.Seek(40f);
@@ -202,6 +209,7 @@ namespace TileStories.Tests
             Assert.IsTrue(ItemPage.Panel.Lines.Skip(3).All(l => l.resolvedStyle.display == DisplayStyle.None), "the later ones wait (md-04)");
             yield return Tap(Page.Q("key-words"));
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.Transcript.resolvedStyle.display, "Words off hides the transcript");
+            Assert.Less(credit.parent.IndexOf(credit), credit.parent.IndexOf(ItemPage.Panel.Transcript), "Words off: the credit back under the caption");
         }
 
         [UnityTest]

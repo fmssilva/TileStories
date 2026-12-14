@@ -13,7 +13,8 @@ namespace TileStories.Card
     // never from the block's rows. Each tile is a MediaTileView; a tap opens Media at that record (BlockBindContext.OpenMedia: CardBlock).
     //   best_of -- the overline "MEDIA . N" (a rule and the section eyebrow, in the accent), the sentence in the title face, the
     //              mosaic (MediaHighlightsRule.Pick: the big tile, then a column of two; a 4th pick splits the column's second slot in
-    //              two), and the row link "Explore all N" (today's lightbox over the place's pictures, from the first: MD-597)
+    //              two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
+    //              answered 14 Dec)
     //   wow     -- the overline of one wow kind ("Comes alive . N") and two tiles of that kind (BlockStackBuilder.WowKindOf)
     //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
     // The tiles are MediaHighlightsRule.Tiles. Each tile wears card-image, so the card's show targets and show mark find it as a picture
@@ -57,7 +58,7 @@ namespace TileStories.Card
             Explore = new TsListRow("") { name = "explore" };
             Explore.AddToClassList(Block + "__explore");
             Explore.Trailing = new TsIcon("chev");
-            Explore.Tapped += () => OpenLightbox(0);
+            Explore.Tapped += () => _context?.OpenMedia?.Invoke("", Explore);
         }
 
         public void Bind(BlockBindContext context, BlockInstanceData instance)
@@ -124,17 +125,6 @@ namespace TileStories.Card
         }
 
         public MediaTileView TileOf(string record) => _shown.FirstOrDefault(t => t.Record?.id == record);
-
-        public void OpenLightbox(int page)
-        {
-            if (_context?.Host == null) return;
-            var pictures = new List<PictureViewer.Picture>();
-            foreach (var r in (_context.PlaceMedia ?? MediaSet.Empty).Items)
-                if (r != null && MediaKindsRule.KindOf(r) == MediaRecordKinds.Picture && !string.IsNullOrEmpty(r.file))
-                    pictures.Add(new PictureViewer.Picture(r.file, _context.At.Of(r.caption), _context.At.Of(r.credit)));
-            if (pictures.Count == 0) return;
-            PictureViewer.Open(_context.Host, _context.Strings?.Get(CardStrings.Keys.GalleryName) ?? "", pictures, page, _context.Strings);
-        }
 
         private static string OverlineOf(string kind, int count, System.Func<string, string> get) =>
             kind == MediaRecordKinds.Animation ? string.Format(get(CardStrings.Keys.BestOfComesAlive), count)

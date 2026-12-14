@@ -33,7 +33,7 @@ namespace TileStories.Card
         public IMediaSource Media;
         // The wall's media records (the author's fields of a file: a 360's entry view, MD-468). Null where the caller has none: a block reads its own fields.
         // PlaceMedia: the place's media set (the Best of reads it; null = none). OpenMedia(record, tile): what a media tile opens Media through
-        // (MediaService.Open, CardBlock; null = no open)
+        // (MediaService.Open: a record = CardBlock, "" = the gallery, SeeAll; null = no open)
         public System.Collections.Generic.IReadOnlyList<MediaRecord> MediaRecords;
         public TileStories.Media.MediaSet PlaceMedia;
         public System.Action<string, UnityEngine.UIElements.VisualElement> OpenMedia;

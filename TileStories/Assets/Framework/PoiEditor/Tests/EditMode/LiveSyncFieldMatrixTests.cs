@@ -357,6 +357,7 @@ namespace TileStories.Editor.Tests
             { "pois[].position", "Marker Positioning domain: moved in the Scene rig, read at spawn" },
             { "pois[].position_verified", "editor-only QA flag, never read at runtime" },
             { "pois[].summary", "content card text, not the marker" },
+            { "pois[].short_name", "Media's Coming soon sentence (MD-605), read when the page draws; not the marker" },
             { "pois[].search_keyword_fields", "search index: Select, Filter & Search (SearchFilterEditorTabTests fingerprints)" },
             // window-managed paths and dev-only grids
             { "dev_places_enabled", "dev switch read at the wall's load (WallDataFiles.DropDevFixtures): the dev test places join or leave on the next Play" },

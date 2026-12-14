@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using UnityEngine.UIElements;
 using TileStories.Card;
+using TileStories.Data;
 using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
@@ -154,7 +155,8 @@ namespace TileStories.AppShell
     // Media's item page on the app's pages layer (MD-546, 583): an item level opened or changed → its MediaItemPage on one PageView (a
     // turn along the list keeps the view, its files go back); the gallery level and a closed stack → the page shuts. ✕ ends the path and ‹
     // is the router's (MediaPathLink hands the step to Media); off the path the page's close closes Media. The page loads over the card's
-    // media (the wall's media folder before any card); the Item bar's Guide wears the guide's face (PoiCardHost.DressGuideFace). While it shows, the main screen's chrome gives way
+    // media (the wall's media folder before any card); the Item bar's Guide wears the guide's face (PoiCardHost.DressGuideFace); the panel's
+    // About holds the record's About blocks in the card's views (PoiCardHost.DrawBlocks, MD-579). While it shows, the main screen's chrome gives way
     // (MainScreenHost.PageOver) and the card under it waits out of sight.
     public sealed class MediaPageMount : IDisposable
     {
@@ -164,6 +166,7 @@ namespace TileStories.AppShell
         private readonly Func<string> _filesRoot;
         private readonly Action<bool> _hideUnder;
         private ResourcesMediaSource _files;
+        private IDisposable _about;
 
         public PageView View { get; }
         public MediaItemPage Page { get; private set; }
@@ -217,6 +220,7 @@ namespace TileStories.AppShell
             Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke(), _card != null ? _card.Audio : null,
                 _card != null ? _card.VideoService : null, _card != null ? _card.Preview : null);
             PoiCardHost.DressGuideFace?.Invoke(Page.ItemBar.Guide.Face);
+            ShowAbout(record);
             Cover(true);
         }
 
@@ -229,8 +233,18 @@ namespace TileStories.AppShell
             return _files;
         }
 
+        // The record's About blocks in the panel, drawn by the card's own views (MD-579); none, or no card yet: caption and credit alone
+        private void ShowAbout(MediaRecord record)
+        {
+            _about?.Dispose();
+            _about = record?.about != null && record.about.Count > 0 && _card != null ? _card.DrawBlocks(record.about, Page.Panel.About) : null;
+            Page.Panel.About.style.display = _about != null ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         private void Shut()
         {
+            _about?.Dispose();
+            _about = null;
             Page = null;
             View.Shut();
             Cover(false);

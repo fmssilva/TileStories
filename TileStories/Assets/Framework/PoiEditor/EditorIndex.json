@@ -10953,6 +10953,16 @@
          }
         },
         {
+         "id": "places.a-poi.identity.short-name",
+         "name": "Short name",
+         "kind": "row",
+         "status": "decided",
+         "data": "pois[].short_name",
+         "part": "pl:cats",
+         "help": "Optional, in every language: the name a sentence uses (\"See the palace's 11\"), never the path, which cuts the full name. Empty = the full name's words stay.",
+         "block": "M3b"
+        },
+        {
          "id": "places.a-poi.identity.what-it-is",
          "name": "What it is",
          "kind": "row",
@@ -20162,9 +20172,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 960,
+  "rows": 961,
   "rowsAddedFromLog": 96,
-  "decided": 856,
+  "decided": 857,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

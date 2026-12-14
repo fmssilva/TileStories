@@ -16,7 +16,7 @@ namespace TileStories.Tests
 {
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
-    // returns to the card and ClosePath empties the path; "Explore all" keeps today's lightbox (MD-597); the guide's show of a Best of
+    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll); the guide's show of a Best of
     // record walks the card (its section, the block) to the tile, and the tile's Go opens the item.
     [Category("AppShell")]
     [Category("Media")]
@@ -103,12 +103,14 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ExploreAll_KeepsTodaysLightbox()
+        public IEnumerator ExploreAll_OpensMediasGallery_AsASeeAllEntry()
         {
             yield return OpenCardAtTheBestOf();
             yield return Tap(Look.Q("explore"));
-            Assert.IsFalse(Media.IsOpen, "not the gallery page yet (U-MD4b)");
-            Assert.IsTrue(Card.Sheet.Takeover.IsOpen, "the PictureViewer over the place's pictures (MD-597)");
+            Assert.IsTrue(Media.IsOpen, "Explore all opens Media");
+            Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (MediaEntryRule: SeeAll)");
+            Assert.AreEqual(MediaOrigin.Kind.SeeAll, Media.Origin.Way);
+            Assert.IsFalse(Card.Sheet.Takeover.IsOpen, "no lightbox any more");
         }
 
         [UnityTest]

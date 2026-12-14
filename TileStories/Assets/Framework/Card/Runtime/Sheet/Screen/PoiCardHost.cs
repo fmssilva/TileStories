@@ -369,7 +369,8 @@ namespace TileStories.Card
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
-                PlaceMedia = placeMedia, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile),
+                PlaceMedia = placeMedia, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile,
+                    string.IsNullOrEmpty(record) ? MediaOrigin.Kind.SeeAll : MediaOrigin.Kind.CardBlock),
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 AppWords.Table, _shownAudience);
@@ -559,6 +560,45 @@ namespace TileStories.Card
 
         public bool OpenMedia(MediaSet set, string record, VisualElement tile, MediaOrigin.Kind way = MediaOrigin.Kind.CardBlock) =>
             wallSession != null && MediaService.Of(wallSession).Open(set, record, new MediaOrigin(CardShowTargets.Here(this), tile, "", way));
+
+        // The card's own block views for blocks shown elsewhere (an item panel's About, MD-579): each bound through the shown card's
+        // context and a media scope of its own, in `into`; the disposer unbinds them and gives their media back. Null when no card has
+        // shown or no block has a view
+        public System.IDisposable DrawBlocks(IReadOnlyList<BlockInstanceData> blocks, VisualElement into)
+        {
+            if (_shownContext == null || blocks == null || into == null) return null;
+            var bound = new List<(IBlockView View, ScopedMediaSource Media)>();
+            foreach (var block in blocks)
+            {
+                if (block == null || !BlockRegistry.Shared.TryGet(block.kind, out var definition)) continue;
+                var view = BlockRegistry.Shared.CreateView(block.kind);
+                if (view == null) continue;
+                var scope = new ScopedMediaSource(_shownContext.Media);
+                string variant = definition.HasVariant(block.variant) ? block.variant : BlockLibraryRule.DefaultVariant(_shownSettings, definition);
+                view.Bind(block, _shownContext.ForBlock(scope, variant));
+                into.Add(view.Root);
+                bound.Add((view, scope));
+            }
+            return bound.Count == 0 ? null : new BlockViews(bound);
+        }
+
+        private sealed class BlockViews : System.IDisposable
+        {
+            private readonly List<(IBlockView View, ScopedMediaSource Media)> _bound;
+
+            public BlockViews(List<(IBlockView View, ScopedMediaSource Media)> bound) => _bound = bound;
+
+            public void Dispose()
+            {
+                foreach (var (view, media) in _bound)
+                {
+                    view.Unbind();
+                    media.ReleaseAll();
+                    view.Root.RemoveFromHierarchy();
+                }
+                _bound.Clear();
+            }
+        }
 
         public bool FollowMedia(string path)
         {

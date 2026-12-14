@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 960 rows (856 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 961 rows (857 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -1549,6 +1549,7 @@ Its Interests row holds the roll-up from its blocks plus its own picks.
 |---|---|---|---|---|
 | Solemn point | decided | `D.poi.solemn` | `m3:solemn` | A solemn place: the guide's manner and the wall's play quiet down there. |
 | Name and summary | decided | `pois[].name` | `pl:cats` | In every language. *Publish 9.2 (warn).* |
+| Short name | decided | `pois[].short_name` | `pl:cats` | Optional, in every language: the name a sentence uses ("See the palace's 11"), never the path, which cuts the full name. Empty = the full name's words stay. |
 | What it is | decided | `D.wall.pois` | `pl:cats` | Category and Also (up to 2, one Undo step each), Level, Condition, Built. *Publish 9.2 (warn).* |
 | Today | decided | `D.wall.pois.today` | `pl:cats` | Where it stands today (Pick on the map · Pick on the wall · Confirm the nearest open-data feature · Same as painted; Standing · In part · Gone) and Its name today. *Note: Data in Unity since M4e1: a place's today.state (PlaceToday); its spot, source and name today are Geo's (M9); drawn on each POI by PlaceTimeRows.* |
 | Lost in | decided | `D.wall.pois` | `pl:cats` | Beside Built; proposed from the scene's year when Today is Gone, with a read-only presence line. *Note: Data in Unity since M4e1: a place's built (years) and lost_in, read by PlaceTimeRule.FactsOf; drawn on each POI by PlaceTimeRows (Built beside it).* |

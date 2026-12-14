@@ -98,6 +98,36 @@ namespace TileStories.Tests
 
         private static Vector2 Middle(VisualElement e) => e.worldBound.center;
 
+        // MD-579: a record's About blocks show in its panel, drawn by the card's own views; a record without any shows caption and credit alone
+        [UnityTest]
+        public IEnumerator AnItemsAboutBlocks_ShowInItsPanel_InTheCardsViews()
+        {
+            var records = Records();
+            records[0].about = new List<BlockInstanceData>
+            {
+                new BlockInstanceData
+                {
+                    key = "about_1", kind = BuiltInBlocks.RichTextKind,
+                    fields = new List<BlockFieldValue> { new BlockFieldValue { key = BuiltInBlocks.RichTextBodyField, text = new List<ScopeCell> { new ScopeCell("en", "Painted for the king's own rooms.") } } },
+                },
+            };
+            Media.UseRecords(records);
+            SelectionEventBus.Select(Place);
+            yield return CardTestInput.UntilSettled(Card.Sheet);
+            Media.Open(Set(records), "m_procession", new MediaOrigin("poi:" + Place));
+            yield return Frames(6);
+            var about = MediaPageMount.Current.Page.Panel.About;
+            Assert.AreEqual(DisplayStyle.Flex, about.resolvedStyle.display, "the About shows");
+            var rich = about.Q("card-rich-text");
+            Assert.IsNotNull(rich, "drawn by the card's rich text view");
+            StringAssert.Contains("Painted for the king's own rooms.", string.Join(" ", rich.Query<TextElement>().ToList().Select(t => t.text)));
+            Media.Close();
+            yield return Frames(2);
+            Media.Open(Set(records), "m_tower", new MediaOrigin("poi:" + Place));
+            yield return Frames(6);
+            Assert.AreEqual(DisplayStyle.None, MediaPageMount.Current.Page.Panel.About.resolvedStyle.display, "a record without About: caption and credit alone");
+        }
+
         [UnityTest]
         public IEnumerator APoint_ChoosesIt_AndTheSamePointAgainLetsItGo()
         {

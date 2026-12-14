@@ -14,7 +14,8 @@ namespace TileStories.Media
     // only while the head shows the path: else the head says it, NB-95), the record's caption and credit, «In this picture · N» with one
     // row per point (the chosen one raised as a card: «2 of 2», its name, its words, its link as a Picture link), and the invitations
     // (InviteBlocksRule: the animations' eyebrow, On its tiles, Make it yours). Coming soon puts the Empty state there instead. One inset
-    // at its foot (MD-569). The About blocks are the card's (U-MD12). Plain C#: the page adds Root.
+    // at its foot (MD-569). The record's About blocks show under its credit, drawn by the card's views (MD-579, AppMediaHost). Plain C#:
+    // the page adds Root.
     public sealed class MediaItemPanel
     {
         public const string Block = "md-panel";
@@ -26,7 +27,10 @@ namespace TileStories.Media
         public Label FirstLine { get; }
         public TsText Group { get; }
         public TsText Caption { get; }
+        public TsPointMarker CaptionPoint { get; }
         public TsText Credit { get; }
+        // The record's About blocks (MD-579): drawn into it by the card's views (AppMediaHost); empty = caption and credit alone
+        public VisualElement About { get; }
         public VisualElement Points { get; }
         public TsText PointsTitle { get; }
         public List<VisualElement> Entries { get; } = new();
@@ -92,7 +96,19 @@ namespace TileStories.Media
             Scroll.Add(Feature);
             Chapter = Text("chapter", "eyebrow");
             Caption = Text("caption", "body");
+            var captionRow = new VisualElement { name = "caption-row", pickingMode = PickingMode.Ignore };
+            captionRow.AddToClassList(Block + "__caption-row");
+            Scroll.Insert(Scroll.IndexOf(Caption), captionRow);
+            CaptionPoint = new TsPointMarker(1) { name = "caption-point", pickingMode = PickingMode.Ignore };
+            CaptionPoint.AddToClassList(Block + "__caption-point");
+            CaptionPoint.style.display = DisplayStyle.None;
+            captionRow.Add(CaptionPoint);
+            captionRow.Add(Caption);
             Credit = Text("credit", "caption");
+            About = new VisualElement { name = "about" };
+            About.AddToClassList(Block + "__about");
+            About.style.display = DisplayStyle.None;
+            Scroll.Add(About);
             Points = new VisualElement { name = "points" };
             Points.AddToClassList(Block + "__points");
             PointsTitle = new TsText("", "eyebrow") { name = "points-title", pickingMode = PickingMode.Ignore };
@@ -142,13 +158,16 @@ namespace TileStories.Media
         // A 360's «{group} · n of N» ("" hides it)
         public void ShowGroup(string words) => Words(Group, words);
 
-        // «In this picture · N»: one row per point, the chosen one raised. `picture` crops each row's thumb; `link` names a point's target
-        public void ShowPoints(MediaRecord record, string chosen, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link)
+        // «In this picture · N»: one row per point, the chosen one raised. `picture` crops each row's thumb; `link` names a point's target.
+        // `listed` false (md-06 at rest, MD-631): no list, the caption opens on the first point's (1) chip instead
+        public void ShowPoints(MediaRecord record, string chosen, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link,
+            bool listed = true)
         {
             foreach (var e in Entries) e.RemoveFromHierarchy();
             Entries.Clear();
             var all = MediaPointRule.All(record);
-            Points.style.display = all.Count == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            Points.style.display = all.Count == 0 || !listed ? DisplayStyle.None : DisplayStyle.Flex;
+            CaptionPoint.style.display = all.Count > 0 && !listed ? DisplayStyle.Flex : DisplayStyle.None;
             PointsTitle.Words = string.Format(AppWords.Get("md_in_this_picture"), all.Count);
             for (int i = 0; i < all.Count; i++)
             {
@@ -257,10 +276,14 @@ namespace TileStories.Media
         public void ShowChapter(string words) => Words(Chapter, words);
 
         // The transcript (md-04, MD-11): its title, the chapter's name, the chapter's lines; the lit line follows the time (TsReadAlong
-        // on it, its words lit as said); a tap on a line seeks there. `on` false hides it (Words off)
+        // on it, its words lit as said); a tap on a line seeks there. `on` false hides it (Words off). While it shows, the credit ("Read
+        // by...") closes the panel, after the invitations, as md-04 prints it (MD-631): never above the lines, where following them cuts it
         public void ShowTranscript(bool on, string title, string heading, IReadOnlyList<VttRule.Cue> cues)
         {
-            Transcript.style.display = on && cues != null && cues.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            bool shown = on && cues != null && cues.Count > 0;
+            Transcript.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+            if (shown) Scroll.Add(Credit);
+            else Scroll.Insert(Scroll.IndexOf(Caption.parent) + 1, Credit);
             TranscriptTitle.Words = title ?? "";
             Words(TranscriptHeading, heading);
             foreach (var l in Lines) { TsReadAlong.Of(l)?.Detach(); l.RemoveFromHierarchy(); }
