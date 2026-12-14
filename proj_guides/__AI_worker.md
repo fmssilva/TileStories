@@ -142,3 +142,17 @@ Packet: none. Decisions: `decisions/settings-explore-you.md` (whole), `decisions
 Look reference: `proj_guides/domains/*/screens/` for existing settings screens. Editor nodes: the ones the study proposes.
 TEST PLAN: none (study); every print looked at. Stop when: a new page `design_review/st1_settings.html` (published by the Architect) with the inventory, prints, the 4 dimensions and new lines in `decisions/settings-explore-you.md`. Out: Unity code.
 Model: Opus. Report extras: inventory table, sources, open questions with recommendation.
+
+### `DA1 · App + walls · study (where data lives: app-level vs wall)`
+Goal: decide one rule for every kind of data: app-level (shared by all walls) vs per wall vs both with an override. The developer's idea: `App/AppData/` beside `App/<Wall>/` (e.g. LivingRoom, Panorama); a wall may read from AppData or its own folder. Trigger: `VoicePackImporter.ImportAll` writes one Addressables group per set+language for all walls, so the last wall wins (U-FX6 Q-B). Inventory every data kind (voices, media, words, places, markers, mascot, themes, settings defaults, Addressables groups, Editor-only textures) with its current home and readers; then ≥ 2 options (incl. the AppData folder) with the 4 dimensions (code owner of the lookup, Editor rows, data layout, build/Addressables); recommend one; list migrations. Check what exists first («existe: <dono>» / «nada encontrado»). Replaces: nothing until decided.
+Packet: none. Decisions: `DOMAINS.md`, `_6.0`, `decisions/editor.md`, `decisions/guide-voice.md`, the Panorama hand-off `proj_guides/_6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md`.
+Look reference: none. Editor nodes: the ones the study proposes.
+TEST PLAN: none (study, no Unity, no browser). Stop when: a page `design_review/da1_data_homes.html` with the inventory table, options, recommendation and migration list, plus new lines in `decisions/editor.md` (or a new `decisions/data-homes.md`). Out: code changes.
+Model: Opus. Report extras: inventory table, open questions with recommendation.
+
+### `U-FX7 · Navbar · Unity block (real tap on bar group 0)`
+Goal: U-FX6 Q-A. A real `bar.Tap(0)` leaves `ChosenIndex` at −1. First print the bar and the tap point under the pinned frame; then decide code (the tap path) or test (the tap misses) and fix that one; then `TheAppsDeformation…` (`.Max()` on empty) in the same check. Probe diff: scratchpad `navbar_probe.diff`. Runs after U-MD12 (one Unity job). Replaces: nothing.
+Packet: none. Decisions: `decisions/navbar.md`. Look reference: `proj_guides/domains/navbar/screens/`. Editor nodes: none.
+TEST PLAN: the navbar fixtures alone, before/after. Stop when: both tests green or the cause reported. Out: other reds.
+Model: Sonnet. Report extras: the tap-point print.
+
