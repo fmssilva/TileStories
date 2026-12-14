@@ -6,9 +6,9 @@ using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaHighlightsRule (MD-141, 142, 156, 319): the Best of picks one of each wow kind (animation · 3D · then & now · 360 · video),
-    // then the starred pictures, 1 big + 3 at most; the card's blocks follow media.blocks (auto · best_of · none), a poor place a strip;
-    // the tiles each look shows (Tiles).
+    // MediaHighlightsRule (MD-141, 142, 156, 676): the Best of is exactly 3 tiles, 1 big + 2 stacked (MD-676 over MD-602/319): the big
+    // slot moves (a starred animation or video, else the first animation, else video), the right column the next stars, else 3D then 360;
+    // the card's blocks follow media.blocks (auto · best_of · none), a poor place a strip; the tiles each look shows (Tiles).
     [Category("Media")]
     public class MediaHighlightsRuleTests
     {
@@ -22,13 +22,50 @@ namespace TileStories.Editor.Tests
             R("m_p3", MediaRecordKinds.Picture, true),
         });
 
+        // MD-676: exactly 3 tiles; with no stars the big slot is the animation, the right column 3D then 360
         [Test]
-        public void Pick_WowKindsInTheirOrder_ThenStarredPictures_FourAtMost()
+        public void Pick_NoStars_BigIsTheAnimation_ThenThe3D_ThenThe360_ExactlyThree()
         {
-            CollectionAssert.AreEqual(new[] { "m_3d", "m_tn", "m_v1", "m_p1" }, MediaHighlightsRule.Pick(Rich()).Select(r => r.id).ToArray(),
-                "3D · then & now · video (the first), then the first starred picture");
-            CollectionAssert.AreEqual(new[] { "m_3d", "m_tn", "m_v1", "m_p1", "m_p3" }, MediaHighlightsRule.Pick(Rich(), 9).Select(r => r.id).ToArray());
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                R("m_p1", MediaRecordKinds.Picture), R("m_360", MediaRecordKinds.Panorama), R("m_v1", MediaRecordKinds.Video),
+                R("m_3d", MediaRecordKinds.Model), R("m_an", MediaRecordKinds.Animation), R("m_tn", MediaRecordKinds.Picture, false, "wall"),
+            });
+            CollectionAssert.AreEqual(new[] { "m_an", "m_3d", "m_360" }, MediaHighlightsRule.Pick(set).Select(r => r.id).ToArray());
             Assert.IsEmpty(MediaHighlightsRule.Pick(MediaSet.Empty));
+        }
+
+        [Test]
+        public void Pick_NoAnimation_BigIsTheVideo_TheStarsFillTheRightColumnBeforeThe3D()
+        {
+            CollectionAssert.AreEqual(new[] { "m_v1", "m_p1", "m_p3" }, MediaHighlightsRule.Pick(Rich()).Select(r => r.id).ToArray(),
+                "no animation: the video is big; the two starred pictures take the right column before the 3D");
+        }
+
+        // MD-676: a set with 4 starred highlights still gives 3; the big slot is a starred one that moves
+        [Test]
+        public void Pick_FourStarredHighlights_StillGivesThree_TheBigOneMoves()
+        {
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                R("s_p1", MediaRecordKinds.Picture, true), R("s_3d", MediaRecordKinds.Model, true), R("s_v1", MediaRecordKinds.Video, true),
+                R("s_p2", MediaRecordKinds.Picture, true), R("m_an", MediaRecordKinds.Animation),
+            });
+            CollectionAssert.AreEqual(new[] { "s_v1", "s_p1", "s_3d" }, MediaHighlightsRule.Pick(set).Select(r => r.id).ToArray(),
+                "the starred video is big (a starred one that moves beats an unstarred animation); then the next stars in set order");
+        }
+
+        // MD-676: the LivingRoom painting's own set (its card's files, read, never written) gives exactly 3 tiles
+        [Test]
+        public void Pick_TheLivingRoomPaintingSet_GivesExactlyThree()
+        {
+            var config = TileStories.Tests.TestWall.LoadWithoutSwitches();
+            var place = UnityEngine.JsonUtility.FromJson<POIData>(UnityEngine.JsonUtility.ToJson(config.pois.Single(p => p.id == "painting")));
+            var set = PlaceMediaSource.Set(place, new List<MediaRecord>(),
+                TileStories.Card.CardMediaFilesRule.Files(place, config.card_settings, TileStories.Card.BlockRegistry.Shared));
+            Assert.Greater(set.Items.Count, 3, "precondition: the painting has more than 3 media");
+            Assert.AreEqual(MediaHighlightsRule.BestOfTiles, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.BestOf).Count);
+            Assert.AreEqual(MediaRecordKinds.Video, MediaKindsRule.KindOf(MediaHighlightsRule.Pick(set)[0]), "no animation there: the video is big");
         }
 
         [Test]
@@ -63,14 +100,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Tiles_TheBestOfFillsToThree_TheWowTwoOfItsKind_TheStripTheWholeSet()
+        public void Tiles_TheBestOfIsThePick_TheWowTwoOfItsKind_TheStripTheWholeSet()
         {
             var set = new MediaSet("poi:p", new List<MediaRecord>
             {
                 R("a", MediaRecordKinds.Picture), R("b", MediaRecordKinds.Model), R("c", MediaRecordKinds.Picture), R("d", MediaRecordKinds.Model),
             });
-            CollectionAssert.AreEqual(new[] { "b", "a", "c" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.BestOf).Select(r => r.id).ToArray(),
-                "the pick, then the set's first others: 1 big + 2 (md-25)");
+            CollectionAssert.AreEqual(new[] { "a", "b", "d" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.BestOf).Select(r => r.id).ToArray(),
+                "nothing moves: the first picture big, then the two 3D (md-25: 1 big + 2)");
             CollectionAssert.AreEqual(new[] { "b", "d" }, MediaHighlightsRule.Tiles(set, "wow", MediaRecordKinds.Model).Select(r => r.id).ToArray());
             CollectionAssert.AreEqual(new[] { "a", "b", "c", "d" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.Strip).Select(r => r.id).ToArray());
             Assert.IsEmpty(MediaHighlightsRule.Tiles(null, MediaHighlightsRule.BestOf));

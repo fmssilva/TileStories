@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
@@ -123,6 +124,29 @@ namespace TileStories.Editor.Tests
             var f = new GalleryFilter { Period = GalleryFixtures.Stop("s1755"), Order = GalleryFilterRule.Oldest };
             CollectionAssert.AreEqual(new[] { "m2", "m1" }, CarouselRule.ListFor(GalleryFixtures.Set(), f, true, GalleryFixtures.Time(), 2026));
             Assert.AreEqual(5, CarouselRule.ListFor(GalleryFixtures.Set(), f, false, GalleryFixtures.Time(), 2026).Count, "from anywhere but a gallery: All");
+        }
+
+        // U-MD4b (MD-637, MD-388): the Field-button's words; the formats are the words table's, here plain stand-ins
+        [Test]
+        public void Summary_LeadIsTheKindAndTheCount_RestIsThePeriod_TheDockAddsAllTimeAndTheWall()
+        {
+            Assert.AreEqual(("All | 12", ""), GalleryFilterRule.Summary("{0} | {1}", "All", 12, "", false, "{0} | dot {1}", "all time", 6), "the screen: no period, no rest");
+            Assert.AreEqual(("Animations | 3", "1755"), GalleryFilterRule.Summary("{0} | {1}", "Animations", 3, "1755", false, "{0} | dot {1}", "all time", 6));
+            Assert.AreEqual(("All | 12", "all time | dot 6"), GalleryFilterRule.Summary("{0} | {1}", "All", 12, "", true, "{0} | dot {1}", "all time", 6), "the dock (md-02)");
+            Assert.AreEqual(("All | 4", "1755 | dot 6"), GalleryFilterRule.Summary("{0} | {1}", "All", 4, "1755", true, "{0} | dot {1}", "all time", 6), "the dock: the period in place of all time");
+        }
+
+        // U-MD4b: the records with a place on the wall, read the way the item page's bar reads it (CommonSlotsRule.HasWallPlace)
+        [Test]
+        public void OnWall_CountsTheRecordsThatSayWhereTheyGoInTheWorld()
+        {
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                new MediaRecord { id = "a", world = { verb = MediaWorldVerbs.Fit } }, new MediaRecord { id = "b" }, new MediaRecord { id = "c", world = { verb = MediaWorldVerbs.Float } },
+            });
+            Assert.AreEqual(2, GalleryFilterRule.OnWall(set));
+            Assert.AreEqual(0, GalleryFilterRule.OnWall(null));
+            Assert.IsTrue(CommonSlotsRule.HasWallPlace(set.Items[0]) && !CommonSlotsRule.HasWallPlace(set.Items[1]), "one reader for both");
         }
     }
 }

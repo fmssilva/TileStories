@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_9",
+  "file": "images/paco_hero.jpg",
+  "name": "The palace by the river, 1662",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The Terreiro do Paço in 1662, the palace along the river front."
+    },
+    {
+      "key": "en|fun",
+      "value": "The Terreiro do Paço in 1662, the palace along the river front."
+    },
+    {
+      "key": "pt|expert",
+      "value": "O Terreiro do Paço em 1662, com o paço ao longo do rio."
+    },
+    {
+      "key": "pt|fun",
+      "value": "O Terreiro do Paço em 1662, com o paço ao longo do rio."
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "c1700"
+      ]
+    }
+  ]
+}

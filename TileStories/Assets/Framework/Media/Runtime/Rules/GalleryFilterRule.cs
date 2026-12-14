@@ -14,6 +14,9 @@ namespace TileStories.Media
     //     under all time.
     //   - Order: Story = the set's own; Oldest = WallTime's GalleryOrderRule.ByDate; Newest = the dated ones of that, reversed, then the
     //     undated in the author's order.
+    //   - Summary: the Field-button's words (MD-637, MD-388): Lead = the kind's word (or All) and the filtered count; After = the period's
+    //     words, else nothing on the screen and "all time" with the wall's count in the dock. The order never enters the words. The formats are words.
+    //   - OnWall: the set's records with a place on the wall (CommonSlotsRule.HasWallPlace, the one reader).
     public static class GalleryFilterRule
     {
         public const string Story = "story", Oldest = "oldest", Newest = "newest";
@@ -65,6 +68,19 @@ namespace TileStories.Media
             var date = ParseDate.Read(MediaWhenRule.Depicts(record, time), time.NowYear);
             return era != null && date != null && EraRule.SpanOf(era, time.NowYear).Holds(date.Value.Y);
         }
+
+        // The Field-button's words. leadFormat {0} = the kind's word, {1} = the count; dockFormat {0} = the period's words or allTime,
+        // {1} = the records on the wall
+        public static (string Lead, string After) Summary(string leadFormat, string kindWord, int count, string periodWords, bool inDock,
+            string dockFormat, string allTime, int onWall)
+        {
+            string lead = string.Format(leadFormat ?? "{0} {1}", kindWord ?? "", count);
+            string period = periodWords ?? "";
+            if (!inDock) return (lead, period);
+            return (lead, string.Format(dockFormat ?? "{0} {1}", period.Length > 0 ? period : allTime ?? "", onWall));
+        }
+
+        public static int OnWall(MediaSet set) => (set?.Items ?? new List<MediaRecord>()).Count(CommonSlotsRule.HasWallPlace);
 
         // No kind and no period: the Field-button's «chosen» ring is off (U-MD4b)
         public static bool IsAll(GalleryFilter filter) => filter == null || (string.IsNullOrEmpty(filter.Kind) && filter.Period == null);

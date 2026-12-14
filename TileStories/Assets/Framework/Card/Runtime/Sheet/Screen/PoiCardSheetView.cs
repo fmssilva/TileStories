@@ -112,6 +112,22 @@ namespace TileStories.Card
         // The card's pages on the app's path (its line, the full view's lines, what returns)
         public CardPath Path { get; }
 
+        // A page over the blocks (U-MD4b: Media's gallery, mounted by AppShell; the card never builds it, MD-571): under the floating
+        // chrome, the stack out of sight while it shows (ShowPage)
+        public VisualElement PageSlot { get; }
+        public const string PageSlotClass = "poi-card__page-slot";
+        public bool PageShown => PageSlot.style.display != DisplayStyle.None;
+        // A tap on a bar group: true = a page took it (Media's gallery for the Media family), the jump skipped
+        public Func<NavBarRule.Entry, bool> GroupTapped { get; set; }
+
+        public void ShowPage(bool on)
+        {
+            PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            PageSlot.style.top = Stack.LandingInset;
+            Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
+            Flow.TitleIn(on || Stack.BarShowsTitle);
+        }
+
         // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
         // section bar while it shows; the stack scrolls under it and keeps room to reach its end
         public VisualElement FootPiece { get; private set; }
@@ -242,6 +258,10 @@ namespace TileStories.Card
             Stack.FootInset = () => (Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f) + FootPieceRoom;
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
+            PageSlot = new VisualElement { name = "poi-card-page-slot" };
+            PageSlot.AddToClassList(PageSlotClass);
+            Stack.Scroll.parent.Insert(Stack.Scroll.parent.IndexOf(Stack.Scroll) + 1, PageSlot);
+            PageSlot.style.display = DisplayStyle.None;
 
             // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, a small glass DISC with a thin mark inside a whole
             //   touch target (the button); no words: the name (tooltip) comes from CardStrings. No settings here (WP-113: the gear by the search)
@@ -320,6 +340,7 @@ namespace TileStories.Card
             Stack.Scroll.verticalScroller.valueChanged += _ => PlaceGuide();
             Stack.BarTitleChanged += () => Flow.TitleIn(Stack.BarShowsTitle);
             Slots.Bar.Intercept = key => key == CardNavBarSettings.GuideAction && FocusHeroPiece();
+            Slots.Bar.GroupIntercept = entry => GroupTapped?.Invoke(entry) == true;
             Hide();
         }
 

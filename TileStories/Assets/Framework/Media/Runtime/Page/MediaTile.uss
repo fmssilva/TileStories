@@ -1,0 +1,139 @@
+/* Media's shared looks, one home for every client (the card's Best of, wow and strip; the gallery page, U-MD4b): the family's
+   overline (a rule and the eyebrow in the accent: md-25, md-01) and the media tile (MediaTileView: its picture, moving frames, tag and
+   kind chip). Imported by the theme (TileStoriesTheme.tss). */
+
+.md-overline {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--ts-space-2);
+}
+
+.md-overline__rule {
+    flex-shrink: 0;
+    width: var(--ts-space-5);
+    height: var(--ts-chosen-border);
+    border-radius: var(--ts-chosen-border);
+    margin-right: var(--ts-space-2);
+    background-color: var(--ts-accent);
+}
+
+.md-overline > .ts-type.md-overline__words {
+    --ts-type-caps: 1;
+    color: var(--ts-accent-text);
+    -unity-font-style: bold;
+    letter-spacing: var(--ts-open-eyebrow-tracking);
+    margin: 0;
+    padding: 0;
+}
+
+.md-tile {
+    flex-grow: 1;
+    flex-basis: 0;
+    overflow: hidden;
+    border-radius: var(--ts-radius-l);
+    background-color: var(--ts-surface-2);
+}
+
+.md-tile--big {
+    flex-grow: 1.3;
+}
+
+.md-tile__picture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+/* the moving frames (MediaTileMotion: a loop, a 3D or 360 rendered at the tile's size) and the 3D's dashed arc, both over the picture */
+.md-tile__live,
+.md-tile__arc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+.md-tile__tag {
+    position: absolute;
+    left: var(--ts-space-2);
+    top: var(--ts-space-2);
+}
+
+.md-tile__chip {
+    position: absolute;
+    left: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+}
+
+/* the gallery's tile (md-01, U-MD4b): the chip at the top, the video's Play disc in the middle, the big tile's Full disc in its corner,
+   the gold dot of a record with a place on the wall (part 2), the audio's wide row (cover, kind line, title, the accent Play) */
+.md-tile--gallery > .md-tile__chip {
+    top: var(--ts-space-2);
+    bottom: auto;
+}
+
+.md-tile__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.md-tile__full {
+    position: absolute;
+    right: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+}
+
+.md-tile__wall-dot {
+    position: absolute;
+    right: var(--ts-space-2);
+    top: var(--ts-space-2);
+    width: var(--ts-space-2);
+    height: var(--ts-space-2);
+    border-radius: var(--ts-space-1);
+    background-color: var(--ts-wall-mark);
+}
+
+.md-tile--wide {
+    flex-direction: row;
+    align-items: center;
+    height: var(--md-wide-row);
+    padding: var(--ts-space-2);
+}
+
+.md-tile--wide > .md-tile__picture {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--md-wide-cover);
+    height: 100%;
+    border-radius: var(--ts-radius-m);
+}
+
+.md-tile__wide {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-left: var(--ts-space-3);
+}
+
+.md-tile__wide-words {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.md-tile__wide > .md-tile__wide-words > .ts-type {
+    margin: 0;
+    padding: 0;
+}
+
+.md-tile__wide-play {
+    flex-shrink: 0;
+    margin-left: var(--ts-space-2);
+}

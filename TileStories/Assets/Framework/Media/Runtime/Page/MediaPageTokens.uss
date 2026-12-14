@@ -37,6 +37,9 @@
     --md-float-top: 112px;
     --md-full-bar-at: 172px;
     --md-full-caption-at: 240px;
+    /* the gallery (md-01): the audio's wide row and its cover */
+    --md-wide-row: 76px;
+    --md-wide-cover: 64px;
 }
 
 /* the stage's tallest picture frame (ItemFrameRule's stage height), read by MediaItemPage */

@@ -187,6 +187,7 @@ namespace TileStories.Card
             ThemeController.Apply(root);
             Sheet = new PoiCardSheetView(root, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
             Sheet.CloseRequested += SelectionEventBus.Clear;
+            Sheet.GroupTapped = OpenGalleryFromBar;
             Sheet.Nav.TargetViewed += block => _blocksSeen.Add(block);
             Sheet.Viewer = ViewerOnTheWall;
             Sheet.GuideButtonOn = () => (wallSession?.Config?.guide?.ask?.half_button ?? AskOptions.Floating) != AskOptions.Hidden;
@@ -560,6 +561,19 @@ namespace TileStories.Card
 
         public bool OpenMedia(MediaSet set, string record, VisualElement tile, MediaOrigin.Kind way = MediaOrigin.Kind.CardBlock) =>
             wallSession != null && MediaService.Of(wallSession).Open(set, record, new MediaOrigin(CardShowTargets.Here(this), tile, "", way));
+
+        // The card bar's group (MD-326, U-MD4b): the Media family opens the place's gallery over the blocks (All, the CardBar way; AppShell
+        // mounts it); any other group closes an open gallery level and jumps as before
+        private bool OpenGalleryFromBar(NavBarRule.Entry entry)
+        {
+            if (wallSession == null) return false;
+            var media = MediaService.Of(wallSession);
+            bool galleryOpen = media.IsOpen && media.Levels.LastOrDefault() == MediaDepthRule.Gallery;
+            if (entry.Item.Families != null && entry.Item.Families.Count > 0 && entry.Item.Families[0] == BuiltInFamilies.Media)
+                return galleryOpen || OpenMedia(MediaSetOf(MediaSet.PlacePrefix + ShownPoiId), "", null, MediaOrigin.Kind.CardBar);
+            if (galleryOpen) media.Close();
+            return false;
+        }
 
         // The card's own block views for blocks shown elsewhere (an item panel's About, MD-579): each bound through the shown card's
         // context and a media scope of its own, in `into`; the disposer unbinds them and gives their media back. Null when no card has

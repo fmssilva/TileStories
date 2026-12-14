@@ -164,8 +164,9 @@ namespace TileStories.Media
 
         // Open a level over the stack: the gallery (item "") or an item of `set`; refused past the depth (MediaDepthRule). From a gallery
         // level the item keeps the gallery's list; from anywhere else the list is All (CarouselRule). A named way in (origin.Way) reads its
-        // list from MediaEntryRule: only a gallery tile keeps the gallery's filtered list
-        public bool Open(MediaSet set, string item, MediaOrigin origin)
+        // list from MediaEntryRule: only a gallery tile keeps the gallery's filtered list. `full`: the item opens in its Full view (the
+        // gallery's big tile's corner disc, U-MD4b Q8)
+        public bool Open(MediaSet set, string item, MediaOrigin origin, bool full = false)
         {
             string kind = string.IsNullOrEmpty(item) ? MediaDepthRule.Gallery : MediaDepthRule.Item;
             if (set == null || !MediaDepthRule.CanPush(Levels, kind)) return false;
@@ -189,9 +190,16 @@ namespace TileStories.Media
             }
             var level = new Level(kind, set, item ?? "");
             var way = origin?.Way ?? MediaOrigin.Kind.None;
+            if (fromGallery && kind == MediaDepthRule.Item && way != MediaOrigin.Kind.None && MediaEntryRule.Of(way, item).List == MediaEntryRule.List.All && !State.List.Contains(item ?? "")
+                && !GalleryFilterRule.IsAll(State.Filter))
+            {
+                Debug.Log("[Media] " + way + " to " + item + ": hidden by the gallery's filter, the filter goes to All first (MD-326)");
+                Filter(new GalleryFilter { Order = State.Filter.Order }, null, DateTime.Now.Year);
+            }
             bool keepFiltered = way == MediaOrigin.Kind.None ? fromGallery : MediaEntryRule.Of(way, item).List == MediaEntryRule.List.Filtered && fromGallery;
             if (!keepFiltered) State.List = CarouselRule.ListFor(set, "", false);
             level.List = State.List;
+            if (full && kind == MediaDepthRule.Item) level.Page.FullShownAt = Time.realtimeSinceStartup;
             _stack.Add(level);
             Show(level);
             Opened?.Invoke();

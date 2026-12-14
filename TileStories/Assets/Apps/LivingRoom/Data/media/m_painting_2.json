@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_2",
+  "file": "images/paco_gallery_1.jpg",
+  "name": "Royal procession, 1662",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "A royal procession crosses the yard, 23 April 1662."
+    },
+    {
+      "key": "en|fun",
+      "value": "A royal procession crosses the yard, 23 April 1662."
+    },
+    {
+      "key": "pt|expert",
+      "value": "Um cortejo real atravessa o terreiro, 23 de abril de 1662."
+    },
+    {
+      "key": "pt|fun",
+      "value": "Um cortejo real atravessa o terreiro, 23 de abril de 1662."
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "c1700"
+      ]
+    }
+  ]
+}

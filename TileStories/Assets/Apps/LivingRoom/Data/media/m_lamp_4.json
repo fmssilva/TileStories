@@ -9,5 +9,13 @@
       "has_view": true,
       "yaw": 90.0
     }
-  }
+  },
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "c1700"
+      ]
+    }
+  ]
 }

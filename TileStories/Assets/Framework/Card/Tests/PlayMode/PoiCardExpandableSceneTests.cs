@@ -216,6 +216,10 @@ namespace TileStories.Tests
                 Assert.IsNull(Stack.ViewOfBlock(key), key + ": no view");
                 Assert.AreEqual(0, Stack.HeldMediaOf(key), key + ": no file");
             }
+            // - MD-676: the auto Best of follows the card's Expandable layout: one more row, no view, no file until a tap
+            Assert.IsNotNull(Stack.CompactRowOf(BlockStackBuilder.MediaMainKey), "the auto Best of is a row like the others (MD-676)");
+            Assert.IsNull(Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "the Best of row: no view");
+            Assert.AreEqual(0, Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey), "the Best of row: no file");
             CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "no 3D / 360 slot held: the two models and two panoramas wait in their rows");
             Assert.AreEqual(CardVideoState.Idle, _video.State, "no video");
             Assert.IsNull(_videoOut.Clip, "and no clip handed to the device");
@@ -488,6 +492,28 @@ namespace TileStories.Tests
                 yield return TapBack();
                 yield return TapRow("block_2");
             }
+        }
+
+        // MD-676 walk: the Lamp all-Expandable, the auto Best of row closed (no file) and a real tap opening it
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_TheAutoBestOfRow_ClosedThenOpenedByATap()
+        {
+            yield return Expandable();
+            yield return OpenFull(Lamp);
+            var row = Stack.CompactRowOf(BlockStackBuilder.MediaMainKey);
+            Assert.IsNotNull(row, "the auto Best of is a row");
+            var slot = Stack.SlotOfBlock(BlockStackBuilder.MediaMainKey);
+            Stack.Scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, slot.worldBound.yMin - Stack.Scroll.contentContainer.worldBound.yMin - Stack.Scroll.layout.height * 0.4f));
+            yield return CardTestInput.Settle(0.3f);
+            Debug.Log("[U-MD4b] Best of row closed: view " + (Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey) != null) + ", files " + Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey));
+            yield return Capture("Expandable_Lamp_bestof_row_closed");
+            yield return TapRow(BlockStackBuilder.MediaMainKey);
+            yield return CardTestInput.Settle(0.6f);
+            Debug.Log("[U-MD4b] Best of row after a tap: open " + Stack.IsExpanded(BlockStackBuilder.MediaMainKey) + ", view " + (Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey) != null)
+                + ", files " + Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey));
+            yield return Capture("Expandable_Lamp_bestof_row_open");
+            yield return TapRow(BlockStackBuilder.MediaMainKey);
+            Debug.Log("[U-MD4b] Best of row after a second tap: open " + Stack.IsExpanded(BlockStackBuilder.MediaMainKey) + ", files " + Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey));
         }
 
         // The Lamp's block keys in the stack's order

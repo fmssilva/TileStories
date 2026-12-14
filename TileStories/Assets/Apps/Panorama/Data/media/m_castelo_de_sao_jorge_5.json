@@ -5,5 +5,11 @@
   "file": "video/lisbon_square_castle_55s.mp4",
   "kind": "video",
   "length": 55.0,
-  "name": "Short video"
+  "name": "Short video",
+  "when": [
+    {
+      "from": "2000",
+      "to": ""
+    }
+  ]
 }

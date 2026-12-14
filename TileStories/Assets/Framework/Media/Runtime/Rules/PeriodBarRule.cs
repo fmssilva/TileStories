@@ -9,7 +9,8 @@ namespace TileStories.Media
     // Years axis or a moment (a highlight's zoom stop), written as a TimeTag; never a Media date type. An era (a span of years, the wall's
     // terms) is a period too (MD-349).
     //   - Points: the Years axis's visible stops (by rank: audience, length) that at least one record of the set fits.
-    //   - HasInner: the stop lies inside a highlight that has zoom stops (a moment with a second line).
+    //   - Eras: the wall's eras (EraRule.Eras, in the wall's order) that at least one record of the set fits (GalleryFilterRule.Fits).
+    //   - HasInner / MomentOf: the stop lies inside a highlight that has zoom stops (a moment with a second line): that highlight.
     //   - Reading: the period as a reading of the wall's time for TimeTagRule.Fits:
     //       stop {axis, stops:[id]}   = a TimePoint with that axis at the stop's index;
     //       moment {zoom, stops:[id]} = a TimePoint with the zoom open at that zoom stop, and the Years axis at the highlight's start, so a
@@ -29,6 +30,13 @@ namespace TileStories.Media
                 r != null && GalleryFilterRule.Fits(r, Stop(axis.id, s.id), time))).ToList();
         }
 
+        public static List<TermEntry> Eras(MediaSet set, TimeRule time)
+        {
+            if (time == null) return new List<TermEntry>();
+            var items = set?.Items ?? new List<MediaRecord>();
+            return EraRule.Eras(time.Eras).Where(e => e != null && items.Any(r => r != null && GalleryFilterRule.Fits(r, Era(e.key), time))).ToList();
+        }
+
         // The period tag of a Years stop
         public static TimeTag Stop(string axisId, string stopId) => new TimeTag { axis = axisId, stops = new List<string> { stopId } };
 
@@ -38,12 +46,15 @@ namespace TileStories.Media
         // The period tag of a moment: a highlight and one of its zoom stops
         public static TimeTag Moment(string highlightId, string zoomStopId) => new TimeTag { zoom = highlightId, stops = new List<string> { zoomStopId } };
 
-        public static bool HasInner(TimeStop stop, TimeRule time)
+        public static bool HasInner(TimeStop stop, TimeRule time) => MomentOf(stop, time) != null;
+
+        // The moment a point opens (the first highlight with zoom stops whose span holds it; null = none): its second line
+        public static TimeHighlight MomentOf(TimeStop stop, TimeRule time)
         {
             var axis = time?.YearsAxis;
             int i = axis == null || stop == null ? -1 : TimeRule.StopIndex(axis, stop.id);
-            if (i < 0) return false;
-            return TimeRule.Highlights(axis).Any(h => (h.zoom?.stops?.Count ?? 0) > 0 && Within(time.HighlightSpanOn(axis, h), i));
+            if (i < 0) return null;
+            return TimeRule.Highlights(axis).FirstOrDefault(h => (h.zoom?.stops?.Count ?? 0) > 0 && Within(time.HighlightSpanOn(axis, h), i));
         }
 
         private static bool Within(HighlightSpan s, double v) => v >= System.Math.Min(s.V0, s.V1) - 1e-6 && v <= System.Math.Max(s.V0, s.V1) + 1e-6;

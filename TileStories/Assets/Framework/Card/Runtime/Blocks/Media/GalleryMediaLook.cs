@@ -12,8 +12,7 @@ namespace TileStories.Card
     // The Gallery's media looks (MD-141, 142, 156, 319, 602; md-25): drawn from the place's media set (BlockBindContext.PlaceMedia),
     // never from the block's rows. Each tile is a MediaTileView; a tap opens Media at that record (BlockBindContext.OpenMedia: CardBlock).
     //   best_of -- the overline "MEDIA . N" (a rule and the section eyebrow, in the accent), the sentence in the title face, the
-    //              mosaic (MediaHighlightsRule.Pick: the big tile, then a column of two; a 4th pick splits the column's second slot in
-    //              two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
+    //              mosaic (MediaHighlightsRule.Pick, MD-676: the big tile, then a column of two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
     //              answered 14 Dec)
     //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
     //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
@@ -51,12 +50,12 @@ namespace TileStories.Card
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
             Overline = new VisualElement { name = "overline", pickingMode = PickingMode.Ignore };
-            Overline.AddToClassList(Block + "__overline");
+            Overline.AddToClassList(MediaTileView.Overline);
             var rule = new VisualElement { name = "rule", pickingMode = PickingMode.Ignore };
-            rule.AddToClassList(Block + "__rule");
+            rule.AddToClassList(MediaTileView.Overline + "__rule");
             Overline.Add(rule);
             OverlineWords = new TsText("", "eyebrow") { name = "overline-words", pickingMode = PickingMode.Ignore };
-            OverlineWords.AddToClassList(Block + "__overline-words");
+            OverlineWords.AddToClassList(MediaTileView.Overline + "__words");
             Overline.Add(OverlineWords);
             Sentence = new TsText("", "title") { name = "sentence", pickingMode = PickingMode.Ignore };
             Sentence.AddToClassList(Block + "__sentence");
@@ -114,12 +113,7 @@ namespace TileStories.Card
             Root.Add(Sentence);
             Root.Add(Mosaic);
             if (_picks.Count > 0) Mosaic.Add(TakeTile(_picks[0], big: true).Root);
-            if (_picks.Count > 1)
-            {
-                bool split = _picks.Count > 3;
-                var column = AddColumn(_picks, 1, split ? 1 : _picks.Count - 1, row: false);
-                if (split) AddColumn(_picks, 2, _picks.Count - 2, row: true, into: column);
-            }
+            if (_picks.Count > 1) AddColumn(_picks, 1, _picks.Count - 1, row: false);
             Explore.Words = string.Format(Get(CardStrings.Keys.BestOfExplore), items.Count);
             Root.Add(Explore);
         }
@@ -183,11 +177,11 @@ namespace TileStories.Card
             kind == MediaRecordKinds.Animation ? string.Format(get(CardStrings.Keys.BestOfComesAlive), count)
                 : string.Format(get("md_count"), get("md_kind_" + kind), count);
 
-        private VisualElement AddColumn(List<MediaRecord> records, int from, int count, bool row, VisualElement into = null)
+        private void AddColumn(List<MediaRecord> records, int from, int count, bool row)
         {
             var group = new VisualElement { pickingMode = PickingMode.Ignore };
             group.AddToClassList(Block + (row ? "__row" : "__column"));
-            (into ?? Mosaic).Add(group);
+            Mosaic.Add(group);
             _columns.Add(group);
             for (int i = from; i < from + count && i < records.Count; i++)
             {
@@ -195,7 +189,6 @@ namespace TileStories.Card
                 tile.Root.EnableInClassList(Block + "__tile--next", i > from);
                 group.Add(tile.Root);
             }
-            return group;
         }
 
         private MediaTileView TakeTile(MediaRecord record, bool big)

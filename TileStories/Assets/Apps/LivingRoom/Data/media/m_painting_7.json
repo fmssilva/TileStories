@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_7",
+  "file": "images/azulejo_detail.jpg",
+  "name": "Tile panel, about 1700",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The tiles, close up"
+    },
+    {
+      "key": "en|fun",
+      "value": "The tiles, close up"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Os azulejos de perto"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Os azulejos de perto"
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "c1700"
+      ]
+    }
+  ]
+}

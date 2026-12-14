@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_6",
+  "file": "images/paco_hotspots.jpg",
+  "name": "The painting to explore",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "Explore the painting"
+    },
+    {
+      "key": "en|fun",
+      "value": "Explore the painting"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Explore a pintura"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Explore a pintura"
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "y1580"
+      ]
+    }
+  ]
+}

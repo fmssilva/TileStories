@@ -7,25 +7,40 @@ using TileStories.Services;
 namespace TileStories.Media
 {
     // One media tile (MD-141, 156, 353): a record's picture cropped round its focus (the point every crop keeps; none = the middle), a
-    // kind chip at its foot (a light TsChip plate) and a tag at its top ("Playing" while it moves), the whole tile one tap. Born for the
-    // card's Best of, wow block and strip (U-MD12); the gallery page's tiles are its next client (U-MD4b). Its looks are the host's sheet:
-    // md-tile, md-tile--big, md-tile__picture, md-tile__chip, md-tile__tag. Plain C#: the host adds Root and loads the picture
-    // (PictureOf: the record's preview picture, else its first picture, else its file when that is a picture:
-    // a model or a clip is never loaded as a texture, the source could not release it). IconOf: a kind's chip icon ("" none).
+    // kind chip (a TsBadge tag: the light plate, MD-676) at its foot in the card, at its top in the gallery (md-01), and a tag at its
+    // top ("Playing" while it moves), the whole tile one tap. Born for the card's Best of, wow block and strip (U-MD12); the gallery page
+    // is its next client (U-MD4b): Shape (GalleryTileRule) gives the big tile its Full view disc (the corner), a video its Play disc (the
+    // middle), an audio its wide row (cover, kind line, title, the accent Play); MarkOnly keeps the chip's glyph alone; WallDot = the
+    // gold dot of a record with a place on the wall (part 2). Its looks are MediaTile.uss (Media's, every client). Plain C#: the host
+    // adds Root and loads the picture (PictureOf: the record's preview picture, else its first picture, else its file when that is a
+    // picture: a model or a clip is never loaded as a texture, the source could not release it). IconOf: a kind's chip icon ("" none).
     public sealed class MediaTileView
     {
         public const string Block = "md-tile";
+        // The family's overline (a rule and the eyebrow; MediaTile.uss): the Best of's and the gallery page's
+        public const string Overline = "md-overline";
 
         public VisualElement Root { get; }
         public VisualElement Picture { get; }
         // The moving frames over the picture (a loop's video, a 3D or 360 rendered; MediaTileMotion), hidden while none
         public VisualElement Live { get; }
-        public TsChip Chip { get; }
-        public TsChip Tag { get; }
+        public TsBadge Chip { get; }
+        public TsBadge Tag { get; }
         public MediaRecord Record { get; private set; }
         public string Kind { get; private set; } = "";
 
         public event Action<MediaTileView> Tapped;
+        // The big tile's Full view disc was tapped (the item's Full view, not the page)
+        public event Action<MediaTileView> FullTapped;
+
+        // The gallery's parts (built on the first Shape: the card's tiles never carry them)
+        public TsIconButton Play { get; private set; }
+        public TsIconButton Full { get; private set; }
+        public VisualElement Wide { get; private set; }
+        public TsText WideLine { get; private set; }
+        public TsText WideTitle { get; private set; }
+        public VisualElement WallDot { get; private set; }
+        public TileShape TileShape { get; private set; } = TileShape.Square;
 
         public MediaTileView()
         {
@@ -39,11 +54,11 @@ namespace TileStories.Media
             Live.AddToClassList(Block + "__live");
             Root.Add(Live);
             ShowLive(null);
-            Tag = new TsChip("", "suggestion") { name = "tag", OverMedia = true, pickingMode = PickingMode.Ignore, focusable = false };
+            Tag = new TsBadge("", "tag") { name = "tag", Glass = true };
             Tag.AddToClassList(Block + "__tag");
             Root.Add(Tag);
             // - the kind chip is a light plate (md-25, ly_best_c2); the «Playing» tag stays dark glass
-            Chip = new TsChip("", "suggestion") { name = "chip", pickingMode = PickingMode.Ignore, focusable = false };
+            Chip = new TsBadge("", "tag") { name = "chip" };
             Chip.AddToClassList(Block + "__chip");
             Root.Add(Chip);
         }
@@ -61,6 +76,54 @@ namespace TileStories.Media
             Chip.Icon = IconOf(Kind);
             Chip.style.display = string.IsNullOrEmpty(chip) ? DisplayStyle.None : DisplayStyle.Flex;
             ShowTag(tag);
+        }
+
+        // The gallery's form of the tile: its shape, the chip at the top (md-01), the chip's glyph alone (4+ columns, the dock), the gold
+        // dot. The wide row's words: its kind line and its title
+        public void Shape(TileShape shape, bool markOnly, bool wallDot, string wideLine = "", string wideTitle = "")
+        {
+            Parts();
+            TileShape = shape;
+            Root.AddToClassList(Block + "--gallery");
+            Root.EnableInClassList(Block + "--big", shape == TileShape.Big);
+            Root.EnableInClassList(Block + "--wide", shape == TileShape.Wide);
+            Root.EnableInClassList(Block + "--mark", markOnly);
+            Play.style.display = shape != TileShape.Wide && Kind == MediaRecordKinds.Video && !markOnly ? DisplayStyle.Flex : DisplayStyle.None;
+            Full.style.display = shape == TileShape.Big ? DisplayStyle.Flex : DisplayStyle.None;
+            Wide.style.display = shape == TileShape.Wide ? DisplayStyle.Flex : DisplayStyle.None;
+            WideLine.text = wideLine ?? "";
+            WideTitle.text = wideTitle ?? "";
+            Chip.style.display = shape == TileShape.Wide || string.IsNullOrEmpty(Chip.Words) && !markOnly ? DisplayStyle.None : DisplayStyle.Flex;
+            WallDot.style.display = wallDot ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void Parts()
+        {
+            if (Play != null) return;
+            Play = new TsIconButton("play", "solid", "l") { name = "play", pickingMode = PickingMode.Ignore, focusable = false };
+            Play.AddToClassList(Block + "__play");
+            Root.Add(Play);
+            Full = new TsIconButton("expand", "glass", "s", () => FullTapped?.Invoke(this)) { name = "full" };
+            Full.AddToClassList(Block + "__full");
+            Root.Add(Full);
+            Wide = new VisualElement { name = "wide", pickingMode = PickingMode.Ignore };
+            Wide.AddToClassList(Block + "__wide");
+            var words = new VisualElement { name = "wide-words", pickingMode = PickingMode.Ignore };
+            words.AddToClassList(Block + "__wide-words");
+            WideLine = new TsText("", "eyebrow") { name = "wide-line", pickingMode = PickingMode.Ignore };
+            WideLine.AddToClassList(Block + "__wide-line");
+            WideTitle = new TsText("", "heading") { name = "wide-title", pickingMode = PickingMode.Ignore };
+            WideTitle.AddToClassList(Block + "__wide-title");
+            words.Add(WideLine);
+            words.Add(WideTitle);
+            Wide.Add(words);
+            var play = new TsIconButton("play", "main", "m") { name = "wide-play", pickingMode = PickingMode.Ignore, focusable = false };
+            play.AddToClassList(Block + "__wide-play");
+            Wide.Add(play);
+            Root.Add(Wide);
+            WallDot = new VisualElement { name = "wall-dot", pickingMode = PickingMode.Ignore };
+            WallDot.AddToClassList(Block + "__wall-dot");
+            Root.Add(WallDot);
         }
 
         public void ShowTag(string words)
@@ -97,7 +160,7 @@ namespace TileStories.Media
         public static string IconOf(string kind) => kind switch
         {
             MediaRecordKinds.Animation => "animate",
-            MediaRecordKinds.Model => "turn3d",
+            MediaRecordKinds.Model => "model3d",
             MediaRecordKinds.Panorama => "compass",
             MediaRecordKinds.Video => "play",
             MediaKindsRule.ThenNow => "compare",

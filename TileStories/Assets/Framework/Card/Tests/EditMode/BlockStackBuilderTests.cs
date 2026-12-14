@@ -576,5 +576,36 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(wow.Synthesized);
             Assert.AreEqual("animation", BlockStackBuilder.WowKindOf(wow.Instance));
         }
+
+        // MD-676: the auto Best of (and the wow block) follow the card's Expandable layout: Expandable rows when every authored block that
+        // can be Expandable is, else the Gallery's own default (Inline)
+        [Test]
+        public void TheMediaBlocks_FollowTheCardsDisplay_ExpandableOnlyWhenEveryAuthoredBlockIs()
+        {
+            var registry = new BlockRegistry();
+            BuiltInFamilies.Register(registry);
+            registry.Register(Kind(BuiltInBlocks.HeaderKind), () => new PlainView());
+            foreach (string kind in new[] { "rich_text", "fun_fact", BuiltInBlocks.QuickFactsKind })
+            {
+                var k = Kind(kind);
+                k.DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable };
+                registry.Register(k, () => new PlainView());
+            }
+            registry.Register(BuiltInBlocks.Gallery, () => new PlainView());
+            string DisplayOfBestOf(bool allExpandable)
+            {
+                var poi = MediaPoi(facts: true);
+                foreach (var b in poi.card.blocks)
+                    if (b.kind != BuiltInBlocks.HeaderKind && (allExpandable || b.kind != "fun_fact")) b.display = CardOptions.DisplayExpandable;
+                var entries = BlockStackBuilder.AddMedia(BlockStackBuilder.Build(poi, null, registry), poi,
+                    Set("animation", "animation", "model", "picture"), null, registry).Entries;
+                var best = entries.Single(e => e.Instance.key == BlockStackBuilder.MediaMainKey);
+                var wow = entries.Single(e => e.Instance.key == BlockStackBuilder.MediaWowKey + "_animation");
+                Assert.AreEqual(best.Instance.display, wow.Instance.display, "the wow block follows the Best of");
+                return BlockDisplayRule.Resolve(best.Definition, best.Instance.display);
+            }
+            Assert.AreEqual(CardOptions.DisplayExpandable, DisplayOfBestOf(true), "every authored block Expandable: one more row like the others");
+            Assert.AreEqual(CardOptions.DisplayInline, DisplayOfBestOf(false), "one authored block Inline: the Gallery's own default");
+        }
     }
 }

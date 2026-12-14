@@ -1,0 +1,113 @@
+/* Media's gallery page (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline, the top line (the Segmented and the Field-button at the
+   right, no plate, MD-480), the one filter panel round the line while open (MD-481: the page glass, a soft edge), the grid's rows (the
+   big tile, a tall tile with its column of two, pairs, the audio's wide row; 8 pt apart) and Coming soon for the Timeline. Imported by
+   the theme (TileStoriesTheme.tss). */
+
+.md-gallery {
+    flex-grow: 1;
+}
+
+.md-gallery__scroll {
+    flex-grow: 1;
+}
+
+.md-gallery__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding: var(--ts-space-3) var(--ts-space-4) var(--ts-navbar-clearance) var(--ts-space-4);
+}
+
+.md-gallery__overline {
+    margin-bottom: var(--ts-space-3);
+}
+
+.md-gallery__top {
+    border-radius: var(--ts-radius-xl);
+}
+
+.md-gallery__top--open {
+    padding: var(--ts-space-2);
+    background-color: var(--ts-glass-panel);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-glass-over-edge);
+}
+
+.md-gallery__line {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.md-gallery__views {
+    flex-shrink: 1;
+    margin-right: var(--ts-space-3);
+}
+
+.md-gallery__field {
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.md-gallery__grid {
+    margin-top: var(--ts-space-3);
+}
+
+.md-gallery__row {
+    flex-direction: row;
+    margin-bottom: var(--ts-space-2);
+}
+
+.md-gallery__column {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-left: var(--ts-space-2);
+}
+
+.md-gallery__column > .md-tile {
+    flex-grow: 0;
+    flex-basis: auto;
+}
+
+.md-gallery__row > .md-gallery__tile--next,
+.md-gallery__hole {
+    margin-left: var(--ts-space-2);
+}
+
+.md-gallery__column > .md-gallery__tile--next {
+    margin-top: var(--ts-space-2);
+}
+
+.md-gallery__hole {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.md-gallery__soon {
+    align-items: center;
+    padding: var(--ts-space-6) var(--ts-space-4);
+}
+
+.md-gallery__soon > .ts-type {
+    -unity-text-align: middle-center;
+    margin-top: var(--ts-space-3);
+}
+
+/* the panel's body (GalleryFilterBar): its rows, then the foot (the order button, N shown, the close chevron) */
+.md-filters {
+    margin-top: var(--ts-space-2);
+}
+
+.md-filters__foot {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--ts-space-2);
+}
+
+.md-filters__shown {
+    flex-grow: 1;
+    margin: 0 var(--ts-space-3);
+}
+
+/* the moment's second line: its zoom stops in one row */
+.md-filters__moment {
+    flex-direction: row;
+    justify-content: space-between;
+}

@@ -39,10 +39,13 @@ namespace TileStories.Media
             if (kind == MediaRecordKinds.Animation) slots[0] = new Slot(Animate);
             else if ((kind == MediaRecordKinds.Picture || kind == MediaRecordKinds.Model) && animationsOver > 0) slots[0] = new Slot(Animate, animationsOver);
             if (kind != MediaRecordKinds.Panorama) slots[1] = new Slot(Compose);
-            if (!string.IsNullOrEmpty(record.world?.verb)) slots[2] = new Slot(OnTheWall);
+            if (HasWallPlace(record)) slots[2] = new Slot(OnTheWall);
             slots[3] = new Slot(kind == MediaRecordKinds.Panorama ? StepIn : Full);
             return slots;
         }
+
+        // The record says where it goes in the world (the one reader: this bar, the gallery's gold dots and its "N on the wall")
+        public static bool HasWallPlace(MediaRecord record) => !string.IsNullOrEmpty(record?.world?.verb);
 
         // How many animations play over `record`: the animation records whose base is its id (base.m, with or without «m:»)
         public static int AnimationsOver(IEnumerable<MediaRecord> records, MediaRecord record)

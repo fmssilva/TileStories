@@ -8,7 +8,8 @@ namespace TileStories.Card
 {
     // The card's Navigation Bar: its action items (the Guide, DC-43) and its groups bound onto the kit's TsNavBar as it is (DC-97). The
     // first action is the bar's lit item, its face the App tab's Avatar button (S) dressed with the guide's mascot; a tap on it runs its
-    // action, a tap on a group jumps to the group's first block.
+    // action, a tap on a group jumps to the group's first block, unless GroupIntercept takes it (a page over the blocks: Media's gallery
+    // for the Media family, U-MD4b), the group then lit.
     public sealed class NavBarView : INavElementView
     {
         public const string ElementKey = "nav_bar";
@@ -93,8 +94,16 @@ namespace TileStories.Card
         public bool Tap(int index)
         {
             if (index < 0 || index >= _entries.Count || _nav == null) return false;
+            if (GroupIntercept?.Invoke(_entries[index]) == true)
+            {
+                Drawing.Choose(index + _actions.Count);
+                return true;
+            }
             return _nav.JumpToBlock(_entries[index].FirstTarget, ElementKey);
         }
+
+        // The sheet's say before a group jumps: true = handled there (the group lit, no jump)
+        public System.Func<NavBarRule.Entry, bool> GroupIntercept { get; set; }
 
         // Run action item `index` (an index of Actions) for the card's place
         public bool TapAction(int index) =>

@@ -8,7 +8,7 @@ namespace TileStories.Services
     // The Badge and tag (the Lab's components/messages.js "badge"): a badge counts or names a state (accent, soft, and correct for
     // answers only: its wash, its ring and a check, F18); a count dot on the notify colour; a tag names a picture (Tags on a picture:
     // the Plate, which follows the mode, or the Dark glass; a tag on the hero's shade always takes the dark glass); Coming soon, the wall's
-    // gold at the tint wash with its sparkle (MD-489). Messages.uss.
+    // gold at the tint wash with its sparkle (MD-489). Icon: a glyph before the words (a media tile's kind, MD-676). Messages.uss.
     [UxmlElement]
     public partial class TsBadge : VisualElement
     {
@@ -20,6 +20,7 @@ namespace TileStories.Services
         private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new("check") { name = "check" };
         private string _form = "accent";
+        private string _icon = "";
 
         public TsBadge() : this("") { }
 
@@ -53,7 +54,11 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
-        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "accent"; TsParts.Modifier(this, Block, Forms, _form); _check.Key = _form == "soon" ? "sparkles" : "check"; Wash(); } }
+        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : "accent"; TsParts.Modifier(this, Block, Forms, _form); Glyph(); Wash(); } }
+
+        [UxmlAttribute] public string Icon { get => _icon; set { _icon = value ?? ""; EnableInClassList(Block + "--icon", _icon.Length > 0); Glyph(); } }
+
+        private void Glyph() => _check.Key = _icon.Length > 0 ? _icon : _form == "soon" ? "sparkles" : "check";
 
         // A tag on the dark glass (the Dark glass option, or a tag on the hero's shade)
         [UxmlAttribute] public bool Glass { get => ClassListContains(Block + "--glass"); set => EnableInClassList(Block + "--glass", value); }

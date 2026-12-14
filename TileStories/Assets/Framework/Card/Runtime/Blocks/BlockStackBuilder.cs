@@ -27,7 +27,8 @@ namespace TileStories.Card
     // Given the place's media set (AddMedia, after Build), the card adds what MediaHighlightsRule.Blocks says, as synthesized Gallery blocks (MD-142, 156):
     // the Best of (or the poor strip) in About right after Quick Facts, else right after the header (MD-669, the prints); the wow block
     // in About right after the Best of (ly_best_c2). Both are in no config and never Skipped; an Entry's Family is its kind's unless
-    // the stack names another (both in About); a wow block's key names its kind (WowKindOf).
+    // the stack names another (both in About); a wow block's key names its kind (WowKindOf). They follow the card's display (MD-676):
+    // when every authored block that can be Expandable is, they are Expandable rows too (MediaDisplayOf).
     public static class BlockStackBuilder
     {
         public enum SkipReason { UnknownKind, KindDisabled, NotForThisPoint, MissingRequired, NoCompleteRow, InvalidMedia, ExtraHeader }
@@ -149,15 +150,26 @@ namespace TileStories.Card
                 || !BlockLibraryRule.IsEnabled(settings, gallery.Key)) return;
             int at = entries.FindLastIndex(e => e.Definition.Key == BuiltInBlocks.QuickFactsKind) + 1;
             if (at == 0) at = entries.Count > 0 && entries[0].Definition.Key == BuiltInBlocks.HeaderKind ? 1 : 0;
-            entries.Insert(at, new Entry(MediaBlock(MediaMainKey), gallery, blocks.Main, synthesized: true, family: BuiltInFamilies.About));
+            string display = MediaDisplayOf(entries, gallery);
+            entries.Insert(at, new Entry(MediaBlock(MediaMainKey, display), gallery, blocks.Main, synthesized: true, family: BuiltInFamilies.About));
             if (blocks.Extra == "") return;
             // - the wow block follows the Best of in About (ly_best_c2, U-MD12c Q4)
-            entries.Insert(at + 1, new Entry(MediaBlock(MediaWowKey + "_" + blocks.Extra), gallery,
+            entries.Insert(at + 1, new Entry(MediaBlock(MediaWowKey + "_" + blocks.Extra, display), gallery,
                 BuiltInBlocks.GalleryWow, synthesized: true, family: BuiltInFamilies.About));
         }
 
-        private static BlockInstanceData MediaBlock(string key) =>
-            new() { key = key, kind = BuiltInBlocks.GalleryKind, fields = new List<BlockFieldValue>() };
+        private static BlockInstanceData MediaBlock(string key, string display) =>
+            new() { key = key, kind = BuiltInBlocks.GalleryKind, display = display, fields = new List<BlockFieldValue>() };
+
+        // The media blocks' display = the card's: Expandable when every authored block whose kind offers Expandable shows it (at least
+        // one), else the Gallery kind's own default
+        public static string MediaDisplayOf(IReadOnlyList<Entry> entries, BlockKindDefinition gallery)
+        {
+            var offering = entries.Where(e => !e.Synthesized && e.Definition?.DisplayModes != null
+                && e.Definition.DisplayModes.Contains(CardOptions.DisplayExpandable) && !e.Definition.IsFooter(e.Variant)).ToList();
+            bool all = offering.Count > 0 && offering.All(e => BlockDisplayRule.Resolve(e.Definition, e.Instance?.display) == CardOptions.DisplayExpandable);
+            return all ? CardOptions.DisplayExpandable : BlockDisplayRule.Resolve(gallery, "");
+        }
 
         public static string WowKindOf(BlockInstanceData instance) =>
             instance?.key != null && instance.key.StartsWith(MediaWowKey + "_") ? instance.key.Substring(MediaWowKey.Length + 1) : "";

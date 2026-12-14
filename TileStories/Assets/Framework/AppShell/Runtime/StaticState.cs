@@ -92,6 +92,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppUnprompted), AppUnprompted.ResetStaticState, "Host"),
             // - the item page's mount, the main screen's "a page covers it" read and the floating video (one per visit, set when they open)
             new Entry(typeof(MediaPageMount), MediaPageMount.ResetStaticState, "Current"),
+            new Entry(typeof(MediaGalleryMount), MediaGalleryMount.ResetStaticState, "Current"),
             new Entry(typeof(MainScreenHost), MainScreenHost.ResetStaticState, "PageOver"),
             new Entry(typeof(TileStories.Media.FloatingVideo), TileStories.Media.FloatingVideo.ResetStaticState, "Current"),
             // - the Editor's voice stand-in and a warn-once flag

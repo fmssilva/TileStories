@@ -2,5 +2,13 @@
   "format": "media",
   "version": 1,
   "id": "m_lamp_1",
-  "file": "images/paco_after_today.jpg"
+  "file": "images/paco_after_today.jpg",
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "today"
+      ]
+    }
+  ]
 }

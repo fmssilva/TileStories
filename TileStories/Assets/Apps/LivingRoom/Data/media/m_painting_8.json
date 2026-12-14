@@ -1,0 +1,38 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_8",
+  "file": "video/lisbon_square_castle_55s.mp4",
+  "kind": "video",
+  "name": "The square today, on film",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The square today"
+    },
+    {
+      "key": "en|fun",
+      "value": "The square today"
+    },
+    {
+      "key": "pt|expert",
+      "value": "A praça hoje"
+    },
+    {
+      "key": "pt|fun",
+      "value": "A praça hoje"
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "today"
+      ]
+    }
+  ],
+  "length": 55.0,
+  "picture": [
+    "video/lisbon_square_castle_poster.jpg"
+  ]
+}

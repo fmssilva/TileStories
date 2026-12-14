@@ -1,4 +1,4 @@
-// U-MD12c prints (Explicit): Best of, motion, wow, captions; TestEvidence/U-MD12c/<id>.png.
+// Best of prints (Explicit; U-MD12c, MD-676 in U-MD4b): Best of, motion, wow, captions; TestEvidence/U-MD4b/<id>.png at x2 (390 pt on 780 px).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -20,7 +20,7 @@ namespace TileStories.Tests
     [Category("Media")]
     public class MediaBestOfPrintsTests : SearchSceneFixture
     {
-        private const string Folder = "U-MD12c", Place = "painting";
+        private const string Folder = "U-MD4b", Place = "painting";
         private MediaService Media => MediaService.Of(Session);
         private VisualElement Look => Card.Sheet.Stack.Scroll.Q(className: GalleryMediaLook.Block);
         private PlaceMediaSet _before;
@@ -78,7 +78,7 @@ namespace TileStories.Tests
         {
             yield return Frames(4);
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
             try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
@@ -185,7 +185,7 @@ namespace TileStories.Tests
             }
         }
 
-        // MD-602: four highlights split the column's second slot in two (no print: MD-602)
+        // MD-676: four starred highlights still give 3 tiles (1 big + 2)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_FourHighlights()
         {
@@ -212,6 +212,9 @@ namespace TileStories.Tests
                 {
                     yield return HoldAt(s);
                     yield return Print(id);
+                    var at = LookOf(BuiltInBlocks.GalleryBestOf);
+                    Debug.Log("[U-MD4b] " + id + ": yaw " + Mathf.DeltaAngle(0f, at.MotionOf("m_b_model").Turntable.Yaw).ToString("0.0")
+                        + ", pan yaw " + Mathf.DeltaAngle(0f, at.MotionOf("m_b_pano").Panorama.Yaw).ToString("0.0"));
                 }
                 var look = LookOf(BuiltInBlocks.GalleryBestOf);
                 LogRect("mosaic", look.Mosaic);

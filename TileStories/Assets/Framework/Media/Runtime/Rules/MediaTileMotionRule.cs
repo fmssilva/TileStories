@@ -4,10 +4,12 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // How a Best of tile moves (MD-156, m10_b_motion), pure. A video or an animation loops (1.2.12 Autoplay); a 3D or a 360 gets the
+    // How a Best of tile moves (MD-156, 676, m10_b_motion), pure. A video or an animation loops (1.2.12 Autoplay); a 3D or a 360 gets the
     // ring demo once (1.2.12 Hand demo): the ring drags across the tile in DemoHandRule.Drag's ease and the subject follows through its
-    // own drag maths (TurntableRule at its sensitivity, PanoramaViewRule at the stage's). Reduce Motion, the row Off, or an animation
-    // with no painter yet (AnimationOverlay.Painter, U-MD9b) = Still: the cover, no ring, no «Playing» tag.
+    // own drag maths (TurntableRule at its sensitivity, PanoramaViewRule at the stage's). The subject's drag is longer than the ring's
+    // path so the turn matches the mockup (MD-676): a drag of DemoSweepDegrees / sensitivity, spread over the ring's progress in the
+    // same ease; the visitor's sensitivity never changes. Reduce Motion, the row Off, or an animation with no painter yet
+    // (AnimationOverlay.Painter, U-MD9b) = Still: the cover, no ring, no «Playing» tag.
     public static class MediaTileMotionRule
     {
         public enum Motion { Still, Loop, Ring }
@@ -16,6 +18,10 @@ namespace TileStories.Media
         public const float RingY = 0.6f;
         public static readonly Vector2 ModelFrom = new(0.25f, RingY), ModelTo = new(0.68f, RingY);
         public static readonly Vector2 PanoramaFrom = new(0.72f, RingY), PanoramaTo = new(0.33f, RingY);
+
+        // The demo's whole sweep, measured on m10_b_motion (MD-676): the 3D from one flank through its entry view (1.5 s) to the other;
+        // the 360's door from the right third to the middle, its entry view (0.21 of a 1.46 : 1 tile at the 70 degree field)
+        public const float DemoSweepDegrees = 45f, DemoPanDegrees = 22f;
 
         public static Motion Of(string kind, MediaKitSettings kit, bool reduceMotion, bool animationPainted)
         {
@@ -36,18 +42,25 @@ namespace TileStories.Media
             return (Vector2.Scale(share, size), done ? 0f : opacity, done);
         }
 
-        // The ring's travel so far in points (the drag the subject follows)
-        public static float Dragged(string kind, Vector2 size, float seconds)
+        // How far along its path the ring has dragged, 0 at the start, 1 at its end (the eased share the subject follows)
+        public static float Progress(string kind, Vector2 size, float seconds)
         {
-            var (from, _) = PathOf(kind);
-            return (RingAt(kind, size, seconds).Position - Vector2.Scale(from, size)).x;
+            var (from, to) = PathOf(kind);
+            float path = (to.x - from.x) * size.x;
+            return Mathf.Abs(path) < 1e-4f ? 0f : (RingAt(kind, size, seconds).Position.x - from.x * size.x) / path;
         }
 
-        public static TurntableState Turn(TurntableState start, float dragged) =>
-            TurntableRule.Drag(start, new Vector2(dragged, 0f), TurntableRule.DegreesPerPoint);
+        // The 3D turned by the sweep's drag at the visitor's own sensitivity, centred on its entry view: half the sweep before it at 0,
+        // half after it at 1
+        public static TurntableState Turn(TurntableState start, float progress) =>
+            TurntableRule.Drag(start, new Vector2((progress - 0.5f) * DemoSweepDegrees / TurntableRule.DegreesPerPoint, 0f), TurntableRule.DegreesPerPoint);
 
-        public static PanoramaViewState Pan(PanoramaViewState start, float dragged, float shorterSide) =>
-            PanoramaViewRule.Drag(start, new Vector2(dragged, 0f), PanoramaViewRule.DegreesPerUnit(start.Fov, shorterSide));
+        // The 360 looked round by a leftward drag at the stage's own sensitivity (the scene follows it) that ends on its entry view at 1
+        public static PanoramaViewState Pan(PanoramaViewState start, float progress, float shorterSide)
+        {
+            float perUnit = PanoramaViewRule.DegreesPerUnit(start.Fov, shorterSide);
+            return PanoramaViewRule.Drag(start, new Vector2((1f - progress) * DemoPanDegrees / perUnit, 0f), perUnit);
+        }
 
         public static (Vector2 From, Vector2 To) PathOf(string kind) =>
             kind == MediaRecordKinds.Panorama ? (PanoramaFrom, PanoramaTo) : (ModelFrom, ModelTo);

@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_3",
+  "file": "images/paco_gallery_2.jpg",
+  "name": "Opera ruins after the earthquake",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The ruins of the Ópera do Tejo after the earthquake."
+    },
+    {
+      "key": "en|fun",
+      "value": "The ruins of the Ópera do Tejo after the earthquake."
+    },
+    {
+      "key": "pt|expert",
+      "value": "As ruínas da Ópera do Tejo depois do terramoto."
+    },
+    {
+      "key": "pt|fun",
+      "value": "As ruínas da Ópera do Tejo depois do terramoto."
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "quake"
+      ]
+    }
+  ]
+}

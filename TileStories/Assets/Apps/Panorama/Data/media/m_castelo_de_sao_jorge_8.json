@@ -24,5 +24,11 @@
         "value": "A sala de azulejos"
       }
     ]
-  }
+  },
+  "when": [
+    {
+      "from": "1700",
+      "to": "1755"
+    }
+  ]
 }

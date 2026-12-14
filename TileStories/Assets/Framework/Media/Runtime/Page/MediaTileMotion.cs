@@ -129,9 +129,9 @@ namespace TileStories.Media
         {
             Seconds = Mathf.Max(0f, seconds);
             var size = Tile.Root.contentRect.size;
-            float dragged = MediaTileMotionRule.Dragged(Kind, size, Seconds);
-            if (Kind == MediaRecordKinds.Model) Turntable = MediaTileMotionRule.Turn(_turnStart, dragged);
-            else Panorama = MediaTileMotionRule.Pan(_panStart, dragged, Mathf.Min(size.x, size.y));
+            float progress = MediaTileMotionRule.Progress(Kind, size, Seconds);
+            if (Kind == MediaRecordKinds.Model) Turntable = MediaTileMotionRule.Turn(_turnStart, progress);
+            else Panorama = MediaTileMotionRule.Pan(_panStart, progress, Mathf.Min(size.x, size.y));
             var ring = MediaTileMotionRule.RingAt(Kind, size, Seconds);
             Rested = ring.Done;
             ShowRing(ring.Opacity, ring.Opacity);

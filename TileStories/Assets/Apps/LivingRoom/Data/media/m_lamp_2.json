@@ -5,5 +5,13 @@
   "file": "images/paco_before_1755.jpg",
   "then_now": {
     "now": "m_lamp_1"
-  }
+  },
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "quake"
+      ]
+    }
+  ]
 }

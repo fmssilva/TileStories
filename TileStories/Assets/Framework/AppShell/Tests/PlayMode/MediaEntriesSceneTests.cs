@@ -17,8 +17,8 @@ namespace TileStories.Tests
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
     // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll); the guide's show of a Best of
-    // record walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best of's motion (MD-156, U-MD12c):
-    // the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
+    // record (one of its 3 tiles, MD-676) walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best
+    // of's motion (MD-156, U-MD12c): the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaEntriesSceneTests : SearchSceneFixture
@@ -142,6 +142,13 @@ namespace TileStories.Tests
             Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (MediaEntryRule: SeeAll)");
             Assert.AreEqual(MediaOrigin.Kind.SeeAll, Media.Origin.Way);
             Assert.IsFalse(Card.Sheet.Takeover.IsOpen, "no lightbox any more");
+            var page = MediaGalleryMount.Current?.Page;
+            Assert.IsNotNull(page, "MD-597 (U-MD4b): the gallery page mounts");
+            Assert.IsTrue(Card.Sheet.PageShown && page.Root.worldBound.height > 0f, "...and is visible in the card");
+            Assert.AreEqual(Media.Set.Items.Count, page.Tiles.Count, "N counts all media: every record is a tile (the lightbox showed only pictures)");
+            Media.Back();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsFalse(Card.Sheet.PageShown, "Back: the card's blocks again");
         }
 
         [UnityTest]
@@ -149,10 +156,10 @@ namespace TileStories.Tests
         {
             yield return OpenCardAtTheBestOf();
             var registry = AppShowTargets.Current;
-            var nodes = registry.Resolve("poi:" + Place + "/m:m_e_square", "", out string error);
+            var nodes = registry.Resolve("poi:" + Place + "/m:m_e_procession", "", out string error);
             Assert.IsNotNull(nodes, error);
             var full = registry.Expand(nodes);
-            StringAssert.EndsWith("/b:" + BlockStackBuilder.MediaMainKey + "/m:m_e_square", full.Last().Path);
+            StringAssert.EndsWith("/b:" + BlockStackBuilder.MediaMainKey + "/m:m_e_procession", full.Last().Path);
             Assert.AreEqual(ReachKind.Link, full.Last().Reach.Kind);
             Assert.IsTrue(full.Last().Reach.Go());
             yield return CardTestInput.Settle(0.5f);
@@ -181,9 +188,8 @@ namespace TileStories.Tests
             Assert.IsTrue(model.Rested && pano.Rested, "after 3 s and the fade, both rest");
             Assert.AreEqual(DisplayStyle.None, model.Ring.resolvedStyle.display, "the ring has gone");
             Assert.AreEqual(DisplayStyle.None, model.Arc.resolvedStyle.display);
-            var size = model.Tile.Root.contentRect.size;
-            Assert.AreEqual(MediaTileMotionRule.Dragged(MediaRecordKinds.Model, size, 4f) * TurntableRule.DegreesPerPoint, model.Turntable.Yaw, 0.5f,
-                "the model rests where the ring left it (the real drag maths, never a snap back)");
+            Assert.AreEqual(MediaTileMotionRule.Turn(TurntableState.Start, 1f).Yaw, model.Turntable.Yaw, 0.5f,
+                "the model rests where the whole sweep left it (MD-676: " + MediaTileMotionRule.DemoSweepDegrees + " degrees, the real drag maths, never a snap back)");
             float rest = model.Turntable.Yaw;
             yield return For(0.6f);
             Assert.AreEqual(rest, model.Turntable.Yaw, 1e-3f, "once per card opening: no repeat");

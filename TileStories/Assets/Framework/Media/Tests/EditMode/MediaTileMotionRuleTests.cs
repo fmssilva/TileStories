@@ -6,7 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaTileMotionRule (MD-156): what moves in a Best of tile, the ring's path and fade.
+    // MediaTileMotionRule (MD-156, 676): what moves in a Best of tile, the ring's path and fade, the subject's whole sweep.
     [Category("Media")]
     public class MediaTileMotionRuleTests
     {
@@ -55,18 +55,30 @@ namespace TileStories.Editor.Tests
             Assert.Less(pan.Position.x, MediaTileMotionRule.RingAt(MediaRecordKinds.Panorama, Tile, 0f).Position.x, "the 360's ring goes left");
         }
 
+        // MD-676: the ring's path stays as built; the 3D sweeps DemoSweepDegrees from 0.0 s to 3.0 s centred on its entry view (m10_b_motion:
+        // one flank, near front at 1.5 s, the other flank; the drag is sweep / sensitivity long, the visitor's sensitivity unchanged); the
+        // 360 pans DemoPanDegrees and ends on its entry view, the scene following a leftward drag
         [Test]
-        public void TheSubject_FollowsTheRing_ThroughItsOwnDragMaths()
+        public void TheSubject_SweepsTheMockupsTurn_ThroughItsOwnDragMaths_TheRingPathUnchanged()
         {
-            float dragged = MediaTileMotionRule.Dragged(MediaRecordKinds.Model, Tile, 3f);
-            Assert.AreEqual((0.68f - 0.25f) * 150f, dragged, 1e-3f);
-            var turned = MediaTileMotionRule.Turn(TurntableState.Start, dragged);
-            Assert.AreEqual(TurntableRule.Drag(TurntableState.Start, new Vector2(dragged, 0f), TurntableRule.DegreesPerPoint).Yaw, turned.Yaw, 1e-4f);
-            Assert.AreEqual(dragged * 0.3f, turned.Yaw, 1e-3f);
-            float panned = MediaTileMotionRule.Dragged(MediaRecordKinds.Panorama, Tile, 3f);
-            Assert.Less(panned, 0f);
-            var view = MediaTileMotionRule.Pan(PanoramaViewState.Start, panned, 100f);
-            Assert.AreEqual(Mathf.Repeat(-panned * PanoramaViewState.DefaultFov / 100f, 360f), view.Yaw, 1e-3f, "the scene follows the ring");
+            Assert.AreEqual((0.25f, 0.68f, 0.72f, 0.33f), (MediaTileMotionRule.ModelFrom.x, MediaTileMotionRule.ModelTo.x,
+                MediaTileMotionRule.PanoramaFrom.x, MediaTileMotionRule.PanoramaTo.x), "the ring's path as built");
+            Assert.AreEqual(0f, MediaTileMotionRule.Progress(MediaRecordKinds.Model, Tile, 0f), 1e-4f);
+            Assert.AreEqual(0.5f, MediaTileMotionRule.Progress(MediaRecordKinds.Model, Tile, 1.5f), 1e-3f, "half way at 1.5 s (in-out ease)");
+            float done = MediaTileMotionRule.Progress(MediaRecordKinds.Model, Tile, 3f);
+            Assert.AreEqual(1f, done, 1e-4f);
+            var turned = MediaTileMotionRule.Turn(TurntableState.Start, done);
+            var first = MediaTileMotionRule.Turn(TurntableState.Start, 0f);
+            Assert.AreEqual(MediaTileMotionRule.DemoSweepDegrees, Mathf.DeltaAngle(first.Yaw, turned.Yaw), 0.5f, "45 degrees from 0.0 s to 3.0 s");
+            Assert.AreEqual(0f, Mathf.DeltaAngle(0f, MediaTileMotionRule.Turn(TurntableState.Start, 0.5f).Yaw), 1e-3f, "the entry view at 1.5 s");
+            Assert.AreEqual(0.3f, TurntableRule.DegreesPerPoint, 1e-6f, "the visitor's sensitivity is untouched");
+            Assert.AreEqual(TurntableRule.Drag(first, new Vector2(MediaTileMotionRule.DemoSweepDegrees / TurntableRule.DegreesPerPoint, 0f),
+                TurntableRule.DegreesPerPoint).Yaw, turned.Yaw, 1e-4f, "the real drag maths: a 150 pt drag");
+            Assert.AreEqual(1f, MediaTileMotionRule.Progress(MediaRecordKinds.Panorama, Tile, 3f), 1e-4f, "the 360's progress grows as its ring goes left");
+            var from = MediaTileMotionRule.Pan(PanoramaViewState.Start, 0f, 100f);
+            Assert.AreEqual(-MediaTileMotionRule.DemoPanDegrees, Mathf.DeltaAngle(0f, from.Yaw), 1e-3f, "the door at the right third at 0.0 s");
+            Assert.AreEqual(0f, Mathf.DeltaAngle(0f, MediaTileMotionRule.Pan(PanoramaViewState.Start, 1f, 100f).Yaw), 1e-3f,
+                "a leftward drag turns the view right, ending on the entry view (the door in the middle)");
         }
     }
 }

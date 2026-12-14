@@ -13,7 +13,8 @@ namespace TileStories.AppShell
     // Media's composition at boot (AppBoot): the port the domains below Media open it through (MediaPort.Resolve: a session's object →
     // its MediaService), the card's files of a place for the implicit set (MediaService.FilesOf: CardMediaFilesRule over the shared
     // block registry) and the app's show targets for links (MediaService.Targets, MD-523). The one place that names both Card and Media
-    // for this, the path's link (MediaPathLink) and the item page's mount (MediaPageMount).
+    // for this, the path's link (MediaPathLink), the item page's mount (MediaPageMount) and the gallery's mount in the card
+    // (MediaGalleryMount).
     public static class AppMediaHost
     {
         public static void Compose()
@@ -32,8 +33,11 @@ namespace TileStories.AppShell
             var media = MediaService.Of(session);
             var link = new MediaPathLink(media, router);
             if (pages == null) return link;
-            return new Both(link, new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder));
+            var page = new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
+                () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
+            if (card == null) return new Both(link, page);
+            return new Both(link, new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
+                () => WallTimeHost.Of(session)?.State)));
         }
 
         private sealed class Both : IDisposable
@@ -257,6 +261,67 @@ namespace TileStories.AppShell
             if (sheet != null) sheet.Root.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             // - and everything under the pages layer (the screens host's: only the wall and the camera behind the page)
             _hideUnder?.Invoke(on);
+        }
+    }
+
+    // Media's gallery page in the card (md-01, MD-638; U-MD4b): while the stack holds a gallery level and a card is there, its
+    // MediaGalleryPage sits in the card's page slot over the blocks (PoiCardSheetView.PageSlot: the card's head, tile strip and bar stay);
+    // an item over it keeps it under the item page (MediaPageMount covers the card), Back finds it as it was; a stack with no gallery
+    // level, or closed, takes it away. The page loads over the card's media.
+    public sealed class MediaGalleryMount : IDisposable
+    {
+        private readonly MediaService _media;
+        private readonly PoiCardHost _card;
+        private readonly Func<TimeRule> _time;
+        private readonly Func<TimeState> _clock;
+
+        public MediaGalleryPage Page { get; private set; }
+        // The mount now (one per app; tests read its page)
+        public static MediaGalleryMount Current { get; private set; }
+
+        public static void ResetStaticState() => Current = null;
+
+        public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock)
+        {
+            _media = media;
+            _card = card;
+            _time = time;
+            _clock = clock;
+            Current = this;
+            if (_media == null) return;
+            _media.Opened += Show;
+            _media.Changed += Show;
+            _media.Closed += Shut;
+        }
+
+        public void Dispose()
+        {
+            if (_media != null)
+            {
+                _media.Opened -= Show;
+                _media.Changed -= Show;
+                _media.Closed -= Shut;
+            }
+            Shut();
+            if (Current == this) Current = null;
+        }
+
+        private void Show()
+        {
+            var sheet = _card != null ? _card.Sheet : null;
+            if (sheet == null || !_media.IsOpen || !_media.Levels.Contains(MediaDepthRule.Gallery)) { Shut(); return; }
+            if (Page != null) return;
+            Page = new MediaGalleryPage(_media, _card.Media, _time, _clock);
+            sheet.PageSlot.Add(Page.Root);
+            sheet.ShowPage(true);
+        }
+
+        private void Shut()
+        {
+            if (Page == null) return;
+            Page.Dispose();
+            Page = null;
+            _card?.Sheet?.ShowPage(false);
         }
     }
 }

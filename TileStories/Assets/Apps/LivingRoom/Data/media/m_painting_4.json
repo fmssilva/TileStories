@@ -1,0 +1,33 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_painting_4",
+  "file": "images/paco_gallery_3.jpg",
+  "name": "Palace front and garden, 1687",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The palace front and its garden, drawn for a firework display in 1687."
+    },
+    {
+      "key": "en|fun",
+      "value": "The palace front and its garden, drawn for a firework display in 1687."
+    },
+    {
+      "key": "pt|expert",
+      "value": "A fachada do paço e o seu jardim, desenhados para um fogo de artifício em 1687."
+    },
+    {
+      "key": "pt|fun",
+      "value": "A fachada do paço e o seu jardim, desenhados para um fogo de artifício em 1687."
+    }
+  ],
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "c1700"
+      ]
+    }
+  ]
+}

@@ -422,6 +422,174 @@
       "where": "A 360's panel: its group and place ({0} the group, {1} this view, {2} how many; MD-331, 471).",
       "cells": [{"key": "en", "value": "{0} · {1} of {2}"}, {"key": "pt", "value": "{0} · {1} de {2}"}],
       "lab": []
+    },
+    {
+      "key": "md_tile_model",
+      "owner": "md:gallery",
+      "where": "A 3D tile's chip in the gallery (md-01).",
+      "cells": [{"key": "en", "value": "3D model"}, {"key": "pt", "value": "Modelo 3D"}],
+      "lab": []
+    },
+    {
+      "key": "md_tile_panorama",
+      "owner": "md:gallery",
+      "where": "A 360 tile's chip in the gallery (md-01).",
+      "cells": [{"key": "en", "value": "360° view"}, {"key": "pt", "value": "Vista 360°"}],
+      "lab": []
+    },
+    {
+      "key": "md_tile_timed",
+      "owner": "md:gallery",
+      "where": "A timed tile's chip: Video · 0:55 ({0} the kind, {1} its length).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_audio_line",
+      "owner": "md:gallery",
+      "where": "The audio row's kind line ({0} its length, {1} its chapters).",
+      "cells": [{"key": "en", "value": "Audio · {0} · {1} chapters"}, {"key": "pt", "value": "Áudio · {0} · {1} capítulos"}],
+      "lab": []
+    },
+    {
+      "key": "md_audio_line_short",
+      "owner": "md:gallery",
+      "where": "The audio row's kind line with no chapters ({0} its length).",
+      "cells": [{"key": "en", "value": "Audio · {0}"}, {"key": "pt", "value": "Áudio · {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_grid",
+      "owner": "md:gallery",
+      "where": "The gallery's Segmented: the grid.",
+      "cells": [{"key": "en", "value": "Grid"}, {"key": "pt", "value": "Grelha"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_timeline",
+      "owner": "md:gallery",
+      "where": "The gallery's Segmented: the timeline.",
+      "cells": [{"key": "en", "value": "Timeline"}, {"key": "pt", "value": "Cronologia"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_all",
+      "owner": "md:gallery",
+      "where": "The filter: every kind (the Field-button's lead and the rail's first).",
+      "cells": [{"key": "en", "value": "All"}, {"key": "pt", "value": "Tudo"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_lead",
+      "owner": "md:gallery",
+      "where": "The Field-button's lead: All · 12 ({0} the kind, {1} how many).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_all_time",
+      "owner": "md:gallery",
+      "where": "The dock's Field-button with no period chosen.",
+      "cells": [{"key": "en", "value": "all time"}, {"key": "pt", "value": "todas as épocas"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_dock",
+      "owner": "md:gallery",
+      "where": "The dock's Field-button words after the lead ({0} the period or all time, {1} the records on the wall).",
+      "cells": [{"key": "en", "value": "{0} · ● {1}"}, {"key": "pt", "value": "{0} · ● {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_shown",
+      "owner": "md:gallery",
+      "where": "The panel's foot: how many tiles the filter shows ({0}).",
+      "cells": [{"key": "en", "value": "{0} shown"}, {"key": "pt", "value": "{0} visíveis"}],
+      "lab": []
+    },
+    {
+      "key": "md_order_story",
+      "owner": "md:gallery",
+      "where": "The panel's order button: the author's order.",
+      "cells": [{"key": "en", "value": "Story order"}, {"key": "pt", "value": "Ordem da história"}],
+      "lab": []
+    },
+    {
+      "key": "md_order_oldest",
+      "owner": "md:gallery",
+      "where": "The panel's order button: oldest first.",
+      "cells": [{"key": "en", "value": "Oldest first"}, {"key": "pt", "value": "Mais antigas primeiro"}],
+      "lab": []
+    },
+    {
+      "key": "md_order_newest",
+      "owner": "md:gallery",
+      "where": "The panel's order button: newest first.",
+      "cells": [{"key": "en", "value": "Newest first"}, {"key": "pt", "value": "Mais recentes primeiro"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_picture",
+      "owner": "md:gallery",
+      "where": "The kinds rail: pictures.",
+      "cells": [{"key": "en", "value": "Photos"}, {"key": "pt", "value": "Fotos"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_video",
+      "owner": "md:gallery",
+      "where": "The kinds rail: videos.",
+      "cells": [{"key": "en", "value": "Videos"}, {"key": "pt", "value": "Vídeos"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_audio",
+      "owner": "md:gallery",
+      "where": "The kinds rail: audio.",
+      "cells": [{"key": "en", "value": "Audio"}, {"key": "pt", "value": "Áudio"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_model",
+      "owner": "md:gallery",
+      "where": "The kinds rail: 3D models.",
+      "cells": [{"key": "en", "value": "3D"}, {"key": "pt", "value": "3D"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_panorama",
+      "owner": "md:gallery",
+      "where": "The kinds rail: 360 views.",
+      "cells": [{"key": "en", "value": "360°"}, {"key": "pt", "value": "360°"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_animation",
+      "owner": "md:gallery",
+      "where": "The kinds rail: animations.",
+      "cells": [{"key": "en", "value": "Animations"}, {"key": "pt", "value": "Animações"}],
+      "lab": []
+    },
+    {
+      "key": "md_rail_then_now",
+      "owner": "md:gallery",
+      "where": "The kinds rail: then and now.",
+      "cells": [{"key": "en", "value": "Then & now"}, {"key": "pt", "value": "Antes e agora"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_soon",
+      "owner": "md:gallery",
+      "where": "The Timeline before it is built: Coming soon's title.",
+      "cells": [{"key": "en", "value": "The timeline is on its way"}, {"key": "pt", "value": "A cronologia vem a caminho"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_soon_line",
+      "owner": "md:gallery",
+      "where": "The Timeline's Coming soon line ({0} how many media the grid shows).",
+      "cells": [{"key": "en", "value": "Meanwhile, the grid has all {0}."}, {"key": "pt", "value": "Entretanto, a grelha tem as {0}."}],
+      "lab": []
     }
   ]
 }

@@ -315,6 +315,17 @@
     min-height: 0;
 }
 
+/* A page over the blocks (PoiCardSheetView.PageSlot, U-MD4b: Media's gallery): the stack's place and paper, under the floating chrome;
+   its top under the bars (set from the stack's landing inset) */
+.poi-card__page-slot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--ts-glass-sheet);
+}
+
 /* ---- every content block ---- */
 
 .card-block {

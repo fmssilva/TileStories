@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
@@ -75,6 +76,24 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("s1900", PeriodBarRule.Tap(chosen, GalleryFixtures.Stop("s1900")).Period.stops[0], "another one replaces it");
             Assert.AreEqual(GalleryFixtures.Quake, PeriodBarRule.Tap(chosen, GalleryFixtures.Moment("z0940")).Period.zoom, "a moment is another period");
             Assert.AreEqual("", PeriodBarRule.Tap(null, GalleryFixtures.Stop("s1755")).Kind, "no filter yet: a fresh one");
+        }
+
+        // U-MD4b: the When block's era keys = the wall's eras a record of the set fits, in the wall's order (never the set's)
+        [Test]
+        public void Eras_AreTheWallsErasARecordFits_InTheWallsOrder()
+        {
+            var time = GalleryFixtures.Time();
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                new MediaRecord { id = "a", when = { new TimeTag { stops = { "s1755" } } } },
+                new MediaRecord { id = "b", when = { new TimeTag { stops = { "s1700" } } } },
+            });
+            CollectionAssert.AreEqual(new[] { GalleryFixtures.Before, GalleryFixtures.After }, PeriodBarRule.Eras(set, time).Select(e => e.key).ToArray(),
+                "1700 is before the quake, 1755 from it: the wall's order");
+            CollectionAssert.AreEqual(new[] { GalleryFixtures.After },
+                PeriodBarRule.Eras(new MediaSet("poi:p", new List<MediaRecord> { set.Items[0] }), time).Select(e => e.key).ToArray(), "only an era a record fits");
+            Assert.IsEmpty(PeriodBarRule.Eras(new MediaSet("poi:p", new List<MediaRecord> { new MediaRecord { id = "c" } }), time), "an undated record fits no era");
+            Assert.IsEmpty(PeriodBarRule.Eras(set, null));
         }
     }
 }
