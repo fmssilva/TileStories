@@ -331,6 +331,55 @@ namespace TileStories.Tests
             _folder = Folder;
         }
 
+        // U-MD3b: the card's sheet at each stop, held sideways and on a tablet, and at Half and Full in the four looks, for the before / after
+        // RGB compare of the card's move onto the App tab's sheet engine: TestEvidence/U-MD3b/<run>/sheet-<state>[_<look>].png
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_SheetStops([Values("before1", "before2", "after1", "after2")] string run)
+        {
+            _folder = "U-MD3b/" + run;
+            foreach (var pair in new[] { "premium_light", "premium_dark", "playful_light", "playful_dark" })
+            {
+                var parts = pair.Split('_');
+                Look(parts[0], parts[1]);
+                _suffix = pair == "premium_light" ? "" : "_" + pair;
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    yield return Open();
+                    yield return Print("sheet-half");
+                    yield return Open(Painting, SheetStopRule.Stop.Full);
+                    yield return Print("sheet-full");
+                    if (pair == "premium_light")
+                    {
+                        Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 600f);
+                        yield return new WaitForSecondsRealtime(0.5f);
+                        yield return Print("sheet-full-scrolled");
+                        Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                        Sheet.SetStop(SheetStopRule.Stop.Peek);
+                        yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                        yield return CardTestInput.EffectsDone();
+                        yield return Frames(8);
+                        yield return Print("sheet-peek");
+                    }
+                    yield return Reset();
+                }
+            }
+            Look("premium", "light");
+            foreach (var f in new (int W, int H, string Name)[] { (844, 390, "phoneland"), (820, 1180, "tablet"), (1180, 820, "tabletland") })
+            {
+                using (new CardTestInput.FixedGameViewSize(f.W, f.H))
+                {
+                    _suffix = "_" + f.Name;
+                    yield return null;
+                    yield return Open();
+                    yield return Print("sheet-half");
+                    yield return Reset();
+                }
+            }
+            _suffix = "";
+            _folder = Folder;
+        }
+
         // 15.3: the card, the chat and the main panel in phone landscape and tablet portrait (Premium light)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Formats()

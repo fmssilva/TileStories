@@ -102,3 +102,13 @@
 .cg-md-panel > .cg-md-head { background-color: var(--ts-clear); padding: 0 0 var(--ts-space-2) 0; }
 .cg-cell > .cg-fx-stage { flex-grow: 0; flex-basis: auto; width: var(--ts-pill-min-width); height: var(--ts-pill-min-width); }
 .cg-narrow { width: 50%; }
+
+/* Sheet page (U-MD3b): the stages the docks stand in, the grid's two pictures, the page's controls; the md-10 head row with no plate */
+.cg-sheet-stage { overflow: hidden; margin-bottom: var(--ts-space-3); }
+.cg-sheet-line { flex-shrink: 0; flex-direction: row; align-items: flex-start; }
+.cg-sheet-shot { flex-grow: 1; flex-basis: 0; height: var(--ts-media-height); overflow: hidden; margin-right: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-sheet-controls { flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+.ts-sheet__row-layer > .cg-md-head, .ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; padding: 0; margin: 0; background-color: var(--ts-clear); }
+/* the stages span the phone's whole width, as a dock does; only the titles keep the page's sides */
+.cg-sheet-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4) 0; }
+.cg-sheet-page .cg-section > .ts-type { margin-left: var(--ts-space-4); margin-right: var(--ts-space-4); }

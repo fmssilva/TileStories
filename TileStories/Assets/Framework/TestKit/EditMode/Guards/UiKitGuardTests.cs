@@ -31,6 +31,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 16,
             // - the media parts' own token sheet (MD-343: the time bar's touch band, clear gap, names, knob, mark)
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
+            // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge)
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,

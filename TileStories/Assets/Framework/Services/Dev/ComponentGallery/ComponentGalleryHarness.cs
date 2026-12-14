@@ -17,7 +17,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -26,6 +26,9 @@ namespace TileStories.DevTools
         // pilot tablet's own portrait as a fifth
         public static readonly (string name, int w, int h)[] Formats =
             { ("phone", 390, 844), ("phone_land", 844, 390), ("tablet", 820, 1180), ("tablet_land", 1180, 820), ("pilot_tablet", 800, 1280) };
+
+        // A print's pixels per point: every gallery print is x2
+        public const float PrintScale = 2f;
 
         [SerializeField] private Page page = Page.Kit;
         [Tooltip("-1: the four looks side by side; 0-3: one look (Premium light, Premium dark, Playful light, Playful dark) full screen")]
@@ -97,7 +100,10 @@ namespace TileStories.DevTools
                     if (formats != null && Array.IndexOf(formats, fname) < 0) continue;
                     _formatClasses = ScreenFormatRule.Classes(ScreenFormatRule.Of(w, h, ScreenFormats.Defaults()));
                     var settings = Instantiate(shared);
-                    var rt = new RenderTexture(w * 2, h * 2, 24, RenderTextureFormat.ARGB32);
+                    // - x2 (U-MD3b): the format's points on twice the pixels, as a phone draws them (390 pt on 780 px)
+                    settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+                    settings.scale = PrintScale;
+                    var rt = new RenderTexture(Mathf.RoundToInt(w * PrintScale), Mathf.RoundToInt(h * PrintScale), 24, RenderTextureFormat.ARGB32);
                     settings.targetTexture = rt;
                     settings.clearColor = true;
                     doc.panelSettings = settings;

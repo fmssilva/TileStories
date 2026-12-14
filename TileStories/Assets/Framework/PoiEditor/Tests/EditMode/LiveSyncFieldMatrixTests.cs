@@ -236,7 +236,27 @@ namespace TileStories.Editor.Tests
             // _3.3 P3: the open sections' look (v6's Sections): a live Start reaches the open card's sections
             yield return CardRow("card_settings.sections", c => c.card_settings.sections.start = CardOptions.SectionStartWave);
             yield return CardRow("pois[].card", c => P(c).card.blocks.Add(new BlockInstanceData { key = "block_live_sync", kind = "show_on_wall" }));
+            // U-MD3b: the dock's heights and On the wall (4.3 by family, 3.3.6 a block's own), read live by CardDockRule on the running card's data
+            yield return DockRow("card_settings.dock", c => c.card_settings.dock.height_cm.Add(new CardDockHeight { family = FamilyOf(DockBlock(c)), cm = 7.5f }));
+            yield return DockRow("pois[].card.blocks[].dock_cm", c => DockBlock(c).dock_cm = 6.5f);
+            yield return DockRow("pois[].card.blocks[].on_wall", c => DockBlock(c).on_wall = CardDockRule.Off);
         }
+
+        // The place's first block that has a dock (Visit is screen only)
+        private static BlockInstanceData DockBlock(WallConfigData c) => P(c).card.blocks.First(b => FamilyOf(b) != BuiltInFamilies.Visit);
+
+        private static string FamilyOf(BlockInstanceData block) => BlockRegistry.Shared.TryGet(block.kind, out var kind) ? kind.Family : "";
+
+        // What the dock reads off the running wall: each of the place's blocks' height (cm) and On the wall, by CardDockRule
+        private static string DockProbe(WallSession session, MarkerView marker)
+        {
+            var settings = CardHost.Of(session).CardSettings;
+            var blocks = marker.GetComponentInParent<POIAnchor>().Data.card.blocks;
+            return string.Join(";", blocks.Select(b => CardDockRule.CmOf(settings, b, FamilyOf(b)) + "/" + CardDockRule.OnWall(b, FamilyOf(b))));
+        }
+
+        private static Row DockRow(string field, Action<WallConfigData> edit) =>
+            new Row { Field = field, Edit = edit, Setup = c => c.card_settings.dock ??= new CardDockSettings(), Probe = DockProbe, Only = "detail card" };
 
         // App > 1.1 Themes and 1.2 Design system (app/design.json): what the running app shows -- the Theme and the style it wears, a knob,
         // Reduce Motion's cut, the cues' settings, bright light's and the app-state notices' look -- read off ThemeController,
@@ -380,14 +400,9 @@ namespace TileStories.Editor.Tests
             { "time_markers.mode", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.after", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.tag", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
-            // The card's dock heights (4.3 Dock height by family; a block's own dock_cm and on_wall, 3.3.6): read by CardDockRule, drawn by
-            // the dock skin in U-MD3b; no running reader until then, then their live push joins this matrix
             // The place media set (U-MD1a data; found red before U-MD3a): no live-sync row yet, its push is for the media lead to decide
             { "pois[].media.items", "a place's own media items: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
             { "pois[].media.blocks", "a place's own media block overrides: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
-            { "card_settings.dock", "the dock heights by family: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
-            { "pois[].card.blocks[].dock_cm", "a block's own dock height: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
-            { "pois[].card.blocks[].on_wall", "a block's On the wall choice: no running reader until the dock skin (U-MD3b; CardDockRuleTests)" },
         };
 
         [Test]

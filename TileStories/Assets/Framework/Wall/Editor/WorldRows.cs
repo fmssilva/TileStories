@@ -422,12 +422,12 @@ namespace TileStories.Editor
         // What the field shows and whether it is its own: the own value when set, else the inherited one
         public static (float Shown, bool Own) Shown(float own, double inherited) => WorldCell.IsSet(own) ? (own, true) : ((float)inherited, false);
 
-        public static float Number(string label, float own, double inherited, string from, float min, float max, float step, string help)
+        public static float Number(string label, float own, double inherited, string from, float min, float max, float step, string help, float indent = 0f)
         {
             var (shown, isOwn) = Shown(own, inherited);
             float now = shown;
             // - a number field (the row's value column is narrow beside its state): typed, then snapped to the step and kept in the range
-            bool reset = Row(label, help, isOwn, N(inherited), from, w =>
+            bool reset = Row(label, help, isOwn, N(inherited), from, indent, w =>
                 now = EditorGUILayout.FloatField(new GUIContent(label, Tip(isOwn, N(inherited), from)), Mathf.Clamp(shown, min, max), GUILayout.Width(w)));
             string test = TestPick(label);
             if (test == "reset") reset = true;
@@ -438,7 +438,7 @@ namespace TileStories.Editor
             return Mathf.Clamp(now, min, max);
         }
 
-        public static string Choice(string label, string own, string inherited, string from, string[] keys, string[] names, string help)
+        public static string Choice(string label, string own, string inherited, string from, string[] keys, string[] names, string help, float indent = 0f)
         {
             bool isOwn = WorldCell.IsSet(own) && Array.IndexOf(keys, own) >= 0;
             string shown = isOwn ? own : inherited;
@@ -447,7 +447,7 @@ namespace TileStories.Editor
             string[] labels = i < 0 ? new[] { "(" + inheritedName + ")" }.Concat(names).ToArray() : names;
             int at = i < 0 ? 0 : i;
             int picked = at;
-            bool reset = Row(label, help, isOwn, inheritedName, from, w =>
+            bool reset = Row(label, help, isOwn, inheritedName, from, indent, w =>
                 picked = EditorGUILayout.Popup(new GUIContent(label, Tip(isOwn, inheritedName, from)), at, labels.Select(l => new GUIContent(l)).ToArray(), GUILayout.Width(w)));
             string test = TestPick(label);
             if (test == "reset") reset = true;
@@ -459,11 +459,11 @@ namespace TileStories.Editor
         }
 
         // One row: the control (greyed while inherited), then the state: "inherits" or "Own · Reset"; true when Reset was clicked
-        private static bool Row(string label, string help, bool own, string inherited, string from, Action<float> control)
+        private static bool Row(string label, string help, bool own, string inherited, string from, float indent, Action<float> control)
         {
-            POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _);
+            POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _, indent);
             bool reset = false;
-            using (new POIEditorToolWindow.FieldLabelWidthCompensationScope(0f))
+            using (new POIEditorToolWindow.FieldLabelWidthCompensationScope(indent))
             {
                 float w = Mathf.Max(80f, (string.IsNullOrEmpty(help) ? rowWidth : rowWidth - 36f) - StateWidth);
                 // - the value keeps at least 45 % of the control (a part whose index names are long widens its label column)

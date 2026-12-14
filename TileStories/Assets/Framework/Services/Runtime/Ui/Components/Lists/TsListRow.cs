@@ -128,6 +128,8 @@ namespace TileStories.Services
             if (_progress != null) _progress.BringToFront();
         }
 
+        public const string EndDiscClass = "ts-row__end--disc";
+
         // The part at the row's end (a switch, a chip, a value); null removes it
         public VisualElement Trailing
         {
@@ -135,8 +137,13 @@ namespace TileStories.Services
             set
             {
                 _trailing?.RemoveFromHierarchy();
+                _trailing?.RemoveFromClassList(EndDiscClass);
                 _trailing = value;
-                if (value != null) { value.AddToClassList(Block + "__end"); Add(value); }
+                if (value == null) return;
+                value.AddToClassList(Block + "__end");
+                // - a disc at the end (MD-342, 393): 8 pt inside the row's content edge, one column with every row's and the dock head's
+                value.EnableInClassList(EndDiscClass, value is TsIconButton);
+                Add(value);
             }
         }
     }

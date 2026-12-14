@@ -2860,6 +2860,18 @@
           }
          ],
          "default": "Glass: Off; Balloons: Brush"
+        },
+        {
+         "id": "app.design-system.ui-components.sheet-free-height",
+         "name": "Sheet › Free height",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "U-MD3b",
+         "mark": "new (U-MD3b)",
+         "help": "Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt.",
+         "note": "Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.",
+         "unity": "TsSheet (dock) + SheetMotion, SheetDrag (Services/Ui/Components/Surfaces)"
         }
        ]
       },
@@ -2996,7 +3008,7 @@
        "help": "A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).",
        "block": "M2.1",
        "shown": "planned",
-       "unity": "one UXML per template with named zones + PageTemplate (ScriptableObject: zone -> component, effects)",
+       "unity": "PageView Sheet page + Item page (Services/Runtime/Ui/Screens), TsSheet",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
         "node": "1.2.8"
@@ -3052,6 +3064,18 @@
           }
          ],
          "default": "bottom"
+        },
+        {
+         "id": "app.design-system.templates.sheet-page",
+         "name": "Sheet page",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "block": "U-MD3b",
+         "mark": "new (U-MD3b)",
+         "help": "Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen || Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head; in the world the head stays on top and the row and the content ride the dock at the foot. Thin head only.",
+         "note": "Decided MD-226, MD-257, MD-264, MD-278, MD-337. With no world host yet (U-MD10) the disc shows the page on the wall the card's way (MD-599).",
+         "unity": "PageView (sheetPage: SheetHead, HeadRow, Dock, Place, TogglePlace) + PagePlaceRule"
         }
        ]
       },
@@ -11671,6 +11695,30 @@
           "group": "9.4",
           "severity": "warn"
          }
+        },
+        {
+         "id": "places.a-poi.card.block-dock-height",
+         "name": "Dock height (cm)",
+         "kind": "row",
+         "status": "decided",
+         "part": "mcard",
+         "block": "U-MD3b",
+         "mark": "new (U-MD3b)",
+         "data": "pois[].card.blocks[].dock_cm",
+         "help": "How high the dock opens for this block, in cm (2-10). Empty = its family's (4.3 Dock height by family, else the framework's). Visit blocks have none.",
+         "note": "Decided MD-194, MD-399. Live: CardDockRule on the running card (PoiCardSheetView.DockCmOf)."
+        },
+        {
+         "id": "places.a-poi.card.block-on-the-wall",
+         "name": "On the wall",
+         "kind": "row",
+         "status": "decided",
+         "part": "mcard",
+         "block": "U-MD3b",
+         "mark": "new (U-MD3b)",
+         "data": "pois[].card.blocks[].on_wall",
+         "help": "Whether this block can go on the wall (the page's Screen || Wall disc): On or Off; empty = its family's (on). Visit reads Screen only.",
+         "note": "Decided MD-194, MD-399. Live: CardDockRule on the running card (PoiCardSheetView.MayGoOnWall)."
         }
        ]
       },
@@ -20114,9 +20162,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 956,
+  "rows": 960,
   "rowsAddedFromLog": 96,
-  "decided": 852,
+  "decided": 856,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

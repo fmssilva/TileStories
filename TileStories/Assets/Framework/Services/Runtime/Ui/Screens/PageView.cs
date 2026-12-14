@@ -9,7 +9,11 @@ namespace TileStories.Services
     // page's name over the app's path, Back), the page area its client draws into, "Your path history" under the head, and a media scope of
     // its own (closing gives every file back). On the app's path when its client names the page's address: Back is the router's one line
     // back, Close ends the path (NB-71), a close the router did not ask for takes the page's lines off the path and returns it to the base under
-    // the page (`baseAddress`). Without a router (dev scenes, Edit Mode) Back just closes. Plain C#: built into the layer it is handed.
+    // the page (`baseAddress`). Without a router (dev scenes, Edit Mode) Back just closes. The Sheet page form (1.2.8, MD-226, 257, 264): the
+    // head on the Panel bar Opaque (MD-482) with the Screen || Wall disc (MD-278, PagePlaceRule), one head row (the page's filters or controls)
+    // and the content; on the screen the row sits flush under the head (MD-337), in the world the head stays on top and the row and content
+    // ride a dock (TsSheet) at the foot. With no world to stand in the disc asks the host to show the page on the wall (ShowOnWallAsked,
+    // MD-599: the card's show on wall). Plain C#: built into the layer it is handed.
     public sealed class PageView
     {
         public VisualElement Root { get; }
@@ -29,6 +33,20 @@ namespace TileStories.Services
         // The app's path this page's lines are on; null = off the path (Back closes)
         public Func<IScreenRouter> PathRouter { get; set; }
 
+        // The Sheet page form's parts (null on the item page): its Panel bar, the head row its client fills, the dock of the World place
+        public TsPanelBar SheetHead { get; }
+        public VisualElement HeadRow { get; }
+        public TsSheet Dock { get; }
+        public bool IsSheetPage => SheetHead != null;
+        // Where the Sheet page stands (MD-226): the screen, or the world with its content in the dock
+        public PagePlace Place { get; private set; } = PagePlaceRule.Default;
+        // Whether this page may go on the wall (the block's On the wall, CardDockRule.OnWall) and whether a world host stands ready (none
+        // until U-MD10: false)
+        public Func<bool> MayGoOnWall { get; set; } = () => true;
+        public Func<bool> WorldAvailable { get; set; } = () => false;
+
+        // The disc with no world to go to: the host shows the page on the wall its own way (the card's show on wall)
+        public event Action ShowOnWallAsked;
         // Close with no router (dev scenes, Edit Mode): the page closed, its host is asked to close too
         public event Action CloseAllRequested;
         // The page is closing: its client lets go of what it built around the page (after the page's files went back)
@@ -39,13 +57,30 @@ namespace TileStories.Services
         private Func<string> _address;
         private string _base = "";
 
-        public PageView(VisualElement layer, string rootName, string pageName)
+        public const string SheetClass = "ts-pageview--sheet", RowClass = "ts-pageview__row", PageClass = "ts-pageview__page", WorldClass = "ts-pageview--world";
+
+        // `sheetPage`: the Sheet page form (its head on the Panel bar Opaque with the place disc, the head row, the dock)
+        public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false)
         {
             Root = new VisualElement { name = rootName };
-            Bar = new PageTopBar(EndPath, GoBack, OpenList);
+            Bar = sheetPage ? new PageTopBar(EndPath, GoBack, OpenList, TogglePlace) : new PageTopBar(EndPath, GoBack, OpenList);
             Page = new VisualElement { name = pageName };
-            Root.Add(Bar);
-            Root.Add(Page);
+            if (sheetPage)
+            {
+                Root.AddToClassList(SheetClass);
+                Page.AddToClassList(PageClass);
+                SheetHead = new TsPanelBar(Bar, TsPanelBar.Opaque, TsPanelBar.Top) { name = rootName + "-head" };
+                HeadRow = new VisualElement { name = rootName + "-row" };
+                HeadRow.AddToClassList(RowClass);
+                Dock = new TsSheet(true) { name = rootName + "-dock" };
+                Root.Add(SheetHead);
+                SetPlace(PagePlace.Screen);
+            }
+            else
+            {
+                Root.Add(Bar);
+                Root.Add(Page);
+            }
             layer.Add(Root);
             Root.style.display = DisplayStyle.None;
         }
@@ -123,6 +158,41 @@ namespace TileStories.Services
             Syncing = true;
             try { router.ReturnTo(_base); }
             finally { Syncing = false; }
+        }
+
+        // Stand the Sheet page on the screen (head, row flush under it, content) or in the world (head on top, the dock at the foot holding
+        // the row and the content); the disc shows the other place's glyph
+        public void SetPlace(PagePlace place)
+        {
+            if (!IsSheetPage) return;
+            Place = place;
+            bool world = place == PagePlace.World;
+            Root.EnableInClassList(WorldClass, world);
+            Bar.Where.Icon = world ? "toScreen" : "onWall";
+            HeadRow.RemoveFromHierarchy();
+            Page.RemoveFromHierarchy();
+            Dock.RemoveFromHierarchy();
+            if (world)
+            {
+                Dock.FilterRow.Add(HeadRow);
+                Dock.Add(Page);
+                Dock.Head = DockHead.FilterRow;
+                Root.Add(Dock);
+            }
+            else
+            {
+                Root.Add(HeadRow);
+                Root.Add(Page);
+            }
+        }
+
+        // The disc (MD-278): the other place when it can be reached (PagePlaceRule); no world to stand in = the host's show on wall
+        public void TogglePlace()
+        {
+            bool world = WorldAvailable();
+            var to = PagePlaceRule.Toggle(Place, MayGoOnWall(), world);
+            if (to == Place && Place == PagePlace.Screen && !world && MayGoOnWall()) ShowOnWallAsked?.Invoke();
+            else SetPlace(to);
         }
 
         private void LeavePage()

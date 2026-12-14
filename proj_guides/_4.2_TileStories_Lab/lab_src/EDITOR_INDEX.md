@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 956 rows (852 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 960 rows (856 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -511,6 +511,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Segmented › Size (read only) | decided |  | `ap:comp` | Read only: Regular · Compact. Compact is one 40 pt pill row, each segment as wide as its words, words in every look; it never becomes a list; the chosen segment is the look's own (a raised thumb in Premium, the accent in Playful) with no hand stroke. |
 | Effects (pick) | decided | `D.app.components.<component>.<effect>` | `ap:comp` | In each component: Button (Press motion, Press sound, Press haptic, Entrance), Chip (Press motion), Switch (Press haptic), Panel, Sheet, Dialog, Toast and banner (Entrance), List and row, Choice (Entrance): From the style, a preset of the role, or + New… (a copy in 1.2.5); a set value shows ↺. *default "From the style (1.2.9)".* |
 | Type roles › Highlight | decided | `D.app.components.type.highlight` | `ap:comp` | Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import). *cell theme-mode; options Off · Brush; default "Glass: Off; Balloons: Brush".* |
+| Sheet › Free height (read only) | decided |  | `ap:comp` | Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt. *Note: Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.* |
 
 ##### 1.2.7 · Panels [D]
 
@@ -553,13 +554,14 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** planned
 - **Parts, in order:** `ap:tpl` Page templates (M2.1)
-- **Unity:** one UXML per template with named zones + PageTemplate (ScriptableObject: zone -> component, effects)
+- **Unity:** PageView Sheet page + Item page (Services/Runtime/Ui/Screens), TsSheet
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Templates (list) | decided | `D.app.templates` | `ap:tpl` | Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen: each its name, every zone On or Off with its part, its entry, page open and close, hero parallax, list entry, and the pages that use it; + New template. |
 | Item page › Item bar | decided | `design.json › templates.item_page.item_bar` | `ap:tpl` | Where the item page's Item bar stands: Bottom (in the card bar's place, the default), Top, or Arrows only (‹ n of 12 › without thumbnails). One place for every item page (Media, Stories, Games). *options Bottom · Top · Arrows only; default "bottom".* *Note: Decided MD-247, MD-304. Unity: TsItemBar (Services/Ui/Components/Page); the setting is read when the item page is built (U-MD6b part 2).* |
+| Sheet page (read only) | decided |  | `ap:tpl` | Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen \|\| Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head; in the world the head stays on top and the row and the content ride the dock at the foot. Thin head only. *Note: Decided MD-226, MD-257, MD-264, MD-278, MD-337. With no world host yet (U-MD10) the disc shows the page on the wall the card's way (MD-599).* |
 
 ##### 1.2.10 · Materials [D]
 
@@ -1672,6 +1674,8 @@ One foldout per block, its content in place. Each block's and row's words are ce
 | A Knowledge Check's picks | later · M12 |  | `mcard` | From its place's bank or the wall's (3.3.7, 3.1.6). |
 | The Sources block | later · M12 |  | `mcard` | The place's sources on the card. |
 | The card's warnings (read only) | decided |  | `mcard` | Passive: what is missing on this card. *Publish 9.4 (warn).* |
+| Dock height (cm) | decided | `pois[].card.blocks[].dock_cm` | `mcard` | How high the dock opens for this block, in cm (2-10). Empty = its family's (4.3 Dock height by family, else the framework's). Visit blocks have none. *Note: Decided MD-194, MD-399. Live: CardDockRule on the running card (PoiCardSheetView.DockCmOf).* |
+| On the wall | decided | `pois[].card.blocks[].on_wall` | `mcard` | Whether this block can go on the wall (the page's Screen \|\| Wall disc): On or Off; empty = its family's (on). Visit reads Screen only. *Note: Decided MD-194, MD-399. Live: CardDockRule on the running card (PoiCardSheetView.MayGoOnWall).* |
 
 ##### 3.3.7 · Guide script [I]
 

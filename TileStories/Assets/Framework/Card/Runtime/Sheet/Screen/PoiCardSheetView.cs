@@ -12,8 +12,9 @@ namespace TileStories.Card
     // The card's bottom sheet (_3.1 section 4): a clear grab strip at its top (no grabber bar, WP-112), the close X, the pinned header and
     // the scrolling block stack. It rests at a stop (peek / half / full, SheetStopRule), follows a vertical drag on the
     // grab strip or the header, and on release snaps -- or asks to close (CloseRequested) when pulled away. The X
-    // asks the same. The sheet's HEIGHT is its state (the ScrollView's viewport is exactly what is visible),
-    // animated by a USS transition. Plain C#: built into the parent it is handed; PoiCard.uss styles it.
+    // asks the same. The sheet's HEIGHT is its state (the ScrollView's viewport is exactly what is visible), held by the App tab's
+    // sheet engine (SheetMotion, one sheet) on the card's own surface, animated by a USS transition. Plain C#: built into the parent
+    // it is handed; PoiCard.uss styles it.
     public sealed class PoiCardSheetView : IBlockHost
     {
         // Full-area layer the sheet sits at the bottom of (its height is what the stops divide)
@@ -71,8 +72,14 @@ namespace TileStories.Card
         // The row just above the sheet's top-right edge at every stop (_3.2 step 9): the placed-model chip and the Floating Button element;
         // a layer between the sheet and the menu layer
         public FloatingSlot Floating { get; }
-        // The vertical drag on the grab strip, the header and the top strip: the height follows the finger, the release snaps or closes
-        public SheetDrag Drag { get; }
+        // The sheet's height, stops and drag: the App tab's sheet engine (one sheet, MD-311) on this card's own surface; its stops stay the
+        // card's (free height off): the grab strip, the header and the top strip drag it, the release snaps or closes
+        public SheetMotion Motion { get; }
+        public SheetDrag Drag => Motion.Drag;
+        public const string DraggingClass = "poi-card--dragging";
+        // A vertical drag on the top navigation strip moves the sheet like one on the header (its sideways drags are the strip's own)
+        private readonly SwipeGrab _stripDrag;
+        private float _stripDragStartY;
         // The floating Guide button at the sheet's bottom left where the card shows no bar (DC-44, CardFlowRule.GuideFloats)
         public CardGuideButton Guide { get; }
         // The host's say whether the floating Guide may show at all (4.6 > The Guide button on a Half card: Floating | Hidden; DC-50)
@@ -123,19 +130,25 @@ namespace TileStories.Card
         // Raised when the sheet comes to rest at another stop (Dismissed when it closes)
         public event Action<SheetStopRule.Stop> StopChanged;
 
-        public SheetStopRule.Stop Stop { get; private set; } = SheetStopRule.Stop.Dismissed;
+        public SheetStopRule.Stop Stop => Motion.Stop;
         // The card's box in the screen's format (LY-08..12, CardBoxRule): the layer is that box, so the sheet, the guide's strip and options
         // and the menus all stay inside it
         public CardBoxRule.Box Box { get; private set; } = CardBoxRule.Of(null, 0f, 0f);
         public const string SideClass = "poi-card--side", ColumnClass = "poi-card--column", CompactClass = "poi-card--compact";
         // The room a tablet held up keeps above the card's Full stop for the top row (LY-18; the main screen hands it in, pt from the top)
         public Func<float> TopReserve { get; set; }
-        public SheetStopRule.Stops Stops { get; private set; }
+        public SheetStopRule.Stops Stops => Motion.Stops;
         // IBlockHost: the full stop's height (what a preview's cap is a share of)
         public float FullHeight => Stops.Full;
         public bool IsOpen => Stop != SheetStopRule.Stop.Dismissed;
+
+        // The dock's read of a block of the shown card (MD-191, 194, 399): its height in cm and whether it may go on the wall, by CardDockRule
+        // over the card's running data (a live 4.3 or 3.3.6 edit rebinds the card and is read at once). The card on the screen keeps its own
+        // stops; the Sheet page's disc and the world's dock read these. -1 / false for a block the card does not show
+        public float DockCmOf(string blockKey) => EntryOf(blockKey) is { } e ? CardDockRule.CmOf(_context?.Settings, e.Instance, e.Definition?.Family) : -1f;
+        public bool MayGoOnWall(string blockKey) => EntryOf(blockKey) is { } e && CardDockRule.OnWall(e.Instance, e.Definition?.Family);
         // The height the sheet is set to (it animates there); a drag writes it directly
-        public float TargetHeight { get; private set; }
+        public float TargetHeight => Motion.TargetHeight;
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-sheet-top-gap");
         private static readonly CustomStyleProperty<float> HeroMinProperty = new("--ts-hero-min-height");
@@ -181,6 +194,7 @@ namespace TileStories.Card
             Root.AddToClassList("ts-card");
             Root.AddToClassList("ts-theme-default");
             Root.AddToClassList("poi-card");
+            Motion = new SheetMotion(Root, DraggingClass) { Available = () => Layer.layout.height };
 
             // - WP-112: no grabber bar; the strip stays a clear finger-sized drag target at the top
             Handle = new VisualElement { name = "poi-card-handle" };
@@ -275,7 +289,21 @@ namespace TileStories.Card
             Floating.InsertUnder(Overlay);
             parent.Add(Layer);
 
-            Drag = new SheetDrag(this);
+            // - the grabber and the header take the finger at touch-down; the top strip only once a move is clearly vertical (a tap still
+            //   reaches a tab, a sideways drag the strip)
+            Drag.Enabled = () => IsOpen;
+            Drag.TakeFrom(Handle);
+            Drag.TakeFrom(Stack.HeaderSlot);
+            Motion.Released += (stop, _) =>
+            {
+                if (stop == SheetStopRule.Stop.Dismissed) RequestClose();
+                else SetStop(stop);
+            };
+            _stripDrag = new SwipeGrab(Slots.Top, SwipeGrabRule.ClaimsVertical);
+            _stripDrag.Claimed += start => { _stripDragStartY = start.y; Drag.Begin(start.y); };
+            _stripDrag.Moved += travel => Drag.To(_stripDragStartY + travel.y);
+            _stripDrag.Released += _ => Drag.End();
+            _stripDrag.Cancelled += Drag.End;
             // - the box follows the screen's format and size (a turn of the phone moves it)
             parent.RegisterCallback<GeometryChangedEvent>(_ => PlaceBox());
             Layer.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.FormatChanged -= PlaceBox; ThemeController.FormatChanged += PlaceBox; PlaceBox(); });
@@ -602,8 +630,8 @@ namespace TileStories.Card
             Chrome?.Unbind();
             Stack.UnbindAll();
             SetStopState(SheetStopRule.Stop.Dismissed);
-            Drag?.Forget();
-            ApplyHeight(0f);
+            Drag.Forget();
+            Motion.ApplyHeight(0f);
             Root.style.display = DisplayStyle.None;
         }
 
@@ -757,7 +785,7 @@ namespace TileStories.Card
         {
             stop = CardBoxRule.StopFor(Box, stop);
             if (stop == Stop) return;
-            Stop = stop;
+            Motion.SetStop(stop);
             // - the bar carries the title at Peek, the hero at the top of Half and Full
             Stack.UpdateBarTitle();
             Chrome?.Apply();
@@ -784,8 +812,8 @@ namespace TileStories.Card
             }
             // - held sideways: the side sheet at full height, one stop (Half is Full)
             if (Box.OneStop) topGap = 0f;
-            Stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, topGap);
-            if (Box.OneStop) Stops = new SheetStopRule.Stops(Stops.Peek, Stops.Full, Stops.Full);
+            var stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, topGap);
+            Motion.SetStops(Box.OneStop ? new SheetStopRule.Stops(stops.Peek, stops.Full, stops.Full) : stops);
             // - the hero fills Full's view under the bar, its words at its foot: it follows the stops, never feeds them
             // - the content starts under the floating bars; a jump lands a block under the bars, the strip AND the Top Band's whole fade (_3.3
             //   P3a review e: a section's Start lands whole, never dissolved in the band) -- each foot measured from the stack's own top (the
@@ -801,7 +829,7 @@ namespace TileStories.Card
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
             KeepReadingPlace(hero);
             Stack.HeaderView?.SetHeroLayout(hero, HeroRule.WordsBottom(hero, HeroRule.VisibleAt(Stops, Stop), barClear), Stack.TopInset);
-            if (IsOpen && !Drag.IsDragging) ApplyHeight(Stops.HeightOf(Stop));
+            if (IsOpen && !Drag.IsDragging) Motion.ApplyHeight(Stops.HeightOf(Stop));
             // - the chrome's room is the stop's height: new stops can give it room, or take it
             Chrome?.Apply();
             UpdateBarOverHero();
@@ -859,17 +887,17 @@ namespace TileStories.Card
         }
 
         // A style length written only when it changes (a write inside GeometryChanged would loop)
+        private BlockStackBuilder.Entry? EntryOf(string blockKey)
+        {
+            if (_entries == null || string.IsNullOrEmpty(blockKey)) return null;
+            foreach (var e in _entries) if (e.Instance?.key == blockKey) return e;
+            return null;
+        }
+
         private static void Offset(StyleLength now, StyleLength value, Action<StyleLength> set)
         {
             if (now.keyword == value.keyword && (value.keyword != StyleKeyword.Undefined || Mathf.Approximately(now.value.value, value.value.value))) return;
             set(value);
-        }
-
-        // Set the sheet's height (a rest stop, or the finger's height during a drag -- SheetDrag)
-        internal void ApplyHeight(float height)
-        {
-            TargetHeight = height;
-            Root.style.height = height;
         }
 
         private void OnCustomStyle(CustomStyleResolvedEvent evt)

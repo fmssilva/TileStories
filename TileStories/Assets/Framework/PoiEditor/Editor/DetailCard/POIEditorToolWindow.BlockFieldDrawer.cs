@@ -46,6 +46,8 @@ namespace TileStories.Editor
             // - the frame's variant is every block's, not a field of its kind: the first row of an open block
             block.emphasis = DrawPopupField("Emphasis", BlockFrame.EmphasisOf(block.emphasis), CardOptions.Emphases, CardOptions.EmphasisLabels,
                 CardBlockEmphasisHelp, IndentLevel1);
+            // - the dock's two rows of every block (3.3.6, MD-399): its own height and On the wall, empty = its family's
+            CardDockRows.DrawBlockRows(_config.card_settings, block, definition?.Family, IndentLevel1);
             bool composes = BlockSurfaces.Composes(definition);
             foreach (var field in definition.Fields)
             {

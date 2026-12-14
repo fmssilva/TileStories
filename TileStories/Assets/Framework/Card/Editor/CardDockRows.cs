@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -11,7 +12,8 @@ namespace TileStories.Editor
     // The card's dock heights by family: one line per family, by its name, the number in centimetres. An empty cell inherits the
     // framework's (greyed, "inherits"); a value of its own shows "Own · Reset" and is the only thing written (card.json > dock.height_cm,
     // one entry per changed family); Reset takes the entry out. Visit is screen only: it has no dock height. A block's own height and its
-    // On the wall choice are a place's card block (3.3.6, with U-MD3b). One inherit helper for every number (Inherit, as the world container).
+    // On the wall choice are a place's card block (3.3.6: DrawBlockRows, under its Emphasis): empty inherits its family's. One inherit helper
+    // for every number and choice (Inherit, as the world container).
     public static class CardDockRows
     {
         public const string DockRow = "card.blocks.dock-height-by-family";
@@ -42,6 +44,29 @@ namespace TileStories.Editor
                 float asked = WorldCell.IsSet(now) ? now : -1f;
                 if (!Mathf.Approximately(asked, own)) SetChange(changes, family.Key, asked);
             }
+        }
+
+        public const string BlockHeightRow = "Dock height (cm)", BlockOnWallRow = "On the wall";
+        private static readonly string[] OnWallKeys = { CardDockRule.On, CardDockRule.Off };
+        private static readonly string[] OnWallNames = { "On", "Off" };
+
+        // 3.3.6 > a block's own dock height and On the wall (MD-194, 399): empty = its family's (4.3, else the framework's); Visit reads
+        // "Screen only". `family`: the block's kind's family
+        public static void DrawBlockRows(CardSettings settings, BlockInstanceData block, string family, float indent)
+        {
+            if (block == null) return;
+            if (family == BuiltInFamilies.Visit)
+            {
+                POIEditorToolWindow.DrawReadOnlyField(BlockOnWallRow, "Screen only", "Visit blocks stay on the screen: no dock, never on the wall.", indent);
+                return;
+            }
+            float familyCm = DockHeightRule.DefaultCm(-1f, CardDockRule.FamilyChangeCm(settings, family), CardDockRule.FrameworkCm(family));
+            float own = block.dock_cm < 0f ? WorldCell.Empty : block.dock_cm;
+            float now = Inherit.Number(BlockHeightRow, own, familyCm, "its family", MinCm, MaxCm, StepCm,
+                "How high the dock opens for this block, in centimetres (" + N(MinCm) + "-" + N(MaxCm) + "). Empty = its family's " + N(familyCm) + " (4.3).", indent);
+            block.dock_cm = WorldCell.IsSet(now) ? now : -1f;
+            block.on_wall = Inherit.Choice(BlockOnWallRow, block.on_wall ?? "", CardDockRule.On, "its family", OnWallKeys, OnWallNames,
+                "Whether this block can go on the wall (the page's Screen || Wall disc). Empty = its family's: on.", indent);
         }
 
         // The families that have a dock: the registered ones a visitor can navigate to, in the card's order (Animate has none until it is registered)

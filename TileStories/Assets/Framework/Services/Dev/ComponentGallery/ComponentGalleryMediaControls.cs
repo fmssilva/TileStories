@@ -35,14 +35,14 @@ namespace TileStories.DevTools
             return page;
         }
 
-        private static VisualElement Head(string a, string b, string lead, string rest, string name)
+        internal static VisualElement Head(string a, string b, string lead, string rest, string name)
         {
             var seg = new TsSegmented(new[] { a, b }, 0, "auto") { Size = "compact", name = name + "-seg" };
             var field = new TsField("button") { Lead = lead, Rest = rest, Size = "compact", name = name + "-field" };
             return El("cg-md-head", seg, field);
         }
 
-        private static VisualElement Head3()
+        internal static VisualElement Head3()
         {
             var seg = new TsSegmented(new[] { "Wall 3", "Pictures 4", "3D 1" }, 0, "auto") { Size = "compact", name = "md10-wall-seg" };
             var field = new TsField("button") { Lead = "Any time", Size = "compact", name = "md10-wall-field" };
