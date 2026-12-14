@@ -22,3 +22,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - LivingRoomTextsFreezeTests red on HEAD (U-FX3 found): frozen texts gone/changed in lamp.json block_54 and painting.json blocks 1/2/6 after U-DC23/24 + the media move → reconcile/re-freeze livingroom_texts_v1.json (own small round; quote the decisions that changed the texts).
 - Editor: the «Eras» foldout title uses the shell's default colour, Glossary/Texts check are gold (legacy Detail Card colour) — decide one rule for part titles.
 - Editor.log size reads stale on this machine (U-FX3): wait with get_test_job wait_timeout, not the log size → check unity-test-run skill.
+- PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_…_TheHerosWordsClearOfIt red (U-MD9a found, reproducible alone; U-MD9a touched nothing the card loads). Suspect DC-324 (U-DC27 taller hero) or DC-327 (U-FX2) → fix round U-FX4; decide test vs code against the mockup.
