@@ -7,14 +7,14 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `unity-playmod
 
 **ctx:** `python tools/ctx.py Guide --focus Runtime/Tour/Screen Runtime/Ask Runtime/Rules/Tour Runtime/Rules/Ask Runtime/Mascot/Screen` · `python tools/ctx.py Services --focus Runtime/Ui/Components/Mini Runtime/Ui/Components/Buttons Runtime/Ui/Components/Page` · `python tools/ctx.py Card --focus Runtime/Audio/Screen` · `python tools/ctx.py AppShell --focus Runtime/Main`
 
-**Order and gates:** after U-MD9b part 2 (the item bar's commands settle; this block touches the item bar's Guide button for the fold). Before U-GU5 (the chat snaps into this Mini). One Unity owner. **Cross-domain: Média** (`CardMiniFace` is the face md-24 uses on Média pages; the Média lead is told; md-24 itself must not change).
+**Order and gates:** after U-MD9b part 2 (the item bar's commands settle; this block touches the item bar's Guide button for the fold). Before U-GU5 (the chat snaps into this Mini). One Unity owner. **Cross-domain: Média** (`CardMiniFace` is the face md-24 uses on Média pages; the Média lead is told; md-24 itself must not change: «unchanged» means md-24 **as after U-MD9b p1**, whose media ❚❚ on `CardMiniFace` wears the Checked form, MD-607: accent ring + ✓ badge, replacing the Strong stand-in at `CardMiniFace.cs:191`).
 
 ## Look reference (`screens_gu.json`; ×2)
 - **gu-11** `dc3/gu1c_11b_minis_optA.jpg` (binding; the captions say «Option A»: it is the chosen one):
   - Guide Mini (the folded panel): eyebrow «SHOWING YOU» / «ANSWERING YOU» + the sentence (2 lines) · ↺10 · **Azu S + ❚❚** · ‹ (Secondary) · ⌃ (Primary, 44 pt, raised). No ✕ (MD-531). Was: Azu M at the left (gu1_10b, dc-06).
   - Visit Mini (`GuideMiniFace`): ✕ (asks «Stop the visit?», WP-20/24) · «The Ribeira Palace» + «Step 3 of 10» · ↺10 · Azu S + ❚❚ (ring = progress) · ‹ · ⌃.
   - Card Mini while the guide talks (`CardMiniFace`): ✕ · photo + name + line · **↺10 (new, DC-364)** · Azu S + ❚❚ · ⌃.
-  - md-24 (Média Mini, guide quiet): ✕ · cover + title + «2 of 3 · 1:28» · media ❚❚ · Azu S + ▶ · ⌃ — **unchanged** (no ↺10: the guide is quiet).
+  - md-24 (Média Mini, guide quiet): ✕ · cover + title + «2 of 3 · 1:28» · media ❚❚ · Azu S + ▶ · ⌃ — **unchanged as after U-MD9b p1** (the media ❚❚ in the Checked form, MD-607; no ↺10: the guide is quiet).
 - **gu-10b** `dc3/gu1c_10b_mini_show_optA.jpg`: the Guide Mini in place of the bar on the AR screen (WP-17), corners on the wall (`dc3/gu1_10b_shown_on_wall.jpg`).
 - **md20-fold** `md2_media/md20_mini_fold.jpg`: after ‹ the Mini is gone and the Guide button (item bar's first place, MD-499) wears the voice: progress ring + ❚❚ badge; on the AR screen the bar's ✦ does the same (MD-531: «o Azu continua a falar no botão: ondas + aro», DC-57).
 - Also read: `domains/detail-card/screens/dc-06-mini.jpg` (the Mini as built; the order changes), `md2_media/md20_mini_a.jpg`, `md20_mini_b.jpg`, `md20_mini_c.jpg` (MD-531 exits studied).
@@ -59,7 +59,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check`, `unity-playmod
 - **Planted break, seen red once:** the card Mini shows ↺10 with the guide quiet → `MiniSceneTests` red.
 
 ## Stop condition
-The four Minis match gu-11 A element by element (diff lists), md-24 unchanged, filters green. A change to md-24's look → stop, report.
+The four Minis match gu-11 A element by element (diff lists), md-24 as U-MD9b p1 left it (Checked ❚❚, MD-607), filters green. A change to md-24's look → stop, report.
 
 ## Open questions (rec. taken)
 1. The Guide Mini's Avatar: S (rec., DC-357 «Botão avatar S no lugar da cápsula», the same in all Minis) vs M as built.
