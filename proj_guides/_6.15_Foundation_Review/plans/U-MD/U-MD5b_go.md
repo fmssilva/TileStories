@@ -1,10 +1,10 @@
 # U-MD5b · Timeline, the skin: dated draft records, the App tab Timeline, the gallery's Timeline view, the Stories block as a client · M · skin (one round)
-Brief for one worker round (**Opus**).
+Brief for one worker round (**Opus**). **Refreshed 14 Dec (MD-L6) after U-MD4b p1 (8833ed2) and MD-672..682:** step 1 is mostly done (8833ed2 dated the painting's records and the Castelo spans) → it becomes «check + fill the rest»; the Timeline view goes behind the built `Views` toggle of `MediaGalleryPage` (today the Soon state); the dock half waits U-MD4b part 2. See «After 8833ed2» below; binding over the lines above it where they differ.
 
 Read it whole first. Then read:
 - `U-MD5.md` (the packet, with «Update 12 Dec», «Update 13 Dec» and «Update 14 Dec · MD-L3»: binding where they differ; this brief is binding over all);
 - `U-MD5a_go.md` (the engine this skin draws: `TimelineLanesRule`, `TimelineNowRule`, `TimelineClockRule`, built eed7b66);
-- the U-MD4b go-plan when it exists (the gallery page, its Grid ‖ Timeline toggle, the filter Field, the collapse);
+- `U-MD4b_go.md` (part 1 as built in 8833ed2 + p1b: `MediaGalleryPage` with `Views` Grid ‖ Timeline and the Soon state, `MediaGalleryMount` in the card's `PageSlot`, the collapse of p1b; «Part 2 after 8833ed2» for the dock);
 - `_ledger.md`; `domains/media/_todo.md` (the U-MD2b block: «Test data …» and «U-MD5b (from U-MD5a eed7b66) …»); `decisions/media.md`: the lines below, MD-576, MD-600, MD-606 and the line «Arq 14 dez» (line 35); `time.md` TI-06..11 (the eras port, fea7f31).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
@@ -17,7 +17,7 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + d
 
 Never a bare `ctx.py Media`; never raise a cap.
 
-**Runs after U-MD4b** (MD-600, MD-606: the Timeline view lives in `MediaGalleryPage`, behind its Grid ‖ Timeline toggle). Gate still open: **U-MD4b has no go-plan yet** (its own gate, the eras port, is done: fea7f31). Step 1 (data only) may run earlier, alone, if the Architect wants Unity busy: it touches no code. Never together with U-MD9b part 2 (one Unity owner).
+**Runs after U-MD4b p1b** (MD-600, MD-606: the Timeline view lives in `MediaGalleryPage`, behind its Grid ‖ Timeline toggle, built 8833ed2; the collapse MD-337 is p1b's). The dock half (walk 5: the now lane's pins) needs U-MD4b part 2: if part 2 is not committed, that item is «not yet → U-MD4b p2», named, never built here. Never together with U-MD9b (either part) or U-MD6c (one Unity owner).
 
 ## Look reference (`tools/sheet.py`; the mockup is the skin, never the Lab)
 - **md-11** (`proj_guides/domains/media/screens/md-11-timeline.jpg`), on screen, the Media section of the card:
@@ -61,7 +61,17 @@ Never a bare `ctx.py Media`; never raise a cap.
 - **Editor:** 1.2.3 Elements › Timeline (read only + ▶ demo): «One timeline for Media, the Stories block and By date; its lanes are the wall's Years stops (3.1.4)». The Stories timeline block row's unity column names `TsTimeline`.
 - **By date:** not built (its domain); named only.
 
-## Decisions (verbatim in `U-MD5.md` and `U-MD5a_go.md` unless quoted; tick each in the plan: applied / later block / [!])
+## After 8833ed2 (Média lead, 14 Dec · MD-L6)
+- **Step 1 now = check + fill.** 8833ed2 wrote `m_painting_1..9` (8 pictures + the square video `m_painting_8`) and gave `when` to `m_lamp_1` (today), `m_lamp_2` (quake), `m_lamp_4` (c1700, the 360), and spans to Castelo `_1/_2/_4/_5/_8` (from 2000). Lanes today (by file): y1580 · 1, c1700 · 5, quake · 3, today · 3 = 12 (md-11: c. 1500 · 1, 1580s · 2, c. 1700 · 3, 1755 · 3, 1758 · 1, Today · 2). Do only:
+  - log `TimelineLanesRule.Lanes` for the painting first (lanes, counts);
+  - `when` on the palace audio `m_lamp_economic_1` (it has none; the audio row of md-11's c. 1700 lane, if the file says so);
+  - a record for the arch model (3D) only if U-MD9b part 2 has not written it (one home: U-MD9b part 2 «After 8833ed2»; one record per file);
+  - **never re-date** a record 8833ed2 dated to match md-11's spread: the lane counts are a data difference, named in the diff list (rec., question 4).
+- **The view's home:** `MediaGalleryPage.ShowView` shows the Soon state (`md_gal_soon`, `md_gal_soon_line`) when `TimelineShown`; `MediaTimelineView` replaces that state (Soon stays for a set with no lanes). The head is the gallery's (MD-677: ⌄ and the card's compact strip on the screen).
+- **Tiles in the open lane** = `MediaTileView` (the one tile; kind chip words at ≤ 3 per row, the cube glyph `model3d` for 3D, the beige stage MD-679); shapes from `GalleryTileRule` (`Shapes(kinds, columns, Grid)`; MD-678's tall video when the lane has one and pairs beside it); never a lane-only tile.
+- **The lead tile** of a lane: none (a lane has no big tile; MD-681 is the grid's).
+
+ and `U-MD5a_go.md` unless quoted; tick each in the plan: applied / later block / [!])
 - [ ] MD-06, MD-07, MD-21, MD-318: verbatim in `U-MD5.md` «Decisions».
 - [ ] MD-327, MD-333, MD-348, MD-349, MD-576, MD-600, TI-06: verbatim in `U-MD5a_go.md` «Decisions».
 - [ ] MD-337 · Linha de filtros fixa ao rolar para encostada à barra principal, sem espaço entre elas · dev 12 dez · LY-MD 2b + U-MD5
@@ -90,17 +100,19 @@ Never a bare `ctx.py Media`; never raise a cap.
 | `TimeState`, `TimeSweepRunner`, `TimeStop` (no text field), `TimeTag` (+ `era`) | existe: WallTime/Runtime |
 | `TimeControlView` (a drag stops the sweep) | existe: WallTime/Runtime/Control/Screen (read only) |
 | `TimelineBlockView` (Stories; vertical or horizontal; `Event {Box, Dot, Rail, Date, Title, Text, IsNow}`) | existe: Card/Runtime/Blocks/Stories/TimelineBlockView.cs |
-| `MediaGalleryPage`, Grid ‖ Timeline toggle, tile + preview, the dock's pins | **not yet**: U-MD4b (gate) |
+| `MediaGalleryPage` (`Views` Grid ‖ Timeline, `TimelineShown`, Soon state), `MediaTileView`, `GalleryTileRule`, `MediaGalleryMount` | existe: Media/Runtime/Page, Media/Runtime/Rules, AppShell/Runtime/AppMediaHost.cs (8833ed2) |
+| Collapse (MD-337), tile previews | p1b (running) |
+| The gallery in the dock, its pins | not yet: U-MD4b part 2 |
 | `TsSegmented` compact (counts), `TsField` button | existe: Services.Ui (U-MD2b, U-FX5) |
 | LivingRoom `time.json` Years stops `y1147 · y1500 · y1580 · c1700 · quake (scene quake1755) · rebuild · today` | existe: Apps/LivingRoom/Data/time.json |
-| LivingRoom records: 6 (`m_lamp_1..4`, `m_lamp_economic_1`, `m_lamp_military_1`), none with `when` | existe: Apps/LivingRoom/Data/media |
-| Castelo records: 9, only `_3` with `when` (span 1700-1755) | existe: Apps/Panorama/Data/media (another lane may hold it) |
+| LivingRoom records: 16 (`m_lamp_1..4`, `m_lamp_economic_1`, `m_lamp_military_1`, `m_painting_1..9`); 12 with `when` (the painting's set) | existe: Apps/LivingRoom/Data/media (8833ed2) |
+| Castelo records: 9; `_3` (1700-1755) and `_1/_2/_4/_5/_8` (from 2000) with `when` | existe: Apps/Panorama/Data/media (8833ed2); no `time.json`, Timeline hidden there |
 | `TsTimeline`, `MediaTimelineView` | nada encontrado: `class TsTimeline\|MediaTimelineView\|TimelineView` under `Framework/**` |
 
 ## Files
-- data: `Apps/LivingRoom/Data/media/m_lamp_1.json`, `m_lamp_2.json`, `m_lamp_4.json`, `m_lamp_economic_1.json` (`when`); new `m_painting_<n>.json`; Castelo records (`when`) unless skipped.
+- data: `Apps/LivingRoom/Data/media/m_lamp_economic_1.json` (`when`); the arch model's record only if U-MD9b part 2 has not written it. Castelo: done (8833ed2).
 - create: `Services/Runtime/Ui/Components/Timeline/TsTimeline.cs` + `Timeline.uss` (+ tokens), its Component Gallery page; `Media/Runtime/Page/MediaTimelineView.cs`; tests `TsTimelineTests` (EditMode, layout), `MediaTimelineSceneTests` (AppShell PlayMode, beside `MediaItemPageSceneTests`).
-- change: `Card/Runtime/Blocks/Stories/TimelineBlockView.cs` (+ `Stories.uss`: classes move to the element); `MediaGalleryPage` (U-MD4b's file: the Timeline view behind the toggle); the 1.2.3 row (`Services/Editor` or where 1.2.3 Elements rows live); index line.
+- change: `Card/Runtime/Blocks/Stories/TimelineBlockView.cs` (+ `Stories.uss`: classes move to the element); `Media/Runtime/Page/MediaGalleryPage.cs` (`ShowView`: the Timeline view in place of the Soon state) + `MediaGallery.uss`; the 1.2.3 row (`Services/Editor` or where 1.2.3 Elements rows live); index line.
 
 ## Index change (applied by the Architect at the go)
 - `app.design-system.elements.timeline` (ro + ▶; unity column `TsTimeline` + `TimelineNowRule`; help: one timeline for Media, the Stories block and By date; lanes = the wall's Years stops, 3.1.4).
@@ -151,3 +163,4 @@ Never a bare `ctx.py Media`; never raise a cap.
 1. MD-339 «painel de cada período = o bloco About»: read as the open lane's card built from the About block's shared title line and separators (rec., MD-635) vs a panel opened from a lane with the period's text (there is no text field on a stop; it would need Time domain data). Rec.: the first; the second is a Time domain question.
 2. A record fitting two lanes sits in both (U-MD5a's reading of `Fits`); the count says it. Kept.
 3. Castelo has no Years axis: its Timeline stays hidden (rec.) vs a `time.json` for the Panorama wall (Time domain's call).
+4. (MD-L6) md-11's lane spread vs the dates 8833ed2 gave (y1580 · 1, c1700 · 5, quake · 3, today · 3). Rec.: keep the dates (the pictures chose them); the diff list names «data: lane counts». The Architect may ask for a re-date instead.

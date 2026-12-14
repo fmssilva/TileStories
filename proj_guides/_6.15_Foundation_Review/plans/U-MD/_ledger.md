@@ -1,7 +1,7 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..671; next free MD-672; DC next free DC-359). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `decisions/media.md` (MD-01..682; next free MD-683; DC next free DC-368). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
-## Status per block (14 Dec, MD-L5)
+## Status per block (14 Dec, MD-L6)
 | Block | Status | Brief / next | Model |
 |---|---|---|---|
 | U-MD0 spike | waits tablet | packet | Sonnet |
@@ -18,17 +18,18 @@ Law: `decisions/media.md` (MD-01..671; next free MD-672; DC next free DC-359). P
 | U-AP1 app path (AppShell) | built + committed (U-AP1a 00070d0, U-AP1b 3492475, U-AP1c 2d30a49) | — | Opus · Opus |
 | U-MD7a item time · engine | built + committed 6250fb1 (`Media/Runtime/Playback`, `MediaPlayback`, SegmentBarRule/AudioPictureRule/AnimationViewRule, «Scrolls to the list» rows; MD-561..564) | — | Opus |
 | U-MD3b one sheet · skin | built + committed c6a4bc7 (TsSheet dock: head states, ControlRow, progress edge; ornament + World host → U-MD10, MD-599) | — | Opus |
-| U-MD4b gallery · skin | **go-plan ready** `U-MD4b_go.md` (MD-636..641): part 1 the page on the screen (md-01, md-22: row + Field words, tiles + previews, one panel with rail fit, eras/points/second line, order foot, collapse, pinch, 3 look rows; landings CardBar · «Explore all» swap MD-597 · GalleryTile · filtered → All); part 2 the dock (md-02, md-10, md-28) · gate MD-565 closed (MD-598) · gates U-MD5b and U-MD9b part 2 | after U-MD12 (gate: `MediaOrigin.Kind`, `MediaEntryRule`, `MediaTileView`) and U-MD9b part 1 (soft: Checked form); step 0 = U-MD5b step 1 data if not run; refreshed MD-L5b (MD-649/650/659/660/667/669/670) | Opus · Opus |
+| U-MD4b gallery · skin | part 1 built in part 8833ed2 (MD-676 Best of 3 tiles + 45° turn + Expandable auto Best of; the page in the card's `PageSlot` via `MediaGalleryMount`, `GalleryFilterBar`, `GalleryTileRule`, `SubRowFitRule`, words, cube glyph, dated media); **p1b running** (collapse, pinch, previews, 3 rows, MD-677..679, disc MD-680); part 2 (dock) go-plan refreshed MD-L6 «Part 2 after 8833ed2» | part 2 after p1b | Opus · Opus |
 | U-MD5a Timeline · engine | built + committed eed7b66 | — | Sonnet |
-| U-MD5b Timeline · skin | **go-plan ready** `U-MD5b_go.md` (MD-634/635: step 1 dated records on the painting place; `TsTimeline`, `MediaTimelineView`, Stories client) | after U-MD4b (step 1 data may run alone earlier) | Opus |
+| U-MD5b Timeline · skin | **go-plan ready, refreshed MD-L6** `U-MD5b_go.md` (step 1 mostly done by 8833ed2 → check + fill; the view replaces the gallery's Soon state; dock half waits U-MD4b p2) | after U-MD4b p1b | Opus |
 | U-MD6b item page · skin | built + committed (95c1c8f, 2f44b20, 1ab4d4c; MD-577..585) | — | Opus |
+| U-MD6c item page · look | **go-plan ready** `U-MD6c_go.md` (md-04 first line at rest MD-631, invite, credit; md-06 heading, inline ①, credit; md-17 name not id, kind word, `short_name` CTA, «· 2», path; refreshed MD-L6) | after U-MD4b p1b; never with U-MD9b p1 / U-MD5b | Opus |
 | U-MD7b/7c item time · skin | built + committed (94886b8, 79514e5; MD-586..596) | — | Opus |
 | U-MD8b 3D/360 · skin | built + committed a7a4e6c, adad682, d756d30 (MD-609..620) | — | Opus |
 | U-MD9a Animate · engine | built + committed af3b988 (MD-621..623; family → U-MD9b) | — | Sonnet |
-| U-MD9b Animate · skin | **go-plan ready** `U-MD9b_go.md` (MD-632/633): part 1 family + colour, block kind, Checked form + stand-ins, «New look…»; part 2 data, `AnimatePage`, Over the wall, wall playing | part 1 after U-MD12; part 2 after U-MD4b | Opus · Opus |
+| U-MD9b Animate · skin | **go-plan ready, refreshed MD-L6** `U-MD9b_go.md` (part 1 + the gallery's Strong stand-ins; part 2 = `MediaGalleryPage` List view through the same `MediaGalleryMount`, bar Animate via `OpenGalleryFromBar`, the arch model's 3D record) | part 1 after U-MD4b p1b; part 2 after U-MD4b part 2 + part 1 | Opus · Opus |
 | U-MD10 World page | gate WC review (MD-276); takes `TsOrnament`/anchor/command rows + World host (MD-599) | after U-MD3b, 6 | Opus |
 | U-MD11 off the wall | packet | after U-MD10 | Sonnet |
-| U-MD12 card + entries | **go-plan ready, refreshed** `U-MD12_go.md` (MD-Q answers in; MD-631: + md-06 Half caption, md-04 panel type) | after U-FX6 (gate MD-603 open) | Opus · Opus |
+| U-MD12 card + entries | built + committed (45cf142, 6b9205e, U-MD12c 32f25aa); U-MD12c gaps → MD-676 (U-MD4b p1, done 8833ed2) and U-MD6c; its diff lists filled by U-MD4b p1 | — | Opus · Opus |
 | U-DC29 card at rest (dc-03) + «See it as» | **go-plan ready** `../U-DC/U-DC29_go.md` (DC-328..331; U-DC28 name taken) | after U-FX6; part 2 after part 1 (DC-331 = (a), Architect's provisional choice, DC-332; dev reviews 10:00) | Opus · Opus |
 | U-MD13 whole wall | packet | after Geo zone | Sonnet |
 | U-MD14 first-time help | gate M5 `GuidanceCatalog` | — | Sonnet |
@@ -119,6 +120,12 @@ Law: `decisions/media.md` (MD-01..671; next free MD-672; DC next free DC-359). P
 - `U-MD9b_go.md` part 1 refreshed: MD-648/666 (bar defaults; the Editor warns above 6 entries with the Guide, never blocks).
 - New blocks needed (no go-plan yet): **prefs** (MD-643/651..654, MD-670 `place.last`; Services «prefs» slice + registry; waits ST1 / MD-668) · **cover** (MD-645/659..661, MD-670 0:05: `preview.cover_at`, `path[]`, `start_at`, 5.1 rows; after U-MD4b) · **resume** (MD-646/662/670: «Continue?» card, `ts.media.resume.<id>` slice, 1.2.12 › Ask to continue; video, audio, animation, 3D tour, 360 tour) · **360 plan** (MD-642/644/655..657: Plan button, the author's plans, `media.plans[]`, `panorama.on_plan`; MD-642 names it U-MD10b) · **points look** (MD-647/663..665/667: one numbered disc in the part colour, regions in every kind, `points_look`; waits MD-671). MD-658 = App tab, later. MD-668 = ST1 (Settings lead).
 - MD-667 cites DC-160/DC-213 for the camera frame; the frame's line is DC-200 (`TsShowFrame`, MD-121): wrong-ID slip, for the Architect to correct.
+
+## Changes 14 Dec · MD-L6 (re-check after 8833ed2, MD-672..682)
+- Built since MD-L5: U-MD12c 32f25aa (gaps → MD-676 + U-MD6c); U-MD4b p1 in part 8833ed2 (MD-676 Best of, the gallery in the card's `PageSlot` via `MediaGalleryMount`, `MediaGalleryPage` + `GalleryFilterBar`, `GalleryTileRule` (Tall, MD-678), `SubRowFitRule`, `Summary`/`OnWall`/`Eras`/`Lead`, words `md_gal_*`, cube glyph `model3d`, `TsBadge.Icon`, stage token MD-679, `m_painting_1..9` + `when`, Castelo spans); p1b running.
+- Refreshed: `U-MD4b_go.md` («Part 2 after 8833ed2»: one mount gains the dock, MD-677 screen-only, 3-column big tile 2 × 2 + `Lead`, MD-678 at 3 columns = question 9, marks with the cube, stage token, MD-680 closes question 3); `U-MD9b_go.md` («After 8833ed2»: part 1 swaps md-22's «All»; part 2 = List view of the same page through the same mount, bar Animate via `OpenGalleryFromBar`, 3D record for the arch model, dock half gated on U-MD4b p2); `U-MD5b_go.md` (step 1 = check + fill; never re-date; view replaces the Soon state; dock half gated; question 4); `U-MD6c_go.md` (CTA lands on the gallery in the card; MD-672/677; order).
+- Order now (one Unity owner): U-MD4b p1b → U-MD9b part 1 / U-MD6c / U-MD5b (one at a time; U-AT2 also after p1b) → U-MD4b part 2 → U-MD9b part 2.
+- Found: no 3D record in the LivingRoom (the arch model) → U-MD9b part 2; the painting place has no `short_name` → U-MD6c draft; lane spread differs from md-11 (data).
 
 ## Changes 14 Dec · MD-L5 (go-plan U-MD4b; DC-331 (a))
 - Written: `U-MD4b_go.md` (two parts; MD-636..641); `../U-DC/U-DC29_go.md` part 2 now builds DC-331 (a) (DC-332: the Architect's provisional choice, the developer reviews at 10:00; a change redoes step 1 only); packet update «14 Dec · MD-L5» in U-MD4; todos media + detail-card.

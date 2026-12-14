@@ -1,7 +1,8 @@
 # U-MD9b · Animate, the skin: the family and its colour, the Checked form, the Animate page by group, Over the wall, the wall playing in the dock head · M+M · skin (two rounds)
 Brief for two worker rounds, one file (**Opus · Opus**). **Refreshed 14 Dec (MD-L5b):** part 1 gains MD-648/666 (the card bar's defaults and the Editor's > 6 warning); MD-669 (Best of in About) and MD-649/650 touch part 2 only through U-MD4b's page and the dock head (read U-MD4b_go's refresh). Nothing else in MD-642..671 lands here.
-- **Part 1 (App tab + card pieces; no page):** the `animate` card family with its colour, the `animate` block kind and its 4.3 rows, the Checked form of Selected (MD-607) with the stand-ins it replaces, «New look…» in 5.1. Runs as soon as Unity is free after U-MD12 (it needs no gallery page).
-- **Part 2 (the page):** step 1 the LivingRoom's draft Animate data; then `AnimatePage` (md-14), Over the wall + Real map, the wall playing (md-29), a screen row → the item page playing. **Runs after U-MD4b** (`AnimatePage` = `MediaGalleryPage` in List view, MD-255: never a second page shell).
+**Refreshed 14 Dec (MD-L6) after U-MD4b p1 (8833ed2) and MD-672..682:** the order changed (MD-675: U-MD4b p1 ran before part 1), so part 1 also swaps the gallery's Strong stand-ins; part 2 mounts `AnimatePage` the way the gallery is mounted (the card's `PageSlot`, MD-677) and its dock half waits U-MD4b part 2. See «After 8833ed2» below; it is binding over the lines above it where they differ.
+- **Part 1 (App tab + card pieces; no page):** the `animate` card family with its colour, the `animate` block kind and its 4.3 rows, the Checked form of Selected (MD-607) with the stand-ins it replaces, «New look…» in 5.1. Runs after U-MD4b p1b (one Unity owner; MD-675 moved U-MD4b p1 first).
+- **Part 2 (the page):** step 1 the LivingRoom's draft Animate data; then `AnimatePage` (md-14), Over the wall + Real map, the wall playing (md-29), a screen row → the item page playing. **Runs after U-MD4b part 2** (the screen half needs part 1, built; the dock half needs part 2's dock mount) (`AnimatePage` = `MediaGalleryPage` in List view, MD-255: never a second page shell).
 
 Read it whole first. Then read:
 - `U-MD9.md` (the packet, with «Update 12 Dec», «Update 13 Dec» and «Update 13 Dec · MD-L2»: binding where they differ; this brief is binding over all);
@@ -9,7 +10,7 @@ Read it whole first. Then read:
 - `U-MD7b_go.md` (the item page playing an animation: `AnimationViewRule`, `AnimationOverlay`, the «Watch it come alive · N» list);
 - `U-MD3b_go.md` (the dock: `TsSheet` head states, `ControlRow`, progress edge, built c6a4bc7);
 - `U-MD2b_go.md` (Segmented compact with counts MD-630, Field-button, `TsAnimatedIcon`, MD-629: the Checked form left out);
-- the U-MD4b go-plan when it exists (part 2 only);
+- `U-MD4b_go.md` (part 1 as built in 8833ed2 + p1b; «Part 2 after 8833ed2»): `MediaGalleryPage`, `MediaGalleryMount`, `PageSlot`, `GalleryTileRule`, `MediaTileView`;
 - `_ledger.md`; `domains/media/_todo.md` (U-MD8b block: «Animate family colour»); `decisions/media.md`: the lines below, MD-575, MD-606..608, MD-621..630 and the line «Arq 14 dez» (line 35); `navbar.md` NB-99 (bar labels in the section colour, ≥ 7:1).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
@@ -23,9 +24,9 @@ Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + d
 Never a bare `ctx.py Media`; never raise a cap.
 
 **Order and gates:**
-- Part 1: after U-MD12 part 2 (one Unity owner); never together with U-MD4b or U-MD5b.
-- Part 2: after U-MD4b (gallery page, tile previews, its landings) and after part 1. U-MD5b and part 2 never in one round.
-- Gate still open for part 2: **U-MD4b has no go-plan yet** (the eras port, its gate, is done: fea7f31). The lead writes it next.
+- Part 1: after U-MD4b p1b (one Unity owner); never together with U-MD4b part 2, U-MD5b or U-MD6c (U-MD6c and part 1 both touch the item page's buttons).
+- Part 2: after U-MD4b part 2 (the dock mount) and after part 1. U-MD5b and part 2 never in one round.
+- Gates: U-MD4b part 1 built (8833ed2) + p1b (running); U-MD4b part 2 go-plan ready (`U-MD4b_go.md` «Part 2 after 8833ed2»), not built.
 
 ## Look reference (`tools/sheet.py`; the mockup is the skin, never the Lab)
 - **md-14** (`proj_guides/domains/media/screens/md-14-animate.jpg`): the Animate section on screen. Overline «ANIMATE» under the tile strip; the row = Segmented compact «Wall 3 · Pictures 4 · 3D 1» (counts after the words, MD-630) + the Field-button «Any time» with the filter glyph; three list rows (thumbnail with the kind glyph and its preview line, title, «where · when · duration», ▶ disc at the end); «OVER THE WALL» overline; chips «Real map» (map glyph) · «1755» (clock glyph) · «Rebuilding» · «Today», scrolling, fading at the right edge; the bar with Animate lit in its family colour.
@@ -80,7 +81,20 @@ Never a bare `ctx.py Media`; never raise a cap.
 - **Item animations:** on screen a Pictures/3D row opens that animation's item page playing (`MediaService.Open` + `AnimationViewRule.OnAnimate`, built U-MD7b; MD-236). In the world: the piece stays, the tab under it shows the same buttons (stub; the flight is U-MD10).
 - Reduce Motion: the look's `calm`/`reduced` (MD-357); pins and chips still.
 
-## Decisions (verbatim in `U-MD9.md` and `U-MD9a_go.md` unless quoted here; tick each in the plan: applied / later block / [!])
+## After 8833ed2 (Média lead, 14 Dec · MD-L6)
+**Part 1**
+- **More stand-ins to swap** (U-MD4b p1 ran first, its question 1 case): md-22 «All» on the kinds rail and the chosen kind (`GalleryFilterBar.cs`, Strong stand-in) wear the Checked form; the gallery's chips and the rail read the same form (one check). Sheet: md-22 before | after | mockup (beside the six of «Goal · part 1»).
+- **The bar:** the card bar's Media now opens the gallery through `PoiCardHost.OpenGalleryFromBar` (8833ed2). Part 1 adds the `animate` family but, as written, no bar entry until part 2 (no empty section); `OpenGalleryFromBar` stays Media-only in part 1.
+- The bar's order and Visit leaving it stay U-MD15's (MD-228); the prints of part 1 show today's order (name it «not yet → U-MD15»).
+
+**Part 2**
+- **Where `AnimatePage` shows on the screen:** as the gallery (MD-677, MD-638 (a)): in the card's `PageSlot` through **the same `MediaGalleryMount`** (it gains the Animate set and the List view; never a second mount); the card bar's Animate → `OpenGalleryFromBar` extended to the `animate` family (one method, two families); the head keeps the card's ⌄ and the compact strip (MD-677); md-14 = this.
+- **List view:** `MediaGalleryPage` gains the List view (MD-255) next to its grid; the Animate set = `AnimateSetSource`; the Grid ‖ Timeline `Views` hide in List (md-14 has the group Segmented instead, MD-630).
+- **Row thumbnails** = `MediaTileView` still (the tile piece; preview per MD-346 when in view, Reduce Motion still); a 3D base = the cube glyph `model3d` and the beige stage (MD-679); never a second thumbnail.
+- **Data:** the picture bases are the dated `m_painting_*` records (8833ed2); the 3D base needs a record for the arch model (none exists): write it here (one record per file, MD-311), with `when` from the 3D block's caption, and say so. `TsDemoRing` (the Best of's hand demo) is not used here.
+- **The dock half** (rest pins, md-29 wall playing) needs U-MD4b part 2's dock mount: if part 2 has not been committed, stop after the screen half and report.
+
+ and `U-MD9a_go.md` unless quoted here; tick each in the plan: applied / later block / [!])
 - [ ] MD-68, MD-79, MD-80, MD-199, MD-236, MD-255, MD-256, MD-263, MD-265, MD-328: verbatim in `U-MD9.md` «Decisions».
 - [ ] MD-267, MD-357, MD-358, MD-575, MD-576: verbatim in `U-MD9a_go.md` «Decisions».
 - [ ] MD-137 · Ícone Animate novo = bola a saltar numa moldura de filme (6 fotogramas, 0,9 s, 2 voltas e para no 3.º; Reduzir movimento = fotograma parado); usado no botão Animate, no filtro Animations, nas miniaturas e na lista (em vez de ▶) · (…) · rec. · MD9 (comentário 8)
@@ -100,6 +114,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 - [ ] Arq 14 dez (media.md line 35) · «cor do Animate = md-14 rgb(147,50,34)» · «MD-607 Checked ✓» (provisional; a change at 10:00 redoes only that part).
 - [ ] NB-99 · bar icons and labels in the section colour, ≥ 7:1.
 - [ ] MD-632 · U-MD9b in two rounds (MD-L4): part 1 (family + colour, block kind, Checked form + stand-ins, «New look…») runs before U-MD4b; part 2 (data step, page, wall playing) after U-MD4b · líder Média (MD-L4) · U-MD9b
+- [ ] MD-675 (U-MD4b p1 first), MD-677 (the page in the card, ⌄), MD-679 (one stage token), MD-681 (`MediaHighlightsRule.Lead`, one reader): verbatim in `media.md`.
 - [ ] MD-633 · U-MD9b draft Animate data on the LivingRoom (painting place records + `wall-life.json` uses + a map-layer use on `paco_map.jpg`); `time.json` untouched (hour chips = stops with a scene) · líder Média (MD-L4) · U-MD9b
 
 ### How the lines land here
@@ -127,8 +142,14 @@ Never a bare `ctx.py Media`; never raise a cap.
 | `BuiltInFamilies` (no `animate`; colour token `--ts-family-<key>`) | existe: Card/Runtime/Navigation/BuiltInFamilies.cs |
 | Family tokens (`--ts-family-media` + 5 variants per mode) | existe: Services/Editor/Theme/LabExport/theme.json → the generated theme |
 | `ThemeParityTests.UnityAhead`, `unity_ahead_tokens.md` | existe |
-| `MediaGalleryPage` | **not yet**: U-MD4b (part 2's gate) |
-| LivingRoom `wall-life.json`, animation records | nada encontrado: `find Apps -iname "*wall-life*"` (none); LivingRoom `media/` = 6 records, none `kind:"animation"` |
+| `MediaGalleryPage` (Grid ‖ Timeline `Views`, Field, `GalleryFilterBar`, grid of `MediaTileView` shaped by `GalleryTileRule`; no List view) | existe: Media/Runtime/Page (U-MD4b p1 8833ed2); the List view is this part's |
+| `MediaGalleryMount` (the page in the card's `PoiCardSheetView.PageSlot`), `PoiCardHost.OpenGalleryFromBar` (`GroupTapped` → `NavBarView.GroupIntercept`) | existe: AppShell/Runtime/AppMediaHost.cs, Card/Runtime/Sheet/Screen, Card/Runtime/Navigation/Screen (8833ed2): the Media family only today |
+| The gallery in the dock | not yet: U-MD4b part 2 (this part's dock gate) |
+| Strong stand-in on the gallery's «All» and the kinds rail | existe: Media/Runtime/Page/GalleryFilterBar.cs (8833ed2): part 1 swaps it |
+| Cube glyph `model3d` (3D kind), `TsBadge.Icon`, the 3D/360 stage token (MD-679, `md-tile--stage`) | existe: UiIcons.cs, TsBadge.cs, Media/Runtime/Page/MediaTile.uss (8833ed2) |
+| Dated picture records on the painting place (`m_painting_1..9`, video `m_painting_8`), the 360 `m_lamp_4` | existe: Apps/LivingRoom/Data/media (8833ed2) |
+| A 3D record for the painting place (the arch model) | nada encontrado: no `kind:"model"` record in Apps/LivingRoom/Data/media |
+| LivingRoom `wall-life.json`, animation records | nada encontrado: `find Apps -iname "*wall-life*"` (none); LivingRoom `media/` = 16 records (8833ed2), none `kind:"animation"` |
 | `AnimatePage`, the Checked form, `--ts-family-animate` | nada encontrado: `class AnimatePage\|Checked\b` under `Services/Runtime/Ui`, `family-animate` under `Framework/**` |
 
 ## Files
@@ -137,8 +158,8 @@ Never a bare `ctx.py Media`; never raise a cap.
   - tests: `FamilyIconAndWordsTests`, `BuiltInFamiliesTests` (6 entries: test follows MD-358/623, quote the IDs), new `ButtonCheckedFormTests` (EditMode, the class per use).
 - **Part 2:**
   - data: `Apps/LivingRoom/Data/places/painting.json` (media blocks only if the set needs it), `Apps/LivingRoom/Data/media/*.json` (new animation records), `Apps/LivingRoom/Data/wall-life.json` (new), one draft `.vtt`.
-  - create: `Media/Runtime/Page/AnimatePage.cs` (+ USS in `MediaPage.uss` or its own `AnimatePage.uss`), PlayMode `AnimatePageSceneTests` (AppShell, beside `MediaItemPageSceneTests`).
-  - change: the card's `animate` block → mounts `AnimatePage`; `AppMediaHost` (the dock page); words in `Media.words.json` («OVER THE WALL», «PLAYING · {where}», «The real map · {date}», «the whole wall», «the wall around it»).
+  - create: PlayMode `AnimatePageSceneTests` (AppShell, beside `MediaGallerySceneTests`); `AnimatePage` = a name for `MediaGalleryPage` in List view with the Animate set, never a second shell (a thin `AnimatePage.cs` only if the List view needs its own class, named in the report; USS in `MediaGallery.uss`).
+  - change: `MediaGalleryPage.cs` (List view), `AppShell/Runtime/AppMediaHost.cs` (`MediaGalleryMount`: the Animate set; the dock via U-MD4b part 2's branch), `Card/Runtime/Sheet/Screen/PoiCardHost.cs` (`OpenGalleryFromBar` + the `animate` family); the card's `animate` block; words in `Media.words.json` («OVER THE WALL», «PLAYING · {where}», «The real map · {date}», «the whole wall», «the wall around it»).
 
 ## Index change (applied by the Architect at the go)
 - Part 1: `card.blocks.animate-filter`, `.animate-view` (unity column: inherits 1.2.12); `app.design-system.components.buttons.selected-form` (ro + ▶); `library.all-media.record-animation-preset` «New look…» (help: MD-357); the family's 4.2 Sections row if the index lists families there.

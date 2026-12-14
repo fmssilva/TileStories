@@ -1,5 +1,5 @@
 # U-MD4b · The gallery, the skin: one page on the screen and in the dock, the one filter panel, the period keys, the words, the tiles, the landings · M+M · skin (two rounds)
-Brief for two worker rounds, one file (**Opus · Opus**). Written 14 Dec · MD-L5 (MD-636..641). **MD-676 section added 14 Dec (after U-MD12c, 32f25aa): the card's Best of to the mockup rides part 1.** **Refreshed 14 Dec (MD-L5b)** with the developer's MD-Q answers and MD21: MD-649 (the Sub-row's one design = DC-82, over «MD-483 follows the print»), MD-650 (thin dock head + 6 pt), MD-667/671 (the frame piece for a shown tile), MD-670 + MD-654 (screen ↔ wall remembered; the columns choice later moves to the prefs slice), MD-659/660 (cover 0:05, preview 3-6 s), MD-669 (the Best of sits in About) and the Architect's answer: `MediaTileView` is built in U-MD12, this round extends it.
+Brief for two worker rounds, one file (**Opus · Opus**). Written 14 Dec · MD-L5 (MD-636..641). **MD-676 section added 14 Dec (after U-MD12c, 32f25aa): the card's Best of to the mockup rides part 1.** **Refreshed 14 Dec (MD-L6) after 8833ed2:** part 1 built in part (8833ed2), p1b finishing it (collapse, pinch, previews, rows, MD-677..679); part 2 re-read in «Part 2 after 8833ed2» (the mount, MD-677 screen-only, MD-678/679/680/681, the cube glyph, what exists). **Refreshed 14 Dec (MD-L5b)** with the developer's MD-Q answers and MD21: MD-649 (the Sub-row's one design = DC-82, over «MD-483 follows the print»), MD-650 (thin dock head + 6 pt), MD-667/671 (the frame piece for a shown tile), MD-670 + MD-654 (screen ↔ wall remembered; the columns choice later moves to the prefs slice), MD-659/660 (cover 0:05, preview 3-6 s), MD-669 (the Best of sits in About) and the Architect's answer: `MediaTileView` is built in U-MD12, this round extends it.
 - **Part 1 (the page on the screen):** `MediaGalleryPage` in the card (md-01): the row (Grid ‖ Timeline + the Field-button), the grid with its tiles (kind chips, the big tile, the audio wide row, the tile previews), the one filter panel (md-22: the kinds rail fitted by width, the When block with era keys, point discs and a moment's second line, the order foot), the words, collapse and pinch with their timings, the three Editor look rows, and the landings: the card bar's Media, «Explore all» (MD-597 swap), a gallery tile, the filtered → All step.
 - **Part 2 (the same page in the dock):** md-02, md-10, md-28: the head row on the dock glass, the grid that scales with the dock (440 / 300 / strip), the strip's head «12 media · ● 6 on the wall» and its one filter button, the gold dots of the tiles that have a place on the wall, a period tap moving the wall's clock. **Runs after part 1.**
 
@@ -86,6 +86,35 @@ Never a bare `ctx.py Media`; never raise a cap.
 - Pinch and collapse as part 1 (MD-280: pinch in both places); in the dock the top line is the dock's head, already fixed (MD-283).
 
 **Not in part 2:** the tile's flight and the wall's gold dots (U-MD10), the dock head's page commands swap (U-MD9b part 2 builds the first PageControls use).
+
+### Part 2 after 8833ed2 (Média lead, 14 Dec · MD-L6; binding over the part 2 lines above where they differ)
+Part 1 is built in part (8833ed2) and finished by p1b (collapse, pinch, previews, rows, MD-677..679). Part 2 starts from what they built; it never rebuilds it.
+- **Gate:** p1b committed (collapse, pinch and the previews are the same in the dock, MD-280). Started before = wrong order: stop.
+- **The mount** (built for the screen): `MediaGalleryMount` (AppShell/Runtime/AppMediaHost.cs) puts the one `MediaGalleryPage` in the card's `PoiCardSheetView.PageSlot`; the card bar's Media reaches it through `PoiCardHost.OpenGalleryFromBar` (`Sheet.GroupTapped` → `NavBarView.GroupIntercept`). Part 2 adds the World place to **that mount**: the same page instance moves to the dock (`TsSheet` Sheet page, U-MD3b) when the visitor's place is the wall (`PagePlaceRule` `place.last`, MD-670), and back. Never a second page, never a second mount class.
+- **MD-677 is the screen's:** the ⌄ head and the card's compact strip under it belong to the card. In the dock the head is the dock's (grip + the row on the glass, MD-650); no ⌄ there, no compact strip.
+- **Words:** `GalleryFilterRule.Summary(…, inDock)` and `.OnWall` exist (8833ed2; the page calls them with `inDock: false` and `md_gal_dock` / `md_gal_all_time`). Part 2 passes `inDock: true` and adds only the strip's words («N media», «N on the wall»), if `md_gal_dock` does not already say them (check, name).
+- **Tiles in the dock** (`GalleryTileRule`, 8833ed2: Square · Big · Wide · Tall; `Big` only at 2 columns today):
+  - md-02's big tile at 3 columns = 2 × 2: extend `GalleryTileRule.Shape/Rows` (one rule; tests in `GalleryTileRuleTests`);
+  - the big tile = `MediaHighlightsRule.Lead` (MD-681: the first starred highlight of any kind, else the first record; one reader, as the screen);
+  - MD-678 (a tall video spans two rows with two tiles stacked beside it): at 3 columns in the dock, read md-02 first; the print has no tall video → keep MD-678 to the 2-column grid and name it «no print» (question 9);
+  - kind marks at 3+ columns: the mark only (`GridDensityRule.MarkOnly`), the 3D mark = the cube glyph `model3d` (UiIcons, 8833ed2; md-02 «cube»), 360 = «360»;
+  - the 3D/360 stage = the one beige token (MD-679, `md-tile--stage` in `MediaTile.uss`): the same in the dock, in every look.
+- **Strip (layout C) tiles** are `MediaTileView` at 74 pt, mark only, the tile motion off (`MediaTileMotion` loops only in the grid; check, name).
+- **Kept:** `TsDemoRing` (the Best of hand demo, U-MD12c) is not a gallery piece: the dock has no hand demo.
+- **Question 3 is closed by MD-680** (the chosen disc ~30 pt, one token, built by p1b): the dock's period discs read the same token.
+
+**What exists for part 2 (replaces the rows of the table below where they differ):**
+| Piece | State |
+|---|---|
+| `MediaGalleryPage` (row, grid, Soon state for Timeline), `GalleryFilterBar`, `MediaGallery.uss`, `MediaTile.uss` | existe: Media/Runtime/Page (8833ed2) |
+| `MediaGalleryMount`, `PoiCardSheetView.PageSlot`/`ShowPage`, `PoiCardHost.OpenGalleryFromBar`, `NavBarView.GroupIntercept` | existe: AppShell/Runtime/AppMediaHost.cs, Card/Runtime/Sheet/Screen, Card/Runtime/Navigation/Screen (8833ed2) |
+| `GalleryTileRule` (Shape, Shapes, Rows, Height; `TileShape.Tall` MD-678), `SubRowFitRule`, `GalleryFilterRule.Summary/OnWall`, `PeriodBarRule.Eras`, `MediaHighlightsRule.Lead` | existe: Media/Runtime/Rules, Services/Runtime/Ui/Components/Nav (8833ed2) |
+| Gallery words `md_gal_*` (all, all_time, dock, grid, lead, shown, soon, soon_line, timeline) | existe: Media.words.json (8833ed2) |
+| Cube glyph `model3d`, `TsBadge.Icon` | existe: Services/Runtime/Ui/Components/Icons/UiIcons.cs, Messages/TsBadge.cs (8833ed2) |
+| Dated LivingRoom records (`m_painting_1..9`, `m_lamp_1/2/4` with `when`; Castelo spans) | existe (8833ed2; step 0 done) |
+| `MediaGallerySceneTests` | existe: AppShell/Tests/PlayMode (8833ed2): part 2 adds its dock cases there |
+| The gallery in the dock (World place), `GridScaleRule` wired to `TsSheet.HeightChanged`, layout C, gold dots | nada encontrado: no dock branch in `MediaGalleryMount` (part 2) |
+| Checked form of Selected | not yet: U-MD9b part 1 (now after this part's p1b; the dock's «All» wears the Strong stand-in, as the screen's) |
 
 ## MD-676 (rides part 1) · the card's Best of to the mockup (written 14 Dec after the U-MD12c review, 32f25aa)
 MD-676 (Arq 14 dez, provisional): «o Best of segue a maqueta — 3 mosaicos (1 grande + 2 empilhados), não 4; escolhe destaques primeiro e completa por tipo (animação/vídeo grande, depois 3D, 360°). O giro do 3D no demo da mão iguala a maqueta (alonga o caminho do arraste, mantém a matemática real). O Best of automático segue o layout Expandable do cartão. Regra do wow (≤ 6 blocos) mantém-se.» It replaces MD-602's «a 4th highlight splits the second slot» and MD-319's «1 big + 3». It is built here because it shares `MediaTileView` and the pick with the gallery. Reuse U-MD12c's `MediaTileView`, `MediaTileMotion`, `MediaTileMotionRule` and `TsDemoRing`; never build a second tile or a second ring.
@@ -321,5 +350,6 @@ MD-676 (Arq 14 dez, provisional): «o Best of segue a maqueta — 3 mosaicos (1 
 6. **Order control**: one button that steps Story order → Oldest first → Newest first (rec., the print shows one button) vs a small menu.
 7. **MD-649 vs md-22** (the When block and the second line): the Sub-row's DC-82 design (decided by the developer, «never ask again») over the print's raised cards; rec. and binding: DC-82; the md-22 sheet names the two elements «decided».
 8. **MD-667 cites DC-160/DC-213** for the camera frame; the frame piece's line is DC-200 (`TsShowFrame`, MD-121). Rec.: read MD-667 as DC-200 (a wrong-ID slip); the Architect corrects the line.
+9. **(part 2, MD-L6) MD-678 in the dock**: md-02 (3 columns) shows no tall video. Rec.: the tall video stays a 2-column shape; at 3+ columns the video is a square tile; named «no print» in the md-02 diff list. The Architect may extend MD-678 instead.
 
 > Arq 14 dez: `MediaTileView` (Media/Runtime/Page) é construído no U-MD12 (Best of = 1.º cliente). O U-MD4b estende-o (tamanhos da grelha, pontos dourados); não cria um segundo mecanismo de movimento de mosaico.
