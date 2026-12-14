@@ -1,5 +1,5 @@
 # U-MD4b · The gallery, the skin: one page on the screen and in the dock, the one filter panel, the period keys, the words, the tiles, the landings · M+M · skin (two rounds)
-Brief for two worker rounds, one file (**Opus · Opus**). Written 14 Dec · MD-L5 (MD-636..641). **Refreshed 14 Dec (MD-L5b)** with the developer's MD-Q answers and MD21: MD-649 (the Sub-row's one design = DC-82, over «MD-483 follows the print»), MD-650 (thin dock head + 6 pt), MD-667/671 (the frame piece for a shown tile), MD-670 + MD-654 (screen ↔ wall remembered; the columns choice later moves to the prefs slice), MD-659/660 (cover 0:05, preview 3-6 s), MD-669 (the Best of sits in About) and the Architect's answer: `MediaTileView` is built in U-MD12, this round extends it.
+Brief for two worker rounds, one file (**Opus · Opus**). Written 14 Dec · MD-L5 (MD-636..641). **MD-676 section added 14 Dec (after U-MD12c, 32f25aa): the card's Best of to the mockup rides part 1.** **Refreshed 14 Dec (MD-L5b)** with the developer's MD-Q answers and MD21: MD-649 (the Sub-row's one design = DC-82, over «MD-483 follows the print»), MD-650 (thin dock head + 6 pt), MD-667/671 (the frame piece for a shown tile), MD-670 + MD-654 (screen ↔ wall remembered; the columns choice later moves to the prefs slice), MD-659/660 (cover 0:05, preview 3-6 s), MD-669 (the Best of sits in About) and the Architect's answer: `MediaTileView` is built in U-MD12, this round extends it.
 - **Part 1 (the page on the screen):** `MediaGalleryPage` in the card (md-01): the row (Grid ‖ Timeline + the Field-button), the grid with its tiles (kind chips, the big tile, the audio wide row, the tile previews), the one filter panel (md-22: the kinds rail fitted by width, the When block with era keys, point discs and a moment's second line, the order foot), the words, collapse and pinch with their timings, the three Editor look rows, and the landings: the card bar's Media, «Explore all» (MD-597 swap), a gallery tile, the filtered → All step.
 - **Part 2 (the same page in the dock):** md-02, md-10, md-28: the head row on the dock glass, the grid that scales with the dock (440 / 300 / strip), the strip's head «12 media · ● 6 on the wall» and its one filter button, the gold dots of the tiles that have a place on the wall, a period tap moving the wall's clock. **Runs after part 1.**
 
@@ -86,6 +86,72 @@ Never a bare `ctx.py Media`; never raise a cap.
 - Pinch and collapse as part 1 (MD-280: pinch in both places); in the dock the top line is the dock's head, already fixed (MD-283).
 
 **Not in part 2:** the tile's flight and the wall's gold dots (U-MD10), the dock head's page commands swap (U-MD9b part 2 builds the first PageControls use).
+
+## MD-676 (rides part 1) · the card's Best of to the mockup (written 14 Dec after the U-MD12c review, 32f25aa)
+MD-676 (Arq 14 dez, provisional): «o Best of segue a maqueta — 3 mosaicos (1 grande + 2 empilhados), não 4; escolhe destaques primeiro e completa por tipo (animação/vídeo grande, depois 3D, 360°). O giro do 3D no demo da mão iguala a maqueta (alonga o caminho do arraste, mantém a matemática real). O Best of automático segue o layout Expandable do cartão. Regra do wow (≤ 6 blocos) mantém-se.» It replaces MD-602's «a 4th highlight splits the second slot» and MD-319's «1 big + 3». It is built here because it shares `MediaTileView` and the pick with the gallery. Reuse U-MD12c's `MediaTileView`, `MediaTileMotion`, `MediaTileMotionRule` and `TsDemoRing`; never build a second tile or a second ring.
+
+**Look reference** (sheet each one at ×2 with a filled diff list; U-MD12c's diff lists were empty templates):
+- `proj_guides/domains/media/screens/md-25-entries.jpg` (left panel) and `proj_guides/_4.2_TileStories_Lab/design_review/md2_media/ly_best_pl.jpg` (+ `ly_best_pd`, `ly_best_yl`, `ly_best_yd`, tablet `ly_best_tp_pl`):
+  - the big tile at the left, about 55 % of the column, as tall as the two right tiles stacked;
+  - the right column holds 3D on top and 360° below, with an 8 pt gap between them;
+  - each kind chip sits at the tile's **foot, bottom left**. In U-MD12c's print the 3D chip sits mid-tile over the model: wrong.
+  - The 3D chip glyph is the cube (`ly_best_pl`). Unity shows the «turn» glyph; if the UiIcons set still has no cube (U-MD2b todo), say so and mark the chip «not yet → icon round».
+- `m10_b_motion.jpg` (the motion frames at 0.0 / 1.5 / 3.0 s) and `ly_best_c2_pl.jpg` (the wow block under «Explore all»).
+
+**Tile pick: exactly 3 tiles** (`MediaHighlightsRule.Pick`/`Tiles`, the one rule; its comment and tests change, quoting MD-676):
+1. **Big slot:**
+   - the first starred highlight (`highlight` ☆) that moves (animation, then video);
+   - else the set's first animation, else its first video;
+   - else the first starred highlight of any kind;
+   - else the set's first picture.
+2. **Top right:**
+   - the next starred highlight;
+   - else the first 3D;
+   - else the first 360°, then the first then & now;
+   - else the next picture.
+3. **Bottom right:** the same fallbacks, in the same order, never repeating a record.
+- Fewer than 4 media in the set = the poor strip (MD-142, unchanged).
+- The wow block keeps its rule: at most 1, a kind with ≥ 2 records, only when the card has ≤ 6 blocks (MD-142).
+- Tests, `MediaHighlightsRuleTests`:
+  - the LivingRoom painting set gives exactly 3 tiles;
+  - a set with 4 starred highlights still gives 3;
+  - with no stars, the big slot is the animation, else the video;
+  - the right column is 3D then 360° when present.
+
+**The 3D turn matches the mockup** (MD-676: lengthen the drag, keep the real maths):
+- **The ring's path stays as built**, because it already matches the mockup. Measured on `m10_b_motion`, as shares of the tile's width at 0.6 of its height:
+  - 3D: 0.25 at 0.0 s → 0.46 at 1.5 s → 0.68 at 3.0 s;
+  - 360°: 0.73 → 0.53 → 0.33.
+  - These are `MediaTileMotionRule.ModelFrom/To` and `PanoramaFrom/To` today: keep them.
+- **The turn is too small today.** The model follows the ring's own travel, 0.43 × the tile width (≈ 62 pt on the 145 pt tile), at `TurntableRule.DegreesPerPoint` 0.3 → **18.7°**.
+- **Target:** the mockup's arch swings from showing its left side (0.0 s) through near front (1.5 s) to showing its right side (3.0 s). Estimated sweep **45° ± 5°**; the worker confirms it by matching the 1.5 s and 3.0 s silhouettes on the sheet and reports the number.
+- **How:** the subject follows a drag `sweep / DegreesPerPoint` long (45° / 0.3 = **150 pt**), spread over the ring's 3 s on the same `DemoHandRule.Drag` ease. That is a drag scale of 150 / (0.43 × tile width), ≈ 2.4 at 145 pt.
+  - It is one constant in `MediaTileMotionRule` (`DemoSweepDegrees = 45`), with the drag length computed from it.
+  - Never change `TurntableRule.DegreesPerPoint`: it is the visitor's own sensitivity. U-MD12c added that constant inside `Media/Runtime/Rules/Preview`, which part 3 said was read only. Leave it there, and name it in the report.
+- **360°:** the same rule. The pan matches the mockup frames (the dark door near the right third at 0.0 s and near the middle at 3.0 s). Estimate the degrees from the sheet the same way, and keep the rest after 3.0 s.
+- Tests: `MediaTileMotionRuleTests` (the 3D yaw at 3.0 s = `DemoSweepDegrees` ± 0.5°; the ring path unchanged); `DemoHandRuleTests` kept.
+
+**The auto Best of follows the card's Expandable layout** (MD-676):
+- When the card shows its blocks Expandable (`CardOptions.DisplayExpandable`), the auto Best of is one more compact row like the others: it binds no view and holds no file until a real tap opens it, and a second tap closes it.
+- `BlockStackBuilder` gives the auto block the card's display. Today the auto block breaks the «holds no file» check in `PoiCardExpandableSceneTests`; make that test green, never weaken it.
+- Print the Lamp all-Expandable before and after.
+
+**Kept as U-MD12c built them:** the «Playing» tag waits for U-MD9b's painter (MD-588); the «0.0 s» pill is not built (MD-675); captions use `captions_start` (MD-674).
+
+**Walk (part 1, added):**
+1. The md-25 / `ly_best_pl` sheet: 3 tiles, chips at the foot, the cube glyph or «not yet». [sheet + diff list]
+2. The motion sheet at 0.0 / 1.5 / 3.0 s, plus 4.0 s at rest: the 3D sweep measured. [sheet + number]
+3. The 4-highlight set gives 3 tiles. [print]
+4. The Lamp all-Expandable: the Best of row closed holds no file; a tap opens it. [prints + yes/no]
+
+**Tests added to part 1's filters:**
+- EditMode: `MediaHighlightsRuleTests`, `MediaTileMotionRuleTests`, `DemoHandRuleTests`, `BlockStackBuilderTests`;
+- PlayMode: `MediaBestOfPrintsTests`, `MediaEntriesSceneTests`, `PoiCardExpandableSceneTests`, the CardSmoke set (§9).
+- **Planted break, seen red once:** `Tiles` returns 4 → `MediaHighlightsRuleTests` red.
+
+**Not here:**
+- The md-06 / md-17 panel words → `U-MD6c_go.md` (the item page's look round).
+- The card bar's order and families. The bar in U-MD12c's prints is the old six (Guide · About · Stories · Media · Games · Visit); the decided bar is Guide · About · Media · Animate · Stories · Games (md-25, `ly_best_pl`). The Animate entry is U-MD9b part 1; the order and Visit leaving the bar are U-MD15 (MD-228). The sheets mark it «not yet → U-MD9b p1 / U-MD15».
 
 ## Decisions (verbatim in `U-MD4.md` «Decisions» and `U-MD4a_go.md` «Decisions» unless quoted here; tick each in the plan: applied / later block / [!])
 - [ ] MD-05, MD-51, MD-75, MD-99, MD-103, MD-115, MD-127, MD-128, MD-129, MD-130, MD-131, MD-133, MD-149, MD-150, MD-155, MD-248, MD-268, MD-280, MD-323, MD-327: verbatim in `U-MD4.md` «Decisions» (and in `U-MD4a_go.md` where the engine took them).
