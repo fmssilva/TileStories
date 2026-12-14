@@ -2,6 +2,7 @@
 Brief for two worker rounds, one file (**Opus · Opus**).
 - **Part 1 (entries):** the card's Best of block with its motion, the wow block and the poor strip, the entries into Média by origin, the guide's `show m:`, and `short_name`.
 - **Part 2 (merges):** the card's media frame onto `TsMediaFrame`; the card's video bar onto `TsSegmentBar`; the 4.6 caption and speed rows into 1.2.12; About blocks in the item panel; two item-panel fixes left here by U-MD8b and U-MD7c (MD-631).
+- **Part 3 (U-MD12c, added 14 Dec):** prints and sheets, Best of motion, the per-block captions and speeds three-way choice; see «Part 3» at the end.
 
 **Refreshed 14 Dec · MD-L4 (binding over the rest of this file):**
 - The MD-Q answers are in (media.md line «Arq 14 dez», provisional; the developer reviews at 10:00): MD-602 Best of 1 + 2, a 4th highlight splits the second small slot · MD-605 `short_name` optional (no longer «waits his OK») · MD-597 «Explore all» keeps the lightbox until U-MD4b. If the developer changes one at 10:00, only that part is redone (the line says so).
@@ -245,3 +246,116 @@ Answered 14 Dec (MD-Q, «Arq 14 dez», provisional until the developer's 10:00 r
 3. «Explore all N ›» keeps the lightbox until U-MD4b (MD-597, adopted); the report names the difference (N counts all media, the lightbox shows pictures).
 4. `short_name` optional, per language, never in the path (MD-605, adopted).
 - New (recommendation taken; go on): the md-06 Half caption keeps the ① chip of the first point only (as the print); with no point, the caption alone.
+
+## Part 3 · U-MD12c (written 14 Dec by the Média lead after the part 2 report; binding over parts 1-2 where they differ)
+Brief for one worker round (**Opus**): §9 «U-MD12c» in `__AI_worker.md`. What U-MD12 left: the prints and sheets of parts 1 and 2, all the Best of motion, the per-block captions and speeds as a three-way choice. Not this round's: the frame merge (`MediaFrame` → `TsMediaFrame`) goes with U-MD6/AT-56 in a round with before/after prints, and the card video bar → `TsSegmentBar` goes to the card's look round (MD-673).
+
+**State at the start (read from git, 6b9205e):**
+- Built:
+  - `MediaTileView` (Media/Runtime/Page): picture by `focus`, kind chip, «Playing» tag; no motion yet.
+  - The Best of look in `GalleryMediaLook`; «Explore all» → `OpenMedia("", …)` = the gallery level (SeeAll, MD-597 as answered 14 Dec; the lightbox call is gone).
+  - About blocks in the item panel (`PoiCardHost.DrawBlocks` → `MediaItemPanel.About`, MD-579); md-06 at rest = caption + point 1's chip; md-04 = heading 20, credit at the foot while the transcript shows (MD-631); the Short name row (`places.a-poi.identity.short-name`, MD-672).
+- **Check first:** until U-MD4b mounts `MediaGalleryPage`, a gallery level has no page (`MediaPageMount` shuts on a gallery level). Print what a tap on «Explore all 12 ›» shows today. If it shows nothing, or a blank layer, say so first in the report (a visible dead tap on the card); do not build a stand-in page (U-MD4b's).
+
+Read: this file's parts 1-2; `U-MD12.md`; `U-MD4b_go.md` (it extends `MediaTileView` next: keep the tile's API open for grid sizes); `decisions/media.md` lines MD-141, 142, 156, 319, 346, 352, 353, 452, 489, 579, 588, 591, 597, 602, 605, 631, 659, 660, 669, 670, 671, 672, 673; `detail-card.md` DC-305 (overline), DC-327 (media on the text column).
+
+Skills at STEP 1: `visual-check` (§1 sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
+
+**ctx:** `python tools/ctx.py Media --focus Runtime/Page Runtime/Rules Runtime/Data Runtime/Preview Editor` · `python tools/ctx.py Card --focus Runtime/Blocks/Media Runtime/Blocks/Guides Runtime/Data` · `python tools/ctx.py Services --focus Runtime/Ui/Components/Show Runtime/Ui/Components/Media`.
+
+### Look reference per screen (`tools/sheet.py`; the mockup is the skin, never the Lab)
+Every sheet at ×2 (390 pt on 780 px). Diff list per element: same / not yet → block / wrong → fixed / decided → the line.
+1. **md-25 Best of** (`proj_guides/domains/media/screens/md-25-entries.jpg`, left panel; `--only md-25`); looks `ly_best_pd`, `ly_best_yl`, `ly_best_yd`; tablet `ly_best_tp_pl` (all `proj_guides/_4.2_TileStories_Lab/design_review/md2_media/`). Where it sits: in About after Quick Facts (MD-669), as in `ly_best_pl.jpg`: «ITS LIFE» line, then «— MEDIA · 12», the sentence in the title face (3 lines at 390 pt), the big tile at the left (about 55 % of the column) with «Playing» at its top left and «Comes alive · 3» at its foot; at the right 3D (chip «3D» at its foot) over 360° (chip «360°»); the row link «Explore all 12 ›» on a pale accent plate across the column; then «DID YOU KNOW?». The 4-highlight case (MD-602): no print; print it and mark «no print: MD-602».
+2. **Wow block** `ly_best_c2_pl.jpg` (+ `_pd`, `_yl`, `_yd`): under «Explore all», overline «— COMES ALIVE · 3», one wide tile (column width, ~150 pt high) with the label «Lights on at dusk · and 2 more» (white plate, bottom left) and an accent disc with the Animate icon at the bottom right. Part 1 said «no print» for it: this is its print.
+3. **Best of motion** `m10_b_motion.jpg` (three frames, the sheet compares each to a Unity frame at the same second): 0.0 s, 1.5 s, 3.0 s, described under «Motion» below.
+4. **md-04 audio** (`…/screens/md-04-item-audio.jpg`, `--only md-04`; looks `ly_is_audio_pd/yl/yd`): head «The palace by the river» + path; rings + bars over the cover with the progress line; row 1x · −10 · ❚❚ · +10 · «✓ Words» (Checked); Compose · On the wall (CTA) · Full; the panel: «Audio · 1580s · 3:11», «TRANSCRIPT · CHAPTER 2», the chapter title «The Torreão rises», the transcript with the lit line, the «MAKE IT YOURS» invite card, «ⓘ Read by Ana Lima · TileStories · How we know ›» at the foot; the item bar «7 of 12».
+5. **md-06 360** (`…/screens/md-06-item-360.jpg`, `--only md-06`; looks `ly_is_pano_pd/yl/yd`): head **«The tiled room»** + path (check the title is there: today's report says it may be missing); the window with point ① and the «Chapel ›» link pill; «Turn with the phone» (Checked); On the wall (CTA) · Step in; the panel: «360° · c. 1700», «UPPER FLOOR · 1 OF 5», the heading «The tiled room», ① + the caption «Where the king received ambassadors. Turn the phone to look around.», «ⓘ Reconstruction · TileStories, 2026 · How we know ›»; the item bar «4 of 12» with the 360 thumbnail chosen.
+6. **About blocks in the item panel** (MD-579): no canonical print shows an author's About block inside the item panel. The two nearest are md-04's «MAKE IT YOURS» card (an invite About block, MD-118) and md-15 (`…/screens/md-15-about.jpg`: the About skeleton, «the item panel is almost an About block»). Print the panel with one text block and one picture block from `record.about[]`, compare their type and spacing with md-15 and md-04, and mark «no print: MD-579».
+7. **Coming soon** (`…/screens/md-17-not-found.jpg`, `--only md-17`): with `short_name` = the print: «✦ COMING SOON» pill, «The palace in 3D is still on its way», the sentence, «See the palace's 11» (main, grid glyph) · «‹ Back» (tonal), «ⓘ The link came from The royal procession · 2». Without `short_name`: the same with «See all 11» (MD-605); no print, mark «no print: MD-605».
+8. **Short name Editor row** (`places.a-poi.identity.short-name`, MD-672): dark skin, default width and 620 pt, empty and filled (EN · PT).
+
+### Motion (MD-141/156, MD-346/352/452, MD-588, MD-659/660/670; numbers from the lines and `m10_b_motion`)
+- **The big tile:** plays the record's preview range muted, in a loop: `MediaPreviewRule.Range(r)` (0/0 = 0-3 s; MD-452). MD-660 (accepted) keeps the authored range and sets the gallery's 3-6 s preview as the cover block's default, so this round plays the authored range, else 0-3 s.
+  - A video plays through `Media/Runtime/Playback`.
+  - An animation draws through `AnimationOverlay.Painter`. With no painter the frame stays still, and then there is no «Playing» tag (MD-588: the tag only while something moves). The lights in `m10_b_motion` («lights start · more lights · all lit») are the animation's own frames; their painter is U-MD9b's: «not yet → U-MD9b».
+  - «Playing» tag visible only while it moves.
+- **3D and 360 tiles: the ring demo** (MD-156 «a TsDemoHand roda o 3D e faz pan ao 360 (3 s, depois descansa)»; the Architect's answer: the ring drags, no finger). Per `m10_b_motion`:
+  - 3D: the ring (a white glass circle with a dark rim, ~40 pt: measure it on the print) starts at the left edge of the model at 0.0 s, sits on its middle at 1.5 s and on its right side at 3.0 s. The model turns with it through the real drag maths (`TurntableRule`, read through the preview owner, never a second turn rule). A dashed arc over the model shows the turn while it runs.
+  - 360: the ring goes the other way, from the right (0.0 s) to the middle (1.5 s) to the left (3.0 s), and the panorama pans with it (`PanoramaViewRule`).
+  - The ease = `DemoHandRule.InOutCubic` over 3 s. Then the ring fades (`LiftOpacity`, the built curve) and the tile rests on the frame where it stopped (no snap back, no repeat).
+  - One pure function for the ring's path: `DemoHandRule.Drag(from, to, u)` → (position, opacity), beside `Glide`/`Lift`; EditMode tests in `DemoHandRuleTests`.
+  - It runs once per card opening, when the tile is first fully in view. The two tiles run at the same time, as in the print.
+- **The «0.0 s / 1.5 s / 3.0 s» pill** at the top right of the 3D tile in `m10_b_motion`, `ly_best_pl` and md-25 reads as the demo's clock in the Lab captures. Rec.: not built; the diff list says «decided: capture clock» (question 1 below).
+- **Reduce Motion, or 1.2.12 autoplay Off** = the still cover:
+  - `preview.image`, else the poster, else the first frame; no ring; no «Playing» tag.
+  - The default cover of a video or animation at 0:05 (MD-659/670) needs `preview.cover_at`, which is the cover block's field. Until then, the report names it «cover: waits the cover block».
+- **Off screen** (the card's scroll moves the tile out of view) = paused, both the loop and the ring. Back in view = the loop goes on; a ring demo cut short finishes and rests.
+- **WCAG 2.2.2** (anything moving for over 5 s can be paused): the loop stops through Reduce Motion and the autoplay row. Name in the report whether the 1.2.12 row exists; if it does not, add it (`library.media-looks.the-presentation.gallery-best-of` Autoplay On · Hand demo On, part 1's index line).
+- **Wow block:** the same loop on its wide tile. Its disc = the Animate icon (`TsAnimatedIcon` key; it rests on the still glyph under Reduce Motion).
+
+### Captions and speeds per block: three-way choice (the Architect's provisional answer, cited by MD-673 as «MD-669»; see question 2)
+- Fields today (read from code):
+  - video block `captions_on` and audio-guide block `captions_on`: `BlockFieldType.Toggle` «Captions On By Default» (`BuiltInBlocks.Media.cs:57`, `BuiltInBlocks.Guides.cs:17`); missing = off;
+  - audio-guide `speeds`: Choice over `AudioSpeedRule.Presets`; empty = Narration.
+  - The kit: `MediaKitSettings.item.captions` (default On, MD-10) and `.speeds` (default `narration`), 1.2.12 rows `item-captions`, `item-speeds` (MD-591).
+- **New:**
+  - Each block's «Captions on at start» and «Speeds» = «As the media kit» (default) · On · Off. Speeds: «As the media kit» · Narration · Wide · Off.
+  - A new Choice field `captions` (kit · on · off) beside the old toggle. Never retype `captions_on` from bool to string: a JSON reader of the old type breaks.
+  - The resolver is one pure function in Media: `MediaKitRule.Captions(blockValue, kit)` / `.Speeds(blockValue, kit)`, read by the card's video and audio-guide views through `MediaService.Settings` (part 2's line: one value, two readers).
+- **Migration, no card print changes:**
+  - In today's data no block sets `captions_on`, so every block is off. The kit says On. A block that moved to «As the media kit» would switch its captions on, and the print would change.
+  - So the round writes `captions: "off"` on every video and audio-guide block that has a captions file (`key: "captions"`) and no `captions_on: true`. A `captions_on: true` becomes `captions: "on"`. The old key is then removed. One Undo-able Editor pass or one script, logged per file.
+  - Files found today: `Apps/LivingRoom/Data/places/lamp.json`, `lamp_military.json`, `lamp_residential.json`, `painting.json` (and `lamp_economic.json`, `castelo_de_sao_jorge.json` if they carry a captions file: check).
+  - **`Apps/Panorama` has untracked files today:** touch `castelo_de_sao_jorge.json` only if `git status Apps/Panorama/Data` is clean; otherwise stop on that file and report it.
+  - Speeds: today's empty = Narration = the kit's default, so empty stays empty («As the media kit») and gives the same speeds. `lamp_economic.json`'s `"wide"` stays `wide`.
+- Rows: the block field rows show the three-way choice with «As the media kit (On)» naming the inherited value (`editor-rows`: inherit shown). Index: the block fields' lines (find them; none for captions today, so add them under the block's 4.x node) plus counts and `EDITOR_INDEX.md`.
+
+### Steps
+1. Print what «Explore all» shows today (before anything).
+2. Captions/speeds resolver + migration + rows → card video prints before/after identical.
+3. Motion: `DemoHandRule.Drag` + tests; the big tile loop; the ring on 3D/360; Reduce Motion; off screen.
+4. Prints and sheets 1-8 above, then the walk, then the tests.
+
+### Visual walk (phone portrait, Premium light first, then the four looks; dark skin for Editor rows)
+1. md-25 sheet + diff list (in About after Quick Facts); the 4-highlight print. [sheet]
+2. Wow block vs `ly_best_c2_pl`. [sheet]
+3. Motion at 0.0 / 1.5 / 3.0 s vs `m10_b_motion`; at 4 s the ring has gone and the tile rests. [3 sheets + 1 print]
+4. Reduce Motion: still covers, no ring, no tag. [print, «no print» marked]
+5. Scroll the card so the tiles leave the view: paused (log); back: the loop goes on. [log]
+6. md-04 and md-06 sheets + diff lists (the md-06 title). [sheets]
+7. About blocks in the panel. [print, «no print: MD-579»]
+8. Coming soon with and without `short_name`. [sheet + print]
+9. Short name row, captions/speeds rows (dark skin, default + 620 pt). [prints]
+10. Card video before/after the migration: identical. [diff]
+11. «Explore all» today (step 1). [print + yes/no]
+
+### Tests (feature tier)
+- EditMode:
+  - changed: `DemoHandRuleTests` (Drag: path, ease, fade), `MediaKitRuleTests` (Captions/Speeds: kit · on · off, empty = kit);
+  - new: `CaptionsMigrationTests` (true → on; a block with a captions file and no toggle → off; speeds empty stays empty);
+  - kept: `MediaHighlightsRuleTests`, `MediaPreviewRuleTests`, `MediaKitRowsTests`, `EditorRowBindingTests`, `LiveSyncFieldMatrixTests`, `RulePurityTests`, `LiteralGuardSpecTests`.
+- PlayMode:
+  - new or in `MediaEntriesSceneTests`: Best of motion (in view → loop plays and «Playing» shows; the ring reaches its end and rests by 3.2 s; scrolled off → paused; Reduce Motion → still, no ring);
+  - kept: `MediaEntriesSceneTests`, `MediaItemPageSceneTests`, `MediaItemPreviewSceneTests`, `MediaItemTimeSceneTests`, `CardGalleryTests`, `PoiCardSceneTests`, and the card video fixture (find the one that reads `captions_on`).
+- **Planted break, seen red once:** the resolver ignores the block's «off» → `MediaKitRuleTests` red, and the card video print differs.
+- After any USS edit: refresh scope «all» (§9).
+- Check each name's namespace in its file before a run.
+
+### Out of scope
+- The gallery page (U-MD4b).
+- The frame merge (U-MD6/AT-56, MD-673) and the card video bar (the card's look round).
+- The cover block: `cover_at`, `path[]`, `start_at`.
+- The animation painter (U-MD9b).
+
+### Stop condition
+- Stop and report when sheets 1-8 are judged, the walk is yes or named, the migration leaves every card print identical, and the filters are green.
+- A card print changes after the migration → stop, report both prints.
+- The ring needs a change in `Media/Runtime/Preview` or `Media/Runtime/Rules/Preview` → stop (U-MD8b's files; read only).
+
+### Report
+`round-close`, plus: every sheet's path + diff list; the motion frames; the migration log per file; the «Explore all» print of step 1; planted-break evidence; XML paths.
+
+### Open questions (recommendation taken; go on)
+1. The «0.0 s / 1.5 s / 3.0 s» pill on the 3D tile: the Lab's capture clock (rec.: not built) vs a countdown pill (`TsCountdownPill`) on the tile.
+2. The three-way captions answer has no line of its own. MD-673 cites it as «MD-669», but MD-669 is «Best of in About». Rec.: the Architect gives it its own ID (next free MD-674) and corrects MD-673.
+3. «Explore all» before U-MD4b: if step 1 shows a dead tap, rec.: keep it, name it in the report, and U-MD4b fixes it; vs bringing back the lightbox until U-MD4b. Your call: it is a visible regression on the card.

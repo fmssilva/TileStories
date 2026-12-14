@@ -26,7 +26,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 **Order and gates:**
 - One Unity owner. Order now: U-FX6 → U-MD12 (parts 1, 2) → U-MD9b part 1 → **U-MD4b part 1 → part 2** → U-MD5b / U-MD9b part 2 (never two in one round). U-DC29 slots in between Média blocks.
 - **Gate MD-565 / MD-598: closed.** The look reference is the canonical screens of `domains/media/screens/` (MD-565); LY-MD 2b is no longer a gate (MD-598). MD-388 is a decided line («rec.»), not a gate.
-- **Gate U-MD12: open** (it builds `MediaOrigin.Kind`, `MediaEntryRule` and the «Explore all» call this round swaps). Started before U-MD12 part 1 is committed = wrong order: stop.
+- **Gate U-MD12: parts 1-2 committed (45cf142, 6b9205e); U-MD12c (prints, motion, captions) runs before this round** (one Unity owner). The «Explore all» swap is done there.
 - **Gate U-MD9b part 1: soft.** It brings the Checked form of Selected (MD-607) that md-22's «All» wears. If it has not run, «All» uses today's Selected (Strong) and the diff list says «not yet → U-MD9b part 1» (U-MD9b_go question 1 swaps it there).
 - **Data gate: open until step 0.** The LivingRoom's 6 media records have no `when`: no point, era or moment would show. Step 0 runs `U-MD5b_go.md` step 1 exactly as it says (its one home) if it has not run.
 - «Arq 14 dez»: MD-597 (the lightbox until here) stands. **«MD-483 follows the print» is replaced by MD-649** (developer, 14 Dec q09): every second line uses the Sub-row's one design (DC-82), not md-22's drawing of it. MD-671 (the frame piece: part colour when the visitor taps, gold only when the Guide shows) is still open with the developer: this round uses the frame only for the Guide's show of a tile (gold, MD-537), which no answer changes.
@@ -69,7 +69,7 @@ Never a bare `ctx.py Media`; never raise a cap.
   - **Pinch** (MD-133/280/323/338/451): `GestureMap` pinch → `GridDensityRule.Columns` 1-6, the nearest snap, position dots (1 · 2 · … · 6) for 1 s; columns change in a 200 ms cross-fade; (MD-654: the columns choice moves to the visitor prefs slice in the prefs block; this round keeps the one field `MediaState.ColumnsPinned` so the move stays local) `MediaState.ColumnsPinned` on. Reduce Motion = a cut.
   - **Landings** (MD-326/597/601; `MediaEntryRule` is U-MD12's: this round wires its rows, never a second table):
     - the card bar's Media → `MediaService.Open(set, "", CardBar)` → the gallery, All (⌄ = the card's), on the screen or in the dock as the visitor last chose (MD-670: «On the wall / On screen» remembered; read `PagePlaceRule`'s `place.last` as it is, the one reader; the prefs block makes it persist, MD-654);
-    - **«Explore all N ›»** (MD-597): the Best of block's one call swaps from the `PictureViewer` lightbox to `MediaService.Open(set, "", SeeAll)` (the gallery, ‹ back to the card's About at its scroll: the auto Best of sits in About after Quick Facts, MD-669); the lightbox stays for the author's own gallery blocks (MD-604) and the picture elements;
+    - **«Explore all N ›»** (MD-597): **already swapped in U-MD12 part 2 (6b9205e: `OpenMedia("", …)` = the gallery level, the lightbox call gone).** Until this page mounts, that tap shows no page (U-MD12c prints it). This round only checks it lands here: ‹ back to the card's About at its scroll (the auto Best of sits in About after Quick Facts, MD-669); the lightbox stays for the author's own gallery blocks (MD-604) and the picture elements;
     - a gallery tile → the item with the filtered list (`GalleryTile`);
     - the Guide's show of a gallery tile = `TsShowFrame` gold corners on it (MD-537; the one frame piece, DC-200/MD-667; gold only for the Guide's show, MD-671 still open: nothing else here uses the frame);
     - **filtered → All** (MD-326 «guia show / link → item … filtrado → All primeiro»): a guide show or link to an item the open gallery's filter hides sets the filter to All first, then opens the item (one step in `MediaService`, logged);
@@ -152,7 +152,7 @@ Never a bare `ctx.py Media`; never raise a cap.
 | `AppMediaHost` (`MediaPathLink`, `MediaPageMount`: item level only; a gallery level shuts the page) | existe: AppShell/Runtime/AppMediaHost.cs |
 | «See all {0}» from the Coming soon state → `Open(set, "", Origin)` | existe: Media/Runtime/Page/MediaItemPage.cs:487 |
 | `PictureViewer` lightbox (the card's gallery block, picture elements) | existe: Card/Runtime/Elements/PictureViewer.cs, Card/Runtime/Blocks/Media/GalleryBlockView.cs:195 |
-| `MediaOrigin.Kind` (`CardBar · SeeAll · GalleryTile …`), `MediaEntryRule`, Best of «Explore all N ›» | **not yet**: U-MD12 (gate) |
+| `MediaOrigin.Kind` (`CardBar · SeeAll · GalleryTile …`), `MediaEntryRule`, Best of «Explore all N ›» → gallery level | existe: U-MD12 parts 1-2 (45cf142, 6b9205e); U-MD12c (prints, motion) still before this round |
 | Checked form of Selected | **not yet**: U-MD9b part 1 (soft gate) |
 | Card bar = one scroll with group jumps (`NavBarView`, `NavController`) | existe: Card/Runtime/Navigation/Screen |
 | Kind words `md_kind_*` | existe: Media/Runtime/Words/Media.words.json (check «3D» vs the print's «3D model», «360° view»: the tile chip may need its own word, named) |
@@ -187,7 +187,7 @@ Never a bare `ctx.py Media`; never raise a cap.
   3. `MediaTileView` extended (Best of before|after print identical) + the grid; `MediaGalleryPage` in the card at the card bar's Media → md-01 sheet + diff list.
   4. The panel (`GalleryFilterBar`): rail + fit, When, foot → md-22 sheet + diff list; the four looks (no print: lines).
   5. Collapse, pinch, timings; tile previews (RM still).
-  6. Landings: CardBar, «Explore all» swap, GalleryTile, filtered → All.
+  6. Landings: CardBar, «Explore all» (already swapped: check it lands), GalleryTile, filtered → All.
   7. Three Editor rows (dark skin prints, default + 620 pt).
   8. Walk; tests.
 - **Part 2:**
@@ -221,7 +221,7 @@ Never a bare `ctx.py Media`; never raise a cap.
   - EditMode, changed: `GalleryFilterRuleTests` (+ Summary: «All · 12», kind, period words, screen vs dock; + OnWall), `PeriodBarRuleTests` (+ Eras: only the eras a record fits, in the wall's order).
   - EditMode, kept: `GalleryCollapseRuleTests`, `GridDensityRuleTests`, `GridScaleRuleTests`, `CarouselRuleTests`, `MediaPreviewRuleTests`, `MediaWhenRuleTests`, `EraRuleTests`, `FadeEdgeRuleTests`, `GestureMapTests`, `PinchRuleTests`, `MediaKitDataTests`, `EditorRowBindingTests`, `RulePurityTests`, `UiKitGuardTests`, `LiteralGuardSpecTests`, `AssemblyLevelTests`, `StaticStateGuardTests`.
   - PlayMode, new: `MediaGallerySceneTests` (real taps: the card bar's Media opens the gallery; the Field opens the panel; a kind filters; a period filters and moves `TimeState`; real scroll collapses and the top reopens; a two-finger pinch changes columns; a tile opens the item with the filtered list and ‹ returns with the filter).
-  - PlayMode, changed (quote MD-597): `MediaEntriesSceneTests` («Explore all» → the gallery level, not the lightbox).
+  - PlayMode, changed: `MediaEntriesSceneTests` («Explore all» → the gallery page is visible, not only the level; the level part is U-MD12's, 6b9205e).
   - PlayMode, kept: `MediaServiceSceneTests`, `MediaItemPageSceneTests`, `MediaControlsGalleryTests`, `CardGalleryTests`, `PoiCardNavBarSceneTests`.
   - **Planted break, seen red once:** a period tap filters but never calls `TimeState.SetTime` → `MediaGallerySceneTests` red.
 - **Part 2:**
