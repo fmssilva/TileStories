@@ -16,3 +16,11 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - Selected ✓ = «Checked» form of Selected; default changes only with his OK (MD-607).
 - «Explore all N» opens the picture lightbox until U-MD4b although N counts all media (MD-597).
 - Eras port block U-TI-ERA (Time domain) proposed to open U-MD4b/5b/9b — queued after U-MD8b.
+
+## U-MD8b (14 dez, a7a4e6c + adad682) — for the developer
+- MD-617 [!]: the 360 mini-plan tile (compass + cone) is not in md-06 (drawn only in R1 12_360). Rec: keep it bottom-left in the window, hidden in Full. Print: TestEvidence/U-MD8b/sheets2/md-06.jpg.
+- MD-620: the card's inline 360 (block_60) now opens at 90° like its takeover (one record = one entry view). Before|after: TestEvidence/U-MD8b/start_heading_before_after.png.
+- MD-612 [!]: parts palette (section colours) — TestEvidence/U-MD8b/prints/3d-parts*.png.
+- «Turn with the phone» / Parts / Tour on = Strong stand-in until the Selected ✓ answer.
+- 360 item panel shows «In this picture» list at Half (mockup: caption with ① chip) → U-MD12. List thumbnails empty → U-MD4b.
+- 8b-1's "card prints pixel-identical" was alpha-only; corrected RGB comparison in 8b-2 (run-noise baseline). Card «fill» light never acted under URP (scene sun only) — card look unchanged.

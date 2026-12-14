@@ -39,6 +39,7 @@ Rules: `40` §1, §5.
 
 ## 4. Capturing
 - Game view: `manage_camera` screenshot → `TestEvidence/<domain>/`.
+- "Prints identical" claims: compare RGB (Pillow `getbbox()` on an RGBA diff reads alpha only) against a second run of the same code (card captures carry run noise ≤ 8/255; the AR wall and video time text vary more).
 - POI Editor: grab the window itself with `GUIView.GrabPixels` (reflection; model: F0b1's captures), never `ReadScreenPixel` (it reads the desktop: other applications). `EditorAutomation.Begin("capture")` (clear the notice queue before `End()`); close after. **Dark skin** by default. "Before" captures: at STEP 1, before the first save.
 - Desktop captures read the screen: open each; another app = private → delete.
 - Unity placement is set by the Architect. Covered → finish pixel-free work, retry once, then record pending + say so.
