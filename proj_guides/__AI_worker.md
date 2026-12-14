@@ -128,6 +128,18 @@ Packet: `plans/U-MD/U-MD12.md` + `U-MD12_go.md` (the Média lead adds a part-3 s
 TEST PLAN: per the go-plan part 3; refresh scope «all» after any USS edit. Stop when: green + committed-ready, every sheet in the report. Out: the gallery skin (U-MD4b).
 Model: Opus. Report extras: the sheets' paths.
 
+### `ST1c · Settings & You · study (a Settings page with wow and a clear shape)`
+Goal: the developer's ST1b comments, 14 Dec (`decisions/settings-explore-you.md`, the «Dev 14 dez» line). (1) «All settings» inside a button with ⚙, clearly not the ✕. (2) Item CC and 1× save for all and stay visible. (3) The Settings page redesigned: clear hierarchy (indent, colour, titles, lines); each area recognisable without reading (icon, picture or area background); modern, immersive, AR-flavoured but simple; preview blocks that show a setting's effect live where possible; research ≥ 5 references (settings pages that feel alive) with sources. (4) Per area, the few settings a visitor would enjoy choosing «like a developer» (e.g. another mascot in Guide settings): list, keep only the useful ones, say why. (5) Not now: the «Later» group and the LOD sliders (note only). Recommended whole first, then ≥ 2 options for the page shape. Phone portrait, Premium light. Reuse App-tab parts (AT1 checklist, ED-15): «existe: <dono>» or «nada encontrado». Replaces: ST1b's page look where it differs.
+Packet: none. Decisions: `decisions/settings-explore-you.md` (SE-01..36 + the dev line), `decisions/detail-card.md` (DC-339..367), `decisions/app-tab.md` (AT-44..60). Look reference: `design_review/st1s/st1b_*.jpg`. Editor nodes: as proposed.
+TEST PLAN: none (study); every print looked at. Stop when: section `#st1c` at the top of `design_review/st1_settings.html` + new SE lines (next free SE-37). Out: Unity code.
+Model: Opus (the Settings lead). Report extras: print paths, reference list, open questions with recommendation.
+
+### `U-AT2 · App tab · Unity block (engine guards + nodes by id)`
+Goal: AT1's engine part (accepted 14 Dec): AT-46 the «chosen» guard (exception list that only shrinks), AT-49 element sizes to `ElementTokens.uss` + `--ts-type-caps` once, AT-51 the token guard over every Framework sheet (SearchUI rgba → token), AT-54 the 44 pt floor on by default for small kit sizes, and code calls Editor nodes by id (~45 sites; guard: no node number in code). Then the Architect swaps the tab order in the index (ED-12..17, order A). Runs after U-MD4b p1 (one Unity job). Replaces: per AT1 §A.5.
+Packet: `design_review/at1_app_tab.html` (§A.5, §B). Decisions: AT-44..60, ED-12..17. Look reference: none changes (prints before/after must match). Editor nodes: none move.
+TEST PLAN: the new guards red on a planted case, green after; EditMode CORE. Stop when: green + commit-ready. Out: the per-domain fix blocks (they ride each domain's next round).
+Model: Opus. Report extras: the guards' exception lists.
+
 ### `U-FX7 · Navbar · Unity block (real tap on bar group 0)`
 Goal: U-FX6 Q-A. A real `bar.Tap(0)` leaves `ChosenIndex` at −1. First print the bar and the tap point under the pinned frame; then decide code (the tap path) or test (the tap misses) and fix that one; then `TheAppsDeformation…` (`.Max()` on empty) in the same check. Probe diff: scratchpad `navbar_probe.diff`. Runs after U-MD12 (one Unity job). Replaces: nothing.
 Packet: none. Decisions: `decisions/navbar.md`. Look reference: `proj_guides/domains/navbar/screens/`. Editor nodes: none.
