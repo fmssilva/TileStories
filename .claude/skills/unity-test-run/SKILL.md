@@ -11,7 +11,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
 - Close capture/helper windows (they steal focus from real-click tests).
 - Before any run: `execute_code` `return TileStories.Editor.EditorAutomation.Preflight();` → `[Preflight] ready` or a refusal naming the scene / rig count / running job. Fix what it names; never save or clear for it. Every test run is unattended by itself (`TestRunBoundary`): questions answer Cancel and log.
-- Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait. Low because idle `AssetImportWorker`s are back (a Library wipe resets it) → `execute_code`: `EditorUserSettings.desiredImportWorkerCount = 1; standbyImportWorkerCount = 0; idleImportWorkerShutdownDelayMilliseconds = 30000; AssetDatabase.ForceToDesiredWorkerCount()`.
+- Any run/build: ≥ 4 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait. Low because idle `AssetImportWorker`s are back (a Library wipe resets it) → `execute_code`: `EditorUserSettings.desiredImportWorkerCount = 1; standbyImportWorkerCount = 0; idleImportWorkerShutdownDelayMilliseconds = 30000; AssetDatabase.ForceToDesiredWorkerCount()`.
 
 ## 2. Parameters
 - Feature EditMode half: `assembly_names: ["TileStories.Editor.Tests", "TileStories.LivingRoom.Editor.Tests"]` (no `...Tests.Live`; `PlayModeEntryRuleTests` keeps Play Mode fixtures there).

@@ -62,7 +62,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - Paralelo só se for seguro: um dono do Unity; um builder do Lab em `src/`; briefs, maquetas e páginas ao lado. E só com condições para acertar à primeira.
 - Sem orçamento de tokens: o worker acaba a tarefa mesmo com compactações e reporta bem; eu audito (ou lanço um auditor). Rondas planeadas pequenas o bastante para um plano revisível.
 - **A cada 24 h:** `python tools/rules_check.py`; se acusar, corro a skill `guidelines-review`. Frases proibidas novas: uma linha em `tools/rules_banned.txt`.
-- Uma coisa pesada de cada vez: lock `ts_heavy.lock`, ≥ 1,5 GB livres; nunca apagar o lock de outro. FULL do Unity só com as capturas do Lab paradas (turnos).
+- 32 GB (dev 14 dez): o lock `ts_heavy.lock` é só do Unity (um trabalho de cada vez); estudos/capturas/builds do Lab correm ao lado (≤ 2 navegadores); FULL e build de telemóvel correm sozinhos; ≥ 4 GB livres; nunca apagar o lock de outro.
 - Unity aberto há mais de 12 h → o dono do Unity reinicia-o antes de uma ronda ou de testes pesados (receita: worker §6); nunca pedir ao developer.
 
 ## 4. Git e segurança

@@ -10,7 +10,7 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 1. After a compaction: re-read the Refresh + your role (worker: + your brief).
 2. Only the Architect talks to the developer. Worker: questions in its report, recommendation taken, keeps going.
 3. Done = re-derived proof; status words and test counts aren't proof.
-4. Unity: one owner, one job; no compile during a run. One heavy process at a time, ≥ 1.5 GB available.
+4. Unity: one owner, one job; no compile during a run. 32 GB RAM: Lab/study captures and builds may run beside a Unity job (≤ 2 browsers); FULL and device builds run alone; ≥ 4 GB available.
 5. Git: `git commit -m "..." -- <paths>`, never `add -A`; never push unless asked; Unity open → never checkout (`git update-ref`).
 6. Never print, paste, log or commit a key. Never switch off a tool's safety check.
 7. Look reference = the decision doc + its approved mockup prints, never the Lab. Unity skin = the mockup: side-by-side sheet + diff list; no look adaptation; can't match → stop, ask (`visual-check` §1).

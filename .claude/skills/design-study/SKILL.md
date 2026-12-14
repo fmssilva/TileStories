@@ -81,7 +81,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
   - serve it on its own port.
   - Never use the repo's lab_src (a builder may be in it). Close the server when done.
 - **Mockups:** inject new pieces into the DOM by a capture script, using the real components and tokens. Never save to src.
-- **Lock:** the heavy lock per batch (`__AI_worker.md` §4; owner "lab | study | <round> | time | token"; ≥ 1.5 GB available). Release only your own token. Keep batches short.
+- **Lock:** none for captures (32 GB): a study may capture beside a Unity job; at most 2 browsers at once; ≥ 4 GB available. Stop only your own server/browser PIDs.
 - **Prints:** studies = phone portrait, Premium light, EN, M; the looks + formats round adds Playful, dark and the formats that change. Built from the decided state, never today's Lab. JPEG for screens; crop + zoom insets for small controls.
 
 ## 5. Return

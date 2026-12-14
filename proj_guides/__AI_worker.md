@@ -74,7 +74,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 6. Unity standing rules
 - Unity only via the MCP; one job (`40` §4, `unity-test-run`).
 - Never `git checkout`/`switch` while Unity is open.
-- One heavy run; FULL/build only with ≥ 1.5 GB available; never build during a test run.
+- `ts_heavy.lock` = Unity only (one Unity job). Lab/study captures and Lab builds may run beside it (≤ 2 browsers). FULL and device builds run alone. ≥ 4 GB available; never build Unity during a test run.
 - **Unity open > 12 h** (`Get-Process Unity` StartTime), runs suddenly slow, or before a heavy block → restart it yourself (window fixtures slow down 2× in an old session); never ask the developer.
 - **Restart Unity:** no run, compile, held lock or dirty scene → `execute_code` `EditorApplication.delayCall += () => EditorApplication.OpenProject(<project dir>)` → wait for `mcpforunity://editor/state`. MCP not back → relaunch detached (path below).
 - **Machine facts:**
