@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-MD8b · Média · Unity block (skin: 3D and 360°)`
-Goal: `plans/U-MD/U-MD8b_go.md` exactly as written (step 1 moves the preview owner into Media; then the 30 % stage, Parts, Tour, the 360 window, gyro, mini-plan cone, Step in, tap thresholds, start_heading Apply). Build on MediaItemPage (U-MD6b-2/3, U-MD7b/c). Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD8b_go.md` + `U-MD8.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked.
-Look reference: `proj_guides/domains/media/screens/screens.json` md-05, 06, 16, 23; `tools/sheet.py` + diff list per screen. Test media: the stock 3D and 360 + the Castelo records (Apps/Panorama). No look adaptation: cannot match → stop, report both prints. Parts palette = section colours, print marked [!] for the developer.
-TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged; card prints identical after the preview move. Out: Mini logic (U-MD15), Animate (U-MD9).
-Model: Opus. Report extras: sheets' paths and each diff-list verdict.
-
 ### `U-FX3 · Data + Editor · Unity fix round (EditMode reds after PW1 / Média / eras)`
 Goal: the reds listed in `proj_guides/domains/_todo_geral.md` «Reds found by U-TI-ERA's EditMode run» — find each cause by `git log`/`git show` (no checkout), fix at its owner: a stale expectation vs a decision → fix the test and quote the decision; a real regression → fix the code. Plus the «Eras» heading under 8.2 (same todo). Replaces: nothing.
 Packet: none. Decisions: the lines each test quotes; PW1 notes in `_todo_geral.md`.
 Look reference: Editor 8.2 print, both themes (heading only).
 TEST PLAN: DefaultsPinnedTests, EditorPartRegistryTests, WallDataBakeTests, WallDataStoreTests, EraTermRowsTests + grep neighbours. Stop when: all green with the cause per test. Out: anything else.
 Model: Opus. Report extras: cause + commit per red.
+
+### `U-MD9a · Média · Unity block (Animate engine)`
+Goal: `plans/U-MD/U-MD9a_go.md` exactly as written (AnimateSetSource, AnimateGroupRule, OverTheWallRule, the `animate` card family at order 32, kit rows; animations reuse the Wall Life looks and uses, MD-328). Build on what U-MD7a/7b/8b left (Media/Runtime/Playback, AnimationOverlay). Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD9a_go.md` + `U-MD9.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..620 read.
+Look reference: none (engine); Editor rows printed in both themes (`editor-rows`).
+TEST PLAN: per go-plan. Stop when: its stop condition. Out: Animate skin (U-MD9b, after U-MD4b).
+Model: Sonnet. Report extras: Wall Life pieces reused (names), new MD lines.
 
