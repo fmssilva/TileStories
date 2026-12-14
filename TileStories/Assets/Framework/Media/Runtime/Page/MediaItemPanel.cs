@@ -42,6 +42,10 @@ namespace TileStories.Media
         public TsText AnimationsTitle { get; }
         public List<TsListRow> AnimationRows { get; } = new();
         public Stop Stop { get; private set; } = Stop.Half;
+        // A 3D's chosen part or tour stop (md-05 parts and tour): its card under the first line; the model's parts listed
+        public VisualElement Feature { get; }
+        public VisualElement PartsList { get; }
+        public List<TsListRow> PartRows { get; } = new();
 
         public event Action<string> EntryTapped;
         public event Action<Stop> StopChosen;
@@ -52,6 +56,10 @@ namespace TileStories.Media
         public event Action<float> LineTapped;
         // A row of Watch it come alive was tapped (its index in the list)
         public event Action<int> AnimationTapped;
+        // A part's own model opened (its show path), a part row tapped (its id), the tour stepped (-1, +1)
+        public event Action<string> PartOpened;
+        public event Action<string> PartTapped;
+        public event Action<int> StopStepped;
 
         public MediaItemPanel()
         {
@@ -73,6 +81,10 @@ namespace TileStories.Media
             FirstLine = new Label { name = "first-line", pickingMode = PickingMode.Ignore };
             FirstLine.AddToClassList(Block + "__first");
             Scroll.Add(FirstLine);
+            Feature = new VisualElement { name = "feature" };
+            Feature.AddToClassList(Block + "__feature");
+            Feature.style.display = DisplayStyle.None;
+            Scroll.Add(Feature);
             Chapter = Text("chapter", "eyebrow");
             Caption = Text("caption", "body");
             Credit = Text("credit", "caption");
@@ -81,6 +93,10 @@ namespace TileStories.Media
             PointsTitle = new TsText("", "eyebrow") { name = "points-title", pickingMode = PickingMode.Ignore };
             Points.Add(PointsTitle);
             Scroll.Add(Points);
+            PartsList = new VisualElement { name = "parts" };
+            PartsList.AddToClassList(Block + "__points");
+            PartsList.style.display = DisplayStyle.None;
+            Scroll.Add(PartsList);
             Transcript = new VisualElement { name = "transcript" };
             Transcript.AddToClassList(Block + "__transcript");
             TranscriptTitle = new TsText("", "eyebrow") { name = "transcript-title", pickingMode = PickingMode.Ignore };
@@ -135,6 +151,60 @@ namespace TileStories.Media
                 entry.RegisterCallback<ClickEvent>(_ => EntryTapped?.Invoke(address));
                 Entries.Add(entry);
                 Points.Add(entry);
+            }
+        }
+
+        // A chosen part (null: none): "PART - 1580S", its name, its text, "Open as its own model" when it opens one
+        public void ShowPart(MediaPart part, string when, string opens)
+        {
+            Feature.Clear();
+            Feature.style.display = part == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (part == null) return;
+            string eyebrow = string.IsNullOrEmpty(when) ? AppWords.Get("md_part") : string.Format(AppWords.Get("md_count"), AppWords.Get("md_part"), when);
+            Feature.Add(new TsText(eyebrow, "eyebrow") { name = "part-eyebrow", pickingMode = PickingMode.Ignore });
+            Feature.Add(new TsText(PlaceText.Visitor.Of(part.name), "title") { name = "part-name", pickingMode = PickingMode.Ignore });
+            Feature.Add(new TsText(PlaceText.Visitor.Of(part.text), "body") { name = "part-text", pickingMode = PickingMode.Ignore });
+            if (!string.IsNullOrEmpty(opens))
+                Feature.Add(new TsButton(AppWords.Get("md_part_opens"), "outline", "m", () => PartOpened?.Invoke(opens)) { name = "part-opens", Icon = "turn3d" });
+        }
+
+        // A tour stop (index -1: none): "Stop n of N" between its chevrons, its words
+        public void ShowStop(int index, int count, string text)
+        {
+            Feature.Clear();
+            Feature.style.display = index < 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            if (index < 0) return;
+            var head = new VisualElement { name = "stop-head" };
+            head.AddToClassList(Block + "__stop-head");
+            head.Add(new TsChevron(TsChevron.Left, TsChevron.Secondary, () => StopStepped?.Invoke(-1)) { name = "stop-previous", tooltip = AppWords.Get("md_stop_previous") });
+            var eyebrow = new TsText(string.Format(AppWords.Get("md_stop_of"), index + 1, count), "eyebrow") { name = "stop-eyebrow", pickingMode = PickingMode.Ignore };
+            eyebrow.AddToClassList(Block + "__stop-eyebrow");
+            head.Add(eyebrow);
+            head.Add(new TsChevron(TsChevron.Right, TsChevron.Secondary, () => StopStepped?.Invoke(1)) { name = "stop-next", tooltip = AppWords.Get("md_stop_next") });
+            Feature.Add(head);
+            if (!string.IsNullOrEmpty(text)) Feature.Add(new TsText(text, "body") { name = "stop-text", pickingMode = PickingMode.Ignore });
+        }
+
+        // "On the model - N" (MD-485): a List row per part, its number and the lupe; the chosen one marked
+        public void ShowParts(IReadOnlyList<MediaPart> parts, string chosen)
+        {
+            foreach (var r in PartRows) r.RemoveFromHierarchy();
+            PartRows.Clear();
+            PartsList.Clear();
+            int count = parts?.Count ?? 0;
+            PartsList.style.display = count == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            if (count == 0) return;
+            PartsList.Add(new TsText(string.Format(AppWords.Get("md_on_the_model"), count), "eyebrow") { name = "parts-title", pickingMode = PickingMode.Ignore });
+            for (int i = 0; i < count; i++)
+            {
+                var part = parts[i];
+                if (part == null) continue;
+                string id = part.id;
+                var row = new TsListRow(PlaceText.Visitor.Of(part.name)) { name = "part-row-" + (i + 1), Chosen = id == chosen, Trailing = new TsIcon { Key = "search" } };
+                row.Insert(0, new TsPointMarker(i + 1) { Chosen = id == chosen, pickingMode = PickingMode.Ignore });
+                row.Tapped += () => PartTapped?.Invoke(id);
+                PartRows.Add(row);
+                PartsList.Add(row);
             }
         }
 

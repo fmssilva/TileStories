@@ -1,5 +1,6 @@
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Media;
 
 namespace TileStories.Card
 {

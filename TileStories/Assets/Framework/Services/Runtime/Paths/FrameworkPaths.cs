@@ -19,6 +19,7 @@ namespace TileStories.Services
         public const string FindRoot = Framework + "/Find";
         public const string CardRoot = Framework + "/Card";
         public const string GuideRoot = Framework + "/Guide";
+        public const string MediaRoot = Framework + "/Media";
         public const string AppShellRoot = Framework + "/AppShell";
         public const string DevTools = Framework + "/DevTools";
         public const string WallDev = WallRoot + "/Dev";
@@ -27,7 +28,7 @@ namespace TileStories.Services
         // - the runtime's folders
         public const string Blocks = CardRoot + "/Runtime/Blocks";
         public const string BlocksAr = CardRoot + "/Runtime/ArPlacement";
-        public const string BlocksPreview = CardRoot + "/Runtime/Preview";
+        public const string BlocksPreview = MediaRoot + "/Runtime/Preview";
         public const string BlocksState = ServicesRoot + "/Runtime/Saves";
         public const string FrameworkResources = ServicesRoot + "/Runtime/Resources/TileStories";
         public const string UiBlocks = CardRoot + "/Runtime/Blocks";
@@ -44,12 +45,12 @@ namespace TileStories.Services
         public const string Zoom = WallRoot + "/Runtime/Zoom/Screen";
         public const string Markers = WallRoot + "/Runtime/Markers/World";
 
-        // - the card's view folders (the sheet, its navigation, audio and video screens, AR, preview, the elements); each block family
+        // - the card's view folders (the sheet, its navigation, audio and video screens, AR, the preview owner it reads from Media, the elements); each block family
         //   folder under UiBlocks joins them where a scan reads "the card's views"
         public static readonly string[] CardViewFolders =
         {
             Cards, CardNavigation, CardRoot + "/Runtime/Audio/Screen", CardRoot + "/Runtime/Video/Screen", BlocksAr,
-            CardRoot + "/Runtime/Rules/ArPlacement", BlocksPreview, CardRoot + "/Runtime/Rules/Preview", UiComponents,
+            CardRoot + "/Runtime/Rules/ArPlacement", BlocksPreview, MediaRoot + "/Runtime/Rules/Preview", UiComponents,
         };
 
         // - the runtime's assets

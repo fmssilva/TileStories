@@ -7,7 +7,8 @@
         "TileStories.Data",
         "TileStories.Services",
         "TileStories.Services.Ui",
-        "TileStories.LookKit"
+        "TileStories.LookKit",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

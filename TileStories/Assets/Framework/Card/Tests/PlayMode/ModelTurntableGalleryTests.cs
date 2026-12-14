@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Media;
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
 #endif

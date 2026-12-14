@@ -91,8 +91,8 @@ namespace TileStories.Editor.Tests
             yield return _window.ClickAway();
         }
 
-        private MediaPanorama P => Media.Single().panorama;
-        private MediaModel M => Media.Single().model;
+        private MediaPanorama P => Media.Single(r => r.id == Pano).panorama;
+        private MediaModel M => Media.Single(r => r.id == Model).model;
 
         // ---- 360 ----
 
@@ -135,7 +135,7 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             Assert.IsTrue(P.entry_view.has_view, "This view: set, at yaw 0");
             Assert.AreEqual((0f, 0f, 0f), (P.entry_view.yaw, P.entry_view.pitch, P.entry_view.zoom));
-            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one Undo step (unsaved: " + _window.Unsaved + ") " + JsonUtility.ToJson(Media.Single().panorama.entry_view) + " docs " + Media.Count);
+            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one Undo step (unsaved: " + _window.Unsaved + ") " + JsonUtility.ToJson(P.entry_view) + " docs " + Media.Count);
             Assert.IsTrue(_window.ScreenRects.ContainsKey("Entry view yaw"), "the three numbers show once it is a view");
             Assert.Less(_window.ScreenRects["Entry view yaw"].y, _window.ScreenRects["Entry view zoom"].y, "yaw, pitch, zoom: three rows, in that order");
             yield return Type("Entry view yaw", "40");

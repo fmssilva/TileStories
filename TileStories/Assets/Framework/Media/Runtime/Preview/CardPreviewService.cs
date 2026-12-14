@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The card's ONE preview owner (_3.1 step 10A.2): plain C#, no MonoBehaviour, the same "one owner beside the card"
     // discipline as CardAudioService/CardVideoService, but shaped as a SLOT manager since several previews (a model_3d
@@ -26,6 +26,7 @@ namespace TileStories.Card
             public void Resize(int width, int height) => Handle?.Resize(width, height);
             public void SetFit(ModelFitMode mode) => Handle?.SetFit(mode);
             public void RenderNow(TurntableState turntable, PanoramaViewState panorama) => Handle?.RenderNow(turntable, panorama);
+            public IPreviewParts Parts => Handle as IPreviewParts;
 
             public Slot(string key, MediaKind kind, string path)
             {
@@ -87,6 +88,22 @@ namespace TileStories.Card
             if (_slots.Count == 0) return;
             foreach (var slot in _slots.Values) ReleaseSlot(slot);
             _slots.Clear();
+            Changed?.Invoke();
+        }
+
+        // The item page's slots start with this (md:<item id>): the card closing never takes them
+        public const string ItemPrefix = "md:";
+
+        public void ReleaseCard()
+        {
+            var keys = new List<string>();
+            foreach (string key in _slots.Keys) if (!key.StartsWith(ItemPrefix, StringComparison.Ordinal)) keys.Add(key);
+            if (keys.Count == 0) return;
+            foreach (string key in keys)
+            {
+                ReleaseSlot(_slots[key]);
+                _slots.Remove(key);
+            }
             Changed?.Invoke();
         }
 

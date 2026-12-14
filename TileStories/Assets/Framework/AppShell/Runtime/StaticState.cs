@@ -4,6 +4,7 @@ using TileStories.Card;
 using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.Media;
 
 namespace TileStories.AppShell
 {

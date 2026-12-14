@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Services;
+using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
@@ -105,6 +106,20 @@ namespace TileStories.Editor.Tests
             service.Request("block_2", MediaKind.Panorama, "default:tiled_room_360");
             service.ReleaseAll();
             Assert.AreEqual(0, stage.AliveHandles, "no GameObject/texture is left behind once every slot gave its media back");
+        }
+
+        [Test]
+        public void ReleaseCard_GivesBackTheCardsSlots_TheItemPagesStay()
+        {
+            var stage = new ManualPreviewStage();
+            var service = new CardPreviewService(stage, NoMedia);
+            service.Request("block_1", MediaKind.Model, "default:azulejo_arch");
+            service.Request(CardPreviewService.ItemPrefix + "m_arch", MediaKind.Model, "default:azulejo_arch");
+            service.ReleaseCard();
+            Assert.AreEqual(1, stage.AliveHandles, "the item page's slot outlives the card closing");
+            CollectionAssert.AreEqual(new[] { "md:m_arch" }, service.HeldKeys);
+            service.Release("md:m_arch");
+            Assert.AreEqual(0, stage.AliveHandles);
         }
 
         [Test]

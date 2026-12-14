@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The seam CardPreviewService drives to actually build something and render it (_3.1 step 10A.2): CardPreviewStage
     // implements this for real (a disabled camera far from the wall, one RenderTexture per slot, glTFast for a model,

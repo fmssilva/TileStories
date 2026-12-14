@@ -1,8 +1,7 @@
 using UnityEngine;
 using TileStories.Data;
-using TileStories.Media;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // Where a turntable preview (model_3d, step 10A.2) is looking: yaw wraps all the way around, pitch and zoom stay
     // inside their limits, and IdleSeconds is how long since a finger last touched it (drives auto-spin resume)

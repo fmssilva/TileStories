@@ -44,6 +44,19 @@
     --md-stage-tallest: 360;
 }
 
+/* the 3D's stage (md-05, ModelPiece): 4:3 to the stage's width; the parts' automatic colours are the section colours in order, the
+   faded parts the hair line's (MD-469 [!] for the developer) */
+.md-model {
+    --md-model-aspect: 1.3333;
+    --md-part-1: var(--ts-family-stories);
+    --md-part-2: var(--ts-family-media);
+    --md-part-3: var(--ts-family-play);
+    --md-part-4: var(--ts-family-guides);
+    --md-part-5: var(--ts-family-visit);
+    --md-part-6: var(--ts-family-community);
+    --md-part-fade: var(--ts-hair);
+}
+
 /* a picture's own blur behind it (ItemFrameRule's fill) */
 .md-picture__fill { filter: blur(24px); }
 

@@ -1,7 +1,7 @@
 using System;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The card's 3D/360 preview owner (_3.1 step 10A.2): unlike audio/video (one current, at most one plays) a card can
     // show several previews at once -- one per model_3d / panorama_360 block bound in the stack right now -- so this is a
@@ -19,6 +19,9 @@ namespace TileStories.Card
 
         // The card closed: give back everything, whichever blocks never got to unbind their own key
         void ReleaseAll();
+
+        // The card closed: give back the card's slots; the item page's (keys starting ItemPrefix) stay with their page
+        void ReleaseCard();
 
         event Action Changed;
     }
@@ -44,5 +47,8 @@ namespace TileStories.Card
         // Render one frame now (a no-op while loading/failed, or once released): the view calls this after a real
         // gesture moved `turntable`/`panorama` (whichever this slot's kind uses), never every frame on its own
         void RenderNow(TurntableState turntable, PanoramaViewState panorama);
+
+        // A ready model's nodes (null: a panorama, or still loading)
+        IPreviewParts Parts { get; }
     }
 }

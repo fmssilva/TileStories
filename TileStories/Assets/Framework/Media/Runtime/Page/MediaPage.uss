@@ -40,6 +40,26 @@
 .md-thennow__tag--then { left: var(--ts-space-3); }
 .md-thennow__tag--now { right: var(--ts-space-3); }
 
+/* the 3D (md-05, ModelPiece, MD-252): the model over the stage glass (see-through: 30 %, the camera behind; solid: the plate's), the
+   commands on the plate's glass; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
+.md-page__plate--model { background-color: var(--ts-clear); }
+/* Balloons: the plate's drawn frame wears the stage glass, the commands keep the plate's face under it */
+.ts-style-balloons .ts-panel--glass.md-page__plate--model > .ts-frame { --hand-face: var(--ts-glass-stage); }
+.md-page__plate--model > .md-page__commands { background-color: var(--ts-glass-panel); }
+.md-page__plate--model > .md-page__stage { align-items: stretch; }
+.md-model { overflow: hidden; }
+.md-model--see-through { background-color: var(--ts-glass-stage); }
+.md-model--solid { background-color: var(--ts-glass-panel); }
+.md-model__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.md-model__chips { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.md-model__chip { position: absolute; translate: -50% -50%; }
+.md-model__hint { position: absolute; left: var(--ts-space-3); bottom: var(--ts-space-3); }
+.md-page--full .md-model--see-through, .md-page--full .md-model--solid { background-color: var(--ts-clear); }
+.md-page--full .md-model__hint > .ts-btn__words { display: none; }
+/* Full (no print: lines MD-72, MD-479): the 3D's keys in the one row, their words gone when the row is too short (as a time kind's) */
+.md-page--full.md-page--no-labels .md-page__key > .ts-btn__words { display: none; }
+.md-page--full .md-page__kinds > .md-page__key { margin-right: var(--ts-space-1); }
+
 /* See through: its button and its ruler (the Slider and its check) */
 .md-page__kinds > .ts-seg { flex-shrink: 0; margin-right: var(--ts-space-3); }
 /* in the kind row the segments size to their words (the kit's equal shares need a width the row does not give) */
@@ -70,6 +90,11 @@
 .md-panel__entry-words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
 .md-panel__thumb { width: var(--md-thumb); height: var(--md-thumb); border-radius: var(--ts-radius-round); border-width: var(--ts-outline-width); border-color: var(--ts-on-accent); background-color: var(--ts-surface-2); flex-shrink: 0; }
 .md-panel__raised { margin-top: var(--ts-space-2); }
+/* a 3D's chosen part or tour stop: its card under the first line; the stop's eyebrow between its chevrons */
+.md-panel__feature { margin-top: var(--ts-space-2); }
+.md-panel__feature > .ts-btn { align-self: flex-start; margin-top: var(--ts-space-2); }
+.md-panel__stop-head { flex-direction: row; align-items: center; }
+.md-panel__stop-eyebrow { flex-grow: 1; -unity-text-align: middle-center; }
 .md-panel__raised-head { flex-direction: row; align-items: center; }
 .md-panel__link { margin-top: var(--ts-space-3); align-self: flex-start; }
 .md-panel__invites { margin-top: var(--ts-space-3); }
@@ -106,6 +131,7 @@
 /* a time key that is on (CC, Words): the chosen look, the accent's ring on its light fill (md-03, md-04) */
 .ts-btn--outline.md-page__key--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .md-page__key { flex-shrink: 0; }
+.md-page__kinds > .md-page__key { margin-right: var(--ts-space-2); }
 .md-video, .md-audio { overflow: hidden; background-color: var(--ts-video-letterbox); }
 .md-video__poster, .md-video__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-video__caption { position: absolute; left: var(--ts-space-5); right: var(--ts-space-5); bottom: var(--ts-space-5); align-self: center; margin: 0; padding: var(--ts-space-1) var(--ts-space-3); -unity-text-align: middle-center; white-space: normal; font-size: var(--ts-size-caption); color: var(--ts-on-scrim); border-radius: var(--ts-radius-s); background-color: var(--ts-scrim-hero); }

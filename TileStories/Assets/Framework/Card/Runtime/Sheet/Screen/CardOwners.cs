@@ -164,7 +164,7 @@ namespace TileStories.Card
         {
             AudioCoordinator?.CardClosed();
             Video?.CardClosed();
-            Preview?.ReleaseAll();
+            Preview?.ReleaseCard();
             ArPlacement?.SelectionChanged(null);
         }
 
@@ -173,7 +173,7 @@ namespace TileStories.Card
         {
             AudioCoordinator?.Shutdown();
             Video?.CardClosed();
-            Preview?.ReleaseAll();
+            Preview?.ReleaseCard();
             ArPlacement?.Remove();
         }
 

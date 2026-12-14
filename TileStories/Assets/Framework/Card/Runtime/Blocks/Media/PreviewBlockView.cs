@@ -1,8 +1,8 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Media;
 
 namespace TileStories.Card
 {
@@ -44,8 +44,6 @@ namespace TileStories.Card
         private const string TakeoverKeySuffix = "::takeover";
         // How often a view that moves on its own asks for a new frame: smooth enough to read as motion, cheap enough to leave running
         private const long TickMs = 33;
-        // Wheel notches (Ctrl held) per doubling of the zoom: a trackpad pinch arrives as exactly this
-        private const float WheelNotchesPerDoubling = 12f;
 
         private BlockBindContext _context;
         private BlockInstanceData _instance;
@@ -57,9 +55,8 @@ namespace TileStories.Card
         // The takeover's page (BindFullScreen): it is not under the sheet, so the sheet's stop never pauses it
         private bool _fullScreen;
         private string _title = "";
-        private readonly Dictionary<int, Vector2> _pointers = new();
-        private float _lastPinchDistance;
-        private Vector2 _lastDragPoint;
+        // The stage's gestures (Media's PreviewSurface, the item page's too: one gesture code, MD-311)
+        private readonly PreviewSurface _gestures;
         private IVisualElementScheduledItem _tick;
 
         // `kindClass`: the kind's own USS class ("card-model3d"); `modifierClass`: the instance's place ("card-preview--full" for the
@@ -103,12 +100,11 @@ namespace TileStories.Card
             Root.Add(Frame);
             Root.Add(Hint);
 
-            Frame.RegisterCallback<PointerDownEvent>(OnPointerDown);
-            Frame.RegisterCallback<PointerMoveEvent>(OnPointerMove);
-            Frame.RegisterCallback<PointerUpEvent>(OnPointerUp);
-            Frame.RegisterCallback<PointerCancelEvent>(evt => Lift(evt.pointerId));
-            Frame.RegisterCallback<WheelEvent>(OnWheel);
-            Frame.RegisterCallback<GeometryChangedEvent>(OnFrameResized);
+            // - the teaser is not itself draggable: only its open-full-screen button reacts (_3.1 10A.3.1)
+            _gestures = new PreviewSurface(Frame) { Takes = () => !_teaser, Ready = () => IsReady };
+            _gestures.Dragged += Drag;
+            _gestures.Pinched += Pinch;
+            _gestures.Resized += OnFrameResized;
         }
 
         // ---- what a subclass says ----
@@ -147,7 +143,7 @@ namespace TileStories.Card
         protected BlockInstanceData Instance => _instance;
         protected bool IsTeaser => _teaser;
         // A finger is down on the stage right now
-        protected bool IsTouched => _pointers.Count > 0;
+        protected bool IsTouched => _gestures.IsTouched;
         // The stage's shorter side in panel units (NaN until it is laid out)
         protected float StageShorterSide => Mathf.Min(Frame.resolvedStyle.width, Frame.resolvedStyle.height);
         // The slot has its subject: a loading or failed one has nothing to turn, so a gesture on it changes nothing
@@ -231,8 +227,7 @@ namespace TileStories.Card
             _context = null;
             _instance = null;
             FullScreen = null;
-            _pointers.Clear();
-            _lastPinchDistance = 0f;
+            _gestures.Clear();
             Surface.style.backgroundImage = StyleKeyword.Null;
             Fallback.Clear(null);
         }
@@ -294,9 +289,9 @@ namespace TileStories.Card
             _slot.Resize(w, h);
         }
 
-        private void OnFrameResized(GeometryChangedEvent evt)
+        private void OnFrameResized(float width, float height)
         {
-            ApplySize(evt.newRect.width, evt.newRect.height);
+            ApplySize(width, height);
             Refresh();
         }
 
@@ -346,70 +341,6 @@ namespace TileStories.Card
             if (!IsReady) return;
             OnPinch(factor);
             RenderNow();
-        }
-
-        private void OnPointerDown(PointerDownEvent evt)
-        {
-            // - the teaser is not itself draggable: only its open-full-screen button reacts (_3.1 10A.3.1)
-            if (_teaser) return;
-            _pointers[evt.pointerId] = evt.localPosition;
-            Frame.CapturePointer(evt.pointerId);
-            if (_pointers.Count == 2) _lastPinchDistance = PinchDistance();
-            else if (_pointers.Count == 1) _lastDragPoint = evt.localPosition;
-            evt.StopPropagation();
-        }
-
-        private void OnPointerMove(PointerMoveEvent evt)
-        {
-            if (!_pointers.ContainsKey(evt.pointerId) || !IsReady) return;
-            _pointers[evt.pointerId] = evt.localPosition;
-            if (_pointers.Count >= 2)
-            {
-                float distance = PinchDistance();
-                if (_lastPinchDistance > 0f && distance > 0f) Pinch(distance / _lastPinchDistance);
-                _lastPinchDistance = distance;
-            }
-            else
-            {
-                Vector2 point = evt.localPosition;
-                Drag(point - _lastDragPoint);
-                _lastDragPoint = point;
-            }
-            evt.StopPropagation();
-        }
-
-        // Ctrl + wheel zooms (a trackpad's pinch, a desktop's only pinch); a plain wheel belongs to the card, which scrolls
-        private void OnWheel(WheelEvent evt)
-        {
-            if (_teaser || (!evt.ctrlKey && !evt.commandKey)) return;
-            Pinch(Mathf.Pow(2f, -evt.delta.y / WheelNotchesPerDoubling));
-            evt.StopPropagation();
-        }
-
-        private void OnPointerUp(PointerUpEvent evt)
-        {
-            bool mine = Frame.HasPointerCapture(evt.pointerId);
-            Lift(evt.pointerId);
-            if (mine) evt.StopPropagation();
-        }
-
-        private void Lift(int pointerId)
-        {
-            _pointers.Remove(pointerId);
-            if (Frame.HasPointerCapture(pointerId)) Frame.ReleasePointer(pointerId);
-            _lastPinchDistance = _pointers.Count >= 2 ? PinchDistance() : 0f;
-            foreach (var p in _pointers.Values) _lastDragPoint = p;
-        }
-
-        private float PinchDistance()
-        {
-            Vector2? a = null;
-            foreach (var p in _pointers.Values)
-            {
-                if (a == null) { a = p; continue; }
-                return Vector2.Distance(a.Value, p);
-            }
-            return 0f;
         }
     }
 }

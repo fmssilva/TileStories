@@ -15,6 +15,7 @@ using TileStories.Find;
 using TileStories.Services;
 using TileStories.Tests;
 using TileStories.Wall;
+using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {

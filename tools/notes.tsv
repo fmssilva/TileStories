@@ -151,15 +151,12 @@ TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss	The n
 TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs	The sideways strip of the tabs and chips: clipped viewport + row moved by NavStripRule, dragged by a SwipeGrab, Show(item) brings an item into view; SnapsToItems (the story's carousel) rests a released drag on the nearest item start (SnapOffset, from the row's own inset), the row wearing SettlingClass meanwhile
 TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs	progress_map: a piece per section, widths from ProgressMapRule (minimum = the stylesheet's min-width or a word's width), family icon + tinted bar
 TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/TabsNavView.cs	The tabs IconTabsNavView draws: a NavStrip of NavTabs, one per section, its word (and its family's icon, tinted by NavTint, per Labels)
-TileStories/Assets/Framework/Card/Runtime/Preview	the card's 3D / 360 preview owner, a SLOT manager
-TileStories/Assets/Framework/Card/Runtime/Preview/CardPreviewStage.cs	The MonoBehaviour side of the card's 3D preview (IPreviewStage): a disabled camera + 2 directional lights on their own CardPreview Unity layer, far
-TileStories/Assets/Framework/Card/Runtime/Preview/CardPreviewStage.Handles.cs	The partial of CardPreviewStage holding what a handle keeps: HandleBase
-TileStories/Assets/Framework/Card/Runtime/Preview/ICardPreview.cs	the block-facing contract: Request(key, kind, path) (a slot per block key, unchanged on a rebind with the same kind/path), Release(key), ReleaseAll
-TileStories/Assets/Framework/Card/Runtime/Preview/IPreviewStage.cs	the stage-facing seam CardPreviewStage implements for real (mirrors IAudioOutput/IVideoOutput): Load(kind, media, path, onReady, onFailed) ->
-TileStories/Assets/Framework/Card/Runtime/Resources	the card's boot-time materials loaded through Resources
-TileStories/Assets/Framework/Card/Runtime/Resources/TileStories	PanoramaUnlit.mat (CardPreviewStage) and the card light's materials
-TileStories/Assets/Framework/Card/Runtime/Resources/TileStories/Card	SectionGlass.mat, RimSweep.mat: the base materials of the card's moving light
-TileStories/Assets/Framework/Card/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
+TileStories/Assets/Framework/Media/Runtime/Preview	the 3D / 360 preview owner (the card and the item page read it), a SLOT manager
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs	The MonoBehaviour side of the card's 3D preview (IPreviewStage): a disabled camera + 2 directional lights on their own CardPreview Unity layer, far
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.Handles.cs	The partial of CardPreviewStage holding what a handle keeps: HandleBase
+TileStories/Assets/Framework/Media/Runtime/Preview/ICardPreview.cs	the block-facing contract: Request(key, kind, path) (a slot per block key, unchanged on a rebind with the same kind/path), Release(key), ReleaseAll
+TileStories/Assets/Framework/Media/Runtime/Preview/IPreviewStage.cs	the stage-facing seam CardPreviewStage implements for real (mirrors IAudioOutput/IVideoOutput): Load(kind, media, path, onReady, onFailed) ->
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
 TileStories/Assets/Framework/Card/Runtime/Rules	pure card rules, one sub-folder per feature
 TileStories/Assets/Framework/Card/Runtime/Rules/ArPlacement	pure AR placement rules
 TileStories/Assets/Framework/Media/Runtime/Rules/AudioSwitchRule.cs	pure: switch-or-queue when another audio starts (a bool: the card's audio_when_another_starts read by CardOptions.QueuesAudio): FadeThenStart fades the playing clip out over FadeSeconds (FadeVolume) and then starts the new one; Queue plays it after the current one
@@ -172,8 +169,8 @@ TileStories/Assets/Framework/Card/Runtime/Rules/Navigation	pure navigation rules
 TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NavBackRule.cs	Pure: _3.2 4.5 -- Next(settings, fullViewOpen, stop) -> LeaveToApp / CloseFullView / LowerToHalf / LowerToPeek / CloseCard; StepsDown
 TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NavStripRule.cs	Pure: a sideways strip's offset -- MaxOffset, Clamp, OffsetToShow (the least move that shows a whole item), OffsetToCentre, SnapOffset (the nearest item start a released snapping strip rests on)
 TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NextUpRule.cs	pure: what the Up next bar says (Of: the next target, its N of M, Finished) + ShowsPosition(layout): false under pages (the Family Pager's N of M is the one counter)
-TileStories/Assets/Framework/Card/Runtime/Rules/Preview	pure preview rules
-TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaSphereRule.cs	Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
+TileStories/Assets/Framework/Media/Runtime/Rules/Preview	pure preview rules
+TileStories/Assets/Framework/Media/Runtime/Rules/Preview/PanoramaSphereRule.cs	Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
 TileStories/Assets/Framework/Card/Runtime/Rules/Sheet	pure sheet, hero and gesture rules; CardSheetOptions, CardDockRule (dock heights by family)
 TileStories/Assets/Framework/Card/Runtime/Sheet	the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen	the sheet, host, chrome, block stack and the card .uss (PoiCard, CardTokens, CardParts)
@@ -611,7 +608,7 @@ TileStories/Assets/Framework/WallTime/Runtime/Control	the time control: TimeCont
 TileStories/Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss	its look, only --ts-* tokens (the value line in the theme's display face through ts-el--display)
 TileStories/Assets/Framework/WallTime/Runtime/Control/TimeControlRule.cs	pure: the control's ticks (equal steps), share <-> axis position, a tick's and the value line's words, the idle close and the glide's length
 TileStories/Assets/Framework/WallTime/Runtime/Data	time.json's records (TileStories.Data by WallTime.Runtime.Data.asmref): WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeHighlight (+ zoom), TimeTag; word fields are ScopeCell lists
-TileStories/Assets/Framework/WallTime/Runtime/Rules	the kit's 15 pure rules, ported from the Lab's time-plan.js: Axes (TimeRule), Zoom, Sweep, Dates (ParseDate), Places, When (TimeTagRule), Depicts, Proposals, Validation (TimeValidator), Day, Solar, Offers, Loupe, WhatChanged, Gallery, DayShow, Common
+TileStories/Assets/Framework/WallTime/Runtime/Rules	the kit's 15 pure rules, ported from the Lab's time-plan.js: Axes (TimeRule), Zoom, Sweep, Dates (ParseDate), Places, When (TimeTagRule), Depicts, Proposals, Validation (TimeValidator), Eras (EraRule), Day, Solar, Offers, Loupe, WhatChanged, Gallery, DayShow, Common
 TileStories/Assets/Framework/WallTime/Runtime/State	the wall's one clock: TimeState and its host on the wall session, WallTimeHost
 TileStories/Assets/Framework/WallTime/Tests	WallTime's tests
 TileStories/Assets/Framework/WallTime/Tests/EditMode	the kit's 17 fixtures + LabWallTimeFixture (the Lab wall's time) + TimeControlRuleTests (TileStories.Editor.Tests by .asmref)

@@ -37,6 +37,9 @@
 .ts-chip__dot.ts-dot--stories { background-color: var(--ts-family-stories); }
 .ts-chip__dot.ts-dot--media { background-color: var(--ts-family-media); }
 .ts-chip__dot.ts-dot--play { background-color: var(--ts-family-play); }
+.ts-chip__dot.ts-dot--guides { background-color: var(--ts-family-guides); }
+.ts-chip__dot.ts-dot--visit { background-color: var(--ts-family-visit); }
+.ts-chip__dot.ts-dot--community { background-color: var(--ts-family-community); }
 .ts-chip__value { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
 
 .ts-chip--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }

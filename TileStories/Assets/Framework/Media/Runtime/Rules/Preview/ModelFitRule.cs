@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // How a model preview is framed (_3.1 10B-pre.1): a developer CHOICE, since each option trades size against safety
     public enum ModelFitMode

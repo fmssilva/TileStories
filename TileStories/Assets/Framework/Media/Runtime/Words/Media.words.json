@@ -338,6 +338,69 @@
       "where": "The floating video's close (screen readers): stops the video.",
       "cells": [{"key": "en", "value": "Stop the video"}, {"key": "pt", "value": "Parar o vídeo"}],
       "lab": []
+    },
+    {
+      "key": "md_drag_to_turn",
+      "owner": "md:item_page",
+      "where": "The 3D stage's hint at its foot, with the turn glyph (md-05; only the glyph in Full).",
+      "cells": [{"key": "en", "value": "Drag to turn"}, {"key": "pt", "value": "Arraste para rodar"}],
+      "lab": []
+    },
+    {
+      "key": "md_key_parts",
+      "owner": "md:item_page",
+      "where": "The 3D kind row: Parts, painted and named on the model (with its count).",
+      "cells": [{"key": "en", "value": "Parts"}, {"key": "pt", "value": "Partes"}],
+      "lab": []
+    },
+    {
+      "key": "md_key_tour",
+      "owner": "md:item_page",
+      "where": "The 3D kind row: the model's tour (with its count of stops).",
+      "cells": [{"key": "en", "value": "Tour"}, {"key": "pt", "value": "Visita"}],
+      "lab": []
+    },
+    {
+      "key": "md_part",
+      "owner": "md:item_page",
+      "where": "The panel's eyebrow over a chosen part (its date after it when it has one).",
+      "cells": [{"key": "en", "value": "Part"}, {"key": "pt", "value": "Parte"}],
+      "lab": []
+    },
+    {
+      "key": "md_part_opens",
+      "owner": "md:item_page",
+      "where": "The chosen part's button when it opens a model of its own.",
+      "cells": [{"key": "en", "value": "Open as its own model"}, {"key": "pt", "value": "Abrir como modelo próprio"}],
+      "lab": []
+    },
+    {
+      "key": "md_on_the_model",
+      "owner": "md:item_page",
+      "where": "The panel's list of a 3D's parts, with their count (MD-485).",
+      "cells": [{"key": "en", "value": "On the model · {0}"}, {"key": "pt", "value": "No modelo · {0}"}],
+      "lab": []
+    },
+    {
+      "key": "md_stop_of",
+      "owner": "md:item_page",
+      "where": "The panel's eyebrow on a tour stop: stop n of N.",
+      "cells": [{"key": "en", "value": "Stop {0} of {1}"}, {"key": "pt", "value": "Paragem {0} de {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_stop_previous",
+      "owner": "md:item_page",
+      "where": "The tour's previous-stop chevron (screen readers).",
+      "cells": [{"key": "en", "value": "Previous stop"}, {"key": "pt", "value": "Paragem anterior"}],
+      "lab": []
+    },
+    {
+      "key": "md_stop_next",
+      "owner": "md:item_page",
+      "where": "The tour's next-stop chevron (screen readers).",
+      "cells": [{"key": "en", "value": "Next stop"}, {"key": "pt", "value": "Paragem seguinte"}],
+      "lab": []
     }
   ]
 }

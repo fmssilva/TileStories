@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The inside-out sphere a 360 picture is painted on (_3.1 step 10A.4.1): the camera stands at its centre and looks out at the
     // picture. Every vertex sits where EquirectRule says its picture point looks, and carries that point as its uv, so "ahead"

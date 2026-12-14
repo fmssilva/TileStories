@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The phone's attitude sensor through the Input System package (_3.1 step 10A.4.2), the one place that touches it: a gyro panorama
     // asks Available, calls Begin() when it starts following and End() when it stops, and reads TryRead() on its own tick. Where no

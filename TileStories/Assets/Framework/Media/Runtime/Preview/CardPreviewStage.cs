@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The real IPreviewStage (_3.1 steps 10A.2b.1 and 10A.4.1): a disabled camera, far from the wall on its own layer, rendering
     // ONE subject at a time on demand into a RenderTexture per handle -- a model (Instantiated from the prefab glTFast's own
@@ -123,14 +123,22 @@ namespace TileStories.Card
 
         private void RenderModel(RenderTexture texture, TurntableState turntable, ModelFit fit)
         {
-            var rotation = Quaternion.Euler(turntable.Pitch, turntable.Yaw, 0f);
             float distance = fit.DistanceAt(turntable.Pitch) / Mathf.Max(TurntableRule.MinZoom, turntable.Zoom);
             float reach = fit.Radius * SubjectMarginRatio;
             _camera.fieldOfView = ModelFieldOfView;
             _camera.nearClipPlane = Mathf.Max(NearPlaneMetres, distance - reach);
             _camera.farClipPlane = distance + reach;
-            _camera.transform.SetPositionAndRotation(fit.Pivot - rotation * Vector3.forward * distance, rotation);
+            var (eye, rotation) = ModelPose(turntable, fit);
+            _camera.transform.SetPositionAndRotation(eye, rotation);
             Render(texture);
+        }
+
+        // Where the model camera stands and looks for `turntable` (a render and a part's pick or place read the same pose)
+        private (Vector3 Eye, Quaternion Rotation) ModelPose(TurntableState turntable, ModelFit fit)
+        {
+            var rotation = Quaternion.Euler(turntable.Pitch, turntable.Yaw, 0f);
+            float distance = fit.DistanceAt(turntable.Pitch) / Mathf.Max(TurntableRule.MinZoom, turntable.Zoom);
+            return (fit.Pivot - rotation * Vector3.forward * distance, rotation);
         }
 
         private void RenderPanorama(RenderTexture texture, Vector3 centre, PanoramaViewState view)

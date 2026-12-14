@@ -8,6 +8,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
 using TileStories.Services;
+using TileStories.Media;
 
 namespace TileStories.Tests
 {

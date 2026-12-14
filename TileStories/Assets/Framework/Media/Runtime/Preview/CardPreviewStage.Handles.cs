@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Services;
 
-namespace TileStories.Card
+namespace TileStories.Media
 {
     // The handles CardPreviewStage gives back (_3.1 step 10A.4.1): what one slot keeps for as long as it is requested. A handle
     // owns everything its subject made (the root GameObject with the model or sphere, the RenderTexture, the mesh and material of
@@ -141,9 +141,11 @@ namespace TileStories.Card
             }
         }
 
-        private sealed class ModelHandle : HandleBase
+        private sealed class ModelHandle : HandleBase, IPreviewParts
         {
             private ModelFit _fit;
+            private List<(IReadOnlyList<string> Path, Renderer Renderer)> _nodes;
+            private MaterialPropertyBlock _block;
             // What the block asked for (the fit falls back to yaw_safe while the visible fit has no triangles to read)
             private ModelFitMode _requested = ModelFitMode.YawSafe;
 
@@ -165,7 +167,112 @@ namespace TileStories.Card
 
             protected override void Draw(RenderTexture texture, TurntableState turntable, PanoramaViewState panorama) =>
                 Stage.RenderModel(texture, turntable, _fit);
+
+            // ---- the parts (IPreviewParts, MD-469) ----
+
+            public IReadOnlyList<IReadOnlyList<string>> Nodes => NodeList().ConvertAll(n => n.Path);
+
+            public void Paint(System.Func<IReadOnlyList<string>, Color?> tint)
+            {
+                _block ??= new MaterialPropertyBlock();
+                foreach (var (path, renderer) in NodeList())
+                {
+                    if (renderer == null) continue;
+                    var colour = tint?.Invoke(path);
+                    if (colour == null) { renderer.SetPropertyBlock(null); continue; }
+                    _block.Clear();
+                    foreach (int id in TintIds) _block.SetColor(id, colour.Value);
+                    renderer.SetPropertyBlock(_block);
+                }
+            }
+
+            public IReadOnlyList<string> Pick(TurntableState state, Vector2 viewport)
+            {
+                if (Texture == null) return null;
+                var (eye, rotation) = Stage.ModelPose(state, _fit);
+                float tan = Mathf.Tan(ModelFieldOfView * 0.5f * Mathf.Deg2Rad), aspect = (float)Texture.width / Texture.height;
+                var ray = new Ray(eye, rotation * new Vector3((viewport.x * 2f - 1f) * tan * aspect, (1f - viewport.y * 2f) * tan, 1f).normalized);
+                IReadOnlyList<string> best = null;
+                float nearest = float.MaxValue;
+                foreach (var (path, renderer) in NodeList())
+                {
+                    if (renderer == null || !renderer.bounds.IntersectRay(ray, out float d)) continue;
+                    float hit = HitOn(renderer, ray);
+                    if (hit < 0f) continue;
+                    if (hit < nearest) { nearest = hit; best = path; }
+                }
+                return best;
+            }
+
+            public Vector2? Place(TurntableState state, System.Func<IReadOnlyList<string>, bool> held)
+            {
+                if (Texture == null) return null;
+                Bounds? box = null;
+                foreach (var (path, renderer) in NodeList())
+                    if (renderer != null && held(path)) { var b = renderer.bounds; if (box == null) box = b; else { var u = box.Value; u.Encapsulate(b); box = u; } }
+                if (box == null) return null;
+                var (eye, rotation) = Stage.ModelPose(state, _fit);
+                var local = Quaternion.Inverse(rotation) * (box.Value.center - eye);
+                if (local.z <= 0f) return null;
+                float tan = Mathf.Tan(ModelFieldOfView * 0.5f * Mathf.Deg2Rad), aspect = (float)Texture.width / Texture.height;
+                return new Vector2(0.5f + local.x / (local.z * tan * aspect) * 0.5f, 0.5f - local.y / (local.z * tan) * 0.5f);
+            }
+
+            // The renderers of the model under the slot's root, each with its path of names (the model's own name first)
+            private List<(IReadOnlyList<string> Path, Renderer Renderer)> NodeList()
+            {
+                if (_nodes != null || Root == null || Root.transform.childCount == 0) return _nodes ?? new List<(IReadOnlyList<string>, Renderer)>();
+                _nodes = new List<(IReadOnlyList<string>, Renderer)>();
+                var model = Root.transform.GetChild(0);
+                foreach (var renderer in model.GetComponentsInChildren<Renderer>())
+                {
+                    var names = new List<string>();
+                    for (var t = renderer.transform; t != null && t != Root.transform; t = t.parent) names.Insert(0, t == model ? ModelName(model) : t.name);
+                    _nodes.Add((names, renderer));
+                }
+                return _nodes;
+            }
+
+            private static string ModelName(Transform model) => model.name.EndsWith("(Clone)") ? model.name.Substring(0, model.name.Length - 7) : model.name;
+
+            // The nearest triangle the ray meets on a readable mesh (its box's distance when the mesh cannot be read); -1 none
+            private static float HitOn(Renderer renderer, Ray ray)
+            {
+                var filter = renderer.GetComponent<MeshFilter>();
+                var mesh = filter != null ? filter.sharedMesh : null;
+                if (mesh == null || !mesh.isReadable) return renderer.bounds.IntersectRay(ray, out float d) ? d : -1f;
+                var toWorld = renderer.transform.localToWorldMatrix;
+                var v = mesh.vertices;
+                var t = mesh.triangles;
+                float best = -1f;
+                for (int i = 0; i + 2 < t.Length; i += 3)
+                {
+                    float hit = RayTriangle(ray.origin, ray.direction, toWorld.MultiplyPoint3x4(v[t[i]]), toWorld.MultiplyPoint3x4(v[t[i + 1]]), toWorld.MultiplyPoint3x4(v[t[i + 2]]));
+                    if (hit >= 0f && (best < 0f || hit < best)) best = hit;
+                }
+                return best;
+            }
         }
+
+        // How far along the ray it meets the triangle a b c (Moller-Trumbore); -1: it misses
+        private static float RayTriangle(Vector3 origin, Vector3 direction, Vector3 a, Vector3 b, Vector3 c)
+        {
+            Vector3 e1 = b - a, e2 = c - a, p = Vector3.Cross(direction, e2);
+            float det = Vector3.Dot(e1, p);
+            if (Mathf.Abs(det) < 1e-8f) return -1f;
+            float inv = 1f / det;
+            Vector3 s = origin - a;
+            float u = Vector3.Dot(s, p) * inv;
+            if (u < 0f || u > 1f) return -1f;
+            Vector3 q = Vector3.Cross(s, e1);
+            float v = Vector3.Dot(direction, q) * inv;
+            if (v < 0f || u + v > 1f) return -1f;
+            float t = Vector3.Dot(e2, q) * inv;
+            return t > 0f ? t : -1f;
+        }
+
+        // The colour a part's tint sets: glTFast's own shader's base colour and URP Lit's
+        private static readonly int[] TintIds = { Shader.PropertyToID("baseColorFactor"), Shader.PropertyToID("_BaseColor") };
 
         // The inside-out sphere: the camera stands at the root (the sphere's centre) and turns with the view state
         private sealed class PanoramaHandle : HandleBase

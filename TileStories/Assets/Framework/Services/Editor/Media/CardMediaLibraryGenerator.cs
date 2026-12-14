@@ -4,6 +4,7 @@ using UnityEditor.Media;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Services;
+using TileStories.Media;
 
 namespace TileStories.Editor
 {

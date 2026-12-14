@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {

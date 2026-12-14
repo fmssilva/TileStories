@@ -213,7 +213,7 @@ namespace TileStories.AppShell
             var record = _media.Set?.Items.FirstOrDefault(r => r?.id == item) ?? _media.Records.FirstOrDefault(r => r?.id == item);
             // - a video or an audio plays through the card's owners (the sound outlives the page: the Mini takes it, MD-274)
             Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke(), _card != null ? _card.Audio : null,
-                _card != null ? _card.VideoService : null);
+                _card != null ? _card.VideoService : null, _card != null ? _card.Preview : null);
             PoiCardHost.DressGuideFace?.Invoke(Page.ItemBar.Guide.Face);
             Cover(true);
         }

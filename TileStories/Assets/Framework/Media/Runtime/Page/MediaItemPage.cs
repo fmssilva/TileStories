@@ -57,6 +57,9 @@ namespace TileStories.Media
         public bool WordsOn { get; private set; } = true;
         public IReadOnlyList<MediaRecord> Animations => _animations;
         public int AnimationPlaying { get; private set; } = -1;
+        public ModelPiece Model { get; private set; }
+        public TsButton PartsKey { get; private set; }
+        public TsButton TourKey { get; private set; }
 
         private readonly MediaService _media;
         private readonly TimeRule _time;
@@ -64,6 +67,7 @@ namespace TileStories.Media
         private float _lastTick;
         private readonly ICardAudio _audioOwner;
         private readonly ICardVideo _videoOwner;
+        private readonly ICardPreview _preview;
         private IReadOnlyList<VttRule.Cue> _cues = new List<VttRule.Cue>();
         private List<SegmentBarRule.Segment> _segments = new();
         private List<MediaRecord> _animations = new();
@@ -72,10 +76,12 @@ namespace TileStories.Media
         private string _touchedName = "";
         private float _touchedAt = -1f, _touchedX;
 
-        // `audio`, `video`: the session's owners a video or audio item plays through (null: its keys show, nothing plays)
+        // `audio`, `video`: the session's owners a video or audio item plays through (null: its keys show, nothing plays); `preview`: the
+        // one 3D/360 owner a model draws through (null: the stage stays empty)
         public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time, ICardAudio audio = null,
-            ICardVideo video = null)
+            ICardVideo video = null, ICardPreview preview = null)
         {
+            _preview = preview;
             _media = media;
             _time = time;
             _audioOwner = audio;
@@ -143,6 +149,7 @@ namespace TileStories.Media
             var kind = MediaKindsRule.KindOf(Record);
             if (kind == MediaKindsRule.ThenNow) DrawThenNow();
             else if (kind == MediaRecordKinds.Video || kind == MediaRecordKinds.Audio) DrawTime(kind);
+            else if (kind == MediaRecordKinds.Model) DrawModel();
             else DrawPicture();
             DrawKinds();
             DrawSlots();
@@ -152,6 +159,7 @@ namespace TileStories.Media
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture);
             Panel.EntryTapped += address => Apply(PointTapRule.EntryTap(Record, address, State.PanelStop, State.StopBeforePoint));
+            if (Model != null) Panel.ShowParts(Model.Parts, "");
             Panel.StopChosen += stop => State.PanelStop = stop;
             DrawAnimations();
             DrawItemBar();
@@ -167,6 +175,55 @@ namespace TileStories.Media
             Picture.Root.RegisterCallback<ClickEvent>(_ => SeeThrough?.PieceTapped());
             Picture.Choose(State.Point);
             Stage.Add(Picture.Root);
+        }
+
+        // A 3D (md-05, MD-252): the model on the stage glass (1.2.12 3D stage), drawn by the one preview owner; a part or a tour stop
+        // in the panel; the item bar never takes a drag on the stage (PreviewSurface stops it, MD-132)
+        private void DrawModel()
+        {
+            Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? "", PlaceText.Visitor);
+            Plate.AddToClassList(Block + "__plate--model");
+            Model.PartChosen += ShowPart;
+            Model.StopShown += ShowStop;
+            Panel.PartTapped += id =>
+            {
+                if (!Model.PartsOn) UseParts(true);
+                Model.Choose(id == Model.ChosenPart ? "" : id);
+            };
+            Panel.PartOpened += opens => _media?.Follow(opens, _media.Line?.Address ?? "");
+            Panel.StopStepped += step => Model.Tour(ModelTourRule.Next(Model.Stops.Count, Model.Stop, step));
+            Stage.Add(Model.Root);
+        }
+
+        private void UseParts(bool on)
+        {
+            if (on && Model.Stop >= 0) Model.Tour(-1);
+            Model.UseParts(on);
+            if (PartsKey != null) PartsKey.EnableInClassList(Block + "__key--on", on);
+            if (!on) ShowPart(null);
+        }
+
+        private void ToggleTour()
+        {
+            if (Model.Stop >= 0) { Model.Tour(-1); return; }
+            if (Model.PartsOn) UseParts(false);
+            Model.Tour(0);
+        }
+
+        private void ShowPart(MediaPart part)
+        {
+            if (Model == null || Model.Stop >= 0) return;
+            string when = part != null && part.when != null && part.when.Count > 0 ? part.when[0].from ?? "" : "";
+            Panel.ShowPart(part, when, part == null ? "" : PartsOverlayRule.Opens(part));
+            Panel.ShowParts(Model.Parts, Model.ChosenPart);
+            if (part != null) { State.PanelStop = Stop.Half; Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
+        }
+
+        private void ShowStop(int index)
+        {
+            TourKey?.EnableInClassList(Block + "__key--on", index >= 0);
+            Panel.ShowStop(index, Model.Stops.Count, index >= 0 ? Model.Stops[index].Text : "");
+            if (index >= 0) { Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
         }
 
         // A video or an audio (md-03, 04): its piece, the time bar under the frame, the kind row of TimeRows, the panel's chapter line
@@ -410,6 +467,16 @@ namespace TileStories.Media
                     SeeThrough.Changed += s => { State.SeeThrough = s; Through(); };
                     KindRow.Add(SeeThrough.Root);
                 }
+                else if ((command.Id == KindCommandsRule.Parts || command.Id == KindCommandsRule.Tour) && Model != null)
+                {
+                    bool parts = command.Id == KindCommandsRule.Parts;
+                    string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
+                    var key = new TsButton(words, "outline", "s", parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
+                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? "grid" : "play" };
+                    key.AddToClassList(Block + "__key");
+                    if (parts) PartsKey = key; else TourKey = key;
+                    KindRow.Add(key);
+                }
                 else if (command.Id == KindCommandsRule.SlideFade && ThenNow != null)
                 {
                     SlideFade = new TsSegmented(new[] { AppWords.Get("md_slide"), AppWords.Get("md_fade") }) { name = "slide-fade" };
@@ -440,7 +507,7 @@ namespace TileStories.Media
         private void DrawItemBar()
         {
             int current = Record == null ? -1 : List.ToList().FindIndex(r => r.id == Record.id);
-            ItemBar.Show(List.Select(r => new TsItemBar.Thumb(Load(PictureOf(r)), MarkOf(r), MediaKindsRule.KindOf(r) == MediaKindsRule.ThenNow ? "compare" : "")).ToList(),
+            ItemBar.Show(List.Select(r => new TsItemBar.Thumb(Load(PictureOf(r)), MarkOf(r), IconOf(r))).ToList(),
                 current);
             ItemBar.Stepped += i => Open(i);
             ItemBar.Chosen += i => Open(i);
@@ -556,12 +623,12 @@ namespace TileStories.Media
             float tallest = IsFull ? View.Page.contentRect.height : View.Page.customStyle.TryGetValue(TallestToken, out float t) ? t : 0f;
             // - the style not resolved yet: try again next frame (a few times)
             if (tallest <= 0f) { if (_fitTries++ < 30) Stage.schedule.Execute(Fit); return; }
-            if (IsFull) Picture?.Cover(w, tallest);
-            else Picture?.Fit(w, tallest);
+            if (IsFull) { Picture?.Cover(w, tallest); Model?.Cover(w, tallest); }
+            else { Picture?.Fit(w, tallest); Model?.Fit(w, tallest); }
             ThenNow?.Fit(w, tallest);
             if (IsFull) { Video?.Cover(w, tallest); Audio?.Cover(w, tallest); }
             else { Video?.Fit(w, tallest); Audio?.Fit(w, tallest); }
-            if (IsFull && Playback != null && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
+            if (IsFull && (Playback != null || Model != null) && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
         }
 
         // The head's second line: the path when it has one, else the kind and date; the panel says the kind and date under a path
@@ -594,6 +661,7 @@ namespace TileStories.Media
             }
             if (_loop != null) _videoOwner?.StopLoop(_loop);
             Animation?.Stop();
+            Model?.Leave();
             View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
             View.Root.RemoveFromClassList(Block + "--full");
             View.Root.RemoveFromClassList(Block + "--bare");
@@ -620,6 +688,14 @@ namespace TileStories.Media
             if (kind == MediaRecordKinds.Video && r.length > 0) return AudioTimeRule.Format(r.length);
             return kind == MediaRecordKinds.Model || kind == MediaRecordKinds.Panorama ? AppWords.Get("md_kind_" + kind) : "";
         }
+
+        // A thumb's badge icon: a then and now's compare, a 3D's turn glyph (MD-479)
+        private static string IconOf(MediaRecord r) => MediaKindsRule.KindOf(r) switch
+        {
+            MediaKindsRule.ThenNow => "compare",
+            MediaRecordKinds.Model => "turn3d",
+            _ => "",
+        };
 
         private static string IconOf(string slot) => slot switch
         {

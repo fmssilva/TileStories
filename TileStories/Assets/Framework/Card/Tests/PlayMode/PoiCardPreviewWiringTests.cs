@@ -5,6 +5,7 @@ using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.Media;
 
 namespace TileStories.Tests
 {
