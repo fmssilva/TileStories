@@ -1,0 +1,89 @@
+{
+  "format": "eras",
+  "version": 1,
+  "terms": [
+    {
+      "key": "er_medieval",
+      "name": [
+        {
+          "key": "en",
+          "value": "Medieval"
+        },
+        {
+          "key": "pt",
+          "value": "Medieval"
+        }
+      ],
+      "to": "1495"
+    },
+    {
+      "from": "1495",
+      "key": "er_manueline",
+      "name": [
+        {
+          "key": "en",
+          "value": "Manueline"
+        },
+        {
+          "key": "pt",
+          "value": "Manuelino"
+        }
+      ],
+      "short": [
+        {
+          "key": "en",
+          "value": "Manu."
+        },
+        {
+          "key": "pt",
+          "value": "Manu."
+        }
+      ],
+      "to": "1580"
+    },
+    {
+      "from": "1580",
+      "key": "er_philippine",
+      "name": [
+        {
+          "key": "en",
+          "value": "Philippine"
+        },
+        {
+          "key": "pt",
+          "value": "Filipino"
+        }
+      ],
+      "to": "1640"
+    },
+    {
+      "from": "1640",
+      "key": "er_baroque",
+      "name": [
+        {
+          "key": "en",
+          "value": "Baroque"
+        },
+        {
+          "key": "pt",
+          "value": "Barroco"
+        }
+      ],
+      "to": "1755"
+    },
+    {
+      "from": "1755",
+      "key": "er_pombaline",
+      "name": [
+        {
+          "key": "en",
+          "value": "Pombaline"
+        },
+        {
+          "key": "pt",
+          "value": "Pombalino"
+        }
+      ]
+    }
+  ]
+}

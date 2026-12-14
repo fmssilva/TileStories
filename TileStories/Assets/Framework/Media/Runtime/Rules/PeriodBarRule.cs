@@ -6,8 +6,8 @@ using TileStories.WallTime;
 namespace TileStories.Media
 {
     // The gallery's period bar as rules (MD-75, 103, 147, 155, 327, 348, 448), pure. A period is the Time domain's own: a stop of the
-    // Years axis or a moment (a highlight's zoom stop), written as a TimeTag; never a Media date type. Eras (a span) come with the
-    // Time/Words port (MD-349).
+    // Years axis or a moment (a highlight's zoom stop), written as a TimeTag; never a Media date type. An era (a span of years, the wall's
+    // terms) is a period too (MD-349).
     //   - Points: the Years axis's visible stops (by rank: audience, length) that at least one record of the set fits.
     //   - HasInner: the stop lies inside a highlight that has zoom stops (a moment with a second line).
     //   - Reading: the period as a reading of the wall's time for TimeTagRule.Fits:
@@ -31,6 +31,9 @@ namespace TileStories.Media
 
         // The period tag of a Years stop
         public static TimeTag Stop(string axisId, string stopId) => new TimeTag { axis = axisId, stops = new List<string> { stopId } };
+
+        // The period tag of an era (its key)
+        public static TimeTag Era(string eraKey) => new TimeTag { era = eraKey ?? "" };
 
         // The period tag of a moment: a highlight and one of its zoom stops
         public static TimeTag Moment(string highlightId, string zoomStopId) => new TimeTag { zoom = highlightId, stops = new List<string> { zoomStopId } };
@@ -76,6 +79,6 @@ namespace TileStories.Media
         }
 
         private static bool Same(TimeTag a, TimeTag b) =>
-            a != null && b != null && a.axis == b.axis && a.zoom == b.zoom && (a.stops?.FirstOrDefault() ?? "") == (b.stops?.FirstOrDefault() ?? "");
+            a != null && b != null && a.axis == b.axis && a.zoom == b.zoom && a.era == b.era && (a.stops?.FirstOrDefault() ?? "") == (b.stops?.FirstOrDefault() ?? "");
     }
 }

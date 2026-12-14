@@ -64,7 +64,7 @@ namespace TileStories.Media
     }
 
     // The gallery's filter (MD-447, session only, never saved): the kind ("" = All), the period (a TimeTag: a stop {axis, stops:[id]} or
-    // a moment {zoom, stops:[id]}; null = all time; eras come with the Time/Words port, MD-349) and the order (GalleryFilterRule.Story ·
+    // a moment {zoom, stops:[id]} or an era {era}; null = all time) and the order (GalleryFilterRule.Story ·
     // Oldest · Newest)
     public sealed class GalleryFilter
     {

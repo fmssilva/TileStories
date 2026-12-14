@@ -31,8 +31,17 @@ namespace TileStories.Editor.Tests
                     },
                 },
             };
-            return new TimeRule(new WallTimeDefinition { axes = new List<TimeAxisDefinition> { axis } }, 2026);
+            return new TimeRule(new WallTimeDefinition { axes = new List<TimeAxisDefinition> { axis } }, 2026, Eras());
         }
+
+        public const string Before = "er_before", After = "er_after";
+
+        // Two eras that meet at the quake year: before 1755 (to exclusive) and from 1755
+        public static List<TermEntry> Eras() => new List<TermEntry>
+        {
+            new TermEntry { key = Before, to = "1755" },
+            new TermEntry { key = After, from = "1755" },
+        };
 
         public static MediaSet Set() => new MediaSet("poi:p", new List<MediaRecord>
         {

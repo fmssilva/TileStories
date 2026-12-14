@@ -68,16 +68,31 @@ namespace TileStories.WallTime
                 var h = zoom != null && zoom.Value.HighlightId == tag.zoom ? time.Highlight(zoom.Value.HighlightId) : null;
                 return h != null && (tag.stops ?? new List<string>()).Contains(h.zoom.stops[TimeRule.ZoomAt(h, zoom.Value.V).I].id);
             }
-            if (tag == null || string.IsNullOrEmpty(tag.axis)) return true;
-            var axis = time.Axis(tag.axis);
+            string axisId = AxisOf(time, tag);
+            var axis = time.Axis(axisId);
             if (axis == null) return true;
-            double v = reading.ValueOf(tag.axis);
+            double v = reading.ValueOf(axisId);
             if (tag.stops != null && tag.stops.Count > 0) return tag.stops.Contains(axis.stops[TimeRule.StopAt(axis, v)].id);
             double? year = time.Year(axis, v);
             if (year == null) return true;
+            if (!string.IsNullOrEmpty(tag.era))
+            {
+                var era = EraRule.Find(time.Eras, tag.era);
+                if (era != null && !EraRule.SpanOf(era, time.NowYear).Holds(year.Value)) return false;
+            }
             var f = time.Date(tag.from);
             var t = time.Date(tag.to);
             return (f == null || year.Value >= f.Value.Lo) && (t == null || year.Value <= t.Value.Hi);
+        }
+
+        // The axis a tag reads: its own, or the wall's Years axis when it says none but holds stops, dates or an era (TI-06: the one
+        // place of that reading); "" for an empty tag, which always fits
+        public static string AxisOf(TimeRule time, TimeTag tag)
+        {
+            if (tag == null) return "";
+            if (!string.IsNullOrEmpty(tag.axis)) return tag.axis;
+            bool says = (tag.stops != null && tag.stops.Count > 0) || !string.IsNullOrEmpty(tag.from) || !string.IsNullOrEmpty(tag.to) || !string.IsNullOrEmpty(tag.era);
+            return says ? time?.YearsId ?? "" : "";
         }
 
         // The wall at home: every axis at its home, no zoom (Lab whenFitsHome's reading)
@@ -106,8 +121,10 @@ namespace TileStories.WallTime
                     return z != null ? TimeWords.Ui(z.at, language) : id;
                 }));
             }
-            if (tag == null || string.IsNullOrEmpty(tag.axis)) return "";
-            var axis = time.Axis(tag.axis);
+            if (tag != null && !string.IsNullOrEmpty(tag.era)) return EraRule.Find(time.Eras, tag.era) is { } era ? EraRule.Name(era, language) : tag.era;
+            string axisId = AxisOf(time, tag);
+            if (axisId == "") return "";
+            var axis = time.Axis(axisId);
             if (tag.stops != null && tag.stops.Count > 0)
                 return string.Join(" - ", tag.stops.Select(id =>
                 {

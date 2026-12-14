@@ -32,6 +32,22 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AnEra_GivesItsTag_ShownByItsName_InTheWalls_Eras()
+        {
+            var time = LabWallTimeFixture.Rule();
+            var era = TimeTagPicker.ForEra(time, "er_baroque");
+            Assert.AreEqual(("years", "er_baroque"), (era.axis, era.era));
+            Assert.AreEqual(TimeTagPicker.Era, TimeTagPicker.ModeOf(era));
+            var (keys, names) = TimeTagPicker.Eras(time, "pt");
+            CollectionAssert.AreEqual(new[] { "er_medieval", "er_manueline", "er_philippine", "er_baroque", "er_pombaline" }, keys);
+            Assert.AreEqual("Barroco", names[keys.IndexOf("er_baroque")], "the language's name, never the key");
+            Assert.AreEqual("Baroque", TimeTagPicker.Words(time, new List<TimeTag> { era }, "en", "expert"));
+            CollectionAssert.Contains(TimeTagPicker.Modes, TimeTagPicker.Era);
+            Assert.AreEqual(TimeTagPicker.Modes.Length, TimeTagPicker.ModeWords.Length, "a word for each mode");
+            Assert.IsEmpty(TimeTagPicker.Eras(null, "en").Keys, "no wall time: none");
+        }
+
+        [Test]
         public void ThePicker_ShowsNamesAndDates_NeverIds()
         {
             var time = Time();

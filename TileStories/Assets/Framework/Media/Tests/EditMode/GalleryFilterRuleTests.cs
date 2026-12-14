@@ -56,6 +56,29 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void ByEra_TheRecordsOwnDateLiesInTheEra_FromInclusive_ToExclusive_NoWhenNever()
+        {
+            CollectionAssert.AreEqual(new[] { "m2" }, Apply(new GalleryFilter { Period = PeriodBarRule.Era(GalleryFixtures.Before) }), "1700-1760 is dated 1730");
+            CollectionAssert.AreEqual(new[] { "m1", "m5" }, Apply(new GalleryFilter { Period = PeriodBarRule.Era(GalleryFixtures.After) }),
+                "the stop 1755 starts the era; the 3D's moment 1755-1758 is inside it; m3 and m4 have no `when`");
+            Assert.IsEmpty(Apply(new GalleryFilter { Period = PeriodBarRule.Era("er_gone") }), "an era the wall lacks fits nothing");
+        }
+
+        [Test]
+        public void AnEraTaggedRecord_FitsAStopPeriodInsideItsEra_AndTapsOnTheSameEraAgainClearIt()
+        {
+            var time = GalleryFixtures.Time();
+            var record = new MediaRecord { id = "e", kind = MediaRecordKinds.Picture, when = { new TimeTag { era = GalleryFixtures.After } } };
+            Assert.IsTrue(GalleryFilterRule.Fits(record, GalleryFixtures.Stop("s1900"), time), "1900 is in the era after 1755");
+            Assert.IsFalse(GalleryFilterRule.Fits(record, GalleryFixtures.Stop("s1700"), time));
+            Assert.IsTrue(GalleryFilterRule.Fits(record, PeriodBarRule.Era(GalleryFixtures.After), time), "dated by the era's start");
+            var once = PeriodBarRule.Tap(new GalleryFilter(), PeriodBarRule.Era(GalleryFixtures.After));
+            Assert.AreEqual(GalleryFixtures.After, once.Period.era);
+            Assert.IsNull(PeriodBarRule.Tap(once, PeriodBarRule.Era(GalleryFixtures.After)).Period, "the same era again = all time");
+            Assert.IsNotNull(PeriodBarRule.Tap(once, PeriodBarRule.Era(GalleryFixtures.Before)).Period, "another era replaces it");
+        }
+
+        [Test]
         public void ByMoment_TheStopTaggedPhotoOf1755_ShowsUnderTheQuakeMoment_AndTheOtherZoomStopIsNotIt()
         {
             CollectionAssert.AreEqual(new[] { "m1", "m2", "m5" }, Apply(new GalleryFilter { Period = GalleryFixtures.Moment(GalleryFixtures.Z0940) }),

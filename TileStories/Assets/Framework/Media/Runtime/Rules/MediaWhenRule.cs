@@ -8,48 +8,32 @@ namespace TileStories.Media
 {
     // A record's date, read from the Time domain (MD-348, 333; the head's date part, MD-272, 281), pure. The record has one date field,
     // `when` (a List<TimeTag>); its first tag gives the Depicts text:
-    //   - a stop {axis, stops}: that stop's date (axis "" = the wall's Years axis, read by Tags);
+    //   - a stop {axis, stops}: that stop's date (axis "" = the wall's Years axis, TimeTagRule.AxisOf);
     //   - a year or span {axis, from, to}: "from" when from = to, else "from-to" (ParseDate reads both);
     //   - a moment {zoom, stops}: its highlight's span, read the same way;
+    //   - an era {era}: its span; an open end is this year when it is the end (the era runs on), else the other end alone;
     //   - none (or a tag Time cannot resolve): "", so DepictsRule proposes from the caption, the name, then the credit.
     // Source builds WallTime's DepictsSource (its first runtime caller); HeadDate is the head's «1662», «today · 0:55», «c. 1750 · today».
     public static class MediaWhenRule
     {
         public const string Today = "today";
 
-        // The record's `when` as WallTime reads it: copies of its tags with a stop or range tag's axis "" read as the Years axis (the one
-        // place of that reading; TimeTagRule.Fits treats axis "" as always fitting, so a Media `when` goes through here first). A zoom tag
-        // keeps its shape; the record is never written
-        public static List<TimeTag> Tags(MediaRecord r, TimeRule time)
-        {
-            var tags = new List<TimeTag>();
-            foreach (var t in r?.when ?? new List<TimeTag>())
-            {
-                if (t == null) continue;
-                bool years = string.IsNullOrEmpty(t.axis) && string.IsNullOrEmpty(t.zoom);
-                tags.Add(new TimeTag
-                {
-                    axis = years ? time?.YearsId ?? "" : t.axis ?? "",
-                    stops = new List<string>(t.stops ?? new List<string>()),
-                    from = t.from ?? "",
-                    to = t.to ?? "",
-                    zoom = t.zoom ?? "",
-                });
-            }
-            return tags;
-        }
-
         // The date text the record's `when` states ("" = none)
         public static string Depicts(MediaRecord r, TimeRule time)
         {
-            var tag = Tags(r, time).FirstOrDefault();
+            var tag = r?.when?.FirstOrDefault(t => t != null);
             if (tag == null) return "";
             if (!string.IsNullOrEmpty(tag.zoom))
             {
                 var h = time?.Highlight(tag.zoom);
                 return h == null ? "" : Span(TimeRule.SpanFrom(h), TimeRule.SpanTo(h));
             }
-            if (tag.stops.Count > 0) return TimeRule.Stop(time?.Axis(tag.axis), tag.stops[0])?.date ?? "";
+            if (!string.IsNullOrEmpty(tag.era))
+            {
+                var era = EraRule.Find(time?.Eras, tag.era);
+                return era == null ? "" : Span(era.from, string.IsNullOrEmpty(era.to) ? time.NowYear.ToString(System.Globalization.CultureInfo.InvariantCulture) : era.to);
+            }
+            if (tag.stops != null && tag.stops.Count > 0) return TimeRule.Stop(time?.Axis(TimeTagRule.AxisOf(time, tag)), tag.stops[0])?.date ?? "";
             return Span(tag.from, tag.to);
         }
 

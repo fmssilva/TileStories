@@ -100,13 +100,17 @@ Apps/<Wall>/Data/
 
 ## 5 · `terms.json` (family `terms`, Languages & Terms 8.2)
 
-**Purpose:** the wall's one list of terms. Today it holds the glossary and the synonym groups. The Lab's one `terms[]` list (glossary, synonyms, person, style, era, function, motif, interest) replaces both in M2.
+**Purpose:** the wall's one list of terms. Today it holds the glossary and the synonym groups. The Lab's one `terms[]` list (glossary, synonyms, person, style, era, function, motif, interest) replaces both in M2; the eras are already their own file, `eras.json` (§5b).
 
 | Key | Source | Node |
 |---|---|---|
 | `glossary` | `card_settings.glossary` (`GlossaryEntry {term, definition: words}`) | 8.2 |
 | `synonym_groups` | `synonym_groups` (`SynonymGroup {word, synonyms}`) | 8.2 |
-| `terms[] {id, kind, words, definition: TA, page, span, short_name}` | **new** (`data.md` §5; Lab `D.wall.terms`, `src/card/terms.js`) | 8.2 |
+| `terms[] {id, kind, words, definition: TA, page, span, short_name}` | **new** (`data.md` §5; Lab `D.wall.terms`, `src/card/terms.js`); its eras: §5b | 8.2 |
+
+## 5b · `eras.json` (family `eras`, WallTime; Languages & Terms 8.2 > Eras)
+
+**Purpose:** the wall's eras (Lab `D.wall.terms` of kind era, `src/card/terms.js`): spans of years the gallery's period keys, a media's `when` and a place's dates read. One record, `ErasDocument {format: "eras", version, terms: [TermEntry {key, kind: "era", name, short, from, to}]}`; names and short by language; `from` inclusive, `to` exclusive, "" = open; the key is the Lab's id (`er_baroque`). A missing file = no eras. WallTime's `EraRule` reads it (`TimeRule.Eras`); the Editor draws it at 8.2 > Eras.
 
 ## 6 · `words/<domain>.json` (family `words`)
 

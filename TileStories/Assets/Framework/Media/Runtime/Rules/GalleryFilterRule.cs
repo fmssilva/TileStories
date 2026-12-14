@@ -9,8 +9,9 @@ namespace TileStories.Media
     // records out. The item page's list reads it too (CarouselRule.ListFor).
     //   - Kinds: the kinds the set has, in the kit's order (MediaKindsRule.Counts: the one source).
     //   - Kind: "" = All. Animations is only a kind like the others; a single item stays a tile (single_opens is the page's, U-MD4b).
-    //   - Period: a record fits when its `when` (MediaWhenRule.Tags, axis "" = Years) fits the period's reading (PeriodBarRule.Reading);
-    //     a record with no `when` shows only under all time.
+    //   - Period: a record fits when its `when` (axis "" = Years, TimeTagRule) fits the period's reading (PeriodBarRule.Reading);
+    //     an era period holds the records whose date (MediaWhenRule.Depicts) lies in that era; a record with no `when` shows only
+    //     under all time.
     //   - Order: Story = the set's own; Oldest = WallTime's GalleryOrderRule.ByDate; Newest = the dated ones of that, reversed, then the
     //     undated in the author's order.
     public static class GalleryFilterRule
@@ -48,10 +49,21 @@ namespace TileStories.Media
         public static bool Fits(MediaRecord record, TimeTag period, TimeRule time)
         {
             if (period == null) return true;
-            var tags = MediaWhenRule.Tags(record, time);
+            if (time == null) return false;
+            if (!string.IsNullOrEmpty(period.era)) return InEra(record, period.era, time);
+            var tags = (record?.when ?? new List<TimeTag>()).Where(t => t != null).ToList();
             var reading = PeriodBarRule.Reading(period, time);
-            if (tags.Count == 0 || reading == null || time == null) return false;
+            if (tags.Count == 0 || reading == null) return false;
             return TimeTagRule.Fits(time, tags, reading);
+        }
+
+        // The record is tagged with the era, or its own date (its `when`) lies in it
+        private static bool InEra(MediaRecord record, string eraKey, TimeRule time)
+        {
+            var era = EraRule.Find(time.Eras, eraKey);
+            if (era != null && (record?.when ?? new List<TimeTag>()).Any(t => t != null && t.era == eraKey)) return true;
+            var date = ParseDate.Read(MediaWhenRule.Depicts(record, time), time.NowYear);
+            return era != null && date != null && EraRule.SpanOf(era, time.NowYear).Holds(date.Value.Y);
         }
 
         // No kind and no period: the Field-button's «chosen» ring is off (U-MD4b)

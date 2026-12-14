@@ -74,9 +74,9 @@ namespace TileStories.WallTime
         }
 
         // Use this definition now (a test, or a reload of time.json): positions are stop ids, so a reload never moves the wall
-        public void Use(WallTimeDefinition definition, int nowYear, Func<DateTime> utcNow)
+        public void Use(WallTimeDefinition definition, int nowYear, Func<DateTime> utcNow, IReadOnlyList<TermEntry> eras = null)
         {
-            var rule = new TimeRule(definition ?? new WallTimeDefinition(), nowYear);
+            var rule = new TimeRule(definition ?? new WallTimeDefinition(), nowYear, eras);
             if (utcNow != null) _utcNow = utcNow;
             if (State == null)
             {
@@ -194,12 +194,15 @@ namespace TileStories.WallTime
         private IEnumerator Load(WallSession session)
         {
             WallTimeDefinition definition = null;
+            ErasDocument eras = null;
             // - stepped by hand: in the Editor the read never waits, so the clock exists before Of() returns
             var read = session.Documents.Read(WallTimeRegistrations.Time, record => definition = record);
             while (read.MoveNext()) yield return read.Current;
+            var readEras = session.Documents.Read(WallTimeRegistrations.Eras, record => eras = record);
+            while (readEras.MoveNext()) yield return readEras.Current;
 
             if (State != null) yield break;   // a test set its own before the file arrived
-            Use(definition, DateTime.UtcNow.Year, () => DateTime.UtcNow);
+            Use(definition, DateTime.UtcNow.Year, () => DateTime.UtcNow, eras?.terms);
             TsLog.Info("[WallTime] " + session.WallFolder + ": " + (definition.axes?.Count ?? 0) + " axes");
         }
     }

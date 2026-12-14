@@ -5,19 +5,20 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor
 {
-    // The one «When» picker (MD-348, 349): a stop of the wall's Years axis (by its date and name), a year or a span (from-to), or a
-    // moment (a highlight, by its name). It edits the first tag of a List<TimeTag> and keeps the others; names, never ids. A media
-    // record's Depicts uses it today (MediaWhenRow); a Wall Life use's When (EffectUse.when) can reuse it. Eras come when Time ports them.
+    // The one «When» picker (MD-348, 349): a stop of the wall's Years axis (by its date and name), a year or a span (from-to), an era
+    // (the wall's terms, by name) or a moment (a highlight, by its name). It edits the first tag of a List<TimeTag> and keeps the others; names, never ids. A media
+    // record's Depicts uses it today (MediaWhenRow); a Wall Life use's When (EffectUse.when) can reuse it.
     public static class TimeTagPicker
     {
-        public const string NotSaid = "", Stop = "stop", Years = "years", Moment = "moment";
-        public static readonly string[] Modes = { NotSaid, Stop, Years, Moment };
-        public static readonly string[] ModeWords = { "Not said", "A stop", "A year or span", "A moment" };
+        public const string NotSaid = "", Stop = "stop", Years = "years", Era = "era", Moment = "moment";
+        public static readonly string[] Modes = { NotSaid, Stop, Years, Era, Moment };
+        public static readonly string[] ModeWords = { "Not said", "A stop", "A year or span", "An era", "A moment" };
 
-        // The kind of a tag: a moment (zoom), a stop, a year or span (from / to), or not said
+        // The kind of a tag: a moment (zoom), an era, a stop, a year or span (from / to), or not said
         public static string ModeOf(TimeTag tag) =>
             tag == null ? NotSaid
             : !string.IsNullOrEmpty(tag.zoom) ? Moment
+            : !string.IsNullOrEmpty(tag.era) ? Era
             : tag.stops != null && tag.stops.Count > 0 ? Stop
             : !string.IsNullOrEmpty(tag.from) || !string.IsNullOrEmpty(tag.to) ? Years
             : NotSaid;
@@ -27,6 +28,8 @@ namespace TileStories.Editor
         public static TimeTag ForYears(TimeRule time, string from, string to) =>
             new TimeTag { axis = time?.YearsId ?? "", from = (from ?? "").Trim(), to = (to ?? "").Trim() };
 
+        public static TimeTag ForEra(TimeRule time, string eraKey) => new TimeTag { axis = time?.YearsId ?? "", era = eraKey ?? "" };
+
         public static TimeTag ForMoment(TimeHighlight h) => new TimeTag { zoom = h?.id ?? "" };
 
         // The Years axis's stops: ids and their labels ("1755 · The earthquake")
@@ -35,6 +38,13 @@ namespace TileStories.Editor
             var axis = time?.YearsAxis;
             var stops = axis == null ? new List<TimeStop>() : (axis.stops ?? new List<TimeStop>()).Where(s => s != null).ToList();
             return (stops.Select(s => s.id).ToList(), stops.Select(s => WallTimeEditorPart.StopLabel(axis, s.id, lang, audience)).ToList());
+        }
+
+        // The wall's eras: keys and their names ("Manueline")
+        public static (List<string> Keys, List<string> Names) Eras(TimeRule time, string lang)
+        {
+            var eras = time?.Eras ?? new List<TermEntry>();
+            return (eras.Select(e => e.key).ToList(), eras.Select(e => EraRule.Name(e, lang) is { Length: > 0 } n ? n : "An era").ToList());
         }
 
         // The Years axis's highlights: ids and their names
@@ -68,7 +78,7 @@ namespace TileStories.Editor
             }).Where(w => !string.IsNullOrEmpty(w)));
         }
 
-        // The picker's rows: its mode, then the stop, the years or the moment. Returns the list to store: the same list when nothing
+        // The picker's rows: its mode, then the stop, the years, the era or the moment. Returns the list to store: the same list when nothing
         // changed, else a new one (an empty list when Not said)
         public static List<TimeTag> Draw(TimeRule time, string lang, string audience, string label, List<TimeTag> when, string help)
         {
@@ -92,6 +102,12 @@ namespace TileStories.Editor
                     string to = POIEditorToolWindow.DrawTextField("To", first.to, "Empty: the one year above.");
                     return from == first.from && to == first.to ? when : Replace(when, ForYears(time, from, to));
                 }
+                case Era:
+                {
+                    var (keys, names) = Eras(time, lang);
+                    string now = POIEditorToolWindow.DrawReferencePopupField("Era", first.era, keys, names, false, "An era of the wall's Terms (8.2 > Eras).");
+                    return now == first.era ? when : Replace(when, ForEra(time, now));
+                }
                 case Moment:
                 {
                     var (keys, names) = Moments(time, lang, audience);
@@ -104,7 +120,7 @@ namespace TileStories.Editor
             return when;
         }
 
-        // A new mode: its first choice (the first stop, an empty year, the first moment); Not said empties the list
+        // A new mode: its first choice (the first stop, an empty year, the first era, the first moment); Not said empties the list
         private static List<TimeTag> Switch(TimeRule time, List<TimeTag> when, string mode)
         {
             switch (mode)
@@ -115,6 +131,11 @@ namespace TileStories.Editor
                     return stops.Count == 0 ? when : Replace(when, ForStop(time, stops[0]));
                 }
                 case Years: return Replace(when, ForYears(time, StartYear(time), ""));
+                case Era:
+                {
+                    var eras = Eras(time, "").Keys;
+                    return eras.Count == 0 ? when : Replace(when, ForEra(time, eras[0]));
+                }
                 case Moment:
                 {
                     var axis = time?.YearsAxis;

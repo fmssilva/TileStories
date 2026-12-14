@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     [Category("Media")]
     public class MediaWhenRuleTests
     {
-        private static TimeRule Time()
+        private static TimeRule Time(List<TermEntry> eras = null)
         {
             var years = new TimeAxisDefinition
             {
@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
                 stops = new List<TimeStop> { new TimeStop { id = "s1755", date = "1755" }, new TimeStop { id = "today", date = "today" } },
                 highlights = new List<TimeHighlight> { new TimeHighlight { id = "hl_quake", span = new List<string> { "1755", "1758" } } },
             };
-            return new TimeRule(new WallTimeDefinition { axes = new List<TimeAxisDefinition> { years } }, 2026);
+            return new TimeRule(new WallTimeDefinition { axes = new List<TimeAxisDefinition> { years } }, 2026, eras);
         }
 
         private static MediaRecord With(TimeTag tag, string kind = MediaRecordKinds.Picture) =>
@@ -76,32 +76,29 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Tags_ReadAxisEmptyAsTheYearsAxis_OnCopies_AndKeepAZoomTagAsItIs()
+        public void AnEraTag_ReadsAsItsSpan_AnOpenEndIsTheOtherEnd_OrThisYear()
         {
-            var time = Time();
-            var r = With(new TimeTag { stops = { "s1755" } });
-            r.when.Add(new TimeTag { from = "1700", to = "1760" });
-            r.when.Add(new TimeTag { zoom = "hl_quake", stops = { "z0940" } });
-            r.when.Add(new TimeTag { axis = "day", stops = { "dusk" } });
-            r.when.Add(null);
-            var tags = MediaWhenRule.Tags(r, time);
-            Assert.AreEqual(new[] { "years", "years", "", "day" }, tags.ConvertAll(t => t.axis).ToArray(), "a stop and a span read as Years; a zoom tag has no axis; another axis stays");
-            Assert.AreEqual(("hl_quake", "z0940"), (tags[2].zoom, tags[2].stops[0]));
-            Assert.AreEqual(("1700", "1760"), (tags[1].from, tags[1].to));
-            Assert.AreEqual("", r.when[0].axis, "the record is never written");
-            Assert.AreNotSame(r.when[0], tags[0], "copies");
-            Assert.IsEmpty(MediaWhenRule.Tags(null, time));
-            Assert.AreEqual("", MediaWhenRule.Tags(With(new TimeTag { stops = { "s1755" } }), null)[0].axis, "no Time: nothing to read it as");
+            var time = Time(new List<TermEntry>
+            {
+                new TermEntry { key = "er_mid", from = "1495", to = "1580" },
+                new TermEntry { key = "er_early", to = "1495" },
+                new TermEntry { key = "er_late", from = "1755" },
+            });
+            Assert.AreEqual("1495-1580", MediaWhenRule.Date(With(new TimeTag { era = "er_mid" }), time));
+            Assert.AreEqual("1495", MediaWhenRule.Date(With(new TimeTag { era = "er_early" }), time), "no start: its end alone");
+            Assert.AreEqual("1755-2026", MediaWhenRule.Date(With(new TimeTag { era = "er_late" }), time), "no end: the era runs on to this year");
+            Assert.AreEqual("", MediaWhenRule.Depicts(With(new TimeTag { era = "er_gone" }), time), "an era the wall lacks: none");
+            Assert.AreEqual("", MediaWhenRule.Depicts(With(new TimeTag { era = "er_mid" }), null), "no time: none");
         }
 
         [Test]
-        public void ATagFromTags_IsNotAlwaysFitting_WhileTheRawEmptyAxisIs()
+        public void AStopOrSpanWithNoAxis_IsReadOnTheYearsAxis_ByTimeTagRule_NoCopyIsMade()
         {
             var time = Time();
-            var raw = new List<TimeTag> { new TimeTag { stops = { "today" } } };
-            var at1755 = new TimePoint(new Dictionary<string, double> { ["years"] = 0 });
-            Assert.IsTrue(TimeTagRule.Fits(time, raw, at1755), "the Time domain's rule: axis \"\" always fits");
-            Assert.IsFalse(TimeTagRule.Fits(time, MediaWhenRule.Tags(With(raw[0]), time), at1755), "read through Tags it is a real Years tag");
+            var r = With(new TimeTag { stops = { "s1755" } });
+            Assert.AreEqual("1755", MediaWhenRule.Depicts(r, time));
+            Assert.AreEqual("", r.when[0].axis, "the record is never written");
+            Assert.AreEqual("", MediaWhenRule.Depicts(r, null), "no Time: nothing to read it as");
         }
     }
 }

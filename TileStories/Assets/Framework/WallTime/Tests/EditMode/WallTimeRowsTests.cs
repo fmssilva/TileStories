@@ -189,7 +189,7 @@ namespace TileStories.Editor.Tests
                 string before = applier.Fingerprint(null);
                 load.Record(WallTimeRegistrations.Time).rules.home_min = 10;
                 Assert.AreNotEqual(before, applier.Fingerprint(null), "an edit of time.json changes it");
-                CollectionAssert.AreEqual(new[] { "time" }, applier.Families, "only time.json's edits reach it");
+                CollectionAssert.AreEqual(new[] { "time", "eras" }, applier.Families, "only time.json's and eras.json's edits reach it");
             }
             finally { LivePlayModeConfigPush.Records = was; }
         }

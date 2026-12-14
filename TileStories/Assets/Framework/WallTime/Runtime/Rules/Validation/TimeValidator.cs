@@ -88,6 +88,7 @@ namespace TileStories.WallTime
                 foreach (var h in TimeRule.Highlights(axis))
                     HighlightProblems(time, axis, h, languages, output);
 
+            output.AddRange(EraRule.Problems(time.Eras, languages, time.NowYear));
             output.AddRange(LabelProblems(time, labels, media));
             return output;
         }

@@ -65,11 +65,15 @@ namespace TileStories.WallTime
         public WallTimeDefinition Definition { get; }
         public int NowYear { get; }
 
-        // Bind the rules to the wall's time (a wall without time.json passes a new WallTimeDefinition: no axes)
-        public TimeRule(WallTimeDefinition definition, int nowYear)
+        // The wall's eras (eras.json terms[]; EraRule reads them); none when the wall has none
+        public IReadOnlyList<TermEntry> Eras { get; }
+
+        // Bind the rules to the wall's time (a wall without time.json passes a new WallTimeDefinition: no axes) and its eras
+        public TimeRule(WallTimeDefinition definition, int nowYear, IReadOnlyList<TermEntry> eras = null)
         {
             Definition = definition ?? throw new ArgumentNullException(nameof(definition));
             NowYear = nowYear;
+            Eras = EraRule.Eras(eras);
         }
 
         // The wall's axes in their order (Lab (D.wall.time || {}).axes || [])

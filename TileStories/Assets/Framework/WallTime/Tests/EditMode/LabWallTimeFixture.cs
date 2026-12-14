@@ -104,7 +104,20 @@ namespace TileStories.Editor.Tests
             };
         }
 
-        public static TimeRule Rule() => new TimeRule(Definition(), NowYear);
+        public static TimeRule Rule() => new TimeRule(Definition(), NowYear, Eras());
+
+        // The Lab's five eras (src/card/terms.js er_*): from inclusive, to exclusive, an open end ""; only Manueline has a short form
+        public static List<TermEntry> Eras() => new List<TermEntry>
+        {
+            Era("er_medieval", "Medieval", "Medieval", "", "", "1495"),
+            Era("er_manueline", "Manueline", "Manuelino", "Manu.", "1495", "1580"),
+            Era("er_philippine", "Philippine", "Filipino", "", "1580", "1640"),
+            Era("er_baroque", "Baroque", "Barroco", "", "1640", "1755"),
+            Era("er_pombaline", "Pombaline", "Pombalino", "", "1755", ""),
+        };
+
+        public static TermEntry Era(string key, string en, string pt, string shortName, string from, string to) =>
+            new TermEntry { key = key, kind = TermKinds.Era, name = T(en, pt), @short = shortName == "" ? new List<ScopeCell>() : T(shortName, shortName), from = from, to = to };
 
         // D.wall.pois's time facts (src/world/places.js): Built, Lost (none of its own), Today, condition on the five-step scale
         // (intact, altered, damaged, ruin, lost), and the wall position test14t boxes

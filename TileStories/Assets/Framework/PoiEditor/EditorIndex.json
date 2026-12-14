@@ -17463,6 +17463,13 @@
         "w2"
        ],
        "inline": true
+      },
+      {
+       "id": "w2:eras",
+       "name": "Eras",
+       "status": "decided",
+       "lab": [],
+       "inline": true
       }
      ],
      "rows": [
@@ -17521,18 +17528,76 @@
        "note": "Kinds as stored. No Editor control for it in the Lab, and Synonyms has no stored kind (a glossary-less row with no definition, terms t4-t7, is search-only): row name lists Synonyms but it is derived."
       },
       {
+       "id": "words.terms.eras",
+       "name": "Eras",
+       "kind": "list",
+       "status": "decided",
+       "owner": "time",
+       "data": "D.wall.terms",
+       "part": "w2:eras",
+       "help": "The wall's eras, each a span of years (the gallery's period keys, a media's or a place's When): an accordion, each Name, Short name, From and To; Remove; + Add an era. Problems (a date that does not read, an end before its start, two eras sharing a year) show as a warning.",
+       "cell": "none",
+       "default": null,
+       "note": "eras.json terms[] (TermEntry; EraRule reads them). Named by its Name, never its key."
+      },
+      {
+       "id": "words.terms.an-era-s-name",
+       "name": "An Era's Name",
+       "kind": "words",
+       "status": "decided",
+       "owner": "time",
+       "data": "D.wall.terms.*.name",
+       "part": "w2:eras",
+       "help": "What the era is called, in every language (the scope bar picks the language).",
+       "cell": "language",
+       "default": null
+      },
+      {
        "id": "words.terms.an-era-s-short-name",
        "name": "An Era's Short name",
        "kind": "words",
        "status": "decided",
        "owner": "time",
        "data": "D.wall.terms.*.short",
-       "part": "w2",
-       "help": "Every language, optional: the era's short form on Expert's ruler.",
+       "part": "w2:eras",
+       "help": "Every language, optional: the era's short form where a key is tight (\"Manu.\"). Empty: the name is used.",
        "addedFromLog": "2.33.0",
        "cell": "language",
-       "default": null,
-       "note": "Era terms only; a bilingual T() word, not declared in SCOPE_FIELDS (no scope cell today); no Editor control found."
+       "default": null
+      },
+      {
+       "id": "words.terms.an-era-s-from",
+       "name": "An Era's From",
+       "kind": "row",
+       "status": "decided",
+       "owner": "time",
+       "data": "D.wall.terms.*.from",
+       "part": "w2:eras",
+       "help": "The year the era starts, inside it (a year, a decade like 1580s, c. 1500). Empty: no start, it runs back for ever.",
+       "cell": "none",
+       "default": ""
+      },
+      {
+       "id": "words.terms.an-era-s-to",
+       "name": "An Era's To",
+       "kind": "row",
+       "status": "decided",
+       "owner": "time",
+       "data": "D.wall.terms.*.to",
+       "part": "w2:eras",
+       "help": "The year the era ends, outside it: the next era starts here. Empty: no end, it runs on to today.",
+       "cell": "none",
+       "default": ""
+      },
+      {
+       "id": "words.terms.add-an-era",
+       "name": "+ Add an era",
+       "kind": "action",
+       "status": "decided",
+       "owner": "time",
+       "data": "D.wall.terms",
+       "part": "w2:eras",
+       "help": "A new era starting where the last one ends."
       },
       {
        "id": "words.terms.add-an-interest",

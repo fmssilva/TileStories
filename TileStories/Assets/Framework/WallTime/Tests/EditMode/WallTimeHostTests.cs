@@ -47,6 +47,18 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(_host.State.Away(), "Never: the wall stays where the visitor left it");
         }
 
+        // The wall's eras (eras.json, handed in with the definition) reach the clock's rule; a re-Use without them leaves none
+        [Test]
+        public void TheErasHandedIn_ReachTheClocksRule_AndAReUseReplacesThem()
+        {
+            Assert.IsEmpty(_host.State.Rule.Eras, "the SetUp's Use handed none");
+            _host.Use(LabWallTimeFixture.Definition(), LabWallTimeFixture.NowYear, () => _utc, LabWallTimeFixture.Eras());
+            Assert.AreEqual(5, _host.State.Rule.Eras.Count);
+            Assert.AreEqual("er_baroque", EraRule.Of(_host.State.Rule.Eras, 1700, LabWallTimeFixture.NowYear).key);
+            _host.Use(LabWallTimeFixture.Definition(), LabWallTimeFixture.NowYear, () => _utc);
+            Assert.IsEmpty(_host.State.Rule.Eras);
+        }
+
         // No site: no sun; a site handed in (Geo's, from geo.json): the sun there, its Day stop by the stops' phase (Lisbon, 28 Nov 17:10
         // UTC: dusk)
         [Test]
