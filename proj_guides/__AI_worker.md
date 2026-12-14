@@ -122,10 +122,11 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `CORE-14 · tests · Unity run (baseline after U-MD4b p1b)`
-Goal: run CORE (`unity-test-run`: Core category, PlayMode then EditMode) on HEAD 2ec74c2 and report every red with its first assert line and whether it is the known old red (PoiCardNavBarSceneTests.AMergedGroupLandsOnEitherFamily, CardFlowSceneTests.TheGuideOnTheCard_StripAndOptions). No code changes. Replaces: nothing.
-Packet: none. Decisions: none. Look reference: none. TEST PLAN: CORE only; time each half. Stop when: both halves ended and XMLs saved. Out: fixing anything.
-Model: Sonnet. Report extras: counts, times, XML paths, the reds table.
+### `U-FX8 · tests · Unity block (CORE-14's 17 EditMode reds)`
+Goal: CORE-14 (14 Dec, XML `scratchpad/TestResults_core14_editmode_full.xml`) found 17 EditMode reds on 4ccccc4, most from today's Média rounds. Fix each at its cause, never by weakening the test: (a) a load + Save re-writes `media/m_painting_1..9.json` and the Castelo media files → make the new records round-trip byte-identical (CardDockData, PlaceMediaSetData, WallDataStore ×2, PanoramaWallData); (b) DefaultsPinned: pin `autoplay`/`hand_demo` the documented way; (c) CardStrings `best_of_overline` in Keys.All; (d) RawDebugLogRatchet: the raw Debug.Log in GalleryFilterBar/MediaGalleryPage/MediaService → the project's log helper; (e) ShippedTextGlyph '●' in `md_gal_dock`: use a glyph the shipped fonts hold, or add it to the static font assets the documented way; (f) MediaPointsRow ×4 + MediaRecordRows: the new painting records broke their «the LivingRoom ships N» preconditions → update the fixture to the data, quoting U-MD4b step 0; (g) TaxonomyTableClick: find the cause. Out (name only): VoicePackImporter (→ DA1-1, voices per wall), PanoramaDeviceBuild (the developer's uncommitted Panorama/Content in the working tree — report, don't touch). Also: update `unity-test-run` §5 CORE numbers (EditMode 4244 tests ~36 min; total ~40) and flag the cap breach for the next test-suite review. Runs right after U-MD9b p1. Replaces: nothing.
+Packet: none. Decisions: none (test fixes); quote the round that caused each. Look reference: none.
+TEST PLAN: each red fixture alone, then full EditMode once. Stop when: the 15 in scope green, the 2 named. Out: the PlayMode old reds.
+Model: Opus. Report extras: cause per red, one line each.
 
 ### `U-MD9b p1 · Média · Unity block (Animate: App-tab + card pieces)`
 Goal: part 1 of `plans/U-MD/U-MD9b_go.md` as refreshed by the Média lead (section «After 8833ed2», 877cc66): the Animate App-tab and card pieces, the Checked form (MD-607) incl. swapping the Strong stand-in on md-22's «All» in `GalleryFilterBar.cs`, and the card bar's Animate entry. Runs after CORE-14. Never together with U-MD6c, U-MD5b or U-MD4b p2. Replaces: per the go-plan.
