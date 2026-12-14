@@ -122,12 +122,12 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-MD2b · Média · Unity block (App tab controls skin)`
-Goal: `plans/U-MD/U-MD2b_go.md` exactly as written (MD-598/608 scope; TsAnimatedIcon, TsCountdownPill, CelebrateEffect, TsPictureLink's other forms). Build on U-MD6b/7b/8b. Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD2b_go.md` + `U-MD2.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..623 read.
-Look reference: `proj_guides/domains/media/screens/screens.json` per the go-plan; `tools/sheet.py` + diff list per screen. No look adaptation. The «Selected ✓» state (MD-607) waits for the developer: use the existing look as stand-in and list it as "awaiting developer"; build nothing new for it.
-TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: U-MD3b, Animate family.
-Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+### `U-MD3b · Média · Unity block (one sheet, the skin)`
+Goal: `plans/U-MD/U-MD3b_go.md` exactly as written: the card's sheet becomes a client of `TsSheet` (one sheet, dev 12 Dec), the dock's thin head + free height, the Sheet page. Build on U-MD2b (a6d7ec5: Segmented Compact, Field button, Sub-row Head form) and U-FX4 (it changes `PoiCardSheetView.UpdateBarOverHero` triggers — keep them through the merge). Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD3b_go.md` + `U-MD3.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..629 and DC-300..327 read.
+Look reference: per the go-plan (md-10 R13 halves; the card's prints identical before/after); `tools/sheet.py` + diff list per screen, the Unity side printed pt for pt (×2, 390 pt on 780 px). No look adaptation.
+TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: U-MD12, U-MD5a, U-MD10's parts (MD-599).
+Model: Opus. Report extras: sheets' paths, each diff-list verdict, the card before/after RGB compare.
 
 ### `U-FX4 · Card + data · Unity fix round (nav bar at rest, frozen texts)`
 Goal: two reds on HEAD, cause by `git log`/`git show` (no checkout), fixed at the owner: (1) `PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt` («Bar.Drawing.OverHero» True; suspects U-DC27 DC-324 taller hero, U-FX2 DC-327) — judge against the mockup prints dc-* (a stale test vs a decision → fix the test and quote it; a real look regression → fix the code); (2) `LivingRoomTextsFreezeTests` (lamp.json block_54, painting.json blocks 1/2/6 changed by U-DC23/24 + the media move) → reconcile `livingroom_texts_v1.json` with the decisions that changed the texts. Replaces: nothing.
