@@ -122,10 +122,10 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-MD7b · Média · Unity block (skin: video, audio, animation)`
-Goal: `plans/U-MD/U-MD7b_go.md` exactly as written. Build on U-MD6b-1/2 (PageView, TsPanelBar, TsItemBar, MediaItemPage); if U-MD6b-2 is not committed yet when you reach STEP 2, wait for it (git log «U-MD6b-2»). Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD7b_go.md` + `U-MD7.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked.
-Look reference: `proj_guides/domains/media/screens/screens.json` md-03, 04, 08, 24, 23; `tools/sheet.py` + diff list per screen. Test media: the Castelo (Apps/Panorama) has video + audio with chapters + an animation record. No look adaptation: cannot match → stop, report both prints.
-TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: 3D/360 (U-MD8b), Mini logic (U-MD15).
-Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+### `U-FX2 · Card + Média · Unity fix round (red card tests after the night merges)`
+Goal: find the cause of 5 red tests and fix it at its owner, with the card's look as the mockup/the earlier prints show: `CardGalleryTests.ZoomImage_CtrlWheelZoomsAboutThePointer…` (0.6477 vs 0.6818), `CardVideoGalleryTests.FullScreen_…` (358 vs 389 «as wide as on the card»), `TheHeadersLoop_…` and `WithReduceMotionOn_…` (poster colour), `RenderTargetGuardTests.EveryViolation_IsAllowListed…` (AzuWorldView.cs, ChosenPlaceGuide.cs, red since U-DC21). Suspects: U-MD6a (de608b7, ZoomPanRule moved), U-MD6b-2 (2f44b20: ElementMediaRule.FrameAspect, ZoomPanSurface pinch, MediaFrame), U-MD7b (94886b8). Use `git diff`/`git show` per commit (no checkout: Unity is open). A test whose expectation is stale vs a decision → fix the test and quote the decision; a real regression → fix the code. Replaces: nothing.
+Packet: none. Decisions: the lines each test quotes.
+Look reference: the card prints in `domains/detail-card/screens` + the earlier card gallery prints the tests compare to.
+TEST PLAN: the 3 fixtures named + `ElementRulesTests`, `PinchRuleTests`, `ZoomPan*` tests (grep). Stop when: all 5 green with the cause named per test. Out: anything else.
+Model: Opus. Report extras: the cause per test, with the commit that brought it.
 
