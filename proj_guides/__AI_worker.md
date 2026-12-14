@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-FX2 · Card + Média · Unity fix round (red card tests after the night merges)`
-Goal: find the cause of 5 red tests and fix it at its owner, with the card's look as the mockup/the earlier prints show: `CardGalleryTests.ZoomImage_CtrlWheelZoomsAboutThePointer…` (0.6477 vs 0.6818), `CardVideoGalleryTests.FullScreen_…` (358 vs 389 «as wide as on the card»), `TheHeadersLoop_…` and `WithReduceMotionOn_…` (poster colour), `RenderTargetGuardTests.EveryViolation_IsAllowListed…` (AzuWorldView.cs, ChosenPlaceGuide.cs, red since U-DC21). Suspects: U-MD6a (de608b7, ZoomPanRule moved), U-MD6b-2 (2f44b20: ElementMediaRule.FrameAspect, ZoomPanSurface pinch, MediaFrame), U-MD7b (94886b8). Use `git diff`/`git show` per commit (no checkout: Unity is open). A test whose expectation is stale vs a decision → fix the test and quote the decision; a real regression → fix the code. Replaces: nothing.
-Packet: none. Decisions: the lines each test quotes.
-Look reference: the card prints in `domains/detail-card/screens` + the earlier card gallery prints the tests compare to.
-TEST PLAN: the 3 fixtures named + `ElementRulesTests`, `PinchRuleTests`, `ZoomPan*` tests (grep). Stop when: all 5 green with the cause named per test. Out: anything else.
-Model: Opus. Report extras: the cause per test, with the commit that brought it.
-
 ### `U-MD8b · Média · Unity block (skin: 3D and 360°)`
 Goal: `plans/U-MD/U-MD8b_go.md` exactly as written (step 1 moves the preview owner into Media; then the 30 % stage, Parts, Tour, the 360 window, gyro, mini-plan cone, Step in, tap thresholds, start_heading Apply). Build on MediaItemPage (U-MD6b-2/3, U-MD7b/c). Replaces: per the go-plan.
 Packet: `plans/U-MD/U-MD8b_go.md` + `U-MD8.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked.
 Look reference: `proj_guides/domains/media/screens/screens.json` md-05, 06, 16, 23; `tools/sheet.py` + diff list per screen. Test media: the stock 3D and 360 + the Castelo records (Apps/Panorama). No look adaptation: cannot match → stop, report both prints. Parts palette = section colours, print marked [!] for the developer.
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged; card prints identical after the preview move. Out: Mini logic (U-MD15), Animate (U-MD9).
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
+### `MD-L3 · Média · lead round (next go-plans)`
+Goal: as the Média lead, write the go-plans for the blocks after U-MD8b/U-MD9a, in build order: `U-MD5a` (Timeline engine), `U-MD12` (card entries + previews: Best of, `short_name`), `U-MD3b` (sheet page, dock, thin head, world place) and `U-MD2b` (App tab controls skin) — each only if its gate is open; a closed gate → say which and what opens it. Same method as MD-L2: whole decision history in order (latest wins, partial overrides kept), «existe: <dono>» per piece, App-tab parts and Guide/DC panels reused (MD-569: no new skeleton), exact print per screen from `domains/media/screens/`. Update `_ledger.md`, `_media.md`. Replaces: nothing.
+Packet: `plans/U-MD/U-MDn.md` per block + `_ledger.md` + `domains/media/_media.md` + `_todo.md`. Decisions: `decisions/media.md` whole, `navbar.md` NB-60..100, `detail-card.md` DC-300..327.
+Look reference: `proj_guides/domains/media/screens/screens.json`. Editor nodes: per packet.
+TEST PLAN: none (planning; no Unity — U-MD8b holds it). Stop when: the go-plans written + gates named. Out: code.
+Model: Opus. Report extras: per block gate state; new MD lines.
 
