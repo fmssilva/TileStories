@@ -129,3 +129,10 @@ Look reference: the card prints in `domains/detail-card/screens` + the earlier c
 TEST PLAN: the 3 fixtures named + `ElementRulesTests`, `PinchRuleTests`, `ZoomPan*` tests (grep). Stop when: all 5 green with the cause named per test. Out: anything else.
 Model: Opus. Report extras: the cause per test, with the commit that brought it.
 
+### `U-MD8b · Média · Unity block (skin: 3D and 360°)`
+Goal: `plans/U-MD/U-MD8b_go.md` exactly as written (step 1 moves the preview owner into Media; then the 30 % stage, Parts, Tour, the 360 window, gyro, mini-plan cone, Step in, tap thresholds, start_heading Apply). Build on MediaItemPage (U-MD6b-2/3, U-MD7b/c). Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD8b_go.md` + `U-MD8.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked.
+Look reference: `proj_guides/domains/media/screens/screens.json` md-05, 06, 16, 23; `tools/sheet.py` + diff list per screen. Test media: the stock 3D and 360 + the Castelo records (Apps/Panorama). No look adaptation: cannot match → stop, report both prints. Parts palette = section colours, print marked [!] for the developer.
+TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged; card prints identical after the preview move. Out: Mini logic (U-MD15), Animate (U-MD9).
+Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
