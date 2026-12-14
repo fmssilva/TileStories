@@ -355,7 +355,9 @@ namespace TileStories.Card
             var visitor = service?.Resolved.Options.ToScope(language);
             _shownAudience = visitor?.Audience ?? "";
             _shownLength = visitor?.Length ?? "";
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois, visitor, CardHost.Of(wallSession).Languages);
+            var placeMedia = MediaSetOf(MediaSet.PlacePrefix + poiId);
+            var stack = BlockStackBuilder.AddMedia(BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois, visitor,
+                CardHost.Of(wallSession).Languages), poi, placeMedia, settings, BlockRegistry.Shared);
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
@@ -367,6 +369,7 @@ namespace TileStories.Card
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages, Time = WallTimeOf(),
+                PlaceMedia = placeMedia, OpenMedia = (record, tile) => OpenMedia(placeMedia, record, tile),
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 AppWords.Table, _shownAudience);
@@ -548,9 +551,22 @@ namespace TileStories.Card
         public CardSettings Settings => wallSession != null ? CardHost.Of(wallSession).CardSettings : null;
         // The wall's media records (the pictures' named details: the card's show targets d:<id>)
         public IReadOnlyList<MediaRecord> MediaRecords => wallSession != null ? CardHost.Of(wallSession).MediaRecords : System.Array.Empty<MediaRecord>();
-        // A subject's media set ("poi:<id>", "wall"), from the session's one Media service (Media's show targets read it, MD-425)
-        public TileStories.Media.MediaSet MediaSetOf(string subject) =>
-            wallSession != null ? TileStories.Media.MediaService.Of(wallSession).SetOf(subject) : TileStories.Media.MediaSet.Empty;
+        // A subject's media set ("poi:<id>", "wall"), from the session's one Media service (Media's show targets read it, MD-425); OpenMedia
+        // opens a record of a set from a card tile (the way in: CardBlock, or the guide's GuideShow; MediaEntryRule), back to the card's path
+        // in view; FollowMedia moves the open item page to a path (a point of it: the guide's d:, MediaService.Follow)
+        public MediaSet MediaSetOf(string subject) =>
+            wallSession != null ? MediaService.Of(wallSession).SetOf(subject) : MediaSet.Empty;
+
+        public bool OpenMedia(MediaSet set, string record, VisualElement tile, MediaOrigin.Kind way = MediaOrigin.Kind.CardBlock) =>
+            wallSession != null && MediaService.Of(wallSession).Open(set, record, new MediaOrigin(CardShowTargets.Here(this), tile, "", way));
+
+        public bool FollowMedia(string path)
+        {
+            var media = wallSession != null ? MediaService.Of(wallSession) : null;
+            if (media == null || !media.IsOpen) return false;
+            media.Follow(path, media.Address);
+            return true;
+        }
 
         // Open the card of `poiId` at its block `blockKey` (On tap's media kinds, OT-17): selected through the bus as a marker tap is,
         // then the card's own jump to the block once the sheet has laid it out

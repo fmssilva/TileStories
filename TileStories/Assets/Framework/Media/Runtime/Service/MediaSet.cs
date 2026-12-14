@@ -30,17 +30,22 @@ namespace TileStories.Media
     // Where a Media page opened from (MD-143, 326): Path = the show address of the piece it grew from (a block, a marker, a tab); Element
     // = that piece on the screen (null in the world); Point = the point the visitor came from ("" none; MD-407, state only until the
     // developer's answer: back returns to the origin with it chosen). Close hands it back and the caller runs UiEffects.CloseToOrigin.
+    // Way = the way in (MD-326; MediaEntryRule reads where it lands and which list); None = an open that names no way (IMediaPort).
     public sealed class MediaOrigin
     {
+        public enum Kind { None, CardBar, CardBlock, SeeAll, OnTap, GuideShow, Link, WallPin, TourStop, GalleryTile }
+
         public readonly string Path;
         public readonly VisualElement Element;
         public readonly string Point;
+        public readonly Kind Way;
 
-        public MediaOrigin(string path, VisualElement element = null, string point = "")
+        public MediaOrigin(string path, VisualElement element = null, string point = "", Kind way = Kind.None)
         {
             Path = path ?? "";
             Element = element;
             Point = point ?? "";
+            Way = way;
         }
     }
 }

@@ -102,7 +102,7 @@ namespace TileStories.Card
             _groupRows = nav?.bar?.items != null && nav.bar.items.Count > 0 ? nav.bar.items : NavBarRule.DefaultRows(nav, _registry);
             // - a run is a GROUP's (its families together, DC-16: AR and the audio guide inside Media); a family no group holds keeps a run of its own
             var keys = new List<string>(entries.Count);
-            foreach (var entry in entries) keys.Add(SectionKeyOf(entry.Definition.Family));
+            foreach (var entry in entries) keys.Add(SectionKeyOf(entry.Family));
             _runs.Clear();
             _runs.AddRange(SectionSheetRule.Runs(keys, key => GroupAt(key) >= 0 || !_registry.TryGetFamily(key, out var f) || f.OpensSection));
             foreach (var run in _runs)

@@ -476,7 +476,8 @@ namespace TileStories.Media
             string target = missing?.Target ?? "";
             string name = target.Contains(":") ? target.Substring(target.LastIndexOf(':') + 1) : target;
             int count = _media?.Set?.Items.Count ?? 0;
-            // - the head names what the link asked for; the line names the place in the visitor's words (the registry's node, else its id)
+            // - the head names what the link asked for; the line names the place in the visitor's words (the registry's node, else its id);
+            //   the CTA names the place's short name when it has one (MD-605), else "See all n"
             View.Bar.SetTitle(name);
             HeadLine.text = "";
             var found = missing?.Nearest?.Found;
@@ -484,7 +485,9 @@ namespace TileStories.Media
             string place = found != null && found.Count > 0 && found[0].Name != "" ? found[0].Name : subject.Substring(subject.IndexOf(':') + 1);
             var empty = Panel.ShowSoon(string.Format(AppWords.Get("md_soon_title"), name),
                 string.Format(AppWords.Get("md_soon_line"), place, count));
-            empty.Actions.Add(new TsButton(string.Format(AppWords.Get("md_soon_see_all"), count), "main", "m", () => _media?.Open(_media.Set, "", _media.Origin)) { name = "see-all", Icon = "grid" });
+            string shortName = PlaceText.Visitor.Of(_media?.PlaceOf(subject)?.short_name);
+            string seeAll = shortName != "" ? string.Format(AppWords.Get("md_soon_see_short"), shortName, count) : string.Format(AppWords.Get("md_soon_see_all"), count);
+            empty.Actions.Add(new TsButton(seeAll, "main", "m", () => _media?.Open(_media.Set, "", _media.Origin)) { name = "see-all", Icon = "grid" });
             empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = "back" });
             var from = Find(LeafOf(missing?.From ?? ""));
             if (from != null) empty.Add(new TsText(AppWords.Get("md_soon_from") + "  " + Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from", pickingMode = PickingMode.Ignore });

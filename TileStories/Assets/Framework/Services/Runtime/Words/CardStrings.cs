@@ -53,8 +53,11 @@ namespace TileStories.Services
             public const string AfterLabel = "after_label";
             // A gallery's name in the full-screen view's breadcrumb ("St George's Castle > Gallery")
             public const string GalleryName = "gallery_name";
-            // "{0} pictures" under a stacked gallery ({0} = how many)
+            // "{0} pictures" under a stacked gallery ({0} = how many); the Gallery's media looks (md-25): the overline "Media . {0}", the sentence
+            // ({0} = the place's name), the row link "Explore all {0}", the big tile's "Playing" tag, the animations' "Comes alive . {0}"
             public const string GalleryCount = "gallery_count";
+            public const string BestOfOverline = "best_of_overline", BestOfLine = "best_of_line", BestOfExplore = "best_of_explore",
+                BestOfPlaying = "best_of_playing", BestOfComesAlive = "best_of_comes_alive";
             // The Page Chrome's two foot cards (the page's ‹ and ✕ are named by the app's path words, AppShell)
             public const string PagePrevious = "page_previous";
             public const string PageNext = "page_next";

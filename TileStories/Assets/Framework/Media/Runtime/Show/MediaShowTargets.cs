@@ -12,10 +12,12 @@ namespace TileStories.Media
     // wall's.
     //   - m:<digits> under a block = the block's picture: the card builds it (blockPicture, handed in by the composition root).
     //   - m:<record id> under a place (poi:) or the wall (w:) = the record's item node when the record is in that subject's set, explicit
-    //     or implicit (setOf); not in it → an error naming the set's items. Kind "item", its file as Asset; no reach nor show until the
-    //     item page (U-MD6).
+    //     or implicit (setOf); not in it → an error naming the set's items. Kind "item", its file as Asset. Its reach is a Link and its
+    //     show opens the item (openItem: the guide's GuideShow way, MD-326); a record that is a card tile (the Best of) is reached through
+    //     the card instead (ShowTargetRegistry.Expand finds it under its section and block). Without openItem: no reach nor show.
     //   - d:<id> under any node with an Asset = a region of that file's record: the node's own sub-box (Within: the card's detail with
-    //     its corners) or a plain point node. p:<id> under a 3D's or 360's item = its point (a plain node until U-MD8).
+    //     its corners) or a plain point node. p:<id> under a 3D's or 360's item = its point. A plain point's show moves the open item page
+    //     to it (showPoint: MediaService.Follow, the page's gold corners).
     //   - "@x,y,w,h" under an m: node = the node's own area (Within), as the card drew it before.
     //   - An unknown id: no error text, so the registry names the points that exist.
     public sealed class MediaShowTargets : IShowResolver
@@ -26,9 +28,14 @@ namespace TileStories.Media
         private readonly Func<IReadOnlyList<MediaRecord>> _records;
         private readonly Func<string, MediaSet> _setOf;
         private readonly Func<ShowNode, string, ShowNode> _blockPicture;
+        private readonly Func<string, string, bool> _openItem;
+        private readonly Func<string, bool> _showPoint;
 
-        public MediaShowTargets(Func<IReadOnlyList<MediaRecord>> records, Func<string, MediaSet> setOf, Func<ShowNode, string, ShowNode> blockPicture)
+        public MediaShowTargets(Func<IReadOnlyList<MediaRecord>> records, Func<string, MediaSet> setOf, Func<ShowNode, string, ShowNode> blockPicture,
+            Func<string, string, bool> openItem = null, Func<string, bool> showPoint = null)
         {
+            _openItem = openItem;
+            _showPoint = showPoint;
             _records = records ?? (() => Array.Empty<MediaRecord>());
             _setOf = setOf ?? (_ => MediaSet.Empty);
             _blockPicture = blockPicture ?? ((_, __) => null);
@@ -63,7 +70,7 @@ namespace TileStories.Media
                             ? "there is: " + string.Join(", ", items.Select(r => ItemName(r) + " (m:" + r.id + ")")) : "there is none");
                         return null;
                     }
-                    return ItemNode(parent, record);
+                    return ItemNode(parent, record, subject);
                 case ShowTarget.Detail:
                     if (string.IsNullOrEmpty(parent.Asset) && parent.Kind != ItemKind) { error = "a detail sits under a picture"; return null; }
                     return PointsUnder(parent).FirstOrDefault(n => n.Prefix == ShowTarget.Detail && n.Id == segment.Id);
@@ -97,11 +104,16 @@ namespace TileStories.Media
             return null;
         }
 
-        private ShowNode ItemNode(ShowNode parent, MediaRecord record) => new ShowNode
+        private ShowNode ItemNode(ShowNode parent, MediaRecord record, string subject)
         {
-            Path = ShowTarget.Child(parent.Path, ShowTarget.Media, record.id), Prefix = ShowTarget.Media, Id = record.id, Kind = ItemKind,
-            Name = ItemName(record), Reach = Reach.None, InView = false, Asset = RegionLookupRule.Key(record.file),
-        };
+            Func<bool> open = _openItem != null ? () => _openItem(subject, record.id) : (Func<bool>)null;
+            return new ShowNode
+            {
+                Path = ShowTarget.Child(parent.Path, ShowTarget.Media, record.id), Prefix = ShowTarget.Media, Id = record.id, Kind = ItemKind,
+                Name = ItemName(record), Reach = open != null ? new Reach(ReachKind.Link, null, open, open) : Reach.None, InView = false,
+                Asset = RegionLookupRule.Key(record.file), Show = open != null ? says => open() : (Func<string, bool>)(_ => false),
+            };
+        }
 
         // The record a node shows: an item by its id, a picture by its file
         private MediaRecord RecordUnder(ShowNode node)
@@ -125,10 +137,11 @@ namespace TileStories.Media
                 string prefix = MediaPointRule.PrefixOf(x.Home);
                 string name = RegionLookupRule.Name(x.Point, PlaceText.Visitor);
                 var own = prefix == ShowTarget.Detail ? node.Within(prefix, x.Point.id, name, MediaPointRule.RectOf(x.Point)) : null;
+                string path = ShowTarget.Child(node.Path, prefix, x.Point.id);
                 list.Add(own ?? new ShowNode
                 {
-                    Path = ShowTarget.Child(node.Path, prefix, x.Point.id), Prefix = prefix, Id = x.Point.id, Kind = PointKind, Name = name,
-                    Reach = Reach.None, InView = node.InView,
+                    Path = path, Prefix = prefix, Id = x.Point.id, Kind = PointKind, Name = name,
+                    Reach = Reach.None, InView = node.InView, Show = _showPoint != null ? says => _showPoint(path) : (Func<string, bool>)(_ => false),
                 });
             }
             return list;

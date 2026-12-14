@@ -24,12 +24,15 @@ namespace TileStories.AppShell
             GuideActions.ShownPath = () => CardShowTargets.Here(UnityEngine.Object.FindFirstObjectByType<PoiCardHost>());
         }
 
-        // The running app's: the scene's card host (its places and settings; its session's media records and sets) and the wall
+        // The running app's: the scene's card host (its places and settings; its session's media records and sets; it opens an item and
+        // moves the open page for the guide's show) and the wall
         public static ShowTargetRegistry Build()
         {
             PoiCardHost Host() => UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
             var card = CardShowTargets.OfScene();
-            var media = new MediaShowTargets(() => Host()?.MediaRecords, subject => Host()?.MediaSetOf(subject) ?? MediaSet.Empty, card.BlockPicture);
+            var media = new MediaShowTargets(() => Host()?.MediaRecords, subject => Host()?.MediaSetOf(subject) ?? MediaSet.Empty, card.BlockPicture,
+                (subject, record) => Host() is { } h && h.OpenMedia(h.MediaSetOf(subject), record, null, MediaOrigin.Kind.GuideShow),
+                path => Host()?.FollowMedia(path) ?? false);
             return Build(card, media, new WallShowTargets(() => AppLaunchHost.Wall));
         }
 
@@ -38,7 +41,7 @@ namespace TileStories.AppShell
         public static ShowTargetRegistry Build(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings,
             Func<IReadOnlyList<MediaRecord>> media = null)
         {
-            var card = new CardShowTargets(places, settings);
+            CardShowTargets card = null;
             MediaSet SetOf(string subject)
             {
                 if (subject == null || !subject.StartsWith(MediaSet.PlacePrefix)) return MediaSet.Empty;
@@ -48,6 +51,7 @@ namespace TileStories.AppShell
                 if (place == null) return new MediaSet(subject, new List<MediaRecord>());
                 return PlaceMediaSource.Set(place, media?.Invoke(), CardMediaFilesRule.Files(place, settings?.Invoke() ?? new CardSettings(), BlockRegistry.Shared));
             }
+            card = new CardShowTargets(places, settings, null, SetOf);
             return Build(card, new MediaShowTargets(media, SetOf, card.BlockPicture), null);
         }
 

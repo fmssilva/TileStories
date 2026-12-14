@@ -207,6 +207,13 @@
       "lab": []
     },
     {
+      "key": "md_soon_see_short",
+      "owner": "md:soon",
+      "where": "Coming soon: the button to the place's media when the place has a short name ({0} the short name, {1} how many; MD-605).",
+      "cells": [{"key": "en", "value": "See the {0}'s {1}"}, {"key": "pt", "value": "Ver as {1} do {0}"}],
+      "lab": []
+    },
+    {
       "key": "md_soon_back",
       "owner": "md:soon",
       "where": "Coming soon: back to where the link was.",

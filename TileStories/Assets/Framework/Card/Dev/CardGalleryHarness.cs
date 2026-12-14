@@ -13,6 +13,8 @@ namespace TileStories.Card
     // CardGalleryDefinitions entry at a time on the real PoiCardSheetView, inside a phone-width frame (the shared
     // PanelSettings' reference width). Left / Right arrows step through the entries in Play Mode; the X or a drag
     // below peek closes the card and Space reopens the entry. CardGalleryTests drive Show(index) directly.
+    // PlaceMedia: the media set ShowPoi gives the shown place (its Best of; null = none, every entry); a media tile's tap lands in
+    // OpenedMedia (no Media service in Phase A).
     [RequireComponent(typeof(UIDocument))]
     public sealed class CardGalleryHarness : MonoBehaviour
     {
@@ -32,6 +34,8 @@ namespace TileStories.Card
         public PoiCardSheetView Sheet { get; private set; }
         // The gallery's pictures, made in memory (no wall folder in Phase A); counted, so tests see what a card holds
         public CardGalleryMedia Media { get; } = new();
+        public TileStories.Media.MediaSet PlaceMedia { get; set; }
+        public string OpenedMedia { get; private set; } = "";
         public VisualElement Frame { get; private set; }
         public int Index { get; private set; }
         // What the gallery card remembers (answers, votes, revealed blocks): in memory, so a run never touches the developer's
@@ -189,12 +193,15 @@ namespace TileStories.Card
             wall.pois.Add(poi);
             Sheet.Viewer = () => viewer;
             ArPlacementService.Remove();
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, wall.pois, null, wall.langs);
+            var stack = BlockStackBuilder.AddMedia(BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, wall.pois, null, wall.langs), poi,
+                PlaceMedia, settings, BlockRegistry.Shared);
+            OpenedMedia = "";
             // - the shown language is the gallery's own (Language); the rest is decided as on the wall's card (CardContextBuilder)
             var hostParts = new BlockBindContext
             {
                 MarkerLook = MarkerVisualSettings.Resolve(wall, null), Media = Media, State = State, Events = Events, Services = Services,
                 Audio = AudioService, Video = VideoService, Preview = PreviewService, ArPlacement = ArPlacementService,
+                PlaceMedia = PlaceMedia, OpenMedia = (record, tile) => OpenedMedia = record,
             };
             var context = CardContextBuilder.Build(hostParts, poi, wall, settings, Language, Words, Audience);
             Sheet.Hide();

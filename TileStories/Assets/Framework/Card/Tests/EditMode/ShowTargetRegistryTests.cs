@@ -15,7 +15,8 @@ namespace TileStories.Editor.Tests
     // ShowTargetRegistry + CardShowTargets (DC-211, DC-213) on the shipped wall's data (no card on screen): one resolver per prefix,
     // a named error for a prefix nobody registers and for a wrong id (naming what exists), the reach of each node (Half · bar ·
     // scroll · link · none), "@" areas under a picture, a picture's named details (d:, its media record's regions, U-DC16), paths
-    // relative to what is in view, and list_targets' rows (at most 60).
+    // relative to what is in view, and list_targets' rows (at most 60). A Best of tile named under its place comes back through its
+    // section and block (Expand, two levels: U-MD12).
     [Category("Card")]
     public class ShowTargetRegistryTests
     {
@@ -178,6 +179,21 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(rows.All(r => !string.IsNullOrEmpty(r.Name)));
             Assert.IsTrue(rows.All(r => registry.Resolve(r.Path) != null), "every listed path resolves");
             Assert.AreEqual(5, registry.List(Painting, 5).Count);
+        }
+
+        [Test]
+        public void ABestOfTile_NamedUnderItsPlace_ComesBackThroughItsSectionAndBlock()
+        {
+            _wall ??= TestWall.Load();
+            var images = BlockMediaRule.Images(_wall.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery));
+            var records = images.Select((f, i) => new MediaRecord { id = "m_t" + i, file = f, kind = i == 0 ? MediaRecordKinds.Animation : MediaRecordKinds.Picture }).ToList();
+            var registry = Registry(records);
+            var nodes = registry.Resolve("poi:" + Painting + "/m:m_t0", "", out string error);
+            Assert.IsNotNull(nodes, error);
+            var full = registry.Expand(nodes);
+            StringAssert.EndsWith("/b:" + BlockStackBuilder.MediaMainKey + "/m:m_t0", full.Last().Path);
+            CollectionAssert.AreEqual(new[] { ReachKind.SheetStop, ReachKind.BarItem, ReachKind.Scroll, ReachKind.Link }, full.Select(n => n.Reach.Kind).ToList(),
+                "the card's bar item, the block, the tile (two levels put back)");
         }
     }
 }

@@ -380,8 +380,9 @@ namespace TileStories.Tests
             BuiltInBlocks.Register(builtIn);
             CollectionAssert.AreEqual(new[]
             {
-                // - by family (the framework's Block Order since DC-04), the authored order inside each family
-                "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "rich_text", "rich_text", "rich_text", "rich_text",
+                // - by family (the framework's Block Order since DC-04), the authored order inside each family; the place's own Best of
+                //   (a gallery the card adds, MD-142 / MD-669) right after the last Quick Facts
+                "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "gallery", "rich_text", "rich_text", "rich_text", "rich_text",
                 "fun_fact", "fun_fact", "pull_quote", "pull_quote", "process_steps", "swatches", "actions", "actions",
                 "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "dialogue",
                 "gallery", "gallery", "gallery", "gallery", "before_after", "zoom_image", "hotspot_image", "hotspot_image", "video", "video",
@@ -417,8 +418,9 @@ namespace TileStories.Tests
             var stack = Sheet.Stack;
             var views = stack.BoundViews;
             // - the card's order, not the authored one: the sources close the card (Sources At The End)
-            var built = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Entries;
-            Assert.AreEqual(lampConfig.card.blocks.Count, built.Count, "precondition: every authored block is on the card");
+            var authoredStack = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois);
+            Assert.AreEqual(lampConfig.card.blocks.Count, authoredStack.Entries.Count, "precondition: every authored block is on the card");
+            var built = BlockStackBuilder.AddMedia(authoredStack, lampConfig, Card.MediaSetOf("poi:lamp"), LiveSettings, BlockRegistry.Shared).Entries;
             // - the default bar's Sticky Action (Automatic) leaves the footer look out
             bool sticky = NavBarRule.StickyActionShown(LiveSettings.navigation);
             var stackOrder = built.Where(e => (sticky || !e.Definition.IsFooter(e.Variant))).ToList();
@@ -432,8 +434,10 @@ namespace TileStories.Tests
                 var block = stackOrder[i].Instance;
                 BlockRegistry.Shared.TryGet(block.kind, out var definition);
                 string authored = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
-                // - DC-305: its own heading, else the kind's default heading, else its visitor name; a kind with its own label none
-                string expected = authored.Length > 0 ? authored : definition.OwnLabel ? "" : strings.Get(definition.DefaultHeadingKey ?? definition.LabelKey);
+                // - DC-305: its own heading, else the kind's default heading, else its visitor name; a kind with its own label none, and
+                //   the card's own Best of none (its overline is its heading, md-25)
+                bool mediaLook = block.kind == BuiltInBlocks.GalleryKind && GalleryBlockView.IsMediaLook(stackOrder[i].Variant);
+                string expected = authored.Length > 0 ? authored : definition.OwnLabel || mediaLook ? "" : strings.Get(definition.DefaultHeadingKey ?? definition.LabelKey);
                 var heading = stack.HeadingOf(views[i]);
                 Assert.AreEqual(expected, heading.Words, block.kind + " #" + i);
                 var slot = stack.SlotOf(views[i]);
@@ -498,13 +502,14 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp_military");
             CollectionAssert.AreEqual(
-                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.GalleryKind, BuiltInBlocks.ZoomImageKind,
+                new[] { BuiltInBlocks.HeaderKind, BuiltInBlocks.RichTextKind, BuiltInBlocks.QuickFactsKind, BuiltInBlocks.GalleryKind, BuiltInBlocks.GalleryKind,
+                    BuiltInBlocks.ZoomImageKind,
                     BuiltInBlocks.AudioGuideKind },
                 ShownKinds(),
-                "the short card (_3.1 section 9): header, rich_text, quick_facts, gallery, (step 13) a zoom_image on a Framework default picture "
+                "the short card (_3.1 section 9): header, rich_text, quick_facts, its Best of (MD-142), gallery, (step 13) a zoom_image on a Framework default picture "
                 + "and (step 9A) its audio player on the tone, in Media (DC-02: no hero Listen)");
             CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "nothing in the hero's action row");
-            Assert.IsTrue(Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Single().Shots.All(s => s.Image.Texture != null), "its pictures load");
+            Assert.IsTrue(Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Last().Shots.All(s => s.Image.Texture != null), "its gallery's pictures load (the last gallery: the Best of comes first)");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Single();
             CollectionAssert.AreEqual(new[] { "Last refuge", "3 m thick" }, facts.Facts.Select(f => f.Value.text));
             Assert.AreEqual("Castle Keep", Header.TitleText);

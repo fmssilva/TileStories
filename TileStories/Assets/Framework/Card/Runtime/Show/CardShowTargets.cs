@@ -22,6 +22,10 @@ namespace TileStories.Card
     // DC-179). A detail and an area show the camera corners on them (CardShowMark; a detail where the picture's frame shows it,
     // scale-and-crop: RegionRectRule.InFrame); show_media's point (its 0.06 area) a 44 pt frame on its centre; a picture whole, the CTA
     // light round it. AppShowTargets registers it; the Editor's 7.5 table reads it from the data.
+    // A media look the card adds (the Best of, the wow block, the strip: BlockStackBuilder.AddMedia over the host's place set) names its
+    // tiles by record (m:<record id>, a file with no record by its index; MediaHighlightsRule.Tiles): each a Link (its tap opens the item), its show the gold corners (MD-537).
+    // A tile's detail (d:) shows on the item page the tile opened (FollowMedia: the place's m:<record>/d:<detail>). The place's set:
+    // setOf (the Editor's table: from the data), else the host's.
     public sealed class CardShowTargets : IShowResolver
     {
         public static readonly IReadOnlyList<string> Prefixes = new[] { ShowTarget.Place, ShowTarget.Section, ShowTarget.Block };
@@ -33,12 +37,15 @@ namespace TileStories.Card
         private readonly Func<IReadOnlyList<POIData>> _places;
         private readonly Func<CardSettings> _settings;
         private readonly Func<PoiCardHost> _host;
+        private readonly Func<string, MediaSet> _setOf;
 
-        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null)
+        public CardShowTargets(Func<IReadOnlyList<POIData>> places, Func<CardSettings> settings, Func<PoiCardHost> host = null,
+            Func<string, MediaSet> setOf = null)
         {
             _places = places ?? (() => Array.Empty<POIData>());
             _settings = settings ?? (() => null);
             _host = host ?? (() => null);
+            _setOf = setOf ?? (subject => _host()?.MediaSetOf(subject));
         }
 
         // The running app's: the scene's card host (its wall's places and settings)
@@ -124,9 +131,10 @@ namespace TileStories.Card
                 }
                 case BlockKind:
                 {
-                    int count = PictureCount(place, node.Id);
+                    var tiles = TileRecords(place, node.Id);
+                    int count = tiles.Count > 0 ? tiles.Count : PictureCount(place, node.Id);
                     var list = new List<ShowNode>();
-                    for (int i = 0; i < count; i++) list.Add(MediaNode(place, node, i));
+                    for (int i = 0; i < count; i++) list.Add(MediaNode(place, node, i, tiles));
                     return list;
                 }
             }
@@ -141,6 +149,13 @@ namespace TileStories.Card
             var at = ShowTarget.Parse(block.Path);
             var place = at != null && at.Count > 0 ? Find(at[0].Id) : null;
             if (place == null) return null;
+            var tiles = TileRecords(place, block.Id);
+            if (tiles.Count > 0)
+            {
+                int tile = tiles.FindIndex(r => !string.IsNullOrEmpty(r.id) && r.id == id);
+                if (tile < 0 && int.TryParse(id, out int n) && n >= 0 && n < tiles.Count && string.IsNullOrEmpty(tiles[n].id)) tile = n;
+                return tile >= 0 ? MediaNode(place, block, tile, tiles) : null;
+            }
             int count = PictureCount(place, block.Id);
             for (int i = 0; i < count; i++)
                 if (i.ToString(System.Globalization.CultureInfo.InvariantCulture) == id) return MediaNode(place, block, i);
@@ -205,15 +220,17 @@ namespace TileStories.Card
             };
         }
 
-        private ShowNode MediaNode(POIData place, ShowNode block, int index)
+        private ShowNode MediaNode(POIData place, ShowNode block, int index, List<MediaRecord> tiles = null)
         {
             string id = place.id, blockKey = block.Id;
             var instance = place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey);
-            bool link = instance != null && LinkKinds.Contains(instance.kind);
+            var tile = tiles != null && index < tiles.Count ? tiles[index] : null;
+            bool link = tile != null || instance != null && LinkKinds.Contains(instance.kind);
+            string nodeId = !string.IsNullOrEmpty(tile?.id) ? tile.id : index.ToString(System.Globalization.CultureInfo.InvariantCulture);
             var node = new ShowNode
             {
-                Path = ShowTarget.Child(block.Path, ShowTarget.Media, index.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-                Prefix = ShowTarget.Media, Id = index.ToString(System.Globalization.CultureInfo.InvariantCulture), Kind = MediaKind,
+                Path = ShowTarget.Child(block.Path, ShowTarget.Media, nodeId),
+                Prefix = ShowTarget.Media, Id = nodeId, Kind = MediaKind,
                 Name = block.Name + " · picture " + (index + 1),
                 Reach = new Reach(link ? ReachKind.Link : ReachKind.None, () => Picture(id, blockKey, index),
                     link ? () => TsDemoHand.Press(Picture(id, blockKey, index)) : (Func<bool>)(() => true)),
@@ -221,14 +238,27 @@ namespace TileStories.Card
                 InView = block.InView,
                 Show = says => _host()?.ShowBlock(id, blockKey, CardShowMark.Mark.Picture(index), says) ?? false,
                 Clear = Clear,
-                Asset = RegionLookupRule.Key(PicturePath(place, blockKey, index)),
+                Asset = RegionLookupRule.Key(tile != null ? tile.file : PicturePath(place, blockKey, index)),
             };
             // - its sub-boxes: a detail (d:) with the corners where the frame shows it, an area (@) as show_media writes it
             node.Within = (prefix, sub, name, rect) =>
-                prefix == ShowTarget.Detail ? DetailNode(place, node, blockKey, index, sub, name, rect)
+                prefix == ShowTarget.Detail && tile != null ? TileDetailNode(place, node, tile, sub, name)
+                : prefix == ShowTarget.Detail ? DetailNode(place, node, blockKey, index, sub, name, rect)
                 : prefix == ShowTarget.Area ? Area(node, place, ShowTarget.Parse(node.Path), rect)
                 : null;
             return node;
+        }
+
+        private ShowNode TileDetailNode(POIData place, ShowNode tile, MediaRecord record, string detail, string name)
+        {
+            string at = ShowTarget.Child(ShowTarget.Child(ShowTarget.Child("", ShowTarget.Place, place.id), ShowTarget.Media, record.id), ShowTarget.Detail, detail);
+            return new ShowNode
+            {
+                Path = ShowTarget.Child(tile.Path, ShowTarget.Detail, detail), Prefix = ShowTarget.Detail, Id = detail, Kind = DetailKind, Name = name,
+                Reach = Reach.None, InView = tile.InView,
+                Show = says => _host()?.FollowMedia(at) ?? false,
+                Clear = Clear,
+            };
         }
 
         // A named detail of picture `item` of a block (a point of its media record, found by Media): reached in its picture, the corners
@@ -304,9 +334,22 @@ namespace TileStories.Card
             return "no place poi:" + id + "; there is: " + (names.Count > 0 ? string.Join(", ", names) : "none");
         }
 
-        private IReadOnlyList<BlockStackBuilder.Entry> Entries(POIData place) =>
-            place == null ? Array.Empty<BlockStackBuilder.Entry>()
-                : (IReadOnlyList<BlockStackBuilder.Entry>)BlockStackBuilder.Build(place, _settings() ?? new CardSettings(), BlockRegistry.Shared, _places()).Entries;
+        private IReadOnlyList<BlockStackBuilder.Entry> Entries(POIData place)
+        {
+            if (place == null) return Array.Empty<BlockStackBuilder.Entry>();
+            var settings = _settings() ?? new CardSettings();
+            return BlockStackBuilder.AddMedia(BlockStackBuilder.Build(place, settings, BlockRegistry.Shared, _places()), place, SetOf(place), settings,
+                BlockRegistry.Shared).Entries;
+        }
+
+        private MediaSet SetOf(POIData place) => _setOf(MediaSet.PlacePrefix + place.id);
+
+        private List<MediaRecord> TileRecords(POIData place, string blockKey)
+        {
+            var entry = Entries(place).FirstOrDefault(e => e.Instance != null && e.Instance.key == blockKey);
+            if (entry.Instance == null || !entry.Synthesized || entry.Definition.Key != BuiltInBlocks.GalleryKind || !GalleryBlockView.IsMediaLook(entry.Variant)) return new List<MediaRecord>();
+            return MediaHighlightsRule.Tiles(SetOf(place), entry.Variant, BlockStackBuilder.WowKindOf(entry.Instance));
+        }
 
         // The nav model the card shows (the host's, when it shows this place), else the one its data makes
         private CardNavModel Model(POIData place)

@@ -54,7 +54,7 @@ namespace TileStories.Card
             Settings = navSettings?.bar ?? new CardNavBarSettings();
             var items = NavBarRule.Items(navSettings, BlockRegistry.Shared);
             _entries = NavBarRule.Entries(items, model?.Targets, block =>
-                nav != null && nav.TryGetEntry(block, out var entry) ? entry.Definition.Family : null);
+                nav != null && nav.TryGetEntry(block, out var entry) ? entry.Family : null);
             _actions = model?.Actions ?? System.Array.Empty<ShownItem>();
             _place = context?.Poi?.id;
             var looks = new List<TsNavBar.ItemLook>();

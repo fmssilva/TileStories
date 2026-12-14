@@ -1146,3 +1146,124 @@
     height: 100%;
     -unity-background-scale-mode: scale-and-crop;
 }
+
+/* ---- the Gallery's media looks (md-25; GalleryMediaLook): the overline (a rule and the eyebrow in the Media colour), the sentence in the
+   title face, the mosaic of media tiles (the big one, then a column of two; a strip or a wow block = one row), the row link on the
+   surface -- the accent inks the rule, the overline and the link (md-25 Premium blue, ly_best_yl Playful orange) ---- */
+.card-media-look__overline {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--ts-space-2);
+}
+
+.card-media-look__rule {
+    flex-shrink: 0;
+    width: var(--ts-space-5);
+    height: var(--ts-chosen-border);
+    border-radius: var(--ts-chosen-border);
+    margin-right: var(--ts-space-2);
+    background-color: var(--ts-accent);
+}
+
+.card-media-look__overline > .ts-type.card-media-look__overline-words {
+    --ts-type-caps: 1;
+    color: var(--ts-accent-text);
+    -unity-font-style: bold;
+    letter-spacing: var(--ts-open-eyebrow-tracking);
+    margin: 0;
+    padding: 0;
+}
+
+.card-media-look__sentence {
+    font-size: var(--ts-size-heading);
+    white-space: normal;
+    margin: 0 0 var(--ts-space-3) 0;
+    padding: 0;
+}
+
+.card-media-look__mosaic {
+    flex-direction: row;
+    height: var(--ts-best-of-height);
+}
+
+.card-media-look--wow .card-media-look__mosaic,
+.card-media-look--strip .card-media-look__mosaic {
+    height: var(--ts-grid-cell-height);
+}
+
+.card-media-look__column {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-left: var(--ts-space-2);
+}
+
+.card-media-look__row {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.card-media-look__column > .card-media-look__row {
+    margin-top: var(--ts-space-2);
+}
+
+/* a split slot (the 4th pick, MD-602): its tiles are too narrow for words, the chip keeps its icon */
+.card-media-look__column .card-media-look__row .md-tile__chip > .ts-chip__words {
+    display: none;
+}
+
+.card-media-look__tile--next {
+    margin-left: var(--ts-space-2);
+}
+
+.card-media-look__column > .card-media-look__tile--next {
+    margin-left: 0;
+    margin-top: var(--ts-space-2);
+}
+
+.md-tile {
+    flex-grow: 1;
+    flex-basis: 0;
+    overflow: hidden;
+    border-radius: var(--ts-radius-l);
+    background-color: var(--ts-surface-2);
+}
+
+.md-tile--big {
+    flex-grow: 1.3;
+}
+
+.md-tile__picture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+.md-tile__tag {
+    position: absolute;
+    left: var(--ts-space-2);
+    top: var(--ts-space-2);
+}
+
+.md-tile__chip {
+    position: absolute;
+    left: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+}
+
+.card-media-look__explore {
+    min-height: var(--ts-touch-target);
+    margin-top: var(--ts-space-3);
+    padding: 0 var(--ts-space-3);
+    border-radius: var(--ts-radius-l);
+    border-bottom-width: 0;
+    background-color: var(--ts-surface-2);
+}
+
+.card-media-look__explore .ts-row__words,
+.card-media-look__explore .ts-icon {
+    color: var(--ts-accent-text);
+}

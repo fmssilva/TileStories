@@ -32,7 +32,7 @@ namespace TileStories.Card
             // - pinned in the footer: always in view, so there is nowhere to jump to
             if (kind.IsFooter(entry.Variant)) return false;
             if (WaitsToBeRevealed(entry, isRevealed)) return false;
-            return registry != null && registry.TryGetFamily(kind.Family, out var family) && family.InNav;
+            return registry != null && registry.TryGetFamily(entry.Family, out var family) && family.InNav;
         }
 
         // Whether the stack keeps this block hidden right now: its kind names a ShowAfterViewed field, the block has it on, and

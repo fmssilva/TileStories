@@ -101,8 +101,9 @@ namespace TileStories.Services
         }
 
         // The same nodes on the tree's own path (list_targets' paths): a level a short path skipped is put back -- poi:x/b:y names the
-        // block the card holds in its section, so it becomes poi:x/s:<section>/b:y (the hand taps that section's bar item, DC-179). A
-        // node found at no deeper level stays as it is
+        // block the card holds in its section, so it becomes poi:x/s:<section>/b:y (the hand taps that section's bar item, DC-179). Up to
+        // two skipped levels come back (poi:x/m:<record> = a Best of tile: poi:x/s:<section>/b:<block>/m:<record>). A node found at no
+        // deeper level stays as it is
         public List<ShowNode> Expand(List<ShowNode> nodes)
         {
             if (nodes == null || nodes.Count < 2) return nodes;
@@ -119,12 +120,23 @@ namespace TileStories.Services
                 var last = own != null && own.Count > 0 ? own[own.Count - 1] : default;
                 if (!last.IsArea && !Children(parent).Any(c => c.Prefix == node.Prefix && c.Id == node.Id))
                 {
-                    var holder = Children(parent).FirstOrDefault(c => Children(c).Any(g => g.Prefix == node.Prefix && g.Id == node.Id));
+                    bool Holds(ShowNode c) => Children(c).Any(g => g.Prefix == node.Prefix && g.Id == node.Id);
+                    var holder = Children(parent).FirstOrDefault(Holds);
                     if (holder != null)
                     {
                         segments.Add(new ShowTarget.Segment(holder.Prefix, holder.Id));
                         changed = true;
                     }
+                    else
+                        foreach (var outer in Children(parent))
+                        {
+                            var inner = Children(outer).FirstOrDefault(Holds);
+                            if (inner == null) continue;
+                            segments.Add(new ShowTarget.Segment(outer.Prefix, outer.Id));
+                            segments.Add(new ShowTarget.Segment(inner.Prefix, inner.Id));
+                            changed = true;
+                            break;
+                        }
                 }
                 segments.Add(last);
                 parent = node;

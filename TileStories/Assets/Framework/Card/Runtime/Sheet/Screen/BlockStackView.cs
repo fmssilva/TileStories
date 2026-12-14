@@ -529,11 +529,11 @@ namespace TileStories.Card
             b.Slot.Root.style.display = b.Waits || b.Parked ? DisplayStyle.None : DisplayStyle.Flex;
 
         // The words of a block's label row: its own heading, else its kind's default heading, else the kind's visitor name (the Lab's
-        // label Auto, DC-305) -- none for a kind that labels itself inside its view (OwnLabel)
+        // label Auto, DC-305) -- none for a kind that labels itself inside its view (OwnLabel), nor for a Gallery media look (its own overline)
         private static string HeadingWords(BlockStackBuilder.Entry entry, BlockBindContext context)
         {
             string heading = new BlockFieldReader(entry.Instance, context.At).Text(BlockKindDefinition.HeadingField);
-            if (heading.Length > 0 || entry.Definition.OwnLabel || context.Strings == null) return heading;
+            if (heading.Length > 0 || entry.Definition.OwnLabel || entry.Definition.Key == BuiltInBlocks.GalleryKind && GalleryBlockView.IsMediaLook(entry.Variant) || context.Strings == null) return heading;
             string key = entry.Definition.DefaultHeadingKey ?? entry.Definition.LabelKey;
             return key != null ? context.Strings.Get(key) : "";
         }

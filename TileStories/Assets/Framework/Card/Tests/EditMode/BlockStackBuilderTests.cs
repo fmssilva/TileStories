@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     // BlockStackBuilder, BlockLibraryRule and BlockRegistry (_3.1 section 3): which blocks a POI's card shows, in
     // which order and variant, and why any other is left out. Kinds are registered through the public
     // BlockRegistry API into a registry of the test's own (the extension point an app uses), so the shared
-    // registry is never touched.
+    // registry is never touched. The media blocks the card adds (AddMedia: MD-142, 156; MD-669 the Best of in About after Quick Facts).
     [Category("Card")]
     public class BlockStackBuilderTests
     {
@@ -501,6 +501,79 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0xAA / 255f, c.r, 1e-4f);
             foreach (string bad in new[] { null, "", "  ", "1F3F8F", "#1F3F8", "#1F3F8FF0", "#GG0000", "red", "#12" })
                 Assert.IsFalse(BlockFieldReader.TryParseColor(bad, out _), "'" + bad + "' is not a colour here");
+        }
+
+        private static BlockRegistry MediaRegistry()
+        {
+            var r = Registry();
+            r.Register(Kind(BuiltInBlocks.QuickFactsKind), () => new PlainView());
+            r.Register(BuiltInBlocks.Gallery, () => new PlainView());
+            return r;
+        }
+
+        private static TileStories.Media.MediaSet Set(params string[] kinds) => new("poi:p",
+            kinds.Select((k, i) => new MediaRecord { id = "m_" + i, kind = k, file = "f" + i + ".png" }).ToList());
+
+        private static POIData MediaPoi(bool facts, string blocks = "")
+        {
+            var poi = new POIData { id = "p" };
+            poi.card.blocks.Add(Block("b_head", BuiltInBlocks.HeaderKind, title: "Ribeira"));
+            poi.card.blocks.Add(Block("b_text", "rich_text", body: "words"));
+            if (facts) poi.card.blocks.Add(Block("b_facts", BuiltInBlocks.QuickFactsKind));
+            poi.card.blocks.Add(Block("b_fun", "fun_fact"));
+            poi.media.blocks = blocks;
+            return poi;
+        }
+
+        private static List<BlockStackBuilder.Entry> WithMedia(POIData poi, TileStories.Media.MediaSet set)
+        {
+            var registry = MediaRegistry();
+            return BlockStackBuilder.AddMedia(BlockStackBuilder.Build(poi, null, registry), poi, set, null, registry).Entries;
+        }
+
+        [Test]
+        public void TheBestOf_SitsInAbout_RightAfterQuickFacts()
+        {
+            var entries = WithMedia(MediaPoi(facts: true), Set("animation", "model", "panorama", "picture", "picture"));
+            CollectionAssert.AreEqual(new[] { "b_head", "b_text", "b_facts", BlockStackBuilder.MediaMainKey, "b_fun" }, entries.Select(e => e.Instance.key).ToArray());
+            var best = entries[3];
+            Assert.AreEqual(BuiltInBlocks.GalleryBestOf, best.Variant);
+            Assert.AreEqual(BuiltInFamilies.About, best.Family, "the Best of reads as About (MD-669)");
+            Assert.IsTrue(best.Synthesized);
+        }
+
+        [Test]
+        public void WithoutQuickFacts_TheBestOf_SitsRightAfterTheHeader()
+        {
+            var entries = WithMedia(MediaPoi(facts: false), Set("animation", "model", "panorama", "picture"));
+            Assert.AreEqual(BlockStackBuilder.MediaMainKey, entries[1].Instance.key);
+        }
+
+        [Test]
+        public void None_NoMedia_OrNoSet_AddNothing()
+        {
+            Assert.IsFalse(WithMedia(MediaPoi(true, TileStories.Media.MediaHighlightsRule.None), Set("animation", "model", "panorama", "picture")).Any(e => e.Synthesized && e.Instance.key != ""));
+            Assert.IsFalse(WithMedia(MediaPoi(true), Set()).Any(e => e.Instance.key == BlockStackBuilder.MediaMainKey));
+            Assert.IsFalse(WithMedia(MediaPoi(true), null).Any(e => e.Instance.key == BlockStackBuilder.MediaMainKey));
+        }
+
+        [Test]
+        public void APoorPlace_GetsTheStrip()
+        {
+            var entries = WithMedia(MediaPoi(true), Set("picture", "picture", "picture"));
+            Assert.AreEqual(BuiltInBlocks.GalleryStrip, entries.Single(e => e.Instance.key == BlockStackBuilder.MediaMainKey).Variant);
+        }
+
+        [Test]
+        public void TwoOfAWowKind_AddTheWowBlock_InMedia_AfterTheAboutRun()
+        {
+            var entries = WithMedia(MediaPoi(true), Set("animation", "animation", "model", "picture"));
+            Assert.AreEqual("b_fun", entries[entries.Count - 2].Instance.key, "About stays one run: the wow block comes after it");
+            var wow = entries[entries.Count - 1];
+            Assert.AreEqual(BlockStackBuilder.MediaWowKey + "_animation", wow.Instance.key);
+            Assert.AreEqual(BuiltInBlocks.GalleryWow, wow.Variant);
+            Assert.AreEqual(BuiltInFamilies.Media, wow.Family);
+            Assert.AreEqual("animation", BlockStackBuilder.WowKindOf(wow.Instance));
         }
     }
 }

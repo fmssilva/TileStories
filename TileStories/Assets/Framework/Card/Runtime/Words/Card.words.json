@@ -361,6 +361,41 @@
       "lab": [{"key": "en", "value": "{0} pictures"}, {"key": "pt", "value": "{0} imagens"}]
     },
     {
+      "key": "best_of_overline",
+      "owner": "bd:gallery",
+      "where": "The overline of the card's Best of block and poor strip, in the Media colour ({0} = how many media the place has).",
+      "cells": [{"key": "en", "value": "Media · {0}"}, {"key": "pt", "value": "Média · {0}"}],
+      "lab": [{"key": "en", "value": "Media · {0}"}, {"key": "pt", "value": "Média · {0}"}]
+    },
+    {
+      "key": "best_of_line",
+      "owner": "bd:gallery",
+      "where": "The sentence of the card's Best of block, in the title face ({0} = the place's name).",
+      "cells": [{"key": "en", "value": "Discover every video, animation, 3D model and more about {0}"}, {"key": "pt", "value": "Descubra cada vídeo, animação, modelo 3D e muito mais sobre {0}"}],
+      "lab": [{"key": "en", "value": "Discover every video, animation, 3D model and more about {0}"}, {"key": "pt", "value": "Descubra cada vídeo, animação, modelo 3D e muito mais sobre {0}"}]
+    },
+    {
+      "key": "best_of_explore",
+      "owner": "bd:gallery",
+      "where": "The row link under the card's Best of block ({0} = how many media the place has).",
+      "cells": [{"key": "en", "value": "Explore all {0}"}, {"key": "pt", "value": "Explorar todos os {0}"}],
+      "lab": [{"key": "en", "value": "Explore all {0}"}, {"key": "pt", "value": "Explorar todos os {0}"}]
+    },
+    {
+      "key": "best_of_playing",
+      "owner": "bd:gallery",
+      "where": "The tag on the Best of block's big tile while it moves.",
+      "cells": [{"key": "en", "value": "Playing"}, {"key": "pt", "value": "A tocar"}],
+      "lab": [{"key": "en", "value": "Playing"}, {"key": "pt", "value": "A tocar"}]
+    },
+    {
+      "key": "best_of_comes_alive",
+      "owner": "bd:gallery",
+      "where": "The chip of the Best of block's big tile when it is an animation, and the wow block's overline ({0} = how many animations).",
+      "cells": [{"key": "en", "value": "Comes alive · {0}"}, {"key": "pt", "value": "Ganha vida · {0}"}],
+      "lab": [{"key": "en", "value": "Comes alive · {0}"}, {"key": "pt", "value": "Ganha vida · {0}"}]
+    },
+    {
       "key": "page_previous",
       "owner": "s5prevnext",
       "where": "The small label of the Previous card at the foot of a block page (above the neighbouring block's name).",

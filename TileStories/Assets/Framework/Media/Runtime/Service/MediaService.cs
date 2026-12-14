@@ -142,22 +142,29 @@ namespace TileStories.Media
             _kit = kit ?? new MediaKitDocument();
         }
 
-        // A subject's set: "poi:<id>" a place, "wall" the whole wall; anything else an empty set
+        // A subject's set: "poi:<id>" a place, "wall" the whole wall; anything else an empty set. PlaceOf: a "poi:<id>" subject's place (null none)
         public MediaSet SetOf(string subject)
         {
             if (subject == MediaSet.Wall) return WallMediaSource.Set(Kit, Records);
             if (subject != null && subject.StartsWith(MediaSet.PlacePrefix))
             {
-                string id = subject.Substring(MediaSet.PlacePrefix.Length);
-                var place = _session?.Config?.pois?.FirstOrDefault(p => p != null && p.id == id);
+                var place = PlaceOf(subject);
                 if (place == null) return new MediaSet(subject, new List<MediaRecord>());
                 return PlaceMediaSource.Set(place, Records, FilesOf?.Invoke(place, _session.Config?.card_settings));
             }
             return new MediaSet(subject ?? "", new List<MediaRecord>());
         }
 
+        public POIData PlaceOf(string subject)
+        {
+            if (subject == null || !subject.StartsWith(MediaSet.PlacePrefix)) return null;
+            string id = subject.Substring(MediaSet.PlacePrefix.Length);
+            return _session?.Config?.pois?.FirstOrDefault(p => p != null && p.id == id);
+        }
+
         // Open a level over the stack: the gallery (item "") or an item of `set`; refused past the depth (MediaDepthRule). From a gallery
-        // level the item keeps the gallery's list; from anywhere else the list is All (CarouselRule)
+        // level the item keeps the gallery's list; from anywhere else the list is All (CarouselRule). A named way in (origin.Way) reads its
+        // list from MediaEntryRule: only a gallery tile keeps the gallery's filtered list
         public bool Open(MediaSet set, string item, MediaOrigin origin)
         {
             string kind = string.IsNullOrEmpty(item) ? MediaDepthRule.Gallery : MediaDepthRule.Item;
@@ -181,7 +188,9 @@ namespace TileStories.Media
                 State.Filter = new GalleryFilter();
             }
             var level = new Level(kind, set, item ?? "");
-            if (!fromGallery) State.List = CarouselRule.ListFor(set, "", false);
+            var way = origin?.Way ?? MediaOrigin.Kind.None;
+            bool keepFiltered = way == MediaOrigin.Kind.None ? fromGallery : MediaEntryRule.Of(way, item).List == MediaEntryRule.List.Filtered && fromGallery;
+            if (!keepFiltered) State.List = CarouselRule.ListFor(set, "", false);
             level.List = State.List;
             _stack.Add(level);
             Show(level);

@@ -14,7 +14,8 @@ namespace TileStories.Editor.Tests
     // MediaShowTargets (U-MD16a; MD-411, 425) through the app's registry on the shipped wall's data: m:<record> under a place resolves
     // only when the record is in that place's set (implicit: the card's files; explicit: media.items), else the error names the set's
     // items; d: under the item is its region; p: under a 360's or 3D's item is its point; the backlinks and the broken links read the
-    // same registry (Nearest), and a record in no place's set is broken: it needs a place (MD-430).
+    // same registry (Nearest), and a record in no place's set is broken: it needs a place (MD-430). With an opener (the running app) an
+    // item is a Link its show opens, and a point's show moves the open page (U-MD12).
     [Category("Media")]
     public class MediaShowTargetsTests
     {
@@ -133,6 +134,27 @@ namespace TileStories.Editor.Tests
             var noPlace = broken.Single(b => b.Point == "p1a2b3c").Nearest;
             Assert.IsEmpty(noPlace.Found);
             StringAssert.Contains("needs a place", noPlace.Why, "a record in no place's set: broken, it needs a place (MD-430)");
+        }
+
+        [Test]
+        public void AnItemUnderAPlace_IsALinkThatOpensIt_AndItsPointMovesTheOpenPage()
+        {
+            string opened = "", followed = "";
+            var records = Records();
+            var set = new MediaSet("poi:p", records);
+            var targets = new MediaShowTargets(() => records, _ => set, null,
+                (subject, record) => { opened = subject + " " + record; return true; }, path => { followed = path; return true; });
+            var place = new ShowNode { Path = "poi:p", Prefix = ShowTarget.Place, Id = "p", Name = "P" };
+            var item = targets.Resolve(place, new ShowTarget.Segment(ShowTarget.Media, "m_view"), out string error);
+            Assert.IsNotNull(item, error);
+            Assert.AreEqual(ReachKind.Link, item.Reach.Kind, "it lands on the item (MD-326: GuideShow)");
+            Assert.IsTrue(item.Show(""));
+            Assert.AreEqual("poi:p m_view", opened);
+            var point = targets.Children(item).Single(n => n.Id == "p1a2b3c");
+            Assert.IsTrue(point.Show(""));
+            Assert.AreEqual("poi:p/m:m_view/p:p1a2b3c", followed, "the open page moves to the point (MediaService.Follow)");
+            var plain = new MediaShowTargets(() => records, _ => set, null).Resolve(place, new ShowTarget.Segment(ShowTarget.Media, "m_view"), out error);
+            Assert.AreEqual(ReachKind.None, plain.Reach.Kind, "no opener (the Editor's table): no reach");
         }
     }
 }

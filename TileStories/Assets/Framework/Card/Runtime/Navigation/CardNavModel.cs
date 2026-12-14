@@ -165,7 +165,7 @@ namespace TileStories.Card
                     if (!NavOntologyRule.IsTarget(entry, registry, isRevealed)) continue;
                     var kind = entry.Definition;
                     string section = groupBy == CardOptions.GroupByFormat ? kind.Format
-                        : hostOf.TryGetValue(kind.Family, out string host) ? host : kind.Family;
+                        : hostOf.TryGetValue(entry.Family, out string host) ? host : entry.Family;
                     if (!targetsOf.TryGetValue(section, out var ofSection))
                     {
                         order.Add(section);

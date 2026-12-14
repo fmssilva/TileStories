@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 using System.Linq;
@@ -23,6 +24,10 @@ namespace TileStories.Card
     // ordered by the wall's Block Order (_3.2 section 2.3, Detail Card > Navigation), applied after the skip rules:
     // authored, end_families_last (the At The End families, Sources among them, close the card) or by_family (the default, DC-04:
     // each family one contiguous run, by its effective order -- Sources, last of them, still close the card).
+    // Given the place's media set (AddMedia, after Build), the card adds what MediaHighlightsRule.Blocks says, as synthesized Gallery blocks (MD-142, 156):
+    // the Best of (or the poor strip) in About right after Quick Facts, else right after the header (MD-669, the prints); the wow block
+    // after the last Media block, else after the About run the Best of sits in (never splitting About). Both are in no config and never Skipped; an Entry's Family is its kind's unless
+    // the stack names another (the Best of in About); a wow block's key names its kind (WowKindOf).
     public static class BlockStackBuilder
     {
         public enum SkipReason { UnknownKind, KindDisabled, NotForThisPoint, MissingRequired, NoCompleteRow, InvalidMedia, ExtraHeader }
@@ -32,15 +37,18 @@ namespace TileStories.Card
             public readonly BlockInstanceData Instance;
             public readonly BlockKindDefinition Definition;
             public readonly string Variant;
-            // True for a block that is in no config: the header made from name + summary, a block Auto Nav Block inserted
+            // True for a block that is in no config: the header made from name + summary, a block Auto Nav Block inserted, a media block
             public readonly bool Synthesized;
+            public string Family => _family ?? Definition?.Family;
+            private readonly string _family;
 
-            public Entry(BlockInstanceData instance, BlockKindDefinition definition, string variant, bool synthesized)
+            public Entry(BlockInstanceData instance, BlockKindDefinition definition, string variant, bool synthesized, string family = null)
             {
                 Instance = instance;
                 Definition = definition;
                 Variant = variant;
                 Synthesized = synthesized;
+                _family = family;
             }
         }
 
@@ -68,6 +76,7 @@ namespace TileStories.Card
         // The field keys of the header made from the POI's name and summary
         public const string HeaderTitleField = "title";
         public const string HeaderSubtitleField = "subtitle";
+        public const string MediaMainKey = "media_best_of", MediaWowKey = "media_wow";
 
         // `wallPois`: the wall's POIs, for kinds that point at another POI (compare_points); null = no other POI resolves.
         // `visitor`: the visitor's options (ShownRule); a block they are not shown is left out, never Skipped (no warning), and so is
@@ -126,6 +135,34 @@ namespace TileStories.Card
             result.Entries.AddRange(InBlockOrder(body, settings, registry));
             return result;
         }
+
+        public static Result AddMedia(Result result, POIData poi, MediaSet media, CardSettings settings, BlockRegistry registry)
+        {
+            if (result != null && media != null) AddMediaBlocks(result.Entries, poi, media, settings, registry);
+            return result;
+        }
+
+        private static void AddMediaBlocks(List<Entry> entries, POIData poi, MediaSet media, CardSettings settings, BlockRegistry registry)
+        {
+            var blocks = MediaHighlightsRule.Blocks(media, entries.Count, poi?.media?.blocks ?? "");
+            if (blocks.Main == "" || registry == null || !registry.TryGet(BuiltInBlocks.GalleryKind, out var gallery)
+                || !BlockLibraryRule.IsEnabled(settings, gallery.Key)) return;
+            int at = entries.FindLastIndex(e => e.Definition.Key == BuiltInBlocks.QuickFactsKind) + 1;
+            if (at == 0) at = entries.Count > 0 && entries[0].Definition.Key == BuiltInBlocks.HeaderKind ? 1 : 0;
+            entries.Insert(at, new Entry(MediaBlock(MediaMainKey), gallery, blocks.Main, synthesized: true, family: BuiltInFamilies.About));
+            if (blocks.Extra == "") return;
+            int after = entries.FindLastIndex(e => e.Family == BuiltInFamilies.Media) + 1;
+            if (after == 0)
+                for (after = at + 1; after < entries.Count && entries[after].Family == BuiltInFamilies.About; after++) { }
+            entries.Insert(after, new Entry(MediaBlock(MediaWowKey + "_" + blocks.Extra), gallery,
+                BuiltInBlocks.GalleryWow, synthesized: true));
+        }
+
+        private static BlockInstanceData MediaBlock(string key) =>
+            new() { key = key, kind = BuiltInBlocks.GalleryKind, fields = new List<BlockFieldValue>() };
+
+        public static string WowKindOf(BlockInstanceData instance) =>
+            instance?.key != null && instance.key.StartsWith(MediaWowKey + "_") ? instance.key.Substring(MediaWowKey.Length + 1) : "";
 
         // The body in the wall's Block Order (_3.2 section 2.3), applied AFTER the skip rules so a skipped block
         // can never change the order of the ones that stayed:

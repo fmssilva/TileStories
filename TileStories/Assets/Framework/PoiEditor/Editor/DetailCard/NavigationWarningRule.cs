@@ -42,7 +42,7 @@ namespace TileStories.Editor
                 var model = CardNavModel.Build(entries, registry, settings);
                 if (!model.ShowsNavigation) continue;
                 var family = new Dictionary<string, string>();
-                foreach (var entry in entries) family[entry.Instance.key] = entry.Definition.Family;
+                foreach (var entry in entries) family[entry.Instance.key] = entry.Family;
                 int groups = NavBarRule.Entries(items, model.Targets, t => family.TryGetValue(t, out string f) ? f : null).Count;
                 if (groups <= best) continue;
                 best = groups;

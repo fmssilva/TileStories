@@ -7,7 +7,8 @@ namespace TileStories.Card
     // The media family: the point's pictures -- a gallery, a before / after pair, one picture to zoom into, a picture with
     // spots to tap.
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and
-    // field constants first, then the definitions.
+    // field constants first, then the definitions. The Gallery's media looks (best_of, strip, wow; MD-141, 142, 156) are the place's media
+    // set, not its rows: only the card adds them (BlockStackBuilder), so they are not in Variants and no author picks them.
     public static partial class BuiltInBlocks
     {
         public const string GalleryKind = "gallery";
@@ -15,6 +16,7 @@ namespace TileStories.Card
         public const string GalleryGrid = "grid";
         public const string GalleryFilmstrip = "filmstrip";
         public const string GalleryStack = "stack";
+        public const string GalleryBestOf = MediaHighlightsRule.BestOf, GalleryStrip = MediaHighlightsRule.Strip, GalleryWow = "wow";
         public const string GalleryItemsField = "pictures";
         public const string GalleryImageField = "image";
         public const string GalleryCaptionField = "caption";

@@ -7,7 +7,8 @@ using TileStories.Media;
 namespace TileStories.Editor.Tests
 {
     // MediaHighlightsRule (MD-141, 142, 156, 319): the Best of picks one of each wow kind (animation · 3D · then & now · 360 · video),
-    // then the starred pictures, 1 big + 3 at most; the card's blocks follow media.blocks (auto · best_of · none), a poor place a strip.
+    // then the starred pictures, 1 big + 3 at most; the card's blocks follow media.blocks (auto · best_of · none), a poor place a strip;
+    // the tiles each look shows (Tiles).
     [Category("Media")]
     public class MediaHighlightsRuleTests
     {
@@ -59,6 +60,20 @@ namespace TileStories.Editor.Tests
             var place = new MediaSet("poi:painting", new List<MediaRecord> { R("m_painting_2", MediaRecordKinds.Picture), R("m_painting_1", MediaRecordKinds.Picture) });
             var b = MediaHighlightsRule.Blocks(place, 8, "best_of");
             Assert.AreEqual((MediaHighlightsRule.BestOf, ""), (b.Main, b.Extra));
+        }
+
+        [Test]
+        public void Tiles_TheBestOfFillsToThree_TheWowTwoOfItsKind_TheStripTheWholeSet()
+        {
+            var set = new MediaSet("poi:p", new List<MediaRecord>
+            {
+                R("a", MediaRecordKinds.Picture), R("b", MediaRecordKinds.Model), R("c", MediaRecordKinds.Picture), R("d", MediaRecordKinds.Model),
+            });
+            CollectionAssert.AreEqual(new[] { "b", "a", "c" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.BestOf).Select(r => r.id).ToArray(),
+                "the pick, then the set's first others: 1 big + 2 (md-25)");
+            CollectionAssert.AreEqual(new[] { "b", "d" }, MediaHighlightsRule.Tiles(set, "wow", MediaRecordKinds.Model).Select(r => r.id).ToArray());
+            CollectionAssert.AreEqual(new[] { "a", "b", "c", "d" }, MediaHighlightsRule.Tiles(set, MediaHighlightsRule.Strip).Select(r => r.id).ToArray());
+            Assert.IsEmpty(MediaHighlightsRule.Tiles(null, MediaHighlightsRule.BestOf));
         }
     }
 }

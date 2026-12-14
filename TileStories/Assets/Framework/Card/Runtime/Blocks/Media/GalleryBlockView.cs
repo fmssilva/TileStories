@@ -12,6 +12,7 @@ namespace TileStories.Card
     //   filmstrip -- one large picture + caption, the others as a strip of small ones; a tap on a small one shows it large
     //   stack     -- up to three pictures fanned like prints, "n pictures" under them
     // Only complete rows are shown (a picture MediaPathRule accepts). Pictures load through the block's own media scope.
+    // The media looks the card adds (best_of, wow, strip) draw the place's media set instead, through GalleryMediaLook (MediaLook).
     // Only classes here; Media.uss holds every size and colour.
     public sealed class GalleryBlockView : IBlockView
     {
@@ -43,6 +44,7 @@ namespace TileStories.Card
         // grid / stack: the pictures' own container
         public VisualElement Grid { get; }
 
+        public GalleryMediaLook MediaLook { get; private set; }
         public IReadOnlyList<Shot> Shots => _shown;
         public int PictureCount => _pictures.Count;
         // filmstrip: which picture is large; carousel: which one the dots mark
@@ -89,6 +91,13 @@ namespace TileStories.Card
             _context = context;
             _variantClass = "card-gallery--" + context.Variant;
             Root.AddToClassList(_variantClass);
+            if (IsMediaLook(context.Variant))
+            {
+                MediaLook ??= new GalleryMediaLook();
+                MediaLook.Bind(context, instance);
+                Root.Add(MediaLook.Root);
+                return;
+            }
             var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.Gallery.Field(BuiltInBlocks.GalleryItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.GalleryItemsField))
@@ -148,8 +157,12 @@ namespace TileStories.Card
             }
         }
 
+        public static bool IsMediaLook(string variant) =>
+            variant == BuiltInBlocks.GalleryBestOf || variant == BuiltInBlocks.GalleryWow || variant == BuiltInBlocks.GalleryStrip;
+
         public void Unbind()
         {
+            MediaLook?.Unbind();
             foreach (var shot in _shown)
             {
                 shot.Box.RemoveFromHierarchy();
