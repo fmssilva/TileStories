@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>AT1 · A tab App: auditoria, ordem das tabs e lista antes de cada peça</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:28px 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:18px 0 8px}
+.lead{color:#5a5246}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{border:1px solid #e3dccd;padding:5px 7px;vertical-align:top;text-align:left}th{background:#f1ece2}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.old{color:#8a8378;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+.mf{border:3px solid #1f6f43;border-radius:16px;padding:6px 18px 18px;margin:18px 0 40px;background:#fbfaf7}
+.pend{display:inline-block;background:#1f6f43;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.note{color:#5a5246;font-size:13.5px}
+.ok{background:#e4f1e8}.dr{background:#fbefdc}.du{background:#f8e1dc}.nb{background:#eceae4}
+.opt{background:#fff;border-radius:12px;padding:10px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.opt.r{border:2px solid #1f6f43}
+figure{margin:10px 0;background:#fff;border-radius:10px;padding:8px}figure img{max-width:100%;display:block;border-radius:6px}figcaption{font-size:13px;color:#5a5246;margin-top:4px}
+code{font-size:12.5px}
+</style></head><body><main>
+
+<section class="mf" id="at1"><h1><span class="pend">DECIDE AGORA</span>AT1 · A tab App: auditoria, ordem das tabs e lista antes de cada peça</h1>
+<p class="lead">Três coisas: (A) cada peça global decidida até hoje, comparada com o Unity (um dono? onde se usa? cópias locais? segue a decisão?); (B) a ordem das tabs do Editor; (C) a lista que cada líder corre antes de criar uma peça. Página técnica: sem maquetas novas, só folhas já feitas. ~8 min.</p>
+
+<div class="dec"><b>🔔 O que decides aqui (tudo com recomendação):</b><ul>
+<li><b>Q1 · Ordem das tabs.</b> → <b>Recomendado: a tua proposta</b> (1 App · 2 Marker Config · 3 Detail Card · 4 Places · 5 Experiences · 6 Guide · 7 Library · 8 Languages &amp; Terms · 9 Publish): primeiro os esqueletos, depois o conteúdo, no fim o que atravessa tudo.</li>
+<li><b>Q2 · Como renumerar.</b> → <b>Recomendado: o código passa a chamar os nós pelo id</b> (já existe: <code>card</code>, <code>app.design-system.ui-components</code>…); o número fica só etiqueta. Depois a troca é uma edição do índice; as decisões antigas ficam como estão, com uma linha de correspondência.</li>
+<li><b>Q3 · A «Open row» sobe para a tab App</b> (pedido da ST1b para as áreas das Definições). → <b>Recomendado: sim, a peça inteira</b> (os dois tipos, «abre a página» e «expande»), com o chevron da tab App; não só o «expand».</li>
+<li><b>Q4 · 16 blocos de correção</b> (secção A). Nenhum muda um aspeto decidido: só junta cópias ao seu dono. → <b>Recomendado: entram na fila de cada domínio</b>; os de motor (guardas dos tokens e do «escolhido», tamanhos dos elementos, toque 44 pt, código pelo id) num bloco pequeno U-AT2.</li>
+</ul></div>
+
+<h2>A · Auditoria · versão recomendada</h2>
+<ul>
+<li><b>Resultado:</b> 37 linhas vistas · <b>18 com um só dono e a decisão seguida</b> · 7 com um dono mas um ponto por seguir · <b>9 com cópias locais</b> · 3 por fazer ou por decidir. Nenhuma peça decidida sem dono.</li>
+<li><b>O padrão das cópias:</b> não são segundos componentes, são <b>pinturas locais</b>: um domínio pinta o seu «escolhido» (<code>--on</code>, <code>--current</code>), o seu chevron, o seu fade ou os seus cantos, em vez de pedir o estado ou a peça à tab App.</li>
+<li><b>Os mais visíveis:</b> o ⌄ da Sub-row é um ⌃ (DC-82/94, MD-649) · o chevron existe 5 vezes fora do <code>TsChevron</code> · o ↺10 s do Mini está feito 3 vezes · a moldura da câmara pinta os seus próprios cantos ao lado do <code>TsShowFrame</code>.</li>
+<li><b>Já na fila, não repetido aqui:</b> os acertos de pele da folha maqueta | Unity (<code>plans/AUDIT_maqueta_vs_unity.md</code>: Mini, barra, cabeça) ficam no U-DC23 / U-AP1c; aqui só a parte «um dono».</li>
+<li>Fonte: os 21 ficheiros de decisões (os de Média, Cartão, On tap, Contentor e Formatos lidos por extração), o índice (<code>EditorIndex.json</code> 1.2.x), o código em <code>Assets/Framework/</code> (14 dez). «Onde se usa» = ficheiros de código (sem testes) que nomeiam a classe.</li>
+</ul>
+<p class="note"><span class="ok">&nbsp;verde = um dono, segue&nbsp;</span> · <span class="dr">&nbsp;laranja = um dono, a decisão não seguida num ponto&nbsp;</span> · <span class="du">&nbsp;vermelho = cópias locais&nbsp;</span> · <span class="nb">&nbsp;cinzento = por fazer / por decidir&nbsp;</span>. Caminhos a partir de <code>Framework/</code>; <code>Ui/</code> = <code>Services/Runtime/Ui/Components/</code>.</p>
+
+<h3>A.1 · Tokens (1.2.1) e elementos (1.2.3)</h3>
+<table>
+<tr><th style="width:14%">Peça</th><th style="width:13%">Decisões</th><th style="width:17%">Dono Unity</th><th style="width:12%">Onde se usa</th><th>Cópias locais</th><th style="width:12%">Segue?</th><th style="width:8%">Bloco</th></tr>
+<tr class="ok"><td>Vidro por papel (barra, painel, folha, pilha, média, palco, separador)</td><td>ST-84..89, MD-02/252/312, DC-10</td><td><code>Theme.default.asset</code> → <code>Theme/Generated/Theme.default.uss</code>; guarda <code>GlassRoleGuardTests</code></td><td>todos os domínios</td><td>faces pintadas à mão com o papel certo em <code>PoiCard.uss:311,678</code>, <code>WallPanel.uss:8</code>, <code>MediaPage.uss</code> (8): papéis, sem literais</td><td>sim (o cartão passa a <code>TsSheet</code> no U-MD3b)</td><td>—</td></tr>
+<tr class="ok"><td>Brilhos (CTA, borda, aro, rebentar)</td><td>AT-43, AT-25</td><td><code>--ts-glow-*</code> (32 linhas no tema), <code>GlowRule</code>, <code>TsHalo</code></td><td>Services, Card, Wall</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="ok"><td>Tinta dourada · CTA do ✦</td><td>DC-95/101/106, NB-58</td><td><code>--ts-gold-ink</code>, <code>--ts-navbar-cta-ink</code></td><td>Card, Nav</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="ok"><td>Formatos (herói, barra, folha lateral)</td><td>LY-02/14/20</td><td><code>--ts-fmt-*</code> no tema</td><td>Card, AppShell</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="du"><td>Tamanhos dos elementos <code>--ts-el-*</code></td><td><code>30</code> §1 (tamanhos no <code>*Tokens.uss</code> do componente)</td><td>declarados em <code>Card/Runtime/Elements/Components.uss:12-55</code> (~48, com px literais)</td><td>Card</td><td>não é um <code>*Tokens.uss</code>; <code>--ts-type-caps</code> declarado em <code>About.uss:164,243</code> e <code>Media.uss:1169</code>; <code>CardTokens.uss</code> 111 tokens (de cartão, aceite)</td><td>em parte</td><td>AT-49</td></tr>
+<tr class="du"><td>Guarda dos tokens</td><td><code>30</code> §1, ST-84</td><td><code>ThemeTokenGuardTests</code></td><td>—</td><td>só lê as folhas do cartão, pesquisa e zoom; fora: Guide, Media, Wall, AppShell. Único literal de cor: <code>Find/…/SearchUI.uss:162</code> <code>rgba(0,0,0,0.6)</code></td><td>em parte</td><td>AT-51</td></tr>
+<tr class="nb"><td>Tokens que a Lab já tirou</td><td>ST-23 (saem os 10 <code>family-*-glass</code>)</td><td><code>ThemeTableImport.UnityAdds</code> (20 entradas)</td><td>Card</td><td>ficam até o cartão vestir o material da folha</td><td>por fazer</td><td>AT-59</td></tr>
+<tr class="ok"><td>Ícones (enviar, roda dentada, Ecrã ‖ Parede, Compose, Animate, 3D, ↺10)</td><td>DC-93, AR-05, MD-277/285/308/137/479</td><td><code>Ui/Icons/UiIcons.cs</code> (gerado)</td><td>todos</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="ok"><td>Linha à mão (Playful)</td><td>AT-01, ST-34/35</td><td><code>Ui/Surfaces/TsRoughFrame.cs</code> + <code>HandShapeRule</code></td><td>Services (9)</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+</table>
+
+<h3>A.2 · Componentes (1.2.4)</h3>
+<table>
+<tr><th style="width:14%">Peça</th><th style="width:13%">Decisões</th><th style="width:17%">Dono Unity</th><th style="width:12%">Onde se usa</th><th>Cópias locais</th><th style="width:12%">Segue?</th><th style="width:8%">Bloco</th></tr>
+<tr class="du"><td>Botões e os 4 estados</td><td>AT-25/32, MD-155/335/607, OT-24/26</td><td><code>Ui/Buttons/</code> <code>TsButton</code>, <code>TsIconButton</code>, <code>ButtonStateRule</code>, <code>ButtonStates</code></td><td>TsButton 39, TsIconButton 55 ficheiros; 7 domínios</td><td>«escolhido» pintado à mão: <code>MediaPage.uss:149</code> <code>md-page__key--on</code> (substituto à espera do «Checked», MD-629) · <code>Community.uss:35,65</code> votos · <code>Guides.uss:129</code> chips do áudio · <code>Media.uss:552</code> (cartão) · <code>Play.uss:296</code> sondagem · <code>SearchUI.uss:207</code> · <code>Entry.uss:144</code> segmentado da língua · <code>Path.uss:98</code></td><td>não (8 pinturas)</td><td>AT-46</td></tr>
+<tr class="dr"><td>Toque ≥ 44 pt nas peças pequenas</td><td>OT-125, <code>30</code> §3.6</td><td><code>TsIconButton.HitFloor</code> (só aí)</td><td>só o On tap o liga</td><td>—</td><td>só no On tap</td><td>AT-54</td></tr>
+<tr class="du"><td>Chevron (Primário · Secundário · Alerta)</td><td>MD-483, MD-649, MD-82/95, OT-104</td><td><code>Ui/Page/TsChevron.cs</code> (+ <code>PageTokens.uss</code>)</td><td>Media, Wall, Services</td><td>desenhados à parte: <code>Card/…/Visit.uss</code> <code>card-locator__chevron</code>, <code>card-related__chevron</code> · <code>OpenRowView</code> e <code>PageFootView</code> (glifo próprio) · <code>SubRowView</code> fecha com <code>TsIconButton("up")</code> · cabeça do cartão <code>CardFlowHeader</code> ⌄/‹ = <code>TsIconButton</code></td><td>não (5 cópias)</td><td>AT-45</td></tr>
+<tr class="dr"><td>Sub-row (um só desenho)</td><td>DC-82/94, MD-649 (dev 14 dez), OT-44..47, OT-104/113</td><td><code>Ui/Nav/SubRowView.cs</code> + <code>Nav.uss</code></td><td>AppShell, Wall (On tap)</td><td>a fila dos filtros e o «When» da Média não usam a Sub-row (<code>MediaPage.uss</code> <code>.md-page__kinds</code>, <code>TimeRows</code>)</td><td>não: o fecho é ⌃ (<code>"up"</code>, <code>SubRowView.cs:104</code>); a maqueta r11 e a MD-649 pedem ⌄ pequeno, meio transparente, na linha</td><td>AT-45, AT-55</td></tr>
+<tr class="ok"><td>Barra de navegação</td><td>NB-01..20, NB-101 (dev 14 dez)</td><td><code>Ui/Nav/TsNavBar.cs</code>; <code>DepthDefault = -1f</code> (linha 34) = berço</td><td>AppShell, Card (<code>NavBarView</code> embrulha-a)</td><td>looks alternativos do cartão (<code>TabsNavView</code>, <code>IconTabsNavView</code>, <code>KindChipsNavView</code>, <code>NavChipRow</code>) pintam o seu «atual» em <code>Navigation.uss</code></td><td>sim (NB-101); aspeto do cartão na folha 19 → U-DC23</td><td>AT-58</td></tr>
+<tr class="ok"><td>Barra do item</td><td>MD-247/304</td><td><code>Ui/Page/TsItemBar.cs</code></td><td>Media</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="dr"><td>Barra do painel · cabeça</td><td>MD-482/570, DC-56/69, NB-90/96</td><td><code>Ui/Surfaces/TsPanelBar.cs</code> + <code>Ui/Page/PageTopBar.cs</code></td><td>Card, Media, Services</td><td>a margem de cima (DC-69 «top-row inset» em todos os painéis) vive só no cartão (<code>PoiCardSheetView</code> <code>TopInset</code>, <code>TopStripRule</code>)</td><td>em parte</td><td>AT-52</td></tr>
+<tr class="du"><td>Mini (uma, com faces)</td><td>WP-17..29, DC-357/364/349, MD-573, DC-367 (GU1c)</td><td><code>Ui/Mini/TsMini.cs</code> + <code>IMiniFace</code> + <code>MiniRule</code></td><td>Card (<code>CardMiniFace</code>), Guide (<code>GuideMiniFace</code>)</td><td><code>GuideCardStrip</code> repete os comandos do Mini (DC-349 aberto); ↺10 s feito 3 vezes: <code>GuideMiniFace.cs:125</code>, <code>GuideCardStrip.cs:105</code>, <code>GuideOptionsSheet.cs:68</code></td><td>não; pele: folha 09 → U-DC23</td><td>AT-47</td></tr>
+<tr class="ok"><td>Botão avatar</td><td>DC-57/64/65/83/190</td><td><code>Ui/Buttons/TsAvatarButton.cs</code> (<code>GuideCapsule</code> = subclasse)</td><td>Guide, Card</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="dr"><td>Chips · segmentado · campo/pesquisa</td><td>DC-58/68/283, MD-168/184/186/630, AR-02</td><td><code>Ui/Chips/TsChip</code>, <code>TsChipRow</code>; <code>Ui/Controls/TsSegmented</code>; <code>Ui/Fields/TsField</code></td><td>pesquisa e «Ask» = os três <code>TsField</code></td><td>chips do cartão em <code>Button</code> simples (<code>.card-audio__chip</code>, <code>.card-takeover__chip</code>); <code>Entry.uss:131-147</code>, <code>SearchUI.uss:89</code> refazem o segmentado</td><td>em parte</td><td>AT-46</td></tr>
+<tr class="ok"><td>Linha de lista</td><td>MD-154/589, NB-92</td><td><code>Ui/Lists/TsListRow.cs</code> (<code>Expanded</code>, <code>About</code>, <code>Progress</code>, <code>Picture</code>)</td><td>Card, Guide, Media, Wall</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="du"><td><b>Open row</b> (abre a página · expande)</td><td>CA-08; Lab <code>openRow</code> (nó 4.6, família «card»); ST1b pede o «expand» em 1.2.4</td><td><code>Card/Runtime/Elements/OpenRowView.cs</code></td><td>Card (<code>ComposedBlockView</code>)</td><td>outro cabeçalho que dobra: <code>NavContentsBlockView.cs:200</code>; chevron próprio (<code>CardIcons.VectorGlyph</code>)</td><td>dono no domínio errado quando chega o 2.º cliente</td><td>AT-48</td></tr>
+<tr class="ok"><td>Frase acesa</td><td>DC-175/176/234..236</td><td><code>Ui/Type/TsReadAlong.cs</code> + <code>Rules/Voice/ReadAlongRule</code></td><td>Guide (6), AppShell (<code>HelloView</code>), Card, Media</td><td>nenhuma: <code>TourCaption</code> e <code>HelloView</code> já são clientes (fusão da DC-176 feita)</td><td>sim</td><td>—</td></tr>
+<tr class="du"><td>Moldura «mostrar» · cantos da câmara</td><td>DC-173/210/214, MD-667/671, AR-13/20</td><td><code>Ui/Show/TsShowFrame.cs</code> + <code>ShowFrameRule</code> (<code>CardShowMark</code> = cliente)</td><td>Card, Guide, Media, Wall</td><td><code>AppShell/…/ScanFrameView.cs</code> + <code>Camera.uss:129-152</code>: 4 cantos próprios, opacidade 0,55 literal, respirar próprio</td><td>não (2 pintores de cantos)</td><td>AT-50</td></tr>
+<tr class="ok"><td>Indicador de borda (chevron 26 pt)</td><td>AT-41/42, DC-272</td><td><code>Ui/Edge/EdgeIndicatorView.cs</code>, <code>--ts-edge-chevron</code></td><td>Wall</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="ok"><td>Mão demo · gravador · ponto · contagem · link com imagem</td><td>DC-218, DC-78/92, MD-405, MD-241, MD-205/582</td><td><code>Ui/Show/TsDemoHand</code>, <code>Ui/Talk/TsVoiceRecorder</code>, <code>Ui/Page/TsPointMarker</code>, <code>Ui/Messages/TsCountdownPill</code>, <code>Ui/Media/TsPictureLink</code></td><td>Card, Guide, Media</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="nb"><td>Folha de definições da página</td><td>SE-11 (ST1)</td><td>—</td><td>—</td><td>—</td><td>por fazer (ST1b)</td><td>—</td></tr>
+<tr class="nb"><td>Mini-mapa</td><td>MD-658</td><td>—</td><td>—</td><td>—</td><td>adiado</td><td>—</td></tr>
+</table>
+
+<h3>A.3 · Painéis, materiais, efeitos, modelos, mundo, média (1.2.5 · 1.2.7..1.2.12)</h3>
+<table>
+<tr><th style="width:14%">Peça</th><th style="width:13%">Decisões</th><th style="width:17%">Dono Unity</th><th style="width:12%">Onde se usa</th><th>Cópias locais</th><th style="width:12%">Segue?</th><th style="width:8%">Bloco</th></tr>
+<tr class="ok"><td>Painel · folha · aviso · degraus</td><td>MD-31/311/398, DC-109, AR-11</td><td><code>Ui/Surfaces/</code> <code>TsPanel</code>, <code>TsSheet</code>, <code>SheetStopRule</code>; <code>Ui/Messages/TsNotice</code></td><td>TsPanel 12, SheetStopRule 24 ficheiros</td><td>o cartão (<code>PoiCardSheetView</code>) ainda não é cliente do <code>TsSheet</code></td><td>na fila (U-MD3b)</td><td>—</td></tr>
+<tr class="ok"><td>Painel aceso e Vivo (luz, cometa)</td><td>DC-41/55/150..154/217/160</td><td><code>Ui/Surfaces/Light/TsLight</code> (guarda <code>TsLightOwnerTests</code>), <code>Ui/Effects/Comet/TsComet</code></td><td>Card (<code>RimLightView</code> pinta com <code>TsLight</code>), Guide, Wall</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="ok"><td>Materiais</td><td>AT-05, ST-31/38</td><td><code>Ui/Surfaces/TsMaterial.cs</code> + <code>Materials.uss</code></td><td>Services</td><td>—</td><td>sim</td><td>—</td></tr>
+<tr class="dr"><td>Balão completo</td><td>AT-23/26/33, OT-59..62/107..110</td><td><code>Ui/Balloon/FullBalloonView.cs</code> + <code>Balloon.uss</code></td><td>Wall</td><td>o lábio do balão principal vive em <code>Balloon.uss</code> (<code>--hand-lip*</code>), não no material da tab App (OT-108/110); a onda da linha (<code>OnTapDecl.WavePt</code>) está no On tap, a linha é do contentor (WP-45)</td><td>em parte</td><td>AT-57</td></tr>
+<tr class="dr"><td>Efeitos e papéis</td><td>AT-06/07/15, AT-C1, MD-624</td><td><code>Ui/Effects/UiEffects</code>, <code>UiEffectDriver</code>, <code>EffectLibraryDefaults</code>, <code>CelebrateEffect</code></td><td>UiEffects 22 ficheiros</td><td>tempos de movimento em código: <code>ElementMotionRule.RevealDuration 0.36</code> (Card), <code>OnTapExitRule</code> 170 ms</td><td>em parte</td><td>AT-53</td></tr>
+<tr class="du"><td>Fades</td><td>MD-170/382, LY2-38</td><td><code>Services/LookKit/Fade.cs</code> (<code>FadePainter</code>) + <code>FadeEdgeRule</code></td><td>SubRow, ChipRow, PanelBar, cartão</td><td><code>Components.uss:589-610</code> <code>.ts-composed__fade</code> = rampa PNG (<code>hero_scrim.png</code>, 48 px)</td><td>não (1 cópia)</td><td>AT-53</td></tr>
+<tr class="ok"><td>Modelos de página</td><td>AT-13/14, MD-226/244</td><td><code>Ui/Screens/PageView.cs</code> (+ <code>PagePlace</code>)</td><td>AppShell, Card (<code>TakeoverView</code> = cliente), Media</td><td>nenhuma</td><td>sim</td><td>—</td></tr>
+<tr class="du"><td>Moldura de média · Antes/agora</td><td>MD-311/581, DC-224</td><td><code>Ui/Media/TsMediaFrame.cs</code>; <code>Media/…/ThenNowRule</code></td><td>Media, Card</td><td><code>Card/Runtime/Elements/MediaFrame.cs</code> (5 usos no cartão) · duas pegas do Antes/agora (cartão <code>card-before-after__handle</code> e página da Média) sobre a mesma regra</td><td>não</td><td>AT-56</td></tr>
+<tr class="ok"><td>No mundo (1.2.11)</td><td>WP-33..72, WP-98/105</td><td><code>Wall/Runtime/Rules/World/</code> (<code>WorldClassResolver</code>, <code>WorldLineRule</code>), <code>AppWorldDocument</code></td><td>Wall, Card</td><td>—</td><td>sim (dono «The wall», como no índice)</td><td>—</td></tr>
+<tr class="dr"><td>Kit de média (1.2.12)</td><td>MD-24/31</td><td><code>AppMediaDocument</code>, <code>MediaKitRule</code>, <code>MediaKitRows</code></td><td>Media</td><td>o índice ainda tem 5.2 «Media looks» e o visualizador em 4.6 (a MD-31 junta-os ao 1.2.12)</td><td>no índice, não</td><td>AT-60</td></tr>
+</table>
+
+<h3>A.4 · Ver: o que muda à vista</h3>
+<figure><img src="at1/at1_subrow_maqueta_r11.jpg" alt="Sub-row r11"><figcaption>Sub-row · maqueta r11 (DC-82/94, MD-649): o fecho é ⌄ à direita. No Unity o mesmo fecho é ⌃ (<code>TsIconButton("up")</code>), um <code>TsIconButton</code> e não o <code>TsChevron</code> Secundário (AT-45).</figcaption></figure>
+<figure><img src="at1/at1_mini_folha_09.jpg" alt="Mini folha 09"><figcaption>Mini · folha maqueta | Unity da auditoria (09). As diferenças de pele já estão no U-DC23; aqui só os comandos feitos 3 vezes (AT-47).</figcaption></figure>
+<figure><img src="at1/at1_showframe_dc08.jpg" alt="Show frame dc-08"><figcaption>Moldura «mostrar» (dc-08, os 4 looks): os cantos dourados são o <code>TsShowFrame</code>. A moldura da câmara da entrada desenha os seus cantos à parte (AT-50).</figcaption></figure>
+<figure><img src="at1/at1_navbar_folha_19.jpg" alt="Navbar folha 19"><figcaption>Barra do cartão · folha 19 da auditoria. O dono e o berço −1 (NB-101) estão certos no código; o aspeto do cartão está no U-DC23.</figcaption></figure>
+
+<h3>A.5 · Blocos de correção <span class="rec">RECOMENDADO</span></h3>
+<p class="note">Cada bloco junta cópias ao dono que já existe; nenhum inventa um aspeto. Linha = a decisão em <code>decisions/app-tab.md</code>. Ordem: os de motor primeiro (U-AT2), os outros entram no bloco do domínio que já toca o ficheiro.</p>
+<table>
+<tr><th style="width:7%">Linha</th><th>O que muda</th><th style="width:22%">Dono · ficheiros</th><th style="width:17%">Entra em</th></tr>
+<tr><td>AT-45</td><td><b>Um chevron.</b> O fecho da Sub-row = <code>TsChevron</code> Secundário, ⌄, pequeno e meio transparente na linha (DC-94, MD-649). Os chevrons do Visitar, da Open row, do pé da página e o ⌄/‹ da cabeça do cartão = <code>TsChevron</code> (Primário na cabeça, Secundário nas linhas).</td><td><code>Ui/Page/TsChevron</code> · <code>SubRowView</code>, <code>Visit.uss</code>, <code>OpenRowView</code>, <code>PageFootView</code>, <code>CardFlowHeader</code></td><td>Sub-row: U-MD4b (já leva a MD-649) · cartão: U-AP1c</td></tr>
+<tr><td>AT-46</td><td><b>Um pintor do «escolhido».</b> Cada <code>--on</code> / <code>--chosen</code> / <code>--current</code> / <code>--selected</code> local passa a <code>TsButton</code> / <code>TsChip</code> / <code>TsSegmented</code> com o seu estado. Guarda nova: nenhum seletor destes fora de <code>Ui/</code> (lista de exceções que só desce; o <code>md-page__key--on</code> fica nela até ao «Checked», MD-629).</td><td><code>ButtonStateRule</code>, <code>ButtonStates</code> · Card (Community, Guides, Media, Play), Find, AppShell Entry, Path</td><td>guarda: U-AT2 · cada domínio na sua próxima pele</td></tr>
+<tr><td>AT-47</td><td><b>Uma fila de comandos do Mini.</b> ↺10 s · ❚❚/▶ feitos uma vez, no <code>TsMini</code> (modos da <code>MiniRule</code>); as faces só dizem quais. A <code>GuideCardStrip</code> passa a face (DC-349, precisa do teu OK).</td><td><code>Ui/Mini/</code> · <code>GuideMiniFace</code>, <code>GuideCardStrip</code>, <code>GuideOptionsSheet</code>, <code>CardMiniFace</code></td><td>Guia (depois da GU1c)</td></tr>
+<tr><td>AT-48</td><td><b>Open row na tab App</b> (Q3): 1.2.4 «Open row», tipos Página · Expande, looks plain · nudge · shine; chevron = AT-45. Clientes: blocos do cartão, áreas das Definições (ST1b), o cabeçalho do índice do cartão. A linha 4.6 passa a «Edit in 1.2.4 ›». A <code>TsListRow.Expanded</code> fica (é o estado de uma linha, não um cabeçalho).</td><td>de <code>Card/Runtime/Elements/OpenRowView</code> para <code>Ui/Lists/TsOpenRow</code> · <code>NavContentsBlockView.cs:200</code></td><td>com o 1.º bloco Unity das Definições</td></tr>
+<tr><td>AT-49</td><td><b>Tamanhos dos elementos no seu ficheiro.</b> Os <code>--ts-el-*</code> de <code>Components.uss</code> passam para <code>ElementTokens.uss</code> (só tamanhos); <code>--ts-type-caps</code> declarado uma vez. O resto de <code>Card/Runtime/Elements</code> fica do cartão até haver 2.º cliente.</td><td>Card/Runtime/Elements</td><td>U-AT2</td></tr>
+<tr><td>AT-50</td><td><b>Um pintor de cantos.</b> A moldura da câmara (procura: respira; encontrada: abre, AR-20) = um look «Scan» do <code>TsShowFrame</code> (tinta sobre o véu, sem dourado); sai a opacidade 0,55 literal.</td><td><code>Ui/Show/</code> · <code>ScanFrameView</code>, <code>Camera.uss</code></td><td>pele da entrada (APPU)</td></tr>
+<tr><td>AT-51</td><td><b>Guarda dos tokens em todas as folhas</b> de <code>Framework/</code> (hoje só cartão, pesquisa, zoom); o <code>rgba</code> do <code>SearchUI.uss:162</code> passa a token.</td><td><code>ThemeTokenGuardTests</code></td><td>U-AT2</td></tr>
+<tr><td>AT-52</td><td><b>Margem de cima em todos os painéis</b> (DC-69) no <code>PageTopBar</code>/<code>TsPanelBar</code>, não só no cartão.</td><td><code>Ui/Page/PageTopBar</code> · <code>PoiCardSheetView</code></td><td>U-AP1c</td></tr>
+<tr><td>AT-53</td><td><b>Movimento e fades pelos donos:</b> <code>RevealDuration</code> e os 170 ms → papéis/tokens de duração; <code>.ts-composed__fade</code> → <code>FadePainter</code>.</td><td><code>ElementMotionRule</code>, <code>OnTapExitRule</code>, <code>Components.uss</code></td><td>pele do cartão (U-DC24) · On tap</td></tr>
+<tr><td>AT-54</td><td><b>44 pt por omissão:</b> <code>HitFloor</code> ligado no kit para os tamanhos pequenos (botão de ícone S, chip), não por cliente.</td><td><code>TsIconButton</code>, <code>TsChip</code></td><td>U-AT2</td></tr>
+<tr><td>AT-55</td><td><b>As segundas filas da Média na Sub-row</b> (filtros, «When», MD-649): confirmar que o U-MD4b as leva.</td><td><code>SubRowView</code> · <code>MediaPage.uss</code>, <code>TimeRows</code></td><td>U-MD4b</td></tr>
+<tr><td>AT-56</td><td><b>Uma moldura de média, uma pega Antes/agora</b> (MD-311/581, DC-224).</td><td><code>TsMediaFrame</code> · <code>Card/…/MediaFrame</code>, <code>BeforeAfterBlockView</code></td><td>U-MD6 (já previsto)</td></tr>
+<tr><td>AT-57</td><td><b>O lábio do balão no material</b> da tab App; a onda da linha no dono da linha.</td><td><code>Balloon.uss</code>, <code>OnTapComposeRule.cs:384</code>, <code>WorldLineRule</code></td><td>no port do tema (AT-20)</td></tr>
+<tr><td>AT-58</td><td><b>Looks de navegação do cartão</b> (separadores, chips) vestem os estados de <code>TsChip</code>/<code>TsSegmented</code>.</td><td><code>Card/Runtime/Navigation/Screen/</code></td><td>ronda dos looks do cartão</td></tr>
+<tr><td>AT-59</td><td><b>Saem os 20 <code>family-*-glass</code></b> quando o cartão vestir o material da folha (ST-23, DC-10).</td><td><code>ThemeTableImport.UnityAdds</code></td><td>U-MD3b</td></tr>
+<tr><td>AT-60</td><td><b>Índice:</b> 5.2 «Media looks» e o visualizador do 4.6 passam a «Edit in 1.2.12 ›» (MD-31); a linha «Mini player» do 1.2.4 diz «built» (o <code>TsMini</code> existe).</td><td><code>EditorIndex.json</code> (Arquiteto)</td><td>próxima edição do índice</td></tr>
+</table>
+
+<h3>A · Decisões a confirmar</h3>
+<ul>
+<li>Open row sobe inteira para 1.2.4 (AT-48) → <b>Recomendado: sim</b>: as Definições são o 2.º cliente; subir só o «expand» deixava duas linhas iguais com dois donos.</li>
+<li>Guarda do «escolhido» (AT-46) → <b>Recomendado: sim</b>, com lista de exceções que só desce, como a do ratchet da Lab.</li>
+<li>Moldura da câmara no <code>TsShowFrame</code> (AT-50) → <b>Recomendado: sim</b>, look próprio «Scan»; o aspeto de hoje (tinta sobre o véu) fica.</li>
+</ul>
+
+<h2>B · Ordem das tabs do Editor</h2>
+<ul>
+<li><b>A regra:</b> esqueletos e tokens primeiro (a app, os marcadores, o desenho do cartão) → o conteúdo (lugares) → o que atravessa os lugares (experiências, guia, biblioteca) → palavras → publicar.</li>
+<li><b>O fluxo de um autor:</b> monta o aspeto da app → como os marcadores se mostram e o que o toque abre → como cada cartão se desenha → enche os lugares → junta percursos e jogos → o guia conta a visita → confere a média → traduz → publica.</li>
+<li><b>Custo real:</b> os ids das tabs e dos nós já são nomes (<code>card</code>, <code>app.design-system.ui-components</code>); o número é etiqueta. Mas ~45 sítios no código chamam um nó pelo número (<code>EditorIndex.Find</code> aceita id ou número): <code>MediaKitRows</code> 7, <code>WorldRows</code> 5, <code>GuideRegistrations</code> 3, <code>EffectKinds</code> 2, <code>WallTimeRegistrations</code> 2, + ~25 numa fixture de teste.</li>
+</ul>
+<div class="opt r"><b>Opção A · a tua proposta</b> <span class="rec">RECOMENDADO</span>
+<div class="tree">0 Editor tools
+1 App                     ▸  (sem mudança)
+2 Marker Config           ▸  (sem mudança)
+<span class="chg">3 Detail Card             ▸  (era 4)</span>
+<span class="chg">4 Places                  ▸  (era 3)</span>
+<span class="chg">5 Experiences             ▸  (era 6)</span>
+<span class="chg">6 Guide                   ▸  (era 7)</span>
+<span class="chg">7 Library                 ▸  (era 5)</span>
+8 Languages &amp; Terms      ▸
+9 Publish                 ▸</div>
+<ul><li>O desenho do cartão antes dos lugares: o autor desenha o molde uma vez e depois enche-o.</li>
+<li>A Biblioteca é um registo que se visita a partir dos usos (3.3.4 «Open in 5.1 ›»); no fim do conteúdo não atrasa ninguém.</li></ul></div>
+<div class="opt"><b>Opção B · Biblioteca antes dos lugares</b> (1 App · 2 Marker Config · 3 Detail Card · 4 Library · 5 Places · 6 Experiences · 7 Guide · 8 · 9)
+<ul><li>Lógica «os ficheiros antes de os usar», como a janela Project do Unity.</li><li>Porque não: a média junta-se sobretudo dentro de cada lugar (3.3.4); pôr um registo grande antes dos lugares empurra o conteúdo principal para a 5.ª tab.</li></ul></div>
+<div class="opt"><b>Opção C · Cartão antes dos marcadores</b> (1 App · 2 Detail Card · 3 Marker Config · 4 Places …)
+<ul><li>O cartão é o maior esqueleto.</li><li>Porque não: o visitante vai do marcador ao toque e só depois ao cartão; a ordem das tabs segue esse caminho.</li></ul></div>
+
+<h3>B · Como renumerar <span class="rec">RECOMENDADO</span></h3>
+<ol>
+<li><b>Código pelo id</b> (Unity, pequeno, U-AT2): os ~45 sítios passam de <code>"4.9"</code> a <code>"card.on-the-wall"</code>; o número só serve à caixa de procura do Editor; guarda: nenhum número de nó em código.</li>
+<li><b>Índice</b> (Arquiteto): troca a ordem das tabs e os campos <code>number</code> em <code>EditorIndex.json</code>; <code>render_index.py</code> regenera o <code>EDITOR_INDEX.md</code> §4; a Lab troca as casas <code>node:"x.y"</code> (40) pelo id na mesma ronda.</li>
+<li><b>Docs:</b> as decisões e os planos ficam como estão (~230 menções nas decisões, ~700 nos planos); uma linha em <code>decisions/editor.md</code> dá a correspondência; as linhas novas usam os números novos.</li>
+<li>Analisada: renumerar tudo à mão. Porque não: mais de mil menções, quase todas em registos que não mudam de sentido.</li>
+</ol>
+
+<h3>B · Decisões a confirmar</h3>
+<ul>
+<li>Ordem das tabs → <b>Recomendado: A</b> (a tua proposta).</li>
+<li>Como renumerar → <b>Recomendado: código pelo id primeiro, depois a troca no índice</b>; docs antigos com uma linha de correspondência.</li>
+</ul>
+
+<h2>C · Antes de criar uma peça · a lista de cada líder</h2>
+<ol>
+<li><b>Dizer o trabalho em palavras simples</b> (o que faz ao visitante), não com a palavra do domínio.</li>
+<li><b>Procurar na tab App:</b> <code>ctx.py --find</code> com 2 maneiras de dizer + grep em <code>Services/Runtime/Ui/</code>; as linhas 1.2.1-1.2.12 do <code>EditorIndex.json</code>; <code>decisions/app-tab.md</code> e a tabela A desta página.</li>
+<li><b>Existe → «existe: &lt;dono&gt;»:</b> usa-se como está. Um aspeto melhor = uma opção desse elemento, para ti decidires. Nunca uma classe local que pinte o seu estado, chevron, fade, vidro ou cantos.</li>
+<li><b>Não existe → «nada encontrado: &lt;pesquisas&gt;»:</b> propõe-se como peça da tab App (nó 1.2.x, dono <code>Services/Runtime/Ui/&lt;Família&gt;</code>, tamanhos no seu <code>*Tokens.uss</code>) com todos os clientes listados (<code>00</code> §6); tu decides.</li>
+<li><b>2.º cliente de uma peça de domínio</b> (ex.: a Open row) → sobe para a tab App; nunca se copia.</li>
+<li><b>Antes de construir:</b> sem cor, tamanho ou duração literal; sem <code>--on/--current</code> locais; chevron = <code>TsChevron</code>; fade = <code>FadePainter</code>; toque ≥ 44 pt.</li>
+</ol>
+
+<h2>No Editor</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>A ordem das tabs muda (B); nenhuma linha muda de casa, além de três correções do índice.</li>
+<li>1.2.4 ganha «Open row»; a 4.6 fica com a referência «Edit in 1.2.4 ›».</li>
+<li>5.2 «Media looks» e o visualizador do 4.6 passam a referências para 1.2.12 (MD-31).</li>
+</ul>
+<h3>Estrutura recomendada da tab</h3>
+<div class="tree">1 App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+      ▸ 1.2.1 Tokens   ▸ 1.2.3 Elements
+      ▾ 1.2.4 Components
+          … Sub-row · Navigation bar · Avatar button · Read-along · Show frame · Demo hand · Panel bar · Item bar · Chevron · Point marker · Countdown pill · Mini player · Text field and search box · Segmented
+          <span class="new">Open row  (Kind: Page · Expand · Look: plain · nudge · shine)</span>
+      ▸ 1.2.7 Panels  ▸ 1.2.9 Effect defaults  ▸ 1.2.8 Page templates  ▸ 1.2.10 Materials  ▸ 1.2.5 Effects  ▸ 1.2.11 In the world  ▸ 1.2.12 Media kit
+  ▸ 1.3 Screens  ▸ 1.4 … 1.9
+3 Detail Card  ▸ 4.6 Card Controls › <span class="chg">Open Row → «Edit in 1.2.4 ›»</span>
+7 Library      ▸ <span class="chg">5.2 Media looks → «Edit in 1.2.12 ›»</span></div>
+
+<h2>Na estrutura do código</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Nada se cria do zero: cada bloco move uma cópia para o dono que já existe em <code>Services/Runtime/Ui/</code>.</li>
+<li>Única peça que muda de pasta: <code>OpenRowView</code> (Card) → <code>TsOpenRow</code> (<code>Ui/Lists/</code>).</li>
+<li>Três guardas novas, todas com listas de exceções que só descem: «escolhido» local (AT-46), tokens em todas as folhas (AT-51), número de nó em código (B).</li>
+</ul>
+<h3>Estrutura de pastas</h3>
+<div class="tree">TileStories/Assets/Framework/
+  ▸ AppShell/ … Onboarding/Screen/<span class="chg">ScanFrameView.cs, Camera.uss</span>   (AT-50)
+  ▾ Card/Runtime/
+      ▾ Elements/  <span class="old">OpenRowView.cs</span> · <span class="chg">Components.uss</span> · <span class="chg">MediaFrame.cs</span>   (AT-48, 49, 53, 56)
+      ▸ Blocks/ (Community, Guides, Media, Play, Visit: <span class="chg">.uss</span>)  ▸ Navigation/Screen/ <span class="chg">*NavView</span>  ▸ Sheet/Screen/ <span class="chg">CardFlowHeader, PoiCardSheetView</span>
+  ▸ Guide/Runtime/Tour/Screen/ <span class="chg">GuideCardStrip, GuideMiniFace, GuideOptionsSheet</span>   (AT-47)
+  ▸ Media/Runtime/Page/ <span class="chg">MediaPage.uss, TimeRows.cs</span>   (AT-46, 55)
+  ▾ Services/Runtime/Ui/Components/
+      ▸ Buttons/ <span class="chg">ButtonStates</span>  ▸ Chips/  ▸ Controls/  ▸ Fields/
+      ▾ Lists/  TsListRow.cs · <span class="new">TsOpenRow.cs</span> · <span class="new">OpenRowTokens.uss</span>
+      ▸ Mini/ <span class="chg">TsMini, MiniRule</span>  ▸ Nav/ <span class="chg">SubRowView</span>  ▸ Page/ TsChevron · <span class="chg">PageTopBar</span>  ▸ Show/ <span class="chg">TsShowFrame</span>
+  ▸ Services/Tests/EditMode/ <span class="chg">ThemeTokenGuardTests</span> · <span class="new">LocalStateGuardTests</span> · <span class="new">NodeNumberGuardTests</span></div>
+
+<h2>Nos dados</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>Framework: os tokens de tamanho dos elementos saem de <code>Components.uss</code> para o seu <code>*Tokens.uss</code>; o tema não muda.</li>
+<li>App / parede / visitante: nada muda. A Open row lê as suas palavras do bloco (como hoje), senão as da framework.</li>
+<li>Índice: <code>EditorIndex.json</code> muda a ordem das tabs e os <code>number</code>; os ids não mudam.</li>
+</ul>
+<h3>Estrutura dos dados</h3>
+<div class="tree">Assets/Framework/
+  ▸ PoiEditor/<span class="chg">EditorIndex.json</span> › tabs[] (ordem), tabs[].number, nodes[].number
+  ▸ Services/Runtime/Resources/TileStories/Themes/Theme.default.asset   (sem mudança)
+Assets/Apps/   (sem mudança)</div>
+
+<h2>O que construir (Lab) · Caminho Unity</h2>
+<ul>
+<li><b>Lab:</b> as casas <code>node:"x.y"</code> passam ao id (com a troca do índice); <code>openRow</code> muda de família «card» para a tab App.</li>
+<li><b>Unity:</b> U-AT2 (motor: AT-46 guarda, AT-49, AT-51, AT-54, código pelo id) → os outros blocos nas filas dos domínios, tabela A.5.</li>
+<li>Depois de aprovado, atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e <code>plans/APP_tab_plano.md</code> (a tabela «Duplicações»).</li>
+</ul>
+</section>
+</main></body></html>

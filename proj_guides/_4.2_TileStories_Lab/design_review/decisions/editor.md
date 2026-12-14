@@ -14,6 +14,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] ED-09 · Sem botão por campo; texto guia por elemento; contagem de cliques · decidido (página) · memória (editor-*); DEC:279 · —
 - [ ] ED-10 · Um separador de 1.2 com um só nó (Materials, Effects, Templates) abre-o sozinho (Aurora a 3 cliques) · decidido (página) · V7h0 ponto aberto (V7h1); DEC:359 · —
 - [ ] ED-11 · A tab 1 App edita `Apps/AppData/` (partilhada por todas as paredes), as outras a parede aberta; override vazio = «da App: <valor>» · rec. · DA1 → `data-homes.md` DH-14 · —
+- [ ] ED-12 · Ordem das tabs = proposta dele: 1 App · 2 Marker Config · 3 Detail Card · 4 Places · 5 Experiences · 6 Guide · 7 Library · 8 Languages & Terms · 9 Publish (esqueletos → conteúdo → o que atravessa → palavras → publicar); B (Library antes de Places) e C (Detail Card antes de Marker Config) analisadas · rec. · AT1 · editor/tree.js
+- [ ] ED-13 · O código chama os nós pelo id (`card.on-the-wall`), nunca pelo número (~45 sítios hoje: MediaKitRows, WorldRows, GuideRegistrations, EffectKinds, WallTimeRegistrations, fixtures); o número é só etiqueta e caixa de procura; guarda nova · rec. · AT1 · PoiEditor/Editor/Shell/EditorIndex.cs
+- [ ] ED-14 · Renumerar: troca da ordem e dos `number` em EditorIndex.json (Arquiteto) + EDITOR_INDEX.md regenerado + casas `node:` da Lab pelo id; decisões e planos antigos ficam com os números antigos; correspondência: 3→4 Places, 4→3 Detail Card, 5→7 Library, 6→5 Experiences, 7→6 Guide · rec. · AT1 · —
+- [ ] ED-15 · Antes de criar qualquer peça, o líder corre a lista da AT1 §C (procurar na tab App; «existe: <dono>» ou «nada encontrado: <pesquisas>»; 2.º cliente sobe, nunca se copia; sem estados, chevrons, fades ou cantos locais) · rec. · AT1 · —
+- [ ] ED-16 · Open row: a casa passa de 4.6 para 1.2.4 (AT-48); 4.6 fica com a referência · proposta de índice · rec. · AT1 · —
+- [ ] ED-17 · Índice: 5.2 e o visualizador do 4.6 → referências para 1.2.12 (MD-31, AT-60) · proposta de índice · rec. · AT1 · —
 
 ## Rejeitado / substituído
 
