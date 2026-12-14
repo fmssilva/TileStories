@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-FX3 · Data + Editor · Unity fix round (EditMode reds after PW1 / Média / eras)`
-Goal: the reds listed in `proj_guides/domains/_todo_geral.md` «Reds found by U-TI-ERA's EditMode run» — find each cause by `git log`/`git show` (no checkout), fix at its owner: a stale expectation vs a decision → fix the test and quote the decision; a real regression → fix the code. Plus the «Eras» heading under 8.2 (same todo). Replaces: nothing.
-Packet: none. Decisions: the lines each test quotes; PW1 notes in `_todo_geral.md`.
-Look reference: Editor 8.2 print, both themes (heading only).
-TEST PLAN: DefaultsPinnedTests, EditorPartRegistryTests, WallDataBakeTests, WallDataStoreTests, EraTermRowsTests + grep neighbours. Stop when: all green with the cause per test. Out: anything else.
-Model: Opus. Report extras: cause + commit per red.
-
 ### `U-MD9a · Média · Unity block (Animate engine)`
 Goal: `plans/U-MD/U-MD9a_go.md` exactly as written (AnimateSetSource, AnimateGroupRule, OverTheWallRule, the `animate` card family at order 32, kit rows; animations reuse the Wall Life looks and uses, MD-328). Build on what U-MD7a/7b/8b left (Media/Runtime/Playback, AnimationOverlay). Replaces: per the go-plan.
 Packet: `plans/U-MD/U-MD9a_go.md` + `U-MD9.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..620 read.
 Look reference: none (engine); Editor rows printed in both themes (`editor-rows`).
 TEST PLAN: per go-plan. Stop when: its stop condition. Out: Animate skin (U-MD9b, after U-MD4b).
 Model: Sonnet. Report extras: Wall Life pieces reused (names), new MD lines.
+
+### `U-MD2b · Média · Unity block (App tab controls skin)`
+Goal: `plans/U-MD/U-MD2b_go.md` exactly as written (MD-598/608 scope; TsAnimatedIcon, TsCountdownPill, CelebrateEffect, TsPictureLink's other forms). Build on U-MD6b/7b/8b. Replaces: per the go-plan.
+Packet: `plans/U-MD/U-MD2b_go.md` + `U-MD2.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..623 read.
+Look reference: `proj_guides/domains/media/screens/screens.json` per the go-plan; `tools/sheet.py` + diff list per screen. No look adaptation. The «Selected ✓» state (MD-607) waits for the developer: use the existing look as stand-in and list it as "awaiting developer"; build nothing new for it.
+TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: U-MD3b, Animate family.
+Model: Opus. Report extras: sheets' paths and each diff-list verdict.
 
