@@ -122,17 +122,17 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `U-MD9a · Média · Unity block (Animate engine)`
-Goal: `plans/U-MD/U-MD9a_go.md` exactly as written (AnimateSetSource, AnimateGroupRule, OverTheWallRule, the `animate` card family at order 32, kit rows; animations reuse the Wall Life looks and uses, MD-328). Build on what U-MD7a/7b/8b left (Media/Runtime/Playback, AnimationOverlay). Replaces: per the go-plan.
-Packet: `plans/U-MD/U-MD9a_go.md` + `U-MD9.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..620 read.
-Look reference: none (engine); Editor rows printed in both themes (`editor-rows`).
-TEST PLAN: per go-plan. Stop when: its stop condition. Out: Animate skin (U-MD9b, after U-MD4b).
-Model: Sonnet. Report extras: Wall Life pieces reused (names), new MD lines.
-
 ### `U-MD2b · Média · Unity block (App tab controls skin)`
 Goal: `plans/U-MD/U-MD2b_go.md` exactly as written (MD-598/608 scope; TsAnimatedIcon, TsCountdownPill, CelebrateEffect, TsPictureLink's other forms). Build on U-MD6b/7b/8b. Replaces: per the go-plan.
 Packet: `plans/U-MD/U-MD2b_go.md` + `U-MD2.md` + `_ledger.md` + `domains/media/_todo.md`. Decisions: every ID the go-plan quotes, ticked; MD-597..623 read.
 Look reference: `proj_guides/domains/media/screens/screens.json` per the go-plan; `tools/sheet.py` + diff list per screen. No look adaptation. The «Selected ✓» state (MD-607) waits for the developer: use the existing look as stand-in and list it as "awaiting developer"; build nothing new for it.
 TEST PLAN: per go-plan. Stop when: its stop condition + every sheet judged. Out: U-MD3b, Animate family.
 Model: Opus. Report extras: sheets' paths and each diff-list verdict.
+
+### `U-FX4 · Card + data · Unity fix round (nav bar at rest, frozen texts)`
+Goal: two reds on HEAD, cause by `git log`/`git show` (no checkout), fixed at the owner: (1) `PoiCardNavBarSceneTests.TheDefaultBar_FloatsAtTheBottom_SolidRaisedFilled_OnThePageAtRest_TheHerosWordsClearOfIt` («Bar.Drawing.OverHero» True; suspects U-DC27 DC-324 taller hero, U-FX2 DC-327) — judge against the mockup prints dc-* (a stale test vs a decision → fix the test and quote it; a real look regression → fix the code); (2) `LivingRoomTextsFreezeTests` (lamp.json block_54, painting.json blocks 1/2/6 changed by U-DC23/24 + the media move) → reconcile `livingroom_texts_v1.json` with the decisions that changed the texts. Replaces: nothing.
+Packet: none. Decisions: `detail-card.md` DC-300..327, the lines the tests quote; `domains/_todo_geral.md`.
+Look reference: `proj_guides/domains/detail-card/screens/` (the dc print the test's state matches); sheet + diff list.
+TEST PLAN: the 2 fixtures + PoiCardSectionsSceneTests, PoiCardPageChromeSceneTests (grep). Stop when: both green with the cause named. Out: anything else.
+Model: Opus. Report extras: cause + commit per red.
 
