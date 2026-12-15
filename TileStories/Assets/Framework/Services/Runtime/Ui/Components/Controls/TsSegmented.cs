@@ -34,6 +34,10 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            // - the track's relief (AT-132): TsVolume of --ts-track-*, nothing drawn while the theme has none
+            var trackVolume = new TsVolume { name = "track-volume" };
+            trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
+            Add(trackVolume);
             for (int i = 0; i < words.Count; i++) AddSegment(words[i], counts != null && i < counts.Count ? counts[i] : -1);
             Selected = selected;
             Size = "regular";

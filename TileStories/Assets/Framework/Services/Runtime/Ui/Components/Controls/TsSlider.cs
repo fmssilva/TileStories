@@ -36,8 +36,14 @@ namespace TileStories.Services
             var knob = new VisualElement { name = "knob", pickingMode = PickingMode.Ignore };
             knob.AddToClassList(Block + "__knob");
             knob.Add(TsParts.Frame());
+            knob.Add(new TsVolume { name = "knob-volume" });
             _slider.Q(className: Slider.draggerUssClassName)?.Add(knob);
-            _slider.Q(className: Slider.trackerUssClassName)?.Insert(0, TsParts.Frame());
+            var tracker = _slider.Q(className: Slider.trackerUssClassName);
+            tracker?.Insert(0, TsParts.Frame());
+            // - the track's and the knob's relief (AT-132): TsVolume of --ts-track-* / --ts-knob-*, nothing drawn while the theme has none
+            var trackVolume = new TsVolume { name = "track-volume" };
+            trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
+            tracker?.Insert(1, trackVolume);
             _slider.RegisterValueChangedCallback(e => ShowValue());
             Add(_slider);
             _valueText = valueText;

@@ -19,7 +19,12 @@ namespace TileStories.Services
             knob.AddToClassList(Block + "__knob");
             var track = this.Q(className: checkmarkUssClassName)?.parent ?? this;
             track.Insert(0, TsParts.Frame());
+            // - the track's and the knob's relief (AT-132): TsVolume of --ts-track-* / --ts-knob-*, nothing drawn while the theme has none
+            var trackVolume = new TsVolume { name = "track-volume" };
+            trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
+            track.Insert(1, trackVolume);
             knob.Add(TsParts.Frame());
+            knob.Add(new TsVolume { name = "knob-volume" });
             track.Add(knob);
             SetValueWithoutNotify(on);
         }

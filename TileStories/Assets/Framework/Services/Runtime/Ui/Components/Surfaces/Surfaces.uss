@@ -55,6 +55,9 @@
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume, .ts-glass-vol .ts-chip--over-media > .ts-volume,
 .ts-glass-vol .ts-pointer > .ts-volume, .ts-glass-vol .ts-message--toast > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-panelbar__slot > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }
+/* Playful's glass and stage panels wear the «glass» volume too (AT-135): Playful sets no --ts-glass-volume / --ts-glass-drop today, so
+   nothing is drawn until a look sets one (the hand lip only widens the frame's bounds; it cannot deepen a panel) */
+.ts-style-balloons .ts-panel--glass > .ts-volume, .ts-style-balloons .ts-panel--stage > .ts-volume { display: flex; --vol: "glass"; }
 .ts-style-balloons .ts-volume, .ts-glass-vol .ts-panel--nested > .ts-volume, .ts-glass-vol .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume { display: none; }
 
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */

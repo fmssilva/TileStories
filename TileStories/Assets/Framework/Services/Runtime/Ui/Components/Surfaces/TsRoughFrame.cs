@@ -220,11 +220,17 @@ namespace TileStories.Services
             return spec;
         }
 
+        // A paint-only sibling added later (the controls' relief hooks, AT-132) carries this class and does not move its neighbours' seeds
+        public const string SeedSkip = "ts-seed-skip";
+
         private int AutoSeed()
         {
             var part = parent;
             if (part == null) return 0;
             int at = part.parent?.IndexOf(part) ?? 0;
+            int skipped = 0;
+            for (int i = 0; i < at; i++) if (part.parent[i].ClassListContains(SeedSkip)) skipped++;
+            at -= skipped;
             foreach (string c in part.GetClasses()) return Math.Max(0, at) + c.Length % 7;
             return Math.Max(0, at);
         }
