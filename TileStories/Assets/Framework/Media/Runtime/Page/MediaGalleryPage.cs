@@ -11,7 +11,7 @@ namespace TileStories.Media
 {
     // Media's gallery page (MD-107: one page, two places; md-01 on the screen, U-MD4b part 1): the place's media as one grid under the
     // family's overline ("MEDIA", MD-567: no path line at the gallery level) and the top line (MD-168/184/480): the Segmented
-    // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = U-MD5b's view, until then Coming soon, MD-489)
+    // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = MediaTimelineView, U-MD5b; Coming soon with no lanes)
     // and the Field-button at the right, the size of its words (GalleryFilterRule.Summary: "All" and the count, a kind's word and count, the
     // period's words; chosen = !IsAll; open = the panel shows). The Field opens the one filter panel (GalleryFilterBar, MD-481): the
     // top line becomes its head, the App tab's solid panel round both (MD-686). A pick filters through MediaService.Filter (the list the item page keeps,
@@ -59,6 +59,9 @@ namespace TileStories.Media
         public GalleryFilterBar Filters { get; }
         public VisualElement Grid { get; }
         public VisualElement Soon { get; }
+        // The Timeline view (md-11): its lanes in the page's one scroll, its now line over it; the now lane's tiles are the grid's (3 a row)
+        public MediaTimelineView Timeline { get; }
+        public const int LaneColumns = 3;
         public IReadOnlyList<MediaTileView> Tiles => _tiles;
         public int Columns { get; private set; } = 2;
         public bool FiltersOpen { get; private set; }
@@ -68,12 +71,13 @@ namespace TileStories.Media
         private readonly IMediaSource _files;
         private readonly Func<TimeRule> _time;
         private readonly Func<TimeState> _clock;
+        private readonly HashSet<MediaTileView> _laneTiles = new();
         private readonly List<MediaTileView> _tiles = new();
         private readonly List<MediaTileView> _pool = new();
         private readonly List<string> _loaded = new();
         private readonly TsText _soonTitle, _soonLine;
 
-        public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock)
+        public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null)
         {
             _media = media;
             _files = files;
@@ -103,7 +107,7 @@ namespace TileStories.Media
             Line.AddToClassList(Block + "__line");
             Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { Size = "compact", name = "views" };
             Views.AddToClassList(Block + "__views");
-            Views.Picked += _ => ShowView();
+            Views.Picked += _ => Refresh();
             Field = new TsField("button") { Size = "compact", name = "field" };
             Field.AddToClassList(Block + "__field");
             Field.Clicked += () =>
@@ -135,6 +139,8 @@ namespace TileStories.Media
             Soon.Add(_soonTitle);
             Soon.Add(_soonLine);
             Scroll.Add(Soon);
+            Timeline = new MediaTimelineView(Scroll, Root, time, clock, sweeper, DrawLane);
+            Scroll.Add(Timeline.Timeline);
 
             Veil = new TsVeil { name = "veil" };
             Veil.AddToClassList(Block + "__veil");
@@ -170,6 +176,7 @@ namespace TileStories.Media
         public void Dispose()
         {
             if (_media != null) _media.Changed -= Refresh;
+            Timeline.Dispose();
             ClearTiles();
             Root.RemoveFromHierarchy();
         }
@@ -191,7 +198,18 @@ namespace TileStories.Media
             Field.Chosen = !GalleryFilterRule.IsAll(filter);
             Field.Open = FiltersOpen;
             if (FiltersOpen) DrawFilters(set, filter, time, records.Count);
-            DrawGrid(records);
+            Seat();
+            if (TimelineShown)
+            {
+                ClearTiles();
+                Grid.Clear();
+                Timeline.Show(set, records, _reduceMotion);
+            }
+            else
+            {
+                Timeline.Show(null, null, _reduceMotion);
+                DrawGrid(records);
+            }
             ShowView();
         }
 
@@ -290,11 +308,12 @@ namespace TileStories.Media
                 DrawFilters(_media.Set, _media.State.Filter ?? new GalleryFilter(), _time?.Invoke(), _media.State.List.Count);
         }
 
-        // The line and the filters where the bar is (the page's top, or pinned): inside the panel while open, the line bare while closed
+        // The line and the filters where the bar is (the page's top, or pinned): inside the panel while open or on the timeline (md-11's
+        // plate), the line bare while closed on the grid (md-01)
         private void Seat()
         {
             var host = Bar == GalleryBar.Open ? Top : Pinned;
-            if (FiltersOpen)
+            if (FiltersOpen || TimelineShown)
             {
                 Panel.Add(Line);
                 Panel.Add(Filters.Root);
@@ -363,8 +382,9 @@ namespace TileStories.Media
 
         private void ShowView()
         {
-            bool soon = TimelineShown;
-            Grid.style.display = soon ? DisplayStyle.None : DisplayStyle.Flex;
+            bool timeline = TimelineShown, soon = timeline && Timeline.Lanes.Count == 0;
+            Grid.style.display = timeline ? DisplayStyle.None : DisplayStyle.Flex;
+            Timeline.Shown = timeline && !soon;
             Soon.style.display = soon ? DisplayStyle.Flex : DisplayStyle.None;
             _soonTitle.text = AppWords.Get("md_gal_soon");
             _soonLine.text = string.Format(AppWords.Get("md_gal_soon_line"), _media?.State.List.Count ?? 0);
@@ -374,13 +394,29 @@ namespace TileStories.Media
         {
             ClearTiles();
             Grid.Clear();
-            var shapes = GalleryTileRule.Shapes(records.Select(MediaKindsRule.KindOf).ToList(), Columns, GridLayout.Grid);
-            bool markOnly = GridDensityRule.MarkOnly(Columns);
-            foreach (var row in GalleryTileRule.Rows(shapes, Columns))
+            DrawRows(Grid, records, Columns);
+            StartMotions();
+        }
+
+        // The now lane's tiles (MediaTimelineView): the grid's rows at LaneColumns, the lane's tiles only
+        private void DrawLane(VisualElement into, List<MediaRecord> records)
+        {
+            ClearTiles();
+            DrawRows(into, records, LaneColumns);
+            foreach (var tile in _tiles) _laneTiles.Add(tile);
+            if (into.childCount > 0) into[into.childCount - 1].AddToClassList(Block + "__row--last");
+            if (_media != null && _media.IsOpen) StartMotions();
+        }
+
+        private void DrawRows(VisualElement host, List<MediaRecord> records, int columns)
+        {
+            var shapes = GalleryTileRule.Shapes(records.Select(MediaKindsRule.KindOf).ToList(), columns, GridLayout.Grid);
+            bool markOnly = GridDensityRule.MarkOnly(columns);
+            foreach (var row in GalleryTileRule.Rows(shapes, columns))
             {
                 var line = new VisualElement { pickingMode = PickingMode.Ignore };
                 line.AddToClassList(Block + "__row");
-                Grid.Add(line);
+                host.Add(line);
                 VisualElement into = line;
                 for (int n = 0; n < row.Count; n++)
                 {
@@ -395,14 +431,13 @@ namespace TileStories.Media
                     if (into.childCount > 0) tile.Root.AddToClassList(Block + "__tile--next");
                     into.Add(tile.Root);
                 }
-                for (int pad = row.Count; shapes[row[0]] == TileShape.Square && pad < Columns; pad++)
+                for (int pad = row.Count; shapes[row[0]] == TileShape.Square && pad < columns; pad++)
                 {
                     var hole = new VisualElement { pickingMode = PickingMode.Ignore };
                     hole.AddToClassList(Block + "__hole");
                     line.Add(hole);
                 }
             }
-            StartMotions();
         }
 
         private MediaTileView Tile(MediaRecord record, TileShape shape, bool markOnly)
@@ -438,13 +473,13 @@ namespace TileStories.Media
             return tile;
         }
 
-        // A tile's height from its width (GalleryTileRule.Height); a tall tile and a wide row take theirs from the row
+        // A tile's height from its width (GalleryTileRule.Height, a lane tile LaneHeight); a tall tile and a wide row take theirs from the row
         private void Size(MediaTileView tile)
         {
             if (tile.TileShape == TileShape.Tall || tile.TileShape == TileShape.Wide) return;
             float width = tile.Root.layout.width;
             if (float.IsNaN(width) || width <= 0f) return;
-            float height = Mathf.Round(GalleryTileRule.Height(tile.TileShape, width, Columns));
+            float height = Mathf.Round(_laneTiles.Contains(tile) ? GalleryTileRule.LaneHeight(width) : GalleryTileRule.Height(tile.TileShape, width, Columns));
             if (Mathf.Abs(tile.Root.resolvedStyle.height - height) > 0.5f) tile.Root.style.height = height;
         }
 
@@ -491,6 +526,7 @@ namespace TileStories.Media
                 _pool.Add(tile);
             }
             _tiles.Clear();
+            _laneTiles.Clear();
             foreach (string path in _loaded) _files?.Release(path);
             _loaded.Clear();
         }

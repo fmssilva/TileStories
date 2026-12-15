@@ -164,7 +164,7 @@ namespace TileStories.Tests
             Assert.AreEqual(words, row.PeriodDots[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "dot words");
             Assert.AreEqual(words, row.Kinds[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "kind words");
             var volume = row.Periods.Q<TsVolume>();
-            Assert.AreEqual(("raised", DisplayStyle.Flex), (volume.Kind, volume.resolvedStyle.display), "the When block: the raised card");
+            Assert.AreEqual(("well", DisplayStyle.Flex), (volume.Kind, volume.resolvedStyle.display), "the When block: the raised well's own shadow (AT-108)");
             Assert.Greater(volume.LayerCount, 0, "its raised shadow drawn");
             yield return null;
         }

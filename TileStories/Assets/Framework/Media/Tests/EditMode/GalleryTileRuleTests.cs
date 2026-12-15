@@ -6,7 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // GalleryTileRule (MD-131, MD-282, MD-678): audio = one wide row at 1-3 columns, a square at 4+ and in the Strip; the first tile is
     // big at 2 columns; the first video that starts a row with two squares after it stands tall, the two stacked beside it (md-01; one
-    // tall video, then pairs, the author's order kept); every other tile a square; the rows from the shapes.
+    // tall video, then pairs, the author's order kept); every other tile a square; the rows from the shapes; a lane tile at md-11's 6:5.
     [Category("Media")]
     public class GalleryTileRuleTests
     {
@@ -57,6 +57,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("0|1|2|3", string.Join("|", cut.ConvertAll(r => string.Join(",", r))), "a tall tile takes only the squares after it");
             var four = GalleryTileRule.Rows(new[] { TileShape.Square, TileShape.Square, TileShape.Square, TileShape.Square, TileShape.Square }, 4);
             Assert.AreEqual("0,1,2,3|4", string.Join("|", four.ConvertAll(r => string.Join(",", r))));
+        }
+
+        [Test]
+        public void LaneHeight_IsMd11sSixToFive_LowerThanTheSquare()
+        {
+            Assert.AreEqual(73f, GalleryTileRule.LaneHeight(87f), 0.5f, "md-11: 87 x 73");
+            Assert.Less(GalleryTileRule.LaneHeight(100f), GalleryTileRule.Height(TileShape.Square, 100f, 3));
         }
     }
 }

@@ -3161,7 +3161,7 @@
 .ts-app.ts-theme-default .card-hero__title,
 .ts-app.ts-theme-default .card-facts__value,
 .ts-app.ts-theme-default .card-fun__paragraph,
-.ts-app.ts-theme-default .card-timeline__date,
+.ts-app.ts-theme-default .ts-timeline__date,
 .ts-app.ts-theme-default .poi-card-mini__title,
 .ts-app.ts-theme-default .card-rich__heading,
 .ts-app.ts-theme-default .card-story__title,

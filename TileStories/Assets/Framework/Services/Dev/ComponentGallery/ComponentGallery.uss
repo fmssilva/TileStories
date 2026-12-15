@@ -115,3 +115,8 @@
 /* the stages span the phone's whole width, as a dock does; only the titles keep the page's sides */
 .cg-sheet-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4) 0; }
 .cg-sheet-page .cg-section > .ts-type { margin-left: var(--ts-space-4); margin-right: var(--ts-space-4); }
+/* the Timeline page (TsTimeline): md-11's lanes in a scroll stage, three demo tiles in the now lane */
+.cg-tl-stage { height: var(--ts-drawer-max-width); overflow: hidden; }
+.cg-tl-scroll { flex-grow: 1; }
+.cg-tl-tiles { flex-direction: row; }
+.cg-tl-tile { flex-grow: 1; flex-basis: 0; height: var(--ts-thumb-size); margin: 0 var(--ts-space-1); background-color: var(--ts-surface-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }

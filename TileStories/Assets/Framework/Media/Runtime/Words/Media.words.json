@@ -618,6 +618,13 @@
       "where": "The Timeline's Coming soon line ({0} how many media the grid shows).",
       "cells": [{"key": "en", "value": "Meanwhile, the grid has all {0}."}, {"key": "pt", "value": "Entretanto, a grelha tem as {0}."}],
       "lab": []
+    },
+    {
+      "key": "md_tl_now",
+      "owner": "md:gallery",
+      "where": "The Timeline's now line tag: now and the now lane's date ({0} the date, md-11).",
+      "cells": [{"key": "en", "value": "now · {0}"}, {"key": "pt", "value": "agora · {0}"}],
+      "lab": []
     }
   ]
 }

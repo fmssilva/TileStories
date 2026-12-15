@@ -8,7 +8,8 @@ namespace TileStories.Media
     // square with its mark in the Strip and from MarkOnlyFrom columns up; every other tile is a square. Shapes: the whole list's shapes --
     // at 2 columns the first video that starts a row with two squares after it stands two tiles tall, the two stacked beside it (MD-678,
     // md-01; one tall video, then pairs; the author's order is kept). Rows: the grid's rows from the shapes, in order (a big or wide tile
-    // alone; a tall one with up to two squares beside it; squares by the columns). Height: a tile's height for its width.
+    // alone; a tall one with up to two squares beside it; squares by the columns). Height: a tile's height for its width;
+    // LaneHeight: a timeline lane's tile (md-11 at 3 columns 87 x 73, about 6:5, MD-696).
     public enum TileShape { Square, Big, Wide, Tall }
 
     public static class GalleryTileRule
@@ -16,6 +17,7 @@ namespace TileStories.Media
         // md-01 at 390 pt: the big tile 16:9, the squares at 2 columns 172 x 95; from 3 columns square
         public const float BigAspect = 0.5625f;
         public const float PairAspect = 0.55f;
+        public const float LaneAspect = 0.84f;
 
         public static TileShape Shape(string kind, int index, int columns, GridLayout layout)
         {
@@ -62,5 +64,7 @@ namespace TileStories.Media
 
         public static float Height(TileShape shape, float width, int columns) =>
             shape == TileShape.Big ? width * BigAspect : columns <= 2 ? width * PairAspect : width;
+
+        public static float LaneHeight(float width) => width * LaneAspect;
     }
 }

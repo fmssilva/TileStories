@@ -527,6 +527,9 @@ namespace TileStories.Tests
                 if (quake >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
                 yield return CardTestInput.Settle(0.6f);
                 yield return Print("filters_md22_quake_" + look);
+                if (Page.Filters.MomentStops.Count > 1) yield return Tap(Page.Filters.MomentStops[1]);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("filters_md22_moment_" + look);
                 Debug.Log("[U-MD4c] md-22 " + look + ": panel " + Page.Panel.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound
                     + " kinds " + string.Join(",", Page.Filters.KindKeys));
             }

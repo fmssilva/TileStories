@@ -5,5 +5,13 @@
   "file": "audio/guide_paco_en.mp3",
   "kind": "audio",
   "name": "Portugal, promotional audio",
-  "transcript": "audio/guide_paco_en.vtt"
+  "transcript": "audio/guide_paco_en.vtt",
+  "when": [
+    {
+      "axis": "years",
+      "stops": [
+        "y1500"
+      ]
+    }
+  ]
 }

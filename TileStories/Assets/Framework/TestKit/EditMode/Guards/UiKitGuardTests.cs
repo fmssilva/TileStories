@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
             // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 93, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11, -2 U-DC24 (the open rule on tokens)
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 90, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11, -2 U-DC24 (the open rule on tokens), -3 U-MD5b (the timeline's to TimelineTokens)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
@@ -31,6 +31,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 14,
             // - the media parts' own token sheet (MD-343: the time bar's touch band, clear gap, names, knob, mark)
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
+            // - the Timeline's own token sheet (MD-06, md-11: the events' dot, ring and cell, the lanes' ring column, the now line)
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 9,
             // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge)
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,

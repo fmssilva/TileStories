@@ -66,17 +66,12 @@
     /* The fun_fact postcard's tilt */
     --ts-postcard-tilt: -1.5deg;
 
-    /* Numbered markers (process_steps) and the line that joins steps / timeline events */
+    /* Numbered markers (process_steps) and the line that joins steps */
     --ts-step-number: 32px;
     --ts-rail-width: 2px;
 
     /* A colour sample (swatches) */
     --ts-swatch-size: 44px;
-
-    /* Timeline: an event's dot, the Now point's larger ring, one event's width in the horizontal look */
-    --ts-timeline-dot: 12px;
-    --ts-timeline-now: 16px;
-    --ts-timeline-cell: 160px;
 
     /* The bar (_3.3 P4.4a): its centred title keeps clear of the X and of settings at both ends (the inset + one touch target + a gap); its
        place and height are the floating chrome's (--ts-bar-top, --ts-bar-height) */

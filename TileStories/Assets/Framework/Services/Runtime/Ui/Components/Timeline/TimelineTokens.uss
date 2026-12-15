@@ -1,0 +1,23 @@
+/* The Timeline's sizes: lengths on the app, the plain numbers TsTimeline reads on its parts.
+   TsTimeline (MD-06, md-11): the events' dot, Now ring and narrowest cell (the Stories block's, moved from CardTokens), the lanes'
+   ring column, ring, rail, the now lane's room for its line, and the dashed now line's height on the scroll viewport. */
+
+.ts-app {
+    /* events: the 12 pt dot, the 16 pt Now ring, the 160 pt narrowest cell of the swipe strip, the 2 pt line between dots */
+    --ts-timeline-dot: 12px;
+    --ts-timeline-now: 16px;
+    --ts-timeline-cell: 160px;
+    --ts-timeline-rail: 2px;
+    /* lanes (md-11): a 34 pt ring column, its ring 11 pt under the lane's top (centred on a closed pill's line), the rail 16 pt in */
+    --ts-timeline-marker: 34px;
+    --ts-timeline-ring-top: 11px;
+    --ts-timeline-rail-left: 16px;
+    /* the now line's 20 pt tag, its words 11 pt bold; at 28 % of the scroll viewport's height (md-11: 300 pt down the phone's screen) */
+    --ts-timeline-tag: 20px;
+    --ts-timeline-tag-text: 11px;
+    --ts-timeline-now-at: 28%;
+}
+
+/* the dash, its gap and its width (6, 3, 2 pt) and the glide to a lane (ms; Reduce Motion jumps), read by TsTimeline */
+.ts-timeline { --ts-timeline-glide-ms: 360; }
+.ts-timeline__now-dash { --ts-timeline-dash-step: 6; --ts-timeline-dash-gap-step: 3; --ts-timeline-dash-width: 2; }

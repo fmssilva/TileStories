@@ -1,6 +1,6 @@
 /* Media's gallery page (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline, the top line (the Segmented and the Field-button at the
    right, no plate, MD-480), the one filter panel round the line while open (MD-481, MD-686: the App tab's solid panel), the grid's rows (the
-   big tile, a tall tile with its column of two, pairs, the audio's wide row; 8 pt apart) and Coming soon for the Timeline. Imported by
+   big tile, a tall tile with its column of two, pairs, the audio's wide row; 8 pt apart), the Timeline view and Coming soon (no lanes). Imported by
    the theme (TileStoriesTheme.tss). */
 
 .md-gallery {
@@ -74,6 +74,25 @@
 .md-gallery__hole {
     flex-grow: 1;
     flex-basis: 0;
+}
+
+/* the Timeline view (MediaTimelineView, md-11): TsTimeline under the top line; its now line over the page, inside the page's sides */
+.md-gallery__timeline {
+    margin-top: var(--ts-space-5);
+}
+
+/* the now lane's tiles (md-11): 12 pt apart, no room under the last row */
+.md-gallery__timeline .md-gallery__row > .md-gallery__tile--next {
+    margin-left: var(--ts-space-3);
+}
+
+.md-gallery__timeline .md-gallery__row--last {
+    margin-bottom: 0;
+}
+
+.md-gallery__now-line {
+    left: var(--ts-space-4);
+    right: var(--ts-space-4);
 }
 
 .md-gallery__soon {

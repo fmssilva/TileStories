@@ -37,7 +37,7 @@ namespace TileStories.AppShell
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
             if (card == null) return new Both(link, page);
             return new Both(link, new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => WallTimeHost.Of(session)?.State)));
+                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper)));
         }
 
         private sealed class Both : IDisposable
@@ -310,6 +310,7 @@ namespace TileStories.AppShell
         private readonly PoiCardHost _card;
         private readonly Func<TimeRule> _time;
         private readonly Func<TimeState> _clock;
+        private readonly Func<TimeSweepRunner> _sweeper;
         private PoiCardSheetView _hooked;
 
         public MediaGalleryPage Page { get; private set; }
@@ -318,12 +319,13 @@ namespace TileStories.AppShell
 
         public static void ResetStaticState() => Current = null;
 
-        public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock)
+        public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null)
         {
             _media = media;
             _card = card;
             _time = time;
             _clock = clock;
+            _sweeper = sweeper;
             Current = this;
             if (_media == null) return;
             _media.Opened += Show;
@@ -367,7 +369,7 @@ namespace TileStories.AppShell
                 sheet.Flow.Moved += CardMoved;
                 sheet.CloseRequested += CardClosed;
             }
-            Page = new MediaGalleryPage(_media, _card.Media, _time, _clock);
+            Page = new MediaGalleryPage(_media, _card.Media, _time, _clock, _sweeper);
             Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId);
             sheet.PageSlot.Add(Page.Root);
             sheet.ShowPage(true, BuiltInFamilies.Media);

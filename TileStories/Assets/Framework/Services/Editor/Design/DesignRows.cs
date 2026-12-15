@@ -314,6 +314,14 @@ namespace TileStories.Editor
             + DemoHandRule.ScrollMinMs / 1000f + "-" + DemoHandRule.ScrollMaxMs / 1000f + " s by its distance with a pill; " + DemoHandRule.BetweenS
             + " s between steps; Reduce Motion: the ring and the tap";
 
+        [EditorRow("app.design-system.ui-components.timeline")]
+        private static void DrawTimeline(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, TimelineLine());
+
+        // "Looks lanes . events; vertical . horizontal; only the lane under the now line opens; lanes = the wall's Years stops (3.1.4)"
+        public static string TimelineLine() =>
+            "Looks " + string.Join(" . ", TsTimeline.Looks) + "; " + string.Join(" . ", TsTimeline.Directions)
+            + "; only the lane under the dashed now line opens (its ring filled); lanes = the wall's Years stops (3.1.4); clients: Media, the Stories block (By date later)";
+
         // ---- 1.2.7 Panels ----
 
         [EditorRow("app.design-system.panels.cta")]

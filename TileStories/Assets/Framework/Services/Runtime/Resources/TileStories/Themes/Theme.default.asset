@@ -9726,7 +9726,7 @@ MonoBehaviour:
     - .card-hero__title
     - .card-facts__value
     - .card-fun__paragraph
-    - .card-timeline__date
+    - .ts-timeline__date
     - .poi-card-mini__title
     - .card-rich__heading
     - .card-story__title

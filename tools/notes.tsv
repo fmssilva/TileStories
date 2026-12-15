@@ -648,6 +648,7 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, to
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRule (stops, snap, SnapFree), DockHeightRule, DockHeadRule
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row and the Navigation bar (TsNavBar), its shape rules, its tokens and family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page	the page parts: head, Item bar, Chevron, Point marker, Empty, their tokens and USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Timeline	the Timeline (TsTimeline): Media's lanes and the Stories block's events, its tokens and USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)

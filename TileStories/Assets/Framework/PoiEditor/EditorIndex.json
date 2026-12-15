@@ -2631,6 +2631,16 @@
          "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
         },
         {
+         "id": "app.design-system.ui-components.timeline",
+         "name": "Timeline",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (U-MD5b)",
+         "help": "Read only: one timeline for Media, the Stories block and By date; its lanes are the wall's Years stops (3.1.4). Lanes: a rail with one ring per lane; a closed lane is one row (its date, its name and how many); only the lane under the dashed now line opens, with its media, its ring filled. Scrolling the lanes moves the wall's time; moving the time scrolls them (a glide, a jump under Reduce Motion). The Stories block draws its dated events with it, down the card or side by side.",
+         "unity": "TsTimeline + TimelineNowRule (Services/Ui/Components/Timeline, Rules/Timeline); clients MediaTimelineView, TimelineBlockView"
+        },
+        {
          "id": "app.design-system.ui-components.panel-bar",
          "name": "Panel bar",
          "kind": "passive",

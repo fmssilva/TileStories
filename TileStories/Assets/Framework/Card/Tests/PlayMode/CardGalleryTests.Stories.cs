@@ -33,7 +33,7 @@ namespace TileStories.Tests
                 Assert.Greater(timeline.Events[i].Box.worldBound.yMin, timeline.Events[i - 1].Box.worldBound.yMin, "down the card");
             Assert.IsNull(timeline.Track.parent, "vertical: no swipe track");
             var now = timeline.Events.Last();
-            Assert.IsTrue(now.IsNow && now.Box.ClassListContains("card-timeline__event--now"));
+            Assert.IsTrue(now.IsNow && now.Box.ClassListContains(TsTimeline.Block + "__event--now"), "MD-06: one Timeline element, two looks; the Stories events wear the kit's now mark");
             Assert.IsFalse(CardTestInput.IsShown(now.Title, timeline.Root), "Now has no title of its own");
             Assert.Greater(now.Dot.worldBound.width, timeline.Events[0].Dot.worldBound.width, "the Now point is the larger ring");
             Assert.AreEqual(Visibility.Hidden, now.Rail.resolvedStyle.visibility, "the line ends at Now");

@@ -18,8 +18,8 @@ namespace TileStories.Services
     // glow_underline, outline: 2 pt gaps, 22 pt dots, the chosen in accent and ~30 pt (MD-680), the moment in CTA gold), app picks or per
     // row; every dot sits in a cell the chosen's size, so the dates keep one line and the track runs through the dots' centres; the inner
     // line (four round corners, its up a Secondary TsChevron on the tab glass, centred on its accent top line; its stops = AddInnerDot, on
-    // their own track). The well is the When block
-    // (keys, dots, inner line; MD-148/166). Head (md-22, MD-481): the open filters' panel head, no long line nor chevron, its kinds round
+    // their own track; while it shows, the chosen moment's date wears a small up mark, md-22). The well is the When block
+    // (keys, dots, inner line; MD-148/166); the inner title in caps (md-22). Head (md-22, MD-481): the open filters' panel head, no long line nor chevron, its kinds round
     // discs over their words, the chosen ringed in accent with its check (ChosenKind), a CTA kind lit gold.
     [UxmlElement]
     public partial class SubRowView : VisualElement
@@ -186,16 +186,17 @@ namespace TileStories.Services
             var inner = Part("inner");
             TsParts.Volume(inner);
             inner.Add(Part("inner-rule"));
-            var head = new Label(title) { name = "inner-title", pickingMode = PickingMode.Ignore };
+            var head = new TsText(title, "eyebrow") { name = "inner-title", pickingMode = PickingMode.Ignore };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
             inner.Add(body);
-            var up = new TsChevron(TsChevron.Up, TsChevron.Secondary, () => { inner.style.display = DisplayStyle.None; closed?.Invoke(); }) { name = "inner-close" };
+            var up = new TsChevron(TsChevron.Up, TsChevron.Secondary, () => { inner.style.display = DisplayStyle.None; EnableInClassList(Block + "--inner", false); closed?.Invoke(); }) { name = "inner-close" };
             up.AddToClassList(Block + "__inner-close");
             inner.Add(up);
             _periods.Add(inner);
             EnableInClassList(Block + "--periods", true);
+            EnableInClassList(Block + "--inner", true);
             return body;
         }
 
@@ -222,7 +223,12 @@ namespace TileStories.Services
             stop.Add(cell);
             var label = new Label(words) { pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__stop-words");
-            stop.Add(label);
+            var line = Part("stop-line");
+            line.Add(label);
+            var mark = new TsIcon("up") { pickingMode = PickingMode.Ignore };
+            mark.AddToClassList(Block + "__stop-mark");
+            line.Add(mark);
+            stop.Add(line);
         }
 
         private static VisualElement Track()

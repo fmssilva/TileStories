@@ -44,6 +44,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.MediaControls: return ComponentGalleryMediaControls.Build(backdrop);
                 case ComponentGalleryHarness.Page.Sheet: return ComponentGallerySheet.Build(backdrop);
                 case ComponentGalleryHarness.Page.Globals: return Globals(backdrop);
+                case ComponentGalleryHarness.Page.Timeline: return ComponentGalleryTimeline.Build(backdrop);
                 default: return Kit();
             }
         }
