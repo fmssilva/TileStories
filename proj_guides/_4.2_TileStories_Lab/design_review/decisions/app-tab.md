@@ -115,3 +115,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-103 · One veil part (DC-155/286): `TsVeil` (Surfaces) on `--ts-veil-glass`, its clients take its tap; the path list, the gallery's Over panel, the voice recorder and the demo hand use it; a dim behind a question or a menu stays a scrim (`--ts-scrim`: the Dialog, the card's menu; listed). Arq 15 dez, provisional · U-AT3b · TsVeil, Surfaces.uss
 - [ ] AT-104 · Top bar «over a picture» only when the picture is really under the bar: a card page over the hero (the gallery in the page slot, md-22) puts the head on the Page surface. Arq 15 dez, provisional · U-AT3b · PoiCardSheetView, TopBarRule
 - AT-D1 · UiKitGuard NavTokens allowance 12→14 (two halo-room lengths, U-AT3a3) accepted.
+- [ ] AT-105 · Arq 15 dez, provisional · Kit outline button (`.ts-btn--outline`) = the mockups' hairline: ≈1 pt in `--ts-line` (md-04, md-22), not 2 px ink; fixed at the kit owner, so «Story order» and every outline pill match. Playful keeps its hand line (AT-96/E13).
+- [ ] AT-106 · Arq 15 dez, provisional · Kit pill widths (main/glass, size M) = the mockup's: padding measured on md-17 (≈20 px narrower), at the kit owner; «See the palace's 11» + «Back» fit one row on a 390 pt phone.
+- [ ] AT-107 · Arq 15 dez, provisional · The card header's «other place» disc stays plain (md-01, md-22 approved prints), not gold (AT2 drawing).
+- [ ] AT-108 · Arq 15 dez, provisional · The raised well («When») edge/shadow as md-22, at the TsPanel raised kind token.
