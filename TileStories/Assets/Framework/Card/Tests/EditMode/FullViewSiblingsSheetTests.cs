@@ -175,7 +175,7 @@ namespace TileStories.Editor.Tests
                 icons.Add(kind.IconKey);
                 Assert.AreEqual(DisplayStyle.Flex, takeover.ChipIcon(i).style.display.value, when + ": the icon is drawn");
                 Assert.IsTrue(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass), when + ": an icon chip");
-                Assert.AreEqual("", ((Button)takeover.Chips[i]).text, when + ": no number on it any more");
+                Assert.AreEqual(takeover.Chips[i].tooltip, ((TsChip)takeover.Chips[i]).Words, when + ": no number on it any more, its name (shown when current)");
                 // - the accessible name: the block's own heading where it has one, else the words its row shows
                 string heading = AuthoredHeading(block, language);
                 if (heading.Length > 0)
@@ -202,7 +202,7 @@ namespace TileStories.Editor.Tests
 
         // A takeover that is not a sibling set (the gallery's lightbox: pictures, not blocks of different kinds) keeps its page numbers
         [Test]
-        public void ALightboxOfPictures_KeepsItsPageNumbers_NoIconsNoWords()
+        public void ALightboxOfPictures_KeepsItsPageNumbers_NoIconsNoNames()
         {
             var wall = Shipped();
             var sheet = Sheet();
@@ -212,10 +212,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, takeover.Chips.childCount);
             for (int i = 0; i < 3; i++)
             {
-                Assert.AreEqual((i + 1).ToString(), ((Button)takeover.Chips[i]).text, "chip " + i + " is its number");
+                Assert.AreEqual((i + 1).ToString(), ((TsChip)takeover.Chips[i]).Words, "chip " + i + " is its number");
                 Assert.IsFalse(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass));
                 Assert.AreEqual(DisplayStyle.None, takeover.ChipIcon(i).style.display.value, "no icon");
-                Assert.AreEqual(DisplayStyle.None, takeover.ChipWords(i).style.display.value, "no words");
+                Assert.AreEqual(DisplayStyle.Flex, takeover.ChipWords(i).style.display.value, "its words are its number, no name");
             }
             sheet.Hide();
         }

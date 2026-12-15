@@ -2,12 +2,6 @@
    boxes. The veil dims the screen while a long path's middle is skipped; the label names that middle («Media › Gallery»), centred. */
 
 .ts-demo-hand__veil {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--ts-chrome-glass-hero);
     opacity: 0;
 }
 

@@ -46,7 +46,7 @@ namespace TileStories.Services
         public bool RippleShown => _rippleAt >= 0f;
         public bool PillShown { get; private set; }
         public Label PathLabel { get; }
-        public VisualElement Veil { get; }
+        public TsVeil Veil { get; }
 
         private Vector2 _trailFrom, _trailTo;
         private float _trailOpacity;
@@ -65,7 +65,7 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             style.position = Position.Absolute;
             style.left = 0; style.top = 0; style.right = 0; style.bottom = 0;
-            Veil = new VisualElement { pickingMode = PickingMode.Ignore };
+            Veil = new TsVeil { pickingMode = PickingMode.Ignore };
             Veil.AddToClassList(VeilClass);
             Add(Veil);
             PathLabel = new Label { pickingMode = PickingMode.Ignore };
@@ -188,7 +188,6 @@ namespace TileStories.Services
             PathLabel.style.opacity = opacity;
             Veil.style.opacity = opacity * 0.5f;
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
-            if (opacity > 0f && Veil.resolvedStyle.backgroundColor.a <= 0f) ReadColours();
         }
 
         // Everything off
@@ -219,7 +218,6 @@ namespace TileStories.Services
             if (theme.TryColour("--ts-chrome-glass-hero", out var edge)) _edge = edge;
             if (theme.TryColour("--ts-chrome-line-hero", out var line)) _line = line;
             if (theme.TryColour("--ts-glass-shadow", out var shadow)) _shadow = shadow;
-            Veil.style.backgroundColor = _edge;
             MarkDirtyRepaint();
         }
 

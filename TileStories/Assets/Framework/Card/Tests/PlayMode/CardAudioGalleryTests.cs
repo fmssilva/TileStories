@@ -95,7 +95,7 @@ namespace TileStories.Tests
             Assert.AreEqual(CardIcons.Shape.Play, view.PlayGlyph.Kind, "idle: the play shape");
             Assert.AreEqual("0:00 / 0:12", Words(view), "the clip's real length is known before it plays");
             Assert.AreEqual(0f, view.Scrubber.Fraction);
-            Assert.AreEqual("1x", view.SpeedChip.text);
+            Assert.AreEqual("1x", view.SpeedChip.Words);
             Assert.AreEqual(CardGalleryDefinitions.AudioTitle, view.Title.text);
             Assert.AreEqual("Play", view.PlayButton.tooltip, "the button's name comes from the card's texts");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.PlayButton.worldBound.width, view.PlayButton.worldBound.height), "a finger-sized button");
@@ -167,13 +167,13 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.SpeedChip.worldBound.width, view.SpeedChip.worldBound.height), "the chip is a finger-sized target");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(view.SpeedChip.resolvedStyle.color, CardTestInput.EffectiveBackground(view.SpeedChip)), UIAccessibility.MinRatioNormalText, "chip contrast");
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.SpeedChip.worldBound.width, view.SpeedChip.worldBound.height + 2f * view.SpeedChip.Slop), "the chip is a finger-sized target (the kit chip's hit strip, AT-54)");
+            Assert.GreaterOrEqual(CardTestInput.Contrast(view.SpeedChip.Q<Label>(className: TsChip.Block + "__words").resolvedStyle.color, CardTestInput.EffectiveBackground(view.SpeedChip)), UIAccessibility.MinRatioNormalText, "chip contrast");
             yield return Tap(view.PlayButton);
             foreach (var (label, speed) in new[] { ("1.25x", 1.25f), ("1.5x", 1.5f), ("0.75x", 0.75f), ("1x", 1f) })
             {
                 yield return Tap(view.SpeedChip);
-                Assert.AreEqual(label, view.SpeedChip.text, "the next speed of the Narration list");
+                Assert.AreEqual(label, view.SpeedChip.Words, "the next speed of the Narration list");
                 Assert.AreEqual(speed, Output.Speed, "the device plays at it");
                 Assert.AreEqual(speed, Audio.Speed);
             }
@@ -193,8 +193,8 @@ namespace TileStories.Tests
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
             Assert.AreEqual(DisplayStyle.Flex, view.CaptionsButton.style.display.value, "a captions file: the switch is there");
-            Assert.AreEqual("Captions", view.CaptionsButton.text);
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.CaptionsButton.worldBound.width, view.CaptionsButton.worldBound.height));
+            Assert.AreEqual("Captions", view.CaptionsButton.Words);
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.CaptionsButton.worldBound.width, view.CaptionsButton.worldBound.height + 2f * view.CaptionsButton.Slop));
             Assert.IsFalse(view.CaptionsShown, "off until the visitor switches them on (Captions On By Default is off)");
             Assert.AreEqual(DisplayStyle.None, view.CaptionLine.resolvedStyle.display, "no line while off");
             Assert.AreEqual(3, view.Cues.Count, "the block parsed the file through VttRule");
@@ -202,7 +202,7 @@ namespace TileStories.Tests
             yield return Tap(view.PlayButton);
             yield return Tap(view.CaptionsButton);
             Assert.IsTrue(view.CaptionsShown, "a real tap switched them on");
-            Assert.IsTrue(view.CaptionsButton.ClassListContains("card-audio__chip--on"));
+            Assert.IsTrue(view.CaptionsButton.On, "the kit chip on (AT-46)");
             _harness.AdvanceAudio(1f);
             Assert.AreEqual(CardGalleryDefinitions.ShortCaptionOne, view.CaptionLine.text, "at 0:01 the first line");
             _harness.AdvanceAudio(3.5f);
@@ -314,7 +314,7 @@ namespace TileStories.Tests
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
             Assert.AreEqual("Reproduzir", view.PlayButton.tooltip);
-            Assert.AreEqual("Legendas", view.CaptionsButton.text);
+            Assert.AreEqual("Legendas", view.CaptionsButton.Words);
             Assert.AreEqual("Velocidade de reprodução", view.SpeedChip.tooltip);
             Assert.AreEqual("Posição no áudio", view.Scrubber.Root.tooltip);
             yield return Tap(view.PlayButton);

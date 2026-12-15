@@ -75,7 +75,7 @@
 .ts-style-balloons .st__more { display: flex; height: var(--ts-space-6); margin-bottom: var(--ts-space-3); }
 .ts-style-balloons.ts-fmt-land .st__more { height: var(--ts-space-5); margin-bottom: 0; }
 .ts-style-balloons .st__in > .ts-hills > .ts-hill { left: -18%; right: -18%; }
-.ts-style-balloons .st__in > .ts-hills > .ts-hill--back { top: 0; bottom: 0; rotate: -3deg; translate: -4% 0; }
+.ts-style-balloons .st__in > .ts-hills > .ts-hill--back { top: 0; bottom: 0; }
 .ts-style-balloons .st__in > .ts-hills > .ts-hill--front { top: var(--ts-space-5); bottom: 0; }
 .ts-style-balloons.ts-fmt-land .st__in > .ts-hills > .ts-hill { left: -8%; right: -8%; }
 .ts-style-balloons .st .st__title { rotate: -1.2deg; }
@@ -103,7 +103,7 @@
 /* a landscape tablet: the band high (the Lab's hello.jpg), so Azu's question and ways sit on the ground beside him, clear of it */
 .ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 44%; }
 .ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 40%; bottom: 0; }
-.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38%; rotate: -3deg; translate: -3% 0; }
+.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38%; }
 .ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill { top: 40%; }
 .ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38.5%; }
 .ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill { top: 18%; left: -8%; right: -8%; }
@@ -127,24 +127,8 @@
     background-color: var(--ts-sheet-open);
 }
 .entry-page__dots--off { visibility: hidden; }
-/* the language chip: an ink-filled pill on the page's ground (the Lab's .gdpg-lang), never the kit's segmented look */
-.entry-page__lang .ts-seg {
-    min-height: 0; padding: var(--ts-space-1); border-width: var(--ts-line-width); border-color: var(--ts-line); background-color: var(--ts-sheet-open);
-    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
-}
-.entry-page__lang .ts-seg > .ts-frame { display: none; }
-.entry-page__lang .ts-seg__item {
-    flex-grow: 0; flex-basis: auto; min-width: var(--ts-touch-target); min-height: var(--ts-touch-target);
-    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
-}
-.entry-page__lang .ts-seg__item > .ts-icon { display: none; }
-.entry-page__lang .ts-seg__words { color: var(--ts-ink); }
-.entry-page__lang .ts-seg__item--on { background-color: var(--ts-ink); border-width: 0; }
-.entry-page__lang .ts-seg__item--on > .ts-seg__words { color: var(--ts-sheet-open); }
-/* Playful draws the chosen segment as a hand-drawn pill: its face the ink too (cream on cream was unreadable) */
-.ts-style-balloons .entry-page__lang .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-ink); }
+/* the language chip: the App tab's Segmented as it is (EN-21); here only its segments' size (a finger's target each) */
+.entry-page__lang .ts-seg__item { flex-grow: 0; flex-basis: auto; min-width: var(--ts-touch-target); min-height: var(--ts-touch-target); }
 
 .entry-page__body {
     flex-grow: 1; flex-shrink: 1; min-height: 0; flex-direction: column;

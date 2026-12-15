@@ -9,7 +9,7 @@ namespace TileStories.Media
 {
     // The item page's picture (md-09, md-12; MD-42, 321, 529): the Media frame (TsMediaFrame) sized by ItemFrameRule inside the stage, the
     // picture contained, never black: a picture flatter than 2:1 or taller than the stage gets its own picture blurred behind it (Fill).
-    // Its points (MD-405, 484) are Point markers at their boxes' middles; the chosen one wears the show frame's gold corners round its box
+    // Its points (MD-405, 484) are Point markers at their boxes' middles; the chosen one wears the show frame's corners round its box in its own colour (MD-671: the gold is the Guide's)
     // (TsShowFrame). See through (MD-233) lowers the picture's opacity so the camera shows through. Plain C#: the page adds Root.
     public sealed class PicturePiece
     {
@@ -55,6 +55,7 @@ namespace TileStories.Media
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
                 var marker = new TsPointMarker(i + 1, !string.IsNullOrEmpty(point.opens), () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
                 marker.AddToClassList(Block + "__marker");
+                marker.RegisterCallback<GeometryChangedEvent>(_ => { if (marker.Chosen) Tint(marker); });
                 Markers.Add(marker);
                 _boxes.Add((address, MediaPointRule.RectOf(point)));
                 Points.Add(marker);
@@ -94,7 +95,7 @@ namespace TileStories.Media
             Place();
         }
 
-        // The chosen point ("" none): its marker ringed, its box in gold corners
+        // The chosen point ("" none): its marker ringed, its box in the show frame's corners, in the point's colour
         public void Choose(string address)
         {
             for (int i = 0; i < _boxes.Count; i++) Markers[i].Chosen = _boxes[i].Address == address;
@@ -119,9 +120,12 @@ namespace TileStories.Media
                 var middle = origin + new Vector2(box.center.x * Shape.Picture.x, box.center.y * Shape.Picture.y);
                 Markers[i].style.left = middle.x;
                 Markers[i].style.top = middle.y;
-                if (Markers[i].Chosen)
-                    Chosen.SetRect(new Rect(origin.x + box.x * Shape.Picture.x, origin.y + box.y * Shape.Picture.y, box.width * Shape.Picture.x, box.height * Shape.Picture.y));
+                if (!Markers[i].Chosen) continue;
+                Chosen.SetRect(new Rect(origin.x + box.x * Shape.Picture.x, origin.y + box.y * Shape.Picture.y, box.width * Shape.Picture.x, box.height * Shape.Picture.y));
+                Tint(Markers[i]);
             }
         }
+
+        private void Tint(TsPointMarker marker) => Chosen.Tint = marker.Colour.a > 0f ? marker.Colour : (Color?)null;
     }
 }

@@ -20,7 +20,7 @@ namespace TileStories.AppShell
     public sealed class CameraPageView : EntryPageView
     {
         public const string OffClass = "cam--off", DirectClass = "cam--direct";
-        public const string MarkOnClass = "cam-view__mk--on", TagOnClass = "cam-view__tag--on";
+        public const string MarkOnClass = "cam-view__mk--shown", TagOnClass = "cam-view__tag--shown";
         // The viewfinder's height for its width (16:9)
         public const float ViewRatio = 9f / 16f;
         // The demo's beats (ms): a marker every Beat, the name after the third, the loop again after Hold

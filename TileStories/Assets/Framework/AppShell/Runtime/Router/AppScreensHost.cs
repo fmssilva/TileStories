@@ -29,7 +29,7 @@ namespace TileStories.AppShell
     public sealed class AppScreensHost : MonoBehaviour
     {
         public const int SortingOrder = 10;
-        public const string RootClass = "app-screens", GroundClass = "app-screens__ground", GroundOnClass = "app-screens__ground--on";
+        public const string RootClass = "app-screens", GroundClass = "app-screens__ground", GroundOnClass = "app-screens__ground--shown";
         public const string LayerClass = "app-screens__layer", ViewClass = "app-screens__view";
         public const string GroundLeavingClass = "app-screens__ground--leaving";
         public const string EnterPreset = "fade", ExitPreset = "exit_fade";

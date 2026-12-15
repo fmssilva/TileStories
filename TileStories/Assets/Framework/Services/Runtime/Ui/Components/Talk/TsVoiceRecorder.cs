@@ -23,7 +23,7 @@ namespace TileStories.Services
         private const long TickMs = 80;
         private const float CancelTargets = 2f, LockTargets = 1.5f;
 
-        private readonly VisualElement _veil = Part("veil");
+        private readonly TsVeil _veil = new() { name = "veil", pickingMode = PickingMode.Ignore };
         // DC-155: the gold light breathing behind the guide's button with the voice
         private readonly VisualElement _glow = Part("glow");
         private readonly VisualElement _head = Part("head");
@@ -98,6 +98,7 @@ namespace TileStories.Services
             _pill.Add(_pillTime);
             _pill.Add(_pillIcon);
             _pill.Add(_pillWords);
+            _veil.AddToClassList(Block + "__veil");
             Add(_veil);
             Add(_head);
             Add(_plate);

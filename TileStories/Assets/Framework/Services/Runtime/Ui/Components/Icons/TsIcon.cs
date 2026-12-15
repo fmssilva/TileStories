@@ -54,13 +54,18 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             Key = key;
             generateVisualContent += Draw;
-            // - the look's classes changed (a style, a mode): read the stroke again
-            RegisterCallback<CustomStyleResolvedEvent>(_ =>
-            {
-                if (customStyle.TryGetValue(LocalStroke, out float local) && local > 0f) _stroke = local;
-                else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
-                MarkDirtyRepaint();
-            });
+            // - the look's classes changed (a style, a mode), or it joined a look: read the stroke again (a plain icon has no custom style of
+            //   its own, so the attach and the mode's change read it too)
+            RegisterCallback<CustomStyleResolvedEvent>(_ => ReadStroke());
+            RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= ReadStroke; ThemeController.ModeChanged += ReadStroke; ReadStroke(); });
+            RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= ReadStroke);
+        }
+
+        private void ReadStroke()
+        {
+            if (customStyle.TryGetValue(LocalStroke, out float local) && local > 0f) _stroke = local;
+            else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
+            MarkDirtyRepaint();
         }
 
         // Stroke (and fill) the drawing, scaled from its 24-unit box into the content box, centred

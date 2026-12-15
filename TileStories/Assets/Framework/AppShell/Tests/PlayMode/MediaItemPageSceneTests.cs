@@ -139,7 +139,10 @@ namespace TileStories.Tests
                 yield return Frames(3);
                 Assert.AreEqual("d:d2", Media.State.Page.Point);
                 Assert.IsTrue(marker.Chosen, "its marker ringed");
-                Assert.IsNotNull(Page.Q<TsShowFrame>("chosen").Target, "its box in gold corners");
+                var frame = Page.Q<TsShowFrame>("chosen");
+                Assert.IsNotNull(frame.Target, "its box in the show frame's corners");
+                Assert.Greater(marker.Colour.a, 0f, "precondition: the point's disc is styled");
+                Assert.AreEqual((Color32)marker.Colour, (Color32)frame.Ink, "MD-671: a point the visitor tapped wears its own colour, not the Guide's gold");
                 Assert.IsTrue(Page.Q("entry-2").ClassListContains(MediaItemPanel.Block + "__raised"), "the panel's raised entry");
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
                 yield return Frames(3);

@@ -51,5 +51,16 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.Consent, ComponentGalleryHarness.Page.Assent }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3a] " + written);
         }
+
+        // U-AT3b: the part-2 globals in their gallery pages (segmented, chips, veils, show and scan frames, icons), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Part2Pages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Controls,
+                ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.Recorder, ComponentGalleryHarness.Page.Overlays,
+                ComponentGalleryHarness.Page.Camera, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Fields }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-AT3b] " + written);
+        }
     }
 }

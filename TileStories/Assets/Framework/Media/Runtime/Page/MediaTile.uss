@@ -34,17 +34,6 @@
     background-color: var(--ts-surface-2);
 }
 
-/* Playful: the generator's sketch outline over the picture (ly_gal_s_yl/yd; TsMedia's sticker line, no lip: the tile clips its box) */
-.ts-style-balloons .md-tile > .ts-frame {
-    display: flex;
-    --hand: "box";
-    --hand-r: "--ts-radius-l";
-    --hand-face: var(--ts-clear);
-    --hand-lip: "0";
-    --hand-lip-x: "0";
-    --hand-shine: "none";
-}
-
 /* a 3D or 360 tile stands on the light beige stage in every look (MD-679; the card's Best of repeats it over its card-image ground) */
 .md-tile--stage {
     background-color: var(--ts-media-stage);

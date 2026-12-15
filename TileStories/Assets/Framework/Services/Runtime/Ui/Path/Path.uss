@@ -68,13 +68,6 @@
     bottom: 0;
 }
 
-.ts-path-list__veil {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--ts-scrim);
-}
 
 .ts-path-list__panel {
     position: absolute;

@@ -173,7 +173,7 @@ namespace TileStories.Tests
             int pictures = view.Root.Query(className: "card-image").ToList().Count(e => CardTestInput.IsShown(e, view.Root) && !e.ClassListContains("card-image--unavailable"));
             Assert.Greater(texts + pictures, 0, name + ": the block shows text or a picture (not vacuous)");
             foreach (var tap in view.Root.Query(className: "card-tap").ToList().Where(e => CardTestInput.IsShown(e, view.Root)))
-                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(tap.worldBound.width, tap.worldBound.height), name + ": a tap target is " + tap.worldBound.size);
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(tap.worldBound.width, tap.worldBound.height + (tap is TsChip c ? 2f * c.Slop : 0f)), name + ": a tap target is " + tap.worldBound.size);
 
             AssertHeadingAndGap(harness, entry, view);
         }

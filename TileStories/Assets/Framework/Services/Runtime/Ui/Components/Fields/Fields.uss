@@ -108,7 +108,8 @@
 .ts-style-balloons .ts-field--button > .ts-frame { --hand: "pill"; --hand-face: var(--ts-sheet-open); }
 .ts-style-balloons .ts-field--button:active > .ts-frame, .ts-style-balloons .ts-field--button.ts--pressed > .ts-frame { --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-field--button.ts-field--chosen { border-color: var(--ts-clear); }
-.ts-style-balloons .ts-field--button.ts-field--chosen > .ts-frame { --hand-ink: var(--ts-accent); }
+/* AT-101 (md-22): one ink for the chosen line and its words; the accent stays on the halo */
+.ts-style-balloons .ts-field--button.ts-field--chosen > .ts-frame { --hand-ink: var(--ts-accent-text); }
 .ts-style-balloons .ts-field--button.ts-field--open > .ts-frame { --hand-weight: "bold"; }
 .ts-style-balloons .ts-field--lift-raised { background-color: var(--ts-field-raised); }
 .ts-style-balloons .ts-field--lift-raised > .ts-frame { display: none; }

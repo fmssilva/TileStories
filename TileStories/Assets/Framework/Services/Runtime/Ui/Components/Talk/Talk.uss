@@ -137,8 +137,6 @@
    glass with its volume (the light from above, the drop), Playful an opaque hand-drawn plate on its lip. */
 .ts-vrec { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: flex-end; padding: var(--ts-space-3); }
 .ts-vrec__veil {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: var(--ts-veil-glass);
     border-top-left-radius: var(--ts-radius-l);
     border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l);

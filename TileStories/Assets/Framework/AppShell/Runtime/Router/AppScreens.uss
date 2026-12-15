@@ -3,6 +3,6 @@
    stand-in with app-screens__ground--leaving fades away with a leaving view). Tokens only. */
 .app-screens { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .app-screens__ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); display: none; }
-.app-screens__ground--on { display: flex; }
+.app-screens__ground--shown { display: flex; }
 .app-screens__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .app-screens__view { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

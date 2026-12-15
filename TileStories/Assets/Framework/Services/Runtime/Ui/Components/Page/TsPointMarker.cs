@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -45,6 +46,7 @@ namespace TileStories.Services
         [UxmlAttribute] public int Number { get => _number; set { _number = value; _disc.text = value > 0 ? value.ToString() : ""; } }
         [UxmlAttribute] public bool Link { get => ClassListContains(Block + "--link"); set => EnableInClassList(Block + "--link", value); }
         [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
+        public Color Colour => _disc.resolvedStyle.backgroundColor;
 
         // The path form's words (the view it goes to; "" = the numbered disc)
         [UxmlAttribute]

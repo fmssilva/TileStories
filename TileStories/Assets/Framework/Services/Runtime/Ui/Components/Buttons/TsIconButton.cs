@@ -50,13 +50,13 @@ namespace TileStories.Services
             RegisterCallback<GeometryChangedEvent>(_ => FitHit());
         }
 
-        // The least finger target in this element's own px (0 = its layout): a client drawn smaller than it is laid out (a world-space
+        // The least finger target in this element's own px (44 pt by default, AT-54; 0 = its layout): a client drawn smaller than it is laid out (a world-space
         // float scaled under 1, On tap) asks for 44 pt / its scale; a clear hit strip round the drawing, unchanged (as TsChip's; a parent
         // that clips its children clips the strip)
         public float HitFloor { get => _hitFloor; set { _hitFloor = Mathf.Max(0f, value); FitHit(); } }
         public Vector2 Slop => _slop;
         private readonly VisualElement _hit = new() { name = "hit" };
-        private float _hitFloor;
+        private float _hitFloor = TsChip.TouchFloor;
         private Vector2 _slop;
 
         private void FitHit()

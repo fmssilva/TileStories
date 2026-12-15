@@ -26,7 +26,7 @@
 .cam-view__mk--a { left: 47%; top: 14%; }
 .cam-view__mk--b { left: 88%; top: 30%; }
 .cam-view__mk--c { left: 6%; top: 76%; }
-.cam-view__mk--on { opacity: 1; scale: 1 1; }
+.cam-view__mk--shown { opacity: 1; scale: 1 1; }
 /* the open marker's name: a pill under the top marker */
 .cam-view__tag {
     position: absolute; left: 22%; right: 22%; top: 34%; align-items: center; justify-content: center;
@@ -37,7 +37,7 @@
     opacity: 0; translate: 0 var(--ts-space-2);
     transition-property: opacity, translate; transition-duration: var(--ts-duration-slow); transition-timing-function: var(--ts-ease);
 }
-.cam-view__tag--on { opacity: 1; translate: 0 0; }
+.cam-view__tag--shown { opacity: 1; translate: 0 0; }
 .cam-view__tag--none { display: none; }
 .cam .cam-view__tag-words { color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: middle-center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* the viewfinder's corners */
@@ -128,25 +128,16 @@
    corners breathing out along their diagonals; the lock opens them out and fades them ----- */
 .scan-frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .scan-frame__dim {
-    /* the Lab's 0.28 of the scrim, converted for linear blending (Unity mixes in linear colour: 0.28 reads as about 0.2 there) */
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: 0.55;
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: var(--ts-alpha-faint);
     transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease);
 }
 .scan-frame__box { position: absolute; transition-property: opacity, scale; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
-.scan-frame__c {
-    position: absolute; width: var(--ts-space-6); height: var(--ts-space-6); border-color: var(--ts-on-scrim); opacity: 0.55;
-    transition-property: opacity, translate; transition-duration: var(--ts-duration-long); transition-timing-function: var(--ts-ease);
+/* the corners: the Show frame's scan look (AT-50), faint at rest, breathing out (AR-20) */
+.scan-frame__frame {
+    opacity: var(--ts-alpha-faint);
+    transition-property: opacity, scale; transition-duration: var(--ts-duration-long); transition-timing-function: var(--ts-ease);
 }
-.scan-frame__c--tl { left: 0; top: 0; border-left-width: var(--ts-space-1); border-top-width: var(--ts-space-1); border-top-left-radius: var(--ts-radius-m); }
-.scan-frame__c--tr { right: 0; top: 0; border-right-width: var(--ts-space-1); border-top-width: var(--ts-space-1); border-top-right-radius: var(--ts-radius-m); }
-.scan-frame__c--bl { left: 0; bottom: 0; border-left-width: var(--ts-space-1); border-bottom-width: var(--ts-space-1); border-bottom-left-radius: var(--ts-radius-m); }
-.scan-frame__c--br { right: 0; bottom: 0; border-right-width: var(--ts-space-1); border-bottom-width: var(--ts-space-1); border-bottom-right-radius: var(--ts-radius-m); }
-.scan-frame--out .scan-frame__c { opacity: 1; }
-/* out by a quarter of a corner (8 px: the Lab's space-2) */
-.scan-frame--out .scan-frame__c--tl { translate: -25% -25%; }
-.scan-frame--out .scan-frame__c--tr { translate: 25% -25%; }
-.scan-frame--out .scan-frame__c--bl { translate: -25% 25%; }
-.scan-frame--out .scan-frame__c--br { translate: 25% 25%; }
-.scan-frame--lock .scan-frame__c { opacity: 1; translate: 0 0; }
+.scan-frame--out .scan-frame__frame { opacity: 1; scale: 1.05 1.05; }
+.scan-frame--lock .scan-frame__frame { opacity: 1; scale: 1 1; }
 .scan-frame--lock .scan-frame__box { opacity: 0; scale: 1.03 1.03; }
 .scan-frame--lock .scan-frame__dim { opacity: 0; }

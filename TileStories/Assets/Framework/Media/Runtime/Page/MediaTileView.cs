@@ -12,7 +12,7 @@ namespace TileStories.Media
     // is its next client (U-MD4b): Shape (GalleryTileRule) gives the big tile its Full view disc (the corner), a video its Play disc (the
     // middle; a mark: its tap is the tile's), an audio its wide row (cover, kind line, title, the accent Play); MarkOnly keeps the chip's
     // glyph alone; WallDot = the gold dot of a record with a place on the wall (part 2); a 3D or 360 tile stands on the beige stage
-    // (MD-679); Playful draws its sketch outline over the picture (TsParts.Frame). Its looks are MediaTile.uss (Media's, every client).
+    // (MD-679); no hand line on a thumbnail in Playful either (AT-67). Its looks are MediaTile.uss (Media's, every client).
     // Plain C#: the host adds Root and loads the picture (PictureOf: the record's preview picture, else its first picture, else its file when that is a
     // picture: a model or a clip is never loaded as a texture, the source could not release it). IconOf: a kind's chip icon ("" none).
     public sealed class MediaTileView
@@ -55,7 +55,6 @@ namespace TileStories.Media
             Live.AddToClassList(Block + "__live");
             Root.Add(Live);
             ShowLive(null);
-            Root.Add(TsParts.Frame());
             Tag = new TsBadge("", "tag") { name = "tag", Glass = true };
             Tag.AddToClassList(Block + "__tag");
             Root.Add(Tag);

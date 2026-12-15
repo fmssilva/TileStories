@@ -19,7 +19,7 @@ namespace TileStories.Card
     // Plain C#: built into the layer it is handed; Media.uss styles it.
     public sealed class TakeoverView : ITakeoverPage
     {
-        public const string CurrentChipClass = "card-takeover__chip--current";
+        public const string CurrentChipClass = TsChip.Block + "--on";
         // A chip that shows its page's icon (and, while it is the page being read, its name) instead of a page number
         public const string IconChipClass = "card-takeover__chip--icon";
 
@@ -60,7 +60,7 @@ namespace TileStories.Card
         // ✕ with no router (dev scenes, Edit Mode): the view closed, the card is asked to close too
         public event Action CloseAllRequested { add => View.CloseAllRequested += value; remove => View.CloseAllRequested -= value; }
 
-        private readonly List<Button> _chips = new();
+        private readonly List<TsChip> _chips = new();
         // Per chip: the kind's icon and the words of the page being read (_3.2 step 17a); a page with no icon keeps its number as its text
         private readonly List<VisualElement> _chipIcons = new();
         private readonly List<Label> _chipWords = new();
@@ -117,14 +117,12 @@ namespace TileStories.Card
                 if (i >= _chips.Count)
                 {
                     int page = i;
-                    var chip = new Button(() => ShowPage(page));
+                    var chip = new TsChip("", "filter", false, () => ShowPage(page));
                     chip.AddToClassList("card-takeover__chip");
                     var icon = CardIcons.Create();
                     icon.AddToClassList("card-takeover__chip-icon");
-                    var words = new Label { pickingMode = PickingMode.Ignore };
-                    words.AddToClassList("card-takeover__chip-words");
-                    chip.Add(icon);
-                    chip.Add(words);
+                    var words = chip.Q<Label>(className: TsChip.Block + "__words");
+                    chip.Insert(chip.IndexOf(words), icon);
                     _chips.Add(chip);
                     _chipIcons.Add(icon);
                     _chipWords.Add(words);
@@ -133,12 +131,11 @@ namespace TileStories.Card
                 bool hasIcon = !string.IsNullOrEmpty(iconKey);
                 // - an icon (the page's kind) when the opener gave one, else a page number: nothing to translate either way; the page's own
                 //   name is the chip's tooltip (and accessible name), whatever it shows
-                _chips[i].text = hasIcon ? "" : (i + 1).ToString();
+                _chips[i].Words = hasIcon ? NameOf(i) : (i + 1).ToString();
                 _chips[i].EnableInClassList(IconChipClass, hasIcon);
                 CardIcons.SetKey(_chipIcons[i], hasIcon ? iconKey : null);
                 _chipIcons[i].style.display = hasIcon ? DisplayStyle.Flex : DisplayStyle.None;
-                _chipWords[i].text = hasIcon ? NameOf(i) : "";
-                _chipWords[i].style.display = DisplayStyle.None;
+                _chipWords[i].style.display = hasIcon ? DisplayStyle.None : DisplayStyle.Flex;
                 _chips[i].tooltip = NameOf(i);
                 Chips.Add(_chips[i]);
             }
@@ -186,7 +183,7 @@ namespace TileStories.Card
             Bar.Path.Refresh();
             for (int i = 0; i < PageCount; i++)
             {
-                _chips[i].EnableInClassList(CurrentChipClass, i == PageIndex);
+                _chips[i].On = i == PageIndex;
                 // - the page being read says what it is (its name beside its icon); the others stay icons, so seven fit a phone's width
                 if (_chips[i].ClassListContains(IconChipClass)) _chipWords[i].style.display = i == PageIndex ? DisplayStyle.Flex : DisplayStyle.None;
             }

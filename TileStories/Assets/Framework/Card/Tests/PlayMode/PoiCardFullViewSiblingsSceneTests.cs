@@ -331,7 +331,7 @@ namespace TileStories.Tests
                     BlockRegistry.Shared.TryGet(entry.Instance.kind, out var kind);
                     Assert.AreEqual(kind.IconKey, CardIcons.KeyOf(Takeover.ChipIcon(i)), language + ": chip " + i + " wears its kind's icon");
                     Assert.AreEqual(Nav.RowOf(siblingKeys[i]).Words, chip.tooltip, language + ": chip " + i + " is named by its block's words");
-                    Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height),
+                    Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height + 2f * ((TsChip)chip).Slop),
                         language + ": chip " + i + " is a whole touch target (" + chip.worldBound.size + ")");
                 }
                 var words = Takeover.ChipWords(at);

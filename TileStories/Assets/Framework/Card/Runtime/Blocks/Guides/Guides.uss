@@ -113,22 +113,9 @@
     margin-top: var(--ts-space-1);
 }
 
+/* the speed and captions chips: the App tab's Chip (TsChip, AT-46); here only their place */
 .card-audio__chip {
-    min-width: var(--ts-touch-target);
-    min-height: var(--ts-touch-target);
     margin: 0 var(--ts-space-2) 0 0;
-    padding: 0 var(--ts-space-3);
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink);
-    border-width: var(--ts-choice-border);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-surface-2);
-}
-
-.card-audio__chip--on {
-    color: var(--ts-accent-text);
-    border-color: var(--ts-accent);
 }
 
 .card-audio__caption-line {

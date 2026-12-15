@@ -138,6 +138,7 @@ namespace TileStories.Card
             ChromeBand.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
+            UpdateBarOverHero();
         }
 
         // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
@@ -429,7 +430,7 @@ namespace TileStories.Card
         private void UpdateBarOverHero()
         {
             var header = Stack.HeaderView;
-            float heroBottom = header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound.yMax : float.NaN;
+            float heroBottom = !PageShown && header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound.yMax : float.NaN;
             bool onPicture = Flow != null && Flow.Shown && TopBarRule.OverPicture(heroBottom, Flow.Root.worldBound.yMax);
             Root.EnableInClassList(HeadOnPictureClass, onPicture);
             if (Flow != null) Flow.Bar.OverMedia = onPicture;

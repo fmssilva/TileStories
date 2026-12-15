@@ -137,6 +137,9 @@
 .ts-panelbar__title { padding: 0 var(--ts-space-2); margin: 0; }
 .ts-panelbar__title--none { display: none; }
 
+/* ----- Veil (TsVeil; DC-155, AT-103): the mode's glass over what lies under a piece, filling its parent ----- */
+.ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-veil-glass); }
+
 /* ----- Dialog: the scrim, then its panel centred: title, words, one or two buttons (side by side, or stacked) ----- */
 .ts-dialog__scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; padding: var(--ts-space-4); background-color: var(--ts-scrim); }
 .ts-dialog {
@@ -180,6 +183,8 @@
     --hand-shine: "none";
 }
 .ts-hill--back > .ts-frame { --hand-face: var(--ts-accent); }
+/* the back hill's tilt (the Lab's .ts-hill--back): every client the same */
+.ts-hill--back { rotate: -3deg; translate: -3% 0; }
 
 /* TsHalo: the gold light round a lit part, filling the part it lights and painted outside it only (GlowRule) */
 .ts-halo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

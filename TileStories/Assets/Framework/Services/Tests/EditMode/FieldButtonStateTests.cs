@@ -2,6 +2,7 @@ using System.Linq;
 using NUnit.Framework;
 using TileStories.LookKit;
 using TileStories.Services;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
@@ -56,7 +57,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(ButtonStateRule.State.CtaSelected, f.ButtonState);
             Assert.AreEqual("up", f.FilterIcon.Key, "open: the up");
             Assert.AreSame(f.Box, f.OpenHalo.parent, "open: the soft halo outside it (md-22)");
-            Assert.IsTrue(f.OpenHalo.Soft && f.OpenHalo.Shape == TsHalo.Pill, "a soft pill halo, never a second line (AT-64/96)");
+            Assert.IsTrue(f.OpenHalo.Soft && f.OpenHalo.Shape == TsHalo.Pill, "a pill halo, never a second line (AT-64/96)");
             Assert.AreEqual(0, f.Box.Children().OfType<TsRing>().Count(), "no ring drawn round the open field (AT-96)");
             Assert.IsNull(f.Box.Q(className: "ts-field__notch"), "no notch (MD-481)");
 
@@ -64,6 +65,26 @@ namespace TileStories.Editor.Tests
             f.Chosen = false;
             Assert.AreEqual(ButtonStateRule.State.Normal, f.ButtonState);
             Assert.IsNull(f.OpenHalo.parent);
+        }
+
+        // AT-100 (md-22): the open field's halo is a crisp band of --ts-field-open-halo in the accent ring, no blur, no drop
+        [Test]
+        public void Open_TheHaloIsACrispBandOfItsToken_InTheAccentRing()
+        {
+            foreach (string mode in new[] { "light", "dark" })
+            foreach (string style in new[] { "glass", "balloons" })
+            {
+                var root = new VisualElement();
+                foreach (string c in new[] { ThemeController.AppClass, "ts-theme-default", "ts-mode-" + mode, "ts-style-" + style }) root.AddToClassList(c);
+                var f = new TsField("button") { Lead = "All" };
+                root.Add(f);
+                f.Open = true;
+                Assert.IsTrue(ThemeController.TryResolverFor(f.Box, out var theme), "precondition: the look resolves");
+                Assert.IsTrue(theme.TryPixels(TsField.OpenHaloToken, out float band) && band > 0f, $"{style} {mode}: the token holds a width");
+                Assert.AreEqual(band, f.OpenHalo.BandWidth, 0.01f, $"{style} {mode}: one crisp band of the token's width");
+                Assert.IsTrue(theme.TryColour("--ts-accent-ring", out var ring));
+                Assert.AreEqual((Color32)ring, (Color32)f.OpenHalo.SoftColour.Value, $"{style} {mode}: in the accent ring");
+            }
         }
 
         [Test]

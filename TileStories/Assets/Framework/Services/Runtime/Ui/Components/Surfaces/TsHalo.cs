@@ -7,7 +7,8 @@ namespace TileStories.Services
     // The App tab's CTA light (AT-25, AT-43; the OT5 board, design_review/ot5/src/inject4.js .ot3-cta / .ot3-sp, inject8.js X.halo /
     // X.drop): the wall's gold (--ts-wall-mark) round the part's own shape, a disc or a pill, painted only OUTSIDE it (even-odd bands),
     // so it may sit inside the part it lights; its strengths are GlowRule's for the look it sits under (glass or not, light or dark).
-    // One owner: buttons, icon buttons and the navigation bar's lit item. Fills its parent; never takes a tap.
+    // One owner: buttons, icon buttons and the navigation bar's lit item. Fills its parent; never takes a tap. Soft with a BandWidth: one
+    // crisp band that wide instead of the blur (the open Field button's halo, AT-100).
     [UxmlElement]
     public partial class TsHalo : VisualElement
     {
@@ -53,6 +54,8 @@ namespace TileStories.Services
         private bool _soft;
         public ChosenBlurRule.Blur SoftBlur { get; private set; }
         public Color? SoftColour { get => _softColour; set { if (_softColour == value) return; _softColour = value; MarkDirtyRepaint(); } }
+        public float BandWidth { get => _bandWidth; set { value = Mathf.Max(0f, value); if (Mathf.Approximately(_bandWidth, value)) return; _bandWidth = value; MarkDirtyRepaint(); } }
+        private float _bandWidth;
         private Color? _softColour;
 
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
@@ -123,7 +126,14 @@ namespace TileStories.Services
         {
             SoftBlur = ThemeController.TryResolverFor(this, out var theme) && theme.TryText(ChosenBlurRule.Token, out string t) ? ChosenBlurRule.Parse(t) : default;
             var host = parent;
-            if (!SoftBlur.Draws || host == null) return;
+            if (host == null) return;
+            if (BandWidth > 0f)
+            {
+                Band(p, r, 0f, BandWidth, _softColour ?? host.resolvedStyle.backgroundColor);
+                Paints++;
+                return;
+            }
+            if (!SoftBlur.Draws) return;
             var shifted = new Rect(r.x, r.y + SoftBlur.Down, r.width, r.height);
             Glow(p, shifted, 0f, SoftBlur.Size * 2f, SoftBlur.Alpha, _softColour ?? host.resolvedStyle.backgroundColor);
             Paints++;

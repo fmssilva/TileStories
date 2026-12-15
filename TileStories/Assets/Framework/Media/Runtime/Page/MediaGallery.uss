@@ -126,14 +126,6 @@
     translate: 0 0;
 }
 
-.md-gallery__veil {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    background-color: var(--ts-veil);
-}
 
 /* the pinch (MD-133/323): the density dots over the grid's top while the fingers move (lit = the columns), the grid fading in at its
    new density over --ts-duration-fade (Reduce Motion: a cut) */

@@ -10,7 +10,8 @@ namespace TileStories.AppShell
     // shape), breathing out along their diagonals; no words (they would join after 3 s). The Lab stands in for the device with
     // FindingMs of finding, then the lock: the corners open out and fade (LockMs), and the view leaves. Under Calm and Reduce Motion the
     // corners stand still and the lock is a cut. Here until M3c: its WallArSessionHost drives the same view from ArSessionRule.Step
-    // (Localising -> Tracking) over ARSession's states, and hides the markers while finding (ArSessionStep.ContentShown).
+    // (Localising -> Tracking) over ARSession's states, and hides the markers while finding (ArSessionStep.ContentShown). The corners are
+    // the App tab's Show frame in its scan look (AT-50): one painter for every frame.
     public sealed class ScanFrameView : VisualElement
     {
         public const string Block = "scan-frame";
@@ -21,9 +22,11 @@ namespace TileStories.AppShell
         public const float TopShare = 0.24f, BottomShare = 0.2f, WidthShare = 0.78f, Aspect = 1.7f, HeightOfWidth = 0.62f;
 
         private readonly VisualElement _box;
+        private readonly TsShowFrame _frame = new() { Look = TsShowFrame.ScanLook };
         private IVisualElementScheduledItem _lock;
 
         public VisualElement Box => _box;
+        public TsShowFrame Frame => _frame;
         // Finding (true) or found (false; the view then leaves)
         public bool Finding { get; private set; } = true;
         // The corners breathe now (false under Calm and Reduce Motion)
@@ -38,20 +41,14 @@ namespace TileStories.AppShell
             Add(dim);
             _box = new VisualElement { pickingMode = PickingMode.Ignore };
             _box.AddToClassList(Block + "__box");
-            VisualElement first = null;
-            foreach (string c in new[] { "tl", "tr", "bl", "br" })
-            {
-                var corner = new VisualElement { pickingMode = PickingMode.Ignore };
-                corner.AddToClassList(Block + "__c");
-                corner.AddToClassList(Block + "__c--" + c);
-                _box.Add(corner);
-                if (first == null) first = corner;
-            }
+            _frame.AddToClassList(Block + "__frame");
+            _box.Add(_frame);
             Add(_box);
             RegisterCallback<GeometryChangedEvent>(e => Place(e.newRect.size));
-            // - one corner's move ends the breath's leg (the four end together; each property and corner sends its own event)
-            var move = new StylePropertyName("translate");
-            first.RegisterCallback<TransitionEndEvent>(e => { if (e.target == first && e.stylePropertyNames.Contains(move)) Breathe(); });
+            _frame.RegisterCallback<GeometryChangedEvent>(e => _frame.SetRect(new Rect(Vector2.zero, e.newRect.size)));
+            // - the frame's move ends the breath's leg
+            var move = new StylePropertyName("scale");
+            _frame.RegisterCallback<TransitionEndEvent>(e => { if (e.target == _frame && e.stylePropertyNames.Contains(move)) Breathe(); });
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 schedule.Execute(Breathe).StartingIn(EntryBackdrop.FirstLegAfterMs);

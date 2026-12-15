@@ -9,7 +9,7 @@ namespace TileStories.Services
     // The Text field, search box and Field button: the kit's box, tools, clear X, message.
     // The Field button (MD-168, 184, 264, 480): the whole box one target, bold lead words + the rest fading under the filter icon by
     // their own alpha (FadeEdgeRule Mask, never a band), sized to its words; pressed 97 % sunk, chosen ring + accent words, open = chosen
-    // + a soft halo of the accent ring outside it, one line (md-22, AT-64/96; no notch: MD-481) + up; Size regular (the touch target) / compact 40 pt.
+    // + a crisp band of the accent ring outside it (AT-100), one line (md-22, AT-64/96; no notch: MD-481) + up; Size regular (the touch target) / compact 40 pt.
     [UxmlElement]
     public partial class TsField : VisualElement
     {
@@ -98,6 +98,7 @@ namespace TileStories.Services
         public Label Words => _words;
         public TsIcon FilterIcon => _filter;
         public TsHalo OpenHalo { get; } = new() { Soft = true, Shape = TsHalo.Pill, name = "open-halo" };
+        public const string OpenHaloToken = "--ts-field-open-halo";
         public ButtonStateRule.State ButtonState => ButtonStateRule.Of(_open, _chosen || _open);
 
         [UxmlAttribute] public string Lead { get => _lead; set { _lead = value ?? ""; ShowWords(); } }
@@ -174,7 +175,9 @@ namespace TileStories.Services
 
         private void TintOpenHalo()
         {
-            if (ThemeController.TryResolverFor(_box, out var theme) && theme.TryColour("--ts-accent-ring", out var ring)) OpenHalo.SoftColour = ring;
+            if (!ThemeController.TryResolverFor(_box, out var theme)) return;
+            if (theme.TryColour("--ts-accent-ring", out var ring)) OpenHalo.SoftColour = ring;
+            if (theme.TryPixels(OpenHaloToken, out var band)) OpenHalo.BandWidth = band;
         }
 
         public event Action<string> Changed;

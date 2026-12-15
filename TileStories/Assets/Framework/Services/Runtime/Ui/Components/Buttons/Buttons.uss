@@ -244,6 +244,8 @@
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
+    /* AT-93/AT-99: a round disc stays round (low wobble), as the bar's */
+    --hand-wobble: "--ts-wobble-round";
 }
 .ts-style-balloons .ts-ibtn--solid > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-action-button); }
 .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }

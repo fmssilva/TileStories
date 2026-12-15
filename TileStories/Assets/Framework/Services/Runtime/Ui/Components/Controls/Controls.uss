@@ -111,7 +111,7 @@
 .ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: 0; border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-3); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact .ts-seg__words { white-space: nowrap; }
-/* Playful: the track a hand-drawn box, the chosen segment a hand-drawn pill on it (TsRoughFrame); the box unchanged */
+/* Playful: the track and the chosen pill are the generator's faces with no hand line (AT-67: segmented never carry the line); the chosen pill is the accent with its words on it (md-22 Grid ‖ Timeline), so it reads in every mode and over a picture */
 .ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg > .ts-frame {
     display: flex;
@@ -122,8 +122,10 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-seg > .ts-ring { display: none; }
+.ts-style-balloons .ts-seg > .ts-frame, .ts-style-balloons .ts-seg__item--on > .ts-frame { --hand-ink: var(--ts-clear); --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg__item--on > .ts-seg__count, .ts-style-balloons .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }

@@ -188,6 +188,8 @@
     --ts-wow-height: 150px;
     /* MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22) */
     --ts-subrow-dot-chosen: 30px;
+    /* AT-100 the open Field button's halo (md-22): a crisp band this wide in --ts-accent-ring, no blur, no drop */
+    --ts-field-open-halo: 4px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
     --ts-topbar-fade: 22px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
@@ -249,16 +251,6 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
-    /* DC-152: the Live lights, gold */
-    --ts-live-light-1: rgba(242, 181, 68, 0.8);
-    /* DC-152: the Live lights, a touch of the accent */
-    --ts-live-light-2: rgba(233, 138, 90, 0.12);
-    /* DC-152: the Live lights, cream */
-    --ts-live-light-3: rgba(255, 231, 184, 0.6);
-    /* DC-155: the living veil, frosted light glass */
-    --ts-veil-glass: rgba(251, 248, 242, 0.72);
-    /* LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own) */
-    --ts-field-raised: rgb(253, 252, 250);
     /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
     --ts-bg: var(--ts-pal-glass-stone-50-c);
     /* A block: the opaque surface inside its rim (R12.5) */
@@ -490,14 +482,6 @@
     --ts-glass-over-ink: var(--ts-pal-glass-stone-950);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.6);
     --ts-glass-read: rgba(251, 250, 247, 0.88);
-    /* U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags) */
-    --ts-glass-bar: var(--ts-app-glass);
-    /* U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels) */
-    --ts-glass-panel: var(--ts-app-glass);
-    /* U-GL1 role: sheets (card Half/Full, search results, settings and menus) */
-    --ts-glass-sheet: var(--ts-sheet-open);
-    /* ST-88 role: a sheet or panel over another (options over the card, the stop sheet): near solid so nothing ghosts through */
-    --ts-glass-stack: var(--ts-sheet-open);
     --ts-glass-over-shadow: rgba(20, 17, 13, 0.22);
     --ts-glass-over-on: var(--ts-pal-glass-grey-50);
     --ts-panel: var(--ts-pal-glass-grey-50-b);
@@ -531,26 +515,11 @@
     --ts-role-story-lip: rgba(0, 0, 0, 0);
     --ts-role-story-ink: var(--ts-pal-glass-stone-950);
     --ts-role-guide: rgba(255, 255, 255, 0.94);
-    /* DC-78/99: the Voice recorder's veil, the panel's ink; 98 % blended linear reads as the Lab's 94 % */
-    --ts-veil: rgba(28, 26, 23, 0.98);
-    /* DC-173: the show frame's dark line under its gold corners (reads on light and dark pictures) */
-    --ts-frame-under: rgba(20, 17, 13, 0.6);
-    /* DC-174: the show frame's soft close, dark glass 42 % */
-    --ts-frame-close: rgba(20, 17, 13, 0.42);
-    /* DC-175: the read-along head, the wall's gold; 58 % blended linear reads as the mockup's 46 % */
-    --ts-read-head: rgba(242, 181, 68, 0.58);
-    /* DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup's 34 % */
-    --ts-read-tail: rgba(242, 181, 68, 0.44);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-950);
     --ts-role-save: rgba(255, 255, 255, 0.94);
     --ts-role-save-lip: rgba(0, 0, 0, 0);
     --ts-role-save-ink: var(--ts-pal-glass-stone-950);
-    /* OT-131 (Unity ahead): Saved, a saved place's red (the heart's ink on the glass; Playful the paper itself), ink >= 4.5:1
-       on its face */
-    --ts-role-saved: rgba(255, 255, 255, 0.94);
-    --ts-role-saved-lip: rgba(0, 0, 0, 0);
-    --ts-role-saved-ink: rgb(200, 16, 46);
     --ts-role-media: rgba(255, 255, 255, 0.94);
     --ts-role-media-lip: rgba(0, 0, 0, 0);
     --ts-role-media-ink: var(--ts-pal-glass-stone-950);
@@ -579,8 +548,6 @@
     --ts-ontap-halo: var(--ts-pal-glass-grey-50);
     --ts-mat-balloon: var(--ts-pal-glass-grey-50);
     --ts-mat-balloon-2: rgb(237, 228, 211);
-    /* OT-110 the main balloon lip (Unity ahead) */
-    --ts-mat-balloon-lip: var(--ts-wall-mark);
     --ts-mat-wood: rgb(238, 211, 166);
     --ts-mat-wood-2: rgb(221, 182, 128);
     --ts-mat-wood-edge: rgb(90, 53, 25);
@@ -626,29 +593,64 @@
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
     --ts-family-navigation-glass: rgba(221, 222, 194, 0.55);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate: rgb(140, 43, 124);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-ink: rgb(255, 255, 255);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-text: rgb(88, 26, 78);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-light: rgba(194, 97, 171, 0.549019635);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-light-2: rgba(250, 152, 159, 0.4509804);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-sweep: rgb(255, 255, 255);
+    /* MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours */
+    --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
+    /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
+    --ts-media-stage: rgb(226, 218, 205);
+    /* DC-152: the Live lights, gold */
+    --ts-live-light-1: rgba(242, 181, 68, 0.8);
+    /* DC-152: the Live lights, a touch of the accent */
+    --ts-live-light-2: rgba(233, 138, 90, 0.12);
+    /* DC-152: the Live lights, cream */
+    --ts-live-light-3: rgba(255, 231, 184, 0.6);
+    /* DC-155: the living veil, frosted light glass */
+    --ts-veil-glass: rgba(251, 248, 242, 0.72);
+    /* LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own) */
+    --ts-field-raised: rgb(253, 252, 250);
+    /* U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags) */
+    --ts-glass-bar: var(--ts-app-glass);
+    /* U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels) */
+    --ts-glass-panel: var(--ts-app-glass);
+    /* U-GL1 role: sheets (card Half/Full, search results, settings and menus) */
+    --ts-glass-sheet: var(--ts-sheet-open);
+    /* ST-88 role: a sheet or panel over another (options over the card, the stop sheet): near solid so nothing ghosts through */
+    --ts-glass-stack: var(--ts-sheet-open);
+    /* DC-78/99: the Voice recorder's veil, the panel's ink; 98 % blended linear reads as the Lab's 94 % */
+    --ts-veil: rgba(28, 26, 23, 0.98);
+    /* DC-173: the show frame's dark line under its gold corners (reads on light and dark pictures) */
+    --ts-frame-under: rgba(20, 17, 13, 0.6);
+    /* DC-174: the show frame's soft close, dark glass 42 % */
+    --ts-frame-close: rgba(20, 17, 13, 0.42);
+    /* DC-175: the read-along head, the wall's gold; 58 % blended linear reads as the mockup's 46 % */
+    --ts-read-head: rgba(242, 181, 68, 0.58);
+    /* DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup's 34 % */
+    --ts-read-tail: rgba(242, 181, 68, 0.44);
+    /* OT-131 (Unity ahead): Saved, a saved place's red (the heart's ink on the glass; Playful the paper itself), ink >= 4.5:1
+       on its face */
+    --ts-role-saved: rgba(255, 255, 255, 0.94);
+    --ts-role-saved-lip: rgba(0, 0, 0, 0);
+    --ts-role-saved-ink: rgb(200, 16, 46);
+    /* OT-110 the main balloon lip (Unity ahead) */
+    --ts-mat-balloon-lip: var(--ts-wall-mark);
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
-    /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
-    --ts-media-stage: rgb(226, 218, 205);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate: rgb(140, 43, 124);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-ink: rgb(255, 255, 255);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-text: rgb(88, 26, 78);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-light: rgba(194, 97, 171, 0.549019635);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-light-2: rgba(250, 152, 159, 0.4509804);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-sweep: rgb(255, 255, 255);
-    /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
-    /* DC-151: the Live comet head, Premium 2 (Playful 3) */
-    --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
+    /* DC-151: the Live comet head, Premium 2 (Playful 3) */
+    --ts-live-comet-width: 2px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
     --ts-rim-sweep-arc: 62;
     --ts-app-glass-blur: 28;
@@ -772,6 +774,7 @@
     --ts-best-of-height: 212px;
     --ts-wow-height: 150px;
     --ts-subrow-dot-chosen: 30px;
+    --ts-field-open-halo: 4px;
     --ts-topbar-fade: 22px;
     --ts-topbar-under: 6px;
     --ts-hand-normal: 2.1px;
@@ -827,11 +830,6 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
-    --ts-live-light-1: rgba(242, 181, 68, 0.22);
-    --ts-live-light-2: rgba(76, 123, 240, 0.18);
-    --ts-live-light-3: rgba(255, 217, 138, 0.12);
-    --ts-veil-glass: rgba(28, 26, 23, 0.82);
-    --ts-field-raised: rgb(48, 50, 84);
     --ts-bg: rgb(16, 15, 13);
     --ts-surface: rgb(38, 35, 31);
     --ts-chosen-face: var(--ts-surface);
@@ -980,10 +978,6 @@
     --ts-glass-over-ink: var(--ts-pal-glass-stone-50-b);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.16);
     --ts-glass-read: rgba(26, 27, 30, 0.79);
-    --ts-glass-bar: var(--ts-app-glass);
-    --ts-glass-panel: var(--ts-app-glass);
-    --ts-glass-sheet: var(--ts-sheet-open);
-    --ts-glass-stack: var(--ts-sheet-open);
     --ts-glass-over-shadow: rgba(0, 0, 0, 0.45);
     --ts-glass-over-on: var(--ts-pal-glass-stone-950);
     --ts-panel: var(--ts-pal-glass-grey-900);
@@ -1017,19 +1011,11 @@
     --ts-role-story-lip: rgba(0, 0, 0, 0);
     --ts-role-story-ink: var(--ts-pal-glass-stone-50-b);
     --ts-role-guide: rgba(28, 26, 23, 0.94);
-    --ts-veil: rgba(28, 26, 23, 0.98);
-    --ts-frame-under: rgba(20, 17, 13, 0.6);
-    --ts-frame-close: rgba(20, 17, 13, 0.42);
-    --ts-read-head: rgba(242, 181, 68, 0.24);
-    --ts-read-tail: rgba(242, 181, 68, 0.18);
     --ts-role-guide-lip: rgba(0, 0, 0, 0);
     --ts-role-guide-ink: var(--ts-pal-glass-stone-50-b);
     --ts-role-save: rgba(28, 26, 23, 0.94);
     --ts-role-save-lip: rgba(0, 0, 0, 0);
     --ts-role-save-ink: var(--ts-pal-glass-stone-50-b);
-    --ts-role-saved: rgba(28, 26, 23, 0.94);
-    --ts-role-saved-lip: rgba(0, 0, 0, 0);
-    --ts-role-saved-ink: rgb(255, 107, 122);
     --ts-role-media: rgba(28, 26, 23, 0.94);
     --ts-role-media-lip: rgba(0, 0, 0, 0);
     --ts-role-media-ink: var(--ts-pal-glass-stone-50-b);
@@ -1058,7 +1044,6 @@
     --ts-ontap-halo: rgba(20, 17, 13, 0.8);
     --ts-mat-balloon: rgb(46, 42, 36);
     --ts-mat-balloon-2: rgb(21, 19, 15);
-    --ts-mat-balloon-lip: var(--ts-wall-mark);
     --ts-mat-wood: rgb(106, 63, 31);
     --ts-mat-wood-2: rgb(83, 48, 26);
     --ts-mat-wood-edge: rgb(42, 23, 10);
@@ -1084,10 +1069,6 @@
     --ts-family-visit-glass: rgba(24, 39, 25, 0.7);
     --ts-family-community-glass: rgba(53, 28, 29, 0.7);
     --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
-    --ts-glass-media: var(--ts-app-glass);
-    --ts-glass-stage: var(--ts-app-glass);
-    --ts-glass-tab: var(--ts-app-glass);
-    --ts-media-stage: rgb(206, 198, 185);
     --ts-family-animate: rgb(255, 166, 235);
     --ts-family-animate-ink: rgb(20, 17, 13);
     --ts-family-animate-text: rgb(243, 203, 232);
@@ -1095,8 +1076,30 @@
     --ts-family-animate-light-2: rgba(250, 152, 159, 0.298039228);
     --ts-family-animate-sweep: rgba(231, 171, 93, 0.4509804);
     --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
-    --ts-live-comet-width: 2px;
+    --ts-media-stage: rgb(206, 198, 185);
+    --ts-live-light-1: rgba(242, 181, 68, 0.22);
+    --ts-live-light-2: rgba(76, 123, 240, 0.18);
+    --ts-live-light-3: rgba(255, 217, 138, 0.12);
+    --ts-veil-glass: rgba(28, 26, 23, 0.82);
+    --ts-field-raised: rgb(48, 50, 84);
+    --ts-glass-bar: var(--ts-app-glass);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-sheet-open);
+    --ts-glass-stack: var(--ts-sheet-open);
+    --ts-veil: rgba(28, 26, 23, 0.98);
+    --ts-frame-under: rgba(20, 17, 13, 0.6);
+    --ts-frame-close: rgba(20, 17, 13, 0.42);
+    --ts-read-head: rgba(242, 181, 68, 0.24);
+    --ts-read-tail: rgba(242, 181, 68, 0.18);
+    --ts-role-saved: rgba(28, 26, 23, 0.94);
+    --ts-role-saved-lip: rgba(0, 0, 0, 0);
+    --ts-role-saved-ink: rgb(255, 107, 122);
+    --ts-mat-balloon-lip: var(--ts-wall-mark);
+    --ts-glass-media: var(--ts-app-glass);
+    --ts-glass-stage: var(--ts-app-glass);
+    --ts-glass-tab: var(--ts-app-glass);
     --ts-rim-band: 1px;
+    --ts-live-comet-width: 2px;
     --ts-rim-sweep-arc: 40;
     --ts-app-glass-blur: 24;
 }
@@ -1157,22 +1160,22 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
-    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
-    --ts-navbar-main-chosen: var(--ts-accent);
-    --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: rgb(115, 81, 1);
-    --ts-gold-ink: rgb(158, 119, 47);
-    --ts-field-raised: rgb(253, 252, 250);
     --ts-glass-tint: rgb(251, 250, 247);
-    --ts-glass-panel: rgba(251, 250, 247, 0.72);
-    --ts-glass-sheet: rgba(251, 250, 247, 0.84);
-    --ts-glass-stack: rgba(251, 250, 247, 0.96);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
     --ts-tag: var(--ts-glass-over);
     --ts-wall-label: var(--ts-glass-over);
     --ts-positive: rgb(31, 96, 56);
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: rgb(115, 81, 1);
+    --ts-gold-ink: rgb(158, 119, 47);
+    --ts-field-raised: rgb(253, 252, 250);
+    --ts-glass-panel: rgba(251, 250, 247, 0.72);
+    --ts-glass-sheet: rgba(251, 250, 247, 0.84);
+    --ts-glass-stack: rgba(251, 250, 247, 0.96);
     --ts-navbar-cta-ink: rgb(178, 124, 22);
     --ts-glass-media: rgba(251, 250, 247, 0.4);
     --ts-glass-stage: rgba(251, 250, 247, 0.3);
@@ -1190,17 +1193,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
-    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
-    --ts-navbar-main-chosen: var(--ts-accent);
-    --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: var(--ts-wall-mark);
-    --ts-gold-ink: var(--ts-wall-mark);
-    --ts-field-raised: rgb(50, 47, 42);
-    --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-glass-tint: rgb(26, 27, 30);
-    --ts-glass-panel: rgba(26, 27, 30, 0.78);
-    --ts-glass-sheet: rgba(26, 27, 30, 0.9);
-    --ts-glass-stack: rgb(26, 27, 30);
     --ts-chosen-face: rgb(72, 72, 78);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
@@ -1211,6 +1204,16 @@
     --ts-elevation-1: rgba(0, 0, 0, 0.45);
     --ts-elevation-2: rgba(0, 0, 0, 0.55);
     --ts-elevation-3: rgba(0, 0, 0, 0.6);
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: var(--ts-wall-mark);
+    --ts-gold-ink: var(--ts-wall-mark);
+    --ts-field-raised: rgb(50, 47, 42);
+    --ts-navbar-cta-ink: var(--ts-wall-mark);
+    --ts-glass-panel: rgba(26, 27, 30, 0.78);
+    --ts-glass-sheet: rgba(26, 27, 30, 0.9);
+    --ts-glass-stack: rgb(26, 27, 30);
     --ts-glass-media: rgba(26, 27, 30, 0.48);
     --ts-glass-stage: rgba(26, 27, 30, 0.3);
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
@@ -1227,7 +1230,6 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
-    --ts-live-comet-width: 3px;
     --ts-size-body: 17px;
     --ts-size-body-open: 18px;
     --ts-size-title: 25.5px;
@@ -1252,6 +1254,7 @@
     --ts-lip-s: 3px;
     --ts-lip-m: 4px;
     --ts-lip-l: 6px;
+    --ts-live-comet-width: 3px;
     --ts-app-glass-blur: 0;
     --ts-hills: 1;
     --ts-topbar-alpha: 0.96;
@@ -1259,12 +1262,6 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
-    --ts-shine-disc: rgba(255, 255, 255, 0.52);
-    --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
-    --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
-    --ts-path-ink: var(--ts-pal-glass-blue-650);
-    --ts-guide-label: rgb(114, 76, 22);
-    --ts-gold-ink: rgb(160, 120, 69);
     --ts-shine: rgba(255, 255, 255, 0.95);
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-glass: var(--ts-pal-balloons-stone-50-e);
@@ -1333,6 +1330,12 @@
     --ts-on-warning: rgb(255, 255, 255);
     --ts-danger: rgb(179, 38, 30);
     --ts-on-danger: rgb(255, 255, 255);
+    --ts-shine-disc: rgba(255, 255, 255, 0.52);
+    --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
+    --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
+    --ts-path-ink: var(--ts-pal-glass-blue-650);
+    --ts-guide-label: rgb(114, 76, 22);
+    --ts-gold-ink: rgb(160, 120, 69);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
@@ -1347,12 +1350,6 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
-    --ts-shine-disc: rgba(255, 255, 255, 0.55);
-    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
-    --ts-navbar-main-chosen: var(--ts-accent);
-    --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: var(--ts-wall-mark);
-    --ts-gold-ink: var(--ts-wall-mark);
     --ts-bg: rgb(16, 23, 58);
     --ts-surface: var(--ts-pal-balloons-blue-700);
     --ts-surface-2: var(--ts-pal-balloons-blue-700);
@@ -1421,6 +1418,12 @@
     --ts-on-warning: rgb(42, 24, 0);
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
+    --ts-shine-disc: rgba(255, 255, 255, 0.55);
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: var(--ts-wall-mark);
+    --ts-gold-ink: var(--ts-wall-mark);
     --ts-glass-stage: rgba(38, 46, 107, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
@@ -1611,9 +1614,6 @@
     --ts-role-save: rgb(198, 240, 211);
     --ts-role-save-lip: rgb(92, 203, 138);
     --ts-role-save-ink: rgb(27, 20, 70);
-    --ts-role-saved: rgb(200, 16, 46);
-    --ts-role-saved-lip: rgb(138, 10, 31);
-    --ts-role-saved-ink: rgb(255, 248, 236);
     --ts-role-media: rgb(255, 211, 228);
     --ts-role-media-lip: rgb(255, 143, 184);
     --ts-role-media-ink: rgb(27, 20, 70);
@@ -1623,6 +1623,9 @@
     --ts-role-destructive: rgb(200, 50, 31);
     --ts-role-destructive-lip: rgb(122, 28, 16);
     --ts-role-destructive-ink: rgb(255, 255, 255);
+    --ts-role-saved: rgb(200, 16, 46);
+    --ts-role-saved-lip: rgb(138, 10, 31);
+    --ts-role-saved-ink: rgb(255, 248, 236);
 }
 
 .ts-app.ts-theme-default.ts-buttons-soft.ts-mode-dark {
@@ -1635,9 +1638,6 @@
     --ts-role-save: rgb(31, 117, 80);
     --ts-role-save-lip: rgb(15, 63, 43);
     --ts-role-save-ink: rgb(255, 248, 236);
-    --ts-role-saved: rgb(179, 32, 47);
-    --ts-role-saved-lip: rgb(107, 15, 26);
-    --ts-role-saved-ink: rgb(255, 248, 236);
     --ts-role-media: rgb(163, 58, 106);
     --ts-role-media-lip: rgb(94, 30, 60);
     --ts-role-media-ink: rgb(255, 248, 236);
@@ -1647,6 +1647,9 @@
     --ts-role-destructive: rgb(200, 50, 31);
     --ts-role-destructive-lip: rgb(110, 26, 15);
     --ts-role-destructive-ink: rgb(255, 255, 255);
+    --ts-role-saved: rgb(179, 32, 47);
+    --ts-role-saved-lip: rgb(107, 15, 26);
+    --ts-role-saved-ink: rgb(255, 248, 236);
 }
 
 .ts-app.ts-theme-default.ts-buttons-bold.ts-mode-light {
@@ -1659,15 +1662,15 @@
     --ts-role-save: rgb(255, 138, 102);
     --ts-role-save-lip: rgb(217, 87, 58);
     --ts-role-save-ink: rgb(27, 20, 70);
-    --ts-role-saved: rgb(200, 16, 46);
-    --ts-role-saved-lip: rgb(138, 10, 31);
-    --ts-role-saved-ink: rgb(255, 248, 236);
     --ts-role-media: rgb(79, 216, 168);
     --ts-role-media-lip: rgb(34, 168, 121);
     --ts-role-media-ink: rgb(27, 20, 70);
     --ts-role-play: rgb(185, 162, 255);
     --ts-role-play-lip: rgb(127, 99, 217);
     --ts-role-play-ink: rgb(27, 20, 70);
+    --ts-role-saved: rgb(200, 16, 46);
+    --ts-role-saved-lip: rgb(138, 10, 31);
+    --ts-role-saved-ink: rgb(255, 248, 236);
 }
 
 .ts-app.ts-theme-default.ts-buttons-bold.ts-mode-dark {
@@ -1680,15 +1683,15 @@
     --ts-role-save: rgb(255, 138, 102);
     --ts-role-save-lip: rgb(217, 87, 58);
     --ts-role-save-ink: rgb(27, 20, 70);
-    --ts-role-saved: rgb(200, 16, 46);
-    --ts-role-saved-lip: rgb(138, 10, 31);
-    --ts-role-saved-ink: rgb(255, 248, 236);
     --ts-role-media: rgb(79, 216, 168);
     --ts-role-media-lip: rgb(34, 168, 121);
     --ts-role-media-ink: rgb(27, 20, 70);
     --ts-role-play: rgb(185, 162, 255);
     --ts-role-play-lip: rgb(127, 99, 217);
     --ts-role-play-ink: rgb(27, 20, 70);
+    --ts-role-saved: rgb(200, 16, 46);
+    --ts-role-saved-lip: rgb(138, 10, 31);
+    --ts-role-saved-ink: rgb(255, 248, 236);
 }
 
 .ts-app.ts-theme-default.ts-wobble-neat {
@@ -1716,24 +1719,24 @@
 .ts-app.ts-theme-default.ts-sun-bright.ts-mode-light {
     --ts-glass-over: rgba(251, 250, 247, 0.8);
     --ts-app-glass: rgba(251, 250, 247, 0.96);
-    --ts-glass-panel: var(--ts-app-glass);
-    --ts-glass-sheet: var(--ts-app-glass);
-    --ts-glass-stack: var(--ts-app-glass);
     --ts-chrome-glass: rgba(250, 248, 244, 0.95);
     --ts-glass-ground: rgba(244, 240, 232, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-app-glass);
+    --ts-glass-stack: var(--ts-app-glass);
     --ts-glass-media: rgba(251, 250, 247, 0.7);
 }
 
 .ts-app.ts-theme-default.ts-sun-bright.ts-mode-dark {
     --ts-glass-over: rgba(26, 27, 30, 0.87);
     --ts-app-glass: rgba(26, 27, 30, 0.97);
-    --ts-glass-panel: var(--ts-app-glass);
-    --ts-glass-sheet: var(--ts-app-glass);
-    --ts-glass-stack: var(--ts-app-glass);
     --ts-chrome-glass: rgba(26, 27, 30, 0.95);
     --ts-glass-ground: rgba(16, 15, 13, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-app-glass);
+    --ts-glass-stack: var(--ts-app-glass);
     --ts-glass-media: rgba(26, 27, 30, 0.7);
 }
 

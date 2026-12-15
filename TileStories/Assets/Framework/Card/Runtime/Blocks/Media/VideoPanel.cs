@@ -27,7 +27,7 @@ namespace TileStories.Card
         public CardIcons.VectorGlyph PlayGlyph { get; }
         public Label TimeText { get; }
         public Label Note { get; }
-        public Button CaptionsButton { get; }
+        public TsChip CaptionsButton { get; }
         public Button FullScreenButton { get; }
         public AudioScrubber Scrubber { get; }
         public Label CaptionLine { get; }
@@ -92,7 +92,7 @@ namespace TileStories.Card
             Note.AddToClassList("card-audio__note");
             words.Add(TimeText);
             words.Add(Note);
-            CaptionsButton = new Button { name = "card-video-captions" };
+            CaptionsButton = new TsChip("") { name = "card-video-captions" };
             CaptionsButton.AddToClassList("card-audio__chip");
             CaptionsButton.AddToClassList("card-tap");
             CaptionsButton.clicked += () => SetCaptionsShown(!CaptionsShown);
@@ -147,8 +147,8 @@ namespace TileStories.Card
             Root.EnableInClassList("card-video--no-poster", posterPath.Length == 0);
 
             CaptionsButton.style.display = Cues.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            CaptionsButton.text = strings?.Get(CardStrings.Keys.AudioCaptions) ?? "";
-            CaptionsButton.tooltip = CaptionsButton.text;
+            CaptionsButton.Words = strings?.Get(CardStrings.Keys.AudioCaptions) ?? "";
+            CaptionsButton.tooltip = CaptionsButton.Words;
             FullScreenButton.style.display = offerFullScreen && ClipAvailable ? DisplayStyle.Flex : DisplayStyle.None;
             FullScreenButton.tooltip = strings?.Get(CardStrings.Keys.VideoFullScreen) ?? "";
             Scrubber.Root.tooltip = strings?.Get(CardStrings.Keys.AudioSeek) ?? "";
@@ -221,7 +221,7 @@ namespace TileStories.Card
             Note.text = ClipAvailable ? "" : _strings?.Get(CardStrings.Keys.VideoUnavailable) ?? "";
             Note.style.display = Note.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 
-            CaptionsButton.EnableInClassList("card-audio__chip--on", CaptionsShown);
+            CaptionsButton.On = CaptionsShown;
             CaptionLine.style.display = CaptionsShown ? DisplayStyle.Flex : DisplayStyle.None;
             CaptionLine.text = CaptionsShown && mine ? VttRule.TextAt(Cues, position) : "";
 

@@ -122,6 +122,23 @@ namespace TileStories.Tests
             Assert.IsTrue(Card.Sheet.PageShown, "in the card's page slot");
         }
 
+        // md-22 (AT-104): the gallery covers the hero, so the card's head sits on the page, never «over a picture»
+        [UnityTest]
+        public IEnumerator TheGalleryPage_PutsTheCardsHead_OnThePageSurface()
+        {
+            yield return OpenCard();
+            Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+            Card.Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+            yield return CardTestInput.Settle(0.4f);
+            Assume.That(Card.Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "precondition: at the top of Full the head is over the hero");
+            yield return TapBarMedia();
+            Assert.IsTrue(Card.Sheet.PageShown, "precondition: the gallery in the page slot");
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsFalse(Card.Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "AT-104: the head is on the page, not over the hidden hero");
+            Assert.IsFalse(Card.Sheet.Flow.Bar.OverMedia, "AT-104: no dark capsule or discs on the gallery");
+        }
+
         [UnityTest]
         public IEnumerator TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt()
         {
@@ -389,9 +406,16 @@ namespace TileStories.Tests
             Assert.AreSame(Page.Panel, Page.Line.parent, "the line is the panel's head (MD-481)");
             Assert.AreSame(Page.Panel, Page.Filters.Root.parent, "the filters on the same panel");
             Assert.IsTrue(Page.Filters.Rows.ClassListContains(SubRowView.Block + "--well-raised"), "the When block raised (MD-166: the Sub-row's well)");
+            var well = Page.Filters.Rows.Periods;
+            Assert.Greater(well.resolvedStyle.borderTopWidth, 0f, "the raised well wears the raised panel's edge (md-22)");
+            Color edge = default;
+            Assert.IsTrue(ThemeController.TryResolverFor(well, out var theme) && theme.TryColour("--ts-glass-over-edge", out edge), "precondition: the edge token resolves");
+            Assert.AreEqual((Color32)edge, (Color32)well.resolvedStyle.borderTopColor, "...in --ts-glass-over-edge");
             Assert.AreEqual(1, Page.Root.Query<TsPanel>().ToList().Count, "one panel, no second plate");
             Assert.LessOrEqual(Page.Panel.worldBound.yMin, Page.Line.worldBound.yMin, "the panel round the line...");
             Assert.GreaterOrEqual(Page.Panel.worldBound.yMax, Page.Filters.Root.worldBound.yMax, "...and the filters");
+            Assert.AreEqual(TsChevron.Primary, Page.Filters.Close.Form, "the foot's close is the Primary chevron: it closes a panel (MD-483, MD-392)");
+            Assert.AreEqual("glass", Page.Filters.Order.Kind, "the order button: the light glass pill (md-22)");
             yield return Tap(Page.Filters.Close);
             Assert.IsFalse(Page.FiltersOpen);
             Assert.IsNull(Page.Panel.parent, "closed again: no panel");

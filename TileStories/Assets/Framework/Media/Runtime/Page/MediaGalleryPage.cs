@@ -35,7 +35,7 @@ namespace TileStories.Media
         // --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page with the veil; the top again = Open in flow
         public GalleryBar Bar { get; private set; } = GalleryBar.Open;
         public VisualElement Pinned { get; }
-        public VisualElement Veil { get; }
+        public TsVeil Veil { get; }
         private float _lastY;
         // The pinch as columns (MD-133/323/338/451, GridDensityRule): two fingers on the grid; while they move the density dots show the
         // columns they would give (lit = the count), held DensityShownMs after the lift; the lift sets the columns (pinned for the session,
@@ -136,7 +136,7 @@ namespace TileStories.Media
             Soon.Add(_soonLine);
             Scroll.Add(Soon);
 
-            Veil = new VisualElement { name = "veil" };
+            Veil = new TsVeil { name = "veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.style.display = DisplayStyle.None;
             Veil.RegisterCallback<ClickEvent>(_ => Step(GalleryBarEvent.VeilTap));

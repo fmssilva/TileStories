@@ -36,7 +36,8 @@ namespace TileStories.Tests
         {
             public string Style, Mode;
             public VisualElement Root;
-            public TsSegmented Seg, SegList;
+            public TsSegmented Seg, SegList, SegPlain;
+            public TsShowFrame Scan;
             public TsSlider Slider;
             public TsProgress Bar, Ring, Segments;
             public TsChipRow Over, Fits;
@@ -124,6 +125,8 @@ namespace TileStories.Tests
             var l = new Look { Style = style, Mode = mode, Root = root };
             l.Seg = new TsSegmented(new[] { "Then", "Both", "Now" }, 1, style == "playful" ? "fill" : "thumb");
             l.SegList = new TsSegmented(new[] { "InternacionalizaçãoInternacional", "Phone", "English" }, 0);
+            l.SegPlain = new TsSegmented(new[] { "EN", "PT" }, 0);
+            l.Scan = new TsShowFrame { Look = TsShowFrame.ScanLook };
             l.Slider = new TsSlider("Then", 0.25f);
             l.Bar = new TsProgress("bar", 0.4f);
             l.Ring = new TsProgress("ring", 0.5f);
@@ -214,7 +217,7 @@ namespace TileStories.Tests
                 TsMaterial.Wear(piece, kind);
                 l.Mats[kind] = piece;
             }
-            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["glass"], l.Mats["balloon"], l.Mats["solid-lip"], l.Mats["solid-lip-s"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
+            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["glass"], l.Mats["balloon"], l.Mats["solid-lip"], l.Mats["solid-lip-s"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
                          sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
@@ -490,6 +493,66 @@ namespace TileStories.Tests
             }
         }
 
+        // AT-93/AT-99: Playful's round icon-button discs stay round (the low wobble the bar's balloon has)
+        [UnityTest]
+        public IEnumerator IconButton_PlayfulDisc_HasTheRoundWobble()
+        {
+            var buttons = new List<(Look l, TsIconButton b)>();
+            foreach (var l in _looks.Where(x => x.Style == "playful"))
+            {
+                var b = new TsIconButton("ar", "glass");
+                l.Root.Add(b);
+                buttons.Add((l, b));
+            }
+            for (int f = 0; f < 6; f++) yield return null;
+            foreach (var (l, b) in buttons)
+            {
+                var disc = b.Q(className: TsIconButton.Block + "__disc");
+                var hand = Hand(disc);
+                Assert.IsNotNull(hand, $"{l}: precondition: the disc is drawn by hand");
+                float round = 0f;
+                Assert.IsTrue(ThemeController.TryResolverFor(l.Root, out var r) && r.TryNumber("--ts-wobble-round", out round), $"{l}: --ts-wobble-round resolves");
+                Assert.LessOrEqual(hand.Amp, round + 0.01, $"{l}: the disc's wobble is the round one");
+            }
+        }
+
+        // A plain icon (no stroke of its own) draws at its look's --ts-icon-stroke from the moment it joins the look (U-AT3a4: Playful light drew 2)
+        [UnityTest]
+        public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke()
+        {
+            var icons = new List<(Look l, TsIcon i)>();
+            foreach (var l in _looks)
+            {
+                var i = new TsIcon("close");
+                l.Root.Add(i);
+                icons.Add((l, i));
+            }
+            for (int f = 0; f < 4; f++) yield return null;
+            foreach (var (l, i) in icons)
+                Assert.AreEqual(Px(l, TsIcon.StrokeToken), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
+        }
+
+        // AT-101 (md-22): Playful's chosen Field button draws its line in its words' ink; the accent stays on the halo
+        [UnityTest]
+        public IEnumerator FieldButton_PlayfulChosen_LineAndWordsInOneInk()
+        {
+            var fields = new List<(Look l, TsField f)>();
+            foreach (var l in _looks.Where(x => x.Style == "playful"))
+            {
+                var f = new TsField("button") { Lead = "All", Chosen = true, Open = true };
+                l.Root.Add(f);
+                fields.Add((l, f));
+            }
+            for (int i = 0; i < 6; i++) yield return null;
+            foreach (var (l, f) in fields)
+            {
+                var hand = Hand(f.Box);
+                Assert.IsNotNull(hand, $"{l}: precondition: the field is drawn by hand");
+                var words = f.Box.Q<Label>(className: "ts-field__words");
+                AssertColour(words.resolvedStyle.color, HandShapeRule.Ink(hand), $"{l}: the line in the words' ink");
+            }
+        }
+
         [Test]
         public void ThePanelSprites_AreRetired_FromTheKit()
         {
@@ -561,6 +624,40 @@ namespace TileStories.Tests
                 AssertColour(new Color(0, 0, 0, 0), Ground(l.Seg.Items[0]), $"{l}: an unchosen segment lays no ground");
                 Assert.IsFalse(l.Seg.IsList, $"{l}: short words stay segments");
                 Assert.IsTrue(l.SegList.IsList, $"{l}: a word wider than its segment turns the group into a list of rows");
+            }
+        }
+
+        // EN-21, AT-67: the plain Segmented (the language chip) tells its chosen segment apart in every look; Playful's track and pill draw
+        // no line in either mode, so its chosen pill is the accent with its words on it
+        [Test]
+        public void Segmented_ThePlainOne_ShowsItsChosenSegment_AndPlayfulDrawsNoLine()
+        {
+            foreach (var l in _looks)
+            {
+                var on = l.SegPlain.Items[0];
+                var words = on.Q<Label>(className: "ts-seg__words");
+                if (l.Style == "playful")
+                {
+                    AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
+                    AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
+                    Assert.Less(HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: the track draws no line");
+                    Assert.Less(HandShapeRule.Ink(Hand(on)).a, 0.01f, $"{l}: the chosen pill draws no line");
+                }
+                else
+                    Assert.AreNotEqual(Ground(on), Ground(l.SegPlain.Items[1]), $"{l}: the chosen segment lays its own ground");
+            }
+        }
+
+        // AT-50: the camera's scan frame is the Show frame's scan look: light corners on the scrim, no dark line, no tint
+        [Test]
+        public void ShowFrame_TheScanLook_DrawsTheScrimsLightWithNoDarkLine()
+        {
+            foreach (var l in _looks)
+            {
+                l.Scan.Tint = Color.red;
+                AssertColour(Token(l, TsShowFrame.ScanToken), l.Scan.Ink, $"{l}: the scan's corners in the light on the scrim");
+                Assert.IsFalse(l.Scan.HasUnder, $"{l}: no dark line under them");
+                l.Scan.Tint = null;
             }
         }
 

@@ -19,7 +19,7 @@ namespace TileStories.Services
         public const float BottomRoom = 96f;
         public const string OpenGroundClass = "ts-path-open";
 
-        public VisualElement Veil { get; }
+        public TsVeil Veil { get; }
         public VisualElement Panel { get; }
         public TsText Title { get; }
         public TsListRow Here { get; }
@@ -45,7 +45,7 @@ namespace TileStories.Services
             name = Block;
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            Veil = new VisualElement { name = Block + "-veil" };
+            Veil = new TsVeil { name = Block + "-veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.AddManipulator(new Clickable(Close));
             Panel = new VisualElement { name = Block + "-panel" };

@@ -5,7 +5,7 @@ namespace TileStories.Services
 {
     // Two hand-drawn hills (accent behind, ground in front), shown where --ts-hills is above 0.
     // The Lab's .ts-hill pair (components/shapes.css): two hand "hill" frames, the accent one behind and the page's ground in front. The style
-    // decides through --ts-hills (0 Premium: none drawn; 1 Playful); the host places Back and Front in its own USS (top, tilt, shift).
+    // decides through --ts-hills (0 Premium: none drawn; 1 Playful); the back one tilts (Surfaces.uss); the host places Back and Front in its own USS (top, sides).
     public sealed class TsHills : VisualElement
     {
         public const string Block = "ts-hills", HillClass = "ts-hill";

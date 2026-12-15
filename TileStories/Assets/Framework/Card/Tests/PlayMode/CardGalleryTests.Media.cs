@@ -85,7 +85,7 @@ namespace TileStories.Tests
             yield return CardTestInput.DragFrom(panel, Frame().worldBound.center, new Vector2(-travel, 0f));
             yield return CardTestInput.Settle(0.15f);
             Assert.AreEqual(2, takeover.PageIndex, "a real drag to the left: the next picture");
-            Assert.AreEqual(2, takeover.Chips.Children().ToList().FindIndex(c => c.ClassListContains("card-takeover__chip--current")), "its chip is marked");
+            Assert.AreEqual(2, takeover.Chips.Children().ToList().FindIndex(c => c.ClassListContains(TakeoverView.CurrentChipClass)), "its chip is marked");
             var picture = takeover.Page.Q(className: "card-image");
             yield return PixelAt(picture, picture.worldBound.center, c => AssertColour(PictureColour("three.png"), c, "the page shows picture 3"));
             Assert.AreEqual(1, _harness.Media.RefCount("two.png"), "the page it left gave its picture back");
@@ -271,7 +271,7 @@ namespace TileStories.Tests
             Assert.AreEqual(AppWords.Get("path_back"), takeover.Back.tooltip, "its tooltip is its accessible name");
             Assert.IsNotEmpty(takeover.Back.tooltip);
             Assert.AreEqual(4, takeover.Chips.childCount, "a chip per sibling picture");
-            Assert.IsTrue(takeover.Chips[2].ClassListContains("card-takeover__chip--current"));
+            Assert.IsTrue(takeover.Chips[2].ClassListContains(TakeoverView.CurrentChipClass));
             Assert.AreEqual(sheet.Layer.worldBound, takeover.Root.worldBound, "full screen over the card's whole layer");
             var picture = takeover.Page.Q(className: "card-image");
             Assert.IsNotNull(picture);
@@ -279,7 +279,7 @@ namespace TileStories.Tests
             Assert.AreEqual(2, _harness.Media.RefCount("three.png"), "the lightbox loaded its own copy (grid cell + lightbox)");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(takeover.Back.worldBound.width, takeover.Back.worldBound.height), "Back >= 44");
             foreach (var chip in takeover.Chips.Children())
-                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height), "a chip >= 44");
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height + 2f * ((TsChip)chip).Slop), "a chip >= 44 (its pill + its hit strips): " + chip.worldBound.size);
             Assert.GreaterOrEqual(CardTestInput.Contrast(takeover.Bar.Title.resolvedStyle.color, CardTestInput.EffectiveBackground(takeover.Bar.Title)), UIAccessibility.MinRatioNormalText);
             yield return Render("Card_gallery_lightbox");
 
