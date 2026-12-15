@@ -36,7 +36,7 @@ namespace TileStories.Editor.Tests
         private MotionLevel _motion;
         private bool _cut;
 
-        private static EditorIndex.Node Node(string number) => EditorIndex.Shared.AllNodes().Single(n => n.Number == number);
+        private static EditorIndex.Node Node(string id) => EditorIndex.Shared.Find(id).Node;
         private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
         private IEditorPartHost PartHost => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
         private static string Key(string control) => ScopeBar.ProbePrefix + control + "#0";
@@ -191,7 +191,7 @@ namespace TileStories.Editor.Tests
                 }
             });
             string before = DocumentsText();
-            var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
+            var knobRows = Node("app.design-system.looks").RowsOf("ap:look").Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
             Assert.GreaterOrEqual(knobRows.Count, 10, "precondition: the knob rows");
             int combos = 0;
             foreach (string style in Table.Themes)
@@ -241,7 +241,7 @@ namespace TileStories.Editor.Tests
         {
             yield return Open(TestWall.Load());
             yield return OpenThePreferences();
-            var rows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
+            var rows = Node("app.design-system.looks").RowsOf("ap:look").Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
             var (first, second) = (rows[0], rows[1]);
             var (knobA, knobB) = (DesignRows.KnobOf(first), DesignRows.KnobOf(second));
 
@@ -276,7 +276,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator StylesOwn_EmptiesOneCell_InOneUndo_AndVaries_ShowsExactlyWhileTheCellsDiffer()
         {
             yield return Open(TestWall.Load());
-            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
+            var row = Node("app.design-system.looks").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
             string own = knob.OwnByStyle[at.Theme];
@@ -315,7 +315,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheEmptyCount_OpensTheList_ByRowNameAndOptions_AndALine_PutsTheBarThere_AndOpensTheRow()
         {
             var config = TestWall.Load();
-            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
+            var row = Node("app.design-system.looks").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var field = ThemeCellRule.Field(knob);
             var first = new ScopeOptions(Table.Themes[0], Table.ModeKeys[0]);

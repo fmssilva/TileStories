@@ -14,7 +14,6 @@
 .guide-panel__sub { white-space: normal; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .guide-panel__close { margin-left: var(--ts-space-2); align-self: flex-start; }
 .guide-panel__eyebrow { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
-.guide-panel .ts-type.guide-panel__eyebrow, .guide-panel .ts-type.guide-panel__showing { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 .guide-panel .ts-field__input > .unity-text-field__input, .guide-panel .ts-field__input .unity-base-text-field__input { font-size: var(--ts-size-chip); }
 /* «You're reading» as words alone, no box (LY2-23, LY2c R) */
 .guide-panel__context { margin-bottom: var(--ts-space-3); }

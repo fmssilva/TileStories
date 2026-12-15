@@ -14,7 +14,7 @@ namespace TileStories.Services
         // on: Downloads in Settings (null: always)
         public static void Register(SectionRegistry sections, Func<bool> on)
         {
-            sections.Register(SectionRegistry.Settings, new SectionDef("downloads", "Downloads", "the visit pack's size and state", on, node: "1.3.3", owner: Owner));
+            sections.Register(SectionRegistry.Settings, new SectionDef("downloads", "Downloads", "the visit pack's size and state", on, node: "app.screens.settings-and-you", owner: Owner));
         }
     }
 }

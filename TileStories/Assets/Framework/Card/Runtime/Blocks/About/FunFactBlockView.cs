@@ -106,7 +106,7 @@ namespace TileStories.Card
         {
             var fact = new Fact
             {
-                Box = new VisualElement(), Heading = new TsText("", "eyebrow"), Hint = new VisualElement { pickingMode = PickingMode.Ignore },
+                Box = new VisualElement(), Heading = new TsText("", "eyebrow") { Caps = true }, Hint = new VisualElement { pickingMode = PickingMode.Ignore },
                 HintWords = new Label { pickingMode = PickingMode.Ignore },
                 Text = new CardTextView("card-fun__paragraph"), Back = new CardTextView("card-fun__paragraph"),
             };

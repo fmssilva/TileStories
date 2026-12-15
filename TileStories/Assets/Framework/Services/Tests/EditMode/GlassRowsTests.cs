@@ -42,7 +42,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheGlassRows_StandOnTokens_NextToGlassOpacity_EachBound()
         {
-            var node = EditorIndex.Shared.Find("1.2.1").Node;
+            var node = EditorIndex.Shared.Find("app.design-system.looks").Node;
             var ids = node.RowsOf("ap:look").Select(r => r.Id).ToList();
             int at = ids.IndexOf(GlassRows.OpacityRow);
             Assert.GreaterOrEqual(at, 0, "Glass opacity on 1.2.1");

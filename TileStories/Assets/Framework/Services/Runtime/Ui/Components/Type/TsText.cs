@@ -16,13 +16,16 @@ namespace TileStories.Services
     {
         public const string Block = "ts-type";
         public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "label", "chip", "caption", "eyebrow", "stat", "ornament" };
-        private static readonly CustomStyleProperty<float> Caps = new("--ts-type-caps");
+        private static readonly CustomStyleProperty<float> CapsProperty = new("--ts-type-caps");
+        public const string CapsClass = Block + "--caps";
 
         private string _role = "body", _words = "", _fitLook = "";
         private bool _caps, _fitted;
         private float _fitWidth = -1f;
 
         public TsText() : this("", "body") { }
+
+        [UxmlAttribute] public bool Caps { get => ClassListContains(CapsClass); set => EnableInClassList(CapsClass, value); }
 
         public TsText(string words, string role = "body")
         {
@@ -31,7 +34,7 @@ namespace TileStories.Services
             Words = words;
             RegisterCallback<CustomStyleResolvedEvent>(e =>
             {
-                _caps = e.customStyle.TryGetValue(Caps, out float c) && c > 0f;
+                _caps = e.customStyle.TryGetValue(CapsProperty, out float c) && c > 0f;
                 Show();
                 if (Fits && LookNow() != _fitLook) Refit();
             });

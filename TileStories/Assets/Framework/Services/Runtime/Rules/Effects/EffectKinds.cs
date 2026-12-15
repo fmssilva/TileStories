@@ -28,20 +28,18 @@ namespace TileStories.Services
         public readonly string Name;
         // The Editor's shelf title ("Wall Life looks")
         public readonly string Title;
-        // Its home node: EditorIndex number and id ("5.2", library.media-looks)
-        public readonly string Home;
+        // Its home node's EditorIndex id (library.media-looks; ED-13: nodes by id)
         public readonly string HomeId;
         public readonly EffectSurface Surface;
         public readonly string Motion;
         public readonly string DurKnob;
         public readonly IReadOnlyList<string> StrengthKnobs;
 
-        public EffectKind(string name, string title, string home, string homeId, EffectSurface surface, string motion, string durKnob = null,
+        public EffectKind(string name, string title, string homeId, EffectSurface surface, string motion, string durKnob = null,
             params string[] strengthKnobs)
         {
             Name = name;
             Title = title;
-            Home = home;
             HomeId = homeId;
             Surface = surface;
             Motion = motion;
@@ -55,34 +53,34 @@ namespace TileStories.Services
     // M4-M7); the rules read them as EffectLookFacts. The cost and intensity values are PROPOSED (call 18 section 5.14, section 8.4).
     public static class EffectKinds
     {
-        private const string Card = "4.4", CardId = "card.motion-and-card-effects";
-        private const string Looks = "5.2", LooksId = "library.media-looks";
+        private const string CardId = "card.motion-and-card-effects";
+        private const string LooksId = "library.media-looks";
 
         public const string MapLayer = "map layer";
 
         // The 20 kinds, the Lab's names
         public static readonly IReadOnlyList<EffectKind> All = new[]
         {
-            new EffectKind("entrance", "Card motions · Entrance", Card, CardId, EffectSurface.Card, "entrance", "dur"),
-            new EffectKind("transition", "Card motions · Transition", Card, CardId, EffectSurface.Card, "transition", "dur"),
-            new EffectKind("scroll", "Card motions · With the scroll", Card, CardId, EffectSurface.Card, "scroll effect"),
-            new EffectKind("emphasis", "Card motions · Emphasis", Card, CardId, EffectSurface.Card, "ambient loop"),
-            new EffectKind("self", "Card motions · By itself", Card, CardId, EffectSurface.Card, "ambient loop"),
-            new EffectKind("imported", "Card motions · Imported animation", Card, CardId, EffectSurface.Card, "entrance"),
-            new EffectKind("edge", "Card effects · Edges", Card, CardId, EffectSurface.Card, null),
-            new EffectKind("line", "Card effects · Line dividers", Card, CardId, EffectSurface.Card, null),
-            new EffectKind("light", "Card effects · Light", Card, CardId, EffectSurface.Card, null),
-            new EffectKind("moving", "Card effects · Moving", Card, CardId, EffectSurface.Card, "ambient loop"),
-            new EffectKind("point", "Marker looks · Point", "2.4", "global.markers", EffectSurface.Wall, "entrance", null, "effect_strength"),
-            new EffectKind("region", "Marker looks · Region", "2.4", "global.markers", EffectSurface.Wall, "entrance"),
-            new EffectKind("marker effect", "Marker looks · Marker effects", "2.4", "global.markers", EffectSurface.Wall, "ambient loop", "dur", "strength"),
-            new EffectKind("on tap", "On-tap looks", "2.7", "global.on-tap", EffectSurface.Screen, "feedback"),
-            new EffectKind("idle", "Idle motions", "2.7", "global.on-tap", EffectSurface.Wall, "idle", null, "amp_pt", "tilt_deg"),
-            new EffectKind("model on wall", "3D on the wall", Looks, LooksId, EffectSurface.Wall, "transition"),
-            new EffectKind(MapLayer, "Map layer looks", Looks, LooksId, EffectSurface.Wall, "transition", "reveal_s"),
-            new EffectKind("wall life", "Wall Life looks", Looks, LooksId, EffectSurface.Wall, "ambient loop", null, "strength", "amp_cm", "flow_cm"),
-            new EffectKind("time of day", "Time of day looks", Looks, LooksId, EffectSurface.Wall, null),
-            new EffectKind("gesture", "Mascot gestures", "7.1", "guide.the-mascot", EffectSurface.Mascot, "mascot"),
+            new EffectKind("entrance", "Card motions · Entrance", CardId, EffectSurface.Card, "entrance", "dur"),
+            new EffectKind("transition", "Card motions · Transition", CardId, EffectSurface.Card, "transition", "dur"),
+            new EffectKind("scroll", "Card motions · With the scroll", CardId, EffectSurface.Card, "scroll effect"),
+            new EffectKind("emphasis", "Card motions · Emphasis", CardId, EffectSurface.Card, "ambient loop"),
+            new EffectKind("self", "Card motions · By itself", CardId, EffectSurface.Card, "ambient loop"),
+            new EffectKind("imported", "Card motions · Imported animation", CardId, EffectSurface.Card, "entrance"),
+            new EffectKind("edge", "Card effects · Edges", CardId, EffectSurface.Card, null),
+            new EffectKind("line", "Card effects · Line dividers", CardId, EffectSurface.Card, null),
+            new EffectKind("light", "Card effects · Light", CardId, EffectSurface.Card, null),
+            new EffectKind("moving", "Card effects · Moving", CardId, EffectSurface.Card, "ambient loop"),
+            new EffectKind("point", "Marker looks · Point", "global.markers", EffectSurface.Wall, "entrance", null, "effect_strength"),
+            new EffectKind("region", "Marker looks · Region", "global.markers", EffectSurface.Wall, "entrance"),
+            new EffectKind("marker effect", "Marker looks · Marker effects", "global.markers", EffectSurface.Wall, "ambient loop", "dur", "strength"),
+            new EffectKind("on tap", "On-tap looks", "global.on-tap", EffectSurface.Screen, "feedback"),
+            new EffectKind("idle", "Idle motions", "global.on-tap", EffectSurface.Wall, "idle", null, "amp_pt", "tilt_deg"),
+            new EffectKind("model on wall", "3D on the wall", LooksId, EffectSurface.Wall, "transition"),
+            new EffectKind(MapLayer, "Map layer looks", LooksId, EffectSurface.Wall, "transition", "reveal_s"),
+            new EffectKind("wall life", "Wall Life looks", LooksId, EffectSurface.Wall, "ambient loop", null, "strength", "amp_cm", "flow_cm"),
+            new EffectKind("time of day", "Time of day looks", LooksId, EffectSurface.Wall, null),
+            new EffectKind("gesture", "Mascot gestures", "guide.the-mascot", EffectSurface.Mascot, "mascot"),
         };
 
         // When a use plays (the one list; W's Wall Life triggers map onto them: reveal, loop and every -> view; focus and unfocus ->

@@ -35,7 +35,7 @@ namespace TileStories.Editor.Tests
         private readonly Dictionary<string, (string Name, bool On)> _bar = new Dictionary<string, (string, bool)>();
         private readonly List<string> _opened = new List<string>();
 
-        private static EditorIndex.Node Node => EditorIndex.Shared.AllNodes().Single(n => n.Number == "1.1");
+        private static EditorIndex.Node Node => EditorIndex.Shared.AllNodes().Single(n => n.Id == "app.profiles");
         private static EditorIndex.Row Row(string id) => EditorIndex.AllRows(Node.Rows).Single(r => r.Id == id);
         private IEditorPartHost PartHost => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
         private ProfilesDefinition Record => PartHost.Record(AppShellRegistrations.Profiles);
@@ -307,7 +307,7 @@ namespace TileStories.Editor.Tests
             public ScopeDimensions Dimensions => new ScopeDimensions(null, null, null, null, null);
             public void Edit(Action edit) => edit();
             public bool FramedFoldout(bool expanded, string title, Action content) => expanded;
-            public void SelectNode(string idOrNumber) { }
+            public void SelectNode(string id) { }
             public void Repaint() { }
         }
     }

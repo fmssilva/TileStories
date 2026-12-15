@@ -54,7 +54,7 @@ namespace TileStories.Editor.Tests
             var documents = Wall();
             foreach (string home in Homes)
                 Assert.AreEqual(PublishLine.States.Ready, Lines(documents).Single(l => l.RowId == home).State, home + " on the real wall");
-            Assert.AreEqual(PublishLine.States.Ready, Lines(documents, "9.1").Single(l => l.RowId == ZonesHome).State, "no zones, nothing to say");
+            Assert.AreEqual(PublishLine.States.Ready, Lines(documents, "publish.setup").Single(l => l.RowId == ZonesHome).State, "no zones, nothing to say");
 
             var pois = documents.Config.pois;
             pois[0].name = new List<ScopeCell> { new ScopeCell("en", "Lamp") };
@@ -77,7 +77,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("3.3.1", PublishLine.States.ToLookAt), (names.NodeNumber, names.State), "its home: 3.3.1 Identity");
             var levels = lines.Single(l => l.RowId == Homes[1]);
             Assert.AreEqual(new[] { EditorNames.Poi(pois, pois[1]) + ": level gone_level (missing), the default level shows" }, levels.Items.ToArray());
-            var zoneLine = Lines(documents, "9.1").Single(l => l.RowId == ZonesHome);
+            var zoneLine = Lines(documents, "publish.setup").Single(l => l.RowId == ZonesHome);
             Assert.AreEqual(1, zoneLine.Items.Count(i => i.EndsWith("overlaps " + WallZoneRule.NameOf(PanoramaFixture.Sections()[1]))), "the overlap, once");
             Assert.AreEqual("3.2", zoneLine.NodeNumber);
             var looks = lines.Single(l => l.RowId == Homes[2]);
@@ -90,11 +90,11 @@ namespace TileStories.Editor.Tests
         public void ARowWhoseCheckIsNotBuilt_IsCheckedLater_NeverReady()
         {
             var index = EditorIndex.Parse("{\"tabs\":[{\"id\":\"t\",\"nodes\":[{\"id\":\"n\",\"number\":\"9.9\",\"name\":\"Node\",\"rows\":["
-                + "{\"id\":\"a\",\"name\":\"A\",\"kind\":\"row\",\"check\":{\"group\":\"9.2\",\"severity\":\"warn\"}},"
-                + "{\"id\":\"b\",\"name\":\"B\",\"kind\":\"row\",\"check\":{\"group\":\"9.2\",\"severity\":\"blocks-build\"}},"
-                + "{\"id\":\"c\",\"name\":\"C\",\"kind\":\"row\",\"check\":{\"group\":\"9.1\",\"severity\":\"warn\"}}]}]}]}");
+                + "{\"id\":\"a\",\"name\":\"A\",\"kind\":\"row\",\"check\":{\"group\":\"publish.content\",\"severity\":\"warn\"}},"
+                + "{\"id\":\"b\",\"name\":\"B\",\"kind\":\"row\",\"check\":{\"group\":\"publish.content\",\"severity\":\"blocks-build\"}},"
+                + "{\"id\":\"c\",\"name\":\"C\",\"kind\":\"row\",\"check\":{\"group\":\"publish.setup\",\"severity\":\"warn\"}}]}]}]}");
             var checks = new Dictionary<string, PublishChecks.Check> { ["b"] = d => new PublishCheckResult(new[] { "x", "y" }) };
-            var lines = PublishChecks.Lines(index, "9.2", Wall(), checks);
+            var lines = PublishChecks.Lines(index, "publish.content", Wall(), checks);
             CollectionAssert.AreEqual(new[] { "a", "b" }, lines.Select(l => l.RowId), "the node's rows only, in the index's order");
             Assert.AreEqual("Checked later", ContentTabRows.Summary(lines[0]));
             Assert.AreEqual("2 to look at (blocks the build)", ContentTabRows.Summary(lines[1]));

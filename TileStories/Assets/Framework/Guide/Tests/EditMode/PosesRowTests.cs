@@ -116,7 +116,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Missing: it will look instead", MascotPoseRows.State(MascotContract.Find("point"), false));
             Assert.AreEqual("Ready", MascotPoseRows.State(MascotContract.Find("idle"), true));
 
-            var line = PublishChecks.Lines(EditorIndex.Shared, "9.7", Host.Documents, PublishChecks.All).Single(l => l.RowId == MascotPoseRows.PosesRow);
+            var line = PublishChecks.Lines(EditorIndex.Shared, "publish.before-a-build", Host.Documents, PublishChecks.All).Single(l => l.RowId == MascotPoseRows.PosesRow);
             Assert.AreEqual(PublishLine.States.ToLookAt, line.State);
             Assert.AreEqual("warn", line.Severity, "a warning: never blocks the build");
             CollectionAssert.AreEqual(new[]

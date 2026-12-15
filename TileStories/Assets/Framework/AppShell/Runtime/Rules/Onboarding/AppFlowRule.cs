@@ -39,7 +39,7 @@ namespace TileStories.AppShell
             r.Register(SectionRegistry.Onboarding, new SectionDef(Interests, "Interests", "Anything you love? The wall's interests as chips",
                 offers: c => facts().Settings.askInterests == AtStart && facts().WallHasInterests, owner: "AppShell", page: VisitPage));
             r.Register(SectionRegistry.Onboarding, new SectionDef(Audience, "Who's exploring", "Expert or Fun, asked here when Where to ask is At the app's start",
-                node: "1.3.2", offers: c => facts().Settings.askAudience == AtStart && (c.All || !facts().Asked), owner: "AppShell", page: VisitPage));
+                node: "app.screens.start-and-first-run", offers: c => facts().Settings.askAudience == AtStart && (c.All || !facts().Asked), owner: "AppShell", page: VisitPage));
             r.Register(SectionRegistry.Onboarding, new SectionDef(Mode, "Light or dark", "Light or Dark, the page changing as it is picked (the phone's own until then)",
                 sw: () => facts().Settings.askMode, owner: "AppShell", page: LookPage));
             r.Register(SectionRegistry.Onboarding, new SectionDef(Text, "Text size", "S, M, L or XL, every word on the page at that size at once",

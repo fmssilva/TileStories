@@ -350,13 +350,13 @@ namespace TileStories.Editor
         // Each client that hands the kit a set, a link to its node; the planned ones read only
         public static readonly (string Name, string Node, bool Planned)[] Clients =
         {
-            ("A place's media", "3.3.4", false),
-            ("The card", "4.3", false),
-            ("On tap", "2.7", false),
-            ("The guide", "7.2", false),
-            ("The whole wall", "3.1.8", false),
-            ("A zone", "3.2", true),
-            ("A route", "6.1", true),
+            ("A place's media", "places.a-poi.media", false),
+            ("The card", "card.blocks", false),
+            ("On tap", "global.on-tap", false),
+            ("The guide", "guide.the-tour", false),
+            ("The whole wall", "places.the-wall.the-wall-s-media", false),
+            ("A zone", "places.a-zone", true),
+            ("A route", "exp.routes", true),
         };
 
         [EditorRow(AppPrefix + "who-uses")]
@@ -366,8 +366,8 @@ namespace TileStories.Editor
             using (new EditorGUI.IndentLevelScope())
                 foreach (var c in Clients)
                 {
-                    if (c.Planned) POIEditorToolWindow.DrawReadOnlyField(c.Name, "planned (" + c.Node + ")");
-                    else if (POIEditorToolWindow.DrawLinkField(c.Name, "Open " + c.Node + " >", c.Node == Clients[0].Node ? row.Help : "")
+                    if (c.Planned) POIEditorToolWindow.DrawReadOnlyField(c.Name, "planned (" + EditorIndex.Shared.NumberOf(c.Node) + ")");
+                    else if (POIEditorToolWindow.DrawLinkField(c.Name, "Open " + EditorIndex.Shared.NumberOf(c.Node) + " >", c.Node == Clients[0].Node ? row.Help : "")
                         || Pressed("Open: " + c.Name)) ctx.SelectNode(c.Node);
                 }
         }
@@ -407,19 +407,19 @@ namespace TileStories.Editor
                         if (Button("Up", "Show it one earlier", "Move up: " + name, EditorStyles.miniButtonLeft, 42f)) move = (i, -1);
                     using (new EditorGUI.DisabledScope(i == set.items.Count - 1))
                         if (Button("Down", "Show it one later", "Move down: " + name, EditorStyles.miniButtonMid, 42f)) move = (i, 1);
-                    if (Button("Remove", "Take it out of the wall's set (the record stays in 5.1)", "Remove: " + name, EditorStyles.miniButtonRight, 60f)) remove = i;
+                    if (Button("Remove", "Take it out of the wall's set (the record stays in " + EditorIndex.Shared.NumberOf("library.all-media") + ")", "Remove: " + name, EditorStyles.miniButtonRight, 60f)) remove = i;
                     POIEditorToolWindow.EditorRowEnd();
                 }
                 var free = media.Where(m => m != null && !string.IsNullOrEmpty(m.id) && !set.items.Contains(m.id)).ToList();
                 bool none = media.Count == 0;
-                string text = none ? "No media records yet: they are made in 5.1 All media >" : free.Count == 0 ? "Every record is in the set" : "+ Add a record...";
+                string text = none ? "No media records yet: they are made in " + EditorIndex.Shared.NumberOf("library.all-media") + " All media >" : free.Count == 0 ? "Every record is in the set" : "+ Add a record...";
                 POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _);
                 bool open;
                 using (new EditorGUI.DisabledScope(!none && free.Count == 0))
                     open = GUILayout.Button(text, none ? EditorStyles.linkLabel : EditorStyles.popup, GUILayout.Width(Mathf.Min(rowWidth, none ? 360f : 320f)));
                 var at = GUILayoutUtility.GetLastRect();
                 POIEditorToolWindow.EditorRowEnd();
-                if (none && (open || Pressed("Open: 5.1"))) ctx.SelectNode("5.1");
+                if (none && (open || Pressed("Open: " + EditorIndex.Shared.NumberOf("library.all-media")))) ctx.SelectNode("library.all-media");
                 else if (open)
                 {
                     var window = EditorWindow.focusedWindow;

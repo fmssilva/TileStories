@@ -159,7 +159,7 @@
 .minimap-dot {
     background-color: var(--text-primary);
     border-width: 1px;
-    border-color: rgba(0, 0, 0, 0.6);
+    border-color: var(--ts-minimap-dot-edge);
 }
 
 .minimap-dot--icon {

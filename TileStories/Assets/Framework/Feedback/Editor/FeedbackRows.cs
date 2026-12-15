@@ -110,8 +110,8 @@ namespace TileStories.Editor
                 if (q.standard) DrawStandard(ctx, q);
                 else if (q.id == FeedbackQuestionnaires.Know)
                 {
-                    if (POIEditorToolWindow.DrawLinkField("Its questions", q.items.Count + (q.items.Count == 1 ? " question   " : " questions   ") + "Edit in 3.1.6 Questions >",
-                            "The wall's knowledge check: the same questions before and after the visit, reworded after.")) ctx.SelectNode("3.1.6");
+                    if (POIEditorToolWindow.DrawLinkField("Its questions", q.items.Count + (q.items.Count == 1 ? " question   " : " questions   ") + "Edit in " + EditorIndex.Shared.NumberOf("places.the-wall.questions") + " Questions >",
+                            "The wall's knowledge check: the same questions before and after the visit, reworded after.")) ctx.SelectNode("places.the-wall.questions");
                 }
                 else if (q.id == StandardInstruments.OpinionId)
                     POIEditorToolWindow.DrawReadOnlyField("Its questions", "The stars and a comment",

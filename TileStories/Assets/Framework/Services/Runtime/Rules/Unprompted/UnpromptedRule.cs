@@ -183,7 +183,7 @@ namespace TileStories.Services
 
         public static (string Name, string Value, string Help) Row(UnpromptedDecl d) => (
             (d.Planned != "" ? "(planned, " + d.Planned + ") " : "") + d.Name,
-            ClassName(d.Class) + " · " + PaceName(d.Pace) + " · node " + d.Node,
+            ClassName(d.Class) + " · " + PaceName(d.Pace),
             "Its owner: " + d.Owner + ". " + (IsSystem(d) ? "A system notice: it shows at once, in the dock by its class and priority."
                 : "It waits for the one slot: no notice, nothing else showing, the visitor's own answer closed."));
 

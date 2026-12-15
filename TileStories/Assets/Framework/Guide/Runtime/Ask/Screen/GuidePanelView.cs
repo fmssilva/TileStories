@@ -67,12 +67,12 @@ namespace TileStories.Guide
         private readonly TsText _line = new("", "label") { name = LineName, enableRichText = true };
         private readonly TsText _sub = new("", "caption") { name = SubName };
         private readonly VisualElement _context = new() { name = ContextName };
-        private readonly TsText _contextEyebrow = new("", "eyebrow"), _contextWords = new("", "label");
-        private readonly TsText _try = new("", "eyebrow") { name = TryName };
+        private readonly TsText _contextEyebrow = new("", "eyebrow") { Caps = true }, _contextWords = new("", "label");
+        private readonly TsText _try = new("", "eyebrow") { name = TryName, Caps = true };
         private readonly VisualElement _chips = new() { name = ChipsName };
         private readonly VisualElement _rows = new() { name = "guide-panel-rows" };
         private readonly VisualElement _thread = new() { name = ThreadName };
-        private readonly TsText _showing = new("", "eyebrow") { name = ShowingName };
+        private readonly TsText _showing = new("", "eyebrow") { name = ShowingName, Caps = true };
         private readonly VisualElement _askRow = new() { name = "guide-panel-ask-row" };
         private readonly VisualElement _headWords;
         private readonly Dictionary<VisualElement, bool> _wanted = new();

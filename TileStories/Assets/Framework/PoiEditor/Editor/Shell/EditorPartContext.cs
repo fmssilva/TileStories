@@ -34,7 +34,7 @@ namespace TileStories.Editor
         // A framed section foldout in the window's look; returns the new state
         bool FramedFoldout(bool expanded, string title, Action content);
         // Show the tab of a node (its id or number): a reference row's "Edit in ..."
-        void SelectNode(string idOrNumber);
+        void SelectNode(string id);
         void Repaint();
     }
 
@@ -83,7 +83,7 @@ namespace TileStories.Editor
         public string DataFolder => _host.DataFolder;
         public ScopeDimensions Dimensions => _host.Dimensions;
         public void Edit(Action edit) => _host.Edit(edit);
-        public void SelectNode(string idOrNumber) => _host.SelectNode(idOrNumber);
+        public void SelectNode(string id) => _host.SelectNode(id);
         public void Repaint() => _host.Repaint();
 
         // The scope the part shows and edits: the window's, one for every part

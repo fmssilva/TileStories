@@ -98,7 +98,7 @@ namespace TileStories.Editor.Tests
             public EditorField Field(string field) => null;
             public ScopeOptions Scope { get; set; } = new ScopeOptions(lang: "pt");
             public ScopeDimensions Dimensions => new ScopeDimensions(null, null, Languages, null, null);
-            public void SelectNode(string idOrNumber) { }
+            public void SelectNode(string id) { }
             public IReadOnlyList<string> Languages { get; set; } = new[] { "pt", "en" };
             public string DataFolder => TestPaths.WallData;
             public void Edit(Action edit) { Edits++; edit(); }

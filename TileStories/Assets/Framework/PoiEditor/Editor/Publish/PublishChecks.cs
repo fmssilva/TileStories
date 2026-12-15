@@ -34,7 +34,7 @@ namespace TileStories.Editor
     {
         public enum States { Ready, ToLookAt, NotChecked }
 
-        public string RowId, Name, NodeNumber, NodeName, Severity;
+        public string RowId, Name, NodeId, NodeNumber, NodeName, Severity;
         public States State;
         public readonly List<string> Items = new List<string>();
 
@@ -71,7 +71,7 @@ namespace TileStories.Editor
             }
         }
 
-        // The lines of one Publish node ("9.2"): every row of the index whose check names it, in the index's order, each with its
+        // The lines of one Publish node (its id, "publish.content"): every row of the index whose check names it, in the index's order, each with its
         // check's state (a row whose check is not built yet: NotChecked)
         public static List<PublishLine> Lines(EditorIndex index, string group, WallDocumentSet documents, IReadOnlyDictionary<string, Check> checks)
         {
@@ -79,7 +79,7 @@ namespace TileStories.Editor
             foreach (var node in index.AllNodes())
                 foreach (var row in EditorIndex.AllRows(node.Rows).Where(r => r.CheckGroup == group))
                 {
-                    var line = new PublishLine { RowId = row.Id, Name = row.CheckLine != "" ? row.CheckLine : row.Name, NodeNumber = node.Number, NodeName = node.Name, Severity = row.CheckSeverity };
+                    var line = new PublishLine { RowId = row.Id, Name = row.CheckLine != "" ? row.CheckLine : row.Name, NodeId = node.Id, NodeNumber = node.Number, NodeName = node.Name, Severity = row.CheckSeverity };
                     if (!checks.TryGetValue(row.Id, out var check) || documents?.Config == null) line.State = PublishLine.States.NotChecked;
                     else
                     {

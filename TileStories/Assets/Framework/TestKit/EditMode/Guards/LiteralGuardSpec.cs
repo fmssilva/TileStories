@@ -47,8 +47,8 @@ namespace TileStories.Editor.Tests
     //   - C# views: no `new Color(...)` / `Color32`, no `Color.white`-style constant, no ColorUtility parse, no `.style.x = <literal>`
     //     (a number, a string, a new Color or Length); a style set from a token or a computed value passes (UiMotion's stagger).
     //   - Comments never count; a C# string counts only through the rules above.
-    // A ratchet allowlist holds today's legacy (197 hits at U-AT1: 1 USS colour, SearchUI's minimap dot edge; px lines in 8
-    // view USS; about 148 Color(...) calls): a file may only go down. Plain C# (Regex): EditMode, no scene.
+    // A ratchet allowlist holds today's legacy (197 hits at U-AT1, +160 from the files U-AT2's computed roots added: the card's
+    // element sheet, the media page's tokens, the On tap panel, ...): a file may only go down. Plain C# (Regex): EditMode, no scene.
     public static class LiteralGuardSpec
     {
         public sealed class Pattern
@@ -82,22 +82,21 @@ namespace TileStories.Editor.Tests
             new Pattern("a literal style value", @"\.style\.\w+\s*=(?!=)\s*(?:-?\d|""|new\s+(?:StyleColor|StyleLength|StyleFloat|Length|Color|Color32|StyleTranslate|StyleScale|Translate|Scale|Rotate)\b)"),
         };
 
-        // The files the guard reads (paths with forward slashes, from Assets/): the shared UI and every screen's USS and views;
-        // never the generated theme sheet, the tests, the Editor or the Lab
-        public static bool Scanned(string path, out GuardFileKind kind)
+        // The files the guard reads (paths with forward slashes, from Assets/), computed from the disk (GG5; source roots are never
+        // hand-listed): every runtime sheet of the Framework and the apps, and every runtime C# file that builds UI (it uses
+        // UnityEngine.UIElements) or sits in a UI folder (the kit's, a screen's); never the generated theme sheet, the tests, the Editor,
+        // the dev harnesses or the Lab
+        public static bool Scanned(string path, string text, out GuardFileKind kind)
         {
             kind = GuardFileKind.Uss;
             string p = (path ?? "").Replace('\\', '/');
-            if (p.Contains("/Generated/") || p.Contains("/Tests/") || p.Contains("/Editor/") || p.Contains("/TestKit/") || p.Contains("/DevTools/")) return false;
-            bool ui = p.Contains("/Runtime/Ui/") || p.Contains("/Screen/");
-            if (!ui) return false;
+            if (p.Contains("/Generated/") || p.Contains("/Tests/") || p.Contains("/Editor/") || p.Contains("/TestKit/") || p.Contains("/DevTools/") || p.Contains("/Dev/")) return false;
+            bool runtime = p.Contains("/Runtime/") || p.StartsWith("Apps/") || p.Contains("/Apps/");
+            if (!runtime) return false;
             if (p.EndsWith(".uss")) return true;
-            if (p.EndsWith(".cs"))
-            {
-                kind = GuardFileKind.CSharpView;
-                return true;
-            }
-            return false;
+            if (!p.EndsWith(".cs")) return false;
+            kind = GuardFileKind.CSharpView;
+            return p.Contains("/Runtime/Ui/") || p.Contains("/Screen/") || (text ?? "").Contains("UnityEngine.UIElements");
         }
 
         // Every literal in a file's text, comments stripped (their lines kept, so line numbers stay true)

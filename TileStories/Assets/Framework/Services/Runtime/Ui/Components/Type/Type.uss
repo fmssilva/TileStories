@@ -20,6 +20,8 @@
 /* the look's eyebrow: Premium caps and tracked, Playful sentence case */
 .ts-style-glass .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 .ts-style-balloons .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
+/* caps and tracked in every look (TsText.Caps, AT-49): a label that is always the eyebrow's Premium form */
+.ts-type.ts-type--caps { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 
 /* the tiles loader: five azulejo tiles (the accent's two corner quarters and its centre dot on its wash), each swinging between
    its low form and its full form (TsTiles flips ts-tiles__tile--low per tile, in turn). Premium breathes; Playful hops. Each loader

@@ -37,9 +37,9 @@ namespace TileStories.WallTime
         public static void Register(UnpromptedRegistry things)
         {
             things.Register(new UnpromptedDecl(OfferId, UnpromptedClass.Offer, UnpromptedPace.Offer, 20,
-                "A time of day or date offer (dusk, 1 November)", "6.4", "TimeOfferRule", OfferKind.Ambient, holdsWhileDrawn: true));
+                "A time of day or date offer (dusk, 1 November)", "exp.stories", "TimeOfferRule", OfferKind.Ambient, holdsWhileDrawn: true));
             things.Register(new UnpromptedDecl(GrowsId, UnpromptedClass.Remark, UnpromptedPace.Once, 10,
-                "The city grows; the first lost place (once)", "6.4", "TimeWallRule", once: true));
+                "The city grows; the first lost place (once)", "exp.stories", "TimeWallRule", once: true));
         }
 
         // The unprompted records' ids

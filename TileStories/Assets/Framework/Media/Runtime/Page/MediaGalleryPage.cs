@@ -114,7 +114,7 @@ namespace TileStories.Media
             var rule = new VisualElement { pickingMode = PickingMode.Ignore };
             rule.AddToClassList(MediaTileView.Overline + "__rule");
             Overline.Add(rule);
-            var words = new TsText(AppWords.Get("family_media"), "eyebrow") { pickingMode = PickingMode.Ignore };
+            var words = new TsText(AppWords.Get("family_media"), "eyebrow") { pickingMode = PickingMode.Ignore, Caps = true };
             words.AddToClassList(MediaTileView.Overline + "__words");
             Overline.Add(words);
             Overline.AddToClassList(Block + "__overline");

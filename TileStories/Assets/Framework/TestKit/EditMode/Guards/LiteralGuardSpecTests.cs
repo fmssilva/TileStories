@@ -72,17 +72,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(new[] { "line 4: a literal colour (#000)", "line 5: a literal px (-8px)" }, hits.Select(h => h.ToString()).ToArray());
         }
 
-        [TestCase("Framework/Services/Runtime/Ui/Components/Button/Button.uss", true, GuardFileKind.Uss)]
-        [TestCase("Framework/Find/Runtime/Screen/Search/SearchUI.uss", true, GuardFileKind.Uss)]
-        [TestCase("Framework/Services/Runtime/Ui/Components/Chip/ChipView.cs", true, GuardFileKind.CSharpView)]
-        [TestCase("Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss", false, GuardFileKind.Uss)]
-        [TestCase("Framework/Card/Runtime/Rules/Sheet/SheetStopRule.cs", false, GuardFileKind.Uss)]
-        [TestCase("Framework/Card/Tests/PlayMode/Screen/CardGalleryTests.cs", false, GuardFileKind.Uss)]
-        [TestCase("Framework/Services/Runtime/Ui/Editor/ThemeAssetEditor.cs", false, GuardFileKind.Uss)]
-        [TestCase("Framework/DevTools/Screen/ComponentGallery.cs", false, GuardFileKind.Uss)]
-        public void Scanned_TheUisUssAndViews_NeverTheGeneratedSheetTestsOrEditor(string path, bool scanned, GuardFileKind kind)
+        [TestCase("Framework/Services/Runtime/Ui/Components/Button/Button.uss", "", true, GuardFileKind.Uss)]
+        [TestCase("Framework/Find/Runtime/Screen/Search/SearchUI.uss", "", true, GuardFileKind.Uss)]
+        [TestCase("Framework/Services/Runtime/Ui/Components/Chip/ChipView.cs", "", true, GuardFileKind.CSharpView)]
+        [TestCase("Framework/Media/Runtime/Page/MediaPageTokens.uss", "", true, GuardFileKind.Uss)]
+        [TestCase("Framework/Wall/Runtime/OnTap/World/OnTapView.cs", "using UnityEngine.UIElements;", true, GuardFileKind.CSharpView)]
+        [TestCase("Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss", "", true, GuardFileKind.Uss)]
+        [TestCase("Framework/Card/Runtime/Rules/Sheet/SheetStopRule.cs", "using System;", false, GuardFileKind.Uss)]
+        [TestCase("Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss", "", false, GuardFileKind.Uss)]
+        [TestCase("Framework/Card/Tests/PlayMode/Screen/CardGalleryTests.cs", "using UnityEngine.UIElements;", false, GuardFileKind.Uss)]
+        [TestCase("Framework/Services/Runtime/Ui/Editor/ThemeAssetEditor.cs", "using UnityEngine.UIElements;", false, GuardFileKind.Uss)]
+        [TestCase("Framework/DevTools/Screen/ComponentGallery.cs", "using UnityEngine.UIElements;", false, GuardFileKind.Uss)]
+        [TestCase("Framework/Services/Dev/ComponentGallery/ComponentGallery.uss", "", false, GuardFileKind.Uss)]
+        public void Scanned_EveryRuntimeSheetAndUiView_NeverTheGeneratedSheetTestsEditorOrDev(string path, string text, bool scanned, GuardFileKind kind)
         {
-            Assert.AreEqual(scanned, LiteralGuardSpec.Scanned(path, out var k), path);
+            Assert.AreEqual(scanned, LiteralGuardSpec.Scanned(path, text, out var k), path);
             if (scanned) Assert.AreEqual(kind, k);
         }
 

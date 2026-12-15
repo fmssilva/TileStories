@@ -32,7 +32,7 @@ namespace TileStories.Feedback
         // How was your visit?: once a visit, a row in What next? (its view is skin, built later; OpinionAskRule says when it is due)
         public static void Register(UnpromptedRegistry things) =>
             things.Register(new UnpromptedDecl(OpinionId, UnpromptedClass.Ask, UnpromptedPace.Once, 10,
-                "How was your visit? (once a visit, a row in What next?)", "1.7", "OpinionAskRule", once: true));
+                "How was your visit? (once a visit, a row in What next?)", "app.feedback", "OpinionAskRule", once: true));
 
         // The surveys' lines (QuestionnaireRun, SurveyFlow) and the scores (QuestionnaireScoreRule)
         public static void Register(MetricEventList events)

@@ -161,7 +161,6 @@
 
 /* small bold caps in every look, never tracked */
 .card-facts__life > .ts-type.card-facts__life-label {
-    --ts-type-caps: 1;
     letter-spacing: 0;
     color: var(--ts-ink-3);
     margin: 0 0 var(--ts-space-1) 0;
@@ -240,8 +239,6 @@
 
 /* the card's label (DC-308): tracked small caps in the accent, in every look */
 .card-fun__box > .ts-type.card-fun__heading {
-    --ts-type-caps: 1;
-    letter-spacing: var(--ts-open-eyebrow-tracking);
     color: var(--ts-accent-text);
     margin: 0 0 var(--ts-space-2) 0;
     padding: 0;

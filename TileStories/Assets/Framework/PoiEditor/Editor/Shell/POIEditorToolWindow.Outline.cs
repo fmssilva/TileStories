@@ -180,9 +180,9 @@ namespace TileStories.Editor
                 set => _window._scope = value;
             }
 
-            public void SelectNode(string idOrNumber)
+            public void SelectNode(string id)
             {
-                var (tab, _) = EditorIndex.Shared.Find(idOrNumber);
+                var (tab, _) = EditorIndex.Shared.Find(id);
                 if (tab != null && tab.Id != EditorIndex.ToolsTab) _window._selectedTab = tab.Id;
                 _window.Repaint();
             }
@@ -310,7 +310,7 @@ namespace TileStories.Editor
             float titleWidth = NodeFoldStyle.CalcSize(new GUIContent(title)).x;
             Rect foldRect = new Rect(line.x, line.y, indented.x - line.x + titleWidth, line.height);
             bool now = EditorGUI.Foldout(foldRect, open, title, true, NodeFoldStyle);
-            if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke(OutlineFolds.ProbePrefix + node.Number, 0, foldRect);
+            if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke(OutlineFolds.ProbePrefix + node.Id, 0, foldRect);
             float x = DrawScopeChip(node, NodeFoldStyle, title, indented);
             if (!string.IsNullOrEmpty(node.Sub) && x < line.xMax)
                 GUI.Label(new Rect(x + ScopeChipGap, line.y, line.xMax - x - ScopeChipGap, line.height), new GUIContent(node.Sub, node.Sub), NodeSubStyle);

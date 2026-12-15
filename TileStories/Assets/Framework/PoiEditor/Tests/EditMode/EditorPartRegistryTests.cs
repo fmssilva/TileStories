@@ -39,14 +39,14 @@ namespace TileStories.Editor.Tests
             var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
             CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
             CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b", "M4", "M5a", "M5a2", "M13", "APPU-B2", "U-MD1b", "U-MD2a", "U-MD3a" }, Index.BuiltBlocks);
-            var row = Index.AllNodes().Single(n => n.Number == "1.5").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
+            var row = Index.AllNodes().Single(n => n.Id == "app.policy").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
             Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
                 "kind, cell, default and field; a nested row takes its parent's part");
             Assert.AreEqual((0.5, 1.0, 0.05), (row.Range.Min, row.Range.Max, row.Range.Step), "its range is the JSON's");
-            var light = Index.AllNodes().Single(n => n.Number == "1.2.1").Rows.Single(r => r.Id == "app.design-system.looks.bright-light");
+            var light = Index.AllNodes().Single(n => n.Id == "app.design-system.looks").Rows.Single(r => r.Id == "app.design-system.looks.bright-light");
             CollectionAssert.AreEqual(new[] { "auto:Auto", "off:Off" }, light.Options.Select(o => o.Key + ":" + o.Name), "its typed options");
             StringAssert.StartsWith("Auto", light.Help, "the (i) text");
-            var onboarding = Index.AllNodes().Single(n => n.Number == "1.3.2");
+            var onboarding = Index.AllNodes().Single(n => n.Id == "app.screens.start-and-first-run");
             Assert.AreEqual("M2b1", onboarding.BlockOf(onboarding.Parts.Single(p => p.Id == "ap:start")), "a part's own block wins over its node's");
         }
 
@@ -192,8 +192,8 @@ namespace TileStories.Editor.Tests
                 + "{\"id\":\"t.n.u\",\"to\":\"t.n\"},{\"id\":\"t.n.v\",\"to\":\"t.n.s\"},{\"id\":\"t.n.w\",\"to\":\"t.old\"},"
                 + "{\"id\":\"t.n.x\",\"to\":\"t.lost\"}]}]}]}],"
                 + "\"moved\":[{\"fromId\":\"t.old\",\"id\":\"t.n\"},{\"fromId\":\"t.lost\",\"id\":\"t.nowhere\"}]}");
-            CollectionAssert.AreEqual(new[] { "t.n.r -> t.gone", "t.n.x -> t.lost" }, EditorPartRegistry.BrokenLinks(made),
-                "a number, a node id, a row id and a moved node's old id resolve; an unknown id, or an old id whose new one is gone, does not");
+            CollectionAssert.AreEqual(new[] { "t.n.r -> t.gone", "t.n.s -> 1.1", "t.n.x -> t.lost" }, EditorPartRegistry.BrokenLinks(made),
+                "a node id, a row id and a moved node's old id resolve; an unknown id, a number (ED-13: nodes by id only), or an old id whose new one is gone, does not");
         }
 
         // The repaint cost the shell's form is decided on (redteam: a budget of about 16 ms, inferred): the Places tab of a wall with 300

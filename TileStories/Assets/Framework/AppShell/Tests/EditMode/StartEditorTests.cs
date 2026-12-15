@@ -33,7 +33,7 @@ namespace TileStories.Editor.Tests
         private PoiEditorWindowHost _window;
         private readonly List<(string Id, string Family, string Label, string Help, string Value)> _rows = new List<(string, string, string, string, string)>();
 
-        private static EditorIndex.Node Node => EditorIndex.Shared.AllNodes().Single(n => n.Number == "1.3.2");
+        private static EditorIndex.Node Node => EditorIndex.Shared.AllNodes().Single(n => n.Id == "app.screens.start-and-first-run");
         private static EditorIndex.Row Row(string id) => EditorIndex.AllRows(Node.Rows).Single(r => r.Id == id);
         private IEditorPartHost PartHost => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
         private AppScreensSettings Record => PartHost.Record(AppShellRegistrations.Screens);

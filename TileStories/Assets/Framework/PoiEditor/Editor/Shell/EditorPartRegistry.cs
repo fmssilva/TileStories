@@ -134,8 +134,7 @@ namespace TileStories.Editor
         // "<row id> -> <to>" for every row whose `to` names no node, no row and no moved node that still exists
         public static List<string> BrokenLinks(EditorIndex index)
         {
-            var numbers = new HashSet<string>(index.AllNodes().Select(n => n.Number));
-            numbers.UnionWith(index.AllNodes().Select(n => n.Id));
+            var numbers = new HashSet<string>(index.AllNodes().Select(n => n.Id));
             void AddRows(IEnumerable<EditorIndex.Row> rows)
             {
                 foreach (var r in rows) { numbers.Add(r.Id); AddRows(r.Rows); }

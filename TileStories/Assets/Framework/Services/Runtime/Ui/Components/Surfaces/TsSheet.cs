@@ -152,6 +152,7 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Stacked { get => _surface.ClassListContains(Block + "--stacked"); set => _surface.EnableInClassList(Block + "--stacked", value); }
         // The grabber on its top (Grabber: On) or none (the sheet moves by its own controls)
         [UxmlAttribute] public bool GrabberOff { get => _surface.ClassListContains(Block + "--grabber-off"); set => _surface.EnableInClassList(Block + "--grabber-off", value); }
+        [UxmlAttribute] public bool HeadOff { get => _surface.ClassListContains(Block + "--head-off"); set => _surface.EnableInClassList(Block + "--head-off", value); }
 
         // Move to `stop` (peek, half, full); the dock rests at that stop's height
         public void SetStop(string stop)

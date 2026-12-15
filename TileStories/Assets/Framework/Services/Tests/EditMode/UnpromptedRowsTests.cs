@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
         private PoiEditorWindowHost _window;
         private readonly List<(string Id, string Family, string Label, string Help, string Value)> _rows = new List<(string, string, string, string, string)>();
 
-        private static EditorIndex.Row Row => EditorIndex.AllRows(EditorIndex.Shared.AllNodes().Single(n => n.Number == "1.5").Rows).Single(r => r.Id == Id);
+        private static EditorIndex.Row Row => EditorIndex.AllRows(EditorIndex.Shared.AllNodes().Single(n => n.Id == "app.policy").Rows).Single(r => r.Id == Id);
 
         [SetUp]
         public void SetUp()

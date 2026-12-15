@@ -11,7 +11,7 @@ Every run first checks the index, and writes nothing when a check fails (each a 
   - the data keys (a node's and a row's) against the Lab's model: a D./P. path no Lab module defines (an assignment, an object literal's
     key; a path under a value the code makes is open);
   - the schema (`_6.1_Editor_Index/README.md`, "The JSON's shape"): a field or a row kind outside it; a node without its `scope`; a `check`
-    outside 9.1-9.7 / warn · blocks-build; a `to` or `until` that names no node or row (an old id resolves through `moved`); a retired
+    outside the Publish nodes' ids / warn · blocks-build; a `to` or `until` that names no node or row (an old id resolves through `moved`); a retired
     number used again; `counts` that disagree with the tree;
   - Unity's generic rows: `builtBlocks` and `indexParts` at the top level; a decided, editable value row of an index part without its
     `cell` and its `options`, `range` or `source` (index_part_problems);
@@ -52,7 +52,9 @@ ROW_FIELDS = {"id", "name", "kind", "status", "data", "part", "help", "block", "
               "mediaKind", "addInPlace", "defaultBy", "perItem", "field"}
 SCOPES = {"app", "wall", "editor"}
 CELLS = {"none", "theme", "theme-mode", "audience", "depth", "audience-depth", "language", "language-audience"}
-CHECK_GROUPS = {"9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"}
+PUBLISH_TAB = "publish"
+# a node's number by its id (filled by main): the rendered page shows a Publish line's node by its number
+NODE_NUMBER = {}
 CHECK_SEVERITY = {"warn", "blocks-build"}
 # a data root's scope (the longest prefix wins); P is the visitor's (allowed on app nodes); other roots (Unity's field names) are not checked
 SCOPE_ROOTS = [("D.effects.looks", "app"), ("D.effects.picks", "wall"), ("D.words.tx", "app"), ("D.app", "app"), ("D.theme", "app"),
@@ -116,7 +118,7 @@ def row_marks(r):
     if r.get("effect"):
         m.append("effect: " + r["effect"])
     if r.get("check"):
-        m.append("Publish " + r["check"].get("group", "?") + " (" + r["check"].get("severity", "?") + ")")
+        m.append("Publish " + NODE_NUMBER.get(r["check"].get("group", "?"), r["check"].get("group", "?")) + " (" + r["check"].get("severity", "?") + ")")
     if r.get("field"):
         m.append("field " + r["field"])
     if r.get("source"):
@@ -588,6 +590,7 @@ def schema_problems(data):
         for k in t:
             if k not in TAB_FIELDS:
                 bad.append("tab %s: unknown field %s" % (t.get("id"), k))
+    check_groups = {n["id"] for t, n in nodes if t.get("id") == PUBLISH_TAB}
     ids = {}
     for t, n in nodes:
         for k in n:
@@ -636,8 +639,8 @@ def schema_problems(data):
             if r.get(k) and not resolves(r[k]):
                 bad.append("row %s: %s %s names no node or row" % (r["id"], k, r[k]))
         c = r.get("check")
-        if c is not None and (not isinstance(c, dict) or c.get("group") not in CHECK_GROUPS or c.get("severity") not in CHECK_SEVERITY):
-            bad.append("row %s: check %r needs a group 9.1-9.7 and a severity warn or blocks-build" % (r["id"], c))
+        if c is not None and (not isinstance(c, dict) or c.get("group") not in check_groups or c.get("severity") not in CHECK_SEVERITY):
+            bad.append("row %s: check %r needs a group (a Publish node's id) and a severity warn or blocks-build" % (r["id"], c))
         if r.get("cell") is not None and r["cell"] not in CELLS:
             bad.append("row %s: unknown cell %r" % (r["id"], r["cell"]))
         if r.get("kind") in STORES_NOTHING or r.get("flag") == "LAB" or not r.get("data"):
@@ -675,15 +678,15 @@ def schema_problems(data):
     bad.extend(index_part_problems(data))
     # tab 9 Publish stores nothing: each line a home row whose check names its node
     for t, n in nodes:
-        if t.get("number") != "9":
+        if t.get("id") != PUBLISH_TAB:
             continue
         for r, _p in [(r, p) for nn, r, p in rows if nn is n]:
             if r.get("data") or r.get("kind") not in STORES_NOTHING:
                 bad.append("row %s: tab 9 stores nothing (a view, a passive line or an action, no data)" % r["id"])
             for x in r.get("reads", []):
                 home = ids.get(x)
-                if not home or not isinstance(home.get("check"), dict) or home["check"].get("group") != n["number"]:
-                    bad.append("row %s: its line %s is no home row whose check names %s" % (r["id"], x, n["number"]))
+                if not home or not isinstance(home.get("check"), dict) or home["check"].get("group") != n["id"]:
+                    bad.append("row %s: its line %s is no home row whose check names %s" % (r["id"], x, n["id"]))
     c = data.get("counts", {})
     real = {"tabs": len(data["tabs"]), "nodes": len(nodes), "rows": len(rows), "decided": sum(1 for _, r, _ in rows if r["status"] == "decided"),
             "unityOnly": sum(1 for _, r, _ in rows if r["status"] == "Unity-only"), "later": sum(1 for _, r, _ in rows if r["status"] == "later"),
@@ -890,6 +893,7 @@ def main():
     a = ap.parse_args()
     with open(a.json, encoding="utf-8") as f:
         data = json.load(f)
+    NODE_NUMBER.update({n["id"]: n["number"] for _t, n in walk_index(data)[0]})
     bad = bad_data_keys(data)
     if bad:
         sys.stderr.write("data keys the Lab's D/P model lacks (%d; a row's key must name a path a Lab module defines):\n  " % len(bad) + "\n  ".join(bad) + "\n")

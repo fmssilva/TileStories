@@ -1,67 +1,11 @@
 /* The UI components (_3.3 R14.2, R17.5): the element components a composed block draws its rows with, the Open Row and the composed view.
-   Written only with the theme's tokens (T2) and the components' own T3 tokens below, which default to theme tokens or to a value on the
+   Written only with the theme's tokens (T2) and the components' own T3 tokens (ElementTokens.uss), which default to theme tokens or to a value on the
    4 / 8 scale (D7). Drawn on any panel (R15.2): nothing here names the card's sheet. Sizes: the prototype's magazine page (_3.3.1).
    --ts-el-leading (per element, read by its component): the lines' pitch as a percentage of the FACE's own line height -- TextCore's
    rich-text line-height, not CSS's percentage of the type size. Atkinson's own line is about 1.3 of its size, Fraunces' about 1.25, so the
    prototype's CSS 1.6 is 123 here (measured on the render: CardStoryGalleryTests). */
 
-.ts-composed,
-.ts-el,
-.ts-open-row {
-    /* Type sizes per element and size option (small / medium / large) */
-    --ts-el-title-s: var(--ts-size-title);
-    --ts-el-title-m: 28px;
-    --ts-el-title-l: 32px;
-    --ts-el-heading-s: var(--ts-size-heading);
-    --ts-el-heading-m: var(--ts-size-title);
-    --ts-el-heading-l: 28px;
-    --ts-el-eyebrow-s: 13px;
-    --ts-el-eyebrow-m: var(--ts-size-caption);
-    --ts-el-eyebrow-l: var(--ts-size-body);
-    --ts-el-lede-s: 17px;
-    --ts-el-lede-m: var(--ts-size-lede);
-    --ts-el-lede-l: 21px;
-    --ts-el-body-s: 15px;
-    --ts-el-body-m: 17px;
-    --ts-el-body-l: var(--ts-size-lede);
-    --ts-el-quote-s: var(--ts-size-heading);
-    --ts-el-quote-m: var(--ts-size-quote);
-    --ts-el-quote-l: var(--ts-size-title);
-    --ts-el-dropcap-s: 52px;
-    --ts-el-dropcap-m: 60px;
-    --ts-el-dropcap-l: 68px;
-    /* The space between two rows, and the tighter pairs (an eyebrow over its title, a heading over its text) */
-    --ts-el-gap: var(--ts-space-4);
-    --ts-el-gap-tight: var(--ts-space-1);
-    --ts-el-gap-heading: var(--ts-space-2);
-    --ts-el-gap-section: var(--ts-space-6);
-    /* The page's side margin; the block's own side margin (--ts-space-4) it takes back so the page fills the full view's width */
-    --ts-el-page-inset: var(--ts-space-4);
-    --ts-el-page-bleed: -16px;
-    /* The spacer's sizes */
-    --ts-el-space-s: var(--ts-space-4);
-    --ts-el-space-m: var(--ts-space-6);
-    --ts-el-space-l: 48px;
-    /* A whole touch target (the Open Row) */
-    --ts-el-touch: 48px;
-    /* The media rows: the gap around them, the frame's corner, the caption and credit sizes, the page's top padding a first full-bleed
-       picture takes back (minus the page's top padding below), how far a moving picture overhangs its frame on each side (10 % each side of
-       a 120 % picture), the carousel's item width and gap (the prototype's 280 / 10) */
-    --ts-el-gap-media: var(--ts-space-5);
-    --ts-el-media-radius: var(--ts-radius-m);
-    --ts-el-caption: 15px;
-    --ts-el-credit: 13px;
-    --ts-el-page-top-bleed: -24px;
-    --ts-el-media-overscan-start: -10%;
-    --ts-el-media-overscan-size: 120%;
-    --ts-el-carousel-cell: 280px;
-    --ts-el-carousel-gap: 10px;
-    /* The preview's cap: a share of the card's full height (_3.3 R10.2), read by ComposedBlockView */
-    --ts-preview-max: 0.5;
-    /* The shortest the preview's opening picture gets when it gives way so the title stays whole under the cap (_3.3 S4a, PreviewFitRule):
-       a plain number (panel units) read by ComposedBlockView */
-    --ts-preview-picture-min: 120;
-}
+@import url("ElementTokens.uss");
 
 /* ---------------- a row ---------------- */
 
@@ -633,12 +577,6 @@
 }
 
 /* ---------------- the Page Chrome's foot (PageFootView; _3.3 R17.5, S2c); its head is the App tab's PageTopBar (Services Page.uss) ---------------- */
-
-.ts-page-foot {
-    /* the foot's cards: least height and the gap between */
-    --ts-page-card-min: 60px;
-    --ts-page-card-gap: 10px;
-}
 
 /* The foot: two cards side by side at the end of the page */
 .ts-page-foot {

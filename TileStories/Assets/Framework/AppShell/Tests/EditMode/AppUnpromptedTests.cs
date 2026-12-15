@@ -51,6 +51,8 @@ namespace TileStories.Editor.Tests
             return host;
         }
 
+        private static string LabNodeId(string labNumber) => EditorIndex.Shared.AllNodes().FirstOrDefault(n => n.Number == labNumber)?.Id ?? labNumber;
+
         private static string Fields(UnpromptedDecl d) =>
             string.Join("|", LabUnpromptedFixture.Classes[(int)d.Class], d.Kind == null ? "" : d.Kind.ToString().ToLowerInvariant(), d.Priority,
                 LabUnpromptedFixture.Paces[(int)d.Pace], d.Once, d.HoldsWhileDrawn, d.Silent, d.Node, d.Name, d.Owner, d.Planned);
@@ -70,7 +72,7 @@ namespace TileStories.Editor.Tests
             {
                 Assert.IsTrue(lab.ContainsKey(d.Id), d.Id + ": a Lab record");
                 var r = lab[d.Id];
-                Assert.AreEqual(string.Join("|", r.Cls, r.Kind, r.Priority, r.Pace, r.Once, r.HoldsWhileDrawn, r.Silent, r.Node, r.Name,
+                Assert.AreEqual(string.Join("|", r.Cls, r.Kind, r.Priority, r.Pace, r.Once, r.HoldsWhileDrawn, r.Silent, LabNodeId(r.Node), r.Name,
                         built.TryGetValue(d.Id, out string owner) ? owner : r.Unity, r.Planned),
                     Fields(d), d.Id + ": class, kind, priority, pace, once, holds, silent, node, name, owner, planned");
             }

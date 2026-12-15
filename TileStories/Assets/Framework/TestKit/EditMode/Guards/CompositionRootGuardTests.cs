@@ -136,7 +136,7 @@ namespace TileStories.Editor.Tests
             var planted = new List<(string, Action<UnpromptedRegistry>)>
             {
                 ("AppShellRegistrations", r => AppShellRegistrations.Register(r)),
-                ("GeoRegistrations", r => r.Register(new UnpromptedDecl("geo.near", UnpromptedClass.Offer, UnpromptedPace.Own, 1, "A place nearby", "9.1", "Geo"))),
+                ("GeoRegistrations", r => r.Register(new UnpromptedDecl("geo.near", UnpromptedClass.Offer, UnpromptedPace.Own, 1, "A place nearby", "publish.setup", "Geo"))),
             };
             CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo.near" },
                 NotComposed(planted, () => new UnpromptedRegistry(), ThingIds, ThingIds(AppUnprompted.Build())));

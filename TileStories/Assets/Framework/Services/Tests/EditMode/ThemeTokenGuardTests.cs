@@ -8,75 +8,133 @@ using TileStories.Services;
 namespace TileStories.Tests
 {
     // A var() whose token nobody defines paints TRANSPARENT, silently -- no warning, no error (_3.3 R8 S1). Since the theme pipeline
-    // (_3.3 P4.1) a token lives in one of two places: the app theme (generated from the theme asset, on the app root) or the component's
-    // own sheets (CardTokens.uss for the card: its sizes and the numbers C# reads). These tests hold every name a screen's stylesheets
-    // use to one of those places, and every name to ONE of them (a component re-declaring a theme token would shadow every mode).
+    // (_3.3 P4.1) a token lives in one of three places: the app theme (generated from the theme asset, on the app root), the kit's own
+    // token sheets (Services/Runtime/Ui, on every panel through the theme) or a domain's own sheets (CardTokens.uss for the card). These
+    // tests hold every name each domain's stylesheets use to one of those places, and every name to ONE of them (a sheet re-declaring a
+    // theme token would shadow every mode). The domains are computed (AT-51): every Framework folder with runtime USS, the kit apart,
+    // the apps' block sheets with the card (it loads them after its own).
     [Category("Services")]
     public class ThemeTokenGuardTests
     {
         private const string ThemeFolder = FrameworkPaths.ThemeGenerated;
         private const string CardTokens = FrameworkPaths.CardTokensUss;
+        private const string Kit = "kit";
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Use = new(@"var\(\s*(--[a-z0-9-]+)");
         private static readonly Regex Declaration = new(@"(--[a-z0-9-]+)\s*:");
 
-        // The screens on the shared panel and the stylesheets each is drawn with: the card (the framework's sheets and every app's block
-        // sheets, which the card loads after its own), the search UI, the zoom buttons
-        private static Dictionary<string, string[]> Components() => new()
+        // The known exceptions, each with its reason and owner: "<domain> <token>"
+        private static readonly Dictionary<string, string> UsedFromAnotherDomain = new()
         {
-            ["card"] = Directory.GetFiles(FrameworkPaths.Cards, "*.uss", SearchOption.AllDirectories)
-                .Concat(Directory.GetFiles(FrameworkPaths.CardNavigation, "*.uss", SearchOption.AllDirectories))
-                .Concat(Directory.GetFiles(FrameworkPaths.UiBlocks, "*.uss", SearchOption.AllDirectories))
-                .Concat(Directory.GetFiles(FrameworkPaths.Apps, "*.uss", SearchOption.AllDirectories)).ToArray(),
-            ["search"] = Directory.GetFiles(FrameworkPaths.Search, "*.uss", SearchOption.AllDirectories),
-            ["zoom"] = Directory.GetFiles(FrameworkPaths.Zoom, "*.uss", SearchOption.AllDirectories),
+            ["kit --ts-text-halo-blur"] = "U-CH B: the Navigation bar's label halo (Nav.uss) reads the card's CardTokens; outside the card it has no blur",
+            ["kit --ts-text-halo-close-width"] = "U-CH B: the Navigation bar's label outline (Nav.uss) reads the card's CardTokens",
+            ["Media --ts-navbar-clearance"] = "U-CH B: the gallery's foot room (MediaGallery.uss) reads the card's CardTokens",
         };
+
+        private static readonly Dictionary<string, string> DeclaredOverTheTheme = new()
+        {
+            ["Card --ts-navbar-height"] = "the card's Navigation bar's height (v5's) over the theme's",
+            ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
+            ["kit --ts-navbar-glass"] = "the Item bar's frame (md-09) on the panels' glass: a var() of a theme token, so every mode still follows",
+        };
+
+        private static bool Runtime(string path)
+        {
+            string p = path.Replace('\\', '/');
+            return !p.Contains("/Tests/") && !p.Contains("/Editor/") && !p.Contains("/Generated/");
+        }
+
+        private static string[] Sheets(string root) => Directory.Exists(root)
+            ? Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')).Where(Runtime).ToArray()
+            : new string[0];
+
+        // Each domain and the stylesheets it is drawn with: the kit (all of Services), every other Framework folder with runtime USS,
+        // the apps' sheets with the card's
+        private static Dictionary<string, string[]> Domains()
+        {
+            var domains = new Dictionary<string, string[]> { [Kit] = Sheets(FrameworkPaths.ServicesRoot) };
+            foreach (string folder in Directory.GetDirectories(FrameworkPaths.Framework).Select(p => p.Replace('\\', '/')).OrderBy(p => p))
+            {
+                if (folder == FrameworkPaths.ServicesRoot) continue;
+                var own = Sheets(folder);
+                if (folder == FrameworkPaths.CardRoot) own = own.Concat(Sheets(FrameworkPaths.Apps)).ToArray();
+                if (own.Length > 0) domains[Path.GetFileName(folder)] = own;
+            }
+            return domains;
+        }
 
         private static string Text(string path) => Comment.Replace(File.ReadAllText(path), "");
 
-        private static HashSet<string> Used(IEnumerable<string> files) =>
-            new(files.SelectMany(f => Use.Matches(Text(f)).Cast<Match>().Select(m => m.Groups[1].Value)));
+        private static HashSet<string> Used(IEnumerable<string> texts) =>
+            new(texts.SelectMany(t => Use.Matches(t).Cast<Match>().Select(m => m.Groups[1].Value)));
 
         // - a declaration is a name followed by ':' that is not inside var( ... ) -- strip the uses first
-        private static HashSet<string> Declared(IEnumerable<string> files) =>
-            new(files.SelectMany(f => Declaration.Matches(Use.Replace(Text(f), "")).Cast<Match>().Select(m => m.Groups[1].Value)));
+        private static HashSet<string> Declared(IEnumerable<string> texts) =>
+            new(texts.SelectMany(t => Declaration.Matches(Use.Replace(t, "")).Cast<Match>().Select(m => m.Groups[1].Value)));
 
         private static HashSet<string> ThemeTokens()
         {
             var files = Directory.GetFiles(ThemeFolder, "*.uss");
             Assert.Greater(files.Length, 0, "precondition: the generated theme is in " + ThemeFolder);
-            return Declared(files);
+            return Declared(files.Select(Text));
         }
 
+        // The tokens a domain's texts use that neither the theme, the kit nor the domain itself defines
+        private static List<string> Undefined(string domain, string[] texts, HashSet<string> theme, HashSet<string> kit)
+        {
+            var own = Declared(texts);
+            return Used(texts).Where(t => !theme.Contains(t) && !kit.Contains(t) && !own.Contains(t))
+                .Where(t => !UsedFromAnotherDomain.ContainsKey(domain + " " + t)).OrderBy(t => t).ToList();
+        }
+
+        private static List<string> Twice(string domain, string[] texts, HashSet<string> theme) =>
+            Declared(texts).Where(theme.Contains).Where(t => !DeclaredOverTheTheme.ContainsKey(domain + " " + t)).OrderBy(t => t).ToList();
+
         [Test]
-        public void EveryTokenAScreenUses_IsDefinedByTheThemeOrByItsOwnSheets()
+        public void EveryTokenADomainUses_IsDefinedByTheThemeTheKitOrItsOwnSheets()
         {
             var theme = ThemeTokens();
-            foreach (var (component, files) in Components())
-            {
-                Assert.Greater(files.Length, 0, "precondition: " + component + " has stylesheets");
-                var used = Used(files);
-                var undefined = used.Where(t => !theme.Contains(t) && !Declared(files).Contains(t)).OrderBy(t => t).ToList();
-                Assert.IsEmpty(undefined, component + ": these tokens are used but defined nowhere (they paint transparent): " + string.Join(", ", undefined));
-            }
-            // - not vacuous: the card really is written with tokens of both kinds
-            var card = Used(Components()["card"]);
+            var domains = Domains();
+            CollectionAssert.IsSubsetOf(new[] { Kit, "Card", "Find", "Wall", "Media", "Guide", "AppShell", "WallTime" }, domains.Keys,
+                "precondition: every domain with runtime sheets is read");
+            var kit = Declared(domains[Kit].Select(Text));
+            var undefined = domains.SelectMany(d => Undefined(d.Key, d.Value.Select(Text).ToArray(), theme, d.Key == Kit ? new HashSet<string>() : kit)
+                .Select(t => d.Key + ": " + t)).ToList();
+            Assert.IsEmpty(undefined, "these tokens are used but defined nowhere their domain is drawn (they paint transparent):\n" + string.Join("\n", undefined));
+            var allUsed = Used(domains.Values.SelectMany(f => f).Select(Text));
+            var stale = UsedFromAnotherDomain.Keys.Where(k => !allUsed.Contains(k.Split(' ')[1])).ToList();
+            Assert.IsEmpty(stale, "these exceptions are used no more: drop them:\n" + string.Join("\n", stale));
+            // - not vacuous: the card and the kit really are written with tokens of every kind
+            var card = Used(domains["Card"].Select(Text));
             Assert.Greater(card.Count(theme.Contains), 30, "the card uses the theme's tokens");
-            Assert.Greater(card.Count(Declared(new[] { CardTokens }).Contains), 30, "the card uses its own tokens");
+            Assert.Greater(card.Count(Declared(new[] { Text(CardTokens) }).Contains), 30, "the card uses its own tokens");
+            Assert.Greater(Used(domains[Kit].Select(Text)).Count(kit.Contains), 30, "the kit uses its own tokens");
         }
 
         [Test]
-        public void NoTokenIsDefinedBothByTheThemeAndByAScreensOwnSheets()
+        public void NoTokenIsDefinedBothByTheThemeAndByADomainsOwnSheets()
         {
             var theme = ThemeTokens();
-            foreach (var (component, files) in Components())
-            {
-                // - the known cases, the card's: its Navigation bar's height and raised disc (v5's) over the theme's
-                var cardOwn = new[] { "--ts-navbar-height", "--ts-navbar-disc-raised" };
-                var twice = Declared(files).Where(theme.Contains).Where(t => !(component == "card" && cardOwn.Contains(t))).OrderBy(t => t).ToList();
-                Assert.IsEmpty(twice, component + ": these re-declare a theme token (they would hide every mode and knob of the theme): " + string.Join(", ", twice));
-            }
+            var twice = Domains().SelectMany(d => Twice(d.Key, d.Value.Select(Text).ToArray(), theme).Select(t => d.Key + ": " + t)).ToList();
+            Assert.IsEmpty(twice, "these re-declare a theme token (they would hide every mode and knob of the theme):\n" + string.Join("\n", twice));
+        }
+
+        // The mutation proof: one token nobody defines, and one theme token re-declared, planted in a domain's sheet, turn the checks red
+        [Test]
+        public void OnePlantedToken_TurnsTheChecksRed()
+        {
+            var theme = ThemeTokens();
+            var domains = Domains();
+            var kit = Declared(domains[Kit].Select(Text));
+            var texts = domains["Find"].Select(Text).ToList();
+            Assert.IsEmpty(Undefined("Find", texts.ToArray(), theme, kit), "precondition: Find is clean");
+            Assert.IsEmpty(Twice("Find", texts.ToArray(), theme), "precondition: Find declares no theme token");
+            var used = texts.Concat(new[] { ".x { color: var(--ts-nobody-defines-this); }" }).ToArray();
+            CollectionAssert.AreEqual(new[] { "--ts-nobody-defines-this" }, Undefined("Find", used, theme, kit));
+            string themeToken = theme.First(t => t.StartsWith("--ts-"));
+            var redeclared = texts.Concat(new[] { ".x { " + themeToken + ": 3px; }" }).ToArray();
+            CollectionAssert.AreEqual(new[] { themeToken }, Twice("Find", redeclared, theme));
         }
 
         private static readonly Regex FontProperty = new(@"-unity-font(-definition)?\s*:");
@@ -89,7 +147,7 @@ namespace TileStories.Tests
             var sheets = new[] { FrameworkPaths.Framework, FrameworkPaths.Apps }
                 .SelectMany(root => new[] { "*.uss", "*.uxml", "*.tss" }.SelectMany(p => Directory.GetFiles(root, p, SearchOption.AllDirectories)))
                 .Select(p => p.Replace('\\', '/')).Where(p => !p.StartsWith(ThemeFolder + "/")).ToList();
-            var screens = Components().Values.SelectMany(f => f).Select(p => p.Replace('\\', '/')).ToList();
+            var screens = Domains().Values.SelectMany(f => f).ToList();
             CollectionAssert.IsSubsetOf(screens, sheets, "precondition: every stylesheet a screen is drawn with is scanned");
             CollectionAssert.Contains(sheets, FrameworkPaths.ThemeTss, "precondition: ...and the panel's theme");
             var offenders = sheets.Where(p => FontProperty.IsMatch(Text(p))).ToList();
@@ -103,7 +161,7 @@ namespace TileStories.Tests
         {
             string text = Text(CardTokens);
             StringAssert.DoesNotMatch(@"rgba?\(|#[0-9a-fA-F]{3,8}\b", text, "every colour is the theme's (it changes with the mode; C# reads it through ThemeResolver)");
-            Assert.Greater(Declared(new[] { CardTokens }).Count, 50, "precondition: the card's own sizes are here");
+            Assert.Greater(Declared(new[] { text }).Count, 50, "precondition: the card's own sizes are here");
         }
     }
 }

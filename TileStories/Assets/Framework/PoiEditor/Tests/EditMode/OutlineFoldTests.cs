@@ -25,8 +25,8 @@ namespace TileStories.Editor.Tests
         private int _level;
 
         private static EditorIndex.Tab App => EditorIndex.Shared.TabOf("app");
-        private static EditorIndex.Node Node(string number) => EditorIndex.Shared.AllNodes().Single(n => n.Number == number);
-        private static string NodeKey(string number) => OutlineFolds.ProbePrefix + number + "#0";
+        private static EditorIndex.Node Node(string id) => EditorIndex.Shared.Find(id).Node;
+        private static string NodeKey(string id) => OutlineFolds.ProbePrefix + id + "#0";
         private static string LevelKey(int level) => ScopeBar.ProbePrefix + "level|" + level + "#0";
 
         [SetUp]
@@ -74,16 +74,16 @@ namespace TileStories.Editor.Tests
             yield return Repaint();
         }
 
-        private bool Drawn(string number) => _window.ScreenRects.ContainsKey(NodeKey(number));
+        private bool Drawn(string id) => _window.ScreenRects.ContainsKey(NodeKey(id));
 
         [UnityTest]
         public IEnumerator Fresh_EveryNodeOneClosedLine_NothingOpensByItself()
         {
             yield return OpenFresh();
             Assert.AreEqual(0, OutlineFolds.Level, "Open to level: Closed");
-            foreach (string number in new[] { "1.1", "1.2", "1.3", "1.4", "1.5", "1.7" })
+            foreach (string number in new[] { "app.profiles", "app.design-system", "app.screens", "app.sound-and-haptics", "app.policy", "app.feedback" })
                 Assert.IsTrue(Drawn(number), number + ": one line");
-            Assert.IsFalse(Drawn("1.2.1") || Drawn("1.3.2"), "no sub-node shows: every node closed");
+            Assert.IsFalse(Drawn("app.design-system.looks") || Drawn("app.screens.start-and-first-run"), "no sub-node shows: every node closed");
             Assert.IsEmpty(_foldouts, "no part draws: nothing opened by itself");
         }
 
@@ -91,40 +91,40 @@ namespace TileStories.Editor.Tests
         public IEnumerator AClickedNodeIsKept_AnOpenToLevelPickForgetsIt_AndOpensThatDeep()
         {
             yield return OpenFresh();
-            yield return Click(NodeKey("1.3"));
-            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("1.3").Id), "the click opens 1.3");
-            Assert.IsTrue(Drawn("1.3.2"), "its sub-nodes show, each one closed line");
-            Assert.IsFalse(Drawn("1.2.1"), "the others stay closed");
+            yield return Click(NodeKey("app.screens"));
+            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("app.screens").Id), "the click opens 1.3");
+            Assert.IsTrue(Drawn("app.screens.start-and-first-run"), "its sub-nodes show, each one closed line");
+            Assert.IsFalse(Drawn("app.design-system.looks"), "the others stay closed");
             yield return Repaint();
-            Assert.IsTrue(Drawn("1.3.2"), "kept on the next draw");
+            Assert.IsTrue(Drawn("app.screens.start-and-first-run"), "kept on the next draw");
 
             yield return Click(LevelKey(1));
             Assert.AreEqual(1, OutlineFolds.Level);
-            Assert.IsTrue(Drawn("1.2.1") && Drawn("1.3.2"), "level 1: every node open");
+            Assert.IsTrue(Drawn("app.design-system.looks") && Drawn("app.screens.start-and-first-run"), "level 1: every node open");
             Assert.IsEmpty(_foldouts.Where(f => f.Key.Contains("/") && !_inline.Contains(f.Key.Substring(0, f.Key.IndexOf('/')))), "level 1: the framed parts stay closed (nothing inside them draws)");
 
-            yield return Click(NodeKey("1.3"));
-            Assert.IsFalse(Drawn("1.3.2"), "closing 1.3 by a click is kept over the level");
+            yield return Click(NodeKey("app.screens"));
+            Assert.IsFalse(Drawn("app.screens.start-and-first-run"), "closing 1.3 by a click is kept over the level");
             yield return Click(LevelKey(0));
-            Assert.IsFalse(Drawn("1.3.2") || Drawn("1.2.1"), "Closed again");
+            Assert.IsFalse(Drawn("app.screens.start-and-first-run") || Drawn("app.design-system.looks"), "Closed again");
             yield return Click(LevelKey(1));
-            Assert.IsTrue(Drawn("1.3.2"), "the pick forgot the closed 1.3: it opens with its level");
+            Assert.IsTrue(Drawn("app.screens.start-and-first-run"), "the pick forgot the closed 1.3: it opens with its level");
         }
 
         [UnityTest]
         public IEnumerator ANodesLonePart_ShowsItsRows_WithNoFoldoutRepeatingTheTitle()
         {
             yield return OpenFresh();
-            var nodes = App.Nodes.Where(n => Drawn(n.Number)).ToList();
+            var nodes = App.Nodes.Where(n => Drawn(n.Id)).ToList();
             var node = nodes.FirstOrDefault(n => n.Parts.Count(p => p.Flag != EditorIndex.FlagLab) == 1);
             Assert.IsNotNull(node, "precondition: a top node with one part");
             var part = node.Parts.Single(p => p.Flag != EditorIndex.FlagLab);
-            float before = _window.RectOf(NodeKey(node.Number)).yMax;
+            float before = _window.RectOf(NodeKey(node.Id)).yMax;
             int drawnBefore = _window.ScreenRects.Count;
-            yield return Click(NodeKey(node.Number));
+            yield return Click(NodeKey(node.Id));
             Assert.IsTrue(OutlineFolds.IsNodeOpen(node.Id), node.Number + ": the click opens it");
             Assert.Greater(_window.ScreenRects.Count + _foldouts.Count, drawnBefore, node.Number + ": the part's rows show at once under the node");
-            Assert.AreEqual(before, _window.RectOf(NodeKey(node.Number)).yMax, 1f, "the node's own line stays put");
+            Assert.AreEqual(before, _window.RectOf(NodeKey(node.Id)).yMax, 1f, "the node's own line stays put");
             CollectionAssert.Contains(_inline, part.Id, node.Number + ": the lone part drawn inline, no framed foldout repeating the node's title");
             Assert.IsFalse(_foldouts.Any(f => f.Key.Contains("/") && f.Title == node.Name), "no inner foldout repeats it either");
         }
@@ -135,15 +135,15 @@ namespace TileStories.Editor.Tests
             OutlineFolds.OneOpen = false;
             yield return OpenFresh();
             OutlineFolds.OneOpen = false;
-            yield return Click(NodeKey("1.1"));
-            yield return Click(NodeKey("1.3"));
-            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("1.1").Id) && OutlineFolds.IsNodeOpen(Node("1.3").Id), "Off (the default): both open");
+            yield return Click(NodeKey("app.profiles"));
+            yield return Click(NodeKey("app.screens"));
+            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("app.profiles").Id) && OutlineFolds.IsNodeOpen(Node("app.screens").Id), "Off (the default): both open");
 
             OutlineFolds.OneOpen = true;
-            yield return Click(NodeKey("1.2"));
-            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("1.2").Id), "On: the one opened");
-            Assert.IsFalse(OutlineFolds.IsNodeOpen(Node("1.1").Id) || OutlineFolds.IsNodeOpen(Node("1.3").Id), "On: the others closed");
-            Assert.IsTrue(Drawn("1.2.1") && !Drawn("1.3.2"), "and drawn so");
+            yield return Click(NodeKey("app.design-system"));
+            Assert.IsTrue(OutlineFolds.IsNodeOpen(Node("app.design-system").Id), "On: the one opened");
+            Assert.IsFalse(OutlineFolds.IsNodeOpen(Node("app.profiles").Id) || OutlineFolds.IsNodeOpen(Node("app.screens").Id), "On: the others closed");
+            Assert.IsTrue(Drawn("app.design-system.looks") && !Drawn("app.screens.start-and-first-run"), "and drawn so");
         }
 
         [Test]

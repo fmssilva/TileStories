@@ -2799,9 +2799,14 @@ MonoBehaviour:
         value: {r: 0.16470589, g: 0.09411765, b: 0, a: 1}
         role: 
         state: 0
-        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
-          the words on the wall''s gold (the In place chip), 9:1 in every look; gold
-          on gold was 1:1 in the dark looks'
+        note: 'U-AT5 study input: the words on the wall''s gold (the In place chip):
+          9:1 in every look; gold on gold was 1:1 in the dark looks'
+      - name: --ts-minimap-dot-edge
+        value: {r: 0, g: 0, b: 0, a: 0.6}
+        role: 
+        state: 0
+        note: 'U-AT2 (AT-51) the minimap dot''s dark edge, the search sheet''s last
+          literal colour (SearchUI.uss): the same in every look'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.8}
         role: 
@@ -4290,9 +4295,14 @@ MonoBehaviour:
         value: {r: 0.16470589, g: 0.09411765, b: 0, a: 1}
         role: 
         state: 0
-        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
-          the words on the wall''s gold (the In place chip), 9:1 in every look; gold
-          on gold was 1:1 in the dark looks'
+        note: 'U-AT5 study input: the words on the wall''s gold (the In place chip):
+          9:1 in every look; gold on gold was 1:1 in the dark looks'
+      - name: --ts-minimap-dot-edge
+        value: {r: 0, g: 0, b: 0, a: 0.6}
+        role: 
+        state: 0
+        note: 'U-AT2 (AT-51) the minimap dot''s dark edge, the search sheet''s last
+          literal colour (SearchUI.uss): the same in every look'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.22}
         role: 
@@ -9656,13 +9666,6 @@ MonoBehaviour:
           state: 3
           note: 
         numbers:
-        - name: --ts-icon-stroke-scale
-          value: 0.8
-          role: 
-          state: 3
-          note: 'AT-122 (Arq 15 dez, provisional): Playful dark draws its icons and
-            button glyphs at 0.8 of the look''s stroke (3 -> 2.4): light lines on
-            navy read heavier (the dev''s ink blot)'
         - name: --ts-glow-ring-a
           value: 0.75
           role: 
@@ -9698,6 +9701,13 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-icon-stroke-scale
+          value: 0.8
+          role: 
+          state: 3
+          note: 'AT-122 (Arq 15 dez, provisional): Playful dark draws its icons and
+            button glyphs at 0.8 of the look''s stroke (3 -> 2.4): light lines on
+            navy read heavier (the dev''s ink blot)'
         durations: []
         easings: []
         fontStyles: []

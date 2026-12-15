@@ -23,7 +23,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 24,
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 23, // U-AT2: the minimap dot's edge is a token (--ts-minimap-dot-edge)
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 11,
@@ -54,6 +54,32 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 18,
+            // - U-AT2 (GG5): the files the computed roots added, each with the round that turns its literals into tokens
+            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1, // U-CH B
+            ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1, // U-CH B
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs"] = 1, // U-DC23
+            ["Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs"] = 1, // U-DC23
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 23, // U-DC23
+            // - the card elements' own token sheet (AT-49): its px are token definitions
+            ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,
+            ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // U-DC23
+            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // U-DC23
+            // - the media page's own token sheet (M15): its px are token definitions; U-AT5 p2 moves the blur and the offset to tokens
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 40,
+            ["Assets/Framework/Media/Runtime/Page/MediaTileMotion.cs"] = 1, // U-AT2 step 6 (M13)
+            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // U-AT5 p2
+            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // U-GU (GG4: a local painter)
+            ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // U-AT5 p2
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36, // U-OT
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1, // U-OT
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10, // U-OT
+            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2, // U-GU
+            ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3, // U-GU
         };
 
         // Every UI file LiteralGuardSpec reads, with its kind
@@ -64,7 +90,7 @@ namespace TileStories.Editor.Tests
                 foreach (string f in Directory.GetFiles(root, "*.*", SearchOption.AllDirectories))
                 {
                     string p = f.Replace('\\', '/');
-                    if ((p.EndsWith(".uss") || p.EndsWith(".cs")) && LiteralGuardSpec.Scanned(p, out var kind)) files.Add((p, kind));
+                    if ((p.EndsWith(".uss") || p.EndsWith(".cs")) && LiteralGuardSpec.Scanned(p, File.ReadAllText(p), out var kind)) files.Add((p, kind));
                 }
             return files;
         }
@@ -75,6 +101,8 @@ namespace TileStories.Editor.Tests
             var files = Files();
             Assert.Greater(files.Count, 100, "precondition: the shared UI and every screen's sheets and views were scanned");
             Assert.IsTrue(files.Any(f => f.path.Contains("/Runtime/Ui/Components/")), "precondition: the kit's own files are among them");
+            Assert.IsTrue(files.Any(f => f.path.Contains("/Media/Runtime/Page/")) && files.Any(f => f.path.Contains("/Wall/Runtime/OnTap/World/")),
+                "precondition: the computed roots read the media page and the On tap panel (GG5)");
             var fail = new List<string>();
             var lower = new List<string>();
             foreach (var (path, kind) in files)
@@ -96,7 +124,7 @@ namespace TileStories.Editor.Tests
         public void OneInsertedLiteral_InAKitSheet_TurnsTheGuardRed()
         {
             const string sheet = "Assets/Framework/Services/Runtime/Ui/Components/Buttons/Buttons.uss";
-            Assert.IsTrue(LiteralGuardSpec.Scanned(sheet, out var kind), "precondition: the kit's sheets are scanned");
+            Assert.IsTrue(LiteralGuardSpec.Scanned(sheet, null, out var kind), "precondition: the kit's sheets are scanned");
             string text = File.ReadAllText(sheet);
             Assert.AreEqual(RatchetVerdict.Pass, LiteralGuardSpec.Verdict(LiteralGuardSpec.Check(text, kind).Count, 0), "the kit holds none");
             foreach (string literal in new[] { "    color: #FF0000;", "    margin-top: 7px;" })

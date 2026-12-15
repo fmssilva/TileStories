@@ -148,17 +148,19 @@ namespace TileStories.Editor
         // Every node, depth first, in the index's order
         public IEnumerable<Node> AllNodes() => Tabs.SelectMany(t => Walk(t.Nodes));
 
-        // The node a `to` names (its id or number; a moved node's old id resolves through `moved`) with its tab, or nulls
-        public (Tab Tab, Node Node) Find(string idOrNumber)
+        // The node an id names (a moved node's old id resolves through `moved`) with its tab, or nulls. Code and the index's own
+        // references name nodes by id only (ED-13): a number is a label, and the tab order may renumber it
+        public (Tab Tab, Node Node) Find(string id)
         {
-            string id = idOrNumber;
             foreach (var (fromId, now) in Moved)
                 if (fromId == id) id = now;
             foreach (var tab in Tabs)
                 foreach (var node in Walk(tab.Nodes))
-                    if (node.Id == id || node.Number == id) return (tab, node);
+                    if (node.Id == id) return (tab, node);
             return (null, null);
         }
+
+        public string NumberOf(string id) => Find(id).Node?.Number ?? id;
 
         // Every row of a node with its nested rows, depth first
         public static IEnumerable<Row> AllRows(IEnumerable<Row> rows)

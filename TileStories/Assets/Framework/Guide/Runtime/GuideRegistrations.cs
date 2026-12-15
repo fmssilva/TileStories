@@ -43,12 +43,12 @@ namespace TileStories.Guide
         public static void Register(UnpromptedRegistry things)
         {
             things.Register(new UnpromptedDecl(GuideVoiceService.NoVoiceNotice, UnpromptedClass.Notice, UnpromptedPace.Own, 15,
-                "No voice: captions only (after 1.5 s)", "7.1", "GuideVoicePlayer"));
+                "No voice: captions only (after 1.5 s)", "guide.the-mascot", "GuideVoicePlayer"));
             things.Register(new UnpromptedDecl(GuideVoiceService.FailedNotice, UnpromptedClass.Notice, UnpromptedPace.Own, 15,
-                "The live voice failed and was handed on", "7.1", "GuideVoiceService"));
+                "The live voice failed and was handed on", "guide.the-mascot", "GuideVoiceService"));
             // - DC-48: the question over the Guide button (an Ask offer on the offer pace, drawn until answered or folded)
             things.Register(new UnpromptedDecl(GuideAskOfferRule.Id, UnpromptedClass.Offer, UnpromptedPace.Offer, 18,
-                "The Guide button's question (a chip over the button)", "7.4", "GuideAskOfferRule", OfferKind.Ask, holdsWhileDrawn: true));
+                "The Guide button's question (a chip over the button)", "guide.the-mascot-speaks-up", "GuideAskOfferRule", OfferKind.Ask, holdsWhileDrawn: true));
         }
 
         // The tour's events (start step skip stop complete answer) and the voice's (a line made live, from the cache, by its words alone)

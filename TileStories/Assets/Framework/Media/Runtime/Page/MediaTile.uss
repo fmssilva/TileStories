@@ -18,10 +18,8 @@
 }
 
 .md-overline > .ts-type.md-overline__words {
-    --ts-type-caps: 1;
     color: var(--ts-accent-text);
     -unity-font-style: bold;
-    letter-spacing: var(--ts-open-eyebrow-tracking);
     margin: 0;
     padding: 0;
 }

@@ -63,7 +63,7 @@ namespace TileStories.Editor.Tests
             var set = AppScreens.Build();
             var def = set.Sections.Find(SectionRegistry.Settings, "downloads");
             Assert.IsNotNull(def, "Services registers Settings › Downloads");
-            Assert.AreEqual(("Downloads", "1.3.3", "Services"), (def.Name, def.Node, def.Owner));
+            Assert.AreEqual(("Downloads", "app.screens.settings-and-you", "Services"), (def.Name, def.Node, def.Owner));
             var areas = new SettingsScreenSettings().areas;
             AppLaunchHost.Settings.settings.downloads = true;
             CollectionAssert.Contains(SectionRule.Shown(areas, set.Sections, SectionRegistry.Settings), "downloads", "Yes: listed");

@@ -6,7 +6,7 @@ namespace TileStories.Editor
     // (a media's broken links, MD-443); a "blocks-build" line says so.
     public static class DataChecksRows
     {
-        public const string Group = "9.6";
+        public const string Group = "publish.data-checks";
 
         [EditorRow("publish.data-checks.lines")]
         public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row) => ContentTabRows.DrawLines(ctx, row, Group);

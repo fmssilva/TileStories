@@ -86,7 +86,7 @@ namespace TileStories.Wall
         // the Lab's screen/main.js; drawn by AppShell's ArPopHost out of the AR button)
         public static void Register(UnpromptedRegistry things) =>
             things.Register(new UnpromptedDecl(MainHintId, UnpromptedClass.Notice, UnpromptedPace.State, 20,
-                "Point your phone at the tiles (the wall out of view); the flat wall's mark", "1.3.4", "MainHintView"));
+                "Point your phone at the tiles (the wall out of view); the flat wall's mark", "app.screens.main-ar-screen", "MainHintView"));
 
         // The main AR screen's hint's record id
         public const string MainHintId = "main.hint";

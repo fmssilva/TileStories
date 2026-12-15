@@ -28,7 +28,7 @@ namespace TileStories.Editor
     {
         public const string RecordsRow = "library.all-media.the-records";
         public const string RecordsPart = "ml:all";
-        public const string RecordsNode = "5.1";
+        public const string RecordsNode = "library.all-media";
         private const string P = "library.all-media.";
         public const string PlaceSetRow = "places.a-poi.media.the-place-s-media", MakeOwnRow = "places.a-poi.media.make-own-order",
             MediaBlocksRow = "places.a-poi.media.media-blocks";
@@ -328,15 +328,15 @@ namespace TileStories.Editor
             POIEditorToolWindow.DrawReadOnlyField("Used in", uses.Count == 0 ? "No set yet" : uses.Count + (uses.Count == 1 ? " place" : " places"), row.Help);
             using (new EditorGUI.IndentLevelScope())
                 foreach (var u in uses)
-                    if (POIEditorToolWindow.DrawLinkField(u.Name, "Open " + u.Node + " >") || MediaKitRows.Pressed("Open: " + u.Name)) ctx.SelectNode(u.Node);
+                    if (POIEditorToolWindow.DrawLinkField(u.Name, "Open " + EditorIndex.Shared.NumberOf(u.Node) + " >") || MediaKitRows.Pressed("Open: " + u.Name)) ctx.SelectNode(u.Node);
         }
 
         // The sets that hold a record: each place's (its own list or its card's media), then the wall's
         public static List<(string Name, string Node)> UsesOf(WallDocumentSet docs, MediaRecord r)
         {
-            var uses = PlacesOf(docs, r).Select(poi => (PlaceName(poi), "3.3")).ToList();
+            var uses = PlacesOf(docs, r).Select(poi => (PlaceName(poi), "places.a-poi")).ToList();
             var kit = docs?.Records.TryGetValue(MediaRegistrations.Kit.Id, out var held) == true ? held as MediaKitDocument : null;
-            if (r != null && !string.IsNullOrEmpty(r.id) && (kit?.set?.items?.Contains(r.id) ?? false)) uses.Add(("The whole wall", "3.1.8"));
+            if (r != null && !string.IsNullOrEmpty(r.id) && (kit?.set?.items?.Contains(r.id) ?? false)) uses.Add(("The whole wall", "places.the-wall.the-wall-s-media"));
             return uses;
         }
 
@@ -380,7 +380,7 @@ namespace TileStories.Editor
         {
             if (!(ctx.Item is POIData poi) || ctx.Documents == null)
             {
-                EditorRowDrawers.Passive(row, "Each place's own: open a place in 3.3 A POI");
+                EditorRowDrawers.Passive(row, "Each place's own: open a place in " + EditorIndex.Shared.NumberOf("places.a-poi") + " A POI");
                 return;
             }
             var media = ctx.Documents.Items(WallRegistrations.Media);
@@ -396,7 +396,7 @@ namespace TileStories.Editor
                     var tint = GUI.color;
                     if (!own) GUI.color = new Color(tint.r, tint.g, tint.b, tint.a * 0.55f);
                     bool go = POIEditorToolWindow.DrawLinkField("", (i + 1) + ".  " + MediaEditorWords.Title(r) + " · " + MediaEditorWords.Kind(MediaKindsRule.KindOf(r))
-                        + "   Edit in 5.1 >", hideLabel: true);
+                        + "   Edit in " + EditorIndex.Shared.NumberOf("library.all-media") + " >", hideLabel: true);
                     GUI.color = tint;
                     if (go || MediaKitRows.Pressed("Edit: " + MediaEditorWords.Title(r))) Open(ctx, r);
                 }

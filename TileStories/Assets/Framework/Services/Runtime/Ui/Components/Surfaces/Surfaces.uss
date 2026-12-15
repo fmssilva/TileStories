@@ -87,6 +87,7 @@
 .ts-sheet--peek > .ts-sheet__body { display: none; }
 .ts-sheet--grabber-off { padding-top: var(--ts-space-4); }
 .ts-sheet--grabber-off > .ts-sheet__grab { display: none; }
+.ts-sheet--head-off > .ts-sheet__head { display: none; }
 .ts-sheet__grab { align-self: center; align-items: center; justify-content: center; height: var(--ts-handle-height); width: var(--ts-touch-target); margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
 .ts-sheet__grab-bar { width: var(--ts-grabber-width); height: var(--ts-grabber-height); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-line); }
 .ts-sheet__head { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: var(--ts-space-2); }

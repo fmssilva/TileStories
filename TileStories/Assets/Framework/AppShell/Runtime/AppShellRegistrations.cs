@@ -72,7 +72,7 @@ namespace TileStories.AppShell
         // The consent, told as an ask (for Feedback, which has no runtime assembly): once, after Start; it holds the slot while its page
         // is drawn, so the pack's offer waits for it
         public static void Register(UnpromptedRegistry things) =>
-            things.Register(new UnpromptedDecl("consent", UnpromptedClass.Ask, UnpromptedPace.Once, 90, "The consent (once, after Start)", "1.7",
+            things.Register(new UnpromptedDecl("consent", UnpromptedClass.Ask, UnpromptedPace.Once, 90, "The consent (once, after Start)", "app.feedback",
                 "ConsentView", once: true, holdsWhileDrawn: true));
     }
 }

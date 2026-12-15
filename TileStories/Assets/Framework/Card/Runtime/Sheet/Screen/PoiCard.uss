@@ -570,11 +570,6 @@
     padding: 0;
 }
 
-.card-block-slot > .ts-type.card-block-heading {
-    --ts-type-caps: 1;
-    letter-spacing: var(--ts-open-eyebrow-tracking);
-}
-
 .card-block-heading--empty {
     display: none;
 }

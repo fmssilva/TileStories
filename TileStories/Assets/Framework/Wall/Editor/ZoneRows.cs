@@ -105,7 +105,7 @@ namespace TileStories.Editor
             }
             POIEditorToolWindow.DrawReadOnlyField("For the real wall", hasPlane
                 ? WallSectionRule.ForLength(units.LengthM, SectionM) + " sections (" + units.LengthM.ToString("0.0") + " m, " + SectionM + " m a section)"
-                : "The wall has no plane yet: set its length in 3.1.2 The wall's scale", "How many sections the wall takes at one phone frame each.");
+                : "The wall has no plane yet: set its length in " + EditorIndex.Shared.NumberOf("places.the-wall.tracking") + " The wall's scale", "How many sections the wall takes at one phone frame each.");
         }
 
         public const int MaxSections = 40;

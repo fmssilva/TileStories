@@ -45,7 +45,7 @@ namespace TileStories.Card
             _facts = new ElementPool<(VisualElement Cell, Label Label, Label Value)>(_ => NewFact(), fact => fact.Cell.RemoveFromHierarchy());
             Life = new VisualElement { name = "card-facts-life" };
             Life.AddToClassList("card-facts__life");
-            _lifeLabel = new TsText("", "eyebrow");
+            _lifeLabel = new TsText("", "eyebrow") { Caps = true };
             _lifeLabel.AddToClassList("card-facts__life-label");
             _rail = new VisualElement();
             _rail.AddToClassList("card-facts__rail");

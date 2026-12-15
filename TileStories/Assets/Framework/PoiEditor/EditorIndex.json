@@ -80,7 +80,7 @@
    "editor": "the Editor's own state, never in a wall's data",
    "rule": "a node's scope is shown as its chip (App · Wall · Editor); a row's data root agrees with it (render_index.py: an error in blocks M2.0 and M2, a printed list elsewhere; a ref, view, passive or action stores nothing). An item list's own `scope` field is its host (onboarding, settings, place...), another thing"
   },
-  "check": "a row whose state is a Publish line (tab 9): {group: 9.1-9.7, severity: warn · blocks-build}; licences, credits and rights only warn",
+  "check": "a row whose state is a Publish line (tab 9): {group: the Publish node's id (publish.setup ... publish.before-a-build), severity: warn · blocks-build}; licences, credits and rights only warn",
   "until": "the row (or item list) that replaces this one when it is built; until then both stand, marked",
   "when": "the state this row applies in (e.g. source = written); dead otherwise",
   "effect": "\"unproven in the Lab\": the data shape is decided, the behaviour is its block's to build (the Lab's self-test lists it apart, never as a failure)",
@@ -409,7 +409,7 @@
        "part": "tools:scope",
        "help": "Shown only while a declared cell is empty: the list of every empty cell by its row's name and options, each a link that puts the bar on those options and opens the row. It also counts the wall's words empty in the bar's language.",
        "check": {
-        "group": "9.2",
+        "group": "publish.content",
         "severity": "warn"
        }
       },
@@ -940,7 +940,7 @@
        "block": "M2c",
        "help": "Read only: the data checks by name, errors then warnings; ids that refuse a save; a document that did not load. Errors stop a build.",
        "check": {
-        "group": "9.6",
+        "group": "publish.data-checks",
         "severity": "blocks-build"
        }
       },
@@ -955,7 +955,7 @@
        "block": "M2c",
        "help": "Read only: levels, thresholds, LOD bands, search fields. Errors stop a build.",
        "check": {
-        "group": "9.6",
+        "group": "publish.data-checks",
         "severity": "blocks-build"
        }
       },
@@ -970,7 +970,7 @@
        "block": "M2c",
        "help": "Read only: stand-in markers in the scene n, m moved, unsaved edits; Save and clear.",
        "check": {
-        "group": "9.7",
+        "group": "publish.before-a-build",
         "severity": "blocks-build"
        }
       },
@@ -985,7 +985,7 @@
        "block": "M2c",
        "help": "Read only: the developer-only switches left on, each with Go to.",
        "check": {
-        "group": "9.7",
+        "group": "publish.before-a-build",
         "severity": "blocks-build"
        }
       },
@@ -1000,7 +1000,7 @@
        "block": "M2c",
        "help": "Read only: the open scene (saved · unsaved · Untitled) and the last bake's result.",
        "check": {
-        "group": "9.7",
+        "group": "publish.before-a-build",
         "severity": "blocks-build"
        }
       }
@@ -9752,7 +9752,7 @@
          "help": "Not verified · Verified, and its length in metres (passive); the routes' walks and the pointer's distance read it.",
          "note": "Split in L3: one key per row.",
          "check": {
-          "group": "9.1",
+          "group": "publish.setup",
           "severity": "warn"
          },
          "block": "M3k"
@@ -9835,7 +9835,7 @@
          "help": "The floor plan from above (the wall, its places, each spot's reach as a wedge, Too close as a band); Every place reached (passive); each spot in place: Its name, Along the wall, From the wall, Its reach (from, to); + Add a spot (the widest stretch no spot reaches) and Remove, one Undo step each.",
          "addedFromLog": "2.39.0",
          "check": {
-          "group": "9.1",
+          "group": "publish.setup",
           "severity": "warn"
          }
         },
@@ -10214,7 +10214,7 @@
          "part": "wall:onwall",
          "help": "The value and its meter.",
          "check": {
-          "group": "9.5",
+          "group": "publish.size-and-budget",
           "severity": "warn"
          },
          "block": "M3h"
@@ -11003,7 +11003,7 @@
         }
        ],
        "check": {
-        "group": "9.1",
+        "group": "publish.setup",
         "severity": "warn"
        },
        "block": "M3k"
@@ -11169,7 +11169,7 @@
          "help": "In every language.",
          "block": "M3b",
          "check": {
-          "group": "9.2",
+          "group": "publish.content",
           "severity": "warn"
          }
         },
@@ -11192,7 +11192,7 @@
          "part": "pl:cats",
          "help": "Category and Also (up to 2, one Undo step each), Level, Condition, Built.",
          "check": {
-          "group": "9.2",
+          "group": "publish.content",
           "severity": "warn"
          }
         },
@@ -11923,7 +11923,7 @@
          "help": "Passive: what is missing on this card.",
          "block": "M3",
          "check": {
-          "group": "9.4",
+          "group": "publish.media-and-rights",
           "severity": "warn"
          }
         },
@@ -13767,7 +13767,7 @@
          "mark": "MD-412, U-MD16b (was Details)",
          "data": "D.media[].regions · panorama.points · model.points",
          "check": {
-          "group": "9.6",
+          "group": "publish.data-checks",
           "severity": "warn",
           "line": "Broken links"
          }
@@ -14069,7 +14069,7 @@
        "default": "approved",
        "note": "Edited through the Approve button only (draft -> approved).",
        "check": {
-        "group": "9.4",
+        "group": "publish.media-and-rights",
         "severity": "warn"
        }
       },
@@ -14162,7 +14162,7 @@
        "default": null,
        "block": "M3h",
        "check": {
-        "group": "9.2",
+        "group": "publish.content",
         "severity": "blocks-build"
        }
       },
@@ -15030,7 +15030,7 @@
        "default": null,
        "note": "Object: essential 60, full 250 (MB budgets), plus wifi, stream, offer.",
        "check": {
-        "group": "9.5",
+        "group": "publish.size-and-budget",
         "severity": "warn"
        },
        "block": "M2a5"
@@ -15127,7 +15127,7 @@
        "help": "Computed from the records and the partners.",
        "block": "M14",
        "check": {
-        "group": "9.4",
+        "group": "publish.media-and-rights",
         "severity": "warn"
        }
       }
@@ -16301,7 +16301,7 @@
          "source": "MascotContract.Poses",
          "help": "The poses the app asks of any mascot. Only Idle is required; a missing pose uses the fallback named on its row and is listed before a build. Names that match the model's clips fill themselves.",
          "check": {
-          "group": "9.7",
+          "group": "publish.before-a-build",
           "severity": "warn"
          }
         },
@@ -17937,7 +17937,7 @@
        "status": "decided",
        "flag": "LAB",
        "part": "gt0",
-       "to": "1.3.2",
+       "to": "app.screens.start-and-first-run",
        "help": "Edit in Apps › 1.3.2 Start and first run › Start the app."
       },
       {
@@ -18037,7 +18037,7 @@
        "default": null,
        "note": "Array {code,name,locale}; fallback, opensIn and near are siblings (D.wall.langs.*).",
        "check": {
-        "group": "9.1",
+        "group": "publish.setup",
         "severity": "warn"
        }
       },
@@ -18049,7 +18049,7 @@
        "part": "w1",
        "help": "Read only: words, voice coverage, grammar pack.",
        "check": {
-        "group": "9.3",
+        "group": "publish.words",
         "severity": "warn"
        }
       },
@@ -18063,7 +18063,7 @@
        "block": "M2a5",
        "source": "WordCoverageRule",
        "check": {
-        "group": "9.3",
+        "group": "publish.words",
         "severity": "warn"
        }
       }
@@ -18301,7 +18301,7 @@
        "part": "w3",
        "help": "Interface, content, words inside components, questions, jokes, audience words, the hero's title, Open Row words, interest names: with Lives in and Go to.",
        "check": {
-        "group": "9.3",
+        "group": "publish.words",
         "severity": "warn"
        }
       },
@@ -20539,12 +20539,12 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 974,
+  "rows": 977,
   "rowsAddedFromLog": 96,
-  "decided": 870,
+  "decided": 874,
   "unityOnly": 38,
-  "later": 66,
-  "itemLists": 18,
+  "later": 65,
+  "itemLists": 17,
   "shown": {
    "built": 35,
    "built (part)": 28,

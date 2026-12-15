@@ -43,11 +43,11 @@ namespace TileStories.Editor
                 return (r.Name, r.Value + NodeName(d.Node), r.Help);
             }).ToArray();
 
-        // " <the node's name>" from the index ("" when the index has no such node)
-        private static string NodeName(string number)
+        // " · node <n> <name>" from the index, the record naming its node by id (ED-13); the id alone when the index has no such node
+        private static string NodeName(string id)
         {
-            var node = EditorIndex.Shared.AllNodes().FirstOrDefault(n => n.Number == number);
-            return node != null ? " " + node.Name : "";
+            var node = EditorIndex.Shared.Find(id).Node;
+            return " \u00b7 node " + (node != null ? node.Number + " " + node.Name : id);
         }
     }
 }

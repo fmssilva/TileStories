@@ -94,9 +94,9 @@ namespace TileStories.Editor.Tests
             var docs = Wall(out _);
             CollectionAssert.IsEmpty(PublishChecks.Problems, "every [PublishCheck] fits and names one row");
             CollectionAssert.IsEmpty(PublishChecks.Unplaced(EditorIndex.Shared, PublishChecks.All.Keys), "every check's row carries a check in the index");
-            var line = PublishChecks.Lines(EditorIndex.Shared, "9.6", docs, PublishChecks.All).Single(l => l.RowId == MediaPointRows.PointsRow);
+            var line = PublishChecks.Lines(EditorIndex.Shared, "publish.data-checks", docs, PublishChecks.All).Single(l => l.RowId == MediaPointRows.PointsRow);
             Assert.AreEqual(("Broken links", PublishLine.States.ToLookAt, "warn"), (line.Name, line.State, line.Severity), "a warning, never 9.7's block");
-            Assert.AreEqual(0, PublishChecks.Lines(EditorIndex.Shared, "9.7", docs, PublishChecks.All).Count(l => l.RowId == MediaPointRows.PointsRow), "9.7 has no such line");
+            Assert.AreEqual(0, PublishChecks.Lines(EditorIndex.Shared, "publish.before-a-build", docs, PublishChecks.All).Count(l => l.RowId == MediaPointRows.PointsRow), "9.7 has no such line");
             var painting = MediaRecordRows.PlaceName(docs.Config.pois.Single(p => p.id == Painting));
             Assert.AreEqual(2, line.Count);
             Assert.IsTrue(line.Items.Any(i => i.StartsWith(painting + " · Before 1755 › 2. The kiln: " + MediaPointChecks.Gone)), "by place, media and point");
@@ -110,7 +110,7 @@ namespace TileStories.Editor.Tests
         {
             var docs = new WallDocumentSet { Config = TestWall.LoadWithoutSwitches() };
             docs.FillMissing(AppDocumentFamilies.Build());
-            var line = PublishChecks.Lines(EditorIndex.Shared, "9.6", docs, PublishChecks.All).Single(l => l.RowId == MediaPointRows.PointsRow);
+            var line = PublishChecks.Lines(EditorIndex.Shared, "publish.data-checks", docs, PublishChecks.All).Single(l => l.RowId == MediaPointRows.PointsRow);
             Assert.AreEqual(PublishLine.States.Ready, line.State);
         }
 

@@ -10,7 +10,7 @@ namespace TileStories.Editor
     //   - The readiness report: per section, its places, those with a card and those with a guide script (ContentReadinessRule).
     public static class ContentTabRows
     {
-        public const string Group = "9.2";
+        public const string Group = "publish.content";
         // A line names at most this many things; the rest are counted
         public const int ItemsShown = 5;
         private const float ItemIndent = 18f;
@@ -22,12 +22,12 @@ namespace TileStories.Editor
         public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row, string group)
         {
             var lines = PublishChecks.Lines(EditorIndex.Shared, group, ctx.Documents, PublishChecks.All);
-            if (lines.Count == 0) EditorRowDrawers.Passive(row, "No row carries a check for " + group + " yet");
+            if (lines.Count == 0) EditorRowDrawers.Passive(row, "No row carries a check for " + EditorIndex.Shared.NumberOf(group) + " yet");
             foreach (var line in lines)
             {
                 if (POIEditorToolWindow.DrawLinkField(StateMark(line) + line.Name, Summary(line) + "   Go to " + line.NodeNumber + " " + line.NodeName + " >",
                         row.Help + " Its home: " + line.NodeNumber + " " + line.NodeName + "."))
-                    ctx.SelectNode(line.NodeNumber);
+                    ctx.SelectNode(line.NodeId);
                 foreach (string item in line.Items.Take(ItemsShown)) POIEditorToolWindow.DrawReadOnlyField("", item, "", ItemIndent, hideLabel: true);
                 if (line.Count > ItemsShown) POIEditorToolWindow.DrawReadOnlyField("", "and " + (line.Count - ItemsShown) + " more", "", ItemIndent, hideLabel: true);
             }

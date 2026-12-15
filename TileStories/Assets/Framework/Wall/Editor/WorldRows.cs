@@ -189,13 +189,13 @@ namespace TileStories.Editor
                     if (c.Cell == null)
                     {
                         // - a node that already holds its In the world row opens on it; the 3D object's comes with the 3D media (W10)
-                        if (c.Class == WorldClasses.Object3D) POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · planned (with the 3D media, " + c.Node + ")");
-                        else if (POIEditorToolWindow.DrawLinkField(c.Name, cls + " · planned   Open " + c.Node + " >")) ctx.SelectNode(c.Node);
+                        if (c.Class == WorldClasses.Object3D) POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · planned (with the 3D media, " + EditorIndex.Shared.NumberOf(c.Node) + ")");
+                        else if (POIEditorToolWindow.DrawLinkField(c.Name, cls + " · planned   Open " + EditorIndex.Shared.NumberOf(c.Node) + " >")) ctx.SelectNode(c.Node);
                         continue;
                     }
                     // - the link short (it never wraps); what its own cell changes on a wrapped line under it
                     var own = WorldClassResolver.Changed(c.Class, c.Cell);
-                    if (POIEditorToolWindow.DrawLinkField(c.Name, cls + (own.Count == 0 ? " · inherits everything" : "") + "   Edit in " + c.Node + " >"))
+                    if (POIEditorToolWindow.DrawLinkField(c.Name, cls + (own.Count == 0 ? " · inherits everything" : "") + "   Edit in " + EditorIndex.Shared.NumberOf(c.Node) + " >"))
                         ctx.SelectNode(c.Node);
                     if (own.Count > 0) POIEditorToolWindow.DrawReadOnlyField("", "Its own: " + string.Join(", ", own), hideLabel: true);
                 }
@@ -210,15 +210,15 @@ namespace TileStories.Editor
             var card = Card(ctx);
             return new List<(string, string, string, WorldCell)>
             {
-                ("On tap", WorldClasses.Panel, "2.7", OnTapCell(ctx)),
-                ("The card on the wall", WorldClasses.Panel, "4.9", card?.world),
-                ("The card on the wall's line", WorldClasses.Line, "4.9", card?.line),
-                ("Azu", WorldClasses.Azu, "7.1", ctx.Documents?.Config?.guide?.azu?.world),
-                ("The markers", WorldClasses.Marker, "2.4", null),
+                ("On tap", WorldClasses.Panel, "global.on-tap", OnTapCell(ctx)),
+                ("The card on the wall", WorldClasses.Panel, "card.on-the-wall", card?.world),
+                ("The card on the wall's line", WorldClasses.Line, "card.on-the-wall", card?.line),
+                ("Azu", WorldClasses.Azu, "guide.the-mascot", ctx.Documents?.Config?.guide?.azu?.world),
+                ("The markers", WorldClasses.Marker, "global.markers", null),
                 ("The chosen place (Half card)", WorldClasses.Marker, "", null),
-                ("The labels", WorldClasses.Label, "2.3", null),
-                ("Time's patches", WorldClasses.Patch, "3.1.4", null),
-                ("A 3D object", WorldClasses.Object3D, "5.2", null),
+                ("The labels", WorldClasses.Label, "global.labels-and-tags", null),
+                ("Time's patches", WorldClasses.Patch, "places.the-wall.the-wall-s-time", null),
+                ("A 3D object", WorldClasses.Object3D, "library.media-looks", null),
             };
         }
 

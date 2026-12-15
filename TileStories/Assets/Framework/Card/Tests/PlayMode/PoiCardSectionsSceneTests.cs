@@ -192,8 +192,8 @@ namespace TileStories.Tests
             float open = CardTestInput.TokenPx("--ts-size-body-open");
             Assert.AreEqual(17f, open, "the theme's open body size");
             foreach (var p in prose) Assert.AreEqual(open, p.resolvedStyle.fontSize, 0.01f, "body '" + p.text.Substring(0, Mathf.Min(24, p.text.Length)) + "' at the open size");
-            // - a composed block's paragraph or lede keeps its row's Size option (Components.uss's sizes), never the open body size over it
-            string components = System.IO.File.ReadAllText(FrameworkPaths.ComponentsUss);
+            // - a composed block's paragraph or lede keeps its row's Size option (ElementTokens.uss's sizes), never the open body size over it
+            string components = System.IO.File.ReadAllText(FrameworkPaths.ElementTokensUss);
             int composed = 0;
             foreach (var p in paragraphs.Where(l => l.ClassListContains("ts-el__paragraph")))
             {
@@ -205,7 +205,7 @@ namespace TileStories.Tests
                 if (kind == null || size == null) continue;
                 // - the size's own value: a px number, or the theme's token it names
                 var m = System.Text.RegularExpressions.Regex.Match(components, "--ts-el-" + kind + "-" + size + @":\s*(?:([0-9.]+)px|var\((--[a-z0-9-]+)\))");
-                Assert.IsTrue(m.Success, "precondition: Components.uss sizes --ts-el-" + kind + "-" + size);
+                Assert.IsTrue(m.Success, "precondition: ElementTokens.uss sizes --ts-el-" + kind + "-" + size);
                 float want = m.Groups[1].Success ? float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : CardTestInput.TokenPx(m.Groups[2].Value);
                 Assert.AreEqual(want, p.resolvedStyle.fontSize, 0.01f, "the story's " + kind + " (size " + size + ") keeps its own size");
                 composed++;

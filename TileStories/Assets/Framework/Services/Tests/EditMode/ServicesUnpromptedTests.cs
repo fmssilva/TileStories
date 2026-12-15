@@ -58,8 +58,8 @@ namespace TileStories.Editor.Tests
                 ",\"solemn_min\":" + OfferPaceRule.SolemnMin + ",\"asks_max\":" + OfferPaceRule.AsksMax + ",\"notnow_max\":" + OfferPaceRule.NotNowMax + ",\"ignored\":" + OfferPaceRule.IgnoredToDouble +
                 ",\"fold_s\":" + OfferPaceRule.FoldS + ",\"order\":[\"ask\",\"ambient\",\"look\"],\"show_max\":" + OfferPaceRule.ShowMax + ",\"show_gap_min\":" + OfferPaceRule.ShowGapMin + "}";
             Assert.AreEqual(LabUnpromptedFixture.PaceJson, p, "UNPROMPTED_PACE.offer: the pace moved from suggest-plan.js is OfferPaceRule's");
-            Assert.Throws<ArgumentException>(() => reg.Register(new UnpromptedDecl("net.notice", UnpromptedClass.Notice, UnpromptedPace.State, 1, "n", "1.5", "X")), "twice");
-            Assert.Throws<ArgumentException>(() => reg.Register(new UnpromptedDecl("x.offer", UnpromptedClass.Offer, UnpromptedPace.Offer, 1, "x", "7.4", "X")), "an offer pace needs its kind");
+            Assert.Throws<ArgumentException>(() => reg.Register(new UnpromptedDecl("net.notice", UnpromptedClass.Notice, UnpromptedPace.State, 1, "n", "app.policy", "X")), "twice");
+            Assert.Throws<ArgumentException>(() => reg.Register(new UnpromptedDecl("x.offer", UnpromptedClass.Offer, UnpromptedPace.Offer, 1, "x", "guide.the-mascot-speaks-up", "X")), "an offer pace needs its kind");
         }
 
         [Test]
@@ -104,10 +104,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheRules_test15q_NoticesHoldOffers_SafetyFirst_OneAtATime_TheBurst_TheDock()
         {
-            var o = new UnpromptedDecl("x.offer", UnpromptedClass.Offer, UnpromptedPace.Offer, 0, "o", "7.4", "X", OfferKind.Look);
-            var a = new UnpromptedDecl("x.ask", UnpromptedClass.Ask, UnpromptedPace.Offer, 0, "a", "7.4", "X", OfferKind.Ask);
-            var nt = new UnpromptedDecl("x.note", UnpromptedClass.Notice, UnpromptedPace.State, 0, "n", "1.5", "X");
-            var sf = new UnpromptedDecl("x.safe", UnpromptedClass.Safety, UnpromptedPace.State, 0, "s", "3.1.3", "X");
+            var o = new UnpromptedDecl("x.offer", UnpromptedClass.Offer, UnpromptedPace.Offer, 0, "o", "guide.the-mascot-speaks-up", "X", OfferKind.Look);
+            var a = new UnpromptedDecl("x.ask", UnpromptedClass.Ask, UnpromptedPace.Offer, 0, "a", "guide.the-mascot-speaks-up", "X", OfferKind.Ask);
+            var nt = new UnpromptedDecl("x.note", UnpromptedClass.Notice, UnpromptedPace.State, 0, "n", "app.policy", "X");
+            var sf = new UnpromptedDecl("x.safe", UnpromptedClass.Safety, UnpromptedPace.State, 0, "s", "places.the-wall.standing", "X");
             var st = new OfferPaceState { Often = "sometimes", T0 = -1e6 };
             var none = new HashSet<string>();
             Assert.IsTrue(UnpromptedRule.May(o, new UnpromptedSlot(), st, none, 0).Ok, "free");
@@ -208,10 +208,10 @@ namespace TileStories.Editor.Tests
         {
             var reg = Lab();
             var ar = UnpromptedRule.Row(reg.Of("ar.state"));
-            Assert.AreEqual(("(planned, L3 (M3)) The AR session's seven states", "System notice · while its state holds · node 2.5"), (ar.Name, ar.Value));
+            Assert.AreEqual(("(planned, L3 (M3)) The AR session's seven states", "System notice · while its state holds"), (ar.Name, ar.Value));
             StringAssert.StartsWith("Its owner: ArStateNoticeView. A system notice", ar.Help);
             var ask = UnpromptedRule.Row(reg.Of("guide.ask"));
-            Assert.AreEqual("Ask · the offer pace (How often, 7.4) · node 7.4", ask.Value);
+            Assert.AreEqual("Ask · the offer pace (How often, 7.4)", ask.Value);
             StringAssert.Contains("waits for the one slot", ask.Help);
             Assert.IsTrue(reg.Of("bright.light").Silent, "Bright light: a silent state");
         }

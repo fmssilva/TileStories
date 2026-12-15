@@ -37,7 +37,7 @@ namespace TileStories.Editor.Tests
             public ScopeDimensions Dimensions => new ScopeDimensions(new[] { "premium", "playful" }, new[] { "light", "dark" }, Languages, new[] { "expert", "fun" }, new[] { "normal" });
             public void Edit(Action edit) => edit();
             public bool FramedFoldout(bool expanded, string title, Action content) => expanded;
-            public void SelectNode(string idOrNumber) { }
+            public void SelectNode(string id) { }
             public void Repaint() { }
         }
 

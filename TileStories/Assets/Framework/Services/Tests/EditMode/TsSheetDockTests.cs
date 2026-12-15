@@ -164,6 +164,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void HeadOff_IsAnOptionOnTheSurface_OverItsOwnHead()
+        {
+            var sheet = new TsSheet("Title", "Line", "half");
+            var head = sheet.Surface.Q("head");
+            Assert.IsNotNull(head);
+            Assert.AreSame(sheet.Surface, head.parent, "the head sits on the surface");
+            Assert.IsTrue(head.ClassListContains(TsSheet.Block + "__head"));
+            Assert.IsFalse(sheet.HeadOff);
+            sheet.HeadOff = true;
+            Assert.IsTrue(sheet.Surface.ClassListContains(TsSheet.Block + "--head-off"));
+            sheet.HeadOff = false;
+            Assert.IsFalse(sheet.Surface.ClassListContains(TsSheet.Block + "--head-off"));
+        }
+
+        [Test]
         public void AnEndDisc_StandsInTheRowsColumn_OtherEndsDoNot()
         {
             var row = new TsListRow("The earthquake") { Trailing = new TsIconButton("play", "glass", "m") };

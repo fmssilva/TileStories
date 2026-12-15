@@ -631,9 +631,11 @@
     --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
     /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
     --ts-media-stage: rgb(226, 218, 205);
-    /* U-AT5 study input (built in U-AT4, values left for the option sheets): the words on the wall's gold (the In place chip),
-       9:1 in every look; gold on gold was 1:1 in the dark looks */
+    /* U-AT5 study input: the words on the wall's gold (the In place chip): 9:1 in every look; gold on gold was 1:1 in the dark
+       looks */
     --ts-on-wall-mark: rgb(42, 24, 0);
+    /* U-AT2 (AT-51) the minimap dot's dark edge, the search sheet's last literal colour (SearchUI.uss): the same in every look */
+    --ts-minimap-dot-edge: rgba(0, 0, 0, 0.6);
     /* DC-152: the Live lights, gold */
     --ts-live-light-1: rgba(242, 181, 68, 0.8);
     /* DC-152: the Live lights, a touch of the accent */
@@ -1114,6 +1116,7 @@
     --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
     --ts-media-stage: rgb(206, 198, 185);
     --ts-on-wall-mark: rgb(42, 24, 0);
+    --ts-minimap-dot-edge: rgba(0, 0, 0, 0.6);
     --ts-live-light-1: rgba(242, 181, 68, 0.22);
     --ts-live-light-2: rgba(76, 123, 240, 0.18);
     --ts-live-light-3: rgba(255, 217, 138, 0.12);
@@ -1478,7 +1481,6 @@
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glow-ring-w: 1.5px;
-    --ts-icon-stroke-scale: 0.8;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0.2;
     --ts-glow-halo-blur: 9;
@@ -1486,6 +1488,7 @@
     --ts-glow-edge-peak: 0.38;
     --ts-glow-edge-mid: 0.1;
     --ts-glow-burst: 0.65;
+    --ts-icon-stroke-scale: 0.8;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

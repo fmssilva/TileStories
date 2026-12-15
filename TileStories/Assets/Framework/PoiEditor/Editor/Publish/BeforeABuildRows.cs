@@ -6,7 +6,7 @@ namespace TileStories.Editor
     // the build (the mascot's missing poses, DC-198); a "blocks-build" line says so.
     public static class BeforeABuildRows
     {
-        public const string Group = "9.7";
+        public const string Group = "publish.before-a-build";
 
         [EditorRow("publish.before-a-build.lines")]
         public static void DrawLines(EditorPartContext ctx, EditorIndex.Row row) => ContentTabRows.DrawLines(ctx, row, Group);

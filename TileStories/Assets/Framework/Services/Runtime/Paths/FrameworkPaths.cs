@@ -59,6 +59,7 @@ namespace TileStories.Services
         public const string ThemeTss = Theme + "/TileStoriesTheme.tss";
         public const string PanelSettings = UiShared + "/PanelSettings.asset";
         public const string ComponentsUss = UiComponents + "/Components.uss";
+        public const string ElementTokensUss = UiComponents + "/ElementTokens.uss";
         public const string CardTokensUss = Cards + "/CardTokens.uss";
         public const string NavTokensUss = ServicesRoot + "/Runtime/Ui/Components/Nav/NavTokens.uss";
         public const string TimelineTokensUss = ServicesRoot + "/Runtime/Ui/Components/Timeline/TimelineTokens.uss";

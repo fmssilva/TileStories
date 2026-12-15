@@ -40,8 +40,7 @@ namespace TileStories.Guide
             Stacked = true;
             Surface.AddToClassList(Block + "__surface");
             // - WP-125: no head (title, line, its close): the chevron in the corner minimises
-            var head = Surface.Q("head");
-            if (head != null) head.style.display = DisplayStyle.None;
+            HeadOff = true;
             Down = new TsIconButton("down", "glass", "s", () => Minimised?.Invoke()) { name = DownName, tooltip = AppWords.Get("dock_small") };
             Down.AddToClassList(Block + "__down");
             Surface.Add(Down);

@@ -52,18 +52,18 @@ namespace TileStories.Services
         public static void Register(UnpromptedRegistry things)
         {
             things.Register(new UnpromptedDecl("net.notice", UnpromptedClass.Notice, UnpromptedPace.State, 30,
-                "Network: the banner, then a mark; Back online and what was sent", "1.5", "NetworkNoticeView"));
+                "Network: the banner, then a mark; Back online and what was sent", "app.policy", "NetworkNoticeView"));
             things.Register(new UnpromptedDecl("net.say", UnpromptedClass.Notice, UnpromptedPace.Own, 25,
-                "The guide's line when a feature goes offline or slow (once per feature)", "1.5", "NetworkNoticeView"));
+                "The guide's line when a feature goes offline or slow (once per feature)", "app.policy", "NetworkNoticeView"));
             // - "once" twice, as the Lab has it: the pace and the once-a-visit flag (kit finding F6)
             things.Register(new UnpromptedDecl("pack.offer", UnpromptedClass.Offer, UnpromptedPace.Once, 30,
-                "Take the visit with you? (once, after the consent, on Wi-Fi)", "5.5", "PackOfferView", once: true, holdsWhileDrawn: true));
+                "Take the visit with you? (once, after the consent, on Wi-Fi)", "library.packs", "PackOfferView", once: true, holdsWhileDrawn: true));
             things.Register(new UnpromptedDecl("power.saver", UnpromptedClass.Notice, UnpromptedPace.Once, 14,
-                "Battery saver is on: lighter effects (said once)", "1.5", "PowerSaveRule"));
+                "Battery saver is on: lighter effects (said once)", "app.policy", "PowerSaveRule"));
             things.Register(new UnpromptedDecl("audio.call", UnpromptedClass.Notice, UnpromptedPace.State, 16,
-                "A call paused the guide: tap to go on", "1.5", "AudioInterruptionRule"));
+                "A call paused the guide: tap to go on", "app.policy", "AudioInterruptionRule"));
             things.Register(new UnpromptedDecl("bright.light", UnpromptedClass.Notice, UnpromptedPace.State, 5,
-                "Bright light (a silent state: the look changes, nothing is said)", "1.2.1", "BrightLightRule", silent: true));
+                "Bright light (a silent state: the look changes, nothing is said)", "app.design-system.looks", "BrightLightRule", silent: true));
         }
     }
 }
