@@ -13,7 +13,7 @@ namespace TileStories.Card
     // never from the block's rows. Each tile is a MediaTileView; a tap opens Media at that record (BlockBindContext.OpenMedia: CardBlock).
     //   best_of -- the overline "MEDIA . N" (a rule and the section eyebrow, in the accent), the sentence in the title face, the
     //              mosaic (MediaHighlightsRule.Pick, MD-676: the big tile, then a column of two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
-    //              answered 14 Dec)
+    //              answered 14 Dec); a tap anywhere on the block but a tile opens the gallery too, the same call (MD-684)
     //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
     //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
     //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
@@ -43,6 +43,7 @@ namespace TileStories.Card
         private readonly List<VisualElement> _columns = new();
         private readonly List<MediaTileMotion> _motions = new();
         private BlockBindContext _context;
+        private bool _pressOnBlock;
         private string _variantClass;
 
         public GalleryMediaLook()
@@ -64,7 +65,9 @@ namespace TileStories.Card
             Explore = new TsListRow("") { name = "explore" };
             Explore.AddToClassList(Block + "__explore");
             Explore.Trailing = new TsIcon("chev");
-            Explore.Tapped += () => _context?.OpenMedia?.Invoke("", Explore);
+            Explore.Tapped += OpenGallery;
+            Root.RegisterCallback<PointerDownEvent>(e => _pressOnBlock = OnBlockNotATile(e.target as VisualElement), TrickleDown.TrickleDown);
+            Root.RegisterCallback<ClickEvent>(BlockTapped);
             WowDisc = new VisualElement { name = "wow-disc", pickingMode = PickingMode.Ignore };
             WowDisc.AddToClassList(Block + "__wow-disc");
             WowIcon = new TsAnimatedIcon("animate") { pickingMode = PickingMode.Ignore };
@@ -84,6 +87,7 @@ namespace TileStories.Card
             string variant = context.Variant;
             _variantClass = Block + "--" + variant;
             Root.AddToClassList(_variantClass);
+            Root.EnableInClassList("card-tap", variant == BuiltInBlocks.GalleryBestOf);
             var set = context.PlaceMedia ?? MediaSet.Empty;
             var items = set.Items.Where(r => r != null).ToList();
             var words = context.Strings;
@@ -141,6 +145,24 @@ namespace TileStories.Card
         }
 
         public MediaTileView TileOf(string record) => _shown.FirstOrDefault(t => t.Record?.id == record);
+
+        private void OpenGallery() => _context?.OpenMedia?.Invoke("", Explore);
+
+        private bool OnBlockNotATile(VisualElement hit)
+        {
+            for (var v = hit; v != Root; v = v.parent)
+                if (v == null || v == Explore || v.ClassListContains(MediaTileView.Block)) return false;
+            return true;
+        }
+
+        private void BlockTapped(ClickEvent e)
+        {
+            bool onBlock = _pressOnBlock && OnBlockNotATile(e.target as VisualElement);
+            _pressOnBlock = false;
+            if (_context?.Variant != BuiltInBlocks.GalleryBestOf || !onBlock) return;
+            UiEffects.Press(Root);
+            OpenGallery();
+        }
 
         // The wow tile (ly_best_c2): its plate «<name> · and N more» (the name alone when it is the only one), and the Animate disc
         private void Wow(MediaTileView tile, int count, System.Func<string, string> get)

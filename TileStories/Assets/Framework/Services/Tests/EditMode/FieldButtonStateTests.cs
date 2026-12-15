@@ -50,18 +50,20 @@ namespace TileStories.Editor.Tests
             f.Chosen = true;
             Assert.AreEqual(ButtonStateRule.State.Selected, f.ButtonState);
             Assert.IsTrue(f.Box.ClassListContains("ts-field--chosen"), "the chosen ring");
-            Assert.IsNull(f.OpenRing.parent, "no ring outside while only chosen");
+            Assert.IsNull(f.OpenHalo.parent, "no halo outside while only chosen");
 
             f.Open = true;
             Assert.AreEqual(ButtonStateRule.State.CtaSelected, f.ButtonState);
             Assert.AreEqual("up", f.FilterIcon.Key, "open: the up");
-            Assert.AreSame(f.Box, f.OpenRing.parent, "open: the ring outside it");
+            Assert.AreSame(f.Box, f.OpenHalo.parent, "open: the soft halo outside it (md-22)");
+            Assert.IsTrue(f.OpenHalo.Soft && f.OpenHalo.Shape == TsHalo.Pill, "a soft pill halo, never a second line (AT-64/96)");
+            Assert.AreEqual(0, f.Box.Children().OfType<TsRing>().Count(), "no ring drawn round the open field (AT-96)");
             Assert.IsNull(f.Box.Q(className: "ts-field__notch"), "no notch (MD-481)");
 
             f.Open = false;
             f.Chosen = false;
             Assert.AreEqual(ButtonStateRule.State.Normal, f.ButtonState);
-            Assert.IsNull(f.OpenRing.parent);
+            Assert.IsNull(f.OpenHalo.parent);
         }
 
         [Test]

@@ -14,7 +14,7 @@ namespace TileStories.Media
     // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = U-MD5b's view, until then Coming soon, MD-489)
     // and the Field-button at the right, the size of its words (GalleryFilterRule.Summary: "All" and the count, a kind's word and count, the
     // period's words; chosen = !IsAll; open = the panel shows). The Field opens the one filter panel (GalleryFilterBar, MD-481): the
-    // top line becomes its head, the panel's glass round both. A pick filters through MediaService.Filter (the list the item page keeps,
+    // top line becomes its head, the App tab's solid panel round both (MD-686). A pick filters through MediaService.Filter (the list the item page keeps,
     // MD-111) and a period moves the wall's clock (TimeState.SetTime / SetZoom, TimeMover.Visitor, MD-51/75).
     // The grid (MD-131/282): MediaTileView tiles shaped by GalleryTileRule (the big tile first: the gallery's lead while the filter is
     // All in story order, MediaHighlightsRule.Lead, MD-681; md-01's tall video with two beside it, MD-678; audio one wide row), each
@@ -27,8 +27,10 @@ namespace TileStories.Media
         public VisualElement Root { get; }
         public ScrollView Scroll { get; }
         public VisualElement Overline { get; }
-        // The top line and, while open, the panel under it (one panel, MD-481)
+        // The top line's place in the page and, while open, the one panel round the line and the filters (MD-481, MD-686: the App
+        // tab's solid panel, its face, volume and shadow; the When block raised inside it is the Sub-row's well)
         public VisualElement Top { get; }
+        public TsPanel Panel { get; }
         // The bar on scroll (MD-130/323/450, GalleryCollapseRule): Collapsed pins the top line flush at the page's top (it rises in over
         // --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page with the veil; the top again = Open in flow
         public GalleryBar Bar { get; private set; } = GalleryBar.Open;
@@ -118,6 +120,8 @@ namespace TileStories.Media
             Filters.Closed += () => { if (Bar == GalleryBar.Over) Step(GalleryBarEvent.VeilTap); else ShowFilters(false); };
             Top.Add(Filters.Root);
             Scroll.Add(Top);
+            Panel = new TsPanel("solid") { name = "panel" };
+            Panel.AddToClassList(Block + "__panel");
 
             Grid = new VisualElement { name = "grid" };
             Grid.AddToClassList(Block + "__grid");
@@ -260,8 +264,7 @@ namespace TileStories.Media
             if (FiltersOpen && (was == GalleryBar.Open || next != GalleryBar.Over)) ShowFilters(false);
             if (next == GalleryBar.Open)
             {
-                Top.Insert(0, Line);
-                Top.Add(Filters.Root);
+                Seat();
                 Top.style.minHeight = StyleKeyword.Null;
                 Pinned.RemoveFromClassList(Block + "__pinned--in");
                 Pinned.style.display = DisplayStyle.None;
@@ -269,24 +272,38 @@ namespace TileStories.Media
             else if (was == GalleryBar.Open)
             {
                 Top.style.minHeight = Line.layout.height;
-                Pinned.Add(Line);
-                Pinned.Add(Filters.Root);
+                Seat();
                 Pinned.style.display = DisplayStyle.Flex;
                 Pinned.schedule.Execute(() => Pinned.EnableInClassList(Block + "__pinned--in", Bar != GalleryBar.Open));
             }
             if (next == GalleryBar.Over) ShowFilters(true);
-            Pinned.EnableInClassList(Block + "__pinned--over", next == GalleryBar.Over);
             Veil.style.display = next == GalleryBar.Over ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         public void ShowFilters(bool open)
         {
             FiltersOpen = open;
-            Top.EnableInClassList(Block + "__top--open", open);
+            Seat();
             Filters.Root.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             Field.Open = open;
             if (open && _media != null && _media.IsOpen)
                 DrawFilters(_media.Set, _media.State.Filter ?? new GalleryFilter(), _time?.Invoke(), _media.State.List.Count);
+        }
+
+        // The line and the filters where the bar is (the page's top, or pinned): inside the panel while open, the line bare while closed
+        private void Seat()
+        {
+            var host = Bar == GalleryBar.Open ? Top : Pinned;
+            if (FiltersOpen)
+            {
+                Panel.Add(Line);
+                Panel.Add(Filters.Root);
+                host.Insert(0, Panel);
+                return;
+            }
+            Panel.RemoveFromHierarchy();
+            host.Insert(0, Line);
+            host.Add(Filters.Root);
         }
 
         private void DrawFilters(MediaSet set, GalleryFilter filter, TimeRule time, int shown)

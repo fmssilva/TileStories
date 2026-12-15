@@ -16,7 +16,8 @@ namespace TileStories.Tests
 {
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
-    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll; the card's own page, MD-677); the guide's show of a Best of
+    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll; the card's own page, MD-677), and so
+    // does a tap anywhere else on the Best of but a tile (MD-684: its words, its overline; a tile still opens only its item); the guide's show of a Best of
     // record (one of its 3 tiles, MD-676) walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best
     // of's motion (MD-156, U-MD12c): the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
     [Category("AppShell")]
@@ -154,6 +155,32 @@ namespace TileStories.Tests
             Media.Back();
             yield return CardTestInput.Settle(0.4f);
             Assert.IsFalse(Card.Sheet.PageShown, "Back: the card's blocks again");
+        }
+
+        // MD-684: the whole Best of is one way to the gallery (the words, the overline), the same SeeAll as Explore all; a tile tap opens
+        // only its item, never the gallery as well
+        [UnityTest]
+        public IEnumerator TheWholeBestOf_OpensTheGallery_ATileOnlyItsItem([Values("sentence", "overline")] string part)
+        {
+            yield return OpenCardAtTheBestOf();
+            var spot = Look.Q(part);
+            Assert.IsNotNull(spot, "the Best of draws its " + part);
+            Assert.IsTrue(Look.ClassListContains("card-tap"), "the block is a tap target");
+            yield return Tap(spot);
+            Assert.IsTrue(Media.IsOpen, "a tap on the " + part + " opens Media");
+            Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (MD-684)");
+            Assert.AreEqual(MediaOrigin.Kind.SeeAll, Media.Origin.Way, "the same way in as Explore all");
+            Media.Close();
+            yield return CardTestInput.Settle(0.5f);
+            Card.ShowAt(Place, BlockStackBuilder.MediaMainKey);
+            yield return CardTestInput.Settle(0.8f);
+
+            var tile = Look.Query(className: MediaTileView.Block).ToList()[1];
+            yield return Tap(tile);
+            Assert.IsTrue(Media.IsOpen, "the tile opens Media");
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.Last(), "the tile's item, not the gallery");
+            Assert.IsFalse(Media.Levels.Contains(MediaDepthRule.Gallery), "the block's tap never also fires on a tile");
+            Assert.AreEqual(MediaOrigin.Kind.CardBlock, Media.Origin.Way);
         }
 
         [UnityTest]

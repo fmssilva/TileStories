@@ -9,7 +9,7 @@ namespace TileStories.Services
     // The Text field, search box and Field button: the kit's box, tools, clear X, message.
     // The Field button (MD-168, 184, 264, 480): the whole box one target, bold lead words + the rest fading under the filter icon by
     // their own alpha (FadeEdgeRule Mask, never a band), sized to its words; pressed 97 % sunk, chosen ring + accent words, open = chosen
-    // + the accent ring outside it + up (md-22; no notch: MD-481); Size regular (the touch target) / compact 40 pt.
+    // + a soft halo of the accent ring outside it, one line (md-22, AT-64/96; no notch: MD-481) + up; Size regular (the touch target) / compact 40 pt.
     [UxmlElement]
     public partial class TsField : VisualElement
     {
@@ -52,6 +52,7 @@ namespace TileStories.Services
             _box.AddToClassList(Block);
             _box.Add(TsParts.Frame());
             TsParts.Volume(_box);
+            _box.RegisterCallback<CustomStyleResolvedEvent>(_ => TintOpenHalo());
             _glass.AddToClassList(Block + "__glass");
             _input.AddToClassList(Block + "__input");
             _placeholder = placeholder ?? "";
@@ -96,7 +97,7 @@ namespace TileStories.Services
         public event Action Clicked;
         public Label Words => _words;
         public TsIcon FilterIcon => _filter;
-        public TsRing OpenRing { get; } = new() { name = "open-ring" };
+        public TsHalo OpenHalo { get; } = new() { Soft = true, Shape = TsHalo.Pill, name = "open-halo" };
         public ButtonStateRule.State ButtonState => ButtonStateRule.Of(_open, _chosen || _open);
 
         [UxmlAttribute] public string Lead { get => _lead; set { _lead = value ?? ""; ShowWords(); } }
@@ -166,8 +167,14 @@ namespace TileStories.Services
             _box.EnableInClassList(Block + "--chosen", ButtonStateRule.Strong(state));
             _box.EnableInClassList(Block + "--open", _open);
             _filter.Key = _open ? "up" : "sliders";
-            if (ButtonStateRule.Lit(state) && OpenRing.parent == null) _box.Insert(0, OpenRing);
-            if (!ButtonStateRule.Lit(state)) OpenRing.RemoveFromHierarchy();
+            if (ButtonStateRule.Lit(state) && OpenHalo.parent == null) _box.Insert(0, OpenHalo);
+            if (!ButtonStateRule.Lit(state)) OpenHalo.RemoveFromHierarchy();
+            TintOpenHalo();
+        }
+
+        private void TintOpenHalo()
+        {
+            if (ThemeController.TryResolverFor(_box, out var theme) && theme.TryColour("--ts-accent-ring", out var ring)) OpenHalo.SoftColour = ring;
         }
 
         public event Action<string> Changed;

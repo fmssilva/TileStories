@@ -20,7 +20,9 @@ namespace TileStories.Tests
     // a real tap on the card bar's Media opens the gallery over the blocks (MD-326 CardBar, All; the card's head and bar stay); the
     // Field-button opens the one panel (MD-481); a kind filters the grid and the Field's words; a period filters and moves the wall's
     // clock (TimeState, MD-51/75); a tile opens its item with the filtered list (GalleryTile) and Back returns to the gallery with its
-    // filter; another bar group closes the gallery. The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b, x2).
+    // filter; another bar group closes the gallery. The open panel is the App tab's solid panel round the line and the filters, the line
+    // bare when closed (MD-686); the rail keeps the kit's kinds order, never the set's (MD-683: the painting's set with md-22's 3D, 360
+    // and animation added in memory). The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b, x2).
     [Category("AppShell")]
     [Category("Media")]
     public class MediaGallerySceneTests : SearchSceneFixture
@@ -30,10 +32,19 @@ namespace TileStories.Tests
         private MediaGalleryPage Page => MediaGalleryMount.Current?.Page;
         private TimeState Clock => WallTimeHost.Of(Session)?.State;
 
+        private System.Collections.Generic.List<MediaRecord> _recordsBefore;
+        private PlaceMediaSet _placeBefore;
+
         [UnityTearDown]
         public IEnumerator Restore()
         {
             if (Media.IsOpen) Media.Close();
+            if (_recordsBefore != null)
+            {
+                CardHost.Of(Session).UseMedia(_recordsBefore);
+                Session.Config.pois.First(p => p != null && p.id == Place).media = _placeBefore;
+                _recordsBefore = null;
+            }
             AppScreens.Router?.ClosePath();
             Clock?.Home();
             ThemeController.SetTheme("premium");
@@ -69,6 +80,38 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             yield return CardTestInput.EffectsDone();
+        }
+
+        // md-22's kinds on the painting: an animation, a 3D and a 360 put first in its set (in memory; Restore puts the wall's back)
+        private IEnumerator WithTheMockupKinds()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            var place = Session.Config.pois.First(p => p != null && p.id == Place);
+            var real = Media.SetOf(MediaSet.PlacePrefix + Place).Items.ToList();
+            _recordsBefore = Media.Records.ToList();
+            _placeBefore = place.media;
+            var extras = new System.Collections.Generic.List<MediaRecord>
+            {
+                new MediaRecord { id = "m_g_anim", kind = MediaRecordKinds.Animation, name = "Lights on at dusk", preview = new MediaPreview { image = "images/paco_gallery_2.jpg" } },
+                new MediaRecord { id = "m_g_model", kind = MediaRecordKinds.Model, file = "default:azulejo_arch" },
+                new MediaRecord { id = "m_g_pano", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" },
+            };
+            var records = _recordsBefore.Concat(extras).ToList();
+            var ids = extras.Select(r => r.id).ToList();
+            for (int i = 0; i < real.Count; i++)
+            {
+                var r = real[i];
+                if (string.IsNullOrEmpty(r.id))
+                {
+                    r = JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(r));
+                    r.id = "m_g_file_" + i;
+                    records.Add(r);
+                }
+                ids.Add(r.id);
+            }
+            CardHost.Of(Session).UseMedia(records);
+            place.media = new PlaceMediaSet { items = ids };
+            Assert.Greater(real.Count, 3, "precondition: the painting's own set");
         }
 
         private IEnumerator OpenGallery()
@@ -316,6 +359,54 @@ namespace TileStories.Tests
                 Assert.AreEqual(line.worldBound.center.y, m.Q(className: SubRowView.Block + "__dot").worldBound.center.y, 1.5f, m.name + " sits on the track");
         }
 
+        // MD-683: the rail = All, then the kinds present in the kit's kinds order (md-22: 3D, 360, Animations, Then & now, Photos, Videos,
+        // Audio), never the order the set holds them in
+        [UnityTest]
+        public IEnumerator TheRail_FollowsTheKitsKindsOrder_NotTheSets()
+        {
+            yield return WithTheMockupKinds();
+            yield return OpenGallery();
+            yield return Tap(Page.Field);
+            var inSet = Media.Set.Items.Select(MediaKindsRule.KindOf).Where(k => k != "").Distinct().ToList();
+            var expected = MediaKitDefaults.KindsOrder.Where(inSet.Contains).ToList();
+            Assert.AreEqual(MediaRecordKinds.Animation, inSet[0], "precondition: the set holds the animation first");
+            CollectionAssert.AreNotEqual(inSet, expected, "precondition: the set's order is not the kit's");
+            CollectionAssert.AreEqual(new[] { "" }.Concat(expected).ToList(), Page.Filters.KindKeys.ToList(), "All, then the kit's order (MD-683, md-22)");
+            Assert.AreEqual(MediaRecordKinds.Model, Page.Filters.KindKeys[1], "3D first");
+        }
+
+        // MD-686 (md-22): open = ONE panel, the App tab's solid panel, round the top line and the filters, the When block raised inside it
+        // (the Sub-row's well); closed = the line bare in the page (MD-480), no panel; Over (pinned) = the same panel
+        [UnityTest]
+        public IEnumerator TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare()
+        {
+            yield return OpenGallery();
+            Assert.IsNull(Page.Panel.parent, "closed: no panel");
+            Assert.AreSame(Page.Top, Page.Line.parent, "closed: the line bare in the page");
+            yield return Tap(Page.Field);
+            Assert.AreSame(Page.Top, Page.Panel.parent, "open: the panel in the line's place");
+            Assert.AreEqual("solid", Page.Panel.Kind, "the App tab's solid panel (MD-686, MD-688)");
+            Assert.AreSame(Page.Panel, Page.Line.parent, "the line is the panel's head (MD-481)");
+            Assert.AreSame(Page.Panel, Page.Filters.Root.parent, "the filters on the same panel");
+            Assert.IsTrue(Page.Filters.Rows.ClassListContains(SubRowView.Block + "--well-raised"), "the When block raised (MD-166: the Sub-row's well)");
+            Assert.AreEqual(1, Page.Root.Query<TsPanel>().ToList().Count, "one panel, no second plate");
+            Assert.LessOrEqual(Page.Panel.worldBound.yMin, Page.Line.worldBound.yMin, "the panel round the line...");
+            Assert.GreaterOrEqual(Page.Panel.worldBound.yMax, Page.Filters.Root.worldBound.yMax, "...and the filters");
+            yield return Tap(Page.Filters.Close);
+            Assert.IsFalse(Page.FiltersOpen);
+            Assert.IsNull(Page.Panel.parent, "closed again: no panel");
+            Assert.AreSame(Page.Top, Page.Line.parent);
+
+            Page.Scroll.scrollOffset = new Vector2(0f, 300f);
+            yield return CardTestInput.Settle(0.5f);
+            Assume.That(Page.Bar, Is.EqualTo(GalleryBar.Collapsed), "the painting's gallery scrolls");
+            Assert.AreSame(Page.Pinned, Page.Line.parent, "collapsed: the line pinned, bare");
+            yield return Tap(Page.Field);
+            Assert.AreEqual(GalleryBar.Over, Page.Bar);
+            Assert.AreSame(Page.Pinned, Page.Panel.parent, "Over: the same panel, pinned");
+            Assert.AreSame(Page.Panel, Page.Line.parent);
+        }
+
         // MD-282 (md-01): the audio record = one wide row; its kind line over its one-line title, both inside the row
         [UnityTest]
         public IEnumerator TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow()
@@ -391,6 +482,28 @@ namespace TileStories.Tests
                 Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, media.Root.layout.y - 120f);
                 yield return CardTestInput.Settle(1f);
                 yield return Print("card_media_start_pl");
+            }
+        }
+
+        // md-22 in the four looks: the panel open over the painting with md-22's kinds (filters_md22_<look>), and the quake's moment open
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Filters([Values("pl", "pd", "yl", "yd")] string look)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme(look[0] == 'p' ? "premium" : "playful");
+                ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
+                yield return WithTheMockupKinds();
+                yield return OpenGallery();
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("filters_md22_" + look);
+                int quake = Page.Filters.Points.ToList().FindIndex(s => s.id == "quake");
+                if (quake >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("filters_md22_quake_" + look);
+                Debug.Log("[U-MD4c] md-22 " + look + ": panel " + Page.Panel.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound
+                    + " kinds " + string.Join(",", Page.Filters.KindKeys));
             }
         }
 

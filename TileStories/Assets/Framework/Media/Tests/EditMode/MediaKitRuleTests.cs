@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
             var kit = JsonUtility.FromJson<MediaKitDocument>(KitJson);
             var s = MediaKitRule.Resolve(app, kit);
             Assert.AreEqual((4, "on", "off"), (s.gallery.columns, s.gallery.subrow, s.gallery.single_opens));
-            CollectionAssert.AreEqual(MediaKitDefaults.KindsOrder, s.gallery.kinds_order);
+            CollectionAssert.AreEqual(MediaKitDefaults.KindsOrder, s.gallery.kinds_order, "an empty kit order runs the framework's, md-22's (MD-683)");
             Assert.AreEqual((MediaKitRule.ThisWall, MediaKitRule.AppTab, MediaKitRule.Framework),
                 (MediaKitRule.Where(app, kit, "gallery.columns"), MediaKitRule.Where(app, kit, "gallery.subrow"), MediaKitRule.Where(app, kit, "gallery.single_opens")));
         }

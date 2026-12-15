@@ -13,13 +13,32 @@ namespace TileStories.Tests
     // walked too. Its block is the kind's first gallery entry drawn in the scroll (a pinned or footer look is drawn whole, never as a row);
     // a kind the gallery has no entry for (the navigation kinds: CardNavGallery's) shows with only a heading, and a kind that cannot show that
     // way fails here, naming itself, until the gallery gets an entry for it. The app's own kind is walked by its own gallery fixture.
+    // NotDrawnYet: kinds registered before their view draws (ShowsFor false on every card), each with the block that draws it; a shrink-only
+    // list, its guard red the day the kind shows, so the walk takes it back.
     public partial class CardGalleryTests
     {
         private static string[] FrameworkKinds()
         {
             var catalogue = new BlockRegistry();
             BuiltInBlocks.Register(catalogue);
-            return catalogue.All.Where(k => k.Key != BuiltInBlocks.HeaderKind).Select(k => k.Key).ToArray();
+            return catalogue.All.Where(k => k.Key != BuiltInBlocks.HeaderKind && !NotDrawnYet.ContainsKey(k.Key)).Select(k => k.Key).ToArray();
+        }
+
+        private static readonly System.Collections.Generic.Dictionary<string, string> NotDrawnYet = new()
+        {
+            [BuiltInBlocks.AnimateKind] = "U-MD9b part 2 draws it (AnimatePage)",
+        };
+
+        private static string[] NotDrawnYetKinds() => NotDrawnYet.Keys.ToArray();
+
+        [Test]
+        public void NotDrawnYet_StillShowsOnNoCard([ValueSource(nameof(NotDrawnYetKinds))] string kind)
+        {
+            Assert.IsTrue(BlockRegistry.Shared.TryGet(kind, out var definition), "precondition: " + kind + " is registered");
+            var entry = EntryForKind(kind);
+            Assert.IsNotNull(definition.ShowsFor, kind + ": not drawn yet means a ShowsFor that keeps it off (" + NotDrawnYet[kind] + ")");
+            Assert.IsFalse(definition.ShowsFor(new POIData(), entry.Block, entry.Variant, new System.Collections.Generic.List<POIData>()),
+                kind + " shows now: take it off NotDrawnYet so the compact-row walk covers it (" + NotDrawnYet[kind] + ")");
         }
 
         // The kind's first gallery entry whose look sits in the scroll, else a block holding only a heading

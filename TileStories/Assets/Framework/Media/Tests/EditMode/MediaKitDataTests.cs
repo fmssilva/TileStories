@@ -91,7 +91,7 @@ namespace TileStories.Editor.Tests
         public void TheFrameworksValues_AreTheDecidedOnes()
         {
             Assert.AreEqual(("off", "off"), (MediaKitDefaults.Subrow, MediaKitDefaults.SingleOpens), "MD-129, 131");
-            CollectionAssert.AreEqual(new[] { "model", "panorama", "animation", "then_now", "picture", "video", "audio" }, MediaKitDefaults.KindsOrder, "MD-128");
+            CollectionAssert.AreEqual(new[] { "model", "panorama", "animation", "then_now", "picture", "video", "audio" }, MediaKitDefaults.KindsOrder, "MD-128, MD-683: 3D . 360 . Animations . Then & now . Photos . Videos . Audio");
             Assert.AreEqual(("subrow", "header", "closed"), (MediaKitDefaults.FilterBarLook, MediaKitDefaults.PeriodsLook, MediaKitDefaults.PeriodsInnerOpen), "MD-127, 120, 147");
             CollectionAssert.AreEqual(new[] { 400f, 280f }, MediaKitDefaults.WorldBreaks, "MD-248");
             Assert.AreEqual("on", MediaKitDefaults.Collapse, "MD-130");
