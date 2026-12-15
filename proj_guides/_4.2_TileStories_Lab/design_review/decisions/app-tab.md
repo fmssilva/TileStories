@@ -102,3 +102,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-90 · Playful chosen balloon on the bar keeps the white shine of the AT2 bar print (chosen disc only). Arq 15 dez, provisional.
 - [ ] AT-91 · Avatar «Normal» state: plain face, no ring, ✦ badge, when the guide has nothing to offer; tour states keep the CTA light (DC-83). Arq 15 dez, provisional.
 - [ ] AT-92 · Bar lit item CTA+Selected: the strong face in the item's group colour (AT-89) with the gold CTA ring. Arq 15 dez (Q4) · U-AT3a3 · TsNavBar, Nav.uss
+- [ ] AT-93 · Playful round discs (chosen balloon, Guide) stay round: low wobble per part, size as the print; balloon shine ≈0.52 in Playful light. Arq 15 dez, provisional.
+- [ ] AT-94 · Main bar chosen in Playful light = navy as the AT2 print (own token); dark looks gold. Arq 15 dez, provisional.
+- [ ] AT-95 · Path ink Playful light = the print's navy, distinct from the title ink (refines AT-81). Arq 15 dez, provisional.
+- AT-D1 · UiKitGuard NavTokens allowance 12→14 (two halo-room lengths, U-AT3a3) accepted.
