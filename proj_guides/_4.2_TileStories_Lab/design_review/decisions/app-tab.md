@@ -99,3 +99,5 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-87 · Bar rest labels in Medium weight via a token; icons at the mockup stroke and tone (U-AT3a2 sheets read pale). Arq 15 dez, provisional.
 - [ ] AT-88 · r13's Button «Selected» ring drawing is superseded: Selected = the strong face (AT-25). Arq 15 dez, provisional.
 - [ ] AT-89 · Bar item Selected = AT2's raised disc in the group colour; r13's discless drawing superseded. Arq 15 dez, provisional.
+- [ ] AT-90 · Playful chosen balloon on the bar keeps the white shine of the AT2 bar print (chosen disc only). Arq 15 dez, provisional.
+- [ ] AT-91 · Avatar «Normal» state: plain face, no ring, ✦ badge, when the guide has nothing to offer; tour states keep the CTA light (DC-83). Arq 15 dez, provisional.
