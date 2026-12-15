@@ -15,9 +15,10 @@
     --ts-navbar-disc-icon-raised: 20px;
     --ts-navbar-disc-icon-filled: 18px;
     --ts-navbar-label-text: 14px;
-    --ts-navbar-stroke: 1.8px;
-    --ts-navbar-stroke-bold: 2.6px;
-    --ts-navbar-disc-stroke: 2px;
+    /* the bar's icon lines, plain numbers in pt (TsIcon reads them as --icon-stroke) */
+    --ts-navbar-stroke: 1.8;
+    --ts-navbar-stroke-bold: 2.6;
+    --ts-navbar-disc-stroke: 2;
     /* the Sub-row's row (OT-104, OT-113): the chevron's lift, its centre on the long line (its 44 touch box: half up, less the line's half) */
     --ts-subrow-close-lift: -21px;
     --ts-subrow-close-alpha: 0.55;

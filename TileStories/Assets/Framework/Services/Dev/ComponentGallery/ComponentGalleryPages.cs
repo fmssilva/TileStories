@@ -377,7 +377,7 @@ namespace TileStories.DevTools
         }
 
         private static readonly (string words, string icon, string family)[] BarGroups =
-            { ("About", "info", "about"), ("Media", "camera", "media"), ("Animate", "animate", "animate"), ("Stories", "bookOpen", "stories"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
+            { ("About", "info", "about"), ("Media", "image", "media"), ("Animate", "animate", "animate"), ("Stories", "bookOpen", "stories"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
         private static VisualElement[] GroupBars()
         {
@@ -396,7 +396,7 @@ namespace TileStories.DevTools
             {
                 var items = new List<TsNavBar.ItemLook>();
                 foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "spark"), ("You", "user") })
-                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"), ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });
+                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"), ChosenToken = NavBarLookRule.MainChosen, DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen) });
                 col.Add(Bar(items, chosen, 1, "cg-globals-main-" + (chosen < 0 ? "rest" : "explore")));
             }
             return col.ToArray();
@@ -577,6 +577,7 @@ namespace TileStories.DevTools
             VisualElement Line(System.Func<int, VisualElement> part)
             {
                 var row = Row();
+                row.AddToClassList("cg-line--board");
                 for (int k = 0; k < 4; k++) row.Add(Labeled(StateNames[k], part(k)));
                 return row;
             }
@@ -719,10 +720,10 @@ namespace TileStories.DevTools
         }
 
         private static readonly (string words, string icon, string family)[] NavItems =
-            { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "camera", "media"), ("Listen", "music", "guides"), ("Play", "question", "play") };
+            { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Listen", "music", "guides"), ("Play", "question", "play") };
 
         private static readonly (string words, string icon, string family)[] FamilyPair =
-            { ("Media", "camera", "media"), ("Animate", "animate", "animate"), ("Games", "star", "play") };
+            { ("Media", "image", "media"), ("Animate", "animate", "animate"), ("Games", "star", "play") };
 
         private static VisualElement NavBar(TsNavBar.Look look, int chosen, string colour, (string words, string icon, string family)[] entries = null)
         {

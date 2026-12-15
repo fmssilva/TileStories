@@ -226,6 +226,40 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Glyphs_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-AT3a4";
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return GlobalShots();
+                yield return PathShots();
+                yield return VisitRowsShot();
+            }
+        }
+
+        // U-AT3a4 Q1: the Visit practical rows (Where = the kit pin, Good to know = the kit info) above the bar
+        private IEnumerator VisitRowsShot()
+        {
+            yield return OpenCard(SheetStopRule.Stop.Full);
+            var bar = Sheet.Slots.Bar;
+            bar.Tap(bar.Entries.ToList().FindIndex(e => e.Item.Key == BuiltInFamilies.Visit));
+            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.EffectsDone();
+            var rows = Sheet.Root.Q("card-practical");
+            Assert.IsNotNull(rows, "precondition: the Visit section has its practical rows");
+            var scroll = Sheet.Stack.Scroll;
+            float y = scroll.contentContainer.WorldToLocal(rows.worldBound.position).y;
+            scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, y - 0.25f * scroll.contentViewport.layout.height));
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return Frames(8);
+            yield return Print("card-visit-rows");
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopBar_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
             [Values("before", "after")] string run)
         {

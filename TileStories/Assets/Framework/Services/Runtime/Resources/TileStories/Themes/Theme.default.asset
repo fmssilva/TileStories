@@ -1725,42 +1725,42 @@ MonoBehaviour:
           by name through CardTokenColours): the FILL -- each >= 4.5:1 on the surfaces,
           never shown without the family''s icon or words'
       - name: --ts-family-about
-        value: {r: 0.035294118, g: 0.36470588, b: 0.38039216, a: 1}
+        value: {r: 0.03529412, g: 0.3647059, b: 0.38039216, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-media
-        value: {r: 0.043137255, g: 0.3254902, b: 0.62352941, a: 1}
+        value: {r: 0.043137256, g: 0.3254902, b: 0.62352943, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides
-        value: {r: 0.043137255, g: 0.3254902, b: 0.62352941, a: 1}
+        value: {r: 0.043137256, g: 0.3254902, b: 0.62352943, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories
-        value: {r: 0.45098039, g: 0.29019608, b: 0.18039216, a: 1}
+        value: {r: 0.4509804, g: 0.2901961, b: 0.18039216, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar
-        value: {r: 0.043137255, g: 0.3254902, b: 0.62352941, a: 1}
+        value: {r: 0.043137256, g: 0.3254902, b: 0.62352943, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-play
-        value: {r: 0.63921569, g: 0.11764706, b: 0.070588235, a: 1}
+        value: {r: 0.6392157, g: 0.11764706, b: 0.07058824, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-visit
-        value: {r: 0.039215686, g: 0.38039216, b: 0.10196078, a: 1}
+        value: {r: 0.039215688, g: 0.38039216, b: 0.10196078, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-community
-        value: {r: 0.63921569, g: 0.11764706, b: 0.070588235, a: 1}
+        value: {r: 0.6392157, g: 0.11764706, b: 0.07058824, a: 1}
         role: 
         state: 0
         note: 
@@ -1827,32 +1827,32 @@ MonoBehaviour:
           family''s hue moved to 7:1 over every Start at Intensity max (0.20), over
           a black and a white camera (ThemeContrastTests)'
       - name: --ts-family-about-text
-        value: {r: 0.0039215686, g: 0.22745098, b: 0.23921569, a: 1}
+        value: {r: 0.0039215684, g: 0.22745098, b: 0.23921569, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-media-text
-        value: {r: 0, g: 0.2, b: 0.41568627, a: 1}
+        value: {r: 0, g: 0.2, b: 0.41568628, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides-text
-        value: {r: 0, g: 0.2, b: 0.41568627, a: 1}
+        value: {r: 0, g: 0.2, b: 0.41568628, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories-text
-        value: {r: 0.29019608, g: 0.17254902, b: 0.094117647, a: 1}
+        value: {r: 0.2901961, g: 0.17254902, b: 0.09411765, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar-text
-        value: {r: 0, g: 0.2, b: 0.41568627, a: 1}
+        value: {r: 0, g: 0.2, b: 0.41568628, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-play-text
-        value: {r: 0.41176471, g: 0.066666667, b: 0.035294118, a: 1}
+        value: {r: 0.4117647, g: 0.06666667, b: 0.03529412, a: 1}
         role: 
         state: 0
         note: 
@@ -1862,7 +1862,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-community-text
-        value: {r: 0.41176471, g: 0.066666667, b: 0.035294118, a: 1}
+        value: {r: 0.4117647, g: 0.06666667, b: 0.03529412, a: 1}
         role: 
         state: 0
         note: 
@@ -2012,7 +2012,7 @@ MonoBehaviour:
         note: 'no colour at all: a border kept for layout that shows only when marked
           (the filmstrip''s current picture)'
       - name: --ts-family-about-light
-        value: {r: 0.058823529, g: 0.72156863, b: 0.78039216, a: 0.54901963}
+        value: {r: 0.05882353, g: 0.72156864, b: 0.78039217, a: 0.54901963}
         role: 
         state: 0
         note: 'The living glass (R11, P4.4c2): the soft lights drifting inside a
@@ -2020,7 +2020,7 @@ MonoBehaviour:
           prototype''s H / H2), clearer in light glass, dimmer in smoked dark glass
           (TsLight paints them into the sheet''s material)'
       - name: --ts-family-about-light-2
-        value: {r: 0.54117647, g: 0.85490196, b: 1, a: 0.4509804}
+        value: {r: 0.5411765, g: 0.85490197, b: 1, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2032,12 +2032,12 @@ MonoBehaviour:
           at full strength on light metal, the family''s second hue at about half
           strength on dark metal'
       - name: --ts-family-stories-light
-        value: {r: 0.81960784, g: 0.30980392, b: 0.27058824, a: 0.54901963}
+        value: {r: 0.81960785, g: 0.30980393, b: 0.27058825, a: 0.54901963}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories-light-2
-        value: {r: 0.8745098, g: 0.61960784, b: 0.3254902, a: 0.4509804}
+        value: {r: 0.8745098, g: 0.61960787, b: 0.3254902, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2047,12 +2047,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-media-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.54901963}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.54901963}
         role: 
         state: 0
         note: 
       - name: --ts-family-media-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.4509804}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2062,12 +2062,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-guides-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.54901963}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.54901963}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.4509804}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2077,7 +2077,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-play-light
-        value: {r: 0.87058824, g: 0.36862745, b: 0.28627451, a: 0.54901963}
+        value: {r: 0.87058824, g: 0.36862746, b: 0.28627452, a: 0.54901963}
         role: 
         state: 0
         note: 
@@ -2092,12 +2092,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-visit-light
-        value: {r: 0.24705882, g: 0.57647059, b: 0.19607843, a: 0.54901963}
+        value: {r: 0.24705882, g: 0.5764706, b: 0.19607843, a: 0.54901963}
         role: 
         state: 0
         note: 
       - name: --ts-family-visit-light-2
-        value: {r: 0.40784314, g: 0.74901961, b: 0.50196078, a: 0.4509804}
+        value: {r: 0.40784314, g: 0.7490196, b: 0.50196075, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2107,7 +2107,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-community-light
-        value: {r: 0.87058824, g: 0.36862745, b: 0.28627451, a: 0.54901963}
+        value: {r: 0.87058824, g: 0.36862746, b: 0.28627452, a: 0.54901963}
         role: 
         state: 0
         note: 
@@ -2122,12 +2122,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-ar-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.54901963}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.54901963}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.4509804}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.4509804}
         role: 
         state: 0
         note: 
@@ -2712,56 +2712,56 @@ MonoBehaviour:
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-about-glass
-        value: {r: 0.74901961, g: 0.90196078, b: 0.94117647, a: 0.55}
+        value: {r: 0.7490196, g: 0.9019608, b: 0.9411765, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-media-glass
-        value: {r: 0.80784314, g: 0.84313725, b: 0.89803922, a: 0.55}
+        value: {r: 0.80784315, g: 0.84313726, b: 0.8980392, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-guides-glass
-        value: {r: 0.80784314, g: 0.84313725, b: 0.89803922, a: 0.55}
+        value: {r: 0.80784315, g: 0.84313726, b: 0.8980392, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-stories-glass
-        value: {r: 0.91764706, g: 0.81568627, b: 0.77647059, a: 0.55}
+        value: {r: 0.91764706, g: 0.8156863, b: 0.7764706, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-ar-glass
-        value: {r: 0.80784314, g: 0.84313725, b: 0.89803922, a: 0.55}
+        value: {r: 0.80784315, g: 0.84313726, b: 0.8980392, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-play-glass
-        value: {r: 0.9372549, g: 0.81568627, b: 0.77254902, a: 0.55}
+        value: {r: 0.9372549, g: 0.8156863, b: 0.77254903, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-visit-glass
-        value: {r: 0.78823529, g: 0.85882353, b: 0.81568627, a: 0.55}
+        value: {r: 0.7882353, g: 0.85882354, b: 0.8156863, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-community-glass
-        value: {r: 0.9372549, g: 0.81568627, b: 0.77254902, a: 0.55}
+        value: {r: 0.9372549, g: 0.8156863, b: 0.77254903, a: 0.55}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
@@ -2796,7 +2796,7 @@ MonoBehaviour:
         note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
           the mockup (md-01, ly_gal_s_pd/yd)'
       - name: --ts-family-animate
-        value: {r: 0.54901961, g: 0.16862745, b: 0.48627451, a: 1}
+        value: {r: 0.54901963, g: 0.16862746, b: 0.4862745, a: 1}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -2808,19 +2808,19 @@ MonoBehaviour:
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-text
-        value: {r: 0.34509804, g: 0.10196078, b: 0.30588235, a: 1}
+        value: {r: 0.34509805, g: 0.10196078, b: 0.30588236, a: 1}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-light
-        value: {r: 0.76078431, g: 0.38039216, b: 0.67058824, a: 0.54901963}
+        value: {r: 0.7607843, g: 0.38039216, b: 0.67058825, a: 0.54901963}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-light-2
-        value: {r: 0.98039216, g: 0.59607843, b: 0.62352941, a: 0.4509804}
+        value: {r: 0.98039216, g: 0.59607846, b: 0.62352943, a: 0.4509804}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -2832,7 +2832,7 @@ MonoBehaviour:
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-glass
-        value: {r: 0.89803922, g: 0.80784314, b: 0.83921569, a: 0.55}
+        value: {r: 0.8980392, g: 0.80784315, b: 0.8392157, a: 0.55}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -3200,42 +3200,42 @@ MonoBehaviour:
           by name through CardTokenColours): the FILL -- each >= 4.5:1 on the surfaces,
           never shown without the family''s icon or words'
       - name: --ts-family-about
-        value: {r: 0.3372549, g: 0.83137255, b: 0.85490196, a: 1}
+        value: {r: 0.3372549, g: 0.83137256, b: 0.85490197, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-media
-        value: {r: 0.60784314, g: 0.77647059, b: 0.99215686, a: 1}
+        value: {r: 0.60784316, g: 0.7764706, b: 0.99215686, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides
-        value: {r: 0.60784314, g: 0.77647059, b: 0.99215686, a: 1}
+        value: {r: 0.60784316, g: 0.7764706, b: 0.99215686, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories
-        value: {r: 0.81176471, g: 0.76078431, b: 0.61960784, a: 1}
+        value: {r: 0.8117647, g: 0.7607843, b: 0.61960787, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar
-        value: {r: 0.60784314, g: 0.77647059, b: 0.99215686, a: 1}
+        value: {r: 0.60784316, g: 0.7764706, b: 0.99215686, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-play
-        value: {r: 0.99607843, g: 0.67843137, b: 0.68235294, a: 1}
+        value: {r: 0.99607843, g: 0.6784314, b: 0.68235296, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-visit
-        value: {r: 0.52941176, g: 0.83137255, b: 0.5372549, a: 1}
+        value: {r: 0.52941173, g: 0.83137256, b: 0.5372549, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-community
-        value: {r: 0.99607843, g: 0.67843137, b: 0.68235294, a: 1}
+        value: {r: 0.99607843, g: 0.6784314, b: 0.68235296, a: 1}
         role: 
         state: 0
         note: 
@@ -3302,42 +3302,42 @@ MonoBehaviour:
           family''s hue moved to 7:1 over every Start at Intensity max (0.20), over
           a black and a white camera (ThemeContrastTests)'
       - name: --ts-family-about-text
-        value: {r: 0.68627451, g: 0.8745098, b: 0.88235294, a: 1}
+        value: {r: 0.6862745, g: 0.8745098, b: 0.88235295, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-media-text
-        value: {r: 0.76470588, g: 0.85098039, b: 0.96078431, a: 1}
+        value: {r: 0.7647059, g: 0.8509804, b: 0.9607843, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides-text
-        value: {r: 0.76470588, g: 0.85098039, b: 0.96078431, a: 1}
+        value: {r: 0.7647059, g: 0.8509804, b: 0.9607843, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories-text
-        value: {r: 0.86666667, g: 0.83921569, b: 0.77254902, a: 1}
+        value: {r: 0.8666667, g: 0.8392157, b: 0.77254903, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar-text
-        value: {r: 0.76470588, g: 0.85098039, b: 0.96078431, a: 1}
+        value: {r: 0.7647059, g: 0.8509804, b: 0.9607843, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-play-text
-        value: {r: 0.96862745, g: 0.80392157, b: 0.80392157, a: 1}
+        value: {r: 0.96862745, g: 0.8039216, b: 0.8039216, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-visit-text
-        value: {r: 0.71372549, g: 0.88627451, b: 0.71372549, a: 1}
+        value: {r: 0.7137255, g: 0.8862745, b: 0.7137255, a: 1}
         role: 
         state: 0
         note: 
       - name: --ts-family-community-text
-        value: {r: 0.96862745, g: 0.80392157, b: 0.80392157, a: 1}
+        value: {r: 0.96862745, g: 0.8039216, b: 0.8039216, a: 1}
         role: 
         state: 0
         note: 
@@ -3487,7 +3487,7 @@ MonoBehaviour:
         note: 'no colour at all: a border kept for layout that shows only when marked
           (the filmstrip''s current picture)'
       - name: --ts-family-about-light
-        value: {r: 0.058823529, g: 0.72156863, b: 0.78039216, a: 0.41960785}
+        value: {r: 0.05882353, g: 0.72156864, b: 0.78039217, a: 0.41960785}
         role: 
         state: 0
         note: 'The living glass (R11, P4.4c2): the soft lights drifting inside a
@@ -3495,7 +3495,7 @@ MonoBehaviour:
           prototype''s H / H2), clearer in light glass, dimmer in smoked dark glass
           (TsLight paints them into the sheet''s material)'
       - name: --ts-family-about-light-2
-        value: {r: 0.54117647, g: 0.85490196, b: 1, a: 0.29803923}
+        value: {r: 0.5411765, g: 0.85490197, b: 1, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -3507,12 +3507,12 @@ MonoBehaviour:
           at full strength on light metal, the family''s second hue at about half
           strength on dark metal'
       - name: --ts-family-stories-light
-        value: {r: 0.81960784, g: 0.30980392, b: 0.27058824, a: 0.41960785}
+        value: {r: 0.81960785, g: 0.30980393, b: 0.27058825, a: 0.41960785}
         role: 
         state: 0
         note: 
       - name: --ts-family-stories-light-2
-        value: {r: 0.8745098, g: 0.61960784, b: 0.3254902, a: 0.29803923}
+        value: {r: 0.8745098, g: 0.61960787, b: 0.3254902, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -3522,12 +3522,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-media-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.41960785}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.41960785}
         role: 
         state: 0
         note: 
       - name: --ts-family-media-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.29803923}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -3537,12 +3537,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-guides-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.41960785}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.41960785}
         role: 
         state: 0
         note: 
       - name: --ts-family-guides-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.29803923}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -3552,7 +3552,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-play-light
-        value: {r: 0.87058824, g: 0.36862745, b: 0.28627451, a: 0.41960785}
+        value: {r: 0.87058824, g: 0.36862746, b: 0.28627452, a: 0.41960785}
         role: 
         state: 0
         note: 
@@ -3567,12 +3567,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-visit-light
-        value: {r: 0.24705882, g: 0.57647059, b: 0.19607843, a: 0.41960785}
+        value: {r: 0.24705882, g: 0.5764706, b: 0.19607843, a: 0.41960785}
         role: 
         state: 0
         note: 
       - name: --ts-family-visit-light-2
-        value: {r: 0.40784314, g: 0.74901961, b: 0.50196078, a: 0.29803923}
+        value: {r: 0.40784314, g: 0.7490196, b: 0.50196075, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -3582,7 +3582,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-community-light
-        value: {r: 0.87058824, g: 0.36862745, b: 0.28627451, a: 0.41960785}
+        value: {r: 0.87058824, g: 0.36862746, b: 0.28627452, a: 0.41960785}
         role: 
         state: 0
         note: 
@@ -3597,12 +3597,12 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-family-ar-light
-        value: {r: 0.25882353, g: 0.49411765, b: 0.8627451, a: 0.41960785}
+        value: {r: 0.25882354, g: 0.49411765, b: 0.8627451, a: 0.41960785}
         role: 
         state: 0
         note: 
       - name: --ts-family-ar-light-2
-        value: {r: 0.42745098, g: 0.78431373, b: 0.89803922, a: 0.29803923}
+        value: {r: 0.42745098, g: 0.78431374, b: 0.8980392, a: 0.29803923}
         role: 
         state: 0
         note: 
@@ -4187,7 +4187,7 @@ MonoBehaviour:
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-about-glass
-        value: {r: 0.054901961, g: 0.18431373, b: 0.18823529, a: 0.7}
+        value: {r: 0.05490196, g: 0.18431373, b: 0.18823528, a: 0.7}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
@@ -4229,7 +4229,7 @@ MonoBehaviour:
           D8); the Lab retired the family glass with V7a: out when the card''s restyle
           moves the sheets onto a material'
       - name: --ts-family-visit-glass
-        value: {r: 0.094117647, g: 0.15294118, b: 0.098039216, a: 0.7}
+        value: {r: 0.09411765, g: 0.15294118, b: 0.09803922, a: 0.7}
         role: 
         state: 0
         note: 'the card''s closed section sheets are their family''s glass (SectionSheets,
@@ -4271,7 +4271,7 @@ MonoBehaviour:
         note: 'MD-679 the 3D and 360 tiles'' stage: light beige in every look, as
           the mockup (md-01, ly_gal_s_pd/yd)'
       - name: --ts-family-animate
-        value: {r: 1, g: 0.65098039, b: 0.92156863, a: 1}
+        value: {r: 1, g: 0.6509804, b: 0.92156863, a: 1}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -4283,19 +4283,19 @@ MonoBehaviour:
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-text
-        value: {r: 0.95294118, g: 0.79607843, b: 0.90980392, a: 1}
+        value: {r: 0.9529412, g: 0.79607844, b: 0.9098039, a: 1}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-light
-        value: {r: 0.76078431, g: 0.38039216, b: 0.67058824, a: 0.41960785}
+        value: {r: 0.7607843, g: 0.38039216, b: 0.67058825, a: 0.41960785}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-light-2
-        value: {r: 0.98039216, g: 0.59607843, b: 0.62352941, a: 0.29803923}
+        value: {r: 0.98039216, g: 0.59607846, b: 0.62352943, a: 0.29803923}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -4307,7 +4307,7 @@ MonoBehaviour:
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
           variants keep the Games family''s OKLab relation'
       - name: --ts-family-animate-glass
-        value: {r: 0.16862745, g: 0.11372549, b: 0.15294118, a: 0.7}
+        value: {r: 0.16862746, g: 0.11372549, b: 0.15294118, a: 0.7}
         role: 
         state: 0
         note: 'MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its
@@ -7701,16 +7701,32 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
+        - name: --ts-navbar-main-chosen-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-on-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the icon on the main bar''s chosen disc'
+        - name: --ts-navbar-main-chosen
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the main bar''s chosen disc and words; Premium
+            light the accent navy, Playful light the AT2 print''s navy (not Playful''s
+            marigold accent), dark looks the gold accent'
         - name: --ts-path-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-accent-text
           state: 3
-          note: 'AT-81 (U-AT3 E0, NB-79): the path line''s ink; Playful light the mockup''s navy (the page ink, at2_topbar_phones), else the accent''s text tone'
+          note: 'AT-81, AT-95 (U-AT3 E0, U-AT3a4): the path line''s ink; Playful
+            light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
+            the accent''s text tone'
         - name: --ts-guide-label
-          value: {r: 0.45098039, g: 0.31764706, b: 0.0039215686, a: 1}
+          value: {r: 0.4509804, g: 0.31764707, b: 0.0039215684, a: 1}
           role: 
           state: 3
-          note: 'AT-80 (dev 14 dez «o Guide em dourado escuro», NB-99 7:1): the lit Guide''s label on the bar; light: the gold''s hue at 7.2:1, dark: the wall''s gold'
+          note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
+            the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
+            the wall's gold"
         - name: --ts-gold-ink
           value: {r: 0.61960787, g: 0.46666667, b: 0.18431373, a: 1}
           role: 
@@ -7864,7 +7880,8 @@ MonoBehaviour:
           value: 0.45 3px 2px
           role: 
           state: 0
-          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its own colour (alpha, blur, down)'
+          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
+            own colour (alpha, blur, down)'
         - name: --ts-glass-volume
           value: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45),
             inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
@@ -7901,16 +7918,32 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
+        - name: --ts-navbar-main-chosen-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-on-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the icon on the main bar''s chosen disc'
+        - name: --ts-navbar-main-chosen
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the main bar''s chosen disc and words; Premium
+            light the accent navy, Playful light the AT2 print''s navy (not Playful''s
+            marigold accent), dark looks the gold accent'
         - name: --ts-path-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-accent-text
           state: 3
-          note: 'AT-81 (U-AT3 E0, NB-79): the path line''s ink; Playful light the mockup''s navy (the page ink, at2_topbar_phones), else the accent''s text tone'
+          note: 'AT-81, AT-95 (U-AT3 E0, U-AT3a4): the path line''s ink; Playful
+            light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
+            the accent''s text tone'
         - name: --ts-guide-label
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
           state: 3
-          note: 'AT-80 (dev 14 dez «o Guide em dourado escuro», NB-99 7:1): the lit Guide''s label on the bar; light: the gold''s hue at 7.2:1, dark: the wall''s gold'
+          note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
+            the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
+            the wall's gold"
         - name: --ts-gold-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
@@ -8085,7 +8118,8 @@ MonoBehaviour:
           value: 0.45 3px 2px
           role: 
           state: 0
-          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its own colour (alpha, blur, down)'
+          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
+            own colour (alpha, blur, down)'
         - name: --ts-glass-volume
           value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34),
             inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
@@ -8539,6 +8573,13 @@ MonoBehaviour:
         role: 
         state: 0
         note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+      - name: --ts-wobble-round
+        value: 0.6
+        role: 
+        state: 3
+        note: 'AT-93 (U-AT3a4): the wobble of a round Playful disc (the bar''s chosen
+          balloon, the Guide disc): low, so it stays round; the look''s --ts-wobble
+          when lower'
       durations: []
       easings: []
       fontStyles: []
@@ -8549,16 +8590,39 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
-        - name: --ts-path-ink
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-ink
-          state: 3
-          note: 'AT-81 (U-AT3 E0, NB-79): the path line''s ink; Playful light the mockup''s navy (the page ink, at2_topbar_phones), else the accent''s text tone'
-        - name: --ts-guide-label
-          value: {r: 0.44705882, g: 0.29803922, b: 0.08627451, a: 1}
+        - name: --ts-shine-disc
+          value: {r: 1, g: 1, b: 1, a: 0.52}
           role: 
           state: 3
-          note: 'AT-80 (dev 14 dez «o Guide em dourado escuro», NB-99 7:1): the lit Guide''s label on the bar; light: the gold''s hue at 7.2:1, dark: the wall''s gold'
+          note: 'AT-93 (U-AT3a4): a round balloon disc''s white shine (the bar''s
+            chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
+            keeps --ts-shine'
+        - name: --ts-navbar-main-chosen-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-glass-grey-50
+          state: 3
+          note: 'AT-94 (U-AT3a4): the icon on the main bar''s chosen disc'
+        - name: --ts-navbar-main-chosen
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-glass-blue-650
+          state: 3
+          note: 'AT-94 (U-AT3a4): the main bar''s chosen disc and words; Premium
+            light the accent navy, Playful light the AT2 print''s navy (not Playful''s
+            marigold accent), dark looks the gold accent'
+        - name: --ts-path-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-glass-blue-650
+          state: 3
+          note: 'AT-81, AT-95 (U-AT3 E0, U-AT3a4): the path line''s ink; Playful
+            light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
+            the accent''s text tone'
+        - name: --ts-guide-label
+          value: {r: 0.44705883, g: 0.29803923, b: 0.08627451, a: 1}
+          role: 
+          state: 3
+          note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
+            the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
+            the wall's gold"
         - name: --ts-gold-ink
           value: {r: 0.627451, g: 0.47058824, b: 0.27058825, a: 1}
           role: 
@@ -8990,16 +9054,39 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
+        - name: --ts-shine-disc
+          value: {r: 1, g: 1, b: 1, a: 0.55}
+          role: 
+          state: 3
+          note: 'AT-93 (U-AT3a4): a round balloon disc''s white shine (the bar''s
+            chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
+            keeps --ts-shine'
+        - name: --ts-navbar-main-chosen-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-on-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the icon on the main bar''s chosen disc'
+        - name: --ts-navbar-main-chosen
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 3
+          note: 'AT-94 (U-AT3a4): the main bar''s chosen disc and words; Premium
+            light the accent navy, Playful light the AT2 print''s navy (not Playful''s
+            marigold accent), dark looks the gold accent'
         - name: --ts-path-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-accent-text
           state: 3
-          note: 'AT-81 (U-AT3 E0, NB-79): the path line''s ink; Playful light the mockup''s navy (the page ink, at2_topbar_phones), else the accent''s text tone'
+          note: 'AT-81, AT-95 (U-AT3 E0, U-AT3a4): the path line''s ink; Playful
+            light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
+            the accent''s text tone'
         - name: --ts-guide-label
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
           state: 3
-          note: 'AT-80 (dev 14 dez «o Guide em dourado escuro», NB-99 7:1): the lit Guide''s label on the bar; light: the gold''s hue at 7.2:1, dark: the wall''s gold'
+          note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
+            the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
+            the wall's gold"
         - name: --ts-gold-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark

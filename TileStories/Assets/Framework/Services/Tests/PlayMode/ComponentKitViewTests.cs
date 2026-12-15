@@ -63,6 +63,7 @@ namespace TileStories.Tests
             public TsListRow Row;
             public TsList List;
             public TsHills Hills;
+            public TsIcon IconTheme, IconLocal;
             public VisualElement HillBox;
             public readonly Dictionary<string, VisualElement> Mats = new();
             public int Taps;
@@ -203,6 +204,9 @@ namespace TileStories.Tests
             l.Hills.Back.style.top = 20f;
             l.Hills.Front.style.top = 60f;
             l.HillBox.Add(l.Hills);
+            l.IconTheme = new TsIcon("list");
+            l.IconLocal = new TsIcon("list");
+            l.IconLocal.AddToClassList("ts-navbar__icon");
             foreach (string kind in TsMaterial.Kinds)
             {
                 var piece = new VisualElement { name = "mat-" + kind };
@@ -211,7 +215,7 @@ namespace TileStories.Tests
                 l.Mats[kind] = piece;
             }
             foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["glass"], l.Mats["balloon"], l.Mats["solid-lip"], l.Mats["solid-lip-s"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
-                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark })
+                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
                 e.style.flexShrink = 0f;
@@ -399,6 +403,23 @@ namespace TileStories.Tests
                 Assert.Greater(onKnob.worldBound.center.x, on.worldBound.center.x, $"{l}: the knob of an on switch is in its end half");
                 Assert.AreEqual(off.worldBound.center.y, offKnob.worldBound.center.y, LayoutTolerancePx, $"{l}: the knob is centred across the track");
             }
+        }
+
+        // AT-98 (U-AT3a4): an icon draws at its own --icon-stroke where its USS sets one (the bar: --ts-navbar-stroke 1.8), whatever the
+        // look's --ts-icon-stroke, so the bar's glyphs keep the AT2 line in Playful (whose look stroke is 3) too
+        [Test]
+        public void Icon_ALocalStroke_WinsOverTheLooks()
+        {
+            foreach (var l in _looks)
+            {
+                Assert.IsTrue(ThemeController.TryResolverFor(l.IconTheme, out var theme), $"{l}: a resolver");
+                Assert.IsTrue(theme.TryPixels(TsIcon.StrokeToken, out float look), $"{l}: the look has {TsIcon.StrokeToken}");
+                Assert.IsTrue(l.IconLocal.customStyle.TryGetValue(TsIcon.LocalStroke, out float local), $"{l}: precondition: the bar's USS gives its icon an --icon-stroke");
+                Assert.AreEqual(1.8f, local, 0.001f, $"{l}: the bar's line is the AT2 print's 1.8 (NavTokens --ts-navbar-stroke)");
+                Assert.AreEqual(local, l.IconLocal.Stroke, 0.001f, $"{l}: the bar icon draws at its own stroke, not the look's {look}");
+            }
+            Assert.IsTrue(_looks.Any(l => ThemeController.TryResolverFor(l.IconTheme, out var t) && t.TryPixels(TsIcon.StrokeToken, out float s) && Mathf.Abs(s - 1.8f) > 0.1f),
+                "precondition: at least one look's stroke differs from the bar's, so the test can tell");
         }
 
         [Test]

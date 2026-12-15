@@ -109,8 +109,10 @@
     align-items: center;
 }
 .ts-navbar__item:hover, .ts-navbar__item:active { background-color: var(--ts-clear); }
-.ts-navbar__icon { width: var(--ts-navbar-icon); height: var(--ts-navbar-icon); --ts-icon-stroke: var(--ts-navbar-stroke); }
-.ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon, .ts-navbar--bold .ts-navbar__disc-icon { --ts-icon-stroke: var(--ts-navbar-stroke-bold); }
+.ts-navbar__icon { width: var(--ts-navbar-icon); height: var(--ts-navbar-icon); }
+/* the bar's icon line (AT-87, U-AT3a4): on the kit icon itself, every glyph of the bar (a card bar's family icon too) at the bar's stroke */
+.ts-navbar__icon.ts-icon, .ts-navbar__icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke); }
+.ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon.ts-icon, .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon .ts-icon, .ts-navbar--bold .ts-navbar__disc-icon.ts-icon, .ts-navbar--bold .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke-bold); }
 .ts-navbar__label { font-size: var(--ts-navbar-label); -unity-font-style: normal; white-space: nowrap; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .ts-navbar--labels-text .ts-navbar__label { font-size: var(--ts-navbar-label-text); margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
@@ -123,7 +125,8 @@
 .ts-navbar__item--chosen .ts-navbar__label { -unity-font-style: bold; }
 .ts-navbar__disc { position: absolute; align-items: center; justify-content: center; }
 .ts-navbar__disc-blur { position: absolute; }
-.ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); --ts-icon-stroke: var(--ts-navbar-disc-stroke); }
+.ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); }
+.ts-navbar__disc-icon.ts-icon, .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-disc-stroke); }
 .ts-navbar--indicator-raised .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-raised); height: var(--ts-navbar-disc-icon-raised); }
 .ts-navbar__pill { position: absolute; top: var(--ts-space-1); bottom: var(--ts-space-1); border-radius: var(--ts-radius-xl); }
 .ts-navbar__underline {
@@ -151,9 +154,13 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
+    /* AT-93: a round disc stays round (low wobble), its line inside ~1.5 pt past the box (the print's size) */
+    --hand-wobble: "--ts-wobble-round";
+    --hand-outer: "1.5";
 }
 .ts-style-balloons .ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-face: var(--ts-accent); }
-.ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-ring: var(--ts-outline); }
+/* CTA + Selected (AT-92, AT-96): one bold line, the gold light outside it (TsHalo); no second ring */
+.ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-weight: "bold"; }
 
 .ts-style-balloons .ts-navbar__frame {
     display: flex;
@@ -176,9 +183,13 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-weight: "bold";
-    /* AT-84, AT-90: the balloon keeps the bar's line ink (no contrast swap) and the AT2 print's shine */
+    /* AT-84, AT-90: the balloon keeps the bar's line ink (no contrast swap) and the AT2 print's shine, at the disc's own alpha (AT-93) */
     --hand-ink-swap: "off";
     --hand-shine: "corner";
+    --hand-shine-col: var(--ts-shine-disc);
+    /* AT-93: round (low wobble), the line inside ~1.5 pt past the 36 pt box: ~39 pt across as the print */
+    --hand-wobble: "--ts-wobble-round";
+    --hand-outer: "1.5";
 }
 
 /* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */

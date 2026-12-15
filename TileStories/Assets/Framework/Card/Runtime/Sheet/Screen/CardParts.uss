@@ -80,6 +80,13 @@
     height: var(--ts-icon-size);
 }
 
+/* on a bar the icon's box is the bar's (--ts-navbar-icon, the disc's icon): the drawing fills it, as the AT2 bar print (U-AT3a4) */
+.card-icon.ts-navbar__icon > .card-icon__glyph,
+.card-icon.ts-navbar__disc-icon > .card-icon__glyph {
+    width: 100%;
+    height: 100%;
+}
+
 .card-icon__frame,
 .card-icon__bar,
 .card-icon__dot {
@@ -87,15 +94,20 @@
     display: none;
 }
 
-/* a key the parts cannot draw (CardIcons.KitKeys): the App tab's line icon, filling the glyph box in the accent */
+/* a key the App tab draws (CardIcons.KitKeys: the families' info, picture, book, location, star, animate; U-AT3a4, one drawing per
+   icon app-wide): its line icon, filling the glyph box in the accent (its width/height over the kit's own --ts-icon-size box, so on a
+   bar it draws at the bar's 22 pt, U-AT3a4) */
 .card-icon__kit {
     position: absolute;
     left: 0;
     top: 0;
-    right: 0;
-    bottom: 0;
     display: none;
     color: var(--ts-accent-text);
+}
+
+.card-icon__kit.ts-icon {
+    width: 100%;
+    height: 100%;
 }
 
 .card-icon--kit .card-icon__kit {
@@ -152,46 +164,6 @@
     width: 26%;
     height: var(--ts-icon-stroke);
     translate: 0 -50%;
-}
-
-/* location: a pin -- a ring pulled to a point at the bottom, a dot inside */
-.card-icon--location .card-icon__frame,
-.card-icon--location .card-icon__dot {
-    display: flex;
-}
-
-.card-icon--location .card-icon__frame {
-    left: 12%;
-    top: 4%;
-    right: 12%;
-    bottom: 20%;
-    border-bottom-right-radius: 0;
-    rotate: 45deg;
-}
-
-.card-icon--location .card-icon__dot {
-    top: 42%;
-}
-
-/* info: an "i" in a ring -- a dot over a short bar */
-.card-icon--info .card-icon__frame,
-.card-icon--info .card-icon__bar--a,
-.card-icon--info .card-icon__dot {
-    display: flex;
-}
-
-.card-icon--info .card-icon__bar--a {
-    left: 50%;
-    top: 44%;
-    width: var(--ts-icon-stroke);
-    height: 32%;
-    translate: -50% 0;
-}
-
-.card-icon--info .card-icon__dot {
-    top: 28%;
-    width: var(--ts-icon-stroke);
-    height: var(--ts-icon-stroke);
 }
 
 /* ticket: a wide box with a tear-off line */
@@ -300,41 +272,6 @@
 /* ---- the families' icons (_3.2 step 6, FamilyDefinition.IconKey): the same four parts. about, ar and visit reuse info,
    show_on_wall and location. A navigation element paints them in the family's colour (CardIcons.Tint) ---- */
 
-/* picture (media): a framed picture -- a box, a sun (the dot) top right, a mountain (the two bars as a peak) inside */
-.card-icon--picture .card-icon__frame,
-.card-icon--picture .card-icon__bar,
-.card-icon--picture .card-icon__dot {
-    display: flex;
-}
-
-.card-icon--picture .card-icon__frame {
-    top: 10%;
-    bottom: 10%;
-    border-radius: var(--ts-icon-stroke);
-}
-
-.card-icon--picture .card-icon__bar--a,
-.card-icon--picture .card-icon__bar--b {
-    top: 62%;
-    width: 40%;
-    height: var(--ts-icon-stroke);
-}
-
-.card-icon--picture .card-icon__bar--a {
-    left: 12%;
-    rotate: -45deg;
-}
-
-.card-icon--picture .card-icon__bar--b {
-    left: 38%;
-    rotate: 45deg;
-}
-
-.card-icon--picture .card-icon__dot {
-    left: 72%;
-    top: 34%;
-}
-
 /* listen (guides): headphones -- the frame is the band (a ring open at the bottom), the two bars the ear cups */
 .card-icon--listen .card-icon__frame,
 .card-icon--listen .card-icon__bar {
@@ -365,26 +302,6 @@
 
 .card-icon--listen .card-icon__bar--b {
     right: 4%;
-}
-
-/* book (stories): an open book -- a wide box with its spine (bar a) down the middle */
-.card-icon--book .card-icon__frame,
-.card-icon--book .card-icon__bar--a {
-    display: flex;
-}
-
-.card-icon--book .card-icon__frame {
-    top: 16%;
-    bottom: 16%;
-    border-radius: var(--ts-icon-stroke);
-}
-
-.card-icon--book .card-icon__bar--a {
-    left: 50%;
-    top: 16%;
-    bottom: 16%;
-    width: var(--ts-icon-stroke);
-    translate: -50% 0;
 }
 
 /* play (play): a die -- a rounded square with one pip */

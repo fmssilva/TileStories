@@ -27,6 +27,9 @@ namespace TileStories.Services
 
         public const string GuideLabel = "--ts-guide-label";
 
+        // The main bar's chosen (AT-94): its own token, Playful light the AT2 print's navy where the accent is marigold; InkOn reads its -ink
+        public const string MainChosen = "--ts-navbar-main-chosen";
+
         public static string LabelToken(bool chosen, bool lit, string iconToken, string chosenToken, string chosenWordsToken) =>
             chosen ? chosenWordsToken ?? chosenToken ?? "--ts-accent"
             : lit ? GuideLabel

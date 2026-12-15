@@ -6,17 +6,23 @@ namespace TileStories.Services
 {
     // One UI line icon, drawn with Painter2D at the look's icon stroke.
     // One UI icon: the Lab's line icon drawn with Painter2D on the 24-unit grid, in the element's colour at --ts-icon-stroke (Playful's
-    // heavier line comes with its tokens), crisp at any size. Components.uss sizes it; the stroke is read from the look it sits under
+    // heavier line comes with its tokens), crisp at any size. Components.uss sizes it; the stroke is the part's own --icon-stroke when a
+    // sheet gives the icon one (a plain number: the bar's 1.8, U-AT3a4), else the look's --ts-icon-stroke read from the look it sits under
     // (ThemeController.TryResolverFor: a px token cannot be read from customStyle as a number).
     [UxmlElement]
     public partial class TsIcon : VisualElement
     {
         public const string UssClass = "ts-icon";
         public const string StrokeToken = "--ts-icon-stroke";
+        // A part's own stroke for its icons (a plain number, set on the icon by its owner's sheet: the nav bar's --ts-navbar-stroke)
+        public static readonly CustomStyleProperty<float> LocalStroke = new("--icon-stroke");
 
         private string _key = "";
         private List<IconOp> _ops = new();
         private float _stroke = 2f;
+
+        // The stroke it draws with now (the part's own or the look's)
+        public float Stroke => _stroke;
         private bool _filled;
 
         // Which drawing (a UiIcons key); "" draws nothing
@@ -51,7 +57,8 @@ namespace TileStories.Services
             // - the look's classes changed (a style, a mode): read the stroke again
             RegisterCallback<CustomStyleResolvedEvent>(_ =>
             {
-                if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
+                if (customStyle.TryGetValue(LocalStroke, out float local) && local > 0f) _stroke = local;
+                else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
                 MarkDirtyRepaint();
             });
         }

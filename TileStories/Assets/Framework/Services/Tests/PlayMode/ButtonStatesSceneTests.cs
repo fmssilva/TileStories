@@ -225,21 +225,20 @@ namespace TileStories.Tests
             }
         }
 
-        // UAR1 #10a (the Lab's OT5 board): Playful's CTA + Selected wears the thick ink ring round its drawn frame (the icon button, the
-        // bar's chosen ✦); CTA alone and Selected alone none; Premium draws no frame
+        // AT-96 (U-AT3a4, over UAR1 #10a's thick ink ring): Playful's CTA + Selected is ONE bold drawn line with the gold glow outside it
+        // (the icon button, the bar's chosen ✦) -- no offset second ring in any state; Premium draws no frame
         [Test]
-        public void PlayfulCtaSelected_TheThickInkRing()
+        public void PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing()
         {
             foreach (var l in _looks.Where(x => x.Playful))
             {
-                var outline = Token(l.Root, "--ts-outline");
                 for (int k = 0; k < 4; k++)
-                {
-                    var ring = Disc(l.Media[k]).Q<TsRoughFrame>("frame").Spec.Ring;
-                    if (k == 3) Near(outline, ring, $"{l}: CTA + Selected: the ink ring");
-                    else Assert.Less(ring.a, 0.01f, $"{l}: {ComponentStateName(k)}: no ring");
-                }
-                Near(outline, l.BarChosen.HiFace.Q<TsRoughFrame>("frame").Spec.Ring, $"{l}: the bar's chosen ✦: the ink ring");
+                    Assert.Less(Disc(l.Media[k]).Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: {ComponentStateName(k)}: no second ring");
+                double normal = Disc(l.Media[0]).Q<TsRoughFrame>("frame").Spec.Lw, both = Disc(l.Media[3]).Q<TsRoughFrame>("frame").Spec.Lw;
+                Assert.Greater(both, normal, $"{l}: CTA + Selected: the bold line ({both:0.00} over Normal's {normal:0.00})");
+                Assert.IsNotNull(HaloOf(Disc(l.Media[3])), $"{l}: CTA + Selected: the gold glow");
+                Assert.Less(l.BarChosen.HiFace.Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: the bar's chosen ✦: no second ring");
+                Assert.IsNotNull(HaloOf(l.BarChosen.HiFace), $"{l}: the bar's chosen ✦: the gold glow");
                 Assert.Less(l.Bar.HiFace.Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: the bar's lit ✦ alone: no ring");
             }
         }

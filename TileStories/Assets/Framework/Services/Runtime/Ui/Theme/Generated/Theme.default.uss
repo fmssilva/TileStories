@@ -1157,6 +1157,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
     --ts-guide-label: rgb(115, 81, 1);
     --ts-gold-ink: rgb(158, 119, 47);
@@ -1188,6 +1190,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
     --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);
@@ -1251,10 +1255,14 @@
     --ts-app-glass-blur: 0;
     --ts-hills: 1;
     --ts-topbar-alpha: 0.96;
+    --ts-wobble-round: 0.6;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
-    --ts-path-ink: var(--ts-ink);
+    --ts-shine-disc: rgba(255, 255, 255, 0.52);
+    --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
+    --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
+    --ts-path-ink: var(--ts-pal-glass-blue-650);
     --ts-guide-label: rgb(114, 76, 22);
     --ts-gold-ink: rgb(160, 120, 69);
     --ts-shine: rgba(255, 255, 255, 0.95);
@@ -1339,6 +1347,9 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
+    --ts-shine-disc: rgba(255, 255, 255, 0.55);
+    --ts-navbar-main-chosen-ink: var(--ts-on-accent);
+    --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
     --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);

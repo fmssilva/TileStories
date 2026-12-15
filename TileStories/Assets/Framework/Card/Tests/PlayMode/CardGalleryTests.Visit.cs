@@ -24,9 +24,14 @@ namespace TileStories.Tests
         private static int DrawnParts(VisualElement icon) =>
             icon.Q(className: "card-icon__glyph").Children().Count(p => p.resolvedStyle.display == DisplayStyle.Flex && p.worldBound.width > 0f && p.worldBound.height > 0f);
 
-        // The colour an icon is drawn in: its ring's line, else its first shown bar or dot
+        // An icon the App tab draws (CardIcons.KitKeys, U-AT3a4): its TsIcon shown, with a drawing
+        private static bool DrawnByKit(VisualElement icon) =>
+            icon.Q<TsIcon>("kit") is { } kit && kit.resolvedStyle.display == DisplayStyle.Flex && kit.worldBound.width > 0f && UiIcons.Of(kit.Key) != "";
+
+        // The colour an icon is drawn in: the kit line's colour, else its ring's line, else its first shown bar or dot
         private static Color IconInk(VisualElement icon)
         {
+            if (DrawnByKit(icon)) return icon.Q<TsIcon>("kit").resolvedStyle.color;
             var shown = icon.Q(className: "card-icon__glyph").Children().Where(p => p.resolvedStyle.display == DisplayStyle.Flex).ToList();
             var frame = shown.FirstOrDefault(p => p.ClassListContains("card-icon__frame"));
             return frame != null ? frame.resolvedStyle.borderTopColor : shown[0].resolvedStyle.backgroundColor;
@@ -42,6 +47,15 @@ namespace TileStories.Tests
             foreach (var row in info.Rows)
             {
                 var glyph = row.Icon.Q(className: "card-icon__glyph");
+                // - a kit key (the App tab's line icon) is one drawing of its own; the others are drawn from at least two parts
+                if (DrawnByKit(row.Icon))
+                {
+                    drawings.Add("kit:" + row.Icon.Q<TsIcon>("kit").Key);
+                    Assert.IsTrue(row.Icon.worldBound.Overlaps(row.Icon.Q<TsIcon>("kit").worldBound), CardIcons.KeyOf(row.Icon) + ": its line inside the icon");
+                    Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(IconInk(row.Icon), CardTestInput.EffectiveBackground(row.Icon)),
+                        UIAccessibility.MinRatioLargeTextOrUIComponent, CardIcons.KeyOf(row.Icon) + ": the icon reads on its badge (3:1, a UI component)");
+                    continue;
+                }
                 Assert.GreaterOrEqual(DrawnParts(row.Icon), 2, CardIcons.KeyOf(row.Icon) + ": drawn from at least two parts");
                 foreach (var part in glyph.Children())
                     if (part.resolvedStyle.display == DisplayStyle.Flex)

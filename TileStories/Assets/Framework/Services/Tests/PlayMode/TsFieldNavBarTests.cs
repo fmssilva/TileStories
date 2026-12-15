@@ -262,7 +262,9 @@ namespace TileStories.Tests
                     bar.Choose(2);
                     for (int f = 0; f < 3; f++) yield return null;
                     Assert.AreEqual(1, Deformations(bar), $"{at}: chosen elsewhere: one deformation, the chosen one");
-                    Assert.AreEqual(bar.Row.worldBound.yMin, bar.Disc.worldBound.center.y, CentreTolerancePx, $"{at}: the chosen disc sits centred on the edge");
+                    // - over a bell the centre stays on the edge; in a cradle it sinks NB-101's share of its radius (U-AT3a3)
+                    float sinkPx = NavBarShapeRule.Sink(depth, bar.RaisedDiscRadius);
+                    Assert.AreEqual(bar.Row.worldBound.yMin + sinkPx, bar.Disc.worldBound.center.y, CentreTolerancePx, $"{at}: the chosen disc sits centred on the edge, {sinkPx:0.0} lower in a cradle");
                     float x = bar.Disc.worldBound.center.x - bar.worldBound.xMin;
                     float edge = EdgeY(bar, x);
                     if (sink) Assert.Greater(edge, bar.Room + 1f, $"{at}: a cradle under the chosen disc");

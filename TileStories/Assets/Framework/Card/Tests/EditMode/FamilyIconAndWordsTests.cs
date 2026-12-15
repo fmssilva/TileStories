@@ -137,11 +137,12 @@ namespace TileStories.Editor.Tests
             foreach (string key in CardIcons.All) DrawnBySetOrKit(key, uss, key);
         }
 
-        // An icon of the set is drawn by its stylesheet, or -- a kit key (CardIcons.KitKeys: Games' star, U-DC7) -- by the App tab's TsIcon
+        // An icon of the set is drawn by its stylesheet, or -- a kit key (CardIcons.KitKeys: Games' star, U-DC7; the families' info, picture,
+        // book and location, U-AT3a4) -- by the App tab's TsIcon
         private static void DrawnBySetOrKit(string key, string uss, string who)
         {
             if (((System.Collections.Generic.IList<string>)CardIcons.KitKeys).Contains(key))
-                Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(key), who + ": the kit's TsIcon draws " + key);
+                Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(CardIcons.KitDrawingOf(key)), who + ": the kit's TsIcon draws " + key);
             else
                 StringAssert.Contains(".card-icon--" + key + " ", uss, who + ": a stylesheet draws " + key);
         }

@@ -178,7 +178,9 @@ namespace TileStories.Tests
             yield return UseNavigation(nav => { nav.layout = CardOptions.LayoutAccordion; nav.accordion_one_open = true; });
             yield return OpenFull(Lamp);
             var targets = Nav.Model.Targets;
-            Assert.AreEqual(56, targets.Count, "precondition: The Lamp's 56 targets");
+            // - the count follows the Lamp's data (a block or a synthesized Best of added moves it); the case needs two targets to open one
+            //   and then another, and every target is checked below
+            Assert.Greater(targets.Count, 1, "precondition: The Lamp has targets enough to open one and then another (it has " + targets.Count + ")");
             foreach (string key in targets)
             {
                 Assert.IsNotNull(Stack.CompactRowOf(key), key + ": a row");

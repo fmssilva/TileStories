@@ -29,12 +29,17 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<string> OpenProperty = new("--hand-open");
         private static readonly CustomStyleProperty<string> StitchProperty = new("--hand-stitch");
         private static readonly CustomStyleProperty<string> InkSwapProperty = new("--hand-ink-swap");
+        // AT-93 (U-AT3a4): a part's own wobble (a token or a number; the look's --ts-wobble when lower), its shine's colour (else
+        // --ts-shine), and how far its line may reach past the box on each side (the shape is drawn inset to stay inside it)
+        private static readonly CustomStyleProperty<string> WobbleProperty = new("--hand-wobble");
+        private static readonly CustomStyleProperty<Color> ShineColProperty = new("--hand-shine-col");
+        private static readonly CustomStyleProperty<string> OuterProperty = new("--hand-outer");
 
         private struct Contract
         {
-            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch, InkSwap;
-            public Color Face, Ink, LipCol, Ring;
-            public bool HasInk, HasLipCol;
+            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch, InkSwap, Wobble, Outer;
+            public Color Face, Ink, LipCol, Ring, ShineCol;
+            public bool HasInk, HasLipCol, HasShineCol;
             public string Weight;
             public float Breaks;
             public bool HasBreaks;
@@ -110,6 +115,9 @@ namespace TileStories.Services
             s.TryGetValue(OpenProperty, out c.Open);
             s.TryGetValue(StitchProperty, out c.Stitch);
             s.TryGetValue(InkSwapProperty, out c.InkSwap);
+            s.TryGetValue(WobbleProperty, out c.Wobble);
+            c.HasShineCol = s.TryGetValue(ShineColProperty, out c.ShineCol);
+            s.TryGetValue(OuterProperty, out c.Outer);
             return c;
         }
 
@@ -148,6 +156,7 @@ namespace TileStories.Services
             if (kind == HandShapeKind.Pill && h > TallPill) { kind = HandShapeKind.Box; radius = Px(theme, "--ts-radius-xl"); }
             var line = HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey));
             float wobble = Px(theme, "--ts-wobble");
+            if (Clean(_c.Wobble) != "") wobble = Mathf.Min(wobble, Px(theme, _c.Wobble));
             var spec = new HandSpec
             {
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
@@ -157,11 +166,21 @@ namespace TileStories.Services
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
-                Shine = line.volume && Clean(_c.Shine) == "corner" ? Colour(theme, "--ts-shine") : default,
+                Shine = line.volume && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
                 OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
+            // - a part that says how far its line may reach past its box: the shape inset so the line's outer edge stays there (the bar's
+            //   36 pt disc reads ~39 pt, as the print, not ~42; the box and the layout keep their size)
+            if (Clean(_c.Outer) != "")
+            {
+                float inset = Mathf.Max(0f, (float)spec.Lw * 0.5f + (float)spec.Amp - Px(theme, _c.Outer));
+                inset = Mathf.Min(inset, Mathf.Min(w, h) * 0.25f);
+                spec.W -= 2f * inset;
+                spec.H -= 2f * inset;
+                shift += new Vector2(inset, inset);
+            }
             if (_tailAt >= 0f)
             {
                 char side = _tailSide[0];

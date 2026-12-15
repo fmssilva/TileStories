@@ -144,8 +144,7 @@
 .ts-style-balloons .ts-btn--strong > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--strong > .ts-btn__words, .ts-style-balloons .ts-btn--strong > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn--cta { scale: 1.08 1.08; }
-/* CTA + Selected (UAR1 #10a, like the Lab): the thick ink ring around the drawn frame, on top of the gold light */
-.ts-style-balloons .ts-btn--cta.ts-btn--strong > .ts-frame { --hand-ring: var(--ts-outline); }
+/* CTA + Selected (AT-96, AT-64): the strong face, ONE bold line (the CTA's), the gold light outside it; no second ring */
 .ts-btn.ts-btn--checked { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .ts-btn--checked > .ts-btn__words, .ts-btn--checked > .ts-icon { color: var(--ts-ink); }
 .ts-style-balloons .ts-btn.ts-btn--checked { border-color: var(--ts-clear); background-color: var(--ts-clear); }
@@ -258,7 +257,6 @@
 .ts-style-balloons .ts-ibtn:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: 1.1 1.1; }
-.ts-style-balloons .ts-ibtn--cta.ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-outline); }
 .ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
 .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }

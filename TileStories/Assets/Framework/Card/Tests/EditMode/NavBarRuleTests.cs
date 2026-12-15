@@ -397,5 +397,36 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(worstIcon, 4.5f, "every icon reads on the bar -- worst: " + worstIconWhat + " = " + worstIcon.ToString("0.00") + ":1");
             Assert.GreaterOrEqual(worstDisc, 4.5f, "every chosen disc's icon reads on it -- worst: " + worstDiscWhat + " = " + worstDisc.ToString("0.00") + ":1");
         }
+
+        // AT-94/95 (U-AT3a4): the main bar's chosen is its own token -- Playful light the AT2 print's navy where the accent is marigold, the
+        // other looks the accent -- its glyph reads on it and its bold label reads on the bar; the path ink is the same navy in Playful light
+        [Test]
+        public void MainChosen_PlayfulLightNavy_TheOtherLooksTheAccent_ItsInkAndLabelRead_AndThePathInkFollows()
+        {
+            Assert.AreEqual("--ts-navbar-main-chosen-ink", NavBarLookRule.InkOn(NavBarLookRule.MainChosen));
+            Assert.AreEqual(NavBarLookRule.MainChosen, NavBarLookRule.LabelToken(true, false, "--ts-ink-2", NavBarLookRule.MainChosen, null), "the chosen label wears the chosen colour");
+            foreach (string style in new[] { "premium", "playful" })
+                foreach (string mode in new[] { "light", "dark" })
+                {
+                    // - the look as a screen wears it (its root's classes: the style, the mode and the knobs the app lays)
+                    var root = new UnityEngine.UIElements.VisualElement();
+                    ThemeController.ApplyLook(root, style, mode);
+                    Assert.IsTrue(ThemeController.TryResolverFor(root, out var r), $"precondition: the look {style} {mode}");
+                    Color Of(string token)
+                    {
+                        Assert.IsTrue(r.TryColour(token, out Color c), $"{style} {mode}: the theme has {token}");
+                        return new Color(c.r, c.g, c.b, 1f);
+                    }
+                    Color chosen = Of(NavBarLookRule.MainChosen);
+                    bool navy = style == "playful" && mode == "light";
+                    Color expected = navy ? Of("--ts-pal-glass-blue-650") : Of("--ts-accent");
+                    Assert.AreEqual(expected, chosen, $"{style} {mode}: the main chosen is " + (navy ? "the AT2 navy" : "the accent"));
+                    float ink = UIAccessibility.ContrastRatio(Of(NavBarLookRule.InkOn(NavBarLookRule.MainChosen)), chosen);
+                    Assert.GreaterOrEqual(ink, 4.5f, $"{style} {mode}: the glyph reads on the chosen disc ({ink:0.00}:1)");
+                    float label = UIAccessibility.ContrastRatio(chosen, Of("--ts-bar"));
+                    Assert.GreaterOrEqual(label, 3f, $"{style} {mode}: the bold chosen label reads on the bar ({label:0.00}:1)");
+                    Assert.AreEqual(navy ? Of("--ts-pal-glass-blue-650") : Of("--ts-accent-text"), Of("--ts-path-ink"), $"{style} {mode}: the path ink (AT-95)");
+                }
+        }
     }
 }

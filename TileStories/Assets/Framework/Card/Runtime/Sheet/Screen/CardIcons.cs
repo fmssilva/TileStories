@@ -6,7 +6,8 @@ using TileStories.Services;
 namespace TileStories.Card
 {
     // The card's ONE icon set (_3.1 Tier 1): small line icons drawn by CardParts.uss from four generic parts -- a frame (a
-    // ring or a box), two bars and a dot -- inside an 18 px glyph box; each key's class shows and places the parts. No
+    // ring or a box), two bars and a dot -- inside an 18 px glyph box; each key's class shows and places the parts; the KitKeys are
+    // the App tab's line icons (UiIcons) in the same box. No
     // picture and no glyph font: the icons follow the card's tokens (colour, stroke, size) like every other element.
     // Used by the actions buttons (their action's icon) and practical_info (a row's icon). A look may resize the icon's
     // root (the actions' circles) -- the glyph box keeps the drawing its own size, centred.
@@ -51,8 +52,16 @@ namespace TileStories.Card
         public const string Star = "star";
         public const string Animate = "animate";
 
-        // The keys the four parts cannot draw: the App tab's own line icon (UiIcons) of the same key, in the same glyph box and colour
-        public static readonly IReadOnlyList<string> KitKeys = new[] { Star, Animate };
+        // The keys the App tab draws (one drawing per icon app-wide, U-AT3a4): each card key and its UiIcons drawing, in the same glyph
+        // box and colour -- the families' info, picture, book and location as the AT2 bar print, Games' star and the Animate frame
+        private static readonly Dictionary<string, string> KitDrawing = new()
+        {
+            [Info] = "info", [Picture] = "image", [Book] = "bookOpen", [Location] = "pin", [Star] = "star", [Animate] = "animate",
+        };
+        public static readonly IReadOnlyList<string> KitKeys = new[] { Info, Picture, Book, Location, Star, Animate };
+
+        // The UiIcons key that draws a kit key, or null for a key the parts draw
+        public static string KitDrawingOf(string key) => key != null && KitDrawing.TryGetValue(key, out string d) ? d : null;
         private const string KitClass = "card-icon--kit";
 
         // Every key the set draws
@@ -87,9 +96,9 @@ namespace TileStories.Card
         {
             foreach (string known in All)
                 icon.EnableInClassList("card-icon--" + known, known == key);
-            bool kit = key != null && ((IList<string>)KitKeys).Contains(key);
-            icon.EnableInClassList(KitClass, kit);
-            if (icon.Q<TsIcon>("kit") is { } line) line.Key = kit ? key : "";
+            string drawing = KitDrawingOf(key);
+            icon.EnableInClassList(KitClass, drawing != null);
+            if (icon.Q<TsIcon>("kit") is { } line) line.Key = drawing ?? "";
         }
 
         // The key an icon draws now, or null
