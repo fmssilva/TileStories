@@ -29,7 +29,7 @@ namespace TileStories.Editor.Tests
             for (int i = 0; i < lab.Count; i++)
             {
                 var want = lab[i].Value.Select(d => (name: d.Substring(0, d.IndexOf(':')), value: d.Substring(d.IndexOf(':') + 1))).ToList();
-                var got = mine[i].Declarations.Where(d => !UnityAhead.Contains(d.Name)).ToList();
+                var got = mine[i].Declarations.Where(d => !UnityAhead.Contains(d.Name) && !GeneratedSheetSpec.UnityOnlyDeclarations.Contains(d.Name)).ToList();
                 CollectionAssert.AreEqual(want.Select(w => w.name), got.Select(g => g.Name), lab[i].Key);
                 for (int k = 0; k < want.Count; k++)
                     if (got[k].Kind.HasValue)

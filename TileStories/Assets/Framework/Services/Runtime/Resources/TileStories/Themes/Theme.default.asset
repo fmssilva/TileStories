@@ -7915,6 +7915,13 @@ MonoBehaviour:
           state: 0
           note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
             own colour (alpha, blur, down)'
+        - name: --ts-picture-volume
+          value: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.38),
+            inset 0 0 0 2.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(20,17,13,.30)
+          role: 
+          state: 3
+          note: NB-57 (Unity) the line with shine and the rim on a picture piece
+            (the On tap panel), inset only, no gloss over the picture
         gradients: []
     - key: dark
       tokens:
@@ -8152,8 +8159,45 @@ MonoBehaviour:
           state: 0
           note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
             own colour (alpha, blur, down)'
+        - name: --ts-picture-volume
+          value: inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(0,0,0,.55),
+            inset 0 0 0 2px rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.5)
+          role: 
+          state: 3
+          note: NB-57 (Unity) the line with shine and the rim on a picture piece
+            (the On tap panel), inset only, no gloss over the picture
         gradients: []
-    effects: []
+    effects:
+    - role: enter_content
+      preset: rise
+    - role: enter_panel
+      preset: grow
+    - role: enter_list
+      preset: rise
+    - role: exit
+      preset: exit_fade
+    - role: press
+      preset: dim_shrink
+    - role: attention
+      preset: shine
+    - role: page
+      preset: zoom_preview
+    - role: carousel_turn
+      preset: swipe
+    - role: parallax
+      preset: parallax
+    - role: celebrate
+      preset: gold_seal
+    - role: tap_sound
+      preset: tick
+    - role: open_sound
+      preset: open
+    - role: success_sound
+      preset: found
+    - role: press_haptic
+      preset: selection_tick
+    - role: success_haptic
+      preset: success
   - key: balloons
     name: Balloons
     base: 
@@ -9476,7 +9520,37 @@ MonoBehaviour:
         tints: []
         shadows: []
         gradients: []
-    effects: []
+    effects:
+    - role: enter_content
+      preset: bounce_in
+    - role: enter_panel
+      preset: bounce_anchor
+    - role: enter_list
+      preset: side
+    - role: exit
+      preset: shrink_away
+    - role: press
+      preset: lip_down
+    - role: attention
+      preset: wiggle
+    - role: page
+      preset: pop_page
+    - role: carousel_turn
+      preset: card_deck
+    - role: parallax
+      preset: parallax_soft
+    - role: celebrate
+      preset: confetti_pop
+    - role: tap_sound
+      preset: pop
+    - role: open_sound
+      preset: boop
+    - role: success_sound
+      preset: reward_chime
+    - role: press_haptic
+      preset: light
+    - role: success_haptic
+      preset: reward
   themes:
   - theme: premium
     style: glass

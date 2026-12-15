@@ -82,6 +82,9 @@ namespace TileStories.Services
         public static readonly string[] BodyFontTokens = { "--ts-font-body", "--ts-font-body-halo" };
         public const string BodyMediumFontToken = "--ts-font-body-medium";
         public const string MediumClass = "ts-type--medium";
+        // Declarations only Unity writes, for good: USS picks a weight by its font asset, where the Lab's CSS sets font-weight 500 on the
+        // body face (AT-87, the bar's Medium labels); the Lab's sheet never holds them
+        public static readonly string[] UnityOnlyDeclarations = { BodyMediumFontToken };
         public static readonly string[] DisplayFontTokens = { "--ts-font-display", "--ts-font-display-halo", "--ts-font-numerals" };
 
         public static string Root(ThemeTable table) => ".ts-app.ts-theme-" + table.Key;
