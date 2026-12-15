@@ -445,6 +445,13 @@
       "lab": []
     },
     {
+      "key": "md_tile_mark_360",
+      "owner": "md:gallery",
+      "where": "A 360 tile's mark beside its glyph in the dock and from 4 columns (md-02, md-28).",
+      "cells": [{"key": "en", "value": "360"}, {"key": "pt", "value": "360"}],
+      "lab": []
+    },
+    {
       "key": "md_tile_timed",
       "owner": "md:gallery",
       "where": "A timed tile's chip: Video · 0:55 ({0} the kind, {1} its length).",
@@ -505,6 +512,13 @@
       "owner": "md:gallery",
       "where": "The dock's Field-button words after the lead ({0} the period or all time, {1} the records on the wall).",
       "cells": [{"key": "en", "value": "{0} · ● {1}"}, {"key": "pt", "value": "{0} · ● {1}"}],
+      "lab": []
+    },
+    {
+      "key": "md_gal_strip",
+      "owner": "md:gallery",
+      "where": "The low dock's head (md-28, layout C): how many media ({0}) and how many have a place on the wall ({1}).",
+      "cells": [{"key": "en", "value": "{0} media · ● {1} on the wall"}, {"key": "pt", "value": "{0} média · ● {1} na parede"}],
       "lab": []
     },
     {

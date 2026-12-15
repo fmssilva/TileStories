@@ -195,7 +195,10 @@
 .ts-sheet--dock > .ts-sheet__grab { align-self: stretch; width: auto; height: var(--ts-dock-grab-zone); justify-content: flex-start; padding-top: var(--ts-space-1); }
 .ts-sheet--dock > .ts-sheet__grab > .ts-sheet__grab-bar { height: var(--ts-dock-grabber-height); }
 .ts-sheet--dock > .ts-sheet__head { display: none; }
-.ts-sheet__row { flex-shrink: 0; height: var(--ts-button-height-s); margin-bottom: var(--ts-space-2); }
+/* MD-650: the gap is the row's top margin; its drag layer lies over it, after the row, so a button's touch target never reaches into it */
+.ts-sheet__gap { position: absolute; left: 0; right: 0; top: var(--ts-dock-grab-zone); height: var(--ts-dock-head-gap); }
+.ts-sheet--no-row > .ts-sheet__gap { display: none; }
+.ts-sheet__row { flex-shrink: 0; height: var(--ts-button-height-s); margin-top: var(--ts-dock-head-gap); margin-bottom: var(--ts-space-2); }
 .ts-sheet--no-row > .ts-sheet__row { display: none; }
 .ts-sheet--no-row > .ts-sheet__body { margin-top: var(--ts-space-1); }
 .ts-sheet__row-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; align-items: center; justify-content: space-between; opacity: 0; transition-property: opacity; transition-duration: var(--ts-duration); }

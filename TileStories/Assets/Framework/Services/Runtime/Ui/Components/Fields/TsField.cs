@@ -10,6 +10,7 @@ namespace TileStories.Services
     // The Field button (MD-168, 184, 264, 480): the whole box one target, bold lead words + the rest fading under the filter icon by
     // their own alpha (FadeEdgeRule Mask, never a band), sized to its words; pressed 97 % sunk, chosen ring + accent words, open = chosen
     // + a crisp band of the accent ring outside it (AT-100), one line (md-22, AT-64/96; no notch: MD-481) + up; Size regular (the touch target) / compact 40 pt.
+    // A dot in its words (Dot, the wall's spots: "all time . (dot) 6", md-02) wears the gold-dot token (DotToken, the tiles' gold dot).
     [UxmlElement]
     public partial class TsField : VisualElement
     {
@@ -108,15 +109,18 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Open { get => _open; set { _open = value; ShowButtonState(); } }
         public bool ShowPressed { get => _box.ClassListContains(TsParts.PressedClass); set => _box.EnableInClassList(TsParts.PressedClass, value); }
         public float FadeWidth => FadeEdgeRule.Width(0f);
+        public const char Dot = '\u25cf';
+        public const string DotToken = "--ts-wall-mark";
 
-        public static string FadeMarkup(string lead, string rest, Func<string, float> widthOf, float room, float fade)
+        // `dot`: the dot's colour as RRGGBB (null: the words' own)
+        public static string FadeMarkup(string lead, string rest, Func<string, float> widthOf, float room, float fade, string dot = null)
         {
             lead ??= "";
             rest ??= "";
             string all = lead + rest;
             float total = widthOf(Prefix(lead, rest, all.Length));
             var edges = float.IsNaN(room) || room <= 0f ? FadeEdges.None : FadeEdgeRule.Edges(0f, room, total);
-            if (edges == FadeEdges.None) return Prefix(lead, rest, all.Length);
+            if (edges == FadeEdges.None) return Prefix(lead, rest, all.Length, dot);
             var sb = new StringBuilder();
             float before = 0f;
             for (int i = 0; i < all.Length; i++)
@@ -125,8 +129,9 @@ namespace TileStories.Services
                 float a = FadeEdgeRule.AlphaAt((before + after) / 2f, room, edges, fade);
                 if (i == 0 && lead.Length > 0) sb.Append("<b>");
                 if (i == lead.Length && lead.Length > 0) sb.Append("</b>");
-                sb.Append("<alpha=#").Append(Mathf.RoundToInt(Mathf.Clamp01(a) * 255f).ToString("X2")).Append('>');
-                sb.Append(all[i] == '<' ? "<noparse><</noparse>" : all[i].ToString());
+                string alpha = Mathf.RoundToInt(Mathf.Clamp01(a) * 255f).ToString("X2");
+                sb.Append("<alpha=#").Append(alpha).Append('>');
+                sb.Append(all[i] == '<' ? "<noparse><</noparse>" : all[i] == Dot && dot != null ? "<color=#" + dot + alpha + ">" + Dot + "</color>" : all[i].ToString());
                 if (i == all.Length - 1 && i < lead.Length) sb.Append("</b>");
                 before = after;
             }
@@ -145,21 +150,26 @@ namespace TileStories.Services
             return found.ToArray();
         }
 
-        private static string Prefix(string lead, string rest, int count)
+        private static string Prefix(string lead, string rest, int count, string dot = null)
         {
             int l = Mathf.Min(count, lead.Length), r = Mathf.Clamp(count - lead.Length, 0, rest.Length);
-            return (l > 0 ? "<b>" + Escape(lead.Substring(0, l)) + "</b>" : "") + Escape(rest.Substring(0, r));
+            return (l > 0 ? "<b>" + Escape(lead.Substring(0, l), dot) + "</b>" : "") + Escape(rest.Substring(0, r), dot);
         }
 
-        private static string Escape(string words) => words.Replace("<", "<noparse><</noparse>");
+        private static string Escape(string words, string dot = null)
+        {
+            words = words.Replace("<", "<noparse><</noparse>");
+            return dot != null ? words.Replace(Dot.ToString(), "<color=#" + dot + ">" + Dot + "</color>") : words;
+        }
 
         private void ShowWords()
         {
             if (_kind != "button") return;
             float room = _wordsBox.contentRect.width;
+            string dot = ThemeController.TryResolverFor(_words, out var theme) && theme.TryColour(DotToken, out var gold) ? ColorUtility.ToHtmlStringRGB(gold) : null;
             _words.text = _words.panel == null
-                ? Prefix(_lead, _rest, _lead.Length + _rest.Length)
-                : FadeMarkup(_lead, _rest, m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room, FadeWidth);
+                ? Prefix(_lead, _rest, _lead.Length + _rest.Length, dot)
+                : FadeMarkup(_lead, _rest, m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room, FadeWidth, dot);
         }
 
         private void ShowButtonState()

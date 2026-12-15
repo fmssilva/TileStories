@@ -122,23 +122,43 @@ namespace TileStories.Card
         public VisualElement PageStrip { get; }
         private readonly TileRowPainter _pageStrip = new(new TileRowOptions());
 
-        public void ShowPage(bool on, string family = null)
+        // A page over the wall (MD-226; the App tab's page form, any page's): the card's head on top and its bar at the foot stay, the
+        // ground between them clear (the wall seen), the slot standing between them for the page's dock (no paper, no compact strip:
+        // MD-677 is the screen's); the head's disc shows the screen's glyph (MD-278). Its disc's tap: Flow.WhereIntercept
+        public const string OverWallClass = "poi-card--over-wall";
+        public bool PageOverWall => Root.ClassListContains(OverWallClass);
+
+        public void ShowPage(bool on, string family = null, bool overWall = false)
         {
+            bool wall = on && overWall;
             OpenSectionView start = null;
             if (on && family != null)
                 foreach (var sheet in Stack.Sheets.All)
                     if (sheet.Family != null && sheet.Family.Key == family) { start = sheet.Open; break; }
-            bool tiled = start != null && start.StartTiles.style.display == DisplayStyle.Flex;
+            bool tiled = start != null && start.StartTiles.style.display == DisplayStyle.Flex && !wall;
             var tiles = start?.StartTileOptions;
             if (tiled) _pageStrip.Options = new TileRowOptions { Colour = tiles.Colour, Paper = tiles.Paper, Size = tiles.Size, Joint = tiles.Joint };
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
-            float strip = TopShade.layout.height;
-            PageSlot.style.paddingTop = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - _barUnder;
-            ChromeBand.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
+            Root.EnableInClassList(OverWallClass, wall);
+            Flow.Where.Icon = wall ? "toScreen" : "onWall";
+            PlacePageRoom();
+            ChromeBand.style.visibility = on && !wall ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
             UpdateBarOverHero();
+        }
+
+        // The slot's room: over the blocks from the card's top (content under the head); over the wall from the head's foot to the bar's top
+        private void PlacePageRoom()
+        {
+            float strip = TopShade.layout.height;
+            float head = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - _barUnder;
+            bool wall = PageOverWall && PageShown;
+            PageSlot.style.paddingTop = wall ? 0f : head;
+            PageSlot.style.top = wall ? head : StyleKeyword.Null;
+            PageSlot.style.bottom = wall ? Stack.FootInset?.Invoke() ?? 0f : StyleKeyword.Null;
+            PageSlot.pickingMode = wall ? PickingMode.Ignore : PickingMode.Position;
         }
 
         // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
@@ -176,6 +196,16 @@ namespace TileStories.Card
         // stops; the Sheet page's disc and the world's dock read these. -1 / false for a block the card does not show
         public float DockCmOf(string blockKey) => EntryOf(blockKey) is { } e ? CardDockRule.CmOf(_context?.Settings, e.Instance, e.Definition?.Family) : -1f;
         public bool MayGoOnWall(string blockKey) => EntryOf(blockKey) is { } e && CardDockRule.OnWall(e.Instance, e.Definition?.Family);
+        // The same for a family's page (a page over the wall): its first block's, else the family's
+        public float DockCmOfFamily(string family) => FirstBlockOf(family) is { Length: > 0 } key ? DockCmOf(key) : CardDockRule.CmOf(_context?.Settings, null, family);
+        public bool MayGoOnWallFamily(string family) => FirstBlockOf(family) is { Length: > 0 } key ? MayGoOnWall(key) : CardDockRule.OnWall(null, family);
+
+        private string FirstBlockOf(string family)
+        {
+            if (_entries != null)
+                foreach (var e in _entries) if (e.Definition?.Family == family) return e.Instance?.key ?? "";
+            return "";
+        }
         // The height the sheet is set to (it animates there); a drag writes it directly
         public float TargetHeight => Motion.TargetHeight;
 
@@ -272,6 +302,7 @@ namespace TileStories.Card
             PageSlot.AddToClassList(PageSlotClass);
             Stack.Scroll.parent.Insert(Stack.Scroll.parent.IndexOf(Stack.Scroll) + 1, PageSlot);
             PageSlot.style.display = DisplayStyle.None;
+            Root.RegisterCallback<GeometryChangedEvent>(_ => { if (PageOverWall) PlacePageRoom(); });
             PageStrip = new VisualElement { name = "poi-card-page-strip", pickingMode = PickingMode.Ignore };
             PageStrip.AddToClassList(OpenSectionView.StartClass + "-tiles");
             var stripRow = new VisualElement { pickingMode = PickingMode.Ignore };

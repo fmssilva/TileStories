@@ -76,6 +76,62 @@
     flex-basis: 0;
 }
 
+/* the World place (md-02, md-10, md-28): the page in the dock over the wall; the dock gives the sides; the line on its head row; the big
+   tile 2 x 2 at 3 columns (its width = two columns and the gap between them); layout C: the words, the gold dot and the one button, one
+   row of tiles scrolling sideways */
+.md-gallery--dock .md-gallery__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding: 0 0 var(--ts-space-4) 0;
+}
+
+.md-gallery--dock .md-gallery__grid {
+    margin-top: 0;
+}
+
+.md-gallery--dock .md-gallery__row > .md-tile--big {
+    flex-grow: 2;
+    flex-basis: var(--ts-space-2);
+}
+
+.md-gallery__line--dock {
+    flex-grow: 1;
+}
+
+.md-gallery__strip-head {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+}
+
+.md-gallery__strip-head > .ts-type {
+    margin: 0;
+    padding: 0;
+}
+
+.md-gallery__strip-dot {
+    width: var(--ts-space-3);
+    height: var(--ts-space-3);
+    margin: 0 var(--ts-space-1);
+    border-radius: var(--ts-radius-round);
+    background-color: var(--ts-wall-mark);
+}
+
+.md-gallery__strip-filter {
+    margin-left: auto;
+}
+
+.md-gallery__strip > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    flex-direction: row;
+}
+
+.md-gallery__strip-tile {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    width: var(--md-strip-tile);
+    height: var(--md-strip-tile);
+    margin-right: var(--ts-space-2);
+}
+
 /* the Timeline view (MediaTimelineView, md-11): TsTimeline under the top line; its now line over the page, inside the page's sides */
 .md-gallery__timeline {
     margin-top: var(--ts-space-5);

@@ -30,6 +30,8 @@ namespace TileStories.Card
         public event Action<CardFlowRule.Move> Moved;
         // ‹ pressed (one page back), the path's list asked (the path tapped, ‹ held)
         public event Action BackPressed, ListAsked;
+        // The head's say before the disc moves the card: true = a page over the card took it (its own Screen || Wall), no move; the disc left raised after a tap (the focus ring is the keyboard's, no decision shows it on the head)
+        public Func<bool> WhereIntercept { get; set; }
 
         private readonly VisualElement _close, _sheet;
         private CardFlowRule.Place _place = CardFlowRule.Place.Closed;
@@ -40,7 +42,8 @@ namespace TileStories.Card
             _close = close;
             _sheet = sheet;
             Bar = new PageTopBar(null, () => BackPressed?.Invoke(), () => ListAsked?.Invoke(),
-                () => Moved?.Invoke(CardFlowRule.Move.Wall), () => Moved?.Invoke(CardFlowRule.Move.Down)) { name = Block };
+                () => { Where.Blur(); if (WhereIntercept?.Invoke() != true) Moved?.Invoke(CardFlowRule.Move.Wall); },
+                () => Moved?.Invoke(CardFlowRule.Move.Down)) { name = Block };
             Bar.AddToClassList(Block);
             Where.name = WhereName;
             Down.name = DownName;

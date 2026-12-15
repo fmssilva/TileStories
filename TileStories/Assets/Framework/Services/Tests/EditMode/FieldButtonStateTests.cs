@@ -38,6 +38,18 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheDotInTheWords_WearsTheGoldDotToken_WholeAndFading()
+        {
+            string whole = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f), "D6A23A");
+            StringAssert.Contains("<color=#D6A23A>\u25cf</color> 6", whole, "the dot gold, the number the words' own");
+            string faded = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, FadeEdgeRule.Width(0f), "D6A23A");
+            StringAssert.Contains("<color=#D6A23A", faded, "fading: still gold, with the letter's alpha");
+            Assert.AreEqual(Mathf.RoundToInt(Width(faded) / 10f), TsField.AlphasOf(faded).Length, "every letter still carries its alpha");
+            StringAssert.DoesNotContain("<color", TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f)), "no token: the words' own colour");
+            Assert.AreEqual("--ts-wall-mark", TsField.DotToken, "the tiles' gold dot");
+        }
+
+        [Test]
         public void States_NormalChosenOpen_ThroughButtonStateRule_TheIconLosesItsDisc()
         {
             var f = new TsField("button") { Lead = "All \u00b7 12", Size = "compact" };

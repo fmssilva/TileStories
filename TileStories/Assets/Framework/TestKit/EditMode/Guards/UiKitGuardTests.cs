@@ -33,8 +33,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
             // - the Timeline's own token sheet (MD-06, md-11: the events' dot, ring and cell, the lanes' ring column, the now line)
             ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 9,
-            // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 3,
+            // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge; MD-650: the 6 pt gap under the grab zone)
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,

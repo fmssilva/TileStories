@@ -14,7 +14,7 @@ namespace TileStories.Tests
 {
     // The dock (TsSheet) on the gallery's Sheet page, real touches on the real panel (Premium light).
     // Free height: a slow drag rests where the finger leaves it, a flick snaps, the handle's tap toggles the block's height and half;
-    // Peek 3 cm; the thin head's measures (md-10 R13: handle 36 x 4 at 4 pt, the row 40 pt, the content at 60 pt or 16 with no row,
+    // Peek 3 cm; the thin head's measures (md-10 R13: handle 36 x 4 at 4 pt, the row 40 pt 6 pt under the grab zone, MD-650, the content at 66 pt or 16 with no row,
     // sides 16); the head's states and the progress edge; the end discs in one column. The drag's clock counts frames (no frame rate
     // decides a flick).
     [Category("Services")]
@@ -96,6 +96,23 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator ADrag_2PtAboveTheRow_MovesTheDock_NotAButton()
+        {
+            TsSheet dock = null;
+            yield return Show("sheet-controls", d => dock = d);
+            float from = dock.Motion.TargetHeight;
+            var row = dock.HeadRow.worldBound;
+            int first = Time.frameCount;
+            dock.Motion.Drag.Clock = () => (Time.frameCount - first) * 0.1f;
+            var at = new Vector2(row.xMin + 24f, row.yMin - 2f);
+            var picked = dock.panel.Pick(at);
+            Assert.AreEqual("gap", picked?.name, "2 pt over the row: the drag's layer, not a button's touch target (" + picked?.worldBound + ", row " + row + ")");
+            yield return CardTestInput.DragFrom(dock.panel, at, new Vector2(0f, -18f), 10);
+            yield return Settled();
+            Assert.AreEqual(from + 18f, dock.Motion.TargetHeight, Slack, "the 6 pt over the row is the drag's (MD-650)");
+        }
+
+        [UnityTest]
         public IEnumerator TheHandleTap_TogglesTheBlocksHeightAndHalf()
         {
             TsSheet dock = null;
@@ -134,7 +151,8 @@ namespace TileStories.Tests
             Assert.AreEqual(40f, row.height, Slack, "one 40 pt row");
             Assert.AreEqual(16f, row.xMin - surface.xMin, Slack, "sides 16 pt");
             Assert.AreEqual(16f, surface.xMax - row.xMax, Slack);
-            Assert.AreEqual(60f, dock.contentContainer.worldBound.yMin - surface.yMin, Slack + 1f, "the content at 60 pt");
+            Assert.AreEqual(18f, row.yMin - surface.yMin, Slack + 1f, "the row 6 pt under the 12 pt grab zone (MD-650)");
+            Assert.AreEqual(66f, dock.contentContainer.worldBound.yMin - surface.yMin, Slack + 1f, "the content at 66 pt (MD-650)");
             TsSheet bare = null;
             yield return Show("sheet-none", d => bare = d);
             Assert.AreEqual(16f, bare.contentContainer.worldBound.yMin - bare.Surface.worldBound.yMin, Slack + 1f, "no row: the content at 16 pt");

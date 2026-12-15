@@ -95,14 +95,27 @@
     bottom: var(--ts-space-2);
 }
 
+.md-tile--gallery.md-tile--mark > .md-tile__chip {
+    top: auto;
+    bottom: var(--ts-space-2);
+}
+
+/* the gold dot (md-02, md-28): the wall's mark in a light ring at the tile's top right; smaller on the 4-column dock (ly_dock_300) */
 .md-tile__wall-dot {
     position: absolute;
-    right: var(--ts-space-2);
-    top: var(--ts-space-2);
-    width: var(--ts-space-2);
-    height: var(--ts-space-2);
-    border-radius: var(--ts-space-1);
+    right: var(--ts-space-1);
+    top: var(--ts-space-1);
+    width: var(--md-wall-dot);
+    height: var(--md-wall-dot);
+    border-radius: var(--ts-radius-round);
+    border-width: var(--md-wall-dot-ring);
+    border-color: var(--ts-dot-ring);
     background-color: var(--ts-wall-mark);
+}
+
+.md-gallery__grid--dense .md-tile__wall-dot {
+    width: var(--md-wall-dot-s);
+    height: var(--md-wall-dot-s);
 }
 
 .md-tile--wide {

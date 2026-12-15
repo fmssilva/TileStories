@@ -10,7 +10,9 @@ namespace TileStories.Services
     // foot, sized by its stop -- Peek (its title row), Half, Full (a touch target short of the top, the scrim behind it) -- the grabber
     // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (title, line, close) and its body.
     // The dock (MD-164, 191, 264, 266, 267, 309): the same ground on the App tab's sheet engine (SheetMotion): free in height between its
-    // floor (Peek 3 cm) and Half, a flick snaps; a thin head = a 12 pt grab zone (the handle 36 x 4 pt, 4 pt from the top) and ONE 40 pt row
+    // floor (Peek 3 cm) and Half, a flick snaps; a thin head = a 12 pt grab zone (the handle 36 x 4 pt, 4 pt from the top), 6 pt more for
+    // the drag (MD-650: one token, --ts-dock-head-gap, every tab; a layer over the row's top margin, after the row, so no button's
+    // touch target reaches into it) and ONE 40 pt row
     // (the page's filters or its controls, a cross-fade between them; none = the content 16 pt from the top), no plate; the 3 pt progress
     // edge on its top edge while the page plays; a tap on the handle toggles the block's height and half the screen; each block's height
     // is remembered for the visit. Playful: the sheet's frame line (sheet per mode).
@@ -21,7 +23,7 @@ namespace TileStories.Services
         public static readonly string[] Stops = { "peek", "half", "full" };
         public const string DockClass = Block + "--dock", DraggingClass = Block + "--dragging";
         public const string RowClass = Block + "__row", RowOnClass = Block + "__row-layer--on", EdgeClass = Block + "__edge";
-        public const string NoRowClass = Block + "--no-row";
+        public const string NoRowClass = Block + "--no-row", GapClass = Block + "__gap";
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
 
@@ -34,7 +36,7 @@ namespace TileStories.Services
         private string _stop = "half";
 
         // The dock's parts (null on the classic sheet)
-        private readonly VisualElement _row, _filters, _controls, _edge;
+        private readonly VisualElement _row, _gap, _filters, _controls, _edge;
         private readonly Dictionary<string, float> _cmByBlock = new();
         private DockHead _head = DockHead.None;
         private float _topGap;
@@ -68,15 +70,19 @@ namespace TileStories.Services
             ((Button)_grab).clickable = null;
             _row = new VisualElement { name = "row" };
             _row.AddToClassList(RowClass);
+            _gap = new VisualElement { name = "gap" };
+            _gap.AddToClassList(GapClass);
             _filters = RowLayer("filters");
             _controls = RowLayer("controls");
             _edge = new VisualElement { name = "edge", pickingMode = PickingMode.Ignore };
             _edge.AddToClassList(EdgeClass);
             _surface.Insert(_surface.IndexOf(_body), _row);
+            _surface.Insert(_surface.IndexOf(_body), _gap);
             _surface.Add(_edge);
             Progress = -1f;
             Motion = new SheetMotion(_surface, DraggingClass) { FreeHeight = true, Floor = DockHeightRule.ToPt(DockHeightRule.FloorCm), Available = () => layout.height };
             Motion.Drag.TakeFrom(_grab);
+            Motion.Drag.TakeFrom(_gap);
             Motion.Drag.TakeFrom(_row, true);
             Motion.Released += Rest;
             Motion.Tapped += ToggleHeight;

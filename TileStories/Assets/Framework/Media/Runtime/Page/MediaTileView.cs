@@ -80,8 +80,8 @@ namespace TileStories.Media
             ShowTag(tag);
         }
 
-        // The gallery's form of the tile: its shape, the chip at the top (md-01), the chip's glyph alone (4+ columns, the dock), the gold
-        // dot. The wide row's words: its kind line and its title
+        // The gallery's form of the tile: its shape, the chip at the top (md-01), the mark (4+ columns, the dock: the glyph and a time or
+        // "360" on the dark glass at the foot, md-02), the gold dot. The wide row's words: its kind line and its title
         public void Shape(TileShape shape, bool markOnly, bool wallDot, string wideLine = "", string wideTitle = "")
         {
             Parts();
@@ -91,12 +91,13 @@ namespace TileStories.Media
             Root.EnableInClassList(Block + "--wide", shape == TileShape.Wide);
             Root.EnableInClassList(Block + "--mark", markOnly);
             Play.style.display = shape != TileShape.Wide && Kind == MediaRecordKinds.Video && !markOnly ? DisplayStyle.Flex : DisplayStyle.None;
-            Full.style.display = shape == TileShape.Big ? DisplayStyle.Flex : DisplayStyle.None;
+            Full.style.display = shape == TileShape.Big && !markOnly ? DisplayStyle.Flex : DisplayStyle.None;
             Wide.style.display = shape == TileShape.Wide ? DisplayStyle.Flex : DisplayStyle.None;
             WideLine.Words = wideLine;
             WideTitle.Words = wideTitle;
             string mark = MarkOf(Kind);
-            if (markOnly) (Chip.Words, Chip.Icon) = ("", mark);
+            if (markOnly) (Chip.Words, Chip.Icon) = (MarkWords(Record, Kind), mark);
+            Chip.Glass = markOnly;
             Chip.style.display = shape == TileShape.Wide || (markOnly ? mark.Length == 0 : string.IsNullOrEmpty(Chip.Words)) ? DisplayStyle.None : DisplayStyle.Flex;
             WallDot.style.display = wallDot ? DisplayStyle.Flex : DisplayStyle.None;
         }
@@ -175,5 +176,13 @@ namespace TileStories.Media
 
         // A kind's glyph on a tile with its mark alone (4+ columns): the chip's icon; an audio square its headphones; a picture none
         public static string MarkOf(string kind) => kind == MediaRecordKinds.Audio ? "headphones" : IconOf(kind);
+
+        // The mark's few words beside its glyph (md-02, md-28): a video's or an audio's length, a 360's "360"; the others none
+        public static string MarkWords(MediaRecord record, string kind) => kind switch
+        {
+            MediaRecordKinds.Video or MediaRecordKinds.Audio => record != null && record.length > 0f ? AudioTimeRule.Format(record.length) : "",
+            MediaRecordKinds.Panorama => AppWords.Get("md_tile_mark_360"),
+            _ => "",
+        };
     }
 }

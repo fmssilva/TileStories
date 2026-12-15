@@ -296,6 +296,11 @@
     background-color: var(--ts-glass-sheet);
 }
 
+/* A page over the wall (PoiCardSheetView.ShowPage overWall, MD-226): the slot between the head and the bar, no paper (the wall seen) */
+.poi-card--over-wall .poi-card__page-slot {
+    background-color: var(--ts-clear);
+}
+
 /* ---- every content block ---- */
 
 .card-block {

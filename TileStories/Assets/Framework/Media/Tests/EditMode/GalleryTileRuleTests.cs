@@ -59,6 +59,26 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("0,1,2,3|4", string.Join("|", four.ConvertAll(r => string.Join(",", r))));
         }
 
+        // md-02: in the dock the chips keep their marks (audio a square too); at 3 columns the big tile is 2 x 2 with two tiles stacked
+        // beside it; the dock's tiles at 6:5; on the screen 3 columns stay squares
+        [Test]
+        public void InTheDock_AtThreeColumns_TheBigTileIsTwoByTwo_WithTwoBeside_MarksOnly()
+        {
+            const string P = MediaRecordKinds.Picture, V = MediaRecordKinds.Video, A = MediaRecordKinds.Audio;
+            var shapes = GalleryTileRule.Shapes(new[] { P, V, P, P, A, P, P }, 3, GridLayout.Grid, true);
+            CollectionAssert.AreEqual(new[] { TileShape.Big, TileShape.Square, TileShape.Square, TileShape.Square, TileShape.Square, TileShape.Square, TileShape.Square }, shapes,
+                "md-02: the big tile first, the audio a square with its mark, no tall video at 3");
+            Assert.AreEqual("0,1,2|3,4,5|6", string.Join("|", GalleryTileRule.Rows(shapes, 3).ConvertAll(r => string.Join(",", r))));
+            Assert.AreEqual(84f, GalleryTileRule.Height(TileShape.Square, 100f, 3, true), "the dock's tiles at md-02's 6:5");
+            Assert.AreEqual(100f, GalleryTileRule.Height(TileShape.Square, 100f, 3), "the screen's at 3: square");
+            Assert.IsTrue(GalleryTileRule.MarkOnly(3, true) && GalleryTileRule.MarkOnly(2, true), "the dock: marks only");
+            Assert.IsFalse(GalleryTileRule.MarkOnly(3, false), "the screen at 3: words");
+            CollectionAssert.AreEqual(new[] { TileShape.Square, TileShape.Square, TileShape.Square }, GalleryTileRule.Shapes(new[] { P, P, P }, 3, GridLayout.Grid),
+                "the screen at 3: squares");
+            Assert.AreEqual(TileShape.Square, GalleryTileRule.Shape(P, 0, 4, GridLayout.Grid, true), "4 columns: no big tile");
+            Assert.AreEqual(TileShape.Big, GalleryTileRule.Shape(P, 0, 2, GridLayout.Grid, true), "pinched to 2 in the dock: the full-width big tile");
+        }
+
         [Test]
         public void LaneHeight_IsMd11sSixToFive_LowerThanTheSquare()
         {

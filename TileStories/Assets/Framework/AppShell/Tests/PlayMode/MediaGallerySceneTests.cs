@@ -13,6 +13,7 @@ using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 using TileStories.WallTime;
+using GridLayout = TileStories.Media.GridLayout;
 
 namespace TileStories.Tests
 {
@@ -39,6 +40,7 @@ namespace TileStories.Tests
         public IEnumerator Restore()
         {
             if (Media.IsOpen) Media.Close();
+            MediaGalleryMount.Current?.ForgetLast();
             if (_recordsBefore != null)
             {
                 CardHost.Of(Session).UseMedia(_recordsBefore);
@@ -82,8 +84,9 @@ namespace TileStories.Tests
             yield return CardTestInput.EffectsDone();
         }
 
-        // md-22's kinds on the painting: an animation, a 3D and a 360 put first in its set (in memory; Restore puts the wall's back)
-        private IEnumerator WithTheMockupKinds()
+        // md-22's kinds on the painting: an animation, a 3D and a 360 put first in its set (in memory; Restore puts the wall's back);
+        // `onWall` of its records (every other one, md-02's 6) given a place on the wall, as copies
+        private IEnumerator WithTheMockupKinds(int onWall = 0)
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
             var place = Session.Config.pois.First(p => p != null && p.id == Place);
@@ -108,6 +111,14 @@ namespace TileStories.Tests
                     records.Add(r);
                 }
                 ids.Add(r.id);
+            }
+            for (int i = 0, n = 0; i < records.Count && n < onWall; i++)
+            {
+                if (!ids.Contains(records[i].id) || (ids.IndexOf(records[i].id) % 2) != 0) continue;
+                var copy = JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(records[i]));
+                copy.world = new MediaWorld { verb = "lay" };
+                records[i] = copy;
+                n++;
             }
             CardHost.Of(Session).UseMedia(records);
             place.media = new PlaceMediaSet { items = ids };
@@ -254,8 +265,8 @@ namespace TileStories.Tests
             Assert.IsTrue(Media.State.ColumnsPinned, "pinned for the session");
             Assert.IsTrue(Page.Tiles.All(t => t.TileShape == TileShape.Square), "4 columns: squares, marks only");
             foreach (var t in Page.Tiles)
-                Assert.AreEqual((t.Chip.Words, t.Chip.resolvedStyle.display == DisplayStyle.Flex), ("", MediaTileView.MarkOf(t.Kind).Length > 0),
-                    t.Kind + ": the mark alone, no words; a picture none (no empty plate)");
+                Assert.AreEqual((t.Chip.Words, t.Chip.resolvedStyle.display == DisplayStyle.Flex), (MediaTileView.MarkWords(t.Record, t.Kind), MediaTileView.MarkOf(t.Kind).Length > 0),
+                    t.Kind + ": the mark, a time or 360 at most (md-02, ly_gal_pinch_s); a picture none (no empty plate)");
             Assert.AreEqual(1f, Page.Grid.resolvedStyle.opacity, 0.01f, "faded in");
             yield return new WaitForSecondsRealtime(MediaGalleryPage.DensityShownMs / 1000f + 0.3f);
             Assert.AreEqual(DisplayStyle.None, Page.Density.resolvedStyle.display, "the dots go after DensityShownMs");
@@ -483,6 +494,253 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(GalleryFilterRule.IsAll(Media.State.Filter), "the gallery went to All first (MD-326)");
             Assert.AreEqual(Media.Set.Items.Count, Page.Tiles.Count);
+        }
+
+        // ----- part 2: the World place (md-02, md-10, md-28) -----
+
+        private MediaGalleryMount Mount => MediaGalleryMount.Current;
+
+        // The gallery opened from the bar, then the card's disc: the same page in the dock over the wall
+        private IEnumerator OpenInDock(bool open = true)
+        {
+            if (open) yield return OpenGallery();
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
+            Assert.IsTrue(Card.Sheet.Flow.Shown, "precondition: the card's head with its disc");
+            yield return Tap(Card.Sheet.Flow.Where);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.AreEqual(PagePlace.World, Mount.Place, "the disc puts the gallery on the wall");
+        }
+
+        private string Measures() =>
+            "dock " + Mount.Dock.Surface.worldBound + " target " + Mount.Dock.Motion.TargetHeight + " stops " + Mount.Dock.Motion.Stops.Peek + "/" + Mount.Dock.Motion.Stops.Half + "/" + Mount.Dock.Motion.Stops.Full
+            + " layer " + Mount.Dock.worldBound + " row " + Mount.Dock.HeadRow.worldBound + " content " + Mount.Dock.contentContainer.worldBound + " layout " + Page.Layout + " " + Page.Columns
+            + " field " + Page.Field.worldBound + " '" + Page.Field.Lead + Page.Field.Rest + "' slot " + Card.Sheet.PageSlot.worldBound + " bar " + Card.Sheet.Slots.Bar.Drawing.worldBound
+            + " tiles " + string.Join(" ", Page.Tiles.Take(8).Select(t => t.TileShape + ":" + t.Root.worldBound + (t.WallDot.resolvedStyle.display == DisplayStyle.Flex ? "*" : "")));
+
+        // A finger on the dock's handle, moved by hand to `pt` and held there (still down): the dock's height is the finger's
+        private IEnumerator HandleTo(float pt)
+        {
+            var dock = Mount.Dock;
+            var at = dock.Surface.Q("grabber").worldBound.center;
+            float to = at.y - (pt - dock.Motion.TargetHeight);
+            CardTestInput.TouchDown(dock.panel, at);
+            yield return null;
+            for (int i = 1; i <= 10; i++)
+            {
+                CardTestInput.TouchMove(dock.panel, new Vector2(at.x, Mathf.Lerp(at.y, to, i / 10f)));
+                yield return null;
+            }
+            yield return CardTestInput.Settle(0.4f);
+            _held = new Vector2(at.x, to);
+        }
+
+        private Vector2 _held;
+
+        private IEnumerator Lift()
+        {
+            CardTestInput.TouchUp(Mount.Dock.panel, _held);
+            yield return CardTestInput.Settle(0.6f);
+        }
+
+        // MD-226/402 (U-MD4b part 2): the card's disc puts the SAME page in the dock over the wall -- the card's head and bar stay, the
+        // ground between clear, the line on the dock's head row, the Field's "all time . (dot) N" (MD-388), gold dots on the tiles with a
+        // place on the wall (MD-640; none on the screen), no overline -- and back; the place is remembered for the next opening (place.last)
+        [UnityTest]
+        public IEnumerator TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack()
+        {
+            yield return WithTheMockupKinds(6);
+            yield return OpenGallery();
+            var page = Page;
+            Assert.IsTrue(page.Tiles.All(t => t.WallDot == null || t.WallDot.resolvedStyle.display == DisplayStyle.None), "the screen has no gold dots (MD-640)");
+            yield return OpenInDock(false);
+            Assert.AreSame(page, Page, "the same page instance (MD-670: never a second page)");
+            Assert.IsTrue(Page.InDock);
+            Assert.AreSame(Card.Sheet.PageSlot, Mount.Dock.parent, "the dock in the card's page slot");
+            Assert.IsTrue(Card.Sheet.PageOverWall, "the card's page over the wall");
+            Assert.AreEqual("toScreen", Card.Sheet.Flow.Where.Icon, "the disc shows the screen's glyph (MD-278)");
+            Assert.AreNotSame(Card.Sheet.Flow.Where, Card.Sheet.Flow.Where.focusController?.focusedElement, "the disc left raised, no focus ring after the tap");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Card.Sheet.Stop, "the card's head at the top");
+            Assert.Greater(Card.Sheet.Slots.Bar.Drawing.worldBound.height, 0f, "the card's bar stays");
+            Assert.LessOrEqual(Mount.Dock.Surface.worldBound.yMax, Card.Sheet.Slots.Bar.Drawing.worldBound.yMax, "the dock stands on the bar");
+            Assert.AreEqual(Color.clear, Card.Sheet.PageSlot.resolvedStyle.backgroundColor, "no paper between the head and the dock: the wall seen");
+            Assert.AreEqual(DisplayStyle.None, Card.Sheet.PageStrip.resolvedStyle.display, "no compact strip over the wall (MD-677 is the screen's)");
+            Assert.AreEqual(DisplayStyle.None, Page.Overline.resolvedStyle.display, "no overline in the dock");
+            int onWall = GalleryFilterRule.OnWall(Media.Set);
+            Assert.AreEqual(6, onWall, "precondition: six records with a place on the wall");
+            if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
+            else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
+            Assert.AreEqual(DockHead.FilterRow, Mount.Dock.Head, "DockHeadRule: 2+ kinds = the filter row");
+            Assert.That(Page.Field.Rest, Does.Contain(AppWords.Get("md_gal_all_time")).And.Contain("\u25cf " + onWall), "the Field: all time and the wall's spots (MD-388)");
+            Assert.AreEqual(onWall, Page.Tiles.Count(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex), "a gold dot on each tile with a place on the wall");
+            Assert.IsTrue(Page.Tiles.Where(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex).All(t => CommonSlotsRule.HasWallPlace(t.Record)), "...and only those");
+
+            yield return Tap(Card.Sheet.Flow.Where);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.AreEqual(PagePlace.Screen, Mount.Place, "the disc again: the screen");
+            Assert.AreSame(page, Page, "still the same page");
+            Assert.IsFalse(Page.InDock);
+            Assert.IsFalse(Card.Sheet.PageOverWall);
+            Assert.AreSame(Card.Sheet.PageSlot, Page.Root.parent, "back over the blocks");
+            Assert.AreSame(Page.Top, Page.Line.parent, "the line back in the page");
+            Assert.IsNull(Mount.Dock.parent, "the dock away");
+
+            yield return OpenInDock();
+            Media.Close();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsFalse(Card.Sheet.PageOverWall, "closed: the card's own form again");
+            yield return TapBarMedia();
+            Assert.AreEqual(PagePlace.World, Mount.Place, "it opens where the visitor last had it (place.last, MD-670)");
+            yield return Tap(Card.Sheet.Flow.Where);
+        }
+
+        // MD-248/268/451 (GridScaleRule), measured by a real finger on the handle: 440 = 3 columns with the big tile 2 x 2 (md-02), 300 =
+        // 4 (ly_dock_300), 260 = layout C (md-28: 74 pt tiles, the strip's words and one filter button); sideways = layout C
+        [UnityTest]
+        public IEnumerator TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways()
+        {
+            yield return WithTheMockupKinds(6);
+            yield return OpenInDock();
+            var table = new System.Text.StringBuilder();
+            yield return HandleTo(440f);
+            table.Append("440 -> " + Page.Layout + " " + Page.Columns + "; ");
+            Assert.AreEqual(440f, Mount.Dock.Motion.TargetHeight, 2f, "the finger holds the dock at 440");
+            Assert.AreEqual((GridLayout.Grid, 3), (Page.Layout, Page.Columns), "440: 3 columns (md-02)");
+            var big = Page.Tiles[0].Root.worldBound;
+            var small = Page.Tiles[1].Root.worldBound;
+            float gap = CardTestInput.TokenPx("--ts-space-2");
+            Assert.AreEqual(TileShape.Big, Page.Tiles[0].TileShape);
+            Assert.AreEqual(2f * small.width + gap, big.width, 1.5f, "the big tile 2 columns wide");
+            Assert.AreEqual(2f * small.height + gap, big.height, 1.5f, "...and 2 rows tall");
+            Assert.AreEqual(GalleryTileRule.LaneAspect, small.height / small.width, 0.02f, "md-02's 6:5 tiles");
+            Assert.IsTrue(Page.Tiles.All(t => t.Root.ClassListContains(MediaTileView.Block + "--mark")), "marks only in the dock");
+            yield return Lift();
+            yield return HandleTo(300f);
+            table.Append("300 -> " + Page.Layout + " " + Page.Columns + "; ");
+            Assert.AreEqual((GridLayout.Grid, 4), (Page.Layout, Page.Columns), "300: 4 columns");
+            yield return Lift();
+            yield return HandleTo(260f);
+            table.Append("260 -> " + Page.Layout + "; ");
+            Assert.AreEqual(GridLayout.Strip, Page.Layout, "260: layout C (md-28)");
+            Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "the strip's head on the head row");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 6).Replace("\u25cf ", ""), Page.StripLead.text + Page.StripRest.text,
+                "13 media . (dot) 6 on the wall (MD-388)");
+            Assert.AreEqual(DisplayStyle.Flex, Page.Strip.resolvedStyle.display);
+            Assert.AreEqual(DisplayStyle.None, Page.Grid.resolvedStyle.display);
+            var tile = Page.Tiles[0].Root.worldBound;
+            var strip = System.Text.RegularExpressions.Regex.Match(File.ReadAllText("Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"), @"--md-strip-tile:\s*([0-9.]+)px");
+            Assert.IsTrue(strip.Success, "--md-strip-tile in MediaPageTokens.uss");
+            Assert.AreEqual(float.Parse(strip.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), tile.width, 0.6f, "74 pt tiles");
+            Assert.AreEqual(tile.width, tile.height, 0.6f);
+            Assert.Greater(Page.Tiles.Last().Root.worldBound.xMax, Page.Strip.worldBound.xMax, "one row scrolling sideways, cut at the right");
+            yield return Lift();
+            Debug.Log("[U-MD4b p2] GridScaleRule measured: " + table + "Half " + Mount.Dock.Motion.Stops.Half + " Full " + Mount.Dock.Motion.Stops.Full);
+            using (new CardTestInput.FixedGameViewSize(844, 390))
+            {
+                yield return CardTestInput.Settle(0.8f);
+                Mount.Dock.SetStop("half");
+                yield return CardTestInput.Settle(0.6f);
+                Assert.AreEqual(GridLayout.Strip, Page.Layout, "sideways: layout C (MD-248)");
+            }
+        }
+
+        // Layout C's one button: the dock rises to its half with the panel open; a period there filters and moves the wall's clock (MD-51)
+        [UnityTest]
+        public IEnumerator TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock()
+        {
+            yield return OpenInDock();
+            yield return HandleTo(220f);
+            yield return Lift();
+            Assume.That(Page.Layout, Is.EqualTo(GridLayout.Strip), "precondition: the dock low");
+            yield return Tap(Page.StripFilter);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.AreEqual(Mount.Dock.Motion.Stops.Half, Mount.Dock.Motion.TargetHeight, 1f, "the dock rose to its half");
+            Assert.IsTrue(Page.FiltersOpen, "with the panel open");
+            Assert.AreSame(Page.Panel, Page.Filters.Root.parent);
+            double before = Clock.ValueOf(Clock.Rule.YearsId);
+            var points = Page.Filters.Points.ToList();
+            int at = points.FindIndex(st => TimeRule.StopIndex(Clock.Rule.YearsAxis, st.id) != (int)before);
+            Assume.That(at, Is.GreaterThanOrEqualTo(0));
+            Page.Scroll.ScrollTo(Page.Filters.Rows.PeriodDots[at]);
+            yield return CardTestInput.Settle(0.3f);
+            yield return Tap(Page.Filters.Rows.PeriodDots[at]);
+            double after = Clock.ValueOf(Clock.Rule.YearsId);
+            Debug.Log("[U-MD4b p2] period tap in the dock: years " + before + " -> " + after);
+            Assert.AreNotEqual(before, after, "a period tap in the dock moves the wall's clock (MD-51)");
+            Assert.IsNotNull(Media.State.Filter.Period, "and filters");
+        }
+
+        // MD-280: after a pinch the dock's height no longer changes the columns; low (< 280) is still layout C
+        [UnityTest]
+        public IEnumerator APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip()
+        {
+            try
+            {
+                yield return OpenInDock();
+                yield return HandleTo(300f);
+                yield return Lift();
+                Assume.That((Page.Layout, Page.Columns), Is.EqualTo((GridLayout.Grid, 4)));
+                Page.Pinch.Begin();
+                Page.Pinch.Spread(2f);
+                Page.Pinch.End();
+                yield return CardTestInput.Settle(0.4f);
+                Assert.AreEqual(2, Page.Columns, "the pinch: 2 columns");
+                yield return HandleTo(340f);
+                Assert.AreEqual(2, Page.Columns, "a new height keeps the pinched columns");
+                yield return Lift();
+                yield return HandleTo(250f);
+                Assert.AreEqual(GridLayout.Strip, Page.Layout, "under 280: still the strip");
+                yield return Lift();
+                yield return HandleTo(320f);
+                Assert.AreEqual((GridLayout.Grid, 2), (Page.Layout, Page.Columns), "back up: the pinched 2");
+                yield return Lift();
+            }
+            finally
+            {
+                Media.State.Columns = 0;
+                Media.State.ColumnsPinned = false;
+            }
+        }
+
+        // The dock held at `pt` for a print (the rest's own height comes from a release; a print holds it where md-02/md-28 stand)
+        private IEnumerator HoldAt(float pt)
+        {
+            Mount.Dock.Motion.ApplyHeight(pt);
+            yield return CardTestInput.Settle(0.6f);
+        }
+
+        // md-02 (440), md-10 (the head), the 300 dock (4 columns), md-28 (260 and sideways) in the four looks; Timeline in the dock
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Dock([Values("pl", "pd", "yl", "yd")] string look)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme(look[0] == 'p' ? "premium" : "playful");
+                ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
+                yield return WithTheMockupKinds(6);
+                yield return OpenInDock();
+                Debug.Log("[U-MD4b p2] opened " + look + ": " + Measures());
+                yield return Print("dock_open_" + look);
+                foreach (float pt in new[] { 440f, 300f, 260f })
+                {
+                    yield return HoldAt(pt);
+                    Debug.Log("[U-MD4b p2] " + pt + " " + look + ": " + Measures());
+                    yield return Print("dock_" + pt + "_" + look);
+                }
+                yield return HoldAt(440f);
+                yield return Tap(Page.Views.Items[1]);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("dock_timeline_" + look);
+                yield return Tap(Page.Views.Items[0]);
+            }
+            if (look != "pl") yield break;
+            using (new CardTestInput.FixedGameViewSize(844, 390))
+            {
+                yield return CardTestInput.Settle(0.8f);
+                Mount.Dock.Motion.ApplyHeight(Mount.Dock.Motion.Stops.Half);
+                yield return CardTestInput.Settle(0.6f);
+                Debug.Log("[U-MD4b p2] landscape: " + Measures());
+                yield return Print("dock_landscape_pl");
+            }
         }
 
         private IEnumerator Print(string id)

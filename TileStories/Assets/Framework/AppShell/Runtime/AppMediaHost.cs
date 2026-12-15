@@ -37,7 +37,7 @@ namespace TileStories.AppShell
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
             if (card == null) return new Both(link, page);
             return new Both(link, new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper)));
+                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main)));
         }
 
         private sealed class Both : IDisposable
@@ -304,6 +304,11 @@ namespace TileStories.AppShell
     // an item over it keeps it under the item page (MediaPageMount covers the card), Back finds it as it was; a stack with no gallery
     // level, or closed, takes it away. The page loads over the card's media. A gallery that lives in the card (MD-677: the bar's Media,
     // «Explore all») closes when the card moves (its ⌄) or closes.
+    // Its place (MD-226/402/670, U-MD4b part 2): the card's disc (Flow.WhereIntercept) toggles Screen || Wall through PagePlaceRule while
+    // the gallery shows; the World place = the card's page over the wall (ShowPage overWall: its head and bar stay, at Full) and the same
+    // page moved into a dock (TsSheet) there at the Media family's height; the wall is reachable while the main screen shows it
+    // (`wallShown`, the camera or the Editor's demo wall). The place the visitor last used is kept for the session (place.last; saved by
+    // the prefs block, MD-654).
     public sealed class MediaGalleryMount : IDisposable
     {
         private readonly MediaService _media;
@@ -311,17 +316,26 @@ namespace TileStories.AppShell
         private readonly Func<TimeRule> _time;
         private readonly Func<TimeState> _clock;
         private readonly Func<TimeSweepRunner> _sweeper;
+        private readonly Func<bool> _wallShown;
         private PoiCardSheetView _hooked;
+        private PagePlace _last = PagePlaceRule.Default;
 
         public MediaGalleryPage Page { get; private set; }
+        public PagePlace Place { get; private set; } = PagePlaceRule.Default;
+        // The World place's dock (built on the first use, kept for the mount's life)
+        public TsSheet Dock { get; private set; }
         // The mount now (one per app; tests read its page)
         public static MediaGalleryMount Current { get; private set; }
 
         public static void ResetStaticState() => Current = null;
+        // A new visit: the place forgotten (place.last lives for the session only, MD-402)
+        public void ForgetLast() => _last = PagePlaceRule.Default;
 
-        public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null)
+        public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null,
+            Func<bool> wallShown = null)
         {
             _media = media;
+            _wallShown = wallShown ?? (() => false);
             _card = card;
             _time = time;
             _clock = clock;
@@ -353,6 +367,7 @@ namespace TileStories.AppShell
             {
                 _hooked.Flow.Moved -= CardMoved;
                 _hooked.CloseRequested -= CardClosed;
+                if (_hooked.Flow.WhereIntercept == TakeWhere) _hooked.Flow.WhereIntercept = null;
             }
             Shut();
             if (Current == this) Current = null;
@@ -371,15 +386,55 @@ namespace TileStories.AppShell
             }
             Page = new MediaGalleryPage(_media, _card.Media, _time, _clock, _sweeper);
             Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId);
-            sheet.PageSlot.Add(Page.Root);
-            sheet.ShowPage(true, BuiltInFamilies.Media);
+            sheet.Flow.WhereIntercept = TakeWhere;
+            Put(PagePlaceRule.Open(_last, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown()));
+        }
+
+        // The card's disc while the gallery shows: the other place when it can be reached (PagePlaceRule); else the card's own move
+        private bool TakeWhere()
+        {
+            var sheet = _card?.Sheet;
+            if (Page == null || sheet == null) return false;
+            var to = PagePlaceRule.Toggle(Place, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown());
+            if (to == Place) return false;
+            _last = to;
+            Put(to);
+            return true;
+        }
+
+        // The page in `place`: the card's slot over the blocks, or the dock in the card's page over the wall
+        private void Put(PagePlace place)
+        {
+            var sheet = _card.Sheet;
+            Place = place;
+            if (place == PagePlace.World)
+            {
+                if (Dock == null) Dock = new TsSheet(true) { name = "md-gallery-dock", BlockCm = _ => _card.Sheet?.DockCmOfFamily(BuiltInFamilies.Media) ?? -1f };
+                sheet.PageSlot.Add(Dock);
+                Page.PlaceIn(Dock);
+                _card.GoTo(CardFlowRule.Place.Full);
+                sheet.ShowPage(true, BuiltInFamilies.Media, true);
+                Dock.Open(BuiltInFamilies.Media);
+            }
+            else
+            {
+                Page.PlaceIn(null);
+                Dock?.RemoveFromHierarchy();
+                sheet.PageSlot.Add(Page.Root);
+                sheet.ShowPage(true, BuiltInFamilies.Media);
+            }
+            if (DevLog.IsOn(LogDomain.Card)) DevLog.Detail(LogDomain.Card, "[Media] the gallery's place: " + place + " (last " + _last + ")");
         }
 
         private void Shut()
         {
             if (Page == null) return;
+            Page.PlaceIn(null);
             Page.Dispose();
             Page = null;
+            Dock?.RemoveFromHierarchy();
+            Place = PagePlaceRule.Default;
+            if (_hooked != null && _hooked.Flow.WhereIntercept == TakeWhere) _hooked.Flow.WhereIntercept = null;
             _card?.Sheet?.ShowPage(false);
         }
     }
