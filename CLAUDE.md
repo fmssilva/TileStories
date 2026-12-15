@@ -14,3 +14,4 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 5. Git: `git commit -m "..." -- <paths>`, never `add -A`; never push unless asked; Unity open → never checkout (`git update-ref`).
 6. Never print, paste, log or commit a key. Never switch off a tool's safety check.
 7. Look reference = the decision doc + its approved mockup prints, never the Lab. Unity skin = the mockup: side-by-side sheet + diff list; no look adaptation; can't match → stop, ask (`visual-check` §1).
+8. A look defect is fixed at its App-tab owner (token, kit component, kind), never in the domain page that showed it; a missing element is added to the kit first. Look values are picked from Unity option sheets on the App tab's demo pages.
