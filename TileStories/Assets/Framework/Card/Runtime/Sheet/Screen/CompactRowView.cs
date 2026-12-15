@@ -19,7 +19,7 @@ namespace TileStories.Card
         public VisualElement Icon { get; }
         public Label Words { get; }
         public Label Meta { get; }
-        public CardIcons.VectorGlyph Chevron { get; }
+        public TsChevron Chevron { get; }
         // Shown only while the row is open: the block in the full view over the card
         public Button FullView { get; }
 
@@ -52,9 +52,8 @@ namespace TileStories.Card
             Meta.AddToClassList("card-compact__meta");
             texts.Add(Words);
             texts.Add(Meta);
-            Chevron = CardIcons.CreateVector(CardIcons.Shape.Chevron);
+            Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary) { Passive = true };
             Chevron.AddToClassList("card-compact__chevron");
-            Chevron.pickingMode = PickingMode.Ignore;
             Toggle.Add(Icon);
             Toggle.Add(texts);
             Toggle.Add(Chevron);
@@ -94,6 +93,7 @@ namespace TileStories.Card
         {
             IsExpanded = expanded;
             Root.EnableInClassList(ExpandedClass, expanded);
+            Chevron.Direction = expanded ? TsChevron.Up : TsChevron.Down;
             FullView.style.display = expanded && _offersFullView ? DisplayStyle.Flex : DisplayStyle.None;
             string action = expanded ? _close : _open;
             Toggle.tooltip = action.Length > 0 ? action + " - " + Words.text : Words.text;

@@ -1139,6 +1139,7 @@
     --ts-navbar-disc-raised: 48;
     --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
     --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
+    --ts-font-body-medium: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset");
     --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
     --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset");
     --ts-font-numerals: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
@@ -3159,4 +3160,8 @@
 .ts-app.ts-theme-default .ts-type--stat,
 .ts-app.ts-theme-default .ts-type--ornament {
     -unity-font-definition: var(--ts-font-display);
+}
+
+.ts-app.ts-theme-default .ts-type--medium {
+    -unity-font-definition: var(--ts-font-body-medium);
 }

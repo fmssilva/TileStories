@@ -121,10 +121,12 @@ namespace TileStories.Tests
                 {
                     b.State = s;
                     b.Selected = s == AvatarState.Talk;
-                    Assert.IsTrue(b.ClassListContains(TsAvatarButton.Block + "--cta"), look + ", " + place + ", " + s + ": the CTA light's class");
+                    bool lit = s != AvatarState.Normal;
+                    Assert.AreEqual(lit, b.ClassListContains(TsAvatarButton.Block + "--cta"), look + ", " + place + ", " + s + ": the CTA light's class (Normal: none, AT-91)");
                     Assert.IsTrue(b.ClassListContains(TsAvatarButton.Block + "--selected") == b.Selected, look + ", " + s + ": Selected as set");
-                    Assert.AreEqual(DisplayStyle.Flex, b.Halo.resolvedStyle.display, look + ", " + s + ": the halo shows");
+                    Assert.AreEqual(lit ? DisplayStyle.Flex : DisplayStyle.None, b.Halo.style.display.value, look + ", " + s + ": the halo shows only when lit");
                 }
+                b.State = AvatarState.Cta;
             }
             yield return null;
             yield return null;

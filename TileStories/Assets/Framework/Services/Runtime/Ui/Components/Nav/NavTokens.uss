@@ -15,7 +15,7 @@
     --ts-navbar-disc-icon-raised: 20px;
     --ts-navbar-disc-icon-filled: 18px;
     --ts-navbar-label-text: 14px;
-    --ts-navbar-stroke: 1.4px;
+    --ts-navbar-stroke: 1.8px;
     --ts-navbar-stroke-bold: 2.6px;
     --ts-navbar-disc-stroke: 2px;
     /* the Sub-row's row (OT-104, OT-113): the chevron's lift, its centre on the long line (its 44 touch box: half up, less the line's half) */
@@ -26,4 +26,10 @@
     /* the kinds close together (OT-117): the gap between them and their side padding */
     --ts-subrow-kind-gap: 2px;
     --ts-subrow-kind-side: 6px;
+    --ts-subrow-head-halo-room: 16px;
+    --ts-subrow-head-halo-pull: -8px;
+}
+
+.ts-style-balloons .ts-navbar {
+    --ts-navbar-cradle-gap: 7;
 }

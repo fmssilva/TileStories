@@ -14,8 +14,8 @@ namespace TileStories.Card
     public sealed class FamilyPagerNavView : INavElementView
     {
         public VisualElement Root { get; }
-        public Button Previous { get; }
-        public Button Next { get; }
+        public Button Previous => _previous.Button;
+        public Button Next => _next.Button;
         public VisualElement Icon { get; }
         public Label Words { get; }
         public Label Position { get; }
@@ -26,6 +26,7 @@ namespace TileStories.Card
         public VisualElement NameRow { get; }
 
         private readonly NavTint _tint;
+        private readonly TsChevron _previous, _next;
         private NavController _nav;
         private CardNavModel _model;
         private CardStrings _strings;
@@ -34,7 +35,7 @@ namespace TileStories.Card
         {
             Root = new VisualElement { name = "nav-family-pager" };
             Root.AddToClassList("nav-pager");
-            Previous = Chevron("nav-pager-previous", "nav-pager__chevron--previous", -1);
+            _previous = Chevron("nav-pager-previous", TsChevron.Left, -1);
             var middle = new VisualElement { pickingMode = PickingMode.Ignore };
             middle.AddToClassList("nav-pager__middle");
             NameRow = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -50,10 +51,10 @@ namespace TileStories.Card
             Position.AddToClassList("nav-pager__position");
             middle.Add(NameRow);
             middle.Add(Position);
-            Next = Chevron("nav-pager-next", "nav-pager__chevron--next", +1);
-            Root.Add(Previous);
+            _next = Chevron("nav-pager-next", TsChevron.Right, +1);
+            Root.Add(_previous);
             Root.Add(middle);
-            Root.Add(Next);
+            Root.Add(_next);
             _tint = new NavTint(Root);
         }
 
@@ -91,8 +92,8 @@ namespace TileStories.Card
             {
                 Words.text = "";
                 Position.text = "";
-                Previous.style.visibility = Visibility.Hidden;
-                Next.style.visibility = Visibility.Hidden;
+                _previous.style.visibility = Visibility.Hidden;
+                _next.style.visibility = Visibility.Hidden;
                 return;
             }
             var section = _model.Sections[CurrentIndex];
@@ -105,24 +106,20 @@ namespace TileStories.Card
             string format = _strings?.Get(CardStrings.Keys.NavPagerPosition) ?? "";
             Position.text = string.Format(CultureInfo.InvariantCulture, format, CurrentIndex + 1, count);
             // - hidden, not removed: each chevron keeps its side, so the name never shifts at the first or last section
-            Previous.style.visibility = CurrentIndex > 0 ? Visibility.Visible : Visibility.Hidden;
-            Next.style.visibility = CurrentIndex < count - 1 ? Visibility.Visible : Visibility.Hidden;
+            _previous.style.visibility = CurrentIndex > 0 ? Visibility.Visible : Visibility.Hidden;
+            _next.style.visibility = CurrentIndex < count - 1 ? Visibility.Visible : Visibility.Hidden;
         }
 
-        // A chevron button (a whole touch target) that moves `step` sections from the one named
-        private Button Chevron(string name, string sideClass, int step)
+        // A chevron (the App tab's Secondary, a whole touch target) that moves `step` sections from the one named
+        private TsChevron Chevron(string name, string direction, int step)
         {
-            var button = new Button(() =>
+            var chevron = new TsChevron(direction, TsChevron.Secondary, () =>
             {
                 if (_nav != null && CurrentIndex >= 0) _nav.JumpTo(CurrentIndex + step, BuiltInNavElements.FamilyPager);
-            }) { name = name };
-            button.AddToClassList("nav-pager__chevron");
-            button.AddToClassList(sideClass);
-            var glyph = CardIcons.CreateVector(CardIcons.Shape.Chevron);
-            glyph.pickingMode = PickingMode.Ignore;
-            glyph.AddToClassList("nav-pager__glyph");
-            button.Add(glyph);
-            return button;
+            });
+            chevron.Button.name = name;
+            chevron.AddToClassList("nav-pager__chevron");
+            return chevron;
         }
     }
 }

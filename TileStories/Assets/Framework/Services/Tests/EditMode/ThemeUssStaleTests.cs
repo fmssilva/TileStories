@@ -118,6 +118,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(type.fontLibrary, "precondition: the default theme names its font library");
             string body = AssetDatabase.GetAssetPath(type.fontLibrary.GetUiFont(type.bodyFont));
             string display = AssetDatabase.GetAssetPath(type.fontLibrary.GetUiFont(type.displayFont));
+            string medium = AssetDatabase.GetAssetPath(type.fontLibrary.GetUiFont(type.bodyMediumFont));
             StringAssert.EndsWith(" UITK.asset", body, "precondition: the body key has its UI Toolkit asset");
             StringAssert.EndsWith(" UITK.asset", display, "precondition: the display key has its UI Toolkit asset");
 
@@ -134,17 +135,21 @@ namespace TileStories.Tests
             {
                 "    --ts-font-body: url(\"/" + body + "\");",
                 "    --ts-font-body-halo: url(\"/" + Halo(body) + "\");",
+                "    --ts-font-body-medium: url(\"/" + medium + "\");",
                 "    --ts-font-display: url(\"/" + display + "\");",
                 "    --ts-font-display-halo: url(\"/" + Halo(display) + "\");",
                 "    --ts-font-numerals: url(\"/" + display + "\");",
                 "    -unity-font-definition: var(--ts-font-body);",
                 "}",
-            }, lines.Skip(font).Take(7).ToList(), "the root rule: both faces and their halo twins as tokens, the body face as every text's font");
+            }, lines.Skip(font).Take(8).ToList(), "the root rule: both faces and their halo twins as tokens, the body's 500 cut (AT-87), the body face as every text's font");
 
-            var displayed = lines.Where(l => l.StartsWith(root + " .")).Select(l => l.Substring(root.Length + 1).TrimEnd(',', ' ', '{')).ToList();
+            var displayed = lines.Where(l => l.StartsWith(root + " .") && l != root + " ." + GeneratedSheetSpec.MediumClass + " {").Select(l => l.Substring(root.Length + 1).TrimEnd(',', ' ', '{')).ToList();
             CollectionAssert.AreEqual(type.displaySelectors, displayed, "the display rule lists exactly the asset's selectors, in order");
             Assert.Greater(displayed.Count, 5, "precondition: titles, headings and menu headers speak in the display face");
             Assert.AreEqual(1, lines.Count(l => l == "    -unity-font-definition: var(--ts-font-display);"), "one display rule");
+            int mediumRule = lines.IndexOf(root + " ." + GeneratedSheetSpec.MediumClass + " {");
+            Assert.Greater(mediumRule, 0, "the Medium role's rule (AT-87)");
+            Assert.AreEqual("    -unity-font-definition: var(" + GeneratedSheetSpec.BodyMediumFontToken + ");", lines[mediumRule + 1], "its parts speak in the body's 500 cut");
         }
 
         // A markers-only key (a TMP asset, no UI Toolkit face) cannot be a type role: given to a label it would blank it silently (R8 S2);

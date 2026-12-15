@@ -303,6 +303,7 @@ namespace TileStories.Services
             button.Add(icon);
             var label = new Label { pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__label");
+            label.AddToClassList(GeneratedSheetSpec.MediumClass);
             button.Add(label);
             return new Item(index, button, icon, label);
         }
@@ -377,13 +378,18 @@ namespace TileStories.Services
             Blur.SoftColour = chosenColour;
             Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
             _icons.Tint(DiscIcon, discInk);
-            // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face
+            // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face in its group colour (AT-92)
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
             // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen); a look whose face is too light for that gold
             //   darkens it in --ts-navbar-cta-ink (Premium light: 3:1 on the cream face)
             Color gold = Colour("--ts-navbar-cta-ink");
             if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
-            _icons.Tint(HiIcon, HighlightChosen ? Colour("--ts-on-accent") : gold);
+            var hiLook = HighlightIndex >= 0 && HighlightIndex < _looks.Count ? _looks[HighlightIndex] : default;
+            string hiFace = HighlightChosen ? hiLook.ChosenToken : null;
+            HiFace.style.backgroundColor = hiFace != null && !playful ? Colour(hiFace) : new StyleColor(StyleKeyword.Null);
+            var hiFrame = HiFace.Q<TsRoughFrame>();
+            if (hiFrame != null) hiFrame.FaceOverride = hiFace != null && playful ? Colour(hiFace) : null;
+            _icons.Tint(HiIcon, HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold);
             var wash = chosenColour;
             wash.a = overImage ? 0.2f : 0.12f;
             Pill.style.backgroundColor = wash;
@@ -469,7 +475,7 @@ namespace TileStories.Services
                 Disc.style.left = (raised ? bellX : Centre) - DiscSize * 0.5f;
                 if (raised)
                 {
-                    float discTop = NavBarShapeRule.DiscTop(Room, NavBarShapeRule.BellHeight(RaisedDiscRadius));
+                    float discTop = NavBarShapeRule.DiscTop(Room, NavBarShapeRule.BellHeight(RaisedDiscRadius)) + NavBarShapeRule.Sink(look.Depth, RaisedDiscRadius);
                     Disc.style.top = look.AtBottom ? discTop : Room + BarHeight - discTop - DiscSize;
                 }
                 else
@@ -518,7 +524,8 @@ namespace TileStories.Services
             Hi.style.left = centre - HiSize * 0.5f;
             // - NB-55: at rest a third of it over the bar's top (its centre a sixth below the edge); chosen too, centred on the edge (its bell)
             float over = HighlightChosen ? 0.5f : HiOver;
-            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * over : BarHeight - HiSize * (1f - over);
+            float sink = HighlightChosen ? NavBarShapeRule.Sink(Shown.Depth, HiSize * 0.5f) : 0f;
+            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * over + sink : BarHeight - HiSize * (1f - over) - sink;
             else
             {
                 var button = _items[HighlightIndex].Button.layout;

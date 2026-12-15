@@ -824,14 +824,7 @@
 
 .card-compact__chevron {
     flex-shrink: 0;
-    width: var(--ts-icon-size);
-    height: var(--ts-icon-size);
     margin: 0 0 0 var(--ts-space-3);
-    color: var(--ts-ink-2);
-}
-
-.card-compact--expanded .card-compact__chevron {
-    rotate: 180deg;
 }
 
 .card-compact__full-view {

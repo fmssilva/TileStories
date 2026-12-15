@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // What the guide is doing, as the Avatar button shows it (DC-64): offering to start (Cta), talking, paused, listening, thinking
+    // What the guide is doing, as the Avatar button shows it (DC-64): offering to start (Cta), talking, paused, listening, thinking; or
+    // nothing to offer (Normal, AT-91: the r13 board's plain face with the sparkles badge, no CTA light)
     public enum AvatarState
     {
         Cta,
@@ -11,6 +12,7 @@ namespace TileStories.Services
         Pause,
         Listen,
         Think,
+        Normal,
     }
 
     // The App tab's Avatar button (1.2.4; DC-57, DC-64, DC-76, DC-83; the dc3 board s01_board_av): the badge says what a tap does (start or
@@ -34,15 +36,17 @@ namespace TileStories.Services
 
         // The badge's icon (a UiIcons key): what a tap does
         public static string Icon(AvatarState state) =>
-            state == AvatarState.Talk ? "pause" : state == AvatarState.Listen || state == AvatarState.Think ? "stop" : "play";
+            state == AvatarState.Normal ? OutIcon : state == AvatarState.Talk ? "pause" : state == AvatarState.Listen || state == AvatarState.Think ? "stop" : "play";
 
         // The words a screen reader says and the tooltip shows (an interface word key)
         public static string Word(AvatarState state) =>
-            state == AvatarState.Talk ? "gcap_pause" : state == AvatarState.Pause ? "gcap_resume"
+            state == AvatarState.Normal ? "gb_label" : state == AvatarState.Talk ? "gcap_pause" : state == AvatarState.Pause ? "gcap_resume"
             : state == AvatarState.Listen || state == AvatarState.Think ? "guide_ask_stop" : "guide_start";
 
         // Listening wears the accent badge (the visitor's turn); every other state the CTA gold
         public static bool BadgeOnAccent(AvatarState state) => state == AvatarState.Listen;
+
+        public static bool Lit(AvatarState state) => state != AvatarState.Normal;
 
         // The tour's time ring: while it talks or is paused
         public static bool ShowsProgress(AvatarState state) => state == AvatarState.Talk || state == AvatarState.Pause;

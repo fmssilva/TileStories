@@ -22,7 +22,7 @@ namespace TileStories.Services
         public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
         public bool Volume, OpenBottom, Stitch;
-        // The shine stays in its corner (a wide bar whose first item sits under the long stroke: --hand-shine "corner")
+        // The shine stays in its corner (a wide bar whose first item sits under the long stroke: --hand-shine "corner"; a circle: a thin arc near its rim, AT-90)
         public bool ShineCorner;
         public HandTail Tail;
         public double[] Edge;
@@ -155,15 +155,26 @@ namespace TileStories.Services
                     outp.Add(At(t));
                 }
             }
-            void Arc(double cx, double cy, double a0)
+            void Arc(double cx, double cy, double a0, char side)
             {
                 int n = (int)Math.Max(2, Round(r * Math.PI / 2 / step));
-                for (int i = 0; i < n; i++) { double a = a0 + Math.PI / 2 * i / n; outp.Add(new P(cx + r * Math.Cos(a), cy + r * Math.Sin(a))); }
+                bool dips = edge != null && side == edge.EdgeSide;
+                for (int i = 0; i < n; i++)
+                {
+                    double a = a0 + Math.PI / 2 * i / n;
+                    var p = new P(cx + r * Math.Cos(a), cy + r * Math.Sin(a));
+                    if (dips)
+                    {
+                        double dip = Math.Max(0, edge.EdgeAt(p.X));
+                        p.Y = side == 'b' ? Math.Min(p.Y, y + h - dip) : Math.Max(p.Y, y + dip);
+                    }
+                    outp.Add(p);
+                }
             }
-            Edge(x + r, y, x + w - r, y, 't'); Arc(x + w - r, y + r, -Math.PI / 2);
-            Edge(x + w, y + r, x + w, y + h - r, 'r'); Arc(x + w - r, y + h - r, 0);
-            Edge(x + w - r, y + h, x + r, y + h, 'b'); Arc(x + r, y + h - r, Math.PI / 2);
-            Edge(x, y + h - r, x, y + r, 'l'); Arc(x + r, y + r, Math.PI);
+            Edge(x + r, y, x + w - r, y, 't'); Arc(x + w - r, y + r, -Math.PI / 2, 't');
+            Edge(x + w, y + r, x + w, y + h - r, 'r'); Arc(x + w - r, y + h - r, 0, 'b');
+            Edge(x + w - r, y + h, x + r, y + h, 'b'); Arc(x + r, y + h - r, Math.PI / 2, 'b');
+            Edge(x, y + h - r, x, y + r, 'l'); Arc(x + r, y + r, Math.PI, 't');
             return outp;
         }
 
@@ -442,8 +453,9 @@ namespace TileStories.Services
             {
                 // - the balloon's shine on its body (above the knot)
                 if (s.Shape == HandShapeKind.Balloon) h = (h - BalloonKnotH(h)) / 1.05;
-                double rx = w / 2 * 0.64, ry = h / 2 * 0.64, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
+                double k = s.ShineCorner ? 0.8 : 0.64, rx = w / 2 * k, ry = h / 2 * k, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
                 for (int i = 0; i <= 12; i++) { double a = a0 + (a1 - a0) * i / 12; pts.Add(new[] { w / 2 + rx * Math.Cos(a), h / 2 + ry * Math.Sin(a) }); }
+                if (s.ShineCorner) wm = Math.Max(1.6, s.Lw * 0.6);
             }
             else
             {

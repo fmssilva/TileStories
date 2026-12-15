@@ -176,6 +176,9 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-weight: "bold";
+    /* AT-84, AT-90: the balloon keeps the bar's line ink (no contrast swap) and the AT2 print's shine */
+    --hand-ink-swap: "off";
+    --hand-shine: "corner";
 }
 
 /* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */
@@ -294,6 +297,8 @@
    over their words: plain, the chosen ringed in accent with its check (the disc's dot), the CTA lit gold at its own size */
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row { padding: 0; background-color: var(--ts-clear); }
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule, .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { display: none; }
+.ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-subrow-head-halo-room); }
+.ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); }
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
 .ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; background-color: var(--ts-clear); }
 .ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-tonal); }

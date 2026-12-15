@@ -323,4 +323,6 @@
 .ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-pal-glass-stone-950); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge { background-color: var(--ts-accent); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-on-accent); }
+.ts-avbtn--normal > .ts-avbtn__badge { background-color: var(--ts-panel); }
+.ts-avbtn--normal > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-ink); }
 .ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: 0.96 0.96; }

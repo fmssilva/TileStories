@@ -66,6 +66,7 @@ namespace TileStories.Editor
                 text.Append("}\n");
             }
             AppendDisplaySelectors(text, theme, root);
+            AppendMediumRole(text, theme, root);
             return text.ToString();
         }
 
@@ -131,6 +132,15 @@ namespace TileStories.Editor
                 text.Append(root).Append(' ').Append(selector).Append(i < type.displaySelectors.Count - 1 ? ",\n" : " {\n");
             }
             text.Append("    -unity-font-definition: var(--ts-font-display);\n");
+            text.Append("}\n");
+        }
+
+        private static void AppendMediumRole(StringBuilder text, ThemeAsset theme, string root)
+        {
+            var type = theme.Type;
+            if (type == null || type.fontLibrary == null || string.IsNullOrEmpty(type.bodyMediumFont) || type.fontLibrary.GetUiFont(type.bodyMediumFont) == null) return;
+            text.Append('\n').Append(root).Append(" .").Append(GeneratedSheetSpec.MediumClass).Append(" {\n");
+            text.Append("    -unity-font-definition: var(").Append(GeneratedSheetSpec.BodyMediumFontToken).Append(");\n");
             text.Append("}\n");
         }
 

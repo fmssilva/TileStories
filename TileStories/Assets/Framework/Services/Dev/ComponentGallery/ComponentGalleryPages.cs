@@ -582,7 +582,7 @@ namespace TileStories.DevTools
             }
             return new[]
             {
-                new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Talk, k >= 2)),
+                new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Normal, k >= 2)),
                 new TsText("Icon button", "caption"), Line(k => new TsIconButton("heart", "glass") { Form = ButtonStateRule.FormChecked, Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Bar item: Normal, CTA, Selected; then CTA + Selected", "caption"), BoardBar(1, 2), BoardBar(0, 0),
                 new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal", "m") { Cta = k % 2 == 1, Selected = k >= 2 }),
@@ -600,12 +600,12 @@ namespace TileStories.DevTools
         private static VisualElement BoardBar(int lit, int chosen)
         {
             var bar = new TsNavBar();
-            const string accent = "--ts-accent";
+            const string about = "--ts-family-about";
             int count = lit == chosen ? 1 : 3;
             var items = new List<TsNavBar.ItemLook>();
             for (int i = 0; i < count; i++)
-                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = "info", SelectedIcon = "info", IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
-                    ChosenToken = accent, DiscInkToken = NavBarLookRule.InkOn(accent) });
+                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = "info", SelectedIcon = "info", IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, about),
+                    ChosenToken = about, DiscInkToken = NavBarLookRule.InkOn(about) });
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
@@ -624,6 +624,7 @@ namespace TileStories.DevTools
         {
             var page = Page();
             var states = Row(
+                Labeled("Normal", Avatar("m", AvatarState.Normal)),
                 Labeled("CTA", Avatar("m", AvatarState.Cta)),
                 Labeled("Talking", Avatar("m", AvatarState.Talk, level: 1f)),
                 Labeled("Paused", Avatar("m", AvatarState.Pause)),

@@ -167,7 +167,8 @@ namespace TileStories.Editor.Tests
                 foreach (int g in new[] { 0, 2 })
                 {
                     float rise = NavBarShapeRule.EdgeRise(depth, Disc, gap), crest = NavBarShapeRule.CrestRadius(rise, Disc, gap);
-                    Assert.AreEqual(depth >= 0f ? depth * Disc : depth * (Disc + gap), rise, 1e-4f, "depth " + depth + ": the rise");
+                    Assert.AreEqual(depth >= 0f ? depth * Disc : depth * (Disc + gap) + depth * NavBarShapeRule.CradleSink * Disc, rise, 1e-4f,
+                        "depth " + depth + ": the rise (NB-101: a cradle sinks CradleSink of the radius with its disc)");
                     float bx = NavBarShapeRule.BumpX(GroupCentre(g), W, Disc);
                     var path = NavBarShapeRule.Path(W, H, Room, Corner, rise, Half, bx, crest);
                     string at = $"depth {depth}, group {g}";
@@ -202,15 +203,16 @@ namespace TileStories.Editor.Tests
                     }
                     if (depth == -1f)
                     {
-                        // - the disc's centre sits on the flat edge whatever the depth: the trough is concentric with it, `gap` out
-                        var centre = new Vector2(bx, Room);
+                        // - the disc's centre sinks CradleSink of its radius under the flat edge (NB-101): the trough is concentric with it, `gap` out
+                        var centre = new Vector2(bx, Room + NavBarShapeRule.Sink(depth, Disc));
+                        Assert.AreEqual(NavBarShapeRule.CradleSink * Disc, centre.y - Room, 1e-4f, "NB-101: the disc sinks 0.09 of its radius");
                         float leave = NavBarShapeRule.LeaveAngle(-rise, crest);
                         int onArc = 0;
                         foreach (var p in edge.Where(p => p.y > Room + 1e-3f))
                         {
                             float d = Vector2.Distance(p, centre);
                             Assert.GreaterOrEqual(d, Disc + gap - HalfPixel, $"{at}: the cradle at {p} never comes nearer the disc than the gap");
-                            if (p.y >= Room + crest * Mathf.Cos(leave) + 1e-3f)
+                            if (p.y >= centre.y + crest * Mathf.Cos(leave) + 1e-3f)
                             {
                                 onArc++;
                                 Assert.AreEqual(Disc + gap, d, HalfPixel, $"{at}: the trough at {p} is concentric with the disc");

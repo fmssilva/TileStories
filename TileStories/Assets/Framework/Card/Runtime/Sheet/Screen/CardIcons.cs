@@ -121,7 +121,7 @@ namespace TileStories.Card
         // ---- vector glyphs (8A-fix): shapes USS borders cannot draw, painted with Painter2D ----
 
         // The shapes a VectorGlyph draws
-        public enum Shape { Tick, Cross, Star, ThumbUp, ThumbDown, Play, Pause, Stop, FullScreen, Chevron, Gear, Azulejo, QuoteOpen, Close, Sliders }
+        public enum Shape { Tick, Cross, Star, ThumbUp, ThumbDown, Play, Pause, Stop, FullScreen, Gear, Azulejo, QuoteOpen, Close, Sliders }
 
         // The card's chrome marks (Close, Sliders): the premium target's thin 1.5 stroke on a 16 mark (_3.3 S4 third round, v5)
         public const float ChromeStrokeUnits = 1.5f / 16f;
@@ -146,7 +146,7 @@ namespace TileStories.Card
         // is drawn fine, like the prototype's tile (1.6 of 34)
         public static float StrokeUnits(Shape shape) =>
             shape == Shape.Close || shape == Shape.Sliders ? ChromeStrokeUnits
-            : shape == Shape.Tick || shape == Shape.Cross || shape == Shape.FullScreen || shape == Shape.Chevron ? 0.13f
+            : shape == Shape.Tick || shape == Shape.Cross || shape == Shape.FullScreen ? 0.13f
             : shape == Shape.Azulejo ? 0.05f : 0.07f;
 
         // The outlines of `shape` in 0..1 units (pure, so a test can check every point stays inside the glyph)
@@ -185,9 +185,6 @@ namespace TileStories.Card
                         new Outline(new[] { new Vector2(0.86f, 0.60f), new Vector2(0.86f, 0.86f), new Vector2(0.60f, 0.86f) }, false),
                         new Outline(new[] { new Vector2(0.40f, 0.86f), new Vector2(0.14f, 0.86f), new Vector2(0.14f, 0.60f) }, false),
                     };
-                case Shape.Chevron:
-                    // - an open "v" pointing down: "there is more below, tap to open" (a compact row turns it over once open)
-                    return new[] { new Outline(new[] { new Vector2(0.18f, 0.36f), new Vector2(0.50f, 0.68f), new Vector2(0.82f, 0.36f) }, false) };
                 case Shape.Gear:
                     return GearOutlines();
                 case Shape.Close:

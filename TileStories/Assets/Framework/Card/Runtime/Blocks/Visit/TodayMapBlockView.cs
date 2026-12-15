@@ -48,7 +48,7 @@ namespace TileStories.Card
             then.Add(ThenLabel);
             then.Add(ThenPicture.Root);
             then.Add(ThenTitle);
-            var arrow = new VisualElement { pickingMode = PickingMode.Ignore };
+            var arrow = new TsChevron(TsChevron.Right, TsChevron.Secondary) { Passive = true };
             arrow.AddToClassList("card-today__arrow");
             var now = new VisualElement();
             now.AddToClassList("card-today__side");

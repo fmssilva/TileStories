@@ -7,7 +7,7 @@ namespace TileStories.Services
 {
     // The App tab's Avatar button (1.2.4; DC-57, DC-64..66, DC-75, DC-76, DC-83; the dc3 board s01_board_av): the one guide button of every
     // place (the guide panel's head L, the card's bar M, floating on a Half card M, the Mini S). The face is the client's to dress (the
-    // Guide's MascotProfile): this kit never names a picture. The CTA gold light (TsHalo) shows in every state; Selected paints the accent
+    // Guide's MascotProfile): this kit never names a picture. The CTA gold light (TsHalo) shows in every state but Normal (AT-91); Selected paints the accent
     // behind the face; the badge (AvatarBadgeRule) is what a tap does; the ring is the tour's time (talking, paused), a turning arc
     // (thinking) or accent ripples (listening); the voice widens the ring and grows the face; Reduce motion keeps all still. Out (DC-190):
     // Azu is in another place -- the face hides and the app's ✦ in ink at 45 % stands in the disc, ring, badge and light kept (the Guide's
@@ -129,7 +129,9 @@ namespace TileStories.Services
         private void Show()
         {
             foreach (AvatarState s in Enum.GetValues(typeof(AvatarState))) EnableInClassList(Block + "--" + s.ToString().ToLowerInvariant(), s == _state);
-            EnableInClassList(Block + "--cta", true);
+            bool lit = AvatarBadgeRule.Lit(_state);
+            EnableInClassList(Block + "--cta", lit);
+            _halo.style.display = lit ? DisplayStyle.Flex : DisplayStyle.None;
             EnableInClassList(Block + "--selected", _selected);
             EnableInClassList(Block + "--out", _out);
             Face.style.display = AvatarBadgeRule.ShowsFace(_out) ? DisplayStyle.Flex : DisplayStyle.None;

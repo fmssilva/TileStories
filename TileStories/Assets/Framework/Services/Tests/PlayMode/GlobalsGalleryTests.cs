@@ -47,7 +47,7 @@ namespace TileStories.Tests
         {
             string written = null;
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.PageMarks,
-                ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3a] " + written);
         }
     }

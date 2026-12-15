@@ -101,3 +101,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-89 · Bar item Selected = AT2's raised disc in the group colour; r13's discless drawing superseded. Arq 15 dez, provisional.
 - [ ] AT-90 · Playful chosen balloon on the bar keeps the white shine of the AT2 bar print (chosen disc only). Arq 15 dez, provisional.
 - [ ] AT-91 · Avatar «Normal» state: plain face, no ring, ✦ badge, when the guide has nothing to offer; tour states keep the CTA light (DC-83). Arq 15 dez, provisional.
+- [ ] AT-92 · Bar lit item CTA+Selected: the strong face in the item's group colour (AT-89) with the gold CTA ring. Arq 15 dez (Q4) · U-AT3a3 · TsNavBar, Nav.uss

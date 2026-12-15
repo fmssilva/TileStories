@@ -80,6 +80,8 @@ namespace TileStories.Services
         // The font tokens a font rule writes from a type's keys (body first, then display), each a font key the generator turns into
         // its asset's url (the halo twins: the outlined atlases)
         public static readonly string[] BodyFontTokens = { "--ts-font-body", "--ts-font-body-halo" };
+        public const string BodyMediumFontToken = "--ts-font-body-medium";
+        public const string MediumClass = "ts-type--medium";
         public static readonly string[] DisplayFontTokens = { "--ts-font-display", "--ts-font-display-halo", "--ts-font-numerals" };
 
         public static string Root(ThemeTable table) => ".ts-app.ts-theme-" + table.Key;
@@ -331,6 +333,8 @@ namespace TileStories.Services
             if (type == null) return r;
             if (type.BodyFont != "" && known(type.BodyFont))
                 foreach (var n in BodyFontTokens) r.Declarations.Add(new SheetDeclaration(n, type.BodyFont, type.BodyFont, null, true));
+            if (type.BodyMediumFont != "" && known(type.BodyMediumFont))
+                r.Declarations.Add(new SheetDeclaration(BodyMediumFontToken, type.BodyMediumFont, type.BodyMediumFont, null, true));
             if (type.DisplayFont != "" && known(type.DisplayFont))
                 foreach (var n in DisplayFontTokens) r.Declarations.Add(new SheetDeclaration(n, type.DisplayFont, type.DisplayFont, null, true));
             return r;

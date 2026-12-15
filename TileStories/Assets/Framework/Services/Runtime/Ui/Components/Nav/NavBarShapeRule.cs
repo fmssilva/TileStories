@@ -60,12 +60,18 @@ namespace TileStories.Services
 
         // Deformation (TsNavBar.AppDepth, App tab 1.2.4), -1..+1: how far the edge rises at the disc -- above 0 a bell `depth` of the disc's radius high
         // (+1: its peak the disc's top), 0 the flat edge, below 0 a CRADLE dipping |depth| of (radius + gap) under the edge (-1: concentric
-        // with the disc, `gap` round it). The disc never moves: its centre stays on the flat edge
+        // with the disc, `gap` round it). Over a bell the disc's centre stays on the flat edge; in a cradle it sinks Sink under it (NB-101:
+        // CradleSink of its radius, measured on the mockups) and the trough with it, concentric
         public static float EdgeRise(float depth, float discRadius, float gap)
         {
             float d = float.IsNaN(depth) ? 1f : Mathf.Clamp(depth, -1f, 1f);
-            return d >= 0f ? d * BellHeight(discRadius) : d * (BellHeight(discRadius) + Mathf.Max(0f, gap));
+            return d >= 0f ? d * BellHeight(discRadius) : d * (BellHeight(discRadius) + Mathf.Max(0f, gap)) - Sink(d, discRadius);
         }
+
+        public const float CradleSink = 0.09f;
+
+        public static float Sink(float depth, float discRadius) =>
+            float.IsNaN(depth) || depth >= 0f ? 0f : Mathf.Min(1f, -depth) * CradleSink * Mathf.Max(0f, discRadius);
 
         // The arc the bell's crest follows (a rise above 0: the disc's own outline) or the cradle's trough (below 0: the disc's outline grown
         // by the gap)

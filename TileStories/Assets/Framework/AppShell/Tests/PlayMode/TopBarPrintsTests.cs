@@ -211,6 +211,21 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Close_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-AT3a3";
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return GlobalShots();
+                yield return PathShots();
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopBar_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
             [Values("before", "after")] string run)
         {
