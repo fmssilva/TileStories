@@ -84,7 +84,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(AppWords.Get("fb_consent_yes"), v.YesButton.Words);
             Assert.AreEqual(AppWords.Get("fb_consent_no"), v.NoButton.Words);
             Assert.AreEqual("positive", v.YesButton.Kind);
-            Assert.AreEqual("outline", v.NoButton.Kind, "No an outline, never a hidden link");
+            Assert.AreEqual("outline-bold", v.NoButton.Kind, "No the bold outline (EN-22, AT-109), never a hidden link");
             Assert.AreSame(v.YesButton.parent, v.NoButton.parent, "side by side in one row");
             Assert.Less(v.NoButton.parent.IndexOf(v.NoButton), v.YesButton.parent.IndexOf(v.YesButton), "No on the left, Yes on the right");
 

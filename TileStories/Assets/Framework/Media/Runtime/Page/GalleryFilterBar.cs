@@ -22,7 +22,7 @@ namespace TileStories.Media
     //     nothing else changes (the order stays one button in the foot, MD-639); the era keys' layout = 1.2.12 Periods look (header: each
     //     key over its own points, md-22; tabs);
     //   - the foot (MD-639): the order button stepping Story order -> Oldest first -> Newest first (MD-449), "N shown" and the close
-    //     chevron (the Primary chevron: it closes a panel, MD-483, MD-392); the order button the light glass pill (md-22).
+    //     chevron (the Primary chevron: it closes a panel, MD-483, MD-392); the order button the kit's outline pill (md-22, AT-105).
     // A tap hands the next filter to Picked (the page filters and moves the wall's clock). Plain C#: the page adds Root.
     public sealed class GalleryFilterBar
     {
@@ -59,7 +59,7 @@ namespace TileStories.Media
             Root.AddToClassList(Block);
             Foot = new VisualElement { name = "foot" };
             Foot.AddToClassList(Block + "__foot");
-            Order = new TsButton("", "glass", "s", StepOrder) { name = "order", Icon = "order" };
+            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = "order" };
             Order.AddToClassList(Block + "__order");
             Shown = new TsText("", "caption") { name = "shown", pickingMode = PickingMode.Ignore };
             Shown.AddToClassList(Block + "__shown");

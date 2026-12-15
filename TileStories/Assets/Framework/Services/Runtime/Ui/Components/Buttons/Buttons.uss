@@ -10,7 +10,7 @@
     height: var(--ts-touch-target);
     min-width: var(--ts-touch-target);
     margin: 0;
-    padding: 0 var(--ts-space-5);
+    padding: 0 var(--ts-button-pad);
     border-width: 0;
     border-color: var(--ts-clear);
     border-top-left-radius: var(--ts-pill-radius);
@@ -44,13 +44,14 @@
 
 .ts-btn--tonal { background-color: var(--ts-tonal); }
 .ts-btn--glass { background-color: var(--ts-glass-bar); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); }
-.ts-btn--outline { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
+.ts-btn--outline { background-color: var(--ts-surface-2); border-width: var(--ts-line-width); border-color: var(--ts-line); }
+.ts-btn--outline-bold { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
 .ts-btn--text, .ts-btn--soft { min-width: 0; padding: 0 var(--ts-space-2); background-color: var(--ts-clear); }
 /* positive: a yes that agrees (the consent's Yes), the same size as the No beside it: colour, never size, says which is which */
 .ts-btn--positive { background-color: var(--ts-positive); }
 .ts-btn--positive > .ts-btn__words, .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
-.ts-btn--tonal > .ts-btn__words, .ts-btn--glass > .ts-btn__words, .ts-btn--outline > .ts-btn__words,
-.ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon { color: var(--ts-ink); }
+.ts-btn--tonal > .ts-btn__words, .ts-btn--glass > .ts-btn__words, .ts-btn--outline > .ts-btn__words, .ts-btn--outline-bold > .ts-btn__words,
+.ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon, .ts-btn--outline-bold > .ts-icon { color: var(--ts-ink); }
 .ts-btn--text > .ts-btn__words, .ts-btn--text > .ts-icon { color: var(--ts-accent-text); }
 .ts-btn--soft > .ts-btn__words, .ts-btn--soft > .ts-icon { color: var(--ts-ink-2); }
 /* CTA (DC-72): the tonal face, always lit by the gold light (TsButton's State) */
@@ -119,7 +120,7 @@
 .ts-style-balloons .ts-btn--main > .ts-frame, .ts-style-balloons .ts-btn--cta > .ts-frame, .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; }
 .ts-style-balloons .ts-btn--main > .ts-btn__words, .ts-style-balloons .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-glass-bar); }
-.ts-style-balloons .ts-btn--outline > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-btn--outline > .ts-frame, .ts-style-balloons .ts-btn--outline-bold > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn--positive > .ts-frame { --hand-face: var(--ts-positive); }
 .ts-style-balloons .ts-btn--positive > .ts-btn__words, .ts-style-balloons .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
 .ts-style-balloons .ts-btn--text > .ts-frame, .ts-style-balloons .ts-btn--soft > .ts-frame { --hand: "none"; }
@@ -152,7 +153,7 @@
 .ts-style-balloons .ts-btn--checked > .ts-btn__words, .ts-style-balloons .ts-btn--checked > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn:active > .ts-frame, .ts-style-balloons .ts-btn.ts--pressed > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn.ts--pressed { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
-.ts-style-balloons .ts-btn--outline.ts--pressed { translate: 0 0; }
+.ts-style-balloons .ts-btn--outline.ts--pressed, .ts-style-balloons .ts-btn--outline-bold.ts--pressed { translate: 0 0; }
 
 .ts-motion-reduced .ts-btn { transition-property: background-color, color; transition-duration: var(--ts-duration-fade), var(--ts-duration-fade); transition-timing-function: linear, linear; }
 .ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }

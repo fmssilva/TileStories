@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Button: main, tonal, glass, outline, text, soft, positive or CTA, three sizes.
+    // The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
     // The Button (the Lab's components/buttons.js "button"): main, tonal, glass, outline, text, soft or positive (a yes that agrees: the consent's Yes); S 40 / M 48 / L 56; full width;
     // over a picture; an action's role colour (story, guide, save, media, play; saved: a saved place's red, OT-131). Premium draws a pill on its tokens; Playful the lip
     // under the face (Buttons.uss, its press sinking into the lip in --ts-duration-press). Its words never cut: a full-width one wraps.
@@ -11,7 +11,7 @@ namespace TileStories.Services
     public partial class TsButton : Button
     {
         public const string Block = "ts-btn";
-        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "text", "soft", "positive", "cta" };
+        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "outline-bold", "text", "soft", "positive", "cta" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Roles = { "story", "guide", "save", "media", "play", "saved" };
 

@@ -69,7 +69,7 @@ namespace TileStories.AppShell
             _ai = Text(_words, "caption", "__ai");
             _acts = El(Foot, "__acts");
             // - No on the left, Yes on the right: the same size, the colour alone says which is which (a consent freely given)
-            _no = Button(_acts, "outline", () => Tap(ConsentTap.No), "__no");
+            _no = Button(_acts, "outline-bold", () => Tap(ConsentTap.No), "__no");
             _yes = Button(_acts, "positive", () => Tap(ConsentTap.Yes), "__yes");
             _links = El(Foot, "__links");
             _more = Button(_links, "text", more, "__more");

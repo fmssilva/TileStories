@@ -54,6 +54,7 @@ namespace TileStories.Tests
             public VisualElement Content;
             public TsNotice System, Toast;
             public TsPanel Solid, Glass, Ink, Raised;
+            public TsButton Outline, OutlineBold, PillM;
             public TsTile Tile;
             public TsSwitch SwitchOn, SwitchOff;
             public TsChoice Choice;
@@ -169,6 +170,12 @@ namespace TileStories.Tests
             l.Solid = new TsPanel("solid");
             l.Solid.Add(new TsText("A solid panel", "heading"));
             l.Raised = new TsPanel("raised");
+            l.Outline = new TsButton("1x", "outline", "s");
+            l.OutlineBold = new TsButton("No, thanks", "outline-bold");
+            l.PillM = new TsButton("Back", "glass") { Icon = "back" };
+            l.Solid.Add(l.Outline);
+            l.Solid.Add(l.OutlineBold);
+            l.Solid.Add(l.PillM);
             l.Raised.Add(new TsText("When", "label"));
             l.Solid.Add(l.Raised);
             l.Glass = new TsPanel("glass");
@@ -566,6 +573,22 @@ namespace TileStories.Tests
         }
 
         [Test]
+        public void TheOutlines_HairlineByDefault_BoldAsTheNamedOption_AndThePillsSides()
+        {
+            foreach (var l in _looks)
+            {
+                Assert.AreEqual(Px(l, "--ts-button-pad"), l.PillM.resolvedStyle.paddingLeft, 0.01f, $"{l}: an M pill's sides are --ts-button-pad (AT-106, md-17)");
+                Assert.AreEqual(Px(l, "--ts-button-pad"), l.PillM.resolvedStyle.paddingRight, 0.01f, $"{l}: ...both sides");
+                if (l.Style == "playful") continue;
+                Assert.AreEqual(Px(l, "--ts-line-width"), l.Outline.resolvedStyle.borderTopWidth, 0.01f, $"{l}: the outline is the hairline (AT-105)");
+                AssertColour(Token(l, "--ts-line"), l.Outline.resolvedStyle.borderTopColor, $"{l}: ...in --ts-line (AT-105)");
+                AssertColour(Token(l, "--ts-surface-2"), l.Outline.resolvedStyle.backgroundColor, $"{l}: ...on the second surface (AT-110)");
+                Assert.AreEqual(Px(l, "--ts-choice-border"), l.OutlineBold.resolvedStyle.borderTopWidth, 0.01f, $"{l}: the bold outline keeps the 2 px line (AT-109)");
+                AssertColour(Token(l, "--ts-ink"), l.OutlineBold.resolvedStyle.borderTopColor, $"{l}: ...in the ink (AT-109)");
+            }
+        }
+
+        [Test]
         public void ThePanelsRaisedKind_IsTheWell_ItsFaceAndEdge_RaisedInPremium_DrawnInPlayful()
         {
             foreach (var l in _looks)
@@ -579,7 +602,7 @@ namespace TileStories.Tests
                 }
                 AssertColour(Token(l, "--ts-sheet-open"), l.Raised.resolvedStyle.backgroundColor, $"{l}: the well's face (MD-166)");
                 AssertColour(Token(l, "--ts-glass-over-edge"), l.Raised.resolvedStyle.borderTopColor, $"{l}: the well's edge (MD-166)");
-                Assert.AreEqual("raised", volume.Kind, $"{l}: the raised shadow (MD-686)");
+                Assert.AreEqual("well", volume.Kind, $"{l}: the raised well's own shadow (MD-686, AT-108: md-22's, not the fields' raised)");
                 Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
             }
         }

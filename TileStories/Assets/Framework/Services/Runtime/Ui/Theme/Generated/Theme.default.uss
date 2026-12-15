@@ -190,6 +190,8 @@
     --ts-subrow-dot-chosen: 30px;
     /* AT-100 the open Field button's halo (md-22): a crisp band this wide in --ts-accent-ring, no blur, no drop */
     --ts-field-open-halo: 4px;
+    /* AT-106 the M pill's sides (md-17: See the palace's N + Back on one 390 pt row) */
+    --ts-button-pad: 20px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
     --ts-topbar-fade: 22px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
@@ -775,6 +777,7 @@
     --ts-wow-height: 150px;
     --ts-subrow-dot-chosen: 30px;
     --ts-field-open-halo: 4px;
+    --ts-button-pad: 20px;
     --ts-topbar-fade: 22px;
     --ts-topbar-under: 6px;
     --ts-hand-normal: 2.1px;

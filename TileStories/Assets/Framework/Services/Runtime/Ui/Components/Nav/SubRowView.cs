@@ -184,6 +184,7 @@ namespace TileStories.Services
         public VisualElement AddInner(string title, Action closed = null)
         {
             var inner = Part("inner");
+            TsParts.Volume(inner);
             inner.Add(Part("inner-rule"));
             var head = new Label(title) { name = "inner-title", pickingMode = PickingMode.Ignore };
             head.AddToClassList(Block + "__inner-title");

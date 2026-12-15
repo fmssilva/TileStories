@@ -832,6 +832,14 @@ MonoBehaviour:
       state: 0
       note: 'AT-100 the open Field button''s halo (md-22): a crisp band this wide
         in --ts-accent-ring, no blur, no drop'
+    - name: --ts-button-pad
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-106 the M pill''s sides (md-17: See the palace''s N + Back on one
+        390 pt row)'
     - name: --ts-topbar-fade
       value:
         value: 22
@@ -2888,6 +2896,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'LY2-34: elevation 2'
+      - name: --ts-well-volume
+        value: inset 0 1px 0 rgba(255,255,255,1)
+        role: 
+        state: 3
+        note: 'AT-108 (md-22): the raised well, a light on top'
+      - name: --ts-well-drop
+        value: 0 4px 16px rgba(20,17,13,.32)
+        role: 
+        state: 3
+        note: 'AT-108 (md-22): the raised well, MD-166''s raised shadow'
       gradients: []
   - key: dark
     tokens:
@@ -4363,6 +4381,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'LY2-34: the dark raised field, a deeper shadow'
+      - name: --ts-well-volume
+        value: inset 0 1px 0 rgba(255,255,255,.32)
+        role: 
+        state: 3
+        note: 'AT-108 (built from MD-166): the raised well, a light on top'
+      - name: --ts-well-drop
+        value: 0 6px 24px rgba(0,0,0,.55)
+        role: 
+        state: 3
+        note: 'AT-108 (built from MD-166): the raised well, MD-166''s raised shadow'
       gradients: []
   knobs:
   - knob: accent

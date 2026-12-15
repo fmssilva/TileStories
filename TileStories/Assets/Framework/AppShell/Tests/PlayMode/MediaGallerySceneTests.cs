@@ -411,11 +411,12 @@ namespace TileStories.Tests
             Color edge = default;
             Assert.IsTrue(ThemeController.TryResolverFor(well, out var theme) && theme.TryColour("--ts-glass-over-edge", out edge), "precondition: the edge token resolves");
             Assert.AreEqual((Color32)edge, (Color32)well.resolvedStyle.borderTopColor, "...in --ts-glass-over-edge");
+            Assert.AreEqual("well", well.Children().OfType<TsVolume>().First().Kind, "the When well wears the raised well's shadow (AT-108, md-22)");
             Assert.AreEqual(1, Page.Root.Query<TsPanel>().ToList().Count, "one panel, no second plate");
             Assert.LessOrEqual(Page.Panel.worldBound.yMin, Page.Line.worldBound.yMin, "the panel round the line...");
             Assert.GreaterOrEqual(Page.Panel.worldBound.yMax, Page.Filters.Root.worldBound.yMax, "...and the filters");
             Assert.AreEqual(TsChevron.Primary, Page.Filters.Close.Form, "the foot's close is the Primary chevron: it closes a panel (MD-483, MD-392)");
-            Assert.AreEqual("glass", Page.Filters.Order.Kind, "the order button: the light glass pill (md-22)");
+            Assert.AreEqual("outline", Page.Filters.Order.Kind, "the order button: the kit's hairline outline pill (md-22, AT-105)");
             yield return Tap(Page.Filters.Close);
             Assert.IsFalse(Page.FiltersOpen);
             Assert.IsNull(Page.Panel.parent, "closed again: no panel");

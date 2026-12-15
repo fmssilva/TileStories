@@ -95,9 +95,9 @@ namespace TileStories.AppShell
             _title = Text(_words, "display", "__hello");
             _line = Text(_words, "body", "__line");
             _allow = Button(Foot, "main", allow, "__go");
-            _later = Button(Foot, "outline", later, "__how");
+            _later = Button(Foot, "outline-bold", later, "__how");
             _offGo = Button(Foot, "main", offGo, "__go");
-            _settings = Button(Foot, "outline", settings, "__how");
+            _settings = Button(Foot, "outline-bold", settings, "__how");
             EntrancePart(Body, "rise");
             EntrancePart(_art, "pop");
             EntrancePart(_title, "rise");
