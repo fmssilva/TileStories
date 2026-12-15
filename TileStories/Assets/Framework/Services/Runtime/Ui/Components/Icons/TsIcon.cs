@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // One UI line icon, drawn with Painter2D at the look's icon stroke.
+    // One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122).
     // One UI icon: the Lab's line icon drawn with Painter2D on the 24-unit grid, in the element's colour at --ts-icon-stroke (Playful's
     // heavier line comes with its tokens), crisp at any size. Components.uss sizes it; the stroke is the part's own --icon-stroke when a
     // sheet gives the icon one (a plain number: the bar's 1.8, U-AT3a4), else the look's --ts-icon-stroke read from the look it sits under
@@ -14,6 +14,7 @@ namespace TileStories.Services
     {
         public const string UssClass = "ts-icon";
         public const string StrokeToken = "--ts-icon-stroke";
+        public const string StrokeScaleToken = "--ts-icon-stroke-scale";
         // A part's own stroke for its icons (a plain number, set on the icon by its owner's sheet: the nav bar's --ts-navbar-stroke)
         public static readonly CustomStyleProperty<float> LocalStroke = new("--icon-stroke");
 
@@ -64,7 +65,7 @@ namespace TileStories.Services
         private void ReadStroke()
         {
             if (customStyle.TryGetValue(LocalStroke, out float local) && local > 0f) _stroke = local;
-            else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
+            else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s * (theme.TryNumber(StrokeScaleToken, out float k) && k > 0f ? k : 1f);
             MarkDirtyRepaint();
         }
 

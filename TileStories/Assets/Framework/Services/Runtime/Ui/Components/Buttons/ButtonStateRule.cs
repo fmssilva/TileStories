@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The button states' rules, pure: the hierarchy, the role hue and its strong Selected tone.
+    // The button states' rules, pure: the hierarchy, the role hue and its strong Selected tone; the on-the-wall glyph lit by default (AT-124).
     // The App tab's button states (AT-25, AT-32; the OT5 board, design_review/ot5/src/inject4.js, inject6.js): CTA + Selected > Selected >
     // CTA > Normal.
     //   - Selected = the button painted strong: its own role hue at saturation 90 %, lightness 52 % (light pink -> deep pink), so a group
@@ -32,6 +32,9 @@ namespace TileStories.Services
 
         // The state a button shows (the hierarchy is the enum's order)
         public static State Of(bool cta, bool selected) => selected ? (cta ? State.CtaSelected : State.Selected) : (cta ? State.Cta : State.Normal);
+
+        public const string WallGlyph = "onWall";
+        public static bool LitByDefault(string icon) => icon == WallGlyph;
 
         public static bool Lit(State s) => s == State.Cta || s == State.CtaSelected;
         public static bool Strong(State s) => s == State.Selected || s == State.CtaSelected;

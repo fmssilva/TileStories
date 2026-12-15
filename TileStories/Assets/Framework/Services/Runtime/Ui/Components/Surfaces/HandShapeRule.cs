@@ -21,7 +21,7 @@ namespace TileStories.Services
         public int Seed;
         public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
-        public bool Volume, OpenBottom, Stitch;
+        public bool Volume, OpenBottom;
         // The shine stays in its corner (a wide bar whose first item sits under the long stroke: --hand-shine "corner"; a circle: a thin arc near its rim, AT-90)
         public bool ShineCorner;
         public HandTail Tail;
@@ -39,7 +39,7 @@ namespace TileStories.Services
         }
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}";
     }
 
     public struct HandPoly
@@ -352,13 +352,6 @@ namespace TileStories.Services
                     Add(geo, Raised(G.C, up), s.Face);
                 }
                 else Add(geo, fd, s.Face);
-            }
-            if (s.Stitch)
-            {
-                double sg = s.Lw + 6;
-                var pts = new Vector2[G.C.Length];
-                for (int i = 0; i < pts.Length; i++) pts[i] = new Vector2((float)(G.C[i][0] - G.C[i][2] * sg), (float)(G.C[i][1] - G.C[i][3] * sg));
-                geo.Polys.Add(new HandPoly { Points = pts, Fill = Fade(ink, 0.25f), Stroke = (float)Math.Max(1, s.Lw * 0.45) });
             }
             Ribbon(geo, G.C, G.W, G.Open, gaps, 0, 0, ink);
             if (s.Face.a > 0.5f) Shine(s, R, geo);

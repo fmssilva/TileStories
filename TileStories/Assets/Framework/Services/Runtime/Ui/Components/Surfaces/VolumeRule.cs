@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table).
+    // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
     public struct ShadowLayer
     {
         public bool Inset;
@@ -81,6 +81,19 @@ namespace TileStories.Services
             }
             return layers;
         }
+
+        public static ShadowLayer OverGround(ShadowLayer s, Color ground)
+        {
+            float a = s.Colour.a, lc = Lum(s.Colour), lg = Lum(ground);
+            if (Mathf.Abs(lc - lg) < 1e-4f) return s;
+            float lt = Lum(Color.Lerp(ground, s.Colour, a));
+            var c = s.Colour;
+            c.a = Mathf.Clamp01((lt - lg) / (lc - lg));
+            s.Colour = c;
+            return s;
+        }
+
+        private static float Lum(Color c) => 0.2126f * Mathf.GammaToLinearSpace(c.r) + 0.7152f * Mathf.GammaToLinearSpace(c.g) + 0.0722f * Mathf.GammaToLinearSpace(c.b);
 
         public static List<VolumeQuad> Bands(ShadowLayer s, RRect face)
         {

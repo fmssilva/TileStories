@@ -8,7 +8,7 @@ namespace TileStories.Services
     // 48 pt row of ✕ (light glass disc, always; back to where the path started, NB-71) · the page's name as its title (the app's display
     // face, one line, «…») over the app's path (PathLineView: from the 3rd page on, NB-95; the whole line opens «Your path history», NB-70)
     // · the other place's raised disc (MD-284, the On the wall icon, MD-578; only where the host gives it) · ‹ one page back (a long press opens the list too, NB-69) or
-    // ⌄ (the card at its root). The card at Half (AP1c A) shows no title; over a picture the path is a glass capsule (NB-97). The buttons draw no
+    // ⌄ (the card at its root). The card at Half (AP1c A) shows no title; over a picture the path is a glass capsule (NB-97), and with its title the whole row floats as one capsule (AT-111). The buttons draw no
     // word: their tooltips are their accessible names. Host-agnostic (R15.2): the callbacks are the host's; a null one leaves its button
     // out (the card's ✕ is the sheet's own, shown at every stop). The discs' size is the client's (SetDiscs: the card S, Media's item
     // page M, MD-577). Styled by Page.uss (the row) and Path.uss (the line).
@@ -36,6 +36,7 @@ namespace TileStories.Services
         {
             name = "ts-page-bar";
             AddToClassList(RootClass);
+            Add(TsParts.Frame());
             Close = Round("ts-page-close", "close", onClose);
             Func<bool> wasHeld = () => false;
             BackChevron = Chevron("ts-page-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
@@ -71,7 +72,7 @@ namespace TileStories.Services
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
 
-        public const string OverMediaClass = RootClass + "--over-media", HeadCapsuleClass = RootClass + "__head--capsule", HeadPathOnlyClass = RootClass + "__head--path-only";
+        public const string OverMediaClass = RootClass + "--over-media", CapsuleClass = RootClass + "--capsule", HeadPathOnlyClass = RootClass + "__head--path-only";
         private bool _overMedia, _titleShown = true, _pathCapsule;
 
         public bool OverMedia
@@ -81,7 +82,6 @@ namespace TileStories.Services
             {
                 _overMedia = value;
                 EnableInClassList(OverMediaClass, value);
-                foreach (var b in new[] { Close, Back, Down, Where }) b.OverMedia = value;
                 ShowCapsule();
             }
         }
@@ -93,8 +93,9 @@ namespace TileStories.Services
 
         private void ShowCapsule()
         {
-            bool words = _titleShown && TitleIn;
-            Head.EnableInClassList(HeadCapsuleClass, _overMedia && words);
+            bool words = _titleShown && TitleIn, row = _overMedia && words;
+            EnableInClassList(CapsuleClass, row);
+            foreach (var b in new[] { Close, Back, Down, Where }) b.OverMedia = _overMedia && !row;
             Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
             bool capsule = _pathCapsule || (_overMedia && !words);
             if (Path.Capsule == capsule) return;

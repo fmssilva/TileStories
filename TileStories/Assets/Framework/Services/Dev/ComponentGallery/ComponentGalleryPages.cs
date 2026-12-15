@@ -340,11 +340,13 @@ namespace TileStories.DevTools
             gradient.Add(new TsPanelBar("Ribeira Palace"));
             var onPicture = Picture(backdrop, "cg-shot cg-shot--top");
             onPicture.Add(new TsPanelBar(Head(), TsPanelBar.Gradient, TsPanelBar.Top));
+            var capsule = Picture(backdrop, "cg-shot cg-shot--top");
+            capsule.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
             var opaque = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Opaque, TsPanelBar.Top));
             var band = El("cg-frame", new TsPanelBar("Ribeira Palace", "close", "settings", true, TsPanelBar.Glass));
             var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
             bottom.Add(new TsPanelBar(Row(new TsIconButton("expand", "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
-            page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient and on Opaque, Glass, Gradient at the foot", gradient, onPicture, opaque, band, bottom));
+            page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient, as the capsule over a picture and on Opaque, Glass, Gradient at the foot", gradient, onPicture, capsule, opaque, band, bottom));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
             return page;
@@ -447,6 +449,14 @@ namespace TileStories.DevTools
             empty.Actions.Add(new TsButton("See the palace's 11") { Icon = "grid" });
             empty.Actions.Add(new TsButton("Back", "glass") { Icon = "back" });
             page.Add(Section("States > Empty: Coming soon", El("cg-frame", empty)));
+            var stage = new TsPanel("stage") { name = "cg-stage" };
+            stage.Add(new TsText("Stage: the plate over the wall", "heading"));
+            var glass = new TsPanel("glass");
+            glass.Add(new TsText("Glass: a panel", "heading"));
+            var plates = Picture(backdrop);
+            plates.style.height = StyleKeyword.Auto;
+            plates.Add(El("cg-col-gap", stage, glass));
+            page.Add(Section("Panel over the wall: stage and glass (AT-123)", plates));
             return page;
         }
 

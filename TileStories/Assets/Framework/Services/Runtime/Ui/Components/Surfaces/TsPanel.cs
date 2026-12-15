@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Panel: a glass, solid or ink surface holding a block of content; lit (CTA) and with a top row of buttons.
+    // The Panel: a glass, solid or ink surface holding a block of content; lit (CTA) and with a top row of buttons; stage = the see-through plate over the wall (AT-123).
     // The Panel (the Lab's components/surfaces.js "panel"): a surface that holds a block of content -- glass (the dense tint: no blur in
     // UI Toolkit), solid or ink (the inverse plate) -- nested flat or raised. Premium: rounded on its radius; Playful: its hand-drawn
     // frame (panel-up, Surfaces.uss). Content goes into the panel itself. The App tab's states (DC-55): CTA = lit by the gold light
@@ -13,7 +13,7 @@ namespace TileStories.Services
     public partial class TsPanel : VisualElement
     {
         public const string Block = "ts-panel";
-        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised" };
+        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage" };
 
         private string _kind = "solid";
 

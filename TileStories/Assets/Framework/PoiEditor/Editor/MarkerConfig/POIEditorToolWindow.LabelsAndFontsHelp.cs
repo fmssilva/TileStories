@@ -14,21 +14,21 @@ namespace TileStories.Editor
         // Slider ranges are NOT here: they live once on MarkerVisualSettings (LabelGapRatioMin/Max,
         // LabelFontSizeRatioMin/Max), shared by the runtime clamp and every label slider in the window.
 
-        // The framework default FontLibrary.asset's 12 keys: the 3 marker fonts, the app's 4 faces (_3.3 P4.3, the theme's display and
-        // body roles) and the design system's 5 (Playful's Fredoka, Fraunces' 144 / 72 pt cuts and its italic). GetAvailableFontKeyOptions (AssetPaths/POIEditorToolWindow.AssetPaths.cs) unions these with any extra keys the
+        // The framework default FontLibrary.asset's 13 keys: the 3 marker fonts, the app's 4 faces (_3.3 P4.3, the theme's display and
+        // body roles) and the design system's 6 (Playful's Fredoka SemiBold and Medium, Fraunces' 144 / 72 pt cuts and its italic). GetAvailableFontKeyOptions (AssetPaths/POIEditorToolWindow.AssetPaths.cs) unions these with any extra keys the
         // wall's own font library defines, so a wall that added a font can actually select it in the popup instead of only being
         // reachable by hand-editing config.json.
         private static readonly string[] LabelFontKeyOptions =
         {
             "liberation_sans", "roboto_bold", "oswald_bold",
             "fraunces_semibold", "atkinson_next_regular", "atkinson_next_medium", "atkinson_next_bold",
-            "fredoka_semibold", "fraunces_144_light", "fraunces_144_semibold", "fraunces_72_semibold", "fraunces_italic",
+            "fredoka_semibold", "fredoka_medium", "fraunces_144_light", "fraunces_144_semibold", "fraunces_72_semibold", "fraunces_italic",
         };
         private static readonly string[] LabelFontKeyLabels =
         {
             "Liberation Sans (default)", "Roboto Bold", "Oswald Bold",
             "Fraunces SemiBold", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Medium", "Atkinson Hyperlegible Next Bold",
-            "Fredoka SemiBold", "Fraunces 144 pt Light", "Fraunces 144 pt SemiBold", "Fraunces 72 pt SemiBold", "Fraunces 72 pt SemiBold Italic",
+            "Fredoka SemiBold", "Fredoka Medium", "Fraunces 144 pt Light", "Fraunces 144 pt SemiBold", "Fraunces 72 pt SemiBold", "Fraunces 72 pt SemiBold Italic",
         };
 
         // ---------------- (i) help ----------------

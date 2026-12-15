@@ -191,6 +191,22 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void Playful_WearsTheNeatWobble_ItsLineStaysWithinHalfAPointOfTheShape()
+        {
+            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
+            Assert.AreEqual("neat", ThemeController.OwnPicks(theme, "playful")["wobble"], "AT-113: Playful's own wobble is the neat one");
+            float Amp(string option) => theme.Knobs.First(k => k.knob == "wobble" && k.option == option).shared.numbers.First(n => n.name == "--ts-wobble").value;
+            double Drift(double amp)
+            {
+                var flat = HandShapeRule.Centre(new HandSpec { Shape = HandShapeKind.Pill, W = 220, H = 48, R = 24, Seed = 4 });
+                var line = HandShapeRule.Centre(new HandSpec { Shape = HandShapeKind.Pill, W = 220, H = 48, R = 24, Seed = 4, Amp = amp });
+                return flat.C.Zip(line.C, (a, b) => System.Math.Sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]))).Max();
+            }
+            Assert.LessOrEqual(Drift(Amp("neat")), 0.5 + 1e-6, "AT-113: the neat line keeps to the shape within half a point, one smooth line");
+            Assert.Greater(Drift(Amp("sketchy")), 1.5, "precondition: the sketchy line wanders more, so the test can tell");
+        }
+
+        [Test]
         public void ALip_DrawsNoSecondLine()
         {
             var spec = new HandSpec { Shape = HandShapeKind.Pill, W = 220, H = 48, R = 24, Seed = 4, Face = Color.white, Ink = Color.black, LipCol = Color.black };

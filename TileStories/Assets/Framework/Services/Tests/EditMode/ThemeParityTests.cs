@@ -24,6 +24,11 @@ namespace TileStories.Editor.Tests
             ThemeTableImport.UnityKeeps.Concat(ThemeTableImport.UnityAdds).Any(k => k.token == token && (k.mode == "" || k.mode == "card" || k.mode == mode) &&
                 string.Equals(k.value, value, System.StringComparison.OrdinalIgnoreCase));
 
+        // A value a knob option gives that a style picks in Unity over the Lab's pick (ThemeTableImport.UnityPicks)
+        private static bool PickedByUnity(ThemeTable table, string token, string value) =>
+            ThemeTableImport.UnityPicks.Any(p => table.Knobs.Any(o => o.Knob == p.knob && o.Option == p.option &&
+                o.Shared.All.Any(d => d.Name == token && string.Equals(d.Value, value, System.StringComparison.OrdinalIgnoreCase))));
+
         // The Lab's table without its Lab-only tokens, with Unity's named differences when asked (what the asset holds)
         private static ThemeTable LabWithoutLabOnly(bool unityNamed = false)
         {
@@ -53,7 +58,7 @@ namespace TileStories.Editor.Tests
             }
             foreach (var st in lab.StyleDefs)
             {
-                var c = new StyleDef(st.Option, st.Name, st.Base, st.Material, st.State) { Type = st.Type };
+                var c = new StyleDef(st.Option, st.Name, st.Base, st.Material, st.State) { Type = unityNamed && ThemeTableImport.UnityDisplayFaces.TryGetValue(st.Option, out var face) ? new ThemeTypeDef(face.font) : st.Type };
                 t.StyleDefs.Add(c);
                 Copy(st.Palette, c.Palette);
                 Copy(st.Shared, c.Shared);
@@ -84,7 +89,7 @@ namespace TileStories.Editor.Tests
                     // - a value only a Lab-only token gives (a shadow's geometry, a layer) is not the asset's to hold
                     if (!string.Equals(held[name], want, System.StringComparison.OrdinalIgnoreCase)) { labOnly++; continue; }
                     string got = mine[name];
-                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || FollowsUnityAhead(look.Values, mine, want, got)) { kept++; continue; }
+                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || FollowsUnityAhead(look.Values, mine, want, got) || PickedByUnity(table, name, got)) { kept++; continue; }
                     if (got != null && string.Equals(got, want, System.StringComparison.OrdinalIgnoreCase)) matched++;
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
@@ -114,7 +119,7 @@ namespace TileStories.Editor.Tests
             foreach (var s in lab.StyleDefs)
             {
                 var m = mine.Style(s.Option);
-                CollectionAssert.IsSubsetOf(s.Own.ToList(), m.Own.ToList(), s.Option + ": its own picks (data other domains declare may follow)");
+                CollectionAssert.IsSubsetOf(ThemeTableImport.OwnPicks(s.Option, s.Own).ToList(), m.Own.ToList(), s.Option + ": its own picks, Unity's picks over them (data other domains declare may follow)");
                 Assert.AreEqual(s.Material, m.Material, s.Option + ": its material");
             }
             CollectionAssert.IsEmpty(mine.Knobs.Where(o => o.Knob == "style" || o.Knob == "glass" || o.Knob == "cards").Select(o => o.Knob + "-" + o.Option),

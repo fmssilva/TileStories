@@ -28,6 +28,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheGradientSurface_HoldsItsColourToNearHalf_ThenFadesThroughTheKnee()
+        {
+            var from = new Color(0.1f, 0.1f, 0.1f, 0.9f);
+            var stops = TopBarRule.Gradient(from, 100f);
+            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 44f).a, 1e-4f, "U-AT5 study: the page's colour held to 45 % of the bar, under the title");
+            Assert.Greater(FadeRule.ColourAt(stops, 60f).a, 0.9f * 0.5f, "U-AT5 study: stronger than the plain 90 -> 0 ramp under the title");
+            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 100f).a, 1e-4f, "clear at the bar's foot");
+        }
+
+        [Test]
         public void TheVeil_FadesBehindTheStatusBarOnly_AndNoneWithoutOne()
         {
             var dark = new Color(0.05f, 0.05f, 0.04f, 0.8f);

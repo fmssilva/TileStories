@@ -5,7 +5,7 @@ namespace TileStories.Services
 {
     // A list: rows with dividers between them (full or none), on the card's frame in Playful.
     // A list (the Lab's components/lists.js .ts-list): the container of TsListRow, its dividers full width or none; Playful draws it as
-    // one stitched hand card and the rows sit inside it (Lists.uss).
+    // one hand card and the rows sit inside it (Lists.uss).
     [UxmlElement]
     public partial class TsList : VisualElement
     {

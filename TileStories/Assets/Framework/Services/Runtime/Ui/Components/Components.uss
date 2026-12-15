@@ -2,6 +2,8 @@
    The kit's shared parts (TsParts, TsIcon, TsRing): the icon's size and stroke, Playful's frame child and the focus ring. Every family
    USS (Buttons, Chips, Controls, Lists, Surfaces, Messages, Talk, Type) is imported after this one by TileStoriesTheme.tss. */
 
+.ts-app { color: var(--ts-ink); }
+
 .ts-icon {
     width: var(--ts-icon-size);
     height: var(--ts-icon-size);
@@ -29,7 +31,7 @@
     color: var(--ts-accent);
 }
 
-:focus > .ts-ring, .ts--focus > .ts-ring, :focus > .ts-ibtn__disc > .ts-ring, .ts--focus > .ts-ibtn__disc > .ts-ring { display: flex; }
+.ts--key-focus > .ts-ring, .ts--focus > .ts-ring, .ts--key-focus > .ts-ibtn__disc > .ts-ring, .ts--focus > .ts-ibtn__disc > .ts-ring { display: flex; }
 
 /* The celebration's layer (CelebrateEffect, MD-144, 624): the gold seal's line width, the "In place" chip, Playful's "Yes!" stamp */
 .ts-celebrate { align-items: center; justify-content: flex-end; border-top-width: var(--ts-chosen-border); border-color: var(--ts-clear); }
@@ -41,7 +43,7 @@
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-wall-mark);
-    color: var(--ts-gold-ink);
+    color: var(--ts-on-wall-mark);
     font-size: var(--ts-size-caption);
     -unity-font-style: bold;
 }

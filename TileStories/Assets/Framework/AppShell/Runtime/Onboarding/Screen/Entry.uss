@@ -42,7 +42,7 @@
 .st__words { flex-direction: column; align-items: center; min-width: 0; margin-bottom: var(--ts-space-5); }
 .st__words > .ts-type { -unity-text-align: upper-center; }
 .st .ts-type--eyebrow { color: var(--ts-ink-2); margin-bottom: var(--ts-space-2); }
-/* --st-title-size: a custom property, so StartView hears the title's style pass and fits the name to its column again */
+/* --st-title-size: a custom property, so the title (TsText's display fit, AT-118) hears its style pass and fits the name to its column again */
 .st .st__title { color: var(--ts-ink); font-size: var(--ts-entry-title); margin-bottom: var(--ts-space-2); --st-title-size: var(--ts-entry-title); }
 .st .st__line { color: var(--ts-ink-2); font-size: var(--ts-entry-lede); }
 .st__act { flex-direction: column; width: 100%; max-width: var(--ts-fmt-search); align-self: center; }

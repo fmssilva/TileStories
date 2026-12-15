@@ -442,6 +442,7 @@ namespace TileStories.Tests
                 theme.TryNumber(TsPointer.TiltToken, out float token);
                 Assert.AreEqual(token * -0.7f, tilt, 0.001f, $"{l}: the first pointer rests at the look's tilt, the odd way");
                 if (l.Style == "premium") Assert.AreEqual(0f, tilt, $"{l}: Premium keeps it straight");
+                else Assert.AreEqual(1.4f * -0.7f, tilt, 0.001f, $"{l}: AT-116 Playful keeps its tilt under the neat line");
                 Assert.AreEqual(l.Style == "playful" ? DisplayStyle.Flex : DisplayStyle.None, l.Hills.resolvedStyle.display, $"{l}: --ts-hills shows the hills in Playful only");
             }
         }
@@ -500,6 +501,39 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator IconButton_ATapLeavesNoFocusRing_TheKeyboardShowsIt()
+        {
+            var buttons = new List<(Look l, TsIconButton b)>();
+            foreach (var l in _looks)
+            {
+                var b = new TsIconButton("ar", "glass");
+                l.Root.Add(b);
+                buttons.Add((l, b));
+            }
+            for (int f = 0; f < 4; f++) yield return null;
+            foreach (var (l, b) in buttons)
+            {
+                var ring = b.Q(className: TsParts.RingClass);
+                Assert.IsNotNull(ring, $"{l}: precondition: the button has its ring");
+                using (var down = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, mousePosition = b.worldBound.center, button = 0 })) b.SendEvent(down);
+                b.Focus();
+                yield return null;
+                Assert.AreEqual(b, b.focusController?.focusedElement, $"{l}: precondition: the tap focused it");
+                Assert.IsFalse(b.ClassListContains(TsParts.KeyFocusClass), $"{l}: AT-117 a tap leaves no ring");
+                if (l.Style == "premium") Assert.AreEqual(DisplayStyle.None, ring.resolvedStyle.display, $"{l}: AT-117 a tap leaves no ring");
+                b.Blur();
+                using (var key = KeyDownEvent.GetPooled('\t', KeyCode.Tab, EventModifiers.None)) b.SendEvent(key);
+                b.Focus();
+                yield return null;
+                Assert.IsTrue(b.ClassListContains(TsParts.KeyFocusClass), $"{l}: AT-117 keyboard focus shows the ring");
+                if (l.Style == "premium") Assert.AreEqual(DisplayStyle.Flex, ring.resolvedStyle.display, $"{l}: AT-117 keyboard focus shows the ring");
+                b.Blur();
+                yield return null;
+                Assert.IsFalse(b.ClassListContains(TsParts.KeyFocusClass), $"{l}: the ring goes with the focus");
+            }
+        }
+
         // AT-93/AT-99: Playful's round icon-button discs stay round (the low wobble the bar's balloon has)
         [UnityTest]
         public IEnumerator IconButton_PlayfulDisc_HasTheRoundWobble()
@@ -523,9 +557,10 @@ namespace TileStories.Tests
             }
         }
 
-        // A plain icon (no stroke of its own) draws at its look's --ts-icon-stroke from the moment it joins the look (U-AT3a4: Playful light drew 2)
+        // A plain icon (no stroke of its own) draws at its look's --ts-icon-stroke from the moment it joins the look (U-AT3a4: Playful light drew 2);
+        // Playful dark at 0.8 of it (AT-122)
         [UnityTest]
-        public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke()
+        public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke_PlayfulDarkThinner()
         {
             var icons = new List<(Look l, TsIcon i)>();
             foreach (var l in _looks)
@@ -536,7 +571,34 @@ namespace TileStories.Tests
             }
             for (int f = 0; f < 4; f++) yield return null;
             foreach (var (l, i) in icons)
-                Assert.AreEqual(Px(l, TsIcon.StrokeToken), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
+                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" && l.Mode == "dark" ? 0.8f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
+            Assert.AreEqual(2.4f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "AT-122: Playful dark's glyphs at 2.4, not the ink blot's 3");
+        }
+
+        [UnityTest]
+        public IEnumerator Panel_TheStageKind_IsTheSeeThroughPlate_LighterThanGlass()
+        {
+            var panels = new List<(Look l, TsPanel stage, TsPanel glass)>();
+            foreach (var l in _looks)
+            {
+                var stage = new TsPanel("stage");
+                var glass = new TsPanel("glass");
+                l.Root.Add(stage);
+                l.Root.Add(glass);
+                panels.Add((l, stage, glass));
+            }
+            for (int f = 0; f < 4; f++) yield return null;
+            foreach (var (l, stage, glass) in panels)
+            {
+                Assert.AreEqual("stage", stage.Kind, $"{l}: the kind is known");
+                if (l.Style == "premium") AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
+                else
+                {
+                    Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
+                    AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
+                }
+                Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
+            }
         }
 
         // AT-101 (md-22): Playful's chosen Field button draws its line in its words' ink; the accent stays on the halo
@@ -650,10 +712,10 @@ namespace TileStories.Tests
             }
         }
 
-        // EN-21, AT-67: the plain Segmented (the language chip) tells its chosen segment apart in every look; Playful's track and pill draw
-        // no line in either mode, so its chosen pill is the accent with its words on it
+        // EN-21, AT-112: the plain Segmented (the language chip) tells its chosen segment apart in every look; Playful's track and pill wear
+        // the normal hand line (md-02 yl), its chosen pill the accent with its words on it
         [Test]
-        public void Segmented_ThePlainOne_ShowsItsChosenSegment_AndPlayfulDrawsNoLine()
+        public void Segmented_ThePlainOne_ShowsItsChosenSegment_AndPlayfulWearsTheHandLine()
         {
             foreach (var l in _looks)
             {
@@ -663,8 +725,8 @@ namespace TileStories.Tests
                 {
                     AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
                     AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
-                    Assert.Less(HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: the track draws no line");
-                    Assert.Less(HandShapeRule.Ink(Hand(on)).a, 0.01f, $"{l}: the chosen pill draws no line");
+                    Assert.Greater(HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.99f, $"{l}: AT-112 the track wears the hand line (md-02 yl)");
+                    Assert.Greater(HandShapeRule.Ink(Hand(on)).a, 0.99f, $"{l}: AT-112 the chosen pill wears the hand line");
                 }
                 else
                     Assert.AreNotEqual(Ground(on), Ground(l.SegPlain.Items[1]), $"{l}: the chosen segment lays its own ground");

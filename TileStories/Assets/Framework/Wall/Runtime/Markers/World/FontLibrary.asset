@@ -37,6 +37,9 @@ MonoBehaviour:
   - key: fredoka_semibold
     font: {fileID: 11400000, guid: 86186427e7d44bc4ba1d9c97cd8479b8, type: 2}
     uiFont: {fileID: 11400000, guid: 22a1ddcde3f8f1a4f9175fe0b3fa2b08, type: 2}
+  - key: fredoka_medium
+    font: {fileID: 11400000, guid: 4d36b58a5657bf54b9446ceeab95c602, type: 2}
+    uiFont: {fileID: 11400000, guid: b897d8a25bf6f7641b98814f002f51b5, type: 2}
   - key: fraunces_144_light
     font: {fileID: 11400000, guid: bb30ca29d2851fd45acfd792b10734c9, type: 2}
     uiFont: {fileID: 11400000, guid: d6d7a9de2d0ea6e429d8bce6fd2acf11, type: 2}

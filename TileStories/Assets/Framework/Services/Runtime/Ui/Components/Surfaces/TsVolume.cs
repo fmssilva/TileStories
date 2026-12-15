@@ -62,14 +62,23 @@ namespace TileStories.Services
             return new RRect(x, y, w, h, b.borderTopLeftRadius, b.borderTopRightRadius, b.borderBottomRightRadius, b.borderBottomLeftRadius);
         }
 
+        private Color Under()
+        {
+            for (var e = parent?.parent; e != null; e = e.parent)
+                if (e.resolvedStyle.backgroundColor.a > 0.5f) return e.resolvedStyle.backgroundColor;
+            return parent.resolvedStyle.backgroundColor;
+        }
+
         private void Draw(MeshGenerationContext mgc)
         {
             if (LayerCount == 0) return;
             var face = Face();
             if (face.W < 1f || face.H < 1f) return;
+            Color under = Under(), own = parent.resolvedStyle.backgroundColor, faceGround = Color.Lerp(under, own, own.a);
+            bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
             var quads = new List<VolumeQuad>();
-            for (int i = _outer.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(_outer[i], face));
-            for (int i = _inset.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(_inset[i], face));
+            for (int i = _outer.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_outer[i], under) : _outer[i], face));
+            for (int i = _inset.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_inset[i], faceGround) : _inset[i], face));
             if (quads.Count == 0) return;
             var mesh = mgc.Allocate(quads.Count * 4, quads.Count * 6);
             var verts = new Vertex[quads.Count * 4];

@@ -257,6 +257,7 @@ namespace TileStories.Services
             foreach (string old in root.GetClasses().Where(c => c == GeneratedSheetSpec.ReduceCutClass || prefixes.Any(c.StartsWith)).ToList())
                 root.RemoveFromClassList(old);
             foreach (string c in classes) root.AddToClassList(c);
+            TsParts.WatchKeyFocus(root);
         }
 
         // "ts-accent-cobalt" -> "ts-accent-": the class's family, what a new look replaces

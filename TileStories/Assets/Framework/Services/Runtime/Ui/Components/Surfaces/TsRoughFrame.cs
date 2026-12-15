@@ -27,7 +27,6 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<string> VolumeProperty = new("--hand-volume");
         private static readonly CustomStyleProperty<string> ShineProperty = new("--hand-shine");
         private static readonly CustomStyleProperty<string> OpenProperty = new("--hand-open");
-        private static readonly CustomStyleProperty<string> StitchProperty = new("--hand-stitch");
         private static readonly CustomStyleProperty<string> InkSwapProperty = new("--hand-ink-swap");
         // AT-93 (U-AT3a4): a part's own wobble (a token or a number; the look's --ts-wobble when lower), its shine's colour (else
         // --ts-shine), and how far its line may reach past the box on each side (the shape is drawn inset to stay inside it)
@@ -37,7 +36,7 @@ namespace TileStories.Services
 
         private struct Contract
         {
-            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch, InkSwap, Wobble, Outer;
+            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, InkSwap, Wobble, Outer;
             public Color Face, Ink, LipCol, Ring, ShineCol;
             public bool HasInk, HasLipCol, HasShineCol;
             public string Weight;
@@ -113,7 +112,6 @@ namespace TileStories.Services
             s.TryGetValue(VolumeProperty, out c.Volume);
             s.TryGetValue(ShineProperty, out c.Shine);
             s.TryGetValue(OpenProperty, out c.Open);
-            s.TryGetValue(StitchProperty, out c.Stitch);
             s.TryGetValue(InkSwapProperty, out c.InkSwap);
             s.TryGetValue(WobbleProperty, out c.Wobble);
             c.HasShineCol = s.TryGetValue(ShineColProperty, out c.ShineCol);
@@ -168,7 +166,7 @@ namespace TileStories.Services
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
                 Shine = line.volume && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
-                OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on", ShineCorner = Clean(_c.Shine) == "corner",
+                OpenBottom = Clean(_c.Open) == "b", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
             // - a part that says how far its line may reach past its box: the shape inset so the line's outer edge stays there (the bar's

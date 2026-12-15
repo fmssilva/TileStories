@@ -54,12 +54,13 @@
 .ts-chip--over-media { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
 .ts-chip--over-media > .ts-chip__words, .ts-chip--over-media > .ts-icon { color: var(--ts-on-scrim); }
 
-/* Playful: the hand generator's pill carries the fill (TsRoughFrame); the chip's own ground and border clear, its box unchanged */
+/* Playful: the hand generator's pill carries the fill (TsRoughFrame) with no line (AT-67: chips never carry the hand line); the chip's own ground and border clear, its box unchanged */
 .ts-style-balloons .ts-chip { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-chip > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-tonal);
+    --hand-face: var(--ts-chip-face);
+    --hand-ink: var(--ts-clear);
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
 }
@@ -67,7 +68,7 @@
 .ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-chip--on > .ts-chip__words, .ts-style-balloons .ts-chip--on > .ts-chip__check { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-chip:disabled > .ts-frame { --hand-lip: "0"; }
-.ts-style-balloons .ts-chip:focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-chip.ts--key-focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-chip:active > .ts-frame, .ts-style-balloons .ts-chip.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-chip:active, .ts-style-balloons .ts-chip.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
 .ts-style-balloons .ts-chip--suggestion { background-color: var(--ts-field-raised); }

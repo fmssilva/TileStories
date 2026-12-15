@@ -49,7 +49,7 @@
 }
 .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch:checked > .unity-toggle__input > .ts-frame { --hand-face: var(--ts-accent); }
-.ts-style-balloons .ts-switch:focus > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch.ts--focus > .unity-toggle__input > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-switch.ts--key-focus > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch.ts--focus > .unity-toggle__input > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-switch__knob { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch:checked .ts-switch__knob { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch__knob > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-surface); --hand-lip: "0"; }
@@ -111,7 +111,7 @@
 .ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: 0; border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-3); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact .ts-seg__words { white-space: nowrap; }
-/* Playful: the track and the chosen pill are the generator's faces with no hand line (AT-67: segmented never carry the line); the chosen pill is the accent with its words on it (md-22 Grid ‖ Timeline), so it reads in every mode and over a picture */
+/* Playful: the track and the chosen pill are the generator's faces, each with the normal hand line (AT-112, md-02); the chosen pill is the accent with its words on it (md-22 Grid ‖ Timeline), so it reads in every mode and over a picture */
 .ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg > .ts-frame {
     display: flex;
@@ -122,16 +122,16 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-seg > .ts-ring { display: none; }
-.ts-style-balloons .ts-seg > .ts-frame, .ts-style-balloons .ts-seg__item--on > .ts-frame { --hand-ink: var(--ts-clear); --hand-ink-swap: "off"; }
+.ts-style-balloons .ts-seg > .ts-frame, .ts-style-balloons .ts-seg__item--on > .ts-frame { --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); }
 .ts-style-balloons .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg__item--on > .ts-seg__count, .ts-style-balloons .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
-.ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item.ts--key-focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }
 .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-frame { --hand: "none"; }
-.ts-style-balloons .ts-seg--compact > .ts-frame { --hand: "pill"; --hand-ink: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-frame { --hand-ink: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg--compact > .ts-frame { --hand: "pill"; --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-icon { display: none; }
 
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
@@ -169,8 +169,8 @@
 .ts-slider__knob {
     width: var(--ts-slider-thumb);
     height: var(--ts-slider-thumb);
-    border-width: var(--ts-outline-width);
-    border-color: var(--ts-outline);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-line);
     border-top-left-radius: var(--ts-radius-round);
     border-top-right-radius: var(--ts-radius-round);
     border-bottom-left-radius: var(--ts-radius-round);
@@ -189,7 +189,7 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-style-balloons .ts-slider:focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-slider.ts--key-focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 /* the marks (F8): the answer's pin across the track, its words above it; the ends' words under the track */
 .ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
 .ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }

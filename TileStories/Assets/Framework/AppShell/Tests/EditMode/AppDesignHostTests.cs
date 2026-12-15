@@ -88,7 +88,7 @@ namespace TileStories.Editor.Tests
             AppDesignHost.Apply(design);
             Assert.AreEqual("playful", ThemeController.Theme, "the start style");
             Assert.AreEqual("terracotta", ThemeController.KnobShown("accent"), "the accent cell for Playful in this mode");
-            Assert.AreEqual("sketchy", ThemeController.KnobShown("wobble"), "a knob with no cells shows Playful's own");
+            Assert.AreEqual("neat", ThemeController.KnobShown("wobble"), "a knob with no cells shows Playful's own (AT-113)");
             Assert.IsTrue(ThemeController.ReduceCut, "Under Reduce Motion = Cuts");
             Assert.AreEqual(MotionLevel.Follow, ThemeController.Motion, "the motion knob's own (Follow) with the phone's setting");
             Assert.IsTrue(UiCueService.Settings.sound, "the cues' settings reach the service");
@@ -111,14 +111,14 @@ namespace TileStories.Editor.Tests
             ThemeController.Apply(root);
             Assert.AreEqual("glass", ThemeController.StyleShown, "precondition: Premium wears the asset's Glass");
             Assert.IsTrue(root.ClassListContains("ts-style-glass"), "precondition: the root wears Glass");
-            Assert.AreNotEqual("sketchy", ThemeController.KnobShown("wobble"), "precondition: Glass's own wobble is not Balloons'");
+            Assert.AreNotEqual("soft", ThemeController.KnobShown("motif"), "precondition: Glass's own motif is not Balloons'");
 
             design.themes.premium = "balloons";
             AppDesignHost.Apply(design);
             ThemeController.Apply(root);
             Assert.AreEqual("balloons", ThemeController.StyleShown, "the wall's pick: Premium wears Balloons");
             Assert.IsTrue(root.ClassListContains("ts-style-balloons") && !root.ClassListContains("ts-style-glass"), "the root wears Balloons");
-            Assert.AreEqual("sketchy", ThemeController.KnobShown("wobble"), "the knobs show Balloons' own");
+            Assert.AreEqual("soft", ThemeController.KnobShown("motif"), "the knobs show Balloons' own");
             Assert.AreEqual("premium", ThemeController.Theme, "the Theme stays the visitor's");
 
             design.themes.premium = "paper";

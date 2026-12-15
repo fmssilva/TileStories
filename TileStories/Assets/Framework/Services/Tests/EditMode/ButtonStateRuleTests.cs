@@ -11,6 +11,23 @@ namespace TileStories.Editor.Tests
     public class ButtonStateRuleTests
     {
         [Test]
+        public void OnTheWall_IsTheCta_ByDefault_ToTheScreenIsNot_AnOwnersChoiceHoldsUntilTheGlyphChanges()
+        {
+            Assert.IsTrue(ButtonStateRule.LitByDefault("onWall"), "AT-124: On the wall lights its button");
+            Assert.IsFalse(ButtonStateRule.LitByDefault("toScreen"), "AT-124: To the screen does not");
+            var b = new TsIconButton("onWall", "glass", "s");
+            Assert.IsTrue(b.Cta, "built with the wall glyph: lit");
+            b.Icon = "toScreen";
+            Assert.IsFalse(b.Cta, "the other place's glyph: not lit");
+            b.Icon = "onWall";
+            Assert.IsTrue(b.Cta, "back on the wall glyph: lit again");
+            b.Cta = false;
+            b.Icon = "onWall";
+            Assert.IsFalse(b.Cta, "an owner that put it out keeps it out while the glyph stays");
+            Assert.IsFalse(new TsIconButton("close", "glass").Cta, "any other glyph: not lit");
+        }
+
+        [Test]
         public void TheHierarchy_CtaSelectedOverSelectedOverCtaOverNormal_EachLitOrStrongAsDecided()
         {
             Assert.AreEqual(ButtonStateRule.State.CtaSelected, ButtonStateRule.Of(true, true));

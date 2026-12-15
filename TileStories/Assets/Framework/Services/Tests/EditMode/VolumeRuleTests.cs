@@ -64,6 +64,19 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void OverGround_UnitysLinearBlend_GivesTheLabsPixel_TheDarkShineLowerTheLightFootDeeper()
+        {
+            float Pixel(float c, float a, float g) => Mathf.LinearToGammaSpace(a * Mathf.GammaToLinearSpace(c) + (1 - a) * Mathf.GammaToLinearSpace(g)) * 255f;
+            var shine = VolumeRule.OverGround(VolumeRule.Parse("inset 0 18px 20px -14px rgba(255,255,255,.08)")[0], new Color(28 / 255f, 28 / 255f, 28 / 255f));
+            Assert.AreEqual(0.08f * 255 + 0.92f * 28, Pixel(1f, shine.Colour.a, 28 / 255f), 1f, "U-AT5 study: the dark panel's shine is the Lab's pixel");
+            Assert.Less(shine.Colour.a, 0.03f, "a white shine on a dark face drops its alpha");
+            var foot = VolumeRule.OverGround(VolumeRule.Parse("inset 0 -26px 28px -16px rgba(20,20,20,.14)")[0], new Color(248 / 255f, 248 / 255f, 248 / 255f));
+            Assert.AreEqual(0.14f * 20 + 0.86f * 248, Pixel(20 / 255f, foot.Colour.a, 248 / 255f), 1f, "U-AT5 study: the light panel's foot is the Lab's pixel");
+            Assert.Greater(foot.Colour.a, 0.14f, "a dark foot on a light face raises its alpha");
+            Assert.AreEqual(0.5f, VolumeRule.OverGround(VolumeRule.Parse("inset 0 1px 0 rgba(28,28,28,.5)")[0], new Color(28 / 255f, 28 / 255f, 28 / 255f)).Colour.a, 1e-6f, "its own colour as ground: unchanged");
+        }
+
+        [Test]
         public void ARoundedFace_NarrowsAtItsCorners()
         {
             Assert.IsTrue(Face.Span(0.5f, out float a0, out float a1));

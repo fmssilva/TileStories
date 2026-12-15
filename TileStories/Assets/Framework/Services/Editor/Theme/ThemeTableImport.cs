@@ -109,7 +109,16 @@ namespace TileStories.Editor
         private const string AnimateFamily = "MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours";
         private const string GroupColours = "AT-66 (AT-63, the AT2 study): the bar groups' colours; ar and guides take media's, community play's; -text same hue at today's "
             + "contrast (12.45:1 light, 10.77:1 dark), -light/-light-2/-glass keep their offset from the base's hue";
+        private const string OnWallMark = "U-AT5 study input: the words on the wall's gold (the In place chip): 9:1 in every look; gold on gold was 1:1 in the dark looks";
         private const string MediaStage = "MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd)";
+        // A style's own pick Unity keeps over the Lab's (the parity test names it): style, knob, option, reason
+        public static readonly (string style, string knob, string option, string reason)[] UnityPicks =
+        {
+            ("balloons", "wobble", "neat", "AT-113 (AT-64/72): Playful's line is one smooth closed line, only its width varies; the Lab still picks sketchy"),
+        };
+        // The style's own picks with Unity's picks laid over them
+        public static IEnumerable<KeyValuePair<string, string>> OwnPicks(string style, IReadOnlyDictionary<string, string> own) =>
+            own.Select(kv => UnityPicks.FirstOrDefault(p => p.style == style && p.knob == kv.Key) is var pick && pick.knob != null ? new KeyValuePair<string, string>(kv.Key, pick.option) : kv);
         // A Unity add is a length when it is written in px (mode "": every mode), else a colour of its mode
         public static TokenKind KindOf(string value) => value != null && value.EndsWith("px") ? TokenKind.Lengths : TokenKind.Colours;
         public static readonly (string mode, string token, string value, string reason)[] UnityAdds =
@@ -150,6 +159,8 @@ namespace TileStories.Editor
             ("dark", "--ts-family-animate-glass", "#2B1D27@0.7", AnimateFamily),
             ("light", "--ts-media-stage", "#E2DACD", MediaStage),
             ("dark", "--ts-media-stage", "#CEC6B9", MediaStage),
+            ("light", "--ts-on-wall-mark", "#2A1800", OnWallMark),
+            ("dark", "--ts-on-wall-mark", "#2A1800", OnWallMark),
             ("", "--ts-best-of-height", "212px", "MD-676 the card's Best of mosaic (md-25): its height, the big tile beside two of 102 pt and a gap of 8"),
             ("", "--ts-wow-height", "150px", "MD-142 the wow block's one wide tile (ly_best_c2)"),
             ("", "--ts-subrow-dot-chosen", "30px", "MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22)"),
@@ -158,7 +169,12 @@ namespace TileStories.Editor
         };
 
         // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
-        public static readonly IReadOnlyCollection<string> UnityAhead = new HashSet<string> { "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-chosen-blur", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop" };
+        public static readonly IReadOnlyCollection<string> UnityAhead = new HashSet<string> { "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-chosen-blur", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale" };
+
+        public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
+        {
+            ["balloons"] = ("fredoka_medium", "AT-122 Playful titles one step lighter (Fredoka Medium 500, not SemiBold 600): the dev found its bolds too heavy (c-openrow, M14)"),
+        };
 
         public static IEnumerable<(string place, ThemeTokenSet set)> SetsOf(ThemeTokenSet shared, ThemeTokenSet card, IEnumerable<ThemeMode> modes,
             IEnumerable<ThemeKnobOption> knobs, IEnumerable<ThemeStyle> styles)
@@ -300,8 +316,8 @@ namespace TileStories.Editor
                 @base = st.Base,
                 material = st.Material,
                 state = st.State,
-                own = st.Own.Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).Concat(OwnBeyondTheKnobs(asset, table, st)).ToList(),
-                displayFont = st.Type?.DisplayFont ?? "",
+                own = OwnPicks(st.Option, st.Own).Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).Concat(OwnBeyondTheKnobs(asset, table, st)).ToList(),
+                displayFont = UnityDisplayFaces.TryGetValue(st.Option, out var face) ? face.font : st.Type?.DisplayFont ?? "",
                 palette = SetOf(st.Palette, notes),
                 shared = SetOf(st.Shared, notes),
                 modes = st.Modes.Select(m => new ThemeMode { key = m.Key, tokens = SetOf(m.Tokens, notes) }).ToList(),

@@ -28,6 +28,7 @@
 .ts-row__words { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-row__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-row__end { margin-left: var(--ts-space-3); flex-shrink: 0; }
+.ts-row__end.ts-icon, .ts-row__end > .ts-icon { color: var(--ts-ink-3); }
 /* MD-342, 393: a disc at the row's end sits 8 pt inside the content edge, whatever its size: one column down the list */
 .ts-row__end--disc { align-items: flex-end; margin-right: var(--ts-space-2); }
 /* expanded (MD-154): the About words under the line; the progress line of a playing row under the words */
@@ -35,7 +36,7 @@
 .ts-row__progress { height: var(--ts-segment-height); margin-top: var(--ts-space-2); border-radius: var(--ts-radius-s); overflow: hidden; background-color: var(--ts-progress-track); }
 .ts-row__progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
 
-/* ----- Tile: a thumb, a name and a line on the surface, the whole tile one button; Playful on the stitched frame ----- */
+/* ----- Tile: a thumb, a name and a line on the surface, the whole tile one button; Playful on the hand frame ----- */
 .ts-tile {
     flex-direction: row;
     align-items: center;
@@ -78,7 +79,6 @@
     --hand-face: var(--ts-surface);
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-stitch: "on";
 }
 .ts-style-balloons .ts-tile--glass > .ts-frame { --hand-face: var(--ts-glass-bar); }
 .ts-style-balloons .ts-tile:active > .ts-frame, .ts-style-balloons .ts-tile.ts--pressed > .ts-frame { --hand-lip: "0"; }
@@ -155,13 +155,12 @@
     --hand-face: var(--ts-panel);
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-stitch: "on";
 }
 .ts-style-balloons .ts-row > .ts-ring { display: none; }
 .ts-style-balloons .ts-row:active, .ts-style-balloons .ts-row.ts--pressed, .ts-style-balloons .ts-row--chosen { background-color: var(--ts-clear); border-left-width: 0; }
-.ts-style-balloons .ts-row:focus, .ts-style-balloons .ts-row.ts--focus { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-row.ts--key-focus, .ts-style-balloons .ts-row.ts--focus { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-row:active > .ts-frame, .ts-style-balloons .ts-row.ts--pressed > .ts-frame,
-.ts-style-balloons .ts-row:focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame, .ts-style-balloons .ts-row--chosen > .ts-frame {
+.ts-style-balloons .ts-row.ts--key-focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame, .ts-style-balloons .ts-row--chosen > .ts-frame {
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-m";
@@ -169,4 +168,4 @@
     --hand-lip: "0";
     --hand-shine: "none";
 }
-.ts-style-balloons .ts-row:focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-row.ts--key-focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }

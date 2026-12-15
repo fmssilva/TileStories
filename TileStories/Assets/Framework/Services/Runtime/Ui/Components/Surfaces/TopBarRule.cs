@@ -1,4 +1,4 @@
-// The top bar's two surfaces as fade stops: Page and Over a picture.
+// The top bar's surfaces as fade stops: Gradient (held to near half its height, U-AT5 study), Page and Over a picture.
 using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
@@ -7,7 +7,9 @@ namespace TileStories.Services
 {
     public static class TopBarRule
     {
-        public const float RampKnee = 0.35f, KneeAlpha = 0.55f;
+        public const float RampKnee = 0.35f, KneeAlpha = 0.55f, GradientHold = 0.45f;
+
+        public static List<FadeStop> Gradient(Color from, float height) => Page(from, from.a, height * GradientHold, height * (1f - GradientHold));
 
         public static float SolidTo(float buttonsFoot, float under) =>
             float.IsNaN(buttonsFoot) || buttonsFoot <= 0f ? 0f : buttonsFoot + Mathf.Max(0f, under);

@@ -62,5 +62,16 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.Camera, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Fields }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3b] " + written);
         }
+
+        // U-AT4: the pages that show the worst kit diffs (hand line, segmented, fields, glass, volume, top bar, contrast, type), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_KitDiffPages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Lists,
+                ComponentGalleryHarness.Page.Fields, ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.MediaControls,
+                ComponentGalleryHarness.Page.Settings, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-AT4] " + written);
+        }
     }
 }

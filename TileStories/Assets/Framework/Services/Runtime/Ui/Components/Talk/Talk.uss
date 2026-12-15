@@ -69,7 +69,7 @@
 .ts-style-balloons .ts-choice__opt--on { border-color: var(--ts-clear); }
 .ts-style-balloons .ts-choice__opt--on > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-role-story-lip); }
 .ts-style-balloons .ts-choice__opt--on .ts-choice__words, .ts-style-balloons .ts-choice__opt--on .ts-choice__sub { color: var(--ts-role-story-ink); }
-.ts-style-balloons .ts-choice__opt:focus > .ts-frame, .ts-style-balloons .ts-choice__opt.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-choice__opt.ts--key-focus > .ts-frame, .ts-style-balloons .ts-choice__opt.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-choice__opt:active > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-choice__opt:active { translate: 0 var(--ts-lip-m); }
 

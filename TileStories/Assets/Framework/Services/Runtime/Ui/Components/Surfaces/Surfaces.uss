@@ -14,6 +14,7 @@
     color: var(--ts-ink);
 }
 .ts-panel--glass { background-color: var(--ts-glass-panel); border-color: var(--ts-app-glass-edge); }
+.ts-panel--stage { background-color: var(--ts-glass-stage); border-color: var(--ts-app-glass-edge); }
 .ts-panel--ink { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type { color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
@@ -39,6 +40,7 @@
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-glass-panel); }
+.ts-style-balloons .ts-panel--stage > .ts-frame { --hand-face: var(--ts-glass-stage); }
 .ts-style-balloons .ts-panel--raised > .ts-frame { --hand-face: var(--ts-sheet-open); }
 .ts-style-balloons .ts-panel--ink { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-panel--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
@@ -47,7 +49,7 @@
 
 /* Premium's volume (TsVolume): the glass or solid shadows of the Glass style's Volume option, where the Lab wears them */
 .ts-volume { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
-.ts-glass-vol .ts-panel--glass > .ts-volume, .ts-glass-vol .ts-mat-glass > .ts-volume, .ts-glass-vol .ts-mat-frame > .ts-volume { display: flex; --vol: "glass"; }
+.ts-glass-vol .ts-panel--glass > .ts-volume, .ts-glass-vol .ts-panel--stage > .ts-volume, .ts-glass-vol .ts-mat-glass > .ts-volume, .ts-glass-vol .ts-mat-frame > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-panel--solid > .ts-volume, .ts-glass-vol .ts-sheet > .ts-volume, .ts-glass-vol .ts-dialog > .ts-volume,
 .ts-glass-vol .ts-mat-solid--lip > .ts-volume, .ts-glass-vol .ts-mat-solid--lip-s > .ts-volume { display: flex; --vol: "solid"; }
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume, .ts-glass-vol .ts-chip--over-media > .ts-volume,

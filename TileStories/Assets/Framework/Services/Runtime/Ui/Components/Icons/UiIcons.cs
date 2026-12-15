@@ -2,10 +2,9 @@
 // The UI icons' drawings, GENERATED from the Lab's components/registry.js UI_ICONS (re-export when the Lab's set moves).
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
 // pattern (stroke-dasharray) draws solid here. Ahead of the Lab: Send (DC-93: the paper plane, filled), Trash (filled), Lock (DC-84), and the item page's
-// On the wall, Compose (the mockup's lymd.js) and Animate (drawn to md-09; MD-578), their animated frames <key>_0..5 (TsAnimatedIcon;
+// On the wall (a 45° arrow to a folded map, AT-120), Compose (the mockup's lymd.js) and Animate (the el-anim mockup's film frame, AT-121), their animated frames <key>_0..5 (TsAnimatedIcon;
 // MD-137, 341, 626), To the screen, the pair of On the wall (md-28's head; MD-625), and Order (md-22's foot: down and up arrows).
-// Animate's film frame (MD-578) with round sprocket holes and wider gaps, so it never closes into a filled box under a heavy line
-// (U-AT3a4: the dashes merged with the frame at a 2 pt stroke on a 20 pt icon). Drawn to the AT2 bar print (at2_bar_colours, U-AT3a4; keep them when re-exporting): Image (a landscape frame, the sun top left, one
+// Turn with the phone: a phone in a circling arrow (icons_ref/turn_phone_ref.png, AT-119). Drawn to the AT2 bar print (at2_bar_colours, U-AT3a4; keep them when re-exporting): Image (a landscape frame, the sun top left, one
 // slope), Book open (two square pages on a notched spine), Pin (the wider ring), List (Explore: three dots and three lines), User.
 using System.Collections.Generic;
 
@@ -109,29 +108,29 @@ namespace TileStories.Services
             ["navArrow"] = "<path d=\"M12 3l6.5 15.5L12 15l-6.5 3.5z\"/>",
             ["trash"] = "<path d=\"M9 3h6l1 2h4v2H4V5h4z\"/><path d=\"M5.5 8.5h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z\"/>",
             ["lock"] = "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>",
-            ["onWall"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
+            ["onWall"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M2 22L8.6 15.4\"/><path d=\"M3.8 15.4h4.8v4.8\"/>",
             ["compose"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2l.75 1.75 1.75.75-1.75.75-.75 1.75-.75-1.75-1.75-.75 1.75-.75z\"/><path d=\"M5.2 2.8l.55 1.25 1.25.55-1.25.55-.55 1.25-.55-1.25-1.25-.55 1.25-.55z\"/>",
-            ["animate"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><path d=\"M7.5 14l3-2.6 2.2 1.8 1.8-1.3 2 1.6\"/>",
+            ["animate"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"10.8\" cy=\"9.8\" r=\"1.2\"/>",
             ["turn3d"] = "<path d=\"M12 7.5l3.9 2.25v4.5L12 16.5l-3.9-2.25v-4.5z\"/><path d=\"M8.1 9.75L12 12l3.9-2.25M12 12v4.5\"/><path d=\"M4.2 9.2A8.3 8.3 0 0 1 18.2 6\"/><path d=\"M18.6 2.8v3.4h-3.4\"/><path d=\"M19.8 14.8A8.3 8.3 0 0 1 5.8 18\"/><path d=\"M5.4 21.2v-3.4h3.4\"/>",
-            ["turnPhone"] = "<rect x=\"8.5\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.8\"/><path d=\"M11 17.2h2\"/><path d=\"M5.2 8.6a8 8 0 0 0 0 6.8\"/><path d=\"M3.6 13.9l1.6 1.6 1.6-1.6\"/><path d=\"M18.8 15.4a8 8 0 0 0 0-6.8\"/><path d=\"M20.4 10.1l-1.6-1.6-1.6 1.6\"/>",
+            ["turnPhone"] = "<rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"2\"/><path d=\"M11 4.6h2M11.2 19.3h1.6\"/><path d=\"M8 9.7A10.4 3.6 0 1 0 14.2 16.5\"/><path d=\"M12.3 14.9l1.9 1.6-1.9 1.6\"/><path d=\"M15.9 16.3A10.4 3.6 0 0 0 16 9.7\"/>",
             ["toScreen"] = "<rect x=\"10.4\" y=\"1.8\" width=\"8.2\" height=\"13\" rx=\"1.8\"/><path d=\"M13.5 4.4h2\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
             ["order"] = "<path d=\"M8 4v16M4.5 16.5 8 20l3.5-3.5M16 20V4M12.5 7.5 16 4l3.5 3.5\"/>",
         };
 
         public static readonly IReadOnlyDictionary<string, string> Frames = new Dictionary<string, string>
         {
-            ["animate_0"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"7.8\" cy=\"13.9\" r=\"1.2\"/>",
-            ["animate_1"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"9.6\" cy=\"11.3\" r=\"1.2\"/>",
-            ["animate_2"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"11.4\" cy=\"10.2\" r=\"1.2\"/>",
-            ["animate_3"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"13.2\" cy=\"11.3\" r=\"1.2\"/>",
-            ["animate_4"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"15\" cy=\"13.9\" r=\"1.2\"/>",
-            ["animate_5"] = "<rect x=\"2.5\" y=\"2.8\" width=\"19\" height=\"18.4\" rx=\"2.5\"/><path d=\"M6 5.7h.01M10 5.7h.01M14 5.7h.01M18 5.7h.01M6 18.3h.01M10 18.3h.01M14 18.3h.01M18 18.3h.01\"/><rect x=\"5.5\" y=\"8.5\" width=\"13\" height=\"7\" rx=\"1\"/><circle cx=\"16.6\" cy=\"12.4\" r=\"1.2\"/>",
-            ["onWall_0"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
-            ["onWall_1"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M3.8 20.2l7.2-7.2\"/><path d=\"M5.6 13h5.4v5.4\"/>",
-            ["onWall_2"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M5 19l7.2-7.2\"/><path d=\"M6.8 11.8h5.4v5.4\"/>",
-            ["onWall_3"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M6.2 17.8l7.2-7.2\"/><path d=\"M8 10.6h5.4v5.4\"/>",
-            ["onWall_4"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M5 19l7.2-7.2\"/><path d=\"M6.8 11.8h5.4v5.4\"/>",
-            ["onWall_5"] = "<rect x=\"9.6\" y=\"2.6\" width=\"11.8\" height=\"11.8\" rx=\"1.6\"/><path d=\"M15.5 2.6v11.8M9.6 8.5h11.8\"/><path d=\"M3.8 20.2l7.2-7.2\"/><path d=\"M5.6 13h5.4v5.4\"/>",
+            ["animate_0"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"6.6\" cy=\"13.1\" r=\"1.2\"/>",
+            ["animate_1"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"8.6\" cy=\"10.2\" r=\"1.2\"/>",
+            ["animate_2"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"10.8\" cy=\"9.8\" r=\"1.2\"/>",
+            ["animate_3"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"13\" cy=\"10.6\" r=\"1.2\"/>",
+            ["animate_4"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><path d=\"M14.2 14.2h2.6\"/>",
+            ["animate_5"] = "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"3\"/><path d=\"M7 3.5v2.1M12 3.5v2.1M17 3.5v2.1M7 18.4v2.1M12 18.4v2.1M17 18.4v2.1\"/><path d=\"M5.5 16h13\"/><circle cx=\"17.4\" cy=\"11\" r=\"1.2\"/>",
+            ["onWall_0"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M2 22L8.6 15.4\"/><path d=\"M3.8 15.4h4.8v4.8\"/>",
+            ["onWall_1"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M2.6 21.4L9.2 14.8\"/><path d=\"M4.4 14.8h4.8v4.8\"/>",
+            ["onWall_2"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M3.2 20.8L9.8 14.2\"/><path d=\"M5 14.2h4.8v4.8\"/>",
+            ["onWall_3"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M3.8 20.2L10.4 13.6\"/><path d=\"M5.6 13.6h4.8v4.8\"/>",
+            ["onWall_4"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M3.2 20.8L9.8 14.2\"/><path d=\"M5 14.2h4.8v4.8\"/>",
+            ["onWall_5"] = "<path d=\"M10 2.6L13.7 3.65L17.75 2.6L21.5 3.65V13.5L17.75 12.4L13.7 13.5L10 12.4Z\"/><path d=\"M13.7 3.65V13.5M17.75 2.6V12.4\"/><path d=\"M2.6 21.4L9.2 14.8\"/><path d=\"M4.4 14.8h4.8v4.8\"/>",
             ["compose_0"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 13.2L20.15 14.95L21.9 15.7L20.15 16.45L19.4 18.2L18.65 16.45L16.9 15.7L18.65 14.95z\"/><path d=\"M5.2 2.8L5.74 4.06L7 4.6L5.74 5.14L5.2 6.4L4.66 5.14L3.4 4.6L4.66 4.06z\"/>",
             ["compose_1"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 14.2L19.85 15.25L20.9 15.7L19.85 16.15L19.4 17.2L18.95 16.15L17.9 15.7L18.95 15.25z\"/><path d=\"M5.2 2.44L5.85 3.95L7.36 4.6L5.85 5.25L5.2 6.76L4.55 5.25L3.04 4.6L4.55 3.95z\"/>",
             ["compose_2"] = "<path d=\"M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5z\"/><path d=\"M13.8 7l3.2 3.2\"/><path d=\"M19.4 14.95L19.62 15.47L20.15 15.7L19.62 15.92L19.4 16.45L19.17 15.92L18.65 15.7L19.17 15.47z\"/><path d=\"M5.2 2.8L5.74 4.06L7 4.6L5.74 5.14L5.2 6.4L4.66 5.14L3.4 4.6L4.66 4.06z\"/>",

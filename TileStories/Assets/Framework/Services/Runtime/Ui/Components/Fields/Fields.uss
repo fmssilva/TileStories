@@ -8,13 +8,13 @@
     width: 100%;
     min-height: var(--ts-touch-target);
     padding: 0 var(--ts-space-2) 0 var(--ts-space-4);
-    border-width: var(--ts-focus-width);
-    border-color: var(--ts-clear);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-control-edge);
     border-top-left-radius: var(--ts-radius-m);
     border-top-right-radius: var(--ts-radius-m);
     border-bottom-left-radius: var(--ts-radius-m);
     border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
+    background-color: var(--ts-field-raised);
     transition-property: border-color;
     transition-duration: var(--ts-duration);
 }
@@ -41,8 +41,8 @@
 .ts-field__tools { flex-direction: row; align-items: center; flex-shrink: 0; }
 .ts-field__clear, .ts-field__tool { flex-shrink: 0; }
 .ts-field__spinner { flex-shrink: 0; margin: 0 var(--ts-space-2); }
-.ts-field--focus, .ts-field--focused { border-color: var(--ts-accent-ring); }
-.ts-field--error { border-color: var(--ts-danger); }
+.ts-field--focus, .ts-field--focused { border-width: var(--ts-focus-width); border-color: var(--ts-accent-ring); }
+.ts-field--error { border-width: var(--ts-focus-width); border-color: var(--ts-danger); }
 .ts-field--disabled { opacity: var(--ts-alpha-faint); border-color: var(--ts-clear); }
 .ts-field__msg { flex-direction: row; align-items: flex-start; margin-top: var(--ts-space-1); }
 .ts-field__msg > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-danger); }
@@ -127,9 +127,9 @@
 
 .ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-ibtn--in-field:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc > .ts-frame,
-.ts-style-balloons .ts-ibtn--in-field:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame,
+.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame,
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-ibtn--in-field:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
 /* The ask tools' Send (DC-93): the main disc in the field, Playful's too */
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lip-x: "0"; }

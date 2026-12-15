@@ -244,7 +244,7 @@
 .ts-style-balloons .ts-pointer--look-dot, .ts-style-balloons .ts-pointer--look-arrow { background-color: var(--ts-glass-bar); border-color: var(--ts-app-glass-edge); }
 .ts-style-balloons .ts-pointer--target > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-pointer--target { border-width: var(--ts-line-width); }
-.ts-style-balloons .ts-pointer:focus > .ts-frame, .ts-style-balloons .ts-pointer.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-pointer.ts--key-focus > .ts-frame, .ts-style-balloons .ts-pointer.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-pointer:active > .ts-frame, .ts-style-balloons .ts-pointer.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-pointer:active, .ts-style-balloons .ts-pointer.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
 .ts-style-balloons .ts-pointer__dot { display: none; }

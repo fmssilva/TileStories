@@ -86,7 +86,7 @@ namespace TileStories.Editor.Tests
             var characters = Shipped();
             string set = FontAtlasBuilder.CharacterSet();
             var sources = FontAtlasBuilder.SourceFonts();
-            Assert.AreEqual(9, sources.Length, "precondition: the theme ships 9 faces (Fraunces SemiBold and its 144 Light, 144 SemiBold, 72 SemiBold, 72 SemiBold Italic cuts, Fredoka SemiBold, Atkinson Next Regular / Medium / Bold)");
+            Assert.AreEqual(10, sources.Length, "precondition: the theme ships 10 faces (Fraunces SemiBold and its 144 Light, 144 SemiBold, 72 SemiBold, 72 SemiBold Italic cuts, Fredoka SemiBold and Medium (AT-122), Atkinson Next Regular / Medium / Bold)");
             foreach (string ttf in sources)
             {
                 var face = AssetDatabase.LoadAssetAtPath<Font>(ttf);

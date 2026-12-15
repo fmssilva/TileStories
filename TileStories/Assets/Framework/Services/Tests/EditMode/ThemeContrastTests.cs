@@ -213,6 +213,45 @@ namespace TileStories.Tests
             finally { Object.DestroyImmediate(copy); }
         }
 
+        private static List<ThemeContrastAudit.Pair> KitPieces(ThemeAsset theme, string style, string mode)
+        {
+            var table = theme.ToTable();
+            var picks = new List<string> { "style-" + style };
+            picks.AddRange(table.Style(style).Own.Select(kv => kv.Key + "-" + kv.Value));
+            var look = theme.ResolverFor(mode, picks);
+            string tag = style + " " + mode + ": ";
+            Color C(string name) { Assert.IsTrue(look.TryColour(name, out var c), tag + "the theme defines " + name); return c; }
+            var pairs = new List<ThemeContrastAudit.Pair>
+            {
+                new(tag + "In place: --ts-on-wall-mark on --ts-wall-mark", UIAccessibility.ContrastRatio(C("--ts-on-wall-mark"), C("--ts-wall-mark")), UIAccessibility.MinRatioEnhancedText),
+            };
+            string ring = style == "glass" ? "--ts-line" : "--ts-outline";
+            foreach (string ground in new[] { "--ts-bg", "--ts-surface-2" })
+                pairs.Add(new(tag + "slider knob: " + ring + " on " + ground, UIAccessibility.ContrastRatio(C(ring), C(ground)), 3f));
+            foreach (string ground in new[] { "--ts-surface", "--ts-bg" })
+            {
+                pairs.Add(new(tag + "row chevron: --ts-ink-3 on " + ground, UIAccessibility.ContrastRatio(C("--ts-ink-3"), C(ground)), 3f));
+                pairs.Add(new(tag + "bare icon (Screen ‖ Wall): --ts-ink on " + ground, UIAccessibility.ContrastRatio(C("--ts-ink"), C(ground)), 3f));
+            }
+            return pairs;
+        }
+
+        [Test]
+        public void KitPieces_InEveryLook_ClearNB99()
+        {
+            var theme = Theme();
+            var table = new List<string>();
+            foreach (string style in new[] { "glass", "balloons" })
+                foreach (string mode in theme.ModeKeys)
+                {
+                    var pairs = KitPieces(theme, style, mode);
+                    table.AddRange(pairs.Select(p => p.ToString()));
+                    string failed = Failures(pairs);
+                    Assert.IsEmpty(failed, style + " " + mode + " fails:\n" + failed);
+                }
+            File.WriteAllLines(TestEvidence.PathFor("Theme", "contrast_kit_pieces.txt"), table);
+        }
+
         // The APCA function against the algorithm's known values (APCA-W3 0.0.98G-4g)
         [Test]
         public void ApcaLc_MatchesTheReferenceValues()

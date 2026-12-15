@@ -141,7 +141,7 @@
 .ts-style-balloons.ts-buttons-soft .ts-btn--role-saved > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-saved > .ts-frame { --hand-face: var(--ts-role-saved); --hand-lip-col: var(--ts-role-saved-lip); }
 .ts-style-balloons .ts-btn--role-saved > .ts-icon { color: var(--ts-role-saved-ink); }
 .ts-style-balloons .ts-btn:disabled > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-btn:focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-btn.ts--key-focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-btn--strong > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--strong > .ts-btn__words, .ts-style-balloons .ts-btn--strong > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn--cta { scale: 1.08 1.08; }
@@ -257,7 +257,7 @@
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); }
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-ibtn:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-ibtn.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: 1.1 1.1; }
 .ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }

@@ -7,7 +7,7 @@ namespace TileStories.Services
     // The Tile: a compact card (thumb, name, line), tapped as one.
     // The Tile (the Lab's components/lists.js "tile", the Card's tile layout): a thumb, a name and a small line on the surface, the
     // whole tile one button (nearby places, a card's related cards). Premium: a hairline surface on the large radius; glass over the
-    // camera; Playful: the stitched card frame (stitch-up), sinking onto the flat one when pressed. Lists.uss draws it.
+    // camera; Playful: the hand card frame, sinking onto the flat one when pressed. Lists.uss draws it.
     [UxmlElement]
     public partial class TsTile : Button
     {

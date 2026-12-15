@@ -1,8 +1,9 @@
+using System.Runtime.CompilerServices;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The kit's shared parts: modifier classes, Playful's frame child, the focus ring.
+    // The kit's shared parts: modifier classes, Playful's frame child, the focus ring (shown for keyboard focus only, AT-117).
     // The kit's shared parts (Services/Runtime/Ui/Components): a modifier class swapped in place (one per option, the Lab's
     // ts-<cls>--<value>), Playful's frame child (TsRoughFrame: the hand generator's drawing past the part, or a 9-slice sprite the
     // family USS picks per mode) and the focus ring child (outside the part by --ts-focus-gap). Every value is a token in the family's USS.
@@ -11,7 +12,9 @@ namespace TileStories.Services
         public const string FrameClass = "ts-frame";
         public const string RingClass = "ts-ring";
         public const string PressedClass = "ts--pressed";
-        public const string FocusClass = "ts--focus";
+        public const string FocusClass = "ts--focus", KeyFocusClass = "ts--key-focus";
+        private static readonly ConditionalWeakTable<VisualElement, object> Watched = new(), Heard = new();
+        private static bool _keys;
 
         // Set `root`'s one modifier of `option` to `value` (block--value), removing the option's other values it had
         public static void Modifier(VisualElement root, string block, string[] values, string value)
@@ -53,6 +56,28 @@ namespace TileStories.Services
         {
             root.Insert(0, Frame());
             root.Insert(0, new TsRing { name = "ring" });
+        }
+
+        public static void WatchKeyFocus(VisualElement root)
+        {
+            if (root == null || Watched.TryGetValue(root, out _)) return;
+            Watched.Add(root, new object());
+            root.RegisterCallback<FocusInEvent>(e => (e.target as VisualElement)?.EnableInClassList(KeyFocusClass, _keys), TrickleDown.TrickleDown);
+            root.RegisterCallback<FocusOutEvent>(e => (e.target as VisualElement)?.RemoveFromClassList(KeyFocusClass), TrickleDown.TrickleDown);
+            if (root.panel != null) Hear(root.panel.visualTree);
+            root.RegisterCallback<AttachToPanelEvent>(e => Hear(e.destinationPanel.visualTree));
+        }
+
+        private static void Hear(VisualElement top)
+        {
+            if (top == null || Heard.TryGetValue(top, out _)) return;
+            Heard.Add(top, new object());
+            foreach (var phase in new[] { TrickleDown.TrickleDown, TrickleDown.NoTrickleDown })
+            {
+                top.RegisterCallback<PointerDownEvent>(_ => _keys = false, phase);
+                top.RegisterCallback<KeyDownEvent>(_ => _keys = true, phase);
+                top.RegisterCallback<NavigationMoveEvent>(_ => _keys = true, phase);
+            }
         }
     }
 }

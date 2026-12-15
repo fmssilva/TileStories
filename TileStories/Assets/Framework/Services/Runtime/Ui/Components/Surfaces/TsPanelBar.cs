@@ -115,7 +115,7 @@ namespace TileStories.Services
             var from = _fadeColour;
             from.a *= _fadeFrom;
             float h = Mathf.Max(1f, layout.height);
-            if (_side == Top) _painter.Options = FadeOptions.Ramp(from, 0f, h);
+            if (_side == Top) _painter.Options = new FadeOptions(TopBarRule.Gradient(from, h));
             else
             {
                 var clear = from;

@@ -611,6 +611,9 @@
     --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
     /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
     --ts-media-stage: rgb(226, 218, 205);
+    /* U-AT5 study input (built in U-AT4, values left for the option sheets): the words on the wall's gold (the In place chip),
+       9:1 in every look; gold on gold was 1:1 in the dark looks */
+    --ts-on-wall-mark: rgb(42, 24, 0);
     /* DC-152: the Live lights, gold */
     --ts-live-light-1: rgba(242, 181, 68, 0.8);
     /* DC-152: the Live lights, a touch of the accent */
@@ -1080,6 +1083,7 @@
     --ts-family-animate-sweep: rgba(231, 171, 93, 0.4509804);
     --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
     --ts-media-stage: rgb(206, 198, 185);
+    --ts-on-wall-mark: rgb(42, 24, 0);
     --ts-live-light-1: rgba(242, 181, 68, 0.22);
     --ts-live-light-2: rgba(76, 123, 240, 0.18);
     --ts-live-light-3: rgba(255, 217, 138, 0.12);
@@ -1262,6 +1266,9 @@
     --ts-hills: 1;
     --ts-topbar-alpha: 0.96;
     --ts-wobble-round: 0.6;
+    --ts-tilt: 1.4;
+    --ts-tilt-picture: 1.6;
+    --ts-tilt-badge: 2.1;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
@@ -1334,6 +1341,11 @@
     --ts-danger: rgb(179, 38, 30);
     --ts-on-danger: rgb(255, 255, 255);
     --ts-shine-disc: rgba(255, 255, 255, 0.52);
+    --ts-chip-face: rgb(242, 233, 225);
+    --ts-ink-3: rgb(74, 69, 112);
+    --ts-line: rgb(103, 101, 138);
+    --ts-veil: rgba(27, 20, 70, 0.98);
+    --ts-accent-shine: rgb(251, 225, 160);
     --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
     --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
     --ts-path-ink: var(--ts-pal-glass-blue-650);
@@ -1422,6 +1434,11 @@
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
     --ts-shine-disc: rgba(255, 255, 255, 0.55);
+    --ts-chip-face: rgb(59, 66, 121);
+    --ts-ink-3: rgb(201, 197, 230);
+    --ts-line: rgb(143, 141, 184);
+    --ts-veil: rgba(14, 18, 54, 0.98);
+    --ts-chrome-glass-hero: rgb(24, 32, 80);
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
@@ -1431,6 +1448,7 @@
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glow-ring-w: 1.5px;
+    --ts-icon-stroke-scale: 0.8;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0.2;
     --ts-glow-halo-blur: 9;
@@ -1441,9 +1459,9 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
-    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK.asset");
-    --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK Halo.asset");
-    --ts-font-numerals: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK.asset");
+    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK.asset");
+    --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK Halo.asset");
+    --ts-font-numerals: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK.asset");
 }
 
 .ts-app.ts-theme-default.ts-accent-heritage.ts-mode-light {
