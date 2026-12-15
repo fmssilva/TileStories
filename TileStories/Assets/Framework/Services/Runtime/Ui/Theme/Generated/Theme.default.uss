@@ -187,6 +187,14 @@
     --ts-wow-height: 150px;
     /* MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over MD-185's 22) */
     --ts-subrow-dot-chosen: 30px;
+    /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
+    --ts-topbar-fade: 22px;
+    /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
+    --ts-topbar-under: 6px;
+    /* AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line's two weights */
+    --ts-hand-normal: 2.1px;
+    /* AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line's two weights */
+    --ts-hand-bold: 3.4px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -203,6 +211,8 @@
     --ts-spring-gentle: 300;
     --ts-spring-damping: 0.9;
     --ts-alpha-faint: 0.55;
+    /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
+    --ts-topbar-veil: 0.38;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -761,6 +771,10 @@
     --ts-best-of-height: 212px;
     --ts-wow-height: 150px;
     --ts-subrow-dot-chosen: 30px;
+    --ts-topbar-fade: 22px;
+    --ts-topbar-under: 6px;
+    --ts-hand-normal: 2.1px;
+    --ts-hand-bold: 3.4px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -777,6 +791,7 @@
     --ts-spring-gentle: 300;
     --ts-spring-damping: 0.9;
     --ts-alpha-faint: 0.55;
+    --ts-topbar-veil: 0.38;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -1133,6 +1148,7 @@
     --ts-glass-cloud-size: 256px;
     --ts-app-glass-blur: 0;
     --ts-glass-drift-k: 72;
+    --ts-topbar-alpha: 0.94;
     --ts-ease-emphasis: ease-out-circ;
     --ts-ease-wobble: ease-out-circ;
     --ts-ease-land: ease-out-circ;
@@ -1154,6 +1170,8 @@
     --ts-navbar-cta-ink: rgb(178, 124, 22);
     --ts-glass-media: rgba(251, 250, 247, 0.4);
     --ts-glass-stage: rgba(251, 250, 247, 0.3);
+    --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
+    --ts-topbar-sheen: rgba(255, 255, 255, 0.9);
     --ts-glow-ring-w: 2px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.42;
@@ -1185,6 +1203,8 @@
     --ts-elevation-3: rgba(0, 0, 0, 0.6);
     --ts-glass-media: rgba(26, 27, 30, 0.48);
     --ts-glass-stage: rgba(26, 27, 30, 0.3);
+    --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
+    --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
     --ts-glow-ring-w: 1.5px;
     --ts-glow-ring-a: 0.78;
     --ts-glow-halo-a: 0.22;
@@ -1224,6 +1244,7 @@
     --ts-lip-l: 6px;
     --ts-app-glass-blur: 0;
     --ts-hills: 1;
+    --ts-topbar-alpha: 0.96;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
@@ -1297,6 +1318,8 @@
     --ts-danger: rgb(179, 38, 30);
     --ts-on-danger: rgb(255, 255, 255);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
+    --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
+    --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glow-ring-w: 2px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
@@ -1378,6 +1401,8 @@
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
     --ts-glass-stage: rgba(38, 46, 107, 0.3);
+    --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
+    --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glow-ring-w: 1.5px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0.2;

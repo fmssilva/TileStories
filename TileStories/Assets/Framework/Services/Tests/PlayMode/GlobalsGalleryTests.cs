@@ -1,0 +1,53 @@
+// The gallery's Globals page (U-AT3a): the top bar and the Playful hand line, printed per look.
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using TileStories.DevTools;
+using TileStories.Services;
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
+
+namespace TileStories.Tests
+{
+    [Category("Services")]
+    public class GlobalsGalleryTests
+    {
+        private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
+        private ComponentGalleryHarness _harness;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+#if UNITY_EDITOR
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#else
+            Assert.Ignore("Needs the Editor to load the gallery scene by path.");
+#endif
+            for (int i = 0; i < 60 && _harness == null; i++)
+            {
+                _harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
+                yield return null;
+            }
+            Assert.IsNotNull(_harness, "the gallery scene holds ComponentGalleryHarness");
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterGlobalsGalleryTest"));
+            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_GlobalsPage()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-AT3a] " + written);
+        }
+    }
+}

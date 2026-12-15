@@ -106,6 +106,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.5f, DemoHandRule.Drag(from, to, half).Opacity, 1e-3f);
             Assert.AreEqual((to, 0f), DemoHandRule.Drag(from, to, 2f), "gone, resting on its end");
             Assert.AreEqual(40f, DemoHandRule.RingSize);
+            Assert.AreEqual(0.55f, DemoHandRule.RingOpacity, 1e-3f, "MD-685: the ring more transparent, measured on m10_b_motion (face ~62 % sRGB = 0.55 blended linear)");
         }
     }
 }

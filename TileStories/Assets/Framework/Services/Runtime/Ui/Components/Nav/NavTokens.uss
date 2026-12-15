@@ -20,6 +20,7 @@
     --ts-navbar-disc-stroke: 2px;
     /* the Sub-row's row (OT-104, OT-113): the chevron's lift, its centre on the long line (its 44 touch box: half up, less the line's half) */
     --ts-subrow-close-lift: -21px;
+    --ts-subrow-close-alpha: 0.55;
     /* the scroll's chevron on its top roller's right end (OT-104) */
     --ts-scroll-close-lift: -12px;
     /* the kinds close together (OT-117): the gap between them and their side padding */

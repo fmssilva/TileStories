@@ -134,7 +134,7 @@
 .md-page--full .md-page__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
 /* a time kind's Full: one row, 1x <10 play 10> CC + Full; Compose and On the wall come back on leaving Full (U-MD7c) */
 .md-page--full .md-page__slot--off-full { display: none; }
-#md-item.md-page--full > .md-page__head { position: absolute; left: var(--md-side); right: var(--md-side); top: var(--md-side); overflow: hidden; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+#md-item.md-page--full > .md-page__head { position: absolute; left: var(--md-side); right: var(--md-side); top: var(--md-side); }
 .md-page--bare .md-page__head, .md-page--bare .md-page__commands, .md-page--bare .md-page__itembar { opacity: 0; }
 .md-page--bare .md-page__full-up { display: flex; }
 .md-page--full .md-page__head, .md-page--full .md-page__commands, .md-page--full .md-page__itembar { transition-property: opacity; transition-duration: var(--ts-duration); }

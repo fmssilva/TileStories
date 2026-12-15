@@ -22,7 +22,7 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<string> LipProperty = new("--hand-lip");
         private static readonly CustomStyleProperty<string> LipXProperty = new("--hand-lip-x");
         private static readonly CustomStyleProperty<string> RadiusProperty = new("--hand-r");
-        private static readonly CustomStyleProperty<float> LineProperty = new("--hand-lw");
+        private static readonly CustomStyleProperty<string> WeightProperty = new("--hand-weight");
         private static readonly CustomStyleProperty<float> BreaksProperty = new("--hand-breaks");
         private static readonly CustomStyleProperty<string> VolumeProperty = new("--hand-volume");
         private static readonly CustomStyleProperty<string> ShineProperty = new("--hand-shine");
@@ -35,7 +35,8 @@ namespace TileStories.Services
             public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch, InkSwap;
             public Color Face, Ink, LipCol, Ring;
             public bool HasInk, HasLipCol;
-            public float Line, Breaks;
+            public string Weight;
+            public float Breaks;
             public bool HasBreaks;
         }
 
@@ -102,7 +103,7 @@ namespace TileStories.Services
             s.TryGetValue(LipProperty, out c.Lip);
             s.TryGetValue(LipXProperty, out c.LipX);
             s.TryGetValue(RadiusProperty, out c.Radius);
-            if (!s.TryGetValue(LineProperty, out c.Line)) c.Line = 1f;
+            s.TryGetValue(WeightProperty, out c.Weight);
             c.HasBreaks = s.TryGetValue(BreaksProperty, out c.Breaks);
             s.TryGetValue(VolumeProperty, out c.Volume);
             s.TryGetValue(ShineProperty, out c.Shine);
@@ -150,13 +151,13 @@ namespace TileStories.Services
             var spec = new HandSpec
             {
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
-                Lw = Px(theme, "--ts-outline-width") * _c.Line, Lo = line.lo, Hi = line.hi, Breaks = _c.HasBreaks ? _c.Breaks : line.breaks,
+                Lw = Px(theme, Clean(_c.Weight) == "bold" ? "--ts-hand-bold" : "--ts-hand-normal"), Breaks = _c.HasBreaks ? _c.Breaks : 0,
                 Amp = Mathf.Min(wobble, Mathf.Min(w, h) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
                 Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
-                Shine = !line.volume || Clean(_c.Shine) == "none" ? default : Colour(theme, "--ts-shine"),
+                Shine = line.volume && Clean(_c.Shine) == "corner" ? Colour(theme, "--ts-shine") : default,
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
                 OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
@@ -234,28 +235,16 @@ namespace TileStories.Services
 
     public readonly struct HandLine
     {
-        public readonly float lo, hi, breaks;
         public readonly bool volume;
 
-        private HandLine(float lo, float hi, float breaks, bool volume) { this.lo = lo; this.hi = hi; this.breaks = breaks; this.volume = volume; }
+        private HandLine(bool volume) { this.volume = volume; }
 
         public static HandLine For(ThemeAsset theme)
         {
             ThemeMaterial balloon = null;
             if (theme != null) foreach (var m in theme.Materials) if (m.key == "balloon") balloon = m;
             string Opt(string k) { if (balloon != null) foreach (var o in balloon.options) if (o.key == k) return o.value; return ""; }
-            string kind = Opt("outline");
-            if (kind == "" || kind == "w") kind = "hand";
-            float lo = 0.62f, hi = 1.32f, breaks = 1f;
-            if (theme != null) foreach (var l in theme.HandLines) if (l.key == kind) { lo = l.lo; hi = l.hi; breaks = l.breaks; }
-            if (kind == "hand")
-            {
-                lo = Num(Opt("lineLo"), lo); hi = Num(Opt("lineHi"), hi); breaks = Num(Opt("lineBreaks"), breaks);
-            }
-            return new HandLine(lo, hi, breaks, Opt("volume") != "off");
+            return new HandLine(Opt("volume") != "off");
         }
-
-        private static float Num(string v, float fallback) =>
-            float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f) ? f : fallback;
     }
 }

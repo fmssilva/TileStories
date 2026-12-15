@@ -137,7 +137,7 @@
 }
 .ts-style-balloons .ts-stamp--got > .ts-frame { --hand-ink: var(--ts-accent); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; }
 .ts-style-balloons .ts-stamp__seal { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.7; }
+.ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; }
 .ts-style-balloons .ts-stamp--got { --ts-stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
 .ts-style-glass .ts-stamp--got { border-width: var(--ts-chosen-border); }
 

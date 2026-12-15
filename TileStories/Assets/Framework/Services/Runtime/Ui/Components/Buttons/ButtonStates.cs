@@ -17,7 +17,7 @@ namespace TileStories.Services
             bool lit = ButtonStateRule.Lit(state), strong = ButtonStateRule.Strong(state);
             root.EnableInClassList(block + "--cta", lit);
             root.EnableInClassList(block + "--strong", strong);
-            var halo = face.Q<TsHalo>(className: TsHalo.Block);
+            var halo = face.Query<TsHalo>(className: TsHalo.Block).Where(h => !h.Soft).First();
             if (lit && halo == null) face.Insert(0, halo = new TsHalo());
             if (!lit) halo?.RemoveFromHierarchy();
             if (halo != null) halo.Shape = haloShape;

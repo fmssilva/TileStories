@@ -62,7 +62,6 @@
     --hand-face: var(--ts-tonal);
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-lw: 0.85;
 }
 .ts-style-balloons .ts-chip > .ts-ring { display: none; }
 .ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); }

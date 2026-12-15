@@ -632,7 +632,8 @@ namespace TileStories.Media
         {
             View.Root.EnableInClassList(Block + "--full", IsFull);
             if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
-            Head.Surface = IsFull ? TsPanelBar.Glass : TsPanelBar.Gradient;
+            Head.Surface = TsPanelBar.Auto;
+            Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
             // - the head floats over the picture in Full (drawn after the page), back in the flow above it otherwise
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
             foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full || s.name == "slot-" + CommonSlotsRule.StepIn) s.Strong = IsFull;
@@ -785,7 +786,7 @@ namespace TileStories.Media
 
         private static TsPanelBar Wrap(PageView view)
         {
-            var bar = new TsPanelBar(view.Bar, TsPanelBar.Gradient, TsPanelBar.Top) { name = "md-head" };
+            var bar = new TsPanelBar(view.Bar, TsPanelBar.Auto, TsPanelBar.Top) { name = "md-head" };
             bar.AddToClassList(Block + "__head");
             view.Root.Insert(0, bar);
             return bar;

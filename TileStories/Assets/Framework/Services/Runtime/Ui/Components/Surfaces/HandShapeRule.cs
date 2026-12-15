@@ -17,7 +17,7 @@ namespace TileStories.Services
     public sealed class HandSpec
     {
         public HandShapeKind Shape = HandShapeKind.Box;
-        public double W, H, R, Lw = 2, Lo = 0.62, Hi = 1.32, Breaks = 1, Amp, Lip, LipDx, RingGap = 3, Band, Step = 3;
+        public double W, H, R, Lw = 2.1, Lo = 0.8, Hi = 1.22, Breaks = 0, Amp, Lip, LipDx, RingGap = 3, Band, Step = 3;
         public int Seed;
         public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
@@ -327,11 +327,6 @@ namespace TileStories.Services
                 Ribbon(geo, RC, RW, none, Gaps(s, RC, none, G.Per, Rnd(s.Seed + 7)), 0, lip * 0.5, s.Ring);
                 double e = gp + s.Lw;
                 ot += e; or += e; ob += e; ol += e;
-            }
-            if (lip != 0)
-            {
-                if (s.Face.a > 0.5f) Add(geo, Face(G.C, ldx, lip), Lip(s));
-                Ribbon(geo, G.C, G.W, G.Open, gaps, ldx, lip, ink);
             }
             if (s.Face.a > 0)
             {

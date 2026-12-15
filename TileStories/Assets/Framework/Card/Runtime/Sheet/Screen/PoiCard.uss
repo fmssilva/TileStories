@@ -50,7 +50,7 @@
 }
 
 /* The chrome (_3.3 S4 third round, the premium target v5): the X at the bar's LEFT, settings at its right, the title centred between
-   them. Each button is a whole touch target, clear; the visible part is a small glass DISC with a thin mark (.poi-card__mark-disc) */
+   them. Each button is a whole touch target, clear; the visible part is the App tab's Icon button (AT-65) */
 .poi-card__close {
     position: absolute;
     top: var(--ts-bar-top);
@@ -61,14 +61,6 @@
     padding: 0;
     align-items: center;
     justify-content: center;
-    background-color: var(--ts-clear);
-    border-width: 0;
-    border-radius: var(--ts-touch-target);
-}
-
-.poi-card__close:hover,
-.poi-card__close:active {
-    background-color: var(--ts-clear);
 }
 
 /* The floating Guide button (CardGuideButton, DC-44): it floats in its own layer after the sheet (the card layer's whole area, no finger
@@ -85,30 +77,7 @@
     position: absolute;
 }
 
-/* v5's light glass (smoked in dark), a hairline round it, the mark in the card's ink -- over the hero too (the mockup's ✕, audit 1.7):
-   the top strip behind the row is its ground there */
-.poi-card__mark-disc {
-    width: var(--ts-chrome-disc);
-    height: var(--ts-chrome-disc);
-    border-radius: var(--ts-chrome-disc-radius);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
-    background-color: var(--ts-chrome-glass);
-    align-items: center;
-    justify-content: center;
-    transition-property: background-color, border-color;
-    transition-duration: var(--ts-duration);
-}
-
-.poi-card__mark {
-    width: var(--ts-chrome-mark);
-    height: var(--ts-chrome-mark);
-    color: var(--ts-ink);
-}
-
-/* The top row's one strip (LY2-38, TopStripRule): Half and Full, over the hero and past it -- the card's colour at the sheet's top fading
-   linearly to nothing 12 pt under the buttons' lowest point; PoiCardSheetView sizes it and paints it (the Look Kit's Fade), the height
-   below holds until the row is laid out. Top Band = Glass: past the hero the glass band is the ground instead */
+/* The top bar's solid reach (AT-65, TopBarRule.SolidTo): sized by PoiCardSheetView, no paint (over the picture the bar has no band) */
 .poi-card__top-shade {
     position: absolute;
     left: 0;
@@ -132,9 +101,8 @@
 
 /* The chrome band (_3.3 S4 third round, v6): what the whole chrome row -- the grab row, the X, the title, settings -- sits on wherever the
    bars are not on the hero's picture (Peek over the camera, a plate header, the blocks scrolling under); the card's Top Band picks it
-   (PoiCardSheetView). FADE, the default: the page's cut (LY2-32 under LY2-38's strip; TopStripRule.Cut, PoiCardSheetView.TopFade) --
-   the card's own colour, never denser than the card, solid to the strip's foot (12 pt under the buttons), then 22 pt to nothing: the
-   content enters under it, no edge, no blur, never behind the buttons (PoiCardChromeMarksSceneTests). Gone over the picture */
+   (PoiCardSheetView). FADE, the default: the top bar's Page surface (AT-65, TopBarRule.Page, PoiCardSheetView.TopFade) -- the card's
+   colour at --ts-topbar-alpha to 6 pt under the buttons, then 22 pt to nothing (x 0.55 at 35 %). Gone over the picture */
 .poi-card__chrome-band {
     position: absolute;
     left: 0;
@@ -156,7 +124,8 @@
     border-color: var(--ts-hair);
 }
 
-.poi-card--bars-on-hero .poi-card__chrome-band {
+.poi-card--bars-on-hero .poi-card__chrome-band,
+.poi-card--head-on-picture .poi-card__chrome-band {
     opacity: 0;
 }
 

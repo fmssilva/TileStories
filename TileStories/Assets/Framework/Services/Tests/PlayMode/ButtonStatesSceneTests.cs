@@ -125,7 +125,7 @@ namespace TileStories.Tests
         }
 
         private static VisualElement Disc(TsIconButton b) => b.Q(className: TsIconButton.Block + "__disc");
-        private static TsHalo HaloOf(VisualElement face) => face.Q<TsHalo>(className: TsHalo.Block);
+        private static TsHalo HaloOf(VisualElement face) => face.Query<TsHalo>(className: TsHalo.Block).Where(h => !h.Soft).First();
 
         private static Color Token(VisualElement under, string token)
         {

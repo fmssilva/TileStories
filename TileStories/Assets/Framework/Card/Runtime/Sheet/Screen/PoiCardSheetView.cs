@@ -21,29 +21,24 @@ namespace TileStories.Card
         public VisualElement Layer { get; }
         public VisualElement Root { get; }
         public VisualElement Handle { get; }
-        // The one top strip behind the row (LY2-38, TopStripRule): the card's colour at the top, nothing 12 pt under the buttons; Half and
-        // Full, over the hero and past it
+        // The top bar's solid reach (AT-65, TopBarRule.SolidTo): the buttons' foot + --ts-topbar-under; no paint (over the picture no band)
         public VisualElement TopShade { get; }
-        public FadePainter TopStrip { get; } = new(new FadeOptions(null));
         // The band behind the chrome row once the hero is read, as the card's Top Band says (v6: Fade -- the sheet's colour fading out, no
         // edge -- or Glass -- a dense band with a hairline at its foot); gone over the hero's picture
         public VisualElement ChromeBand { get; }
         public const string ChromeBandGlassClass = "poi-card__chrome-band--glass";
-        // Top Band Fade past the hero = the page's cut (LY2-32, TopStripRule.Cut): the card's own colour (never denser than the card) solid to
-        // the strip's foot, then 22 pt to nothing; no stops under Glass (the band is the glass)
+        // Top Band Fade past the hero = the top bar's Page surface (AT-65, TopBarRule.Page): the card's colour at --ts-topbar-alpha to the
+        // solid reach, then --ts-topbar-fade to nothing; no stops under Glass (the band is the glass)
         public FadePainter TopFade { get; } = new(new FadeOptions(null));
         public const string TopBandGlassClass = "poi-card--band-glass";
         // The card's own colour (the sheet's glass) the strip and the cut paint
         public const string CardColourToken = "--ts-glass-sheet";
         private bool _topBandGlass;
         public Button CloseButton { get; }
-        // The X drawn on it (CardIcons.Shape.Close, in its glass disc, coloured by USS)
-        public CardIcons.VectorGlyph CloseGlyph { get; }
+        // The X: the top bar's left slot, the App tab's Icon button (AT-65); its icon
+        public VisualElement CloseGlyph => CloseButton.Q(className: "ts-icon");
         // The card's flow controls in the header (WP-110): the Screen | Wall toggle and the chevron Down (the host shows them)
         public CardFlowHeader Flow { get; }
-        // The chrome marks' classes (PoiCard.uss): the 36 pt glass disc and the thin mark in it
-        public const string MarkDiscClass = "poi-card__mark-disc";
-        public const string MarkClass = "poi-card__mark";
         public BlockStackView Stack { get; }
         // Moving inside the card (_3.2 step 3): jumps and the scroll-spy over the card's navigation model, rebuilt on every Show and reveal
         public NavController Nav { get; }
@@ -121,7 +116,7 @@ namespace TileStories.Card
         public Func<NavBarRule.Entry, bool> GroupTapped { get; set; }
 
         // The card's compact strip over a page (MD-677, md-01): the page's family's section Start tile row -- the same painter, its
-        // colours, whole (not its Reveal) -- first in the slot, flush under the buttons (the top strip's foot less TopStripRule.Margin; the band's
+        // colours, whole (not its Reveal) -- first in the slot, flush under the buttons (the solid reach less --ts-topbar-under; the band's
         // cut, made for blocks entering under it, steps aside: md-01, the strip is the head's edge); none when that section starts with
         // no tile row
         public VisualElement PageStrip { get; }
@@ -139,7 +134,7 @@ namespace TileStories.Card
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             float strip = TopShade.layout.height;
-            PageSlot.style.paddingTop = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - TopStripRule.Margin;
+            PageSlot.style.paddingTop = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - _barUnder;
             ChromeBand.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
@@ -233,11 +228,8 @@ namespace TileStories.Card
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
             Root.Add(Handle);
-            // - the top row's one strip (LY2-38, TopStripRule): the card's colour at the top fading to nothing 12 pt under the buttons, Half
-            //   and Full (no finger: the stack under it still scrolls)
             TopShade = new VisualElement { name = "poi-card-top-shade", pickingMode = PickingMode.Ignore };
             TopShade.AddToClassList("poi-card__top-shade");
-            TopShade.AddManipulator(TopStrip);
             TopShade.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
             TopShade.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
             TopShade.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
@@ -289,9 +281,9 @@ namespace TileStories.Card
 
             // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, a small glass DISC with a thin mark inside a whole
             //   touch target (the button); no words: the name (tooltip) comes from CardStrings. No settings here (WP-113: the gear by the search)
-            CloseButton = new Button(RequestClose) { name = "poi-card-close" };
+            CloseButton = new TsIconButton("close", "glass", "s", RequestClose) { name = "poi-card-close" };
             CloseButton.AddToClassList("poi-card__close");
-            CloseGlyph = AddMark(CloseButton, CardIcons.Shape.Close);
+            CloseButton.AddToClassList(TsPanelBar.SlotClass);
             CloseButton.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.Add(CloseButton);
@@ -432,12 +424,18 @@ namespace TileStories.Card
         }
 
         // Tell the Navigation Bar whether it lies on the hero's picture now (NavBarRule.OverHero, both in the panel's frame)
+        public const string HeadOnPictureClass = "poi-card--head-on-picture";
+
         private void UpdateBarOverHero()
         {
-            var bar = Slots.Bar;
-            if (Slots.TopKey != NavBarView.ElementKey && Slots.BottomKey != NavBarView.ElementKey) return;
             var header = Stack.HeaderView;
             float heroBottom = header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound.yMax : float.NaN;
+            bool onPicture = Flow != null && Flow.Shown && TopBarRule.OverPicture(heroBottom, Flow.Root.worldBound.yMax);
+            Root.EnableInClassList(HeadOnPictureClass, onPicture);
+            if (Flow != null) Flow.Bar.OverMedia = onPicture;
+            ((TsIconButton)CloseButton).OverMedia = onPicture;
+            var bar = Slots.Bar;
+            if (Slots.TopKey != NavBarView.ElementKey && Slots.BottomKey != NavBarView.ElementKey) return;
             var band = bar.Drawing.Row.worldBound;
             bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(NavBarRule.AtBottom(bar.Settings), band.yMin, band.yMax, heroBottom, _barHeroMargin));
         }
@@ -636,19 +634,6 @@ namespace TileStories.Card
             float area = !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass) && !float.IsNaN(BottomArea.layout.height) ? BottomArea.layout.height : 0f;
             bool barShown = Slots.BottomKey == NavBarView.ElementKey || Slots.TopKey == NavBarView.ElementKey;
             Guide.Apply(!FootPieceShown && !_guideHeld && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
-        }
-
-        // A chrome mark on `button`: the glass disc centred in the touch target, the vector mark centred in the disc (PoiCard.uss sizes
-        // and colours both, over the hero and after it)
-        private static CardIcons.VectorGlyph AddMark(Button button, CardIcons.Shape shape)
-        {
-            var disc = new VisualElement { name = button.name + "-disc", pickingMode = PickingMode.Ignore };
-            disc.AddToClassList(MarkDiscClass);
-            var glyph = CardIcons.CreateVector(shape);
-            glyph.AddToClassList(MarkClass);
-            disc.Add(glyph);
-            button.Add(disc);
-            return glyph;
         }
 
         // The header's menu button exists only while the card has a Menu element; its name is the menu's (CardStrings)
@@ -998,27 +983,33 @@ namespace TileStories.Card
         }
 
         // The strip and the cut (LY2-38, LY2-32): sized from the buttons' foot, painted in the card's colour for the mode shown
+        private float _barAlpha = 1f, _barUnder, _barRamp;
+
         private void PlaceTopStrip()
         {
-            float height = TopStripRule.Height(ButtonsFoot());
+            if (ThemeController.TryResolverFor(TopShade, out var theme))
+            {
+                if (!theme.TryNumber("--ts-topbar-alpha", out _barAlpha)) _barAlpha = 1f;
+                if (!theme.TryPixels("--ts-topbar-under", out _barUnder)) _barUnder = 0f;
+                if (!theme.TryPixels("--ts-topbar-fade", out _barRamp)) _barRamp = 0f;
+            }
+            float height = TopBarRule.SolidTo(ButtonsFoot(), _barUnder);
             if (height <= 0f) return;
             if (Mathf.Abs(TopShade.resolvedStyle.height - height) > 0.01f) TopShade.style.height = height;
             if (!CardTokenColours.TryResolve(TopShade, CardColourToken, out Color card))
             {
-                TopStrip.Options = new FadeOptions(null);
                 TopFade.Options = new FadeOptions(null);
                 return;
             }
-            TopStrip.Options = new FadeOptions(TopStripRule.Strip(card, height));
             if (_topBandGlass)
             {
                 ChromeBand.style.height = StyleKeyword.Null;
                 TopFade.Options = new FadeOptions(null);
                 return;
             }
-            float band = height + TopStripRule.CutRamp;
+            float band = height + _barRamp;
             if (Mathf.Abs(ChromeBand.resolvedStyle.height - band) > 0.01f) ChromeBand.style.height = band;
-            TopFade.Options = new FadeOptions(TopStripRule.Cut(card, height));
+            TopFade.Options = new FadeOptions(TopBarRule.Page(card, _barAlpha, height, _barRamp));
         }
 }
 }

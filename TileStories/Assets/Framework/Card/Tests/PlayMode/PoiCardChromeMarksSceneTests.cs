@@ -166,19 +166,22 @@ namespace TileStories.Tests
             if (fade)
             {
                 Assert.AreEqual(0f, band.resolvedStyle.borderBottomWidth, 0.001f, "Fade: no hairline, no edge");
-                // - the page's cut (LY2-32/41 under LY2-38): the card's own colour, opaque to 12 pt under the buttons' lowest point (no text
-                //   behind them), then 22 pt to nothing
+                // - AT-65: the top bar's Page surface -- the card's colour at --ts-topbar-alpha to --ts-topbar-under under the buttons, then
+                //   --ts-topbar-fade to nothing
                 var stops = Sheet.TopFade.Options.Stops;
-                Assert.Greater(stops.Count, 1, "precondition: Fade draws the cut");
+                Assert.Greater(stops.Count, 1, "precondition: Fade draws the Page surface");
                 Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
+                float alpha = 0f;
+            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopShade, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
+                float barUnder = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
                 float rowFoot = Mathf.Max(Sheet.CloseButton.worldBound.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax) - row.yMin;
-                float strip = TopStripRule.Height(Sheet.ButtonsFoot());
-                Assert.GreaterOrEqual(strip, rowFoot + TopStripRule.Margin - OnePixel, "the cut's solid part reaches 12 pt under the row");
+                float strip = TopBarRule.SolidTo(Sheet.ButtonsFoot(), barUnder);
+                Assert.GreaterOrEqual(strip, rowFoot + barUnder - OnePixel, "the solid part reaches --ts-topbar-under under the row");
                 var tint = LookKit.FadeRule.ColourAt(stops, strip - 1f);
-                Assert.AreEqual(1f, tint.a, 0.01f, "opaque under the row: no text behind the buttons (LY2-41)");
+                Assert.AreEqual(alpha, tint.a, 0.01f, "AT-65: the sheet's colour at --ts-topbar-alpha under the row");
                 Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
-                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + TopStripRule.CutRamp, below: false).a, 0.02f, "then 22 pt to nothing");
-                Assert.AreEqual(strip + TopStripRule.CutRamp, row.height, OnePixel, "the band as tall as the cut");
+                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + ramp, below: false).a, 0.02f, "then --ts-topbar-fade to nothing");
+                Assert.AreEqual(strip + ramp, row.height, OnePixel, "the band as tall as the surface");
                 // - the page under the cut, as drawn (logged: the card's own alpha decides how much shows)
                 var t = tint.linear;
                 Color Over(Color under) => Color.Lerp(under.linear, new Color(t.r, t.g, t.b, 1f), tint.a).gamma;

@@ -167,40 +167,46 @@ namespace TileStories.Editor.Tests
             foreach (var v in raised) Assert.IsTrue(InsideOrOn(v, shade, 0.05f), $"every raised point lies on the face: {v}");
         }
 
-        private static ThemeAsset BalloonTheme(string outline, string lo, string hi, string breaks, string volume)
+        private static ThemeAsset BalloonTheme(string volume)
         {
             var theme = ScriptableObject.CreateInstance<ThemeAsset>();
             var balloon = new ThemeMaterial { key = "balloon" };
-            foreach (var (k, v) in new[] { ("outline", outline), ("lineLo", lo), ("lineHi", hi), ("lineBreaks", breaks), ("volume", volume) })
-                balloon.options.Add(new ThemeMaterialOption { key = k, value = v });
-            var lines = new List<ThemeHandLine> { new ThemeHandLine { key = "hand", lo = 0.62f, hi = 1.32f, breaks = 1f }, new ThemeHandLine { key = "gen", lo = 1f, hi = 1f, breaks = 0f } };
-            theme.ReplaceValues(null, null, null, null, null, null, new List<ThemeMaterial> { balloon }, lines);
+            balloon.options.Add(new ThemeMaterialOption { key = "volume", value = volume });
+            theme.ReplaceValues(null, null, null, null, null, null, new List<ThemeMaterial> { balloon }, new List<ThemeHandLine>());
             return theme;
         }
 
         [Test]
-        public void TheLine_ReadsTheBalloonOptions_FromTheThemeAsset()
+        public void TheLine_IsOneClosedRibbon_NormalWeight_PlusMinus20Percent_NoBreaks()
         {
-            var shipped = HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey));
-            Assert.AreEqual(0.62f, shipped.lo, 1e-4f, "the shipped asset: Line thin 0.62");
-            Assert.AreEqual(1.32f, shipped.hi, 1e-4f, "the shipped asset: Line thick 1.32");
-            Assert.AreEqual(1f, shipped.breaks, 1e-4f, "the shipped asset: Line breaks 1");
-            Assert.IsTrue(shipped.volume, "the shipped asset: Volume On");
-            var theme = BalloonTheme("hand", "0.5", "1.6", "2", "off");
-            var genTheme = BalloonTheme("gen", "0.5", "1.6", "2", "on");
-            try
-            {
-                var line = HandLine.For(theme);
-                Assert.AreEqual(0.5f, line.lo, 1e-4f, "Line thin from the asset");
-                Assert.AreEqual(1.6f, line.hi, 1e-4f, "Line thick from the asset");
-                Assert.AreEqual(2f, line.breaks, 1e-4f, "Line breaks from the asset");
-                Assert.IsFalse(line.volume, "Volume Off from the asset");
-                var gen = HandLine.For(genTheme);
-                Assert.AreEqual(1f, gen.lo, 1e-4f, "another outline kind takes its own line, never the Hand-drawn rows");
-                Assert.AreEqual(0f, gen.breaks, 1e-4f, "Generated: no breaks");
-                Assert.IsTrue(gen.volume, "Volume On");
-            }
-            finally { Object.DestroyImmediate(theme); Object.DestroyImmediate(genTheme); }
+            var spec = new HandSpec { Shape = HandShapeKind.Pill, W = 220, H = 48, R = 24, Seed = 4, Amp = 0.75, Face = Color.white, Ink = Color.black };
+            Assert.AreEqual(2.1, spec.Lw, 1e-9, "AT-64: the normal weight 2.1");
+            Assert.AreEqual(0.8, spec.Lo, 1e-9, "AT-64: the line's thinnest, x 0.8");
+            Assert.AreEqual(1.22, spec.Hi, 1e-9, "AT-64: the line's thickest, x 1.22");
+            Assert.AreEqual(0, spec.Breaks, 1e-9, "AT-64: no breaks");
+            var line = HandShapeRule.Centre(spec);
+            Assert.IsEmpty(line.Gaps, "AT-64: one closed line, no gap");
+            Assert.GreaterOrEqual(line.W.Min(), 2.1 * 0.8 - 1e-6, "AT-64: never under x 0.8");
+            Assert.LessOrEqual(line.W.Max(), 2.1 * 1.22 + 1e-6, "AT-64: never over x 1.22");
+        }
+
+        [Test]
+        public void ALip_DrawsNoSecondLine()
+        {
+            var spec = new HandSpec { Shape = HandShapeKind.Pill, W = 220, H = 48, R = 24, Seed = 4, Face = Color.white, Ink = Color.black, LipCol = Color.black };
+            int plain = HandShapeRule.Build(spec).Polys.Count;
+            spec.Lip = 3;
+            spec.LipDx = 2;
+            Assert.AreEqual(plain, HandShapeRule.Build(spec).Polys.Count, "AT-64: a lip adds no second stroke and no offset face (AT2 rec. A)");
+        }
+
+        [Test]
+        public void TheBalloonMaterial_GivesOnlyItsVolume_TheLineIsTheRules()
+        {
+            Assert.IsTrue(HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey)).volume, "the shipped asset: Volume On");
+            var theme = BalloonTheme("off");
+            try { Assert.IsFalse(HandLine.For(theme).volume, "Volume Off from the asset"); }
+            finally { Object.DestroyImmediate(theme); }
         }
     }
 }

@@ -331,7 +331,7 @@ namespace TileStories.Tests
         {
             string l = style + " " + mode + ": ";
             float k = (float)(_panel.Box.W / _panel.DesignSize.x);
-            foreach (var kind in view.Kinds.Kinds.Append(view.Kinds.Chevron))
+            foreach (var kind in view.Kinds.Kinds.Append(view.Kinds.Chevron.Button))
                 Assert.GreaterOrEqual(Mathf.Min(kind.layout.width + 2 * kind.Slop.x, kind.layout.height + 2 * kind.Slop.y) * k, 43.9f, l + "OT-57: " + kind.name + "'s 44 pt target");
             var disc = Disc(view.Kinds.Kinds[0]);
             if (style == "premium")

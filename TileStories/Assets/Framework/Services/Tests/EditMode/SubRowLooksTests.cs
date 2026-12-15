@@ -51,6 +51,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheRowsClose_IsTheSecondaryChevron_PointingDown()
+        {
+            var row = new SubRowView { Alone = true, Shown = true };
+            Assert.AreEqual((TsChevron.Down, TsChevron.Secondary), (row.Chevron.Direction, row.Chevron.Form), "DC-94/MD-649/AT-61: one close, the Secondary chevron, down (Q4)");
+            Assert.IsTrue(row.Chevron.ClassListContains("ts-subrow__close"), "placed by the Sub-row's own close rule");
+            Assert.IsNull(row.Q<TsIconButton>("subrow-close"), "no second close drawn beside it");
+        }
+
+        [Test]
         public void TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron()
         {
             var row = new SubRowView { Alone = true, Shown = true };

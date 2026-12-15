@@ -42,23 +42,21 @@
     background-color: var(--ts-press-shade);
 }
 
-/* over a picture (the card at Half, NB-97): a light glass capsule as wide as its words, the words in ink (ap1c_half_A_link); the line
+/* over a picture (the card at Half, NB-97; AT-65: the top bar's dark): a capsule as wide as its words, the words light; the line
    stays a finger's height to the press (PathLineView.ContainsPoint) */
 .ts-path--capsule {
     align-self: flex-start;
     padding: var(--ts-space-1) var(--ts-space-3) var(--ts-space-1) var(--ts-space-3);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
     border-top-left-radius: var(--ts-pill-radius);
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-chrome-glass);
+    background-color: var(--ts-topbar-over-media);
 }
 
 .ts-path--capsule .ts-path__part,
 .ts-path--capsule .ts-path__step {
-    color: var(--ts-ink);
+    color: var(--ts-on-scrim);
 }
 
 /* ---- the list: the veil under the head, the panel growing from the head's foot (one Opaque surface with it) ---- */

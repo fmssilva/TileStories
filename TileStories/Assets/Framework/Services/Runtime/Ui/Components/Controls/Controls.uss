@@ -45,7 +45,6 @@
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-lw: 0.85;
     --hand-ink-swap: "off";
 }
 .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-clear); }
@@ -53,7 +52,7 @@
 .ts-style-balloons .ts-switch:focus > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch.ts--focus > .unity-toggle__input > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-switch__knob { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch:checked .ts-switch__knob { background-color: var(--ts-clear); }
-.ts-style-balloons .ts-switch__knob > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-surface); --hand-lip: "0"; --hand-lw: 0.7; }
+.ts-style-balloons .ts-switch__knob > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-surface); --hand-lip: "0"; }
 
 /* ----- Segmented: 2-5 segments in a 40 pt track; the chosen one bold on a raised thumb, or the accent with its check ----- */
 .ts-seg {
@@ -124,7 +123,7 @@
 }
 .ts-style-balloons .ts-seg > .ts-ring { display: none; }
 .ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); --hand-lw: 0.8; }
+.ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); }
 .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }
@@ -178,7 +177,7 @@
 }
 .ts-slider__track .unity-base-slider__dragger-border { display: none; }
 .ts-style-balloons .ts-slider__track .unity-base-slider__tracker { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-slider__track .unity-base-slider__tracker > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-lw: 0.7; --hand-shine: "none"; }
+.ts-style-balloons .ts-slider__track .unity-base-slider__tracker > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-shine: "none"; }
 .ts-style-balloons .ts-slider__knob { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-slider__knob > .ts-frame {
     display: flex;

@@ -38,9 +38,9 @@ namespace TileStories.Services
             Func<bool> wasHeld = () => false;
             Back = Round("ts-page-back", "back", () => { if (!wasHeld()) onBack?.Invoke(); });
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
-            // - the other place's disc: the App tab's Icon button lit as the CTA (raised, MD-284), On the wall's icon (MD-578)
-            Where = new TsIconButton("onWall", "glass", "m", () => onWhere?.Invoke()) { name = "ts-page-where", Cta = true };
+            Where = new TsIconButton("onWall", "glass", "s", () => onWhere?.Invoke()) { name = "ts-page-where" };
             Where.AddToClassList(RootClass + "__where");
+            Where.AddToClassList(TsPanelBar.SlotClass);
             Down = Round("ts-page-down", "down", onDown);
 
             Head = new VisualElement { name = "ts-page-head" };
@@ -65,19 +65,47 @@ namespace TileStories.Services
             Down.style.display = DisplayStyle.None;
         }
 
+        public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
+
+        public const string OverMediaClass = RootClass + "--over-media", HeadCapsuleClass = RootClass + "__head--capsule", HeadPathOnlyClass = RootClass + "__head--path-only";
+        private bool _overMedia, _titleShown = true, _pathCapsule;
+
+        public bool OverMedia
+        {
+            get => _overMedia;
+            set
+            {
+                _overMedia = value;
+                EnableInClassList(OverMediaClass, value);
+                foreach (var b in new[] { Close, Back, Down, Where }) b.OverMedia = value;
+                ShowCapsule();
+            }
+        }
+
         // The page's name (the title)
         public void SetTitle(string words) => Title.text = words ?? "";
 
-        public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set => Title.EnableInClassList(TitleOutClass, !value); }
+        public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set { Title.EnableInClassList(TitleOutClass, !value); ShowCapsule(); } }
+
+        private void ShowCapsule()
+        {
+            bool words = _titleShown && TitleIn;
+            Head.EnableInClassList(HeadCapsuleClass, _overMedia && words);
+            Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
+            bool capsule = _pathCapsule || (_overMedia && !words);
+            if (Path.Capsule == capsule) return;
+            Path.Capsule = capsule;
+            Path.Refresh();
+        }
         public const string TitleOutClass = RootClass + "__title--out";
 
         // The title shown or left out (the card at Half: its hero says it); the path a glass capsule over a picture, else plain text
         public void SetLook(bool title, bool capsule)
         {
             Title.style.display = title ? DisplayStyle.Flex : DisplayStyle.None;
-            if (Path.Capsule == capsule) return;
-            Path.Capsule = capsule;
-            Path.Refresh();
+            _titleShown = title;
+            _pathCapsule = capsule;
+            ShowCapsule();
         }
 
         // ‹ or ⌄ in the row's last place (the card at its root keeps ⌄, NB-69); never both
@@ -104,6 +132,7 @@ namespace TileStories.Services
         {
             var button = new TsIconButton(icon, "glass", "s", () => clicked?.Invoke()) { name = id };
             button.AddToClassList(RootClass + "__button");
+            button.AddToClassList(TsPanelBar.SlotClass);
             return button;
         }
     }

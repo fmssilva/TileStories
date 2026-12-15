@@ -103,7 +103,7 @@ namespace TileStories.Services
             _dots.Add(Track());
             _periods.Add(_dots);
             _row.Add(_periods);
-            Chevron = new TsIconButton("up", "glass", "s", Close) { name = "subrow-close" };
+            Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary, Close) { name = "subrow-close" };
             Chevron.AddToClassList(Block + "__close");
             _row.Add(Chevron);
             Add(_row);
@@ -118,7 +118,7 @@ namespace TileStories.Services
         public VisualElement SecondRow => _row;
         public ScrollPaper Paper { get; }
         public ScrollView Slide { get; }
-        public TsIconButton Chevron { get; }
+        public TsChevron Chevron { get; }
         public IReadOnlyList<TsIconButton> Kinds => _kinds;
         public IReadOnlyList<TsButton> Buttons => _buttons;
         public IReadOnlyList<VisualElement> Cells => _cells;
@@ -215,6 +215,7 @@ namespace TileStories.Services
         {
             var cell = Part("dot-cell");
             var dot = Part("dot");
+            dot.Add(new TsHalo { Soft = true });
             dot.Add(new TsRing());
             cell.Add(dot);
             stop.Add(cell);

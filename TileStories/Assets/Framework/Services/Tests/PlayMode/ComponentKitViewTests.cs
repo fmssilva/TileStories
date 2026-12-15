@@ -52,7 +52,7 @@ namespace TileStories.Tests
             public TsText ContentTitle;
             public VisualElement Content;
             public TsNotice System, Toast;
-            public TsPanel Solid, Glass, Ink;
+            public TsPanel Solid, Glass, Ink, Raised;
             public TsTile Tile;
             public TsSwitch SwitchOn, SwitchOff;
             public TsChoice Choice;
@@ -164,6 +164,9 @@ namespace TileStories.Tests
             l.Toast = new TsNotice("Tap a tile to hear its story.", "toast");
             l.Solid = new TsPanel("solid");
             l.Solid.Add(new TsText("A solid panel", "heading"));
+            l.Raised = new TsPanel("raised");
+            l.Raised.Add(new TsText("When", "label"));
+            l.Solid.Add(l.Raised);
             l.Glass = new TsPanel("glass");
             l.Glass.Add(new TsText("Glass", "label"));
             l.Ink = new TsPanel("ink");
@@ -475,6 +478,25 @@ namespace TileStories.Tests
                 var frame = owner.Children().OfType<TsRoughFrame>().First();
                 Assert.IsNull(frame.resolvedStyle.backgroundImage.texture, $"{l}: {owner.name}'s frame paints no 9-slice picture");
                 Assert.IsNull(frame.resolvedStyle.backgroundImage.sprite, $"{l}: {owner.name}'s frame paints no 9-slice sprite");
+            }
+        }
+
+        [Test]
+        public void ThePanelsRaisedKind_IsTheWell_ItsFaceAndEdge_RaisedInPremium_DrawnInPlayful()
+        {
+            foreach (var l in _looks)
+            {
+                var volume = l.Raised.Children().OfType<TsVolume>().First();
+                if (l.Style == "playful")
+                {
+                    AssertColour(Token(l, "--ts-sheet-open"), Hand(l.Raised).Face, $"{l}: the well's drawn face (MD-166)");
+                    Assert.AreEqual(DisplayStyle.None, volume.resolvedStyle.display, $"{l}: no Premium volume in Playful");
+                    continue;
+                }
+                AssertColour(Token(l, "--ts-sheet-open"), l.Raised.resolvedStyle.backgroundColor, $"{l}: the well's face (MD-166)");
+                AssertColour(Token(l, "--ts-glass-over-edge"), l.Raised.resolvedStyle.borderTopColor, $"{l}: the well's edge (MD-166)");
+                Assert.AreEqual("raised", volume.Kind, $"{l}: the raised shadow (MD-686)");
+                Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
             }
         }
 

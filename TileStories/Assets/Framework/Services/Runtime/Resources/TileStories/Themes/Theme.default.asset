@@ -824,6 +824,34 @@ MonoBehaviour:
       state: 1
       note: 'MD-680 the chosen point disc of the periods (md-22: ~30 pt, print over
         MD-185''s 22)'
+    - name: --ts-topbar-fade
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+    - name: --ts-topbar-under
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+    - name: --ts-hand-normal
+      value:
+        value: 2.1
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line''s two weights'
+    - name: --ts-hand-bold
+      value:
+        value: 3.4
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line''s two weights'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -905,6 +933,11 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-topbar-veil
+      value: 0.38
+      role: 
+      state: 0
+      note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -7638,6 +7671,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-topbar-alpha
+        value: 0.94
+        role: 
+        state: 0
+        note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
       durations: []
       easings:
       - name: --ts-ease-emphasis
@@ -7748,6 +7786,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-topbar-over-media
+          value: {r: 0.05490196, g: 0.047058824, b: 0.039215688, a: 0.94}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-sheen
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -7802,6 +7850,11 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
+        - name: --ts-chosen-blur
+          value: 0.45 3px 2px
+          role: 
+          state: 0
+          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its own colour (alpha, blur, down)'
         - name: --ts-glass-volume
           value: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45),
             inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
@@ -7944,6 +7997,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-topbar-over-media
+          value: {r: 0.05490196, g: 0.047058824, b: 0.039215688, a: 0.94}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-sheen
+          value: {r: 1, g: 1, b: 1, a: 0.1}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -7998,6 +8061,11 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
+        - name: --ts-chosen-blur
+          value: 0.45 3px 2px
+          role: 
+          state: 0
+          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its own colour (alpha, blur, down)'
         - name: --ts-glass-volume
           value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34),
             inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
@@ -8446,6 +8514,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-topbar-alpha
+        value: 0.96
+        role: 
+        state: 0
+        note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
       durations: []
       easings: []
       fontStyles: []
@@ -8824,6 +8897,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-topbar-over-media
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-sheen
+          value: {r: 1, g: 1, b: 1, a: 0}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -9242,6 +9325,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-topbar-over-media
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-sheen
+          value: {r: 1, g: 1, b: 1, a: 0}
+          role: 
+          state: 0
+          note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         lengths:
         - name: --ts-glow-ring-w
           value:

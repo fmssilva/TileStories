@@ -2637,7 +2637,7 @@
          "status": "decided",
          "part": "ap:comp",
          "mark": "new (U-MD6b-1)",
-         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Surfaces: Gradient (the page's colour fading to clear: from 90 % at the top bar's top, to 90 % at the bottom bar's foot), Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) or nothing over a picture. Forms: the Top bar (a round button at each end, the title in it or large under it) or a row it carries (the item page's head: ✕ · the title over the path · the other place · ‹ or ⌄).",
+         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
          "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + PageTopBar (Components/Page), MD-482"
         },
         {
@@ -3332,60 +3332,41 @@
         },
         {
          "id": "app.design-system.materials.balloon-line-thin",
-         "name": "Balloon › Line thin",
+         "name": "Balloon › Line normal",
          "kind": "row",
          "status": "decided",
          "data": "D.app.materials.balloon.lineLo",
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
-         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
-         "help": "Hand-drawn: the line's thinnest point, a share of the style's line width (0.62 by default); greyed unless the outline is Hand-drawn.",
+         "unity": "planned: AT-64 (U-AT3a) Unity reads the weight from the Unity-ahead length token --ts-hand-normal through TsRoughFrame (--hand-weight: normal); the Lab and a Materials drawer catch up later (ap:mat is not an index part).",
+         "help": "Hand-drawn: the line's normal weight -- the bar, the panel and sheet, a normal button, the Sub-row's line, the top bar's and the bar's discs (2.1 px by default); one closed line, its width ±20 % along it, no breaks, no second line (AT-64); greyed unless the outline is Hand-drawn.",
          "cell": "none",
          "range": {
-          "min": 0.3,
-          "max": 1,
-          "step": 0.02
+          "min": 1,
+          "max": 4,
+          "step": 0.1
          },
-         "default": 0.62
+         "default": 2.1
         },
         {
          "id": "app.design-system.materials.balloon-line-thick",
-         "name": "Balloon › Line thick",
+         "name": "Balloon › Line bold",
          "kind": "row",
          "status": "decided",
          "data": "D.app.materials.balloon.lineHi",
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
-         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
-         "help": "Hand-drawn: the line's thickest point, a share of the style's line width (1.32 by default); greyed unless the outline is Hand-drawn.",
+         "unity": "planned: AT-64 (U-AT3a) Unity reads the weight from the Unity-ahead length token --ts-hand-bold through TsRoughFrame (--hand-weight: bold); the Lab and a Materials drawer catch up later (ap:mat is not an index part).",
+         "help": "Hand-drawn: the line's bold weight -- the CTA and the chosen disc (3.4 px by default); greyed unless the outline is Hand-drawn.",
          "cell": "none",
          "range": {
-          "min": 1,
-          "max": 2,
-          "step": 0.02
+          "min": 2,
+          "max": 5,
+          "step": 0.1
          },
-         "default": 1.32
-        },
-        {
-         "id": "app.design-system.materials.balloon-line-breaks",
-         "name": "Balloon › Line breaks",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.lineBreaks",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7i)",
-         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
-         "help": "Hand-drawn: short gaps in the line, per 300 px of edge (1 by default); greyed unless the outline is Hand-drawn.",
-         "cell": "none",
-         "range": {
-          "min": 0,
-          "max": 3,
-          "step": 0.25
-         },
-         "default": 1
+         "default": 3.4
         },
         {
          "id": "app.design-system.materials.balloon-volume",
@@ -13148,13 +13129,13 @@
       {
        "id": "card.card-controls.back-breadcrumb-top-bar-page-chrome",
        "name": "Back · Breadcrumb · Top bar · Page chrome",
-       "kind": "row",
+       "kind": "ref",
        "status": "decided",
-       "data": "D.card.ctl",
        "part": "s5",
-       "help": "The page's head: close, the page's name over the path (App tab › UI Components › The path), one page back; Hide on page chips by default.",
-       "until": "card.card-controls.top-bar-buttons",
-       "block": "M1"
+       "help": "Reference: the card's top bar is the App tab's one Top bar (close, the page's name over the path, the other place, one page back; its surface by what is under it, AT-65): 1.2.4 › Panel bar.",
+       "block": "M1",
+       "to": "app.design-system.ui-components.panel-bar",
+       "shows": "D.card.ctl"
       },
       {
        "id": "card.card-controls.glossary-popup-term-page-contents-sheet",
@@ -13209,15 +13190,13 @@
       {
        "id": "card.card-controls.top-bar-buttons",
        "name": "Top bar buttons",
-       "kind": "itemList",
-       "status": "later",
-       "data": "D.card.ctl",
+       "kind": "ref",
+       "status": "decided",
        "part": "s5",
-       "registry": "ActionRegistry",
-       "scope": "card",
-       "help": "The card's top bar: close, settings…; each an action, its icon and words.",
-       "note": "Designed in L12.",
-       "block": "M12"
+       "help": "Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.4 › Panel bar.",
+       "block": "M1",
+       "to": "app.design-system.ui-components.panel-bar",
+       "shows": "D.card.ctl"
       },
       {
        "id": "card.card-controls.sticky-action",

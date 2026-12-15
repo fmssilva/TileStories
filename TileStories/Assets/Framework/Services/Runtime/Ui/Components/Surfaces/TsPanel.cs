@@ -13,7 +13,7 @@ namespace TileStories.Services
     public partial class TsPanel : VisualElement
     {
         public const string Block = "ts-panel";
-        public static readonly string[] Kinds = { "glass", "solid", "ink" };
+        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised" };
 
         private string _kind = "solid";
 

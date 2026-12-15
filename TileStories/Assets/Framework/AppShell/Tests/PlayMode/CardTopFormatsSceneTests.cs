@@ -139,38 +139,35 @@ namespace TileStories.Tests
 
         // ---- behaviour ----
 
-        // LY2-38: one strip at Half and Full, 12 pt under the buttons' lowest point, the card's colour (its own alpha) at the top -> nothing,
-        // linear; Full past the hero the page is cut under it (LY2-32), the card's colour, never denser than the card
+        // AT-65 (replaces LY2-38/NB-96's strip): over the picture the bar has no band; past it the Page surface -- the card's colour at
+        // --ts-topbar-alpha to --ts-topbar-under under the buttons, then --ts-topbar-fade to nothing, x 0.55 at 35 %
         [UnityTest]
-        public IEnumerator TheTopStrip_IsOneLinearStrip_12PtUnderTheButtons_AtHalfAndFull()
+        public IEnumerator TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt()
         {
             yield return Open();
-            Assert.IsTrue(CardTokenColours.TryResolve(Sheet.TopShade, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
-            void AssertStrip(string where)
-            {
-                float foot = Sheet.ButtonsFoot();
-                Assert.AreEqual(foot + TopStripRule.Margin, Sheet.TopShade.layout.height, 0.5f, where + ": 12 pt under the buttons' lowest point");
-                Assert.AreEqual(1f, Sheet.TopShade.resolvedStyle.opacity, 0.01f, where + ": shown");
-                var stops = Sheet.TopStrip.Options.Stops;
-                float top = Mathf.Min(card.a, TopStripRule.TopAlpha);
-                Assert.AreEqual(top, LookKit.FadeRule.ColourAt(stops, 0f).a, 0.01f, where + ": the card's colour at 90 % at the top (NB-96), never denser");
-                Assert.AreEqual(top * 0.5f, LookKit.FadeRule.ColourAt(stops, Sheet.TopShade.layout.height / 2f).a, 0.01f, where + ": linear");
-                Assert.Less(LookKit.FadeRule.ColourAt(stops, Sheet.TopShade.layout.height, below: false).a, 0.01f, where + ": nothing at its foot");
-            }
-            AssertStrip("Half");
+            float under = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
+            float alpha = 0f;
+            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopShade, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
+            void AssertReach(string where) =>
+                Assert.AreEqual(Sheet.ButtonsFoot() + under, Sheet.TopShade.layout.height, 0.5f, where + ": the solid reach, --ts-topbar-under under the buttons");
+            AssertReach("Half");
+            Assert.IsTrue(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "Half: the head over the hero's picture");
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.AreEqual(0f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "Half: no band over the picture");
             yield return Full();
-            AssertStrip("Full, over the hero");
+            AssertReach("Full, over the hero");
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
             yield return Frames(4);
-            // - the band eases in with the class (a USS transition)
             yield return new WaitForSecondsRealtime(0.6f);
-            Assert.IsFalse(Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass), "precondition: past the hero");
-            AssertStrip("Full, past the hero");
+            Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "precondition: past the hero");
+            AssertReach("Full, past the hero");
             var cut = Sheet.TopFade.Options.Stops;
             float strip = Sheet.TopShade.layout.height;
-            Assert.AreEqual(1f, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "the page cut opaque under the row: no text behind the buttons (LY2-41)");
-            Assert.Less(LookKit.FadeRule.ColourAt(cut, strip + TopStripRule.CutRamp, below: false).a, 0.01f, "then 22 pt to nothing");
-            Assert.AreEqual(1f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "the cut shows past the hero");
+            Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, 0f).a, 0.01f, "the sheet's colour at --ts-topbar-alpha at the top");
+            Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "...down to the solid reach");
+            Assert.AreEqual(alpha * TopBarRule.KneeAlpha, LookKit.FadeRule.ColourAt(cut, strip + ramp * TopBarRule.RampKnee).a, 0.01f, "x 0.55 at 35 % of the ramp");
+            Assert.Less(LookKit.FadeRule.ColourAt(cut, strip + ramp, below: false).a, 0.01f, "then nothing");
+            Assert.AreEqual(1f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "the Page surface shows past the hero");
         }
 
         // LY2-14: the hero's title has no outline and no back label (its text-shadow left Media.uss; resolvedStyle does not carry it)

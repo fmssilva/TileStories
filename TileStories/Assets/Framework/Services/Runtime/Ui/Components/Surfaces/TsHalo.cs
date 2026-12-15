@@ -49,6 +49,10 @@ namespace TileStories.Services
         private float _strength = 1f;
         public const float ThinShare = 0.5f;
 
+        public bool Soft { get => _soft; set { if (_soft == value) return; _soft = value; MarkDirtyRepaint(); } }
+        private bool _soft;
+        public ChosenBlurRule.Blur SoftBlur { get; private set; }
+
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
         public Color Gold { get; private set; }
         public GlowRule.GlowLook Look { get; private set; }
@@ -76,6 +80,11 @@ namespace TileStories.Services
             var r = contentRect;
             if (r.width <= 1f || r.height <= 1f || !Resolve()) return;
             var p = mgc.painter2D;
+            if (_soft)
+            {
+                PaintSoft(p, r);
+                return;
+            }
             var g = Look;
             if (g.Rim)
             {
@@ -96,14 +105,26 @@ namespace TileStories.Services
         }
 
         // A soft glow from `from` px out over `blur` px, its alpha falling smoothly to nothing
-        private void Glow(Painter2D p, Rect r, float from, float blur, float alpha)
+        private void Glow(Painter2D p, Rect r, float from, float blur, float alpha) => Glow(p, r, from, blur, alpha, Gold);
+
+        private void Glow(Painter2D p, Rect r, float from, float blur, float alpha, Color c)
         {
             if (blur <= 0f || alpha <= 0f) return;
             for (int i = 0; i < Bands; i++)
             {
                 float t0 = (float)i / Bands, t1 = (float)(i + 1) / Bands, fall = 1f - (t0 + t1) * 0.5f;
-                Band(p, r, from + blur * t0, from + blur * t1, WithAlpha(Gold, alpha * fall * fall));
+                Band(p, r, from + blur * t0, from + blur * t1, WithAlpha(c, alpha * fall * fall));
             }
+        }
+
+        private void PaintSoft(Painter2D p, Rect r)
+        {
+            SoftBlur = ThemeController.TryResolverFor(this, out var theme) && theme.TryText(ChosenBlurRule.Token, out string t) ? ChosenBlurRule.Parse(t) : default;
+            var host = parent;
+            if (!SoftBlur.Draws || host == null) return;
+            var shifted = new Rect(r.x, r.y + SoftBlur.Down, r.width, r.height);
+            Glow(p, shifted, 0f, SoftBlur.Size * 2f, SoftBlur.Alpha, host.resolvedStyle.backgroundColor);
+            Paints++;
         }
 
         // The band between the shape grown by `inner` and by `outer` (px), filled even-odd: never over the shape itself

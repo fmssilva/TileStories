@@ -162,18 +162,16 @@ namespace TileStories.Tests
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(sheet.CloseButton.worldBound.width, sheet.CloseButton.worldBound.height),
                 "the X is " + sheet.CloseButton.worldBound.size + ", below 44x44");
             Assert.AreEqual("Close", sheet.CloseButton.tooltip, "the X is named from the framework string table");
-            // - _3.3 S4 third round (v5): the X is a thin mark in a 36 pt glass disc centred in its touch target; the card's ink on that glass
-            //   everywhere, over the hero's picture too (mockup dc-01)
-            bool onHero = sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass);
+            // - AT-65: the X is the top bar's left slot, the App tab's Icon button (a 36 pt disc centred in its touch target); over the
+            //   picture the bar's dark disc and a light mark
+            bool onHero = sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass);
             var disc = sheet.CloseGlyph.parent;
-            Assert.IsTrue(disc.ClassListContains(PoiCardSheetView.MarkDiscClass), "the X sits in its disc");
+            Assert.IsTrue(disc.ClassListContains(TsIconButton.Block + "__disc"), "the X sits in its disc");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-chrome-disc"), disc.worldBound.width, 0.5f, "a 36 pt disc");
             Assert.AreEqual(sheet.CloseButton.worldBound.center.x, disc.worldBound.center.x, 0.5f, "centred in its touch target");
             if (onHero)
             {
-                Assert.IsTrue(CardTokenColours.TryResolve(sheet.Root, "--ts-ink", out var ink), "precondition: the card's ink resolves");
-                Assert.AreEqual((Color32)ink, (Color32)sheet.CloseGlyph.resolvedStyle.color, "over the picture too: the mark in the card's ink on its glass disc (mockup dc-01, NB-98)");
-                Assert.AreEqual(1f, sheet.TopShade.resolvedStyle.opacity, 0.01f, "...under the top strip");
+                Assert.IsTrue(((TsIconButton)sheet.CloseButton).OverMedia, "AT-65: over the picture the X wears the top bar's dark disc");
             }
 
             // - the contrast as SEEN on the render, over the darkest and the lightest camera behind the card: since _3.3 P4.4b the bar is clear

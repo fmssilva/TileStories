@@ -400,7 +400,7 @@ namespace TileStories.Wall
             {
                 float floor = (float)(TsChip.TouchFloor * p.DesignSize.x / p.Box.W);
                 foreach (var b in _buttons) if (Math.Abs(b.HitFloor - floor) > 0.25f) b.HitFloor = floor;
-                foreach (var k in Kinds.Kinds.Append(Kinds.Chevron)) if (k != null && Math.Abs(k.HitFloor - floor) > 0.25f) k.HitFloor = floor;
+                foreach (var k in Kinds.Kinds.Append(Kinds.Chevron.Button)) if (k != null && Math.Abs(k.HitFloor - floor) > 0.25f) k.HitFloor = floor;
             }
             if (!Balloon || _main == null) return;
             var at = Centre + new Vector2(0, BodyH / 2 + TieGap);

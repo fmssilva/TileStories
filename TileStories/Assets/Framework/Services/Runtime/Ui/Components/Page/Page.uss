@@ -40,6 +40,18 @@
     transition-duration: var(--ts-duration);
 }
 .ts-page-bar__title--out { opacity: 0; }
+.ts-page-bar__head--path-only > .ts-page-bar__title { position: absolute; }
+.ts-page-bar__head--capsule {
+    align-self: center;
+    padding: var(--ts-space-1) var(--ts-space-3) var(--ts-space-1) var(--ts-space-3);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-topbar-over-media);
+}
+.ts-page-bar__head--capsule > .ts-page-bar__title { color: var(--ts-on-scrim); }
+.ts-page-bar__head--capsule .ts-path__part, .ts-page-bar__head--capsule .ts-path__step { color: var(--ts-on-scrim); }
 
 /* ----- Item bar (MD-247/272): the Guide, the thumbs (the open one ringed, a kind mark at its foot), "n of N" on the bar's frame ----- */
 .ts-itembar__content { flex-grow: 1; flex-direction: row; align-items: center; }

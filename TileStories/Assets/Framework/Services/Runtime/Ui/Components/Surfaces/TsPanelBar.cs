@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.LookKit;
@@ -15,9 +16,11 @@ namespace TileStories.Services
     public partial class TsPanelBar : VisualElement
     {
         public const string Block = "ts-panelbar";
-        public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media";
+        public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media", Page = "page", Auto = "auto";
         public const string Top = "top", Bottom = "bottom";
-        public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia };
+        public const string SlotClass = Block + "__slot";
+        public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto };
+        private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
         public static readonly string[] Sides = { Top, Bottom };
         private static readonly CustomStyleProperty<Color> FadeColour = new("--ts-panelbar-fade");
         private static readonly CustomStyleProperty<float> FadeFrom = new("--ts-panelbar-fade-from");
@@ -32,6 +35,9 @@ namespace TileStories.Services
         private bool _compact;
         private Color _fadeColour;
         private float _fadeFrom = 1f;
+        private Color _sheet, _dark;
+        private float _alpha = 1f, _ramp, _under, _veil;
+        private float _pictureReach = float.NaN, _statusBar;
 
         public TsPanelBar() : this("") { }
 
@@ -69,14 +75,43 @@ namespace TileStories.Services
             {
                 _fadeColour = e.customStyle.TryGetValue(FadeColour, out var c) ? c : default;
                 _fadeFrom = e.customStyle.TryGetValue(FadeFrom, out float a) ? Mathf.Clamp01(a) : 1f;
+                ReadTheme();
+                Show();
                 Paint();
             });
-            RegisterCallback<GeometryChangedEvent>(_ => Paint());
+            RegisterCallback<GeometryChangedEvent>(_ => { Show(); Paint(); });
         }
+
+        private void ReadTheme()
+        {
+            if (!ThemeController.TryResolverFor(this, out var theme)) return;
+            if (!theme.TryColour("--ts-glass-sheet", out _sheet)) _sheet = default;
+            if (!theme.TryColour("--ts-topbar-over-media", out _dark)) _dark = default;
+            if (!theme.TryNumber("--ts-topbar-alpha", out _alpha)) _alpha = 1f;
+            if (!theme.TryPixels("--ts-topbar-fade", out _ramp)) _ramp = 0f;
+            if (!theme.TryPixels("--ts-topbar-under", out _under)) _under = 0f;
+            if (!theme.TryNumber("--ts-topbar-veil", out _veil)) _veil = 0f;
+        }
+
+        public string Shown => _surface != Auto ? _surface : TopBarRule.OverPicture(_pictureReach, layout.height) ? OverMedia : Page;
+
+        public float PictureReach { get => _pictureReach; set { _pictureReach = value; Show(); } }
+
+        public float StatusBar { get => _statusBar; set { _statusBar = Mathf.Max(0f, value); Paint(); } }
 
         // The gradient: the page's colour at the bar's outer edge (top bar: its top; bottom bar: its foot), clear at its inner edge
         private void Paint()
         {
+            string shown = Shown;
+            if (_side == Top && (shown == Page || shown == OverMedia))
+            {
+                float solid = TopBarRule.SolidTo(Mathf.Max(1f, layout.height), _under);
+                float reach = shown == Page ? solid + _ramp : _statusBar;
+                if (Mathf.Abs(_fade.resolvedStyle.height - reach) > 0.01f) _fade.style.height = reach;
+                _painter.Options = new FadeOptions(shown == Page ? TopBarRule.Page(_sheet, _alpha, solid, _ramp) : TopBarRule.Veil(_dark, _veil, _statusBar));
+                return;
+            }
+            _fade.style.height = StyleKeyword.Null;
             var from = _fadeColour;
             from.a *= _fadeFrom;
             float h = Mathf.Max(1f, layout.height);
@@ -94,7 +129,7 @@ namespace TileStories.Services
 
         // The title in the bar, centred, whatever the look's option (a band naming the open point)
         [UxmlAttribute] public bool Compact { get => _compact; set { _compact = value; EnableInClassList(Block + "--compact", value); Show(); } }
-        [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : Gradient; TsParts.Modifier(this, Block, Surfaces, _surface); Show(); } }
+        [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : Gradient; Show(); } }
         [UxmlAttribute] public string Side { get => _side; set { _side = Array.IndexOf(Sides, value) >= 0 ? value : Top; TsParts.Modifier(this, Block, Sides, _side); Paint(); } }
 
         private VisualElement End(string kind, string slot)
@@ -105,17 +140,26 @@ namespace TileStories.Services
                 gap.AddToClassList(Block + "__gap");
                 return gap;
             }
-            return new TsIconButton(kind == "settings" ? "sliders" : kind, "glass", "s") { name = slot };
+            var button = new TsIconButton(kind == "settings" ? "sliders" : kind, "glass", "s") { name = slot };
+            button.AddToClassList(SlotClass);
+            return button;
         }
 
         // Large: the title under the bar; compact: in it; over a picture: neither
         private void Show()
         {
-            bool over = _surface == OverMedia;
+            string shown = Shown;
+            if (!ClassListContains(Block + "--" + shown))
+            {
+                TsParts.Modifier(this, Block, Shows, shown);
+                Paint();
+            }
+            bool over = shown == OverMedia;
             _mid.text = !over && _compact ? _title : "";
             _large.Words = _title;
             _large.EnableInClassList(Block + "__title--none", over || _compact);
             foreach (var b in _bar.Query<TsIconButton>().ToList()) b.OverMedia = over;
+            foreach (var row in Children().OfType<PageTopBar>()) row.OverMedia = over;
         }
     }
 }

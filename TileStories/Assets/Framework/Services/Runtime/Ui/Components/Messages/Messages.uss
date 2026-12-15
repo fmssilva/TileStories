@@ -65,7 +65,6 @@
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-shine: "none";
-    --hand-breaks: 0;
 }
 .ts-style-balloons .ts-message--warn.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-warn); }
 .ts-style-balloons .ts-message--ok.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-ok); }
@@ -151,7 +150,6 @@
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-lw: 0.75;
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-badge--soft > .ts-frame { --hand-face: var(--ts-surface-2); }
@@ -262,7 +260,6 @@
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-lw: 0.75;
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-recon--kind-imagined > .ts-frame { --hand-face: var(--ts-accent); }

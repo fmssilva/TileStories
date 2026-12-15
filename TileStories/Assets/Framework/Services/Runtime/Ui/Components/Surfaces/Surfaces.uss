@@ -18,6 +18,8 @@
 .ts-panel--ink .ts-type { color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
 .ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
+.ts-panel--raised { background-color: var(--ts-sheet-open); border-color: var(--ts-glass-over-edge); padding: var(--ts-space-3); }
+.ts-panel--raised > .ts-volume { display: flex; --vol: "raised"; }
 /* the panel's top row (DC-56, DC-69): 48 pt targets at 0 from the top and --ts-space-2 from the sides, in every panel; the content under it */
 .ts-panel--top-row { padding-top: var(--ts-touch-target); }
 .ts-panel__top-row {
@@ -37,6 +39,7 @@
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-glass-panel); }
+.ts-style-balloons .ts-panel--raised > .ts-frame { --hand-face: var(--ts-sheet-open); }
 .ts-style-balloons .ts-panel--ink { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-panel--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 .ts-style-balloons .ts-panel--nested > .ts-frame { display: none; }
@@ -49,7 +52,8 @@
 .ts-glass-vol .ts-mat-solid--lip > .ts-volume, .ts-glass-vol .ts-mat-solid--lip-s > .ts-volume { display: flex; --vol: "solid"; }
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume, .ts-glass-vol .ts-chip--over-media > .ts-volume,
 .ts-glass-vol .ts-pointer > .ts-volume, .ts-glass-vol .ts-message--toast > .ts-volume { display: flex; --vol: "glass"; }
-.ts-style-balloons .ts-volume, .ts-glass-vol .ts-panel--nested > .ts-volume { display: none; }
+.ts-glass-vol .ts-panelbar__slot > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }
+.ts-style-balloons .ts-volume, .ts-glass-vol .ts-panel--nested > .ts-volume, .ts-glass-vol .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume { display: none; }
 
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
 .ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -102,13 +106,20 @@
 .ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --ts-panelbar-fade-from: 0.9; padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .ts-panelbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-panelbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
-.ts-panelbar--glass > .ts-panelbar__fade, .ts-panelbar--over-media > .ts-panelbar__fade { display: none; }
-.ts-panelbar--over-media { padding: 0; }
+.ts-panelbar--glass > .ts-panelbar__fade { display: none; }
+.ts-panelbar--page, .ts-panelbar--over-media { padding: 0; overflow: visible; }
+.ts-panelbar--page > .ts-panelbar__fade, .ts-panelbar--over-media > .ts-panelbar__fade { bottom: auto; }
+.ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-topbar-over-media); border-color: var(--ts-clear); }
+.ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
+.ts-style-balloons .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-topbar-over-media); }
 .ts-panelbar--opaque { background-color: var(--ts-panel); }
 .ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
 .ts-panelbar--row { padding: 0; }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-space-5); }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
+.ts-style-glass .ts-panelbar__slot > .ts-ibtn__disc { border-top-color: var(--ts-topbar-sheen); }
+.ts-style-glass .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc { border-top-color: var(--ts-clear); }
 .ts-style-balloons .ts-panelbar--glass { border-bottom-width: 0; }
 .ts-style-balloons .ts-panelbar--glass > .ts-frame {
     display: flex;

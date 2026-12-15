@@ -126,7 +126,7 @@ namespace TileStories.Tests
             var strip = Card.Sheet.PageStrip;
             Assert.AreEqual(DisplayStyle.Flex, strip.resolvedStyle.display, "the card's compact strip shows over the page (MD-677, md-01)");
             Assert.Greater(strip.worldBound.height, 0f);
-            Assert.AreEqual(Card.Sheet.TopShade.worldBound.yMax - TopStripRule.Margin, strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
+            Assert.AreEqual(Card.Sheet.TopShade.worldBound.yMax - CardTestInput.TokenPx("--ts-topbar-under"), strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
             Assert.AreEqual(Card.Sheet.Root.worldBound.yMin, Card.Sheet.PageSlot.worldBound.yMin, 1f, "the page's paper from the card's top: nothing behind the card under the head's fade");
             var presence = MainScreenHost.Current.Presence;
             Assert.AreNotEqual(MascotPlace.Out, presence.Place, "Azu is not out over the gallery");

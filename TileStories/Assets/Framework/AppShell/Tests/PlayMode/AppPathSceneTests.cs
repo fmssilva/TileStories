@@ -179,7 +179,7 @@ namespace TileStories.Tests
             Assert.IsFalse(Head.Path.IsTarget, "no path: the line takes no press");
             Assert.AreEqual(DisplayStyle.None, Head.Title.resolvedStyle.display, "Half: the hero says the name, no title in the head");
             Assert.AreEqual(DisplayStyle.Flex, Head.Where.resolvedStyle.display, "ONE other-place disc (MD-284)");
-            Assert.IsTrue(Head.Where.Cta, "the disc raised (the CTA volume)");
+            Assert.IsFalse(Head.Where.Cta, "AT-70: the other place a plain raised disc by default (lit only as an option)");
             Assert.AreEqual(DisplayStyle.Flex, Head.Down.resolvedStyle.display, "⌄ kept on the root");
             Assert.AreEqual(DisplayStyle.None, Head.Back.resolvedStyle.display, "no ‹ on the root");
             var close = Sheet.CloseButton;
@@ -242,9 +242,10 @@ namespace TileStories.Tests
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.UntilSettled(Sheet);
             yield return CardTestInput.Settle(0.3f);
-            Assert.IsFalse(Head.Path.Capsule, "Full: plain text under the title (NB-97)");
             Assert.AreEqual(DisplayStyle.Flex, Head.Title.resolvedStyle.display);
-            Assert.GreaterOrEqual(Head.Path.worldBound.yMin, Head.Title.worldBound.yMax - 0.5f, "the path under the title");
+            bool alone = Head.Bar.OverMedia && !Head.Bar.TitleIn;
+            Assert.AreEqual(alone, Head.Path.Capsule, "Full: over the picture with the title out, the path alone in its capsule (AT-74); else plain text under the title (NB-97)");
+            if (!alone) Assert.GreaterOrEqual(Head.Path.worldBound.yMin, Head.Title.worldBound.yMax - 0.5f, "the path under the title");
             yield return Print("06_link_card_full");
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.UntilSettled(Sheet);

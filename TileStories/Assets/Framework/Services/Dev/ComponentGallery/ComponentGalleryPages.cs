@@ -43,6 +43,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.PageMarks: return PageMarks(backdrop);
                 case ComponentGalleryHarness.Page.MediaControls: return ComponentGalleryMediaControls.Build(backdrop);
                 case ComponentGalleryHarness.Page.Sheet: return ComponentGallerySheet.Build(backdrop);
+                case ComponentGalleryHarness.Page.Globals: return Globals(backdrop);
                 default: return Kit();
             }
         }
@@ -345,6 +346,32 @@ namespace TileStories.DevTools
             page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient and on Opaque, Glass, Gradient at the foot", gradient, onPicture, opaque, band, bottom));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
+            return page;
+        }
+
+        private static VisualElement Globals(Texture2D backdrop)
+        {
+            var page = Page();
+            var onPage = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Page, TsPanelBar.Top),
+                new TsText("The chapel's pillars were faced in blue and white tiles in 1720, each panel telling one scene of the king's procession to the river.", "body"));
+            var overPicture = Picture(backdrop, "cg-shot cg-shot--top");
+            overPicture.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
+            var lit = Head();
+            lit.WhereLit = true;
+            var litBar = El("cg-frame", new TsPanelBar(lit, TsPanelBar.Page, TsPanelBar.Top));
+            page.Add(Section("Top bar (AT-65): Page, Over a picture; the other place lit (AT-70 option)", onPage, overPicture, litBar));
+            var panel = new TsPanel("solid") { name = "cg-globals-panel" };
+            panel.Add(new TsText("Filters", "title"));
+            panel.Add(new TsText("Show the places of one family, one time or one kind of story.", "body"));
+            panel.Add(Row(new TsChip("Family", "filter", true), new TsChip("History"), new TsChip("Art", "filter", true)));
+            var well = new TsPanel("raised") { name = "cg-globals-well" };
+            well.Add(new TsText("When", "label"));
+            well.Add(new TsText("1500 to 1755", "body"));
+            panel.Add(well);
+            page.Add(Section("Hand line (AT-64): bold CTA, normal button, normal panel; a solid panel with a raised well (E6)",
+                Row(Labeled("CTA bold", new TsButton("Start")), Labeled("Normal", new TsButton("Later", "outline"))),
+                Row(Labeled("Glass", new TsButton("Map", "glass")), Labeled("Disc", new TsIconButton("search")), Labeled("Main disc", new TsIconButton("play", "main"))),
+                panel));
             return page;
         }
 

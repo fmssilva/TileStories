@@ -347,7 +347,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Fechar", new CardStrings(AppWords.Table, "pt").Get(CardStrings.Keys.Close), "framework Portuguese");
             yield return Select("lamp");
             Assert.AreEqual("", Sheet.CloseButton.text, "no words on it: the mark says it");
-            Assert.AreEqual(CardIcons.Shape.Close, Sheet.CloseGlyph.Kind, "the X is a drawn mark (v5)");
+            Assert.AreEqual("close", ((TsIconButton)Sheet.CloseButton).Icon, "AT-65: the X is the App tab's Icon button, its close icon");
             Assert.IsTrue(Sheet.CloseButton.Contains(Sheet.CloseGlyph), "drawn on the button");
             Assert.AreEqual(AppWords.Get("path_close_main"), Sheet.CloseButton.tooltip, "on the path: «Back to Home»");
 

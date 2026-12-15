@@ -30,18 +30,18 @@
 .ts-subrow__subs > .ts-btn { margin: 0 var(--ts-space-2) var(--ts-space-2) 0; }
 
 .ts-style-balloons .ts-subrow__tab { height: var(--ts-space-2); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-subrow__tab > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; }
+.ts-style-balloons .ts-subrow__tab > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-shine: "none"; }
 .ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; --hand-breaks: 0; }
+.ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-shine: "none"; }
 
 /* Alone: only the second row (the client's own buttons open it, OT-49). Kinds: the compact size, icon over word, one line (OT-57/64).
    Row: the raised level, one step above its panel, rounded at every corner, its long line on top (OT-71/77); the chevron soft, top
    right (OT-66). Scroll: the parchment roll (ScrollPaper), the kinds down it, the chevron on the top roller's right end (OT-76). */
 .ts-subrow--alone > .ts-subrow__main { display: none; }
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: 0.6; }
-.ts-subrow__close > .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); background-color: var(--ts-clear); border-width: 0; }
-.ts-subrow__close > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
+.ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
+.ts-subrow__close .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); background-color: var(--ts-clear); border-width: 0; }
+.ts-subrow__close .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
@@ -65,8 +65,8 @@
     position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-row-radius); top: 0; height: var(--ts-subrow-row-edge);
     background-color: var(--ts-accent);
 }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: 1; }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close > .ts-ibtn__disc { background-color: var(--ts-glass-bar); }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-glass-bar); }
 .ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
 .ts-subrow--layout-scroll > .ts-subrow__row { width: var(--ts-scroll-width); padding: var(--ts-scroll-pad-top) var(--ts-space-3) var(--ts-scroll-pad-bottom) var(--ts-space-3); align-items: center; }
@@ -81,9 +81,9 @@
 .ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: var(--ts-scroll-ink); font-size: var(--ts-scroll-kind-label); }
 /* on the top roller's right end, a dark disc under a cream chevron (OT-104, the OT7 sub_playful prints) */
 .ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-scroll-close-lift); opacity: 1; }
-.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc { background-color: var(--ts-scroll-ink-edge); }
-.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-frame { display: none; }
-.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
+.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-scroll-ink-edge); }
+.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc > .ts-frame { display: none; }
+.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
 
 /* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
 .ts-navbar { overflow: visible; }
@@ -223,7 +223,6 @@
     --hand-face: var(--ts-glass-bar);
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
-    --hand-lw: 0.8;
 }
 .ts-style-balloons .ts-pointer--look-dot > .ts-frame, .ts-style-balloons .ts-pointer--look-arrow > .ts-frame { display: none; }
 .ts-style-balloons .ts-pointer--look-dot, .ts-style-balloons .ts-pointer--look-arrow { background-color: var(--ts-glass-bar); border-color: var(--ts-app-glass-edge); }
@@ -270,7 +269,9 @@
 .ts-subrow__stop { align-items: center; margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
 .ts-subrow__dot { width: var(--ts-subrow-kind-disc-h); height: var(--ts-subrow-kind-disc-h); border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
 .ts-subrow__stop-words { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink); }
-.ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: var(--ts-chosen-border); border-color: var(--ts-surface); }
+.ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
+.ts-subrow__dot > .ts-halo { display: none; }
+.ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot > .ts-halo { display: flex; }
 .ts-subrow__stop--on > .ts-subrow__stop-words { -unity-font-style: bold; color: var(--ts-accent-text); }
 .ts-subrow__stop--moment > .ts-subrow__dot-cell > .ts-subrow__dot > .ts-ring { display: flex; color: var(--ts-wall-mark); }
 .ts-subrow__inner { margin-top: var(--ts-space-3); padding: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); background-color: var(--ts-surface); }
