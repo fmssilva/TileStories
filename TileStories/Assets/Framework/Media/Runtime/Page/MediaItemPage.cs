@@ -116,7 +116,7 @@ namespace TileStories.Media
             BaseBar = Part(Commands, "base");
             Panel = new MediaItemPanel();
             Column.Add(Panel.Root);
-            Panel.LinkTapped += opens => _media?.Follow(opens, _media.Line?.Address ?? "");
+            Panel.LinkTapped += opens => _media?.Follow(opens, Here());
             ItemBar = new TsItemBar { name = "item-bar" };
             ItemBar.AddToClassList(Block + "__itembar");
             Column.Add(ItemBar);
@@ -159,9 +159,9 @@ namespace TileStories.Media
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             Panel.ShowWords(Record, "");
             Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
-            if (Panorama != null) Panel.ShowGroup(GroupLine());
+            if (Panorama != null) { Panel.ShowGroup(GroupLine()); Panel.ShowHeading(Name(Record)); }
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
-                _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture);
+                _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture ?? Load(PosterOf(Record)));
             Panel.EntryTapped += address => Apply(PointTapRule.EntryTap(Record, address, State.PanelStop, State.StopBeforePoint));
             if (Model != null) ShowPartsList();
             Panel.StopChosen += stop => State.PanelStop = stop;
@@ -473,11 +473,12 @@ namespace TileStories.Media
             Soon = new ComingSoonPiece();
             Stage.Add(Soon.Root);
             var missing = _media?.State.Missing;
-            string target = missing?.Target ?? "";
-            string name = target.Contains(":") ? target.Substring(target.LastIndexOf(':') + 1) : target;
+            var from = Find(LeafOf(missing?.From ?? ""));
+            string name = SoonName(from, missing?.From);
             int count = _media?.Set?.Items.Count ?? 0;
-            // - the head names what the link asked for; the line names the place in the visitor's words (the registry's node, else its id);
-            //   the CTA names the place's short name when it has one (MD-605), else "See all n"
+            // - the head and the title name what the link said, never an id (MD-676): the link's own point name; the line names the place
+            //   in the visitor's words (the registry's node, else its id); the CTA names the place's short name when it has one (MD-605),
+            //   else "See all n", and lands on the place's gallery in the card (MD-677)
             View.Bar.SetTitle(name);
             HeadLine.text = "";
             var found = missing?.Nearest?.Found;
@@ -487,10 +488,48 @@ namespace TileStories.Media
                 string.Format(AppWords.Get("md_soon_line"), place, count));
             string shortName = PlaceText.Visitor.Of(_media?.PlaceOf(subject)?.short_name);
             string seeAll = shortName != "" ? string.Format(AppWords.Get("md_soon_see_short"), shortName, count) : string.Format(AppWords.Get("md_soon_see_all"), count);
-            empty.Actions.Add(new TsButton(seeAll, "main", "m", () => _media?.Open(_media.Set, "", _media.Origin)) { name = "see-all", Icon = "grid" });
+            empty.Actions.Add(new TsButton(seeAll, "main", "m", SeeAll) { name = "see-all", Icon = "grid" });
             empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = "back" });
-            var from = Find(LeafOf(missing?.From ?? ""));
-            if (from != null) empty.Add(new TsText(AppWords.Get("md_soon_from") + "  " + Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from", pickingMode = PickingMode.Ignore });
+            if (from == null) return;
+            var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore };
+            source.AddToClassList(MediaItemPanel.Block + "__info-words--strong");
+            var row = MediaItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
+            row.name = "soon-from";
+            empty.Add(row);
+        }
+
+        // The missing target's name for the visitor: the name of the point whose link led here, else the app's words; never an id
+        private static string SoonName(MediaRecord from, string address)
+        {
+            var segments = ShowTarget.Parse(address ?? "");
+            if (from != null && segments != null && segments.Count >= 2)
+            {
+                var last = segments[segments.Count - 1];
+                foreach (var (point, home) in MediaPointRule.All(from))
+                    if (MediaPointRule.PrefixOf(home) == last.Prefix && point.id == last.Id)
+                    {
+                        string words = PlaceText.Visitor.Of(point.name);
+                        if (words != "") return words;
+                    }
+            }
+            return AppWords.Get("md_soon_unnamed");
+        }
+
+        // Where a link sits: this page's address, and the chosen point when one is open (its «· n» on a page the link cannot reach)
+        private string Here()
+        {
+            string here = _media?.Line?.Address ?? "";
+            return string.IsNullOrEmpty(State.Point) || here == "" ? here : here + "/" + State.Point;
+        }
+
+        // The CTA: the place's gallery in the card, as See all opens it (the item page closes)
+        private void SeeAll()
+        {
+            if (_media?.Set == null) return;
+            var set = _media.Set;
+            string origin = _media.Origin?.Path ?? "";
+            _media.Close();
+            _media.Open(set, "", new MediaOrigin(origin, way: MediaOrigin.Kind.SeeAll));
         }
 
         private void DrawKinds()
@@ -780,7 +819,7 @@ namespace TileStories.Media
         private static string LeafOf(string address)
         {
             var segments = ShowTarget.Parse(address ?? "");
-            return segments == null || segments.Count == 0 ? "" : segments[segments.Count - 1].Prefix == ShowTarget.Detail && segments.Count > 1
+            return segments == null || segments.Count == 0 ? "" : (segments[segments.Count - 1].Prefix == ShowTarget.Detail || segments[segments.Count - 1].Prefix == ShowTarget.Point) && segments.Count > 1
                 ? segments[segments.Count - 2].Id : segments[segments.Count - 1].Id;
         }
 

@@ -180,13 +180,36 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(ItemPage.Playback.Position, 27f, "the seek made before the first play waits for it");
         }
 
+        // md-04's moment: chapter 2, its second line being said (0:29.5)
+        private const float MockupAt = 29.5f;
+
+        // md-04 (MD-631): playing at the mockup's moment with the path, the panel rests unscrolled and its first line «Audio · 1580s · 3:11»
+        // shows whole under the panel's top
+        [UnityTest]
+        public IEnumerator Audio_AtRest_ThePanelsFirstLineShowsWhole()
+        {
+            yield return Open("m_audio", null, true);
+            yield return Play();
+            ItemPage.Playback.Seek(MockupAt);
+            yield return Seconds(1.2f);
+            var panel = ItemPage.Panel;
+            Assert.AreEqual(DisplayStyle.Flex, panel.FirstLine.resolvedStyle.display, "precondition: the first line shows (the head shows the path)");
+            Assert.AreEqual(1, panel.LitLine, "precondition: chapter 2's second line is said");
+            Assert.AreEqual(0f, panel.Scroll.scrollOffset.y, 0.5f, "the panel rests unscrolled");
+            var view = panel.Scroll.contentViewport.worldBound;
+            Assert.GreaterOrEqual(panel.FirstLine.worldBound.yMin, view.yMin - 0.5f, "the first line's top is in view");
+            Assert.LessOrEqual(panel.FirstLine.worldBound.yMax, view.yMax + 0.5f, "and its foot");
+        }
+
         [UnityTest]
         public IEnumerator Audio_ATapOnATranscriptLine_SeeksThere_AndThatLineLights()
         {
             yield return Open("m_audio");
             Assert.AreEqual("speed back_10 play forward_10 words", string.Join(" ", ItemPage.Keys.Keys), "md-04: Words, never CC (MD-288)");
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Transcript.resolvedStyle.display, "the transcript shows with Words on");
-            var credit = ItemPage.Panel.Credit;
+            var credit = ItemPage.Panel.CreditRow;
+            Assert.IsNotNull(credit.Q<TsIcon>(), "md-04: the credit opens on the info glyph");
+            Assert.AreEqual("Read by Ryan \u00b7 TileStories", ItemPage.Panel.Credit.Words, "its words beside it");
             Assert.Greater(credit.parent.IndexOf(credit), credit.parent.IndexOf(ItemPage.Panel.Transcript), "md-04: \u00abRead by...\u00bb closes the panel, under the lines (MD-631)");
             var heading = new TsText("x", "heading");
             ItemPage.Panel.Transcript.Add(heading);
@@ -299,9 +322,12 @@ namespace TileStories.Tests
             yield return Close();
             yield return Open("m_audio", null, true);
             yield return Play();
-            ItemPage.Playback.Seek(35f);
+            ItemPage.Playback.Seek(MockupAt);
             yield return Seconds(1.2f);
             yield return Print("md-04");
+            ItemPage.Panel.Scroll.scrollOffset = new Vector2(0f, ItemPage.Panel.Scroll.contentContainer.layout.height);
+            yield return Frames(3);
+            yield return Print("md-04-foot");
             Media.Close();
             AppScreens.Router?.ClosePath();
             SelectionEventBus.Clear();

@@ -221,6 +221,13 @@
       "lab": []
     },
     {
+      "key": "md_soon_unnamed",
+      "owner": "md:soon",
+      "where": "Coming soon: the title's name when the link that led here has no name of its own (then: is still on its way).",
+      "cells": [{"key": "en", "value": "Something new"}, {"key": "pt", "value": "Algo novo"}],
+      "lab": []
+    },
+    {
       "key": "md_soon_from",
       "owner": "md:soon",
       "where": "Coming soon: where the link came from (then its name).",

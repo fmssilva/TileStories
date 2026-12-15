@@ -115,7 +115,7 @@
 .md-panel__raised-head { flex-direction: row; align-items: center; }
 .md-panel__link { margin-top: var(--ts-space-3); align-self: flex-start; }
 .md-panel__invites { margin-top: var(--ts-space-3); }
-.md-panel__invite { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); padding: var(--ts-space-2); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); border-radius: var(--ts-radius-l); background-color: var(--ts-glass-tab); }
+.md-panel__invite { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); padding: var(--ts-space-2); }
 .md-panel__invite-thumb { width: var(--md-invite-thumb); height: var(--md-invite-thumb); border-radius: var(--ts-radius-m); background-size: cover; flex-shrink: 0; }
 
 /* Full (md-23): the picture over the whole page, the head on glass, the commands one glass row over the Item bar; bare: only ⌃ */
@@ -169,8 +169,13 @@
 .md-anim__progress { flex-grow: 1; margin: 0 var(--ts-space-3); }
 .md-anim__time { margin: 0 var(--ts-space-3) 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
 .md-panel__caption-row { flex-direction: row; align-items: flex-start; }
-.md-panel__caption-point { margin-right: var(--ts-space-2); flex-shrink: 0; }
+.md-panel__caption-point { position: absolute; left: 0; top: 0; margin-right: var(--ts-space-1); }
 .md-panel__caption-row > .md-panel__caption { flex-shrink: 1; flex-grow: 1; }
+.md-panel__info { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: var(--ts-space-3); }
+.md-panel__info > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink-2); }
+.md-panel__info-words { margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
+.md-panel__info-words--next { margin-left: var(--ts-space-2); }
+.md-panel__info-words--strong { color: var(--ts-ink); -unity-font-style: bold; }
 .md-panel__chapter { margin: 0 0 var(--ts-space-2) 0; }
 .md-panel__transcript { margin-top: var(--ts-space-3); }
 .md-panel__transcript-heading { margin: var(--ts-space-1) 0 var(--ts-space-2) 0; }

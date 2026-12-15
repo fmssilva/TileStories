@@ -73,7 +73,8 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        private IEnumerator Open(string item, bool path)
+        // inCard: the visitor's way through the card (the card up, its gallery a SeeAll page in it, MD-677), the item over it
+        private IEnumerator Open(string item, bool path, bool inCard = false)
         {
             for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
             var records = Records();
@@ -83,7 +84,12 @@ namespace TileStories.Tests
             {
                 SelectionEventBus.Select(Place);
                 yield return CardTestInput.UntilSettled(Card.Sheet);
-                Media.Open(set, "", new MediaOrigin("poi:" + Place));
+                if (inCard)
+                {
+                    Card.Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Card.Sheet);
+                }
+                Media.Open(set, "", new MediaOrigin("poi:" + Place, way: inCard ? MediaOrigin.Kind.SeeAll : MediaOrigin.Kind.None));
             }
             Media.Open(set, item, new MediaOrigin("poi:" + Place));
             yield return Frames(6);
@@ -241,6 +247,64 @@ namespace TileStories.Tests
             return style + "_" + mode;
         }
 
+        // Through point 2's link (The Torreão) to m_palace_3d, which is not on this wall: the page Coming soon opens on
+        private IEnumerator FollowTheMissingLink()
+        {
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+            // - the raised entry's link may sit under the panel's fold (the list reads from its head): bring it into view first
+            var link = Page.Q<TsPictureLink>("link");
+            link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
+            yield return Frames(2);
+            yield return CardTestInput.Tap(Page.panel, Middle(link));
+            yield return Frames(4);
+        }
+
+        // md-17 (MD-676, 605, 677): a link to a target not there yet names it by the link's point, never by a record id, in the head and
+        // the title; «The link came from» names the picture and the point's number; the CTA says the place's short name when it has one
+        // (else «See all n») and lands on the place's gallery in the card, the item page gone
+        [UnityTest]
+        public IEnumerator ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard()
+        {
+            var poi = Session.Config.pois.First(p => p.id == Place);
+            var shortName = poi.short_name;
+            try
+            {
+                foreach (bool named in new[] { false, true })
+                {
+                    poi.short_name = named ? new List<ScopeCell> { new ScopeCell("en", "palace") } : new List<ScopeCell>();
+                    yield return Open("m_procession", true, inCard: true);
+                    yield return FollowTheMissingLink();
+                    var page = MediaPageMount.Current.Page;
+                    Assert.IsNotNull(page.Panel.Soon, "the missing target opens Coming soon");
+                    string head = page.View.Bar.Title.text, title = page.Panel.Soon.Title.Words;
+                    foreach (var id in Records().Select(r => r.id).Append("m_palace_3d"))
+                    {
+                        StringAssert.DoesNotContain(id, head, "the head never names a record id");
+                        StringAssert.DoesNotContain(id, title, "the title never names a record id");
+                    }
+                    Assert.AreEqual("The Torreão", head, "the head = the name of the point whose link led here");
+                    Assert.AreEqual(string.Format(AppWords.Get("md_soon_title"), "The Torreão"), title);
+                    StringAssert.EndsWith("The royal procession · 2", page.Panel.Soon.Q<TsText>("soon-from-name").Words, "the link came from point 2 of the picture");
+                    Assert.IsNotNull(page.Panel.Soon.Q("soon-from").Q<TsIcon>(), "its line opens on the info glyph");
+                    var cta = page.Panel.Soon.Q<TsButton>("see-all");
+                    int count = Media.Set.Items.Count;
+                    Assert.Greater(count, 0, "the place's set has items");
+                    Assert.AreEqual(named ? string.Format(AppWords.Get("md_soon_see_short"), "palace", count) : string.Format(AppWords.Get("md_soon_see_all"), count),
+                        cta.Words, named ? "with a short name the CTA says it (MD-605)" : "without one: See all n");
+                    yield return CardTestInput.Tap(Page.panel, Middle(cta));
+                    yield return Frames(6);
+                    Assert.IsTrue(Media.IsOpen && Media.Levels.Count == 1 && Media.Levels[0] == MediaDepthRule.Gallery, "the CTA lands on the place's gallery");
+                    Assert.IsNotNull(MediaGalleryMount.Current?.Page, "the gallery sits in the card (MD-677)");
+                    Assert.IsTrue(Card.Sheet.PageShown && MediaGalleryMount.Current.Page.Root.worldBound.height > 0f, "...and shows there, the card up");
+                    Assert.IsTrue(Page == null || Page.resolvedStyle.display == DisplayStyle.None, "the item page is gone");
+                    Media.Close();
+                    AppScreens.Router.ClosePath();
+                    yield return Frames(2);
+                }
+            }
+            finally { poi.short_name = shortName; }
+        }
+
         private IEnumerator Print(string id)
         {
             yield return Frames(4);
@@ -265,13 +329,15 @@ namespace TileStories.Tests
             yield return Print("md-12");
             yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
             yield return Print("md-16");
-            // - the raised entry's link may sit under the panel's fold (the list reads from its head): bring it into view first
-            var link = Page.Q<TsPictureLink>("link");
-            link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
-            yield return Frames(2);
-            yield return CardTestInput.Tap(Page.panel, Middle(link));
-            yield return Frames(4);
+            Media.Close();
+            AppScreens.Router.ClosePath();
+            // - md-17 as a visitor reaches it: the card's gallery, the picture, point 2's link (the path is the router's)
+            yield return Open("m_procession", true, inCard: true);
+            yield return FollowTheMissingLink();
             yield return Print("md-17");
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsButton>("see-all")));
+            yield return Frames(6);
+            yield return Print("md-17-cta");
             Media.Close();
             AppScreens.Router.ClosePath();
             yield return Open("m_procession", false);

@@ -26,9 +26,12 @@ namespace TileStories.Media
         public ScrollView Scroll { get; }
         public Label FirstLine { get; }
         public TsText Group { get; }
+        public TsText Heading { get; }
         public TsText Caption { get; }
         public TsPointMarker CaptionPoint { get; }
+        public VisualElement CreditRow { get; }
         public TsText Credit { get; }
+        private string _caption = "";
         // The record's About blocks (MD-579): drawn into it by the card's views (AppMediaHost); empty = caption and credit alone
         public VisualElement About { get; }
         public VisualElement Points { get; }
@@ -90,6 +93,10 @@ namespace TileStories.Media
             Group.AddToClassList(Block + "__group");
             Group.style.display = DisplayStyle.None;
             Scroll.Add(Group);
+            Heading = new TsText("", "title") { name = "heading", pickingMode = PickingMode.Ignore };
+            Heading.AddToClassList(Block + "__transcript-heading");
+            Heading.style.display = DisplayStyle.None;
+            Scroll.Add(Heading);
             Feature = new VisualElement { name = "feature" };
             Feature.AddToClassList(Block + "__feature");
             Feature.style.display = DisplayStyle.None;
@@ -102,9 +109,14 @@ namespace TileStories.Media
             CaptionPoint = new TsPointMarker(1) { name = "caption-point", pickingMode = PickingMode.Ignore };
             CaptionPoint.AddToClassList(Block + "__caption-point");
             CaptionPoint.style.display = DisplayStyle.None;
-            captionRow.Add(CaptionPoint);
+            CaptionPoint.RegisterCallback<GeometryChangedEvent>(_ => IndentCaption());
             captionRow.Add(Caption);
-            Credit = Text("credit", "caption");
+            captionRow.Add(CaptionPoint);
+            Credit = new TsText("", "caption") { name = "credit", pickingMode = PickingMode.Ignore };
+            Credit.AddToClassList(Block + "__info-words--strong");
+            CreditRow = InfoRow(Credit);
+            CreditRow.name = "credit-row";
+            Scroll.Add(CreditRow);
             About = new VisualElement { name = "about" };
             About.AddToClassList(Block + "__about");
             About.style.display = DisplayStyle.None;
@@ -151,12 +163,49 @@ namespace TileStories.Media
         {
             FirstLine.text = firstLine ?? "";
             FirstLine.style.display = string.IsNullOrEmpty(firstLine) ? DisplayStyle.None : DisplayStyle.Flex;
-            Words(Caption, PlaceText.Visitor.Of(record?.caption));
+            _caption = PlaceText.Visitor.Of(record?.caption);
+            Words(Caption, _caption);
+            IndentCaption();
             Words(Credit, PlaceText.Visitor.Of(record?.credit));
+            CreditRow.style.display = Credit.style.display;
         }
 
         // A 360's «{group} · n of N» ("" hides it)
         public void ShowGroup(string words) => Words(Group, words);
+
+        // The panel's title line under the group (md-06: the view's name; "" hides it)
+        public void ShowHeading(string words) => Words(Heading, words);
+
+        // An ⓘ line of the panel (md-04, md-06 credit; md-17 «The link came from»): the info glyph, then its words in order
+        public static VisualElement InfoRow(params TsText[] words)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList(Block + "__info");
+            row.Add(new TsIcon("info") { pickingMode = PickingMode.Ignore });
+            foreach (var w in words)
+            {
+                w.AddToClassList(Block + "__info-words");
+                // - the words after the first keep a word's gap from it (md-17: «The link came from  The royal procession · 2»)
+                if (row.childCount > 1) w.AddToClassList(Block + "__info-words--next");
+                row.Add(w);
+            }
+            return row;
+        }
+
+        // md-06: ① sits at the start of the caption's first line and the words wrap under it (TextCore's space tag holds its place)
+        private void IndentCaption()
+        {
+            bool point = CaptionPoint.style.display != DisplayStyle.None && _caption != "";
+            // - the disc, not its touch target, opens the line (a chip here, no tap): the target's spare room steps out to the left
+            var disc = CaptionPoint.Q(className: TsPointMarker.Block + "__disc");
+            float width = CaptionPoint.resolvedStyle.width, face = disc != null ? disc.resolvedStyle.width : width, gap = CaptionPoint.resolvedStyle.marginRight;
+            bool sized = face > 0f && !float.IsNaN(face) && width > 0f && !float.IsNaN(width);
+            Caption.Words = point && sized ? "<space=" + Mathf.Round(face + gap) + "px>" + _caption : _caption;
+            if (sized) CaptionPoint.style.left = -Mathf.Round((width - face) / 2f);
+            if (!point || Caption.panel == null) return;
+            float line = Caption.MeasureTextSize("X", 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).y;
+            if (line > 0f) CaptionPoint.style.top = Mathf.Round((line - CaptionPoint.resolvedStyle.height) / 2f);
+        }
 
         // «In this picture · N»: one row per point, the chosen one raised. `picture` crops each row's thumb; `link` names a point's target.
         // `listed` false (md-06 at rest, MD-631): no list, the caption opens on the first point's (1) chip instead
@@ -168,6 +217,7 @@ namespace TileStories.Media
             var all = MediaPointRule.All(record);
             Points.style.display = all.Count == 0 || !listed ? DisplayStyle.None : DisplayStyle.Flex;
             CaptionPoint.style.display = all.Count > 0 && !listed ? DisplayStyle.Flex : DisplayStyle.None;
+            IndentCaption();
             PointsTitle.Words = string.Format(AppWords.Get("md_in_this_picture"), all.Count);
             for (int i = 0; i < all.Count; i++)
             {
@@ -258,7 +308,7 @@ namespace TileStories.Media
         public TsEmptyState ShowSoon(string title, string line)
         {
             FirstLine.style.display = DisplayStyle.None;
-            Caption.style.display = Credit.style.display = Points.style.display = Invites.style.display = DisplayStyle.None;
+            Caption.style.display = CreditRow.style.display = Points.style.display = Invites.style.display = DisplayStyle.None;
             Soon = new TsEmptyState(title, line) { name = "soon" };
             Soon.AddToClassList(Block + "__soon");
             Scroll.Add(Soon);
@@ -282,8 +332,8 @@ namespace TileStories.Media
         {
             bool shown = on && cues != null && cues.Count > 0;
             Transcript.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-            if (shown) Scroll.Add(Credit);
-            else Scroll.Insert(Scroll.IndexOf(Caption.parent) + 1, Credit);
+            if (shown) Scroll.Add(CreditRow);
+            else Scroll.Insert(Scroll.IndexOf(Caption.parent) + 1, CreditRow);
             TranscriptTitle.Words = title ?? "";
             Words(TranscriptHeading, heading);
             foreach (var l in Lines) { TsReadAlong.Of(l)?.Detach(); l.RemoveFromHierarchy(); }
@@ -484,11 +534,13 @@ namespace TileStories.Media
 
         private VisualElement Card(string id, Texture2D picture, string eyebrow, string line, string icon, bool cta)
         {
-            var card = new VisualElement { name = "invite-" + id };
+            // - md-04: the kit's glass panel (the wall shows through, its edge drawn); the record's picture as its thumb, none without one
+            var card = new TsPanel("glass") { name = "invite-" + id };
             card.AddToClassList(Block + "__invite");
-            var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
+            var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__invite-thumb");
             if (picture != null) thumb.style.backgroundImage = picture;
+            else thumb.style.display = DisplayStyle.None;
             card.Add(thumb);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__entry-words");

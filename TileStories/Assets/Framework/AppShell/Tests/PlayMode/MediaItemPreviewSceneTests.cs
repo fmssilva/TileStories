@@ -348,6 +348,13 @@ namespace TileStories.Tests
             // - md-06 at rest (MD-631): the caption opens on the first point's chip, no list; a chosen point brings the list
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.CaptionPoint.resolvedStyle.display, "the caption's (1) chip at rest");
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.Points.resolvedStyle.display, "no \u00abIn this picture\u00bb list at rest");
+            // - md-06 (MD-676): the panel's title line is the view's name; (1) sits inline on the caption's first line, the words wrap under it
+            Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Heading.resolvedStyle.display, "the panel's heading shows");
+            Assert.AreEqual("The tiled room", ItemPage.Panel.Heading.Words, "the heading = the view's name");
+            var caption = ItemPage.Panel.Caption.worldBound;
+            var disc = ItemPage.Panel.CaptionPoint.Q(className: TsPointMarker.Block + "__disc").worldBound;
+            Assert.AreEqual(caption.xMin, disc.xMin, 1f, "(1)'s disc at the caption's own left edge, never a column beside it");
+            Assert.Less(disc.yMin, caption.yMin + disc.height, "on its first line");
             var point = Pano.Markers.First(m => m.Path == "");
             var path = Pano.Markers.First(m => m.Path != "");
             Assert.AreEqual("Chapel", path.Path, "a point to another view of the group takes the path form (MD-405)");
@@ -462,9 +469,10 @@ namespace TileStories.Tests
             {
                 yield return null;
                 yield return Open("m_room", true);
-                yield return Print("md-06");
+                yield return Print("360-turn-off");
+                // - md-06 prints «Turn with the phone» on
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
-                yield return Print("360-turn-on");
+                yield return Print("md-06");
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
                 yield return CardTestInput.Tap(Page.panel, Middle(Pano.Markers.First(m => m.Path == "")));
                 yield return Print("md-16-360");

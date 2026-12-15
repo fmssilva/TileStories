@@ -5914,6 +5914,16 @@
   "search_keywords": [
     "Paço da Ribeira"
   ],
+  "short_name": [
+    {
+      "key": "en",
+      "value": "palace"
+    },
+    {
+      "key": "pt",
+      "value": "palácio"
+    }
+  ],
   "status_level_key": "lost",
   "status_pct": 100.0,
   "summary": [
