@@ -147,10 +147,10 @@ TEST PLAN: the new guards red on a planted case, green after; EditMode CORE. Sto
 Model: Opus. Report extras: the guards' exception lists. (AT-46 and AT-54 moved to U-AT3; if U-AT3 ran first, read «existe».)
 Part 2 (added 14 Dec, ED-18/19 → ED-20/21): the Editor's top, with neutral tabs and one compact top row. Go: `plans/U-AT/U-AT2_editor_top.md`; prints `design_review/at2/at2_editor_{top,tabs}.jpg`. Same job, after part 1.
 
-### `U-MD5b · Média · Unity block (the Timeline skin: dated records, the gallery's Timeline view, Stories as a client)`
-Packet: `plans/U-MD/U-MD5b_go.md` (read it whole + what it says to read). Runs after U-AT3c (d53b755): the kit now has hairline outlines, `--ts-button-pad`, the `well` volume (AT-105..110); the Timeline's controls, wells and chips are kit parts, never a Media style; a kit defect = fixed at its App-tab owner (.clinerules/30 §2). The period row + dotted line + the «1 NOVEMBER 1755 · 4» inner moment row in md-22 are the reference for the filter panel's time part (today Unity shows period chips + a plain dotted line, no inner moment row).
-Decisions: the packet's list + MD-576/600/606, TI-06..11, MD-686/688, AT-108; every ID ticked. Look reference: md-22 and the packet's timeline prints; sheets mockup | before | after ×4, 1:1; no look adaptation. Editor nodes: per the packet.
-TEST PLAN: per the packet + MediaGallery/CardGallery/Stories fixtures by name, GlobalSkinGuard. Stop when: sheets match or each diff named.
+### `U-MD4b p2 · Média · Unity block (the gallery in the dock over the wall: md-02, md-10, md-28)`
+Packet: `plans/U-MD/U-MD4b_go.md`, «Goal · part 2» + «U-AT3 and U-MD4c» + «Part 2 after 8833ed2» (binding where they differ) + what it says to read. Runs after U-MD5b (bd9a37a): the Timeline view (TsTimeline, MediaTimelineView) must also work in the dock (same page instance, MD-670); the head plate in the Timeline view and the Field's rest words «· all time · ● N» (md-02, MD-388) are this round's. Kit parts only (U-AT3a..c: hairline outline, `--ts-button-pad`, `well`, TsChip, TsVeil, TsSheet); a kit defect = fixed at its App-tab owner (.clinerules/30).
+Decisions: the packet's lists (MD-636..688, MD-388, MD-649/650/667/670/671) + MD-692..696; every ID ticked. Look reference: md-02, md-10, md-28 (`proj_guides/domains/media/screens/`) + the packet's looks; sheets mockup | before | after ×4, 1:1; no look adaptation. Editor nodes: per the packet.
+TEST PLAN: per the packet + MediaGallery/MediaTimeline/CardGallery fixtures by name, GlobalSkinGuard, UiKitGuard. Stop when: sheets match or each diff named.
 Model: Opus. Report extras: the sheets' paths.
 
 ### `U-AT3 · App tab · Unity block (global elements at their mockup default + skin guard)`
