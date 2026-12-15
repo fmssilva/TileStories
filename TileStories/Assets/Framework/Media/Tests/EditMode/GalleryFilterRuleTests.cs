@@ -126,14 +126,14 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(5, CarouselRule.ListFor(GalleryFixtures.Set(), f, false, GalleryFixtures.Time(), 2026).Count, "from anywhere but a gallery: All");
         }
 
-        // U-MD4b (MD-637, MD-388): the Field-button's words; the formats are the words table's, here plain stand-ins
+        // U-MD4c (MD-637, MD-699): the Field-button's words, the same on the screen and in the dock: «All items (13)», a kind and its
+        // count, the period's words after; no «all time», no wall count; the formats are the words table's, here plain stand-ins
         [Test]
-        public void Summary_LeadIsTheKindAndTheCount_RestIsThePeriod_TheDockAddsAllTimeAndTheWall()
+        public void Summary_LeadIsTheKindAndTheCount_RestIsOnlyThePeriod()
         {
-            Assert.AreEqual(("All | 12", ""), GalleryFilterRule.Summary("{0} | {1}", "All", 12, "", false, "{0} | dot {1}", "all time", 6), "the screen: no period, no rest");
-            Assert.AreEqual(("Animations | 3", "1755"), GalleryFilterRule.Summary("{0} | {1}", "Animations", 3, "1755", false, "{0} | dot {1}", "all time", 6));
-            Assert.AreEqual(("All | 12", "all time | dot 6"), GalleryFilterRule.Summary("{0} | {1}", "All", 12, "", true, "{0} | dot {1}", "all time", 6), "the dock (md-02)");
-            Assert.AreEqual(("All | 4", "1755 | dot 6"), GalleryFilterRule.Summary("{0} | {1}", "All", 4, "1755", true, "{0} | dot {1}", "all time", 6), "the dock: the period in place of all time");
+            Assert.AreEqual(("All items (13)", ""), GalleryFilterRule.Summary("{0} ({1})", "All items", 13, ""), "no period: no rest");
+            Assert.AreEqual(("Animations (3)", "1755"), GalleryFilterRule.Summary("{0} ({1})", "Animations", 3, "1755"));
+            Assert.AreEqual(("All items (0)", ""), GalleryFilterRule.Summary("{0} ({1})", "All items", 0, null), "no words given: none shown");
         }
 
         // U-MD4b: the records with a place on the wall, read the way the item page's bar reads it (CommonSlotsRule.HasWallPlace)

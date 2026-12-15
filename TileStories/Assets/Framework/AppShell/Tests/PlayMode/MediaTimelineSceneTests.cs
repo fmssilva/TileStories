@@ -113,6 +113,30 @@ namespace TileStories.Tests
             Assert.AreEqual(0, View.Writes, "opening never writes the clock");
         }
 
+        // U-MD4c (M18, MD-701): the Timeline keeps the grid's one bar, bare (no plate); the filter panel wraps it only while open
+        [UnityTest]
+        public IEnumerator TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen()
+        {
+            yield return OpenCard();
+            var bar = Card.Sheet.Slots.Bar;
+            int index = bar.Entries.ToList().FindIndex(e => e.Item.Families != null && e.Item.Families.Count > 0 && e.Item.Families[0] == BuiltInFamilies.Media);
+            yield return Tap(bar.Drawing.Items[index + bar.Actions.Count].Button);
+            yield return CardTestInput.Settle(0.5f);
+            var line = Page.Line;
+            Assert.AreSame(Page.Top, line.parent, "precondition: the grid's bar, bare");
+            yield return Tap(Page.Views.Items[1]);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.IsTrue(Page.TimelineShown, "the Timeline view");
+            Assert.AreSame(line, Page.Line, "the same bar instance");
+            Assert.AreSame(Page.Top, Page.Line.parent, "the Timeline's bar is bare, as the grid's (MD-701)");
+            Assert.IsNull(Page.Panel.parent, "no plate round it");
+            Assert.AreEqual(1, Page.Root.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count, "one bar in the page");
+            yield return Tap(Page.Field);
+            Assert.AreSame(Page.Panel, Page.Line.parent, "the filters open: the panel's head (MD-481)");
+            yield return Tap(Page.Field);
+            Assert.AreSame(Page.Top, Page.Line.parent, "closed again: bare");
+        }
+
         [UnityTest]
         public IEnumerator ARealDrag_AcrossALane_WritesTheClock_AndIsNeverFollowedBack()
         {

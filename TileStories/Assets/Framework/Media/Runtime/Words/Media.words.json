@@ -489,29 +489,22 @@
     {
       "key": "md_gal_all",
       "owner": "md:gallery",
-      "where": "The filter: every kind (the Field-button's lead and the rail's first).",
+      "where": "The filter: every kind (the rail's first).",
       "cells": [{"key": "en", "value": "All"}, {"key": "pt", "value": "Tudo"}],
       "lab": []
     },
     {
       "key": "md_gal_lead",
       "owner": "md:gallery",
-      "where": "The Field-button's lead: All · 12 ({0} the kind, {1} how many).",
-      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "where": "The Field-button's lead: All items (12) ({0} the kind, {1} how many).",
+      "cells": [{"key": "en", "value": "{0} ({1})"}, {"key": "pt", "value": "{0} ({1})"}],
       "lab": []
     },
     {
-      "key": "md_gal_all_time",
+      "key": "md_gal_all_items",
       "owner": "md:gallery",
-      "where": "The dock's Field-button with no period chosen.",
-      "cells": [{"key": "en", "value": "all time"}, {"key": "pt", "value": "todas as épocas"}],
-      "lab": []
-    },
-    {
-      "key": "md_gal_dock",
-      "owner": "md:gallery",
-      "where": "The dock's Field-button words after the lead ({0} the period or all time, {1} the records on the wall).",
-      "cells": [{"key": "en", "value": "{0} · ● {1}"}, {"key": "pt", "value": "{0} · ● {1}"}],
+      "where": "The Field-button's lead with no kind chosen: All items (13) (MD-699).",
+      "cells": [{"key": "en", "value": "All items"}, {"key": "pt", "value": "Todos os itens"}],
       "lab": []
     },
     {

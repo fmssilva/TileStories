@@ -7,8 +7,9 @@ namespace TileStories.Services
     // A sheet's height, stops and drag: the engine of the dock and the card.
     // The surface the host hands in is sized by its height (style.height, a USS transition animates a rest); the stops are SheetStopRule's
     // for the height the host measures; a drag (SheetDrag) holds it at the finger and a release snaps to a stop (SheetStopRule.Snap) or, with
-    // FreeHeight on (the dock, MD-191, MD-400), rests where it is between the floor and Half (SheetStopRule.SnapFree). The host decides what a
-    // stop means (Released): the card hides at Dismissed and keeps its own stop rules; the dock rests. Plain C#, no look of its own.
+    // FreeHeight on (the dock, MD-191, MD-400), rests where it is between the floor and Half, or at the client's Magnet
+    // (SheetStopRule.SnapFree). The host decides what a stop means (Released): the card hides at Dismissed and keeps its own stop rules;
+    // the dock rests. Plain C#, no look of its own.
     public sealed class SheetMotion
     {
         public VisualElement Surface { get; }
@@ -23,6 +24,8 @@ namespace TileStories.Services
         public float Floor { get; set; }
         // The height the stops divide (the layer's), measured by the host
         public Func<float> Available { get; set; } = () => 0f;
+        // The free height's magnet (SheetStopRule.SnapFree): the client's fitting height and the height under which it draws; null = none
+        public Func<(float Height, float Below)> Magnet { get; set; }
 
         // A release found its rest: the stop and the height it rests at (Dismissed: pulled away)
         public event Action<SheetStopRule.Stop, float> Released;
@@ -68,7 +71,8 @@ namespace TileStories.Services
             float available = Available();
             SheetStopRule.Stop stop;
             float height;
-            if (FreeHeight) (stop, height) = SheetStopRule.SnapFree(Stops, TargetHeight, velocity, available, Floor);
+            var magnet = Magnet?.Invoke() ?? (0f, 0f);
+            if (FreeHeight) (stop, height) = SheetStopRule.SnapFree(Stops, TargetHeight, velocity, available, Floor, magnet.Height, magnet.Below);
             else
             {
                 stop = SheetStopRule.Snap(Stops, TargetHeight, velocity, available);

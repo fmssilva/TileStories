@@ -98,7 +98,6 @@ namespace TileStories.Media
             view.Bar.SetDiscs("m");
             view.Bar.SetNames(AppWords.Get("md_close"), AppWords.Get("md_back"));
             view.Bar.Where.style.display = DisplayStyle.Flex;
-            view.Bar.Where.Cta = false;
             view.Bar.Where.tooltip = AppWords.Get("md_slot_on_the_wall");
             view.Bar.SetTitle(Name(record));
             HeadLine = view.Bar.Head.Q<Label>("md-page-line") ?? Line(view);
@@ -186,6 +185,7 @@ namespace TileStories.Media
         private void DrawModel()
         {
             Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? "", PlaceText.Visitor);
+            Plate.Kind = "stage";
             Plate.AddToClassList(Block + "__plate--model");
             Model.PartChosen += ShowPart;
             Model.StopShown += ShowStop;
@@ -206,6 +206,7 @@ namespace TileStories.Media
         private void DrawPanorama()
         {
             Panorama = new PanoramaPiece(_preview, Record, _media?.Set, Find, PlaceText.Visitor);
+            Plate.Kind = "stage";
             Plate.AddToClassList(Block + "__plate--pano");
             Panorama.PointTapped += TapPoint;
             Panorama.PathTapped += id => _media?.Go(id);
@@ -468,6 +469,7 @@ namespace TileStories.Media
 
         private void DrawSoon()
         {
+            Plate.Kind = "stage";
             Plate.AddToClassList(Block + "__plate--soon");
             Commands.style.display = DisplayStyle.None;
             Soon = new ComingSoonPiece();

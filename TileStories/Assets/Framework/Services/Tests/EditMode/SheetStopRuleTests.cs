@@ -96,5 +96,22 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((SheetStopRule.Stop.Half, 150f), SheetStopRule.SnapFree(short_, 150f, 0f, 400f, 189f), "the floor never passes Half");
             Assert.AreEqual((SheetStopRule.Stop.Peek, 150f), SheetStopRule.SnapFree(short_, 140f, 0f, 400f, 189f));
         }
+
+        // MD-700: a client's magnet (Media's one row, 160 pt, drawn under 280): a slow release under 280 rests at 160, the floor is never
+        // above it, closing goes by the lower of the two, a flick and a rest at or over 280 are as before
+        [Test]
+        public void SnapFree_AMagnet_DrawsASlowReleaseUnderItsBreak()
+        {
+            Assert.AreEqual((SheetStopRule.Stop.Peek, 160f), SheetStopRule.SnapFree(Dock, 260f, 0f, 800f, 189f, 160f, 280f), "260: the row fits");
+            Assert.AreEqual((SheetStopRule.Stop.Peek, 160f), SheetStopRule.SnapFree(Dock, 140f, 0f, 800f, 189f, 160f, 280f), "under the floor: the magnet, not the floor");
+            Assert.AreEqual((SheetStopRule.Stop.Dismissed, 0f), SheetStopRule.SnapFree(Dock, 90f, 0f, 800f, 189f, 160f, 280f), "under 0.6 of 160 (96): closed");
+            Assert.AreEqual((SheetStopRule.Stop.Peek, 280f), SheetStopRule.SnapFree(Dock, 280f, 0f, 800f, 189f, 160f, 280f), "at the break: free");
+            Assert.AreEqual((SheetStopRule.Stop.Peek, 260f), SheetStopRule.SnapFree(Dock, 260f, 0f, 800f, 189f), "no magnet: where it is");
+            float flick = SheetStopRule.FlickHeightsPerSecond * 800f + 1f;
+            Assert.AreEqual((SheetStopRule.Stop.Half, 400f), SheetStopRule.SnapFree(Dock, 260f, flick, 800f, 189f, 160f, 280f), "a flick is the Snap");
+            Assert.AreEqual(160f, SheetStopRule.Magnetise(250f, 160f, 280f), "a low rest drawn to the row");
+            Assert.AreEqual(300f, SheetStopRule.Magnetise(300f, 160f, 280f));
+            Assert.AreEqual(250f, SheetStopRule.Magnetise(250f, 0f, 0f), "no magnet");
+        }
     }
 }

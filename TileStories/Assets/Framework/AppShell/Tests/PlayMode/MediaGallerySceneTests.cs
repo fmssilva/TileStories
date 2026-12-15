@@ -163,7 +163,7 @@ namespace TileStories.Tests
             Assert.Greater(Page.Root.worldBound.height, 0f, "the page shows");
             Assert.AreEqual(Visibility.Hidden, Card.Sheet.Stack.Scroll.resolvedStyle.visibility, "the blocks under it out of sight");
             Assert.Greater(Card.Sheet.Slots.Bar.Drawing.worldBound.height, 0f, "the card's bar stays");
-            Assert.That(Page.Field.Lead, Does.EndWith(Media.Set.Items.Count.ToString()), "the Field: All and the count");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.Set.Items.Count), Page.Field.Lead, "the Field: All items (N) (MD-699)");
 
             var bar = Card.Sheet.Slots.Bar;
             int other = bar.Entries.ToList().FindIndex(e => e.Item.Families == null || e.Item.Families.Count == 0 || e.Item.Families[0] != BuiltInFamilies.Media);
@@ -279,17 +279,26 @@ namespace TileStories.Tests
             Media.State.ColumnsPinned = false;
         }
 
-        // The tiles' previews (step 5): the first video loops through the card's one video player, any other video keeps its cover; Reduce
-        // Motion = all still; a tile off screen is paused
+        // The tiles' previews (step 5, MD-698): every video tile loops through a muted owner leased from the gallery's preview pool while
+        // it is in view (at most VideoPreviewPool.Cap at once), never the card's one player; off screen = paused and its owner given back;
+        // Reduce Motion = all still
         [UnityTest]
-        public IEnumerator Previews_FirstVideoLoops_ReduceMotionStill_OffScreenPaused()
+        public IEnumerator Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill()
         {
             yield return OpenGallery();
+            var pool = MediaGalleryMount.Current.Previews;
+            Assert.IsNotNull(pool, "the gallery's preview pool");
             var videos = Page.Motions.Where(m => m.Kind == MediaRecordKinds.Video).ToList();
             Assert.IsNotEmpty(videos, "the painting's set has a video");
-            Assert.AreEqual(MediaTileMotionRule.Motion.Loop, videos[0].Motion, "the first video loops");
-            Assert.IsNotNull(videos[0].Loop, "...through the card's video player");
-            Assert.IsTrue(videos.Skip(1).All(m => m.Loop == null), "one video player: the others keep their cover");
+            Assert.IsTrue(videos.All(m => m.Motion == MediaTileMotionRule.Motion.Loop && m.Loop != null), "every video tile loops (MD-698)");
+            Assert.IsFalse(Card.VideoService.PlayingLoop, "the card's one player is not used");
+            Page.Scroll.ScrollTo(videos[0].Tile.Root);
+            yield return CardTestInput.Settle(0.4f);
+            var view = Page.Scroll.contentViewport.worldBound;
+            int seen = videos.Count(m => m.Tile.Root.worldBound.Overlaps(view));
+            Assert.Greater(seen, 0, "a video tile in view");
+            Assert.AreEqual(Mathf.Min(seen, VideoPreviewPool.Cap), pool.Leased, "one owner per video tile in view, Cap at most");
+            Assert.IsTrue(videos.Where(m => m.Tile.Root.worldBound.Overlaps(view)).All(m => !m.Paused), "in view: moving");
             var lead = videos[0];
             Page.Scroll.scrollOffset = new Vector2(0f, 100000f);
             yield return CardTestInput.Settle(0.4f);
@@ -297,10 +306,13 @@ namespace TileStories.Tests
             {
                 lead.Tick(0.1f);
                 Assert.IsTrue(lead.Paused, "off screen = paused");
+                Assert.IsFalse(lead.Playing, "...its owner given back");
             }
-            Page.UseMotion(null, Card.VideoService, true, Place);
+            Assert.LessOrEqual(pool.Leased, VideoPreviewPool.Cap);
+            Page.UseMotion(null, Card.VideoService, true, Place, pool);
             yield return null;
             Assert.IsTrue(Page.Motions.All(m => m.Motion == MediaTileMotionRule.Motion.Still), "Reduce Motion: every tile still");
+            Assert.AreEqual(0, pool.Leased, "...and no owner leased");
         }
 
         // 1.2.12 Gallery looks (step 7): Periods look Header (default, md-22) = each era key over its own points, the keys spanning the
@@ -354,7 +366,7 @@ namespace TileStories.Tests
             Assert.Less(Page.Tiles.Count, all, "the grid filters");
             Assert.IsTrue(Page.Tiles.All(t => t.Kind == MediaRecordKinds.Picture), "only pictures");
             Assert.IsTrue(Page.Field.Chosen, "the Field is chosen");
-            Assert.That(Page.Field.Lead, Does.EndWith(Page.Tiles.Count.ToString()));
+            Assert.That(Page.Field.Lead, Does.EndWith("(" + Page.Tiles.Count + ")"));
             yield return Tap(Page.Filters.Rows.Kinds[picture]);
             Assert.AreEqual("", Media.State.Filter.Kind, "the kind again = All");
 
@@ -570,7 +582,8 @@ namespace TileStories.Tests
             if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
             else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
             Assert.AreEqual(DockHead.FilterRow, Mount.Dock.Head, "DockHeadRule: 2+ kinds = the filter row");
-            Assert.That(Page.Field.Rest, Does.Contain(AppWords.Get("md_gal_all_time")).And.Contain("\u25cf " + onWall), "the Field: all time and the wall's spots (MD-388)");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.State.List.Count), Page.Field.Lead, "the Field: All items (N), as on the screen (MD-699)");
+            Assert.AreEqual("", Page.Field.Rest, "...and nothing after it: no all time, no wall count (MD-699)");
             Assert.AreEqual(onWall, Page.Tiles.Count(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex), "a gold dot on each tile with a place on the wall");
             Assert.IsTrue(Page.Tiles.Where(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex).All(t => CommonSlotsRule.HasWallPlace(t.Record)), "...and only those");
 
@@ -594,7 +607,8 @@ namespace TileStories.Tests
         }
 
         // MD-248/268/451 (GridScaleRule), measured by a real finger on the handle: 440 = 3 columns with the big tile 2 x 2 (md-02), 300 =
-        // 4 (ly_dock_300), 260 = layout C (md-28: 74 pt tiles, the strip's words and one filter button); sideways = layout C
+        // 4 (ly_dock_300) with the row cut by the foot fading, 260 = layout C (md-28: 74 pt tiles, the strip's words and one filter button)
+        // and released there the dock draws down to that one row (MD-700); sideways = layout C
         [UnityTest]
         public IEnumerator TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways()
         {
@@ -617,7 +631,15 @@ namespace TileStories.Tests
             yield return HandleTo(300f);
             table.Append("300 -> " + Page.Layout + " " + Page.Columns + "; ");
             Assert.AreEqual((GridLayout.Grid, 4), (Page.Layout, Page.Columns), "300: 4 columns");
+            float row = Page.Grid[0].worldBound.height;
             yield return Lift();
+            yield return HoldAt(Mount.Dock.Motion.TargetHeight + row * 0.5f);
+            Assert.AreEqual((GridLayout.Grid, 4), (Page.Layout, Page.Columns), "half a row higher: still 4 columns");
+            var view = Page.Scroll.contentViewport.worldBound;
+            var cut = Page.Grid.Children().FirstOrDefault(r => r.worldBound.yMin < view.yMax - 1f && r.worldBound.yMax > view.yMax + 1f);
+            Assert.IsNotNull(cut, "half a row higher: a row cut by the dock's foot");
+            Assert.Less(cut.resolvedStyle.opacity, 0.99f, "...fades out (FadeEdgeRule, MD-700)");
+            Assert.IsTrue(Page.Grid.Children().Where(r => r.worldBound.yMax <= view.yMax).All(r => r.resolvedStyle.opacity > 0.99f), "whole rows stay whole");
             yield return HandleTo(260f);
             table.Append("260 -> " + Page.Layout + "; ");
             Assert.AreEqual(GridLayout.Strip, Page.Layout, "260: layout C (md-28)");
@@ -633,6 +655,11 @@ namespace TileStories.Tests
             Assert.AreEqual(tile.width, tile.height, 0.6f);
             Assert.Greater(Page.Tiles.Last().Root.worldBound.xMax, Page.Strip.worldBound.xMax, "one row scrolling sideways, cut at the right");
             yield return Lift();
+            table.Append("260 released -> " + Mathf.Round(Mount.Dock.Motion.TargetHeight) + " pt; ");
+            Assert.Less(Mount.Dock.Motion.TargetHeight, 260f, "released under 280: the dock draws down to its one row (MD-700)");
+            Assert.AreEqual(GridLayout.Strip, Page.Layout, "...still layout C");
+            Assert.AreEqual(Page.Scroll.contentViewport.worldBound.yMax, Page.Strip.worldBound.yMax + Page.Scroll.contentContainer.resolvedStyle.paddingBottom, 2f,
+                "the row fits: no glass under it (md-28)");
             Debug.Log("[U-MD4b p2] GridScaleRule measured: " + table + "Half " + Mount.Dock.Motion.Stops.Half + " Full " + Mount.Dock.Motion.Stops.Full);
             using (new CardTestInput.FixedGameViewSize(844, 390))
             {
@@ -743,13 +770,117 @@ namespace TileStories.Tests
             }
         }
 
-        private IEnumerator Print(string id)
+        private IEnumerator Print(string id, string folder = Folder)
         {
             for (int i = 0; i < 6; i++) yield return null;
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
-            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(folder, id + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
+        }
+
+        // U-MD4c M19 (a study, deleted after the pick): the whole set grouped by the wall's periods, 1755 chosen, Premium light; each
+        // option at the top and scrolled into its sections (MediaPeriodGridStudy, Dev)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_M19Study([Values("A", "B", "C")] string option)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode("light");
+                yield return WithTheMockupKinds(6);
+                yield return OpenGallery();
+                yield return Tap(Page.Views.Items[1]);
+                yield return CardTestInput.Settle(0.6f);
+                var lanes = Page.Timeline.Lanes.ToList();
+                yield return Tap(Page.Views.Items[0]);
+                Page.SetColumns(4);
+                yield return CardTestInput.Settle(0.6f);
+                var study = new MediaPeriodGridStudy(Page);
+                study.Show(lanes, 4, "quake", (MediaPeriodGridStudy.Option)System.Enum.Parse(typeof(MediaPeriodGridStudy.Option), option));
+                yield return CardTestInput.Settle(0.6f);
+                Debug.Log("[U-MD4c] M19 " + option + ": lanes " + string.Join(", ", lanes.Select(l => l.Label + " " + l.Name + " " + l.Items.Count)));
+                yield return Print("m19_" + option + "_top", "U-MD4c");
+                study.ScrollTo("quake");
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("m19_" + option + "_1755", "U-MD4c");
+                Media.State.Columns = 0;
+                Media.State.ColumnsPinned = false;
+            }
+        }
+
+        // U-MD4c in the four looks: the grid's previews a second apart (M10), the dock at 300 with its cut row fading and released low
+        // where its one row fits (M16); Premium light also the rail with 1755 chosen on the screen, in the dock and on the Timeline (M2)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Round4c([Values("pl", "pd", "yl", "yd")] string look)
+        {
+            const string folder = "U-MD4c";
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme(look[0] == 'p' ? "premium" : "playful");
+                ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
+                yield return WithTheMockupKinds(6);
+                yield return OpenGallery();
+                var video = Page.Motions.FirstOrDefault(m => m.Kind == MediaRecordKinds.Video);
+                if (video != null) Page.Scroll.ScrollTo(video.Tile.Root);
+                yield return CardTestInput.Settle(1f);
+                for (int f = 0; f < 3; f++)
+                {
+                    yield return Print("motion_" + f + "_" + look, folder);
+                    yield return new WaitForSecondsRealtime(1f);
+                }
+                Debug.Log("[U-MD4c] motion " + look + ": leased " + MediaGalleryMount.Current.Previews.Leased + " playing "
+                    + string.Join(",", Page.Motions.Where(m => m.Playing || !m.Paused).Select(m => m.Kind + (m.Playing ? "*" : ""))));
+                Page.Scroll.scrollOffset = Vector2.zero;
+                if (look == "pl")
+                {
+                    yield return Tap(Page.Field);
+                    yield return CardTestInput.Settle(0.6f);
+                    int quake = Page.Filters.Points.ToList().FindIndex(st => st.id == "quake");
+                    if (quake >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+                    yield return CardTestInput.Settle(0.6f);
+                    Debug.Log("[U-MD4c] M2 screen kinds with 1755: " + string.Join(",", Page.Filters.KindKeys));
+                    yield return Print("rail_1755_screen_pl", folder);
+                    Page.ShowFilters(false);
+                    yield return Tap(Page.Views.Items[1]);
+                    yield return CardTestInput.Settle(0.6f);
+                    yield return Print("timeline_bare_pl", folder);
+                    yield return Tap(Page.Field);
+                    yield return CardTestInput.Settle(0.6f);
+                    Debug.Log("[U-MD4c] M2 Timeline kinds with 1755: " + string.Join(",", Page.Filters.KindKeys));
+                    yield return Print("rail_1755_timeline_pl", folder);
+                    Page.ShowFilters(false);
+                    yield return Tap(Page.Views.Items[0]);
+                    yield return CardTestInput.Settle(0.4f);
+                }
+                yield return OpenInDock(false);
+                yield return HandleTo(300f);
+                yield return Lift();
+                Debug.Log("[U-MD4c] 300 " + look + ": " + Measures());
+                yield return Print("dock_300_" + look, folder);
+                yield return HandleTo(250f);
+                yield return Lift();
+                Debug.Log("[U-MD4c] low release " + look + ": " + Measures() + " strip " + Page.Strip.worldBound + " view " + Page.Scroll.contentViewport.worldBound);
+                yield return Print("dock_low_" + look, folder);
+                if (look == "pl")
+                {
+                    yield return Tap(Page.StripFilter);
+                    yield return CardTestInput.Settle(0.6f);
+                    int quake = Page.Filters.Points.ToList().FindIndex(st => st.id == "quake");
+                    if (quake >= 0)
+                    {
+                        Page.Scroll.ScrollTo(Page.Filters.Rows.PeriodDots[quake]);
+                        yield return CardTestInput.Settle(0.3f);
+                        yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+                    }
+                    yield return CardTestInput.Settle(0.6f);
+                    Page.Scroll.scrollOffset = Vector2.zero;
+                    yield return CardTestInput.Settle(0.3f);
+                    Debug.Log("[U-MD4c] M2 dock kinds with 1755: " + string.Join(",", Page.Filters.KindKeys));
+                    yield return Print("rail_1755_dock_pl", folder);
+                    Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                }
+            }
         }
 
         // The card's own Media section start (the tile row the gallery's strip copies, MD-677): the reference print before the strip

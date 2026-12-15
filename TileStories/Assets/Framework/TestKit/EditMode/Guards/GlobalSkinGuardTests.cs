@@ -41,8 +41,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "U-GU1: the offer bubble's signature ink becomes a TsBubble kind",
             ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__density-dot--on"] = "U-MD4c: the density dots become TsDots",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-picture__frame > .ts-media__frame"] = "U-MD6c: the picture frame's corners come from TsMediaFrame",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .ts-style-balloons .ts-panel--glass.md-page__plate--model > .ts-frame"] = "U-MD6c: the 3D/360 plates' Playful face comes from TsPanel",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .ts-style-balloons .ts-panel--glass.md-page__plate--pano > .ts-frame"] = "U-MD6c: the 3D/360 plates' Playful face comes from TsPanel",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-audio__dot--on"] = "U-MD5b: the audio chapter dots become TsDots",
             ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "U-AT2 AT-49: --ts-type-caps declared once",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "U-OT: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",

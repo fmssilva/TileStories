@@ -13,7 +13,8 @@ namespace TileStories.Card
     // never from the block's rows. Each tile is a MediaTileView; a tap opens Media at that record (BlockBindContext.OpenMedia: CardBlock).
     //   best_of -- the overline "MEDIA . N" (a rule and the section eyebrow, in the accent), the sentence in the title face, the
     //              mosaic (MediaHighlightsRule.Pick, MD-676: the big tile, then a column of two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
-    //              answered 14 Dec); a tap anywhere on the block but a tile opens the gallery too, the same call (MD-684)
+    //              answered 14 Dec)
+    // In every look a tap anywhere on the block but a tile (and «Explore all») opens the gallery, the same call (MD-684, MD-697)
     //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
     //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
     //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
@@ -87,7 +88,7 @@ namespace TileStories.Card
             string variant = context.Variant;
             _variantClass = Block + "--" + variant;
             Root.AddToClassList(_variantClass);
-            Root.EnableInClassList("card-tap", variant == BuiltInBlocks.GalleryBestOf);
+            Root.AddToClassList("card-tap");
             var set = context.PlaceMedia ?? MediaSet.Empty;
             var items = set.Items.Where(r => r != null).ToList();
             var words = context.Strings;
@@ -159,7 +160,7 @@ namespace TileStories.Card
         {
             bool onBlock = _pressOnBlock && OnBlockNotATile(e.target as VisualElement);
             _pressOnBlock = false;
-            if (_context?.Variant != BuiltInBlocks.GalleryBestOf || !onBlock) return;
+            if (_context == null || !onBlock) return;
             UiEffects.Press(Root);
             OpenGallery();
         }

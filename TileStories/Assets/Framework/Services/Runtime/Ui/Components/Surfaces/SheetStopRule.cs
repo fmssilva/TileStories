@@ -84,8 +84,12 @@ namespace TileStories.Services
         // height. A slow release stays where it is between the floor (the dock's 3 cm, `floor`, in panel units) and Half; above Half
         // it goes to the nearer of Half and Full; below the floor it springs back to it, and well below (DismissBelowPeekRatio of the
         // floor) it closes. A floor above Half (a short screen) is Half.
-        public static (Stop Stop, float Height) SnapFree(Stops stops, float height, float velocity, float availableHeight, float floor)
+        // A magnet (the client's one fitting height, e.g. Media's one row of tiles, MD-700): a slow release under `magnetBelow` rests at
+        // `magnet` (Magnetise), and the floor is never above it.
+        public static (Stop Stop, float Height) SnapFree(Stops stops, float height, float velocity, float availableHeight, float floor,
+            float magnet = 0f, float magnetBelow = 0f)
         {
+            if (magnet > 0f) floor = Mathf.Min(floor, magnet);
             floor = Mathf.Min(Mathf.Max(0f, floor), stops.Half);
             bool flick = availableHeight > 0f && Mathf.Abs(velocity) >= FlickHeightsPerSecond * availableHeight;
             if (flick)
@@ -95,10 +99,14 @@ namespace TileStories.Services
             }
 
             if (height < floor * DismissBelowPeekRatio) return (Stop.Dismissed, 0f);
+            if (magnet > 0f && height < magnetBelow) return (Stop.Peek, Mathf.Min(magnet, stops.Half));
             if (height < floor) return (Stop.Peek, floor);
             if (height < stops.Half) return (Stop.Peek, height);
             if (Mathf.Approximately(height, stops.Half)) return (Stop.Half, stops.Half);
             return Mathf.Abs(height - stops.Half) <= Mathf.Abs(height - stops.Full) ? (Stop.Half, stops.Half) : (Stop.Full, stops.Full);
         }
+
+        // A resting height under `magnetBelow` drawn to `magnet` (a dock opened or toggled low fits its one row); no magnet: as it is
+        public static float Magnetise(float height, float magnet, float magnetBelow) => magnet > 0f && height < magnetBelow ? magnet : height;
     }
 }

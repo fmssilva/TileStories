@@ -10,7 +10,8 @@ namespace TileStories.Services
     // foot, sized by its stop -- Peek (its title row), Half, Full (a touch target short of the top, the scrim behind it) -- the grabber
     // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (title, line, close) and its body.
     // The dock (MD-164, 191, 264, 266, 267, 309): the same ground on the App tab's sheet engine (SheetMotion): free in height between its
-    // floor (Peek 3 cm) and Half, a flick snaps; a thin head = a 12 pt grab zone (the handle 36 x 4 pt, 4 pt from the top), 6 pt more for
+    // floor (Peek 3 cm) and Half, a flick snaps, a client's magnet draws a low rest to its fitting height (SheetMotion.Magnet); a thin
+    // head = a 12 pt grab zone (the handle 36 x 4 pt, 4 pt from the top), 6 pt more for
     // the drag (MD-650: one token, --ts-dock-head-gap, every tab; a layer over the row's top margin, after the row, so no button's
     // touch target reaches into it) and ONE 40 pt row
     // (the page's filters or its controls, a cross-fade between them; none = the content 16 pt from the top), no plate; the 3 pt progress
@@ -233,7 +234,7 @@ namespace TileStories.Services
 
         private void RestAtCm(float cm)
         {
-            float pt = DockHeightRule.ToPt(DockHeightRule.Clamp(cm, Motion.Available()));
+            float pt = Magnetised(DockHeightRule.ToPt(DockHeightRule.Clamp(cm, Motion.Available())));
             Motion.SetStop(SheetStopRule.Stop.Peek);
             _stop = "peek";
             Motion.ApplyHeight(Mathf.Min(pt, Motion.Stops.Half));
@@ -274,7 +275,14 @@ namespace TileStories.Services
             float half = Motion.Stops.Half / DockHeightRule.PtPerCm;
             float own = DockHeightRule.Clamp(BlockCm?.Invoke(_block) ?? DockHeightRule.FloorCm, Motion.Available());
             float to = DockHeightRule.Toggle(Motion.TargetHeight / DockHeightRule.PtPerCm, own, half);
-            Rest(Mathf.Approximately(to, half) ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Peek, DockHeightRule.ToPt(to));
+            Rest(Mathf.Approximately(to, half) ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Peek, Magnetised(DockHeightRule.ToPt(to)));
+        }
+
+        // A low rest drawn to the client's magnet (SheetMotion.Magnet), if it set one
+        private float Magnetised(float pt)
+        {
+            var magnet = Motion.Magnet?.Invoke() ?? (0f, 0f);
+            return SheetStopRule.Magnetise(pt, magnet.Height, magnet.Below);
         }
 
         private static SheetStopRule.Stop ToStop(string stop) => stop == "full" ? SheetStopRule.Stop.Full : stop == "peek" ? SheetStopRule.Stop.Peek : SheetStopRule.Stop.Half;

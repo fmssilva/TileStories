@@ -40,15 +40,11 @@
 .md-thennow__tag--then { left: var(--ts-space-3); }
 .md-thennow__tag--now { right: var(--ts-space-3); }
 
-/* the 3D (md-05, ModelPiece, MD-252): the model over the stage glass (see-through: 30 %, the camera behind; solid: the plate's), the
-   commands on the plate's glass; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
-.md-page__plate--model { background-color: var(--ts-clear); }
-/* Balloons: the plate's drawn frame wears the stage glass, the commands keep the plate's face under it */
-.ts-style-balloons .ts-panel--glass.md-page__plate--model > .ts-frame { --hand-face: var(--ts-glass-stage); }
+/* the 3D (md-05, ModelPiece, MD-252): the model on the kit's stage plate (TsPanel stage, AT-123: see-through, the camera behind; solid:
+   the glass panel's face), the commands on the denser glass band; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
 .md-page__plate--model > .md-page__commands { background-color: var(--ts-glass-panel); }
 .md-page__plate--model > .md-page__stage { align-items: stretch; }
 .md-model { overflow: hidden; }
-.md-model--see-through { background-color: var(--ts-glass-stage); }
 .md-model--solid { background-color: var(--ts-glass-panel); }
 .md-model__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-model__chips { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -59,18 +55,15 @@
 .md-model__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-model__marker { position: absolute; translate: -50% -50%; }
 
-/* a 360 (md-06, MD-14): the view in its window, the stage glass behind it until it draws (never black); its points; the mini-plan tile */
-.md-page__plate--pano { background-color: var(--ts-clear); }
-.ts-style-balloons .ts-panel--glass.md-page__plate--pano > .ts-frame { --hand-face: var(--ts-glass-stage); }
+/* a 360 (md-06, MD-14): the view in its window, the kit's stage plate behind it until it draws (never black); its points; the mini-plan tile */
 .md-page__plate--pano > .md-page__commands { background-color: var(--ts-glass-panel); }
 .md-page__plate--pano > .md-page__stage { align-items: stretch; }
-.md-pano { overflow: hidden; background-color: var(--ts-glass-stage); }
+.md-pano { overflow: hidden; }
 .md-pano__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-pano__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-pano__marker { position: absolute; translate: -50% -50%; }
 .md-pano__plan { position: absolute; left: var(--ts-space-3); bottom: var(--ts-space-3); padding: var(--ts-space-2); }
 .md-plan { width: var(--md-plan-size); height: var(--md-plan-size); }
-.md-page--full .md-pano { background-color: var(--ts-clear); }
 /* the mini-plan stays in the window (md-06); Full has none (md-23), where the dock would cover it */
 .md-page--full .md-pano__plan { display: none; }
 /* Full (no print: lines MD-72, MD-479): the 3D's keys in the one row, their words gone when the row is too short (as a time kind's) */

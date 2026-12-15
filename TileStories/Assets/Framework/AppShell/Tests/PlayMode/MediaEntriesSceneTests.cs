@@ -183,6 +183,28 @@ namespace TileStories.Tests
             Assert.AreEqual(MediaOrigin.Kind.CardBlock, Media.Origin.Way);
         }
 
+        // MD-697: the strip look (a place with few media) is one tap target too: its overline opens the gallery, a tile only its item
+        [UnityTest]
+        public IEnumerator TheWholeStrip_OpensTheGallery_ATileOnlyItsItem()
+        {
+            var few = Records().Take(3).ToList();
+            Assert.AreEqual(3, few.Count, "precondition: three records, the poor strip (MD-142)");
+            yield return OpenCardAtTheBestOf(few);
+            Assert.IsTrue(Look.ClassListContains(GalleryMediaLook.Block + "--" + BuiltInBlocks.GalleryStrip), "precondition: the strip look");
+            Assert.IsTrue(Look.ClassListContains("card-tap"), "the block is a tap target");
+            yield return Tap(Look.Q("overline"));
+            Assert.IsTrue(Media.IsOpen, "a tap on the overline opens Media");
+            Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.Last(), "on its gallery (MD-697)");
+            Assert.AreEqual(MediaOrigin.Kind.SeeAll, Media.Origin.Way, "the same way in as Explore all");
+            Media.Close();
+            yield return CardTestInput.Settle(0.5f);
+            Card.ShowAt(Place, BlockStackBuilder.MediaMainKey);
+            yield return CardTestInput.Settle(0.8f);
+            yield return Tap(Look.Query(className: MediaTileView.Block).First());
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.Last(), "the tile's item, not the gallery");
+            Assert.IsFalse(Media.Levels.Contains(MediaDepthRule.Gallery), "the block's tap never also fires on a tile");
+        }
+
         [UnityTest]
         public IEnumerator TheGuidesShow_OfABestOfRecord_WalksTheCardToTheTile_AndItsGoOpensIt()
         {
