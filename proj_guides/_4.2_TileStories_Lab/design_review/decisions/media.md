@@ -722,3 +722,6 @@ Dev 11 dez: recomendações MD-01..262 aceites (uma linha substituída segue a q
 - [ ] MD-686 · Dev 14 dez: o painel de filtros lê-se como UM painel com volume e sombra (o «When» elevado, MD-ver md-22), não botões soltos; vem dos tokens de painel da tab App.
 - [ ] MD-687 · Dev 14 dez → tab App (AT-61): rótulos da barra do cartão na cor do seu botão (Guide dourado escuro; o escolhido na cor do grupo e a negrito); contorno do ponto escolhido em desfoque suave, não duas linhas; a Sub-row = DC-82, sem desenho local.
 - [ ] MD-688 · Arq 15 dez (provisório, U-MD4c): o painel de filtros aberto = o painel sólido do kit (`TsPanel` solid, face, volume e sombra da tab App) à volta da linha de cima e dos filtros; substitui o «vidro da barra» da MD-166 (a MD-686 do dev, 14 dez, é mais nova); o «When» elevado continua o poço da Sub-row (MD-166).
+- [ ] MD-689 · Arq 15 dez, provisional · A link whose target is missing names the page by the link's own point name, never a record id; the target's name/kind on the link = a later Média engine round (U-MD6c).
+- [ ] MD-690 · Arq 15 dez, provisional · «How we know ›» stays hidden until its overlay exists (no dead control); ⓘ + credit words shown.
+- [ ] MD-691 · Arq 15 dez, provisional · LivingRoom painting place short_name draft «palace» / «palácio» (the words add «the»).
