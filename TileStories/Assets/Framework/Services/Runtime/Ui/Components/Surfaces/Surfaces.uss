@@ -108,7 +108,7 @@
     --hand-shine: "none";
 }
 
-/* ----- Panel bar (MD-482): the Top bar form (a round button at each end, the title in the bar or large under it) or a row; gradient, opaque, glass band or over a picture ----- */
+/* ----- Panel bar (MD-482): the surface under a row (the Top bar, TsTopBar, or a client's row); gradient, opaque, glass band or over a picture ----- */
 .ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --ts-panelbar-fade-from: 0.9; padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .ts-panelbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-panelbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
@@ -124,6 +124,10 @@
 .ts-panelbar--row { padding: 0; }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-space-5); }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
+/* a Top bar in its Compact or Large form: the bar's own inset round it (the title's column 16 pt from the edge) */
+.ts-panelbar--row.ts-panelbar--titled.ts-panelbar--top { padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.ts-panelbar--titled > .ts-topbar { padding: 0; }
+.ts-panelbar--row.ts-panelbar--titled.ts-panelbar--page, .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--over-media { padding: 0; }
 .ts-style-glass .ts-panelbar__slot > .ts-ibtn__disc { border-top-color: var(--ts-topbar-sheen); }
 .ts-style-glass .ts-panelbar__slot.ts-ibtn--over-media > .ts-ibtn__disc { border-top-color: var(--ts-clear); }
 .ts-style-balloons .ts-panelbar--glass { border-bottom-width: 0; }
@@ -137,11 +141,6 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-shine: "none";
 }
-.ts-panelbar__bar { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
-.ts-panelbar__gap { width: var(--ts-touch-target); flex-shrink: 0; }
-.ts-panelbar__mid { flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ts-panelbar__title { padding: 0 var(--ts-space-2); margin: 0; }
-.ts-panelbar__title--none { display: none; }
 
 /* ----- Veil (TsVeil; DC-155, AT-103): the mode's glass over what lies under a piece, filling its parent ----- */
 .ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-veil-glass); }

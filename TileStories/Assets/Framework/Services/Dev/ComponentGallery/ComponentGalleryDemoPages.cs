@@ -174,7 +174,7 @@ namespace TileStories.DevTools
 
         private static VisualElement TopBar(string title, bool back, bool down)
         {
-            var bar = new PageTopBar(() => { }, () => { }, () => { }, () => { }) { name = "demo-topbar" };
+            var bar = new TsTopBar(() => { }, () => { }, () => { }, () => { }) { name = "demo-topbar" };
             bar.SetTitle(title);
             bar.SetEnd(back, down);
             bar.SetDiscs("m");

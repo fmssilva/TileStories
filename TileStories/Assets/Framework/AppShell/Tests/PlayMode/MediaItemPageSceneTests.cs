@@ -233,7 +233,7 @@ namespace TileStories.Tests
                 yield return Frames(4);
                 Assert.AreEqual("m_square", Media.State.Item, "the next item");
                 Assert.AreEqual(1, Page.Q<TsItemBar>("item-bar").Current, "the bar rings it");
-                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("ts-page-back")));
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("ts-topbar-back")));
                 yield return Frames(4);
                 Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.LastOrDefault(), "\u2039 went one page back: the gallery's level");
                 Assert.AreEqual(DisplayStyle.None, Page.resolvedStyle.display, "the gallery is not this page's (U-MD4b)");
@@ -318,7 +318,7 @@ namespace TileStories.Tests
         {
             yield return Open("m_procession", true);
             yield return Print("md-09");
-            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<PageTopBar>().Path));
+            yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsTopBar>().Path));
             yield return Frames(4);
             yield return Print("md-19");
             Page.panel.visualTree.Query<PathListView>().ForEach(l => l.Close());

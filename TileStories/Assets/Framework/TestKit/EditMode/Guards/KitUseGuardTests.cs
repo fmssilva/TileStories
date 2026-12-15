@@ -63,6 +63,7 @@ namespace TileStories.Editor.Tests
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "string s = \"<color=#FFF>\";")]
         [TestCase("G-P", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.generateVisualContent += Draw;")]
         [TestCase("G-H", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.AddToClassList(\"md-x__head\");")]
+        [TestCase("G-H", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanel.cs", "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"chev\");")]
         [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "private const float Gap = 6f;")]
         public void OnePlantedLine_TurnsItsGuardRed(string guard, string path, string line)
@@ -78,12 +79,24 @@ namespace TileStories.Editor.Tests
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "// x.style.color = c;")]
         [TestCase("G-P", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "x.generateVisualContent += Draw;")]
         [TestCase("G-H", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.AddToClassList(\"md-x__title\");")]
+        [TestCase("G-H", KitUseGuardSpec.TopBarOwner, "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
+        [TestCase("G-H", "Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs", "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"close\");")]
         [TestCase("G-T", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "private const float Gap = 6f;")]
         public void AnAllowedLine_LeavesItsGuardGreen(string guard, string path, string line)
         {
             string text = File.ReadAllText(path);
             Assert.AreEqual(KitUseGuardSpec.Count(guard, path, text), KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
+        }
+
+        // G-H, kit side (U-CL D-3): one head part; the old head type and the Panel bar's own title form are gone
+        [Test]
+        public void TheKit_HasOneHead_TheTopBar()
+        {
+            var ui = typeof(TileStories.Services.TsTopBar).Assembly;
+            Assert.IsNull(ui.GetType("TileStories.Services.PageTopBar"), "PageTopBar is renamed into TsTopBar");
+            var titled = typeof(TileStories.Services.TsPanelBar).GetConstructors().Where(c => c.GetParameters().FirstOrDefault()?.ParameterType == typeof(string)).ToList();
+            Assert.IsEmpty(titled, "the Panel bar is a surface: its title form is the Top bar's (TsTopBar Compact / Large)");
         }
 
         [Test]

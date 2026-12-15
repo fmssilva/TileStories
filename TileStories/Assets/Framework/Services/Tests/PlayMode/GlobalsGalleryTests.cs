@@ -73,5 +73,16 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.Settings, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT4] " + written);
         }
+
+        // U-CL K2: every page that shows a head (bars, globals, sheet, the four demo pages), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_HeadPages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Sheet,
+                ComponentGalleryHarness.Page.Overlays, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoItem,
+                ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K2] " + written);
+        }
     }
 }

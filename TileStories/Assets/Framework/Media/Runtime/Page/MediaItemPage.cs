@@ -11,7 +11,7 @@ using Stop = TileStories.Services.SheetStopRule.Stop;
 namespace TileStories.Media
 {
     // The Media item page (md-09, 12, 07, 16, 17, 23; MD-475..489, 529, 553, 569), drawn on the app's PageView, one per open item:
-    //   - head: the page's head (PageTopBar, M discs, MD-577) on a top Panel bar (gradient): ✕, the item's name over the app's path (or,
+    //   - head: the page's head (TsTopBar, M discs, MD-577) on a top Panel bar (gradient): ✕, the item's name over the app's path (or,
     //     with no path, its kind and date, NB-95), the On the wall disc, ‹;
     //   - plate (glass): the piece -- the picture by ItemFrameRule with its points, the then and now, a 3D (ModelPiece), a 360 (PanoramaPiece) or Coming soon -- its kind row
     //     (KindCommandsRule: See through and its ruler, Slide ‖ Fade) and the base bar's four slots right-aligned (CommonSlotsRule,

@@ -180,13 +180,13 @@ namespace TileStories.Tests
             yield return Open(Painting, SheetStopRule.Stop.Full);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return new WaitForSecondsRealtime(0.5f);
-            Log("dc-02", "head title in " + !Sheet.Flow.Title.ClassListContains(PageTopBar.TitleOutClass) + " bars on hero " + Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass));
+            Log("dc-02", "head title in " + !Sheet.Flow.Title.ClassListContains(TsTopBar.TitleOutClass) + " bars on hero " + Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass));
             yield return Print("dc-01-full-top");
             if (all)
             {
                 Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, hero.HeroTitleBottom() + 40f);
                 yield return new WaitForSecondsRealtime(0.5f);
-                Log("dc-01", "scrolled: head title in " + !Sheet.Flow.Title.ClassListContains(PageTopBar.TitleOutClass));
+                Log("dc-01", "scrolled: head title in " + !Sheet.Flow.Title.ClassListContains(TsTopBar.TitleOutClass));
                 yield return Print("dc-01-full-scrolled");
             }
             yield return SectionAtTop("About");

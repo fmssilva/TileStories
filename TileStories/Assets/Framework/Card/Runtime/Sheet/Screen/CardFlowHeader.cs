@@ -6,7 +6,7 @@ using TileStories.Services;
 namespace TileStories.Card
 {
     // The card's head on the X's line (WP-110, CA-01 as changed by NB-69 and MD-284; mockup ap1_card_root/link, ap1c_half_A_*): the ONE
-    // page head (PageTopBar) beside the sheet's own X -- the card's name as its title at Full only (AP1c A: the hero says it at Half), the
+    // page head (TsTopBar) beside the sheet's own X -- the card's name as its title at Full only (AP1c A: the hero says it at Half), the
     // app's path from the 3rd page on (NB-95; a glass capsule over the hero at Half, plain text under the title at Full, NB-97), ONE raised
     // disc to the other place (MD-284: on the screen it puts the card on the wall), and ⌄ at the path's root or ‹ off it (one page back; a
     // long press: the path's list). Half reaches Full by the sheet's own drag (the old Screen | Wall toggle is gone). Shown only while the
@@ -19,7 +19,7 @@ namespace TileStories.Card
         public const string WhereName = "poi-card-where", DownName = "poi-card-down", BackName = "poi-card-back", PathName = "poi-card-path";
 
         // The head (the row right of the X), its parts
-        public PageTopBar Bar { get; }
+        public TsTopBar Bar { get; }
         public VisualElement Root => Bar;
         public TsIconButton Where => Bar.Where;
         public TsIconButton Down => Bar.Down;
@@ -41,7 +41,7 @@ namespace TileStories.Card
         {
             _close = close;
             _sheet = sheet;
-            Bar = new PageTopBar(null, () => BackPressed?.Invoke(), () => ListAsked?.Invoke(),
+            Bar = new TsTopBar(null, () => BackPressed?.Invoke(), () => ListAsked?.Invoke(),
                 () => { Where.Blur(); if (WhereIntercept?.Invoke() != true) Moved?.Invoke(CardFlowRule.Move.Wall); },
                 () => Moved?.Invoke(CardFlowRule.Move.Down)) { name = Block };
             Bar.AddToClassList(Block);

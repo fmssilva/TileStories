@@ -4,8 +4,8 @@
 //   G-C  a look set from C# outside the kit (`.style.<colour, border, radius, font, opacity, scale, outline, shadow> =`) and
 //        rich-text colour, alpha or bold built in a C# string.
 //   G-P  a painter (generateVisualContent / Painter2D) outside the kit and LookKit.
-//   G-H  a head built by a domain: a class name that ends in head, header, top, top-bar or band (a heuristic; K2 tightens it to
-//        "TsTopBar only").
+//   G-H  a head built outside the Top bar (TsTopBar): in domain C#, a class name that ends in head, header, top, top-bar or band (a
+//        heuristic); in the kit, a part with a head or top-row class that makes its own close, back or down control (TsTopBar owns them).
 //   G-I  an icon outside TsIcon: CardIcons, VectorGlyph, or TsIcon("chev"|"up"|"next"|"back") used as a control.
 //   G-T  a numeric look constant in the kit's C# (const / static readonly float, int or double).
 // Read: every runtime C# file of the Framework and the apps; never tests, Editor code, Dev galleries or DevTools (D-1: dev-only
@@ -30,6 +30,9 @@ namespace TileStories.Editor.Tests
         private static readonly Regex RichText = new(@"<(?:color|alpha|b)[=>]");
         private static readonly Regex Painter = new(@"\bgenerateVisualContent\b|\bPainter2D\b");
         private static readonly Regex HeadClass = new(@"""[a-z0-9_-]*(?:__|-)(?:head|header|top|topbar|top-bar|band)""");
+        private static readonly Regex KitHeadClass = new(@"""[a-z0-9_-]*(?:__|-)(?:head|header|top-row)""");
+        private static readonly Regex HeadControl = new(@"new\s+TsIconButton\(\s*""(?:close|back|down)""|TsChevron\.(?:Left|Down)\s*,\s*TsChevron\.Primary");
+        public const string TopBarOwner = Kit + "Page/TsTopBar.cs";
         private static readonly Regex Icon = new(@"\bCardIcons\.|\bVectorGlyph\b|new\s+TsIcon\(\s*""(?:chev|up|next|back)""\s*\)");
         private static readonly Regex Constant = new(@"\b(?:const|static\s+readonly)\s+(?:float|int|double)\s+\w+\s*=\s*-?\d");
 
@@ -53,7 +56,7 @@ namespace TileStories.Editor.Tests
                 case "G-L": return !kit && code.Contains("UnityEngine.UIElements") ? RawControl.Matches(code).Count : 0;
                 case "G-C": return ui ? 0 : LookStyle.Matches(code).Count + RichText.Matches(code).Count;
                 case "G-P": return ui || p.StartsWith(LookKit) ? 0 : Painter.Matches(code).Count;
-                case "G-H": return ui ? 0 : HeadClass.Matches(code).Count;
+                case "G-H": return !ui ? HeadClass.Matches(code).Count : p == TopBarOwner || !KitHeadClass.IsMatch(code) ? 0 : HeadControl.Matches(code).Count;
                 case "G-I": return p.Contains("/Icons/") || p.EndsWith("/CardIcons.cs") ? 0 : Icon.Matches(code).Count;
                 case "G-T": return ui ? Constant.Matches(code).Count : 0;
                 default: throw new KeyNotFoundException(guard);

@@ -341,13 +341,13 @@ namespace TileStories.DevTools
         {
             var page = Page();
             var gradient = Picture(backdrop, "cg-shot cg-shot--top");
-            gradient.Add(new TsPanelBar("Ribeira Palace"));
+            gradient.Add(Titled("Ribeira Palace", "back", "close", TsTopBar.Large, TsPanelBar.Gradient));
             var onPicture = Picture(backdrop, "cg-shot cg-shot--top");
             onPicture.Add(new TsPanelBar(Head(), TsPanelBar.Gradient, TsPanelBar.Top));
             var capsule = Picture(backdrop, "cg-shot cg-shot--top");
             capsule.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
             var opaque = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Opaque, TsPanelBar.Top));
-            var band = El("cg-frame", new TsPanelBar("Ribeira Palace", "close", "settings", true, TsPanelBar.Glass));
+            var band = El("cg-frame", Titled("Ribeira Palace", "close", "settings", TsTopBar.Compact, TsPanelBar.Glass));
             var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
             bottom.Add(new TsPanelBar(Row(new TsIconButton("expand", "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
             page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient, as the capsule over a picture and on Opaque, Glass, Gradient at the foot", gradient, onPicture, capsule, opaque, band, bottom));
@@ -417,9 +417,20 @@ namespace TileStories.DevTools
             return El("cg-navbar", bar);
         }
 
-        private static PageTopBar Head()
+        // A Top bar with its title in the row (Compact) or under it (Large), one button at each end, on a Panel bar surface
+        private static TsPanelBar Titled(string title, string lead, string trail, string form, string surface)
         {
-            var head = new PageTopBar(() => { }, () => { }, () => { }, () => { });
+            var bar = new TsTopBar(null, null, null) { Form = form };
+            bar.SetTitle(title);
+            bar.SetEnd(false, false);
+            bar.Lead(TsTopBar.Slot(lead));
+            bar.AddTrail(TsTopBar.Slot(trail == "settings" ? "sliders" : trail));
+            return new TsPanelBar(bar, surface, TsPanelBar.Top);
+        }
+
+        private static TsTopBar Head()
+        {
+            var head = new TsTopBar(() => { }, () => { }, () => { }, () => { });
             head.SetTitle("The royal procession");
             return head;
         }
@@ -474,10 +485,10 @@ namespace TileStories.DevTools
         private static VisualElement Overlays(Texture2D backdrop)
         {
             var page = Page();
-            var onPage = El("cg-frame", new TsPanelBar("Ribeira Palace"), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
-            var band = El("cg-frame", new TsPanelBar("Ribeira Palace", "close", "settings", true, "glass"));
+            var onPage = El("cg-frame", Titled("Ribeira Palace", "back", "close", TsTopBar.Large, TsPanelBar.Gradient), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
+            var band = El("cg-frame", Titled("Ribeira Palace", "close", "settings", TsTopBar.Compact, TsPanelBar.Glass));
             var overPic = Picture(backdrop, "cg-shot cg-shot--top");
-            overPic.Add(new TsPanelBar("", "close", "settings", false, "over-media"));
+            overPic.Add(Titled("", "close", "settings", TsTopBar.Large, TsPanelBar.OverMedia));
             var dialogShot = El("cg-shot cg-shot--tall", new TsText("Behind the dialog", "body"));
             var dialog = new TsDialog("Stop the tour?", "You can pick it up later from where you left it.");
             dialog.Action("Stop", "text");

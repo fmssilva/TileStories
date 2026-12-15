@@ -56,7 +56,7 @@ U-ST6 can run as soon as U-ST1 and U-MD6c are in, before U-ST2..5. It brings the
 - **Words:** `AppShell/Runtime/Words/AppShell.words.json` holds `settings_*` (areas, rows, help, new visitor, session) and `you_*`.
 - **App-tab parts (Services/Runtime/Ui/Components):**
   - `TsSegmented`, `TsSwitch`, `TsSlider`, `TsChip(+Row)`, `TsButton` (kinds incl. tonal, sizes s/m/l, icon), `TsIconButton`, `TsListRow`;
-  - `TsSheet`, `TsPanel`, `TsPanelBar`, `TsDialog`, `PageTopBar`;
+  - `TsSheet`, `TsPanel`, `TsPanelBar`, `TsDialog`, `TsTopBar`;
   - `TsNotice` (toast), `TsChoice`, `TsMediaFrame`, `TsAvatarButton`.
   - **`TsOpenRow`: nada encontrado.** AT-48 moves it from `Card/Runtime/Elements/OpenRowView.cs:14`, which has no expand kind.
 - **Effects:** `EffectRoles.EnterPanel` → preset «grow» (`Services/Runtime/Rules/Effects/EffectLibraryDefaults.cs:66,153`). Reduce Motion comes from `IDeviceAppearance.ReduceMotion` + profile `motion`.

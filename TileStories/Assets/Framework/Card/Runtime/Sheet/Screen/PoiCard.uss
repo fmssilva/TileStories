@@ -847,9 +847,9 @@
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__groove,
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__shadow { display: none; }
 
-/* The card's head beside the X (CardFlowHeader: the one PageTopBar, placed by C# on the X's line): no inset of its own (the X's inset
+/* The card's head beside the X (CardFlowHeader: the one TsTopBar, placed by C# on the X's line): no inset of its own (the X's inset
    is the row's at both ends) */
-.poi-card-flow.ts-page-bar {
+.poi-card-flow.ts-topbar {
     position: absolute;
     padding: 0;
 }

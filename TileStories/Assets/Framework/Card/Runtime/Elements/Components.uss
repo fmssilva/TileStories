@@ -576,7 +576,7 @@
     margin-top: 0;
 }
 
-/* ---------------- the Page Chrome's foot (PageFootView; _3.3 R17.5, S2c); its head is the App tab's PageTopBar (Services Page.uss) ---------------- */
+/* ---------------- the Page Chrome's foot (PageFootView; _3.3 R17.5, S2c); its head is the App tab's TsTopBar (Services Page.uss) ---------------- */
 
 /* The foot: two cards side by side at the end of the page */
 .ts-page-foot {

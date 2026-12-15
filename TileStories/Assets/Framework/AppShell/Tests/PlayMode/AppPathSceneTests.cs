@@ -160,7 +160,7 @@ namespace TileStories.Tests
         }
 
         // One 48 pt row, centred on the ✕ (12.2): every shown button and the head column on the same middle
-        private static void AssertOneRow(PageTopBar bar, VisualElement close, string where)
+        private static void AssertOneRow(TsTopBar bar, VisualElement close, string where)
         {
             Assert.AreEqual(48f, bar.worldBound.height, 0.5f, where + ": one 48 pt row");
             float middle = close.worldBound.center.y;

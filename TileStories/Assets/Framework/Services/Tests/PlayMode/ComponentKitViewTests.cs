@@ -151,7 +151,12 @@ namespace TileStories.Tests
             l.Dialog.Action("Keep going");
             l.Dialog.Stacked = true;
             dialogBox.Add(l.Dialog);
-            l.Compact = new TsPanelBar("Ribeira Palace", "close", "settings", true, "glass");
+            var compact = new TsTopBar(null, null, null) { Form = TsTopBar.Compact };
+            compact.SetTitle("Ribeira Palace");
+            compact.SetEnd(false, false);
+            compact.Lead(TsTopBar.Slot("close"));
+            compact.AddTrail(TsTopBar.Slot("sliders"));
+            l.Compact = new TsPanelBar(compact, TsPanelBar.Glass, TsPanelBar.Top);
             l.Correct = new TsBadge("Right", "correct");
             l.Media = new TsMediaFrame(null, "A caption");
             l.MediaArch = new TsMediaFrame(null, "", "arch");
@@ -870,8 +875,10 @@ namespace TileStories.Tests
                 Assert.AreEqual(2, buttons.Count, $"{l}: the dialog's two buttons");
                 Assert.IsTrue(buttons.All(b => b.Full), $"{l}: Stacked: full width");
                 Assert.LessOrEqual(l.Dialog.Panel.layout.width, Px(l, "--ts-drawer-max-width") + LayoutTolerancePx, $"{l}: the dialog keeps the drawer's max width");
-                Assert.AreEqual("Ribeira Palace", l.Compact.Q<Label>("mid").text, $"{l}: compact: the title in the bar");
-                Assert.AreEqual(DisplayStyle.None, l.Compact.Q("large").resolvedStyle.display, $"{l}: compact: no large title");
+                var compactBar = l.Compact.Q<TsTopBar>();
+                Assert.AreEqual("Ribeira Palace", compactBar.TitleText, $"{l}: compact: the title in the bar");
+                Assert.AreEqual(compactBar.Bar, compactBar.Title.parent.parent, $"{l}: compact: the title in the row");
+                Assert.AreEqual(DisplayStyle.None, compactBar.Q("ts-topbar-large").resolvedStyle.display, $"{l}: compact: no large title");
                 AssertColour(Token(l, "--ts-chrome-band"), l.Compact.resolvedStyle.backgroundColor, $"{l}: the glass band");
                 Assert.AreEqual(DisplayStyle.Flex, l.Correct.Q("check").resolvedStyle.display, $"{l}: a correct badge carries its check (never colour alone)");
             }

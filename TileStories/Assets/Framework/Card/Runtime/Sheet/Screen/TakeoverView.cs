@@ -30,7 +30,7 @@ namespace TileStories.Card
         public VisualElement ChipIcon(int page) => page >= 0 && page < _chipIcons.Count ? _chipIcons[page] : null;
         public Label ChipWords(int page) => page >= 0 && page < _chipWords.Count ? _chipWords[page] : null;
         // The page's head: ✕, the title over the path, ‹
-        public PageTopBar Bar => View.Bar;
+        public TsTopBar Bar => View.Bar;
         public Button Back => Bar.Back;
         public Button CloseAll => Bar.Close;
         // The title as a visitor reads it ("" while the page shows its own) and the path under it ("Home › St George's Castle")

@@ -259,6 +259,23 @@ namespace TileStories.Tests
             yield return Print("card-visit-rows");
         }
 
+        // U-CL K2: the card and Media heads before and after the merge into TsTopBar
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_OneHead_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("before", "after")] string run)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-CL/k2_" + run;
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return Shots();
+                yield return PathShots();
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopBar_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
             [Values("before", "after")] string run)

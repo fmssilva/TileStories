@@ -48,13 +48,13 @@ namespace TileStories.DevTools
         {
             Style = look == "playful" ? Balloons : Glass;
             TsChevron.UseLook(Opt("chevron", "plain"));
-            PageTopBar.UseTitleWeight(Opt("title", "bold"));
+            TsTopBar.UseTitleWeight(Opt("title", "bold"));
         }
 
         public static void ResetOptions()
         {
             TsChevron.ResetStaticState();
-            PageTopBar.ResetStaticState();
+            TsTopBar.ResetStaticState();
         }
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);

@@ -2648,7 +2648,7 @@
          "part": "ap:comp",
          "mark": "new (U-MD6b-1)",
          "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
-         "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + PageTopBar (Components/Page), MD-482"
+         "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + TsTopBar (Components/Page), MD-482"
         },
         {
          "id": "app.design-system.ui-components.the-path",

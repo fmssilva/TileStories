@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // A page over its host: its head, page area, path list and media scope.
-    // The shell every domain's full-screen page stands on (the card's TakeoverView, the Media item page): the head (PageTopBar: Close, the
+    // The shell every domain's full-screen page stands on (the card's TakeoverView, the Media item page): the head (TsTopBar: Close, the
     // page's name over the app's path, Back), the page area its client draws into, "Your path history" under the head, and a media scope of
     // its own (closing gives every file back). On the app's path when its client names the page's address: Back is the router's one line
     // back, Close ends the path (NB-71), a close the router did not ask for takes the page's lines off the path and returns it to the base under
@@ -17,7 +17,7 @@ namespace TileStories.Services
     public sealed class PageView
     {
         public VisualElement Root { get; }
-        public PageTopBar Bar { get; }
+        public TsTopBar Bar { get; }
         public VisualElement Page { get; }
         // The path's list this view opened (null until the first)
         public PathListView List { get; private set; }
@@ -63,7 +63,7 @@ namespace TileStories.Services
         public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false)
         {
             Root = new VisualElement { name = rootName };
-            Bar = sheetPage ? new PageTopBar(EndPath, GoBack, OpenList, TogglePlace) : new PageTopBar(EndPath, GoBack, OpenList);
+            Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)
             {

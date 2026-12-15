@@ -303,7 +303,7 @@ components follow it (a component never names its host), so each one is a `Compo
 | Tile | -- | `card-related` cards, `card-timeline` events | new `Components/TileView` |
 | Panel | `.search-panel`, `card-menu__panel`, `SectionSheets` | -- | new `Components/PanelView`; glass is the dense tint until the camera-blur shader exists (`_4.1.7` §3.2) |
 | Sheet, grabber | `PoiCardSheetView`, `SheetStopRule` (`Runtime/Blocks/SheetStopRule.cs`), `SheetDrag`, `.poi-card__handle / __grabber` | -- | a host-free `SheetView` in `Components/` that `PoiCardSheetView` uses (guess: the guard forbids the reverse) |
-| Top bar | `PageTopBar` (`ts-page-bar*`), `.poi-card__chrome-band(--glass)` + `FadePainter` | -- | `PageTopBar` gains the band's surface |
+| Top bar | `TsTopBar` (`ts-topbar*`), `.poi-card__chrome-band(--glass)` + `FadePainter` | -- | `TsTopBar` gains the band's surface |
 | Dialog | `CardMenuOverlay` (`card-menu--popover`, `__scrim`, `__panel`) | -- | new `Components/DialogView` on the overlay layer |
 | Toast, banner | none | -- | new `Components/ToastView` on its own layer |
 | Badge, tag | `ts-el-video__badge`, `nav-item__count` | `card-video__length`, `card-collect__stamp`, `card-preview__teaser-name`, `card-hero__label / __loop`, `card-sources__chip--verified / --draft` | new `Components/BadgeView` |
