@@ -23,6 +23,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - **Um domínio de cada vez, bem feito uma vez.** Lab à frente: o domínio seguinte decidido antes de o Unity acabar o atual.
 - **Limites:** cada ronda tem um domínio; defeitos de outro domínio vão para o quadro desse domínio; uma página nunca mostra o que outro domínio vai refazer.
 - **Templates centrais, clientes instanciam:** um esqueleto por funcionalidade na tab App (world container, Media kit, «Lay it on the wall»); os clientes só entregam dados.
+- **Defeito num elemento global = corrige-se no dono da tab App** (token, componente do kit), fica certo em todo o lado; nunca no domínio onde apareceu.
 - **Estilos = tokens da tab App:** transparência, volume, cor e brilho só nos tokens; nenhum componente afina a sua opacidade.
 - **Visual no Lab, motores no Unity:** o aspeto decide-se nas maquetas; motores e regras implementam-se e testam-se logo no Unity, salvo quando vale testar antes no Lab.
 - **Componente partilhado = plano inteiro primeiro:** todos os clientes e, por peça, as 4 dimensões; ele confirma; só depois construir.
