@@ -46,7 +46,8 @@ namespace TileStories.Tests
         public IEnumerator Prints_GlobalsPage()
         {
             string written = null;
-            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals }, w => written = w, null, new[] { "phone" });
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.PageMarks,
+                ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3a] " + written);
         }
     }

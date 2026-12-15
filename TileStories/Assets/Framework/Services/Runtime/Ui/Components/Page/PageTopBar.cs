@@ -21,6 +21,8 @@ namespace TileStories.Services
         public TsIconButton Where { get; }
         public TsIconButton Back { get; }
         public TsIconButton Down { get; }
+        public TsChevron BackChevron { get; }
+        public TsChevron DownChevron { get; }
         public VisualElement Head { get; }
         public Label Title { get; }
         public PathLineView Path { get; }
@@ -36,12 +38,14 @@ namespace TileStories.Services
             AddToClassList(RootClass);
             Close = Round("ts-page-close", "close", onClose);
             Func<bool> wasHeld = () => false;
-            Back = Round("ts-page-back", "back", () => { if (!wasHeld()) onBack?.Invoke(); });
+            BackChevron = Chevron("ts-page-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
+            Back = BackChevron.Button;
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
             Where = new TsIconButton("onWall", "glass", "s", () => onWhere?.Invoke()) { name = "ts-page-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.AddToClassList(TsPanelBar.SlotClass);
-            Down = Round("ts-page-down", "down", onDown);
+            DownChevron = Chevron("ts-page-down", TsChevron.Down, onDown);
+            Down = DownChevron.Button;
 
             Head = new VisualElement { name = "ts-page-head" };
             Head.AddToClassList(RootClass + "__head");
@@ -58,11 +62,11 @@ namespace TileStories.Services
             Add(Close);
             Add(Head);
             Add(Where);
-            Add(Back);
-            Add(Down);
+            Add(BackChevron);
+            Add(DownChevron);
             Close.style.display = onClose == null ? DisplayStyle.None : DisplayStyle.Flex;
             Where.style.display = onWhere == null ? DisplayStyle.None : DisplayStyle.Flex;
-            Down.style.display = DisplayStyle.None;
+            Down.style.display = DownChevron.style.display = DisplayStyle.None;
         }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
@@ -111,8 +115,8 @@ namespace TileStories.Services
         // ‹ or ⌄ in the row's last place (the card at its root keeps ⌄, NB-69); never both
         public void SetEnd(bool back, bool down)
         {
-            Back.style.display = back ? DisplayStyle.Flex : DisplayStyle.None;
-            Down.style.display = down && !back ? DisplayStyle.Flex : DisplayStyle.None;
+            Back.style.display = BackChevron.style.display = back ? DisplayStyle.Flex : DisplayStyle.None;
+            Down.style.display = DownChevron.style.display = down && !back ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         // The discs' size: s (the card) or m (Media's item page, md-09's 44 pt)
@@ -126,6 +130,15 @@ namespace TileStories.Services
         {
             Close.tooltip = close ?? "";
             Back.tooltip = back ?? "";
+        }
+
+        private static TsChevron Chevron(string id, string direction, Action clicked)
+        {
+            var chevron = new TsChevron(direction, TsChevron.Primary, () => clicked?.Invoke()) { name = id + "-chevron" };
+            chevron.AddToClassList(RootClass + "__button");
+            chevron.Button.name = id;
+            chevron.Button.AddToClassList(TsPanelBar.SlotClass);
+            return chevron;
         }
 
         private TsIconButton Round(string id, string icon, Action clicked)

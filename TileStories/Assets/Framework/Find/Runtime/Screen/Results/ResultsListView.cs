@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Find
@@ -38,8 +39,7 @@ namespace TileStories.Find
                 name = "results-list",
                 itemsSource = _rows,
                 selectionType = SelectionType.None,
-                virtualizationMethod = CollectionVirtualizationMethod.FixedHeight,
-                fixedItemHeight = 56,   // = .result-row height in SearchUI.uss
+                virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
                 makeItem = MakeRow,
                 bindItem = BindRow,
             };
@@ -91,18 +91,11 @@ namespace TileStories.Find
 
         private VisualElement MakeRow()
         {
-            var row = new VisualElement();
-            row.AddToClassList("result-row");
-            var name = new Label { name = "result-name" };
-            name.AddToClassList("result-name");
-            var subtitle = new Label { name = "result-subtitle" };
-            subtitle.AddToClassList("result-subtitle");
-            row.Add(name);
-            row.Add(subtitle);
-            row.RegisterCallback<ClickEvent>(_ =>
+            var row = new TsListRow("");
+            row.Tapped += () =>
             {
                 if (row.userData is string id) TapRow(id);
-            });
+            };
             return row;
         }
 
@@ -112,9 +105,10 @@ namespace TileStories.Find
             element.userData = row.PoiId;
             element.name = "result-row-" + row.PoiId;
             element.tooltip = row.Name;
-            element.Q<Label>("result-name").text = row.Name;
-            element.Q<Label>("result-subtitle").text = row.Subtitle;
-            element.EnableInClassList("result-row--selected", row.PoiId == SelectionEventBus.CurrentPoiId);
+            var line = (TsListRow)element;
+            line.Words = row.Name;
+            line.Line = row.Subtitle;
+            line.Chosen = row.PoiId == SelectionEventBus.CurrentPoiId;
         }
 
         private void OnSelectionChanged(string _) => _list.RefreshItems();

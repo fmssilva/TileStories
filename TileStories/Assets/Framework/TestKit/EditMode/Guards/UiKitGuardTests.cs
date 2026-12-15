@@ -23,12 +23,12 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 31,
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 24,
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 12,
             // - the page parts' own token sheet (U-MD6b-1: the Item bar, the Chevron, the Point marker, the empty state)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 16,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 14,
             // - the media parts' own token sheet (MD-343: the time bar's touch band, clear gap, names, knob, mark)
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
             // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge)

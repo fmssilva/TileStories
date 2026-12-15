@@ -52,6 +52,8 @@ namespace TileStories.Services
         public bool Soft { get => _soft; set { if (_soft == value) return; _soft = value; MarkDirtyRepaint(); } }
         private bool _soft;
         public ChosenBlurRule.Blur SoftBlur { get; private set; }
+        public Color? SoftColour { get => _softColour; set { if (_softColour == value) return; _softColour = value; MarkDirtyRepaint(); } }
+        private Color? _softColour;
 
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
         public Color Gold { get; private set; }
@@ -123,7 +125,7 @@ namespace TileStories.Services
             var host = parent;
             if (!SoftBlur.Draws || host == null) return;
             var shifted = new Rect(r.x, r.y + SoftBlur.Down, r.width, r.height);
-            Glow(p, shifted, 0f, SoftBlur.Size * 2f, SoftBlur.Alpha, host.resolvedStyle.backgroundColor);
+            Glow(p, shifted, 0f, SoftBlur.Size * 2f, SoftBlur.Alpha, _softColour ?? host.resolvedStyle.backgroundColor);
             Paints++;
         }
 

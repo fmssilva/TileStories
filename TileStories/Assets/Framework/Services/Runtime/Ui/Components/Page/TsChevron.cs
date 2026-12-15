@@ -53,6 +53,17 @@ namespace TileStories.Services
         public VisualElement Disc { get; }
         public bool Breathing => _breathing != null;
 
+        // Drawn inside a larger tap target (a row, a card): it takes no tap or focus of its own
+        public bool Passive
+        {
+            get => pickingMode == PickingMode.Ignore;
+            set
+            {
+                this.Query<VisualElement>().ForEach(e => e.pickingMode = value ? PickingMode.Ignore : PickingMode.Position);
+                Button.focusable = !value;
+            }
+        }
+
         [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : Primary; TsParts.Modifier(this, Block, Forms, _form); Show(); } }
 
         [UxmlAttribute] public string Direction

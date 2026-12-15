@@ -16,6 +16,7 @@ namespace TileStories.Services
         private readonly VisualElement _chosen = new() { name = "chosen", pickingMode = PickingMode.Ignore };
         private readonly Label _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _badge = new() { name = "badge", pickingMode = PickingMode.Ignore };
+        private readonly TsHalo _blur = new() { Soft = true, name = "chosen-blur" };
         private TsButton _path;
         private int _number;
 
@@ -27,7 +28,9 @@ namespace TileStories.Services
             AddToClassList(Block);
             text = "";
             _chosen.AddToClassList(Block + "__chosen");
+            _chosen.Add(_blur);
             Add(_chosen);
+            _disc.RegisterCallback<GeometryChangedEvent>(_ => _blur.SoftColour = _disc.resolvedStyle.backgroundColor);
             _disc.AddToClassList(Block + "__disc");
             Add(_disc);
             _badge.AddToClassList(Block + "__badge");

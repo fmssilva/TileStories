@@ -195,34 +195,6 @@
     flex-grow: 1;
 }
 
-.result-row {
-    height: 56px;
-    padding: 6px 10px;
-    justify-content: center;
-    border-radius: 8px;
-    border-bottom-width: 1px;
-    border-bottom-color: var(--outline);
-}
-
-.result-row--selected {
-    background-color: var(--accent-soft);
-}
-
-/* the default theme pads every Label: zero it so two lines fit the fixed row height */
-.result-name {
-    margin: 0;
-    padding: 0;
-    font-size: 15px;
-    color: var(--text-primary);
-}
-
-.result-subtitle {
-    margin: 2px 0 0 0;
-    padding: 0;
-    font-size: 12px;
-    color: var(--text-secondary);
-}
-
 .results-empty {
     flex-grow: 1;
     justify-content: center;

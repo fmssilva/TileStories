@@ -122,6 +122,7 @@
 }
 .ts-navbar__item--chosen .ts-navbar__label { -unity-font-style: bold; }
 .ts-navbar__disc { position: absolute; align-items: center; justify-content: center; }
+.ts-navbar__disc-blur { position: absolute; }
 .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); --ts-icon-stroke: var(--ts-navbar-disc-stroke); }
 .ts-navbar--indicator-raised .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-raised); height: var(--ts-navbar-disc-icon-raised); }
 .ts-navbar__pill { position: absolute; top: var(--ts-space-1); bottom: var(--ts-space-1); border-radius: var(--ts-radius-xl); }
@@ -174,6 +175,7 @@
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
+    --hand-weight: "bold";
 }
 
 /* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */

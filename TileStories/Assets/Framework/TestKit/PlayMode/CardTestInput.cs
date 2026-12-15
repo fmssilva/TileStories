@@ -523,7 +523,7 @@ namespace TileStories.Tests
             Box(sheet.Slots.Bottom);
             Box(sheet.BottomArea);
             text.Append(sheet.ChromeBand.resolvedStyle.opacity.ToString("F2")).Append('|');
-            if (sheet.Slots.Bar != null && sheet.Slots.Bar.Drawing.Sliding) text.Append("bar sliding|");
+            if (sheet.Slots.Bar != null && sheet.Slots.Bar.Drawing.Sliding) text.Append("bar sliding ").Append(sheet.Slots.Bar.Drawing.Centre.ToString("F1")).Append('|');
             int running = RunningTransitions(sheet.Layer.panel);
             if (running > 0) text.Append(running).Append(" transitions|");
             return text.ToString();

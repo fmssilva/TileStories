@@ -17,7 +17,7 @@ namespace TileStories.Card
         // "Your choice" of the option picked, and the share when results exist
         public sealed class OptionRow
         {
-            public Button Button;
+            public TsListRow Button;
             public VisualElement Fill;
             public Label Text;
             public CardIcons.VectorGlyph Mark;
@@ -141,7 +141,7 @@ namespace TileStories.Card
             {
                 var row = shown[i];
                 bool mine = voted && row.Row == Voted;
-                row.Button.EnableInClassList("card-poll__option--chosen", mine);
+                row.Button.Chosen = mine;
                 row.Button.EnableInClassList("card-poll__option--other", voted && !mine);
                 row.Mark.style.display = mine ? DisplayStyle.Flex : DisplayStyle.None;
                 row.Caption.style.display = mine ? DisplayStyle.Flex : DisplayStyle.None;
@@ -156,11 +156,12 @@ namespace TileStories.Card
         // One option button: a tap votes for whichever authored row it carries at the time
         private OptionRow NewOptionRow()
         {
+            var button = new TsListRow("");
             var row = new OptionRow
             {
-                Button = new Button(),
+                Button = button,
                 Fill = new VisualElement { pickingMode = PickingMode.Ignore },
-                Text = new Label { pickingMode = PickingMode.Ignore },
+                Text = button.Q<Label>(className: TsListRow.Block + "__words"),
                 Mark = CardIcons.CreateVector(CardIcons.Shape.Tick),
                 Caption = new Label { pickingMode = PickingMode.Ignore },
                 Percent = new Label { pickingMode = PickingMode.Ignore },
@@ -172,16 +173,15 @@ namespace TileStories.Card
             row.Mark.AddToClassList("card-poll__mark");
             row.Caption.AddToClassList("card-poll__caption");
             row.Percent.AddToClassList("card-poll__percent");
-            // - the words and "Your choice" stack in one column; the tick and the share sit at the right
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList("card-poll__words");
-            words.Add(row.Text);
-            words.Add(row.Caption);
-            row.Button.Add(row.Fill);
-            row.Button.Add(words);
-            row.Button.Add(row.Percent);
-            row.Button.Add(row.Mark);
-            row.Button.clicked += () => Vote(row.Row);
+            // - the words and "Your choice" stack in the row's text column; the share and the tick are its trailing part
+            button.Q(className: TsListRow.Block + "__text").Add(row.Caption);
+            button.Insert(0, row.Fill);
+            var end = new VisualElement { pickingMode = PickingMode.Ignore };
+            end.AddToClassList("card-poll__end");
+            end.Add(row.Percent);
+            end.Add(row.Mark);
+            button.Trailing = end;
+            button.Tapped += () => Vote(row.Row);
             return row;
         }
     }

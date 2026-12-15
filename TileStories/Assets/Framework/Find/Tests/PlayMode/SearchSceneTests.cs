@@ -397,7 +397,7 @@ namespace TileStories.Tests
             yield return Wait(0.3f);
 
             var panel = Host.List.Root;
-            var name = Host.List.Root.Q<Label>("result-name");
+            var name = Host.List.Root.Q<Label>(className: TsListRow.Block + "__words");
             Assert.IsNotNull(name, "a result row is drawn");
             foreach (var backdrop in new[] { Color.black, Color.white })
             {

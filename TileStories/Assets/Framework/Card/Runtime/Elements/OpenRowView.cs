@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 using TileStories.Data;
 
 namespace TileStories.Card
@@ -18,7 +19,7 @@ namespace TileStories.Card
         private static readonly CustomStyleProperty<Color> ShineProperty = new("--ts-open-row-shine");
 
         public Label Words { get; }
-        public CardIcons.VectorGlyph Chevron { get; }
+        public TsChevron Chevron { get; }
         // The emphasis drawn now (plain / nudge / shine)
         public string Emphasis { get; private set; } = ElementOptions.EmphasisPlain;
         // The time the motion reads, in seconds (the row's own clock unless a test hands one)
@@ -37,8 +38,7 @@ namespace TileStories.Card
             pickingMode = PickingMode.Ignore;
             Words = new Label { name = "ts-open-row-words", pickingMode = PickingMode.Ignore };
             Words.AddToClassList(RootClass + "__words");
-            Chevron = CardIcons.CreateVector(CardIcons.Shape.Chevron);
-            Chevron.name = "ts-open-row-chevron";
+            Chevron = new TsChevron(TsChevron.Right, TsChevron.Secondary) { name = "ts-open-row-chevron", Passive = true };
             Chevron.AddToClassList(RootClass + "__chevron");
             Add(Words);
             Add(Chevron);

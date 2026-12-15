@@ -9,7 +9,9 @@
     --ts-itembar-ring: 3px;
     --ts-itembar-ring-gap: 2px;
     --ts-itembar-mark-text: 11px;
-    /* the Point marker (MD-405): a 28 pt disc, its 2 pt white ring, the 14 pt link badge, the 40 pt chosen ring */
+    /* the path line (AT-81, AT2): 13 pt bold */
+    --ts-path-size: 13px;
+    /* the Point marker (MD-405): a 28 pt disc, its 2 pt white ring, the 14 pt link badge; chosen = its soft blur (AT-62) */
     --ts-point-marker: 28px;
     --ts-point-marker-radius: 14px;
     --ts-point-marker-ring: 2px;
@@ -17,9 +19,6 @@
     --ts-point-marker-badge-radius: 7px;
     --ts-point-marker-badge-icon: 10px;
     --ts-point-marker-badge-shift: -5px;
-    --ts-point-marker-chosen: 40px;
-    --ts-point-marker-chosen-radius: 20px;
-    --ts-point-marker-chosen-ring: 3px;
 }
 
 /* the Item bar's thumb step (a thumb and its gap) and its swipe, read by TsItemBar; its frame (md-09): as wide as its holder (no

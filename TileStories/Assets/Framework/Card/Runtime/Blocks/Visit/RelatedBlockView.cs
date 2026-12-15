@@ -28,7 +28,7 @@ namespace TileStories.Card
         public ScrollView Track { get; }
         public VisualElement NextRow { get; }
         public Button Next { get; }
-        public VisualElement NextChevron { get; }
+        public TsChevron NextChevron { get; }
         public Label NextTitle { get; }
         // next_along_wall: the point Next selects ("" = none, the block would not be shown)
         public string NextPoiId { get; private set; } = "";
@@ -60,7 +60,7 @@ namespace TileStories.Card
             Next = new Button(() => Pick(NextPoiId)) { name = "card-related-next" };
             Next.AddToClassList("card-related__next");
             Next.AddToClassList("card-tap");
-            NextChevron = new VisualElement { pickingMode = PickingMode.Ignore };
+            NextChevron = new TsChevron(TsChevron.Right, TsChevron.Secondary) { Passive = true };
             NextChevron.AddToClassList("card-related__chevron");
             NextTitle = new Label { pickingMode = PickingMode.Ignore };
             NextTitle.AddToClassList("card-related__next-title");
@@ -141,7 +141,7 @@ namespace TileStories.Card
             NextPoiId = next?.id ?? "";
             NextTitle.text = next != null ? BlockStackBuilder.CardTitleOf(next, context.At) : "";
             NextRow.style.visibility = next != null ? Visibility.Visible : Visibility.Hidden;
-            NextChevron.EnableInClassList("card-related__chevron--wrap", direction < 0);
+            NextChevron.Direction = direction < 0 ? TsChevron.Left : TsChevron.Right;
         }
 
         private void Pick(string poiId)

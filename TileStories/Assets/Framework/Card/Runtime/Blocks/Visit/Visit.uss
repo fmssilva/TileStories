@@ -148,18 +148,8 @@
 }
 
 .card-locator__chevron {
-    width: var(--ts-chevron);
-    height: var(--ts-chevron);
     flex-shrink: 0;
-    border-left-width: var(--ts-spotlight-ring-width);
-    border-bottom-width: var(--ts-spotlight-ring-width);
-    border-color: var(--ts-accent);
-    rotate: 45deg;
     margin: 0 var(--ts-space-2);
-}
-
-.card-locator__neighbour--right .card-locator__chevron {
-    rotate: -135deg;
 }
 
 .card-locator__neighbour-title {
@@ -304,18 +294,8 @@
 }
 
 .card-related__chevron {
-    width: var(--ts-chevron);
-    height: var(--ts-chevron);
     flex-shrink: 0;
-    border-left-width: var(--ts-spotlight-ring-width);
-    border-bottom-width: var(--ts-spotlight-ring-width);
-    border-color: var(--ts-accent);
-    rotate: -135deg;
     margin-right: var(--ts-space-2);
-}
-
-.card-related__chevron--wrap {
-    rotate: 45deg;
 }
 
 .card-related__next-title {

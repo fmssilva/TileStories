@@ -221,7 +221,7 @@ namespace TileStories.Card
             button.AddToClassList("card-locator__neighbour");
             button.AddToClassList(sideClass);
             button.AddToClassList("card-tap");
-            var chevron = new VisualElement { pickingMode = PickingMode.Ignore };
+            var chevron = new TsChevron(sideClass == "card-locator__neighbour--right" ? TsChevron.Right : TsChevron.Left, TsChevron.Secondary) { Passive = true };
             chevron.AddToClassList("card-locator__chevron");
             var title = new Label { pickingMode = PickingMode.Ignore };
             title.AddToClassList("card-locator__neighbour-title");

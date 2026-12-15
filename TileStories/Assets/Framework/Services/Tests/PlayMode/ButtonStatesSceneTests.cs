@@ -118,7 +118,7 @@ namespace TileStories.Tests
             bar.style.height = 120;
             var items = new List<TsNavBar.ItemLook>();
             foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
-                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, ChosenToken = "--ts-accent", ChosenWordsToken = "--ts-ink", DiscInkToken = "--ts-on-accent" });
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, ChosenToken = "--ts-accent", DiscInkToken = "--ts-on-accent" });
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return bar;

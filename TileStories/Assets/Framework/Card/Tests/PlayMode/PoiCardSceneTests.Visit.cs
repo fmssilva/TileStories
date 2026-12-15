@@ -177,7 +177,7 @@ namespace TileStories.Tests
             Assert.AreEqual(expected, places.Along[places.IndexOf(next.NextPoiId)], 1e-5f, "the nearest picked point to the right along the wall");
             Assert.Greater(places.Along[places.IndexOf(next.NextPoiId)], self, "to the right, not the left");
             Assert.AreEqual(BlockStackBuilder.CardTitleOf(wall.First(p => p.id == next.NextPoiId), new WordAt("en", "expert")), next.NextTitle.text);
-            Assert.IsFalse(next.NextChevron.ClassListContains("card-related__chevron--wrap"), "not a wrap");
+            Assert.AreEqual(TsChevron.Right, next.NextChevron.Direction, "not a wrap: the chevron points on along the wall");
             yield return ScrollTo(next);
             yield return Capture("Card_Lamp_Related_NextAlongWall");
 
@@ -205,7 +205,7 @@ namespace TileStories.Tests
             var picked = RelatedPoisRule.Of(rightmost, block, wall);
             float expected = picked.Select(p => places.Along[places.IndexOf(p.id)]).Where(a => a < places.Along[last]).Max();
             Assert.AreEqual(expected, places.Along[places.IndexOf(next.NextPoiId)], 1e-5f, "the nearest picked point on the LEFT");
-            Assert.IsTrue(next.NextChevron.ClassListContains("card-related__chevron--wrap"), "shown as a wrap");
+            Assert.AreEqual(TsChevron.Left, next.NextChevron.Direction, "shown as a wrap: the chevron points back");
             string target = next.NextPoiId;
             yield return ScrollTo(next);
             var raised = new System.Collections.Generic.List<string>();

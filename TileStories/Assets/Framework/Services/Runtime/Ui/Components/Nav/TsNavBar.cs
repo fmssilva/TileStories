@@ -151,8 +151,13 @@ namespace TileStories.Services
             Row.Add(Pill);
             Underline = Part("underline", PickingMode.Ignore);
             Row.Add(Underline);
+            DiscBlur = Part("disc-blur", PickingMode.Ignore);
+            Blur = new TsHalo { Soft = true, name = "chosen-blur" };
+            DiscBlur.Add(Blur);
+            Add(DiscBlur);
             Disc = Part("disc", PickingMode.Position);
-            Disc.Add(TsParts.Frame());
+            DiscFrame = TsParts.Frame();
+            Disc.Add(DiscFrame);
             Disc.AddManipulator(new Clickable(() => Tapped?.Invoke(ChosenIndex)));
             DiscIcon = _icons.Create();
             DiscIcon.AddToClassList(Block + "__disc-icon");
@@ -184,6 +189,9 @@ namespace TileStories.Services
         public VisualElement Pill { get; }
         public VisualElement Underline { get; }
         public VisualElement Disc { get; }
+        public TsRoughFrame DiscFrame { get; }
+        public VisualElement DiscBlur { get; }
+        public TsHalo Blur { get; }
         public VisualElement DiscIcon { get; }
         public VisualElement Hi { get; }
         public VisualElement HiFace { get; }
@@ -329,6 +337,7 @@ namespace TileStories.Services
                 HiFace.style.borderBottomLeftRadius = HiFace.style.borderBottomRightRadius = HiSize * 0.5f;
             DiscSize = look.IsRaised ? Token(RaisedDiscToken) : Token(FilledDiscToken);
             Disc.style.width = Disc.style.height = DiscSize;
+            DiscBlur.style.width = DiscBlur.style.height = DiscSize;
             Disc.style.borderTopLeftRadius = Disc.style.borderTopRightRadius =
                 Disc.style.borderBottomLeftRadius = Disc.style.borderBottomRightRadius = DiscSize * 0.5f;
             Paint();
@@ -350,20 +359,23 @@ namespace TileStories.Services
             Color white = Colour("--ts-on-scrim");
             string chosenToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : "--ts-accent";
             Color chosenColour = overImage ? white : Colour(chosenToken ?? "--ts-accent");
-            Color lit = overImage ? white : Colour("--ts-accent-text");
             for (int i = 0; i < _looks.Count; i++)
             {
                 bool chosen = i == ChosenIndex, hi = i == HighlightIndex && !chosen;
-                Color icon = overImage ? white : Colour(_looks[i].IconToken ?? "--ts-ink-2");
+                var item = _looks[i];
+                Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
                 _icons.Tint(_items[i].Icon, chosen ? chosenColour : icon);
-                string wordsToken = _looks[i].ChosenWordsToken;
-                _items[i].Label.style.color = chosen ? (overImage ? white : wordsToken != null ? Colour(wordsToken) : chosenColour) : hi ? lit : icon;
-                _items[i].Label.style.unityFontStyleAndWeight = hi ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
+                _items[i].Label.style.color = overImage ? white
+                    : Colour(NavBarLookRule.LabelToken(chosen, hi, item.IconToken, item.ChosenToken, item.ChosenWordsToken));
+                _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi)
+                    ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
             }
             string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";
             Color discInk = overImage ? Opaque(Colour("--ts-scrim-hero")) : Colour(inkToken ?? "--ts-on-accent");
-            if (playful) discInk = Colour("--ts-on-accent");
             Disc.style.backgroundColor = playful ? default : chosenColour;
+            DiscFrame.FaceOverride = playful ? chosenColour : null;
+            Blur.SoftColour = chosenColour;
+            Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
             _icons.Tint(DiscIcon, discInk);
             // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
@@ -451,6 +463,7 @@ namespace TileStories.Services
 
             bool disc = chosen && look.ChosenDisc && !HighlightChosen;
             Disc.style.display = disc ? DisplayStyle.Flex : DisplayStyle.None;
+            DiscBlur.style.display = Disc.style.display;
             if (disc)
             {
                 Disc.style.left = (raised ? bellX : Centre) - DiscSize * 0.5f;
@@ -466,6 +479,8 @@ namespace TileStories.Services
                     float iconCentre = Row.layout.y + button.y + icon.center.y;
                     Disc.style.top = float.IsNaN(iconCentre) ? Row.layout.y : iconCentre - DiscSize * 0.5f;
                 }
+                DiscBlur.style.left = Disc.style.left;
+                DiscBlur.style.top = Disc.style.top;
             }
             DrawHi(hiX);
             bool pill = chosen && look.Indicator == IndicatorPill && !HighlightChosen;

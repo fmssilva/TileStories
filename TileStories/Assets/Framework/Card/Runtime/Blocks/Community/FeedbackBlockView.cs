@@ -18,7 +18,7 @@ namespace TileStories.Card
         // One thing the visitor can tap: a thumb or a star
         public sealed class Vote
         {
-            public Button Button;
+            public TsButton Button;
             public CardIcons.VectorGlyph Glyph;
             public Label Text;
             // What it votes (FeedbackRule: thumbs 1 up / 0 down, stars 1..5)
@@ -121,8 +121,8 @@ namespace TileStories.Card
             foreach (var vote in _votes.Shown)
             {
                 bool on = voted && (stars ? vote.Value <= Voted : vote.Value == Voted);
-                vote.Button.EnableInClassList("card-feedback__vote--on", on);
-                // - off: an outline; on: filled (the shape says it, not only the colour)
+                // - a thumb: the kit's Selected face; a star: filled (the shape says it, not only the colour)
+                vote.Button.Selected = on && !stars;
                 vote.Glyph.Filled = on;
             }
             Thanks.style.display = voted ? DisplayStyle.Flex : DisplayStyle.None;
@@ -134,7 +134,10 @@ namespace TileStories.Card
             vote.Value = value;
             vote.Glyph.Kind = shape;
             bool stars = shape == CardIcons.Shape.Star;
-            // - thumbs carry words under the glyph (they say what each thumb means); a star needs none
+            // - a thumb is a tonal TsButton with its icon and words (they say what each thumb means); a star is the bare glyph
+            vote.Button.Kind = stars ? "text" : "tonal";
+            vote.Button.Icon = stars ? "" : value == FeedbackRule.ThumbUp ? "thumbUp" : "thumbDown";
+            vote.Glyph.style.display = stars ? DisplayStyle.Flex : DisplayStyle.None;
             vote.Text.text = stars ? "" : _strings?.Get(value == FeedbackRule.ThumbUp ? CardStrings.Keys.FeedbackThumbUp : CardStrings.Keys.FeedbackThumbDown) ?? "";
             vote.Text.style.display = stars ? DisplayStyle.None : DisplayStyle.Flex;
             string named = stars
@@ -147,15 +150,14 @@ namespace TileStories.Card
         // One vote button: a tap casts whichever value it carries at the time
         private Vote NewVote()
         {
-            // - the star / thumb is painted (CardIcons.VectorGlyph): outlined while off, filled once voted
-            var vote = new Vote { Button = new Button(), Glyph = CardIcons.CreateVector(CardIcons.Shape.Star), Text = new Label { pickingMode = PickingMode.Ignore } };
-            vote.Button.AddToClassList("card-feedback__vote");
-            vote.Button.AddToClassList("card-tap");
-            vote.Text.AddToClassList("card-feedback__vote-text");
+            // - the star is painted (CardIcons.VectorGlyph): outlined while off, filled once voted
+            var button = new TsButton("", "tonal", "m");
+            var vote = new Vote { Button = button, Glyph = CardIcons.CreateVector(CardIcons.Shape.Star), Text = button.Q<Label>(className: TsButton.Block + "__words") };
+            button.AddToClassList("card-feedback__vote");
+            button.AddToClassList("card-tap");
             vote.Glyph.AddToClassList("card-feedback__glyph");
-            vote.Button.Add(vote.Glyph);
-            vote.Button.Add(vote.Text);
-            vote.Button.clicked += () => Cast(vote.Value);
+            button.Insert(0, vote.Glyph);
+            button.clicked += () => Cast(vote.Value);
             return vote;
         }
     }

@@ -336,6 +336,20 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, false), "...the others' not");
         }
 
+        [Test]
+        public void Label_TheChosenInItsGroupsColour_TheLitGuideInDarkGold_BothBold()
+        {
+            Assert.AreEqual("--ts-family-media", NavBarLookRule.LabelToken(true, false, "--ts-family-media", "--ts-family-media", null));
+            Assert.AreEqual("--ts-family-media-text", NavBarLookRule.LabelToken(true, true, "--ts-ink-2", "--ts-family-media", "--ts-family-media-text"));
+            Assert.AreEqual("--ts-accent", NavBarLookRule.LabelToken(true, false, null, null, null));
+            Assert.AreEqual("--ts-guide-label", NavBarLookRule.LabelToken(false, true, "--ts-family-about", "--ts-family-about", null));
+            Assert.AreEqual("--ts-family-about", NavBarLookRule.LabelToken(false, false, "--ts-family-about", "--ts-family-about", null));
+            Assert.AreEqual("--ts-ink-2", NavBarLookRule.LabelToken(false, false, null, null, null));
+            Assert.IsTrue(NavBarLookRule.LabelBold(true, false));
+            Assert.IsTrue(NavBarLookRule.LabelBold(false, true));
+            Assert.IsFalse(NavBarLookRule.LabelBold(false, false));
+        }
+
         // Icon Colour (the P3c review, second pass c), on the theme's own values in both modes: Group -- every icon in its group's -text tone
         // (a family's, the accent's), each >= 4.5:1 on the solid bar (--ts-bar, the default fill and Clear's after the hero); the chosen disc
         // in the group's colour with the ink made for it (InkOn: the family's -ink, the accent's on-accent) at >= 4.5:1; Accent -- the

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -34,8 +35,8 @@ namespace TileStories.Card
             PreviousName = Words(RootClass + "__name");
             NextLabel = Words(RootClass + "__label");
             NextName = Words(RootClass + "__name");
-            var back = Chevron(RootClass + "__chevron--previous");
-            var forward = Chevron(RootClass + "__chevron--next");
+            var back = Chevron(TsChevron.Left, RootClass + "__chevron--previous");
+            var forward = Chevron(TsChevron.Right, RootClass + "__chevron--next");
             Previous.Add(back);
             Previous.Add(Column(PreviousLabel, PreviousName, false));
             Next.Add(Column(NextLabel, NextName, true));
@@ -81,10 +82,9 @@ namespace TileStories.Card
             return column;
         }
 
-        private static VisualElement Chevron(string cls)
+        private static VisualElement Chevron(string direction, string cls)
         {
-            var chevron = CardIcons.CreateVector(CardIcons.Shape.Chevron);
-            chevron.pickingMode = PickingMode.Ignore;
+            var chevron = new TsChevron(direction, TsChevron.Secondary) { Passive = true };
             chevron.AddToClassList(RootClass + "__chevron");
             chevron.AddToClassList(cls);
             return chevron;

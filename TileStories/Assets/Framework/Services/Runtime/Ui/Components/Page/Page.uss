@@ -133,11 +133,8 @@
 .ts-pointmarker__chosen {
     display: none;
     position: absolute;
-    width: var(--ts-point-marker-chosen);
-    height: var(--ts-point-marker-chosen);
-    border-radius: var(--ts-point-marker-chosen-radius);
-    border-width: var(--ts-point-marker-chosen-ring);
-    border-color: var(--ts-accent);
+    width: var(--ts-point-marker);
+    height: var(--ts-point-marker);
 }
 .ts-pointmarker--chosen .ts-pointmarker__chosen { display: flex; }
 /* the path form (MD-405): a 360 point to another view of its group = a glass pill, the view's name then the arrow, no disc */

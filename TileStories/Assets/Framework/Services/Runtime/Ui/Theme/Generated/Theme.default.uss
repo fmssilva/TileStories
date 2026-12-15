@@ -153,7 +153,8 @@
     --ts-fullballoon-h: 54px;
     --ts-fullballoon-foot: 8px;
     --ts-fullballoon-icon: 24px;
-    --ts-subrow-close: 28px;
+    /* AT-79 (DC-94) the Sub-row close at 26 pt */
+    --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
     --ts-subrow-kind-pad-top: 5px;
     --ts-subrow-kind-radius: 16px;
@@ -356,14 +357,14 @@
     /* Family colours (_3.2 navigation: FamilyDefinition.ColorToken, read by name through CardTokenColours): the FILL -- each
        >= 4.5:1 on the surfaces, never shown without the family's icon or words */
     --ts-family-meta: rgb(94, 87, 76);
-    --ts-family-about: rgb(126, 66, 6);
-    --ts-family-media: rgb(30, 78, 140);
-    --ts-family-guides: rgb(36, 87, 51);
-    --ts-family-stories: rgb(122, 46, 92);
-    --ts-family-ar: rgb(15, 94, 90);
-    --ts-family-play: rgb(154, 47, 31);
-    --ts-family-visit: rgb(90, 74, 138);
-    --ts-family-community: rgb(122, 75, 0);
+    --ts-family-about: rgb(9, 93, 97);
+    --ts-family-media: rgb(11, 83, 159);
+    --ts-family-guides: rgb(11, 83, 159);
+    --ts-family-stories: rgb(115, 74, 46);
+    --ts-family-ar: rgb(11, 83, 159);
+    --ts-family-play: rgb(163, 30, 18);
+    --ts-family-visit: rgb(10, 97, 26);
+    --ts-family-community: rgb(163, 30, 18);
     --ts-family-navigation: rgb(74, 90, 18);
     /* The ink on a family fill (a filled family pill): >= 7:1 on its fill */
     --ts-family-meta-ink: var(--ts-pal-glass-grey-50);
@@ -379,14 +380,14 @@
     /* A family's words on an open section (_3.3 P3): the eyebrow -- the family's hue moved to 7:1 over every Start at
        Intensity max (0.20), over a black and a white camera (ThemeContrastTests) */
     --ts-family-meta-text: rgb(56, 51, 44);
-    --ts-family-about-text: rgb(83, 41, 2);
-    --ts-family-media-text: rgb(18, 52, 97);
-    --ts-family-guides-text: rgb(22, 59, 33);
-    --ts-family-stories-text: rgb(88, 31, 65);
-    --ts-family-ar-text: rgb(6, 58, 55);
-    --ts-family-play-text: rgb(98, 27, 16);
-    --ts-family-visit-text: rgb(56, 45, 89);
-    --ts-family-community-text: rgb(76, 45, 0);
+    --ts-family-about-text: rgb(1, 58, 61);
+    --ts-family-media-text: rgb(0, 51, 106);
+    --ts-family-guides-text: rgb(0, 51, 106);
+    --ts-family-stories-text: rgb(74, 44, 24);
+    --ts-family-ar-text: rgb(0, 51, 106);
+    --ts-family-play-text: rgb(105, 17, 9);
+    --ts-family-visit-text: rgb(3, 61, 12);
+    --ts-family-community-text: rgb(105, 17, 9);
     --ts-family-navigation-text: rgb(45, 56, 8);
     /* The card's ground under OPEN sections (_3.3 P3, Look Blocks = Open): the sheet's own colour, solid paper -- nothing of
        the camera, the wall or its markers shows through it */
@@ -445,31 +446,31 @@
     /* The living glass (R11, P4.4c2): the soft lights drifting inside a section's sheet -- light 1 the family's hue, light 2
        its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (TsLight paints them into
        the sheet's material) */
-    --ts-family-about-light: rgba(226, 140, 50, 0.549019635);
-    --ts-family-about-light-2: rgba(240, 200, 110, 0.4509804);
+    --ts-family-about-light: rgba(15, 184, 199, 0.549019635);
+    --ts-family-about-light-2: rgba(138, 218, 255, 0.4509804);
     /* The light that sweeps the rim of the block being read (R11 v3): white at full strength on light metal, the family's
        second hue at about half strength on dark metal */
     --ts-family-about-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-stories-light: rgba(170, 90, 190, 0.549019635);
-    --ts-family-stories-light-2: rgba(235, 140, 170, 0.4509804);
+    --ts-family-stories-light: rgba(209, 79, 69, 0.549019635);
+    --ts-family-stories-light-2: rgba(223, 158, 83, 0.4509804);
     --ts-family-stories-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-media-light: rgba(70, 125, 220, 0.549019635);
-    --ts-family-media-light-2: rgba(110, 200, 230, 0.4509804);
+    --ts-family-media-light: rgba(66, 126, 220, 0.549019635);
+    --ts-family-media-light-2: rgba(109, 200, 229, 0.4509804);
     --ts-family-media-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-guides-light: rgba(70, 165, 100, 0.549019635);
-    --ts-family-guides-light-2: rgba(190, 210, 110, 0.4509804);
+    --ts-family-guides-light: rgba(66, 126, 220, 0.549019635);
+    --ts-family-guides-light-2: rgba(109, 200, 229, 0.4509804);
     --ts-family-guides-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-play-light: rgba(222, 95, 70, 0.549019635);
-    --ts-family-play-light-2: rgba(240, 170, 90, 0.4509804);
+    --ts-family-play-light: rgba(222, 94, 73, 0.549019635);
+    --ts-family-play-light-2: rgba(241, 169, 91, 0.4509804);
     --ts-family-play-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-visit-light: rgba(125, 105, 210, 0.549019635);
-    --ts-family-visit-light-2: rgba(180, 150, 235, 0.4509804);
+    --ts-family-visit-light: rgba(63, 147, 50, 0.549019635);
+    --ts-family-visit-light-2: rgba(104, 191, 128, 0.4509804);
     --ts-family-visit-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-community-light: rgba(215, 160, 60, 0.549019635);
-    --ts-family-community-light-2: rgba(240, 205, 120, 0.4509804);
+    --ts-family-community-light: rgba(222, 94, 73, 0.549019635);
+    --ts-family-community-light-2: rgba(241, 169, 91, 0.4509804);
     --ts-family-community-sweep: var(--ts-pal-glass-grey-50);
-    --ts-family-ar-light: rgba(50, 170, 160, 0.549019635);
-    --ts-family-ar-light-2: rgba(120, 215, 200, 0.4509804);
+    --ts-family-ar-light: rgba(66, 126, 220, 0.549019635);
+    --ts-family-ar-light-2: rgba(109, 200, 229, 0.4509804);
     --ts-family-ar-sweep: var(--ts-pal-glass-grey-50);
     --ts-family-meta-light: rgba(160, 145, 120, 0.549019635);
     --ts-family-meta-light-2: rgba(205, 195, 170, 0.4509804);
@@ -600,28 +601,28 @@
     --ts-family-meta-glass: rgba(223, 218, 208, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-about-glass: rgba(240, 218, 192, 0.55);
+    --ts-family-about-glass: rgba(191, 230, 240, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
     --ts-family-media-glass: rgba(206, 215, 229, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-guides-glass: rgba(206, 224, 203, 0.55);
+    --ts-family-guides-glass: rgba(206, 215, 229, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-stories-glass: rgba(228, 207, 223, 0.55);
+    --ts-family-stories-glass: rgba(234, 208, 198, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-ar-glass: rgba(204, 225, 216, 0.55);
+    --ts-family-ar-glass: rgba(206, 215, 229, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-play-glass: rgba(239, 208, 196, 0.55);
+    --ts-family-play-glass: rgba(239, 208, 197, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-visit-glass: rgba(218, 210, 227, 0.55);
+    --ts-family-visit-glass: rgba(201, 219, 208, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
-    --ts-family-community-glass: rgba(237, 222, 194, 0.55);
+    --ts-family-community-glass: rgba(239, 208, 197, 0.55);
     /* the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family glass with
        V7a: out when the card's restyle moves the sheets onto a material */
     --ts-family-navigation-glass: rgba(221, 222, 194, 0.55);
@@ -631,19 +632,19 @@
     /* MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd) */
     --ts-media-stage: rgb(226, 218, 205);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate: rgb(147, 50, 34);
+    --ts-family-animate: rgb(140, 43, 124);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
     --ts-family-animate-ink: rgb(255, 255, 255);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-text: rgb(92, 30, 19);
+    --ts-family-animate-text: rgb(88, 26, 78);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-light: rgba(214, 97, 72, 0.549019635);
+    --ts-family-animate-light: rgba(194, 97, 171, 0.549019635);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-light-2: rgba(231, 171, 93, 0.4509804);
+    --ts-family-animate-light-2: rgba(250, 152, 159, 0.4509804);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
     --ts-family-animate-sweep: rgb(255, 255, 255);
     /* MD-623 + Arq 14 dez: the Animate family (md-14 rgb(147,50,34)); its variants keep the Games family's OKLab relation */
-    --ts-family-animate-glass: rgba(229, 208, 197, 0.55);
+    --ts-family-animate-glass: rgba(229, 206, 214, 0.55);
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
     --ts-live-comet-width: 2px;
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
@@ -740,7 +741,7 @@
     --ts-fullballoon-h: 54px;
     --ts-fullballoon-foot: 8px;
     --ts-fullballoon-icon: 24px;
-    --ts-subrow-close: 28px;
+    --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
     --ts-subrow-kind-pad-top: 5px;
     --ts-subrow-kind-radius: 16px;
@@ -881,14 +882,14 @@
     --ts-map-water-band: rgba(63, 184, 232, 0.34);
     --ts-map-dim: var(--ts-pal-glass-grey-950);
     --ts-family-meta: rgb(196, 186, 168);
-    --ts-family-about: rgb(232, 168, 90);
-    --ts-family-media: rgb(141, 184, 234);
-    --ts-family-guides: rgb(143, 209, 158);
-    --ts-family-stories: rgb(227, 163, 200);
-    --ts-family-ar: rgb(127, 209, 201);
-    --ts-family-play: rgb(242, 163, 143);
-    --ts-family-visit: rgb(195, 181, 240);
-    --ts-family-community: rgb(232, 194, 124);
+    --ts-family-about: rgb(86, 212, 218);
+    --ts-family-media: rgb(155, 198, 253);
+    --ts-family-guides: rgb(155, 198, 253);
+    --ts-family-stories: rgb(207, 194, 158);
+    --ts-family-ar: rgb(155, 198, 253);
+    --ts-family-play: rgb(254, 173, 174);
+    --ts-family-visit: rgb(135, 212, 137);
+    --ts-family-community: rgb(254, 173, 174);
     --ts-family-navigation: rgb(196, 214, 120);
     --ts-family-meta-ink: var(--ts-pal-glass-stone-950);
     --ts-family-about-ink: var(--ts-pal-glass-stone-950);
@@ -901,14 +902,14 @@
     --ts-family-community-ink: var(--ts-pal-glass-stone-950);
     --ts-family-navigation-ink: var(--ts-pal-glass-stone-950);
     --ts-family-meta-text: rgb(219, 214, 204);
-    --ts-family-about-text: rgb(241, 208, 179);
-    --ts-family-media-text: rgb(197, 216, 243);
-    --ts-family-guides-text: rgb(185, 224, 193);
-    --ts-family-stories-text: rgb(238, 205, 223);
-    --ts-family-ar-text: rgb(176, 223, 218);
-    --ts-family-play-text: rgb(247, 205, 196);
-    --ts-family-visit-text: rgb(218, 210, 245);
-    --ts-family-community-text: rgb(238, 210, 167);
+    --ts-family-about-text: rgb(175, 223, 225);
+    --ts-family-media-text: rgb(195, 217, 245);
+    --ts-family-guides-text: rgb(195, 217, 245);
+    --ts-family-stories-text: rgb(221, 214, 197);
+    --ts-family-ar-text: rgb(195, 217, 245);
+    --ts-family-play-text: rgb(247, 205, 205);
+    --ts-family-visit-text: rgb(182, 226, 182);
+    --ts-family-community-text: rgb(247, 205, 205);
     --ts-family-navigation-text: rgb(206, 221, 150);
     --ts-sheet-open: var(--ts-pal-glass-grey-900);
     --ts-locate-teal-hi: var(--ts-pal-glass-green-300);
@@ -937,29 +938,29 @@
     --ts-result-fill: rgba(242, 181, 68, 0.1);
     --ts-video-letterbox: rgb(0, 0, 0);
     --ts-clear: rgba(0, 0, 0, 0);
-    --ts-family-about-light: rgba(226, 140, 50, 0.419607848);
-    --ts-family-about-light-2: rgba(240, 200, 110, 0.298039228);
+    --ts-family-about-light: rgba(15, 184, 199, 0.419607848);
+    --ts-family-about-light-2: rgba(138, 218, 255, 0.298039228);
     --ts-family-about-sweep: rgba(240, 200, 110, 0.4509804);
-    --ts-family-stories-light: rgba(170, 90, 190, 0.419607848);
-    --ts-family-stories-light-2: rgba(235, 140, 170, 0.298039228);
+    --ts-family-stories-light: rgba(209, 79, 69, 0.419607848);
+    --ts-family-stories-light-2: rgba(223, 158, 83, 0.298039228);
     --ts-family-stories-sweep: rgba(235, 140, 170, 0.4509804);
-    --ts-family-media-light: rgba(70, 125, 220, 0.419607848);
-    --ts-family-media-light-2: rgba(110, 200, 230, 0.298039228);
+    --ts-family-media-light: rgba(66, 126, 220, 0.419607848);
+    --ts-family-media-light-2: rgba(109, 200, 229, 0.298039228);
     --ts-family-media-sweep: rgba(110, 200, 230, 0.4509804);
-    --ts-family-guides-light: rgba(70, 165, 100, 0.419607848);
-    --ts-family-guides-light-2: rgba(190, 210, 110, 0.298039228);
+    --ts-family-guides-light: rgba(66, 126, 220, 0.419607848);
+    --ts-family-guides-light-2: rgba(109, 200, 229, 0.298039228);
     --ts-family-guides-sweep: rgba(190, 210, 110, 0.4509804);
-    --ts-family-play-light: rgba(222, 95, 70, 0.419607848);
-    --ts-family-play-light-2: rgba(240, 170, 90, 0.298039228);
+    --ts-family-play-light: rgba(222, 94, 73, 0.419607848);
+    --ts-family-play-light-2: rgba(241, 169, 91, 0.298039228);
     --ts-family-play-sweep: rgba(240, 170, 90, 0.4509804);
-    --ts-family-visit-light: rgba(125, 105, 210, 0.419607848);
-    --ts-family-visit-light-2: rgba(180, 150, 235, 0.298039228);
+    --ts-family-visit-light: rgba(63, 147, 50, 0.419607848);
+    --ts-family-visit-light-2: rgba(104, 191, 128, 0.298039228);
     --ts-family-visit-sweep: rgba(180, 150, 235, 0.4509804);
-    --ts-family-community-light: rgba(215, 160, 60, 0.419607848);
-    --ts-family-community-light-2: rgba(240, 205, 120, 0.298039228);
+    --ts-family-community-light: rgba(222, 94, 73, 0.419607848);
+    --ts-family-community-light-2: rgba(241, 169, 91, 0.298039228);
     --ts-family-community-sweep: rgba(240, 205, 120, 0.4509804);
-    --ts-family-ar-light: rgba(50, 170, 160, 0.419607848);
-    --ts-family-ar-light-2: rgba(120, 215, 200, 0.298039228);
+    --ts-family-ar-light: rgba(66, 126, 220, 0.419607848);
+    --ts-family-ar-light-2: rgba(109, 200, 229, 0.298039228);
     --ts-family-ar-sweep: rgba(120, 215, 200, 0.4509804);
     --ts-family-meta-light: rgba(160, 145, 120, 0.419607848);
     --ts-family-meta-light-2: rgba(205, 195, 170, 0.298039228);
@@ -1074,26 +1075,26 @@
     --ts-mat-brass-2: rgb(160, 122, 44);
     --ts-ontap-disc-rim: rgba(255, 255, 255, 0.3);
     --ts-family-meta-glass: rgba(40, 38, 33, 0.7);
-    --ts-family-about-glass: rgba(54, 38, 20, 0.7);
-    --ts-family-media-glass: rgba(26, 35, 50, 0.7);
-    --ts-family-guides-glass: rgba(26, 42, 29, 0.7);
-    --ts-family-stories-glass: rgba(44, 28, 45, 0.7);
-    --ts-family-ar-glass: rgba(24, 43, 39, 0.7);
-    --ts-family-play-glass: rgba(53, 29, 23, 0.7);
-    --ts-family-visit-glass: rgba(36, 31, 48, 0.7);
-    --ts-family-community-glass: rgba(51, 41, 21, 0.7);
+    --ts-family-about-glass: rgba(14, 47, 48, 0.7);
+    --ts-family-media-glass: rgba(27, 35, 50, 0.7);
+    --ts-family-guides-glass: rgba(27, 35, 50, 0.7);
+    --ts-family-stories-glass: rgba(46, 31, 12, 0.7);
+    --ts-family-ar-glass: rgba(27, 35, 50, 0.7);
+    --ts-family-play-glass: rgba(53, 28, 29, 0.7);
+    --ts-family-visit-glass: rgba(24, 39, 25, 0.7);
+    --ts-family-community-glass: rgba(53, 28, 29, 0.7);
     --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
     --ts-media-stage: rgb(206, 198, 185);
-    --ts-family-animate: rgb(233, 164, 145);
+    --ts-family-animate: rgb(255, 166, 235);
     --ts-family-animate-ink: rgb(20, 17, 13);
-    --ts-family-animate-text: rgb(237, 205, 198);
-    --ts-family-animate-light: rgba(214, 97, 72, 0.419607848);
-    --ts-family-animate-light-2: rgba(231, 171, 93, 0.298039228);
+    --ts-family-animate-text: rgb(243, 203, 232);
+    --ts-family-animate-light: rgba(194, 97, 171, 0.419607848);
+    --ts-family-animate-light-2: rgba(250, 152, 159, 0.298039228);
     --ts-family-animate-sweep: rgba(231, 171, 93, 0.4509804);
-    --ts-family-animate-glass: rgba(46, 30, 25, 0.7);
+    --ts-family-animate-glass: rgba(43, 29, 39, 0.7);
     --ts-live-comet-width: 2px;
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;
@@ -1155,6 +1156,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: rgb(115, 81, 1);
     --ts-gold-ink: rgb(158, 119, 47);
     --ts-field-raised: rgb(253, 252, 250);
     --ts-glass-tint: rgb(251, 250, 247);
@@ -1184,6 +1187,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
@@ -1248,6 +1253,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
+    --ts-path-ink: var(--ts-ink);
+    --ts-guide-label: rgb(114, 76, 22);
     --ts-gold-ink: rgb(160, 120, 69);
     --ts-shine: rgba(255, 255, 255, 0.95);
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
@@ -1331,6 +1338,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
+    --ts-path-ink: var(--ts-accent-text);
+    --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-bg: rgb(16, 23, 58);
     --ts-surface: var(--ts-pal-balloons-blue-700);

@@ -554,10 +554,6 @@
 }
 
 .ts-open-row__chevron {
-    width: 18px;
-    height: 18px;
-    color: var(--ts-accent-text);
-    rotate: -90deg;
     flex-shrink: 0;
     margin: 0 0 0 var(--ts-space-2);
 }
@@ -699,17 +695,6 @@
 
 .ts-page-foot__chevron {
     flex-shrink: 0;
-    width: var(--ts-icon-size);
-    height: var(--ts-icon-size);
-    color: var(--ts-ink);
-}
-
-.ts-page-foot__chevron--previous {
-    rotate: 90deg;
-}
-
-.ts-page-foot__chevron--next {
-    rotate: -90deg;
 }
 
 /* the foot's words sit on the side of their card: Previous's at the left, Next's at the right */

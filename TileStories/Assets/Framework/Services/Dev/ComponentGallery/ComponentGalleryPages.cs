@@ -368,11 +368,46 @@ namespace TileStories.DevTools
             well.Add(new TsText("When", "label"));
             well.Add(new TsText("1500 to 1755", "body"));
             panel.Add(well);
+            page.Add(Section("Bars (AT-66, NB-101): the card bar at rest and each group chosen; the main bar at rest and Explore chosen", GroupBars()));
             page.Add(Section("Hand line (AT-64): bold CTA, normal button, normal panel; a solid panel with a raised well (E6)",
                 Row(Labeled("CTA bold", new TsButton("Start")), Labeled("Normal", new TsButton("Later", "outline"))),
                 Row(Labeled("Glass", new TsButton("Map", "glass")), Labeled("Disc", new TsIconButton("search")), Labeled("Main disc", new TsIconButton("play", "main"))),
                 panel));
             return page;
+        }
+
+        private static readonly (string words, string icon, string family)[] BarGroups =
+            { ("About", "info", "about"), ("Media", "camera", "media"), ("Animate", "animate", "animate"), ("Stories", "bookOpen", "stories"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
+
+        private static VisualElement[] GroupBars()
+        {
+            var col = new List<VisualElement>();
+            for (int chosen = -1; chosen < BarGroups.Length; chosen++)
+            {
+                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+                foreach (var (words, icon, family) in BarGroups)
+                {
+                    string token = "--ts-family-" + family;
+                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = token, ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
+                }
+                col.Add(Bar(items, chosen < 0 ? -1 : chosen + 1, 0, "cg-globals-bar-" + (chosen < 0 ? "rest" : BarGroups[chosen].family)));
+            }
+            foreach (int chosen in new[] { -1, 0 })
+            {
+                var items = new List<TsNavBar.ItemLook>();
+                foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "spark"), ("You", "user") })
+                    items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"), ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });
+                col.Add(Bar(items, chosen, 1, "cg-globals-main-" + (chosen < 0 ? "rest" : "explore")));
+            }
+            return col.ToArray();
+        }
+
+        private static VisualElement Bar(List<TsNavBar.ItemLook> items, int chosen, int lit, string id)
+        {
+            var bar = new TsNavBar { name = id };
+            bar.RegisterCallback<AttachToPanelEvent>(_ => { bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items); bar.Highlight(lit); });
+            bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
+            return El("cg-navbar", bar);
         }
 
         private static PageTopBar Head()
@@ -526,6 +561,7 @@ namespace TileStories.DevTools
                 new TsIconButton("image", "glass") { Role = "media", Label = "Media", Strong = true },
                 new TsIconButton("heart", "glass") { Role = "save", Label = "Save" }));
             onTap.Add(panel);
+            page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",
                 new TsText("Icon button: Normal, CTA, Selected, CTA + Selected", "caption"), IconRow("image", "media", "Media"),
                 new TsText("Icon button, the Guide", "caption"), IconRow("spark", "guide", "Guide"),
@@ -534,6 +570,45 @@ namespace TileStories.DevTools
                 new TsText("Bar: Explore chosen, the ✦ lit", "caption"), MainBar(0, 1),
                 new TsText("Bar: the ✦ chosen (lit and strong)", "caption"), MainBar(1, 1)));
             return page;
+        }
+
+        private static VisualElement[] Board()
+        {
+            VisualElement Line(System.Func<int, VisualElement> part)
+            {
+                var row = Row();
+                for (int k = 0; k < 4; k++) row.Add(Labeled(StateNames[k], part(k)));
+                return row;
+            }
+            return new[]
+            {
+                new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Talk, k >= 2)),
+                new TsText("Icon button", "caption"), Line(k => new TsIconButton("heart", "glass") { Form = ButtonStateRule.FormChecked, Cta = k % 2 == 1, Strong = k >= 2 }),
+                new TsText("Bar item: Normal, CTA, Selected; then CTA + Selected", "caption"), BoardBar(1, 2), BoardBar(0, 0),
+                new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal", "m") { Cta = k % 2 == 1, Selected = k >= 2 }),
+                new TsText("Panel", "caption"), Line(k => k >= 2 ? new TsText("-", "caption") : PanelCell(k == 1)),
+            };
+        }
+
+        private static VisualElement PanelCell(bool cta)
+        {
+            var panel = new TsPanel("solid") { Cta = cta };
+            panel.Add(new TsText("Panel", "body"));
+            return panel;
+        }
+
+        private static VisualElement BoardBar(int lit, int chosen)
+        {
+            var bar = new TsNavBar();
+            const string accent = "--ts-accent";
+            int count = lit == chosen ? 1 : 3;
+            var items = new List<TsNavBar.ItemLook>();
+            for (int i = 0; i < count; i++)
+                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = "info", SelectedIcon = "info", IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
+                    ChosenToken = accent, DiscInkToken = NavBarLookRule.InkOn(accent) });
+            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
+            bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
+            return El("cg-navbar", bar);
         }
 
         // ----- Avatar: the guide's one button (DC-57, DC-64, DC-83), the lit panel and its top row (DC-55, DC-69), the CTA Button kind
@@ -593,7 +668,7 @@ namespace TileStories.DevTools
             var items = new List<TsNavBar.ItemLook>();
             foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
-                    ChosenToken = accent, ChosenWordsToken = "--ts-ink", DiscInkToken = NavBarLookRule.InkOn(accent) });
+                    ChosenToken = accent, DiscInkToken = NavBarLookRule.InkOn(accent) });
             // - the main screen's look: Playful's bar solid (known once the bar sits under its look's root)
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
@@ -656,7 +731,7 @@ namespace TileStories.DevTools
             {
                 string token = colour ?? "--ts-family-" + family;
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, token),
-                    ChosenToken = token, ChosenWordsToken = colour == null ? "--ts-ink" : null, DiscInkToken = NavBarLookRule.InkOn(token) });
+                    ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
             }
             bar.Show(look, items);
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen) bar.Choose(chosen); });

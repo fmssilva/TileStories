@@ -527,7 +527,7 @@ namespace TileStories.AppShell
             Bar.Show(look, items.Select(it => new TsNavBar.ItemLook
             {
                 Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
-                IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, Accent), ChosenToken = Accent, ChosenWordsToken = "--ts-ink",
+                IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, Accent), ChosenToken = Accent,
                 DiscInkToken = NavBarLookRule.InkOn(Accent),
             }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);

@@ -141,7 +141,6 @@ namespace TileStories.Card
             SelectedIcon = item.Icon,
             IconToken = "--ts-ink-2",
             ChosenToken = "--ts-accent",
-            ChosenWordsToken = "--ts-ink",
             DiscInkToken = NavBarLookRule.InkOn("--ts-accent"),
         };
 
@@ -172,7 +171,6 @@ namespace TileStories.Card
                 SelectedIcon = item.SelectedIcon,
                 IconToken = NavBarLookRule.IconToken(NavBarRule.IconColour(Settings), item.ColorToken),
                 ChosenToken = chosen,
-                ChosenWordsToken = selected == CardOptions.NavBarColourGroup ? "--ts-ink" : null,
                 DiscInkToken = selected == CardOptions.NavBarColourInk ? "--ts-surface" : NavBarLookRule.InkOn(chosen),
             };
         }

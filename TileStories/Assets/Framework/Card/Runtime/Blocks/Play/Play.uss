@@ -279,23 +279,8 @@
     flex-direction: column;
 }
 
-.card-poll__option {
-    flex-direction: row;
-    align-items: center;
-    min-height: var(--ts-touch-target);
-    margin: 0 0 var(--ts-space-2) 0;
-    padding: var(--ts-space-3);
-    border-width: var(--ts-choice-border);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-    overflow: hidden;
-}
-
-/* the picked option: the accent border, a tick and "Your choice" -- three signals, the colour is only one */
-.card-poll__option--chosen {
-    border-color: var(--ts-accent);
-}
+/* the picked option: TsListRow's chosen look, a tick and "Your choice" -- three signals, the colour is only one */
+.card-poll__end { flex-direction: row; align-items: center; }
 
 .card-poll__fill {
     display: none;
@@ -304,20 +289,6 @@
     top: 0;
     bottom: 0;
     background-color: var(--ts-result-fill);
-}
-
-.card-poll__words {
-    flex-grow: 1;
-    flex-shrink: 1;
-}
-
-.card-poll__option-text {
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    white-space: normal;
-    -unity-text-align: middle-left;
-    margin: 0;
-    padding: 0;
 }
 
 .card-poll__option--other .card-poll__option-text {

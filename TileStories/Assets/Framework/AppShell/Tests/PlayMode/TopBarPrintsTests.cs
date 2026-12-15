@@ -1,4 +1,4 @@
-// The top bar and the Playful hand line in their clients, per look, for the U-AT3a sheets.
+// The App tab's global elements in their clients, per look, for the U-AT3 sheets.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -165,6 +165,49 @@ namespace TileStories.Tests
             AppScreens.Router.ClosePath();
             SelectionEventBus.Clear();
             yield return Frames(6);
+        }
+
+        private IEnumerator TapGroup(string key, string id)
+        {
+            var bar = Sheet.Slots.Bar;
+            int index = bar.Entries.ToList().FindIndex(e => e.Item.Key == key);
+            if (index < 0) yield break;
+            bar.Tap(index);
+            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.EffectsDone();
+            yield return Frames(8);
+            yield return Print(id);
+        }
+
+        // The bars, the head's chevrons and the Visit blocks' chevrons in the card; the main bar on the AR screen
+        private IEnumerator GlobalShots()
+        {
+            yield return OpenCard(SheetStopRule.Stop.Full);
+            Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+            yield return Frames(8);
+            yield return Print("bar-card-top");
+            yield return TapGroup(BuiltInFamilies.About, "bar-card-about");
+            yield return TapGroup(BuiltInFamilies.Visit, "bar-card-visit");
+            yield return TapGroup(BuiltInFamilies.Media, "bar-card-media");
+            if (Sheet.Takeover.IsOpen) Sheet.Takeover.Close();
+            SelectionEventBus.Clear();
+            yield return Frames(12);
+            yield return Print("bar-main");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_Globals_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("before", "after")] string run)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-AT3a2/" + run;
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return GlobalShots();
+            }
         }
 
         [UnityTest, Explicit("prints")]

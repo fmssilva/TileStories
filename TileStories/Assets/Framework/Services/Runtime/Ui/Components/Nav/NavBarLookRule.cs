@@ -25,6 +25,15 @@ namespace TileStories.Services
             : iconColour == IconGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken
             : "--ts-ink-2";
 
+        public const string GuideLabel = "--ts-guide-label";
+
+        public static string LabelToken(bool chosen, bool lit, string iconToken, string chosenToken, string chosenWordsToken) =>
+            chosen ? chosenWordsToken ?? chosenToken ?? "--ts-accent"
+            : lit ? GuideLabel
+            : iconToken ?? "--ts-ink-2";
+
+        public static bool LabelBold(bool chosen, bool lit) => chosen || lit;
+
         public static string InkOn(string colourToken) =>
             string.IsNullOrEmpty(colourToken) || colourToken == "--ts-accent" ? "--ts-on-accent" : colourToken + "-ink";
     }

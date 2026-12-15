@@ -32,7 +32,7 @@ namespace TileStories.Tests
             Assert.AreEqual(-1, feedback.Voted);
             foreach (var vote in feedback.Votes)
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(vote.Button.worldBound.width, vote.Button.worldBound.height), "a thumb is a tap target >= 44 px");
-            Assert.Greater(feedback.Votes[0].Glyph.worldBound.height, 4f, "the thumb has a drawn glyph");
+            Assert.Greater(feedback.Votes[0].Button.Q<TsIcon>(className: TsButton.Block + "__icon").worldBound.height, 4f, "the thumb has its icon");
             yield return Render("Card_feedback_thumbs_open");
 
             yield return ScrollAndTap(feedback.Votes[0].Button);
@@ -46,10 +46,8 @@ namespace TileStories.Tests
             Assert.AreEqual("thumbs", raised.Variant);
             Assert.AreEqual("up", raised.Value);
             Assert.AreEqual(FeedbackRule.ThumbUp, _harness.State.Vote(entry, CardGalleryDefinitions.QuizBlockKey), "remembered");
-            Assert.IsTrue(feedback.Votes[0].Button.ClassListContains("card-feedback__vote--on"));
-            Assert.IsFalse(feedback.Votes[1].Button.ClassListContains("card-feedback__vote--on"));
-            Assert.IsTrue(feedback.Votes[0].Glyph.Filled, "the thumb given is filled");
-            Assert.IsFalse(feedback.Votes[1].Glyph.Filled, "the other stays an outline");
+            Assert.IsTrue(feedback.Votes[0].Button.Selected, "the thumb given wears the kit's Selected face");
+            Assert.IsFalse(feedback.Votes[1].Button.Selected, "the other stays Normal");
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual("Thank you for your feedback", feedback.Thanks.text);
             yield return Render("Card_feedback_thumbs_voted");
@@ -62,7 +60,7 @@ namespace TileStories.Tests
             // - closed and opened again: shown as given, and no new event
             yield return ShowBlock(entry, v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual(FeedbackRule.ThumbUp, feedback.Voted, "remembered across a rebind");
-            Assert.IsTrue(feedback.Votes[0].Button.ClassListContains("card-feedback__vote--on"));
+            Assert.IsTrue(feedback.Votes[0].Button.Selected);
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual(1, events.Raised.Count, "showing a remembered vote reports nothing");
 
@@ -90,10 +88,8 @@ namespace TileStories.Tests
 
             yield return ScrollAndTap(feedback.Votes[3].Button);
             Assert.AreEqual(4, feedback.Voted);
-            CollectionAssert.AreEqual(new[] { true, true, true, true, false }, feedback.Votes.Select(v => v.Button.ClassListContains("card-feedback__vote--on")).ToList(),
-                "the stars up to the vote are filled");
             CollectionAssert.AreEqual(new[] { true, true, true, true, false }, feedback.Votes.Select(v => v.Glyph.Filled).ToList(),
-                "filled is a property of the drawn star, not only of the button's class");
+                "the stars up to the vote are filled: a property of the drawn star");
             // - a real render, in BOTH modes (_3.3 P4.4b): the centre of a filled star is the star's colour, the centre of an outlined one is
             //   the card behind it -- read at the star's own centre (CardIcons.StarCentre), one pixel; both marks >= 3:1 on that ground
             var on = feedback.Votes[0].Glyph;
