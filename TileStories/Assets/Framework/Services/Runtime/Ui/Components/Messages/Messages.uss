@@ -213,6 +213,15 @@
 .ts-progress__count { flex-shrink: 0; margin-left: var(--ts-space-3); font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink-2); padding: 0; }
 .ts-progress__count--none { display: none; }
 .ts-motion-reduced .ts-progress__fill { transition-duration: 0s; }
+.ts-progress--thin > .ts-progress__track { height: var(--ts-segment-height); }
+.ts-progress--thin .ts-progress__fill {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-duration: 0s;
+}
+.ts-progress--thin > .ts-progress__count { display: none; }
 
 /* ----- Reconstruction label: the dark glass tag on a picture, full, icon alone or compact; Playful its hand pill ----- */
 .ts-recon {

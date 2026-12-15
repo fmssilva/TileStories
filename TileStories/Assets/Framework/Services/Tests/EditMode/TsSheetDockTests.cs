@@ -186,5 +186,23 @@ namespace TileStories.Editor.Tests
             row.Trailing = new TsIcon("chev");
             Assert.IsFalse(row.Trailing.ClassListContains(TsListRow.EndDiscClass));
         }
+
+        [Test]
+        public void ARowsProgress_IsTheKitBar_Thin_ItsValueTheShare()
+        {
+            var row = new TsListRow("The procession") { Progress = 0.4f };
+            var bar = row.Q<TsProgress>("progress");
+            Assert.IsNotNull(bar, "the playing row's line is a kit TsProgress");
+            Assert.IsTrue(bar.Thin && bar.ClassListContains(TsProgress.Block + "--thin"), "thin: on the segment height, no ease, no count");
+            Assert.AreEqual("bar", bar.Shape);
+            Assert.IsTrue(bar.ClassListContains("ts-row__progress"), "placed under the words by the row");
+            Assert.AreEqual(0.4f, row.Progress, 1e-5f);
+            row.Progress = 1.5f;
+            Assert.AreEqual(1f, row.Progress, 1e-5f, "never past the end");
+            Assert.AreSame(bar, row.Q<TsProgress>("progress"), "one bar, updated in place");
+            row.Progress = -1f;
+            Assert.IsNull(row.Q<TsProgress>("progress"));
+            Assert.AreEqual(-1f, row.Progress);
+        }
     }
 }

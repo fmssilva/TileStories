@@ -52,6 +52,9 @@ namespace TileStories.Services
         }
 
         public string Shape => _shape;
+
+        [UxmlAttribute]
+        public bool Thin { get => ClassListContains(Block + "--thin"); set => EnableInClassList(Block + "--thin", value); }
         public float Value { get => _value; set { _value = Mathf.Clamp01(value); Show(); } }
         public int Current => _n;
         public int Total => _m;

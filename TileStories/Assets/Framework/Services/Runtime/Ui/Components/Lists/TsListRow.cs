@@ -19,7 +19,7 @@ namespace TileStories.Services
         private VisualElement _picture;
         private VisualElement _trailing;
         private Label _about;
-        private VisualElement _progress;
+        private TsProgress _progress;
 
         public TsListRow() : this("") { }
 
@@ -104,20 +104,17 @@ namespace TileStories.Services
         [UxmlAttribute]
         public float Progress
         {
-            get => _progress == null ? -1f : _progress[0].style.width.value.value / 100f;
+            get => _progress == null ? -1f : _progress.Value;
             set
             {
                 if (value < 0f) { _progress?.RemoveFromHierarchy(); _progress = null; return; }
                 if (_progress == null)
                 {
-                    _progress = new VisualElement { name = "progress", pickingMode = PickingMode.Ignore };
+                    _progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
                     _progress.AddToClassList(Block + "__progress");
-                    var fill = new VisualElement { pickingMode = PickingMode.Ignore };
-                    fill.AddToClassList(Block + "__progress-fill");
-                    _progress.Add(fill);
                     _text.Add(_progress);
                 }
-                _progress[0].style.width = Length.Percent(System.Math.Min(1f, value) * 100f);
+                _progress.Value = value;
             }
         }
 
