@@ -74,3 +74,8 @@ Tokens a Unity round decided before the Lab. Source: `ThemeTableImport.UnityAhea
 | `--ts-on-wall-mark` (colour; mode, UnityAdds) | U-AT5 study input: the words on the wall's gold (CelebrateEffect's «In place» chip): 9:1 in every look (gold-ink on gold was 1:1 in the dark looks) | light and dark `#2A1800` |
 | `--ts-icon-stroke-scale` (number; Balloons dark) | AT-122 Playful dark draws icons and button glyphs at 0.8 of the look's stroke (3 -> 2.4): the dev's «ink blot» (A3) | Balloons dark `0.8` (other looks: none, 1) |
 | Balloons display face (style `displayFont`, `ThemeTableImport.UnityDisplayFaces`) | AT-122 Playful titles one step lighter: Fredoka Medium 500, not the Lab's SemiBold 600 (M14, A15) | `fredoka_medium` |
+| `--ts-press-opacity` / `--ts-gone-dot` (number, shared) | AT-125 the pressed button's opacity and the gone dot's, were literals in Buttons.uss | `0.92` / `0.15` |
+| `--ts-demo-ring` / `--ts-demo-veil` / `--ts-demo-trail` / `--ts-demo-ripple-edge` / `--ts-demo-edge` (number, shared) | AT-125 the demo hand's shares, were literals in TsDemoHand / DemoHandRule | `0.55` / `0.5` / `0.8` / `0.6` / `1.3` |
+| `--ts-subrow-arc-fade` (number, shared) | AT-126 how far the Sub-row arc fades towards its tips (edge option arc / arc-relief) | `1` |
+| `--ts-button-glass` / `--ts-button-glass-edge` (colour, role) | AT-127 the glass button's own face and edge | role `--ts-glass-bar` / `--ts-app-glass-edge` |
+| `--ts-chevron-stroke-bold` / `--ts-chevron-light-face` / `--ts-chevron-light-alpha` (Page/PageTokens.uss, kit sheet) | AT-128 the chevron look option bold / bold-light | `2.6` (Playful `3.2`) / `var(--ts-glass-over)` / `0.75` |

@@ -120,3 +120,29 @@
 .cg-tl-scroll { flex-grow: 1; }
 .cg-tl-tiles { flex-direction: row; }
 .cg-tl-tile { flex-grow: 1; flex-basis: 0; height: var(--ts-thumb-size); margin: 0 var(--ts-space-1); background-color: var(--ts-surface-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-demo { flex-grow: 1; overflow: hidden; }
+.cg-demo__col { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; padding: var(--ts-space-2) var(--ts-space-3) var(--ts-space-3) var(--ts-space-3); }
+.cg-demo__col > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-demo__col > .cg-demo__grow { flex-grow: 1; flex-shrink: 1; margin-bottom: 0; }
+.cg-demo__band { margin-bottom: var(--ts-space-2); }
+.cg-demo__grow { flex-grow: 1; }
+.cg-demo__panel { padding: var(--ts-space-3); }
+.cg-demo__panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-demo__sub { padding: var(--ts-space-2) var(--ts-space-3); }
+.cg-demo__line { flex-direction: row; align-items: center; }
+.cg-demo__line > * { margin-right: var(--ts-space-2); }
+.cg-demo__actions { flex-direction: row; justify-content: space-around; }
+.cg-demo__picture { height: var(--ts-media-height); }
+.cg-demo__point { position: absolute; left: 18%; top: 30%; }
+.cg-demo__point--two { left: 74%; top: 18%; }
+.cg-demo__corner { position: absolute; right: var(--ts-space-2); top: var(--ts-space-2); }
+.cg-demo__guide { padding: var(--ts-space-3); }
+.cg-demo__guide > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-demo__col > .cg-demo__dock-host { flex-grow: 1; flex-shrink: 1; }
+.cg-demo__filters { padding: var(--ts-space-2); margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-demo__filters > * { flex-shrink: 0; }
+.ts-sheet__body > .cg-demo__picture { flex-shrink: 0; }
+.cg-demo__hint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.cg-demo__hero { padding: var(--ts-space-3); }
+.cg-demo__foot { position: absolute; left: var(--ts-space-3); right: var(--ts-space-3); bottom: var(--ts-space-3); }
+.cg-demo__nav { margin-bottom: 0; }

@@ -21,6 +21,16 @@ namespace TileStories.Services
             style.width = DemoHandRule.RingSize;
             style.height = DemoHandRule.RingSize;
             Put(Vector2.zero, 0f);
+            RegisterCallback<CustomStyleResolvedEvent>(_ => ReadShare());
+            RegisterCallback<AttachToPanelEvent>(_ => ReadShare());
+        }
+
+        public float Share { get; private set; } = DemoHandRule.RingOpacity;
+
+        private void ReadShare()
+        {
+            Share = ThemeController.TryResolverFor(this, out var theme) && theme.TryNumber(DemoHandRule.RingToken, out float a) ? a : DemoHandRule.RingOpacity;
+            Put(Centre, Opacity);
         }
 
         public void Put(Vector2 centre, float opacity)
@@ -29,7 +39,7 @@ namespace TileStories.Services
             Opacity = Mathf.Clamp01(opacity);
             style.left = centre.x - DemoHandRule.RingSize / 2f;
             style.top = centre.y - DemoHandRule.RingSize / 2f;
-            style.opacity = Opacity * DemoHandRule.RingOpacity;
+            style.opacity = Opacity * Share;
             style.display = Opacity > 0f ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }

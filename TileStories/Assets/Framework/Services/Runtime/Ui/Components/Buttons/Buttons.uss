@@ -43,7 +43,7 @@
 }
 
 .ts-btn--tonal { background-color: var(--ts-tonal); }
-.ts-btn--glass { background-color: var(--ts-glass-bar); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); }
+.ts-btn--glass { background-color: var(--ts-button-glass); border-width: var(--ts-line-width); border-color: var(--ts-button-glass-edge); }
 .ts-btn--outline { background-color: var(--ts-surface-2); border-width: var(--ts-line-width); border-color: var(--ts-line); }
 .ts-btn--outline-bold { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
 .ts-btn--text, .ts-btn--soft { min-width: 0; padding: 0 var(--ts-space-2); background-color: var(--ts-clear); }
@@ -68,7 +68,7 @@
 .ts-btn--full.ts-btn--l { min-height: var(--ts-button-height-l); }
 
 /* the press itself is the style's press role (UiEffects.Press: Glass dim and shrink, Balloons lip down); .ts--pressed = its held pose, for the kit's state rows */
-.ts-btn.ts--pressed { scale: 0.95 0.95; opacity: 0.92; }
+.ts-btn.ts--pressed { scale: 0.95 0.95; opacity: var(--ts-press-opacity); }
 .ts-btn:disabled { opacity: var(--ts-alpha-faint); scale: 1 1; }
 
 /* over a picture: the hero's dark glass and light words; the one loud action white-filled (the accent fails on a photo's worst pixel) */
@@ -119,7 +119,7 @@
 .ts-style-balloons .ts-btn--main > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--main > .ts-frame, .ts-style-balloons .ts-btn--cta > .ts-frame, .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; }
 .ts-style-balloons .ts-btn--main > .ts-btn__words, .ts-style-balloons .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-glass-bar); }
+.ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-button-glass); }
 .ts-style-balloons .ts-btn--outline > .ts-frame, .ts-style-balloons .ts-btn--outline-bold > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn--positive > .ts-frame { --hand-face: var(--ts-positive); }
 .ts-style-balloons .ts-btn--positive > .ts-btn__words, .ts-style-balloons .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
@@ -181,8 +181,8 @@
     border-bottom-left-radius: var(--ts-radius-round);
     border-bottom-right-radius: var(--ts-radius-round);
     border-width: var(--ts-line-width);
-    border-color: var(--ts-app-glass-edge);
-    background-color: var(--ts-glass-bar);
+    border-color: var(--ts-button-glass-edge);
+    background-color: var(--ts-button-glass);
     transition-property: scale, translate, background-color;
     transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration);
 }
@@ -198,7 +198,7 @@
 /* plain (MD-628, the Lab's P3.4a2): the glyph on its panel with no disc ground */
 .ts-ibtn--plain > .ts-ibtn__disc, .ts-ibtn--plain.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
-.ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: 0.92; }
+.ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: var(--ts-press-opacity); }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
 /* the status dot (TsStatusDot) on the disc's top trailing corner, its ring the glass's colour; the open state: lifted, the accent's ring */
 .ts-ibtn__dot {
@@ -230,7 +230,7 @@
 .ts-ibtn__dot-mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
 .ts-ibtn__dot--ok.ts-ibtn__dot--beat { scale: 1.22 1.22; }
 .ts-ibtn__dot--look.ts-ibtn__dot--beat { rotate: 180deg; }
-.ts-ibtn__dot--gone.ts-ibtn__dot--beat { opacity: 0.15; }
+.ts-ibtn__dot--gone.ts-ibtn__dot--beat { opacity: var(--ts-gone-dot); }
 /* the App tab's states (AT-25; ButtonStates): Selected = the strong face, CTA = lit gold (TsHalo), a touch bigger and raised */
 .ts-ibtn--strong > .ts-ibtn__disc { background-color: var(--ts-accent); border-color: var(--ts-clear); }
 .ts-ibtn--strong > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
@@ -241,7 +241,7 @@
 .ts-style-balloons .ts-ibtn__disc > .ts-frame {
     display: flex;
     --hand: "circle";
-    --hand-face: var(--ts-glass-bar);
+    --hand-face: var(--ts-button-glass);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);

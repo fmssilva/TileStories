@@ -40,6 +40,7 @@
     transition-duration: var(--ts-duration);
 }
 .ts-page-bar__title--out { opacity: 0; }
+.ts-page-bar--title-medium .ts-page-bar__title { -unity-font-style: normal; }
 .ts-page-bar__head--path-only > .ts-page-bar__title { position: absolute; }
 .ts-page-bar--capsule {
     height: auto;
@@ -100,6 +101,11 @@
 .ts-chevron { align-items: center; justify-content: center; }
 .ts-chevron--secondary .ts-ibtn__disc { border-width: 0; }
 .ts-chevron--secondary .ts-ibtn__disc > .ts-frame, .ts-chevron--secondary .ts-ibtn__disc > .ts-volume, .ts-chevron--secondary .ts-ibtn__disc > .ts-ring { display: none; }
+.ts-chevron--look-bold .ts-icon, .ts-chevron--look-bold-light .ts-icon { --icon-stroke: var(--ts-chevron-stroke-bold); }
+.ts-chevron--look-bold-light { --ts-chevron-face: var(--ts-chevron-light-face); --ts-chevron-secondary-alpha: var(--ts-chevron-light-alpha); }
+.ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-chevron-light-face); border-color: var(--ts-glass-over-edge); }
+.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
+.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-chevron-light-face); }
 
 /* ----- Point marker (MD-405): the numbered disc in the accent with its white ring, the link badge, the chosen ring, in a 44 pt target ----- */
 .ts-pointmarker {

@@ -39,6 +39,10 @@ namespace TileStories.Services
         public static readonly string[] PeriodLooks = { "raised", "glow_underline", "outline" };
         public static string AppWellLook { get; private set; } = "raised";
         public static string AppPeriodLook { get; private set; } = "raised";
+        public const string EdgeOption = "edge";
+        public static readonly string[] EdgeLooks = { "rule", "arc", "arc-relief" };
+        public static string AppEdgeLook { get; private set; } = "rule";
+        private string _edgeLook = "";
 
         private string _wellLook = "", _periodLook = "";
         private readonly VisualElement _periods = Part("periods");
@@ -85,6 +89,9 @@ namespace TileStories.Services
             Paper = new ScrollPaper();
             _row.Add(Paper);
             _row.Add(Rule);
+            Arc = new SubRowArc();
+            _row.Add(Arc);
+            TsParts.Volume(_row);
             // - one line that never wraps: past the row's width it slides (OT-47)
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
@@ -115,6 +122,7 @@ namespace TileStories.Services
 
         public VisualElement Tab { get; }
         public VisualElement Rule { get; }
+        public SubRowArc Arc { get; }
         public VisualElement SecondRow => _row;
         public ScrollPaper Paper { get; }
         public ScrollView Slide { get; }
@@ -145,6 +153,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string PeriodLook { get => _periodLook; set { _periodLook = Array.IndexOf(PeriodLooks, value) >= 0 ? value : ""; ShowLooks(); } }
         public string ShownWellLook => _wellLook != "" ? _wellLook : AppWellLook;
         public string ShownPeriodLook => _periodLook != "" ? _periodLook : AppPeriodLook;
+        [UxmlAttribute] public string EdgeLook { get => _edgeLook; set { _edgeLook = Array.IndexOf(EdgeLooks, value) >= 0 ? value : ""; ShowLooks(); } }
+        public string ShownEdgeLook => _edgeLook != "" ? _edgeLook : AppEdgeLook;
 
         public VisualElement Periods => _periods;
         public IReadOnlyList<Button> PeriodKeys => _periodKeys;
@@ -254,6 +264,7 @@ namespace TileStories.Services
 
         public static void UseWellLook(string look) => AppWellLook = Array.IndexOf(WellLooks, look) >= 0 ? look : WellLooks[0];
         public static void UsePeriodLook(string look) => AppPeriodLook = Array.IndexOf(PeriodLooks, look) >= 0 ? look : PeriodLooks[0];
+        public static void UseEdgeLook(string look) => AppEdgeLook = Array.IndexOf(EdgeLooks, look) >= 0 ? look : EdgeLooks[0];
 
         public TsButton AddButton(string words, string icon = "", string role = "")
         {
@@ -302,6 +313,7 @@ namespace TileStories.Services
             AppLines = LinesValues[0];
             AppWellLook = WellLooks[0];
             AppPeriodLook = PeriodLooks[0];
+            AppEdgeLook = EdgeLooks[0];
         }
 
         private void Toggle(int index)
@@ -351,6 +363,7 @@ namespace TileStories.Services
         {
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
+            TsParts.Option(this, Block, EdgeOption, EdgeLooks, ShownEdgeLook);
         }
 
         private void ShowPeriods()

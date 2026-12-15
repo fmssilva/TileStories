@@ -57,6 +57,7 @@ namespace TileStories.Services
         private float _pillT;
         // - the look's tokens (ReadColours: once the layer is styled)
         private Color _hand, _edge, _line, _shadow;
+        private float _veilShare = DemoHandRule.VeilShare, _trailShare = DemoHandRule.TrailShare, _rippleEdge = DemoHandRule.RippleEdgeShare, _edgeShare = DemoHandRule.EdgeShare;
 
         public TsDemoHand()
         {
@@ -186,7 +187,7 @@ namespace TileStories.Services
         {
             PathLabel.text = label ?? "";
             PathLabel.style.opacity = opacity;
-            Veil.style.opacity = opacity * 0.5f;
+            Veil.style.opacity = opacity * _veilShare;
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -218,6 +219,10 @@ namespace TileStories.Services
             if (theme.TryColour("--ts-chrome-glass-hero", out var edge)) _edge = edge;
             if (theme.TryColour("--ts-chrome-line-hero", out var line)) _line = line;
             if (theme.TryColour("--ts-glass-shadow", out var shadow)) _shadow = shadow;
+            _veilShare = theme.TryNumber(DemoHandRule.VeilToken, out float v) ? v : DemoHandRule.VeilShare;
+            _trailShare = theme.TryNumber(DemoHandRule.TrailToken, out float t) ? t : DemoHandRule.TrailShare;
+            _rippleEdge = theme.TryNumber(DemoHandRule.RippleEdgeToken, out float r) ? r : DemoHandRule.RippleEdgeShare;
+            _edgeShare = theme.TryNumber(DemoHandRule.EdgeToken, out float e) ? e : DemoHandRule.EdgeShare;
             MarkDirtyRepaint();
         }
 
@@ -230,7 +235,7 @@ namespace TileStories.Services
             {
                 p.lineCap = LineCap.Round;
                 p.lineWidth = 6f;
-                p.strokeColor = A(_line, _trailOpacity * 0.8f);
+                p.strokeColor = A(_line, _trailOpacity * _trailShare);
                 p.BeginPath();
                 p.MoveTo(_trailFrom);
                 p.LineTo(_trailTo);
@@ -244,7 +249,7 @@ namespace TileStories.Services
                 p.Arc(_ripple, r, 0f, 360f);
                 p.Fill();
                 p.lineWidth = 2f;
-                p.strokeColor = A(_edge, o * 0.6f);
+                p.strokeColor = A(_edge, o * _rippleEdge);
                 p.BeginPath();
                 p.Arc(_ripple, r, 0f, 360f);
                 p.Stroke();
@@ -276,7 +281,7 @@ namespace TileStories.Services
             if (HandShown)
             {
                 DrawFinger(p, Tip + new Vector2(0f, 3f), A(_shadow, HandOpacity / DemoHandRule.MaxOpacity), null, 0f);
-                DrawFinger(p, Tip, A(_hand, HandOpacity), A(_edge, Mathf.Min(1f, HandOpacity * 1.3f)), 1.8f);
+                DrawFinger(p, Tip, A(_hand, HandOpacity), A(_edge, Mathf.Min(1f, HandOpacity * _edgeShare)), 1.8f);
             }
         }
 

@@ -36,4 +36,8 @@
     --ts-chevron-face: var(--ts-glass-bar);
     --ts-chevron-secondary-alpha: 0.4;
     --ts-chevron-breath: 1.6;
+    --ts-chevron-stroke-bold: 2.6;
+    --ts-chevron-light-face: var(--ts-glass-over);
+    --ts-chevron-light-alpha: 0.75;
 }
+.ts-style-balloons .ts-chevron { --ts-chevron-stroke-bold: 3.2; }

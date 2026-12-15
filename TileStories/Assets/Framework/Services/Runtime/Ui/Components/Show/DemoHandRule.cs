@@ -28,6 +28,8 @@ namespace TileStories.Services
         public const float EdgeMargin = 4f, EdgeCost = 40f, OrderCost = 0.5f, TurnShare = 0.6f, MaxTurn = 45f;
         // The drag form (MD-156, the Best of's 3D and 360 tiles): a 40 pt ring drags for 3 s, then fades in the lift's time (MD-685: 0.55, measured on m10_b_motion)
         public const float RingSize = 40f, DragS = 3f, RingOpacity = 0.55f;
+        public const float VeilShare = 0.5f, TrailShare = 0.8f, RippleEdgeShare = 0.6f, EdgeShare = 1.3f;
+        public const string RingToken = "--ts-demo-ring", VeilToken = "--ts-demo-veil", TrailToken = "--ts-demo-trail", RippleEdgeToken = "--ts-demo-ripple-edge", EdgeToken = "--ts-demo-edge";
 
         // The start angles tried, in order (degrees, 0 = right, 90 = below): below right first
         public static readonly IReadOnlyList<float> Angles = new[] { 55f, 125f, 25f, 155f, 90f, -35f, -145f, 0f, 180f, -90f };

@@ -57,6 +57,11 @@ namespace TileStories.Services
 
         public int BuildCount { get; private set; }
         public HandSpec Spec { get; private set; }
+        public const float CometTailShare = 0.22f;
+        private float _cometAt = -1f;
+        private Vector2 _shift;
+        public TsComet Comet { get; private set; }
+        public float CometAt { get => _cometAt; set { _cometAt = value; FeedComet(); } }
 
         public TsRoughFrame()
         {
@@ -126,13 +131,39 @@ namespace TileStories.Services
             if (key == _key) return;
             _key = key;
             Spec = spec;
+            _shift = shift;
             _geo = spec == null ? null : HandShapeRule.Build(spec);
+            FeedComet();
             if (_geo != null)
             {
                 BuildCount++;
                 foreach (var poly in _geo.Polys) for (int i = 0; i < poly.Points.Length; i++) poly.Points[i] += shift;
             }
             MarkDirtyRepaint();
+        }
+
+        private void FeedComet()
+        {
+            if (_cometAt < 0f || Spec == null)
+            {
+                Comet?.RemoveFromHierarchy();
+                Comet = null;
+                return;
+            }
+            if (Comet == null) Add(Comet = new TsComet { name = "hand-comet" });
+            Comet.Clear();
+            var line = HandShapeRule.Centre(Spec);
+            Comet.Length = (float)line.Per * CometTailShare;
+            float head = Mathf.Repeat(_cometAt, 1f), tail = head - CometTailShare;
+            var along = new System.Collections.Generic.List<(float u, Vector2 p)>();
+            foreach (var c in line.C)
+            {
+                float u = (float)c[4];
+                if (u > head) u -= 1f;
+                if (u >= tail) along.Add((u, new Vector2((float)c[0], (float)c[1]) + _shift));
+            }
+            along.Sort((x, y) => x.u.CompareTo(y.u));
+            foreach (var (_, p) in along) Comet.Add(p);
         }
 
         private HandSpec BuildSpec(out Vector2 shift)

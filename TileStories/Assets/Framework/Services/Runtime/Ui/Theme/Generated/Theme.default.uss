@@ -79,6 +79,10 @@
     --ts-scroll-ink: rgb(62, 37, 12);
     --ts-scroll-ink-edge: rgba(62, 37, 12, 0.55);
     --ts-scroll-close-ink: rgba(255, 236, 200, 0.9);
+    /* AT-127 the glass button's and icon disc's face (A6): the bar glass until the study's pick */
+    --ts-button-glass: var(--ts-glass-bar);
+    /* AT-127 the glass button's edge: the app glass edge until the study's pick */
+    --ts-button-glass-edge: var(--ts-app-glass-edge);
     --ts-line-width: 1px;
     /* Type */
     --ts-size-body: 16px;
@@ -218,6 +222,22 @@
     --ts-alpha-faint: 0.55;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
     --ts-topbar-veil: 0.38;
+    /* AT-125 the pressed button's and disc's opacity (Buttons.uss, was a literal) */
+    --ts-press-opacity: 0.92;
+    /* AT-125 the gone status dot's beat opacity (Buttons.uss, was a literal) */
+    --ts-gone-dot: 0.15;
+    /* AT-125 (MD-685) the Demo hand's drag ring at most this opaque; U-AT5 study M5 */
+    --ts-demo-ring: 0.55;
+    /* AT-125 the Demo hand's veil at most this share of its fade (TsDemoHand, was a literal) */
+    --ts-demo-veil: 0.5;
+    /* AT-125 the Demo hand's trail share (TsDemoHand, was a literal) */
+    --ts-demo-trail: 0.8;
+    /* AT-125 the press ripple's edge share (TsDemoHand, was a literal) */
+    --ts-demo-ripple-edge: 0.6;
+    /* AT-125 the finger's edge share of the hand's opacity (TsDemoHand, was a literal) */
+    --ts-demo-edge: 1.3;
+    /* AT-126 the Sub-row arc line's fade along its corner arc (1: to clear); U-AT5 study A16 */
+    --ts-subrow-arc-fade: 1;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -680,6 +700,8 @@
     --ts-scroll-ink: rgb(62, 37, 12);
     --ts-scroll-ink-edge: rgba(62, 37, 12, 0.55);
     --ts-scroll-close-ink: rgba(255, 236, 200, 0.9);
+    --ts-button-glass: var(--ts-glass-bar);
+    --ts-button-glass-edge: var(--ts-app-glass-edge);
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
@@ -802,6 +824,14 @@
     --ts-spring-damping: 0.9;
     --ts-alpha-faint: 0.55;
     --ts-topbar-veil: 0.38;
+    --ts-press-opacity: 0.92;
+    --ts-gone-dot: 0.15;
+    --ts-demo-ring: 0.55;
+    --ts-demo-veil: 0.5;
+    --ts-demo-trail: 0.8;
+    --ts-demo-ripple-edge: 0.6;
+    --ts-demo-edge: 1.3;
+    --ts-subrow-arc-fade: 1;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;

@@ -106,6 +106,18 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-button-glass
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-glass-bar
+      state: 0
+      note: 'AT-127 the glass button''s and icon disc''s face (A6): the bar glass
+        until the study''s pick'
+    - name: --ts-button-glass-edge
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-app-glass-edge
+      state: 0
+      note: 'AT-127 the glass button''s edge: the app glass edge until the study''s
+        pick'
     lengths:
     - name: --ts-line-width
       value:
@@ -954,6 +966,50 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+    - name: --ts-press-opacity
+      value: 0.92
+      role: 
+      state: 0
+      note: AT-125 the pressed button's and disc's opacity (Buttons.uss, was a literal)
+    - name: --ts-gone-dot
+      value: 0.15
+      role: 
+      state: 0
+      note: AT-125 the gone status dot's beat opacity (Buttons.uss, was a literal)
+    - name: --ts-demo-ring
+      value: 0.55
+      role: 
+      state: 0
+      note: AT-125 (MD-685) the Demo hand's drag ring at most this opaque; U-AT5
+        study M5
+    - name: --ts-demo-veil
+      value: 0.5
+      role: 
+      state: 0
+      note: AT-125 the Demo hand's veil at most this share of its fade (TsDemoHand,
+        was a literal)
+    - name: --ts-demo-trail
+      value: 0.8
+      role: 
+      state: 0
+      note: AT-125 the Demo hand's trail share (TsDemoHand, was a literal)
+    - name: --ts-demo-ripple-edge
+      value: 0.6
+      role: 
+      state: 0
+      note: AT-125 the press ripple's edge share (TsDemoHand, was a literal)
+    - name: --ts-demo-edge
+      value: 1.3
+      role: 
+      state: 0
+      note: AT-125 the finger's edge share of the hand's opacity (TsDemoHand, was
+        a literal)
+    - name: --ts-subrow-arc-fade
+      value: 1
+      role: 
+      state: 0
+      note: 'AT-126 the Sub-row arc line''s fade along its corner arc (1: to clear);
+        U-AT5 study A16'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -2743,7 +2799,9 @@ MonoBehaviour:
         value: {r: 0.16470589, g: 0.09411765, b: 0, a: 1}
         role: 
         state: 0
-        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): the words on the wall''s gold (the In place chip), 9:1 in every look; gold on gold was 1:1 in the dark looks'
+        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+          the words on the wall''s gold (the In place chip), 9:1 in every look; gold
+          on gold was 1:1 in the dark looks'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.8}
         role: 
@@ -4232,7 +4290,9 @@ MonoBehaviour:
         value: {r: 0.16470589, g: 0.09411765, b: 0, a: 1}
         role: 
         state: 0
-        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): the words on the wall''s gold (the In place chip), 9:1 in every look; gold on gold was 1:1 in the dark looks'
+        note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+          the words on the wall''s gold (the In place chip), 9:1 in every look; gold
+          on gold was 1:1 in the dark looks'
       - name: --ts-live-light-1
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.22}
         role: 
@@ -8630,17 +8690,20 @@ MonoBehaviour:
         value: 1.4
         role: 
         state: 3
-        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever the wobble pick; neat smooths the line only'
+        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever
+          the wobble pick; neat smooths the line only'
       - name: --ts-tilt-picture
         value: 1.6
         role: 
         state: 3
-        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever the wobble pick; neat smooths the line only'
+        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever
+          the wobble pick; neat smooths the line only'
       - name: --ts-tilt-badge
         value: 2.1
         role: 
         state: 3
-        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever the wobble pick; neat smooths the line only'
+        note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever
+          the wobble pick; neat smooths the line only'
       durations: []
       easings: []
       fontStyles: []
@@ -9022,25 +9085,29 @@ MonoBehaviour:
           note: 'AT-115 (U-AT4): Playful''s chip face with no hand line (AT-67),
             measured on at2_contour_rec (light #F2E9E1)'
         - name: --ts-ink-3
-          value: {r: 0.29019608, g: 0.27058824, b: 0.43921569, a: 1}
+          value: {r: 0.2901961, g: 0.27058825, b: 0.4392157, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own tertiary ink on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own tertiary ink on navy, not Premium''s warm one'
         - name: --ts-line
-          value: {r: 0.40392157, g: 0.39607843, b: 0.54117647, a: 1}
+          value: {r: 0.40392157, g: 0.39607844, b: 0.5411765, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own line on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own line on navy, not Premium''s warm one'
         - name: --ts-veil
-          value: {r: 0.10588235, g: 0.078431373, b: 0.2745098, a: 0.98}
+          value: {r: 0.10588235, g: 0.078431375, b: 0.2745098, a: 0.98}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own veil on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own veil on navy, not Premium''s warm one'
         - name: --ts-accent-shine
-          value: {r: 0.98431373, g: 0.88235294, b: 0.62745098, a: 1}
+          value: {r: 0.9843137, g: 0.88235295, b: 0.627451, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own accent shine, a light marigold, not Premium''s blue'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own accent shine, a light marigold, not Premium''s blue'
         - name: --ts-navbar-main-chosen-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-glass-grey-50
@@ -9510,25 +9577,30 @@ MonoBehaviour:
           note: 'AT-115 (U-AT4): Playful''s chip face with no hand line (AT-67),
             measured on at2_contour_rec (dark #3B4279)'
         - name: --ts-ink-3
-          value: {r: 0.78823529, g: 0.77254902, b: 0.90196078, a: 1}
+          value: {r: 0.7882353, g: 0.77254903, b: 0.9019608, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own tertiary ink (7:1 on the panel) on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own tertiary ink (7:1 on the panel) on navy, not Premium''s
+            warm one'
         - name: --ts-line
-          value: {r: 0.56078431, g: 0.55294118, b: 0.72156863, a: 1}
+          value: {r: 0.5607843, g: 0.5529412, b: 0.72156864, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own line on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own line on navy, not Premium''s warm one'
         - name: --ts-veil
-          value: {r: 0.054901961, g: 0.070588235, b: 0.21176471, a: 0.98}
+          value: {r: 0.05490196, g: 0.07058824, b: 0.21176471, a: 0.98}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own veil on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own veil on navy, not Premium''s warm one'
         - name: --ts-chrome-glass-hero
-          value: {r: 0.094117647, g: 0.1254902, b: 0.31372549, a: 1}
+          value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 1}
           role: 
           state: 3
-          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets): Playful''s own ink plate (not black) on navy, not Premium''s warm one'
+          note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
+            Playful''s own ink plate (not black) on navy, not Premium''s warm one'
         - name: --ts-navbar-main-chosen-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-on-accent
@@ -9588,7 +9660,9 @@ MonoBehaviour:
           value: 0.8
           role: 
           state: 3
-          note: 'AT-122 (Arq 15 dez, provisional): Playful dark draws its icons and button glyphs at 0.8 of the look''s stroke (3 -> 2.4): light lines on navy read heavier (the dev''s ink blot)'
+          note: 'AT-122 (Arq 15 dez, provisional): Playful dark draws its icons and
+            button glyphs at 0.8 of the look''s stroke (3 -> 2.4): light lines on
+            navy read heavier (the dev''s ink blot)'
         - name: --ts-glow-ring-a
           value: 0.75
           role: 

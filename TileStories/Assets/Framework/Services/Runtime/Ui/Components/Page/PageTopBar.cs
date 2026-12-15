@@ -16,6 +16,11 @@ namespace TileStories.Services
     {
         public const string RootClass = "ts-page-bar";
         private const string DisplayClass = "ts-el--display";
+        public const string TitleOption = "title";
+        public static readonly string[] TitleWeights = { "bold", "medium" };
+        public static string AppTitleWeight { get; private set; } = "bold";
+        public static void UseTitleWeight(string weight) => AppTitleWeight = Array.IndexOf(TitleWeights, weight) >= 0 ? weight : TitleWeights[0];
+        public static void ResetStaticState() => AppTitleWeight = TitleWeights[0];
 
         public TsIconButton Close { get; }
         public TsIconButton Where { get; }
@@ -36,6 +41,7 @@ namespace TileStories.Services
         {
             name = "ts-page-bar";
             AddToClassList(RootClass);
+            TsParts.Option(this, RootClass, TitleOption, TitleWeights, AppTitleWeight);
             Add(TsParts.Frame());
             Close = Round("ts-page-close", "close", onClose);
             Func<bool> wasHeld = () => false;

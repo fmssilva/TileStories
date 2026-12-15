@@ -17,7 +17,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -80,7 +80,9 @@ namespace TileStories.DevTools
             col.EnableInClassList("cg-col--full", full);
             ThemeController.ApplyLook(col, style, mode);
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            col.Add(ComponentGalleryPages.Build(page, backdrop));
+            ComponentGalleryStudy.UseOptions(style);
+            try { col.Add(ComponentGalleryPages.Build(page, backdrop)); }
+            finally { ComponentGalleryStudy.ResetOptions(); }
             return col;
         }
 
