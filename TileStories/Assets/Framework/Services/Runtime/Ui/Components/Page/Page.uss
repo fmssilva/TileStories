@@ -3,7 +3,8 @@
 /* The ONE head (AP1b/AP1c, NB-90, MD-95, AT-65/136): one 48 pt row -- the lead (✕ or a client's part) · the page's name over the app's
    path or a subtitle (Path.uss) · up to 3 trail parts · the other place's disc · ‹ or ⌄; the buttons are the App tab's glass Icon buttons
    (TsIconButton, a 36 pt disc in a 48 pt target); no line under it (the mockup's head stands on the page's own colour). Large: the title
-   in the display role under the row; Compact: the title centred in the row, the body face. */
+   in the display role under the row; Compact: the title centred in the row, the body face; In a panel: the heading over its line, ✕ or
+   ⌄ at the end; Pinned: over a scroll, on the sheet's paper. */
 .ts-topbar {
     flex-shrink: 0;
     padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
@@ -51,6 +52,27 @@
 .ts-topbar__subtitle { margin: 0; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ts-topbar__large { padding: 0; margin: 0; }
 .ts-topbar__head--path-only > .ts-topbar__title { position: absolute; }
+/* In a panel (a sheet's or a panel's head): no inset of its own (the panel's), the heading over its line, both wrapping */
+.ts-topbar--in-panel { padding: 0; }
+.ts-topbar--in-panel > .ts-topbar__row { height: auto; }
+.ts-topbar--in-panel .ts-topbar__head { margin: 0; }
+.ts-topbar--in-panel .ts-topbar__lead { margin-right: var(--ts-space-2); }
+.ts-topbar--in-panel .ts-topbar__subtitle { white-space: normal; margin: var(--ts-space-1) 0 0 0; }
+/* Low (a short screen): the bar gives way, its lead and end stand in another row */
+.ts-topbar--low { display: none; }
+/* Pinned (MEDIA-34/41): flush at the top of a scroll's host on the sheet's paper, out above it, rising in over --ts-duration-fade */
+.ts-topbar--pinned {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: var(--ts-space-2) var(--ts-space-4);
+    background-color: var(--ts-glass-sheet);
+    translate: 0 -100%;
+    transition-property: translate;
+    transition-duration: var(--ts-duration-fade);
+}
+.ts-topbar--pinned-in { translate: 0 0; }
 .ts-topbar--capsule {
     margin: 0 var(--ts-space-2) 0 var(--ts-space-2);
     padding: var(--ts-space-1) var(--ts-space-1) var(--ts-space-1) var(--ts-space-1);

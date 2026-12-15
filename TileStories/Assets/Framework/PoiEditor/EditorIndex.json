@@ -2967,7 +2967,7 @@
          "part": "ap:panels",
          "mark": "new (round U-DC5)",
          "help": "Read only: a panel's top row of buttons, the same on every panel: touch targets from the very top edge and a small step from the sides, so round buttons sit evenly in the corners; the Mini stays centred.",
-         "unity": "TsPanel.TopRow (ts-panel__top-row: --ts-touch-target high, --ts-space-2 from the sides)"
+         "unity": "TsPanel.Head (TsTopBar in a panel; ts-panel__head: --ts-touch-target high, --ts-space-2 from the sides)"
         }
        ]
       },

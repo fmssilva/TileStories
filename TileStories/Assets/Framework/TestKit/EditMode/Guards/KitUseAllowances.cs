@@ -159,7 +159,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"] = (3, "A5"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (2, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (3, "A4"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSheet.cs"] = (1, "K2b"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },
             ["G-I"] = new()

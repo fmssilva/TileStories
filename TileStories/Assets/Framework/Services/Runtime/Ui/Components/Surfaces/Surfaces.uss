@@ -21,12 +21,13 @@
 .ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
 .ts-panel--raised { background-color: var(--ts-sheet-open); border-color: var(--ts-glass-over-edge); padding: var(--ts-space-3); }
 .ts-panel--raised > .ts-volume { display: flex; --vol: "well"; }
-/* the panel's top row (DC-56, DC-69): 48 pt targets at 0 from the top and --ts-space-2 from the sides, in every panel; the content under it */
-.ts-panel--top-row { padding-top: var(--ts-touch-target); }
-.ts-panel__top-row {
+/* the panel's head (DC-56, DC-69; the Top bar in a panel): 48 pt high at 0 from the top and --ts-space-2 from the sides, in every panel;
+   the content under it */
+.ts-panel--head { padding-top: var(--ts-touch-target); }
+.ts-panel > .ts-panel__head {
     position: absolute; top: 0; left: var(--ts-space-2); right: var(--ts-space-2);
     height: var(--ts-touch-target);
-    flex-direction: row; align-items: center; justify-content: space-between;
+    justify-content: center;
 }
 
 .ts-style-balloons .ts-panel { border-width: 0; background-color: var(--ts-clear); }
@@ -90,10 +91,7 @@
 .ts-sheet--head-off > .ts-sheet__head { display: none; }
 .ts-sheet__grab { align-self: center; align-items: center; justify-content: center; height: var(--ts-handle-height); width: var(--ts-touch-target); margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
 .ts-sheet__grab-bar { width: var(--ts-grabber-width); height: var(--ts-grabber-height); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-line); }
-.ts-sheet__head { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: var(--ts-space-2); }
-.ts-sheet__words { flex-grow: 1; flex-shrink: 1; }
-.ts-sheet__title { font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
-.ts-sheet__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
+.ts-sheet > .ts-sheet__head { padding-bottom: var(--ts-space-2); }
 .ts-sheet__body { flex-grow: 1; }
 .ts-motion-reduced .ts-sheet { transition-duration: 0s; }
 /* Playful: the sheet's top edge and sides in the generator's line, open at the foot, on the sheet's own ground */

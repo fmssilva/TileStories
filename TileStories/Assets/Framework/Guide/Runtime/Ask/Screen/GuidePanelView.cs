@@ -158,7 +158,7 @@ namespace TileStories.Guide
         }
 
         public GuidePanelPlace Place { get; }
-        public VisualElement Head { get; }
+        public new VisualElement Head { get; }
         public TsAvatarButton Avatar { get; }
         public Label Line => _line;
         public Label Sub => _sub;

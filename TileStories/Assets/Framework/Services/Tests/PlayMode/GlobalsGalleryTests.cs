@@ -81,7 +81,7 @@ namespace TileStories.Tests
             string written = null;
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Sheet,
                 ComponentGalleryHarness.Page.Overlays, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoItem,
-                ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K2] " + written);
         }
     }

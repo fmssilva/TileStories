@@ -70,7 +70,7 @@ namespace TileStories.Tests
                 {
                     var b = new TsAvatarButton(size);
                     var holder = place == "panel head" ? new TsPanel("solid") : new VisualElement();
-                    if (holder is TsPanel p) p.TopRow.Add(b); else holder.Add(b);
+                    if (holder is TsPanel p) p.Head.Lead(b); else holder.Add(b);
                     row.Add(holder);
                     _buttons.Add((style + " " + mode, place, size, b));
                 }

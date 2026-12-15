@@ -97,6 +97,8 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(ui.GetType("TileStories.Services.PageTopBar"), "PageTopBar is renamed into TsTopBar");
             var titled = typeof(TileStories.Services.TsPanelBar).GetConstructors().Where(c => c.GetParameters().FirstOrDefault()?.ParameterType == typeof(string)).ToList();
             Assert.IsEmpty(titled, "the Panel bar is a surface: its title form is the Top bar's (TsTopBar Compact / Large)");
+            Assert.IsNull(typeof(TileStories.Services.TsPanel).GetProperty("TopRow"), "the Panel's top row is its head, the Top bar in a panel (TsPanel.Head)");
+            Assert.AreEqual(typeof(TileStories.Services.TsTopBar), typeof(TileStories.Services.TsPanel).GetProperty("Head")?.PropertyType, "TsPanel.Head is a TsTopBar");
         }
 
         [Test]

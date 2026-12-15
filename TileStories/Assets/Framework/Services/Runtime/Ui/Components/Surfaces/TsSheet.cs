@@ -8,7 +8,8 @@ namespace TileStories.Services
     // The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head.
     // The Sheet and grabber (the Lab's components/surfaces.js "sheet"): the card's ground with the top corners, docked at its host's
     // foot, sized by its stop -- Peek (its title row), Half, Full (a touch target short of the top, the scrim behind it) -- the grabber
-    // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (title, line, close) and its body.
+    // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (the Top bar in a panel, TsTopBar.InPanel: the
+    // heading, its line and ✕ to Peek; HeadOff leaves it out) and its body.
     // The dock (MD-164, 191, 264, 266, 267, 309): the same ground on the App tab's sheet engine (SheetMotion): free in height between its
     // floor (Peek 3 cm) and Half, a flick snaps, a client's magnet draws a low rest to its fitting height (SheetMotion.Magnet); a thin
     // head = a 12 pt grab zone (the handle 36 x 4 pt, 4 pt from the top), 6 pt more for
@@ -31,8 +32,7 @@ namespace TileStories.Services
         private readonly VisualElement _dim = new() { name = "dim" };
         private readonly VisualElement _surface = new() { name = "surface" };
         private readonly VisualElement _grab;
-        private readonly Label _title = new() { name = "title", pickingMode = PickingMode.Ignore };
-        private readonly Label _line = new() { name = "line", pickingMode = PickingMode.Ignore };
+        private readonly TsTopBar _top;
         private readonly VisualElement _body = new() { name = "body" };
         private string _stop = "half";
 
@@ -55,7 +55,7 @@ namespace TileStories.Services
 
         public TsSheet(string title, string line, string stop = "half")
         {
-            Build(out _grab);
+            Build(out _grab, out _top);
             Title = title;
             Line = line;
             SetStop(stop);
@@ -64,7 +64,7 @@ namespace TileStories.Services
         // The dock: free height, thin head, no title
         public TsSheet(bool dock)
         {
-            Build(out _grab);
+            Build(out _grab, out _top);
             if (!dock) { SetStop("half"); return; }
             _surface.AddToClassList(DockClass);
             // - the handle is the drag's: a tap on it toggles the height (SheetMotion.Tapped), never the classic one-stop-on
@@ -93,7 +93,7 @@ namespace TileStories.Services
             ShowHead();
         }
 
-        private void Build(out VisualElement grab)
+        private void Build(out VisualElement grab, out TsTopBar top)
         {
             AddToClassList(Block + "__layer");
             pickingMode = PickingMode.Ignore;
@@ -110,17 +110,9 @@ namespace TileStories.Services
             button.Add(bar);
             _surface.Add(button);
             grab = button;
-            var head = new VisualElement { name = "head" };
-            head.AddToClassList(Block + "__head");
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(Block + "__words");
-            _title.AddToClassList(Block + "__title");
-            _line.AddToClassList(Block + "__line");
-            words.Add(_title);
-            words.Add(_line);
-            head.Add(words);
-            head.Add(new TsIconButton("close", "glass", "s", () => SetStop("peek")) { name = "close" });
-            _surface.Add(head);
+            top = new TsTopBar(() => SetStop("peek"), null, null) { name = "head", Form = TsTopBar.InPanel };
+            top.AddToClassList(Block + "__head");
+            _surface.Add(top);
             _body.AddToClassList(Block + "__body");
             _surface.Add(_body);
             hierarchy.Add(_surface);
@@ -145,13 +137,16 @@ namespace TileStories.Services
         public VisualElement FilterRow => _filters;
         public VisualElement ControlRow => _controls;
 
-        [UxmlAttribute] public string Title { get => _title.text; set => _title.text = value ?? ""; }
-        [UxmlAttribute] public string Line { get => _line.text; set => _line.text = value ?? ""; }
+        // The head: the Top bar in a panel (its heading, line and ✕)
+        public TsTopBar Top => _top;
+        [UxmlAttribute] public string Title { get => _top.TitleText; set => _top.SetTitle(value); }
+        [UxmlAttribute] public string Line { get => _top.Subtitle; set => _top.Subtitle = value; }
 
         // ST-88: opens over another sheet or the card: the App tab's stacked glass (--ts-glass-stack), near solid
         [UxmlAttribute] public bool Stacked { get => _surface.ClassListContains(Block + "--stacked"); set => _surface.EnableInClassList(Block + "--stacked", value); }
         // The grabber on its top (Grabber: On) or none (the sheet moves by its own controls)
         [UxmlAttribute] public bool GrabberOff { get => _surface.ClassListContains(Block + "--grabber-off"); set => _surface.EnableInClassList(Block + "--grabber-off", value); }
+        // No head (the client's own words and ⌄ in its place)
         [UxmlAttribute] public bool HeadOff { get => _surface.ClassListContains(Block + "--head-off"); set => _surface.EnableInClassList(Block + "--head-off", value); }
 
         // Move to `stop` (peek, half, full); the dock rests at that stop's height

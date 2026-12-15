@@ -3,12 +3,14 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Panel: a glass, solid or ink surface holding a block of content; lit (CTA) and with a top row of buttons; stage = the see-through plate over the wall (AT-123).
+    // The Panel: a surface holding a block of content; lit (CTA), with its head.
+    // Stage = the see-through plate over the wall (AT-123).
     // The Panel (the Lab's components/surfaces.js "panel"): a surface that holds a block of content -- glass (the dense tint: no blur in
     // UI Toolkit), solid or ink (the inverse plate) -- nested flat or raised. Premium: rounded on its radius; Playful: its hand-drawn
     // frame (panel-up, Surfaces.uss). Content goes into the panel itself. The App tab's states (DC-55): CTA = lit by the gold light
-    // round its box (TsHalo, the owner declares it: OverlayDef.Cta). Its top row (DC-56, DC-69): 48 pt targets at 0 from the top and
-    // --ts-space-2 from the sides, the same in every panel; the content starts under it.
+    // round its box (TsHalo, the owner declares it: OverlayDef.Cta). Its head (DC-56, DC-69): the Top bar in a panel (TsTopBar.InPanel:
+    // the lead, the heading, ✕ or ⌄ at the end), 48 pt high at 0 from the top and --ts-space-2 from the sides, the same in every panel;
+    // the content starts under it.
     [UxmlElement]
     public partial class TsPanel : VisualElement
     {
@@ -83,21 +85,21 @@ namespace TileStories.Services
             LiveLayer.ShowAt = showAt;
         }
 
-        // The row of buttons at the panel's top (made on first use): its children are 48 pt targets, the first at the left, the last at the right
-        public VisualElement TopRow
+        // The panel's head (made on first use): the Top bar in a panel; its lead at the left, ✕ or ⌄ at the right (SetClose, SetMinimise)
+        public TsTopBar Head
         {
             get
             {
-                if (_topRow != null) return _topRow;
-                _topRow = new VisualElement { name = "top-row" };
-                _topRow.AddToClassList(Block + "__top-row");
-                Add(_topRow);
-                AddToClassList(Block + "--top-row");
-                return _topRow;
+                if (_head != null) return _head;
+                _head = new TsTopBar(null, null, null) { name = "panel-head", Form = TsTopBar.InPanel };
+                _head.AddToClassList(Block + "__head");
+                Add(_head);
+                AddToClassList(Block + "--head");
+                return _head;
             }
         }
-        private VisualElement _topRow;
-        public bool HasTopRow => _topRow != null;
+        private TsTopBar _head;
+        public bool HasHead => _head != null;
 
         private void FitHalo(GeometryChangedEvent e)
         {
