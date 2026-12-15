@@ -35,7 +35,7 @@ namespace TileStories.Tests
         public IEnumerator EveryTextOfEveryScreen_DrawsTheBodyFace_AndExactlyTheDisplayRolesTheDisplayFace()
         {
             yield return OpenFull("lamp");
-            FontAsset body = Ui(Type.bodyFont), display = Ui(Type.displayFont);
+            FontAsset body = Ui(Type.bodyFont), display = Ui(Type.displayFont), medium = Ui(Type.bodyMediumFont);
             Assert.IsNotNull(body, "precondition: the body key has a UI Toolkit face");
             Assert.IsNotNull(display, "precondition: the display key has a UI Toolkit face");
             var displayClasses = Type.displaySelectors.Select(s => s.TrimStart('.')).ToList();
@@ -82,7 +82,7 @@ namespace TileStories.Tests
                     else
                     {
                         isDisplay = IsDisplay(text);
-                        expected = isDisplay ? display : body;
+                        expected = isDisplay ? display : text.ClassListContains(GeneratedSheetSpec.MediumClass) ? medium : body;
                         if (isDisplay) displayed++;
                     }
                     checkedTexts++;

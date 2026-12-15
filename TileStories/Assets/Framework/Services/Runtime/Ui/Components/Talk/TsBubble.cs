@@ -23,8 +23,8 @@ namespace TileStories.Services
         private readonly VisualElement _tail = new() { name = "tail", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _in = new() { name = "in" };
         private readonly VisualElement _sign = new() { name = "sign", pickingMode = PickingMode.Ignore };
-        private readonly Label _who = new() { name = "who", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _who = new("", "small") { UnityBox = true, name = "who", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _words = new("", "body") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _actions = new() { name = "actions" };
         private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
         private string _tailSide = "none", _surface = "solid";
@@ -90,7 +90,7 @@ namespace TileStories.Services
         // The visitor's own words in a conversation
         [UxmlAttribute] public bool Mine { get => ClassListContains(Block + "--mine"); set => EnableInClassList(Block + "--mine", value); }
         // A small line between the words of a conversation
-        [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set => EnableInClassList(Block + "--note", value); }
+        [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set { EnableInClassList(Block + "--note", value); ShowWords(); } }
 
         // A small picture at the bubble's start (null: none)
         public Texture2D Picture
@@ -108,7 +108,14 @@ namespace TileStories.Services
         // Floating on its own over the page (the beat card): more room between its parts
         [UxmlAttribute] public bool Floating { get => ClassListContains(Block + "--form-floating"); set => EnableInClassList(Block + "--form-floating", value); }
         // The Secret line's psst bubble
-        [UxmlAttribute] public bool Secret { get => ClassListContains(Block + "--secret"); set => EnableInClassList(Block + "--secret", value); }
+        [UxmlAttribute] public bool Secret { get => ClassListContains(Block + "--secret"); set { EnableInClassList(Block + "--secret", value); ShowWords(); } }
+
+        // Secret and Note: the words a caption (Secret in italics)
+        private void ShowWords()
+        {
+            _words.Role = Secret || Note ? "caption" : "body";
+            _words.Italic = Secret;
+        }
 
         // The rough frame's tail where the Premium one sits: its middle --ts-space-6 + its depth along a bottom or top side, --ts-space-3 +
         // its depth down a left or right side (the Lab's tail offsets; lengths read through the look's resolver), on the side it points from

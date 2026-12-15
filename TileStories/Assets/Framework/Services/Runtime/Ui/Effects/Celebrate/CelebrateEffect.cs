@@ -74,7 +74,7 @@ namespace TileStories.Services
                     Add(_glow);
                 }
                 bool yes = look == ConfettiRule.ConfettiPop && !still;
-                _words = new Label(AppWords.Get(yes ? "celebrate_yes" : "celebrate_in_place")) { name = "words", pickingMode = PickingMode.Ignore };
+                _words = new TsText(AppWords.Get(yes ? "celebrate_yes" : "celebrate_in_place"), yes ? "title" : "caption") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = yes ? "role" : "bold" };
                 _words.AddToClassList(Block + (yes ? "__stamp" : "__chip"));
                 Add(_words);
                 generateVisualContent += Draw;

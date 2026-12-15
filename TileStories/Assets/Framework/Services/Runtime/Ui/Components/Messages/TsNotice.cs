@@ -29,8 +29,8 @@ namespace TileStories.Services
         private readonly VisualElement _iconBox = new() { name = "icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new() { name = "glyph" };
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
-        private readonly Label _sub = new() { name = "sub", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _sub = new("", "small") { UnityBox = true, name = "sub", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _acts = new() { name = "actions", pickingMode = PickingMode.Ignore };
         private string _kind = "system", _status = "info", _look = "";
         private Clickable _tap;
@@ -93,7 +93,7 @@ namespace TileStories.Services
         }
 
         // One line, a small mark (a button when Tapped is set)
-        [UxmlAttribute] public bool Compact { get => ClassListContains(Block + "--compact"); set => EnableInClassList(Block + "--compact", value); }
+        [UxmlAttribute] public bool Compact { get => ClassListContains(Block + "--compact"); set { EnableInClassList(Block + "--compact", value); _words.Role = value ? "caption" : "chip"; } }
 
         // The dock's full width (a banner, the pack's offer)
         [UxmlAttribute] public bool Wide { get => ClassListContains(Block + "--wide"); set => EnableInClassList(Block + "--wide", value); }
@@ -136,7 +136,7 @@ namespace TileStories.Services
         public TsButton AddAction(string words, Action clicked, string kind = "text")
         {
             // - on a system notice's plate a text action is underlined (the plate's words, never the accent: the Lab's look)
-            var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? "<u>" + words + "</u>" : words, kind, "s", clicked);
+            var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? TsText.Underline(words) : words, kind, "s", clicked);
             button.AddToClassList(Block + "__act");
             _acts.Add(button);
             ShowActions();

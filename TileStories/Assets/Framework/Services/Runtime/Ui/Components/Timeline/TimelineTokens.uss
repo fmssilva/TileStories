@@ -14,7 +14,6 @@
     --ts-timeline-rail-left: 16px;
     /* the now line's 20 pt tag, its words 11 pt bold; at 28 % of the scroll viewport's height (md-11: 300 pt down the phone's screen) */
     --ts-timeline-tag: 20px;
-    --ts-timeline-tag-text: 11px;
     --ts-timeline-now-at: 28%;
 }
 

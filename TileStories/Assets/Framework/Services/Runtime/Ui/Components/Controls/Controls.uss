@@ -84,8 +84,8 @@
     transition-property: background-color;
     transition-duration: var(--ts-duration);
 }
-.ts-seg__words { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink-2); white-space: normal; -unity-text-align: middle-center; padding: 0; margin: 0; flex-shrink: 1; }
-.ts-seg__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-1); padding: 0; font-size: var(--ts-size-eyebrow); -unity-font-style: normal; color: var(--ts-ink-2); white-space: nowrap; }
+.ts-seg__words { color: var(--ts-ink-2); white-space: normal; -unity-text-align: middle-center; padding: 0; margin: 0; flex-shrink: 1; }
+.ts-seg__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-1); padding: 0; color: var(--ts-ink-2); white-space: nowrap; }
 .ts-seg__count--none { display: none; }
 .ts-seg__item > .ts-icon { display: none; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
 .ts-seg__item--on { background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); }
@@ -146,8 +146,8 @@
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }
 .ts-slider__head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
-.ts-slider__label { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; }
-.ts-slider__value { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-accent-text); padding: 0; margin: 0; }
+.ts-slider__label { color: var(--ts-ink); padding: 0; margin: 0; }
+.ts-slider__value { color: var(--ts-accent-text); padding: 0; margin: 0; }
 .ts-slider--value-hidden .ts-slider__value { display: none; }
 .ts-slider__track { margin: 0; padding: 0; }
 .ts-slider__track .unity-base-slider__input { margin: 0; }
@@ -201,6 +201,6 @@
 .ts-style-balloons .ts-slider.ts--key-focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 /* the marks (F8): the answer's pin across the track, its words above it; the ends' words under the track */
 .ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
-.ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }
+.ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }
 .ts-slider__ends { flex-direction: row; justify-content: space-between; }
-.ts-slider__end { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: 0; }
+.ts-slider__end { color: var(--ts-ink-2); padding: 0; margin: 0; }

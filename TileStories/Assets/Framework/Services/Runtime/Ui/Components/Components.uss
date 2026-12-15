@@ -1,6 +1,7 @@
 /* The kit's shared parts: the icon's size, Playful's frame child, the focus ring.
    The kit's shared parts (TsParts, TsIcon, TsRing): the icon's size and stroke, Playful's frame child and the focus ring. Every family
-   USS (Buttons, Chips, Controls, Lists, Surfaces, Messages, Talk, Type) is imported after this one by TileStoriesTheme.tss. */
+   USS (Buttons, Chips, Controls, Lists, Surfaces, Messages, Talk) is imported after this one by TileStoriesTheme.tss; Type.uss before
+   it (a part's own sheet places and inks its words over their role). */
 
 .ts-app { color: var(--ts-ink); }
 
@@ -44,7 +45,5 @@
     border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-wall-mark);
     color: var(--ts-on-wall-mark);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
 }
-.ts-celebrate__stamp { position: absolute; top: var(--ts-space-3); align-self: center; rotate: -8deg; padding: var(--ts-space-1) var(--ts-space-3); border-width: var(--ts-outline-width); border-color: var(--ts-outline); background-color: var(--ts-accent); color: var(--ts-on-accent); font-size: var(--ts-size-title); -unity-font-style: bold; }
+.ts-celebrate__stamp { position: absolute; top: var(--ts-space-3); align-self: center; rotate: -8deg; padding: var(--ts-space-1) var(--ts-space-3); border-width: var(--ts-outline-width); border-color: var(--ts-outline); background-color: var(--ts-accent); color: var(--ts-on-accent); }

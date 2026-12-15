@@ -13,8 +13,8 @@ namespace TileStories.Services
         public const string Block = "ts-dialog";
 
         private readonly VisualElement _panel = new() { name = "panel" };
-        private readonly Label _title = new() { name = "title", pickingMode = PickingMode.Ignore };
-        private readonly Label _body = new() { name = "body", pickingMode = PickingMode.Ignore };
+        private readonly TsText _title = new("", "heading") { UnityBox = true, name = "title", pickingMode = PickingMode.Ignore };
+        private readonly TsText _body = new("", "body") { UnityBox = true, name = "body", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _actions = new() { name = "actions" };
 
         public TsDialog() : this("", "") { }

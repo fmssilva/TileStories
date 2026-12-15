@@ -20,7 +20,7 @@ namespace TileStories.Services
 
         private readonly VisualElement _frame = new() { name = "frame" };
         private readonly TsMaskedImage _picture = new() { name = "picture" };
-        private readonly Label _caption = new() { name = "caption", pickingMode = PickingMode.Ignore };
+        private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "caption", pickingMode = PickingMode.Ignore };
         private TsBadge _tag;
         private TsIconButton _control;
         private string _shape = "rounded", _controlKind = "none";

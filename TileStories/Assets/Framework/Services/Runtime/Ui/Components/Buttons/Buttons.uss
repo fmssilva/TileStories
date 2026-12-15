@@ -19,8 +19,6 @@
     border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-accent);
     color: var(--ts-on-accent);
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
     white-space: nowrap;
     transition-property: scale, translate, background-color, color;
     transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration), var(--ts-duration);
@@ -30,7 +28,7 @@
 .ts-btn__words {
     color: var(--ts-on-accent);
     -unity-text-align: middle-center;
-    -unity-font-style: bold;
+    white-space: nowrap;
     padding: 0;
     margin: 0;
 }
@@ -59,9 +57,7 @@
 .ts-btn--cta > .ts-btn__words, .ts-btn--cta > .ts-icon { color: var(--ts-ink); }
 
 .ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
-.ts-btn--s > .ts-btn__words { font-size: var(--ts-size-caption); }
 .ts-btn--l { height: var(--ts-button-height-l); padding: 0 var(--ts-space-6); }
-.ts-btn--l > .ts-btn__words { font-size: var(--ts-size-body-open); }
 .ts-btn--full { width: 100%; height: auto; min-height: var(--ts-touch-target); white-space: normal; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
 .ts-btn--full > .ts-btn__words { white-space: normal; }
 .ts-btn--full.ts-btn--s { min-height: var(--ts-button-height-s); }
@@ -187,7 +183,7 @@
     transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration);
 }
 .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
-.ts-ibtn__label { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink); margin-top: var(--ts-space-1); padding: 0; }
+.ts-ibtn__label { color: var(--ts-ink); margin-top: var(--ts-space-1); padding: 0; }
 .ts-ibtn--solid > .ts-ibtn__disc { background-color: var(--ts-action-button); }
 .ts-ibtn--s > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
 .ts-ibtn--l > .ts-ibtn__disc { width: var(--ts-icon-button-l); height: var(--ts-icon-button-l); }

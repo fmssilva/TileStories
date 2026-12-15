@@ -57,7 +57,7 @@ namespace TileStories.Services
             Strip = new VisualElement { name = "thumbs", pickingMode = PickingMode.Ignore };
             Strip.AddToClassList(Block + "__thumbs");
             Content.Add(Strip);
-            Count = new Label { name = "count", pickingMode = PickingMode.Ignore, enableRichText = true };
+            Count = new TsText("", "body") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, enableRichText = true };
             Count.AddToClassList(Block + "__count");
             Content.Add(Count);
             Content.RegisterCallback<PointerDownEvent>(e => { _down = true; _swiped = false; _downX = e.position.x; }, TrickleDown.TrickleDown);
@@ -79,7 +79,7 @@ namespace TileStories.Services
         public VisualElement Content { get; }
         public TsAvatarButton Guide { get; }
         public VisualElement Strip { get; }
-        public Label Count { get; }
+        public TsText Count { get; }
         public int Current => _current;
         public int Total => _thumbs.Count;
         public ItemBarRule.Bar Shown { get; private set; }
@@ -124,7 +124,7 @@ namespace TileStories.Services
             Shown = ItemBarRule.Of(_thumbs.Count, _current, ThumbsThatFit);
             Strip.Clear();
             for (int i = Shown.First; i < Shown.First + Shown.Count; i++) Strip.Add(MakeThumb(i));
-            Count.text = Shown.Total > 0 ? string.Format(AppWords.Get("item_bar_count"), "<b>" + Shown.Position + "</b>", Shown.Total) : "";
+            Count.text = Shown.Total > 0 ? string.Format(AppWords.Get("item_bar_count"), TsText.Strong(Shown.Position.ToString()), Shown.Total) : "";
         }
 
         private VisualElement MakeThumb(int index)
@@ -147,7 +147,7 @@ namespace TileStories.Services
             }
             else if (_thumbs[index].Mark != "")
             {
-                var mark = new Label(_thumbs[index].Mark) { name = "mark", pickingMode = PickingMode.Ignore };
+                var mark = new TsText(_thumbs[index].Mark, "small") { UnityBox = true, name = "mark", pickingMode = PickingMode.Ignore, Weight = "bold" };
                 mark.AddToClassList(Block + "__mark");
                 thumb.Add(mark);
             }

@@ -38,7 +38,7 @@ namespace TileStories.Services
         public sealed class Event
         {
             public VisualElement Box, Dot, Rail, Body;
-            public Label Date, Title;
+            public TsText Date, Title;
             public bool IsNow;
         }
 
@@ -90,7 +90,7 @@ namespace TileStories.Services
                 dash.MarkDirtyRepaint();
             });
             NowLine.Add(dash);
-            NowTag = new TsText("", "caption") { name = "now-tag", pickingMode = PickingMode.Ignore };
+            NowTag = new TsText("", "small") { name = "now-tag", pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
             NowTag.AddToClassList(Block + "__now-tag");
             NowLine.Add(NowTag);
             Look = look;
@@ -156,7 +156,7 @@ namespace TileStories.Services
             {
                 Box = new VisualElement { name = "lane" }, Ring = new VisualElement { pickingMode = PickingMode.Ignore },
                 Card = new VisualElement(), Head = new VisualElement { pickingMode = PickingMode.Ignore }, Content = new VisualElement(),
-                Label = new TsText(label, "title") { pickingMode = PickingMode.Ignore }, Name = new TsText(name, "body") { pickingMode = PickingMode.Ignore },
+                Label = new TsText(label, "label") { pickingMode = PickingMode.Ignore }, Name = new TsText(name, "caption") { pickingMode = PickingMode.Ignore, Ellipsis = true },
             };
             lane.Box.AddToClassList(Block + "__lane");
             var marker = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -368,6 +368,7 @@ namespace TileStories.Services
             else e = NewEvent();
             e.IsNow = isNow;
             e.Box.EnableInClassList(Block + "__event--now", isNow);
+            e.Date.Role = isNow ? "heading" : "caption";
             e.Date.text = date ?? "";
             e.Title.text = title ?? "";
             e.Title.style.display = e.Title.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -394,8 +395,8 @@ namespace TileStories.Services
         {
             var e = new Event
             {
-                Box = new VisualElement(), Dot = new VisualElement(), Rail = new VisualElement(), Body = new VisualElement(), Date = new Label(),
-                Title = new Label(),
+                Box = new VisualElement(), Dot = new VisualElement(), Rail = new VisualElement(), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
+                Title = new TsText("", "label") { UnityBox = true },
             };
             e.Box.AddToClassList(Block + "__event");
             var marker = new VisualElement();

@@ -15,7 +15,7 @@ namespace TileStories.Services
         public const string Block = "ts-progress";
         public static readonly string[] Shapes = { "bar", "segments", "ring" };
 
-        private readonly Label _count = new() { name = "count", pickingMode = PickingMode.Ignore };
+        private readonly TsText _count = new("", "caption") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private VisualElement _track, _fill, _segs, _ring;
         private string _shape = "bar";
         private float _value;

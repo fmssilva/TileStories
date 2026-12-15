@@ -218,6 +218,14 @@ namespace TileStories.DevTools
             var icons = El("cg-icons");
             foreach (var key in UiIcons.All.Keys) icons.Add(new TsIcon(key));
             scroll.Add(Section("Icons", icons));
+
+            scroll.Add(Section("Type options (AT-146, AT-147)",
+                new TsText("Open: a larger body line", "open"), new TsText("Small: the smallest words", "small"),
+                new TsText("Label, bold", "label") { Weight = "bold" }, new TsText("Heading, regular", "heading") { Weight = "regular" },
+                new TsText("Body, italic", "body") { Italic = true }, new TsText("Body with " + TsText.Strong("strong") + " and " + TsText.Underline("underlined") + " words", "body") { enableRichText = true },
+                new TsText("Ellipsis: one line, cut when the words run longer than the line can hold", "label") { Ellipsis = true },
+                new TsText("Align start", "caption") { Align = "start" }, new TsText("Align center", "caption") { Align = "center" }, new TsText("Align end", "caption") { Align = "end" },
+                new TsBadge("Caption: the words being said, on the ink plate, wrapping to a second line when they run long", "caption")));
             return scroll;
         }
 

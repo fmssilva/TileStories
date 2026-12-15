@@ -13,7 +13,7 @@ namespace TileStories.Services
         public const string Block = "ts-row";
 
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private Label _line;
         private TsIcon _icon;
         private VisualElement _picture;
@@ -53,7 +53,7 @@ namespace TileStories.Services
             set
             {
                 if (string.IsNullOrEmpty(value)) { _line?.RemoveFromHierarchy(); _line = null; EnableInClassList(Block + "--two", false); return; }
-                if (_line == null) { _line = new Label { pickingMode = PickingMode.Ignore }; _line.AddToClassList(Block + "__line"); _text.Add(_line); }
+                if (_line == null) { _line = new TsText("", "caption") { UnityBox = true, pickingMode = PickingMode.Ignore }; _line.AddToClassList(Block + "__line"); _text.Add(_line); }
                 _line.text = value;
                 EnableInClassList(Block + "--two", true);
             }
@@ -94,7 +94,7 @@ namespace TileStories.Services
             set
             {
                 if (string.IsNullOrEmpty(value)) { _about?.RemoveFromHierarchy(); _about = null; return; }
-                if (_about == null) { _about = new Label { name = "about", pickingMode = PickingMode.Ignore }; _about.AddToClassList(Block + "__about"); _text.Add(_about); }
+                if (_about == null) { _about = new TsText("", "caption") { UnityBox = true, name = "about", pickingMode = PickingMode.Ignore }; _about.AddToClassList(Block + "__about"); _text.Add(_about); }
                 _about.text = value;
                 ShowAbout();
             }

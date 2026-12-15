@@ -17,8 +17,8 @@ namespace TileStories.Services
         private const float OddTilt = -0.7f, EvenTilt = 0.6f;
         public const string TiltToken = "--ts-tilt";
 
-        private readonly Label _name = new() { name = "name", pickingMode = PickingMode.Ignore };
-        private readonly Label _far = new() { name = "far", pickingMode = PickingMode.Ignore };
+        private readonly TsText _name = new("", "chip") { UnityBox = true, name = "name", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _far = new("", "caption") { UnityBox = true, name = "far", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly VisualElement _dot = new() { name = "dot", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _arrow = new("chev") { name = "arrow" };
         private string _look = "chip";

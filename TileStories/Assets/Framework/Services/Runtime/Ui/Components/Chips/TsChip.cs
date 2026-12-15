@@ -15,11 +15,11 @@ namespace TileStories.Services
         public const string Block = "ts-chip";
         public static readonly string[] Kinds = { "filter", "suggestion" };
 
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new("check") { name = "check" };
         private TsIcon _icon;
         private VisualElement _dot;
-        private Label _value;
+        private TsText _value;
         private string _kind = "filter";
         private readonly VisualElement _hit = new() { name = "hit" };
         private float _slop;
@@ -62,9 +62,9 @@ namespace TileStories.Services
         public override bool ContainsPoint(Vector2 localPoint) =>
             localPoint.x >= 0f && localPoint.x <= layout.width && localPoint.y >= -_slop && localPoint.y <= layout.height + _slop;
 
-        [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
+        [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set => EnableInClassList(Block + "--on", value); }
+        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; } }
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
         // The icon before the words (a UiIcons key), "" for none
@@ -94,12 +94,12 @@ namespace TileStories.Services
         [UxmlAttribute]
         public string Value
         {
-            get => _value?.text ?? "";
+            get => _value?.Words ?? "";
             set
             {
                 if (string.IsNullOrEmpty(value)) { _value?.RemoveFromHierarchy(); _value = null; return; }
-                if (_value == null) { _value = new Label { pickingMode = PickingMode.Ignore }; _value.AddToClassList(Block + "__value"); Add(_value); }
-                _value.text = value;
+                if (_value == null) { _value = new TsText("", "chip") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" }; _value.AddToClassList(Block + "__value"); Add(_value); }
+                _value.Words = value;
             }
         }
 

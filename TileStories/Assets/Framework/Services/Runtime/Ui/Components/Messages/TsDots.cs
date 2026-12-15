@@ -11,7 +11,7 @@ namespace TileStories.Services
         public const string Block = "ts-dots";
 
         private int _count, _at;
-        private readonly Label _words = new() { name = "count", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "caption") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore };
 
         public TsDots() : this(3, 0) { }
 

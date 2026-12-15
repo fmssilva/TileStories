@@ -12,8 +12,8 @@ namespace TileStories.Services
     {
         public const string Block = "ts-slider";
 
-        private readonly Label _label = new() { name = "label", pickingMode = PickingMode.Ignore };
-        private readonly Label _value = new() { name = "value", pickingMode = PickingMode.Ignore };
+        private readonly TsText _label = new("", "label") { UnityBox = true, name = "label", pickingMode = PickingMode.Ignore };
+        private readonly TsText _value = new("", "label") { UnityBox = true, name = "value", pickingMode = PickingMode.Ignore };
         private readonly Slider _slider = new(0f, 1f) { name = "track" };
         private VisualElement _pin, _ends;
         private Func<float, string> _valueText;
@@ -68,7 +68,7 @@ namespace TileStories.Services
             _pin = new VisualElement { name = "pin", pickingMode = PickingMode.Ignore };
             _pin.AddToClassList(Block + "__pin");
             _pin.style.left = Length.Percent(Math.Max(0f, Math.Min(1f, pin)) * 100f);
-            var words = new Label(pinWords) { pickingMode = PickingMode.Ignore };
+            var words = new TsText(pinWords, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             words.AddToClassList(Block + "__pin-words");
             _pin.Add(words);
             dragArea.Add(_pin);
@@ -77,7 +77,7 @@ namespace TileStories.Services
             _ends.AddToClassList(Block + "__ends");
             foreach (string w in new[] { from, to })
             {
-                var end = new Label(w) { pickingMode = PickingMode.Ignore };
+                var end = new TsText(w, "caption") { UnityBox = true, pickingMode = PickingMode.Ignore };
                 end.AddToClassList(Block + "__end");
                 _ends.Add(end);
             }

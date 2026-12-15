@@ -4,18 +4,34 @@
    upper-cases a caps eyebrow), no em letter-spacing (the Display XL tracking -0.02em is not drawn). The display roles draw their face's
    own weight (SemiBold cuts): a bold style would synthesize a heavier Fredoka, which has no bold cut. */
 
-.ts-type { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+/* flush: every text but the kit's words that keep a Unity Label's own box (TsText.UnityBox: its margins, padding, one line, the parent's ink) */
+.ts-type--flush { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
 .ts-type--title { font-size: var(--ts-size-title); }
 .ts-type--heading { font-size: var(--ts-size-heading); -unity-font-style: bold; }
 .ts-type--body { font-size: var(--ts-size-body); }
+.ts-type--open { font-size: var(--ts-size-body-open); }
 .ts-type--label { font-size: var(--ts-size-body); -unity-font-style: bold; }
 .ts-type--chip { font-size: var(--ts-size-chip); }
 .ts-type--caption { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.ts-type--small { font-size: var(--ts-size-eyebrow); }
+/* tab: the bars' kind words (Navigation bar, Sub-row kinds), the theme's fixed bar size: it does not follow the text step */
+.ts-type--tab { font-size: var(--ts-navbar-label); }
 .ts-type--eyebrow { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
 .ts-type--stat { font-size: var(--ts-size-stat); }
 .ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }
+
+/* the options (AT-146): two classes, so they win over the role and over a part's own text class */
+.ts-type.ts-type--weight-bold { -unity-font-style: bold; }
+.ts-type.ts-type--weight-regular { -unity-font-style: normal; }
+.ts-type.ts-type--italic { -unity-font-style: italic; }
+.ts-type.ts-type--italic.ts-type--weight-bold { -unity-font-style: bold-and-italic; }
+.ts-type.ts-type--ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-type.ts-type--align-start { -unity-text-align: middle-left; }
+.ts-type.ts-type--align-center { -unity-text-align: middle-center; }
+.ts-type.ts-type--align-end { -unity-text-align: middle-right; }
+.ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
 
 /* the look's eyebrow: Premium caps and tracked, Playful sentence case */
 .ts-style-glass .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }

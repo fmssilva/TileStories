@@ -1,4 +1,4 @@
-/* The tour's classic caption (the Lab's src/guide/tour.css .gcap): always dark media glass low over the view, the caption's own white.
+/* The tour's classic caption (the Lab's src/guide/tour.css .gcap): the kit's caption badge low over the view; this sheet only places it.
    The reading lights it with the App tab's read-along (TsReadAlong). Every value a theme token (--ts-*); TourCaption builds the elements. */
 .ts-guide-root {
     position: absolute;
@@ -14,12 +14,4 @@
     right: var(--ts-space-3);
     /* above the time control's chip (its bottom 132px, 40px tall) and the zoom bar: the Lab's 96px had neither below it */
     bottom: 180px;
-    padding: var(--ts-space-2) var(--ts-space-3);
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-chrome-glass-hero);
-}
-
-.ts-guide-cap .ts-guide-cap__text {
-    font-size: var(--ts-size-caption);
-    color: var(--ts-on-scrim);
 }

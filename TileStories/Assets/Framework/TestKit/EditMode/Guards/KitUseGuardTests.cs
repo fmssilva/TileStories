@@ -1,5 +1,5 @@
 // The kit-use guards in ratchet mode: no runtime file holds more raw parts, looks, painters, heads or icons than its allowance.
-// Rules: KitUseGuardSpec. Allowances: KitUseAllowances (each line names the U-CL round that closes it).
+// Rules: KitUseGuardSpec. Allowances: KitUseAllowances (each line names the U-CL round that closes it). No UI sheet sets type (K3a).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -59,6 +59,7 @@ namespace TileStories.Editor.Tests
 
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var x = new Label(\"a\");")]
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Button b = new();")]
+        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "string s = \"<color=#FFF>\";")]
         [TestCase("G-P", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.generateVisualContent += Draw;")]
@@ -74,7 +75,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(before + 1, KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
         }
 
-        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
+        [TestCase("G-L", KitUseGuardSpec.FieldOwner, "private readonly TextField _other = new();")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.width = w;")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "// x.style.color = c;")]
         [TestCase("G-P", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "x.generateVisualContent += Draw;")]
@@ -87,6 +88,31 @@ namespace TileStories.Editor.Tests
         {
             string text = File.ReadAllText(path);
             Assert.AreEqual(KitUseGuardSpec.Count(guard, path, text), KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
+        }
+
+        // K3a (AT-149): only Type.uss sets type; every other UI sheet places and inks its words
+        [Test, Category("Core")]
+        public void NoUiSheet_SetsType_OutsideTypeUss()
+        {
+            var sheets = Directory.GetFiles(KitUseGuardSpec.Ui, "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/')).ToList();
+            Assert.Greater(sheets.Count, 20, "precondition: the UI's sheets were read");
+            Assert.Greater(KitUseGuardSpec.TypeLines("Assets/Framework/Services/Runtime/Ui/Components/Chips/Chips.uss", File.ReadAllText(KitUseGuardSpec.TypeOwner)), 0, "precondition: the rule finds Type.uss's lines in any other sheet");
+            var bad = sheets.Select(s => (s, n: KitUseGuardSpec.TypeLines(s, File.ReadAllText(s)))).Where(c => c.n > 0).Select(c => c.s + " = " + c.n).ToList();
+            Assert.IsEmpty(bad, "a text's size, weight, style, cut or spacing is a TsText role or option (Type.uss):\n" + string.Join("\n", bad));
+        }
+
+        [TestCase(".ts-chip__words { font-size: 12px; }", 1)]
+        [TestCase(".ts-chip__words { -unity-font-style: bold; letter-spacing: 1px; }", 2)]
+        [TestCase(".ts-chip__words { text-overflow: ellipsis; }", 1)]
+        [TestCase(".ts-field .unity-text-field__input { font-size: 12px; }", 0)]
+        [TestCase(".ts-chip { --ts-font-size: 12px; color: red; }", 0)]
+        [TestCase("/* font-size: 12px; */ .ts-chip { margin: 0; }", 0)]
+        public void APlantedTypeLine_IsCounted(string rule, int expected)
+        {
+            string path = "Assets/Framework/Services/Runtime/Ui/Components/Chips/Chips.uss";
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.TypeLines(path, text) + expected, KitUseGuardSpec.TypeLines(path, text + "\n" + rule + "\n"), rule);
+            Assert.AreEqual(0, KitUseGuardSpec.TypeLines(KitUseGuardSpec.TypeOwner, rule), "Type.uss owns type");
         }
 
         // G-H, kit side (U-CL D-3): one head part; the old head type and the Panel bar's own title form are gone

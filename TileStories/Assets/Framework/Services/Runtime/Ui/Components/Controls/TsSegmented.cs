@@ -103,10 +103,10 @@ namespace TileStories.Services
             item.Add(TsParts.Frame());
             item.Add(new TsVolume { name = "volume" });
             item.Add(new TsIcon("check") { name = "check" });
-            var label = new Label(words) { name = "words", pickingMode = PickingMode.Ignore };
+            var label = new TsText(words, "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__words");
             item.Add(label);
-            var number = new Label { name = "count", pickingMode = PickingMode.Ignore };
+            var number = new TsText("", "small") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore };
             number.AddToClassList(Block + "__count");
             item.Add(number);
             _items.Add(item);

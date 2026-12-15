@@ -142,7 +142,7 @@
 .md-page__kinds > .md-page__key { margin-right: var(--ts-space-2); }
 .md-video, .md-audio { overflow: hidden; background-color: var(--ts-video-letterbox); }
 .md-video__poster, .md-video__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
-.md-video__caption { position: absolute; left: var(--ts-space-5); right: var(--ts-space-5); bottom: var(--ts-space-5); align-self: center; margin: 0; padding: var(--ts-space-1) var(--ts-space-3); -unity-text-align: middle-center; white-space: normal; font-size: var(--ts-size-caption); color: var(--ts-on-scrim); border-radius: var(--ts-radius-s); background-color: var(--ts-scrim-hero); }
+.md-video__caption { position: absolute; left: var(--ts-space-5); right: var(--ts-space-5); bottom: var(--ts-space-5); margin: 0; }
 .md-audio { align-items: center; justify-content: center; }
 .md-audio--effect { background-color: var(--ts-surface-2); }
 .md-audio__rings { width: var(--md-ring-3); height: var(--md-ring-3); align-items: center; justify-content: center; }

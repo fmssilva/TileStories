@@ -14,7 +14,6 @@
     --ts-navbar-icon: 22px;
     --ts-navbar-disc-icon-raised: 20px;
     --ts-navbar-disc-icon-filled: 18px;
-    --ts-navbar-label-text: 14px;
     /* the bar's icon lines, plain numbers in pt (TsIcon reads them as --icon-stroke) */
     --ts-navbar-stroke: 1.8;
     --ts-navbar-stroke-bold: 2.6;

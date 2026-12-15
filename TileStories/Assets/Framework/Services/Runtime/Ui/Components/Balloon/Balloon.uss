@@ -28,8 +28,6 @@
 .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-icon { width: var(--ts-fullballoon-icon); height: var(--ts-fullballoon-icon); }
 .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-ring { display: none; }
 .ts-full-balloon__words {
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
     padding: 0;
     margin: 0;
 }

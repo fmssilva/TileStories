@@ -77,10 +77,16 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/VideoPiece.cs"] = (1, "A4"),
-                ["Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs"] = (1, "K3a"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/PathLineView.cs"] = (2, "K3a"),
                 ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (4, "A13"),
+                // - K3a: the kit holds no raw Label; its raw tap Buttons go with the Button part rounds (the Sheet grabber K3b, the rest K6)
+                ["Assets/Framework/Services/Runtime/Ui/Components/Controls/TsSegmented.cs"] = (1, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Mini/TsMini.cs"] = (2, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowView.cs"] = (3, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (1, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemBar.cs"] = (1, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsShowFrame.cs"] = (1, "K6"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSheet.cs"] = (1, "K3b"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs"] = (1, "K6"),
             },
             ["G-C"] = new()
             {

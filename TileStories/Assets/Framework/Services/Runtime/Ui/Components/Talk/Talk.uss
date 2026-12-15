@@ -24,8 +24,8 @@
 .ts-choice--grid > .ts-choice__opt { width: 48%; flex-direction: column; align-items: stretch; }
 .ts-choice__text { flex-grow: 1; flex-shrink: 1; margin-left: var(--ts-space-3); }
 .ts-choice--grid .ts-choice__text { margin-left: 0; margin-top: var(--ts-space-2); align-items: center; }
-.ts-choice__words { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
-.ts-choice__sub { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
+.ts-choice__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-choice__sub { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-choice--grid .ts-choice__words, .ts-choice--grid .ts-choice__sub { -unity-text-align: upper-center; }
 .ts-choice__icon {
     align-items: center;
@@ -89,9 +89,9 @@
 .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
 .ts-bubble__sign { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-1); }
 .ts-bubble__sign > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-accent-text); }
-.ts-bubble__who { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-accent-text); padding: 0; margin: 0; }
+.ts-bubble__who { color: var(--ts-accent-text); padding: 0; margin: 0; }
 .ts-bubble--unsigned .ts-bubble__sign { display: none; }
-.ts-bubble__text { font-size: var(--ts-size-body); color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-bubble__text { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-bubble__acts { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .ts-bubble__acts > * { margin-top: var(--ts-space-2); margin-right: var(--ts-space-2); }
 .ts-bubble--form-floating > .ts-bubble__in { padding: var(--ts-space-4); }
@@ -111,7 +111,6 @@
 /* the Secret line's psst bubble: narrower, its words a step down, a thin accent outline */
 .ts-bubble--secret { max-width: 60%; border-color: var(--ts-accent); }
 .ts-bubble--secret > .ts-bubble__in { padding: var(--ts-space-2) var(--ts-space-3); }
-.ts-bubble--secret .ts-bubble__text { font-size: var(--ts-size-caption); -unity-font-style: italic; }
 .ts-bubble__rough { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
 /* Playful's solid bubble: the hand generator lays the ground, the lip, the line and the tail (in the bubble's own room) */
 .ts-style-balloons .ts-bubble--solid { border-width: 0; background-color: var(--ts-clear); }
@@ -150,8 +149,8 @@
 }
 .ts-vrec__head { flex-grow: 1; flex-shrink: 1; overflow: hidden; align-items: center; justify-content: center; padding: var(--ts-space-3) 0; }
 /* DC-155: the veil is the mode's glass (frosted light on the light looks, dark glass on the dark), so its words are the mode's ink */
-.ts-vrec__title { margin: var(--ts-space-3) 0 0 0; padding: 0; font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); -unity-text-align: middle-center; }
-.ts-vrec__hint { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); -unity-text-align: middle-center; }
+.ts-vrec__title { margin: var(--ts-space-3) 0 0 0; padding: 0; color: var(--ts-ink); }
+.ts-vrec__hint { margin: var(--ts-space-1) 0 0 0; padding: 0; color: var(--ts-ink); }
 
 .ts-vrec__plate, .ts-vrec__pill {
     flex-shrink: 0;
@@ -180,7 +179,7 @@
     border-bottom-left-radius: var(--ts-radius-round);
     border-bottom-right-radius: var(--ts-radius-round);
 }
-.ts-vrec__time { margin: 0 var(--ts-space-2) 0 0; padding: 0; flex-shrink: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); }
+.ts-vrec__time { margin: 0 var(--ts-space-2) 0 0; padding: 0; flex-shrink: 0; color: var(--ts-ink); }
 .ts-vrec--paused .ts-vrec__plate-top > .ts-vrec__time, .ts-vrec--previewing .ts-vrec__plate-top > .ts-vrec__time { margin: 0 0 0 var(--ts-space-2); }
 .ts-vrec__wave { flex-grow: 1; height: var(--ts-icon-button-m); color: var(--ts-gold-ink); --wave-rest: var(--ts-line); }
 .ts-vrec--paused .ts-vrec__wave, .ts-vrec--previewing .ts-vrec__wave { color: var(--ts-ink); }
@@ -198,7 +197,7 @@
     border-bottom-right-radius: var(--ts-pill-radius);
 }
 .ts-vrec__pill-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: 0 var(--ts-space-1) 0 var(--ts-space-2); color: var(--ts-ink); }
-.ts-vrec__pill-words { margin: 0; padding: 0; flex-shrink: 1; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); }
+.ts-vrec__pill-words { margin: 0; padding: 0; flex-shrink: 1; color: var(--ts-ink); }
 .ts-vrec__pill--cancel > .ts-vrec__pill-words { color: var(--ts-danger); }
 .ts-vrec__held { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); }
 .ts-vrec__lock {
@@ -235,6 +234,6 @@
 .ts-bubble--note { align-self: center; flex-direction: row; align-items: center; background-color: var(--ts-field-raised); border-color: var(--ts-field-raised); }
 .ts-bubble--note > .ts-bubble__in { padding: var(--ts-space-1) var(--ts-space-3); }
 .ts-bubble--note .ts-bubble__sign { display: none; }
-.ts-bubble--note .ts-bubble__text { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }
 .ts-bubble__picture { width: var(--ts-space-6); height: var(--ts-space-6); margin-left: var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); -unity-background-scale-mode: scale-and-crop; flex-shrink: 0; }

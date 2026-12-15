@@ -158,8 +158,8 @@
     background-color: var(--ts-glass-panel);
 }
 .ts-dialog > * { margin-bottom: var(--ts-space-3); }
-.ts-dialog__title { font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); padding: 0; white-space: normal; }
-.ts-dialog__body { font-size: var(--ts-size-body); color: var(--ts-ink-2); padding: 0; white-space: normal; }
+.ts-dialog__title { color: var(--ts-ink); padding: 0; white-space: normal; }
+.ts-dialog__body { color: var(--ts-ink-2); padding: 0; white-space: normal; }
 .ts-dialog__actions { flex-direction: row; justify-content: flex-end; margin-top: var(--ts-space-2); margin-bottom: 0; }
 .ts-dialog__actions > .ts-btn { margin-left: var(--ts-space-3); }
 .ts-dialog--stacked .ts-dialog__actions { flex-direction: column-reverse; }

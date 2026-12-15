@@ -45,7 +45,7 @@ namespace TileStories.Services
         public TsChevron BackChevron { get; }
         public TsChevron DownChevron { get; }
         public VisualElement Head { get; }
-        public Label Title { get; }
+        public TsText Title { get; }
         public PathLineView Path { get; }
         // The row the buttons and the head stand in (the Large form's title goes under it)
         public VisualElement Bar { get; }
@@ -93,7 +93,7 @@ namespace TileStories.Services
 
             Head = new VisualElement { name = "ts-topbar-head" };
             Head.AddToClassList(RootClass + "__head");
-            Title = new Label { name = "ts-topbar-title", pickingMode = PickingMode.Ignore };
+            Title = new TsText("", "heading") { UnityBox = true, name = "ts-topbar-title", pickingMode = PickingMode.Ignore, Ellipsis = true };
             Title.AddToClassList(RootClass + "__title");
             Title.AddToClassList(DisplayClass);
             Path = new PathLineView();
@@ -275,6 +275,9 @@ namespace TileStories.Services
             bool form = _form == Row || _form == Pinned;
             bool words = _titleShown && TitleIn && (form || !_overMedia), row = _overMedia && words && form;
             EnableInClassList(CapsuleClass, row);
+            Title.Role = _form == Compact ? "label" : row ? "open" : "heading";
+            Title.Align = _form == Compact ? "center" : "";
+            Title.Weight = _form != Compact && ClassListContains(RootClass + "--" + TitleOption + "-medium") ? "regular" : row ? "bold" : "role";
             Title.style.display = _titleShown && (form || (_form == Compact && !_overMedia)) ? DisplayStyle.Flex : DisplayStyle.None;
             _large.style.display = _form == Large && !_overMedia ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var b in Buttons()) b.OverMedia = _overMedia && !row;

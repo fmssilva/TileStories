@@ -7,8 +7,8 @@ namespace TileStories.Media
 {
     // A video item's picture on the page (md-03): the poster, then the owner's frames, the caption over it.
     // The frame is the poster (preview.image, else the first picture) until the card's video owner has a frame of this item, then its
-    // texture; the caption of the moment (VttRule over the record's transcript) on a dark pill over the frame's foot while CC is on (MD-10,
-    // 97). It owns no player: the page hands it ItemPlayback's frame each tick. Fit sizes it 16:9 to the stage's width, never taller than
+    // texture; the caption of the moment (VttRule over the record's transcript) on the kit's caption badge over the frame's foot while CC
+    // is on (MD-10, 97; AT-147). It owns no player: the page hands it ItemPlayback's frame each tick. Fit sizes it 16:9 to the stage's width, never taller than
     // the stage's tallest.
     public sealed class VideoPiece
     {
@@ -18,7 +18,7 @@ namespace TileStories.Media
         public VisualElement Root { get; }
         public VisualElement Poster { get; }
         public Image Frame { get; }
-        public Label Caption { get; }
+        public TsBadge Caption { get; }
         public bool CaptionsOn { get; private set; }
 
         private readonly IReadOnlyList<VttRule.Cue> _cues;
@@ -36,7 +36,8 @@ namespace TileStories.Media
             Frame.AddToClassList(Block + "__frame");
             Frame.style.display = DisplayStyle.None;
             Root.Add(Frame);
-            Caption = new Label { name = "caption", pickingMode = PickingMode.Ignore };
+            Caption = new TsBadge("", "caption") { name = "caption" };
+            Caption.Text.Align = "center";
             Caption.AddToClassList(Block + "__caption");
             Root.Add(Caption);
             CaptionsOn = captionsOn;
@@ -53,7 +54,7 @@ namespace TileStories.Media
             Frame.image = frame;
             Frame.style.display = frame != null ? DisplayStyle.Flex : DisplayStyle.None;
             string words = CaptionsOn ? VttRule.TextAt(_cues, time) : "";
-            Caption.text = words ?? "";
+            Caption.Words = words ?? "";
             Caption.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 

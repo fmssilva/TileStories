@@ -45,7 +45,7 @@ namespace TileStories.Services
         public float HandOpacity { get; private set; }
         public bool RippleShown => _rippleAt >= 0f;
         public bool PillShown { get; private set; }
-        public Label PathLabel { get; }
+        public TsText PathLabel { get; }
         public TsVeil Veil { get; }
 
         private Vector2 _trailFrom, _trailTo;
@@ -69,7 +69,7 @@ namespace TileStories.Services
             Veil = new TsVeil { pickingMode = PickingMode.Ignore };
             Veil.AddToClassList(VeilClass);
             Add(Veil);
-            PathLabel = new Label { pickingMode = PickingMode.Ignore };
+            PathLabel = new TsText("", "chip") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
             PathLabel.AddToClassList(LabelClass);
             Add(PathLabel);
             generateVisualContent += Paint;

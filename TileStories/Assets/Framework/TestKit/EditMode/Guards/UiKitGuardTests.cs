@@ -26,13 +26,13 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 23, // U-AT2: the minimap dot's edge is a token (--ts-minimap-dot-edge)
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 11,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 10,
             // - the page parts' own token sheet (U-MD6b-1: the Item bar, the Chevron, the Point marker, the empty state)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 14,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 12,
             // - the media parts' own token sheet (MD-343: the time bar's touch band, clear gap, names, knob, mark)
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
             // - the Timeline's own token sheet (MD-06, md-11: the events' dot, ring and cell, the lanes' ring column, the now line)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 9,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 8,
             // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge; MD-650: the 6 pt gap under the grab zone)
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,

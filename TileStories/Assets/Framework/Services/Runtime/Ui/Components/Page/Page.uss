@@ -37,19 +37,12 @@
 .ts-topbar__title {
     margin: 0;
     padding: 0;
-    font-size: var(--ts-size-heading);
-    -unity-font-style: bold;
     color: var(--ts-ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     transition-property: opacity;
     transition-duration: var(--ts-duration);
 }
 .ts-topbar__title--out { opacity: 0; }
-.ts-topbar--title-medium .ts-topbar__title { -unity-font-style: normal; }
-.ts-topbar--compact .ts-topbar__title { font-size: var(--ts-size-body); -unity-font-style: bold; -unity-text-align: middle-center; }
-.ts-topbar__subtitle { margin: 0; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-topbar__subtitle { margin: 0; padding: 0; }
 .ts-topbar__large { padding: 0; margin: 0; }
 .ts-topbar__head--path-only > .ts-topbar__title { position: absolute; }
 /* In a panel (a sheet's or a panel's head): no inset of its own (the panel's), the heading over its line, both wrapping */
@@ -84,7 +77,6 @@
     border-bottom-right-radius: var(--ts-radius-xl);
     background-color: var(--ts-glass-bar);
 }
-.ts-topbar--capsule .ts-topbar__title { font-size: var(--ts-size-body-open); }
 .ts-style-balloons .ts-topbar--capsule { border-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons .ts-topbar--capsule > .ts-frame {
     display: flex;
@@ -122,10 +114,8 @@
     border-radius: var(--ts-radius-s);
     background-color: var(--ts-surface);
     color: var(--ts-ink);
-    font-size: var(--ts-itembar-mark-text);
-    -unity-font-style: bold;
 }
-.ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; font-size: var(--ts-size-body); color: var(--ts-ink); white-space: nowrap; }
+.ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; color: var(--ts-ink); white-space: nowrap; }
 
 /* ----- Chevron (MD-483): Primary = the glass Icon button; Secondary = its face at 40 % (TsChevron), no edge, no shadow; Alert = the CTA ----- */
 .ts-chevron { align-items: center; justify-content: center; }
@@ -156,9 +146,6 @@
     border-color: var(--ts-on-accent);
     background-color: var(--ts-accent);
     color: var(--ts-on-accent);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
     margin: 0;
     padding: 0;
     overflow: visible;

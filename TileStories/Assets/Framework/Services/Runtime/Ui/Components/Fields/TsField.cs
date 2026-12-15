@@ -23,7 +23,7 @@ namespace TileStories.Services
         public static readonly string[] States = { "focus", "error", "disabled", "loading" };
         public static readonly string[] Lifts = { "raised" };
 
-        private readonly Label _label = new() { name = "label", pickingMode = PickingMode.Ignore };
+        private readonly TsText _label = new("", "caption") { UnityBox = true, name = "label", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly VisualElement _box = new() { name = "box" };
         private readonly TsIcon _glass = new("search") { name = "glass" };
         private readonly TextField _input = new() { name = "input" };
@@ -31,13 +31,13 @@ namespace TileStories.Services
         private readonly TsIconButton _clear;
         private readonly TsSpinner _spinner = new() { name = "spinner" };
         private readonly VisualElement _message = new() { name = "message", pickingMode = PickingMode.Ignore };
-        private readonly Label _messageWords = new() { pickingMode = PickingMode.Ignore };
+        private readonly TsText _messageWords = new("", "caption") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
         private string _kind = "text", _form = "", _context = "content", _material = "", _state = "", _error = "", _lift = "";
         private string _placeholder = "", _placeholderShort = "";
         private int _lines = FieldLinesRule.One;
         private TsIconButton _ask;
         private readonly VisualElement _wordsBox = new() { name = "words-box", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
+        private readonly TsText _words = new("", "body") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
         private readonly TsIcon _filter = new("sliders") { name = "filter" };
         private readonly Clickable _press;
         private string _lead = "", _rest = "", _size = "regular";

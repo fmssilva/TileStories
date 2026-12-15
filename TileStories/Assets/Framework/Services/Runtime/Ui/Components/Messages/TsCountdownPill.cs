@@ -15,7 +15,7 @@ namespace TileStories.Services
         public enum EndReason { Timeout, KeepOpen, PanelTap }
 
         private readonly TsProgress _ring = new("ring", 1f, "") { name = "ring" };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "caption") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsButton _keep;
         private readonly KitTicker _ticker;
         private VisualElement _panel;

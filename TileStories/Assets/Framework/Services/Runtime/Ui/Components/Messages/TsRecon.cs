@@ -13,8 +13,8 @@ namespace TileStories.Services
         public const string Block = "ts-recon";
         public static readonly string[] Forms = { "full", "icon", "compact" };
 
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
-        private readonly Label _ai = new() { name = "ai", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "small") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _ai = new("", "small") { UnityBox = true, name = "ai", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private string _form = "full";
 
         public TsRecon() : this("") { }

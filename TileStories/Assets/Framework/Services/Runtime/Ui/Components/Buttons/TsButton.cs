@@ -15,7 +15,7 @@ namespace TileStories.Services
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Roles = { "story", "guide", "save", "media", "play", "saved" };
 
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private TsIcon _icon;
         private string _kind = "main", _size = "m", _role = "", _iconKey = "";
 
@@ -41,9 +41,20 @@ namespace TileStories.Services
             ButtonStates.Hook(this, ShowState);
         }
 
-        [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
+        [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
-        [UxmlAttribute] public string Size { get => _size; set { _size = Pick(Sizes, value, "m"); TsParts.Modifier(this, Block, Sizes, _size); } }
+        [UxmlAttribute]
+        public string Size
+        {
+            get => _size;
+            set
+            {
+                _size = Pick(Sizes, value, "m");
+                TsParts.Modifier(this, Block, Sizes, _size);
+                _words.Role = _size == "s" ? "caption" : _size == "l" ? "open" : "label";
+                _words.Weight = "bold";
+            }
+        }
 
         // The action's role colour (the theme's --ts-role-<role>), "" for none
         [UxmlAttribute]

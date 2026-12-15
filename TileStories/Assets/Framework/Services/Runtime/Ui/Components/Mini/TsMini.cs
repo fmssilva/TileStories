@@ -16,16 +16,16 @@ namespace TileStories.Services
         private readonly TsIconButton _close = new("close", "glass", "s") { name = "mini-close" };
         private readonly Button _open = new() { name = "mini-open" };
         private readonly VisualElement _pic = new() { name = "mini-pic", pickingMode = PickingMode.Ignore };
-        private readonly Label _title = new() { name = "mini-title", pickingMode = PickingMode.Ignore };
-        private readonly Label _sub = new() { name = "mini-sub", pickingMode = PickingMode.Ignore };
+        private readonly TsText _title = new("", "chip") { UnityBox = true, name = "mini-title", pickingMode = PickingMode.Ignore, Weight = "bold", Ellipsis = true };
+        private readonly TsText _sub = new("", "small") { UnityBox = true, name = "mini-sub", pickingMode = PickingMode.Ignore, Ellipsis = true };
         private readonly VisualElement _controls = new() { name = "mini-controls" };
         private readonly TsIconButton _end = new("pin", "glass", "s") { name = "mini-end" };
-        private readonly Label _caption = new() { name = "mini-caption", pickingMode = PickingMode.Ignore };
+        private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "mini-caption", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _foot = new() { name = "mini-foot" };
         private readonly Button _pop = new() { name = "mini-pop" };
         private readonly VisualElement _popPic = new() { name = "mini-pop-pic", pickingMode = PickingMode.Ignore };
-        private readonly Label _popEyebrow = new() { name = "mini-pop-eyebrow", pickingMode = PickingMode.Ignore };
-        private readonly Label _popTitle = new() { name = "mini-pop-title", pickingMode = PickingMode.Ignore };
+        private readonly TsText _popEyebrow = new("", "small") { UnityBox = true, name = "mini-pop-eyebrow", pickingMode = PickingMode.Ignore };
+        private readonly TsText _popTitle = new("", "chip") { UnityBox = true, name = "mini-pop-title", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private Action _endTapped;
 
         public TsMini() : base("glass")

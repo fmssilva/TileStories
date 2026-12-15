@@ -47,12 +47,12 @@ namespace TileStories.Services
             }
             var text = new VisualElement { pickingMode = PickingMode.Ignore };
             text.AddToClassList(Block + "__text");
-            var w = new Label(words) { pickingMode = PickingMode.Ignore };
+            var w = new TsText(words, "label") { UnityBox = true, pickingMode = PickingMode.Ignore };
             w.AddToClassList(Block + "__words");
             text.Add(w);
             if (line != "")
             {
-                var l = new Label(line) { pickingMode = PickingMode.Ignore };
+                var l = new TsText(line, "caption") { UnityBox = true, pickingMode = PickingMode.Ignore };
                 l.AddToClassList(Block + "__sub");
                 text.Add(l);
             }

@@ -21,7 +21,7 @@
     transition-property: background-color, translate, scale;
     transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
 }
-.ts-chip__words { font-size: var(--ts-size-chip); color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
+.ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
 .ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
 .ts-chip__check { display: none; }
 .ts-chip__dot {
@@ -40,10 +40,9 @@
 .ts-chip__dot.ts-dot--guides { background-color: var(--ts-family-guides); }
 .ts-chip__dot.ts-dot--visit { background-color: var(--ts-family-visit); }
 .ts-chip__dot.ts-dot--community { background-color: var(--ts-family-community); }
-.ts-chip__value { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
+.ts-chip__value { color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
 
 .ts-chip--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.ts-chip--on > .ts-chip__words { -unity-font-style: bold; }
 .ts-chip--on > .ts-chip__check { display: flex; margin-right: var(--ts-space-2); color: var(--ts-ink); }
 /* A suggestion is raised (LY2-34, LY2-36): the Field's raised form in both styles -- a face lighter than its panel, a light on top, the
    elevation's shadow, no line -- the same plane as the raised ask bar beside it; the messages stay flat */

@@ -87,20 +87,17 @@
 }
 
 .ts-timeline__label {
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
     margin: 0 var(--ts-space-2) 0 0;
     padding: 0;
     flex-shrink: 0;
 }
 
 .ts-timeline__name {
-    font-size: var(--ts-size-caption);
+    color: var(--ts-ink);
     flex-shrink: 1;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .ts-timeline__content {
@@ -132,15 +129,12 @@
     height: var(--ts-timeline-tag);
     margin: 0 0 0 var(--ts-timeline-marker);
     padding: 0 var(--ts-space-2);
-    font-size: var(--ts-timeline-tag-text);
     border-top-left-radius: var(--ts-pill-radius);
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-accent);
     color: var(--ts-on-accent);
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
 }
 
 /* ---- events ---- */
@@ -180,8 +174,6 @@
 }
 
 .ts-timeline__date {
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
     color: var(--ts-accent-text);
     white-space: normal;
     margin: 0;
@@ -189,8 +181,6 @@
 }
 
 .ts-timeline__title {
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
     color: var(--ts-ink);
     white-space: normal;
     margin: 0 0 var(--ts-space-1) 0;
@@ -205,10 +195,6 @@
     border-width: var(--ts-timeline-rail);
     border-color: var(--ts-accent);
     background-color: var(--ts-surface);
-}
-
-.ts-timeline__event--now .ts-timeline__date {
-    font-size: var(--ts-size-heading);
 }
 
 .ts-timeline__track-content {

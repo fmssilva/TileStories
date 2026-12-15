@@ -139,7 +139,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); } }
 
-        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set => EnableInClassList(Block + "--head", value); }
+        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); ShowKinds(); } }
 
         // Only the second row: the client's own buttons open it (Shown)
         [UxmlAttribute] public bool Alone { get => _alone; set { _alone = value; Show(); } }
@@ -170,7 +170,7 @@ namespace TileStories.Services
             key.RemoveFromClassList(Button.ussClassName);
             key.AddToClassList(Block + "__key");
             key.Add(TsParts.Frame());
-            var label = new Label(words) { pickingMode = PickingMode.Ignore };
+            var label = new TsText(words, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__key-words");
             key.Add(label);
             _periodKeys.Add(key);
@@ -196,7 +196,7 @@ namespace TileStories.Services
             var inner = Part("inner");
             TsParts.Volume(inner);
             inner.Add(Part("inner-rule"));
-            var head = new TsText(title, "eyebrow") { name = "inner-title", pickingMode = PickingMode.Ignore };
+            var head = new TsText(title, "eyebrow") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
@@ -217,8 +217,8 @@ namespace TileStories.Services
             var stop = new Button(clicked);
             stop.RemoveFromClassList(Button.ussClassName);
             stop.AddToClassList(Block + "__stop");
-            stop.EnableInClassList(Block + "__stop--on", on);
             Dot(stop, words);
+            On(stop, on);
             body.Add(stop);
             return stop;
         }
@@ -231,7 +231,7 @@ namespace TileStories.Services
             dot.Add(new TsRing());
             cell.Add(dot);
             stop.Add(cell);
-            var label = new Label(words) { pickingMode = PickingMode.Ignore };
+            var label = new TsText(words, "caption") { UnityBox = true, pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__stop-words");
             var line = Part("stop-line");
             line.Add(label);
@@ -372,14 +372,28 @@ namespace TileStories.Services
             for (int i = 0; i < _periodKeys.Count; i++) _periodKeys[i].EnableInClassList(Block + "__key--on", i == _chosenKey);
             for (int i = 0; i < _periodDots.Count; i++)
             {
-                _periodDots[i].EnableInClassList(Block + "__stop--on", i == _chosenDot);
+                On(_periodDots[i], i == _chosenDot);
                 _periodDots[i].EnableInClassList(Block + "__stop--moment", i == _momentDot);
             }
         }
 
+        // A stop on (chosen): its words bold in the accent
+        private static void On(VisualElement stop, bool on)
+        {
+            stop.EnableInClassList(Block + "__stop--on", on);
+            var words = stop.Q<TsText>(className: Block + "__stop-words");
+            if (words != null) words.Weight = on ? "bold" : "role";
+        }
+
+        // The kinds: the chosen one strong; in the Head, their words a caption, bold only when checked
         private void ShowKinds()
         {
-            for (int i = 0; i < _kinds.Count; i++) _kinds[i].Strong = i == _chosenKind;
+            for (int i = 0; i < _kinds.Count; i++)
+            {
+                _kinds[i].Strong = i == _chosenKind;
+                _kinds[i].LabelRole = Head ? "caption" : "tab";
+                _kinds[i].LabelWeight = Head ? "regular" : "bold";
+            }
         }
 
         private void Show()

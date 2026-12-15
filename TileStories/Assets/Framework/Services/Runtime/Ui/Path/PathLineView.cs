@@ -210,7 +210,7 @@ namespace TileStories.Services
 
         private Label Part(string part)
         {
-            var label = new Label { name = Block + "-" + part, pickingMode = PickingMode.Ignore, enableRichText = true };
+            var label = new TsText("", "small") { UnityBox = true, name = Block + "-" + part, pickingMode = PickingMode.Ignore, enableRichText = true, Weight = "bold" };
             label.AddToClassList(Block + "__part");
             label.AddToClassList(Block + "__" + part);
             return label;
@@ -221,7 +221,7 @@ namespace TileStories.Services
 
         private VisualElement Step()
         {
-            var step = new Label(StepWords) { pickingMode = PickingMode.Ignore };
+            var step = new TsText(StepWords, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             step.AddToClassList(Block + "__step");
             return step;
         }

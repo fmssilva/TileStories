@@ -14,8 +14,8 @@ namespace TileStories.Services
         public const string Block = "ts-plink";
 
         private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
-        private readonly Label _tag = new() { name = "tag", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _tag = new("", "small") { UnityBox = true, name = "tag", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _next = new("next") { name = "next", pickingMode = PickingMode.Ignore };
 
         public TsPictureLink() : this(null, "", "") { }

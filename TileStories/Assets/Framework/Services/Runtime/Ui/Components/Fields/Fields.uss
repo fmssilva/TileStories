@@ -1,7 +1,7 @@
 /* Fields (the Lab's components/fields.css): TsField, the text field and the search box with its in-field tools, clear X and message. */
 
 .ts-field-group { width: 100%; }
-.ts-field__label { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink-2); margin: 0 0 var(--ts-space-1) 0; padding: 0; }
+.ts-field__label { color: var(--ts-ink-2); margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 .ts-field {
     flex-direction: row;
     align-items: center;
@@ -46,7 +46,7 @@
 .ts-field--disabled { opacity: var(--ts-alpha-faint); border-color: var(--ts-clear); }
 .ts-field__msg { flex-direction: row; align-items: flex-start; margin-top: var(--ts-space-1); }
 .ts-field__msg > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-danger); }
-.ts-field__msg > Label { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink); margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
+.ts-field__msg > .ts-type { color: var(--ts-ink); margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
 .ts-field--chrome { background-color: var(--ts-glass-bar); border-color: var(--ts-glass-over-edge); border-width: var(--ts-line-width); }
 .ts-field--chrome.ts-field--material-solid { background-color: var(--ts-action-button); }
 /* NB-57: the glass search row wears Premium glass's volume (the Lab's .ts-glass-vol .ts-field--chrome.ts-mat-glass) */
@@ -73,7 +73,7 @@
 }
 .ts-field--compact { min-height: var(--ts-button-height-s); }
 .ts-field__words-box { flex-shrink: 1; min-width: 0; overflow: hidden; }
-.ts-field__words { margin: 0; padding: 0; white-space: nowrap; text-overflow: clip; font-size: var(--ts-size-body); color: var(--ts-ink); -unity-text-align: middle-left; }
+.ts-field__words { margin: 0; padding: 0; white-space: nowrap; color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-field__filter { flex-shrink: 0; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-left: var(--ts-space-2); color: var(--ts-ink); }
 .ts-field--button:active, .ts-field--button.ts--pressed { scale: 0.97 0.97; background-color: var(--ts-surface-2); }
 .ts-field--button.ts-field--chosen { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }

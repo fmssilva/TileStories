@@ -84,5 +84,15 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K2] " + written);
         }
+
+        // U-CL K3a: every gallery page (the kit's text parts live on all of them), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_EveryPage()
+        {
+            string written = null;
+            var pages = (ComponentGalleryHarness.Page[])System.Enum.GetValues(typeof(ComponentGalleryHarness.Page));
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K3a] " + written);
+        }
     }
 }

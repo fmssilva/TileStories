@@ -28,7 +28,7 @@ namespace TileStories.Services
 
         private readonly VisualElement _line = new() { name = "full-balloon-line", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _tape = new() { name = "full-balloon-tape", pickingMode = PickingMode.Ignore };
-        private readonly Label _words = new() { name = "full-balloon-words", pickingMode = PickingMode.Ignore };
+        private readonly TsText _words = new("", "caption") { UnityBox = true, name = "full-balloon-words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly List<Vector2> _pts = new();
         private Vector2 _centre;
         private Vector2? _from;

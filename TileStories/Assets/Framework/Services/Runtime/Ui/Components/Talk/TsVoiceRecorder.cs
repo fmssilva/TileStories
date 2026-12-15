@@ -27,20 +27,20 @@ namespace TileStories.Services
         // DC-155: the gold light breathing behind the guide's button with the voice
         private readonly VisualElement _glow = Part("glow");
         private readonly VisualElement _head = Part("head");
-        private readonly Label _title = new() { name = "title" };
-        private readonly Label _hint = new() { name = "hint" };
+        private readonly TsText _title = new("", "heading") { UnityBox = true, name = "title", Align = "center" };
+        private readonly TsText _hint = new("", "label") { UnityBox = true, name = "hint", Align = "center" };
         private readonly VisualElement _plate = Part("plate");
         private readonly VisualElement _plateTop = Part("plate-top");
         private readonly VisualElement _plateFoot = Part("plate-foot");
         private readonly VisualElement _dot = Part("dot");
-        private readonly Label _time = new() { name = "time" };
+        private readonly TsText _time = new("", "label") { UnityBox = true, name = "time" };
         private readonly TsVoiceWave _wave = new() { name = "wave" };
         private readonly TsIconButton _play, _delete, _center, _send, _held;
         private readonly VisualElement _pill = Part("pill");
         private readonly VisualElement _pillDot = Part("dot");
-        private readonly Label _pillTime = new() { name = "pill-time" };
+        private readonly TsText _pillTime = new("", "label") { UnityBox = true, name = "pill-time" };
         private readonly TsIcon _pillIcon = new("back") { name = "pill-icon" };
-        private readonly Label _pillWords = new() { name = "pill-words" };
+        private readonly TsText _pillWords = new("", "label") { UnityBox = true, name = "pill-words" };
         private readonly VisualElement _lock = Part("lock");
         private readonly List<float> _levels = new();
         private readonly IVisualElementScheduledItem _tick;

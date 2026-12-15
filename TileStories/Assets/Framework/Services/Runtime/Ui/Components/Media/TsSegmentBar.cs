@@ -37,7 +37,7 @@ namespace TileStories.Services
         private readonly VisualElement _band = new() { name = "band" };
         private readonly VisualElement _track = new() { name = "track", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _names = new() { name = "names", pickingMode = PickingMode.Ignore };
-        private readonly Label _touched = new() { name = "touched", pickingMode = PickingMode.Ignore };
+        private readonly TsText _touched = new("", "small") { UnityBox = true, name = "touched", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly VisualElement _knob = new() { name = "knob", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _segments = new();
         private readonly List<Label> _captions = new();
@@ -107,6 +107,7 @@ namespace TileStories.Services
                 caption.style.left = s.X;
                 caption.style.width = Mathf.Max(0f, s.Width);
                 caption.EnableInClassList(Block + "__name--current", s.Current);
+                ((TsText)caption).Weight = s.Current ? "bold" : "role";
             }
             _names.style.display = names && !Marks ? DisplayStyle.Flex : DisplayStyle.None;
         }
@@ -142,7 +143,7 @@ namespace TileStories.Services
             seg.Add(fill);
             _track.Add(seg);
             _segments.Add(seg);
-            var caption = new Label { pickingMode = PickingMode.Ignore };
+            var caption = new TsText("", "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Ellipsis = true };
             caption.AddToClassList(Block + "__name");
             _names.Add(caption);
             _captions.Add(caption);

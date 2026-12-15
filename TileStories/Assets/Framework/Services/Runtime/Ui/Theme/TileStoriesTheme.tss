@@ -1,9 +1,10 @@
 /* The app's UI Toolkit theme (_3.3 R12.1), the one PanelSettings.themeUss: Unity's runtime default theme (its controls, its default
    font), then the TileStories theme generated from Resources/TileStories/Themes/Theme.default.asset -- the --ts-* tokens on the root
    ThemeController marks (.ts-app.ts-theme-<key> + the look's classes) -- then the component kit's family sheets (Services/Runtime/Ui/
-   Components), so every panel on the shared PanelSettings draws the kit on the theme's tokens, then the app's screens' sheets (AppShell: an asset path, no assembly reference). */
+   Components; Type.uss first: a type role gives a text its defaults, a part's own sheet places and inks it), so every panel on the shared PanelSettings draws the kit on the theme's tokens, then the app's screens' sheets (AppShell: an asset path, no assembly reference). */
 @import url("unity-theme://default");
 @import url("Generated/Theme.default.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Components.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Buttons/Buttons.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Chips/Chips.uss");
@@ -16,7 +17,6 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss");
-@import url("/Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Fields/Fields.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss");

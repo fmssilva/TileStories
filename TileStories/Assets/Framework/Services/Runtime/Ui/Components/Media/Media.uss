@@ -33,7 +33,7 @@
 .ts-media__ctl { position: absolute; }
 .ts-media__ctl--play { left: 50%; top: 50%; translate: -50% -50%; }
 .ts-media__ctl--expand { right: var(--ts-space-1); bottom: var(--ts-space-1); }
-.ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); white-space: normal; }
+.ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; color: var(--ts-ink-2); white-space: normal; }
 .ts-media__caption--none { display: none; }
 /* Playful: the generator's sticker outline over the picture, on its lip */
 .ts-style-balloons .ts-media__frame { overflow: visible; }
@@ -67,8 +67,8 @@
 }
 .ts-plink__picture { width: var(--ts-touch-target); align-self: stretch; background-size: cover; background-color: var(--ts-surface-2); }
 .ts-plink__picture--none { display: none; }
-.ts-plink__tag { margin: 0 0 0 var(--ts-space-3); padding: 0; font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
-.ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-accent-text); }
+.ts-plink__tag { margin: 0 0 0 var(--ts-space-3); padding: 0; color: var(--ts-ink-2); }
+.ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; color: var(--ts-accent-text); }
 .ts-plink__next { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); }
 
 /* The time bar (TsSegmentBar; MD-343, 477, 561): a 32 pt touch band round the line, >= 12 pt clear under it; segments 3 pt apart (the
@@ -81,9 +81,9 @@
 .ts-segbar__fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
 .ts-segbar__knob { position: absolute; top: 0; bottom: 0; margin: auto 0; width: var(--ts-segbar-knob); height: var(--ts-segbar-knob); translate: -50% 0; border-radius: var(--ts-radius-round); border-width: var(--ts-segbar-mark); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
 .ts-segbar__names { height: var(--ts-segbar-names); }
-.ts-segbar__name { position: absolute; top: 0; margin: 0; padding: 0; font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ts-segbar__name--current { -unity-font-style: bold; color: var(--ts-accent-text); border-top-width: var(--ts-segbar-mark); border-top-color: var(--ts-accent); }
+.ts-segbar__name { position: absolute; top: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
+.ts-segbar__name--current { color: var(--ts-accent-text); border-top-width: var(--ts-segbar-mark); border-top-color: var(--ts-accent); }
 .ts-segbar__name { -unity-text-align: upper-center; padding-top: var(--ts-space-1); }
-.ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; padding: var(--ts-space-1) var(--ts-space-2); font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink); border-radius: var(--ts-radius-s); background-color: var(--ts-glass-panel); white-space: nowrap; }
+.ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; padding: var(--ts-space-1) var(--ts-space-2); color: var(--ts-ink); border-radius: var(--ts-radius-s); background-color: var(--ts-glass-panel); white-space: nowrap; }
 .ts-segbar--marks { margin-bottom: 0; }
 .ts-segbar--marks > .ts-segbar__band { height: var(--ts-space-3); }

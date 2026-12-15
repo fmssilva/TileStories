@@ -15,7 +15,7 @@ namespace TileStories.Services
         public const string Block = "ts-pointmarker";
 
         private readonly VisualElement _chosen = new() { name = "chosen", pickingMode = PickingMode.Ignore };
-        private readonly Label _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
+        private readonly TsText _disc = new("", "caption") { UnityBox = true, name = "disc", pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
         private readonly VisualElement _badge = new() { name = "badge", pickingMode = PickingMode.Ignore };
         private readonly TsHalo _blur = new() { Soft = true, name = "chosen-blur" };
         private TsButton _path;

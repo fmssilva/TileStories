@@ -19,7 +19,8 @@ namespace TileStories.Services
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private TsIcon _icon = new();
         private readonly TsStatusDot _dot = new() { name = "dot" };
-        private Label _label;
+        private TsText _label;
+        private string _labelRole = "small", _labelWeight = "bold";
         private string _kind = "glass", _size = "m";
 
         public TsIconButton() : this("") { }
@@ -82,13 +83,24 @@ namespace TileStories.Services
         [UxmlAttribute]
         public string Label
         {
-            get => _label?.text ?? "";
+            get => _label?.Words ?? "";
             set
             {
                 if (string.IsNullOrEmpty(value)) { _label?.RemoveFromHierarchy(); _label = null; return; }
-                if (_label == null) { _label = new Label { pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); }
-                _label.text = value;
+                if (_label == null) { _label = new TsText("", _labelRole) { UnityBox = true, pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); ShowLabel(); }
+                _label.Words = value;
             }
+        }
+
+        // The words' role and their weight at rest (small, bold); a checked button's words are bold
+        public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
+        public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }
+
+        private void ShowLabel()
+        {
+            if (_label == null) return;
+            _label.Role = _labelRole;
+            _label.Weight = Checked ? "bold" : _labelWeight;
         }
 
         // The glyph on the disc (a client that fills it: the recorder's pause and play)
@@ -145,6 +157,7 @@ namespace TileStories.Services
             ButtonStates.Show(this, Block, _disc, check ? ButtonStateRule.Of(_cta, false) : State, _role, _haloShape, _icon);
             EnableInClassList(Block + "--checked", check);
             _dot.Status = check ? "chosen" : _status;
+            ShowLabel();
         }
 
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }

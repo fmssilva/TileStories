@@ -81,9 +81,9 @@ namespace TileStories.Services
             public readonly int Index;
             public readonly Button Button;
             public readonly VisualElement Icon;
-            public readonly Label Label;
+            public readonly TsText Label;
 
-            public Item(int index, Button button, VisualElement icon, Label label)
+            public Item(int index, Button button, VisualElement icon, TsText label)
             {
                 Index = index;
                 Button = button;
@@ -280,6 +280,8 @@ namespace TileStories.Services
                 var item = _items[i];
                 bool chosen = i == index;
                 item.Button.EnableInClassList(ChosenClass, chosen);
+                item.Label.Role = Shown.Labels == NavBarLookRule.LabelsText ? "caption" : "tab";
+                item.Label.Weight = chosen ? "bold" : "role";
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
                 _icons.Set(item.Icon, key);
@@ -301,7 +303,7 @@ namespace TileStories.Services
             var icon = _icons.Create();
             icon.AddToClassList(Block + "__icon");
             button.Add(icon);
-            var label = new Label { pickingMode = PickingMode.Ignore };
+            var label = new TsText("", "tab") { UnityBox = true, pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__label");
             label.AddToClassList(GeneratedSheetSpec.MediumClass);
             button.Add(label);

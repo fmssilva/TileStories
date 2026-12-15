@@ -4,7 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The tour's classic caption (the Lab's .gcap): the step's words on the dark media glass low over the view, in the caption's white.
+    // The tour's classic caption (the Lab's .gcap): the kit's caption badge (its ink plate, AT-147) low over the view.
     // One text: the reading lights it with the App tab's read-along (TsReadAlong, driven by the tour host's VoiceReadAlong), never a
     // label per word, so the line is never laid out again.
     public sealed class TourCaption : VisualElement
@@ -13,7 +13,8 @@ namespace TileStories.Guide
 
         private string[] _words = new string[0];
 
-        public TsText Text { get; } = new TsText("", "caption") { name = TextName, pickingMode = PickingMode.Ignore };
+        public TsBadge Plate { get; } = new TsBadge("", "caption") { name = "ts-guide-cap-plate" };
+        public TsText Text => Plate.Text;
         // The line's words (white-space split, as the voice splits it)
         public IReadOnlyList<string> Words => _words;
 
@@ -22,8 +23,8 @@ namespace TileStories.Guide
             name = "ts-guide-cap";
             AddToClassList("ts-guide-cap");
             pickingMode = PickingMode.Ignore;
-            Text.AddToClassList("ts-guide-cap__text");
-            Add(Text);
+            Text.name = TextName;
+            Add(Plate);
         }
 
         // The Mini holds the sentence being said (its caption row): the classic strip stays out of sight

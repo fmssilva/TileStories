@@ -14,8 +14,8 @@ namespace TileStories.Services
         public const string Block = "ts-tile";
 
         private readonly VisualElement _pic = new() { name = "pic", pickingMode = PickingMode.Ignore };
-        private readonly Label _name = new() { name = "name", pickingMode = PickingMode.Ignore };
-        private readonly Label _line = new() { name = "line", pickingMode = PickingMode.Ignore };
+        private readonly TsText _name = new("", "label") { UnityBox = true, name = "name", pickingMode = PickingMode.Ignore };
+        private readonly TsText _line = new("", "caption") { UnityBox = true, name = "line", pickingMode = PickingMode.Ignore };
 
         public TsTile() : this("", "") { }
 
