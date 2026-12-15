@@ -54,32 +54,32 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 18,
-            // - U-AT2 (GG5): the files the computed roots added, each with the round that turns its literals into tokens
-            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1, // U-CH B
-            ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1, // U-CH B
-            ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs"] = 1, // U-DC23
-            ["Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs"] = 1, // U-DC23
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 23, // U-DC23
+            // - GG5: the files the computed roots added, each with the round that turns its literals into tokens
+            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1, // A2
+            ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1, // A1
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3, // A6
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1, // A6
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2, // A10
+            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1, // A11
+            ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1, // A11
+            ["Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs"] = 1, // A11
+            ["Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs"] = 1, // A11
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 23, // A8
             // - the card elements' own token sheet (AT-49): its px are token definitions
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,
-            ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // U-DC23
-            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // U-DC23
-            // - the media page's own token sheet (M15): its px are token definitions; U-AT5 p2 moves the blur and the offset to tokens
+            ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // A8
+            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // A8
+            // - the media page's own token sheet (M15): its px are token definitions; A5 moves the blur and the offset to tokens
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 40,
-            ["Assets/Framework/Media/Runtime/Page/MediaTileMotion.cs"] = 1, // U-AT2 step 6 (M13)
-            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // U-AT5 p2
-            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // U-GU (GG4: a local painter)
-            ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // U-AT5 p2
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36, // U-OT
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1, // U-OT
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10, // U-OT
-            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2, // U-GU
-            ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3, // U-GU
+            ["Assets/Framework/Media/Runtime/Page/MediaTileMotion.cs"] = 1, // K7 (M13)
+            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // A4
+            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // A4 (GG4: a local painter)
+            ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // A4
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36, // A12
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1, // A12
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10, // A12
+            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2, // A12
+            ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3, // A12
         };
 
         // Every UI file LiteralGuardSpec reads, with its kind

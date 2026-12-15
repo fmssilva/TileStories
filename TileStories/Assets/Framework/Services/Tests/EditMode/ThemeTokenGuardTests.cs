@@ -27,9 +27,9 @@ namespace TileStories.Tests
         // The known exceptions, each with its reason and owner: "<domain> <token>"
         private static readonly Dictionary<string, string> UsedFromAnotherDomain = new()
         {
-            ["kit --ts-text-halo-blur"] = "U-CH B: the Navigation bar's label halo (Nav.uss) reads the card's CardTokens; outside the card it has no blur",
-            ["kit --ts-text-halo-close-width"] = "U-CH B: the Navigation bar's label outline (Nav.uss) reads the card's CardTokens",
-            ["Media --ts-navbar-clearance"] = "U-CH B: the gallery's foot room (MediaGallery.uss) reads the card's CardTokens",
+            ["kit --ts-text-halo-blur"] = "K9a: the Navigation bar's label halo (Nav.uss) reads the card's CardTokens; outside the card it has no blur",
+            ["kit --ts-text-halo-close-width"] = "K9a: the Navigation bar's label outline (Nav.uss) reads the card's CardTokens",
+            ["Media --ts-navbar-clearance"] = "A5: the gallery's foot room (MediaGallery.uss) reads the card's CardTokens",
         };
 
         private static readonly Dictionary<string, string> DeclaredOverTheTheme = new()
@@ -154,6 +154,49 @@ namespace TileStories.Tests
             Assert.IsEmpty(offenders, "these set a font themselves (the theme's type roles decide every face): " + string.Join(", ", offenders));
             // - not vacuous: the generated theme does set the faces, and the pattern finds it there
             Assert.IsTrue(Directory.GetFiles(ThemeFolder, "*.uss").Any(p => FontProperty.IsMatch(Text(p))), "the generated theme sets the faces");
+        }
+
+        // G-T (U-CL K1): a domain sheet defines no token set of its own -- no --ts-* outside the theme and the kit, no other custom
+        // property but a kit part's contract; today's sets are a ratchet per file, each with the U-CL round that moves them
+        private static readonly Dictionary<string, (int count, string owner)> PrivateTokenSets = new()
+        {
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (8, "A8"),
+            ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (105, "A6"),
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = (51, "A5 (--md-* deleted)"),
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
+            ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
+        };
+
+        private static readonly Regex PartContract = new(@"^--(hand|vol|wave-rest|icon-stroke)");
+
+        private static readonly Regex PropertyDeclaration = new(@"(?<=[{;]\s*)(--[a-z0-9-]+)\s*:");
+
+        public static int PrivateTokens(string text) =>
+            PropertyDeclaration.Matches(Use.Replace(text, "")).Cast<Match>().Select(m => m.Groups[1].Value).Count(t => !PartContract.IsMatch(t));
+
+        [Test]
+        public void NoDomainSheet_DefinesATokenSetOfItsOwn_BeyondItsAllowance()
+        {
+            var sheets = Domains().Where(d => d.Key != Kit).SelectMany(d => d.Value).Where(p => !p.Contains("/Dev/") && !p.Contains("/DevTools/")).ToList();
+            Assert.Greater(sheets.Count, 30, "precondition: the domains' sheets were read");
+            var counts = sheets.Select(p => (p, n: PrivateTokens(Text(p)))).Where(c => c.n > 0).ToList();
+            var over = counts.Where(c => c.n > (PrivateTokenSets.TryGetValue(c.p, out var a) ? a.count : 0)).Select(c => c.p + " = " + c.n).ToList();
+            var lower = PrivateTokenSets.Where(a => counts.Where(c => c.p == a.Key).Select(c => c.n).FirstOrDefault() < a.Value.count)
+                .Select(a => a.Key + ": " + a.Value.count + " -> " + counts.Where(c => c.p == a.Key).Select(c => c.n).FirstOrDefault()).ToList();
+            Assert.IsEmpty(over, "a domain sheet defines its own tokens (a look value goes into the theme; a size into the kit part):\n" + string.Join("\n", over));
+            Assert.IsEmpty(lower, "fewer private tokens than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        [TestCase(".x { --md-gap: 4px; }", 1)]
+        [TestCase(".x { --ts-gap: 4px; }", 1)]
+        [TestCase(".x { --hand-lw: 1.2; --vol: \"glass\"; margin: var(--ts-space-2); }", 0)]
+        [TestCase(".x--on:hover { opacity: 1; }", 0)]
+        public void APlantedTokenDefinition_CountsOnlyWhenItIsAPrivateSet(string line, int expected)
+        {
+            Assert.AreEqual(expected, PrivateTokens(line), line);
         }
 
         [Test]

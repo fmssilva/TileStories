@@ -1,0 +1,97 @@
+// The kit-use guards in ratchet mode: no runtime file holds more raw parts, looks, painters, heads or icons than its allowance.
+// Rules: KitUseGuardSpec. Allowances: KitUseAllowances (each line names the U-CL round that closes it).
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+
+namespace TileStories.Editor.Tests
+{
+    [Category("TestKit")]
+    public class KitUseGuardTests
+    {
+        private static List<(string path, string text)> Files()
+        {
+            var files = new List<(string, string)>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (KitUseGuardSpec.Scanned(p)) files.Add((p, File.ReadAllText(p)));
+                }
+            return files;
+        }
+
+        private static IEnumerable<string> Guards() => KitUseGuardSpec.Guards;
+
+        [Test, Category("Core"), TestCaseSource(nameof(Guards))]
+        public void EveryRuntimeFile_HoldsNoMoreThanItsAllowance(string guard)
+        {
+            var files = Files();
+            Assert.Greater(files.Count, 300, "precondition: the runtime's C# was read");
+            Assert.IsFalse(files.Any(f => f.path.Contains("/DevTools/") || f.path.Contains("/Dev/")), "precondition: dev tools are exempt (D-1)");
+            var allowed = KitUseAllowances.ByGuard[guard];
+            var counts = files.Select(f => (f.path, n: KitUseGuardSpec.Count(guard, f.path, f.text))).Where(c => c.n > 0).ToList();
+            Assert.Greater(counts.Sum(c => c.n), 0, "precondition: the rule finds today's legacy");
+            var fail = new List<string>();
+            var lower = new List<string>();
+            foreach (var (path, n) in counts)
+            {
+                int a = allowed.TryGetValue(path, out var line) ? line.count : 0;
+                switch (LiteralGuardSpec.Verdict(n, a))
+                {
+                    case RatchetVerdict.Fail: fail.Add(path + " = " + n + " (allowed " + a + ")"); break;
+                    case RatchetVerdict.Lower: lower.Add(path + " = " + n + " (allowed " + a + ")"); break;
+                }
+            }
+            lower.AddRange(allowed.Keys.Where(k => counts.All(c => c.path != k)).Select(k => k + " = 0 (allowed " + allowed[k].count + ")"));
+            Assert.IsEmpty(fail, guard + ": over the allowance (use the kit part; KitUseGuardSpec says what each guard means):\n" + string.Join("\n", fail));
+            Assert.IsEmpty(lower, guard + ": fewer than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        [Test]
+        public void EveryAllowance_NamesTheUclRoundThatClosesIt()
+        {
+            var bad = KitUseAllowances.ByGuard.SelectMany(g => g.Value.Where(l => !System.Text.RegularExpressions.Regex.IsMatch(l.Value.owner, @"^(K\d+[ab]?|A\d+)\b"))
+                .Select(l => g.Key + " " + l.Key + ": " + l.Value.owner)).ToList();
+            Assert.IsEmpty(bad, "each line names its U-CL round (K1..K10, A1..A14):\n" + string.Join("\n", bad));
+        }
+
+        [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var x = new Label(\"a\");")]
+        [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Button b = new();")]
+        [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
+        [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "string s = \"<color=#FFF>\";")]
+        [TestCase("G-P", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.generateVisualContent += Draw;")]
+        [TestCase("G-H", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.AddToClassList(\"md-x__head\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"chev\");")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "private const float Gap = 6f;")]
+        public void OnePlantedLine_TurnsItsGuardRed(string guard, string path, string line)
+        {
+            Assert.IsTrue(KitUseGuardSpec.Scanned(path), "precondition: a scanned file");
+            string text = File.ReadAllText(path);
+            int before = KitUseGuardSpec.Count(guard, path, text);
+            Assert.AreEqual(before + 1, KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
+        }
+
+        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
+        [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.width = w;")]
+        [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "// x.style.color = c;")]
+        [TestCase("G-P", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "x.generateVisualContent += Draw;")]
+        [TestCase("G-H", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.AddToClassList(\"md-x__title\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"close\");")]
+        [TestCase("G-T", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "private const float Gap = 6f;")]
+        public void AnAllowedLine_LeavesItsGuardGreen(string guard, string path, string line)
+        {
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.Count(guard, path, text), KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
+        }
+
+        [Test]
+        public void DevToolsAndDevGalleries_AreExempt()
+        {
+            Assert.IsFalse(KitUseGuardSpec.Scanned("Assets/Framework/DevTools/Runtime/DevPanelParts.cs"), "D-1");
+            Assert.IsFalse(KitUseGuardSpec.Scanned("Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs"), "D-1");
+            Assert.IsTrue(KitUseGuardSpec.Scanned("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"), "precondition: a runtime file is read");
+        }
+    }
+}

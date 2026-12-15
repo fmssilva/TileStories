@@ -9,6 +9,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
   - tests: `CardTestInput.TokenPx("--ts-...")`, never retyped.
 - **Missing role → proposal to the Architect,** never a local value or private palette.
 - `ThemeTokenGuardTests` allow-list: a reason per line, shrink only.
+- **Every visible part comes from the App-tab kit** (one part per concept, `plans/U-CL/U-CL_master.md` §1); the kit-use guards (`KitUseGuardTests`, AT-143) are shrink-only ratchets, each line owned by a U-CL round. Dev-only tools (`Framework/DevTools`, every `<Domain>/Dev/` gallery) are exempt: they never ship and measuring overlays need known colours; the guards skip them by folder (AT-142).
 
 ## 2. Words
 - No visitor words in code: string tables.

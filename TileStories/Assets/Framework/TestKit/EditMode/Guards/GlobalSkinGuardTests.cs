@@ -14,71 +14,71 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-facts__life > .ts-type.card-facts__life-label"] = "U-DC23 (caps from TsText.Caps since U-AT2): the untracked grey caps label becomes a kit type role",
-            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__box > .ts-type.card-fun__heading"] = "U-DC23 (caps from TsText.Caps since U-AT2): the accent label becomes a kit type tone",
-            ["state Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-status__step--current"] = "U-DC23: the status steps become TsProgress segments",
-            ["state Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-status__step--current .card-status__step-name"] = "U-DC23: the status steps become TsProgress segments",
-            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot--current"] = "U-DC23 (was U-MD3b): the card gallery's dots become TsDots",
-            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__thumb--current"] = "U-DC23 (was U-MD3b): the card gallery's thumbs become the item bar",
-            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-video__chapter--current"] = "U-DC23 (was U-MD7b): the video chapters become TsListRow Selected",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-row__words"] = "U-DC23 (was U-MD4c): Explore all = TsOpenRow (AT-48)",
-            ["state Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss :: .card-story__segment--current"] = "U-DC23: the story segments become TsProgress segments",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__label"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__underline"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:hover"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:active"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__pill"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__label"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__bar"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__label"] = "U-DC23 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input > .unity-text-field__input"] = "U-GU1: the ask field's size comes from TsField's own size",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "U-GU1: the ask field's size comes from TsField's own size",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "U-GU1: the offer bubble's signature ink becomes a TsBubble kind",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "U-GU1: the offer bubble's signature ink becomes a TsBubble kind",
-            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__density-dot--on"] = "U-CH B (was U-MD4c; U-AT5 p2 if TsDots has no pill form): the density dots become TsDots",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-picture__frame > .ts-media__frame"] = "U-AT5 p2 (was U-MD6c): the picture frame's corners come from TsMediaFrame",
-            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-audio__dot--on"] = "U-AT5 p2 (was U-MD5b): the audio chapter dots become TsDots",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "U-AT5 p2 (caps from TsText.Caps since U-AT2): the accent overline becomes a kit type tone",
-            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "U-OT: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
-            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "U-OT: the eyebrow's type role moves into the kit (TsType eyebrow)",
-            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "U-OT: the eyebrow's type role moves into the kit (TsType eyebrow)",
-            // - U-AT2 (GG2, GG3, GG6): kit modifiers, TsIcon and the lit / in states, seen since
-            ["paint Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss :: .xp__cam-ic > .ts-icon"] = "U-ST1 (H1): the camera row becomes TsOpenRow (AT-48)",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam__off > .ts-icon"] = "Onboarding round (O5): Camera off uses the kit's empty state",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--no .entry-page__ic > .ts-icon"] = "Onboarding round (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--yes .entry-page__ic > .ts-icon"] = "Onboarding round (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__ic > .ts-icon"] = "Onboarding round (O3): the Entry lines' icons become a kit row's",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .st .ts-type--eyebrow"] = "U-CH B (O6): the Start eyebrow wears the kit's eyebrow as it is",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .ts-fmt-wide .entry-page .ts-type--eyebrow"] = "U-CH B (O6): the Start eyebrow wears the kit's eyebrow as it is",
-            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__hint > .ts-icon"] = "U-DC23: the fun box's hint icon takes a kit icon size",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-icon"] = "U-DC23: Explore all = TsOpenRow (AT-48)",
-            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__wow-disc > .ts-icon"] = "U-DC23: the wow disc's icon takes a kit disc",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble--azu.ts-bubble--solid"] = "U-GU1 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--mine"] = "U-GU1 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--note"] = "U-GU1 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "U-GU1 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "U-AT5 p2 (M12): the item panel's info rows become kit rows",
-            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "U-AT5 p2 (M12): the item panel's info rows become kit rows",
-            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__pinned--in"] = "U-AT5 p2 (M10): the pinned strip slides in with a kit state",
-            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "U-CH B: the AR panel's head badge becomes a kit badge",
-            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "U-CH B: the AR panel's head badge becomes a kit badge",
+            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-facts__life > .ts-type.card-facts__life-label"] = "A9 (caps from TsText.Caps since U-AT2): the untracked grey caps label becomes a kit type role",
+            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__box > .ts-type.card-fun__heading"] = "A9 (caps from TsText.Caps since U-AT2): the accent label becomes a kit type tone",
+            ["state Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-status__step--current"] = "A9: the status steps become TsProgress segments",
+            ["state Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-status__step--current .card-status__step-name"] = "A9: the status steps become TsProgress segments",
+            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot--current"] = "A10: the card gallery's dots become TsDots",
+            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__thumb--current"] = "A10: the card gallery's thumbs become the item bar",
+            ["state Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-video__chapter--current"] = "A10: the video chapters become TsListRow Selected",
+            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-row__words"] = "A10: Explore all = TsOpenRow (AT-48)",
+            ["state Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss :: .card-story__segment--current"] = "A11: the story segments become TsProgress segments",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--current .nav-tabs__underline"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:hover"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-tabs__tab--icon.nav-tabs__tab--current:active"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__pill"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip--current .nav-chip__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__bar"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["state Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__segment--current .nav-progress__label"] = "A7 (AT-58): the card's alternate nav looks wear TsChip/TsSegmented states",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input > .unity-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
+            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__density-dot--on"] = "A5 (after K5 TsDots pill): the density dots become TsDots",
+            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-picture__frame > .ts-media__frame"] = "A4: the picture frame's corners come from TsMediaFrame",
+            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-audio__dot--on"] = "A4: the audio chapter dots become TsDots",
+            ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "A5 (caps from TsText.Caps since U-AT2): the accent overline becomes a kit type tone",
+            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
+            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
+            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
+            // - GG2, GG3, GG6: kit modifiers, TsIcon and the lit / in states
+            ["paint Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss :: .xp__cam-ic > .ts-icon"] = "A2 (H1): the camera row becomes TsOpenRow (AT-48)",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam__off > .ts-icon"] = "A1 (O5): Camera off uses the kit's empty state",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--no .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--yes .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .st .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
+            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .ts-fmt-wide .entry-page .ts-type--eyebrow"] = "A1 (O6): the Start eyebrow wears the kit's eyebrow as it is",
+            ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__hint > .ts-icon"] = "A9: the fun box's hint icon takes a kit icon size",
+            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-icon"] = "A10: Explore all = TsOpenRow (AT-48)",
+            ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__wow-disc > .ts-icon"] = "A10: the wow disc's icon takes a kit disc",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble--azu.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--mine"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--note"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
+            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
+            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
+            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__pinned--in"] = "A5 (M10): the pinned strip slides in with a kit state",
+            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
+            ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
 
-        // GG1: a domain sheet that switches on the look (.ts-style-* / .ts-mode-*) forks the kit's looks; today's selectors are a
+        // GG1: a domain sheet that switches on the look (.ts-style-* / .ts-mode-* / .ts-voice-*) forks the kit's looks; today's selectors are a
         // ratchet per file, each with the round that moves them into the kit's options (a file may only go down)
         private static readonly Dictionary<string, (int count, string owner)> LookSwitches = new()
         {
-            ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, "U-ST1 (H1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (3, "Onboarding round (O1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "Onboarding round (O1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (30, "Onboarding round (O1)"),
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "U-DC23"),
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "U-DC23"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "U-DC23 (AT-58)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (7, "U-DC23"),
-            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (6, "U-GU1 (G6)"),
-            ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (1, "U-CH B"),
+            ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, "A2 (H1)"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (3, "A1 (O1)"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "A1 (O1)"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (34, "A1 (O1)"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "A8"),
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7 (AT-58)"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (7, "A6"),
+            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (6, "A3 (G6)"),
+            ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (1, "A2"),
         };
 
         private static readonly Regex BlockName = new(@"(?:Block|RootClass|UssClass)\s*=\s*""(ts-[a-z0-9-]+)""");
@@ -86,7 +86,7 @@ namespace TileStories.Editor.Tests
         private static readonly Regex Layout = new(@"^(position|left|right|top|bottom|margin(-\w+)?|padding(-\w+)?|flex(-[\w-]+)?|align-(items|self|content)|justify-content|(min-|max-)?(width|height)|display|-unity-text-align|white-space|overflow|text-overflow)$");
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Space = new(@"\s+");
-        private static readonly Regex LookSwitch = new(@"\.ts-(style|mode)-[a-z0-9-]+");
+        private static readonly Regex LookSwitch = new(@"\.ts-(style|mode|voice)-[a-z0-9-]+");
 
         public static HashSet<string> KitBlocks()
         {
@@ -159,7 +159,7 @@ namespace TileStories.Editor.Tests
             var over = counts.Where(c => c.Value > (LookSwitches.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => c.Key + " (" + c.Value + ")").ToList();
             var lower = LookSwitches.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
                 .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();
-            Assert.IsEmpty(over, "a domain sheet switches on .ts-style-* / .ts-mode-* (give the kit part an option instead):\n" + string.Join("\n", over));
+            Assert.IsEmpty(over, "a domain sheet switches on .ts-style-* / .ts-mode-* (give the kit part an option instead; .ts-voice-* too):\n" + string.Join("\n", over));
             Assert.IsEmpty(lower, "fewer look switches than allowed: lower the allowance:\n" + string.Join("\n", lower));
         }
 
@@ -171,6 +171,7 @@ namespace TileStories.Editor.Tests
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x--lit { opacity: 0.5; }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x--in { opacity: 0.5; }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaTile.uss", ".ts-style-balloons .md-x { margin-top: var(--ts-space-2); }", "look")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaTile.uss", ".ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }", "look")]
         public void OnePlantedLine_InADomainSheet_TurnsTheGuardRed(string path, string line, string kind)
         {
             var blocks = KitBlocks();
