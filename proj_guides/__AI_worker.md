@@ -151,6 +151,7 @@ Goal: AT1's engine part (accepted 14 Dec): AT-49 element sizes to `ElementTokens
 Packet: `design_review/at1_app_tab.html` (§A.5, §B). Decisions: AT-44..60, ED-12..17. Look reference: none changes (prints before/after must match). Editor nodes: none move.
 TEST PLAN: the new guards red on a planted case, green after; EditMode CORE. Stop when: green + commit-ready. Out: the per-domain fix blocks (they ride each domain's next round).
 Model: Opus. Report extras: the guards' exception lists. (AT-46 and AT-54 moved to U-AT3; if U-AT3 ran first, read «existe».)
+ALSO (U-ATF scan, 15 Dec): (a) the literal guard must also read `Media/Runtime/Page` (46 literals, 40 in MediaPageTokens.uss) and `Wall/OnTap/World` (72): extend the roots, list today's as allowances with their owner; (b) `CardIcons.VectorGlyph` is a second icon painter (Tick, Cross, Star, Thumbs, Play/Pause/Stop, FullScreen, Gear, Close, Sliders…; Feedback, AudioGuide, Preview, Video blocks) against AT-97 «one drawing per icon» → those glyphs move to TsIcon at the kit owner and a guard stops a second painter.
 Part 2 (added 14 Dec, ED-18/19 → ED-20/21): the Editor's top, with neutral tabs and one compact top row. Go: `plans/U-AT/U-AT2_editor_top.md`; prints `design_review/at2/at2_editor_{top,tabs}.jpg`. Same job, after part 1.
 
 ### `U-MD4b p2 · Média · Unity block (the gallery in the dock over the wall: md-02, md-10, md-28)`
