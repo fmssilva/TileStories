@@ -125,7 +125,7 @@ Paths: `Ui/` = `Framework/Services/Runtime/Ui/Components/`; prints under `proj_g
 
 ### E12 · Screen ‖ Wall icons (part 2)
 - **IDs:** CA-02 → CA-03 (softer toggle) → WP-C5 (open) → MD-277/285 (one pair app-wide; onWall = arrow at 45° entering the tile square) → **MD-334/625** (Dev 12 dez: phone outline + arrow entering) → MD-284 (one head button with the OTHER place's icon).
-- **Prints:** `md2_media/m9_icon_pl.jpg`, `md2_media/ly_icons_{pl,pd,yl,yd}.jpg`.
+- **Prints:** `md2_media/ly_icons_{pl,pd,yl,yd} (m9_icon_pl = the Animate icon, not this).jpg`, `md2_media/ly_icons_{pl,pd,yl,yd}.jpg`.
 - **Owner:** `Ui/Icons/UiIcons.cs` (`onWall`, `toScreen`, generated). **Fix:** glyphs match the prints at 22/24 pt; the head button wears E3 states (normal by default; see E3 «today»).
 
 ## 3 · The contract other rounds read (names fixed now; U-MD4c gates on part 1)
