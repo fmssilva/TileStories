@@ -350,7 +350,7 @@ namespace TileStories.Card
             };
             Scroll.AddToClassList("poi-card__stack");
             scrollParent.Add(Scroll);
-            Light = new TsLight(Scroll);
+            Light = TsLight.Of(Scroll);
             Sheets = new SectionSheets(Scroll.contentContainer, registry, Light);
             RimLight = new RimLightView(this, Light);
             Footer = new VisualElement { name = "poi-card-footer" };

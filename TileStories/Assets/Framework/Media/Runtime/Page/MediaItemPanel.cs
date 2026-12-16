@@ -73,9 +73,8 @@ namespace TileStories.Media
         {
             Root = new TsPanel("glass") { name = "md-panel" };
             Root.AddToClassList(Block);
-            Grabber = new VisualElement { name = "grabber" };
+            Grabber = new TsGrabber(Toggle);
             Grabber.AddToClassList(Block + "__grabber");
-            Grabber.RegisterCallback<ClickEvent>(_ => Toggle());
             Root.Add(Grabber);
             Chevron = new TsChevron(TsChevron.Down, TsChevron.Primary, Toggle) { name = "chevron" };
             Chevron.AddToClassList(Block + "__chevron");

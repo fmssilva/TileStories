@@ -8,7 +8,7 @@ namespace TileStories.Services
     // The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head.
     // The Sheet and grabber (the Lab's components/surfaces.js "sheet"): the card's ground with the top corners, docked at its host's
     // foot, sized by its stop -- Peek (its title row), Half, Full (a touch target short of the top, the scrim behind it) -- the grabber
-    // (36 x 5 pt in a 48 pt target: a tap moves it one stop; Grabber On / Off), its head (the Top bar in a panel, TsTopBar.InPanel: the
+    // (TsGrabber, 36 x 5 pt in its target: a tap moves it one stop; Grabber On / Off; Fit: its content's height; Side: a side sheet), its head (the Top bar in a panel, TsTopBar.InPanel: the
     // heading, its line and ✕ to Peek; HeadOff leaves it out) and its body.
     // The dock (MD-164, 191, 264, 266, 267, 309): the same ground on the App tab's sheet engine (SheetMotion): free in height between its
     // floor (Peek 3 cm) and Half, a flick snaps, a client's magnet draws a low rest to its fitting height (SheetMotion.Magnet); a thin
@@ -29,9 +29,9 @@ namespace TileStories.Services
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
 
-        private readonly VisualElement _dim = new() { name = "dim" };
+        private readonly TsVeil _dim = new("scrim") { name = "dim" };
         private readonly VisualElement _surface = new() { name = "surface" };
-        private readonly VisualElement _grab;
+        private readonly TsGrabber _grab;
         private readonly TsTopBar _top;
         private readonly VisualElement _body = new() { name = "body" };
         private string _stop = "half";
@@ -68,7 +68,7 @@ namespace TileStories.Services
             if (!dock) { SetStop("half"); return; }
             _surface.AddToClassList(DockClass);
             // - the handle is the drag's: a tap on it toggles the height (SheetMotion.Tapped), never the classic one-stop-on
-            ((Button)_grab).clickable = null;
+            _grab.Tap = null;
             _row = new VisualElement { name = "row" };
             _row.AddToClassList(RowClass);
             _gap = new VisualElement { name = "gap" };
@@ -93,7 +93,7 @@ namespace TileStories.Services
             ShowHead();
         }
 
-        private void Build(out VisualElement grab, out TsTopBar top)
+        private void Build(out TsGrabber grab, out TsTopBar top)
         {
             AddToClassList(Block + "__layer");
             pickingMode = PickingMode.Ignore;
@@ -102,14 +102,9 @@ namespace TileStories.Services
             _surface.AddToClassList(Block);
             TsParts.AddFrameAndRing(_surface);
             TsParts.Volume(_surface);
-            var button = new Button(Next) { name = "grabber" };
-            button.RemoveFromClassList(Button.ussClassName);
-            button.AddToClassList(Block + "__grab");
-            var bar = new VisualElement { pickingMode = PickingMode.Ignore };
-            bar.AddToClassList(Block + "__grab-bar");
-            button.Add(bar);
-            _surface.Add(button);
-            grab = button;
+            grab = new TsGrabber(Next);
+            grab.AddToClassList(Block + "__grab");
+            _surface.Add(grab);
             top = new TsTopBar(() => SetStop("peek"), null, null) { name = "head", Form = TsTopBar.InPanel };
             top.AddToClassList(Block + "__head");
             _surface.Add(top);
@@ -146,6 +141,11 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Stacked { get => _surface.ClassListContains(Block + "--stacked"); set => _surface.EnableInClassList(Block + "--stacked", value); }
         // The grabber on its top (Grabber: On) or none (the sheet moves by its own controls)
         [UxmlAttribute] public bool GrabberOff { get => _surface.ClassListContains(Block + "--grabber-off"); set => _surface.EnableInClassList(Block + "--grabber-off", value); }
+        // Fit: as tall as its content (a short menu, a few rows) at any stop, never a stop's height
+        [UxmlAttribute] public bool Fit { get => _surface.ClassListContains(Block + "--fit"); set => _surface.EnableInClassList(Block + "--fit", value); }
+        // Side: the whole height of its layer, hung from the top at the layer's right (a landscape tablet's side sheet: its client sizes
+        // the layer, ScreenFormatRule.SideSheet)
+        [UxmlAttribute] public bool Side { get => _surface.ClassListContains(Block + "--side"); set => _surface.EnableInClassList(Block + "--side", value); }
         // No head (the client's own words and ⌄ in its place)
         [UxmlAttribute] public bool HeadOff { get => _surface.ClassListContains(Block + "--head-off"); set => _surface.EnableInClassList(Block + "--head-off", value); }
 

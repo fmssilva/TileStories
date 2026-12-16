@@ -312,7 +312,7 @@ namespace TileStories.Services
     {
         public string key;
         public string name;
-        [Tooltip("Its USS class (ts-mat-glass); empty: drawn by its domain's own parts")]
+        [Tooltip("Its USS class (ts-surface--glass, ts-mat-balloon); empty: drawn by its domain's own parts")]
         public string cls = "";
         [Tooltip("Glass or a copy of it: what a style may wear over the camera")]
         public bool glass;

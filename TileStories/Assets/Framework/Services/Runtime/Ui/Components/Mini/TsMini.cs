@@ -61,6 +61,7 @@ namespace TileStories.Services
             Add(_caption);
             _pop.RemoveFromClassList(Button.ussClassName);
             _pop.AddToClassList(Block + "__pop");
+            TsSurface.Wear(_pop, "card", "s");
             _popPic.AddToClassList(Block + "__pop-pic");
             _pop.Add(_popPic);
             var popWords = new VisualElement { pickingMode = PickingMode.Ignore };

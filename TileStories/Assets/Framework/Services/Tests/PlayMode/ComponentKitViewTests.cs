@@ -229,7 +229,7 @@ namespace TileStories.Tests
                 TsMaterial.Wear(piece, kind);
                 l.Mats[kind] = piece;
             }
-            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["glass"], l.Mats["balloon"], l.Mats["solid-lip"], l.Mats["solid-lip-s"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
+            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
                          sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
@@ -285,7 +285,7 @@ namespace TileStories.Tests
             ("glass panel", l.Glass, HandShapeKind.Box, "--ts-glass-panel"),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
-            ("dialog", Part(l.Dialog, "ts-dialog"), HandShapeKind.Box, "--ts-panel"),
+            ("dialog", Part(l.Dialog, "ts-dialog"), HandShapeKind.Box, "--ts-glass-panel"),
             ("top bar glass band", l.Compact, HandShapeKind.Box, ""),
             ("tile", l.Tile, HandShapeKind.Box, "--ts-surface"),
             ("stamp", l.StampL, HandShapeKind.Box, ""),
@@ -308,10 +308,7 @@ namespace TileStories.Tests
             ("list", l.List, HandShapeKind.Box, "--ts-panel"),
             ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
             ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
-            ("glass material", l.Mats["glass"], HandShapeKind.Box, "--ts-glass-bar"),
             ("balloon material", l.Mats["balloon"], HandShapeKind.Box, "--ts-mat-balloon"),
-            ("solid lip material", l.Mats["solid-lip"], HandShapeKind.Box, "--ts-surface"),
-            ("solid lip small material", l.Mats["solid-lip-s"], HandShapeKind.Box, "--ts-surface"),
             ("frame material", l.Mats["frame"], HandShapeKind.Box, "--ts-panel"),
         };
 
@@ -462,14 +459,14 @@ namespace TileStories.Tests
                 Assert.IsTrue(l.Row.ClassListContains("ts-row--chosen") && l.Row.ClassListContains(TsParts.PressedClass), $"{l}: the row carries its states");
                 l.Row.Chosen = false;
                 l.Row.ShowPressed = false;
-                var piece = l.Mats["glass"];
-                Assert.AreEqual("glass", TsMaterial.Worn(piece), $"{l}: the piece wears glass");
+                var piece = l.Mats["frame"];
+                Assert.AreEqual("frame", TsMaterial.Worn(piece), $"{l}: the piece wears the frame");
                 TsMaterial.Wear(piece, "balloon");
                 Assert.AreEqual("balloon", TsMaterial.Worn(piece), $"{l}: one material at a time");
                 Assert.AreEqual(1, piece.Query<TsRoughFrame>().ToList().Count, $"{l}: one frame child however often it changes");
                 TsMaterial.Wear(piece, null);
                 Assert.AreEqual("", TsMaterial.Worn(piece), $"{l}: null takes it off");
-                TsMaterial.Wear(piece, "glass");
+                TsMaterial.Wear(piece, "frame");
             }
         }
 

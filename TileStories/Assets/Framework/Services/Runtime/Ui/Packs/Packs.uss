@@ -16,5 +16,5 @@
 /* the row's button at the thumb: the touch target, never the small button's 40 */
 .ts-downloads__row .ts-btn { min-height: var(--ts-touch-target); }
 .ts-downloads__line { margin: var(--ts-space-2) 0 0 0; padding: 0; white-space: normal; }
-/* Where no screen holds it yet (the dev panel, the gallery): on the sheet's own ground */
-.ts-downloads-plate { background-color: var(--ts-surface); border-radius: var(--ts-radius-l); padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); margin-top: var(--ts-space-2); }
+/* Where no screen holds it yet (the dev panel, the gallery): on its card surface (TsSurface) */
+.ts-downloads-plate { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); margin-top: var(--ts-space-2); }

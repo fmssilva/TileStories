@@ -55,7 +55,8 @@
     color: var(--ts-on-scrim);
 }
 
-/* ---- the list: the veil under the head, the panel growing from the head's foot (one Opaque surface with it) ---- */
+/* ---- the list: the veil under the head, the panel growing from the head's foot (the solid surface, open at its top: one Opaque
+   surface with it) ---- */
 .ts-path-list {
     position: absolute;
     left: 0;
@@ -68,9 +69,6 @@
 .ts-path-list__panel {
     position: absolute;
     padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4);
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-bottom-right-radius: var(--ts-radius-l);
-    background-color: var(--ts-panel);
 }
 
 .ts-path-list__title {
@@ -104,16 +102,9 @@
     flex-shrink: 1;
 }
 
-/* the previous pages: one rounded group of rows with dividers */
+/* the previous pages: one group of rows with dividers on its card surface (TsSurface) */
 .ts-path-list__rows {
     padding: 0 var(--ts-space-3);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-bottom-right-radius: var(--ts-radius-l);
-    background-color: var(--ts-surface);
 }
 
 .ts-path-list__chev {

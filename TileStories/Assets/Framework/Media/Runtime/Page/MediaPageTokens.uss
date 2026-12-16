@@ -1,11 +1,9 @@
 /* The Media item page's sizes (MediaItemPage, md-09 on a 390 pt phone): lengths on the app, the plain numbers the page reads on the page. */
 
 .ts-app {
-    /* the plate 8 pt from the screen's sides; the kind row and the base bar 64 pt; the panel's grabber 40 x 5 */
+    /* the plate 8 pt from the screen's sides; the kind row and the base bar 64 pt (the panel's grabber: the kit's TsGrabber) */
     --md-side: 8px;
     --md-row: 64px;
-    --md-grabber-w: 40px;
-    --md-grabber-h: 5px;
     /* the panel's point rows: their 48 pt round thumbs; the invitation cards' 72 pt thumbs */
     --md-thumb: 48px;
     --md-invite-thumb: 72px;

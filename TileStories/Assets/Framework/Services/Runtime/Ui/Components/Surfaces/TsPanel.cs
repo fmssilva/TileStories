@@ -3,11 +3,11 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Panel: a surface holding a block of content; lit (CTA), with its head.
+    // The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head.
     // Stage = the see-through plate over the wall (AT-123).
-    // The Panel (the Lab's components/surfaces.js "panel"): a surface that holds a block of content -- glass (the dense tint: no blur in
-    // UI Toolkit), solid or ink (the inverse plate) -- nested flat or raised. Premium: rounded on its radius; Playful: its hand-drawn
-    // frame (panel-up, Surfaces.uss). Content goes into the panel itself. The App tab's states (DC-55): CTA = lit by the gold light
+    // The Panel (the Lab's components/surfaces.js "panel"): a block of content on one of the App tab's surface kinds (TsSurface: glass,
+    // solid, ink, raised, stage, card), nested flat inside another; Size s | m | l = its padding and its face's radius (the guide's
+    // panels: l, the strip: s). Premium: rounded on its radius; Playful: its hand-drawn frame (Surfaces.uss). Content goes into the panel. The App tab's states (DC-55): CTA = lit by the gold light
     // round its box (TsHalo, the owner declares it: OverlayDef.Cta). Its head (DC-56, DC-69): the Top bar in a panel (TsTopBar.InPanel:
     // the lead, the heading, ✕ or ⌄ at the end), 48 pt high at 0 from the top and --ts-space-2 from the sides, the same in every panel;
     // the content starts under it.
@@ -15,9 +15,10 @@ namespace TileStories.Services
     public partial class TsPanel : VisualElement
     {
         public const string Block = "ts-panel";
-        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage" };
+        public static readonly string[] Kinds = TsSurface.Kinds;
+        public static readonly string[] Sizes = { "s", "m", "l" };
 
-        private string _kind = "solid";
+        private string _kind = "solid", _size = "m";
 
         public TsPanel() : this("solid") { }
 
@@ -29,7 +30,12 @@ namespace TileStories.Services
             Kind = kind;
         }
 
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Kinds, _kind); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Kinds, _kind); Wear(); } }
+
+        // Its padding and its face's radius: m (the default), l (padding 3, radius xl) or s (padding 2 x 3, radius xl)
+        [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Option(this, Block, "size", Sizes, _size); Wear(); } }
+
+        private void Wear() => TsSurface.Wear(this, _kind, _size == "m" ? "m" : "l");
 
         // A panel inside another: flat (no shadow, no frame of its own)
         [UxmlAttribute] public bool Nested { get => ClassListContains(Block + "--nested"); set => EnableInClassList(Block + "--nested", value); }
@@ -68,7 +74,7 @@ namespace TileStories.Services
             {
                 if (value == Live) return;
                 EnableInClassList(Block + "--live", value);
-                if (value) LiveLayer = (_light ??= new TsLight(this)).Live(this);
+                if (value) LiveLayer = (_light ??= TsLight.Of(this)).Live(this);
                 else { LiveLayer.Remove(); LiveLayer = null; }
             }
         }

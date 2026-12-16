@@ -1,6 +1,6 @@
 /* The Timeline (TsTimeline): Media's lanes on a rail and the Stories block's dated events.
-   TsTimeline (MD-06, md-11). Lanes: the rail and rings in a column at the left; a closed lane a pill row on the surface with the line's
-   hairline; the now lane open on the page's face ringed in the accent's ring colour, its ring filled; the dashed now line and its tag on the accent.
+   TsTimeline (MD-06, md-11). Lanes: the rail and rings in a column at the left; a closed lane a row on its card surface (TsSurface);
+   the now lane open ringed in the accent's ring colour, its ring filled; the dashed now line and its tag on the accent.
    Events (the Stories block's look, moved from Card's Stories.uss): a marker (dot + rail to the next dot) and a body (date, title, the
    client's text); horizontal turns the marker into a row and lays the events side by side in the swipe track. */
 
@@ -66,20 +66,14 @@
     flex-grow: 1;
     flex-shrink: 1;
     padding: var(--ts-space-2) var(--ts-space-3);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
 }
 
 .ts-timeline__lane--now .ts-timeline__card {
     border-width: var(--ts-chosen-border);
     border-color: var(--ts-accent-ring);
-    background-color: var(--ts-surface);
 }
+.ts-style-balloons .ts-timeline__lane--now .ts-timeline__card { border-width: 0; }
+.ts-style-balloons .ts-timeline__lane--now .ts-timeline__card > .ts-frame { --hand-ink: var(--ts-accent-ring); }
 
 .ts-timeline__head {
     flex-direction: row;

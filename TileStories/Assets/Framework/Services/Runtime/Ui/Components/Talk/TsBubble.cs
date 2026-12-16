@@ -8,7 +8,8 @@ namespace TileStories.Services
     // The Bubble (the Lab's components/talk.js "bubble"): one bubble for every tip, remark, walkthrough step and invitation -- solid on
     // the card or glass over the camera, a tail down, up, left or right or none (one size, --ts-bubble-tail), signed with the guide's
     // spark and name (Signed: On), its words, an actions slot. Form: a speech bubble, or Floating (the beat card: more room); Secret: the
-    // psst bubble (narrower, caption words, a thin accent outline). Premium: its own ground and a drawn triangle tail; Playful's solid
+    // psst bubble (narrower, caption words, a thin accent outline). Its face is the card or glass surface (TsSurface, no hand frame of
+    // its own). Premium: a drawn triangle tail; Playful's solid
     // bubble: TsRoughFrame (the hand generator: face, lip, line and the tail in one outline). In a conversation (the guide's panel, DC-85):
     // Mine is the visitor's own words (at the right, the accent ground, unsigned); Note is a small line between them (centred, the
     // field's raised ground, caption words, an optional picture at its start: "Showed you: ...").
@@ -71,7 +72,7 @@ namespace TileStories.Services
             {
                 if (value == Live) return;
                 EnableInClassList(Block + "--live", value);
-                if (value) LiveLayer = (_light ??= new TsLight(this)).Live(this);
+                if (value) LiveLayer = (_light ??= TsLight.Of(this)).Live(this);
                 else { LiveLayer.Remove(); LiveLayer = null; }
             }
         }
@@ -83,7 +84,7 @@ namespace TileStories.Services
         public TextElement WordsText => _words;
         [UxmlAttribute] public string Who { get => _who.text; set => _who.text = value ?? ""; }
         [UxmlAttribute] public string Tail { get => _tailSide; set { _tailSide = Array.IndexOf(Tails, value) >= 0 ? value : "none"; TsParts.Option(this, Block, "tail", Tails, _tailSide); PlaceRoughTail(); } }
-        [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Surfaces, _surface); } }
+        [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : "solid"; TsParts.Modifier(this, Block, Surfaces, _surface); TsSurface.Wear(this, _surface == "glass" ? "glass" : "card", "m", false); } }
 
         // The guide's spark and name at its start (Signed: On)
         [UxmlAttribute] public bool Unsigned { get => ClassListContains(Block + "--unsigned"); set => EnableInClassList(Block + "--unsigned", value); }

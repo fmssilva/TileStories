@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -61,6 +62,9 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__pinned--in"] = "A5 (M10): the pinned strip slides in with a kit state",
+            // - U-CL K3b: a domain type that derives from a kit part (GuidePanelView, GuideCardStrip : TsPanel) paints the part through its own block
+            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel"] = "A3: the ask panel's extra-large radius = TsPanel Size l (padding 3, radius xl)",
+            ["paint Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss :: .guide-strip"] = "A3: the strip's extra-large radius = TsPanel Size l",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
@@ -87,6 +91,13 @@ namespace TileStories.Editor.Tests
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex LookSwitch = new(@"\.ts-(style|mode|voice)-[a-z0-9-]+");
+        private static readonly Regex KitType = new(@"public\s+(?:sealed\s+|abstract\s+)?(?:partial\s+)?class\s+(\w+)");
+        private static readonly Regex Derived = new(@"class\s+\w+\s*:\s*(\w+)");
+        private static readonly Regex OwnBlock = new(@"const\s+string\s+Block\s*=\s*""([a-z0-9-]+)""");
+        private static readonly Regex Compound = new(@"[ >]+");
+        private static readonly Regex SurfaceBlock = new(@"\.ts-(?:surface|panel)(?![a-z0-9_]|-(?!-))");
+        private static readonly string[] SurfaceOwners = { "/Surfaces/Surfaces.uss", "/Surfaces/Materials.uss" };
+        private const string ThemeAsset = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";
 
         public static HashSet<string> KitBlocks()
         {
@@ -96,13 +107,35 @@ namespace TileStories.Editor.Tests
             return blocks;
         }
 
+        // U-CL K3b: the blocks of the domain types that derive from a kit part (GuidePanelView : TsPanel): the element IS the kit part, so a
+        // rule whose subject is that block paints the part (its own __ elements stay the domain's)
+        public static HashSet<string> SubclassBlocks()
+        {
+            var kitTypes = new HashSet<string>();
+            foreach (string f in Directory.GetFiles(KitRoot, "*.cs", SearchOption.AllDirectories))
+                foreach (Match m in KitType.Matches(File.ReadAllText(f))) kitTypes.Add(m.Groups[1].Value);
+            var blocks = new HashSet<string>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (p.Contains("/Tests/") || p.Contains("/Services/Runtime/Ui/")) continue;
+                    string code = File.ReadAllText(f);
+                    if (Derived.Matches(code).Cast<Match>().Any(m => kitTypes.Contains(m.Groups[1].Value)))
+                        foreach (Match b in OwnBlock.Matches(code)) blocks.Add(b.Groups[1].Value);
+                }
+            return blocks;
+        }
+
         public static bool DomainSheet(string path) =>
             path.EndsWith(".uss") && !path.Contains("/Services/Runtime/Ui/") && !path.Contains("/Services/Dev")
             && !path.Contains("/Tests/") && !path.Contains("/Generated");
 
-        public static List<string> Findings(string path, string text, HashSet<string> blocks)
+        public static List<string> Findings(string path, string text, HashSet<string> blocks, HashSet<string> subclassBlocks = null)
         {
             var kit = new Regex(@"\.(" + string.Join("|", blocks.OrderByDescending(b => b.Length).Select(Regex.Escape)) + @")(?![a-z0-9]|-(?!-))");
+            var sub = subclassBlocks == null || subclassBlocks.Count == 0 ? null
+                : new Regex(@"\.(" + string.Join("|", subclassBlocks.OrderByDescending(b => b.Length).Select(Regex.Escape)) + @")(?![a-z0-9_]|-(?!-))");
             var found = new List<string>();
             foreach (string rule in Comment.Replace(text, "").Split('}'))
             {
@@ -113,7 +146,7 @@ namespace TileStories.Editor.Tests
                 {
                     string s = Space.Replace(raw.Trim(), " ");
                     if (s.Length == 0) continue;
-                    bool onKit = kit.IsMatch(s);
+                    bool onKit = kit.IsMatch(s) || (sub != null && sub.IsMatch(Compound.Split(s).Last()));
                     if (onKit && props.Any(p => !Layout.IsMatch(p))) found.Add("paint " + path + " :: " + s);
                     Match st = StateClass.Match(s);
                     if (st.Success && !st.Groups[1].Value.StartsWith("ts-")) found.Add("state " + path + " :: " + s);
@@ -126,12 +159,13 @@ namespace TileStories.Editor.Tests
 
         private static List<string> AllFindings(HashSet<string> blocks)
         {
+            var subs = SubclassBlocks();
             var found = new List<string>();
             foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
                 foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
                 {
                     string p = f.Replace('\\', '/');
-                    if (DomainSheet(p)) found.AddRange(Findings(p, File.ReadAllText(p), blocks));
+                    if (DomainSheet(p)) found.AddRange(Findings(p, File.ReadAllText(p), blocks, subs));
                 }
             return found;
         }
@@ -181,6 +215,62 @@ namespace TileStories.Editor.Tests
             var after = Findings(path, text + "\n" + line + "\n", blocks);
             Assert.AreEqual(before + 1, after.Count, line);
             StringAssert.StartsWith(kind + " ", after.Last(), line);
+        }
+
+        [Test]
+        public void APaintedSubclassBlock_TurnsTheGuardRed_ItsOwnElementsAndPlacementStayGreen()
+        {
+            var subs = SubclassBlocks();
+            Assert.IsTrue(subs.Contains("guide-panel") && subs.Contains("guide-options"), "precondition: the guide's panel and options sheet derive from kit parts");
+            var blocks = KitBlocks();
+            const string path = "Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss";
+            Assert.AreEqual(1, Findings(path, ".guide-options { background-color: var(--ts-ink); }", blocks, subs).Count, "the part painted through its own block");
+            Assert.IsEmpty(Findings(path, ".guide-options__row { background-color: var(--ts-ink); }\n.guide-options { margin-top: var(--ts-space-2); }", blocks, subs));
+        }
+
+        // Kit side (U-CL K3b): a surface's face (.ts-surface*, .ts-panel*) is painted in Surfaces.uss and Materials.uss only
+        public static List<string> SurfacePaint(string path, string text)
+        {
+            var found = new List<string>();
+            if (SurfaceOwners.Any(path.EndsWith)) return found;
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                var props = rule.Substring(open + 1).Split(';').Where(x => x.Contains(':')).Select(x => x.Split(':')[0].Trim()).ToList();
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string s = Space.Replace(raw.Trim(), " ");
+                    if (s.Length > 0 && SurfaceBlock.IsMatch(Compound.Split(s).Last()) && props.Any(p => !Layout.IsMatch(p))) found.Add(path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        [Test]
+        public void OnlyTheSurfaceSheets_PaintASurface()
+        {
+            var sheets = Directory.GetFiles("Assets/Framework/Services/Runtime/Ui", "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.Contains("/Generated")).ToList();
+            Assert.IsTrue(sheets.Any(p => p.EndsWith(SurfaceOwners[0])), "precondition: the kit's sheets were read");
+            var found = sheets.SelectMany(p => SurfacePaint(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(found, "a kit sheet paints a surface (give its part a TsSurface kind, or the kind a Surfaces.uss rule):\n" + string.Join("\n", found));
+            const string planted = "Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss";
+            Assert.AreEqual(1, SurfacePaint(planted, ".ts-x > .ts-surface--card { background-color: var(--ts-ink); }").Count, "a planted line turns it red");
+            Assert.IsEmpty(SurfacePaint(planted, ".ts-panel__head { padding: 0; }\n.ts-panelbar { background-color: var(--ts-ink); }"), "elements, other blocks and placement stay green");
+        }
+
+        // The theme's materials (U-CL K3b, D-20): a class the theme names is a surface kind (TsSurface) or a wear material (TsMaterial)
+        [Test]
+        public void TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial()
+        {
+            var classes = File.ReadAllLines(ThemeAsset).Select(l => l.Trim()).Where(l => l.StartsWith("cls: ")).Select(l => l.Substring(5).Trim()).ToList();
+            Assert.Greater(classes.Count, 4, "precondition: the theme's materials were read");
+            Assert.Contains(TsSurface.Block + "--glass", classes, "the glass material is the glass surface");
+            var known = TsSurface.Kinds.Select(k => TsSurface.Block + "--" + k).Concat(TsMaterial.Kinds.Select(TsMaterial.ClassOf)).ToList();
+            var stray = classes.Where(c => c.StartsWith(TsSurface.Block) || c.StartsWith(TsMaterial.Prefix)).Where(c => !known.Contains(c)).ToList();
+            Assert.IsEmpty(stray, "a theme material names a class no surface kind or wear material has:\n" + string.Join("\n", stray));
+            Assert.IsFalse(known.Contains(TsMaterial.Prefix + "glass") || known.Contains(TsMaterial.Prefix + "solid--lip"), "the old glass and solid-lip materials are gone");
         }
 
         [Test]

@@ -164,6 +164,7 @@ namespace TileStories.Services
             lane.Ring.AddToClassList(Block + "__ring");
             marker.Add(lane.Ring);
             lane.Card.AddToClassList(Block + "__card");
+            TsSurface.Wear(lane.Card, "card", "s");
             lane.Head.AddToClassList(Block + "__head");
             lane.Label.AddToClassList(Block + "__label");
             lane.Name.AddToClassList(Block + "__name");

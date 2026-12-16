@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TileStories.Services;
+using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
@@ -49,6 +50,22 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(Hits(sources, Materials, new[] { LightFolder, CometFolder, Spike, Self }),
                 "a light material named outside TsLight: ask TsLight (Glass, Sweep) instead");
             CollectionAssert.IsEmpty(Hits(sources, OldOwner, new[] { Self }), "CardLight is now TsLight (App tab, DC-160)");
+        }
+
+        // U-CL K3b: one light per tree -- the parts under an owner (the card's stack, a panel) share its light; another tree has its own
+        [Test]
+        public void TsLightOf_GivesEveryPartOfATree_ItsOneLight()
+        {
+            var stack = new VisualElement();
+            var panel = new VisualElement();
+            var bubble = new VisualElement();
+            stack.Add(panel);
+            panel.Add(bubble);
+            var light = TsLight.Of(stack);
+            Assert.AreSame(light, TsLight.Of(bubble), "a part inside finds the tree's light");
+            Assert.AreSame(light, TsLight.Of(stack), "asked again: the same light");
+            Assert.AreEqual(1, stack.hierarchy.Children().Count(c => c.name == "light"), "one hidden holder");
+            Assert.AreNotSame(light, TsLight.Of(new VisualElement()), "another tree: its own light");
         }
 
         // The check catches what it is for, on planted sources

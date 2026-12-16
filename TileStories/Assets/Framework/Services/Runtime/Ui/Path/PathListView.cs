@@ -50,6 +50,8 @@ namespace TileStories.Services
             Veil.AddManipulator(new Clickable(Close));
             Panel = new VisualElement { name = Block + "-panel" };
             Panel.AddToClassList(Block + "__panel");
+            TsSurface.Wear(Panel, "solid", "m", false);
+            TsSurface.OpenTop(Panel, true);
             Title = new TsText("", "eyebrow") { name = "title" };
             Title.AddToClassList(Block + "__title");
             Here = new TsListRow("") { name = "here", Chosen = true };
@@ -64,6 +66,7 @@ namespace TileStories.Services
             Scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             Rows = new TsList { name = "rows" };
             Rows.AddToClassList(Block + "__rows");
+            TsSurface.Wear(Rows, "card", "m", false);
             Scroll.Add(Rows);
             var foot = new VisualElement { name = "foot" };
             foot.AddToClassList(Block + "__foot");

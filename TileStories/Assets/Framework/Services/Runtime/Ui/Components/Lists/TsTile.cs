@@ -6,8 +6,8 @@ namespace TileStories.Services
 {
     // The Tile: a compact card (thumb, name, line), tapped as one.
     // The Tile (the Lab's components/lists.js "tile", the Card's tile layout): a thumb, a name and a small line on the surface, the
-    // whole tile one button (nearby places, a card's related cards). Premium: a hairline surface on the large radius; glass over the
-    // camera; Playful: the hand card frame, sinking onto the flat one when pressed. Lists.uss draws it.
+    // whole tile one button (nearby places, a card's related cards). Its face is the card surface (TsSurface, size m), the glass one
+    // over the camera; Playful sinks onto the flat frame when pressed. Lists.uss lays it out.
     [UxmlElement]
     public partial class TsTile : Button
     {
@@ -24,6 +24,7 @@ namespace TileStories.Services
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            TsSurface.Wear(this, "card");
             _pic.AddToClassList(Block + "__pic");
             Add(_pic);
             var text = new VisualElement { name = "text", pickingMode = PickingMode.Ignore };
@@ -43,7 +44,7 @@ namespace TileStories.Services
         [UxmlAttribute] public Texture2D Picture { get => _pic.resolvedStyle.backgroundImage.texture; set => _pic.style.backgroundImage = value; }
 
         // Over the camera: the app glass
-        [UxmlAttribute] public bool Glass { get => ClassListContains(Block + "--glass"); set => EnableInClassList(Block + "--glass", value); }
+        [UxmlAttribute] public bool Glass { get => TsSurface.KindOf(this) == "glass"; set => TsSurface.Wear(this, value ? "glass" : "card"); }
 
         // Show the pressed state (a print)
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }

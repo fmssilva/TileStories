@@ -91,7 +91,6 @@
 /* the panel: glass under the plate, its grabber and ⌄, one scroll, one inset at its foot (MD-569) */
 .md-panel { flex-grow: 1; flex-shrink: 1; margin-top: var(--ts-space-2); padding: var(--ts-space-2) 0 0 0; }
 .md-panel--peek { flex-grow: 0; height: var(--md-row); }
-.md-panel__grabber { align-self: center; width: var(--md-grabber-w); height: var(--md-grabber-h); border-radius: var(--ts-radius-s); background-color: var(--ts-ink-3); margin-bottom: var(--ts-space-2); }
 .md-panel__chevron { position: absolute; top: var(--ts-space-2); right: var(--ts-space-3); }
 .md-panel__scroll { flex-grow: 1; flex-shrink: 1; padding: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
 .md-panel__first { margin: 0 0 var(--ts-space-1) 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); }

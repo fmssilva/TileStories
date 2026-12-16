@@ -1,15 +1,6 @@
-/* Materials: the theme's surfaces worn by any element (TsMaterial.Wear). Premium on the tokens; Playful the hand frame child. */
+/* Materials: the theme's wear materials on non-panel elements (TsMaterial.Wear: balloon, frame). Premium on the tokens; Playful the
+   hand frame child. A panel's or a card's face is a surface kind (Surfaces.uss). */
 
-.ts-mat-glass {
-    background-color: var(--ts-glass-bar);
-    color: var(--ts-glass-over-ink);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-glass-over-edge);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-bottom-right-radius: var(--ts-radius-l);
-}
 .ts-mat-balloon {
     background-color: var(--ts-mat-balloon);
     border-width: var(--ts-outline-width);
@@ -18,19 +9,6 @@
     border-top-right-radius: var(--ts-radius-xl);
     border-bottom-left-radius: var(--ts-radius-xl);
     border-bottom-right-radius: var(--ts-radius-xl);
-}
-.ts-mat-solid--lip, .ts-mat-solid--lip-s { background-color: var(--ts-surface); }
-.ts-mat-solid--lip {
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-bottom-right-radius: var(--ts-radius-l);
-}
-.ts-mat-solid--lip-s {
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
 }
 .ts-mat-frame {
     padding: var(--ts-line-width);
@@ -43,24 +21,20 @@
     border-bottom-right-radius: var(--ts-radius-l);
 }
 
-.ts-style-balloons .ts-mat-glass, .ts-style-balloons .ts-mat-balloon, .ts-style-balloons .ts-mat-solid--lip, .ts-style-balloons .ts-mat-solid--lip-s, .ts-style-balloons .ts-mat-frame {
+.ts-style-balloons .ts-mat-balloon, .ts-style-balloons .ts-mat-frame {
     border-width: var(--ts-outline-width);
     border-color: var(--ts-clear);
     background-color: var(--ts-clear);
 }
 .ts-style-balloons .ts-mat-frame { padding: var(--ts-space-2); rotate: -2deg; }
-.ts-style-balloons .ts-mat-glass > .ts-frame, .ts-style-balloons .ts-mat-balloon > .ts-frame, .ts-style-balloons .ts-mat-solid--lip > .ts-frame,
-.ts-style-balloons .ts-mat-solid--lip-s > .ts-frame, .ts-style-balloons .ts-mat-frame > .ts-frame {
+.ts-style-balloons .ts-mat-balloon > .ts-frame, .ts-style-balloons .ts-mat-frame > .ts-frame {
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-xl";
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-style-balloons .ts-mat-glass > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-volume: "on"; }
 .ts-style-balloons .ts-mat-balloon > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
-.ts-style-balloons .ts-mat-solid--lip > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surface); }
-.ts-style-balloons .ts-mat-solid--lip-s > .ts-frame { --hand-r: "--ts-radius-m"; --hand-lip: "--ts-lip-s"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-panel); --hand-volume: "on"; }
 /* the frame's tape on its corner: only where the theme turns Balloon's tape on (ts-touch-tape). The Lab's box on tokens (USS has no
    calc): touch target x 1.4 wide (scale about its centre), its corner at -space-4, -space-2 (translate: -13.3 % and -33.3 % of 48 x 24) */

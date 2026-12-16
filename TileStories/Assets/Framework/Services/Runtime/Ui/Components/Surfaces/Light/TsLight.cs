@@ -14,7 +14,9 @@ namespace TileStories.Services
     //     colour. They go in linear, as UI Toolkit hands its own colours to a shader in a linear project.
     //   - Time is the light's Clock (a test sets it), pushed into every material's _Clock every 33 ms; Reduce Motion sets _Animate 0 on
     //     all, the still frame.
-    // Plain C#: a client owns one per host (the card's BlockStackView) and asks it for the glass and the sweep.
+    // One light per tree (U-CL K3b): a client asks TsLight.Of(element) -- the nearest light up the tree, else a new one kept by a hidden
+    // holder on that element (the card's stack, a panel on its own) -- and asks it for the glass, the sweep and the live light, so every
+    // part under one owner moves in one time and one Reduce Motion, and the light goes with the tree that holds it.
     public sealed class TsLight
     {
         public const string GlassMaterialPath = "TileStories/Ui/Light/SectionGlass";
@@ -59,7 +61,34 @@ namespace TileStories.Services
         private readonly Material _sweepBase;
         private readonly List<Layer> _layers = new();
 
-        public TsLight(VisualElement host)
+        // The light of the tree `element` sits in: the nearest one up from it, else a new one kept on `element`
+        public static TsLight Of(VisualElement element)
+        {
+            if (element == null) throw new ArgumentNullException(nameof(element));
+            for (var e = element; e != null; e = e.hierarchy.parent)
+                foreach (var child in e.hierarchy.Children())
+                    if (child is Holder held) return held.Light;
+            var holder = new Holder(new TsLight(element));
+            element.hierarchy.Add(holder);
+            return holder.Light;
+        }
+
+        // The hidden child that keeps a tree's light
+        private sealed class Holder : VisualElement
+        {
+            public readonly TsLight Light;
+
+            public Holder(TsLight light)
+            {
+                Light = light;
+                name = "light";
+                pickingMode = PickingMode.Ignore;
+                AddToClassList(TsRoughFrame.SeedSkip);
+                style.display = DisplayStyle.None;
+            }
+        }
+
+        private TsLight(VisualElement host)
         {
             _glassBase = Resources.Load<Material>(GlassMaterialPath);
             _sweepBase = Resources.Load<Material>(SweepMaterialPath);
@@ -67,6 +96,7 @@ namespace TileStories.Services
             // - a colour painted from the theme does not follow a mode class: paint again when the mode changes (only while on a panel)
             host.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PaintColours; ThemeController.ModeChanged += PaintColours; });
             host.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PaintColours);
+            if (host.panel != null) ThemeController.ModeChanged += PaintColours;
             host.schedule.Execute(Tick).Every(TickMs);
         }
 

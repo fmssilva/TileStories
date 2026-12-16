@@ -9753,7 +9753,7 @@ MonoBehaviour:
   materials:
   - key: glass
     name: Glass
-    cls: ts-mat-glass
+    cls: ts-surface--glass
     glass: 1
     options:
     - key: volume

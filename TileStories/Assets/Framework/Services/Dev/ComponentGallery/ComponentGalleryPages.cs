@@ -106,6 +106,7 @@ namespace TileStories.DevTools
         private static VisualElement Plate(PackService pack)
         {
             var plate = El(DownloadsView.Block + "-plate cg-wide");
+            TsSurface.Wear(plate, "card");
             plate.Add(new DownloadsView(() => pack) { First = true });
             return plate;
         }
@@ -554,7 +555,7 @@ namespace TileStories.DevTools
                 new TsPictureLink(backdrop, "3D", "The palace in 3D"),
                 new TsPictureLink(backdrop, "", "on the wall"),
                 new TsText("Reconstruction label: full, with the AI mark, icon, compact; the kind label and an inert one", "caption"), Reconstructions(backdrop),
-                new TsText("Materials worn: glass, balloon, solid lip, solid lip small, frame", "caption"), Materials(backdrop),
+                new TsText("Surfaces (TsSurface): glass, solid, ink, raised, stage, card; materials worn (TsMaterial): balloon, frame", "caption"), Materials(backdrop),
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif, with the hero scrim", "caption"), look));
             return page;
@@ -757,6 +758,13 @@ namespace TileStories.DevTools
             var shot = Picture(backdrop);
             shot.style.height = StyleKeyword.Auto;
             var col = El("cg-col-gap");
+            foreach (string kind in TsSurface.Kinds)
+            {
+                var piece = El("cg-material");
+                TsSurface.Wear(piece, kind);
+                piece.Add(new TsText("surface " + kind, "label"));
+                col.Add(piece);
+            }
             foreach (string kind in TsMaterial.Kinds)
             {
                 var piece = El("cg-material");

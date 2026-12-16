@@ -38,6 +38,7 @@ namespace TileStories.Services
             opt.RemoveFromClassList(Button.ussClassName);
             opt.AddToClassList(Block + "__opt");
             TsParts.AddFrameAndRing(opt);
+            TsSurface.Wear(opt, "card", "s");
             if (icon != "")
             {
                 var disc = new VisualElement { pickingMode = PickingMode.Ignore };

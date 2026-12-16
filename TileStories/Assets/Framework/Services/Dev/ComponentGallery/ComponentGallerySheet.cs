@@ -4,7 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Sheet page: the dock and the Sheet page form, demo data.
+    // The ComponentGallery's Sheet page: the dock, the sheet's Fit and Side, the Sheet page form, demo data.
     // The dock (U-MD3b; md-10 R13): the thin head with the filters (Media, Animate with list rows and their end discs, MD-393), the page's
     // controls with the 3 pt progress edge, no row, Peek 3 cm and a free height; the Sheet page (PageView) on the screen (the row flush
     // under the head) and in the world (the dock at the foot). Each stage is 8 cm tall, so Half is 4 cm. Dev only.
@@ -42,9 +42,27 @@ namespace TileStories.DevTools
                 Dock(backdrop, "sheet-none", DockHead.None, FreeCm, d => d.Add(new TsText("The palace stood by the river for 250 years.", "body")))));
             page.Add(Section("Peek 3 cm (MD-164)",
                 Dock(backdrop, "sheet-peek", DockHead.FilterRow, 0f, d => d.FilterRow.Add(ComponentGalleryMediaControls.Head3()))));
+            page.Add(Section("Fit: the sheet as tall as its content (U-CL K3b)", Classic(backdrop, "sheet-fit", s => s.Fit = true)));
+            page.Add(Section("Side: the whole height at the right; its client sizes the layer (U-CL K3b)", Classic(backdrop, "sheet-side", s =>
+            {
+                s.Side = true;
+                s.style.left = new Length(40, LengthUnit.Percent);
+            })));
             page.Add(Section("Sheet page on the screen: the head, the row flush under it, the content", SheetPage(backdrop, PagePlace.Screen)));
             page.Add(Section("Sheet page in the world: the head on top, the dock at the foot", SheetPage(backdrop, PagePlace.World)));
             return page;
+        }
+
+        // A stage 8 cm tall over the picture with the classic sheet (its title, two rows) in the form `set` gives it
+        private static VisualElement Classic(Texture2D backdrop, string name, System.Action<TsSheet> set)
+        {
+            var stage = Stage(backdrop, name + "-stage");
+            var sheet = new TsSheet("Ribeira Palace", "Royal" + Dot + "lost in 1755") { name = name };
+            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon("chev") });
+            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon("chev") });
+            set(sheet);
+            stage.Add(sheet);
+            return stage;
         }
 
         // A stage 8 cm tall over the picture with a dock opened at `cm` (0: its floor, Peek 3 cm)

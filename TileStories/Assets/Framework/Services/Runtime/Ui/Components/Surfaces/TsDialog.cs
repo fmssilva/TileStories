@@ -6,7 +6,7 @@ namespace TileStories.Services
     // The Dialog: a question over a scrim, its words and one or two buttons.
     // The Dialog (the Lab's components/surfaces.js "dialog"): the scrim over the screen, then a panel centred on it (the drawer's max
     // width) holding its title, one or two lines and its one or two buttons (Actions: Side by side at the end, or Stacked full width;
-    // the main one is the safe one, last). Premium: the panel on the extra-large radius; Playful: the panel frame (panel-up).
+    // the main one is the safe one, last). The panel wears the glass surface, size l (TsSurface: the extra-large radius).
     [UxmlElement]
     public partial class TsDialog : VisualElement
     {
@@ -22,9 +22,12 @@ namespace TileStories.Services
         public TsDialog(string title, string body)
         {
             AddToClassList(Block + "__scrim");
+            var scrim = new TsVeil("scrim") { name = "scrim" };
+            scrim.AddToClassList(TsRoughFrame.SeedSkip);
+            Add(scrim);
             _panel.AddToClassList(Block);
             TsParts.AddFrameAndRing(_panel);
-            TsParts.Volume(_panel);
+            TsSurface.Wear(_panel, "glass", "l");
             _title.AddToClassList(Block + "__title");
             _body.AddToClassList(Block + "__body");
             _actions.AddToClassList(Block + "__actions");

@@ -230,6 +230,7 @@ namespace TileStories.DevTools
             Add(Text("The visit pack as Settings shows it:", 12, FontStyle.Normal, Dim));
             var plate = new VisualElement { name = "packs-plate" };
             plate.AddToClassList(DownloadsView.Block + "-plate");
+            TsSurface.Wear(plate, "card");
             ThemeController.Apply(plate);
             Downloads = new DownloadsView() { First = true };
             plate.Add(Downloads);

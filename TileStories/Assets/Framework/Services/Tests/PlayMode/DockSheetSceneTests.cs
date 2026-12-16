@@ -74,7 +74,8 @@ namespace TileStories.Tests
 
         private IEnumerator Settled()
         {
-            for (int i = 0; i < 30; i++) yield return null;
+            float until = Time.realtimeSinceStartup + 0.6f;
+            for (int i = 0; i < 30 || Time.realtimeSinceStartup < until; i++) yield return null;
         }
 
         [UnityTest]
@@ -143,7 +144,7 @@ namespace TileStories.Tests
             TsSheet dock = null;
             yield return Show("sheet-media", d => dock = d);
             var surface = dock.Surface.worldBound;
-            var bar = Grab(dock).Q(className: "ts-sheet__grab-bar").worldBound;
+            var bar = Grab(dock).Q(className: TsGrabber.Block + "__bar").worldBound;
             Assert.AreEqual(36f, bar.width, Slack, "the handle 36 pt wide");
             Assert.AreEqual(4f, bar.height, Slack, "and 4 pt high");
             Assert.AreEqual(4f, bar.yMin - surface.yMin, Slack + 1f, "4 pt from the top (the top line counted)");
