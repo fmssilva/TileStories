@@ -351,6 +351,24 @@ Ordering notes:
 ---
 **Carried from K6 (a759dff, Arq 16 dez):** kit options with no client or mockup yet are built with their first domain client in the area round, never as a local copy: TsListRow flush / lead kinds / line / info (A-rounds using them), TsChoice answer + SetWords + tilt (A11 games), TsSegmented SetWords + glass surface (A14 Find), TsChip shrinkable + icon-only (A3 Guide, A7 Card), TsStepper (study first, then A4/A7), nav progress bar family tint (A7). EditorIndex lines for TsPressable / TsDivider / TsOpenRow / control forms / TsParts.Pill: Architect places them at Z.
 
+## A-round method (developer, 16 Dec)
+After every K round is done, each A-round runs in 3 parts. Its pages are only shown to the developer once they are good.
+- **(a) Hierarchy:** each page's tree is written out and checked against one of the K10 templates. Example: TsScreen > top bar > filter sub-row > content panels > nav bar.
+- **(b) Global only:** every element comes from the App tab kit. There is no local look (zero guard exceptions for the area).
+- **(c) Design pass:** look at the 4-look prints against the principles:
+  - text over a picture always has a contrast layer;
+  - hierarchy and grouping;
+  - one spacing and radius scale;
+  - depth used consistently;
+  - touch targets of at least 44 pt.
+  Fix each defect in the global token or component, never on the page. A where-used sheet shows every other place that changes.
+- **Architect design gate:** the Architect rejects weak options before the developer sees them. A "today" option is never shown as a choice.
+- **Shown to the developer:**
+  - the finished pages;
+  - option mock-ups (at most 3, rendered in Unity on the real page, with a recommendation) only where a real choice exists: depth, glass, shadow, borders vs none, minimal vs immersive.
+- **Locking:** once the developer confirms a round, its components are locked. A golden print per component is guarded by a pixel test, so later rounds only validate what is new.
+- **Order:** the first A-round is the area that uses the most shared components (top bar, sub-row, panels, nav bar), so the later rounds have the least left to decide.
+
 ## 6. Developer decisions needed (each with a recommendation)
 **Status (Arq 15 dez 23:30, provisional):** D-1..D-29 run on the recommendation until the developer says otherwise. Every look-moving one (D-4, D-8, D-18, D-19, D-21, D-25, D-28) is shown on its round's ×4 sheet for his OK before that round's commit is final.
 | id | decision | recommendation |
