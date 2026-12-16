@@ -149,7 +149,9 @@ namespace TileStories.Tests
                 else
                 {
                     var ring = Resolve(l.Root, "--ts-accent-ring");
-                    for (int f = 0; f < MaxFrames && l.Text.Box.resolvedStyle.borderTopColor != ring; f++) yield return null;
+                    // - the ring's transition runs on the clock (--ts-duration, ~210 ms), not on frames: an unthrottled frame can be under 1 ms
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    while (l.Text.Box.resolvedStyle.borderTopColor != ring && clock.ElapsedMilliseconds < 2000) yield return null;
                     Assert.AreEqual(ring, l.Text.Box.resolvedStyle.borderTopColor, $"{l}: Premium: focus is the accent ring, once its transition ends");
                 }
                 l.Text.Input.Blur();

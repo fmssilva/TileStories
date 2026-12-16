@@ -48,6 +48,7 @@ namespace TileStories.Services
             Add(_line);
             Balloon = balloon ?? Body();
             Balloon.AddToClassList(Block + "__balloon");
+            if (Balloon is TsIconButton disc) disc.Face = "balloon";
             Balloon.style.position = Position.Absolute;
             Add(Balloon);
             _tape.AddToClassList(Block + "__tape");

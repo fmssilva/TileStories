@@ -1,14 +1,18 @@
+using System;
 using UnityEngine;
-using TileStories.Data;
 
-namespace TileStories.Card
+namespace TileStories.Services
 {
-    // How the Open Row moves (_3.3 R14.8, the prototype's affordance row), pure. Plain: still. Nudge: the chevron steps towards the page twice
+    // How the Open Row (TsOpenRow) moves (_3.3 R14.8, the prototype's affordance row), pure. Plain: still. Nudge: the chevron steps towards the page twice
     // and rests (the prototype's 2.6 s keyframes: still to 60 %, out 6 pt at 70 %, back at 80 %, out 4 pt at 90 %). Shine: the same nudge,
     // and a light crossing the words once every 3.4 s -- a band a quarter of the words wide whose brightness peaks at its centre; a glyph
     // under it takes the shine colour by that much. Reduce Motion: always plain (R17.3).
     public static class OpenRowMotionRule
     {
+        // The emphases (TsOpenRow draws them; the card stores them: ElementOptions)
+        public const string Plain = "plain", Nudge = "nudge", Shine = "shine";
+        public static readonly string[] Emphases = { Plain, Nudge, Shine };
+
         public const float NudgePeriod = 2.6f;
         public const float NudgeFar = 6f;
         public const float NudgeNear = 4f;
@@ -18,11 +22,11 @@ namespace TileStories.Card
 
         // The emphasis drawn: the block's (or the wall's) emphasis, plain under Reduce Motion
         public static string Effective(string emphasis, bool reduceMotion) =>
-            reduceMotion ? ElementOptions.EmphasisPlain : ElementOptions.OneOf(emphasis, ElementOptions.OpenRowEmphases);
+            reduceMotion || Array.IndexOf(Emphases, emphasis) < 0 ? Plain : emphasis;
 
-        public static bool Nudges(string effective) => effective == ElementOptions.EmphasisNudge || effective == ElementOptions.EmphasisShine;
+        public static bool Nudges(string effective) => effective == Nudge || effective == Shine;
 
-        public static bool Shines(string effective) => effective == ElementOptions.EmphasisShine;
+        public static bool Shines(string effective) => effective == Shine;
 
         // The chevron's offset towards the page at `time` seconds, in pt
         public static float NudgeOffset(float time)

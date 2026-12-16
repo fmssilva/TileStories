@@ -40,8 +40,6 @@
 .ts-subrow--alone > .ts-subrow__main { display: none; }
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
-.ts-subrow__close .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); background-color: var(--ts-clear); border-width: 0; }
-.ts-subrow__close .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
@@ -50,10 +48,8 @@
 .ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
 .ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
 .ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }
-.ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-subrow-kind-gap) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-subrow-kind-side) var(--ts-space-1) var(--ts-subrow-kind-side); border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
-.ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-kind-disc-w); height: var(--ts-subrow-kind-disc-h); background-color: var(--ts-clear); border-width: 0; }
-.ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
-.ts-subrow__kind > .ts-ibtn__label { margin-top: 1px; }
+/* the kinds' and the ⌄'s faces are the kit's (TsIconButton.Face tab/seal/round, TsChevron.Wear; Buttons.uss): here only their place */
+.ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-subrow-kind-gap) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-subrow-kind-side) var(--ts-space-1) var(--ts-subrow-kind-side); }
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row {
     padding: 0 0 var(--ts-space-2) var(--ts-space-2);
     border-top-left-radius: var(--ts-subrow-row-radius); border-top-right-radius: var(--ts-subrow-row-radius); border-bottom-left-radius: var(--ts-subrow-row-radius); border-bottom-right-radius: var(--ts-subrow-row-radius);
@@ -66,7 +62,6 @@
     background-color: var(--ts-accent);
 }
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-glass-bar); }
 .ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow__arc { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
@@ -76,9 +71,6 @@
 .ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-volume { display: flex; --vol: "glass"; }
 .ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__close,
 .ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__close { opacity: 1; }
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__close .ts-ibtn__disc,
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-chevron-light-face); border-width: var(--ts-line-width); border-color: var(--ts-glass-over-edge); }
-.ts-subrow--edge-arc .ts-subrow__close .ts-ibtn__disc > .ts-icon, .ts-subrow--edge-arc-relief .ts-subrow__close .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); --icon-stroke: var(--ts-chevron-stroke-bold); }
 .ts-subrow--head.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
 .ts-subrow--head.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: none; }
 .ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
@@ -86,17 +78,9 @@
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__paper { display: flex; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__rule { display: none; }
 .ts-subrow--layout-scroll .ts-subrow__subs { flex-direction: column; align-items: center; }
-.ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: var(--ts-scroll-kind-pad-top) 0 var(--ts-scroll-kind-pad-bottom) 0; min-height: var(--ts-scroll-kind-height); background-color: var(--ts-clear); }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-scroll-kind-disc-w); height: var(--ts-scroll-kind-disc-h); border-top-left-radius: var(--ts-scroll-kind-disc-radius); border-top-right-radius: var(--ts-scroll-kind-disc-radius); border-bottom-left-radius: var(--ts-scroll-kind-disc-radius); border-bottom-right-radius: var(--ts-scroll-kind-disc-radius); border-width: var(--ts-scroll-kind-disc-edge); border-color: var(--ts-scroll-ink-edge); background-color: var(--ts-role-media); }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-frame { display: none; }
-/* the icon in the disc's own ink: dark on the light pink, white on the darker pink of the dark mode (OT-106) */
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { color: var(--ts-role-media-ink); }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: var(--ts-scroll-ink); }
+.ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: var(--ts-scroll-kind-pad-top) 0 var(--ts-scroll-kind-pad-bottom) 0; min-height: var(--ts-scroll-kind-height); }
 /* on the top roller's right end, a dark disc under a cream chevron (OT-104, the OT7 sub_playful prints) */
 .ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-scroll-close-lift); opacity: 1; }
-.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-scroll-ink-edge); }
-.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc > .ts-frame { display: none; }
-.ts-subrow--layout-scroll .ts-subrow__close .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
 
 /* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
 .ts-navbar { overflow: visible; }
@@ -219,16 +203,8 @@
 .ts-pointer__name { color: var(--ts-ink); padding: 0; margin: 0 0 0 var(--ts-space-1); white-space: nowrap; }
 .ts-pointer__far { color: var(--ts-ink-2); padding: 0; margin: 0 0 0 var(--ts-space-2); white-space: nowrap; }
 .ts-pointer__far--none { display: none; }
-.ts-pointer__dot {
-    width: var(--ts-space-3);
-    height: var(--ts-space-3);
-    flex-shrink: 0;
-    border-top-left-radius: var(--ts-radius-round);
-    border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round);
-    border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-accent);
-}
+/* its dot (a TsStatusDot family) at the chip's 12 pt */
+.ts-pointer__dot { width: var(--ts-space-3); height: var(--ts-space-3); }
 .ts-pointer__arrow { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
 .ts-pointer--look-dot, .ts-pointer--look-arrow { justify-content: center; padding: 0; }
 .ts-pointer--look-chip > .ts-pointer__dot { margin-left: var(--ts-space-1); }
@@ -254,16 +230,16 @@
 .ts-style-balloons .ts-pointer:active, .ts-style-balloons .ts-pointer.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
 .ts-style-balloons .ts-pointer__dot { display: none; }
 .ts-touch-catdot.ts-style-balloons .ts-pointer__dot { display: flex; }
-.ts-style-balloons .ts-pointer--kind-0 > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
-.ts-style-balloons .ts-pointer--kind-1 > .ts-frame { --hand-face: var(--ts-role-save); --hand-lip-col: var(--ts-role-save-lip); }
-.ts-style-balloons .ts-pointer--kind-2 > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }
-.ts-style-balloons .ts-pointer--kind-3 > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
-.ts-style-balloons .ts-pointer--kind-4 > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
-.ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__arrow { color: var(--ts-role-story-ink); }
-.ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__arrow { color: var(--ts-role-save-ink); }
-.ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__arrow { color: var(--ts-role-guide-ink); }
-.ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__arrow { color: var(--ts-role-media-ink); }
-.ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__arrow { color: var(--ts-role-play-ink); }
+.ts-style-balloons .ts-pointer--role-story > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
+.ts-style-balloons .ts-pointer--role-save > .ts-frame { --hand-face: var(--ts-role-save); --hand-lip-col: var(--ts-role-save-lip); }
+.ts-style-balloons .ts-pointer--role-guide > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }
+.ts-style-balloons .ts-pointer--role-media > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
+.ts-style-balloons .ts-pointer--role-play > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
+.ts-style-balloons .ts-pointer--role-story > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-story > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-story > .ts-pointer__arrow { color: var(--ts-role-story-ink); }
+.ts-style-balloons .ts-pointer--role-save > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-save > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-save > .ts-pointer__arrow { color: var(--ts-role-save-ink); }
+.ts-style-balloons .ts-pointer--role-guide > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-guide > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-guide > .ts-pointer__arrow { color: var(--ts-role-guide-ink); }
+.ts-style-balloons .ts-pointer--role-media > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-media > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-media > .ts-pointer__arrow { color: var(--ts-role-media-ink); }
+.ts-style-balloons .ts-pointer--role-play > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-play > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-play > .ts-pointer__arrow { color: var(--ts-role-play-ink); }
 /* U-MD2b (MD-148, 166, 167, 185, 336, 392, 483): the well = the When block (raised = the App tab's raised card: the sheet's face, the
    raised volume; sunk; glow), the period keys (2 pt apart: the kinds' gap; 22 pt dots: the kinds' disc height), the inner line (its up
    centred on its top line) */
@@ -286,7 +262,7 @@
 .ts-subrow__dots { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
 /* the track: a box the dot cells' height, its line through their centres (MD-680: every dot in a cell the chosen's size) */
 .ts-subrow__track { position: absolute; left: var(--ts-space-4); right: var(--ts-space-4); top: 0; height: var(--ts-subrow-dot-chosen); justify-content: center; }
-.ts-subrow__track-line { height: var(--ts-segment-height); background-color: var(--ts-progress-track); }
+/* (its line: a TsDivider track) */
 .ts-subrow__dot-cell { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); align-items: center; justify-content: center; }
 .ts-subrow__stop { align-items: center; margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
 .ts-subrow__dot { width: var(--ts-subrow-kind-disc-h); height: var(--ts-subrow-kind-disc-h); border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
@@ -303,10 +279,7 @@
 .ts-subrow__inner > .ts-type.ts-subrow__inner-title { white-space: nowrap; }
 .ts-subrow__stop-mark { display: none; margin-left: var(--ts-space-1); width: var(--ts-size-caption); height: var(--ts-size-caption); color: var(--ts-accent-text); }
 .ts-subrow--inner .ts-subrow__stop--moment.ts-subrow__stop--on .ts-subrow__stop-mark { display: flex; }
-.ts-subrow__inner > .ts-chevron { position: absolute; right: var(--ts-space-3); top: 0; translate: 0 -50%; --ts-chevron-face: var(--ts-glass-tab); --ts-chevron-secondary-alpha: 1; }
-/* MD-336/392: the unchosen kinds are the plain icon button in Premium dark and both Playful looks */
-.ts-style-glass.ts-mode-dark .ts-subrow__kind, .ts-style-balloons .ts-subrow__kind { background-color: var(--ts-clear); }
-.ts-style-balloons .ts-subrow__kind > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+.ts-subrow__inner > .ts-chevron { position: absolute; right: var(--ts-space-3); top: 0; translate: 0 -50%; }
 .ts-style-balloons .ts-subrow__key { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { background-color: var(--ts-surface); border-color: var(--ts-outline); }
 /* the era keys' layouts (UseKeyLayout; MD-120/134, the gallery's Periods look): header = each key over its own points, its share of
@@ -321,10 +294,4 @@
 .ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-subrow-head-halo-room); }
 .ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); }
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
-.ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; background-color: var(--ts-clear); }
-.ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-tonal); }
-.ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); }
-.ts-subrow--head .ts-subrow__kind > .ts-ibtn__label { margin-top: var(--ts-space-1); }
-.ts-subrow--head .ts-subrow__kind.ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
-.ts-subrow--head .ts-subrow__kind.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon, .ts-subrow--head .ts-subrow__kind.ts-ibtn--checked > .ts-ibtn__label { color: var(--ts-accent-text); }
-.ts-subrow--head .ts-subrow__kind.ts-ibtn--cta > .ts-ibtn__disc { scale: 1 1; translate: 0 0; border-color: var(--ts-wall-mark); background-color: var(--ts-sheet-open); }
+.ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; }

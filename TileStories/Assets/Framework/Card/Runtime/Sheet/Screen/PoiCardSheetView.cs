@@ -313,9 +313,8 @@ namespace TileStories.Card
 
             // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, a small glass DISC with a thin mark inside a whole
             //   touch target (the button); no words: the name (tooltip) comes from CardStrings. No settings here (WP-113: the gear by the search)
-            CloseButton = new TsIconButton("close", "glass", "s", RequestClose) { name = "poi-card-close" };
+            CloseButton = new TsIconButton("close", "glass", "s", RequestClose) { name = "poi-card-close", Context = TsIconButton.InHead };
             CloseButton.AddToClassList("poi-card__close");
-            CloseButton.AddToClassList(TsPanelBar.SlotClass);
             CloseButton.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
             Root.Add(CloseButton);

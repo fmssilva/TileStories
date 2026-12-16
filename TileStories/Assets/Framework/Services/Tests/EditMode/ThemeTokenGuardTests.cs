@@ -161,7 +161,7 @@ namespace TileStories.Tests
         private static readonly Dictionary<string, (int count, string owner)> PrivateTokenSets = new()
         {
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (8, "A8"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (105, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),

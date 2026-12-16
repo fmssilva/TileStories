@@ -14,7 +14,7 @@ namespace TileStories.Services
         public new const string Block = "ts-mini";
 
         private readonly TsIconButton _close = new("close", "glass", "s") { name = "mini-close" };
-        private readonly Button _open = new() { name = "mini-open" };
+        private readonly TsPressable _open = new(Block + "__open") { name = "mini-open" };
         private readonly VisualElement _pic = new() { name = "mini-pic", pickingMode = PickingMode.Ignore };
         private readonly TsText _title = new("", "chip") { UnityBox = true, name = "mini-title", pickingMode = PickingMode.Ignore, Weight = "bold", Ellipsis = true };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "mini-sub", pickingMode = PickingMode.Ignore, Ellipsis = true };
@@ -22,7 +22,7 @@ namespace TileStories.Services
         private readonly TsIconButton _end = new("pin", "glass", "s") { name = "mini-end" };
         private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "mini-caption", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _foot = new() { name = "mini-foot" };
-        private readonly Button _pop = new() { name = "mini-pop" };
+        private readonly TsPressable _pop = new(Block + "__pop") { name = "mini-pop" };
         private readonly VisualElement _popPic = new() { name = "mini-pop-pic", pickingMode = PickingMode.Ignore };
         private readonly TsText _popEyebrow = new("", "small") { UnityBox = true, name = "mini-pop-eyebrow", pickingMode = PickingMode.Ignore };
         private readonly TsText _popTitle = new("", "chip") { UnityBox = true, name = "mini-pop-title", pickingMode = PickingMode.Ignore, Weight = "bold" };
@@ -36,8 +36,6 @@ namespace TileStories.Services
             _close.AddToClassList(Block + "__close");
             _close.clicked += () => CloseTapped?.Invoke();
             row.Add(_close);
-            _open.RemoveFromClassList(Button.ussClassName);
-            _open.AddToClassList(Block + "__open");
             _pic.AddToClassList(Block + "__pic");
             _open.Add(_pic);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -59,8 +57,6 @@ namespace TileStories.Services
             Add(_foot);
             _caption.AddToClassList(Block + "__caption");
             Add(_caption);
-            _pop.RemoveFromClassList(Button.ussClassName);
-            _pop.AddToClassList(Block + "__pop");
             TsSurface.Wear(_pop, "card", "s");
             _popPic.AddToClassList(Block + "__pop-pic");
             _pop.Add(_popPic);

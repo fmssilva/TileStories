@@ -90,7 +90,8 @@ namespace TileStories.Card
             button.AddToClassList("nav-chip");
             var pill = new VisualElement { pickingMode = PickingMode.Ignore };
             pill.AddToClassList("nav-chip__pill");
-            var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+            // - the family's dot: the kit's round mark (TsStatusDot family; the view tints it the family's colour)
+            var dot = new TsStatusDot("family");
             dot.AddToClassList("nav-chip__dot");
             var label = new Label { pickingMode = PickingMode.Ignore };
             label.AddToClassList("nav-chip__label");

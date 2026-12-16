@@ -19,7 +19,7 @@ namespace TileStories.Services
         public const string GoldToken = "--ts-wall-mark", UnderToken = "--ts-frame-under", ScanToken = "--ts-on-scrim", ScanRoundToken = "--ts-radius-m";
         public const string ShowLook = "show", ScanLook = "scan";
 
-        private readonly Button _close = new() { name = CloseName };
+        private readonly TsPressable _close = new(Block + "__close") { name = CloseName };
         private Rect _rect;
         private Vector2[] _quad;
         private bool _has;
@@ -34,8 +34,6 @@ namespace TileStories.Services
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Paint;
-            _close.RemoveFromClassList(Button.ussClassName);
-            _close.AddToClassList(Block + "__close");
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.AddToClassList(Block + "__close-disc");
             // - DC-174/196: the disc is ShowFrameRule.CloseDrawn (32 pt) in every density (a space token shrinks with Compact)

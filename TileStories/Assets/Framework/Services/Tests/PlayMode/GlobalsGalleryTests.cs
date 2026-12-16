@@ -70,7 +70,7 @@ namespace TileStories.Tests
             string written = null;
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Lists,
                 ComponentGalleryHarness.Page.Fields, ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.MediaControls,
-                ComponentGalleryHarness.Page.Settings, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT4] " + written);
         }
 

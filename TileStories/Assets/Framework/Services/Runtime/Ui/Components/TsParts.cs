@@ -14,7 +14,50 @@ namespace TileStories.Services
         public const string PressedClass = "ts--pressed";
         public const string FocusClass = "ts--focus", KeyFocusClass = "ts--key-focus";
         private static readonly ConditionalWeakTable<VisualElement, object> Watched = new(), Heard = new();
+        private static readonly ConditionalWeakTable<VisualElement, PillFit> Pills = new();
         private static bool _keys;
+
+        // A pill's ends stay round at any height (U-CL K6, AT-169): UI Toolkit draws a corner radius above half the height as an
+        // ellipse per axis (the S0 probe: the 40 pt button's 24 pt radius drew 48 px wide, 40 px high), so a radius over half of `el`'s
+        // height is drawn at half of it; a radius under half (a box, a tag) is left as its sheet gives it. Re-fitted on every size change.
+        public static void Pill(VisualElement el)
+        {
+            if (el == null || Pills.TryGetValue(el, out _)) return;
+            var fit = new PillFit(el);
+            Pills.Add(el, fit);
+            el.RegisterCallback<GeometryChangedEvent>(_ => fit.Fit());
+        }
+
+        // The radius a pill of `height` draws, given its sheet's `radius`: never past half its height
+        public static float PillRadius(float radius, float height) => height > 0f && radius > height / 2f ? height / 2f : radius;
+
+        private sealed class PillFit
+        {
+            private readonly VisualElement _el;
+            private float _sheet;
+            private bool _clamped;
+            private float _fitted;
+            public PillFit(VisualElement el) => _el = el;
+
+            public void Fit()
+            {
+                float h = _el.layout.height;
+                if (float.IsNaN(h) || h <= 0f) return;
+                // - the sheet's radius, read while no fitted radius stands over it (a sheet change under a fitted pill shows at its next size)
+                if (!_clamped) _sheet = _el.resolvedStyle.borderTopLeftRadius;
+                float r = PillRadius(_sheet, h);
+                bool clamp = r < _sheet;
+                // - unchanged: no style write, so a size change never re-resolves the pill mid-transition (a focus ring, a glide)
+                if (clamp ? _clamped && r == _fitted : !_clamped) return;
+                var radius = clamp ? new StyleLength(r) : new StyleLength(StyleKeyword.Null);
+                _el.style.borderTopLeftRadius = radius;
+                _el.style.borderTopRightRadius = radius;
+                _el.style.borderBottomLeftRadius = radius;
+                _el.style.borderBottomRightRadius = radius;
+                _clamped = clamp;
+                _fitted = r;
+            }
+        }
 
         // A fresh visit starts on the pointer: no focus ring until a key moves the focus (StaticState)
         public static void ResetStaticState() => _keys = false;

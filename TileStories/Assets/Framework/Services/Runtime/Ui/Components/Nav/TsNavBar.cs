@@ -297,9 +297,7 @@ namespace TileStories.Services
 
         private Item NewItem(int index)
         {
-            var button = new Button(() => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
-            button.RemoveFromClassList(Button.ussClassName);
-            button.AddToClassList(ItemClass);
+            var button = new TsPressable(ItemClass, () => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
             var icon = _icons.Create();
             icon.AddToClassList(Block + "__icon");
             button.Add(icon);

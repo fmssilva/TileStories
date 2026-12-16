@@ -15,8 +15,6 @@
     left: var(--ts-timeline-rail-left);
     top: 0;
     bottom: 0;
-    width: var(--ts-timeline-rail);
-    background-color: var(--ts-line);
 }
 
 .ts-timeline__lead {
@@ -146,12 +144,11 @@
     background-color: var(--ts-accent);
 }
 
+/* (the rails: TsDivider rail, down; across on the horizontal track) */
 .ts-timeline__event-rail {
     flex-grow: 1;
-    width: var(--ts-timeline-rail);
     min-height: var(--ts-space-3);
     margin-top: var(--ts-space-1);
-    background-color: var(--ts-line);
 }
 
 .ts-timeline__event-body {
@@ -209,7 +206,6 @@
 
 .ts-timeline--horizontal .ts-timeline__event-rail {
     width: auto;
-    height: var(--ts-timeline-rail);
     min-height: 0;
     margin: 0 0 0 var(--ts-space-1);
 }

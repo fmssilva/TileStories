@@ -85,7 +85,7 @@ namespace TileStories.Services
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
             Where = new TsIconButton("onWall", "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
-            Where.AddToClassList(TsPanelBar.SlotClass);
+            Where.Context = TsIconButton.InHead;
             DownChevron = Chevron("ts-topbar-down", TsChevron.Down, onDown);
             Down = DownChevron.Button;
             Minimise = Slot("down", "s", () => _onMinimise?.Invoke());
@@ -251,7 +251,7 @@ namespace TileStories.Services
         {
             var button = new TsIconButton(icon, "glass", size, () => clicked?.Invoke());
             button.AddToClassList(RootClass + "__button");
-            button.AddToClassList(TsPanelBar.SlotClass);
+            button.Context = TsIconButton.InHead;
             return button;
         }
 
@@ -266,7 +266,7 @@ namespace TileStories.Services
             PlaceLine();
             if (panel) { Bar.Add(Close); SetEnd(false, false); } else if (Bar.IndexOf(Close) != 0) Bar.Insert(0, Close);
             Close.style.display = _hasClose && (LeadPart == null || panel) ? DisplayStyle.Flex : DisplayStyle.None;
-            foreach (var b in Buttons()) b.EnableInClassList(TsPanelBar.SlotClass, !panel);
+            foreach (var b in Buttons()) b.Context = panel ? "chrome" : TsIconButton.InHead;
             ShowCapsule();
         }
 
@@ -332,7 +332,7 @@ namespace TileStories.Services
             var chevron = new TsChevron(direction, TsChevron.Primary, () => clicked?.Invoke()) { name = id + "-chevron" };
             chevron.AddToClassList(RootClass + "__button");
             chevron.Button.name = id;
-            chevron.Button.AddToClassList(TsPanelBar.SlotClass);
+            chevron.Button.Context = TsIconButton.InHead;
             return chevron;
         }
     }

@@ -1186,6 +1186,8 @@
     --ts-open-eyebrow: 13px;
     --ts-navbar-height: 64;
     --ts-navbar-disc-raised: 48;
+    /* AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own) */
+    --ts-navbar-pill-inset: 3;
     --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
     --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
     --ts-font-body-medium: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset");

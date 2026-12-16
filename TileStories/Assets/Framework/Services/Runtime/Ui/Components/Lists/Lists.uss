@@ -150,3 +150,31 @@
     --hand-shine: "none";
 }
 .ts-style-balloons .ts-row.ts--key-focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+
+/* Chosen on the plain face (ChosenPlain): the accent edge only, on the row's own face, in every look (MD-540; U-CL K6: from Path.uss) */
+.ts-row--chosen-plain.ts-row--chosen { background-color: var(--ts-surface); }
+
+/* ----- Divider (TsDivider, U-CL K6): the kit's one line; its form = its ink and weight, across (a height) or down (a width); its
+   length and place are the host's ----- */
+.ts-divider--hair { background-color: var(--ts-hair); }
+.ts-divider--track { background-color: var(--ts-progress-track); }
+.ts-divider--rail { background-color: var(--ts-line); }
+.ts-divider--across.ts-divider--hair { height: var(--ts-line-width); }
+.ts-divider--across.ts-divider--track { height: var(--ts-segment-height); }
+.ts-divider--across.ts-divider--rail { height: var(--ts-timeline-rail); }
+.ts-divider--down.ts-divider--hair { width: var(--ts-line-width); }
+.ts-divider--down.ts-divider--track { width: var(--ts-segment-height); }
+.ts-divider--down.ts-divider--rail { width: var(--ts-timeline-rail); }
+
+/* ----- Open Row (TsOpenRow, AT-48, U-CL K6 from the card): the words (TsText label) in the accent, then the Secondary chevron; one touch target ----- */
+.ts-open-row {
+    --ts-open-row-shine: var(--ts-accent-shine);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--ts-touch-target);
+    margin: var(--ts-space-1) 0 0 0;
+    padding: 0;
+}
+.ts-open-row__words { color: var(--ts-accent-text); white-space: normal; flex-shrink: 1; margin: 0; padding: 0; }
+.ts-open-row__chevron { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); }

@@ -54,7 +54,7 @@ namespace TileStories.Services
             TsSurface.OpenTop(Panel, true);
             Title = new TsText("", "eyebrow") { name = "title" };
             Title.AddToClassList(Block + "__title");
-            Here = new TsListRow("") { name = "here", Chosen = true };
+            Here = new TsListRow("") { name = "here", Chosen = true, ChosenPlain = true };
             Here.AddToClassList(Block + "__here");
             Here.focusable = false;
             Here.pickingMode = PickingMode.Ignore;
@@ -192,7 +192,8 @@ namespace TileStories.Services
                 int index = _rows.Count;
                 var row = new TsListRow(r.Name, LineOf(r)) { name = "page-" + index };
                 Dress(row, r);
-                var chev = new TsIcon("chev") { pickingMode = PickingMode.Ignore };
+                var chev = TsChevron.Glyph(TsChevron.Right);
+                chev.pickingMode = PickingMode.Ignore;
                 chev.AddToClassList(Block + "__chev");
                 row.Trailing = chev;
                 row.Tapped += () => Pick(index);

@@ -9,7 +9,6 @@
     --ts-navbar-raised-radius: 18;
     --ts-navbar-cradle-gap: 4;
     --ts-navbar-disc-filled: 32;
-    --ts-navbar-pill-inset: 3;
     --ts-navbar-pad: 10px;
     --ts-navbar-icon: 22px;
     --ts-navbar-disc-icon-raised: 20px;

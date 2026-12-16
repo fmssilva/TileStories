@@ -475,32 +475,7 @@
     padding: 0;
 }
 
-/* ---------------- the Open Row ---------------- */
-
-.ts-open-row {
-    --ts-open-row-shine: var(--ts-accent-shine);
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--ts-el-touch);
-    margin: var(--ts-space-1) 0 0 0;
-    padding: 0;
-}
-
-.ts-open-row__words {
-    font-size: var(--ts-size-body);
-    -unity-font-style: bold;
-    color: var(--ts-accent-text);
-    white-space: normal;
-    flex-shrink: 1;
-    margin: 0;
-    padding: 0;
-}
-
-.ts-open-row__chevron {
-    flex-shrink: 0;
-    margin: 0 0 0 var(--ts-space-2);
-}
+/* (the Open Row is the kit's TsOpenRow: Lists.uss) */
 
 /* ---------------- the composed view: preview on the card, page in the full view ---------------- */
 

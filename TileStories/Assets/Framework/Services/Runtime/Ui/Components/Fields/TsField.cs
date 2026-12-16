@@ -53,6 +53,7 @@ namespace TileStories.Services
             _box.AddToClassList(Block);
             _box.Add(TsParts.Frame());
             TsParts.Volume(_box);
+            TsParts.Pill(_box);
             _box.RegisterCallback<CustomStyleResolvedEvent>(_ => TintOpenHalo());
             _glass.AddToClassList(Block + "__glass");
             _input.AddToClassList(Block + "__input");

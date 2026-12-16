@@ -39,7 +39,7 @@ namespace TileStories.Card
         public VisualElement Clip { get; }
         public VisualElement Rows { get; }
         public VisualElement Fade { get; }
-        public OpenRowView OpenRow { get; }
+        public TsOpenRow OpenRow { get; }
         // The page's rows (shown only in the full view)
         public VisualElement Page { get; }
 
@@ -90,7 +90,8 @@ namespace TileStories.Card
             Fade.AddToClassList(RootClass + "__fade");
             Clip.Add(Rows);
             Clip.Add(Fade);
-            OpenRow = new OpenRowView();
+            OpenRow = new TsOpenRow();
+            OpenRow.AddToClassList("card-tap");
             Preview.Add(Clip);
             Preview.Add(OpenRow);
             // - the whole preview is the target: the picture, the words, the Open Row (R13.1's cover button, R17.4) -- unless the block's Tap

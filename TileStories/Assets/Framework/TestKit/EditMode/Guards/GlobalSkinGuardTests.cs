@@ -258,6 +258,51 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(SurfacePaint(planted, ".ts-panel__head { padding: 0; }\n.ts-panelbar { background-color: var(--ts-ink); }"), "elements, other blocks and placement stay green");
         }
 
+        // Kit side (U-CL K6, KIT-12, C1-4): a control's face (a button, an icon button, the chevron, a row, a list, a chip, the segmented
+        // control, a choice, and their elements) is painted in its owner's sheet only; another kit part puts a form on it (Context, Face,
+        // Tone, TsChevron.Wear), it never re-skins it. Placement (Layout, translate) stays the host's.
+        private static readonly Regex ControlBlock = new(@"\.ts-(ibtn|btn|chevron|row|list|chip|seg|choice)(?![a-z0-9]|-(?!-))");
+        private static readonly Dictionary<string, string[]> ControlOwners = new()
+        {
+            ["ibtn"] = new[] { "/Buttons/Buttons.uss" }, ["btn"] = new[] { "/Buttons/Buttons.uss" },
+            ["chevron"] = new[] { "/Buttons/Buttons.uss", "/Page/Page.uss", "/Page/PageTokens.uss" },
+            ["row"] = new[] { "/Lists/Lists.uss" }, ["list"] = new[] { "/Lists/Lists.uss" }, ["chip"] = new[] { "/Chips/Chips.uss" },
+            ["seg"] = new[] { "/Controls/Controls.uss" }, ["choice"] = new[] { "/Talk/Talk.uss" },
+        };
+
+        public static List<string> ControlPaint(string path, string text)
+        {
+            var found = new List<string>();
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                var props = rule.Substring(open + 1).Split(';').Where(x => x.Contains(':')).Select(x => x.Split(':')[0].Trim()).ToList();
+                if (!props.Any(p => !Layout.IsMatch(p) && p != "translate")) continue;
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string s = Space.Replace(raw.Trim(), " ");
+                    var m = s.Length > 0 ? ControlBlock.Match(Compound.Split(s).Last()) : Match.Empty;
+                    if (m.Success && !ControlOwners[m.Groups[1].Value].Any(path.EndsWith)) found.Add(path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        [Test]
+        public void OnlyAControlsOwnSheet_PaintsTheControl()
+        {
+            var sheets = Directory.GetFiles("Assets/Framework/Services/Runtime/Ui", "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.Contains("/Generated")).ToList();
+            Assert.IsTrue(sheets.Any(p => p.EndsWith("/Buttons/Buttons.uss")), "precondition: the kit's sheets were read");
+            var found = sheets.SelectMany(p => ControlPaint(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(found, "a kit sheet re-skins another part's control (give the control a form its owner sheet paints):\n" + string.Join("\n", found));
+            Assert.AreEqual(1, ControlPaint(KitRoot + "/Nav/Nav.uss", ".ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-clear); }").Count, "a planted disc re-skin turns it red");
+            Assert.AreEqual(1, ControlPaint("Assets/Framework/Services/Runtime/Ui/Path/Path.uss", ".ts-path-list__here.ts-row--chosen { background-color: var(--ts-surface); }").Count, "a planted chosen-row re-skin turns it red");
+            Assert.IsEmpty(ControlPaint(KitRoot + "/Nav/Nav.uss", ".ts-subrow__subs > .ts-btn { margin: 0 var(--ts-space-2) 0 0; }\n.ts-subrow__inner > .ts-chevron { position: absolute; translate: 0 -50%; }"), "placement stays green");
+            Assert.IsEmpty(ControlPaint(KitRoot + "/Buttons/Buttons.uss", ".ts-ibtn--face-tab > .ts-ibtn__disc { background-color: var(--ts-clear); }"), "the owner's own form stays green");
+        }
+
         // The theme's materials (U-CL K3b, D-20): a class the theme names is a surface kind (TsSurface) or a wear material (TsMaterial)
         [Test]
         public void TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial()
@@ -286,11 +331,8 @@ namespace TileStories.Editor.Tests
             ["dot Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot"] = "A10: the card gallery's dots become TsDots round",
             ["line Assets/Framework/Card/Runtime/Blocks/Play/Play.uss :: .card-collect__track"] = "A11: the collect block's track becomes a TsProgress",
             ["dot Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss :: .card-locator__dot"] = "A9: the locator's dot becomes a TsStatusDot",
-            ["dot Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip__dot"] = "K6: the nav chip's dot becomes TsChip.Dot",
-            ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "K6: the navigation's progress becomes a TsProgress",
+            ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
             ["dot Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss :: .card-icon__dot"] = "A7: the card icon's dot becomes a TsStatusDot",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-pointer__dot"] = "K6: the pointer's dot becomes a TsStatusDot",
-            ["line Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__track-line"] = "K7: the Sub-row's track line becomes a TsProgress",
             ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
             ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
             ["dot Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss :: .ts-vrec__dot"] = "K10: the recorder's dot becomes a TsStatusDot",

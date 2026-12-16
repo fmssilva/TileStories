@@ -8,7 +8,7 @@
 }
 /* the view and its line cover the box they are put in (the balloon placed inside by its centre) */
 .ts-full-balloon, .ts-full-balloon__line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-full-balloon__body > .ts-frame, .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame {
+.ts-full-balloon__body > .ts-frame {
     display: flex;
     --hand: "balloon";
     --hand-lip: "--ts-outline-width";
@@ -17,16 +17,7 @@
 }
 /* the main balloon (OT-108 A): volume (warm gradient, shine top left, rim shade) and the Balloon material's lip under it (OT-110: the wall's gold) */
 .ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; --hand-lip: "--ts-space-1"; --hand-lip-col: var(--ts-mat-balloon-lip); }
-.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); }
-.ts-full-balloon__balloon > .ts-ibtn__disc {
-    width: var(--ts-fullballoon-w);
-    height: var(--ts-fullballoon-h);
-    border-width: 0;
-    background-color: var(--ts-clear);
-    padding-bottom: var(--ts-fullballoon-foot);
-}
-.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-icon { width: var(--ts-fullballoon-icon); height: var(--ts-fullballoon-icon); }
-.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-ring { display: none; }
+/* (an icon button's disc wearing the pear: its face "balloon", Buttons.uss) */
 .ts-full-balloon__words {
     padding: 0;
     margin: 0;

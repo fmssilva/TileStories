@@ -55,6 +55,17 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => StopBreathing());
         }
 
+        // The chevron's bare glyph, no disc and no tap of its own (U-CL K6, KIT-36): a mark in a larger target or a line (a row's ›, a
+        // marker's badge, the lock's ⌃, a stop's ⌃, the pointer's arrow); its size and ink are its place's
+        public static TsIcon Glyph(string direction)
+        {
+            var glyph = new TsIcon(GlyphKey(direction));
+            glyph.AddToClassList(Block + "__glyph");
+            return glyph;
+        }
+
+        private static string GlyphKey(string direction) => direction == Up ? "up" : direction == Left ? "back" : direction == Right ? "chev" : "down";
+
         public TsIconButton Button { get; }
         public VisualElement Disc { get; }
         public bool Breathing => _breathing != null;
@@ -70,6 +81,14 @@ namespace TileStories.Services
             }
         }
 
+        // Where a kit part wears it (U-CL K6; any together, Buttons.uss paints each): row-close = a Sub-row's ⌄ (the small soft disc, the
+        // second ink), inked = on an arc edge (the ink and the bold stroke), edged = on the alone row's arc (its edge line), on-paper =
+        // on the scroll's roller (the cream ink), on-tab = on the inner panel's tab (the tab glass, whole)
+        public const string RowClose = "row-close", Inked = "inked", Edged = "edged", OnPaper = "on-paper", OnTab = "on-tab";
+        public static readonly string[] Wears = { RowClose, Inked, Edged, OnPaper, OnTab };
+        public void Wear(string wear, bool on) { if (Array.IndexOf(Wears, wear) >= 0) EnableInClassList(Block + "--" + wear, on); }
+        public bool Wearing(string wear) => ClassListContains(Block + "--" + wear);
+
         [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : Primary; TsParts.Modifier(this, Block, Forms, _form); Show(); } }
 
         [UxmlAttribute] public string Direction
@@ -78,7 +97,7 @@ namespace TileStories.Services
             set
             {
                 _direction = Array.IndexOf(Directions, value) >= 0 ? value : Down;
-                Button.Icon = _direction == Up ? "up" : _direction == Left ? "back" : _direction == Right ? "chev" : "down";
+                Button.Icon = GlyphKey(_direction);
             }
         }
 

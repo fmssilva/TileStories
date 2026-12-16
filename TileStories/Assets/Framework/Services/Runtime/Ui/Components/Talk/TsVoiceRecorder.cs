@@ -57,6 +57,7 @@ namespace TileStories.Services
             Avatar = new TsAvatarButton(AvatarBadgeRule.L) { name = "avatar", pickingMode = PickingMode.Ignore };
             _play = Tool("play", "glass", "play", () => Apply(VoiceRecorderRule.Play(_step)));
             _delete = Tool("trash", "glass", "delete", () => Apply(VoiceRecorderRule.Delete(_step, Clock())));
+            _delete.Tone = "danger";
             _center = Tool("pause", "glass", "center", () => Apply(_step.Mode == RecorderMode.Recording ? VoiceRecorderRule.Pause(_step, Clock()) : VoiceRecorderRule.Resume(_step, Clock())));
             _send = Tool("send", "main", "send", () => Apply(VoiceRecorderRule.Send(_step, Clock())));
             _held = Tool("mic", "glass", "held", null);
@@ -77,7 +78,7 @@ namespace TileStories.Services
             TsParts.Volume(_pill);
             _lock.Add(TsParts.Frame());
             _lock.Add(new TsIcon("lock"));
-            _lock.Add(new TsIcon("up"));
+            _lock.Add(TsChevron.Glyph(TsChevron.Up));
             _glow.pickingMode = PickingMode.Ignore;
             _glow.generateVisualContent += PaintGlow;
             _head.Add(_glow);

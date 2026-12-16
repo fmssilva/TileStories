@@ -129,8 +129,7 @@ namespace TileStories.Services
 
         private VisualElement MakeThumb(int index)
         {
-            var thumb = new Button(() => { if (GestureMap.Action(Surface, "tap") == "open_item") Open(index); }) { name = "thumb-" + index, text = "" };
-            thumb.AddToClassList(Block + "__thumb");
+            var thumb = new TsPressable(Block + "__thumb", () => { if (GestureMap.Action(Surface, "tap") == "open_item") Open(index); }) { name = "thumb-" + index, text = "" };
             // - the thumb's press holds the finger (its click), so a swipe that starts on it is followed here too
             thumb.RegisterCallback<PointerUpEvent>(e => Release(e.position.x));
             thumb.EnableInClassList(Block + "__thumb--current", index == _current);

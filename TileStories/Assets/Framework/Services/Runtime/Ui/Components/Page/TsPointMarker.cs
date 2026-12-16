@@ -35,7 +35,9 @@ namespace TileStories.Services
             _disc.AddToClassList(Block + "__disc");
             Add(_disc);
             _badge.AddToClassList(Block + "__badge");
-            var arrow = new TsIcon("chev") { name = "arrow", pickingMode = PickingMode.Ignore };
+            var arrow = TsChevron.Glyph(TsChevron.Right);
+            arrow.name = "arrow";
+            arrow.pickingMode = PickingMode.Ignore;
             arrow.AddToClassList(Block + "__arrow");
             _badge.Add(arrow);
             _disc.Add(_badge);

@@ -3,8 +3,7 @@
    them); each defaults to a theme token or to a value on the 4 / 8 scale (D7). */
 
 .ts-composed,
-.ts-el,
-.ts-open-row {
+.ts-el {
     /* Type sizes per element and size option (small / medium / large) */
     --ts-el-title-s: var(--ts-size-title);
     --ts-el-title-m: 28px;

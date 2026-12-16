@@ -101,6 +101,7 @@
     border-radius: var(--ts-itembar-thumb-radius);
     background-color: var(--ts-surface-2);
     overflow: hidden;
+    -unity-text-align: middle-center;
 }
 .ts-itembar__thumb--current { border-width: var(--ts-itembar-ring); border-color: var(--ts-accent); background-color: var(--ts-surface); }
 .ts-itembar__thumb--current > .ts-itembar__picture { left: var(--ts-itembar-ring-gap); top: var(--ts-itembar-ring-gap); right: var(--ts-itembar-ring-gap); bottom: var(--ts-itembar-ring-gap); border-radius: var(--ts-radius-s); }
@@ -119,13 +120,9 @@
 
 /* ----- Chevron (MD-483): Primary = the glass Icon button; Secondary = its face at 40 % (TsChevron), no edge, no shadow; Alert = the CTA ----- */
 .ts-chevron { align-items: center; justify-content: center; }
-.ts-chevron--secondary .ts-ibtn__disc { border-width: 0; }
-.ts-chevron--secondary .ts-ibtn__disc > .ts-frame, .ts-chevron--secondary .ts-ibtn__disc > .ts-volume, .ts-chevron--secondary .ts-ibtn__disc > .ts-ring { display: none; }
-.ts-chevron--look-bold .ts-icon, .ts-chevron--look-bold-light .ts-icon { --icon-stroke: var(--ts-chevron-stroke-bold); }
 .ts-chevron--look-bold-light { --ts-chevron-face: var(--ts-chevron-light-face); --ts-chevron-secondary-alpha: var(--ts-chevron-light-alpha); }
-.ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-chevron-light-face); border-color: var(--ts-glass-over-edge); }
-.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
-.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-chevron-light-face); }
+/* on the inner panel's tab (TsChevron.OnTab): the tab's glass, whole; its disc's faces are Buttons.uss' */
+.ts-chevron.ts-chevron--on-tab { --ts-chevron-face: var(--ts-glass-tab); --ts-chevron-secondary-alpha: 1; }
 
 /* ----- Point marker (MD-405): the numbered disc in the accent with its white ring, the link badge, the chosen ring, in a 44 pt target ----- */
 .ts-pointmarker {

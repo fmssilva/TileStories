@@ -106,7 +106,9 @@ namespace TileStories.Tests
             yield return null;
             yield return null;
             Assert.IsTrue(t.Gliding, "a glide is under way");
-            for (int i = 0; i < 120 && t.Gliding; i++) yield return null;
+            // - the glide runs on the clock (--ts-timeline-glide-ms 360), not on frames: an unthrottled run draws a frame every ~2 ms
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            while (t.Gliding && clock.ElapsedMilliseconds < 2000) yield return null;
             Assert.IsFalse(t.Gliding);
             Assert.AreEqual(5, t.LaneUnderLine());
             t.ReduceMotion = true;

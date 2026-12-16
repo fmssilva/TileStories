@@ -162,7 +162,7 @@
 .ts-vrec__wave { flex-grow: 1; height: var(--ts-icon-button-m); color: var(--ts-gold-ink); --wave-rest: var(--ts-line); }
 .ts-vrec--paused .ts-vrec__wave, .ts-vrec--previewing .ts-vrec__wave { color: var(--ts-ink); }
 .ts-vrec__play { margin-right: var(--ts-space-2); }
-.ts-vrec__delete > .ts-ibtn__disc > .ts-icon, .ts-vrec__pill--cancel > .ts-vrec__pill-icon { color: var(--ts-danger); }
+.ts-vrec__pill--cancel > .ts-vrec__pill-icon { color: var(--ts-danger); }
 
 .ts-vrec__pill {
     flex-direction: row; align-items: center;

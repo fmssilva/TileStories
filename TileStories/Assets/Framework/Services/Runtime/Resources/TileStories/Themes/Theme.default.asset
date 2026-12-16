@@ -1493,6 +1493,11 @@ MonoBehaviour:
       role: 
       state: 3
       note: 
+    - name: --ts-navbar-pill-inset
+      value: 3
+      role: 
+      state: 0
+      note: AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own)
     durations: []
     easings: []
     fontStyles: []

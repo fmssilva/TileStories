@@ -90,6 +90,7 @@ namespace TileStories.Services
             el.EnableInClassList(Pill, on);
             TsParts.Modifier(el, Pill, PillShapes, on ? shape : "");
             el.EnableInClassList(Pill + "--tight", on && tight);
+            if (on) TsParts.Pill(el);
         }
 
         [UxmlAttribute] public string Icon { get => _icon; set { _icon = value ?? ""; EnableInClassList(Block + "--icon", _icon.Length > 0); Glyph(); } }

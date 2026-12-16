@@ -300,3 +300,94 @@
 .ts-button-stack--stacked { flex-direction: column; }
 .ts-button-stack--stacked > .ts-btn { flex-basis: auto; margin-left: 0; margin-top: var(--ts-space-2); }
 .ts-button-stack--stacked > .ts-button-stack__first { margin-top: 0; }
+
+/* ===== Where a button stands, and the faces a kit part puts on it (U-CL K6, C1-2): the rules the other kit sheets painted on a
+   button, here at their owner in the theme's import order (Surfaces, Messages, Talk, Fields, Nav, Balloon, Page), each at the weight
+   it had there. A part sets the option (Context, Face, Tone, TsChevron.Wear); its own sheet keeps only the button's place. ===== */
+
+/* over a picture: Premium's glass volume; in a head (a bar's slot, D-7): the raised volume, the bar's over-media face, the glass sheen */
+.ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume { display: flex; --vol: "glass"; }
+.ts-glass-vol .ts-ibtn--in-head > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }
+.ts-glass-vol .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume { display: none; }
+.ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-topbar-over-media); border-color: var(--ts-clear); }
+.ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
+.ts-style-balloons .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-topbar-over-media); }
+.ts-style-glass .ts-ibtn--in-head > .ts-ibtn__disc { border-top-color: var(--ts-topbar-sheen); }
+.ts-style-glass .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { border-top-color: var(--ts-clear); }
+
+/* Tone: system = a system notice's text action in the plate's ink; danger = a destructive tool's glyph */
+.ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
+.ts-ibtn--tone-danger > .ts-ibtn__disc > .ts-icon { color: var(--ts-danger); }
+
+/* in a field (TsField's tools): Playful's ring-only hand circle when pressed, focused or on; the ask tools' Send the main disc (DC-93) */
+.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+.ts-style-balloons .ts-ibtn--in-field:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc > .ts-frame,
+.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame,
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
+/* The ask tools' Send (DC-93): the main disc in the field, Playful's too */
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc { translate: 0 0; }
+.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); }
+
+/* Face tab (a Sub-row kind: the compact tab, icon over word; OT-57/64), seal (a kind on the scroll: the round seal; OT-76/106), round
+   (a kind in a panel's head: the chrome disc, the chosen ringed in accent, the CTA lit gold; md-22, MD-481) */
+.ts-ibtn--face-tab, .ts-ibtn--face-seal, .ts-ibtn--face-round { border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
+.ts-ibtn--face-tab > .ts-ibtn__disc, .ts-ibtn--face-seal > .ts-ibtn__disc, .ts-ibtn--face-round > .ts-ibtn__disc { width: var(--ts-subrow-kind-disc-w); height: var(--ts-subrow-kind-disc-h); background-color: var(--ts-clear); border-width: 0; }
+.ts-ibtn--face-tab > .ts-ibtn__disc > .ts-icon, .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-icon, .ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
+.ts-ibtn--face-tab > .ts-ibtn__label, .ts-ibtn--face-seal > .ts-ibtn__label, .ts-ibtn--face-round > .ts-ibtn__label { margin-top: 1px; }
+/* the ⌄ of a Sub-row (TsChevron.Wear row-close): the small soft disc (its face the Secondary form's), the second ink; on an arc edge
+   inked in the bold stroke, edged on the alone row's arc (OT-104/113); on the scroll's roller the cream ink (OT-104) */
+.ts-chevron--row-close .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); border-width: 0; }
+.ts-chevron--row-close .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
+.ts-chevron.ts-chevron--edged .ts-ibtn__disc { border-width: var(--ts-line-width); border-color: var(--ts-glass-over-edge); }
+.ts-chevron.ts-chevron--inked .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); --icon-stroke: var(--ts-chevron-stroke-bold); }
+.ts-ibtn.ts-ibtn--face-seal { background-color: var(--ts-clear); }
+.ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc { width: var(--ts-scroll-kind-disc-w); height: var(--ts-scroll-kind-disc-h); border-top-left-radius: var(--ts-scroll-kind-disc-radius); border-top-right-radius: var(--ts-scroll-kind-disc-radius); border-bottom-left-radius: var(--ts-scroll-kind-disc-radius); border-bottom-right-radius: var(--ts-scroll-kind-disc-radius); border-width: var(--ts-scroll-kind-disc-edge); border-color: var(--ts-scroll-ink-edge); background-color: var(--ts-role-media); }
+.ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame { display: none; }
+/* the seal's icon in the disc's own ink: dark on the light pink, white on the darker pink of the dark mode (OT-106) */
+.ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc > .ts-icon { color: var(--ts-role-media-ink); }
+.ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__label { color: var(--ts-scroll-ink); }
+.ts-chevron.ts-chevron--on-paper .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
+/* MD-336/392: the unchosen tabs are the plain icon button in Premium dark and both Playful looks */
+.ts-style-glass.ts-mode-dark .ts-ibtn--face-tab, .ts-style-balloons .ts-ibtn--face-tab { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--face-tab > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--face-round > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+.ts-ibtn.ts-ibtn--face-round { background-color: var(--ts-clear); }
+.ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-tonal); }
+.ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); }
+.ts-ibtn.ts-ibtn--face-round > .ts-ibtn__label { margin-top: var(--ts-space-1); }
+.ts-ibtn.ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
+.ts-ibtn.ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon, .ts-ibtn.ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__label { color: var(--ts-accent-text); }
+.ts-ibtn.ts-ibtn--face-round.ts-ibtn--cta > .ts-ibtn__disc { scale: 1 1; translate: 0 0; border-color: var(--ts-wall-mark); background-color: var(--ts-sheet-open); }
+
+/* Face balloon (FullBalloonView, AT-23/26/33): the disc wears the pear (44 x 54, its icon 24), the Balloon material's face */
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame {
+    display: flex;
+    --hand: "balloon";
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); }
+.ts-ibtn--face-balloon > .ts-ibtn__disc {
+    width: var(--ts-fullballoon-w);
+    height: var(--ts-fullballoon-h);
+    border-width: 0;
+    background-color: var(--ts-clear);
+    padding-bottom: var(--ts-fullballoon-foot);
+}
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-icon { width: var(--ts-fullballoon-icon); height: var(--ts-fullballoon-icon); }
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-ring { display: none; }
+
+/* The Chevron's disc (TsChevron, MD-483): Secondary = no edge, no shadow (its face at 40 %, TsChevron's); the bold looks' stroke;
+   Bold-light's Primary on the light glass */
+.ts-chevron--secondary .ts-ibtn__disc { border-width: 0; }
+.ts-chevron--secondary .ts-ibtn__disc > .ts-frame, .ts-chevron--secondary .ts-ibtn__disc > .ts-volume, .ts-chevron--secondary .ts-ibtn__disc > .ts-ring { display: none; }
+.ts-chevron--look-bold .ts-icon, .ts-chevron--look-bold-light .ts-icon { --icon-stroke: var(--ts-chevron-stroke-bold); }
+.ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-chevron-light-face); border-color: var(--ts-glass-over-edge); }
+.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
+.ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-chevron-light-face); }

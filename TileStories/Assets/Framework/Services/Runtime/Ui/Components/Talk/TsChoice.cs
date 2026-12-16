@@ -34,9 +34,7 @@ namespace TileStories.Services
         public Button AddOption(string words, string line = "", string icon = "")
         {
             int index = _options.Count;
-            var opt = new Button(() => Select(index, true));
-            opt.RemoveFromClassList(Button.ussClassName);
-            opt.AddToClassList(Block + "__opt");
+            var opt = new TsPressable(Block + "__opt", () => Select(index, true));
             TsParts.AddFrameAndRing(opt);
             TsSurface.Wear(opt, "card", "s");
             if (icon != "")

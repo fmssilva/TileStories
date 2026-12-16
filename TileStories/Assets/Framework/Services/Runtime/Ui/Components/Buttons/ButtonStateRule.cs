@@ -19,10 +19,15 @@ namespace TileStories.Services
         // Above this relative luminance the strong face takes the dark ink, else white words (the Lab's onStrong)
         public const float InkOnStrongAbove = 0.42f;
 
+        // The action roles, written once (U-CL K6, C1-1): the theme's --ts-role-<role> tokens, TsPressable.Role, the pointer's kinds and the
+        // celebration's colours name these (the ActionRole enum is their action side). Saved is the saved place's role (no action carries it).
+        public const string Story = "story", Guide = "guide", Save = "save", Media = "media", Play = "play", Saved = "saved";
+        public static readonly string[] Roles = { Story, Guide, Save, Media, Play, Saved };
+
         // The App tab's role hues (degrees) for a look whose role tokens carry none: Guide sun, About sky, Media pink, Save mint, Play grape
         public static readonly IReadOnlyDictionary<string, float> RoleHue = new Dictionary<string, float>
         {
-            { "guide", 43f }, { "story", 206f }, { "media", 338f }, { "save", 142f }, { "play", 270f }, { "saved", 352f },
+            { Guide, 43f }, { Story, 206f }, { Media, 338f }, { Save, 142f }, { Play, 270f }, { Saved, 352f },
         };
 
         public enum State { Normal = 0, Cta = 1, Selected = 2, CtaSelected = 3 }

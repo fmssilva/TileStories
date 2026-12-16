@@ -14,13 +14,16 @@ namespace TileStories.Services
         public const string Block = "ts-pointer";
         public static readonly string[] Looks = { "chip", "dot", "arrow" };
         public const int Kinds = 5;
+        // Each kind's action role (its Playful tint: Buttons' role tokens, ButtonStateRule.Roles)
+        public static readonly string[] KindRoles = { ButtonStateRule.Story, ButtonStateRule.Save, ButtonStateRule.Guide, ButtonStateRule.Media, ButtonStateRule.Play };
         private const float OddTilt = -0.7f, EvenTilt = 0.6f;
         public const string TiltToken = "--ts-tilt";
 
         private readonly TsText _name = new("", "chip") { UnityBox = true, name = "name", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _far = new("", "caption") { UnityBox = true, name = "far", pickingMode = PickingMode.Ignore, Weight = "bold" };
-        private readonly VisualElement _dot = new() { name = "dot", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _arrow = new("chev") { name = "arrow" };
+        // its dot: the kit's round mark in the place's colour (a family dot: the accent unless DotColour gives the place's)
+        private readonly TsStatusDot _dot = new("family") { name = "dot" };
+        private readonly TsIcon _arrow = TsChevron.Glyph(TsChevron.Right);
         private string _look = "chip";
         private bool _right;
         private int _kind = -1;
@@ -35,6 +38,7 @@ namespace TileStories.Services
             TsParts.AddFrameAndRing(this);
             TsParts.Volume(this);
             _dot.AddToClassList(Block + "__dot");
+            _arrow.name = "arrow";
             _arrow.AddToClassList(Block + "__arrow");
             _name.AddToClassList(Block + "__name");
             _far.AddToClassList(Block + "__far");
@@ -67,7 +71,7 @@ namespace TileStories.Services
             set
             {
                 _kind = value >= 0 && value < Kinds ? value : -1;
-                for (int k = 0; k < Kinds; k++) EnableInClassList(Block + "--kind-" + k, k == _kind);
+                for (int k = 0; k < Kinds; k++) EnableInClassList(Block + "--role-" + KindRoles[k], k == _kind);
             }
         }
 

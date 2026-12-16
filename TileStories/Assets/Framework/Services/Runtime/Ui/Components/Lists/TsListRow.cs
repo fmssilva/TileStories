@@ -41,6 +41,8 @@ namespace TileStories.Services
         public event Action Tapped;
 
         [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
+        // Chosen on the plain face: the accent edge only, not the family's wash (a whole card of its own: the Path's page shown, MD-540)
+        [UxmlAttribute] public bool ChosenPlain { get => ClassListContains(Block + "--chosen-plain"); set => EnableInClassList(Block + "--chosen-plain", value); }
         [UxmlAttribute] public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         [UxmlAttribute] public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 

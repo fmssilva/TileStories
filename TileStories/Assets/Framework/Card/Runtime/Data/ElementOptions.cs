@@ -72,10 +72,10 @@ namespace TileStories.Data
         public static readonly string[] ChromePartLabels = { "Shown", "Hidden" };
 
         // The Open Row's emphasis (R14.8): plain, the chevron nudges, a light sweeps across the words. Reduce Motion: plain
-        public const string EmphasisPlain = "plain";
-        public const string EmphasisNudge = "nudge";
-        public const string EmphasisShine = "shine";
-        public static readonly string[] OpenRowEmphases = { EmphasisPlain, EmphasisNudge, EmphasisShine };
+        public const string EmphasisPlain = TileStories.Services.OpenRowMotionRule.Plain;
+        public const string EmphasisNudge = TileStories.Services.OpenRowMotionRule.Nudge;
+        public const string EmphasisShine = TileStories.Services.OpenRowMotionRule.Shine;
+        public static readonly string[] OpenRowEmphases = TileStories.Services.OpenRowMotionRule.Emphases;
         public static readonly string[] OpenRowEmphasisLabels = { "Plain", "Nudge", "Shine" };
 
         // The first value of `options` when `value` is not one of them (the default an unknown stored value reads as)

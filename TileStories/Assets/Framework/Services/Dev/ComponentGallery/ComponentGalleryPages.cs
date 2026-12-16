@@ -7,7 +7,7 @@ namespace TileStories.DevTools
 {
     // The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
     // The ComponentGallery's pages, built from the kit's views only (Phase A, fabricated words from the Lab's English): the kit's
-    // families in their states, and the entry screens -- Start, Hello, Choose, the consent, Settings -- as the Lab's m20 prints
+    // families in their states, and the entry screens -- Start, Hello, Choose, the consent -- as the Lab's m20 prints
     // draw them. Start, Hello and the consent are the real views (AppShell), their words from the word table.
     public static class ComponentGalleryPages
     {
@@ -23,7 +23,6 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Assent: return Consent(backdrop, TileStories.Services.ConsentStep.Assent);
                 case ComponentGalleryHarness.Page.Camera: return Camera(backdrop, false);
                 case ComponentGalleryHarness.Page.CameraOff: return Camera(backdrop, true);
-                case ComponentGalleryHarness.Page.Settings: return Settings();
                 case ComponentGalleryHarness.Page.Controls: return Controls();
                 case ComponentGalleryHarness.Page.Lists: return Lists(backdrop);
                 case ComponentGalleryHarness.Page.Talk: return Talk(backdrop);
@@ -1024,27 +1023,6 @@ namespace TileStories.DevTools
             view.SetProgress(3, 4);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;
-        }
-
-        // ----- Settings: the look, light or dark, text size, language, motion, sound -----
-        private static VisualElement Settings()
-        {
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
-            scroll.AddToClassList("cg-screen");
-            scroll.Add(El("cg-flow",
-                new TsText("Settings", "display"),
-                new TsText("Look", "eyebrow"),
-                Row(new TsChip("Premium", "filter", true), new TsChip("Playful")),
-                new TsText("Light or dark", "eyebrow"),
-                Row(new TsChip("Phone", "filter", true), new TsChip("Light"), new TsChip("Dark")),
-                new TsText("Text size", "eyebrow"),
-                Row(new TsChip("S"), new TsChip("M", "filter", true), new TsChip("L"), new TsChip("XL")),
-                new TsListRow("Language", "English", "chat") { Trailing = new TsIcon("chev") },
-                new TsListRow("Reduce motion", "Calm fades instead of moves", "sliders") { Trailing = new TsSwitch(false) },
-                new TsListRow("Sound", "", "sound") { Trailing = new TsSwitch(true) },
-                new TsListRow("Who's exploring", "Expert", "people") { Trailing = new TsIcon("chev") },
-                new TsListRow("See the welcome again", "", "again") { Trailing = new TsIcon("chev") }));
-            return scroll;
         }
     }
 }

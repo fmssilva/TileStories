@@ -112,6 +112,7 @@ namespace TileStories.Services
             _row.Add(_periods);
             Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary, Close) { name = "subrow-close" };
             Chevron.AddToClassList(Block + "__close");
+            Chevron.Wear(TsChevron.RowClose, true);
             _row.Add(Chevron);
             Add(_row);
             RegisterCallback<AttachToPanelEvent>(_ => ShowLines());
@@ -137,7 +138,7 @@ namespace TileStories.Services
             set { _open = value >= 0 && value < _buttons.Count ? value : -1; Show(); }
         }
 
-        [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); } }
+        [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); ShowFaces(); } }
 
         [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); ShowKinds(); } }
 
@@ -166,9 +167,7 @@ namespace TileStories.Services
 
         public Button AddPeriodKey(string words, Action clicked = null)
         {
-            var key = new Button(clicked) { name = "period-key-" + _periodKeys.Count };
-            key.RemoveFromClassList(Button.ussClassName);
-            key.AddToClassList(Block + "__key");
+            var key = new TsPressable(Block + "__key", clicked) { name = "period-key-" + _periodKeys.Count };
             key.Add(TsParts.Frame());
             var label = new TsText(words, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__key-words");
@@ -181,9 +180,7 @@ namespace TileStories.Services
 
         public Button AddPeriodDot(string words, Action clicked = null)
         {
-            var stop = new Button(clicked) { name = "period-dot-" + _periodDots.Count };
-            stop.RemoveFromClassList(Button.ussClassName);
-            stop.AddToClassList(Block + "__stop");
+            var stop = new TsPressable(Block + "__stop", clicked) { name = "period-dot-" + _periodDots.Count };
             Dot(stop, words);
             _periodDots.Add(stop);
             _dots.Add(stop);
@@ -203,6 +200,7 @@ namespace TileStories.Services
             inner.Add(body);
             var up = new TsChevron(TsChevron.Up, TsChevron.Secondary, () => { inner.style.display = DisplayStyle.None; EnableInClassList(Block + "--inner", false); closed?.Invoke(); }) { name = "inner-close" };
             up.AddToClassList(Block + "__inner-close");
+            up.Wear(TsChevron.OnTab, true);
             inner.Add(up);
             _periods.Add(inner);
             EnableInClassList(Block + "--periods", true);
@@ -214,9 +212,7 @@ namespace TileStories.Services
         public Button AddInnerDot(VisualElement body, string words, bool on, Action clicked = null)
         {
             if (body.childCount == 0) body.Add(Track());
-            var stop = new Button(clicked);
-            stop.RemoveFromClassList(Button.ussClassName);
-            stop.AddToClassList(Block + "__stop");
+            var stop = new TsPressable(Block + "__stop", clicked);
             Dot(stop, words);
             On(stop, on);
             body.Add(stop);
@@ -235,7 +231,8 @@ namespace TileStories.Services
             label.AddToClassList(Block + "__stop-words");
             var line = Part("stop-line");
             line.Add(label);
-            var mark = new TsIcon("up") { pickingMode = PickingMode.Ignore };
+            var mark = TsChevron.Glyph(TsChevron.Up);
+            mark.pickingMode = PickingMode.Ignore;
             mark.AddToClassList(Block + "__stop-mark");
             line.Add(mark);
             stop.Add(line);
@@ -244,7 +241,9 @@ namespace TileStories.Services
         private static VisualElement Track()
         {
             var track = Part("track");
-            track.Add(Part("track-line"));
+            var line = new TsDivider(TsDivider.Track) { name = "track-line" };
+            line.AddToClassList(Block + "__track-line");
+            track.Add(line);
             return track;
         }
 
@@ -364,6 +363,20 @@ namespace TileStories.Services
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
             TsParts.Option(this, Block, EdgeOption, EdgeLooks, ShownEdgeLook);
+            ShowFaces();
+        }
+
+        // The kit faces its buttons wear for the layout, the head and the edge (U-CL K6: Buttons.uss paints them, never this sheet):
+        // the kinds a tab, a seal on the scroll, a round disc in the head; the ⌄ soft, inked and edged on an arc, cream on the roller
+        private void ShowFaces()
+        {
+            if (Chevron == null) return;
+            bool scroll = _layout == "scroll", arc = ShownEdgeLook != EdgeLooks[0];
+            string face = Head ? "round" : scroll ? "seal" : "tab";
+            foreach (var kind in _kinds) kind.Face = face;
+            Chevron.Wear(TsChevron.Inked, arc);
+            Chevron.Wear(TsChevron.Edged, arc && _alone && !scroll);
+            Chevron.Wear(TsChevron.OnPaper, scroll);
         }
 
         private void ShowPeriods()
@@ -388,6 +401,7 @@ namespace TileStories.Services
         // The kinds: the chosen one strong; in the Head, their words a caption, bold only when checked
         private void ShowKinds()
         {
+            ShowFaces();
             for (int i = 0; i < _kinds.Count; i++)
             {
                 _kinds[i].Strong = i == _chosenKind;
@@ -409,6 +423,7 @@ namespace TileStories.Services
                 if (_open >= 0) _cells[_open].Add(Tab);
             }
             EnableInClassList(Block + "--alone", _alone);
+            ShowFaces();
             EnableInClassList(Block + "--open", _alone ? _shown : _open >= 0);
         }
 

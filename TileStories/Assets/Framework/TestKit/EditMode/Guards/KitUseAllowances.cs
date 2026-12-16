@@ -52,7 +52,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Elements/LineElement.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/ListElement.cs"] = (2, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/MediaFrame.cs"] = (2, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/OpenRowView.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/PageFootView.cs"] = (3, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/PictureViewer.cs"] = (1, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs"] = (1, "A8"),
@@ -77,14 +76,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs"] = (1, "A4"),
                 ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (4, "A13"),
-                // - K3a: the kit holds no raw Label; its raw tap Buttons go with the Button part rounds (K6; the Sheet grabber is TsGrabber, K3b)
-                ["Assets/Framework/Services/Runtime/Ui/Components/Controls/TsSegmented.cs"] = (1, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Mini/TsMini.cs"] = (2, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowView.cs"] = (3, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (1, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemBar.cs"] = (1, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsShowFrame.cs"] = (1, "K6"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs"] = (1, "K6"),
             },
             ["G-C"] = new()
             {
@@ -213,10 +204,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (3, "K8 (AT-97)"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/SectionOpenerView.cs"] = (2, "K8 (AT-97)"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs"] = (2, "K8 (AT-97)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowView.cs"] = (1, "K6 (TsChevron)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsPointMarker.cs"] = (1, "K6 (TsChevron)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceRecorder.cs"] = (1, "K6 (TsChevron)"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs"] = (1, "K6 (TsChevron)"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (1, "K8 (AT-97)"),
             },
             ["G-T"] = new()

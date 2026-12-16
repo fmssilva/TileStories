@@ -73,11 +73,7 @@
     margin: var(--ts-space-4) 0 var(--ts-space-2) var(--ts-space-2);
 }
 
-/* the page shown: a whole card of its own, Chosen by its accent edge on a white face (MD-540: not the row's wash), not a target */
-.ts-path-list__here.ts-row--chosen {
-    background-color: var(--ts-surface);
-}
-
+/* the page shown: a whole card of its own, Chosen by its accent edge on a white face (MD-540: not the row's wash: TsListRow.ChosenPlain), not a target */
 .ts-path-list__here {
     padding: var(--ts-space-2) var(--ts-space-3);
     border-top-width: var(--ts-line-width);

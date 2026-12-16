@@ -18,7 +18,8 @@ namespace TileStories.Services
         public const string Block = "ts-panelbar";
         public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media", Page = "page", Auto = "auto";
         public const string Top = "top", Bottom = "bottom";
-        public const string SlotClass = Block + "__slot";
+        // A head button in the bar's slot: the icon button's head context (its face is Buttons.uss', D-7)
+        public const string SlotClass = TsIconButton.Block + "--in-" + TsIconButton.InHead;
         public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto };
         private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
         public static readonly string[] Sides = { Top, Bottom };

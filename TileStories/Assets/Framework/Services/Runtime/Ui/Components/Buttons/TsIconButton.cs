@@ -9,12 +9,18 @@ namespace TileStories.Services
     // main action's accent disc, plain (the glyph with no disc ground), over a picture; an optional label under it; an animated glyph
     // (TsAnimatedIcon) in place of the still one. Buttons.uss draws it on the theme's tokens.
     [UxmlElement]
-    public partial class TsIconButton : Button
+    public partial class TsIconButton : TsPressable
     {
         public const string Block = "ts-ibtn";
         public static readonly string[] Kinds = { "glass", "solid", "main", "plain" };
         public static readonly string[] Sizes = { "s", "m", "l" };
-        public static readonly string[] Contexts = { "chrome", "field" };
+        // Where it stands: chrome (anywhere), in a field (the field's tool), in a head (a bar's slot: the Top bar's and the card's ‹ ✕ ⌄)
+        public static readonly string[] Contexts = { "chrome", "field", "head" };
+        public const string InHead = "head";
+        // Its face when a kit part wears it (U-CL K6; "" = its kind's): tab = a Sub-row kind (the compact tab, icon over word), seal = a
+        // kind on the scroll (the round seal disc), round = a kind in a panel's head (the chrome disc, the chosen ringed), balloon = the
+        // disc wearing the Full balloon's pear (FullBalloonView). Buttons.uss paints each.
+        public static readonly string[] Faces = { "tab", "seal", "round", "balloon" };
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private TsIcon _icon = new();
@@ -25,11 +31,8 @@ namespace TileStories.Services
 
         public TsIconButton() : this("") { }
 
-        public TsIconButton(string icon, string kind = "glass", string size = "m", Action clicked = null) : base(clicked)
+        public TsIconButton(string icon, string kind = "glass", string size = "m", Action clicked = null) : base(Block, clicked)
         {
-            // - Unity's own button look (its hover, press and disabled grounds) would outrank the kit's one-class rules
-            RemoveFromClassList(ussClassName);
-            AddToClassList(Block);
             _disc.AddToClassList(Block + "__disc");
             _disc.Add(TsParts.Frame());
             _disc.Add(new TsRing());
@@ -40,12 +43,8 @@ namespace TileStories.Services
             Icon = icon;
             Kind = kind;
             Size = size;
-            // - the kit's press: the style's press role on the finger's touch (seen), the Tap cue through its sound and haptic roles on
-            //   the click (heard, felt)
-            RegisterCallback<PointerDownEvent>(_ => { if (enabledInHierarchy) UiEffects.Play(_disc, EffectRoles.Press); }, TrickleDown.TrickleDown);
-            clicked += () => UiEffects.Feedback(this, UiCueRule.Tap);
-            // - a role's strong face is computed from the look it sits under
-            ButtonStates.Hook(this, ShowState);
+            Presses(_disc);
+            HookState();
             _hit.AddToClassList(Block + "__hit");
             hierarchy.Add(_hit);
             RegisterCallback<GeometryChangedEvent>(_ => FitHit());
@@ -76,7 +75,13 @@ namespace TileStories.Services
         [UxmlAttribute] public string Icon { get => _icon.Key; set { bool lit = ButtonStateRule.LitByDefault(_icon.Key); _icon.Key = value; _icon.Filled = _kind == "main" && (value == "play" || value == "pause"); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
-        [UxmlAttribute] public string Context { get => ClassListContains(Block + "--in-field") ? "field" : "chrome"; set => EnableInClassList(Block + "--in-field", value == "field"); }
+        [UxmlAttribute] public string Context
+        {
+            get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";
+            set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); }
+        }
+        public string Face { get => _face; set { _face = Array.IndexOf(Faces, value) >= 0 ? value : ""; TsParts.Option(this, Block, "face", Faces, _face); } }
+        private string _face = "";
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
         // The words under the disc ("" for none)
@@ -118,49 +123,22 @@ namespace TileStories.Services
         public string Status { get => _dot.Status; set { _status = value ?? ""; ShowState(); } }
         public TsStatusDot Dot => _dot;
 
-        // The action's role colour (story, guide, save, media, play; TsButton.Roles), "" for none: the Normal face's tint when the look's
-        // hues are on, the strong Selected tone
-        [UxmlAttribute]
-        public string Role
-        {
-            get => _role;
-            set
-            {
-                _role = Array.IndexOf(TsButton.Roles, value) >= 0 ? value : "";
-                foreach (string r in TsButton.Roles) RemoveFromClassList(Block + "--role-" + r);
-                if (_role != "") AddToClassList(Block + "--role-" + _role);
-                ShowState();
-            }
-        }
-
-        // The App tab's states (AT-25): CTA = lit gold, a touch bigger; Strong = Selected, painted strong (its role's tone, else the accent).
-        // Open (a panel it opened is up: the AR pop, a Sub-row) is the Selected state.
-        public bool Cta { get => _cta; set { _cta = value; ShowState(); } }
-        public bool Strong { get => _strong; set { _strong = value; ShowState(); } }
-        public bool Open { get => _strong; set => Strong = value; }
-        public ButtonStateRule.State State => ButtonStateRule.Of(_cta, _strong);
-        private bool _cta, _strong;
-        private string _role = "";
-
-        [UxmlAttribute] public string Form { get => _form; set { _form = value == ButtonStateRule.FormChecked ? value : ButtonStateRule.FormStrong; ShowState(); } }
-        public bool Checked => _form == ButtonStateRule.FormChecked && _strong;
-        private string _form = ButtonStateRule.FormStrong, _status = "";
+        // Open (a panel it opened is up: the AR pop, a Sub-row) is the Strong state
+        public bool Open { get => Strong; set => Strong = value; }
+        private string _status = "";
 
         // A field's tool that is on (the search box's Filters): the field's own look (Fields.uss), not the App tab's Selected
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
         // The lit gold's shape round the face: a disc, or the balloon's pear when the face wears it (a Full balloon, OT-112/116)
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
         private string _haloShape = TsHalo.Disc;
-        private void ShowState()
+        protected override void ShowState()
         {
             bool check = Checked;
-            ButtonStates.Show(this, Block, _disc, check ? ButtonStateRule.Of(_cta, false) : State, _role, _haloShape, _icon);
+            ButtonStates.Show(this, Block, _disc, Shown, Role, _haloShape, _icon);
             EnableInClassList(Block + "--checked", check);
             _dot.Status = check ? "chosen" : _status;
             ShowLabel();
         }
-
-        public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
-        public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
     }
 }

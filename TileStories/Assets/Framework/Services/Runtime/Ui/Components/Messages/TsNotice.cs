@@ -139,6 +139,7 @@ namespace TileStories.Services
             //   is a link's only, so the link writes it here (AT-161, NoMarkTagTests), never a kit text mark
             var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? "<u>" + words + "</u>" : words, kind, "s", clicked);
             button.AddToClassList(Block + "__act");
+            if (_kind == "system") button.Tone = "system";
             _acts.Add(button);
             ShowActions();
             return button;

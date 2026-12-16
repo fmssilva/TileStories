@@ -60,6 +60,8 @@ namespace TileStories.Editor.Tests
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var x = new Label(\"a\");")]
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Button b = new();")]
         [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
+        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs", "var b = new Button(() => { });")]
+        [TestCase("G-I", "Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs", "var i = new TsIcon(\"chev\");")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "string s = \"<color=#FFF>\";")]
         [TestCase("G-P", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.generateVisualContent += Draw;")]
@@ -123,7 +125,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-locator-dot"] = "A9",
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot"] = "A4 (the mini plan's dot)",
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot-size"] = "A4 (the mini plan's dot)",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss :: --ts-navbar-pill-inset"] = "K6",
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge"] = "K9a",
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-radius"] = "K9a",
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-icon"] = "K9a",

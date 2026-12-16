@@ -124,16 +124,3 @@
 .ts-style-balloons .ts-field--chrome > .ts-field__glass, .ts-style-balloons .ts-field--chrome .ts-icon { color: var(--ts-ink); }
 .ts-style-balloons .ts-field--chrome .unity-base-text-field__input { color: var(--ts-ink); }
 .ts-style-balloons .ts-field--chrome.ts-field--material-glass > .ts-field__glass, .ts-style-balloons .ts-field--chrome.ts-field--material-glass .ts-icon { color: var(--ts-glass-over-ink); }
-
-.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
-.ts-style-balloons .ts-ibtn--in-field:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc > .ts-frame,
-.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame,
-.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
-.ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
-/* The ask tools' Send (DC-93): the main disc in the field, Playful's too */
-.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-clear); }
-.ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc { translate: 0 0; }
-.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); }

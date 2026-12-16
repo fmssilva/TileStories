@@ -18,7 +18,7 @@ namespace TileStories.Services
     {
         public const string Block = "ts-celebrate";
         public const int Seed = 7;
-        private static readonly string[] Roles = { "story", "guide", "media", "save", "play" };
+        private static readonly string[] Roles = { ButtonStateRule.Story, ButtonStateRule.Guide, ButtonStateRule.Media, ButtonStateRule.Save, ButtonStateRule.Play };
 
         public static EffectHandle Play(VisualElement el, string look, MotionForm form, Action done = null)
         {

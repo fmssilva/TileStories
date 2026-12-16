@@ -153,13 +153,9 @@
     background-color: var(--ts-surface-2);
 }
 
-/* the family's colour, as a dot BESIDE the words (painted by the view; ink-3 until the token resolves) */
+/* the family's colour, as a dot BESIDE the words (a TsStatusDot family, tinted by the view) */
 .nav-chip__dot {
-    width: var(--ts-dot-size);
-    height: var(--ts-dot-size);
-    border-radius: var(--ts-dot-size);
     margin-right: var(--ts-space-2);
-    background-color: var(--ts-ink-3);
 }
 
 .nav-chip__label {

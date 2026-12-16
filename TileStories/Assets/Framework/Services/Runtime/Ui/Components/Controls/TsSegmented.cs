@@ -34,6 +34,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            TsParts.Pill(this);
             // - the track's relief (AT-132): TsVolume of --ts-track-*, nothing drawn while the theme has none
             var trackVolume = new TsVolume { name = "track-volume" };
             trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
@@ -97,10 +98,9 @@ namespace TileStories.Services
         private void AddSegment(string words, int count)
         {
             int index = _items.Count;
-            var item = new Button(() => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
-            item.RemoveFromClassList(Button.ussClassName);
-            item.AddToClassList(Block + "__item");
+            var item = new TsPressable(Block + "__item", () => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
             item.Add(TsParts.Frame());
+            TsParts.Pill(item);
             item.Add(new TsVolume { name = "volume" });
             item.Add(new TsIcon("check") { name = "check" });
             var label = new TsText(words, "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };

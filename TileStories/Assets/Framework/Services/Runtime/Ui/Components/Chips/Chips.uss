@@ -78,3 +78,6 @@
 
 /* The finger target's strip (TsChip.FitHit sets its reach): clear, over the pill's own box, taller when the pill is short */
 .ts-chip__hit { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ts-clear); }
+
+/* over a picture: Premium's glass volume (U-CL K6: from Surfaces.uss, at its owner) */
+.ts-glass-vol .ts-chip--over-media > .ts-volume { display: flex; --vol: "glass"; }

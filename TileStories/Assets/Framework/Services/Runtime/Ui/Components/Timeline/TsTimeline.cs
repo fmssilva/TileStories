@@ -65,7 +65,7 @@ namespace TileStories.Services
         public TsTimeline(string look, string direction = Vertical)
         {
             AddToClassList(Block);
-            Rail = new VisualElement { name = "rail", pickingMode = PickingMode.Ignore };
+            Rail = new TsDivider(TsDivider.Rail, true) { name = "rail" };
             Rail.AddToClassList(Block + "__rail");
             Lead = new VisualElement { name = "lead", pickingMode = PickingMode.Ignore };
             Lead.AddToClassList(Block + "__lead");
@@ -120,6 +120,7 @@ namespace TileStories.Services
             {
                 _direction = Array.IndexOf(Directions, value) >= 0 ? value : Vertical;
                 TsParts.Modifier(this, Block, Directions, _direction);
+                foreach (var e in _events) ShowRail(e);
                 Place();
             }
         }
@@ -375,6 +376,7 @@ namespace TileStories.Services
             e.Title.style.display = e.Title.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (_events.Count > 0) _events[_events.Count - 1].Rail.style.visibility = Visibility.Visible;
             e.Rail.style.visibility = Visibility.Hidden;
+            ShowRail(e);
             _events.Add(e);
             EventHost.Add(e.Box);
             return e;
@@ -392,11 +394,14 @@ namespace TileStories.Services
             Track.scrollOffset = Vector2.zero;
         }
 
+        // An event's rail runs down to the next dot, or across on the horizontal track
+        private void ShowRail(Event e) { if (e.Rail is TsDivider rail) rail.Down = _direction != Horizontal; }
+
         private static Event NewEvent()
         {
             var e = new Event
             {
-                Box = new VisualElement(), Dot = new VisualElement(), Rail = new VisualElement(), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
+                Box = new VisualElement(), Dot = new VisualElement(), Rail = new TsDivider(TsDivider.Rail, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
                 Title = new TsText("", "label") { UnityBox = true },
             };
             e.Box.AddToClassList(Block + "__event");

@@ -10,7 +10,7 @@ namespace TileStories.Services
     // Its finger target is at least TouchFloor high (_30 accessibility, WP7 check 10): a clear hit strip above and below a shorter pill,
     // the drawing unchanged (a parent that clips its children clips the strip: give the row the room).
     [UxmlElement]
-    public partial class TsChip : Button
+    public partial class TsChip : TsPressable
     {
         public const string Block = "ts-chip";
         public static readonly string[] Kinds = { "filter", "suggestion" };
@@ -29,13 +29,11 @@ namespace TileStories.Services
 
         public TsChip() : this("") { }
 
-        public TsChip(string words, string kind = "filter", bool on = false, Action clicked = null) : base(clicked)
+        public TsChip(string words, string kind = "filter", bool on = false, Action clicked = null) : base(Block, clicked)
         {
-            // - Unity's own button look (its hover, press and disabled grounds) would outrank the kit's one-class rules
-            RemoveFromClassList(ussClassName);
-            AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
             TsParts.Volume(this);
+            TsParts.Pill(this);
             _check.AddToClassList(Block + "__check");
             Add(_check);
             _words.AddToClassList(Block + "__words");
@@ -104,8 +102,5 @@ namespace TileStories.Services
                 _value.Words = value;
             }
         }
-
-        public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
-        public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
     }
 }
