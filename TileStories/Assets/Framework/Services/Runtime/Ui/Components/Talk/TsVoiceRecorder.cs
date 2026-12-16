@@ -32,12 +32,12 @@ namespace TileStories.Services
         private readonly VisualElement _plate = Part("plate");
         private readonly VisualElement _plateTop = Part("plate-top");
         private readonly VisualElement _plateFoot = Part("plate-foot");
-        private readonly VisualElement _dot = Part("dot");
+        private readonly TsStatusDot _dot = Dot();
         private readonly TsText _time = new("", "label") { UnityBox = true, name = "time" };
         private readonly TsVoiceWave _wave = new() { name = "wave" };
         private readonly TsIconButton _play, _delete, _center, _send, _held;
         private readonly VisualElement _pill = Part("pill");
-        private readonly VisualElement _pillDot = Part("dot");
+        private readonly TsStatusDot _pillDot = Dot();
         private readonly TsText _pillTime = new("", "label") { UnityBox = true, name = "pill-time" };
         private readonly TsIcon _pillIcon = new("back") { name = "pill-icon" };
         private readonly TsText _pillWords = new("", "label") { UnityBox = true, name = "pill-words" };
@@ -370,6 +370,14 @@ namespace TileStories.Services
             var e = new VisualElement { name = part, pickingMode = PickingMode.Ignore };
             e.AddToClassList(Block + "__" + part);
             return e;
+        }
+
+        // The recording's dot: the kit's mark, kind record (U-CL K10, C2-21 c)
+        private static TsStatusDot Dot()
+        {
+            var dot = new TsStatusDot("record") { name = "dot" };
+            dot.AddToClassList(Block + "__dot");
+            return dot;
         }
 
         private static string Word(string key) => string.IsNullOrEmpty(key) ? "" : AppWords.Get(key);

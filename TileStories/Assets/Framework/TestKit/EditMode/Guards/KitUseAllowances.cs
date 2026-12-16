@@ -223,18 +223,9 @@ namespace TileStories.Editor.Tests
             {
                 ["MinTarget"] = "a11y: the path's least tap target",
             },
-            ["Assets/Framework/Services/Runtime/Ui/Shared/PinchRule.cs"] = new()
-            {
-                ["DoubleTapSeconds"] = "behaviour: the double tap's window",
-            },
             ["Assets/Framework/Services/Runtime/Ui/Shared/ScreenBandRule.cs"] = new()
             {
                 ["LowShare"] = "behaviour: the screen band's low split",
-            },
-            ["Assets/Framework/Services/Runtime/Ui/Shared/TapRule.cs"] = new()
-            {
-                ["MaxMoveScreenRatio"] = "behaviour: a tap's movement limit",
-                ["MaxTapSeconds"] = "behaviour: a tap's time limit",
             },
             ["Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs"] = new()
             {
@@ -401,7 +392,17 @@ namespace TileStories.Editor.Tests
             ["G-I"] = new()
             {
                 ["Assets/Framework/Media/Runtime/Rules/CarouselRule.cs"] = (3, "A5 (the carousel's kind marks as text: no runtime client today)"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/PathLineView.cs"] = (1, "K10 (the path's step sign as words: a TsChevron, or words, AT-81)"),
+            },
+            // G-K (U-CL K10, KIT-20 remainders, accepted to stay in C# until the design pass picks their look)
+            ["G-K"] = new()
+            {
+                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/ButtonStates.cs"] = (2, "A5 design pass (the role faces and their ink: HSL per role hue x state x Button colours knob, Playful through the frame face)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (8, "A5 design pass (each item's colours from its own data token, the chosen disc, the pill wash of the chosen colour)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsChevron.cs"] = (1, "A5 design pass (the secondary disc: the face token times its alpha token; USS has no color-mix)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Messages/TsBadge.cs"] = (1, "A5 design pass (the soon wash: the face token times its wash token; USS has no color-mix)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = (1, "A5 design pass (the ✦'s ink at the alpha its disc needs for 3:1, DC-190; USS has no color-mix)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = (1, "A5 design pass (not a look: the base colour that gives the light's material its own mesh, U-DC12)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Icons/TsIcon.cs"] = (2, "A5 design pass (an icon's ink by the token its owner names at run time: a class per token would be one per data colour)"),
             },
             ["G-T"] = new()
             {

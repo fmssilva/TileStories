@@ -96,12 +96,24 @@ namespace TileStories.Services
             foreach (string v in values) root.EnableInClassList(block + "--" + option + "-" + v, v == value);
         }
 
-        // Whether a loop under `el` stands still now: Calm or Reduce Motion on a root above it (ThemeController's motion classes)
-        public static bool LoopsStill(VisualElement el)
+        // The motion `el` moves under (U-CL K10, C2-13: the one read inside a part): its root's motion class (ThemeController's
+        // ts-motion-reduced / -calm), else, outside a marked root, the app's (UiMotion.MotionNow)
+        public static MotionResolved MotionOf(VisualElement el)
         {
             for (var e = el; e != null; e = e.parent)
-                if (e.ClassListContains("ts-motion-reduced") || e.ClassListContains("ts-motion-calm")) return true;
-            return false;
+            {
+                if (e.ClassListContains("ts-motion-reduced")) return new MotionResolved(true, false, MotionReason.Wall);
+                if (e.ClassListContains("ts-motion-calm")) return new MotionResolved(false, true, MotionReason.Wall);
+                if (e.ClassListContains(ThemeController.AppClass)) return new MotionResolved(false, false, MotionReason.None);
+            }
+            return UiMotion.MotionNow();
+        }
+
+        // Whether a loop under `el` stands still now: Calm or Reduce Motion
+        public static bool LoopsStill(VisualElement el)
+        {
+            var m = MotionOf(el);
+            return m.Reduce || m.Calm;
         }
 
         public static TsRoughFrame Frame()

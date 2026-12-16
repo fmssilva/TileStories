@@ -21,13 +21,23 @@ namespace TileStories.Services
         public static EffectLibrary Library { get => _library ??= FromTheme(ThemeController.Load(ThemeController.DefaultThemeKey)); set => _library = value; }
         private static EffectLibrary _library;
 
+        // The library of the theme `el` sits under: the app's (Library) for the default theme, else that theme's own picks (C2-14)
+        public static EffectLibrary LibraryFor(VisualElement el)
+        {
+            var theme = el != null ? ThemeController.AssetFor(el) : null;
+            if (theme == null || theme.Key == ThemeController.DefaultThemeKey) return Library;
+            if (!ByTheme.TryGetValue(theme.Key, out var library)) ByTheme[theme.Key] = library = FromTheme(theme);
+            return library;
+        }
+
+        private static readonly Dictionary<string, EffectLibrary> ByTheme = new();
+
         // The Framework's library with `theme`'s per-style effect picks over its defaults
         public static EffectLibrary FromTheme(ThemeAsset theme) => theme == null
             ? EffectLibraryDefaults.Shared
             : EffectLibraryDefaults.WithStyles(EffectLibraryDefaults.Shared,
                 theme.Styles.SelectMany(st => (st.effects ?? new List<ThemeEffectRole>()).Select(e => (st.key, e.role, e.preset))));
 
-        private const string StyleClassPrefix = "ts-style-";
         // How many frames a page just shown may take to get its rectangle before it simply shows
         private const int LayoutTries = 10;
 
@@ -188,21 +198,20 @@ namespace TileStories.Services
             var (soundRole, hapticRole) = EffectRoles.CueRoles(cue);
             if (soundRole == null) return UiCueService.Play(cue);
             string style = el != null ? StyleOf(el) : (ThemeController.StyleShown != "" ? ThemeController.StyleShown : EffectLibraryDefaults.Glass);
-            var sound = EffectRoleRule.Resolve(Library, style, soundRole).Sound;
-            var haptic = EffectRoleRule.Resolve(Library, style, hapticRole).Haptic;
+            var sound = EffectRoleRule.Resolve(LibraryFor(el), style, soundRole).Sound;
+            var haptic = EffectRoleRule.Resolve(LibraryFor(el), style, hapticRole).Haptic;
             return UiCueService.Play(cue, sound.Clip, haptic.Kind);
         }
 
         // The role's preset for the style `el` sits under
         public static EffectPick Resolve(VisualElement el, string role, string pick = null) =>
-            EffectRoleRule.Resolve(Library, StyleOf(el), role, pick);
+            EffectRoleRule.Resolve(LibraryFor(el), StyleOf(el), role, pick);
 
         // The style `el` sits under (its nearest ts-style-* class), else the app's
         public static string StyleOf(VisualElement el)
         {
-            for (var e = el; e != null; e = e.parent)
-                foreach (string c in e.GetClasses())
-                    if (c.StartsWith(StyleClassPrefix)) return c.Substring(StyleClassPrefix.Length);
+            string style = ThemeController.StyleOf(el);
+            if (style != "") return style;
             return ThemeController.StyleShown != "" ? ThemeController.StyleShown : EffectLibraryDefaults.Glass;
         }
 
@@ -223,6 +232,7 @@ namespace TileStories.Services
         {
             Driver = new UiEffectDriver();
             _library = null;
+            ByTheme.Clear();
         }
 
         private static EffectHandle Zoom(VisualElement page, VisualElement anchor, bool opening, bool seen, string pick, Action done)

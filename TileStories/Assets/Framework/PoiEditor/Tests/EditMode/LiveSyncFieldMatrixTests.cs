@@ -263,7 +263,7 @@ namespace TileStories.Editor.Tests
         // UiCueService, BrightLightReader and TsNotice
         private static string DesignProbe(WallSession session, MarkerView marker) =>
             ThemeController.Theme + "|" + ThemeController.StyleShown + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
-            + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + TsNotice.AppLook;
+            + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + string.Join(",", ThemeController.PartOptions.OrderBy(kv => kv.Key).Select(kv => kv.Key + "=" + kv.Value));
 
         // A row of app/design.json: its own record, not the config
         private static Row DesignRow(string field, Action<AppDesignSettings> edit) =>

@@ -12,6 +12,9 @@
 //        dingbat, an emoji: words keep their glyphs, a lone one is an icon); (d) a picture set from C# on an icon-named element (TsIcon
 //        Sprite holds author art); (f) a literal kit icon name UiIcons does not draw. Sheet side, (e): a background-image under an icon or
 //        glyph selector outside the kit's Icons (IconPictureLines).
+//   G-K  a colour the kit writes from C# (`style.<color, backgroundColor, tint, border colour> =` in Ui/, U-CL K10, KIT-20): a look is
+//        a modifier class and a var() in the part's sheet; what stays (a colour computed per role, per data, an alpha USS cannot
+//        multiply) is allowed by name with its reason, owned by the A5 design pass.
 //   G-T  a look number in the kit's C# (the App tab's Ui/ and LookKit), v2 (U-CL K9b): every number literal in a const or static readonly
 //        declaration (a value, an array, a table built with new), a painter's lineWidth set to a literal, a colour literal (new Color(..),
 //        Color32, Color.white / black, in a declaration too) and a literal fallback after a theme read (TryPixels(..) ? v : 2f). A 0 fallback is
@@ -34,12 +37,14 @@ namespace TileStories.Editor.Tests
         public const string Kit = Ui + "Components/";
         public const string LookKit = "Assets/Framework/Services/LookKit/";
 
-        public static readonly string[] Guards = { "G-L", "G-C", "G-P", "G-H", "G-I", "G-T" };
+        public static readonly string[] Guards = { "G-L", "G-C", "G-P", "G-H", "G-I", "G-K", "G-T" };
 
         private static readonly Regex RawControl = new(
             @"\bnew\s+(?:UnityEngine\.UIElements\.)?(?:Label|Button|Toggle|TextField)\s*[({]|(?<![\w.])(?:Label|Button|Toggle|TextField)\s+_?\w+\s*=\s*new\s*\(");
         private static readonly Regex LookStyle = new(
             @"\.style\.(?:color|backgroundColor|backgroundImage|unityBackgroundImageTintColor|border(?:Top|Right|Bottom|Left)?(?:Color|Width)|border(?:Top|Bottom)(?:Left|Right)Radius|unityFont\w*|fontSize|unityFontStyleAndWeight|opacity|scale|unityTextOutline\w*|textShadow|letterSpacing)\s*=(?!=)");
+        private static readonly Regex KitColour = new(
+            @"(?<![\w])style\.(?:color|backgroundColor|unityBackgroundImageTintColor|border(?:Top|Right|Bottom|Left)?Color)\s*=(?!=)");
         private static readonly Regex RichText = new(@"<(?:color|alpha|b)[=>]");
         private static readonly Regex Painter = new(@"\bgenerateVisualContent\b|\bPainter2D\b");
         private static readonly Regex HeadClass = new(@"""[a-z0-9_-]*(?:__|-)(?:head|header|top|topbar|top-bar|band)""");
@@ -109,6 +114,7 @@ namespace TileStories.Editor.Tests
                 case "G-H": return !ui ? HeadClass.Matches(code).Count : p == TopBarOwner || !KitHeadClass.IsMatch(code) ? 0 : HeadControl.Matches(code).Count;
                 case "G-I": return p.Contains("/Icons/") ? 0 : Icon.Matches(code).Count + LoneGlyph.Matches(code).Count + IconPicture.Matches(code).Count
                     + IconName.Matches(code).Cast<Match>().Count(m => UiIcons.Of(m.Groups[1].Value) == "");
+                case "G-K": return ui ? KitColour.Matches(code).Count : 0;
                 case "G-T": return ui || p.StartsWith(LookKit) ? LookNumbers(p, code) : 0;
                 default: throw new KeyNotFoundException(guard);
             }

@@ -383,7 +383,6 @@ namespace TileStories.Editor.Tests
             ["line Assets/Framework/Card/Runtime/Blocks/Play/Play.uss :: .card-collect__track"] = "A11: the collect block's track becomes a TsProgress",
             ["dot Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss :: .card-locator__dot"] = "A9: the locator's dot becomes a TsStatusDot",
             ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss :: .ts-vrec__dot"] = "K10: the recorder's dot becomes a TsStatusDot",
             ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };
         private static readonly string[] MarkOwners = { "/Components/Messages/Messages.uss" };

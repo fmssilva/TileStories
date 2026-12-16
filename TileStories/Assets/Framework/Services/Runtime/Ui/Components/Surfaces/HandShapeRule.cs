@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -77,9 +78,7 @@ namespace TileStories.Services
 
         private static double Round(double v) => Math.Floor(v + 0.5);
 
-        public static bool Dark(HandSpec s) => s.Ground.a > 0.5f && Lum(s.Ground) < Lum(s.Ink);
-
-        private static double Lum(Color c) => 0.2126 * c.linear.r + 0.7152 * c.linear.g + 0.0722 * c.linear.b;
+        public static bool Dark(HandSpec s) => s.Ground.a > 0.5f && ToneRule.Luminance(s.Ground) < ToneRule.Luminance(s.Ink);
 
         public static Color Deep(Color c)
         {

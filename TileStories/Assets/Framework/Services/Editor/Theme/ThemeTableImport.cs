@@ -214,7 +214,7 @@ namespace TileStories.Editor
             "--ts-avatar-ripple-near-alpha", "--ts-avatar-ripple-out", "--ts-avatar-s", "--ts-avatar-track-alpha", "--ts-avatar-voice-halo",
             "--ts-balloon-band-stroke", "--ts-balloon-halo", "--ts-balloon-tail-deep", "--ts-balloon-tail-stroke", "--ts-balloon-tape-along",
             "--ts-balloon-tape-h", "--ts-balloon-tape-min-w", "--ts-balloon-tape-pad", "--ts-balloon-tape-tail", "--ts-balloon-tape-tilt-share",
-            "--ts-balloon-tape-wave", "--ts-balloon-tape-words", "--ts-comet-glow-alpha", "--ts-comet-glow-width", "--ts-comet-head-soft",
+            "--ts-balloon-tape-wave", "--ts-comet-glow-alpha", "--ts-comet-glow-width", "--ts-comet-head-soft",
             "--ts-comet-tail-share", "--ts-comet-tail-thin", "--ts-demo-hand-edge-share", "--ts-demo-hand-lift", "--ts-demo-hand-opacity",
             "--ts-demo-hand-pill-bob", "--ts-demo-hand-pill-h", "--ts-demo-hand-pill-high", "--ts-demo-hand-pill-line", "--ts-demo-hand-pill-low",
             "--ts-demo-hand-pill-w", "--ts-demo-hand-press-scale", "--ts-demo-hand-ring", "--ts-demo-hand-ring-opacity", "--ts-demo-hand-ripple",
@@ -247,6 +247,8 @@ namespace TileStories.Editor
             "--ts-wave-pace-5", "--ts-wave-pace-6", "--ts-wave-pace-7", "--ts-wave-pace-8", "--ts-wave-pace-9", "--ts-wave-rest-1", "--ts-wave-rest-2",
             "--ts-wave-rest-3", "--ts-wave-rest-4", "--ts-wave-rest-5", "--ts-wave-rest-6", "--ts-wave-rest-7", "--ts-wave-rest-8", "--ts-wave-rest-9",
             "--ts-wave-still-share",
+            // U-CL K10 (KIT-20, AT-200): the nav bar pill's washes (were TsNavBar literals)
+            "--ts-navbar-wash", "--ts-navbar-wash-over",
         };
 
         // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume; AT-156 (U-CL K4, D-21): the drawn fade's stop lists, the old veil and ramp sprites sampled); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).

@@ -79,7 +79,7 @@ namespace TileStories.Services
         }
 
         // Open the list under `head` (its foot is where the panel starts; `ground` = the head's surface that turns Opaque with it, its
-        // width the panel's): the router's pages, pictures through `pictures` (given back on close; null: the kinds' icons). Null when
+        // width the panel's): the router's pages, pictures through `pictures` (given back on close; null: the rows' icons). Null when
         // there is no page before this one (NB-70: ≥ 2 pages)
         public static PathListView Open(VisualElement head, VisualElement ground, IScreenRouter router, IMediaSource pictures)
         {
@@ -98,7 +98,7 @@ namespace TileStories.Services
         private static VisualElement ThemedRoot(VisualElement head)
         {
             for (var e = head; e != null; e = e.parent)
-                if (e.ClassListContains("ts-app")) return e;
+                if (e.ClassListContains(ThemeController.AppClass)) return e;
             return head.panel.visualTree;
         }
 
@@ -232,18 +232,11 @@ namespace TileStories.Services
                 if (picture != null) _loaded.Add(page.Picture);
             }
             row.Picture = picture;
-            row.Icon = picture == null ? IconOf(page.Kind) : "";
+            row.Icon = picture == null ? (string.IsNullOrEmpty(page.Icon) ? DefaultIcon : page.Icon) : "";
         }
 
-        private static string IconOf(string kind) => kind switch
-        {
-            "card" => "pin",
-            "gallery" => "gallery",
-            "item" or "viewer" => "image",
-            "story" => "tour",
-            "game" => "star",
-            _ => "list",
-        };
+        // A row's icon when its page names none
+        public const string DefaultIcon = "list";
 
         // Under the head: the panel at the ground's width from the head's foot to BottomRoom above the screen's foot; the veil below
         private void Place(VisualElement head, VisualElement ground)

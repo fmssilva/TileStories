@@ -33,8 +33,6 @@ namespace TileStories.Editor.Tests
             foreach (var p in EnterExitPresetRule.Presets)
                 foreach (var n in new[] { p.DistanceToken, p.DurationToken, p.EaseToken, p.StaggerToken, p.TiltToken }.Where(n => n != ""))
                     Assert.IsNotNull(t(n), p.Name + ": " + n + " is a token of the theme");
-            Assert.AreEqual(("ts-enter-rise", "ts-enter-rise--in"), (EnterExitPresetRule.Find("rise").StartClass, EnterExitPresetRule.Find("rise").EndClass));
-            Assert.AreEqual(("ts-exit-exit_fade", "ts-exit-exit_fade--out"), (EnterExitPresetRule.Find("exit_fade").StartClass, EnterExitPresetRule.Find("exit_fade").EndClass));
             foreach (var s in EnterExitPresetRule.Surfaces)
                 Assert.IsNotNull(EnterExitPresetRule.Find(s.Value.enter), s.Key);
         }
@@ -152,8 +150,8 @@ namespace TileStories.Editor.Tests
         {
             var left = PlanOf("side", 0, "follow", 2);
             var right = PlanOf("side", 1, "follow", 2);
-            Assert.AreEqual((-32d, -1.4, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
-            Assert.AreEqual((32d, 1.4, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
+            Assert.AreEqual((-32d, -1.4, 0.36), (left.FromTranslateX, left.FromRotateDeg, left.DurationS));
+            Assert.AreEqual((32d, 1.4), (right.FromTranslateX, right.FromRotateDeg));
             Assert.AreEqual(0d, PlanOf("side", 1).FromRotateDeg, "Premium's tilt is 0");
         }
 

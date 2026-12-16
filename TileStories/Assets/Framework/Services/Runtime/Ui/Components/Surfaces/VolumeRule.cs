@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
+using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -76,7 +77,7 @@ namespace TileStories.Services
             return s;
         }
 
-        private static float Lum(Color c) => 0.2126f * Mathf.GammaToLinearSpace(c.r) + 0.7152f * Mathf.GammaToLinearSpace(c.g) + 0.0722f * Mathf.GammaToLinearSpace(c.b);
+        private static float Lum(Color c) => ToneRule.Luminance(c);
 
         public static List<VolumeQuad> Bands(ShadowLayer s, RRect face)
         {

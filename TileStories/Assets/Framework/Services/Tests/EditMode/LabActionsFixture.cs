@@ -43,18 +43,18 @@ namespace TileStories.Editor.Tests
                 return true;
             };
             var place = new[] { ActionScope.Place };
-            r.Register(new ActionDef("card", "Open the card", "lines", "tap_story", Log("card")));
-            r.Register(new ActionDef("tour", "Start a tour here", "tour", "tap_guide", Log("tour")));
-            r.Register(new ActionDef("guide", "The guide on this place (its tour, else Ask)", "sparkles", "tap_guide", Log("guide")));
-            r.Register(new ActionDef("ask", "Ask the guide", "chat", "tap_guide", Log("ask")));
-            r.Register(new ActionDef("save", "Save to My list", "heart", "tap_save", Log("save"), stays: true));
+            r.Register(new ActionDef("card", "Open the card", "lines", "tap_story", Log("card"), role: ActionRole.Story));
+            r.Register(new ActionDef("tour", "Start a tour here", "tour", "tap_guide", Log("tour"), role: ActionRole.Guide));
+            r.Register(new ActionDef("guide", "The guide on this place (its tour, else Ask)", "sparkles", "tap_guide", Log("guide"), role: ActionRole.Guide));
+            r.Register(new ActionDef("ask", "Ask the guide", "chat", "tap_guide", Log("ask"), role: ActionRole.Guide));
+            r.Register(new ActionDef("save", "Save to My list", "heart", "tap_save", Log("save"), stays: true, role: ActionRole.Save));
             r.Register(mediaSlot != null ? mediaSlot(r) : new ActionDef("media", "The place's media (one: its own button; several: Media and its chooser)", "image", "tap_media",
-                Log("media"), offers: c => MediaFacts.Any(c.Has), stays: true, scopes: place));
-            r.Register(new ActionDef("then_now", "Then & now", "compare", "tap_then_now", Log("then_now"), offers: c => c.Has("then_now"), scopes: place));
-            r.Register(new ActionDef("gallery", "Gallery", "gallery", "tap_gallery", Log("gallery"), offers: c => c.Has("gallery"), scopes: place));
-            r.Register(new ActionDef("model_screen", "3D viewer", "ar", "tap_3d", Log("model_screen"), offers: c => c.Has("model"), scopes: place));
-            r.Register(new ActionDef("pano", "360 view", "compass", "tap_360", Log("pano"), offers: c => c.Has("pano"), scopes: place));
-            r.Register(new ActionDef("take", "Take me there (a route of one place)", "route", "tap_take", Log("take"), offers: c => c.Has("walkable"), scopes: place));
+                Log("media"), offers: c => MediaFacts.Any(c.Has), stays: true, scopes: place, role: ActionRole.Media));
+            r.Register(new ActionDef("then_now", "Then & now", "compare", "tap_then_now", Log("then_now"), offers: c => c.Has("then_now"), scopes: place, role: ActionRole.Media));
+            r.Register(new ActionDef("gallery", "Gallery", "gallery", "tap_gallery", Log("gallery"), offers: c => c.Has("gallery"), scopes: place, role: ActionRole.Media));
+            r.Register(new ActionDef("model_screen", "3D viewer", "ar", "tap_3d", Log("model_screen"), offers: c => c.Has("model"), scopes: place, role: ActionRole.Media));
+            r.Register(new ActionDef("pano", "360 view", "compass", "tap_360", Log("pano"), offers: c => c.Has("pano"), scopes: place, role: ActionRole.Media));
+            r.Register(new ActionDef("take", "Take me there (a route of one place)", "route", "tap_take", Log("take"), offers: c => c.Has("walkable"), scopes: place, role: ActionRole.Story));
             return r;
         }
     }

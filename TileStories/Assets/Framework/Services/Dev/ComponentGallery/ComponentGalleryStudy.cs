@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using UnityEngine;
 using TileStories.Services;
 
@@ -30,31 +29,34 @@ namespace TileStories.DevTools
         public const string Glass = "glass", Balloons = "balloons", Light = "light", Dark = "dark";
         public static readonly int[] PremiumLooks = { 0, 1 }, PlayfulLooks = { 2, 3 }, DarkLooks = { 1, 3 }, AllLooks = { 0, 1, 2, 3 };
 
-        public static bool Plain { get; set; }
-        public static Variant Current { get; set; }
-
-        public static string Option(string key, string style, string fallback)
+        // A harness's study state (U-CL K10: the harness's own, no statics): the variant shown, its ground, the column's style
+        // being built, and the run's progress
+        public sealed class State
         {
-            if (Current == null) return fallback;
-            if (Current.Options.TryGetValue(key + "@" + style, out string own)) return own;
-            return Current.Options.TryGetValue(key, out string all) ? all : fallback;
-        }
+            public bool Plain { get; set; }
+            public Variant Current { get; set; }
+            public string Style { get; private set; } = Glass;
+            public string Done { get; internal set; } = "";
+            public bool Running { get; internal set; }
 
-        public static string Style { get; private set; } = Glass;
+            public string Option(string key, string style, string fallback)
+            {
+                if (Current == null) return fallback;
+                if (Current.Options.TryGetValue(key + "@" + style, out string own)) return own;
+                return Current.Options.TryGetValue(key, out string all) ? all : fallback;
+            }
 
-        public static string Opt(string key, string fallback) => Option(key, Style, fallback);
+            public string Opt(string key, string fallback) => Option(key, Style, fallback);
 
-        public static void UseOptions(string look)
-        {
-            Style = look == "playful" ? Balloons : Glass;
-            TsChevron.UseLook(Opt("chevron", "plain"));
-            TsTopBar.UseTitleWeight(Opt("title", "bold"));
-        }
+            // The column about to be built: its look's style picks the variant's options
+            public void UseOptions(string look) => Style = look == "playful" ? Balloons : Glass;
 
-        public static void ResetOptions()
-        {
-            TsChevron.ResetStaticState();
-            TsTopBar.ResetStaticState();
+            // The study's kit options for the look UseOptions picked, over the app's (a column's root classes: KitOptions)
+            public Dictionary<string, string> PartOptions() => new(ThemeController.PartOptions)
+            {
+                [KitOptions.Chevron.Name] = Opt("chevron", TsChevron.Looks[0]),
+                [KitOptions.TitleWeight.Name] = Opt("title", TsTopBar.TitleWeights[0]),
+            };
         }
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);
@@ -362,8 +364,7 @@ namespace TileStories.DevTools
             Drop(asset);
         }
 
-        public static void Drop(ThemeAsset asset) =>
-            typeof(ThemeAsset).GetField("_resolvers", BindingFlags.NonPublic | BindingFlags.Instance)?.SetValue(asset, null);
+        public static void Drop(ThemeAsset asset) => asset.ForgetResolvers();
 
         private static ThemeTokenSet SetOf(ThemeAsset asset, Cell cell)
         {
@@ -466,13 +467,11 @@ namespace TileStories.DevTools
             harness.StartCoroutine(Run(harness, asset, Plan(what), regenerate, outFolder));
         }
 
-        public static string Done { get; private set; } = "";
-        public static bool Running { get; private set; }
-
         public static IEnumerator Run(ComponentGalleryHarness harness, ThemeAsset asset, IList<(Variant variant, string page, string ground)> plan, Func<ThemeAsset, string> regenerate, string outFolder)
         {
-            Running = true;
-            Done = "";
+            var study = harness.Study;
+            study.Running = true;
+            study.Done = "";
             string snapshot = JsonUtility.ToJson(asset);
             string evidence = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             Directory.CreateDirectory(outFolder);
@@ -484,8 +483,8 @@ namespace TileStories.DevTools
                     JsonUtility.FromJsonOverwrite(snapshot, asset);
                     Apply(asset, variant.Cells);
                     regenerate(asset);
-                    Current = variant;
-                    Plain = ground == "plain";
+                    study.Current = variant;
+                    study.Plain = ground == "plain";
                     for (int f = 0; f < 30; f++) yield return null;
                     var p = PageOf(page);
                     yield return harness.Capture(new[] { p }, null, variant.Looks, new[] { "phone" });
@@ -499,13 +498,13 @@ namespace TileStories.DevTools
             }
             finally
             {
-                Current = null;
-                Plain = false;
+                study.Current = null;
+                study.Plain = false;
                 JsonUtility.FromJsonOverwrite(snapshot, asset);
                 Drop(asset);
                 regenerate(asset);
-                Done = log.ToString();
-                Running = false;
+                study.Done = log.ToString();
+                study.Running = false;
             }
         }
     }

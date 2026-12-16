@@ -100,11 +100,22 @@ namespace TileStories.AppShell
                 rows.Add(new PathRow
                 {
                     Address = l.Address, Name = Name(l.Address), Kind = l.Kind, Jump = l.Jump, From = l.From, Here = i == 0, Start = i == lines.Count - 1,
-                    Picture = PictureOf?.Invoke(l.Address) ?? "",
+                    Picture = PictureOf?.Invoke(l.Address) ?? "", Icon = IconOf(l.Kind),
                 });
             }
             return rows;
         }
+
+        // A page kind's icon in the path's list (MD-549; the app names its kinds, the kit's list only shows the icon)
+        public static string IconOf(string kind) => kind switch
+        {
+            "card" => "pin",
+            "gallery" => "gallery",
+            "item" or "viewer" => "image",
+            "story" => "tour",
+            "game" => "star",
+            _ => "",
+        };
 
         // Tell the listeners of changes a rule already made on State (the launch's); a page shown again also raises PageReturned
         public void Raise(IEnumerable<RouterChange> changes)

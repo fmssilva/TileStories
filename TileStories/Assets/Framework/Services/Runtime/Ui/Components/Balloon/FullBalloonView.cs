@@ -191,8 +191,14 @@ namespace TileStories.Services
             TapeEdge = theme != null && theme.TryColour("--ts-outline", out var edge) ? edge : _halo;
             TapeFace = face;
             TapeInk = ink;
-            _words.style.color = ink;
+            // - the words wear the role's ink by a modifier class (KIT-20: the sheet's look, never a C# colour)
+            string wears = System.Array.IndexOf(InkRoles, role) >= 0 ? role : "";
+            foreach (string r in InkRoles) _words.EnableInClassList(Block + "__words--role-" + r, r == wears);
+            _words.EnableInClassList(Block + "__words--ink", wears == "");
         }
+
+        // The roles whose ink the theme writes (--ts-role-<role>-ink): Balloon.uss names each
+        private static readonly string[] InkRoles = { "story", "guide", "save", "media", "play", "saved", "destructive" };
 
         private void PaintLine(MeshGenerationContext mgc)
         {

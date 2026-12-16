@@ -235,9 +235,6 @@ namespace TileStories.Services
         public static float BirthShare => KitTheme.Number("--ts-light-birth-share");
         private static float StarSize => KitTheme.Number("--ts-light-star");
 
-        // The app's «Live light» pick (1.2.10, app/design.json components.liveLight) and «Aurora» (the lights; off = the comet only)
-        public static string LiveLight { get; set; } = LiveStateRule.LightComet;
-        public static bool Aurora { get; set; } = true;
         // Saving (Calm or a Low phone, DC-154) and Reduce Motion as the app holds them now; a test may pin them
         public static Func<bool> Reduced { get; set; } = ReducedNow;
         public static Func<bool> Saving { get; set; } = SavingNow;
@@ -245,11 +242,9 @@ namespace TileStories.Services
         private static bool ReducedNow() => UiMotion.MotionNow().Reduce;
         private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
 
-        // Back to a fresh domain (StaticState.ResetAll): the app's picks and the app's own readings of Saving and Reduce Motion
+        // Back to a fresh domain (StaticState.ResetAll): the app's own readings of Saving and Reduce Motion
         public static void ResetStaticState()
         {
-            LiveLight = LiveStateRule.LightComet;
-            Aurora = true;
             Reduced = ReducedNow;
             Saving = SavingNow;
         }
@@ -384,9 +379,10 @@ namespace TileStories.Services
                 live.Born = Clock();
             }
             bool reduce = Reduced();
-            var look = LiveStateRule.For(live.Mood, live.Level, reduce, Saving(), LiveLight, live.ShowAt);
+            var look = LiveStateRule.For(live.Mood, live.Level, reduce, Saving(), KitOptions.LiveLight.Of(live.Surface), live.ShowAt);
             live.Look = look;
-            bool lights = look.Lights && Aurora;
+            // - the app's «Live light» pick (1.2.10) and «Aurora» (the lights; off = the comet only): the part options
+            bool lights = look.Lights && KitOptions.Aurora.Of(live.Surface) == "on";
             live.Lights.style.display = lights ? DisplayStyle.Flex : DisplayStyle.None;
             var glass = Find(live.Lights);
             if (glass != null)
@@ -428,7 +424,7 @@ namespace TileStories.Services
                 halo.Thin = look.CtaRingThin;
                 halo.Strength = look.GlowScale;
             }
-            bool star = comet && CometRule.StarAtHead(InStyle(live.Surface, "balloons"), reduce);
+            bool star = comet && CometRule.StarAtHead(ThemeController.IsPlayful(live.Surface), reduce);
             live.Star.style.display = star ? DisplayStyle.Flex : DisplayStyle.None;
             if (star) PlaceStar(live);
         }
@@ -460,13 +456,6 @@ namespace TileStories.Services
             if (theme.TryPixels(CometWidthToken, out float w)) return w;
             theme.Missing(CometWidthToken);
             return 0f;
-        }
-
-        private static bool InStyle(VisualElement e, string style)
-        {
-            for (var p = e; p != null; p = p.parent)
-                if (p.ClassListContains("ts-style-" + style)) return true;
-            return false;
         }
 
         private static float Wrap(float share) => share - Mathf.Floor(share);

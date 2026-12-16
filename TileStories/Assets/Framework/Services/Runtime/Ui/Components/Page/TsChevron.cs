@@ -19,9 +19,6 @@ namespace TileStories.Services
         public static readonly string[] Directions = { Up, Down, Left, Right };
         public const string LookOption = "look";
         public static readonly string[] Looks = { "plain", "bold", "bold-light" };
-        public static string AppLook { get; private set; } = "plain";
-        public static void UseLook(string look) => AppLook = Array.IndexOf(Looks, look) >= 0 ? look : Looks[0];
-        public static void ResetStaticState() => AppLook = Looks[0];
         private static readonly CustomStyleProperty<Color> FaceToken = new("--chevron-face");
         private static readonly CustomStyleProperty<float> SecondaryAlphaToken = new("--chevron-secondary-alpha");
         private static readonly CustomStyleProperty<float> BreathToken = new("--chevron-breath");
@@ -43,7 +40,9 @@ namespace TileStories.Services
             Disc = Button.Q(className: TsIconButton.Block + "__disc");
             Direction = direction;
             Form = form;
-            TsParts.Option(this, Block, LookOption, Looks, AppLook);
+            // - the look: the part option KitOptions.Chevron (the root's, read again once attached)
+            ShowLook();
+            RegisterCallback<AttachToPanelEvent>(_ => ShowLook());
             RegisterCallback<CustomStyleResolvedEvent>(e =>
             {
                 _face = e.customStyle.TryGetValue(FaceToken, out var c) ? c : default;
@@ -121,5 +120,7 @@ namespace TileStories.Services
             _breathing?.Pause();
             _breathing = null;
         }
+
+        private void ShowLook() => TsParts.Option(this, Block, LookOption, Looks, KitOptions.Chevron.Of(this));
     }
 }

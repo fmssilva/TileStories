@@ -150,7 +150,7 @@ namespace TileStories.Wall
                     var list = (settings?.Invoke()?.media ?? new List<ItemRef>()).Where(it => it != null && it.action != MediaSlotKey).ToList();
                     return ItemListRule.Resolve(list, registry, MediaSpec, ctx).Shown.Count > 0;
                 },
-                stays: true, scopes: new[] { ActionScope.Place });
+                stays: true, scopes: new[] { ActionScope.Place }, role: ActionRole.Media);
         }
 
         // The Editor's warnings for On tap's three lists, as written: an unknown action, more buttons than one row holds

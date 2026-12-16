@@ -65,8 +65,6 @@ namespace TileStories.Services
                 Form = FormOf(how),
                 FromOpacity = preset.Exit ? 1 : 0,
                 ToOpacity = preset.Exit ? 0 : 1,
-                StartClass = preset.StartClass,
-                EndClass = preset.EndClass,
             };
             switch (p.Form)
             {
@@ -87,11 +85,6 @@ namespace TileStories.Services
                             double sign = index % 2 == 1 ? 1 : -1;
                             p.FromTranslateX = sign * distance;
                             p.FromRotateDeg = sign * (preset.TiltToken != "" ? ThemeTableRule.Leading(token(preset.TiltToken)) : 0);
-                            if (sign > 0)
-                            {
-                                p.StartClass = preset.StartClassRight;
-                                p.EndClass = p.StartClass + "--in";
-                            }
                             break;
                     }
                     break;

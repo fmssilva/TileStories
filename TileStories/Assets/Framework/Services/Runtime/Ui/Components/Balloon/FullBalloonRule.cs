@@ -19,7 +19,6 @@ namespace TileStories.Services
         public static float TapePad => KitTheme.Number("--ts-balloon-tape-pad");
         public static float TapeTail => KitTheme.Number("--ts-balloon-tape-tail");
         public static float TapeWave => KitTheme.Number("--ts-balloon-tape-wave");
-        public static float TapeWordsPx => KitTheme.Number("--ts-balloon-tape-words");
 
         // The turn (deg, clockwise) that brings the foot of a balloon centred at `centre` toward `toward`, at most `cap`
         public static float Turn(Vector2 centre, Vector2 toward, float cap = CapDeg)

@@ -38,19 +38,18 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            ComponentGalleryStudy.Plain = false;
-            ComponentGalleryStudy.Current = null;
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterDemoPagesGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        private static readonly (ComponentGalleryHarness.Page page, string[] parts)[] Pages =
+        // each page's parts, and the one in its foot (U-CL K10, D-27: a TsScreen, the top bar in its head, the content in its body)
+        private static readonly (ComponentGalleryHarness.Page page, string[] parts, string foot)[] Pages =
         {
-            (ComponentGalleryHarness.Page.DemoGallery, new[] { "demo-dock", "demo-filters", "demo-filter-subrow", "demo-field", "demo-hint", "demo-navbar" }),
-            (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-action-onWall", "demo-item-text", "demo-item-chevron", "demo-item-row", "demo-itembar" }),
-            (ComponentGalleryHarness.Page.DemoGuide, new[] { "demo-guide-panel", "demo-chips", "demo-navbar" }),
-            (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub", "demo-slider", "demo-subrow" }),
+            (ComponentGalleryHarness.Page.DemoGallery, new[] { "demo-dock", "demo-filters", "demo-filter-subrow", "demo-field", "demo-hint", "demo-navbar" }, "demo-navbar"),
+            (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-action-onWall", "demo-item-text", "demo-item-chevron", "demo-item-row", "demo-itembar" }, "demo-itembar"),
+            (ComponentGalleryHarness.Page.DemoGuide, new[] { "demo-guide-panel", "demo-chips", "demo-navbar" }, "demo-navbar"),
+            (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub", "demo-slider", "demo-subrow" }, "demo-subrow"),
         };
 
         [UnityTest]
@@ -58,9 +57,9 @@ namespace TileStories.Tests
         {
             var root = _harness.GetComponent<UIDocument>().rootVisualElement;
             foreach (bool plain in new[] { false, true })
-            foreach (var (page, parts) in Pages)
+            foreach (var (page, parts, foot) in Pages)
             {
-                ComponentGalleryStudy.Plain = plain;
+                _harness.Study.Plain = plain;
                 _harness.Show(page, -1);
                 for (int f = 0; f < 4; f++) yield return null;
                 var columns = root.Query(className: "cg-col").ToList();
@@ -71,6 +70,11 @@ namespace TileStories.Tests
                     Assert.IsNotNull(col.Q(className: ComponentGalleryDemoPages.Block), where + ": the stage");
                     Assert.AreEqual(!plain, col.Q(className: "cg-pic") != null, where + ": the camera ground only over the camera");
                     Assert.IsTrue(col.Q("demo-topbar") != null, where + ": the top bar");
+                    var screen = col.Q<TsScreen>();
+                    Assert.IsNotNull(screen, where + ": the page is a TsScreen");
+                    Assert.IsTrue(screen.PageHead.Contains(col.Q("demo-topbar")), where + ": the top bar in the page's head");
+                    Assert.IsTrue(screen.PageFoot.Contains(col.Q(foot)), where + ": " + foot + " in the page's foot");
+                    Assert.IsTrue(screen.PageBody.Contains(col.Q(parts[0])), where + ": " + parts[0] + " in the page's body");
                     foreach (string part in parts)
                     {
                         var e = col.Q(part);

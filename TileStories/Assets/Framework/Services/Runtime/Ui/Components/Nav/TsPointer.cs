@@ -22,7 +22,7 @@ namespace TileStories.Services
 
         private readonly TsText _name = new("", "chip") { UnityBox = true, name = "name", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _far = new("", "caption") { UnityBox = true, name = "far", pickingMode = PickingMode.Ignore, Weight = "bold" };
-        // its dot: the kit's round mark in the place's colour (a family dot: the accent unless DotColour gives the place's)
+        // its dot: the kit's round mark, a family dot (the accent)
         private readonly TsStatusDot _dot = new("family") { name = "dot" };
         private readonly TsIcon _arrow = TsChevron.Glyph(TsChevron.Right);
         private string _look = "chip";
@@ -76,9 +76,8 @@ namespace TileStories.Services
             }
         }
 
-        // The arrow's turn in degrees (0 points right) and the dot's colour
+        // The arrow's turn in degrees (0 points right)
         public float Angle { get => _arrow.resolvedStyle.rotate.angle.value; set { var turn = new Rotate(UnityEngine.UIElements.Angle.Degrees(value)); _arrow.style.rotate = turn; } }
-        public Color DotColour { set => _dot.style.backgroundColor = value; }
 
         private void Rebuild()
         {

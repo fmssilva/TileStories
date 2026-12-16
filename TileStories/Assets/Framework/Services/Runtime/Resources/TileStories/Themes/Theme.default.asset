@@ -1726,13 +1726,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeTail'
-    - name: --ts-balloon-tape-words
-      value:
-        value: 11
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeWordsPx'
     - name: --ts-balloon-halo
       value:
         value: 2
@@ -2705,6 +2698,16 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsNavBar''s HiOver'
+    - name: --ts-navbar-wash
+      value: 0.12
+      role: 
+      state: 0
+      note: 'U-CL K10 (KIT-20, AT-200): the pill indicator''s wash of the chosen colour (alpha); was TsNavBar''s literal'
+    - name: --ts-navbar-wash-over
+      value: 0.2
+      role: 
+      state: 0
+      note: 'U-CL K10 (KIT-20, AT-200): the same over a picture; was TsNavBar''s literal'
     - name: --ts-pointer-odd-tilt
       value: -0.7
       role: 

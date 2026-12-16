@@ -395,7 +395,7 @@ namespace TileStories.Tests
                 Assert.IsNull(row.Tab.parent, $"{l}: closed: no short line");
                 try
                 {
-                    SubRowView.UseLines("long");
+                    ThemeController.ApplyLook(l.Root, l.Style, l.Mode, partOptions: new Dictionary<string, string> { [KitOptions.SubRowLines.Name] = "long" });
                     row.Lines = "";
                     row.Open = 1;
                     yield return null;
@@ -404,7 +404,7 @@ namespace TileStories.Tests
                 }
                 finally
                 {
-                    SubRowView.ResetStaticState();
+                    ThemeController.ApplyLook(l.Root, l.Style, l.Mode);
                     row.Lines = "";
                 }
             }

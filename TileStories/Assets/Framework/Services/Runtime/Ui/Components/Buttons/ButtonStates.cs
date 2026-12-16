@@ -29,8 +29,8 @@ namespace TileStories.Services
         {
             Color? colour = null;
             Color ink = default;
-            bool drawn = false;
-            if (ThemeController.TryResolverFor(root, out var theme)) drawn = !theme.TryNumber(GlassRule.Opacity, out _);
+            bool drawn = ThemeController.IsPlayful(root);
+            ThemeController.TryResolverFor(root, out var theme);
             if (!string.IsNullOrEmpty(role) && theme != null)
             {
                 Color? lip = theme.TryColour("--ts-role-" + role + "-lip", out var l) ? l : (Color?)null;

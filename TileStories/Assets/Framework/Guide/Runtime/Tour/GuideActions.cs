@@ -27,9 +27,9 @@ namespace TileStories.Guide
 
         public static void Register(ActionRegistry registry)
         {
-            registry.Register(new ActionDef(Tour, "Start the tour", "play", "guide_start", _ => StartTour(), scopes: new[] { ActionScope.Guide }));
+            registry.Register(new ActionDef(Tour, "Start the tour", "play", "guide_start", _ => StartTour(), scopes: new[] { ActionScope.Guide }, role: ActionRole.Guide));
             registry.Register(new ActionDef(Here, "The guide on this place (its tour, else the guide's panel)", "sparkles", "tap_guide",
-                c => GuideHere(c, registry), scopes: new[] { ActionScope.Place }));
+                c => GuideHere(c, registry), scopes: new[] { ActionScope.Place }, role: ActionRole.Guide));
             registry.Register(new ActionDef(Panel, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => TogglePanel(),
                 scopes: new[] { ActionScope.App, ActionScope.Card }, opens: Panel));
             registry.Register(new ActionDef(Show, "Show something to the visitor (the guide)", "sparkles", "show_target", RunShow,

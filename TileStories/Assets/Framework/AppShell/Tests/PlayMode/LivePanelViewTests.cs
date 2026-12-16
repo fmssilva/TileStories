@@ -35,8 +35,7 @@ namespace TileStories.Tests
         public IEnumerator BackOnTheWall()
         {
             if (Main != null) Panels.Pinned = null;
-            TsLight.LiveLight = LiveStateRule.LightComet;
-            TsLight.Aurora = true;
+            ThemeController.SetPartOptions(null);
             TsLight.Reduced = () => UiMotion.MotionNow().Reduce;
             TsLight.Saving = () => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
             _tour?.Voice?.Stop();
@@ -180,7 +179,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, live.Look.Comets, "saving while listening: the comet");
             TsLight.Saving = () => false;
             // - the app's pick: Off = the CTA light only
-            TsLight.LiveLight = LiveStateRule.LightOff;
+            ThemeController.SetPartOption(KitOptions.LiveLight.Name, LiveStateRule.LightOff);
             yield return Frames(4);
             Assert.AreEqual(DisplayStyle.None, live.Lights.resolvedStyle.display, "Off: no lights");
             Assert.AreEqual(DisplayStyle.None, live.Rim.resolvedStyle.display, "Off: no comet");
@@ -432,10 +431,10 @@ namespace TileStories.Tests
             yield return Frames(4);
             yield return Print("9_reduced");
             TsLight.Reduced = () => false;
-            TsLight.LiveLight = LiveStateRule.LightStill;
+            ThemeController.SetPartOption(KitOptions.LiveLight.Name, LiveStateRule.LightStill);
             yield return Frames(4);
             yield return Print("9_still");
-            TsLight.LiveLight = LiveStateRule.LightOff;
+            ThemeController.SetPartOption(KitOptions.LiveLight.Name, LiveStateRule.LightOff);
             yield return Frames(4);
             yield return Print("9_off");
         }

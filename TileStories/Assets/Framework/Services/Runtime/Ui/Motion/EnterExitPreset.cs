@@ -42,20 +42,13 @@ namespace TileStories.Services
             MotionKind = motionKind;
         }
 
-        // The library's enter or exit preset as the USS-transition player reads it (its EnterExitShape)
+        // The library's enter or exit preset as the effects' player reads it (its EnterExitShape)
         public static EnterExitPreset Of(MotionPreset m)
         {
             if (m?.Shape == null) throw new System.ArgumentException("motion: \"" + m?.Key + "\" is no shared enter or exit preset (no EnterExitShape)");
             return new EnterExitPreset(m.Key, m.Name, m.IsExit, m.Shape.Move, m.DistanceToken, m.Shape.FromScale, m.DurationToken,
                 m.EaseToken, m.StaggerToken, m.MotionKind, m.AtAnchor, m.TiltToken);
         }
-
-        // The USS classes UiMotion adds: the start (the from-state and the transition), then on the next frame the end; an exit is
-        // removed on TransitionEndEvent
-        public string StartClass => (Exit ? "ts-exit-" : "ts-enter-") + Key;
-        // Side's start class for an item coming from the right
-        public string StartClassRight => StartClass + "-r";
-        public string EndClass => StartClass + (Exit ? "--out" : "--in");
     }
 
     // The form a preset plays in now: the whole preset, a dissolve (Reduced: opacity only, the fade's duration), a cut (at once, at
@@ -87,8 +80,6 @@ namespace TileStories.Services
         public double DurationS;
         public double DelayS;
         public string Ease = "";
-        public string StartClass = "";
-        public string EndClass = "";
 
         // Whether anything travels (a rise, a drop, a slide, a side, a growth, a reveal): never under Reduced, Cut or Still
         public bool Travels => FromTranslateY != 0 || FromTranslateX != 0 || FromRotateDeg != 0 || FromScale != 1 || Reveal;

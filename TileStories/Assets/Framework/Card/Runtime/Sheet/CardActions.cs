@@ -30,13 +30,13 @@ namespace TileStories.Card
         // Register the card's actions
         public static void Register(ActionRegistry registry)
         {
-            registry.Register(new ActionDef(Card, "Open the card", "lines", "tap_story", OpenCard));
+            registry.Register(new ActionDef(Card, "Open the card", "lines", "tap_story", OpenCard, role: ActionRole.Story));
             registry.Register(new ActionDef(OnTheWall, "Open the card on the wall", "tablet", "card_where_wall", c => PutOnTheWall(c.Place)));
             foreach (var m in Media)
             {
                 var (kind, fact) = (m.Kind, m.Fact);
                 registry.Register(new ActionDef(m.Key, m.Name, m.Icon, m.Word, c => OpenAt(c.Place, kind),
-                    offers: c => c.Has(fact) || BlockOf(c.Place, kind) != null, scopes: new[] { ActionScope.Place }));
+                    offers: c => c.Has(fact) || BlockOf(c.Place, kind) != null, scopes: new[] { ActionScope.Place }, role: ActionRole.Media));
             }
         }
 

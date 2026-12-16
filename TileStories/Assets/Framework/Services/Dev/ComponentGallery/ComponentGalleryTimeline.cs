@@ -71,13 +71,6 @@ namespace TileStories.DevTools
             return timeline;
         }
 
-        private static VisualElement Section(string title, params VisualElement[] kids)
-        {
-            var s = new VisualElement();
-            s.AddToClassList("cg-section");
-            s.Add(new TsText(title, "eyebrow"));
-            foreach (var k in kids) s.Add(k);
-            return s;
-        }
+        private static VisualElement Section(string title, params VisualElement[] kids) => ComponentGalleryPages.Section(title, kids);
     }
 }

@@ -41,7 +41,7 @@ namespace TileStories.Tests
         {
             if (Net != null) Net.StandIn = null;
             SelectionEventBus.Clear();
-            TsNotice.UseLook("disc");
+            ThemeController.SetPartOptions(null);
             if (AppScreens.Router != null && AppScreens.Router.View != RouterRule.Main) AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
             yield return Frames();
         }
@@ -146,7 +146,7 @@ namespace TileStories.Tests
                     ThemeController.SetMode(mode);
                     foreach (string look in TsNotice.Looks)
                     {
-                        TsNotice.UseLook(look);
+                        ThemeController.SetPartOption(KitOptions.Notice.Name, look);
                         yield return Frames();
                         var plate = Shown;
                         string at = style + " " + mode + " " + look;

@@ -30,7 +30,7 @@ namespace TileStories.Guide
         // Where he stands on the wall (U-DC21, panel space), null when not on the screen: his jumps to and from the wall start there
         public Func<Vector2?> WallAt { get; set; } = () => null;
         // Playful wears the motion lines and the dust (the style the app shows)
-        public Func<bool> Playful { get; set; } = () => ThemeController.StyleShown == "balloons";
+        public Func<bool> Playful { get; set; } = ThemeController.IsPlayful;
 
         public void Tick(AvatarSlots slots, PresenceInput facts)
         {

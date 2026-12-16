@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -87,11 +88,8 @@ namespace TileStories.Services
             return s;
         }
 
-        public static float Luminance(Color c)
-        {
-            static float L(float v) => v <= 0.03928f ? v / 12.92f : Mathf.Pow((v + 0.055f) / 1.055f, 2.4f);
-            return 0.2126f * L(c.r) + 0.7152f * L(c.g) + 0.0722f * L(c.b);
-        }
+        // The one relative luminance (C2-5): LookKit's
+        public static float Luminance(Color c) => ToneRule.Luminance(c);
 
         // An HSL colour (hue in degrees), through HSV (Unity's own conversion)
         public static Color Hsl(float hDeg, float s, float l)

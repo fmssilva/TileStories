@@ -24,13 +24,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Role_TheLabsActionRoles_ByKey_ADeclaredRoleWins_UnknownIsNone()
+        public void Role_TheDomainDeclaresIt_NoneDeclaredIsNone()
         {
             var r = LabActionsFixture.Registry();
             Assert.AreEqual("card:Story,tour:Guide,guide:Guide,ask:Guide,save:Save,media:Media,then_now:Media,gallery:Media,model_screen:Media,pano:Media,take:Story",
                 string.Join(",", r.All.Select(a => a.Key + ":" + a.Role)));
-            foreach (var k in new[] { "quiz", "game", "play" }) Assert.AreEqual(ActionRole.Play, ActionRoles.Of(k), k);
-            Assert.AreEqual(ActionRole.Story, ActionRoles.Of("story"));
+            Assert.AreEqual(ActionRole.None, new ActionDef("card", "Card", "lines", "tap_story", c => true).Role, "the kit derives no role from a key");
             Assert.AreEqual(ActionRole.None, new ActionDef("selfie", "Selfie", "camera", "tap_selfie", c => true).Role);
             Assert.AreEqual(ActionRole.Play, new ActionDef("selfie", "Selfie", "camera", "tap_selfie", c => true, role: ActionRole.Play).Role);
             Assert.AreEqual(ActionRole.None, new ActionDef("save", "Save", "heart", "tap_save", c => true, role: ActionRole.None).Role, "an explicit None is kept");

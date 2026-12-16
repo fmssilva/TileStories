@@ -40,7 +40,7 @@ namespace TileStories.Tests
         public IEnumerator BackToLight()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
-            TsNavBar.UseDepth(float.NaN);
+            ThemeController.SetPartOptions(null);
             yield return null;
         }
 
@@ -227,7 +227,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags()
         {
-            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
+            ThemeController.SetPartOption(KitOptions.NavDepth.Name, "1"); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             yield return Open();
             yield return PastTheHero();
             int from = Bar.Drawing.ChosenIndex, last = Bar.Drawing.Items.Count - 1;
@@ -331,7 +331,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup()
         {
-            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
+            ThemeController.SetPartOption(KitOptions.NavDepth.Name, "1"); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             const string position = CardOptions.NavBarBottom;
             bool renders = TestEvidence.IsOn("NavBar", "RENDERS");
             yield return Open(b => b.position = position);
@@ -689,7 +689,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RaisedAtTop_TheBumpHangsDown_TheDiscBelowTheBarsFoot()
         {
-            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
+            ThemeController.SetPartOption(KitOptions.NavDepth.Name, "1"); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             yield return Open(b => b.position = CardOptions.NavBarTop);
             yield return PastTheHero();
             Assert.AreEqual(Bar.Drawing.BarHeight + Bar.Drawing.BumpHeight, Lowest, 0.01f, "the path's lowest point is the bump, its height below the bar's foot");
@@ -777,7 +777,7 @@ namespace TileStories.Tests
             Rect? discAtOne = null;
             foreach (float depth in new[] { 1f, 0f, -1f })
             {
-                TsNavBar.UseDepth(depth);
+                ThemeController.SetPartOption(KitOptions.NavDepth.Name, KitOption.Text(depth));
                 yield return Open(b => b.position = position);
                 yield return PastTheHero();
                 bool bottom = position == CardOptions.NavBarBottom;

@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     public class TsNoticeTests
     {
         [TearDown]
-        public void TearDown() => TsNotice.ResetStaticState();
+        public void TearDown() => ThemeController.SetPartOptions(null);
 
         [Test]
         public void TheOldConstructor_StillMakesTheOneLineNotice()
@@ -68,14 +68,16 @@ namespace TileStories.Editor.Tests
             var follows = new TsNotice("Offline");
             var own = new TsNotice("Offline") { Look = "tile" };
             int told = 0;
-            TsNotice.AppLookChanged += () => told++;
-            TsNotice.UseLook("edge");
+            ThemeController.PartOptionsChanged += Told;
+            ThemeController.SetPartOption(KitOptions.Notice.Name, "edge");
+            ThemeController.PartOptionsChanged -= Told;
             follows.ApplyLook();
             own.ApplyLook();
             Assert.AreEqual((1, "edge", "tile"), (told, follows.ShownLook, own.ShownLook));
             Assert.IsTrue(follows.ClassListContains("ts-message--notice-edge") && !follows.ClassListContains("ts-message--notice-disc"), "one look class at a time");
-            TsNotice.UseLook("glass");
-            Assert.AreEqual("disc", TsNotice.AppLook, "an unknown look is the default, Status disc");
+            ThemeController.SetPartOption(KitOptions.Notice.Name, "glass");
+            Assert.AreEqual("disc", KitOptions.Notice.App, "an unknown look is the default, Status disc");
+            void Told() => told++;
         }
     }
 }

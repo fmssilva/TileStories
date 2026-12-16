@@ -991,6 +991,13 @@
       "lab": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}]
     },
     {
+      "key": "path_step",
+      "owner": "ap:comp",
+      "where": "The page head's path line: the sign between two places (Home › Ribeira Palace).",
+      "cells": [{"key": "en", "value": "›"}, {"key": "pt", "value": "›"}],
+      "lab": [{"key": "en", "value": "›"}, {"key": "pt", "value": "›"}]
+    },
+    {
       "key": "path_guide",
       "owner": "ap:comp",
       "where": "The path's list: said on the row of a page the guide opened (MD-551).",

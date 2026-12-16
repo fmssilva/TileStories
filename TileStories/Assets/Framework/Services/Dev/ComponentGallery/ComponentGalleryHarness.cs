@@ -38,6 +38,9 @@ namespace TileStories.DevTools
 
         public Page Shown => page;
 
+        // The look study's state for this harness (ComponentGalleryStudy: the variant, its ground)
+        public readonly ComponentGalleryStudy.State Study = new();
+
         // The format classes of the print being made (the root's ts-fmt-* as AppFormatHost gives them; none outside a capture)
         private List<string> _formatClasses = new List<string>();
 
@@ -78,11 +81,11 @@ namespace TileStories.DevTools
             var col = new VisualElement();
             col.AddToClassList("cg-col");
             col.EnableInClassList("cg-col--full", full);
-            ThemeController.ApplyLook(col, style, mode);
+            // - the look study's part options are the column's own (its root classes: KitOptions)
+            Study.UseOptions(style);
+            ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            ComponentGalleryStudy.UseOptions(style);
-            try { col.Add(ComponentGalleryPages.Build(page, backdrop)); }
-            finally { ComponentGalleryStudy.ResetOptions(); }
+            col.Add(ComponentGalleryPages.Build(page, backdrop, Study));
             return col;
         }
 

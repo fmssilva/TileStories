@@ -31,17 +31,12 @@ namespace TileStories.Services
         public const string LayoutOption = "layout";
         public static readonly string[] LayoutValues = { "row", "scroll" };
 
-        public static string AppLines { get; private set; } = "both";
-
         public const string WellOption = "well";
         public static readonly string[] WellLooks = { "raised", "sunk", "glow" };
         public const string PeriodOption = "period";
         public static readonly string[] PeriodLooks = { "raised", "glow_underline", "outline" };
-        public static string AppWellLook { get; private set; } = "raised";
-        public static string AppPeriodLook { get; private set; } = "raised";
         public const string EdgeOption = "edge";
         public static readonly string[] EdgeLooks = { "rule", "arc", "arc-relief" };
-        public static string AppEdgeLook { get; private set; } = "rule";
         private string _edgeLook = "";
 
         private string _wellLook = "", _periodLook = "";
@@ -148,14 +143,14 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Lines { get => _lines; set { _lines = Array.IndexOf(LinesValues, value) >= 0 ? value : ""; ShowLines(); } }
 
-        public string ShownLines => _lines != "" ? _lines : AppLines;
+        public string ShownLines => _lines != "" ? _lines : KitOptions.SubRowLines.Of(this);
 
         [UxmlAttribute] public string WellLook { get => _wellLook; set { _wellLook = Array.IndexOf(WellLooks, value) >= 0 ? value : ""; ShowLooks(); } }
         [UxmlAttribute] public string PeriodLook { get => _periodLook; set { _periodLook = Array.IndexOf(PeriodLooks, value) >= 0 ? value : ""; ShowLooks(); } }
-        public string ShownWellLook => _wellLook != "" ? _wellLook : AppWellLook;
-        public string ShownPeriodLook => _periodLook != "" ? _periodLook : AppPeriodLook;
+        public string ShownWellLook => _wellLook != "" ? _wellLook : KitOptions.SubRowWell.Of(this);
+        public string ShownPeriodLook => _periodLook != "" ? _periodLook : KitOptions.SubRowPeriod.Of(this);
         [UxmlAttribute] public string EdgeLook { get => _edgeLook; set { _edgeLook = Array.IndexOf(EdgeLooks, value) >= 0 ? value : ""; ShowLooks(); } }
-        public string ShownEdgeLook => _edgeLook != "" ? _edgeLook : AppEdgeLook;
+        public string ShownEdgeLook => _edgeLook != "" ? _edgeLook : KitOptions.SubRowEdge.Of(this);
 
         public VisualElement Periods => _periods;
         public IReadOnlyList<Button> PeriodKeys => _periodKeys;
@@ -260,10 +255,6 @@ namespace TileStories.Services
             if (index >= 0 && index < _periodKeys.Count) _periodKeys[index].style.flexGrow = points < 1 ? 1 : points;
         }
 
-        public static void UseWellLook(string look) => AppWellLook = Array.IndexOf(WellLooks, look) >= 0 ? look : WellLooks[0];
-        public static void UsePeriodLook(string look) => AppPeriodLook = Array.IndexOf(PeriodLooks, look) >= 0 ? look : PeriodLooks[0];
-        public static void UseEdgeLook(string look) => AppEdgeLook = Array.IndexOf(EdgeLooks, look) >= 0 ? look : EdgeLooks[0];
-
         public TsButton AddButton(string words, string icon = "", string role = "")
         {
             int index = _buttons.Count;
@@ -302,16 +293,6 @@ namespace TileStories.Services
             Open = -1;
             OpenChanged?.Invoke(_open);
             Closed?.Invoke();
-        }
-
-        public static void UseLines(string lines) => AppLines = Array.IndexOf(LinesValues, lines) >= 0 ? lines : LinesValues[0];
-
-        public static void ResetStaticState()
-        {
-            AppLines = LinesValues[0];
-            AppWellLook = WellLooks[0];
-            AppPeriodLook = PeriodLooks[0];
-            AppEdgeLook = EdgeLooks[0];
         }
 
         private void Toggle(int index)

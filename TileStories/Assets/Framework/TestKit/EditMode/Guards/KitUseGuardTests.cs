@@ -58,6 +58,8 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var x = new Label(\"a\");")]
+        [TestCase("G-K", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "_words.style.color = ink;")]
+        [TestCase("G-K", "Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "style.backgroundColor = c;")]
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Button b = new();")]
         [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
         [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs", "var b = new Button(() => { });")]

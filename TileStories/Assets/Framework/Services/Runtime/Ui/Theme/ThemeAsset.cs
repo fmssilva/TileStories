@@ -153,7 +153,10 @@ namespace TileStories.Services
             return new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
         }
 
-        private void OnValidate() { _resolvers = null; _sharedResolver = null; }
+        private void OnValidate() => ForgetResolvers();
+
+        // Forget the cached resolvers: a client that changed the asset's tokens in memory (the App tab's look study) reads them again
+        public void ForgetResolvers() { _resolvers = null; _sharedResolver = null; }
 
         // The Inspector's Reset: the formats the framework ships
         private void Reset()
@@ -248,6 +251,10 @@ namespace TileStories.Services
     {
         public string key;
         public ThemeTokenSet tokens = new();
+
+        public const string DarkKey = "dark";
+        // Whether this mode is the dark one (U-CL K10, C2-5: the one dark/light flag, from the theme, not from a colour's luminance)
+        public bool IsDark => key == DarkKey;
     }
 
     // The theme's two faces (_3.3 R12.3): each role is a KEY of a font library, whose entry holds the TextCore asset UI Toolkit draws with.

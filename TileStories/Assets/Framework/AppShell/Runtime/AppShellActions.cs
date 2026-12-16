@@ -30,7 +30,7 @@ namespace TileStories.AppShell
             registry.Register(new ActionDef(You, "Open You", "user", "main_bar_you", _ => Go(RouterRule.You), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(Settings, "Open Settings", "gear", "main_bar_settings", _ => Toggle(Settings), scopes: new[] { ActionScope.App }, opens: Settings));
             registry.Register(new ActionDef(Save, "Save to My list", "heart", "tap_save", c => ToggleSaved(c.Place),
-                label: c => IsSaved(c.Place) ? AppWords.Get("tap_saved") : "", stays: true, scopes: new[] { ActionScope.Place }));
+                label: c => IsSaved(c.Place) ? AppWords.Get("tap_saved") : "", stays: true, scopes: new[] { ActionScope.Place }, role: ActionRole.Save));
             registry.Register(new ActionDef(ArStatus, "The AR status (its panel)", "ar", "ar_btn", _ => TapAr(), scopes: new[] { ActionScope.App }));
         }
 

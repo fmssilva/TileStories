@@ -35,8 +35,9 @@ namespace TileStories.Services
         public bool Glide { get; set; } = true;
         // The clock the glide reads, in seconds (tests set it)
         public Func<double> Clock { get; set; } = () => Time.realtimeSinceStartupAsDouble;
-        // Reduce Motion (the app's motion level Reduced) steps word by word whatever Glide says
-        public Func<bool> Reduced { get; set; } = () => ThemeController.Motion == MotionLevel.Reduced;
+        // Reduce Motion steps word by word whatever Glide says
+        // (the root's motion: TsParts.MotionOf, C2-13); a test may pin it
+        public Func<bool> Reduced { get; set; }
 
         // The head in words (k + the share of word k said; < 0 nothing lit; >= the word count: the line said)
         public double Head => _head;
@@ -69,6 +70,7 @@ namespace TileStories.Services
         private TsReadAlong(TextElement text)
         {
             Text = text;
+            Reduced = () => TsParts.MotionOf(Text).Reduce;
             // - the layer carries its read-along: the text finds it there (On, Of), no table of texts kept
             Layer = new VisualElement { name = "ts-read-along", pickingMode = PickingMode.Ignore, userData = this };
             Layer.AddToClassList(LayerClass);

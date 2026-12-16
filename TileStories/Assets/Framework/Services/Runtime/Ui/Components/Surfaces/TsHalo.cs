@@ -67,13 +67,13 @@ namespace TileStories.Services
         private Color _rim, _edge;
         public int Paints { get; private set; }
 
-        // The look the halo sits under: glass = the style draws glass, dark = the mode's ink is light
+        // The look the halo sits under: glass = the style draws glass, dark = the dark mode (C2-5)
         public bool Resolve()
         {
             if (!ThemeController.TryResolverFor(this, out var theme)) return false;
             Gold = theme.TryColour("--ts-wall-mark", out var g) ? g : Gold;
             Glass = theme.TryNumber(GlassRule.Opacity, out _);
-            Dark = theme.TryColour("--ts-ink", out var ink) && ButtonStateRule.Luminance(ink) > 0.5f;
+            Dark = ThemeController.IsDark(this);
             Look = GlowRule.Of(theme);
             _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
             _edge = theme.TryColour("--ts-outline", out var outline) ? outline : Gold;

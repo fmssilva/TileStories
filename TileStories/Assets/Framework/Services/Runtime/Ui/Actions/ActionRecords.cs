@@ -26,22 +26,6 @@ namespace TileStories.Services
         Play,
     }
 
-    // The role of each action key the Lab names (ACTION_ROLES): an ActionDef that declares none takes its key's here
-    public static class ActionRoles
-    {
-        public static readonly IReadOnlyDictionary<string, ActionRole> ByKey = new Dictionary<string, ActionRole>
-        {
-            ["card"] = ActionRole.Story, ["take"] = ActionRole.Story, ["story"] = ActionRole.Story,
-            ["tour"] = ActionRole.Guide, ["guide"] = ActionRole.Guide, ["ask"] = ActionRole.Guide,
-            ["save"] = ActionRole.Save,
-            ["media"] = ActionRole.Media, ["then_now"] = ActionRole.Media, ["gallery"] = ActionRole.Media, ["model_screen"] = ActionRole.Media,
-            ["pano"] = ActionRole.Media,
-            ["quiz"] = ActionRole.Play, ["game"] = ActionRole.Play, ["play"] = ActionRole.Play,
-        };
-
-        public static ActionRole Of(string key) => key != null && ByKey.TryGetValue(key, out var r) ? r : ActionRole.None;
-    }
-
     // A pinned action's place in its list when it is offered: nowhere special, or first (What next? first after a tour)
     public enum ActionPin
     {
@@ -101,7 +85,7 @@ namespace TileStories.Services
 
         public ActionDef(string key, string name, string icon, string word, Func<ActionContext, bool> run = null,
             Func<ActionContext, bool> offers = null, Func<ActionContext, string> label = null, ActionPin pin = ActionPin.None,
-            bool stays = false, IReadOnlyList<ActionScope> scopes = null, ActionRole? role = null, string opens = "")
+            bool stays = false, IReadOnlyList<ActionScope> scopes = null, ActionRole role = ActionRole.None, string opens = "")
         {
             Opens = opens ?? "";
             Key = key ?? "";
@@ -114,7 +98,8 @@ namespace TileStories.Services
             Pin = pin;
             Stays = stays;
             Scopes = scopes ?? Array.Empty<ActionScope>();
-            Role = role ?? ActionRoles.Of(key);
+            // - the role the domain declares (U-CL K10, C1-22: the kit names no domain's keys)
+            Role = role;
         }
 
         public bool Fits(ActionScope scope)

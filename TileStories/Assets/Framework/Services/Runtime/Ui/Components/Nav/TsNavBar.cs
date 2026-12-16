@@ -30,24 +30,12 @@ namespace TileStories.Services
         public static readonly string[] HiLooks = { HiRaised, HiLit };
         public static readonly string[] HighlightValues = { HighlightOne, HighlightNone };
 
-        public static string AppHighlight { get; private set; } = HighlightOne;
-        public static string AppHiLook { get; private set; } = HiRaised;
         public const float DepthDefault = -1f;
-        public static float AppDepth { get; private set; } = DepthDefault;
 
-        public static void UseHighlight(string highlight, string look)
-        {
-            AppHighlight = Array.IndexOf(HighlightValues, highlight) >= 0 ? highlight : HighlightOne;
-            AppHiLook = Array.IndexOf(HiLooks, look) >= 0 ? look : HiRaised;
-        }
-
-        public static void UseDepth(float depth) => AppDepth = float.IsNaN(depth) ? DepthDefault : Mathf.Clamp(depth, -1f, 1f);
-
-        public static void ResetStaticState()
-        {
-            UseHighlight(null, null);
-            UseDepth(float.NaN);
-        }
+        // The app's picks (the part options KitOptions.NavHighlight / NavHiLook / NavDepth, app/design.json components)
+        public static string AppHighlight => KitOptions.NavHighlight.App;
+        public static string AppHiLook => KitOptions.NavHiLook.App;
+        public static float AppDepth => KitOption.Number(KitOptions.NavDepth.App);
 
         public sealed class Look
         {
@@ -190,7 +178,7 @@ namespace TileStories.Services
         // The words' halo over a picture (clear fill): off by default, the card's bar turns it on (U-CL K9a AT-190; the theme's --ts-text-halo-*)
         public bool Halo { get => ClassListContains(HaloClass); set => EnableInClassList(HaloClass, value); }
         public bool OverImage => OverHero && Shown.Fill != FillSolid;
-        public bool Playful => ClosestStyle() == "balloons";
+        public bool Playful => ThemeController.IsPlayful(this);
 
         public IReadOnlyList<NavBarShapeRule.Command> PaintedPath { get; private set; } = new List<NavBarShapeRule.Command>();
         public Color PaintedFill { get; private set; }
@@ -377,7 +365,7 @@ namespace TileStories.Services
             if (hiFrame != null) hiFrame.FaceOverride = hiFace != null && playful ? Colour(hiFace) : null;
             HiIcon.style.color = HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold;
             var wash = chosenColour;
-            wash.a = overImage ? 0.2f : 0.12f;
+            wash.a = KitTheme.Number(overImage ? "--ts-navbar-wash-over" : "--ts-navbar-wash");
             Pill.style.backgroundColor = wash;
             Underline.style.backgroundColor = chosenColour;
             Surface.MarkDirtyRepaint();
@@ -579,14 +567,6 @@ namespace TileStories.Services
                 painter.lineWidth = KitTheme.Number("--ts-navbar-hair-width");
                 painter.Stroke();
             }
-        }
-
-        private string ClosestStyle()
-        {
-            for (var e = (VisualElement)this; e != null; e = e.parent)
-                foreach (string c in e.GetClasses())
-                    if (c.StartsWith("ts-style-")) return c.Substring("ts-style-".Length);
-            return "";
         }
 
         private Color Colour(string token) =>

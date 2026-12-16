@@ -11,7 +11,7 @@ namespace TileStories.DevTools
     // draw them. Start, Hello and the consent are the real views (AppShell), their words from the word table.
     public static class ComponentGalleryPages
     {
-        public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop)
+        public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             switch (page)
             {
@@ -44,13 +44,13 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Sheet: return ComponentGallerySheet.Build(backdrop);
                 case ComponentGalleryHarness.Page.Globals: return Globals(backdrop);
                 case ComponentGalleryHarness.Page.Timeline: return ComponentGalleryTimeline.Build(backdrop);
-                case ComponentGalleryHarness.Page.DemoGallery: return ComponentGalleryDemoPages.Gallery(backdrop);
-                case ComponentGalleryHarness.Page.DemoItem: return ComponentGalleryDemoPages.Item(backdrop);
-                case ComponentGalleryHarness.Page.DemoGuide: return ComponentGalleryDemoPages.Guide(backdrop);
-                case ComponentGalleryHarness.Page.DemoSettings: return ComponentGalleryDemoPages.Settings(backdrop);
+                case ComponentGalleryHarness.Page.DemoGallery: return ComponentGalleryDemoPages.Gallery(backdrop, study);
+                case ComponentGalleryHarness.Page.DemoItem: return ComponentGalleryDemoPages.Item(backdrop, study);
+                case ComponentGalleryHarness.Page.DemoGuide: return ComponentGalleryDemoPages.Guide(backdrop, study);
+                case ComponentGalleryHarness.Page.DemoSettings: return ComponentGalleryDemoPages.Settings(backdrop, study);
                 case ComponentGalleryHarness.Page.Explore: return new TileStories.AppShell.ExploreView(true, null);
                 case ComponentGalleryHarness.Page.TplSheet: return ComponentGalleryTemplates.Sheet(backdrop);
-                case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop);
+                case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop, study);
                 case ComponentGalleryHarness.Page.TplList: return ComponentGalleryTemplates.List(backdrop);
                 case ComponentGalleryHarness.Page.TplForm: return ComponentGalleryTemplates.Form(backdrop);
                 case ComponentGalleryHarness.Page.TplAr: return ComponentGalleryTemplates.Ar(backdrop);
@@ -67,7 +67,8 @@ namespace TileStories.DevTools
             return e;
         }
 
-        private static VisualElement Section(string title, params VisualElement[] kids)
+        // A gallery section: its eyebrow title, then its parts (every gallery page's one helper)
+        internal static VisualElement Section(string title, params VisualElement[] kids)
         {
             var s = El("cg-section", new TsText(title, "eyebrow"));
             foreach (var k in kids) s.Add(k);

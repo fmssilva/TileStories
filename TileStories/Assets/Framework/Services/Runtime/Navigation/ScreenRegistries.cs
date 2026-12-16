@@ -283,6 +283,8 @@ namespace TileStories.Services
     public sealed class PathRow
     {
         public string Address = "", Name = "", Kind = "", Jump = "", From = "", Picture = "";
+        // The icon its row shows without a picture (the page kind's, the domain's pick; "" = the list's)
+        public string Icon = "";
         public bool Here, Start;
     }
 

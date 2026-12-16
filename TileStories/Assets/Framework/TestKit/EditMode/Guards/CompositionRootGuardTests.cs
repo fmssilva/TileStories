@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TileStories.AppShell;
 using TileStories.Guide;
@@ -240,6 +242,92 @@ namespace TileStories.Editor.Tests
                 ("GeoRegistrations", r => r.Register(SectionRegistry.Explore, new SectionDef("near", "Nearby", owner: "Geo"))),
             };
             CollectionAssert.AreEqual(new[] { "GeoRegistrations: explore › near" }, NotComposed(planted, () => new SectionRegistry(), SectionKeys, composed));
+        }
+
+        // U-CL K10 (C1-22): each domain declares its actions' roles; the snapshot is the Lab's ACTION_ROLES the kit's table held (it
+        // derived a role from the key) -- every composed action keeps the role it had
+        private static readonly IReadOnlyDictionary<string, ActionRole> LabRoles = new Dictionary<string, ActionRole>
+        {
+            ["card"] = ActionRole.Story, ["take"] = ActionRole.Story, ["story"] = ActionRole.Story,
+            ["tour"] = ActionRole.Guide, ["guide"] = ActionRole.Guide, ["ask"] = ActionRole.Guide,
+            ["save"] = ActionRole.Save,
+            ["media"] = ActionRole.Media, ["then_now"] = ActionRole.Media, ["gallery"] = ActionRole.Media, ["model_screen"] = ActionRole.Media,
+            ["pano"] = ActionRole.Media,
+            ["quiz"] = ActionRole.Play, ["game"] = ActionRole.Play, ["play"] = ActionRole.Play,
+        };
+
+        [Test]
+        public void EveryDomainsActionRoles_AreTheLabsRoles_DeclaredByTheDomain()
+        {
+            var built = AppActions.Build().All.ToList();
+            Assert.Greater(built.Count(a => a.Role != ActionRole.None), 5, "precondition: the domains declare roles");
+            var wrong = built.Where(a => a.Role != (LabRoles.TryGetValue(a.Key, out var r) ? r : ActionRole.None)).Select(a => a.Key + ":" + a.Role).ToList();
+            CollectionAssert.IsEmpty(wrong, "an action's role moved from the Lab's");
+        }
+
+        // U-CL K10 (C2-23, C1-22, C2-18): the kit (Services/Runtime/Ui) names no domain -- no domain key (an action, a screen, an
+        // overlay, a section, computed from the composition root) is a key of a kit table: a case label, an index or a switch arm
+        public const string KitFolder = FrameworkPaths.Framework + "/Services/Runtime/Ui";
+        private static readonly Regex KeyUse = new Regex("(?:case\\s+|\\[\\s*|\\bor\\s+)\"([a-z0-9_]+)\"|\"([a-z0-9_]+)\"\\s*(?:=>|or\\b|\\]\\s*=)");
+
+        // The domain keys the composition root registers
+        public static HashSet<string> DomainKeys()
+        {
+            var screens = AppScreens.Build();
+            var keys = new HashSet<string>(AppActions.Build().All.Select(a => a.Key));
+            keys.UnionWith(screens.Screens.All.Select(d => d.Key));
+            keys.UnionWith(screens.Overlays.All.Select(d => d.Key));
+            keys.UnionWith(SectionKeys(screens.Sections).Select(k => k.Substring(k.LastIndexOf(' ') + 1)));
+            return keys;
+        }
+
+        // "<file>:<line>: <key>" for every domain key a source text uses as a table key
+        public static List<string> DomainKeysIn(string file, string text, ISet<string> keys)
+        {
+            var found = new List<string>();
+            var lines = text.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].TrimStart();
+                if (line.StartsWith("//")) continue;
+                foreach (Match m in KeyUse.Matches(line))
+                {
+                    string key = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+                    if (keys.Contains(key)) found.Add(file + ":" + (i + 1) + ": " + key);
+                }
+            }
+            return found;
+        }
+
+        // The kit's own tables and words that a domain's key may share: not a domain's table (each with its reason)
+        private static readonly Dictionary<string, string> KitOwnTables = new()
+        {
+            ["UiIcons.cs"] = "the icon library: keyed on icon names, which a domain's key may share (gallery, tour, map)",
+            ["IconPathRule.cs"] = "the SVG reader: keyed on SVG element names (path)",
+        };
+
+        private static readonly Dictionary<string, string> KitOwnWords = new()
+        {
+            ["style"] = "the theme's style knob (ThemeController, GeneratedSheetSpec)",
+        };
+
+        [Test]
+        public void TheKit_NamesNoDomain_AndAPlantedTableFails()
+        {
+            var keys = DomainKeys();
+            Assert.Greater(keys.Count, 20, "precondition: the composed keys were computed");
+            CollectionAssert.IsSupersetOf(keys, new[] { "card", "then_now", "tour" }, "precondition: the domains' actions are in");
+            var found = new List<string>();
+            foreach (string f in Directory.GetFiles(KitFolder, "*.cs", SearchOption.AllDirectories))
+            {
+                string file = f.Replace('\\', '/');
+                if (KitOwnTables.ContainsKey(Path.GetFileName(file))) continue;
+                found.AddRange(DomainKeysIn(file, File.ReadAllText(f), keys).Where(hit => !KitOwnWords.ContainsKey(hit.Substring(hit.LastIndexOf(' ') + 1))));
+            }
+            CollectionAssert.IsEmpty(found, "a kit file keys a table on a domain's key: the domain registers it (its role, its icon) instead");
+            // - the check catches what it is for: a kit table keyed on a domain's actions fails, a word that is no key passes
+            CollectionAssert.AreEqual(new[] { "planted.cs:1: then_now", "planted.cs:2: card" },
+                DomainKeysIn("planted.cs", "[\"then_now\"] = 1,\n\"card\" => \"pin\",\n// case \"tour\":\nTsSurface.Wear(x, \"card\");", keys));
         }
     }
 }

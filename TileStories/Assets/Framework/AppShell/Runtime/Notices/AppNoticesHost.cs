@@ -7,7 +7,7 @@ namespace TileStories.AppShell
     // The system notices for the app: the dock on the app's notices layer, the network's notice and the visit pack's offer in it.
     // On the boot's app object (as AppNetworkHost): once the screens' host exists it puts the dock on its notices layer (between the
     // overlays and the first pages), keeps it under the wall's search (looked for now and then: the wall's document comes with its
-    // scene), hides it while a first page shows, draws the network's notice when it changed, the visit pack's offer when it is due. The look's pick (TsNotice.AppLook)
+    // scene), hides it while a first page shows, draws the network's notice when it changed, the visit pack's offer when it is due. The look's pick (the part option KitOptions.Notice)
     // redraws the notices at once. Every read goes through the app's statics at the call (a test swaps them).
     public sealed class AppNoticesHost : MonoBehaviour
     {

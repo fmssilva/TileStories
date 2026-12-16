@@ -434,8 +434,6 @@
     --ts-balloon-tape-pad: 14px;
     /* U-CL K9b (AT-198): was FullBalloonRule's TapeTail */
     --ts-balloon-tape-tail: 6px;
-    /* U-CL K9b (AT-198): was FullBalloonRule's TapeWordsPx */
-    --ts-balloon-tape-words: 11px;
     /* U-CL K9b (AT-198): was FullBalloonView's HaloPx */
     --ts-balloon-halo: 2px;
     /* U-CL K9b (AT-198): was FullBalloonView's TailStroke */
@@ -777,6 +775,10 @@
     --ts-subrow-cut-floor: 0.15;
     /* U-CL K9b (AT-198): was TsNavBar's HiOver */
     --ts-navbar-hi-over: 0.333333343;
+    /* U-CL K10 (KIT-20, AT-200): the pill indicator's wash of the chosen colour (alpha); was TsNavBar's literal */
+    --ts-navbar-wash: 0.12;
+    /* U-CL K10 (KIT-20, AT-200): the same over a picture; was TsNavBar's literal */
+    --ts-navbar-wash-over: 0.2;
     /* U-CL K9b (AT-198): was TsPointer's OddTilt */
     --ts-pointer-odd-tilt: -0.7;
     /* U-CL K9b (AT-198): was TsPointer's EvenTilt */
@@ -1539,7 +1541,6 @@
     --ts-balloon-tape-min-w: 34px;
     --ts-balloon-tape-pad: 14px;
     --ts-balloon-tape-tail: 6px;
-    --ts-balloon-tape-words: 11px;
     --ts-balloon-halo: 2px;
     --ts-balloon-tail-stroke: 1.4px;
     --ts-balloon-band-stroke: 1.6px;
@@ -1718,6 +1719,8 @@
     --ts-subrow-mist-peak: 0.5;
     --ts-subrow-cut-floor: 0.15;
     --ts-navbar-hi-over: 0.333333343;
+    --ts-navbar-wash: 0.12;
+    --ts-navbar-wash-over: 0.2;
     --ts-pointer-odd-tilt: -0.7;
     --ts-pointer-even-tilt: 0.6;
     --ts-media-arch-rise-frame: 0.5;

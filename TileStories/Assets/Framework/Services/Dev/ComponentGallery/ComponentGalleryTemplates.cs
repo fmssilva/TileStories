@@ -27,7 +27,7 @@ namespace TileStories.DevTools
             return stage;
         }
 
-        public static VisualElement Full(Texture2D backdrop)
+        public static VisualElement Full(Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             var screen = new TsScreen(TsScreen.PageForm) { name = "tpl-full", Backdrop = new TsBackdrop(TsBackdrop.Words, backdrop) };
             screen.PageHead.Add(Head("The Ribeira Palace", false, true));
@@ -39,7 +39,7 @@ namespace TileStories.DevTools
             col.Add(new TsListRow("Built", "From c. 1500"));
             col.Add(new TsListRow("Lost", "1 November 1755"));
             body.Add(col);
-            screen.PageFoot.Add(ComponentGalleryDemoPages.NavBar(0, -1));
+            screen.PageFoot.Add(ComponentGalleryDemoPages.NavBar(0, -1, study));
             return screen;
         }
 

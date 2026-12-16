@@ -39,6 +39,14 @@ namespace TileStories.Services
         // Raised after a change of look that moves colours (mode, style, a knob, bright light): C# that painted a theme colour repaints
         public static event System.Action ModeChanged;
 
+        // The app's part options (U-CL K10, KIT-32/C1-10: the one mechanism for a kit part's look option, app/design.json components): name
+        // -> value, carried by every marked root as ts-opt-<name>-<value>; a part reads its own through PartOption(el, name) (KitOptions)
+        private static readonly Dictionary<string, string> PartPicks = new();
+        public const string PartOptionPrefix = "ts-opt-";
+
+        // Raised after the app's part options changed: a host whose drawing keys on one redraws
+        public static event System.Action PartOptionsChanged;
+
         // The roots Apply marked: what a change re-marks (a root whose panel went away is dropped then)
         private static readonly List<VisualElement> Marked = new();
         public const string AppClass = "ts-app";
@@ -86,13 +94,61 @@ namespace TileStories.Services
 
         // Mark a root with one fixed look (a gallery's column, a print): a Theme and mode, its style's own picks; it never follows the
         // app's changes
-        public static void ApplyLook(VisualElement root, string themeKey, string mode, string text = TextStepRule.Medium, bool sunBright = false)
+        // (its part options: `partOptions`, else the app's)
+        public static void ApplyLook(VisualElement root, string themeKey, string mode, string text = TextStepRule.Medium, bool sunBright = false,
+            IReadOnlyDictionary<string, string> partOptions = null)
         {
             var theme = Load(DefaultThemeKey);
             if (theme == null) return;
             Marked.Remove(root);
-            Mark(root, Classes(theme, themeKey, mode, OwnPicks(theme, themeKey), MotionLevel.Follow, text, false, sunBright));
+            var classes = Classes(theme, themeKey, mode, OwnPicks(theme, themeKey), MotionLevel.Follow, text, false, sunBright);
+            classes.AddRange(PartClasses(partOptions ?? PartPicks));
+            Mark(root, classes);
         }
+
+        // The app's part options (AppDesignHost, a live push; a gallery): every name -> value at once (null or "" values = the part's
+        // default); every marked root re-marked
+        public static void SetPartOptions(IEnumerable<KeyValuePair<string, string>> options)
+        {
+            var now = (options ?? Enumerable.Empty<KeyValuePair<string, string>>()).Where(kv => !string.IsNullOrEmpty(kv.Value)).ToList();
+            if (now.Count == PartPicks.Count && now.All(kv => PartPicks.TryGetValue(kv.Key, out var v) && v == kv.Value)) return;
+            PartPicks.Clear();
+            foreach (var kv in now) PartPicks[kv.Key] = kv.Value;
+            Remark(Load(DefaultThemeKey), false);
+            PartOptionsChanged?.Invoke();
+        }
+
+        // One part option of the app's, the others kept ("" = the part's default)
+        public static void SetPartOption(string name, string value)
+        {
+            var all = new Dictionary<string, string>(PartPicks) { [name] = value };
+            SetPartOptions(all);
+        }
+
+        // The app's part options now (name -> value; a gallery column starts from them)
+        public static IReadOnlyDictionary<string, string> PartOptions => PartPicks;
+
+        // The app's value of the part option `name` ("" = the part's default)
+        public static string PartOption(string name) => PartPicks.TryGetValue(name, out var v) ? v : "";
+
+        // The value of the part option `name` that `el` sits under: its nearest .ts-app root's ts-opt-<name>-* class (a gallery column may
+        // differ from the app); the app's outside a marked root ("" = the part's default)
+        public static string PartOption(VisualElement el, string name)
+        {
+            string prefix = PartOptionPrefix + name + "-";
+            for (var e = el; e != null; e = e.parent)
+            {
+                if (!e.ClassListContains(AppClass)) continue;
+                foreach (string c in e.GetClasses())
+                    if (c.StartsWith(prefix)) return c.Substring(prefix.Length);
+                return "";
+            }
+            return PartOption(name);
+        }
+
+        private static IEnumerable<string> PartClasses(IEnumerable<KeyValuePair<string, string>> options) =>
+            options.Where(kv => !string.IsNullOrEmpty(kv.Value)).OrderBy(kv => kv.Key, System.StringComparer.Ordinal)
+                .Select(kv => PartOptionPrefix + kv.Key + "-" + kv.Value);
 
         // Show every marked screen in `mode`, one of the default theme's modes ("" = the theme's default; an unknown mode changes nothing)
         public static void SetMode(string mode)
@@ -123,6 +179,46 @@ namespace TileStories.Services
                 return theme != null ? TableOf(theme).StyleOf(ShownTheme(theme)) : "";
             }
         }
+
+        public const string StyleClassPrefix = "ts-style-";
+        public const string PlayfulStyle = "balloons";
+
+        // The style `el` sits under: its nearest ts-style-* class ("" outside a marked root)
+        public static string StyleOf(VisualElement el)
+        {
+            for (var e = el; e != null; e = e.parent)
+                foreach (string c in e.GetClasses())
+                    if (c.StartsWith(StyleClassPrefix)) return c.Substring(StyleClassPrefix.Length);
+            return "";
+        }
+
+        // Whether `el` sits under Playful (U-CL K10, C2-6/G9: the one style query)
+        public static bool IsPlayful(VisualElement el) => StyleOf(el) == PlayfulStyle;
+
+        // The theme asset `el` sits under (its nearest .ts-app root's ts-theme-* key), else the app's (C2-14: read the element's own theme)
+        public static ThemeAsset AssetFor(VisualElement el)
+        {
+            for (var e = el; e != null; e = e.parent)
+            {
+                if (!e.ClassListContains(AppClass)) continue;
+                foreach (string c in e.GetClasses())
+                    if (c.StartsWith(ThemeClassPrefix)) return Load(c.Substring(ThemeClassPrefix.Length)) ?? Load(DefaultThemeKey);
+                break;
+            }
+            return Load(DefaultThemeKey);
+        }
+
+        // Whether `el` sits under the dark mode (its nearest ts-mode-* class; C2-5: the one dark flag)
+        public static bool IsDark(VisualElement el)
+        {
+            for (var e = el; e != null; e = e.parent)
+                foreach (string c in e.GetClasses())
+                    if (c.StartsWith(ModeClassPrefix)) return c.Substring(ModeClassPrefix.Length) == ThemeMode.DarkKey;
+            return false;
+        }
+
+        // Whether the shown Theme wears Playful (no element: the app's look)
+        public static bool IsPlayful() => StyleShown == PlayfulStyle;
 
         // Pick one knob's option over the style's own ("" = back to the style's own)
         public static void SetKnob(string knob, string option)
@@ -199,6 +295,8 @@ namespace TileStories.Services
             ReduceCut = false;
             SunBright = false;
             Format = null;
+            PartPicks.Clear();
+            PartOptionsChanged = null;
             FormatChanged = null;
             ModeChanged = null;
             Marked.Clear();
@@ -227,8 +325,12 @@ namespace TileStories.Services
             return theme != null && PicksNow(theme).TryGetValue(knob, out var v) ? v : "";
         }
 
-        private static List<string> ClassesNow(ThemeAsset theme) =>
-            Classes(theme, ShownTheme(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, SunBright);
+        private static List<string> ClassesNow(ThemeAsset theme)
+        {
+            var classes = Classes(theme, ShownTheme(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, SunBright);
+            classes.AddRange(PartClasses(PartPicks));
+            return classes;
+        }
 
         // Every knob's option for the shown Theme and mode: the app's cells (or its style's own), the picks over them
         private static Dictionary<string, string> PicksNow(ThemeAsset theme)
@@ -253,7 +355,8 @@ namespace TileStories.Services
         // One look on a root: the look classes it had go, the new ones come (one theme, one mode, one option per knob, never doubled)
         private static void Mark(VisualElement root, List<string> classes)
         {
-            var prefixes = classes.Select(PrefixOf).Where(p => p != null).Concat(GeneratedSheetSpec.MaterialClassPrefixes).Distinct().ToList();
+            var prefixes = classes.Select(PrefixOf).Where(p => p != null).Concat(GeneratedSheetSpec.MaterialClassPrefixes).Append(PartOptionPrefix)
+                .Distinct().ToList();
             foreach (string old in root.GetClasses().Where(c => c == GeneratedSheetSpec.ReduceCutClass || prefixes.Any(c.StartsWith)).ToList())
                 root.RemoveFromClassList(old);
             foreach (string c in classes) root.AddToClassList(c);

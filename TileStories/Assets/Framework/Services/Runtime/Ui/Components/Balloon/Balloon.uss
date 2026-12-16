@@ -22,3 +22,12 @@
     padding: 0;
     margin: 0;
 }
+/* the tape's words in the role's ink, else the ink (U-CL K10, KIT-20: was FullBalloonView's C# colour) */
+.ts-full-balloon__words.ts-full-balloon__words--ink { color: var(--ts-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-story { color: var(--ts-role-story-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-guide { color: var(--ts-role-guide-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-save { color: var(--ts-role-save-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-media { color: var(--ts-role-media-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-play { color: var(--ts-role-play-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-saved { color: var(--ts-role-saved-ink); }
+.ts-full-balloon__words.ts-full-balloon__words--role-destructive { color: var(--ts-role-destructive-ink); }

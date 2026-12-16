@@ -219,8 +219,8 @@ namespace TileStories.Services
             return label;
         }
 
-        // The step between two parts: a text `›` set close to the words (NB-79, ap1b_head_R_*)
-        public const string StepWords = "›";
+        // The step between two parts: the string table's sign (path_step: `›`) set close to the words (NB-79, ap1b_head_R_*)
+        public static string StepWords => AppWords.Get("path_step");
 
         private VisualElement Step()
         {

@@ -50,7 +50,9 @@ namespace TileStories.Services
         private readonly List<Event> _spare = new();
         private ScrollView _scroll;
         private float _glideMs, _dash, _gap, _dashWidth;
-        private IVisualElementScheduledItem _glide;
+        private EffectHandle _glide;
+        // The glide's curve (the Lab's ease-out-cubic, EffectCurveRule's)
+        private const string GlideEase = "ease-out-cubic";
         private bool _driving;
         private int _anchorLane = -1;
         private float _anchorAt;
@@ -126,6 +128,7 @@ namespace TileStories.Services
             }
         }
 
+        // The client's Reduce Motion (ORed with the root's motion: TsParts.MotionOf, C2-13)
         public bool ReduceMotion { get; set; }
         public VisualElement Rail { get; }
         // The room above the first lane a ScrollToLane needs when the lane sits under the line at the scroll's top
@@ -258,26 +261,22 @@ namespace TileStories.Services
                 target = 0f;
             }
             float from = _scroll.scrollOffset.y;
-            if (!animate || ReduceMotion || _glideMs <= 0f || Mathf.Abs(target - from) < 0.5f)
+            if (!animate || ReduceMotion || TsParts.MotionOf(this).Reduce || _glideMs <= 0f || Mathf.Abs(target - from) < 0.5f)
             {
                 Drive(target);
                 return;
             }
-            long start = DateTime.Now.Ticks;
-            _glide = schedule.Execute(() =>
-            {
-                float t = Mathf.Clamp01((DateTime.Now.Ticks - start) / (TimeSpan.TicksPerMillisecond * _glideMs));
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
-                Drive(Mathf.Lerp(from, target, eased));
-                if (t >= 1f) StopGlide();
-            }).Every(0);
+            // - the effects' driver plays it (U-CL K10, C2-12: one player, one clock): a rest pose, the scroll written each tick
+            StopGlide();
+            _glide = UiEffects.Driver.Play(_scroll, EffectSlot.Motion, _glideMs / 1000.0, 0, _ => EffectPose.Rest,
+                extra: t => Drive(Mathf.Lerp(from, target, (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => _glide = null);
         }
 
         public bool Gliding => _glide != null;
 
         private void StopGlide()
         {
-            _glide?.Pause();
+            if (_glide != null) UiEffects.Driver.Cancel(_scroll, EffectSlot.Motion);
             _glide = null;
         }
 

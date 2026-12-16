@@ -19,12 +19,6 @@ namespace TileStories.Services
         public static readonly string[] Statuses = { "info", "warn", "ok" };
         public static readonly string[] Looks = { "disc", "edge", "tile" };
 
-        // The app's look for system notices (app/design.json components.notice; AppDesignHost applies it)
-        public static string AppLook { get; private set; } = "disc";
-
-        // Raised when the app's look changed: a host redraws its notices (ApplyLook)
-        public static event Action AppLookChanged;
-
         private readonly TsStatusDot _disc = new("notice") { name = "status" };
         private readonly VisualElement _iconBox = new() { name = "icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new() { name = "glyph" };
@@ -62,6 +56,7 @@ namespace TileStories.Services
             Sub = "";
             ShowActions();
             ApplyLook();
+            RegisterCallback<AttachToPanelEvent>(_ => ApplyLook());
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
@@ -101,7 +96,7 @@ namespace TileStories.Services
         // The actions a full row under the words (an offer)
         [UxmlAttribute] public bool Stack { get => ClassListContains(Block + "--stack"); set => EnableInClassList(Block + "--stack", value); }
 
-        // Its own look ("" = the app's, AppLook)
+        // Its own look ("" = the app's: the part option KitOptions.Notice, app/design.json components.notice)
         [UxmlAttribute]
         public string Look
         {
@@ -114,7 +109,7 @@ namespace TileStories.Services
         }
 
         // The look it shows now
-        public string ShownLook => _look != "" ? _look : AppLook;
+        public string ShownLook => _look != "" ? _look : KitOptions.Notice.Of(this);
 
         // The whole notice is a button (the compact mark that opens the banner again); null: not a button
         public Action Tapped
@@ -145,24 +140,8 @@ namespace TileStories.Services
             return button;
         }
 
-        // Show the look it reads now (after the app's look changed)
+        // Show the look it reads now (built, attached under a root)
         public void ApplyLook() => TsParts.Option(this, Block, LookOption, Looks, ShownLook);
-
-        // Pick the app's look (an unknown one = the default, Status disc)
-        public static void UseLook(string look)
-        {
-            string v = Array.IndexOf(Looks, look) >= 0 ? look : Looks[0];
-            if (v == AppLook) return;
-            AppLook = v;
-            AppLookChanged?.Invoke();
-        }
-
-        // Back to a fresh domain (StaticState.ResetAll)
-        public static void ResetStaticState()
-        {
-            AppLook = Looks[0];
-            AppLookChanged = null;
-        }
 
         private void ShowActions() => _acts.EnableInClassList(Block + "__acts--none", _acts.childCount == 0);
     }

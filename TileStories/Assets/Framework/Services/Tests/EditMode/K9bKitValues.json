@@ -702,12 +702,6 @@
   "token": "--ts-balloon-tape-wave"
  },
  {
-  "type": "TileStories.Services.FullBalloonRule",
-  "member": "TapeWordsPx",
-  "value": "11",
-  "token": "--ts-balloon-tape-words"
- },
- {
   "type": "TileStories.Services.FullBalloonView",
   "member": "HaloPx",
   "value": "2",

@@ -50,6 +50,7 @@ namespace TileStories.Services
         public const string LightComet = "comet";
         public const string LightStill = "still";
         public const string LightOff = "off";
+        public static readonly string[] Lights = { LightComet, LightStill, LightOff };
 
         // One turn at rest, and while thinking (DC-151, DC-153)
         public static float RestPeriodS => KitTheme.Number("--ts-duration-live-rest");

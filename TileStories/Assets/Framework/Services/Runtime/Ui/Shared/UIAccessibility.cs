@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -12,13 +13,8 @@ namespace TileStories.Services
         public const float MinRatioNormalText = 4.5f;
         public const float MinRatioLargeTextOrUIComponent = 3.0f;
 
-        // Convert a gamma-space sRGB channel to linear luminance.
-        private static float ToLinear(float c) =>
-            c <= 0.03928f ? c / 12.92f : Mathf.Pow((c + 0.055f) / 1.055f, 2.4f);
-
-        // Relative luminance of an sRGB color (Rec. 709 primaries).
-        private static float RelativeLuminance(Color c) =>
-            0.2126f * ToLinear(c.r) + 0.7152f * ToLinear(c.g) + 0.0722f * ToLinear(c.b);
+        // Relative luminance: the one (LookKit's, C2-5)
+        private static float RelativeLuminance(Color c) => ToneRule.Luminance(c);
 
         // Contrast ratio between two colors (lighter/darker + 0.05).
         public static float ContrastRatio(Color a, Color b)

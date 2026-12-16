@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Services;
 using UnityEngine.UIElements;
@@ -10,7 +11,7 @@ namespace TileStories.Editor.Tests
     public class SubRowLooksTests
     {
         [TearDown]
-        public void TearDown() => SubRowView.ResetStaticState();
+        public void TearDown() => ThemeController.SetPartOptions(null);
 
         [Test]
         public void TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn()
@@ -18,18 +19,17 @@ namespace TileStories.Editor.Tests
             var row = new SubRowView();
             Assert.AreEqual(("raised", "raised"), (row.ShownWellLook, row.ShownPeriodLook), "the defaults: raised (today's look)");
             Assert.IsTrue(row.ClassListContains("ts-subrow--well-raised"));
-            SubRowView.UseWellLook("glow");
-            SubRowView.UsePeriodLook("outline");
+            ThemeController.SetPartOptions(KitOptions.Valid(new Dictionary<string, string> { [KitOptions.SubRowWell.Name] = "glow", [KitOptions.SubRowPeriod.Name] = "outline" }));
             var picked = new SubRowView();
             Assert.IsTrue(picked.ClassListContains("ts-subrow--well-glow"), "the app's well pick");
             Assert.IsTrue(picked.ClassListContains("ts-subrow--period-outline"), "the app's period pick");
             picked.WellLook = "sunk";
             Assert.IsTrue(picked.ClassListContains("ts-subrow--well-sunk"), "the row's own over the app's");
             Assert.IsFalse(picked.ClassListContains("ts-subrow--well-glow"), "one well look at a time");
-            SubRowView.UseWellLook("nope");
-            Assert.AreEqual("raised", SubRowView.AppWellLook, "an unknown pick: raised");
-            SubRowView.ResetStaticState();
-            Assert.AreEqual(("raised", "raised"), (SubRowView.AppWellLook, SubRowView.AppPeriodLook), "a fresh domain");
+            ThemeController.SetPartOption(KitOptions.SubRowWell.Name, "nope");
+            Assert.AreEqual("raised", KitOptions.SubRowWell.App, "an unknown pick: raised");
+            ThemeController.SetPartOptions(null);
+            Assert.AreEqual(("raised", "raised"), (KitOptions.SubRowWell.App, KitOptions.SubRowPeriod.App), "a fresh domain");
         }
 
         [Test]

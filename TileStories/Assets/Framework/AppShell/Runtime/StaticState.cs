@@ -40,25 +40,20 @@ namespace TileStories.AppShell
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
                 "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
             new Entry(typeof(ARZoomState), ARZoomState.ResetStaticState, "ZoomFactor"),
-            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "FormatChanged", "ModeChanged", "Marked", "Tables"),
+            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "PartPicks", "PartOptionsChanged", "FormatChanged", "ModeChanged", "Marked", "Tables"),
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             // - the app's design picks and cues, the action registry: applied from the wall's app/design.json, built at boot
             new Entry(typeof(UiCueService), UiCueService.ResetStaticState, "Settings", "Haptics", "Last", "_lastAt", "_source", "Clips"),
             // - the UI's motion player: the effects' driver and library (UiMotion plays through it)
-            new Entry(typeof(UiEffects), UiEffects.ResetStaticState, "Driver", "_library"),
+            new Entry(typeof(UiEffects), UiEffects.ResetStaticState, "Driver", "_library", "ByTheme"),
             new Entry(typeof(AppActions), AppActions.ResetStaticState, "Current"),
             new Entry(typeof(AppShowTargets), AppShowTargets.ResetStaticState, "Current"),
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
-            new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
-            new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines", "AppWellLook", "AppPeriodLook", "AppEdgeLook"),
-            new Entry(typeof(TsNavBar), TsNavBar.ResetStaticState, "AppHighlight", "AppHiLook", "AppDepth"),
-            // - the kit options the App tab's look study sets (U-AT5; one theme-option mechanism in U-CL K10) and the keyboard-or-pointer
-            //   reading of the focus ring (U-AT4: a ring for keys only)
-            new Entry(typeof(TsTopBar), TsTopBar.ResetStaticState, "AppTitleWeight"),
-            new Entry(typeof(TsChevron), TsChevron.ResetStaticState, "AppLook"),
+            // - the keyboard-or-pointer reading of the focus ring (U-AT4: a ring for keys only); the kit parts' look options are
+            //   ThemeController's (U-CL K10, KIT-32)
             new Entry(typeof(TsParts), TsParts.ResetStaticState, "_keys"),
-            // - the Live light's app picks (Live light, Aurora) and the Live surfaces' readings of Saving and Reduce Motion (a test may pin them)
-            new Entry(typeof(TsLight), TsLight.ResetStaticState, "LiveLight", "Aurora", "Reduced", "Saving"),
+            // - the Live surfaces' readings of Saving and Reduce Motion (a test may pin them)
+            new Entry(typeof(TsLight), TsLight.ResetStaticState, "Reduced", "Saving"),
             new Entry(typeof(TsVoiceRecorder), TsVoiceRecorder.ResetStaticState, "Saving"),
             // - the boxes the world's panels claim on the screen (their touches are theirs)
             new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),

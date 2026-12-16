@@ -52,13 +52,15 @@ namespace TileStories.Services
                 if (_speaking == value) return;
                 _speaking = value;
                 EnableInClassList(Block + "--speaking", value);
-                if (value && !ReduceMotion && _levels == null) _tick.Resume(); else _tick.Pause();
+                if (value && !Reduced && _levels == null) _tick.Resume(); else _tick.Pause();
                 MarkDirtyRepaint();
             }
         }
 
         // The visitor's Reduce motion (the client passes the app's)
+        // The client's Reduce Motion, ORed with the root's motion (TsParts.MotionOf, C2-13)
         public bool ReduceMotion { get; set; }
+        private bool Reduced => ReduceMotion || TsParts.MotionOf(this).Reduce;
 
         // A take's levels (0..1 each), one bar each; null = the speaking pattern
         public IReadOnlyList<float> Levels
@@ -136,7 +138,7 @@ namespace TileStories.Services
             var rest = _rest.a > 0f ? _rest : resolvedStyle.color;
             for (int i = 0; i < count; i++)
             {
-                float share = _levels != null ? LevelShare(_levels[i]) : Share(i, _speaking, ReduceMotion, t);
+                float share = _levels != null ? LevelShare(_levels[i]) : Share(i, _speaking, Reduced, t);
                 float h = Mathf.Max(width, (r.height - width) * share);
                 float x = r.xMin + step * (i + 0.5f);
                 p.strokeColor = _levels != null && (i + 0.5f) / count > _played ? rest : resolvedStyle.color;

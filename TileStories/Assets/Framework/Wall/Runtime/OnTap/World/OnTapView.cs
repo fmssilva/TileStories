@@ -442,7 +442,7 @@ namespace TileStories.Wall
             theme.TryColour("--ts-ink", out var ink);
             theme.TryColour("--ts-ink-2", out var ink2);
             theme.TryColour("--ts-glass-read", out var ground);
-            bool dark = ButtonStateRule.Luminance(ink) > 0.5f;
+            bool dark = ThemeController.IsDark(this);
             const float K = 2.5f, R = FaceRadius;
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * K)), H = Mathf.Max(8, Mathf.RoundToInt(h * K));
             Color32[] px;

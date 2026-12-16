@@ -158,6 +158,14 @@
     border-color: var(--ts-dot-ring);
     background-color: var(--ts-wall-mark);
 }
+/* kind record (U-CL K10, C2-21 c: the voice recorder's dot): the wall's gold, a gold-ink line */
+.ts-status-dot--record {
+    width: var(--ts-space-4);
+    height: var(--ts-space-4);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-gold-ink);
+    background-color: var(--ts-wall-mark);
+}
 .ts-status-dot--wall.ts-status-dot--s { width: var(--ts-dot-wall-s); height: var(--ts-dot-wall-s); }
 .ts-status-dot--wall.ts-status-dot--xs { width: var(--ts-space-3); height: var(--ts-space-3); border-width: 0; }
 .ts-status-dot--family { background-color: var(--ts-accent); }

@@ -44,7 +44,7 @@ namespace TileStories.AppShell
             }
             var net = AppNetwork.Service;
             bool show = _open && pack != null && OnWall() && net != null && NetworkRule.Live(net.State);
-            string key = show + "|" + (show ? pack.FullBytes + "|" + AppWords.Language + "|" + TsNotice.AppLook : "");
+            string key = show + "|" + (show ? pack.FullBytes + "|" + AppWords.Language + "|" + KitOptions.Notice.App : "");
             if (key == _drawn) return;
             _drawn = key;
             Notice = show ? Make(pack.FullBytes, () => Answer(dock, slot, true), () => Answer(dock, slot, false)) : null;

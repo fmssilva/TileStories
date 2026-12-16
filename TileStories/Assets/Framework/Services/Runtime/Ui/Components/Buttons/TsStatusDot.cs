@@ -18,7 +18,7 @@ namespace TileStories.Services
         public const string Block = "ts-status-dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
-        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event" };
+        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
         public static readonly string[] Sizes = { "m", "s", "xs" };
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };

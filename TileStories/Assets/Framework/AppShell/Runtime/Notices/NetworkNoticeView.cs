@@ -23,7 +23,7 @@ namespace TileStories.AppShell
             var shown = net != null ? net.Notice : NetNotice.None;
             bool slow = net != null && net.State == NetState.Slow;
             int sent = shown == NetNotice.Back ? AppNetwork.LastSent : 0;
-            string key = shown + "|" + slow + "|" + sent + "|" + AppWords.Language + "|" + TsNotice.AppLook;
+            string key = shown + "|" + slow + "|" + sent + "|" + AppWords.Language + "|" + KitOptions.Notice.App;
             if (key == _drawn) return;
             _drawn = key;
             Notice = shown == NetNotice.None ? null : Make(shown, slow, sent, net);

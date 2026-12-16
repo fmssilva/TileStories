@@ -28,9 +28,6 @@ namespace TileStories.Services
         private const string DisplayClass = "ts-el--display";
         public const string TitleOption = "title";
         public static readonly string[] TitleWeights = { "bold", "medium" };
-        public static string AppTitleWeight { get; private set; } = "bold";
-        public static void UseTitleWeight(string weight) => AppTitleWeight = Array.IndexOf(TitleWeights, weight) >= 0 ? weight : TitleWeights[0];
-        public static void ResetStaticState() => AppTitleWeight = TitleWeights[0];
 
         public const string Row = "row", Compact = "compact", Large = "large", InPanel = "in-panel", Pinned = "pinned";
         public static readonly string[] Forms = { Row, Compact, Large, InPanel, Pinned };
@@ -71,7 +68,9 @@ namespace TileStories.Services
         {
             name = "ts-topbar";
             AddToClassList(RootClass);
-            TsParts.Option(this, RootClass, TitleOption, TitleWeights, AppTitleWeight);
+            // - the title's weight: the part option KitOptions.TitleWeight (the root's, read again once attached)
+            ShowTitleWeight();
+            RegisterCallback<AttachToPanelEvent>(_ => ShowTitleWeight());
             Add(TsParts.Frame());
             Bar = new VisualElement { name = "ts-topbar-row" };
             Bar.AddToClassList(RootClass + "__row");
@@ -335,5 +334,7 @@ namespace TileStories.Services
             chevron.Button.Context = TsIconButton.InHead;
             return chevron;
         }
+
+        private void ShowTitleWeight() => TsParts.Option(this, RootClass, TitleOption, TitleWeights, KitOptions.TitleWeight.Of(this));
     }
 }

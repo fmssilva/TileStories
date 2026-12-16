@@ -56,14 +56,25 @@ namespace TileStories.AppShell
             AppProfileHost.UseDesign(design);
             UiCueService.Apply(design.cues);
             BrightLightReader.Apply(design.bright_light);
-            TsNotice.UseLook(design.components != null ? design.components.notice : null);
-            SubRowView.UseLines(design.components != null ? design.components.subRow : null);
-            SubRowView.UseWellLook(design.components != null ? design.components.wellLook : null);
-            SubRowView.UsePeriodLook(design.components != null ? design.components.periodLook : null);
-            TsNavBar.UseHighlight(design.components != null ? design.components.navHighlight : null, design.components != null ? design.components.navHiLook : null);
-            TsNavBar.UseDepth(design.components != null ? design.components.navDepth : float.NaN);
-            TsLight.LiveLight = design.components?.liveLight ?? LiveStateRule.LightComet;
-            TsLight.Aurora = design.components?.aurora != "off";
+            // - the kit parts' look options (U-CL K10, KIT-32: one mechanism, the marked roots' classes)
+            ThemeController.SetPartOptions(KitOptions.Valid(PartOptionsOf(design.components)));
+        }
+
+        // The app's picks (app/design.json components) as part options; null = every part's default
+        private static Dictionary<string, string> PartOptionsOf(AppComponentPicks c)
+        {
+            var o = new Dictionary<string, string>();
+            if (c == null) return o;
+            o[KitOptions.Notice.Name] = c.notice;
+            o[KitOptions.SubRowLines.Name] = c.subRow;
+            o[KitOptions.SubRowWell.Name] = c.wellLook;
+            o[KitOptions.SubRowPeriod.Name] = c.periodLook;
+            o[KitOptions.NavHighlight.Name] = c.navHighlight;
+            o[KitOptions.NavHiLook.Name] = c.navHiLook;
+            o[KitOptions.NavDepth.Name] = float.IsNaN(c.navDepth) ? null : KitOption.Text(Mathf.Clamp(c.navDepth, -1f, 1f));
+            o[KitOptions.LiveLight.Name] = c.liveLight;
+            o[KitOptions.Aurora.Name] = c.aurora;
+            return o;
         }
 
         // The knobs that hold cells, by knob; null when none does (every knob shows its style's own)
