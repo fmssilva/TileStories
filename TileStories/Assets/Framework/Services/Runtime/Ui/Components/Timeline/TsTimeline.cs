@@ -58,6 +58,13 @@ namespace TileStories.Services
         private float _anchorAt;
         private int _pending = -1;
         private bool _pendingAnimate;
+        // The lane the timeline brought under the line (ScrollToLane), held there while the glide's own layout settles (ReachFrames after
+        // the last drive: the now line placed by its client, the page or dock laid out again) (U-CL A5 defect 2: the line had landed on its words)
+        private int _held = -1;
+        // A glide waits this many frames at most for the room under the last lane to be laid out (the scroll would clamp short of the lane
+        // and its clamp would read as a visitor's scroll, picking the lane above: U-CL A5 defect 2); then it goes as far as it can
+        private const int ReachFrames = 10;
+        private int _reachTries, _drivenFrame;
 
         // A visitor's scroll (the scroll's y) and a visitor's new now lane (its index)
         public event Action<float> Scrolled;
@@ -196,6 +203,7 @@ namespace TileStories.Services
             _lanes.Clear();
             Now = -1;
             _pending = -1;
+            _held = -1;
             _anchorLane = -1;
             Lead.style.height = StyleKeyword.Null;
         }
@@ -254,12 +262,19 @@ namespace TileStories.Services
                 return;
             }
             _pending = -1;
+            _held = index;
             float target = TopOf(_lanes[index]) + _lanes[index].Box.resolvedStyle.paddingTop * 0.5f - LineY();
             if (target < 0f)
             {
                 Lead.style.height = Lead.resolvedStyle.height - target;
                 target = 0f;
             }
+            if (target > _scroll.verticalScroller.highValue + 0.5f && _reachTries++ < ReachFrames)
+            {
+                schedule.Execute(() => Glide(index, animate));
+                return;
+            }
+            _reachTries = 0;
             float from = _scroll.scrollOffset.y;
             if (!animate || ReduceMotion || TsParts.MotionOf(this).Reduce || _glideMs <= 0f || Mathf.Abs(target - from) < 0.5f)
             {
@@ -269,7 +284,7 @@ namespace TileStories.Services
             // - the effects' driver plays it (U-CL K10, C2-12: one player, one clock): a rest pose, the scroll written each tick
             StopGlide();
             _glide = UiEffects.Driver.Play(_scroll, EffectSlot.Motion, _glideMs / 1000.0, 0, _ => EffectPose.Rest,
-                extra: t => Drive(Mathf.Lerp(from, target, (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => _glide = null);
+                extra: t => Drive(Mathf.Lerp(from, target, (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => { _glide = null; Settle(); });
         }
 
         public bool Gliding => _glide != null;
@@ -286,12 +301,23 @@ namespace TileStories.Services
             _driving = true;
             _scroll.scrollOffset = new Vector2(_scroll.scrollOffset.x, y);
             _driving = false;
+            _drivenFrame = Time.frameCount;
         }
 
         private void OnScroll(float y)
         {
             if (_driving) return;
+            // - a jump to the scroll's end just after a glide is the page's layout clamping it (its room laid out again), not a visitor:
+            //   the held lane goes back under the line (U-CL A5 defect 2)
+            var bar = _scroll.verticalScroller;
+            if (_held >= 0 && Time.frameCount - _drivenFrame <= ReachFrames && (y <= bar.lowValue + 0.5f || y >= bar.highValue - 0.5f))
+            {
+                int held = _held;
+                schedule.Execute(() => { if (_held == held) Glide(held, false); });
+                return;
+            }
             StopGlide();
+            _held = -1;
             Scrolled?.Invoke(y);
             int lane = LaneUnderLine();
             if (lane < 0 || lane == Now) return;
@@ -322,6 +348,16 @@ namespace TileStories.Services
             {
                 Glide(_pending, _pendingAnimate);
                 return;
+            }
+            // - the held lane, only while the glide's own layout settles (a later layout, e.g. the filters opening, keeps the page still)
+            if (_held >= 0 && _held < _lanes.Count && _anchorLane < 0)
+            {
+                if (Time.frameCount - _drivenFrame <= ReachFrames)
+                {
+                    if (_glide == null) Glide(_held, false);
+                    return;
+                }
+                if (_glide == null) _held = -1;
             }
             if (_anchorLane < 0 || _anchorLane >= _lanes.Count) return;
             int lane = _anchorLane;

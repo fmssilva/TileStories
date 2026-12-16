@@ -10,7 +10,8 @@ namespace TileStories.Services
     // reading size), Label, Chip, Caption, Small (the eyebrow's size, never in caps), Tab (the bars' fixed kind-word size), Eyebrow,
     // Stat, Ornament. Type.uss gives each its size token, weight and ink; the display roles take the theme's display face through the
     // generated sheet (the theme's display selectors); every size but Tab follows the text step. Options (AT-146): Weight (the role's, bold or regular), Italic, Ellipsis (one line, cut with an
-    // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate). USS has no text-transform: an eyebrow in caps
+    // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate; picture: that ink with the text halo, words
+    // straight on a picture, U-CL A5 defect 17). USS has no text-transform: an eyebrow in caps
     // (Premium's eyebrow option, --type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
     // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong marks a piece of words inside a line (rich text).
     // LeadRule (U-CL A5, D-14): a short accent rule before the words, the words in the accent's ink and bold (a section's overline,
@@ -24,7 +25,7 @@ namespace TileStories.Services
         public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
         public static readonly string[] Aligns = { "", "start", "center", "end" };
-        public static readonly string[] Ons = { "", "scrim" };
+        public static readonly string[] Ons = { "", "scrim", "picture" };
         private static readonly CustomStyleProperty<float> CapsProperty = new("--type-caps");
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush";
@@ -198,9 +199,18 @@ namespace TileStories.Services
             Show();
         }
 
-        // `words` (already escaped) with each ● in `hex` (RRGGBB); null hex: the words' own ink
+        // `words` (already escaped) with each ● in `hex` (RRGGBB); null hex: the words' own ink. The ● is drawn the wall dot's size
+        // (TsStatusDot's wall xs, --ts-space-3; U-CL A5 defect 1), whatever the words' size: the glyph's font size is that size over
+        // the glyph's ink share, lowered so its middle stays on the words' middle
         public static string DotMarkup(string words, string hex) =>
-            hex == null || words == null ? words : words.Replace(WallDotGlyph.ToString(), "<color=#" + hex + ">" + WallDotGlyph + "</color>");
+            hex == null || words == null ? words : words.Replace(WallDotGlyph.ToString(),
+                "<color=#" + hex + "><size=" + DotFontPixels().ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "px><voffset=-0.12em>"
+                + WallDotGlyph + "</voffset></size></color>");
+
+        // The ● glyph's ink is about this share of its font size (Atkinson Hyperlegible Next and Fredoka alike): shape, not look
+        private const float DotInk = 0.54f;
+
+        private static float DotFontPixels() => KitTheme.Number("--ts-space-3") / DotInk;
 
         // Writing the label's text writes its words (so a caps look keeps them)
         public override string text

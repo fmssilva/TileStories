@@ -385,7 +385,7 @@ namespace TileStories.Tests
 
         // U-CL A5: the item pages' pixel gate for the --md-* move (value-equal): the seven screens x 4 looks, twice before and twice after
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_A5Item([Values("before", "before2", "after", "after2")] string run,
+        public IEnumerator Prints_A5Item([Values("before", "before2", "after", "after2", "p3a")] string run,
             [Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
         {
             var parts = pair.Split('_');

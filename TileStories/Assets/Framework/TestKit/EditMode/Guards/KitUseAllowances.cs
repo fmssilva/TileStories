@@ -186,6 +186,14 @@ namespace TileStories.Editor.Tests
             {
                 ["TickMs"] = "behaviour: the band's clock tick",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs"] = new()
+            {
+                ["ReachFrames"] = "behaviour: the frames a glide waits for the scroll's room to be laid out (U-CL A5)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = new()
+            {
+                ["DotInk"] = "shape: the ● glyph's ink share of its font size (the wall dot drawn at --ts-space-3, U-CL A5)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsSkeleton.cs"] = new()
             {
                 ["DefaultRows"] = "behaviour: a skeleton's default row count",

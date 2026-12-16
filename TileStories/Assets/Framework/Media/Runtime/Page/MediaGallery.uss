@@ -130,7 +130,6 @@
 }
 
 .md-gallery__soon {
-    align-items: center;
     padding: var(--ts-space-6) var(--ts-space-4);
 }
 
@@ -157,10 +156,12 @@
 }
 
 /* the pinch (MD-133/323): the density dots over the grid's top while the fingers move (lit = the columns), the grid fading in at its
-   new density over --ts-duration-fade (Reduce Motion: a cut) */
+   new density over --ts-duration-fade (Reduce Motion: a cut); MediaGalleryPage sets top at the grid's (U-CL A5 defect 8), the room
+   above the dots is their margin */
 .md-gallery__density {
     position: absolute;
     top: var(--ts-space-6);
+    margin-top: var(--ts-space-3);
     align-self: center;
 }
 

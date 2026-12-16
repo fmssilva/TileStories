@@ -191,7 +191,7 @@
 .ts-pointmarker__path > .ts-icon { margin-right: 0; margin-left: var(--ts-space-2); }
 
 /* ----- States > Empty, Coming soon (MD-489): the illustration's slot, the gold pill, the title, one line, the ways on ----- */
-.ts-empty { align-items: stretch; }
+.ts-empty { align-self: stretch; align-items: stretch; }
 .ts-empty__illustration { align-self: center; }
 .ts-empty__pill { margin-bottom: var(--ts-space-3); }
 .ts-empty__title { margin: 0 0 var(--ts-space-2) 0; padding: 0; white-space: normal; }

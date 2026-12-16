@@ -29,6 +29,9 @@ namespace TileStories.DevTools
             dock.Add(panel);
             var picture = new TsMediaFrame(backdrop) { name = "demo-picture" };
             picture.AddToClassList(Block + "__picture");
+            picture.AddToClassList(Measured + "-picture");
+            // - U-CL A5 study (defect 9): the veil over the dock's picture, as the gallery's over the grid under its open panel
+            if (Opt(study, "veil", "off") == "on") picture.Add(new TsVeil { name = "demo-veil" });
             dock.Add(picture);
             var hint = El(Block + "__hint");
             var ring = new TsDemoRing { name = "demo-hint" };
@@ -69,9 +72,12 @@ namespace TileStories.DevTools
             text.AddToClassList(Block + "__panel");
             var chevron = new TsChevron(TsChevron.Down, TsChevron.Primary) { name = "demo-item-chevron" };
             chevron.AddToClassList(Block + "__corner");
-            text.Add(new TsText("1662" + Dot + "A print", "eyebrow"));
-            text.Add(new TsText("The royal procession crosses the square", "title"));
-            text.Add(new TsText("The twin-tower church closes the square on the left.", "body"));
+            // - the head (eyebrow, title) keeps the corner chevron's room: the title wraps before it (md-12; U-CL A5 defect 21)
+            var head = El(Block + "__head");
+            head.Add(new TsText("1662" + Dot + "A print", "eyebrow"));
+            head.Add(Marked(new TsText("The royal procession crosses the square", "title")));
+            text.Add(head);
+            text.Add(Marked(new TsText("The twin-tower church closes the square on the left.", "body")));
             var nested = new TsPanel("raised") { Nested = true, name = "demo-item-row" };
             nested.Add(new TsListRow("Lights on at dusk", "0:20" + Dot + "loops") { Picture = backdrop, Trailing = new TsIconButton("animate", "glass", "m") });
             text.Add(nested);
@@ -114,7 +120,8 @@ namespace TileStories.DevTools
                 if (frame != null) frame.CometAt = 0.32f;
             }
             body.Add(panel);
-            body.Add(new TsText("See it as", "eyebrow"));
+            // - the eyebrow sits straight on the camera's picture: the kit's on-picture words (U-CL A5 defect 17); plain: the page's ink
+            body.Add(new TsText("See it as", "eyebrow") { On = study != null && study.Plain ? "" : "picture" });
             var chips = new TsChipRow(false) { name = "demo-chips" };
             chips.Add(new TsChip("Everything", "filter", true));
             chips.Add(new TsChip("Architecture"));
@@ -205,11 +212,101 @@ namespace TileStories.DevTools
             bar.RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 bool glass = look != "today" || !bar.Playful;
-                bar.Show(new TsNavBar.Look { Fill = glass ? TsNavBar.FillGlass : TsNavBar.FillSolid, Indicator = TsNavBar.IndicatorRaised }, items);
+                string fill = look.StartsWith(ClearStudy) ? ClearStudyFill(look) : glass ? TsNavBar.FillGlass : TsNavBar.FillSolid;
+                bar.Show(new TsNavBar.Look { Fill = fill, Indicator = TsNavBar.IndicatorRaised }, items);
                 bar.Highlight(lit);
+                if (look.StartsWith(ClearStudy)) ClearStudyLook(bar, look, study);
             });
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen + (chosen >= 0 ? 1 : 0) && chosen >= 0) bar.Choose(chosen + 1); });
             return El("cg-navbar " + Block + "__nav", bar);
+        }
+
+        // U-CL A5 study (AT-197, the Playful clear bar over a picture), not a shipped look: "clear-scrim" = the clear bar with no face, its
+        // words and icons in on-scrim with their halo, over a navy ramp in --ts-chrome-glass-hero (opaque) drawn edge to edge from
+        // 1.6 bars above the bar (clear) down to the screen's foot (strong; the study's "ramp" = the alphas at half way, at the bar's
+        // top and at the foot); "clear-frost" = the bar's hand pill in --ts-navbar-glass at the study's "frost" alpha (light, dark),
+        // its words the bar's ink; "clear-solid" = the solid bar (--ts-bar, the bar's ink). The labels' boxes go to the log (Measure)
+        private const string ClearStudy = "clear-";
+
+        private static string ClearStudyFill(string look) =>
+            look == "clear-solid" ? TsNavBar.FillSolid : look == "clear-frost" ? TsNavBar.FillGlass : TsNavBar.FillClear;
+
+        private static void ClearStudyLook(TsNavBar bar, string look, ComponentGalleryStudy.State study)
+        {
+            if (!ThemeController.TryResolverFor(bar, out var theme)) return;
+            bool dark = ThemeController.IsDark(bar);
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            VisualElement stage = bar;
+            while (stage.parent != null && !stage.ClassListContains(Block)) stage = stage.parent;
+            if (look == "clear-frost" && theme.TryColour("--ts-navbar-glass", out var face))
+            {
+                string[] frost = Opt(study, "frost", "0.72 0.72").Split(' ');
+                face.a = float.Parse(frost[dark && frost.Length > 1 ? 1 : 0], inv);
+                bar.Frame.FaceOverride = face;
+            }
+            if (look != "clear-scrim") return;
+            bar.Halo = true;
+            bar.SetOverHero(true);
+            bar.Frame.style.display = DisplayStyle.None;
+            if (!theme.TryColour("--ts-chrome-glass-hero", out var ink)) return;
+            ink.a = 1f;
+            string[] ramp = Opt(study, "ramp", "0.35 0.82 0.94").Split(' ');
+            var painter = new TileStories.LookKit.FadePainter(new TileStories.LookKit.FadeOptions(new List<TileStories.LookKit.FadeStop>()));
+            var scrim = new VisualElement { name = "demo-nav-scrim", pickingMode = PickingMode.Ignore };
+            scrim.AddManipulator(painter);
+            scrim.style.position = Position.Absolute;
+            scrim.style.left = scrim.style.right = scrim.style.bottom = 0f;
+            // - on the stage, over the camera's picture and under the page (the screen's foot clips what leaves it)
+            stage.Insert(Mathf.Min(1, stage.childCount), scrim);
+            float Rise() => 1.6f * bar.BarHeight;
+            scrim.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                float top = Mathf.Clamp01(Rise() / Mathf.Max(1f, e.newRect.height));
+                painter.Options = new TileStories.LookKit.FadeOptions(TsFade.Stops(string.Format(inv, "0 0, {0} {1}, {2} {3}, 1 {4}",
+                    top * 0.5f, ramp[0], top, ramp[1], ramp[2]), ink, e.newRect.height));
+            });
+            bar.RegisterCallback<GeometryChangedEvent>(_ => scrim.style.height = Rise() + bar.BarHeight + bar.resolvedStyle.marginBottom);
+        }
+
+        // U-CL A5 study: the words a contrast measure reads (the nav bar's labels, the chips' words, the texts marked Measured) and the
+        // veiled pictures, each its box on the stage (pt) and its ink, logged once laid out ([U-CL A5] measure ...; read by the sheet's
+        // script against the print)
+        public const string Measured = "cg-measured";
+
+        private static void Measure(VisualElement stage, string variant)
+        {
+            IVisualElementScheduledItem pending = null;
+            stage.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                pending?.Pause();
+                pending = stage.schedule.Execute(() =>
+                {
+                    var inv = System.Globalization.CultureInfo.InvariantCulture;
+                    var o = stage.worldBound;
+                    var parts = new List<string>();
+                    void Add(VisualElement e, string what, string ink)
+                    {
+                        var r = e.worldBound;
+                        if (e.panel == null || r.width < 1f || e.resolvedStyle.display == DisplayStyle.None) return;
+                        parts.Add(string.Format(inv, "{0}|{1}|{2:0.#}|{3:0.#}|{4:0.#}|{5:0.#}|{6}", what, (e as TextElement)?.text?.Replace("|", "/").Replace(";", ",") ?? e.name,
+                            r.x - o.x, r.y - o.y, r.width, r.height, ink));
+                    }
+                    string Ink(VisualElement e) => "#" + ColorUtility.ToHtmlStringRGB(e.resolvedStyle.color);
+                    stage.Query<TextElement>(className: TsNavBar.Block + "__label").ForEach(l => Add(l, "nav", Ink(l)));
+                    stage.Query<TextElement>(className: "ts-chip__words").ForEach(l => Add(l, "chip", Ink(l)));
+                    stage.Query<TextElement>(className: Measured).ForEach(l => Add(l, "text", Ink(l)));
+                    stage.Query<VisualElement>(className: Measured + "-picture").ForEach(p => Add(p, "picture", "none"));
+                    Debug.Log(string.Format(inv, "[U-CL A5] measure {0} {1} {2} {3} stage {4:0.#}x{5:0.#} :: {6}", variant, stage.name,
+                        ThemeController.IsPlayful(stage) ? "playful" : "premium", ThemeController.IsDark(stage) ? "dark" : "light", o.width, o.height,
+                        string.Join(";", parts)));
+                }).StartingIn(200);
+            });
+        }
+
+        private static TsText Marked(TsText words)
+        {
+            words.AddToClassList(Measured);
+            return words;
         }
 
         private static string Opt(ComponentGalleryStudy.State study, string key, string fallback) => study != null ? study.Opt(key, fallback) : fallback;
@@ -219,6 +316,7 @@ namespace TileStories.DevTools
         {
             var stage = El(Block);
             stage.name = name;
+            if (study?.Current != null) Measure(stage, study.Current.Family + study.Current.Key);
             if (study == null || !study.Plain)
             {
                 var pic = El("cg-pic");

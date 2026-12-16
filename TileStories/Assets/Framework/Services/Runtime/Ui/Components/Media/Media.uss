@@ -183,6 +183,15 @@
     margin-left: var(--ts-space-3);
 }
 
+/* an audio with no cover: no slot, its words from the row's own padding (U-CL A5 defect 4) */
+.ts-media-tile--wide.ts-media-tile--no-picture > .ts-media-tile__picture {
+    display: none;
+}
+
+.ts-media-tile--wide.ts-media-tile--no-picture > .ts-media-tile__wide {
+    margin-left: var(--ts-space-2);
+}
+
 .ts-media-tile__wide-words {
     flex-grow: 1;
     flex-shrink: 1;

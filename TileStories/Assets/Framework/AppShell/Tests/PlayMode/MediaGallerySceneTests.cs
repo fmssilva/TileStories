@@ -727,6 +727,20 @@ namespace TileStories.Tests
             }
         }
 
+        // U-CL A5 (defect 2): where the now line sits against the now lane's box (pt on the screen) and the scroll's numbers
+        private string NowLineMeasure()
+        {
+            var tl = Page.Timeline.Timeline;
+            if (tl.Now < 0 || tl.Now >= tl.LaneList.Count) return "no now lane";
+            var box = tl.LaneList[tl.Now].Box;
+            var view = Page.Scroll.contentViewport.worldBound;
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "line y {0:0.#}, now box top {1:0.#} (pad {2:0.#}, card top {3:0.#}), scroll {4:0.#} of {5:0.#}, lead {6:0.#}, viewport {7:0.#}..{8:0.#}, content {9:0.#}, pad bottom {10:0.#}",
+                tl.NowLine.worldBound.center.y, box.worldBound.y, box.resolvedStyle.paddingTop, tl.LaneList[tl.Now].Card.worldBound.y,
+                Page.Scroll.scrollOffset.y, Page.Scroll.verticalScroller.highValue, tl.Lead.layout.height, view.yMin, view.yMax,
+                Page.Scroll.contentContainer.layout.height, tl.resolvedStyle.paddingBottom);
+        }
+
         // The dock held at `pt` for a print (the rest's own height comes from a release; a print holds it where md-02/md-28 stand)
         private IEnumerator HoldAt(float pt)
         {
@@ -924,7 +938,7 @@ namespace TileStories.Tests
         // moment, md-11 Timeline, the bar pinned on scroll, Over with its veil, the pinch's dots; the dock at 440 / 300 / 260 (md-02/10/28),
         // the low dock with a filter (MD-702) and the Timeline in the dock
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_A5Gallery([Values("before", "after")] string run, [Values("pl", "pd", "yl", "yd")] string look)
+        public IEnumerator Prints_A5Gallery([Values("before", "after", "p3a")] string run, [Values("pl", "pd", "yl", "yd")] string look)
         {
             string folder = "U-CL/a5/gal_" + run;
             using (new CardTestInput.FixedGameViewSize(390, 844))
@@ -950,6 +964,19 @@ namespace TileStories.Tests
                 yield return Tap(Page.Views.Items[1]);
                 yield return CardTestInput.Settle(0.8f);
                 yield return Print("04_timeline_" + look, folder);
+                Debug.Log("[U-CL A5] now line " + look + ": " + NowLineMeasure());
+                // - Coming soon (the Timeline with no lanes: a kind with fewer than GalleryFilterRule.TimelineMin dated media), forced
+                string soonKind = null;
+                foreach (string kind in Page.Filters.KindKeys.Where(k => k != "").ToList())
+                {
+                    Media.Filter(new GalleryFilter { Kind = kind }, Clock.Rule, System.DateTime.Now.Year);
+                    yield return CardTestInput.Settle(0.4f);
+                    if (Page.Soon.resolvedStyle.display == DisplayStyle.Flex) { soonKind = kind; break; }
+                }
+                Debug.Log("[U-CL A5] Coming soon " + look + ": kind " + (soonKind ?? "none (no kind lacks a Timeline)"));
+                if (soonKind != null) yield return Print("11_timeline_soon_" + look, folder);
+                Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                yield return CardTestInput.Settle(0.4f);
                 yield return Tap(Page.Views.Items[0]);
                 yield return CardTestInput.Settle(0.4f);
                 Page.Scroll.scrollOffset = new Vector2(0f, 400f);
@@ -975,10 +1002,16 @@ namespace TileStories.Tests
                     yield return HoldAt(pt);
                     yield return Print("08_dock_" + pt + "_" + look, folder);
                 }
+                // - the low stop as a visitor leaves it (a real finger to 260, lifted: the dock draws down to its one row, MD-700)
+                yield return HandleTo(260f);
+                yield return Lift();
+                yield return CardTestInput.Settle(0.8f);
+                yield return Print("12_dock_low_released_" + look, folder);
                 yield return HoldAt(440f);
                 yield return Tap(Page.Views.Items[1]);
                 yield return CardTestInput.Settle(0.6f);
                 yield return Print("09_dock_timeline_" + look, folder);
+                Debug.Log("[U-CL A5] now line dock " + look + ": " + NowLineMeasure());
                 yield return Tap(Page.Views.Items[0]);
                 Media.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, Clock.Rule, System.DateTime.Now.Year);
                 yield return HoldAt(260f);

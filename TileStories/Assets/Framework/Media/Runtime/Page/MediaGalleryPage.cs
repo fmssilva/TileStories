@@ -359,6 +359,11 @@ namespace TileStories.Media
         {
             Density.style.display = DisplayStyle.Flex;
             Density.At = columns - 1;
+            // - over the grid's pictures, under the controls (U-CL A5 defect 8: an overlay never cuts a neighbour's line): the grid's top,
+            //   or the viewport's when the grid has scrolled under it (the dots' own room above them: the sheet's margin)
+            if (Grid.panel == null || float.IsNaN(Grid.worldBound.y)) return;
+            float top = Mathf.Max(Grid.worldBound.y, Scroll.contentViewport.worldBound.y) - Root.worldBound.y;
+            Density.style.top = top;
         }
 
         // The pinch's columns: pinned for the session, the grid drawn again and faded in; the dots go DensityShownMs later

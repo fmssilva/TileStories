@@ -329,6 +329,32 @@ namespace TileStories.DevTools
 
             V("f16", "a", "No comet", "guide", PlayfulLooks, "camera", None, ("comet", "off")),
             V("f16", "b", "Comet on the hand line", "guide", PlayfulLooks, "camera", None, ("comet", "hand")),
+
+            // U-CL A5 (AT-197): the Playful clear nav bar over a picture (ComponentGalleryDemoPages.ClearStudyLook)
+            V("f17", "a", "Navy ramp, halo words", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-scrim"), ("ramp", "0.35 0.82 0.94")),
+            V("f17", "b", "Frosted pill (0.72 light, 0.94 dark)", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-frost"), ("frost", "0.72 0.94")),
+            V("f17", "c", "Always solid", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-solid")),
+
+            // U-CL A5 (AT-199): the media frame's arch (TsMediaFrame.ArchRise) on the App tab's Media page
+            V("f18", "a", "Half circle 0.5", "media", AllLooks, "plain", None),
+            V("f18", "b", "Flatter 0.32 (--ts-arch-rise)", "media", AllLooks, "plain", new[] { C("", "", "--ts-media-arch-rise-frame", "0.32") }),
+
+            // U-CL A5 P3a option sheets (the token-value defects; DemoPagesGalleryTests.Prints_A5Options): 9 the veil per mode (over the demo
+            // gallery's dock picture; z = no veil, the reference), 15 Premium dark's panel glass over the camera, 16 Premium dark's nav glass
+            // over the camera, 18 Premium's chosen chip over the camera
+            V("f19", "z", "No veil (reference)", "gallery", AllLooks, "plain", None),
+            V("f19", "a", "Today: light 0.72, dark 0.82", "gallery", AllLooks, "plain", None, ("veil", "on")),
+            V("f19", "b", "Dark 0.92, light 0.72", "gallery", AllLooks, "plain", new[] { C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
+            V("f19", "c", "Dark 0.92, light 0.6", "gallery", AllLooks, "plain", new[] { C("", Light, "--ts-veil-glass", "#FBF8F2@0.6"), C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
+            V("f20", "a", "Panel glass 0.88", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.88") }),
+            V("f20", "b", "Panel glass 0.94", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.94") }),
+            V("f20", "c", "Today 0.78", "item", new[] { 1 }, "camera", None),
+            V("f21", "a", "Nav glass 0.86", "guide", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.86") }),
+            V("f21", "b", "Nav glass 0.94", "guide", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.94") }),
+            V("f21", "c", "Today (--ts-glass-over, 0.65)", "guide", new[] { 1 }, "camera", None),
+            V("f22", "a", "Chosen face opaque tint", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#DCDFE8@1"), C(Glass, Dark, "--ts-result-fill", "#302A22@1") }),
+            V("f22", "b", "Chosen face tint 0.3", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#1E3A8A@0.3"), C(Glass, Dark, "--ts-result-fill", "#F2B544@0.24") }),
+            V("f22", "c", "Today (0.14 / 0.10)", "guide", PremiumLooks, "camera", None),
         };
 
         public static readonly string[] RecommendedKeys = { "f1b", "f2b", "f3b", "f4b", "f5b", "f6b", "f7b", "f8b", "f9b", "f10b", "f11b", "f12c", "f13c", "f14d", "f15b", "f16b" };
@@ -433,6 +459,7 @@ namespace TileStories.DevTools
             "gallery" => ComponentGalleryHarness.Page.DemoGallery,
             "item" => ComponentGalleryHarness.Page.DemoItem,
             "guide" => ComponentGalleryHarness.Page.DemoGuide,
+            "media" => ComponentGalleryHarness.Page.Media,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

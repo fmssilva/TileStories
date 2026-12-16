@@ -1,5 +1,6 @@
 // U-AT5: the four demo pages open in the four looks, over the camera and plain.
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -94,7 +95,7 @@ namespace TileStories.Tests
         // U-CL A5: the demo gallery page (and the other three, for the where-used sheets) in the four looks, over the camera and plain,
         // copied to TestEvidence/U-CL/a5/demo_<run>/
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_A5Demo([Values("before", "after")] string run)
+        public IEnumerator Prints_A5Demo([Values("before", "after", "p3a")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "demo_" + run);
@@ -112,6 +113,23 @@ namespace TileStories.Tests
                 }
             }
             finally { _harness.Study.Plain = false; }
+        }
+
+        // U-CL A5 option sheets: the study's families f17 (AT-197, the Playful clear nav bar over a picture, the guide page) and, P3a, f19-f22
+        // (the token-value defects 9, 15, 16, 18 on the demo pages), each a whole page per look, to TestEvidence/U-CL/a5/opt/. A token cell
+        // is a var() the theme sheet carries: the sheet is written again for each variant, and back to the asset's own at the end
+        // (ThemeUssGenerator.Write, an Editor type: found by name, this assembly does not reference the Editor's)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_A5Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "opt");
+            var plan = new[] { "f17", "f19", "f20", "f21", "f22" }.SelectMany(f => ComponentGalleryStudy.Plan(f)).ToList();
+            Assert.AreEqual(3 + 4 + 3 + 3 + 3, plan.Count, "precondition: f17 a-c, f19 z/a-c, f20-f22 a-c");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            Debug.Log("[U-CL A5] options: " + _harness.Study.Done);
         }
     }
 }

@@ -283,6 +283,8 @@
    the row (SpanKey, md-22); tabs = plain tabs with a line after each */
 .ts-subrow--keys-header .ts-subrow__keys, .ts-subrow--keys-tabs .ts-subrow__keys { justify-content: flex-start; }
 .ts-subrow--keys-header .ts-subrow__key, .ts-subrow--keys-tabs .ts-subrow__key { flex-shrink: 1; flex-basis: 0; justify-content: center; }
+/* header keys (md-22): each at least its words (a word is never cut, U-CL A5 defect 5), its points' share of the rest, a small gap between */
+.ts-subrow--keys-header .ts-subrow__key { flex-shrink: 0; flex-basis: auto; margin-right: var(--ts-space-1); }
 .ts-subrow--keys-tabs .ts-subrow__key { margin: 0; border-width: 0; border-right-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background-color: var(--ts-clear); }
 /* Head (md-22, MD-481): the open filters' panel head: no long line nor chevron, no glass of its own (the panel's); kinds = round discs
    over their words: plain, the chosen ringed in accent with its check (the disc's dot), the CTA lit gold at its own size */

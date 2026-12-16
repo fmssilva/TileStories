@@ -356,6 +356,8 @@
 /* MD-336/392: the unchosen tabs are the plain icon button in Premium dark and both Playful looks */
 .ts-style-glass.ts-mode-dark .ts-ibtn--face-tab, .ts-style-balloons .ts-ibtn--face-tab { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-ibtn--face-tab > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--face-round > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+/* the chosen tab has no disc in Playful (above), so its icon keeps the chosen ink of every look, not the disc's cream (U-CL A5 defect 19) */
+.ts-style-balloons .ts-ibtn--face-tab.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
 .ts-ibtn.ts-ibtn--face-round { background-color: var(--ts-clear); }
 .ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-tonal); }
 .ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); }

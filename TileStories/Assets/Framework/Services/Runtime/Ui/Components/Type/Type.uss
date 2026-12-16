@@ -28,12 +28,15 @@
 .ts-type.ts-type--italic { -unity-font-style: italic; }
 .ts-type.ts-type--italic.ts-type--weight-bold { -unity-font-style: bold-and-italic; }
 .ts-type.ts-type--ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* a section's overline (U-CL A5, D-14; md-01 / md-25): a short accent rule, then the words in the accent's ink and bold */
-.ts-type.ts-type--lead-rule { padding-left: var(--ts-space-6); color: var(--ts-accent-text); -unity-font-style: bold; }
+/* a section's overline (U-CL A5, D-14; md-01 / md-25): a short accent rule, then the words in the accent's ink and bold; its height is the
+   words' line, never less than the rule (the old row's floor: the rule drawn on the text's mesh adds no box of its own) */
+.ts-type.ts-type--lead-rule { padding-left: var(--ts-space-6); min-height: var(--ts-chosen-border); color: var(--ts-accent-text); -unity-font-style: bold; }
 .ts-type.ts-type--align-start { -unity-text-align: middle-left; }
 .ts-type.ts-type--align-center { -unity-text-align: middle-center; }
 .ts-type.ts-type--align-end { -unity-text-align: middle-right; }
 .ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
+/* words straight on a picture (U-CL A5): the on-scrim ink with the text halo (the clear nav bar's, Nav.uss) */
+.ts-type.ts-type--on-picture { color: var(--ts-on-scrim); text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo); -unity-text-outline-width: var(--ts-text-halo-close-width); -unity-text-outline-color: var(--ts-text-halo); }
 
 /* the look's eyebrow: the theme's caps (--ts-eyebrow-caps: Premium caps, Playful sentence case), Premium tracked */
 .ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }

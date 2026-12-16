@@ -139,6 +139,9 @@
 .cg-demo__point { position: absolute; left: 18%; top: 30%; }
 .cg-demo__point--two { left: 74%; top: 18%; }
 .cg-demo__corner { position: absolute; right: var(--ts-space-2); top: var(--ts-space-2); }
+/* the item text panel's head: the corner chevron's room at its right (md-12: the title wraps before the chevron) */
+.cg-demo__panel > .cg-demo__head { margin-bottom: 0; padding-right: var(--ts-icon-button-m); }
+.cg-demo__head > * { margin-bottom: var(--ts-space-2); }
 .cg-demo__guide { padding: var(--ts-space-3); }
 .cg-demo__guide > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
 .cg-demo__filters { padding: var(--ts-space-2); margin-bottom: var(--ts-space-2); flex-shrink: 0; }

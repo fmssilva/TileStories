@@ -22,10 +22,11 @@ namespace TileStories.Services
             Pill = new TsBadge(AppWords.Get("soon_pill").ToUpperInvariant(), "soon") { name = "pill" };
             Pill.AddToClassList(Block + "__pill");
             Add(Pill);
-            Title = new TsText(title, "title") { name = "title" };
+            // - the words start-aligned whatever their host's text alignment (md-17: pill, title and line on one left edge; U-CL A5 defect 10)
+            Title = new TsText(title, "title") { name = "title", Align = "start" };
             Title.AddToClassList(Block + "__title");
             Add(Title);
-            Line = new TsText(line, "body") { name = "line" };
+            Line = new TsText(line, "body") { name = "line", Align = "start" };
             Line.AddToClassList(Block + "__line");
             Add(Line);
             Actions = new VisualElement { name = "actions" };

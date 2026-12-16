@@ -36,6 +36,10 @@
 }
 .ts-switch:checked > .unity-toggle__input { justify-content: flex-end; background-color: var(--ts-accent); }
 .ts-switch:checked .ts-switch__knob { background-color: var(--ts-on-accent); }
+/* Premium dark: the off knob light on the dark track, as light mode's white knob on its beige (U-CL A5 defect 20: the dark surface knob
+   on the dark hair track did not show) */
+.ts-style-glass.ts-mode-dark .ts-switch__knob { background-color: var(--ts-ink-3); }
+.ts-style-glass.ts-mode-dark .ts-switch:checked .ts-switch__knob { background-color: var(--ts-on-accent); }
 .ts-motion-reduced .ts-switch__knob { transition-duration: 0s; }
 .ts-style-balloons .ts-switch > .unity-toggle__input { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch > .unity-toggle__input > .ts-frame {

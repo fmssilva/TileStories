@@ -70,6 +70,8 @@ namespace TileStories.Services
         public void SetPicture(Texture2D picture, Vector2? focus = null)
         {
             Picture.style.backgroundImage = picture != null ? new StyleBackground(picture) : new StyleBackground(StyleKeyword.None);
+            // - no picture: the wide row drops its cover slot (U-CL A5 defect 4: no empty hole before the words)
+            EnableInClassList(Block + "--no-picture", picture == null);
             var f = focus ?? new Vector2(0.5f, 0.5f);
             Picture.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, Length.Percent(Mathf.Clamp01(f.x) * 100f));
             Picture.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top, Length.Percent(Mathf.Clamp01(f.y) * 100f));
@@ -140,6 +142,20 @@ namespace TileStories.Services
             WallDot = new TsStatusDot("wall") { name = "wall-dot" };
             WallDot.AddToClassList(Block + "__wall-dot");
             Add(WallDot);
+            RegisterCallback<GeometryChangedEvent>(_ => PlacePlay());
+            Play.RegisterCallback<GeometryChangedEvent>(_ => PlacePlay());
+        }
+
+        // The video's Play disc in the middle, but never on the chip at the top (U-CL A5 defect 3: nothing covers words): on a short tile
+        // it sits under the chip, as far below it as the chip is from the tile's top, and never past the foot by less than that
+        private void PlacePlay()
+        {
+            if (Play == null || Play.resolvedStyle.display != DisplayStyle.Flex || float.IsNaN(layout.height) || Play.layout.height <= 0f) return;
+            float h = layout.height, half = Play.layout.height * 0.5f, edge = Chip.layout.y;
+            bool chipOnTop = Chip.resolvedStyle.display == DisplayStyle.Flex && !Mark && Chip.layout.height > 0f;
+            float centre = h * 0.5f;
+            if (chipOnTop) centre = Mathf.Min(Mathf.Max(centre, Chip.layout.yMax + edge + half), Mathf.Max(centre, h - edge - half));
+            if (Mathf.Abs(Play.resolvedStyle.top - centre) > 0.5f) Play.style.top = centre;
         }
     }
 }
