@@ -278,7 +278,7 @@ namespace TileStories.Tests
             yield return OutAndLanded();
             Assert.IsTrue(Azu.Hinting, "the first time out: the hand shows the gesture");
             var hand = TsDemoHand.On(Azu);
-            yield return Until(() => hand.PathLabel.text == AppWords.Get(AzuOnCardView.HintWord) && hand.PathLabel.resolvedStyle.opacity > 0.5f, "«Drag me home»");
+            yield return Until(() => hand.PathLabel.text == AppWords.Get(AzuOnCardView.HintWord) && hand.Label.resolvedStyle.opacity > 0.5f, "«Drag me home»");
             Assert.AreEqual(DisplayStyle.None, hand.Veil.resolvedStyle.display, "no veil: the screen stays clear");
             yield return Until(() => !Azu.Hinting, "the hint ends by itself", 4f);
             Assert.IsTrue(DeviceStateStore.Current.TryGet(AzuOnCardView.HintKey, out var v) && v == "1", "kept in the visitor's device state");

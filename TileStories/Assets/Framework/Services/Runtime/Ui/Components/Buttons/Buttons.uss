@@ -196,37 +196,6 @@
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: var(--ts-press-opacity); }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
-/* the status dot (TsStatusDot) on the disc's top trailing corner, its ring the glass's colour; the open state: lifted, the accent's ring */
-.ts-ibtn__dot {
-    position: absolute;
-    top: 0;
-    right: 0;
-    translate: 30% -30%;
-    width: var(--ts-status-dot);
-    height: var(--ts-status-dot);
-    border-top-left-radius: var(--ts-radius-round);
-    border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round);
-    border-bottom-right-radius: var(--ts-radius-round);
-    border-width: var(--ts-focus-width);
-    border-color: var(--ts-dot-ring);
-    overflow: hidden;
-    align-items: center;
-    justify-content: center;
-    transition-property: scale, rotate, opacity;
-    transition-duration: var(--ts-duration-pulse), var(--ts-duration-pulse), var(--ts-duration-fast);
-}
-.ts-ibtn__dot--ok { background-color: var(--ts-dot-ok); }
-.ts-ibtn__dot--gone { background-color: var(--ts-dot-lost); }
-.ts-ibtn__dot--error { background-color: var(--ts-dot-error); }
-.ts-ibtn__dot--look, .ts-ibtn__dot--limited { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-look); }
-.ts-ibtn__dot--off { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-off); }
-.ts-ibtn__dot--chosen { background-color: var(--ts-accent); }
-.ts-ibtn__dot-half { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background-color: var(--ts-dot-look); }
-.ts-ibtn__dot-mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
-.ts-ibtn__dot--ok.ts-ibtn__dot--beat { scale: 1.22 1.22; }
-.ts-ibtn__dot--look.ts-ibtn__dot--beat { rotate: 180deg; }
-.ts-ibtn__dot--gone.ts-ibtn__dot--beat { opacity: var(--ts-gone-dot); }
 /* the App tab's states (AT-25; ButtonStates): Selected = the strong face, CTA = lit gold (TsHalo), a touch bigger and raised */
 .ts-ibtn--strong > .ts-ibtn__disc { background-color: var(--ts-accent); border-color: var(--ts-clear); }
 .ts-ibtn--strong > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
@@ -261,7 +230,7 @@
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-ink); }
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-bg); }
-.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-ibtn__dot > .ts-ibtn__dot-mark { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-status-dot > .ts-status-dot__mark { color: var(--ts-on-accent); }
 /* colour = role (Button colours: Soft or Bold): the Normal face in its role tone; Selected takes the strong tone (ButtonStates) */
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }

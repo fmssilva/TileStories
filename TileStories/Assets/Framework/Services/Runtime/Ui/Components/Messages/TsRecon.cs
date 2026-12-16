@@ -23,6 +23,7 @@ namespace TileStories.Services
         {
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
+            TsBadge.Wear(this, "tag");
             Add(TsParts.Frame());
             var icon = new TsIcon("help") { name = "icon" };
             icon.pickingMode = PickingMode.Ignore;

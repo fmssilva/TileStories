@@ -10,11 +10,6 @@
     left: 15%;
     right: 15%;
     top: 46%;
-    padding: var(--ts-space-2) var(--ts-space-4);
-    border-radius: var(--ts-radius-l);
-    background-color: var(--ts-chrome-glass-hero);
-    color: var(--ts-on-scrim);
-    white-space: normal;
     opacity: 0;
 }
 

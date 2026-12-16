@@ -25,7 +25,7 @@ namespace TileStories.Services
         // Raised when the app's look changed: a host redraws its notices (ApplyLook)
         public static event Action AppLookChanged;
 
-        private readonly VisualElement _disc = new() { name = "status", pickingMode = PickingMode.Ignore };
+        private readonly TsStatusDot _disc = new("notice") { name = "status" };
         private readonly VisualElement _iconBox = new() { name = "icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new() { name = "glyph" };
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
@@ -66,7 +66,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "system"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public string Status { get => _status; set { _status = Array.IndexOf(Statuses, value) >= 0 ? value : "info"; TsParts.Modifier(this, Block, Statuses, _status); } }
+        [UxmlAttribute] public string Status { get => _status; set { _status = Array.IndexOf(Statuses, value) >= 0 ? value : "info"; TsParts.Modifier(this, Block, Statuses, _status); _disc.Tone = _status; } }
 
         // A quieter second line ("" none)
         [UxmlAttribute]

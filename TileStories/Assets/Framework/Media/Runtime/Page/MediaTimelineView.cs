@@ -108,7 +108,7 @@ namespace TileStories.Media
         {
             foreach (var l in Timeline.LaneList) l.Content.Clear();
             if (lane < 0 || lane >= _lanes.Count) return;
-            Timeline.NowTag.text = string.Format(AppWords.Get("md_tl_now"), _lanes[lane].Label);
+            Timeline.NowTag.Words = string.Format(AppWords.Get("md_tl_now"), _lanes[lane].Label);
             _drawTiles?.Invoke(Timeline.LaneList[lane].Content, _lanes[lane].Items);
         }
 

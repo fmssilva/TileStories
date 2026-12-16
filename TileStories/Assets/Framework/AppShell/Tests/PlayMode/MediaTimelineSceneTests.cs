@@ -109,7 +109,7 @@ namespace TileStories.Tests
             Assert.AreEqual(View.Lanes[c1700].Items.Count, open.Content.Query<VisualElement>(className: MediaTileView.Block).ToList().Count, "its records as the gallery's tiles");
             Assert.IsTrue(View.Timeline.LaneList.Where((l, i) => i != c1700).All(l => l.Content.childCount == 0 && l.Content.resolvedStyle.display == DisplayStyle.None),
                 "every other lane is its line");
-            StringAssert.EndsWith(View.Lanes[c1700].Label, View.Timeline.NowTag.text, "the tag names the now lane");
+            StringAssert.EndsWith(View.Lanes[c1700].Label, View.Timeline.NowTag.Words, "the tag names the now lane");
             Assert.AreEqual(0, View.Writes, "opening never writes the clock");
         }
 

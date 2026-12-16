@@ -31,6 +31,7 @@ namespace TileStories.Services
         {
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
+            TsBadge.Wear(this, "round", true);
             TsParts.AddFrameAndRing(this);
             TsParts.Volume(this);
             _dot.AddToClassList(Block + "__dot");

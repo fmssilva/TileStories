@@ -25,8 +25,6 @@ namespace TileStories.Guide
 
         private readonly Func<GuideTourHost> _host;
         private readonly Func<TourSettings> _settings;
-        private readonly Label _elapsed = new() { name = "guide-options-elapsed", pickingMode = PickingMode.Ignore };
-        private readonly Label _length = new() { name = "guide-options-length", pickingMode = PickingMode.Ignore };
         private readonly ScrollView _questions = new(ScrollViewMode.Horizontal) { name = QuestionsName };
         private string _asked = "";
 
@@ -49,16 +47,11 @@ namespace TileStories.Guide
             Words.AddToClassList(Block + "__words");
             Add(Words);
 
-            var time = new VisualElement { name = "guide-options-time", pickingMode = PickingMode.Ignore };
-            time.AddToClassList(Block + "__time");
-            _elapsed.AddToClassList(Block + "__clock");
-            _length.AddToClassList(Block + "__clock");
+            // - the tour's time: the kit's bar with its two clocks (GUIDE-10)
             TimeBar = new TsProgress("bar", 0f) { name = "guide-options-bar" };
-            TimeBar.AddToClassList(Block + "__bar");
-            time.Add(_elapsed);
-            time.Add(TimeBar);
-            time.Add(_length);
-            Add(time);
+            TimeBar.AddToClassList(Block + "__time");
+            TimeBar.Clocks("", "");
+            Add(TimeBar);
 
             var controls = new VisualElement { name = "guide-options-controls" };
             controls.AddToClassList(Block + "__controls");
@@ -141,8 +134,7 @@ namespace TileStories.Guide
             var player = Player;
             double length = player?.Length ?? 0, elapsed = player?.Elapsed ?? 0;
             TimeBar.Value = length > 0 ? (float)(elapsed / length) : 0f;
-            _elapsed.text = Clock(elapsed);
-            _length.text = Clock(length);
+            TimeBar.Clocks(Clock(elapsed), Clock(length));
             float speed = player?.Speed ?? AudioSpeedRule.Normal;
             Speed.Words = SpeedWords(speed);
             Speed.tooltip = AppWords.Get("dock_speed").Replace("{0}", speed.ToString("0.##"));

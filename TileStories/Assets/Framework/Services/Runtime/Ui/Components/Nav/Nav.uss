@@ -206,19 +206,12 @@
 
 /* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */
 .ts-pointer {
-    flex-direction: row;
-    align-items: center;
     flex-shrink: 0;
     min-height: var(--ts-touch-target);
     min-width: var(--ts-touch-target);
     margin: 0;
-    padding: 0 var(--ts-space-2);
     border-width: var(--ts-line-width);
     border-color: var(--ts-app-glass-edge);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-glass-bar);
     transition-property: scale, translate;
     transition-duration: var(--ts-duration-fast);

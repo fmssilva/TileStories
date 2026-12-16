@@ -40,7 +40,7 @@ namespace TileStories.Media
         public VisualElement Wide { get; private set; }
         public TsText WideLine { get; private set; }
         public TsText WideTitle { get; private set; }
-        public VisualElement WallDot { get; private set; }
+        public TsStatusDot WallDot { get; private set; }
         public TileShape TileShape { get; private set; } = TileShape.Square;
 
         public MediaTileView()
@@ -128,7 +128,7 @@ namespace TileStories.Media
             Root.Add(Wide);
             Play.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             play.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
-            WallDot = new VisualElement { name = "wall-dot", pickingMode = PickingMode.Ignore };
+            WallDot = new TsStatusDot("wall") { name = "wall-dot" };
             WallDot.AddToClassList(Block + "__wall-dot");
             Root.Add(WallDot);
         }

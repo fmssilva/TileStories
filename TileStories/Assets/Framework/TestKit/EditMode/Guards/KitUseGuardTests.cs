@@ -115,6 +115,46 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, KitUseGuardSpec.TypeLines(KitUseGuardSpec.TypeOwner, rule), "Type.uss owns type");
         }
 
+        // G-T, sheet side (U-CL K5): a mark's size or colour (a dot, a pill, a badge, a progress or a segment) is a theme token; a sheet
+        // defines none of its own. Today's lines are a ratchet, each with its round
+        private static readonly Dictionary<string, string> MarkTokens = new()
+        {
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-icon-dot"] = "A7",
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-locator-dot"] = "A9",
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot"] = "A4 (the mini plan's dot)",
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot-size"] = "A4 (the mini plan's dot)",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss :: --ts-navbar-pill-inset"] = "K6",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge"] = "K9a",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-radius"] = "K9a",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-icon"] = "K9a",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-shift"] = "K9a",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss :: --ts-dock-progress"] = "K9a",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss :: --ts-timeline-dot"] = "K7",
+        };
+        private static readonly System.Text.RegularExpressions.Regex MarkToken = new(@"(?m)^\s*(--[a-z0-9-]*(?:dot|pill|badge|progress|segment)[a-z0-9-]*)\s*:");
+
+        public static List<string> MarkTokenLines(string path, string text) =>
+            System.Text.RegularExpressions.Regex.Replace(text, @"/\*.*?\*/", "", System.Text.RegularExpressions.RegexOptions.Singleline) is string t
+                ? MarkToken.Matches(t).Cast<System.Text.RegularExpressions.Match>().Select(m => path + " :: " + m.Groups[1].Value).ToList() : new List<string>();
+
+        [Test, Category("Core")]
+        public void NoSheet_DefinesAMarkToken_OutsideTheTheme()
+        {
+            var found = new List<string>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (!p.Contains("/Generated") && !p.Contains("/Tests/")) found.AddRange(MarkTokenLines(p, File.ReadAllText(p)));
+                }
+            Assert.IsTrue(found.Count > 0 || MarkTokens.Count == 0, "precondition: the sheets were read");
+            var fresh = found.Where(f => !MarkTokens.ContainsKey(f)).Distinct().ToList();
+            var stale = MarkTokens.Keys.Where(k => !found.Contains(k)).ToList();
+            Assert.IsEmpty(fresh, "a sheet defines a mark's token (a dot, pill, badge, progress or segment size or colour is a theme token):\n" + string.Join("\n", fresh));
+            Assert.IsEmpty(stale, "fixed: take these lines off the mark-token allow-list:\n" + string.Join("\n", stale));
+            Assert.AreEqual(1, MarkTokenLines("x.uss", ".x {\n    --md-x-dot: 4px;\n    color: var(--ts-dot-size);\n}").Count, "a planted definition is caught, a use is not");
+        }
+
         // G-H, kit side (U-CL D-3): one head part; the old head type and the Panel bar's own title form are gone
         [Test]
         public void TheKit_HasOneHead_TheTopBar()

@@ -18,7 +18,7 @@ namespace TileStories.Services
         private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _check = new("check") { name = "check" };
         private TsIcon _icon;
-        private VisualElement _dot;
+        private TsStatusDot _dot;
         private TsText _value;
         private string _kind = "filter";
         private readonly VisualElement _hit = new() { name = "hit" };
@@ -81,14 +81,16 @@ namespace TileStories.Services
             }
         }
 
-        // A coloured dot before the words (a family's colour token, e.g. --ts-family-stories), "" for none
+        // A family's dot before the words (TsStatusDot family; familyClass "ts-dot--<family>", "" for the accent)
         public void Dot(bool shown, string familyClass = "")
         {
             if (!shown) { _dot?.RemoveFromHierarchy(); _dot = null; return; }
-            if (_dot == null) { _dot = new VisualElement { pickingMode = PickingMode.Ignore }; _dot.AddToClassList(Block + "__dot"); }
-            if (familyClass != "") _dot.AddToClassList(familyClass);
+            if (_dot == null) { _dot = new TsStatusDot("family") { name = "dot" }; _dot.AddToClassList(Block + "__dot"); }
+            _dot.Tone = familyClass.StartsWith(FamilyPrefix) ? familyClass.Substring(FamilyPrefix.Length) : "";
             Insert(IndexOf(_words), _dot);
         }
+
+        public const string FamilyPrefix = "ts-dot--";
 
         // Its value after the words ("1x"), "" for none
         [UxmlAttribute]

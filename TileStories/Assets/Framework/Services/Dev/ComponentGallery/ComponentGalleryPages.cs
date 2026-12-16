@@ -55,6 +55,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.TplList: return ComponentGalleryTemplates.List(backdrop);
                 case ComponentGalleryHarness.Page.TplForm: return ComponentGalleryTemplates.Form(backdrop);
                 case ComponentGalleryHarness.Page.TplAr: return ComponentGalleryTemplates.Ar(backdrop);
+                case ComponentGalleryHarness.Page.Marks: return ComponentGalleryMarks.Build(backdrop);
                 default: return Kit();
             }
         }

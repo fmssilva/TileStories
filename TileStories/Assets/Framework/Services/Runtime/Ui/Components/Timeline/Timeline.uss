@@ -122,13 +122,6 @@
     align-self: flex-start;
     height: var(--ts-timeline-tag);
     margin: 0 0 0 var(--ts-timeline-marker);
-    padding: 0 var(--ts-space-2);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-accent);
-    color: var(--ts-on-accent);
 }
 
 /* ---- events ---- */

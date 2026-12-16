@@ -17,7 +17,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };

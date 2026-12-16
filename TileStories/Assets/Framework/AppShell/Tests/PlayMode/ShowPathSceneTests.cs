@@ -231,7 +231,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, Director.Steps.Count, "sheet stop, fade, link");
             Assert.AreEqual(ShowPathRule.StepKind.Fade, Director.Steps[1].Kind);
             StringAssert.Contains("›", Director.Steps[1].Label, "the path's label");
-            yield return Until(() => Director.Hand != null && Director.Hand.PathLabel.resolvedStyle.opacity > 0.5f, "the label over the veil", 6f);
+            yield return Until(() => Director.Hand != null && Director.Hand.Label.resolvedStyle.opacity > 0.5f, "the label over the veil", 6f);
             yield return UntilEnded();
             float took = Time.realtimeSinceStartup - t0;
             Debug.Log("[U-DC17] long way took " + took.ToString("0.00") + " s: " + string.Join(" | ", Director.Log));
@@ -301,7 +301,7 @@ namespace TileStories.Tests
                         yield return CardTestInput.EffectsDone();
                         yield return Frames(6);
                         Show(TowerPath());
-                        yield return Until(() => Director.Hand != null && Director.Hand.PathLabel.resolvedStyle.opacity > 0.9f, "the fade", 6f);
+                        yield return Until(() => Director.Hand != null && Director.Hand.Label.resolvedStyle.opacity > 0.9f, "the fade", 6f);
                         yield return Print("5_fade" + tag);
                         yield return UntilEnded();
                     }

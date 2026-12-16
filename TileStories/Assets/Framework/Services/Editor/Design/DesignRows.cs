@@ -257,7 +257,11 @@ namespace TileStories.Editor
             ("Notice", string.Join(" . ", TsNotice.Kinds.Select(Name)) + "; " + string.Join(" . ", TsNotice.Statuses.Select(Name))),
             ("Panel", string.Join(" . ", TsPanel.Kinds.Select(Name))),
             ("Choice", string.Join(" . ", TsChoice.Layouts.Select(Name))),
-            ("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks"),
+            ("Progress", string.Join(" . ", TsProgress.Shapes.Select(Name)) + "; thin . listening . clocks"),
+            ("Dots", string.Join(" . ", TsDots.Shapes.Select(Name)) + "; pill . up to . on a picture"),
+            ("Status dot", string.Join(" . ", TsStatusDot.Kinds.Select(Name)) + "; " + string.Join(" . ", TsStatusDot.Statuses.Select(Name)) + "; sizes " + string.Join(" . ", TsStatusDot.Sizes).ToUpperInvariant()),
+            ("Badge", string.Join(" . ", TsBadge.Forms.Select(Name)) + "; pill " + string.Join(" . ", TsBadge.PillShapes.Select(Name)) + " (tight)"),
+            ("Also", "Switch . List row . Text . Tiles loader . Icon: each in the component gallery in the four looks; the marks on its Marks page"),
         };
 
         [EditorRow("app.design-system.ui-components.avatar-button")]

@@ -27,7 +27,7 @@ namespace TileStories.Find
         private readonly TextField _input;
         private readonly TsIconButton _mic;
         private readonly TsIconButton _filters;
-        private readonly VisualElement _listenBar;
+        private readonly TsProgress _listenBar;
         private IVisualElementScheduledItem _pending;
         private bool _dynamic = true;
 
@@ -54,7 +54,8 @@ namespace TileStories.Find
             _filters.name = FiltersName;
             parent.Add(Field);
 
-            _listenBar = new VisualElement { name = "search-listen-bar", tooltip = VoiceActivityIndicatorView.ListenBarLabel };
+            // - the kit's thin line lit whole while the app listens (FIND-8)
+            _listenBar = new TsProgress("bar", 1f) { name = "search-listen-bar", tooltip = VoiceActivityIndicatorView.ListenBarLabel, Listening = true };
             _listenBar.AddToClassList("listen-bar");
             _listenBar.style.display = DisplayStyle.None;
             var below = parent.parent ?? parent;

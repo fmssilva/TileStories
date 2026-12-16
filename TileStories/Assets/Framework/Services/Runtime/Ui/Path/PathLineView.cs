@@ -61,7 +61,10 @@ namespace TileStories.Services
             _toEllipsis = Step();
             _ellipsis = Part("ellipsis");
             _ellipsis.text = PathCrumbFitRule.Ellipsis;
+            // - the pill is no plain part: its padding is the kit pill's (TsBadge.Wear), not the parts' none
+            _ellipsis.RemoveFromClassList(Block + "__part");
             _ellipsis.AddToClassList(Block + "__pill");
+            TsBadge.Wear(_ellipsis, "round", true);
             _toPrevious = Step();
             _previous = Part("previous");
             foreach (var e in new VisualElement[] { _base, _toPlace, _place, _toEllipsis, _ellipsis, _toPrevious, _previous }) Add(e);

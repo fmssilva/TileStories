@@ -37,7 +37,7 @@ namespace TileStories.Services
         private readonly VisualElement _band = new() { name = "band" };
         private readonly VisualElement _track = new() { name = "track", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _names = new() { name = "names", pickingMode = PickingMode.Ignore };
-        private readonly TsText _touched = new("", "small") { UnityBox = true, name = "touched", pickingMode = PickingMode.Ignore, Weight = "bold" };
+        private readonly TsBadge _touched = new("", "tag") { name = "touched" };
         private readonly VisualElement _knob = new() { name = "knob", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _segments = new();
         private readonly List<Label> _captions = new();
@@ -73,7 +73,7 @@ namespace TileStories.Services
         public VisualElement Band => _band;
         public IReadOnlyList<VisualElement> Segments => _segments;
         public IReadOnlyList<Label> Captions => _captions;
-        public Label TouchedName => _touched;
+        public Label TouchedName => _touched.Text;
         public VisualElement Knob => _knob;
         public float Width => float.IsNaN(_band.contentRect.width) ? 0f : _band.contentRect.width;
         public bool NamesShown => _names.style.display != DisplayStyle.None && _captions.Count > 0;
@@ -115,7 +115,7 @@ namespace TileStories.Services
         // The touched segment's name over the bar at x ("" hides it): the names that do not fit show one at a time (MD-343)
         public void ShowTouched(string name, float x)
         {
-            _touched.text = name ?? "";
+            _touched.Words = name ?? "";
             _touched.style.left = x;
             _touched.style.display = string.IsNullOrEmpty(name) ? DisplayStyle.None : DisplayStyle.Flex;
         }
@@ -130,7 +130,7 @@ namespace TileStories.Services
         // The width of `caption` in points as the names row draws it (for SegmentBarRule.NamesFit)
         public float Measure(string caption)
         {
-            var probe = _captions.Count > 0 ? _captions[0] : _touched;
+            var probe = _captions.Count > 0 ? _captions[0] : _touched.Text;
             return probe.MeasureTextSize(caption ?? "", 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
         }
 

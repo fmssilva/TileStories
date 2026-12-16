@@ -29,14 +29,7 @@
 
 /* the pages between: a small grey pill (NB-79), never a target of its own; the press shade = the mockup's grey on every ground
    (surface-2 is the page's own colour in Premium light, the pill vanished) */
-.ts-path__pill {
-    padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-press-shade);
-}
+.ts-path__pill { flex-shrink: 0; margin: 0; color: var(--ts-path-ink); white-space: nowrap; overflow: hidden; background-color: var(--ts-press-shade); }
 
 /* over a picture (the card at Half, NB-97; AT-65: the top bar's dark): a capsule as wide as its words, the words light; the line
    stays a finger's height to the press (PathLineView.ContainsPoint) */
@@ -51,6 +44,7 @@
 }
 
 .ts-path--capsule .ts-path__part,
+.ts-path--capsule .ts-path__pill,
 .ts-path--capsule .ts-path__step {
     color: var(--ts-on-scrim);
 }

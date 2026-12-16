@@ -20,7 +20,7 @@ namespace TileStories.Media
         public TsPanel Root { get; }
         public Image Frame { get; }
         public TsIconButton PlayKey { get; }
-        public VisualElement Progress { get; }
+        public TsProgress Progress { get; }
         public Label Time { get; }
         public TsIconButton CloseKey { get; }
 
@@ -45,11 +45,8 @@ namespace TileStories.Media
             row.Add(PlayKey);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
-            Progress = new VisualElement { name = "progress", pickingMode = PickingMode.Ignore };
-            Progress.AddToClassList(Block + "__progress");
-            var fill = new VisualElement { pickingMode = PickingMode.Ignore };
-            fill.AddToClassList(Block + "__fill");
-            Progress.Add(fill);
+            // - the kit's thin progress line (U-CH M6)
+            Progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
             words.Add(Progress);
             Time = new Label { name = "time", pickingMode = PickingMode.Ignore };
             Time.AddToClassList(Block + "__time");
@@ -100,7 +97,7 @@ namespace TileStories.Media
             Frame.image = _video.HasFrame ? _video.Texture : null;
             PlayKey.Icon = _video.State == CardVideoState.Playing ? "pause" : "play";
             float length = _video.Length;
-            Progress[0].style.width = Length.Percent(length > 0f ? Mathf.Clamp01(_video.Position / length) * 100f : 0f);
+            Progress.Value = length > 0f ? _video.Position / length : 0f;
             Time.text = AudioTimeRule.Format(_video.Position) + " / " + AudioTimeRule.Format(length);
         }
     }

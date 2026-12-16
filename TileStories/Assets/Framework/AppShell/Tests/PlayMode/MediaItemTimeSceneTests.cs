@@ -24,7 +24,8 @@ namespace TileStories.Tests
     [Category("Media")]
     public class MediaItemTimeSceneTests : SearchSceneFixture
     {
-        private const string Folder = "U-MD7b", Place = "painting";
+        private const string Place = "painting";
+        private string Folder = "U-MD7b";
         private static AppScreensHost Screens => Object.FindFirstObjectByType<AppScreensHost>();
         private MediaService Media => MediaService.Of(Session);
         private VisualElement Page => Screens.PagesLayer.Q("md-item");
@@ -398,6 +399,43 @@ namespace TileStories.Tests
                 yield return Print("walk_floating_video");
                 Assert.IsNotNull(FloatingVideo.Current, "Leaving while playing = Floating video leaves the video small at the top right");
                 Assert.IsFalse(Card.Mini.Shown, "and no Mini with it");
+            }
+        }
+
+        // U-CL K5: the audio carousel's dots and the floating video's progress line, 4 looks (before / after sheets)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K5([Values("before", "after")] string run, [Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            _suffix = "_" + Look(parts[0], parts[1]);
+            Folder = "U-CL/k5/" + run;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    yield return Open("m_audio_carousel", Records());
+                    yield return Play();
+                    ItemPage.Playback.Seek(95f);
+                    yield return Seconds(1.5f);
+                    yield return Print("md_audio_carousel");
+                    yield return Close();
+                    var kit = new MediaKitDocument { changes = new MediaKitSettings { item = new MediaItemSettings { leaving = FloatingVideo.Option } } };
+                    Media.UseKit(null, kit);
+                    yield return Open("m_video");
+                    yield return Play();
+                    yield return Seconds(1f);
+                    Media.Close();
+                    AppScreens.Router?.ClosePath();
+                    SelectionEventBus.Clear();
+                    yield return Seconds(0.8f);
+                    yield return Print("md_floating_video");
+                }
+            }
+            finally
+            {
+                Folder = "U-MD7b";
+                _suffix = "";
             }
         }
     }

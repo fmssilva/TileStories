@@ -59,7 +59,7 @@ namespace TileStories.Media
         private VideoPreviewPool _previews;
         private bool _reduceMotion;
         private string _poiId = "";
-        public VisualElement Density { get; }
+        public TsDots Density { get; }
         public const long DensityShownMs = 1000;
         private int _pinchFrom;
         private IVisualElementScheduledItem _densityOff;
@@ -80,7 +80,7 @@ namespace TileStories.Media
         public VisualElement StripHead { get; }
         public TsText StripLead { get; }
         public TsText StripRest { get; }
-        public VisualElement StripDot { get; }
+        public TsStatusDot StripDot { get; }
         public TsIconButton StripFilter { get; }
         public ScrollView Strip { get; }
         public bool FiltersOpen { get; private set; }
@@ -170,7 +170,7 @@ namespace TileStories.Media
             StripHead = new VisualElement { name = "strip-head" };
             StripHead.AddToClassList(Block + "__strip-head");
             StripLead = new TsText("", "label") { name = "strip-lead", pickingMode = PickingMode.Ignore };
-            StripDot = new VisualElement { name = "strip-dot", pickingMode = PickingMode.Ignore };
+            StripDot = new TsStatusDot("wall") { name = "strip-dot", Size = "xs" };
             StripDot.AddToClassList(Block + "__strip-dot");
             StripRest = new TsText("", "label") { name = "strip-rest", pickingMode = PickingMode.Ignore };
             StripFilter = new TsIconButton("sliders", "glass", "m", OpenFromStrip) { name = "strip-filter" };
@@ -189,14 +189,9 @@ namespace TileStories.Media
             Scroll.verticalScroller.valueChanged += _ => { Step(GalleryBarEvent.Scroll); FadeGrid(); };
             Scroll.RegisterCallback<GeometryChangedEvent>(_ => FadeGrid());
             Grid.RegisterCallback<GeometryChangedEvent>(_ => FadeGrid());
-            Density = new VisualElement { name = "density", pickingMode = PickingMode.Ignore };
+            // - the kit's round dots on their glass pill, lit up to the columns (U-CH M4)
+            Density = new TsDots(GridDensityRule.Max, -1, "round") { name = "density", Pill = true, Upto = true };
             Density.AddToClassList(Block + "__density");
-            for (int i = 0; i < GridDensityRule.Max; i++)
-            {
-                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
-                dot.AddToClassList(Block + "__density-dot");
-                Density.Add(dot);
-            }
             Density.style.display = DisplayStyle.None;
             Root.Add(Density);
             Grid.AddManipulator(Pinch);
@@ -412,7 +407,7 @@ namespace TileStories.Media
         private void ShowDensity(int columns)
         {
             Density.style.display = DisplayStyle.Flex;
-            for (int i = 0; i < Density.childCount; i++) Density[i].EnableInClassList(Block + "__density-dot--on", i < columns);
+            Density.At = columns - 1;
         }
 
         // The pinch's columns: pinned for the session, the grid drawn again and faded in; the dots go DensityShownMs later
@@ -630,6 +625,7 @@ namespace TileStories.Media
         {
             var shapes = GalleryTileRule.Shapes(records.Select(MediaKindsRule.KindOf).ToList(), columns, GridLayout.Grid, InDock && !lane);
             bool markOnly = GalleryTileRule.MarkOnly(columns, InDock);
+            string dotSize = !lane && GridDensityRule.MarkOnly(columns) ? "s" : "m";
             foreach (var row in GalleryTileRule.Rows(shapes, columns))
             {
                 var line = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -646,6 +642,7 @@ namespace TileStories.Media
                         line.Add(into);
                     }
                     var tile = Tile(records[i], shapes[i], markOnly);
+                    tile.WallDot.Size = dotSize;
                     if (into.childCount > 0) tile.Root.AddToClassList(Block + "__tile--next");
                     into.Add(tile.Root);
                 }

@@ -29,7 +29,6 @@
     --md-ring-line: 2px;
     --md-wave-w: 160px;
     --md-wave-h: 32px;
-    --md-dot: 6px;
     --md-float-w: 176px;
     --md-float-h: 99px;
     --md-float-top: 112px;
@@ -40,10 +39,6 @@
     --md-wide-cover: 64px;
     /* the dock's layout C (md-28): one row of 74 pt tiles */
     --md-strip-tile: 74px;
-    /* the gold dot of a tile with a place on the wall: 20 pt in a 2 pt light ring, 15 at 4 columns (md-02, ly_dock_300) */
-    --md-wall-dot: 20px;
-    --md-wall-dot-s: 15px;
-    --md-wall-dot-ring: 2px;
 }
 
 /* the stage's tallest picture frame (ItemFrameRule's stage height), read by MediaItemPage */

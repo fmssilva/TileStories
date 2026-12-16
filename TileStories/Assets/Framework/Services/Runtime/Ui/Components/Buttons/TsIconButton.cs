@@ -18,7 +18,7 @@ namespace TileStories.Services
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private TsIcon _icon = new();
-        private readonly TsStatusDot _dot = new() { name = "dot" };
+        private readonly TsStatusDot _dot = new() { name = "dot", Corner = true };
         private TsText _label;
         private string _labelRole = "small", _labelWeight = "bold";
         private string _kind = "glass", _size = "m";

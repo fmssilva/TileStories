@@ -46,7 +46,7 @@ namespace TileStories.Wall
             var badge = new VisualElement { name = "ar-panel-badge", pickingMode = PickingMode.Ignore };
             badge.AddToClassList(HeadClass + "-badge");
             badge.Add(new TsIcon("ar"));
-            badge.Add(new TsStatusDot { Status = p.Dot });
+            badge.Add(new TsStatusDot { Status = p.Dot, Corner = true });
             head.Add(badge);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(HeadClass + "-words");

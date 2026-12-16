@@ -146,3 +146,7 @@
 .cg-demo__hero { padding: var(--ts-space-3); }
 .cg-demo__foot { position: absolute; left: var(--ts-space-3); right: var(--ts-space-3); bottom: var(--ts-space-3); }
 .cg-demo__nav { margin-bottom: 0; }
+/* the Marks page (U-CL K5): room over the time bar for its touched name */
+.cg-marks-bar { padding-top: var(--ts-space-6); }
+/* the Marks page's round dots over a picture (U-CL K5): at the picture's foot */
+.cg-marks-over { position: absolute; bottom: var(--ts-space-3); align-self: center; }

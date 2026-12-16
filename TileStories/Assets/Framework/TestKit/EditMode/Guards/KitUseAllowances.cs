@@ -72,7 +72,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (2, "A14"),
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs"] = (1, "A14"),
                 ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs"] = (1, "A3"),
-                ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideOptionsSheet.cs"] = (2, "A3"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),

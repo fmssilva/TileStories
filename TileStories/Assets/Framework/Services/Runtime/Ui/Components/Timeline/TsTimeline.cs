@@ -90,7 +90,7 @@ namespace TileStories.Services
                 dash.MarkDirtyRepaint();
             });
             NowLine.Add(dash);
-            NowTag = new TsText("", "small") { name = "now-tag", pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
+            NowTag = new TsBadge("", "strong") { name = "now-tag", Tight = true };
             NowTag.AddToClassList(Block + "__now-tag");
             NowLine.Add(NowTag);
             Look = look;
@@ -132,7 +132,7 @@ namespace TileStories.Services
         public ScrollView Track { get; }
         // The dashed now line and its tag: the client lays it over its scroll viewport
         public VisualElement NowLine { get; }
-        public TsText NowTag { get; }
+        public TsBadge NowTag { get; }
         public IReadOnlyList<Lane> LaneList => _lanes;
         public IReadOnlyList<Event> EventList => _events;
         public int Now { get; private set; } = -1;

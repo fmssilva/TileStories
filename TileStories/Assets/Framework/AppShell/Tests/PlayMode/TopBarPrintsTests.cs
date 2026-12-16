@@ -290,5 +290,21 @@ namespace TileStories.Tests
                 yield return Shots();
             }
         }
+
+        // U-CL K5: the path's «…» pill under a page title and in the capsule, 4 looks (before / after sheets)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K5Path([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("before", "after")] string run)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-CL/k5/" + run;
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return PathShots();
+            }
+        }
     }
 }

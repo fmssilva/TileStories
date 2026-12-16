@@ -38,7 +38,7 @@ namespace TileStories.DevTools
             scroll.Add(timeline);
             stage.Add(scroll);
             stage.Add(timeline.NowLine);
-            timeline.NowTag.text = "now" + Dot + Demo[now].label;
+            timeline.NowTag.Words = "now" + Dot + Demo[now].label;
             timeline.Use(scroll);
             return stage;
         }

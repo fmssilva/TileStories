@@ -1,40 +1,85 @@
-// The status dot on an icon button: ok, look, limited, gone, error, off or chosen.
+// The kit's one round mark: a status on a disc's corner, the wall's gold dot, a family's dot, a notice's dot.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The status dot on an icon button's disc (the AR button): colour, shape, mark and motion say the state; chosen (a
-    // Sub-row kind, md-22): the accent with its check.
+    // The kit's one status dot (U-CL K5; Messages.uss paints it). Kind status (the AR button's, ArStatusRule): colour, shape, mark
+    // and motion say the state (ok, look, limited, gone, error, off; chosen, a Sub-row kind md-22: the accent with its check).
+    // Kind wall: the wall's gold mark in the light ring (a media tile's corner, md-02/md-28); Size s on the dense grid, xs inline
+    // in words without the ring (the dock's count line). Kind family: a story family's dot (Tone = the family: a part's chip).
+    // Kind notice: a notice's dot (Tone = info, warn or ok). Corner: on its holder's top trailing corner (a disc, a badge).
     [UxmlElement]
     public partial class TsStatusDot : VisualElement
     {
-        public const string Block = "ts-ibtn__dot";
+        public const string Block = "ts-status-dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
+        public static readonly string[] Kinds = { "status", "wall", "family", "notice" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
+        public static readonly string[] Sizes = { "m", "s", "xs" };
+        public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
+        public static readonly string[] NoticeTones = { "info", "warn", "ok" };
 
         private readonly VisualElement _half = new() { name = "half", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _mark = new() { name = "mark", pickingMode = PickingMode.Ignore };
         private IVisualElementScheduledItem _tick;
-        private string _status = "";
+        private string _status = "", _kind = "status", _size = "m", _tone = "";
         private long _beatMs = -1;
 
         public bool Beating { get; private set; }
 
-        public TsStatusDot()
+        public TsStatusDot() : this("status") { }
+
+        public TsStatusDot(string kind, string tone = "")
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            _half.AddToClassList(Block + "-half");
-            _mark.AddToClassList(Block + "-mark");
+            _half.AddToClassList(Block + "__half");
+            _mark.AddToClassList(Block + "__mark");
             Add(_half);
             Add(_mark);
-            Status = "";
+            Kind = kind;
+            Tone = tone;
+            Size = "m";
             RegisterCallback<CustomStyleResolvedEvent>(_ => Retime());
             RegisterCallback<AttachToPanelEvent>(_ => schedule.Execute(Retime));
             RegisterCallback<DetachFromPanelEvent>(_ => Stop());
         }
+
+        [UxmlAttribute]
+        public string Kind
+        {
+            get => _kind;
+            set
+            {
+                _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "status";
+                TsParts.Modifier(this, Block, Kinds, _kind);
+                Status = _kind == "status" ? _status : "";
+            }
+        }
+
+        // The family (kind family) or the notice's status (kind notice): its colour
+        [UxmlAttribute]
+        public string Tone
+        {
+            get => _tone;
+            set
+            {
+                string[] tones = _kind == "family" ? Families : _kind == "notice" ? NoticeTones : Array.Empty<string>();
+                _tone = Array.IndexOf(tones, value) >= 0 ? value : _kind == "notice" ? "info" : "";
+                foreach (var t in Families) RemoveFromClassList(Block + "--tone-" + t);
+                foreach (var t in NoticeTones) RemoveFromClassList(Block + "--tone-" + t);
+                if (_tone != "") AddToClassList(Block + "--tone-" + _tone);
+            }
+        }
+
+        // m: its kind's size; s: the wall's dot on a dense grid; xs: the wall's dot inline in words, no ring
+        [UxmlAttribute]
+        public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size == "m" ? "" : _size); } }
+
+        // On its holder's top trailing corner (an icon button's disc, the AR panel's badge)
+        [UxmlAttribute] public bool Corner { get => ClassListContains(Block + "--corner"); set => EnableInClassList(Block + "--corner", value); }
 
         [UxmlAttribute]
         public string Status
@@ -42,8 +87,8 @@ namespace TileStories.Services
             get => _status;
             set
             {
-                _status = Array.IndexOf(Statuses, value) >= 0 ? value : "";
-                style.display = _status == "" ? DisplayStyle.None : DisplayStyle.Flex;
+                _status = _kind == "status" && Array.IndexOf(Statuses, value) >= 0 ? value : "";
+                style.display = _kind == "status" && _status == "" ? new StyleEnum<DisplayStyle>(DisplayStyle.None) : new StyleEnum<DisplayStyle>(StyleKeyword.Null);
                 TsParts.Modifier(this, Block, Statuses, _status);
                 _half.style.display = _status == "look" || _status == "limited" ? DisplayStyle.Flex : DisplayStyle.None;
                 _mark.Key = _status == "gone" ? "info" : _status == "error" ? "close" : _status == "chosen" ? "check" : "";

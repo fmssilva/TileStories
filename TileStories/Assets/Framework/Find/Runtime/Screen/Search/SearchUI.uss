@@ -210,8 +210,5 @@
 }
 
 .listen-bar {
-    height: var(--ts-segment-height);
     margin-top: var(--ts-space-1);
-    border-radius: 2px;
-    background-color: var(--accent);
 }

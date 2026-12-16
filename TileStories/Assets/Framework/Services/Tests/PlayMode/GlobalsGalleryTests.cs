@@ -127,5 +127,16 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.TplForm, ComponentGalleryHarness.Page.TplAr }, w => written = w, null, new[] { "phone", "tablet" });
             Debug.Log("[U-CL K4 templates] " + written);
         }
+
+        // U-CL K5: every page that shows a progress line, dots, a status dot or a word pill, phone, 4 looks (before / after sheets)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K5Pages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Marks, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Lists,
+                ComponentGalleryHarness.Page.Media, ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Timeline,
+                ComponentGalleryHarness.Page.Avatar, ComponentGalleryHarness.Page.Fields }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K5] " + written);
+        }
     }
 }

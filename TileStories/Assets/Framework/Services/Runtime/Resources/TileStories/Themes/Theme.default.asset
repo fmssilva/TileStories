@@ -1356,6 +1356,27 @@ MonoBehaviour:
       role: 
       state: 2
       note: 
+    - name: --ts-dot-wall
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: AT-163 the wall's gold dot on a media tile (TsStatusDot wall; was --md-wall-dot)
+    - name: --ts-dot-wall-s
+      value:
+        value: 15
+        unit: 0
+      role: 
+      state: 0
+      note: AT-163 the wall's gold dot on the dense grid (TsStatusDot wall s; was --md-wall-dot-s)
+    - name: --ts-dot-wall-ring
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: AT-163 the wall dot's light ring (TsStatusDot wall; was --md-wall-dot-ring)
     - name: --ts-bubble-max-width
       value:
         value: 85

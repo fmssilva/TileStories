@@ -392,6 +392,10 @@ namespace TileStories.Editor.Tests
             Has("Notice", TsNotice.Kinds.Concat(TsNotice.Statuses));
             Has("Panel", TsPanel.Kinds);
             Has("Choice", TsChoice.Layouts);
+            Has("Progress", TsProgress.Shapes);
+            Has("Dots", TsDots.Shapes);
+            Has("Status dot", TsStatusDot.Kinds.Concat(TsStatusDot.Statuses));
+            Has("Badge", TsBadge.Forms.Concat(TsBadge.PillShapes));
             foreach (string size in TsButton.Sizes) StringAssert.Contains(size.ToUpperInvariant(), lines["Button"], "the button's sizes");
 
             // - the three references: each shows its node's tab on a real input event

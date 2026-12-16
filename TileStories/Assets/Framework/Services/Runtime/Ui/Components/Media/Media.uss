@@ -84,6 +84,6 @@
 .ts-segbar__name { position: absolute; top: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
 .ts-segbar__name--current { color: var(--ts-accent-text); border-top-width: var(--ts-segbar-mark); border-top-color: var(--ts-accent); }
 .ts-segbar__name { -unity-text-align: upper-center; padding-top: var(--ts-space-1); }
-.ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; padding: var(--ts-space-1) var(--ts-space-2); color: var(--ts-ink); border-radius: var(--ts-radius-s); background-color: var(--ts-glass-panel); white-space: nowrap; }
+.ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; }
 .ts-segbar--marks { margin-bottom: 0; }
 .ts-segbar--marks > .ts-segbar__band { height: var(--ts-space-3); }

@@ -45,7 +45,9 @@ namespace TileStories.Services
         public float HandOpacity { get; private set; }
         public bool RippleShown => _rippleAt >= 0f;
         public bool PillShown { get; private set; }
-        public TsText PathLabel { get; }
+        // The path's line on the kit's caption plate (TsBadge caption, U-CL K5); PathLabel = its words
+        public TsBadge Label { get; }
+        public TsText PathLabel => Label.Text;
         public TsVeil Veil { get; }
 
         private Vector2 _trailFrom, _trailTo;
@@ -69,9 +71,10 @@ namespace TileStories.Services
             Veil = new TsVeil { pickingMode = PickingMode.Ignore };
             Veil.AddToClassList(VeilClass);
             Add(Veil);
-            PathLabel = new TsText("", "chip") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
-            PathLabel.AddToClassList(LabelClass);
-            Add(PathLabel);
+            Label = new TsBadge("", "caption") { name = "label" };
+            Label.AddToClassList(LabelClass);
+            Label.Text.Align = "center";
+            Add(Label);
             generateVisualContent += Paint;
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadColours());
         }
@@ -186,7 +189,7 @@ namespace TileStories.Services
         public void Fade(string label, float opacity, bool veil = true)
         {
             PathLabel.text = label ?? "";
-            PathLabel.style.opacity = opacity;
+            Label.style.opacity = opacity;
             Veil.style.opacity = opacity * _veilShare;
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
         }

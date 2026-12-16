@@ -37,9 +37,7 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
-            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__density-dot--on"] = "A5 (after K5 TsDots pill): the density dots become TsDots",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-picture__frame > .ts-media__frame"] = "A4: the picture frame's corners come from TsMediaFrame",
-            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-audio__dot--on"] = "A4: the audio chapter dots become TsDots",
             ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "A5 (caps from TsText.Caps since U-AT2): the accent overline becomes a kit type tone",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
@@ -271,6 +269,115 @@ namespace TileStories.Editor.Tests
             var stray = classes.Where(c => c.StartsWith(TsSurface.Block) || c.StartsWith(TsMaterial.Prefix)).Where(c => !known.Contains(c)).ToList();
             Assert.IsEmpty(stray, "a theme material names a class no surface kind or wear material has:\n" + string.Join("\n", stray));
             Assert.IsFalse(known.Contains(TsMaterial.Prefix + "glass") || known.Contains(TsMaterial.Prefix + "solid--lip"), "the old glass and solid-lip materials are gone");
+        }
+
+        // G-S marks (U-CL K5, D-22): a dot, a pill or a progress line is drawn by the kit's marks only (TsProgress, TsDots, TsStatusDot,
+        // TsBadge and its Wear: Messages.uss). Kept narrow, so a real control is never caught: a dot = a painted square named *dot, or a
+        // round painted square at a dot's size; a pill = a painted pill-radius box with padding named *tag/pill/badge/dots/count/label/stamp;
+        // a line = a painted bar at the progress or segment height (or 2-6 px) named *progress/track/fill. A control (its element a
+        // btn, chip, seg, disc, knob, thumb...; a slider, switch or field anywhere) is never a mark. Today's lines are a ratchet, each with
+        // the round that moves it onto the kit's mark
+        private static readonly Dictionary<string, string> Marks = new()
+        {
+            ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam-view__tag"] = "A1: the camera's tag becomes a TsBadge",
+            ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dots"] = "A1: the entry's dots become TsDots (Pill)",
+            ["dot Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__dot"] = "A1: the entry's dots become TsDots",
+            ["dot Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-facts__dot"] = "A9: the facts' dot becomes a TsStatusDot",
+            ["dot Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-gallery__dot"] = "A10: the card gallery's dots become TsDots round",
+            ["line Assets/Framework/Card/Runtime/Blocks/Play/Play.uss :: .card-collect__track"] = "A11: the collect block's track becomes a TsProgress",
+            ["dot Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss :: .card-locator__dot"] = "A9: the locator's dot becomes a TsStatusDot",
+            ["dot Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-chip__dot"] = "K6: the nav chip's dot becomes TsChip.Dot",
+            ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "K6: the navigation's progress becomes a TsProgress",
+            ["dot Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss :: .card-icon__dot"] = "A7: the card icon's dot becomes a TsStatusDot",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-pointer__dot"] = "K6: the pointer's dot becomes a TsStatusDot",
+            ["line Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__track-line"] = "K7: the Sub-row's track line becomes a TsProgress",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss :: .ts-vrec__dot"] = "K10: the recorder's dot becomes a TsStatusDot",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Timeline/Timeline.uss :: .ts-timeline__dot"] = "K7: the timeline's dots become TsStatusDot",
+            ["dot Assets/Framework/Services/Runtime/Ui/Components/Timeline/Timeline.uss :: .ts-timeline__event--now .ts-timeline__dot"] = "K7: the timeline's dots become TsStatusDot",
+            ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
+        };
+        private static readonly string[] MarkOwners = { "/Components/Messages/Messages.uss" };
+        private static readonly Regex AnyControl = new(@"(slider|switch|field|btn|^unity-)");
+        private static readonly Regex ElementControl = new(@"(chip|seg|disc|knob|thumb|avatar|toggle|check|radio)");
+        private static readonly Regex DotSize = new(@"^var\(--[a-z0-9-]*(dot|space-[123])\)$|^([1-9]|1\d|20)px$");
+        private static readonly Regex DotName = new(@"(^|[_-])dot$");
+        private static readonly Regex PillName = new(@"(tag|pill|badge|dots|count|label|stamp)");
+        private static readonly Regex LineHeight = new(@"^var\(--ts-(progress-height|segment-height)\)$|^[2-6]px$");
+        private static readonly Regex LineName = new(@"(progress|track|fill)");
+        private static readonly Regex ClassName = new(@"\.([a-z0-9_-]+)");
+
+        public static List<string> MarkFindings(string path, string text)
+        {
+            var found = new List<string>();
+            if (MarkOwners.Any(path.EndsWith)) return found;
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                var props = new Dictionary<string, string>();
+                foreach (string d in rule.Substring(open + 1).Split(';').Where(x => x.Contains(':')))
+                    props[d.Substring(0, d.IndexOf(':')).Trim()] = d.Substring(d.IndexOf(':') + 1).Trim();
+                if (!props.ContainsKey("background-color")) continue;
+                string radius = props.TryGetValue("border-top-left-radius", out string r) ? r : props.TryGetValue("border-radius", out r) ? r : "";
+                props.TryGetValue("width", out string w);
+                props.TryGetValue("height", out string h);
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string s = Space.Replace(raw.Trim(), " ");
+                    if (s.Length == 0) continue;
+                    var classes = ClassName.Matches(Compound.Split(s).Last()).Cast<Match>().Select(m => m.Groups[1].Value).ToList();
+                    string Element(string c) => c.Substring(c.LastIndexOf("__") < 0 ? 0 : c.LastIndexOf("__") + 2).Split(new[] { "--" }, System.StringSplitOptions.None)[0];
+                    if (classes.Any(c => AnyControl.IsMatch(c) || ElementControl.IsMatch(Element(c)))) continue;
+                    if (w != null && w == h && (radius == "var(--ts-radius-round)" && DotSize.IsMatch(w) || classes.Any(c => DotName.IsMatch(c))))
+                        found.Add("dot " + path + " :: " + s);
+                    else if (radius == "var(--ts-pill-radius)" && props.Keys.Any(k => k.StartsWith("padding")) && classes.Any(c => PillName.IsMatch(c)))
+                        found.Add("pill " + path + " :: " + s);
+                    else if (h != null && LineHeight.IsMatch(h) && classes.Any(c => LineName.IsMatch(c)))
+                        found.Add("line " + path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        [Test, Category("Core")]
+        public void OnlyTheKitOwners_DrawDotsPillsAndProgressLines()
+        {
+            var found = new List<string>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (!p.Contains("/Generated") && !p.Contains("/Tests/")) found.AddRange(MarkFindings(p, File.ReadAllText(p)));
+                }
+            Assert.IsTrue(found.Count > 0 || Marks.Count == 0, "precondition: the sheets were read");
+            var fresh = found.Where(f => !Marks.ContainsKey(f)).Distinct().ToList();
+            var stale = Marks.Keys.Where(k => !found.Contains(k)).ToList();
+            Assert.IsEmpty(fresh, "a sheet draws its own dot, pill or progress line (use TsStatusDot, TsDots, TsBadge / TsBadge.Wear or TsProgress):\n" + string.Join("\n", fresh));
+            Assert.IsEmpty(stale, "fixed: take these lines off the marks allow-list:\n" + string.Join("\n", stale));
+        }
+
+        [TestCase(".x-y__dot { width: var(--ts-dot-size); height: var(--ts-dot-size); background-color: var(--ts-accent); }", "dot")]
+        [TestCase(".x-y__tag { padding: 4px 8px; border-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }", "pill")]
+        [TestCase(".x-y__progress { height: var(--ts-progress-height); background-color: var(--ts-accent); }", "line")]
+        public void APlantedMark_TurnsTheMarksGuardRed(string line, string kind)
+        {
+            const string path = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
+            string text = File.ReadAllText(path);
+            var after = MarkFindings(path, text + "\n" + line + "\n");
+            Assert.AreEqual(MarkFindings(path, text).Count + 1, after.Count, line);
+            StringAssert.StartsWith(kind + " ", after.Last(), line);
+            Assert.IsEmpty(MarkFindings("Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss", line), "the kit's marks sheet owns it");
+        }
+
+        [Test]
+        public void AControl_StaysGreen_UnderTheMarksGuard()
+        {
+            const string path = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
+            Assert.IsEmpty(MarkFindings(path, ".x-y__knob { width: 20px; height: 20px; border-radius: var(--ts-radius-round); background-color: var(--ts-accent); }\n" +
+                ".x-slider__track { height: 4px; background-color: var(--ts-hair); }\n" +
+                ".x-y__play { padding: 4px 8px; border-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }"), "a knob, a slider's track and a pill-shaped button are controls");
         }
 
         // G-G (U-CL K4, D-6): a page's ground is the page frame's (TsScreen: one --ts-page-ground per form, set in Page.uss). A domain sheet

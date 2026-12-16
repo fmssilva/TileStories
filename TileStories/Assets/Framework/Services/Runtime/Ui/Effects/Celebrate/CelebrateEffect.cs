@@ -74,9 +74,20 @@ namespace TileStories.Services
                     Add(_glow);
                 }
                 bool yes = look == ConfettiRule.ConfettiPop && !still;
-                _words = new TsText(AppWords.Get(yes ? "celebrate_yes" : "celebrate_in_place"), yes ? "title" : "caption") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = yes ? "role" : "bold" };
-                _words.AddToClassList(Block + (yes ? "__stamp" : "__chip"));
-                Add(_words);
+                if (yes)
+                {
+                    _words = new TsText(AppWords.Get("celebrate_yes"), "title") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "role" };
+                    _words.AddToClassList(Block + "__stamp");
+                    Add(_words);
+                }
+                else
+                {
+                    // «In place» on the wall's gold: the kit's badge (TsBadge wall, U-CL K5)
+                    var chip = new TsBadge(AppWords.Get("celebrate_in_place"), "wall") { name = "chip" };
+                    chip.AddToClassList(Block + "__chip");
+                    Add(chip);
+                    _words = chip.Text;
+                }
                 generateVisualContent += Draw;
                 RegisterCallback<CustomStyleResolvedEvent>(_ => ReadColours(host));
                 ReadColours(host);

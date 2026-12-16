@@ -29,6 +29,7 @@ namespace TileStories.Services
         public TsCountdownPill(float seconds)
         {
             AddToClassList(Block);
+            TsBadge.Wear(this, "round");
             _ring.AddToClassList(Block + "__ring");
             _words.AddToClassList(Block + "__words");
             _keep = new TsButton(AppWords.Get("pill_keep_open"), "tonal", "s", () => End(EndReason.KeepOpen)) { name = "keep-open" };

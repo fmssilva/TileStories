@@ -23,7 +23,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 23, // U-AT2: the minimap dot's edge is a token (--ts-minimap-dot-edge)
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 22, // U-AT2: the minimap dot's edge is a token (--ts-minimap-dot-edge); U-CL K5: the listening line is TsProgress
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 10,
@@ -70,7 +70,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // A8
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // A8
             // - the media page's own token sheet (M15): its px are token definitions; A5 moves the blur and the offset to tokens
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 38,
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 34, // U-CL K5: --md-dot, --md-wall-dot* went to the kit
             ["Assets/Framework/Media/Runtime/Page/MediaTileMotion.cs"] = 1, // K7 (M13)
             ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // A4
             ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // A4 (GG4: a local painter)

@@ -24,7 +24,7 @@ namespace TileStories.Media
         public TsVoiceWave Wave { get; private set; }
         public VisualElement Picture { get; private set; }
         public Image Loop { get; private set; }
-        public VisualElement Dots { get; private set; }
+        public TsDots Dots { get; private set; }
         public int Shown { get; private set; } = -1;
 
         private readonly MediaRecord _record;
@@ -70,7 +70,7 @@ namespace TileStories.Media
                 {
                     Shown = index;
                     Picture.style.backgroundImage = _load(AudioPictureRule.PictureAt(_record, time));
-                    for (int i = 0; i < Dots.childCount; i++) Dots[i].EnableInClassList(Block + "__dot--on", i == index);
+                    Dots.At = index;
                 }
             }
             if (Loop != null)
@@ -135,16 +135,10 @@ namespace TileStories.Media
                 Root.Add(Loop);
             }
             if (Kind != AudioPictureRule.Picture.Carousel) return;
-            Dots = new VisualElement { name = "dots", pickingMode = PickingMode.Ignore };
-            Dots.AddToClassList(Block + "__dots");
             int count = 0;
             foreach (var p in _record.picture) if (!string.IsNullOrWhiteSpace(p)) count++;
-            for (int i = 0; i < count; i++)
-            {
-                var dot = new VisualElement { pickingMode = PickingMode.Ignore };
-                dot.AddToClassList(Block + "__dot");
-                Dots.Add(dot);
-            }
+            Dots = new TsDots(count, 0, "round") { name = "dots", OnScrim = true };
+            Dots.AddToClassList(Block + "__dots");
             Root.Add(Dots);
             Shown = -1;
             Show(0f, false, null, false, 0f);

@@ -257,7 +257,7 @@ namespace TileStories.Tests
             Page.Pinch.Spread(0.5f);
             yield return null;
             Assert.AreEqual(DisplayStyle.Flex, Page.Density.resolvedStyle.display, "the dots show while the fingers move");
-            Assert.AreEqual(4, Page.Density.Children().Count(d => d.ClassListContains(MediaGalleryPage.Block + "__density-dot--on")), "4 lit");
+            Assert.AreEqual(4, Page.Density.Children().Count(d => d.ClassListContains(TsDots.Block + "__dot--now")), "4 lit (the kit's dots, U-CH M4)");
             Page.Pinch.End();
             yield return CardTestInput.Settle(0.4f);
             Assert.AreEqual(4, Page.Columns, "the lift sets 4 columns");
@@ -777,6 +777,28 @@ namespace TileStories.Tests
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
             try { File.WriteAllBytes(TestEvidence.PathFor(folder, id + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
+        }
+
+        // U-CL K5: the gallery's marks in the dock over the wall, 4 looks: the tiles' gold dots (300), layout C's strip head with its dot
+        // (260), the pinch's density dots (3 columns)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K5([Values("before", "after")] string run, [Values("pl", "pd", "yl", "yd")] string look)
+        {
+            string folder = "U-CL/k5/" + run;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme(look[0] == 'p' ? "premium" : "playful");
+                ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
+                yield return WithTheMockupKinds(6);
+                yield return OpenInDock();
+                yield return HoldAt(300f);
+                yield return Print("md_dock300_" + look, folder);
+                yield return HoldAt(260f);
+                yield return Print("md_dock260_" + look, folder);
+                yield return HoldAt(440f);
+                Page.SetColumns(3);
+                yield return Print("md_density_" + look, folder);
+            }
         }
 
         // U-MD4c M19 (a study, deleted after the pick): the whole set grouped by the wall's periods, 1755 chosen, Premium light; each

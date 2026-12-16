@@ -27,9 +27,7 @@
 .guide-options .ts-sheet.ts-sheet--half { height: auto; padding-top: var(--ts-space-3); }
 .guide-options__down { position: absolute; top: var(--ts-space-1); right: var(--ts-space-1); }
 .guide-options__words { margin: var(--ts-space-5) 0 var(--ts-space-2) 0; white-space: normal; }
-.guide-options__time { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-2); }
-.guide-options__clock { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: 0; }
-.guide-options__bar { flex-grow: 1; width: auto; margin: 0 var(--ts-space-2) 0 var(--ts-space-2); }
+.guide-options__time { margin-bottom: var(--ts-space-2); }
 .guide-options__controls { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--ts-space-2); }
 .guide-options__questions { flex-shrink: 0; margin-bottom: var(--ts-space-1); }
 .guide-options__questions .unity-scroll-view__content-container { flex-direction: row; padding: var(--ts-space-2) 0 var(--ts-space-2) 0; }

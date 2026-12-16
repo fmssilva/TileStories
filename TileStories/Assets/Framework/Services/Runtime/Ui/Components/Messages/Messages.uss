@@ -19,17 +19,7 @@
 .ts-message__words { color: var(--ts-system-ink); white-space: normal; flex-shrink: 1; padding: 0; margin: 0; }
 .ts-message__sub { color: var(--ts-system-ink-2); white-space: normal; padding: 0; margin: var(--ts-space-1) 0 0 0; }
 .ts-message__sub--none { display: none; }
-.ts-message__status {
-    width: var(--ts-dot-size);
-    height: var(--ts-dot-size);
-    flex-shrink: 0;
-    margin-right: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-round);
-    border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round);
-    border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-system-info);
-}
+.ts-message__status { margin-right: var(--ts-space-3); }
 .ts-message--icon > .ts-message__status { display: none; }
 .ts-message__icon { display: none; flex-shrink: 0; align-items: center; justify-content: center; margin-right: var(--ts-space-3); }
 .ts-message--icon > .ts-message__icon { display: flex; }
@@ -38,10 +28,8 @@
 .ts-message__acts--none { display: none; }
 .ts-message__act { min-height: var(--ts-touch-target); }
 .ts-message--warn { border-left-color: var(--ts-system-warn); }
-.ts-message--warn > .ts-message__status { background-color: var(--ts-system-warn); }
 .ts-message--warn > .ts-message__icon > .ts-icon { color: var(--ts-system-warn); }
 .ts-message--ok { border-left-color: var(--ts-system-ok); }
-.ts-message--ok > .ts-message__status { background-color: var(--ts-system-ok); }
 .ts-message--ok > .ts-message__icon > .ts-icon { color: var(--ts-system-ok); }
 /* a notice's own actions on its inverse plate: the plate's words, bold (never the accent: it fails on the inverse ground) */
 .ts-message--system .ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-message--system .ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
@@ -94,6 +82,7 @@
 .ts-message--toast > .ts-message__icon > .ts-icon { color: var(--ts-ink); }
 .ts-message--toast.ts-message--stack { padding: var(--ts-space-3) var(--ts-space-4); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 
+/* ----- Dots (TsDots, U-CL K5): steps (short bars, the current one long) or round dots; on a glass pill; over a picture ----- */
 .ts-dots { flex-direction: row; align-items: center; }
 .ts-dots__dot {
     width: var(--ts-dot-size);
@@ -103,23 +92,113 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-hair);
+    background-color: var(--ts-progress-track);
 }
 .ts-dots__dot--now { width: var(--ts-space-5); background-color: var(--ts-accent); }
 .ts-dots__count { margin-left: var(--ts-space-2); color: var(--ts-ink-2); }
+.ts-dots--round > .ts-dots__dot {
+    height: var(--ts-dot-size);
+    margin: 0 var(--ts-space-1);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-ink-3);
+}
+.ts-dots--round > .ts-dots__dot--now { width: var(--ts-dot-size); background-color: var(--ts-accent); }
+.ts-dots--on-scrim > .ts-dots__dot { opacity: var(--ts-alpha-faint); background-color: var(--ts-on-scrim); }
+.ts-dots--on-scrim > .ts-dots__dot--now { opacity: 1; background-color: var(--ts-on-scrim); }
+.ts-dots--pill {
+    padding: var(--ts-space-2) var(--ts-space-3);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-glass-panel);
+}
 
-/* ----- Badge and tag: accent, soft, correct (answers only, its check), a count dot, a tag on a picture ----- */
-.ts-badge {
-    flex-direction: row;
+/* ----- Status dot (TsStatusDot, U-CL K5): the kit's one round mark. status: the AR state on a disc's corner, its ring the glass's
+   colour (the open state: lifted, the accent's ring); wall: the wall's gold in the light ring (s: the dense grid; xs: inline in
+   words, no ring); family: a story family's colour; notice: info, warn or ok. Corner: on its holder's top trailing corner ----- */
+.ts-status-dot {
+    flex-shrink: 0;
+    width: var(--ts-dot-size);
+    height: var(--ts-dot-size);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
     align-items: center;
+    justify-content: center;
+}
+.ts-status-dot--corner { position: absolute; top: 0; right: 0; translate: 30% -30%; }
+.ts-status-dot--status {
+    width: var(--ts-status-dot);
+    height: var(--ts-status-dot);
+    border-width: var(--ts-focus-width);
+    border-color: var(--ts-dot-ring);
+    overflow: hidden;
+    transition-property: scale, rotate, opacity;
+    transition-duration: var(--ts-duration-pulse), var(--ts-duration-pulse), var(--ts-duration-fast);
+}
+.ts-status-dot--ok { background-color: var(--ts-dot-ok); }
+.ts-status-dot--gone { background-color: var(--ts-dot-lost); }
+.ts-status-dot--error { background-color: var(--ts-dot-error); }
+.ts-status-dot--look, .ts-status-dot--limited { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-look); }
+.ts-status-dot--off { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-off); }
+.ts-status-dot--chosen { background-color: var(--ts-accent); }
+.ts-status-dot__half { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background-color: var(--ts-dot-look); }
+.ts-status-dot__mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
+.ts-status-dot--ok.ts-status-dot--beat { scale: 1.22 1.22; }
+.ts-status-dot--look.ts-status-dot--beat { rotate: 180deg; }
+.ts-status-dot--gone.ts-status-dot--beat { opacity: var(--ts-gone-dot); }
+.ts-status-dot--wall {
+    width: var(--ts-dot-wall);
+    height: var(--ts-dot-wall);
+    border-width: var(--ts-dot-wall-ring);
+    border-color: var(--ts-dot-ring);
+    background-color: var(--ts-wall-mark);
+}
+.ts-status-dot--wall.ts-status-dot--s { width: var(--ts-dot-wall-s); height: var(--ts-dot-wall-s); }
+.ts-status-dot--wall.ts-status-dot--xs { width: var(--ts-space-3); height: var(--ts-space-3); border-width: 0; }
+.ts-status-dot--family { background-color: var(--ts-accent); }
+.ts-status-dot--tone-stories { background-color: var(--ts-family-stories); }
+.ts-status-dot--tone-media { background-color: var(--ts-family-media); }
+.ts-status-dot--tone-play { background-color: var(--ts-family-play); }
+.ts-status-dot--tone-guides { background-color: var(--ts-family-guides); }
+.ts-status-dot--tone-visit { background-color: var(--ts-family-visit); }
+.ts-status-dot--tone-community { background-color: var(--ts-family-community); }
+.ts-status-dot--tone-info { background-color: var(--ts-system-info); }
+.ts-status-dot--tone-warn { background-color: var(--ts-system-warn); }
+.ts-status-dot--tone-ok { background-color: var(--ts-system-ok); }
+
+/* ----- Pill (TsBadge.Wear, U-CL K5): the kit's one pill geometry, round or tag; tight: no padding above and below. The part that
+   wears it paints its face (a badge here, the recon tag, the countdown, the pointer, the path's pill) ----- */
+.ts-pill { flex-direction: row; align-items: center; padding: var(--ts-space-1) var(--ts-space-2); }
+.ts-pill--round {
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+}
+.ts-pill--tag {
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+}
+.ts-pill--tight { padding-top: 0; padding-bottom: 0; }
+
+/* ----- Badge and tag: accent, soft, correct (answers only, its check), a count dot, a tag on a picture, the wall's gold, strong ----- */
+/* a badge's ends: the chip's radius (UI Toolkit draws a radius past half the height as an ellipse: the pill's 24 on a 26 pt badge) */
+.ts-badge {
     align-self: flex-start;
-    padding: var(--ts-space-1) var(--ts-space-2);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-accent);
     border-top-left-radius: var(--ts-chip-radius);
     border-top-right-radius: var(--ts-chip-radius);
     border-bottom-left-radius: var(--ts-chip-radius);
     border-bottom-right-radius: var(--ts-chip-radius);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-accent);
     background-color: var(--ts-result-fill);
 }
 .ts-badge__words { color: var(--ts-accent-text); padding: 0; margin: 0; white-space: nowrap; }
@@ -137,11 +216,16 @@
 .ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-on-scrim); }
 .ts-badge--icon > .ts-badge__check { display: flex; color: var(--ts-ink); }
 .ts-badge--tag.ts-badge--glass > .ts-badge__check { color: var(--ts-on-scrim); }
-.ts-badge--soon { --ts-badge-soon-face: var(--ts-wall-mark); --ts-badge-soon-wash: var(--ts-tint-wash); border-width: 0; padding: var(--ts-space-1) var(--ts-space-3); }
+.ts-badge--soon { --ts-badge-soon-face: var(--ts-wall-mark); --ts-badge-soon-wash: var(--ts-tint-wash); border-width: 0; }
 .ts-badge--soon > .ts-badge__check { display: flex; color: var(--ts-gold-ink); }
 .ts-badge--soon > .ts-badge__words { color: var(--ts-gold-ink); }
 .ts-badge--caption { align-self: stretch; padding: var(--ts-space-2) var(--ts-space-3); border-width: 0; border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); background-color: var(--ts-chrome-glass-hero); }
 .ts-badge--caption > .ts-badge__words { flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.ts-badge--caption { flex-direction: row; align-items: center; }
+.ts-badge--wall { border-width: 0; background-color: var(--ts-wall-mark); }
+.ts-badge--wall > .ts-badge__words { color: var(--ts-on-wall-mark); }
+.ts-badge--strong { border-width: 0; background-color: var(--ts-accent); }
+.ts-badge--strong > .ts-badge__words { color: var(--ts-on-accent); }
 /* Playful: a badge is a hand pill on its lip, on the face its form gives (a dot and a tag stay flat) */
 .ts-style-balloons .ts-badge--accent, .ts-style-balloons .ts-badge--soft, .ts-style-balloons .ts-badge--correct { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-badge--accent > .ts-frame, .ts-style-balloons .ts-badge--soft > .ts-frame, .ts-style-balloons .ts-badge--correct > .ts-frame {
@@ -156,7 +240,8 @@
 .ts-style-balloons .ts-badge--soft > .ts-frame { --hand-face: var(--ts-surface-2); }
 .ts-style-balloons .ts-badge--correct > .ts-frame { --hand-face: var(--ts-correct-fill); --hand-ink: var(--ts-correct); }
 
-/* ----- Progress: a bar, segments or a ring round an icon; the count in words ----- */
+/* ----- Progress: a bar, segments or a ring round an icon; the count in words or two clocks. One height per shape (U-CL D-22): the bar
+   --ts-progress-height; thin, segments and the ring's line --ts-segment-height; one track colour --ts-progress-track ----- */
 .ts-progress { flex-direction: row; align-items: center; width: 100%; }
 .ts-progress--ring { width: auto; }
 .ts-progress__track {
@@ -193,7 +278,7 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-hair);
+    background-color: var(--ts-progress-track);
 }
 .ts-progress__seg--read { background-color: var(--ts-accent); }
 .ts-progress__seg--on { background-color: var(--ts-ink-2); }
@@ -203,7 +288,7 @@
     width: var(--ts-icon-button-l);
     height: var(--ts-icon-button-l);
     border-width: var(--ts-segment-height);
-    border-color: var(--ts-hair);
+    border-color: var(--ts-progress-track);
     border-top-left-radius: var(--ts-radius-round);
     border-top-right-radius: var(--ts-radius-round);
     border-bottom-left-radius: var(--ts-radius-round);
@@ -213,6 +298,10 @@
 .ts-progress__ring > .ts-icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); color: var(--ts-accent-text); }
 .ts-progress__count { flex-shrink: 0; margin-left: var(--ts-space-3); color: var(--ts-ink-2); padding: 0; }
 .ts-progress__count--none { display: none; }
+/* the two clocks either side of the bar (Clocks: a tour's time gone and its length, GUIDE-10) */
+.ts-progress__clock { flex-shrink: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
+.ts-progress__clock--start { margin-right: var(--ts-space-2); }
+.ts-progress__clock--end { margin-left: var(--ts-space-2); }
 .ts-motion-reduced .ts-progress__fill { transition-duration: 0s; }
 .ts-progress--thin > .ts-progress__track { height: var(--ts-segment-height); }
 .ts-progress--thin .ts-progress__fill {
@@ -229,16 +318,9 @@
     position: absolute;
     left: var(--ts-space-2);
     bottom: var(--ts-space-2);
-    flex-direction: row;
-    align-items: center;
     margin: 0;
-    padding: var(--ts-space-1) var(--ts-space-2);
     border-width: var(--ts-line-width);
     border-color: var(--ts-glass-over-edge);
-    border-top-left-radius: var(--ts-radius-s);
-    border-top-right-radius: var(--ts-radius-s);
-    border-bottom-left-radius: var(--ts-radius-s);
-    border-bottom-right-radius: var(--ts-radius-s);
     background-color: var(--ts-glass-bar);
 }
 .ts-recon > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); color: var(--ts-glass-over-ink); }
@@ -273,16 +355,9 @@
 .ts-style-balloons .ts-recon--kind-imagined > .ts-frame { --hand-face: var(--ts-accent); }
 /* The Countdown pill (MD-241): ring, words, Keep open in one pill; Reduce Motion or Calm: the number only */
 .ts-countdown {
-    flex-direction: row;
-    align-items: center;
     align-self: center;
-    padding: var(--ts-space-1) var(--ts-space-1) var(--ts-space-1) var(--ts-space-2);
     border-width: var(--ts-line-width);
     border-color: var(--ts-control-edge);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
     background-color: var(--ts-sheet-open);
 }
 .ts-countdown__ring { flex-shrink: 0; margin-right: var(--ts-space-2); }

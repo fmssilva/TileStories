@@ -187,23 +187,14 @@ namespace TileStories.Services
             p.lineCap = LineCap.Round;
             if (AvatarBadgeRule.ShowsProgress(_state))
             {
-                Arc(p, c, radius, AvatarBadgeRule.RingRest, WithAlpha(ink, TrackAlpha), 0f, 360f);
-                if (_progress > 0f) Arc(p, c, radius + (w - AvatarBadgeRule.RingRest) * 0.5f, w, accent, -90f, -90f + 360f * _progress);
+                TsProgress.StrokeArc(p, c, radius, AvatarBadgeRule.RingRest, WithAlpha(ink, TrackAlpha), 0f, 360f);
+                if (_progress > 0f) TsProgress.StrokeArc(p, c, radius + (w - AvatarBadgeRule.RingRest) * 0.5f, w, accent, -90f, -90f + 360f * _progress);
             }
             else if (_state == AvatarState.Think)
             {
                 float from = 130f + 360f * _turn;
-                Arc(p, c, radius, AvatarBadgeRule.RingRest, accent, from, from + 360f * AvatarBadgeRule.ThinkArc);
+                TsProgress.StrokeArc(p, c, radius, AvatarBadgeRule.RingRest, accent, from, from + 360f * AvatarBadgeRule.ThinkArc);
             }
-        }
-
-        private static void Arc(Painter2D p, Vector2 c, float radius, float width, Color colour, float from, float to)
-        {
-            p.lineWidth = width;
-            p.strokeColor = colour;
-            p.BeginPath();
-            p.Arc(c, radius, from, to);
-            p.Stroke();
         }
 
         private static void Band(Painter2D p, Vector2 c, float inner, float outer, Color colour)
