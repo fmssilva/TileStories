@@ -17,8 +17,8 @@ namespace TileStories.Services
         // The bands a soft glow is drawn in (a smooth fall-off at a few fills)
         private const int Bands = 7;
         // Playful's rim: a drop-shadow of 1.5 px blur round the part (the board's drop-shadow(0 0 1.5px rim))
-        private const float RimPx = 1.5f;
-        private const float SparkEdgeAlpha = 0.55f;
+        private static float RimPx => KitTheme.Number("--ts-halo-rim");
+        private static float SparkEdgeAlpha => KitTheme.Number("--ts-halo-spark-edge-alpha");
 
         private string _shape = Disc;
 
@@ -48,7 +48,7 @@ namespace TileStories.Services
         private bool _thin;
         public float Strength { get => _strength; set { value = Mathf.Max(0f, value); if (Mathf.Approximately(_strength, value)) return; _strength = value; MarkDirtyRepaint(); } }
         private float _strength = 1f;
-        public const float ThinShare = 0.5f;
+        public static float ThinShare => KitTheme.Number("--ts-halo-thin-share");
 
         public bool Soft { get => _soft; set { if (_soft == value) return; _soft = value; MarkDirtyRepaint(); } }
         private bool _soft;
@@ -74,7 +74,7 @@ namespace TileStories.Services
             Gold = theme.TryColour("--ts-wall-mark", out var g) ? g : Gold;
             Glass = theme.TryNumber(GlassRule.Opacity, out _);
             Dark = theme.TryColour("--ts-ink", out var ink) && ButtonStateRule.Luminance(ink) > 0.5f;
-            Look = GlowRule.Of(Glass, Dark);
+            Look = GlowRule.Of(theme);
             _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
             _edge = theme.TryColour("--ts-outline", out var outline) ? outline : Gold;
             return true;
@@ -124,7 +124,7 @@ namespace TileStories.Services
 
         private void PaintSoft(Painter2D p, Rect r)
         {
-            SoftBlur = ThemeController.TryResolverFor(this, out var theme) && theme.TryText(ChosenBlurRule.Token, out string t) ? ChosenBlurRule.Parse(t) : default;
+            SoftBlur = ThemeController.TryResolverFor(this, out var theme) ? ChosenBlurRule.Of(theme) : default;
             var host = parent;
             if (host == null) return;
             if (BandWidth > 0f)
@@ -219,10 +219,10 @@ namespace TileStories.Services
                 p.LineTo(o + to[i] * k);
                 p.lineCap = LineCap.Round;
                 p.strokeColor = edge;
-                p.lineWidth = 4.6f * k;
+                p.lineWidth = KitTheme.Number("--ts-halo-spark-edge-width") * k;
                 p.Stroke();
                 p.strokeColor = WithAlpha(Gold, 1f);
-                p.lineWidth = 3f * k;
+                p.lineWidth = KitTheme.Number("--ts-halo-spark-width") * k;
                 p.Stroke();
             }
         }

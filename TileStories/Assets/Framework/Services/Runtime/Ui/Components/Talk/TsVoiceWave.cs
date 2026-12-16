@@ -15,11 +15,12 @@ namespace TileStories.Services
         public const string Block = "ts-wave";
         public const int Bars = 9;
         // Each bar's rest share of the height and its own pace (a fixed pattern, so the wave reads as a voice, never a meter)
-        private static readonly float[] Rest = { 0.45f, 0.7f, 0.9f, 0.6f, 1f, 0.75f, 0.55f, 0.85f, 0.5f };
-        private static readonly float[] Pace = { 5.1f, 7.3f, 6.2f, 8.4f, 5.7f, 7.9f, 6.6f, 8.8f, 5.4f };
-        private const float StillShare = 0.28f;
+        // (the theme's --ts-wave-rest-1..9 and --ts-wave-pace-1..9, U-CL K9b)
+        private static readonly string[] Rest = { "--ts-wave-rest-1", "--ts-wave-rest-2", "--ts-wave-rest-3", "--ts-wave-rest-4", "--ts-wave-rest-5", "--ts-wave-rest-6", "--ts-wave-rest-7", "--ts-wave-rest-8", "--ts-wave-rest-9" };
+        private static readonly string[] Pace = { "--ts-wave-pace-1", "--ts-wave-pace-2", "--ts-wave-pace-3", "--ts-wave-pace-4", "--ts-wave-pace-5", "--ts-wave-pace-6", "--ts-wave-pace-7", "--ts-wave-pace-8", "--ts-wave-pace-9" };
+        private static float StillShare => KitTheme.Number("--ts-wave-still-share");
         // A bar's width as a share of its step
-        private const float BarShare = 0.42f;
+        private static float BarShare => KitTheme.Number("--ts-wave-bar-share");
         private const long FrameMs = 60;
         private static readonly CustomStyleProperty<Color> RestInk = new("--wave-rest");
 
@@ -79,8 +80,10 @@ namespace TileStories.Services
         {
             int i = Mathf.Abs(bar) % Bars;
             if (!speaking) return StillShare;
-            if (still) return Rest[i];
-            return Mathf.Lerp(StillShare, 1f, 0.5f + 0.5f * Mathf.Sin(time * Pace[i] + i)) * Rest[i] + (1f - Rest[i]) * StillShare;
+            float rest = KitTheme.Number(Rest[i]);
+            if (still) return rest;
+            float still0 = StillShare;
+            return Mathf.Lerp(still0, 1f, 0.5f + 0.5f * Mathf.Sin(time * KitTheme.Number(Pace[i]) + i)) * rest + (1f - rest) * still0;
         }
 
         // The voice's level now (0..1) on the same pattern: the bars' mean height over their rest, for the Avatar button's ring and face

@@ -16,7 +16,7 @@ namespace TileStories.Services
     {
         public const string Block = "ts-path-list";
         // MD-540: the panel stops this far above the screen's foot, so the veil shows under it
-        public const float BottomRoom = 96f;
+        public static float BottomRoom => KitTheme.Number("--ts-path-bottom-room");
         public const string OpenGroundClass = "ts-path-open";
 
         public TsVeil Veil { get; }

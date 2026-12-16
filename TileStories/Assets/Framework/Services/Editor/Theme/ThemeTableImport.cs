@@ -201,9 +201,57 @@ namespace TileStories.Editor
             "--ts-avatar-icon-ink"
         };
 
+        // U-CL K9b (AT-192/193): the chosen blur's three typed values (were --ts-chosen-blur's text, AT-62) and Playful's glow rim and drops
+        // (were GlowRule's C# table; the Lab writes the other --ts-glow-* rows)
+        public static readonly string[] K9bTokens =
+        {
+            "--ts-chosen-blur-alpha", "--ts-chosen-blur-size", "--ts-chosen-blur-down",
+            "--ts-glow-rim", "--ts-glow-rim-a", "--ts-glow-drop-1", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a",
+            // the kit's own look numbers that were C# constants (AT-198, KIT-17/18, C2-2): the shared set, each note naming its file
+            "--ts-avatar-badge-face-voice", "--ts-avatar-badge-min", "--ts-avatar-badge-out", "--ts-avatar-badge-out-ink", "--ts-avatar-badge-out-star-share",
+            "--ts-avatar-badge-ring-rest", "--ts-avatar-badge-ring-voice", "--ts-avatar-badge-share", "--ts-avatar-badge-think-arc", "--ts-avatar-l",
+            "--ts-avatar-m", "--ts-avatar-paused-face", "--ts-avatar-ring-gap", "--ts-avatar-ripple-far-alpha", "--ts-avatar-ripple-in",
+            "--ts-avatar-ripple-near-alpha", "--ts-avatar-ripple-out", "--ts-avatar-s", "--ts-avatar-track-alpha", "--ts-avatar-voice-halo",
+            "--ts-balloon-band-stroke", "--ts-balloon-halo", "--ts-balloon-tail-deep", "--ts-balloon-tail-stroke", "--ts-balloon-tape-along",
+            "--ts-balloon-tape-h", "--ts-balloon-tape-min-w", "--ts-balloon-tape-pad", "--ts-balloon-tape-tail", "--ts-balloon-tape-tilt-share",
+            "--ts-balloon-tape-wave", "--ts-balloon-tape-words", "--ts-comet-glow-alpha", "--ts-comet-glow-width", "--ts-comet-head-soft",
+            "--ts-comet-tail-share", "--ts-comet-tail-thin", "--ts-demo-hand-edge-share", "--ts-demo-hand-lift", "--ts-demo-hand-opacity",
+            "--ts-demo-hand-pill-bob", "--ts-demo-hand-pill-h", "--ts-demo-hand-pill-high", "--ts-demo-hand-pill-line", "--ts-demo-hand-pill-low",
+            "--ts-demo-hand-pill-w", "--ts-demo-hand-press-scale", "--ts-demo-hand-ring", "--ts-demo-hand-ring-opacity", "--ts-demo-hand-ripple",
+            "--ts-demo-hand-ripple-edge-share", "--ts-demo-hand-ripple-from", "--ts-demo-hand-ripple-line", "--ts-demo-hand-scroll-base-ms",
+            "--ts-demo-hand-scroll-max-ms", "--ts-demo-hand-scroll-min-ms", "--ts-demo-hand-scroll-ms-per-pt", "--ts-demo-hand-trail-share",
+            "--ts-demo-hand-trail-width", "--ts-demo-hand-veil-share", "--ts-duration-avatar-think-turn", "--ts-duration-demo-hand-between",
+            "--ts-duration-demo-hand-drag", "--ts-duration-demo-hand-glide", "--ts-duration-demo-hand-lift", "--ts-duration-demo-hand-off",
+            "--ts-duration-demo-hand-pill-bob", "--ts-duration-demo-hand-press", "--ts-duration-demo-hand-ripple", "--ts-duration-demo-hand-trail",
+            "--ts-duration-demo-hand-up", "--ts-duration-demo-hand-wait", "--ts-duration-illustration-loop", "--ts-duration-light-sweep",
+            "--ts-duration-live-lights", "--ts-duration-live-rest", "--ts-duration-live-think", "--ts-duration-navbar-slide", "--ts-duration-show-bar-breath",
+            "--ts-duration-show-bar-breath-after", "--ts-duration-show-bar-fade", "--ts-duration-show-frame-back", "--ts-duration-show-frame-close-after",
+            "--ts-duration-show-frame-hold", "--ts-duration-show-frame-reduced-fade", "--ts-duration-show-frame-zoom", "--ts-edge-chevron-inset",
+            "--ts-edge-chevron-room-gap", "--ts-edge-glow-along", "--ts-edge-glow-depth", "--ts-edge-mid-depth", "--ts-edge-plate-rim", "--ts-edge-plate-share",
+            "--ts-fade-strip", "--ts-halo-rim", "--ts-halo-spark-edge-alpha", "--ts-halo-spark-edge-width", "--ts-halo-spark-width", "--ts-halo-thin-share",
+            "--ts-hand-dash-off", "--ts-hand-dash-on", "--ts-hand-tail-half-share", "--ts-hand-tall-pill", "--ts-illustration-corner-share",
+            "--ts-illustration-dot-share", "--ts-illustration-line-share", "--ts-light-birth-share", "--ts-light-star", "--ts-live-speak-glow-max",
+            "--ts-live-speak-glow-min", "--ts-live-speak-width-max", "--ts-media-arch-rise-frame", "--ts-navbar-edge-step", "--ts-navbar-hair-width",
+            "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-path-fade-width", "--ts-pointer-even-tilt", "--ts-pointer-odd-tilt", "--ts-readalong-fade-ms",
+            "--ts-readalong-glide-share", "--ts-readalong-head-dark", "--ts-readalong-head-light", "--ts-readalong-newline-share", "--ts-readalong-pad-x",
+            "--ts-readalong-pad-y", "--ts-readalong-sentence-share", "--ts-readalong-sliver", "--ts-readalong-tail", "--ts-readalong-underline",
+            "--ts-recorder-blur", "--ts-recorder-glow-band", "--ts-recorder-glow-loud", "--ts-recorder-glow-quiet", "--ts-recorder-glow-size",
+            "--ts-role-hue-guide", "--ts-role-hue-media", "--ts-role-hue-play", "--ts-role-hue-save", "--ts-role-hue-saved", "--ts-role-hue-story",
+            "--ts-scroll-knob-line", "--ts-scroll-knob-room", "--ts-scroll-roller-h", "--ts-scroll-roller-line", "--ts-show-bar-breath-low", "--ts-show-bar-gap",
+            "--ts-show-bar-inset", "--ts-show-bar-width", "--ts-show-frame-close", "--ts-show-frame-corner-max", "--ts-show-frame-corner-min",
+            "--ts-show-frame-corner-share", "--ts-show-frame-point", "--ts-show-frame-stroke", "--ts-show-frame-under", "--ts-stamp-large-thumbs",
+            "--ts-stamp-small-thumbs", "--ts-state-ink-on-strong-above", "--ts-state-light-lightness", "--ts-state-light-saturation",
+            "--ts-state-strong-lightness", "--ts-state-strong-saturation", "--ts-subrow-cut-floor", "--ts-subrow-mist", "--ts-subrow-mist-peak",
+            "--ts-tile-corner-alpha", "--ts-tile-ground-alpha", "--ts-tile-petal-alpha", "--ts-topbar-fade-hold", "--ts-topbar-fade-knee",
+            "--ts-topbar-fade-knee-alpha", "--ts-wave-bar-share", "--ts-wave-pace-1", "--ts-wave-pace-2", "--ts-wave-pace-3", "--ts-wave-pace-4",
+            "--ts-wave-pace-5", "--ts-wave-pace-6", "--ts-wave-pace-7", "--ts-wave-pace-8", "--ts-wave-pace-9", "--ts-wave-rest-1", "--ts-wave-rest-2",
+            "--ts-wave-rest-3", "--ts-wave-rest-4", "--ts-wave-rest-5", "--ts-wave-rest-6", "--ts-wave-rest-7", "--ts-wave-rest-8", "--ts-wave-rest-9",
+            "--ts-wave-still-share",
+        };
+
         // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume; AT-156 (U-CL K4, D-21): the drawn fade's stop lists, the old veil and ramp sprites sampled); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
-        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-chosen-blur", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" }
-            .Concat(KitTokens).ToHashSet();
+        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" }
+            .Concat(KitTokens).Concat(K9bTokens).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {
@@ -250,6 +298,8 @@ namespace TileStories.Editor
                     ThemeToken<EasingMode> e => e.role + "|" + e.state + "|" + e.value,
                     ThemeToken<FontStyle> s => s.role + "|" + s.state + "|" + s.value,
                     ThemeToken<string> s => s.role + "|" + s.state + "|" + s.value,
+                    ThemeToken<ThemeShadow> s => s.role + "|" + s.state + "|" + ThemeShadowText.Write(s.value),
+                    ThemeToken<ThemeFadeStops> s => s.role + "|" + s.state + "|" + ThemeShadowText.WriteStops(s.value),
                     _ => token.ToString(),
                 };
             }
@@ -271,6 +321,7 @@ namespace TileStories.Editor
                 rows.AddRange(s.fontStyles.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.fontStyles), t.name, t)));
                 rows.AddRange(s.tints.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.tints), t.name, t)));
                 rows.AddRange(s.shadows.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.shadows), t.name, t)));
+                rows.AddRange(s.fadeStops.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.fadeStops), t.name, t)));
                 rows.AddRange(s.gradients.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.gradients), t.name, t)));
             }
             return rows;
@@ -292,7 +343,8 @@ namespace TileStories.Editor
                     case ThemeToken<float> f: Put(s, s.tints, f); break;
                     case ThemeToken<EasingMode> e: Put(s, s.easings, e); break;
                     case ThemeToken<FontStyle> fs: Put(s, s.fontStyles, fs); break;
-                    case ThemeToken<string> t when row.Kind == nameof(s.shadows): Put(s, s.shadows, t); break;
+                    case ThemeToken<ThemeShadow> t: Put(s, s.shadows, t); break;
+                    case ThemeToken<ThemeFadeStops> t: Put(s, s.fadeStops, t); break;
                     case ThemeToken<string> t: Put(s, s.gradients, t); break;
                 }
             }
@@ -305,7 +357,7 @@ namespace TileStories.Editor
             string name = row.name;
             s.colours.RemoveAll(t => t.name == name); s.lengths.RemoveAll(t => t.name == name); s.numbers.RemoveAll(t => t.name == name);
             s.durations.RemoveAll(t => t.name == name); s.easings.RemoveAll(t => t.name == name); s.fontStyles.RemoveAll(t => t.name == name);
-            s.tints.RemoveAll(t => t.name == name); s.shadows.RemoveAll(t => t.name == name); s.gradients.RemoveAll(t => t.name == name);
+            s.tints.RemoveAll(t => t.name == name); s.shadows.RemoveAll(t => t.name == name); s.fadeStops.RemoveAll(t => t.name == name); s.gradients.RemoveAll(t => t.name == name);
             list.Add(row);
         }
 
@@ -439,7 +491,9 @@ namespace TileStories.Editor
                     case TokenKind.Durations: s.durations.Add(Tok(t, r ? 0f : Float(t, t.Value.TrimEnd('s')), role, note)); break;
                     case TokenKind.Easings: s.easings.Add(Tok(t, r ? default : Ease(t), role, note)); break;
                     case TokenKind.Tints: s.tints.Add(Tok(t, r ? 0f : Float(t, t.Value), role, note)); break;
-                    case TokenKind.Shadows: s.shadows.Add(Tok(t, t.Value, "", note)); break;
+                    // - typed (U-CL K9b, D-26): a stop list is a fade's, any other a shadow list; ThemeShadowText writes either back byte for byte
+                    case TokenKind.Shadows when ThemeShadowText.IsStops(t.Value): s.fadeStops.Add(Tok(t, ThemeShadowText.ParseStops(t.Value), "", note)); break;
+                    case TokenKind.Shadows: s.shadows.Add(Tok(t, ThemeShadowText.Parse(t.Value), "", note)); break;
                     case TokenKind.Gradients: s.gradients.Add(Tok(t, t.Value, "", note)); break;
                 }
             }

@@ -52,16 +52,16 @@ namespace TileStories.Services
         public const string LightOff = "off";
 
         // One turn at rest, and while thinking (DC-151, DC-153)
-        public const float RestPeriodS = 9f;
-        public const float ThinkPeriodS = 2.4f;
+        public static float RestPeriodS => KitTheme.Number("--ts-duration-live-rest");
+        public static float ThinkPeriodS => KitTheme.Number("--ts-duration-live-think");
         // The breathing lights' cycle (DC-152)
-        public const float LightsCycleS = 24f;
+        public static float LightsCycleS => KitTheme.Number("--ts-duration-live-lights");
         // The clock that pushes time into the materials (as the card's light: 33 ms)
         public const float ClockFps = 30f;
         // Speaking: the comet's width and the outer glow follow the voice level 0..1 (DC-153), as multiples of the CTA's
-        public const float SpeakWidthMax = 2f;
-        public const float SpeakGlowMin = 0.7f;
-        public const float SpeakGlowMax = 1.6f;
+        public static float SpeakWidthMax => KitTheme.Number("--ts-live-speak-width-max");
+        public static float SpeakGlowMin => KitTheme.Number("--ts-live-speak-glow-min");
+        public static float SpeakGlowMax => KitTheme.Number("--ts-live-speak-glow-max");
 
         // Calm or a Low device: the saving path (U-DC12)
         public static bool Saving(MotionResolved motion, DeviceTier tier) => motion.Calm || tier == DeviceTier.Low;

@@ -7,6 +7,257 @@ namespace TileStories.Editor.Tests
 {
     public static class KitUseAllowances
     {
+        // G-T v2 (U-CL K9b): the kit's numbers that are shape, behaviour or a11y, not look -- kept by name, each with its reason. A kept
+        // name's declaration is never counted; a look number is a theme token (or an option field its client sets), never kept here.
+        public static readonly Dictionary<string, Dictionary<string, string>> KeptNumbers = new()
+        {
+            ["Assets/Framework/Services/LookKit/PathCrumbFitRule.cs"] = new()
+            {
+                ["RootShare"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",
+                ["ShownFrom"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",
+            },
+            ["Assets/Framework/Services/LookKit/Strip.cs"] = new()
+            {
+                ["Rows"] = "shape: the strip motif's raster (rows, period, pitch, cell)",
+                ["Period"] = "shape: the strip motif's raster (rows, period, pitch, cell)",
+                ["Pitch"] = "shape: the strip motif's raster (rows, period, pitch, cell)",
+                ["Cell"] = "shape: the strip motif's raster (rows, period, pitch, cell)",
+                ["CellRadius"] = "shape: the strip motif's raster (rows, period, pitch, cell)",
+                ["Mask"] = "shape: the motif's mask is white (its alpha is the motif; the host tints it)",
+            },
+            ["Assets/Framework/Services/LookKit/TileRow.cs"] = new()
+            {
+                ["Unit"] = "shape: the v6 tile's own unit",
+                ["CornerRadius"] = "shape: the v6 tile's corner",
+                ["DotRadius"] = "shape: the v6 tile's dot",
+                ["Centre"] = "shape: the v6 tile's centre",
+                ["Kappa"] = "shape: a quarter circle's Bezier handle (4/3 (sqrt 2 - 1))",
+                ["UpPetal"] = "shape: the v6 tile's petal points",
+            },
+            ["Assets/Framework/Services/LookKit/Tone.cs"] = new()
+            {
+                ["MaxVertices"] = "shape: the 16-bit index cap",
+            },
+            ["Assets/Framework/Services/LookKit/Wave.cs"] = new()
+            {
+                ["BoxWidth"] = "shape: the wave path's own box",
+                ["BoxHeight"] = "shape: the wave path's own box",
+                ["Start"] = "shape: the wave path's start point",
+                ["Cubics"] = "shape: the wave path's cubic points",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonRule.cs"] = new()
+            {
+                ["CapDeg"] = "shape: the balloon's cap angle",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = new()
+            {
+                ["OutContrast"] = "a11y: the badge's least contrast",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = new()
+            {
+                ["FrameMs"] = "behaviour: the button's clock tick",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = new()
+            {
+                ["Bands"] = "shape: the glow's raster bands",
+                ["ContrastMin"] = "a11y: the plate's least contrast",
+                ["n"] = "shape: the plate's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Fields/FieldLinesRule.cs"] = new()
+            {
+                ["One"] = "behaviour: a field's line counts",
+                ["LineSlack"] = "behaviour: the line-count slack (when a field grows a line)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs"] = new()
+            {
+                ["Kappa"] = "shape: a quarter circle's Bezier handle (4/3 (sqrt 2 - 1))",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/ThenNowRule.cs"] = new()
+            {
+                ["Start"] = "behaviour: the compare's start split",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavBarShapeRule.cs"] = new()
+            {
+                ["HugDegrees"] = "shape: the cradle's hug angle",
+                ["LeaveShare"] = "shape: the cradle curve's leave point",
+                ["ShoulderEase"] = "shape: the cradle curve's shoulder",
+                ["CradleSink"] = "shape: the cradle's sink",
+                ["x1"] = "shape: the slide's Bezier ease points",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs"] = new()
+            {
+                ["Steps"] = "shape: the arc's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = new()
+            {
+                ["DepthDefault"] = "behaviour: the depth's \"not set\" sentinel",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsPointer.cs"] = new()
+            {
+                ["Kinds"] = "shape: the pointer's kind count",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/DemoHandRule.cs"] = new()
+            {
+                ["Width"] = "shape: the hand's drawn box and its tip (the finger path's own units)",
+                ["From"] = "shape: the glide's arc (its start distance and bend)",
+                ["EdgeMargin"] = "behaviour: the start-angle search's margin and costs (where the hand comes from)",
+                ["Angles"] = "behaviour: the start angles tried, in order",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/ShowFrameRule.cs"] = new()
+            {
+                ["SmallShare"] = "behaviour: when a detail is small enough to zoom",
+                ["Fill"] = "behaviour: the zoom factor's fill and cap",
+                ["BarMinLeft"] = "behaviour: the bar's clip floors (screen edge, too short to draw)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = new()
+            {
+                ["CentreX"] = "shape: the arc's centre and angles in its box",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoHand.cs"] = new()
+            {
+                ["FingerScale"] = "shape: the hand icon scaled to the hand's box",
+                ["FingerTip"] = "shape: the hand icon's fingertip point",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/DockHeadRule.cs"] = new()
+            {
+                ["KindsFrom"] = "behaviour: when the dock head shows its kinds and items (counts)",
+                ["ItemsOver"] = "behaviour: when the dock head shows its kinds and items (counts)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/DockHeightRule.cs"] = new()
+            {
+                ["FloorCm"] = "behaviour: the dock's floor in cm (a finger, not a look)",
+                ["PtPerCm"] = "behaviour: points per cm (a conversion)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = new()
+            {
+                ["Tau"] = "shape: a turn in radians",
+                ["BalloonPear"] = "shape: the balloon outline's pear (the hand path's own geometry)",
+                ["steps"] = "shape: a curve's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveStateRule.cs"] = new()
+            {
+                ["ClockFps"] = "behaviour: the light's clock rate (frames, not a look)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = new()
+            {
+                ["TickMs"] = "behaviour: the light's tick (33 ms, the clock)",
+                ["MeshBase"] = "shape: the mesh's base a material paints over (UITK makes no mesh without a background, U-DC12)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetStopRule.cs"] = new()
+            {
+                ["FlickHeightsPerSecond"] = "behaviour: the sheet's flick threshold",
+                ["DismissBelowPeekRatio"] = "behaviour: the sheet's dismiss threshold",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsBackdrop.cs"] = new()
+            {
+                ["FirstLegAfterMs"] = "behaviour: the drift waits for the picture's first layout",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = new()
+            {
+                ["Bands"] = "shape: the soft glow's raster steps",
+                ["n"] = "shape: the ring's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = new()
+            {
+                ["Step"] = "shape: the volume's raster step",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceRecorder.cs"] = new()
+            {
+                ["WavePitchTargets"] = "behaviour: the recorder's gesture targets (in target sizes)",
+                ["TickMs"] = "behaviour: the recorder's clock tick",
+                ["CancelTargets"] = "behaviour: the recorder's gesture targets (in target sizes)",
+                ["GlowBands"] = "shape: the glow's raster bands",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceWave.cs"] = new()
+            {
+                ["Bars"] = "shape: the wave's bar count",
+                ["FrameMs"] = "behaviour: the wave's clock tick",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Talk/VoiceRecorderRule.cs"] = new()
+            {
+                ["HoldS"] = "behaviour: the hold that starts a take (a gesture threshold)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/ReadAlongBandRule.cs"] = new()
+            {
+                ["TrailMin"] = "behaviour: the trail's word counts",
+                ["MaxStops"] = "behaviour: the band's stop count cap",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsReadAlong.cs"] = new()
+            {
+                ["TickMs"] = "behaviour: the band's clock tick",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsSkeleton.cs"] = new()
+            {
+                ["DefaultRows"] = "behaviour: a skeleton's default row count",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsTiles.cs"] = new()
+            {
+                ["Count"] = "shape: the tiles motif's tile count",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Cues/UiCueService.cs"] = new()
+            {
+                ["SameMomentS"] = "behaviour: two cues within this are one moment",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs"] = new()
+            {
+                ["Seed"] = "behaviour: the confetti's random seed",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = new()
+            {
+                ["NoTransition"] = "behaviour: no transition (0 s), the driver's own frames",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = new()
+            {
+                ["LayoutTries"] = "behaviour: how many frames an effect waits for layout",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Motion/EnterExitPresetRule.cs"] = new()
+            {
+                ["StaggerCap"] = "behaviour: the stagger's item cap",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Path/LongPress.cs"] = new()
+            {
+                ["Seconds"] = "behaviour: a long press's hold (a gesture threshold)",
+                ["Slop"] = "behaviour: a long press's movement slop",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Path/PathLineView.cs"] = new()
+            {
+                ["MinTarget"] = "a11y: the path's least tap target",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Shared/PinchRule.cs"] = new()
+            {
+                ["DoubleTapSeconds"] = "behaviour: the double tap's window",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Shared/ScreenBandRule.cs"] = new()
+            {
+                ["LowShare"] = "behaviour: the screen band's low split",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Shared/TapRule.cs"] = new()
+            {
+                ["MaxMoveScreenRatio"] = "behaviour: a tap's movement limit",
+                ["MaxTapSeconds"] = "behaviour: a tap's time limit",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs"] = new()
+            {
+                ["MinRatioNormalText"] = "a11y: WCAG contrast ratios",
+                ["MinRatioLargeTextOrUIComponent"] = "a11y: WCAG contrast ratios",
+                ["MinRatioEnhancedText"] = "a11y: WCAG contrast ratios",
+                ["MinTapTarget"] = "a11y: the finger floor (AT-191)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Show/ShowTargetRegistry.cs"] = new()
+            {
+                ["ListMax"] = "behaviour: the registry's list cap",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/BrightLightRule.cs"] = new()
+            {
+                ["DefaultThreshold"] = "behaviour: the light sensor's threshold",
+                ["NominalLumens"] = "behaviour: the light sensor's nominal lux",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GlassRule.cs"] = new()
+            {
+                ["BrightFloor"] = "a11y: the glass's floor under bright light (legibility in the sun)",
+            },
+        };
+
         public static readonly Dictionary<string, Dictionary<string, (int count, string owner)>> ByGuard = new()
         {
             ["G-L"] = new()
@@ -154,61 +405,13 @@ namespace TileStories.Editor.Tests
             },
             ["G-T"] = new()
             {
-                ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonRule.cs"] = (5, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonView.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = (4, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/ButtonStateRule.cs"] = (5, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = (7, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Fields/FieldLinesRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Lists/TsStamp.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Media/ThenNowRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMediaFrame.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavBarShapeRule.cs"] = (6, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/ScrollPaper.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowView.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsPointer.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsIllustration.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Show/DemoHandRule.cs"] = (11, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Show/ShowFrameRule.cs"] = (8, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/DockHeadRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/DockHeightRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveStateRule.cs"] = (7, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetStopRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TopBarRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = (5, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsRoughFrame.cs"] = (4, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceRecorder.cs"] = (5, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceWave.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Talk/VoiceRecorderRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Type/ReadAlongBandRule.cs"] = (6, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsReadAlong.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsSkeleton.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsTiles.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Cues/UiCueService.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Effects/Comet/CometRule.cs"] = (3, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Effects/Comet/TsComet.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Motion/EnterExitPresetRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/LongPress.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/PathLineView.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Shared/PinchRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Shared/ScreenBandRule.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Shared/TapRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs"] = (4, "K9b"), // K9a: + MinTapTarget, the finger floor's one owner (C1-5, AT-191; TsChip, AvatarBadgeRule, ShowFrameRule read it)
-                ["Assets/Framework/Services/Runtime/Ui/Show/ShowTargetRegistry.cs"] = (1, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/BrightLightRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GlassRule.cs"] = (1, "K9b"),
+                // G-T v2 (U-CL K9b): the kit's look numbers are the theme's (AT-198); what stays is a look value a LookKit client passes in its
+                // A-round (the card's tile rows and tone, the gallery's fade strip; tokens --ts-tile-*-alpha, --ts-fade-strip waiting) and the
+                // entry sizes (--ts-entry-*, D-5, KIT-C2-24)
+                ["Assets/Framework/Services/LookKit/FadeEdgeRule.cs"] = (1, "A5 (StripWidth: the gallery passes --ts-fade-strip)"),
+                ["Assets/Framework/Services/LookKit/TileRow.cs"] = (4, "A6 (the part alphas and the paper: the card passes --ts-tile-*-alpha)"),
+                ["Assets/Framework/Services/LookKit/Tone.cs"] = (1, "A6 (the tone's placeholder ink: the card's hero words pass theirs)"),
+                ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs"] = (4, "A1 (the entry sizes: --ts-entry-*, D-5, KIT-C2-24)"),
             },
         };
     }

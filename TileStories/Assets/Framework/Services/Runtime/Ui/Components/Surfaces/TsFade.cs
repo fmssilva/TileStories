@@ -59,27 +59,27 @@ namespace TileStories.Services
         // The stops for the element's height now, from the token in the element's look (none without a token or a theme)
         private void Lay()
         {
-            string text = "";
-            if (Token != "" && ThemeController.TryResolverFor(this, out var theme)) theme.TryText(Token, out text);
-            _painter.Options = new FadeOptions(Stops(text, Colour, contentRect.height));
+            var stops = default(ThemeFadeStops);
+            if (Token != "" && ThemeController.TryResolverFor(this, out var theme)) theme.TryStops(Token, out stops);
+            _painter.Options = new FadeOptions(Stops(stops, Colour, contentRect.height));
         }
 
         // A stop-list token's stops on an element `height` tall, in `colour` (its alpha times each stop's); unreadable pairs are skipped
-        public static List<FadeStop> Stops(string text, Color colour, float height)
+        public static List<FadeStop> Stops(string text, Color colour, float height) => Stops(ThemeShadowText.ParseStops(text), colour, height);
+
+        // The theme's typed stops (U-CL K9b) on an element `height` tall, in `colour` (its alpha times each stop's)
+        public static List<FadeStop> Stops(ThemeFadeStops typed, Color colour, float height)
         {
             var stops = new List<FadeStop>();
-            if (string.IsNullOrEmpty(text) || float.IsNaN(height)) return stops;
-            foreach (string pair in text.Split(','))
+            if (typed.stops == null || float.IsNaN(height)) return stops;
+            foreach (var s in typed.stops)
             {
-                var parts = pair.Trim().Split(' ');
-                if (parts.Length != 2 ||
-                    !float.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float share) ||
-                    !float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float alpha)) continue;
                 var c = colour;
-                c.a = colour.a * Mathf.Clamp01(alpha);
-                stops.Add(new FadeStop(share * height, c));
+                c.a = colour.a * Mathf.Clamp01(s.y);
+                stops.Add(new FadeStop(s.x * height, c));
             }
             return stops;
         }
+
     }
 }

@@ -76,12 +76,28 @@ namespace TileStories.Editor.Tests
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"nosuchdrawing\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var b = new TsIconButton(\"nosuchdrawing\", \"glass\", \"s\");")]
         [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "private const float Gap = 6f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "private const float GlowAlpha = 0.3f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "p.lineWidth = 2f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "float w = theme.TryPixels(T, out var v) ? v : 2f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "var c = new Color(1f, 0.8f, 0.2f);")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "p.strokeColor = Color.white;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "private static readonly GlowLook Lit = new(0.42f);")]
+        [TestCase("G-T", "Assets/Framework/Services/LookKit/TileRow.cs", "private const float PetalAlpha = 0.5f;")]
         public void OnePlantedLine_TurnsItsGuardRed(string guard, string path, string line)
         {
             Assert.IsTrue(KitUseGuardSpec.Scanned(path), "precondition: a scanned file");
             string text = File.ReadAllText(path);
             int before = KitUseGuardSpec.Count(guard, path, text);
             Assert.AreEqual(before + 1, KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
+        }
+
+        // G-T v2 (U-CL K9b): every number of a planted table counts
+        [Test]
+        public void APlantedLookTable_CountsEveryNumber()
+        {
+            string path = "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs";
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.Count("G-T", path, text) + 3, KitUseGuardSpec.Count("G-T", path, text + "\nprivate static readonly float[] Steps = { 1f, .5f, 2e-1f };\n"));
         }
 
         [TestCase("G-L", KitUseGuardSpec.FieldOwner, "private readonly TextField _other = new();")]
@@ -99,6 +115,11 @@ namespace TileStories.Editor.Tests
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon { Sprite = art };")]
         [TestCase("G-I", "Assets/Framework/Services/Runtime/Ui/Components/Icons/UiIcons.cs", "var s = \"\u2726\";")]
         [TestCase("G-T", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "private const float Gap = 6f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs", "private const float Kappa = 0.55f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "// private const float Gap = 6f;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "private const string Token = \"--ts-glow-drop-1\";")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "float w = theme.TryPixels(T, out var v) ? v : Width;")]
+        [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs", "float w = theme.TryPixels(T, out var v) ? v : 0f;")]
         public void AnAllowedLine_LeavesItsGuardGreen(string guard, string path, string line)
         {
             string text = File.ReadAllText(path);

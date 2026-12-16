@@ -8,14 +8,14 @@ namespace TileStories.Services
     // The App tab effect «Comet» (1.2.5, DC-217) drawn behind a moving thing (Azu's jump, DC-191): Path is the head's way so far (the
     // newest point last); the comet keeps only its last `Length` points of path (≤ 60 pt), the light and width along it CometRule's (1 at
     // the head, a soft-out fade to 0, thinning to half), over a soft glow three times as wide. Fade (1 -> 0) dims the whole comet as it goes. In the CTA gold (--ts-wall-mark),
-    // the head's width the theme's --ts-live-comet-width (2 Premium, 3 Playful; 3 when the look names none). Passive: its owner moves it.
+    // the head's width the theme's --ts-live-comet-width (2 Premium, 3 Playful; none drawn when the look names none, C2-3). Passive: its owner moves it.
     public sealed class TsComet : VisualElement
     {
         public const string Block = "ts-comet";
         public const string ColourToken = "--ts-wall-mark", WidthToken = "--ts-live-comet-width";
-        private const float DefaultWidth = 3f;
         // The soft glow under the line (the Live rim's light): its width as times the line's, and its share of the line's light
-        private const float GlowWidth = 3f, GlowAlpha = 0.3f;
+        private static float GlowWidth => KitTheme.Number("--ts-comet-glow-width");
+        private static float GlowAlpha => KitTheme.Number("--ts-comet-glow-alpha");
 
         private readonly List<Vector2> _path = new();
         private float _fade = 1f;
@@ -66,7 +66,7 @@ namespace TileStories.Services
         private void Paint(MeshGenerationContext mgc)
         {
             if (_path.Count < 2 || _fade <= 0f || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(ColourToken, out var gold)) return;
-            float head = theme.TryPixels(WidthToken, out float w) && w > 0f ? w : DefaultWidth;
+            if (!theme.TryPixels(WidthToken, out float head)) { theme.Missing(WidthToken); return; }
             var p = mgc.painter2D;
             p.lineCap = LineCap.Round;
             float along = 0f, length = Mathf.Max(1f, Drawn);

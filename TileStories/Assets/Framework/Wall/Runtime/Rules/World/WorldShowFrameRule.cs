@@ -38,9 +38,10 @@ namespace TileStories.Wall
 
         // The 4 seen corners → the frame: grown to `min` pt a side about the centre, moved into the band; off when a corner is behind the
         // camera or the centre is outside the band
-        public static WorldFrame Of(IReadOnlyList<ScreenPoint> seen, ScreenRect band, double min = ShowFrameRule.PointSize)
+        public static WorldFrame Of(IReadOnlyList<ScreenPoint> seen, ScreenRect band, double? minSide = null)
         {
             if (seen == null || seen.Count != 4) return new WorldFrame { OnBand = false };
+            double min = minSide ?? ShowFrameRule.PointSize;
             double cx = 0, cy = 0;
             bool behind = false;
             foreach (var p in seen) { cx += p.X / 4; cy += p.Y / 4; behind |= p.Behind; }

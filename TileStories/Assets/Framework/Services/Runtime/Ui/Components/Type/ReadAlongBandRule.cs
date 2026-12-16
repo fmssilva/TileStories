@@ -19,13 +19,13 @@ namespace TileStories.Services
         public enum Mode { Comet, Sentence, Fill, Word }
 
         // The Lab's glide time is about half the word's spoken length
-        public const double GlideShare = 0.55;
+        public static double GlideShare => KitTheme.Double("--ts-readalong-glide-share");
         // A new line's head starts from this sliver at the word's start (px)
-        public const float Sliver = 6f;
+        public static float Sliver => KitTheme.Number("--ts-readalong-sliver");
         // A box this much of its height lower than the one before starts a new line
-        public const float NewLineShare = 0.5f;
+        public static float NewLineShare => KitTheme.Number("--ts-readalong-newline-share");
         // Sentence: the band's light as a share of the tail's strongest
-        public const float SentenceShare = 0.6f;
+        public static float SentenceShare => KitTheme.Number("--ts-readalong-sentence-share");
         // Trail: the Editor's range and default (7.1.3 Trail)
         public const int TrailMin = 2, TrailMax = 14, TrailDefault = 6;
         // A band's gradient keys (Unity's Gradient holds 8)
@@ -44,9 +44,9 @@ namespace TileStories.Services
         }
 
         // DC-175: the head 46 %, the tail at most 34 %
-        public static readonly Look Light = new Look(0.46f, 0.34f);
+        public static Look Light => new Look(KitTheme.Number("--ts-readalong-head-light"), KitTheme.Number("--ts-readalong-tail"));
         // LY2-07: in the dark styles the head goes down to 28 % (the lit word keeps >= 4.5:1); the tail is the same
-        public static readonly Look Dark = new Look(0.28f, 0.34f);
+        public static Look Dark => new Look(KitTheme.Number("--ts-readalong-head-dark"), KitTheme.Number("--ts-readalong-tail"));
 
         public static Look LookFor(bool dark) => dark ? Dark : Light;
 

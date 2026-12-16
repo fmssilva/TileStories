@@ -64,7 +64,7 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(ButtonStateRule.HueOf("", null), "no role: no hue");
             var clear = new Color(0f, 0f, 0f, 0f);
             Assert.IsFalse(ButtonStateRule.Carries(clear), "Glass's role lips are clear");
-            Assert.AreEqual(ButtonStateRule.RoleHue["media"], ButtonStateRule.HueOf("media", clear).Value, "a look without role hues takes the App tab's");
+            Assert.AreEqual(ButtonStateRule.RoleHue("media").Value, ButtonStateRule.HueOf("media", clear).Value, "a look without role hues takes the App tab's");
             var glassNormal = ButtonStateRule.Face(ButtonStateRule.State.Normal, ButtonStateRule.HueOf("media", clear), true, false).Value;
             Assert.AreEqual(ButtonStateRule.LightOf(338f), glassNormal, "Glass with hues on: the Normal face its light tone");
         }
@@ -74,9 +74,9 @@ namespace TileStories.Editor.Tests
         {
             var dark = ButtonStateRule.Hsl(250f, 0.6f, 0.15f);
             var light = ButtonStateRule.Hsl(40f, 0.3f, 0.97f);
-            foreach (var kv in ButtonStateRule.RoleHue)
+            foreach (var kv in ButtonStateRule.RoleHueToken)
             {
-                var face = ButtonStateRule.StrongOf(kv.Value);
+                var face = ButtonStateRule.StrongOf(ButtonStateRule.RoleHue(kv.Key).Value);
                 var ink = ButtonStateRule.OnStrong(face, dark, light);
                 float a = ButtonStateRule.Luminance(face), b = ButtonStateRule.Luminance(ink);
                 float ratio = (Mathf.Max(a, b) + 0.05f) / (Mathf.Min(a, b) + 0.05f);
@@ -86,16 +86,20 @@ namespace TileStories.Editor.Tests
             }
         }
 
+        // U-CL K9b (C2-1): the glows are the theme's --ts-glow-* rows per style x mode, read for the look
+        private static ThemeResolver Look(string style, string mode) =>
+            UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath).ResolverFor(mode, new[] { "style-" + style });
+
         [Test]
         public void TheGlowTable_TheDecidedTokensPerLookAndMode_DarkFarLessLight()
         {
-            var pl = GlowRule.Of(true, false);
+            var pl = GlowRule.Of(Look("glass", "light"));
             Assert.AreEqual((2f, 1f, 0.42f, 12f, 2f, 0.72f, 0.24f, 1f), (pl.RingW, pl.RingA, pl.HaloA, pl.HaloBlur, pl.HaloSpread, pl.EdgePeak, pl.EdgeMid, pl.Burst), "Premium light");
-            var pd = GlowRule.Of(true, true);
+            var pd = GlowRule.Of(Look("glass", "dark"));
             Assert.AreEqual((1.5f, 0.78f, 0.22f, 10f, 0f, 0.40f, 0.12f, 0.55f), (pd.RingW, pd.RingA, pd.HaloA, pd.HaloBlur, pd.HaloSpread, pd.EdgePeak, pd.EdgeMid, pd.Burst), "Premium dark");
-            var fl = GlowRule.Of(false, false);
+            var fl = GlowRule.Of(Look("balloons", "light"));
             Assert.AreEqual((true, 1f, 5f, 0.70f, 11f, 0.38f, 1f), (fl.Rim, fl.RimA, fl.Drop1, fl.Drop1A, fl.Drop2, fl.Drop2A, fl.Burst), "Playful light: white rim, 5 px 70 %, 11 px 38 %");
-            var fd = GlowRule.Of(false, true);
+            var fd = GlowRule.Of(Look("balloons", "dark"));
             Assert.AreEqual((true, 0.45f, 4f, 0.46f, 9f, 0.20f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark: cream rim 45 %, 4 px 46 %, 9 px 20 %");
             Assert.IsFalse(pl.Rim || pd.Rim, "Premium lights a ring, no rim");
             foreach (var (light, dark) in new[] { (pl, pd), (fl, fd) })

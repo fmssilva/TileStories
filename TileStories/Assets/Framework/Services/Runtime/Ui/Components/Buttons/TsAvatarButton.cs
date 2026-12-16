@@ -17,8 +17,16 @@ namespace TileStories.Services
     {
         public const string Block = "ts-avbtn";
         // The ring's gap outside the disc and the badge's overhang past the disc's edge
-        private const float RingGap = 5f, BadgeOut = 4f, RippleIn = 7f, RippleOut = 13f, VoiceHalo = 7f;
-        private const float TrackAlpha = 0.14f, RippleNearA = 0.22f, RippleFarA = 0.10f, PausedFace = 0.6f, ThinkTurnS = 1.4f;
+        private static float RingGap => KitTheme.Number("--ts-avatar-ring-gap");
+        private static float BadgeOut => KitTheme.Number("--ts-avatar-badge-out");
+        private static float RippleIn => KitTheme.Number("--ts-avatar-ripple-in");
+        private static float RippleOut => KitTheme.Number("--ts-avatar-ripple-out");
+        private static float VoiceHalo => KitTheme.Number("--ts-avatar-voice-halo");
+        private static float TrackAlpha => KitTheme.Number("--ts-avatar-track-alpha");
+        private static float RippleNearA => KitTheme.Number("--ts-avatar-ripple-near-alpha");
+        private static float RippleFarA => KitTheme.Number("--ts-avatar-ripple-far-alpha");
+        private static float PausedFace => KitTheme.Number("--ts-avatar-paused-face");
+        private static float ThinkTurnS => KitTheme.Number("--ts-duration-avatar-think-turn");
         private const long FrameMs = 33;
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };

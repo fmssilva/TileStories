@@ -7,7 +7,9 @@ namespace TileStories.Services
 {
     public static class TopBarRule
     {
-        public const float RampKnee = 0.35f, KneeAlpha = 0.55f, GradientHold = 0.45f;
+        public static float RampKnee => KitTheme.Number("--ts-topbar-fade-knee");
+        public static float KneeAlpha => KitTheme.Number("--ts-topbar-fade-knee-alpha");
+        public static float GradientHold => KitTheme.Number("--ts-topbar-fade-hold");
 
         public static List<FadeStop> Gradient(Color from, float height) => Page(from, from.a, height * GradientHold, height * (1f - GradientHold));
 

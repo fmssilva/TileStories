@@ -15,7 +15,10 @@ namespace TileStories.Services
         private readonly Dictionary<string, float> _pixels = new();
         private readonly Dictionary<string, string> _roles = new();
         private readonly Dictionary<string, string> _easings = new();
-        private readonly Dictionary<string, string> _shadows = new();
+        // The tokens a part asked for that this look lacks, each logged once (U-CL K9b, C2-3: no per-part fallback; ThemeReadTests)
+        private readonly HashSet<string> _missing = new();
+        private readonly Dictionary<string, ThemeShadow> _shadows = new();
+        private readonly Dictionary<string, ThemeFadeStops> _stops = new();
 
         public ThemeResolver(params ThemeTokenSet[] sets)
         {
@@ -27,6 +30,7 @@ namespace TileStories.Services
             if (set == null) return;
             foreach (var token in set.colours) Lay(token, _colours, token.value);
             foreach (var token in set.shadows) Lay(token, _shadows, token.value);
+            foreach (var token in set.fadeStops) Lay(token, _stops, token.value);
             foreach (var token in set.numbers) Lay(token, _numbers, token.value);
             foreach (var token in set.tints) Lay(token, _numbers, token.value);
             // - a duration reads as its seconds (a view's own tween: the tiles loader's beat)
@@ -54,6 +58,12 @@ namespace TileStories.Services
             if (string.IsNullOrEmpty(name)) return;
             if (!string.IsNullOrEmpty(role)) { _roles[name] = role; _easings.Remove(name); }
             else { _easings[name] = value; _roles.Remove(name); }
+        }
+
+        // A token a part reads that this look lacks: the part draws nothing for it; logged once per look (C2-3, U-CL K9b)
+        public void Missing(string token)
+        {
+            if (!string.IsNullOrEmpty(token) && _missing.Add(token)) TsLog.Warn("theme: this look holds no " + token + " (its part draws nothing for it)");
         }
 
         // A role's last target (four hops at most, as ThemeTableRule)
@@ -84,11 +94,18 @@ namespace TileStories.Services
             return !string.IsNullOrEmpty(token) && _easings.TryGetValue(Target(token), out easing);
         }
 
-        // The shadow list `token` ("--ts-glass-volume") has in this look, as the Lab writes it; false when the theme holds none
-        public bool TryText(string token, out string text)
+        // The shadow list `token` ("--ts-glass-volume") has in this look, typed (U-CL K9b, D-26); false when the theme holds none
+        public bool TryShadow(string token, out ThemeShadow shadow)
         {
-            text = "";
-            return !string.IsNullOrEmpty(token) && _shadows.TryGetValue(Target(token), out text);
+            shadow = default;
+            return !string.IsNullOrEmpty(token) && _shadows.TryGetValue(Target(token), out shadow);
+        }
+
+        // The fade stops `token` ("--ts-backdrop-veil-figure") has in this look (U-CL K9b); false when the theme holds none
+        public bool TryStops(string token, out ThemeFadeStops stops)
+        {
+            stops = default;
+            return !string.IsNullOrEmpty(token) && _stops.TryGetValue(Target(token), out stops);
         }
 
         // The colour `token` ("--ts-accent") has in this look; false when the theme holds no such colour

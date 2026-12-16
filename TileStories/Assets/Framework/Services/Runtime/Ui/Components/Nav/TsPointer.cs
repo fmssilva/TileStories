@@ -16,7 +16,8 @@ namespace TileStories.Services
         public const int Kinds = 5;
         // Each kind's action role (its Playful tint: Buttons' role tokens, ButtonStateRule.Roles)
         public static readonly string[] KindRoles = { ButtonStateRule.Story, ButtonStateRule.Save, ButtonStateRule.Guide, ButtonStateRule.Media, ButtonStateRule.Play };
-        private const float OddTilt = -0.7f, EvenTilt = 0.6f;
+        private static float OddTilt => KitTheme.Number("--ts-pointer-odd-tilt");
+        private static float EvenTilt => KitTheme.Number("--ts-pointer-even-tilt");
         public const string TiltToken = "--ts-tilt";
 
         private readonly TsText _name = new("", "chip") { UnityBox = true, name = "name", pickingMode = PickingMode.Ignore, Weight = "bold" };

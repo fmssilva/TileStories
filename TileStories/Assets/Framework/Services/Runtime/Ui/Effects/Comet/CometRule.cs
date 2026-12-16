@@ -9,11 +9,11 @@ namespace TileStories.Services
     public static class CometRule
     {
         // The tail's length as a share of a rim's turn (about 80°: the DC4 strip's tail)
-        public const float TailShare = 0.22f;
+        public static float TailShare => KitTheme.Number("--ts-comet-tail-share");
         // The soft edge ahead of the head, share of the turn (the RimSweep material's 0.01)
-        public const float HeadSoft = 0.01f;
+        public static float HeadSoft => KitTheme.Number("--ts-comet-head-soft");
         // How much of the head's width the tail loses by its end
-        public const float TailThin = 0.5f;
+        public static float TailThin => KitTheme.Number("--ts-comet-tail-thin");
 
         // The light at `behind` (share of the path behind the head; negative = ahead of it) for a tail `tail` long
         public static float Alpha(float behind, float tail)

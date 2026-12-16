@@ -39,8 +39,8 @@ namespace TileStories.Services
             var outer = new List<ShadowLayer>();
             if (_kind != "" && ThemeController.TryResolverFor(this, out var theme))
             {
-                foreach (var l in VolumeRule.Parse(Text(theme, "--ts-" + _kind + "-volume"))) (l.Inset ? inset : outer).Add(l);
-                foreach (var l in VolumeRule.Parse(Text(theme, "--ts-" + _kind + "-drop"))) (l.Inset ? inset : outer).Add(l);
+                foreach (var l in Layers(theme, "--ts-" + _kind + "-volume")) (l.Inset ? inset : outer).Add(l);
+                foreach (var l in Layers(theme, "--ts-" + _kind + "-drop")) (l.Inset ? inset : outer).Add(l);
             }
             string key = string.Join("|", inset.ConvertAll(l => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour}")) + "#" + string.Join("|", outer.ConvertAll(l => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour}"));
             if (key == _key) return;
@@ -51,7 +51,8 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        private static string Text(ThemeResolver theme, string token) => theme.TryText(token, out string v) ? v : "";
+        private static List<ShadowLayer> Layers(ThemeResolver theme, string token) =>
+            theme.TryShadow(token, out var shadow) ? ThemeShadowText.Layers(shadow) : new List<ShadowLayer>();
 
         public RRect Face()
         {

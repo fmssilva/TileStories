@@ -227,9 +227,12 @@ namespace TileStories.Services
         // ---- the living veil (DC-155): the mode's glass over the panel's blurred body, the gold light behind the button ----
 
         // The panel under the veil blurs this much while it shows (none while saving: the glass alone, DC-154)
-        public const float BlurPx = 6f;
+        public static float BlurPx => KitTheme.Number("--ts-recorder-blur");
         // The light's size as times the button's, and its strength at silence and at the loudest
-        private const float GlowSize = 3.4f, GlowQuiet = 0.6f, GlowLoud = 1f, GlowBand = 0.09f;
+        private static float GlowSize => KitTheme.Number("--ts-recorder-glow-size");
+        private static float GlowQuiet => KitTheme.Number("--ts-recorder-glow-quiet");
+        private static float GlowLoud => KitTheme.Number("--ts-recorder-glow-loud");
+        private static float GlowBand => KitTheme.Number("--ts-recorder-glow-band");
         private const int GlowBands = 10;
         public static Func<bool> Saving { get; set; } = SavingNow;
 

@@ -31,7 +31,7 @@ namespace TileStories.Services
         private string _surface = Gradient;
         private string _side = Top;
         private Color _fadeColour;
-        private float _fadeFrom = 1f;
+        private float _fadeFrom;
         private Color _sheet, _dark;
         private float _alpha = 1f, _ramp, _under, _veil;
         private float _pictureReach = float.NaN, _statusBar;
@@ -58,7 +58,7 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(e =>
             {
                 _fadeColour = e.customStyle.TryGetValue(FadeColour, out var c) ? c : default;
-                _fadeFrom = e.customStyle.TryGetValue(FadeFrom, out float a) ? Mathf.Clamp01(a) : 1f;
+                if (e.customStyle.TryGetValue(FadeFrom, out float a)) _fadeFrom = Mathf.Clamp01(a);
                 ReadTheme();
                 Show();
                 Paint();

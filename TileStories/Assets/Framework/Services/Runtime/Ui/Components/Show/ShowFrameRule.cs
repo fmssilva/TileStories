@@ -8,18 +8,27 @@ namespace TileStories.Services
     {
         // ---- the corners ----
         // Corner length = 28 % of the shorter side, kept to 12-26 pt; stroke 3 pt CTA gold over a 1 pt dark line
-        public const float CornerShare = 0.28f, CornerMin = 12f, CornerMax = 26f, Stroke = 3f, Under = 1f;
+        public static float CornerShare => KitTheme.Number("--ts-show-frame-corner-share");
+        public static float CornerMin => KitTheme.Number("--ts-show-frame-corner-min");
+        public static float CornerMax => KitTheme.Number("--ts-show-frame-corner-max");
+        public static float Stroke => KitTheme.Number("--ts-show-frame-stroke");
+        public static float Under => KitTheme.Number("--ts-show-frame-under");
         // A point (no area): a 44 pt frame round it
-        public const float PointSize = 44f;
+        public static float PointSize => KitTheme.Number("--ts-show-frame-point");
         // Small: under a third of the picture on both sides, or the shorter side under 60 pt (~1 cm)
         public const float SmallShare = 1f / 3f, SmallMin = 60f;
         // Zoom: one factor so the detail fills 80 % of the picture, at most 4×
         public const float Fill = 0.8f, MaxZoom = 4f;
 
         // ---- the timing (s) ----
-        public const float ZoomS = 0.6f, BackS = 0.4f, CloseAfterS = 1.2f, HoldS = 3f, ReducedFadeS = 0.2f;
+        public static float ZoomS => KitTheme.Number("--ts-duration-show-frame-zoom");
+        public static float BackS => KitTheme.Number("--ts-duration-show-frame-back");
+        public static float CloseAfterS => KitTheme.Number("--ts-duration-show-frame-close-after");
+        public static float HoldS => KitTheme.Number("--ts-duration-show-frame-hold");
+        public static float ReducedFadeS => KitTheme.Number("--ts-duration-show-frame-reduced-fade");
         // The soft close: drawn 32 pt, tapped 44 pt
-        public const float CloseDrawn = 32f, CloseTarget = UIAccessibility.MinTapTarget;
+        public const float CloseTarget = UIAccessibility.MinTapTarget;
+        public static float CloseDrawn => KitTheme.Number("--ts-show-frame-close");
 
         public static float CornerLength(float w, float h) => Mathf.Clamp(CornerShare * Mathf.Min(w, h), CornerMin, CornerMax);
 
@@ -48,8 +57,14 @@ namespace TileStories.Services
         // ---- the block's gold bar ----
         // 4 pt wide, 10 pt left of the block's box (LY2-16, LY2-21, LY2-25; the Lab's 6 pt before; 6 pt from the screen's edge); fades in 0.36 s, breathes 1 → 0.78 → 1 over
         // 1.8 s after 0.5 s (none with Reduce Motion or Calm); under 8 pt tall it is not drawn
-        public const float BarWidth = 4f, BarGap = 10f, BarMinLeft = 2f, BarInset = 4f, BarMinHeight = 8f;
-        public const float BarFadeS = 0.36f, BarBreathLow = 0.78f, BarBreathS = 1.8f, BarBreathAfterS = 0.5f;
+        public const float BarMinLeft = 2f, BarMinHeight = 8f;
+        public static float BarWidth => KitTheme.Number("--ts-show-bar-width");
+        public static float BarGap => KitTheme.Number("--ts-show-bar-gap");
+        public static float BarInset => KitTheme.Number("--ts-show-bar-inset");
+        public static float BarFadeS => KitTheme.Number("--ts-duration-show-bar-fade");
+        public static float BarBreathLow => KitTheme.Number("--ts-show-bar-breath-low");
+        public static float BarBreathS => KitTheme.Number("--ts-duration-show-bar-breath");
+        public static float BarBreathAfterS => KitTheme.Number("--ts-duration-show-bar-breath-after");
 
         // The bar beside `block`, clipped to the scroller (inset 4 pt) and under the card's top band; null when too short to draw
         public static Rect? Bar(Rect block, float scrollerTop, float scrollerBottom, float bandBottom)

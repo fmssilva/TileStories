@@ -297,8 +297,8 @@ namespace TileStories.DevTools
             V("f10", "c", "Faint .28", "gallery", AllLooks, "camera", new[] { C("", "", DemoHandRule.RingToken, "0.28") }),
 
             V("f11", "a", "Today", "gallery", PremiumLooks, "camera", None),
-            V("f11", "b", "Wider", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-chosen-blur", "0.55 6px 2px"), C(Glass, Dark, "--ts-chosen-blur", "0.55 6px 2px") }),
-            V("f11", "c", "Halo", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-chosen-blur", "0.40 10px 0px"), C(Glass, Dark, "--ts-chosen-blur", "0.40 10px 0px") }),
+            V("f11", "b", "Wider", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, ChosenBlurRule.Alpha, "0.55"), C(Glass, Light, ChosenBlurRule.Size, "6px"), C(Glass, Light, ChosenBlurRule.Down, "2px"), C(Glass, Dark, ChosenBlurRule.Alpha, "0.55"), C(Glass, Dark, ChosenBlurRule.Size, "6px"), C(Glass, Dark, ChosenBlurRule.Down, "2px") }),
+            V("f11", "c", "Halo", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, ChosenBlurRule.Alpha, "0.40"), C(Glass, Light, ChosenBlurRule.Size, "10px"), C(Glass, Light, ChosenBlurRule.Down, "0px"), C(Glass, Dark, ChosenBlurRule.Alpha, "0.40"), C(Glass, Dark, ChosenBlurRule.Size, "10px"), C(Glass, Dark, ChosenBlurRule.Down, "0px") }),
 
             V("f12", "a", "Today", "settings", AllLooks, "camera", None, ("subrow", "rule")),
             V("f12", "b", "Line to the tips", "settings", AllLooks, "camera", None, ("subrow", "arc"), ("chevron", "bold-light")),
@@ -378,7 +378,8 @@ namespace TileStories.DevTools
             string kind = KindOf(asset, cell.Token, cell.Value);
             switch (kind)
             {
-                case "shadows": Lay(set.shadows, cell.Token, cell.Value); break;
+                case "shadows": Lay(set.shadows, cell.Token, ThemeShadowText.Parse(cell.Value)); break;
+                case "tints": Lay(set.tints, cell.Token, float.Parse(cell.Value, CultureInfo.InvariantCulture)); break;
                 case "numbers": Lay(set.numbers, cell.Token, float.Parse(cell.Value, CultureInfo.InvariantCulture)); break;
                 case "lengths": Lay(set.lengths, cell.Token, new ThemeLength { value = float.Parse(cell.Value.Replace("px", ""), CultureInfo.InvariantCulture), unit = ThemeLengthUnit.Px }); break;
                 default: Lay(set.colours, cell.Token, ThemeAsset.ColourOf(cell.Value)); break;
@@ -392,6 +393,7 @@ namespace TileStories.DevTools
                 if (s == null) continue;
                 if (s.lengths.Any(t => t.name == token)) return "lengths";
                 if (s.shadows.Any(t => t.name == token)) return "shadows";
+                if (s.tints.Any(t => t.name == token)) return "tints";
                 if (s.numbers.Any(t => t.name == token)) return "numbers";
                 if (s.colours.Any(t => t.name == token)) return "colours";
             }

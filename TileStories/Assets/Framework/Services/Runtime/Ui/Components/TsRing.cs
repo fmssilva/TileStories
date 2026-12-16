@@ -10,33 +10,28 @@ namespace TileStories.Services
     // only on a focused part (:focus) or one marked focused (a gallery state).
     public class TsRing : VisualElement
     {
-        private float _gap = 2f, _width = 2f;
-
         public TsRing()
         {
             AddToClassList(TsParts.RingClass);
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
-            RegisterCallback<CustomStyleResolvedEvent>(_ =>
-            {
-                if (ThemeController.TryResolverFor(this, out var theme))
-                {
-                    if (theme.TryPixels("--ts-focus-gap", out float g)) _gap = g;
-                    if (theme.TryPixels("--ts-focus-width", out float w)) _width = w;
-                }
-                MarkDirtyRepaint();
-            });
+            // the ring holds no custom property of its own, so no CustomStyleResolvedEvent reaches it: it reads the look as it draws
+            RegisterCallback<AttachToPanelEvent>(_ => MarkDirtyRepaint());
         }
 
         private void Draw(MeshGenerationContext mgc)
         {
             var r = contentRect;
-            if (r.width <= 0f || parent == null) return;
-            float grow = _gap + _width / 2f;
+            if (r.width <= 0f || parent == null || !ThemeController.TryResolverFor(this, out var theme)) return;
+            // the look's gap and width (C2-3, U-CL K9b: no fallback of its own; a look without them draws no ring and logs it once)
+            if (!theme.TryPixels("--ts-focus-gap", out float gap)) { theme.Missing("--ts-focus-gap"); return; }
+            if (!theme.TryPixels("--ts-focus-width", out float width)) { theme.Missing("--ts-focus-width"); return; }
+            if (width <= 0f) return;
+            float grow = gap + width / 2f;
             float radius = Mathf.Min(parent.resolvedStyle.borderTopLeftRadius + grow, (r.height + 2f * grow) / 2f);
             var box = new Rect(r.x - grow, r.y - grow, r.width + 2f * grow, r.height + 2f * grow);
             var p = mgc.painter2D;
-            p.lineWidth = _width;
+            p.lineWidth = width;
             p.strokeColor = resolvedStyle.color;
             p.BeginPath();
             p.MoveTo(new Vector2(box.xMin + radius, box.yMin));

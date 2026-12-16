@@ -27,8 +27,11 @@ namespace TileStories.Services
             if (box == null || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(ColourToken, out var ink)) return;
             float w = layout.width, h = layout.height;
             if (float.IsNaN(w) || w < 1f || h < 1f) return;
-            float line = theme.TryPixels(WidthToken, out float lw) && lw > 0f ? lw : 1f;
-            float fade = theme.TryNumber(FadeToken, out float f) ? Mathf.Clamp01(f) : 1f;
+            // the look's line and fade (U-CL K9b, C2-3: no fallback of its own; a look without them draws no arc and logs it once)
+            if (!theme.TryPixels(WidthToken, out float line)) { theme.Missing(WidthToken); return; }
+            if (!theme.TryNumber(FadeToken, out float fade)) { theme.Missing(FadeToken); return; }
+            if (line <= 0f) return;
+            fade = Mathf.Clamp01(fade);
             float r = Mathf.Min(box.resolvedStyle.borderTopLeftRadius, Mathf.Min(w, h) / 2f) - line / 2f;
             if (r <= 0f) return;
             float y = line / 2f, x0 = line / 2f + r, x1 = w - line / 2f - r;

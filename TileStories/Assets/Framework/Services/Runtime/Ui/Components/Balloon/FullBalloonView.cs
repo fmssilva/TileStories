@@ -20,8 +20,10 @@ namespace TileStories.Services
     public partial class FullBalloonView : VisualElement
     {
         public const string Block = "ts-full-balloon";
-        public const float HaloPx = 2f;
-        private const float TailStroke = 1.4f, BandStroke = 1.6f, TailDeep = 0.28f;
+        public static float HaloPx => KitTheme.Number("--ts-balloon-halo");
+        private static float TailStroke => KitTheme.Number("--ts-balloon-tail-stroke");
+        private static float BandStroke => KitTheme.Number("--ts-balloon-band-stroke");
+        private static float TailDeep => KitTheme.Number("--ts-balloon-tail-deep");
 
         private static readonly CustomStyleProperty<Color> LineCore = new("--ts-full-balloon-line");
         private static readonly CustomStyleProperty<Color> LineHalo = new("--ts-full-balloon-halo");

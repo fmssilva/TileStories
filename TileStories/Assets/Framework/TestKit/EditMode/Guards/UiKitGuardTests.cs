@@ -27,7 +27,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 5,
             // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset (U-AT1: the rest are
             //   layout geometry -- positions, a control's own sizes -- or colours computed from tokens: VolumeRule, HandShapeRule)
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,

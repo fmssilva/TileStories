@@ -10,7 +10,8 @@ namespace TileStories.Services
     public sealed class ScrollPaper : VisualElement
     {
         public const string Block = "ts-subrow__paper";
-        public const float RollerH = 17f, KnobRoom = 12f;
+        public static float RollerH => KitTheme.Number("--ts-scroll-roller-h");
+        public static float KnobRoom => KitTheme.Number("--ts-scroll-knob-room");
 
         // The drawn object's colours: the --ts-scroll-* tokens (the same in every look and mode), read at each paint
         private readonly struct Inks
@@ -81,7 +82,7 @@ namespace TileStories.Services
                 p.Fill();
                 if (!edge) return;
                 p.strokeColor = ink.PaperEdge;
-                p.lineWidth = 1f;
+                p.lineWidth = KitTheme.Number("--ts-scroll-roller-line");
                 p.Stroke();
             }
             Sheet(0, ink.PaperRim, true);
@@ -105,7 +106,7 @@ namespace TileStories.Services
                 p.fillColor = ink.Knob;
                 p.Fill();
                 p.strokeColor = ink.WoodEdge;
-                p.lineWidth = 0.8f;
+                p.lineWidth = KitTheme.Number("--ts-scroll-knob-line");
                 p.Stroke();
                 p.BeginPath();
                 p.Arc(new Vector2(x + s * 10 - 1.4f, y0 + rh / 2 - 1.8f), 1.8f, 0, 360);

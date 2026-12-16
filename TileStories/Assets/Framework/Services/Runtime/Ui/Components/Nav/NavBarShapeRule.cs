@@ -18,7 +18,7 @@ namespace TileStories.Services
     public static class NavBarShapeRule
     {
         // How long the bump (and the disc riding it) takes to slide to the next group
-        public const float SlideSeconds = 0.5f;
+        public static float SlideSeconds => KitTheme.Number("--ts-duration-navbar-slide");
         // How far down the disc's outline the crest hugs it, each side of its top (P3b review: the developer's red line, ~50 deg)
         public const float HugDegrees = 50f;
         // A bell shallower than the hug (a small disc's): the crest follows the arc down this share of the bell, so a shoulder is left

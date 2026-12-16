@@ -21,9 +21,11 @@ namespace TileStories.Services
         public const string HeadToken = "--ts-read-head", TailToken = "--ts-read-tail", UnderlineToken = "--ts-gold-ink";
         public const string RadiusToken = "--ts-radius-s";
         // The Lab's quad padding (highlight.css: 1px 4px) and its underline (inset 0 -2px 0): geometry of the mark, not a design value
-        public const float PadX = 4f, PadY = 1f, Underline = 2f;
+        public static float PadX => KitTheme.Number("--ts-readalong-pad-x");
+        public static float PadY => KitTheme.Number("--ts-readalong-pad-y");
+        public static float Underline => KitTheme.Number("--ts-readalong-underline");
         // After the line, the tail fades over this (the Lab's 700 ms)
-        public const double FadeMs = 700;
+        public static double FadeMs => KitTheme.Double("--ts-readalong-fade-ms");
         private const int TickMs = 16;
 
         public TextElement Text { get; }

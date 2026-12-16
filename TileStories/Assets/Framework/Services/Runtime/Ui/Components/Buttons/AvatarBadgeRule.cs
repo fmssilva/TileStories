@@ -24,11 +24,15 @@ namespace TileStories.Services
         public const string S = "s", M = "m", L = "l";
         public static readonly string[] Sizes = { S, M, L };
         public const float TargetFloor = UIAccessibility.MinTapTarget;
-        public const float RingRest = 3f, RingVoice = 3f, FaceVoice = 0.06f;
+        public static float RingRest => KitTheme.Number("--ts-avatar-badge-ring-rest");
+        public static float RingVoice => KitTheme.Number("--ts-avatar-badge-ring-voice");
+        public static float FaceVoice => KitTheme.Number("--ts-avatar-badge-face-voice");
         // The badge's share of the button, its least size, and the think arc's share of the ring
-        public const float BadgeShare = 0.44f, BadgeMin = 20f, ThinkArc = 0.22f;
+        public static float BadgeShare => KitTheme.Number("--ts-avatar-badge-share");
+        public static float BadgeMin => KitTheme.Number("--ts-avatar-badge-min");
+        public static float ThinkArc => KitTheme.Number("--ts-avatar-badge-think-arc");
 
-        public static float Px(string size) => size == S ? 44f : size == L ? 64f : 52f;
+        public static float Px(string size) => KitTheme.Number(size == S ? "--ts-avatar-s" : size == L ? "--ts-avatar-l" : "--ts-avatar-m");
 
         public static float Target(string size) => Mathf.Max(Px(size), TargetFloor);
 
@@ -55,7 +59,8 @@ namespace TileStories.Services
         // in ink at 45 %, a little under half the disc, in its place. It stays the same button: the badge still says what a tap does
         // (Icon, Word: ❚❚ / ▶, DC-193), the ring still runs the tour's time (ShowsProgress), the CTA light stays (DC-75)
         public const string OutIcon = "sparkles";
-        public const float OutInk = 0.45f, OutStarShare = 0.46f;
+        public static float OutInk => KitTheme.Number("--ts-avatar-badge-out-ink");
+        public static float OutStarShare => KitTheme.Number("--ts-avatar-badge-out-star-share");
 
         // Whether the face shows: never while the slot is out
         public static bool ShowsFace(bool slotOut) => !slotOut;

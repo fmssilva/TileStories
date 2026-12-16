@@ -1,12 +1,21 @@
 namespace TileStories.Services
 {
-    // The glows per style family x mode: one table every gold light reads.
+    // The glows per style family x mode: one set of theme tokens every gold light reads.
     // The App tab's glow tokens (AT-43, decided OT5; the page's injects design_review/ot5/src/inject8.js X.TOK): the CTA halo, the bar's
-    // lit item, the edge glow, the small panel's ring and the burst all read this one table; the colour is the wall's gold
-    // (--ts-wall-mark). A style that draws glass (Premium) lights a crisp ring and a soft halo; one that draws none (Playful) a thin rim
-    // and two gold drop glows. Dark modes: the same gold, far less light (never a lighthouse).
+    // lit item, the edge glow, the small panel's ring and the burst all read them; the colour is the wall's gold (--ts-wall-mark). A style
+    // that draws glass (Premium) lights a crisp ring and a soft halo; one that draws none (Playful) a thin rim and two gold drop glows. Dark
+    // modes: the same gold, far less light (never a lighthouse). U-CL K9b (C2-1): the values are the theme's, per style x mode (the Lab's
+    // --ts-glow-* rows; Playful's rim and drops Unity-ahead), read for the look an element sits under -- no style or mode inferred here.
     public static class GlowRule
     {
+        public const string RingW = "--ts-glow-ring-w", RingA = "--ts-glow-ring-a", HaloA = "--ts-glow-halo-a", HaloBlur = "--ts-glow-halo-blur",
+            HaloSpread = "--ts-glow-halo-spread", EdgePeak = "--ts-glow-edge-peak", EdgeMid = "--ts-glow-edge-mid", Burst = "--ts-glow-burst",
+            Rim = "--ts-glow-rim", RimA = "--ts-glow-rim-a", Drop1 = "--ts-glow-drop-1", Drop1A = "--ts-glow-drop-1-a", Drop2 = "--ts-glow-drop-2",
+            Drop2A = "--ts-glow-drop-2-a";
+
+        // Every glow token a look holds (ThemeReadTests: each one in every style x mode)
+        public static readonly string[] Tokens = { RingW, RingA, HaloA, HaloBlur, HaloSpread, EdgePeak, EdgeMid, Burst, Rim, RimA, Drop1, Drop1A, Drop2, Drop2A };
+
         public readonly struct GlowLook
         {
             // ring: width (px), alpha; halo: alpha, blur (px), spread (px); edge glow: peak and mid alpha; burst light
@@ -23,12 +32,19 @@ namespace TileStories.Services
             }
         }
 
-        public static readonly GlowLook PremiumLight = new(2f, 1f, 0.42f, 12f, 2f, 0.72f, 0.24f, 1f);
-        public static readonly GlowLook PremiumDark = new(1.5f, 0.78f, 0.22f, 10f, 0f, 0.40f, 0.12f, 0.55f);
-        public static readonly GlowLook PlayfulLight = new(2f, 1f, 0.40f, 11f, 1f, 0.66f, 0.22f, 1f, true, 1f, 5f, 0.70f, 11f, 0.38f);
-        public static readonly GlowLook PlayfulDark = new(1.5f, 0.75f, 0.20f, 9f, 0f, 0.38f, 0.10f, 0.65f, true, 0.45f, 4f, 0.46f, 9f, 0.20f);
-
-        // The look's glows: glass = the style draws glass (Premium's family), dark = the mode's ink is light
-        public static GlowLook Of(bool glass, bool dark) => glass ? (dark ? PremiumDark : PremiumLight) : (dark ? PlayfulDark : PlayfulLight);
+        // The look's glows (nothing lit without a theme: every value 0)
+        public static GlowLook Of(ThemeResolver theme)
+        {
+            float N(string token)
+            {
+                if (theme == null) return 0f;
+                if (theme.TryNumber(token, out float v) || theme.TryPixels(token, out v)) return v;
+                theme.Missing(token);
+                return 0f;
+            }
+            float Px(string token) => theme != null && theme.TryPixels(token, out float v) ? v : N(token);
+            return new GlowLook(Px(RingW), N(RingA), N(HaloA), N(HaloBlur), N(HaloSpread), N(EdgePeak), N(EdgeMid), N(Burst),
+                N(Rim) > 0f, N(RimA), N(Drop1), N(Drop1A), N(Drop2), N(Drop2A));
+        }
     }
 }

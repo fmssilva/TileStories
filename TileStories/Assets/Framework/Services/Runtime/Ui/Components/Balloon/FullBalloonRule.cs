@@ -12,10 +12,14 @@ namespace TileStories.Services
     public static class FullBalloonRule
     {
         public const float CapDeg = 45f;
-        public const float TapeAlong = 16f;
-        public const float TapeTiltShare = 0.35f;
-        public const float TapeH = 17f, TapeMinW = 34f, TapePad = 14f, TapeTail = 6f, TapeWave = 1.6f;
-        public const float TapeWordsPx = 11f;
+        public static float TapeAlong => KitTheme.Number("--ts-balloon-tape-along");
+        public static float TapeTiltShare => KitTheme.Number("--ts-balloon-tape-tilt-share");
+        public static float TapeH => KitTheme.Number("--ts-balloon-tape-h");
+        public static float TapeMinW => KitTheme.Number("--ts-balloon-tape-min-w");
+        public static float TapePad => KitTheme.Number("--ts-balloon-tape-pad");
+        public static float TapeTail => KitTheme.Number("--ts-balloon-tape-tail");
+        public static float TapeWave => KitTheme.Number("--ts-balloon-tape-wave");
+        public static float TapeWordsPx => KitTheme.Number("--ts-balloon-tape-words");
 
         // The turn (deg, clockwise) that brings the foot of a balloon centred at `centre` toward `toward`, at most `cap`
         public static float Turn(Vector2 centre, Vector2 toward, float cap = CapDeg)

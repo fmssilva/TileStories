@@ -11,8 +11,8 @@ namespace TileStories.Services
     {
         public const string Block = "ts-rough-frame";
         public static readonly string[] Sides = { "bottom", "top", "left", "right" };
-        private const float TallPill = 72f;
-        private const float TailHalfShare = 0.8f;
+        private static float TallPill => KitTheme.Number("--ts-hand-tall-pill");
+        private static float TailHalfShare => KitTheme.Number("--ts-hand-tail-half-share");
 
         private static readonly CustomStyleProperty<string> ShapeProperty = new("--hand");
         private static readonly CustomStyleProperty<Color> FaceProperty = new("--hand-face");
@@ -57,7 +57,6 @@ namespace TileStories.Services
 
         public int BuildCount { get; private set; }
         public HandSpec Spec { get; private set; }
-        public const float CometTailShare = 0.22f;
         private float _cometAt = -1f;
         private Vector2 _shift;
         public TsComet Comet { get; private set; }
@@ -153,8 +152,8 @@ namespace TileStories.Services
             if (Comet == null) Add(Comet = new TsComet { name = "hand-comet" });
             Comet.Clear();
             var line = HandShapeRule.Centre(Spec);
-            Comet.Length = (float)line.Per * CometTailShare;
-            float head = Mathf.Repeat(_cometAt, 1f), tail = head - CometTailShare;
+            Comet.Length = (float)line.Per * CometRule.TailShare;
+            float head = Mathf.Repeat(_cometAt, 1f), tail = head - CometRule.TailShare;
             var along = new System.Collections.Generic.List<(float u, Vector2 p)>();
             foreach (var c in line.C)
             {
@@ -196,7 +195,7 @@ namespace TileStories.Services
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
                 Shine = line.volume && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
-                Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
+                Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
                 OpenBottom = Clean(_c.Open) == "b", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
@@ -266,7 +265,7 @@ namespace TileStories.Services
 
         private static void Dashes(Painter2D p, HandPoly poly)
         {
-            const float on = 5f, off = 4f;
+            float on = KitTheme.Number("--ts-hand-dash-on"), off = KitTheme.Number("--ts-hand-dash-off");
             p.strokeColor = poly.Fill;
             p.lineWidth = poly.Stroke;
             float walked = 0f;

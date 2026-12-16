@@ -73,7 +73,9 @@ namespace TileStories.Services
             Add(from.durations, TokenKind.Durations, s => Number(s) + "s");
             Add(from.easings, TokenKind.Easings, EaseText);
             Add(from.tints, TokenKind.Tints, Number);
-            Add(from.shadows, TokenKind.Shadows, s => s ?? "");
+            Add(from.shadows, TokenKind.Shadows, ThemeShadowText.Write);
+            // - a fade's stops sit with the shadows in the Lab's table (its text kind; U-CL K9b)
+            Add(from.fadeStops, TokenKind.Shadows, ThemeShadowText.WriteStops);
             Add(from.gradients, TokenKind.Gradients, s => s ?? "");
         }
 

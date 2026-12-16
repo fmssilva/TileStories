@@ -57,6 +57,7 @@ namespace TileStories.Editor.Tests
                 rows.AddRange(s.fontStyles.Select(t => place + " fontStyles " + t.name));
                 rows.AddRange(s.tints.Select(t => place + " tints " + t.name));
                 rows.AddRange(s.shadows.Select(t => place + " shadows " + t.name));
+                rows.AddRange(s.fadeStops.Select(t => place + " fadeStops " + t.name));
                 rows.AddRange(s.gradients.Select(t => place + " gradients " + t.name));
             }
             foreach (var st in asset.Styles)

@@ -12,12 +12,12 @@ namespace TileStories.Services
     //   - The hue: the theme's role lip (Playful's --ts-role-<r>-lip); a look whose role tokens carry no hue (Glass) takes RoleHue.
     public static class ButtonStateRule
     {
-        public const float StrongSaturation = 0.90f;
-        public const float StrongLightness = 0.52f;
-        public const float LightSaturation = 0.85f;
-        public const float LightLightness = 0.86f;
+        public static float StrongSaturation => KitTheme.Number("--ts-state-strong-saturation");
+        public static float StrongLightness => KitTheme.Number("--ts-state-strong-lightness");
+        public static float LightSaturation => KitTheme.Number("--ts-state-light-saturation");
+        public static float LightLightness => KitTheme.Number("--ts-state-light-lightness");
         // Above this relative luminance the strong face takes the dark ink, else white words (the Lab's onStrong)
-        public const float InkOnStrongAbove = 0.42f;
+        public static float InkOnStrongAbove => KitTheme.Number("--ts-state-ink-on-strong-above");
 
         // The action roles, written once (U-CL K6, C1-1): the theme's --ts-role-<role> tokens, TsPressable.Role, the pointer's kinds and the
         // celebration's colours name these (the ActionRole enum is their action side). Saved is the saved place's role (no action carries it).
@@ -25,10 +25,15 @@ namespace TileStories.Services
         public static readonly string[] Roles = { Story, Guide, Save, Media, Play, Saved };
 
         // The App tab's role hues (degrees) for a look whose role tokens carry none: Guide sun, About sky, Media pink, Save mint, Play grape
-        public static readonly IReadOnlyDictionary<string, float> RoleHue = new Dictionary<string, float>
+        // (the theme's --ts-role-hue-<role>, U-CL K9b)
+        public static readonly IReadOnlyDictionary<string, string> RoleHueToken = new Dictionary<string, string>
         {
-            { Guide, 43f }, { Story, 206f }, { Media, 338f }, { Save, 142f }, { Play, 270f }, { Saved, 352f },
+            { Guide, "--ts-role-hue-guide" }, { Story, "--ts-role-hue-story" }, { Media, "--ts-role-hue-media" }, { Save, "--ts-role-hue-save" },
+            { Play, "--ts-role-hue-play" }, { Saved, "--ts-role-hue-saved" },
         };
+
+        // A role's App tab hue (degrees), or null for no role
+        public static float? RoleHue(string role) => role != null && RoleHueToken.TryGetValue(role, out string token) ? KitTheme.Number(token) : (float?)null;
 
         public enum State { Normal = 0, Cta = 1, Selected = 2, CtaSelected = 3 }
 
@@ -49,7 +54,7 @@ namespace TileStories.Services
         {
             if (string.IsNullOrEmpty(role)) return null;
             if (Carries(themeLip)) return Hue(themeLip.Value);
-            return RoleHue.TryGetValue(role, out float h) ? h : (float?)null;
+            return RoleHue(role);
         }
 
         // The theme's role tone carries a hue (Playful's lips do; Glass's are clear)

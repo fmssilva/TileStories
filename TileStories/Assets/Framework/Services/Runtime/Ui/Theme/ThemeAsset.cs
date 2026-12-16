@@ -72,6 +72,10 @@ namespace TileStories.Services
 
         // Built once per look on first use; an edit in the Inspector drops them (OnValidate)
         [NonSerialized] private Dictionary<string, ThemeResolver> _resolvers;
+        [NonSerialized] private ThemeResolver _sharedResolver;
+
+        // The shared set alone (U-CL K9b): what a pure kit rule reads -- a value the same in every style, mode and knob (KitTheme)
+        public ThemeResolver SharedResolver => _sharedResolver ??= new ThemeResolver(shared);
 
         // The mode named `modeKey`, or null when the theme has none
         public ThemeMode Mode(string modeKey) => modes.Find(m => m.key == modeKey);
@@ -128,6 +132,7 @@ namespace TileStories.Services
             materials = newMaterials;
             handLines = newHandLines;
             _resolvers = null;
+            _sharedResolver = null;
         }
 #endif
 
@@ -148,7 +153,7 @@ namespace TileStories.Services
             return new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
         }
 
-        private void OnValidate() => _resolvers = null;
+        private void OnValidate() { _resolvers = null; _sharedResolver = null; }
 
         // The Inspector's Reset: the formats the framework ships
         private void Reset()
@@ -172,14 +177,16 @@ namespace TileStories.Services
         public List<ThemeToken<FontStyle>> fontStyles = new();
         [Tooltip("Shares (0-1) C# and USS read: a family's faint wash, the ring, the focus halo")]
         public List<ThemeToken<float>> tints = new();
-        [Tooltip("A shadow's recipe as the Lab writes it (offset, blur, its colour token): Unity draws it as a tinted 9-slice child, never in USS")]
-        public List<ThemeToken<string>> shadows = new();
+        [Tooltip("A shadow list, typed (U-CL K9b, D-26): its layers (inset, offset, blur, spread, colour); Unity draws it as mesh bands (TsVolume), never in USS")]
+        public List<ThemeToken<ThemeShadow>> shadows = new();
+        [Tooltip("A fade's stops (U-CL K9b): (share of the height, alpha) pairs a drawn veil or ramp lays (TsFade), never in USS")]
+        public List<ThemeToken<ThemeFadeStops>> fadeStops = new();
         [Tooltip("A gradient's colour pair as the Lab writes it: Unity draws it as a tinted sprite, never in USS")]
         public List<ThemeToken<string>> gradients = new();
 
         // How many tokens the set holds, of every kind
         public int Count => colours.Count + lengths.Count + numbers.Count + durations.Count + easings.Count + fontStyles.Count + tints.Count +
-            shadows.Count + gradients.Count;
+            shadows.Count + fadeStops.Count + gradients.Count;
     }
 
     // One token: its USS name (--ts-...), its value -- or a role, the name of the token it reads (written var(--x)) -- its standing
@@ -193,6 +200,35 @@ namespace TileStories.Services
         public string role;
         public TokenState state;
         public string note;
+    }
+
+    // A shadow list, typed (U-CL K9b, D-26; was the Lab's text, parsed on every refresh): no layer = "none". ThemeShadowText reads and
+    // writes the Lab's text, byte for byte
+    [Serializable]
+    public struct ThemeShadow
+    {
+        public List<ThemeShadowLayer> layers;
+    }
+
+    // One layer: inset or drop, its offset, blur and spread (px; `lengths` = how many the Lab wrote, 2-4), the spread a role when the Lab
+    // reads a token there (var(--ts-chosen-border)); its colour -- the value of a literal, the role of a var(), and the Lab's own spelling
+    [Serializable]
+    public struct ThemeShadowLayer
+    {
+        public bool inset;
+        public float x, y, blur, spread;
+        public int lengths;
+        public string spreadRole;
+        public Color colour;
+        public string colourRole;
+        public string colourText;
+    }
+
+    // A fade's stops (U-CL K9b): each (x = share of the element's height, y = alpha), top to bottom
+    [Serializable]
+    public struct ThemeFadeStops
+    {
+        public List<Vector2> stops;
     }
 
     // A size: px, a share of the element's own size (a radius of 50% = round), or em (letter spacing: the Lab's tracking)

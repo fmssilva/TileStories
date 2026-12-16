@@ -16,7 +16,8 @@ namespace TileStories.Services
         public static readonly string[] Sizes = { "s", "m", "l" };
         private static readonly CustomStyleProperty<float> Tilt = new("--stamp-tilt");
         // Each size's width in thumbs (m fills its cell); every stamp is square
-        private const float SmallThumbs = 1f, LargeThumbs = 2f;
+        private static float SmallThumbs => KitTheme.Number("--ts-stamp-small-thumbs");
+        private static float LargeThumbs => KitTheme.Number("--ts-stamp-large-thumbs");
         private float _thumbPx;
 
         private readonly TsIcon _glyph = new("sparkles") { name = "glyph" };

@@ -56,7 +56,7 @@ namespace TileStories.Editor.Tests
         public void TheRoles_AreOneList()
         {
             Assert.AreSame(ButtonStateRule.Roles, TsButton.Roles, "the button's roles are the rule's");
-            CollectionAssert.AreEquivalent(ButtonStateRule.Roles, ButtonStateRule.RoleHue.Keys, "a hue per role, no other");
+            CollectionAssert.AreEquivalent(ButtonStateRule.Roles, ButtonStateRule.RoleHueToken.Keys, "a hue per role, no other");
             CollectionAssert.IsSubsetOf(TsPointer.KindRoles, ButtonStateRule.Roles, "the pointer's kinds are roles");
             var p = new TsPointer("Here") { Kind = 2 };
             Assert.IsTrue(p.ClassListContains("ts-pointer--role-" + ButtonStateRule.Guide), "kind 2 wears the guide's tint");

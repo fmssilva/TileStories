@@ -58,28 +58,11 @@ namespace TileStories.Services
     {
         public const float Step = 1f;
 
+        // The Lab's text, drawn (ThemeShadowText; an unreadable list draws nothing)
         public static List<ShadowLayer> Parse(string list)
         {
-            var layers = new List<ShadowLayer>();
-            if (string.IsNullOrWhiteSpace(list)) return layers;
-            foreach (string part in Split(list))
-            {
-                var layer = new ShadowLayer { Colour = Color.clear };
-                var lengths = new List<float>();
-                bool ok = true;
-                foreach (string word in Words(part))
-                {
-                    if (word == "inset") layer.Inset = true;
-                    else if (word.StartsWith("#") || word.StartsWith("rgb") || word == "transparent") ok &= TryColour(word, out layer.Colour);
-                    else if (TryLength(word, out float v)) lengths.Add(v);
-                    else ok = false;
-                }
-                if (!ok || lengths.Count < 2) continue;
-                layer.X = lengths[0]; layer.Y = lengths[1];
-                layer.Blur = lengths.Count > 2 ? lengths[2] : 0f; layer.Spread = lengths.Count > 3 ? lengths[3] : 0f;
-                if (layer.Colour.a > 0f) layers.Add(layer);
-            }
-            return layers;
+            try { return ThemeShadowText.Layers(ThemeShadowText.Parse(list)); }
+            catch (ArgumentException) { return new List<ShadowLayer>(); }
         }
 
         public static ShadowLayer OverGround(ShadowLayer s, Color ground)
@@ -157,33 +140,6 @@ namespace TileStories.Services
 
         private static VolumeQuad Quad(float x0, float x1, float y0, float y1, Color top, Color bottom) =>
             new() { X0 = x0, X1 = x1, Y0 = y0, Y1 = y1, Top = top, Bottom = bottom };
-
-        private static IEnumerable<string> Split(string list)
-        {
-            int depth = 0, from = 0;
-            for (int i = 0; i <= list.Length; i++)
-            {
-                char c = i < list.Length ? list[i] : ',';
-                if (c == '(') depth++;
-                else if (c == ')') depth--;
-                else if (c == ',' && depth == 0) { yield return list.Substring(from, i - from).Trim(); from = i + 1; }
-            }
-        }
-
-        private static IEnumerable<string> Words(string layer)
-        {
-            int depth = 0, from = 0;
-            for (int i = 0; i <= layer.Length; i++)
-            {
-                char c = i < layer.Length ? layer[i] : ' ';
-                if (c == '(') depth++;
-                else if (c == ')') depth--;
-                else if (c == ' ' && depth == 0) { if (i > from) yield return layer.Substring(from, i - from); from = i + 1; }
-            }
-        }
-
-        private static bool TryLength(string word, out float v) =>
-            float.TryParse(word.EndsWith("px") ? word.Substring(0, word.Length - 2) : word, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
 
         public static bool TryColour(string text, out Color c)
         {

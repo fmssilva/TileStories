@@ -152,7 +152,7 @@ namespace TileStories.Tests
         {
             foreach (var l in _looks)
             {
-                var expected = GlowRule.Of(!l.Playful, l.Dark);
+                var expected = GlowRule.Of(Resources.Load<ThemeAsset>("TileStories/Themes/Theme.default").ResolverFor(l.Dark ? "dark" : "light", new[] { l.Playful ? "style-balloons" : "style-glass" }));
                 for (int k = 0; k < 4; k++)
                 {
                     var halo = HaloOf(Disc(l.Media[k]));

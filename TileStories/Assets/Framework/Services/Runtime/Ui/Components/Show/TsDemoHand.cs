@@ -220,7 +220,7 @@ namespace TileStories.Services
             if (_trailOpacity > 0f && HandShown)
             {
                 p.lineCap = LineCap.Round;
-                p.lineWidth = 6f;
+                p.lineWidth = KitTheme.Number("--ts-demo-hand-trail-width");
                 p.strokeColor = A(_line, _trailOpacity * _trailShare);
                 p.BeginPath();
                 p.MoveTo(_trailFrom);
@@ -234,7 +234,7 @@ namespace TileStories.Services
                 p.BeginPath();
                 p.Arc(_ripple, r, 0f, 360f);
                 p.Fill();
-                p.lineWidth = 2f;
+                p.lineWidth = KitTheme.Number("--ts-demo-hand-ripple-line");
                 p.strokeColor = A(_edge, o * _rippleEdge);
                 p.BeginPath();
                 p.Arc(_ripple, r, 0f, 360f);
@@ -254,7 +254,7 @@ namespace TileStories.Services
                 p.ClosePath();
                 p.Fill();
                 float dy = _pillDown ? 3f : -3f;
-                p.lineWidth = 2.2f;
+                p.lineWidth = KitTheme.Number("--ts-demo-hand-pill-line");
                 p.lineCap = LineCap.Round;
                 p.lineJoin = LineJoin.Round;
                 p.strokeColor = A(_hand, 0.9f);

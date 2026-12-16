@@ -26,7 +26,7 @@ namespace TileStories.Services
         // The rim's band per mode (the theme's number: 3 on light metal, a hairline on dark), the band the sweep lights
         public const string RimBandToken = "--ts-rim-band";
         // One turn of the rim light, in seconds (the prototype's 5 s spin)
-        public const float SweepPeriod = 5f;
+        public static float SweepPeriod => KitTheme.Number("--ts-duration-light-sweep");
         private const long TickMs = 33;
 
         public static readonly int SizeId = Shader.PropertyToID("_Size");
@@ -232,8 +232,8 @@ namespace TileStories.Services
         public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width";
         public const string LiveClass = "ts-live", LightsClass = "ts-live__lights", RimClass = "ts-live__rim", StarClass = "ts-live__star";
         // The comet is born at the Avatar button, top left of every guide panel (DC4 strip), as a share of the turn from the top
-        public const float BirthShare = 0.875f;
-        private const float StarSize = 12f;
+        public static float BirthShare => KitTheme.Number("--ts-light-birth-share");
+        private static float StarSize => KitTheme.Number("--ts-light-star");
 
         // The app's «Live light» pick (1.2.10, app/design.json components.liveLight) and «Aurora» (the lights; off = the comet only)
         public static string LiveLight { get; set; } = LiveStateRule.LightComet;
@@ -333,6 +333,9 @@ namespace TileStories.Services
             return end;
         }
 
+        // A material paints the element's own mesh; the mesh needs a background (any opaque one: the material sets the look)
+        private static readonly Color MeshBase = Color.white;
+
         private static VisualElement LayerElement(string cls)
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -340,7 +343,7 @@ namespace TileStories.Services
             e.style.position = Position.Absolute;
             e.style.left = e.style.top = e.style.right = e.style.bottom = 0f;
             // - a material paints the element's own mesh: no background, no mesh (U-DC12)
-            e.style.backgroundColor = Color.white;
+            e.style.backgroundColor = MeshBase;
             return e;
         }
 
@@ -364,7 +367,10 @@ namespace TileStories.Services
         {
             float r = surface.resolvedStyle.borderTopLeftRadius;
             if (r > 0f && !float.IsNaN(r)) return r;
-            return ThemeController.TryResolverFor(surface, out var theme) && theme.TryPixels("--ts-radius-xl", out float xl) ? xl : 24f;
+            if (!ThemeController.TryResolverFor(surface, out var theme)) return 0f;
+            if (theme.TryPixels("--ts-radius-xl", out float xl)) return xl;
+            theme.Missing("--ts-radius-xl");
+            return 0f;
         }
 
         // One tick of a Live surface: LiveStateRule's look for its mood → lights shown and drifting or still, comets and their head, the
@@ -447,8 +453,14 @@ namespace TileStories.Services
             live.Star.style.top = p.y - StarSize * 0.5f;
         }
 
-        private static float CometWidth(VisualElement e) =>
-            ThemeController.TryResolverFor(e, out var theme) && theme.TryPixels(CometWidthToken, out float w) && w > 0f ? w : 2f;
+        // The comet's head width, the look's (one owner, C2-3: TsComet reads the same token; none drawn without it)
+        private static float CometWidth(VisualElement e)
+        {
+            if (!ThemeController.TryResolverFor(e, out var theme)) return 0f;
+            if (theme.TryPixels(CometWidthToken, out float w)) return w;
+            theme.Missing(CometWidthToken);
+            return 0f;
+        }
 
         private static bool InStyle(VisualElement e, string style)
         {

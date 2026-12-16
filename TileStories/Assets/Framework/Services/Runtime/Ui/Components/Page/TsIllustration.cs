@@ -16,9 +16,11 @@ namespace TileStories.Services
     {
         public const string Block = "ts-illustration";
         public static readonly string[] Kinds = { "azulejo", "effect", "camera-off" };
-        public const float LoopS = 6f;
+        public static float LoopS => KitTheme.Number("--ts-duration-illustration-loop");
         // The tile's drawing: its line, its corner arcs' radius and its dot's radius, shares of its width
-        public const float Line = 0.06f, Corner = 0.32f, Dot = 0.09f;
+        public static float Line => KitTheme.Number("--ts-illustration-line-share");
+        public static float Corner => KitTheme.Number("--ts-illustration-corner-share");
+        public static float Dot => KitTheme.Number("--ts-illustration-dot-share");
 
         public VisualElement Grid { get; }
         public VisualElement Hole { get; }

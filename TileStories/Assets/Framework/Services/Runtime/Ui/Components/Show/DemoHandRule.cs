@@ -16,26 +16,49 @@ namespace TileStories.Services
     public static class DemoHandRule
     {
         public const float Width = 30f, Height = 39f, TipX = 10.5f, TipY = 3f;
-        public const float From = 88f, Bend = 14f, MaxOpacity = 0.72f, PressScale = 0.86f, LiftPx = 12f;
-        public const float GlideS = 0.62f, PressS = 0.12f, UpS = 0.14f, WaitS = 0.06f, LiftS = 0.26f, TrailS = 0.09f;
-        public const float RippleSize = 44f, RippleFrom = 0.35f, RippleS = 0.36f;
+        public const float From = 88f, Bend = 14f;
+        public static float MaxOpacity => KitTheme.Number("--ts-demo-hand-opacity");
+        public static float PressScale => KitTheme.Number("--ts-demo-hand-press-scale");
+        public static float LiftPx => KitTheme.Number("--ts-demo-hand-lift");
+        public static float GlideS => KitTheme.Number("--ts-duration-demo-hand-glide");
+        public static float PressS => KitTheme.Number("--ts-duration-demo-hand-press");
+        public static float UpS => KitTheme.Number("--ts-duration-demo-hand-up");
+        public static float WaitS => KitTheme.Number("--ts-duration-demo-hand-wait");
+        public static float LiftS => KitTheme.Number("--ts-duration-demo-hand-lift");
+        public static float TrailS => KitTheme.Number("--ts-duration-demo-hand-trail");
+        public static float RippleSize => KitTheme.Number("--ts-demo-hand-ripple");
+        public static float RippleFrom => KitTheme.Number("--ts-demo-hand-ripple-from");
+        public static float RippleS => KitTheme.Number("--ts-duration-demo-hand-ripple");
         // Between two steps; the hand Off: the wait before the step alone
-        public const float BetweenS = 0.25f, HandOffS = 0.2f;
-        public const float PillWidth = 46f, PillHeight = 26f, PillBob = 4f, PillBobS = 0.5f;
+        public static float BetweenS => KitTheme.Number("--ts-duration-demo-hand-between");
+        public static float HandOffS => KitTheme.Number("--ts-duration-demo-hand-off");
+        public static float PillWidth => KitTheme.Number("--ts-demo-hand-pill-w");
+        public static float PillHeight => KitTheme.Number("--ts-demo-hand-pill-h");
+        public static float PillBob => KitTheme.Number("--ts-demo-hand-pill-bob");
+        public static float PillBobS => KitTheme.Number("--ts-duration-demo-hand-pill-bob");
         // The pill's height in the view that scrolls: low moving down, high moving up (clear of the bar and the guide's Mini)
-        public const float PillLow = 0.74f, PillHigh = 0.2f;
-        public const float ScrollMinMs = 500f, ScrollMaxMs = 1200f, ScrollBaseMs = 450f, ScrollMsPerPt = 0.75f;
+        public static float PillLow => KitTheme.Number("--ts-demo-hand-pill-low");
+        public static float PillHigh => KitTheme.Number("--ts-demo-hand-pill-high");
+        public static float ScrollMinMs => KitTheme.Number("--ts-demo-hand-scroll-min-ms");
+        public static float ScrollMaxMs => KitTheme.Number("--ts-demo-hand-scroll-max-ms");
+        public static float ScrollBaseMs => KitTheme.Number("--ts-demo-hand-scroll-base-ms");
+        public static float ScrollMsPerPt => KitTheme.Number("--ts-demo-hand-scroll-ms-per-pt");
         public const float EdgeMargin = 4f, EdgeCost = 40f, OrderCost = 0.5f, TurnShare = 0.6f, MaxTurn = 45f;
         // The drag form (MD-156, the Best of's 3D and 360 tiles): a 40 pt ring drags for 3 s, then fades in the lift's time (MD-685: 0.55, measured on m10_b_motion)
-        public const float RingSize = 40f, DragS = 3f, RingOpacity = 0.55f;
-        public const float VeilShare = 0.5f, TrailShare = 0.8f, RippleEdgeShare = 0.6f, EdgeShare = 1.3f;
+        public static float RingSize => KitTheme.Number("--ts-demo-hand-ring");
+        public static float DragS => KitTheme.Number("--ts-duration-demo-hand-drag");
+        public static float RingOpacity => KitTheme.Number("--ts-demo-hand-ring-opacity");
+        public static float VeilShare => KitTheme.Number("--ts-demo-hand-veil-share");
+        public static float TrailShare => KitTheme.Number("--ts-demo-hand-trail-share");
+        public static float RippleEdgeShare => KitTheme.Number("--ts-demo-hand-ripple-edge-share");
+        public static float EdgeShare => KitTheme.Number("--ts-demo-hand-edge-share");
         public const string RingToken = "--ts-demo-ring", VeilToken = "--ts-demo-veil", TrailToken = "--ts-demo-trail", RippleEdgeToken = "--ts-demo-ripple-edge", EdgeToken = "--ts-demo-edge";
 
         // The start angles tried, in order (degrees, 0 = right, 90 = below): below right first
         public static readonly IReadOnlyList<float> Angles = new[] { 55f, 125f, 25f, 155f, 90f, -35f, -145f, 0f, 180f, -90f };
 
         // One tap's time in all: glide, press, the tap's wait, the pause, the lift
-        public const float TapS = GlideS + PressS + UpS + WaitS + LiftS;
+        public static float TapS => GlideS + PressS + UpS + WaitS + LiftS;
 
         // Where the glide starts for the tip at `tip`: the start, its angle (one of Angles) and the hand's turn (degrees)
         public readonly struct Start

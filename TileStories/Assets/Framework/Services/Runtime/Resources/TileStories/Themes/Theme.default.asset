@@ -1402,6 +1402,492 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the words'' halo close shade (text outline; AT-190);
         was CardTokens.uss'' own'
+    - name: --ts-chosen-blur-size
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its blur (none:
+        Playful)'
+    - name: --ts-chosen-blur-down
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its drop (none:
+        Playful)'
+    - name: --ts-demo-hand-lift
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s LiftPx'
+    - name: --ts-demo-hand-ripple
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RippleSize'
+    - name: --ts-demo-hand-pill-w
+      value:
+        value: 46
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillWidth'
+    - name: --ts-demo-hand-pill-h
+      value:
+        value: 26
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillHeight'
+    - name: --ts-demo-hand-pill-bob
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillBob'
+    - name: --ts-demo-hand-ring
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RingSize'
+    - name: --ts-show-frame-corner-min
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s CornerMin'
+    - name: --ts-show-frame-corner-max
+      value:
+        value: 26
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s CornerMax'
+    - name: --ts-show-frame-stroke
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s Stroke'
+    - name: --ts-show-frame-under
+      value:
+        value: 1
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s Under'
+    - name: --ts-show-frame-point
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s PointSize'
+    - name: --ts-show-frame-close
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s CloseDrawn'
+    - name: --ts-show-bar-width
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarWidth'
+    - name: --ts-show-bar-gap
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarGap'
+    - name: --ts-show-bar-inset
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarInset'
+    - name: --ts-demo-hand-trail-width
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsDemoHand''s trail line width'
+    - name: --ts-demo-hand-ripple-line
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsDemoHand''s ripple line width'
+    - name: --ts-demo-hand-pill-line
+      value:
+        value: 2.2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsDemoHand''s pill arrow line width'
+    - name: --ts-halo-rim
+      value:
+        value: 1.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsHalo''s RimPx'
+    - name: --ts-halo-spark-edge-width
+      value:
+        value: 4.6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsHalo''s spark edge line width'
+    - name: --ts-halo-spark-width
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsHalo''s spark line width'
+    - name: --ts-light-star
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsLight''s StarSize'
+    - name: --ts-hand-tall-pill
+      value:
+        value: 72
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsRoughFrame''s TallPill'
+    - name: --ts-hand-dash-on
+      value:
+        value: 5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsRoughFrame''s dash on'
+    - name: --ts-hand-dash-off
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsRoughFrame''s dash off'
+    - name: --ts-comet-glow-width
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsComet''s GlowWidth'
+    - name: --ts-readalong-sliver
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s Sliver'
+    - name: --ts-readalong-pad-x
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsReadAlong''s PadX'
+    - name: --ts-readalong-pad-y
+      value:
+        value: 1
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsReadAlong''s PadY'
+    - name: --ts-readalong-underline
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsReadAlong''s Underline'
+    - name: --ts-recorder-blur
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s BlurPx'
+    - name: --ts-avatar-ring-gap
+      value:
+        value: 5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s RingGap'
+    - name: --ts-avatar-badge-out
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s BadgeOut'
+    - name: --ts-avatar-ripple-in
+      value:
+        value: 7
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s RippleIn'
+    - name: --ts-avatar-ripple-out
+      value:
+        value: 13
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s RippleOut'
+    - name: --ts-avatar-voice-halo
+      value:
+        value: 7
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s VoiceHalo'
+    - name: --ts-avatar-badge-ring-rest
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s RingRest'
+    - name: --ts-avatar-badge-ring-voice
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s RingVoice'
+    - name: --ts-avatar-badge-min
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s BadgeMin'
+    - name: --ts-balloon-tape-along
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeAlong'
+    - name: --ts-balloon-tape-h
+      value:
+        value: 17
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeH'
+    - name: --ts-balloon-tape-min-w
+      value:
+        value: 34
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeMinW'
+    - name: --ts-balloon-tape-pad
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapePad'
+    - name: --ts-balloon-tape-tail
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeTail'
+    - name: --ts-balloon-tape-words
+      value:
+        value: 11
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeWordsPx'
+    - name: --ts-balloon-halo
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonView''s HaloPx'
+    - name: --ts-balloon-tail-stroke
+      value:
+        value: 1.4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonView''s TailStroke'
+    - name: --ts-balloon-band-stroke
+      value:
+        value: 1.6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonView''s BandStroke'
+    - name: --ts-edge-glow-along
+      value:
+        value: 180
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowAlong'
+    - name: --ts-edge-glow-depth
+      value:
+        value: 26
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowDepth'
+    - name: --ts-edge-mid-depth
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s MidDepth'
+    - name: --ts-edge-chevron-inset
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s ChevronInset'
+    - name: --ts-edge-plate-rim
+      value:
+        value: 1.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s PlateRim'
+    - name: --ts-edge-chevron-room-gap
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s ChevronRoom gap'
+    - name: --ts-avatar-s
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px''s size s'
+    - name: --ts-avatar-m
+      value:
+        value: 52
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px''s size m'
+    - name: --ts-avatar-l
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px''s size l'
+    - name: --ts-scroll-roller-h
+      value:
+        value: 17
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ScrollPaper''s RollerH'
+    - name: --ts-scroll-knob-room
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ScrollPaper''s KnobRoom'
+    - name: --ts-scroll-roller-line
+      value:
+        value: 1
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ScrollPaper''s roller line width'
+    - name: --ts-scroll-knob-line
+      value:
+        value: 0.8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ScrollPaper''s knob line width'
+    - name: --ts-subrow-mist
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was SubRowView''s MistW'
+    - name: --ts-navbar-edge-step
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsNavBar''s EdgeStep'
+    - name: --ts-navbar-hair-width
+      value:
+        value: 1
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsNavBar''s the bar''s hair line width'
+    - name: --ts-path-fade-width
+      value:
+        value: 36
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was PathLineView''s FadeWidth'
+    - name: --ts-path-bottom-room
+      value:
+        value: 96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was PathListView''s BottomRoom'
+    - name: --ts-fade-strip
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): FadeEdgeRule''s StripWidth for its client to pass
+        (A5: the gallery)'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -1773,6 +2259,508 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9a (AT-186): the effect''s outer ring; was Page.uss'' own'
+    - name: --ts-demo-hand-opacity
+      value: 0.72
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s MaxOpacity'
+    - name: --ts-demo-hand-press-scale
+      value: 0.86
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PressScale'
+    - name: --ts-demo-hand-ripple-from
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RippleFrom'
+    - name: --ts-demo-hand-pill-low
+      value: 0.74
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillLow'
+    - name: --ts-demo-hand-pill-high
+      value: 0.2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillHigh'
+    - name: --ts-demo-hand-scroll-min-ms
+      value: 500
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s ScrollMinMs'
+    - name: --ts-demo-hand-scroll-max-ms
+      value: 1200
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s ScrollMaxMs'
+    - name: --ts-demo-hand-scroll-base-ms
+      value: 450
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s ScrollBaseMs'
+    - name: --ts-demo-hand-scroll-ms-per-pt
+      value: 0.75
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s ScrollMsPerPt'
+    - name: --ts-demo-hand-ring-opacity
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RingOpacity'
+    - name: --ts-demo-hand-veil-share
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s VeilShare'
+    - name: --ts-demo-hand-trail-share
+      value: 0.8
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s TrailShare'
+    - name: --ts-demo-hand-ripple-edge-share
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RippleEdgeShare'
+    - name: --ts-demo-hand-edge-share
+      value: 1.3
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s EdgeShare'
+    - name: --ts-show-frame-corner-share
+      value: 0.28
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s CornerShare'
+    - name: --ts-show-bar-breath-low
+      value: 0.78
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarBreathLow'
+    - name: --ts-halo-spark-edge-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsHalo''s SparkEdgeAlpha'
+    - name: --ts-halo-thin-share
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsHalo''s ThinShare'
+    - name: --ts-live-speak-width-max
+      value: 2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s SpeakWidthMax'
+    - name: --ts-live-speak-glow-min
+      value: 0.7
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s SpeakGlowMin'
+    - name: --ts-live-speak-glow-max
+      value: 1.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s SpeakGlowMax'
+    - name: --ts-light-birth-share
+      value: 0.875
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsLight''s BirthShare'
+    - name: --ts-topbar-fade-knee
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TopBarRule''s RampKnee'
+    - name: --ts-topbar-fade-knee-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TopBarRule''s KneeAlpha'
+    - name: --ts-topbar-fade-hold
+      value: 0.45
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TopBarRule''s GradientHold'
+    - name: --ts-hand-tail-half-share
+      value: 0.8
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsRoughFrame''s TailHalfShare'
+    - name: --ts-comet-tail-share
+      value: 0.22
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was CometRule''s TailShare'
+    - name: --ts-comet-head-soft
+      value: 0.01
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was CometRule''s HeadSoft'
+    - name: --ts-comet-tail-thin
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was CometRule''s TailThin'
+    - name: --ts-comet-glow-alpha
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsComet''s GlowAlpha'
+    - name: --ts-readalong-glide-share
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s GlideShare'
+    - name: --ts-readalong-newline-share
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s NewLineShare'
+    - name: --ts-readalong-sentence-share
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s SentenceShare'
+    - name: --ts-readalong-fade-ms
+      value: 700
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsReadAlong''s FadeMs'
+    - name: --ts-wave-still-share
+      value: 0.28
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s StillShare'
+    - name: --ts-wave-bar-share
+      value: 0.42
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s BarShare'
+    - name: --ts-wave-rest-1
+      value: 0.45
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[0]'
+    - name: --ts-wave-rest-2
+      value: 0.7
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[1]'
+    - name: --ts-wave-rest-3
+      value: 0.9
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[2]'
+    - name: --ts-wave-rest-4
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[3]'
+    - name: --ts-wave-rest-5
+      value: 1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[4]'
+    - name: --ts-wave-rest-6
+      value: 0.75
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[5]'
+    - name: --ts-wave-rest-7
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[6]'
+    - name: --ts-wave-rest-8
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[7]'
+    - name: --ts-wave-rest-9
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Rest[8]'
+    - name: --ts-wave-pace-1
+      value: 5.1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[0]'
+    - name: --ts-wave-pace-2
+      value: 7.3
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[1]'
+    - name: --ts-wave-pace-3
+      value: 6.2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[2]'
+    - name: --ts-wave-pace-4
+      value: 8.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[3]'
+    - name: --ts-wave-pace-5
+      value: 5.7
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[4]'
+    - name: --ts-wave-pace-6
+      value: 7.9
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[5]'
+    - name: --ts-wave-pace-7
+      value: 6.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[6]'
+    - name: --ts-wave-pace-8
+      value: 8.8
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[7]'
+    - name: --ts-wave-pace-9
+      value: 5.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceWave''s Pace[8]'
+    - name: --ts-readalong-head-light
+      value: 0.46
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s Light head alpha (DC-175)'
+    - name: --ts-readalong-head-dark
+      value: 0.28
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s Dark head alpha (LY2-07)'
+    - name: --ts-readalong-tail
+      value: 0.34
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s tail alpha (both modes)'
+    - name: --ts-recorder-glow-size
+      value: 3.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowSize'
+    - name: --ts-recorder-glow-quiet
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowQuiet'
+    - name: --ts-recorder-glow-loud
+      value: 1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowLoud'
+    - name: --ts-recorder-glow-band
+      value: 0.09
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowBand'
+    - name: --ts-avatar-track-alpha
+      value: 0.14
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s TrackAlpha'
+    - name: --ts-avatar-ripple-near-alpha
+      value: 0.22
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s RippleNearA'
+    - name: --ts-avatar-ripple-far-alpha
+      value: 0.1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s RippleFarA'
+    - name: --ts-avatar-paused-face
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s PausedFace'
+    - name: --ts-state-strong-saturation
+      value: 0.9
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s StrongSaturation'
+    - name: --ts-state-strong-lightness
+      value: 0.52
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s StrongLightness'
+    - name: --ts-state-light-saturation
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s LightSaturation'
+    - name: --ts-state-light-lightness
+      value: 0.86
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s LightLightness'
+    - name: --ts-state-ink-on-strong-above
+      value: 0.42
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s InkOnStrongAbove'
+    - name: --ts-avatar-badge-face-voice
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s FaceVoice'
+    - name: --ts-avatar-badge-share
+      value: 0.44
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s BadgeShare'
+    - name: --ts-avatar-badge-think-arc
+      value: 0.22
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s ThinkArc'
+    - name: --ts-avatar-badge-out-ink
+      value: 0.45
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s OutInk'
+    - name: --ts-avatar-badge-out-star-share
+      value: 0.46
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was AvatarBadgeRule''s OutStarShare'
+    - name: --ts-balloon-tape-tilt-share
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeTiltShare'
+    - name: --ts-balloon-tape-wave
+      value: 1.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonRule''s TapeWave'
+    - name: --ts-balloon-tail-deep
+      value: 0.28
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was FullBalloonView''s TailDeep'
+    - name: --ts-edge-plate-share
+      value: 0.7
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s PlateR share'
+    - name: --ts-role-hue-guide
+      value: 43
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-role-hue-story
+      value: 206
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-role-hue-media
+      value: 338
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-role-hue-save
+      value: 142
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-role-hue-play
+      value: 270
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-role-hue-saved
+      value: 352
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ButtonStateRule''s RoleHue (a look whose role
+        tokens carry no hue)'
+    - name: --ts-subrow-mist-peak
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was SubRowView''s MistPeak'
+    - name: --ts-subrow-cut-floor
+      value: 0.15
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was SubRowView''s CutFloor'
+    - name: --ts-navbar-hi-over
+      value: 0.33333334
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsNavBar''s HiOver'
+    - name: --ts-pointer-odd-tilt
+      value: -0.7
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsPointer''s OddTilt'
+    - name: --ts-pointer-even-tilt
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsPointer''s EvenTilt'
+    - name: --ts-media-arch-rise-frame
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsMediaFrame''s ArchRise'
+    - name: --ts-illustration-line-share
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsIllustration''s Line'
+    - name: --ts-illustration-corner-share
+      value: 0.32
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsIllustration''s Corner'
+    - name: --ts-illustration-dot-share
+      value: 0.09
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsIllustration''s Dot'
+    - name: --ts-stamp-small-thumbs
+      value: 1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsStamp''s SmallThumbs'
+    - name: --ts-stamp-large-thumbs
+      value: 2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsStamp''s LargeThumbs'
+    - name: --ts-tile-ground-alpha
+      value: 0.16
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): TileRule''s GroundAlpha for its client to pass (A6:
+        the card''s tile rows)'
+    - name: --ts-tile-corner-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): TileRule''s CornerAlpha for its client to pass (A6)'
+    - name: --ts-tile-petal-alpha
+      value: 1
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): TileRule''s PetalAlpha for its client to pass (A6)'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -1879,6 +2867,136 @@ MonoBehaviour:
       role: 
       state: 2
       note: 
+    - name: --ts-duration-demo-hand-glide
+      value: 0.62
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s GlideS'
+    - name: --ts-duration-demo-hand-press
+      value: 0.12
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PressS'
+    - name: --ts-duration-demo-hand-up
+      value: 0.14
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s UpS'
+    - name: --ts-duration-demo-hand-wait
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s WaitS'
+    - name: --ts-duration-demo-hand-lift
+      value: 0.26
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s LiftS'
+    - name: --ts-duration-demo-hand-trail
+      value: 0.09
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s TrailS'
+    - name: --ts-duration-demo-hand-ripple
+      value: 0.36
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s RippleS'
+    - name: --ts-duration-demo-hand-between
+      value: 0.25
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s BetweenS'
+    - name: --ts-duration-demo-hand-off
+      value: 0.2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s HandOffS'
+    - name: --ts-duration-demo-hand-pill-bob
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s PillBobS'
+    - name: --ts-duration-demo-hand-drag
+      value: 3
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was DemoHandRule''s DragS'
+    - name: --ts-duration-show-frame-zoom
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s ZoomS'
+    - name: --ts-duration-show-frame-back
+      value: 0.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BackS'
+    - name: --ts-duration-show-frame-close-after
+      value: 1.2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s CloseAfterS'
+    - name: --ts-duration-show-frame-hold
+      value: 3
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s HoldS'
+    - name: --ts-duration-show-frame-reduced-fade
+      value: 0.2
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s ReducedFadeS'
+    - name: --ts-duration-show-bar-fade
+      value: 0.36
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarFadeS'
+    - name: --ts-duration-show-bar-breath
+      value: 1.8
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarBreathS'
+    - name: --ts-duration-show-bar-breath-after
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarBreathAfterS'
+    - name: --ts-duration-live-rest
+      value: 9
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s RestPeriodS'
+    - name: --ts-duration-live-think
+      value: 2.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s ThinkPeriodS'
+    - name: --ts-duration-live-lights
+      value: 24
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was LiveStateRule''s LightsCycleS'
+    - name: --ts-duration-light-sweep
+      value: 5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsLight''s SweepPeriod'
+    - name: --ts-duration-avatar-think-turn
+      value: 1.4
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsAvatarButton''s ThinkTurnS'
+    - name: --ts-duration-navbar-slide
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was NavBarShapeRule''s SlideSeconds'
+    - name: --ts-duration-illustration-loop
+      value: 6
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-198): was TsIllustration''s LoopS'
     easings:
     - name: --ts-ease
       value: 9
@@ -1947,43 +3065,127 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-chosen-blur-alpha
+      value: 0
+      role: 
+      state: 0
+      note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its alpha (none:
+        Playful)'
     shadows:
     - name: --ts-chosen-volume
-      value: 0 0 0 0 transparent
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 0
+          spread: 0
+          lengths: 4
+          spreadRole: 
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: 
+          colourText: transparent
       role: 
       state: 3
       note: 
     - name: --ts-shadow-floating
-      value: 0 2px 8px var(--ts-elevation-1)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 2
+          blur: 8
+          spread: 0
+          lengths: 3
+          spreadRole: 
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: --ts-elevation-1
+          colourText: var(--ts-elevation-1)
       role: 
       state: 1
       note: 
     - name: --ts-shadow-raised
-      value: 0 4px 16px var(--ts-elevation-2)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 4
+          blur: 16
+          spread: 0
+          lengths: 3
+          spreadRole: 
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: --ts-elevation-2
+          colourText: var(--ts-elevation-2)
       role: 
       state: 1
       note: 
     - name: --ts-shadow-overlay
-      value: 0 8px 32px var(--ts-elevation-3)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 8
+          blur: 32
+          spread: 0
+          lengths: 3
+          spreadRole: 
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: --ts-elevation-3
+          colourText: var(--ts-elevation-3)
       role: 
       state: 1
       note: 
     - name: --ts-shadow-ring
-      value: 0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring)
-        * 1%),transparent)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 0
+          spread: 0
+          lengths: 4
+          spreadRole: --ts-chosen-border
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: 
+          colourText: color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring)
+            * 1%),transparent)
       role: 
       state: 1
       note: 
     - name: --ts-shadow-ring-on-scrim
-      value: 0 0 0 var(--ts-chosen-border) var(--ts-on-scrim)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 0
+          spread: 0
+          lengths: 4
+          spreadRole: --ts-chosen-border
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: --ts-on-scrim
+          colourText: var(--ts-on-scrim)
       role: 
       state: 1
       note: 
     - name: --ts-shadow-text
-      value: 0 1px 6px var(--ts-text-halo)
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 1
+          blur: 6
+          spread: 0
+          lengths: 3
+          spreadRole: 
+          colour: {r: 0, g: 0, b: 0, a: 0}
+          colourRole: --ts-text-halo
+          colourText: var(--ts-text-halo)
       role: 
       state: 1
       note: 
+    fadeStops: []
     gradients:
     - name: --ts-fade-card
       value: var(--ts-clear), var(--ts-sheet-open)
@@ -2275,6 +3477,7 @@ MonoBehaviour:
     fontStyles: []
     tints: []
     shadows: []
+    fadeStops: []
     gradients: []
   modes:
   - key: light
@@ -3753,61 +4956,154 @@ MonoBehaviour:
       tints: []
       shadows:
       - name: --ts-raised-volume
-        value: inset 0 1px 0 rgba(255,255,255,1)
+        value:
+          layers:
+          - inset: 1
+            x: 0
+            y: 1
+            blur: 0
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 1, g: 1, b: 1, a: 1}
+            colourRole: 
+            colourText: rgba(255,255,255,1)
         role: 
         state: 3
         note: 'LY2-34: the raised face, a light on top'
       - name: --ts-raised-drop
-        value: 0 1px 2px rgba(20,17,13,.16), 0 3px 8px rgba(20,17,13,.14)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 1
+            blur: 2
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+            colourRole: 
+            colourText: rgba(20,17,13,.16)
+          - inset: 0
+            x: 0
+            y: 3
+            blur: 8
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+            colourRole: 
+            colourText: rgba(20,17,13,.14)
         role: 
         state: 3
         note: 'LY2-34: elevation 2'
       - name: --ts-well-volume
-        value: inset 0 1px 0 rgba(255,255,255,1)
+        value:
+          layers:
+          - inset: 1
+            x: 0
+            y: 1
+            blur: 0
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 1, g: 1, b: 1, a: 1}
+            colourRole: 
+            colourText: rgba(255,255,255,1)
         role: 
         state: 3
         note: 'AT-108 (md-22): the raised well, a light on top'
       - name: --ts-well-drop
-        value: 0 4px 16px rgba(20,17,13,.32)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 4
+            blur: 16
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.32}
+            colourRole: 
+            colourText: rgba(20,17,13,.32)
         role: 
         state: 3
         note: 'AT-108 (md-22): the raised well, MD-166''s raised shadow'
+      fadeStops:
       - name: --ts-backdrop-veil-figure
-        value: 0.002 0.055, 0.143 0.149, 0.182 0.184, 0.256 0.329, 0.342 0.545, 0.408
-          0.737, 0.439 0.835, 0.998 0.835
+        value:
+          stops:
+          - {x: 0.002, y: 0.055}
+          - {x: 0.143, y: 0.149}
+          - {x: 0.182, y: 0.184}
+          - {x: 0.256, y: 0.329}
+          - {x: 0.342, y: 0.545}
+          - {x: 0.408, y: 0.737}
+          - {x: 0.439, y: 0.835}
+          - {x: 0.998, y: 0.835}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilFigure.png within 2/255'
       - name: --ts-backdrop-veil-figure-land
-        value: 0.002 0.055, 0.119 0.173, 0.166 0.302, 0.217 0.482, 0.268 0.686, 0.299
-          0.831, 0.998 0.835
+        value:
+          stops:
+          - {x: 0.002, y: 0.055}
+          - {x: 0.119, y: 0.173}
+          - {x: 0.166, y: 0.302}
+          - {x: 0.217, y: 0.482}
+          - {x: 0.268, y: 0.686}
+          - {x: 0.299, y: 0.831}
+          - {x: 0.998, y: 0.835}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilFigureLand.png within 2/255'
       - name: --ts-backdrop-veil-words
-        value: 0.002 0.243, 0.096 0.357, 0.158 0.545, 0.232 0.808, 0.24 0.835, 0.998
-          0.835
+        value:
+          stops:
+          - {x: 0.002, y: 0.243}
+          - {x: 0.096, y: 0.357}
+          - {x: 0.158, y: 0.545}
+          - {x: 0.232, y: 0.808}
+          - {x: 0.24, y: 0.835}
+          - {x: 0.998, y: 0.835}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilWords.png within 2/255'
       - name: --ts-backdrop-veil-words-land
-        value: 0.002 0.718, 0.107 0.753, 0.244 0.835, 0.998 0.835
+        value:
+          stops:
+          - {x: 0.002, y: 0.718}
+          - {x: 0.107, y: 0.753}
+          - {x: 0.244, y: 0.835}
+          - {x: 0.998, y: 0.835}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilWordsLand.png within 2/255'
       - name: --ts-start-ramp
-        value: 0.002 0, 0.197 0.051, 0.404 0.157, 0.51 0.231, 0.643 0.353, 0.76 0.471,
-          0.951 0.62, 0.998 0.659
+        value:
+          stops:
+          - {x: 0.002, y: 0}
+          - {x: 0.197, y: 0.051}
+          - {x: 0.404, y: 0.157}
+          - {x: 0.51, y: 0.231}
+          - {x: 0.643, y: 0.353}
+          - {x: 0.76, y: 0.471}
+          - {x: 0.951, y: 0.62}
+          - {x: 0.998, y: 0.659}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryRamp.png within 2/255'
       - name: --ts-start-ramp-body
-        value: 0.008 0.659, 0.711 0.847, 0.992 0.933
+        value:
+          stops:
+          - {x: 0.008, y: 0.659}
+          - {x: 0.711, y: 0.847}
+          - {x: 0.992, y: 0.933}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
@@ -5290,61 +6586,155 @@ MonoBehaviour:
       tints: []
       shadows:
       - name: --ts-raised-volume
-        value: inset 0 1px 0 rgba(255,255,255,.32)
+        value:
+          layers:
+          - inset: 1
+            x: 0
+            y: 1
+            blur: 0
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 1, g: 1, b: 1, a: 0.32}
+            colourRole: 
+            colourText: rgba(255,255,255,.32)
         role: 
         state: 3
         note: 'LY2-34: the raised face in the dark, a light on top'
       - name: --ts-raised-drop
-        value: 0 2px 4px rgba(0,0,0,.45), 0 6px 12px -2px rgba(0,0,0,.45)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 2
+            blur: 4
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0.45}
+            colourRole: 
+            colourText: rgba(0,0,0,.45)
+          - inset: 0
+            x: 0
+            y: 6
+            blur: 12
+            spread: -2
+            lengths: 4
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0.45}
+            colourRole: 
+            colourText: rgba(0,0,0,.45)
         role: 
         state: 3
         note: 'LY2-34: the dark raised field, a deeper shadow'
       - name: --ts-well-volume
-        value: inset 0 1px 0 rgba(255,255,255,.32)
+        value:
+          layers:
+          - inset: 1
+            x: 0
+            y: 1
+            blur: 0
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 1, g: 1, b: 1, a: 0.32}
+            colourRole: 
+            colourText: rgba(255,255,255,.32)
         role: 
         state: 3
         note: 'AT-108 (built from MD-166): the raised well, a light on top'
       - name: --ts-well-drop
-        value: 0 6px 24px rgba(0,0,0,.55)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 6
+            blur: 24
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0.55}
+            colourRole: 
+            colourText: rgba(0,0,0,.55)
         role: 
         state: 3
         note: 'AT-108 (built from MD-166): the raised well, MD-166''s raised shadow'
+      fadeStops:
       - name: --ts-backdrop-veil-figure
-        value: 0.002 0.231, 0.115 0.431, 0.178 0.529, 0.232 0.678, 0.291 0.804, 0.354
-          0.898, 0.42 0.965, 0.459 0.976, 0.998 0.976
+        value:
+          stops:
+          - {x: 0.002, y: 0.231}
+          - {x: 0.115, y: 0.431}
+          - {x: 0.178, y: 0.529}
+          - {x: 0.232, y: 0.678}
+          - {x: 0.291, y: 0.804}
+          - {x: 0.354, y: 0.898}
+          - {x: 0.42, y: 0.965}
+          - {x: 0.459, y: 0.976}
+          - {x: 0.998, y: 0.976}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilFigureDark.png within 2/255'
       - name: --ts-backdrop-veil-figure-land
-        value: 0.002 0.231, 0.072 0.416, 0.119 0.522, 0.158 0.678, 0.209 0.831, 0.252
-          0.918, 0.299 0.976, 0.998 0.976
+        value:
+          stops:
+          - {x: 0.002, y: 0.231}
+          - {x: 0.072, y: 0.416}
+          - {x: 0.119, y: 0.522}
+          - {x: 0.158, y: 0.678}
+          - {x: 0.209, y: 0.831}
+          - {x: 0.252, y: 0.918}
+          - {x: 0.299, y: 0.976}
+          - {x: 0.998, y: 0.976}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilFigureLandDark.png within 2/255'
       - name: --ts-backdrop-veil-words
-        value: 0.002 0.631, 0.1 0.765, 0.139 0.851, 0.197 0.937, 0.244 0.976, 0.998
-          0.976
+        value:
+          stops:
+          - {x: 0.002, y: 0.631}
+          - {x: 0.1, y: 0.765}
+          - {x: 0.139, y: 0.851}
+          - {x: 0.197, y: 0.937}
+          - {x: 0.244, y: 0.976}
+          - {x: 0.998, y: 0.976}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilWordsDark.png within 2/255'
       - name: --ts-backdrop-veil-words-land
-        value: 0.002 0.949, 0.279 0.976, 0.998 0.976
+        value:
+          stops:
+          - {x: 0.002, y: 0.949}
+          - {x: 0.279, y: 0.976}
+          - {x: 0.998, y: 0.976}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryVeilWordsLandDark.png within 2/255'
       - name: --ts-start-ramp
-        value: 0.002 0, 0.186 0.22, 0.295 0.38, 0.42 0.537, 0.584 0.725, 0.721 0.843,
-          0.822 0.89, 0.998 0.945
+        value:
+          stops:
+          - {x: 0.002, y: 0}
+          - {x: 0.186, y: 0.22}
+          - {x: 0.295, y: 0.38}
+          - {x: 0.42, y: 0.537}
+          - {x: 0.584, y: 0.725}
+          - {x: 0.721, y: 0.843}
+          - {x: 0.822, y: 0.89}
+          - {x: 0.998, y: 0.945}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
           to bottom), sampled from EntryRampDark.png within 2/255'
       - name: --ts-start-ramp-body
-        value: 0.008 0.945, 0.711 0.984, 0.992 0.996
+        value:
+          stops:
+          - {x: 0.008, y: 0.945}
+          - {x: 0.711, y: 0.984}
+          - {x: 0.992, y: 0.996}
         role: 
         state: 0
         note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
@@ -5364,6 +6754,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5392,6 +6783,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5419,6 +6811,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5429,6 +6822,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5445,6 +6839,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5473,6 +6868,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5500,6 +6896,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5510,6 +6907,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5526,6 +6924,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5554,6 +6953,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5581,6 +6981,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5591,6 +6992,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5607,6 +7009,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5635,6 +7038,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5662,6 +7066,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5672,6 +7077,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5688,6 +7094,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5716,6 +7123,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5743,6 +7151,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5753,6 +7162,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5769,6 +7179,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5802,6 +7213,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5829,6 +7241,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5839,6 +7252,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5883,6 +7297,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5895,6 +7310,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5906,6 +7322,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5916,6 +7333,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -5932,6 +7350,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -5944,6 +7363,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -5955,6 +7375,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -5965,6 +7386,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6009,6 +7431,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6021,6 +7444,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6032,6 +7456,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6042,6 +7467,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6058,6 +7484,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6070,6 +7497,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6081,6 +7509,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6091,6 +7520,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6149,6 +7579,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6161,6 +7592,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6172,6 +7604,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6182,6 +7615,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6198,6 +7632,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6210,6 +7645,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6221,6 +7657,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6231,6 +7668,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6252,6 +7690,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6264,6 +7703,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6275,6 +7715,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6285,6 +7726,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6302,20 +7744,24 @@ MonoBehaviour:
       tints: []
       shadows:
       - name: --ts-shadow-floating
-        value: none
+        value:
+          layers: []
         role: 
         state: 0
         note: 
       - name: --ts-shadow-raised
-        value: none
+        value:
+          layers: []
         role: 
         state: 0
         note: 
       - name: --ts-shadow-overlay
-        value: none
+        value:
+          layers: []
         role: 
         state: 0
         note: 
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6328,6 +7774,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6339,6 +7786,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6349,6 +7797,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6365,6 +7814,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6377,6 +7827,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6388,6 +7839,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6398,6 +7850,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6415,20 +7868,54 @@ MonoBehaviour:
       tints: []
       shadows:
       - name: --ts-shadow-floating
-        value: 0 3px 12px var(--ts-elevation-1)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 3
+            blur: 12
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0}
+            colourRole: --ts-elevation-1
+            colourText: var(--ts-elevation-1)
         role: 
         state: 0
         note: 
       - name: --ts-shadow-raised
-        value: 0 6px 24px var(--ts-elevation-2)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 6
+            blur: 24
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0}
+            colourRole: --ts-elevation-2
+            colourText: var(--ts-elevation-2)
         role: 
         state: 0
         note: 
       - name: --ts-shadow-overlay
-        value: 0 12px 40px var(--ts-elevation-3)
+        value:
+          layers:
+          - inset: 0
+            x: 0
+            y: 12
+            blur: 40
+            spread: 0
+            lengths: 3
+            spreadRole: 
+            colour: {r: 0, g: 0, b: 0, a: 0}
+            colourRole: --ts-elevation-3
+            colourText: var(--ts-elevation-3)
         role: 
         state: 0
         note: 
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6441,6 +7928,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6452,6 +7940,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6462,6 +7951,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6478,6 +7968,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6490,6 +7981,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6501,6 +7993,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6511,6 +8004,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6532,6 +8026,7 @@ MonoBehaviour:
         state: 0
         note: 
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6544,6 +8039,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6555,6 +8051,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6565,6 +8062,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6581,6 +8079,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6593,6 +8092,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6604,6 +8104,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6614,6 +8115,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6650,6 +8152,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6662,6 +8165,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6673,6 +8177,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6683,6 +8188,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6799,6 +8305,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6811,6 +8318,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6822,6 +8330,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6932,6 +8441,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -6963,6 +8473,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -6975,6 +8486,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -6986,6 +8498,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -6996,6 +8509,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7012,6 +8526,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7024,6 +8539,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7035,6 +8551,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7045,6 +8562,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7071,6 +8589,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7083,6 +8602,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7094,6 +8614,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7104,6 +8625,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7120,6 +8642,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7132,6 +8655,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7143,6 +8667,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7153,6 +8678,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7190,6 +8716,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7202,6 +8729,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7213,6 +8741,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7223,6 +8752,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7239,6 +8769,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7251,6 +8782,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7262,6 +8794,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7272,6 +8805,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7293,6 +8827,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7305,6 +8840,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7316,6 +8852,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7326,6 +8863,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7347,6 +8885,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7359,6 +8898,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7370,6 +8910,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7380,6 +8921,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7401,6 +8943,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7413,6 +8956,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7424,6 +8968,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7434,6 +8979,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7450,6 +8996,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7462,6 +9009,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7473,6 +9021,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7483,6 +9032,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7499,6 +9049,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7617,6 +9168,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7735,6 +9287,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7745,6 +9298,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7761,6 +9315,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -7864,6 +9419,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -7966,6 +9522,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -7976,6 +9533,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -7997,6 +9555,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8009,6 +9568,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8020,6 +9580,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8030,6 +9591,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8066,6 +9628,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8078,6 +9641,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8089,6 +9653,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8099,6 +9664,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8135,6 +9701,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8147,6 +9714,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8158,6 +9726,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8168,6 +9737,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8184,6 +9754,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8196,6 +9767,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8207,6 +9779,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8217,6 +9790,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8238,6 +9812,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8299,6 +9874,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8359,6 +9935,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8369,6 +9946,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8390,6 +9968,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8424,6 +10003,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -8457,6 +10037,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     cut:
       colours: []
@@ -8467,6 +10048,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     own: []
     displayFont: 
@@ -8643,6 +10225,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     shared:
       colours: []
@@ -8695,6 +10278,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -8829,6 +10413,22 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-chosen-blur-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its blur
+            (AT-62; was --ts-chosen-blur''s text)'
+        - name: --ts-chosen-blur-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its drop
+            (AT-62; was --ts-chosen-blur''s text)'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -8870,49 +10470,265 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-glow-rim
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
+            0); was GlowRule''s C# table'
+        - name: --ts-glow-rim-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
+            C# table'
+        - name: --ts-glow-drop-1
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-1-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
+            was GlowRule''s C# table'
+        - name: --ts-glow-drop-2
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-2-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
+            was GlowRule''s C# table'
         durations: []
         easings: []
         fontStyles: []
-        tints: []
+        tints:
+        - name: --ts-chosen-blur-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its alpha
+            (AT-62; was --ts-chosen-blur''s text)'
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45),
-            inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
-            rgba(20,17,13,.2)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colourRole: 
+              colourText: rgba(255,255,255,.9)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.45}
+              colourRole: 
+              colourText: rgba(255,255,255,.45)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 20
+              spread: -14
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(255,255,255,.26)
+            - inset: 1
+              x: 0
+              y: -16
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.2)
           role: 
           state: 3
           note: 
         - name: --ts-glass-drop
-          value: 0 0 0 1px rgba(20,17,13,.36), 0 3px 6px rgba(20,17,13,.22), 0 22px
-            40px -12px rgba(20,17,13,.52)
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colourRole: 
+              colourText: rgba(20,17,13,.36)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colourRole: 
+              colourText: rgba(20,17,13,.22)
+            - inset: 0
+              x: 0
+              y: 22
+              blur: 40
+              spread: -12
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.52}
+              colourRole: 
+              colourText: rgba(20,17,13,.52)
           role: 
           state: 3
           note: 
         - name: --ts-solid-volume
-          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px
-            28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: '#FFFFFF'
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: '#FFFFFF'
+            - inset: 1
+              x: 0
+              y: -26
+              blur: 28
+              spread: -16
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 1
+              x: 0
+              y: -1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 3
           note: 
         - name: --ts-solid-drop
-          value: 0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px
-            40px -12px rgba(20,17,13,.40)
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colourRole: 
+              colourText: rgba(20,17,13,.26)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.18}
+              colourRole: 
+              colourText: rgba(20,17,13,.18)
+            - inset: 0
+              x: 0
+              y: 22
+              blur: 40
+              spread: -12
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+              colourRole: 
+              colourText: rgba(20,17,13,.40)
           role: 
           state: 3
           note: 
-        - name: --ts-chosen-blur
-          value: 0.45 3px 2px
-          role: 
-          state: 0
-          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
-            own colour (alpha, blur, down)'
         - name: --ts-picture-volume
-          value: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.38),
-            inset 0 0 0 2.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(20,17,13,.30)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
           role: 
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -9067,6 +10883,22 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-chosen-blur-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its blur
+            (AT-62; was --ts-chosen-blur''s text)'
+        - name: --ts-chosen-blur-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its drop
+            (AT-62; was --ts-chosen-blur''s text)'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.78
@@ -9108,55 +10940,291 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-glow-rim
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
+            0); was GlowRule''s C# table'
+        - name: --ts-glow-rim-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
+            C# table'
+        - name: --ts-glow-drop-1
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-1-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
+            was GlowRule''s C# table'
+        - name: --ts-glow-drop-2
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-2-a
+          value: 0
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
+            was GlowRule''s C# table'
         durations: []
         easings: []
         fontStyles: []
-        tints: []
+        tints:
+        - name: --ts-chosen-blur-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its alpha
+            (AT-62; was --ts-chosen-blur''s text)'
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34),
-            inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
-            rgba(0,0,0,.62)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: rgba(255,255,255,1)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.34}
+              colourRole: 
+              colourText: rgba(255,255,255,.34)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 20
+              spread: -14
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(255,255,255,.26)
+            - inset: 1
+              x: 0
+              y: -16
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.62}
+              colourRole: 
+              colourText: rgba(0,0,0,.62)
           role: 
           state: 3
           note: 
         - name: --ts-glass-drop
-          value: 0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px
-            -8px rgba(0,0,0,.6)
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.4}
+              colourRole: 
+              colourText: rgba(0,0,0,.4)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 30
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
           role: 
           state: 3
           note: 
         - name: --ts-solid-volume
-          value: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13),
-            inset 0 18px 20px -14px rgba(255,255,255,.08)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.5}
+              colourRole: 
+              colourText: rgba(255,255,255,.5)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.13}
+              colourRole: 
+              colourText: rgba(255,255,255,.13)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 20
+              spread: -14
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.08}
+              colourRole: 
+              colourText: rgba(255,255,255,.08)
           role: 
           state: 3
           note: 
         - name: --ts-chosen-volume
-          value: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.2),
-            0 2px 6px rgba(0,0,0,.5)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.5}
+              colourRole: 
+              colourText: rgba(255,255,255,.5)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.2}
+              colourRole: 
+              colourText: rgba(255,255,255,.2)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 6
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
           role: 
           state: 3
           note: 
         - name: --ts-solid-drop
-          value: 0 0 0 1px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.40), 0 14px 30px
-            -10px rgba(0,0,0,.60)
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.45}
+              colourRole: 
+              colourText: rgba(0,0,0,.45)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.4}
+              colourRole: 
+              colourText: rgba(0,0,0,.40)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 30
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.60)
           role: 
           state: 3
           note: 
-        - name: --ts-chosen-blur
-          value: 0.45 3px 2px
-          role: 
-          state: 0
-          note: 'AT-62 (Dev 14 dez; AT2 rec.): the chosen disc''s soft blur in its
-            own colour (alpha, blur, down)'
         - name: --ts-picture-volume
-          value: inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(0,0,0,.55),
-            inset 0 0 0 2px rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.5)
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.8}
+              colourRole: 
+              colourText: rgba(255,255,255,.8)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.55}
+              colourRole: 
+              colourText: rgba(0,0,0,.55)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.3}
+              colourRole: 
+              colourText: rgba(255,255,255,.3)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
           role: 
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
+        fadeStops: []
         gradients: []
     effects:
     - role: enter_content
@@ -9376,6 +11444,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     shared:
       colours: []
@@ -9623,6 +11692,7 @@ MonoBehaviour:
       fontStyles: []
       tints: []
       shadows: []
+      fadeStops: []
       gradients: []
     modes:
     - key: light
@@ -10113,11 +12183,48 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-glow-rim
+          value: 1
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
+            0); was GlowRule''s C# table'
+        - name: --ts-glow-rim-a
+          value: 1
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
+            C# table'
+        - name: --ts-glow-drop-1
+          value: 5
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-1-a
+          value: 0.7
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
+            was GlowRule''s C# table'
+        - name: --ts-glow-drop-2
+          value: 11
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-2-a
+          value: 0.38
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
+            was GlowRule''s C# table'
         durations: []
         easings: []
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     - key: dark
       tokens:
@@ -10612,11 +12719,48 @@ MonoBehaviour:
           note: 'AT-122 (Arq 15 dez, provisional): Playful dark draws its icons and
             button glyphs at 0.8 of the look''s stroke (3 -> 2.4): light lines on
             navy read heavier (the dev''s ink blot)'
+        - name: --ts-glow-rim
+          value: 1
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
+            0); was GlowRule''s C# table'
+        - name: --ts-glow-rim-a
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
+            C# table'
+        - name: --ts-glow-drop-1
+          value: 4
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-1-a
+          value: 0.46
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
+            was GlowRule''s C# table'
+        - name: --ts-glow-drop-2
+          value: 9
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
+            px; was GlowRule''s C# table'
+        - name: --ts-glow-drop-2-a
+          value: 0.2
+          role: 
+          state: 0
+          note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
+            was GlowRule''s C# table'
         durations: []
         easings: []
         fontStyles: []
         tints: []
         shadows: []
+        fadeStops: []
         gradients: []
     effects:
     - role: enter_content

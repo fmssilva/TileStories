@@ -16,7 +16,7 @@ namespace TileStories.Services
         public static readonly string[] Shapes = { "rounded", "arch" };
         public static readonly string[] Controls = { "none", "play", "expand" };
         // Arch: a half circle over the medium feet (the Lab's radius-round top corners), whatever the look's motif rise
-        public const float ArchRise = 0.5f;
+        public static float ArchRise => KitTheme.Number("--ts-media-arch-rise-frame");
 
         private readonly VisualElement _frame = new() { name = "frame" };
         private readonly TsMaskedImage _picture = new() { name = "picture" };

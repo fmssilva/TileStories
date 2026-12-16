@@ -63,11 +63,11 @@ namespace TileStories.Services
         private bool _alone, _shown;
         private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
         // The mist's width (pt: --ts-space-6, the Lab's)
-        public const float MistW = 32f;
+        public static float MistW => KitTheme.Number("--ts-subrow-mist");
         // The mist's most opaque, at the row's very edge (OT-105: soft, never a solid band)
-        public const float MistPeak = 0.5f;
+        public static float MistPeak => KitTheme.Number("--ts-subrow-mist-peak");
         // A cut kind's opacity as its last sliver leaves (OT-113)
-        public const float CutFloor = 0.15f;
+        public static float CutFloor => KitTheme.Number("--ts-subrow-cut-floor");
 
         // The mist at the row's far edge while kinds wait past it (OT-47)
         public VisualElement Mist { get; }

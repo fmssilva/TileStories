@@ -19,18 +19,24 @@ namespace TileStories.Services
     public partial class EdgeIndicatorView : VisualElement
     {
         public const string Block = "ts-edge-indicator";
-        public const float ChevronPt = 26f;
+        public static float ChevronPt => KitTheme.Number("--ts-edge-chevron");
         // The room the chevron keeps at its edge (pt): what a piece pressed against that edge leaves free
-        public const float ChevronRoom = ChevronPt + 12f;
+        public static float ChevronRoom => ChevronPt + KitTheme.Number("--ts-edge-chevron-room-gap");
         // The glow's reach along the edge from its point and into the screen (pt), the whole edge's mid light's depth
-        public const float GlowAlong = 180f, GlowDepth = 26f, MidDepth = 8f;
+        public static float GlowAlong => KitTheme.Number("--ts-edge-glow-along");
+        public static float GlowDepth => KitTheme.Number("--ts-edge-glow-depth");
+        public static float MidDepth => KitTheme.Number("--ts-edge-mid-depth");
         // The small panel: its height, photo and width (pt), its gap from the screen's edge (the chevron's room)
-        public const float SmallH = 64f, SmallPhoto = 52f, SmallW = 210f, SmallGap = ChevronPt + 14f;
+        public static float SmallGap => ChevronInset + ChevronPt + KitTheme.Number("--ts-edge-small-gap");
+        public static float SmallH => KitTheme.Number("--ts-edge-small-h");
+        public static float SmallPhoto => KitTheme.Number("--ts-edge-small-photo");
+        public static float SmallW => KitTheme.Number("--ts-edge-small-w");
         // The chevron's inset from its edge (pt): SmallGap = inset + chevron + the token gap between the chevron and the photo
-        private const float ChevronInset = 6f;
+        private static float ChevronInset => KitTheme.Number("--ts-edge-chevron-inset");
         private const int Bands = 7;
         // The chevron's plate (pt radius) and its rim; the contrast its gold keeps on the plate (WCAG non-text 3:1)
-        public const float PlateR = ChevronPt * 0.7f, PlateRim = 1.5f;
+        public static float PlateR => ChevronPt * KitTheme.Number("--ts-edge-plate-share");
+        public static float PlateRim => KitTheme.Number("--ts-edge-plate-rim");
         public const float ContrastMin = 3f;
         // The ink tokens the plate (the darkest) and its rim (the lightest) are chosen from, per look
         private static readonly string[] Inks = { "--ts-ink", "--ts-outline", "--ts-surface", "--ts-shine", "--ts-on-accent" };
@@ -167,8 +173,9 @@ namespace TileStories.Services
         }
 
         // The chevron's centre: inset from the edge by half its size and a margin, at the point along the edge
-        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float chevron = ChevronPt)
+        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float? chevronSize = null)
         {
+            float chevron = chevronSize ?? ChevronPt;
             float inset = chevron / 2f + ChevronInset, half = chevron / 2f;
             switch (side)
             {
@@ -181,8 +188,9 @@ namespace TileStories.Services
         }
 
         // The small panel's box: SmallGap off its edge (the chevron between), centred on the point along the edge, on the screen
-        public static Rect SmallRect(EdgeSide side, Vector2 p, float w, float h, float smallH = SmallH, float smallW = SmallW, float gap = SmallGap)
+        public static Rect SmallRect(EdgeSide side, Vector2 p, float w, float h, float? height = null, float? width = null, float? gapOff = null)
         {
+            float smallH = height ?? SmallH, smallW = width ?? SmallW, gap = gapOff ?? SmallGap;
             float x, y;
             switch (side)
             {

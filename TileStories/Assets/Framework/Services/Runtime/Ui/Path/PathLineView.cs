@@ -20,7 +20,7 @@ namespace TileStories.Services
         public const string Block = "ts-path";
         public const string TargetClass = Block + "--target";
         // MD-539: the fade at a cut part's end
-        public const float FadeWidth = 36f;
+        public static float FadeWidth => KitTheme.Number("--ts-path-fade-width");
 
         private readonly Label _base, _place, _ellipsis, _previous;
         private readonly VisualElement _toPlace, _toEllipsis, _toPrevious;

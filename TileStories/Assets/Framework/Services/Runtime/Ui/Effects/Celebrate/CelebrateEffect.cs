@@ -111,7 +111,7 @@ namespace TileStories.Services
                 {
                     string role = Roles[i % Roles.Length];
                     theme.TryColour("--ts-role-" + role + "-lip", out var lip);
-                    _colours[i] = ButtonStateRule.Carries(lip) ? lip : ButtonStateRule.StrongOf(ButtonStateRule.RoleHue[role]);
+                    _colours[i] = ButtonStateRule.Carries(lip) ? lip : ButtonStateRule.StrongOf(ButtonStateRule.RoleHue(role).Value);
                 }
                 MarkDirtyRepaint();
             }

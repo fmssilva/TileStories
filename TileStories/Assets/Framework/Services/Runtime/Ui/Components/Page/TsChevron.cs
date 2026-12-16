@@ -29,7 +29,7 @@ namespace TileStories.Services
         private string _form = Primary;
         private string _direction = Down;
         private Color _face;
-        private float _secondaryAlpha = 1f;
+        private float _secondaryAlpha;
         private float _breath;
         private IVisualElementScheduledItem _breathing;
 
@@ -47,7 +47,7 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(e =>
             {
                 _face = e.customStyle.TryGetValue(FaceToken, out var c) ? c : default;
-                _secondaryAlpha = e.customStyle.TryGetValue(SecondaryAlphaToken, out float a) ? Mathf.Clamp01(a) : 1f;
+                if (e.customStyle.TryGetValue(SecondaryAlphaToken, out float a)) _secondaryAlpha = Mathf.Clamp01(a);
                 _breath = e.customStyle.TryGetValue(BreathToken, out float b) ? b : 0f;
                 Show();
             });

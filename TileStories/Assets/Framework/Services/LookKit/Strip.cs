@@ -73,6 +73,9 @@ namespace TileStories.LookKit
         }
 
         // One period as pixels (row 0 at the TOP), white, the alpha each cell's: `pixelsPerUnit` sets the texture's sharpness
+        // The mask's white: the motif is its alpha alone (the host tints it)
+        private static readonly Color32 Mask = new(255, 255, 255, 255);
+
         public static Color32[] Pixels(int pixelsPerUnit, out int width, out int height)
         {
             width = Mathf.RoundToInt(Width * pixelsPerUnit);
@@ -86,7 +89,9 @@ namespace TileStories.LookKit
                     int column = Mathf.FloorToInt(x / Pitch), row = Mathf.FloorToInt(y / Pitch);
                     float a = Coverage(x, y, unit) * AlphaOf(column, row);
                     // - a texture's first row is its BOTTOM: the top row of cells goes last
-                    pixels[(height - 1 - py) * width + px] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                    var pixel = Mask;
+                    pixel.a = (byte)Mathf.RoundToInt(a * 255f);
+                    pixels[(height - 1 - py) * width + px] = pixel;
                 }
             return pixels;
         }

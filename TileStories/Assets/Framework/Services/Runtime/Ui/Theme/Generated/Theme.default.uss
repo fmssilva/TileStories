@@ -342,6 +342,144 @@
     --ts-text-halo-blur: 8px;
     /* U-CL K9a (AT-186): the words' halo close shade (text outline; AT-190); was CardTokens.uss' own */
     --ts-text-halo-close-width: 0.5px;
+    /* U-CL K9b (AT-193, C1-12): the chosen disc's soft blur, its blur (none: Playful) */
+    --ts-chosen-blur-size: 0px;
+    /* U-CL K9b (AT-193, C1-12): the chosen disc's soft blur, its drop (none: Playful) */
+    --ts-chosen-blur-down: 0px;
+    /* U-CL K9b (AT-198): was DemoHandRule's LiftPx */
+    --ts-demo-hand-lift: 12px;
+    /* U-CL K9b (AT-198): was DemoHandRule's RippleSize */
+    --ts-demo-hand-ripple: 44px;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillWidth */
+    --ts-demo-hand-pill-w: 46px;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillHeight */
+    --ts-demo-hand-pill-h: 26px;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillBob */
+    --ts-demo-hand-pill-bob: 4px;
+    /* U-CL K9b (AT-198): was DemoHandRule's RingSize */
+    --ts-demo-hand-ring: 40px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's CornerMin */
+    --ts-show-frame-corner-min: 12px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's CornerMax */
+    --ts-show-frame-corner-max: 26px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's Stroke */
+    --ts-show-frame-stroke: 3px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's Under */
+    --ts-show-frame-under: 1px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's PointSize */
+    --ts-show-frame-point: 44px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's CloseDrawn */
+    --ts-show-frame-close: 32px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarWidth */
+    --ts-show-bar-width: 4px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarGap */
+    --ts-show-bar-gap: 10px;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarInset */
+    --ts-show-bar-inset: 4px;
+    /* U-CL K9b (AT-198): was TsDemoHand's trail line width */
+    --ts-demo-hand-trail-width: 6px;
+    /* U-CL K9b (AT-198): was TsDemoHand's ripple line width */
+    --ts-demo-hand-ripple-line: 2px;
+    /* U-CL K9b (AT-198): was TsDemoHand's pill arrow line width */
+    --ts-demo-hand-pill-line: 2.2px;
+    /* U-CL K9b (AT-198): was TsHalo's RimPx */
+    --ts-halo-rim: 1.5px;
+    /* U-CL K9b (AT-198): was TsHalo's spark edge line width */
+    --ts-halo-spark-edge-width: 4.6px;
+    /* U-CL K9b (AT-198): was TsHalo's spark line width */
+    --ts-halo-spark-width: 3px;
+    /* U-CL K9b (AT-198): was TsLight's StarSize */
+    --ts-light-star: 12px;
+    /* U-CL K9b (AT-198): was TsRoughFrame's TallPill */
+    --ts-hand-tall-pill: 72px;
+    /* U-CL K9b (AT-198): was TsRoughFrame's dash on */
+    --ts-hand-dash-on: 5px;
+    /* U-CL K9b (AT-198): was TsRoughFrame's dash off */
+    --ts-hand-dash-off: 4px;
+    /* U-CL K9b (AT-198): was TsComet's GlowWidth */
+    --ts-comet-glow-width: 3px;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's Sliver */
+    --ts-readalong-sliver: 6px;
+    /* U-CL K9b (AT-198): was TsReadAlong's PadX */
+    --ts-readalong-pad-x: 4px;
+    /* U-CL K9b (AT-198): was TsReadAlong's PadY */
+    --ts-readalong-pad-y: 1px;
+    /* U-CL K9b (AT-198): was TsReadAlong's Underline */
+    --ts-readalong-underline: 2px;
+    /* U-CL K9b (AT-198): was TsVoiceRecorder's BlurPx */
+    --ts-recorder-blur: 6px;
+    /* U-CL K9b (AT-198): was TsAvatarButton's RingGap */
+    --ts-avatar-ring-gap: 5px;
+    /* U-CL K9b (AT-198): was TsAvatarButton's BadgeOut */
+    --ts-avatar-badge-out: 4px;
+    /* U-CL K9b (AT-198): was TsAvatarButton's RippleIn */
+    --ts-avatar-ripple-in: 7px;
+    /* U-CL K9b (AT-198): was TsAvatarButton's RippleOut */
+    --ts-avatar-ripple-out: 13px;
+    /* U-CL K9b (AT-198): was TsAvatarButton's VoiceHalo */
+    --ts-avatar-voice-halo: 7px;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's RingRest */
+    --ts-avatar-badge-ring-rest: 3px;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's RingVoice */
+    --ts-avatar-badge-ring-voice: 3px;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's BadgeMin */
+    --ts-avatar-badge-min: 20px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeAlong */
+    --ts-balloon-tape-along: 16px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeH */
+    --ts-balloon-tape-h: 17px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeMinW */
+    --ts-balloon-tape-min-w: 34px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapePad */
+    --ts-balloon-tape-pad: 14px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeTail */
+    --ts-balloon-tape-tail: 6px;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeWordsPx */
+    --ts-balloon-tape-words: 11px;
+    /* U-CL K9b (AT-198): was FullBalloonView's HaloPx */
+    --ts-balloon-halo: 2px;
+    /* U-CL K9b (AT-198): was FullBalloonView's TailStroke */
+    --ts-balloon-tail-stroke: 1.4px;
+    /* U-CL K9b (AT-198): was FullBalloonView's BandStroke */
+    --ts-balloon-band-stroke: 1.6px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowAlong */
+    --ts-edge-glow-along: 180px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowDepth */
+    --ts-edge-glow-depth: 26px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's MidDepth */
+    --ts-edge-mid-depth: 8px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's ChevronInset */
+    --ts-edge-chevron-inset: 6px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's PlateRim */
+    --ts-edge-plate-rim: 1.5px;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's ChevronRoom gap */
+    --ts-edge-chevron-room-gap: 12px;
+    /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size s */
+    --ts-avatar-s: 44px;
+    /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size m */
+    --ts-avatar-m: 52px;
+    /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size l */
+    --ts-avatar-l: 64px;
+    /* U-CL K9b (AT-198): was ScrollPaper's RollerH */
+    --ts-scroll-roller-h: 17px;
+    /* U-CL K9b (AT-198): was ScrollPaper's KnobRoom */
+    --ts-scroll-knob-room: 12px;
+    /* U-CL K9b (AT-198): was ScrollPaper's roller line width */
+    --ts-scroll-roller-line: 1px;
+    /* U-CL K9b (AT-198): was ScrollPaper's knob line width */
+    --ts-scroll-knob-line: 0.8px;
+    /* U-CL K9b (AT-198): was SubRowView's MistW */
+    --ts-subrow-mist: 32px;
+    /* U-CL K9b (AT-198): was TsNavBar's EdgeStep */
+    --ts-navbar-edge-step: 2px;
+    /* U-CL K9b (AT-198): was TsNavBar's the bar's hair line width */
+    --ts-navbar-hair-width: 1px;
+    /* U-CL K9b (AT-198): was PathLineView's FadeWidth */
+    --ts-path-fade-width: 36px;
+    /* U-CL K9b (AT-198): was PathListView's BottomRoom */
+    --ts-path-bottom-room: 96px;
+    /* U-CL K9b (AT-198): FadeEdgeRule's StripWidth for its client to pass (A5: the gallery) */
+    --ts-fade-strip: 28px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -463,6 +601,204 @@
     --ts-illustration-ring-2-alpha: 0.5;
     /* U-CL K9a (AT-186): the effect's outer ring; was Page.uss' own */
     --ts-illustration-ring-3-alpha: 0.25;
+    /* U-CL K9b (AT-198): was DemoHandRule's MaxOpacity */
+    --ts-demo-hand-opacity: 0.72;
+    /* U-CL K9b (AT-198): was DemoHandRule's PressScale */
+    --ts-demo-hand-press-scale: 0.86;
+    /* U-CL K9b (AT-198): was DemoHandRule's RippleFrom */
+    --ts-demo-hand-ripple-from: 0.35;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillLow */
+    --ts-demo-hand-pill-low: 0.74;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillHigh */
+    --ts-demo-hand-pill-high: 0.2;
+    /* U-CL K9b (AT-198): was DemoHandRule's ScrollMinMs */
+    --ts-demo-hand-scroll-min-ms: 500;
+    /* U-CL K9b (AT-198): was DemoHandRule's ScrollMaxMs */
+    --ts-demo-hand-scroll-max-ms: 1200;
+    /* U-CL K9b (AT-198): was DemoHandRule's ScrollBaseMs */
+    --ts-demo-hand-scroll-base-ms: 450;
+    /* U-CL K9b (AT-198): was DemoHandRule's ScrollMsPerPt */
+    --ts-demo-hand-scroll-ms-per-pt: 0.75;
+    /* U-CL K9b (AT-198): was DemoHandRule's RingOpacity */
+    --ts-demo-hand-ring-opacity: 0.55;
+    /* U-CL K9b (AT-198): was DemoHandRule's VeilShare */
+    --ts-demo-hand-veil-share: 0.5;
+    /* U-CL K9b (AT-198): was DemoHandRule's TrailShare */
+    --ts-demo-hand-trail-share: 0.8;
+    /* U-CL K9b (AT-198): was DemoHandRule's RippleEdgeShare */
+    --ts-demo-hand-ripple-edge-share: 0.6;
+    /* U-CL K9b (AT-198): was DemoHandRule's EdgeShare */
+    --ts-demo-hand-edge-share: 1.3;
+    /* U-CL K9b (AT-198): was ShowFrameRule's CornerShare */
+    --ts-show-frame-corner-share: 0.28;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarBreathLow */
+    --ts-show-bar-breath-low: 0.78;
+    /* U-CL K9b (AT-198): was TsHalo's SparkEdgeAlpha */
+    --ts-halo-spark-edge-alpha: 0.55;
+    /* U-CL K9b (AT-198): was TsHalo's ThinShare */
+    --ts-halo-thin-share: 0.5;
+    /* U-CL K9b (AT-198): was LiveStateRule's SpeakWidthMax */
+    --ts-live-speak-width-max: 2;
+    /* U-CL K9b (AT-198): was LiveStateRule's SpeakGlowMin */
+    --ts-live-speak-glow-min: 0.7;
+    /* U-CL K9b (AT-198): was LiveStateRule's SpeakGlowMax */
+    --ts-live-speak-glow-max: 1.6;
+    /* U-CL K9b (AT-198): was TsLight's BirthShare */
+    --ts-light-birth-share: 0.875;
+    /* U-CL K9b (AT-198): was TopBarRule's RampKnee */
+    --ts-topbar-fade-knee: 0.35;
+    /* U-CL K9b (AT-198): was TopBarRule's KneeAlpha */
+    --ts-topbar-fade-knee-alpha: 0.55;
+    /* U-CL K9b (AT-198): was TopBarRule's GradientHold */
+    --ts-topbar-fade-hold: 0.45;
+    /* U-CL K9b (AT-198): was TsRoughFrame's TailHalfShare */
+    --ts-hand-tail-half-share: 0.8;
+    /* U-CL K9b (AT-198): was CometRule's TailShare */
+    --ts-comet-tail-share: 0.22;
+    /* U-CL K9b (AT-198): was CometRule's HeadSoft */
+    --ts-comet-head-soft: 0.01;
+    /* U-CL K9b (AT-198): was CometRule's TailThin */
+    --ts-comet-tail-thin: 0.5;
+    /* U-CL K9b (AT-198): was TsComet's GlowAlpha */
+    --ts-comet-glow-alpha: 0.3;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's GlideShare */
+    --ts-readalong-glide-share: 0.55;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's NewLineShare */
+    --ts-readalong-newline-share: 0.5;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's SentenceShare */
+    --ts-readalong-sentence-share: 0.6;
+    /* U-CL K9b (AT-198): was TsReadAlong's FadeMs */
+    --ts-readalong-fade-ms: 700;
+    /* U-CL K9b (AT-198): was TsVoiceWave's StillShare */
+    --ts-wave-still-share: 0.28;
+    /* U-CL K9b (AT-198): was TsVoiceWave's BarShare */
+    --ts-wave-bar-share: 0.42;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[0] */
+    --ts-wave-rest-1: 0.45;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[1] */
+    --ts-wave-rest-2: 0.7;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[2] */
+    --ts-wave-rest-3: 0.9;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[3] */
+    --ts-wave-rest-4: 0.6;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[4] */
+    --ts-wave-rest-5: 1;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[5] */
+    --ts-wave-rest-6: 0.75;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[6] */
+    --ts-wave-rest-7: 0.55;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[7] */
+    --ts-wave-rest-8: 0.85;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Rest[8] */
+    --ts-wave-rest-9: 0.5;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[0] */
+    --ts-wave-pace-1: 5.1;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[1] */
+    --ts-wave-pace-2: 7.3;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[2] */
+    --ts-wave-pace-3: 6.2;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[3] */
+    --ts-wave-pace-4: 8.4;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[4] */
+    --ts-wave-pace-5: 5.7;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[5] */
+    --ts-wave-pace-6: 7.9;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[6] */
+    --ts-wave-pace-7: 6.6;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[7] */
+    --ts-wave-pace-8: 8.8;
+    /* U-CL K9b (AT-198): was TsVoiceWave's Pace[8] */
+    --ts-wave-pace-9: 5.4;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's Light head alpha (DC-175) */
+    --ts-readalong-head-light: 0.46;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's Dark head alpha (LY2-07) */
+    --ts-readalong-head-dark: 0.28;
+    /* U-CL K9b (AT-198): was ReadAlongBandRule's tail alpha (both modes) */
+    --ts-readalong-tail: 0.34;
+    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowSize */
+    --ts-recorder-glow-size: 3.4;
+    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowQuiet */
+    --ts-recorder-glow-quiet: 0.6;
+    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowLoud */
+    --ts-recorder-glow-loud: 1;
+    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowBand */
+    --ts-recorder-glow-band: 0.09;
+    /* U-CL K9b (AT-198): was TsAvatarButton's TrackAlpha */
+    --ts-avatar-track-alpha: 0.14;
+    /* U-CL K9b (AT-198): was TsAvatarButton's RippleNearA */
+    --ts-avatar-ripple-near-alpha: 0.22;
+    /* U-CL K9b (AT-198): was TsAvatarButton's RippleFarA */
+    --ts-avatar-ripple-far-alpha: 0.1;
+    /* U-CL K9b (AT-198): was TsAvatarButton's PausedFace */
+    --ts-avatar-paused-face: 0.6;
+    /* U-CL K9b (AT-198): was ButtonStateRule's StrongSaturation */
+    --ts-state-strong-saturation: 0.9;
+    /* U-CL K9b (AT-198): was ButtonStateRule's StrongLightness */
+    --ts-state-strong-lightness: 0.52;
+    /* U-CL K9b (AT-198): was ButtonStateRule's LightSaturation */
+    --ts-state-light-saturation: 0.85;
+    /* U-CL K9b (AT-198): was ButtonStateRule's LightLightness */
+    --ts-state-light-lightness: 0.86;
+    /* U-CL K9b (AT-198): was ButtonStateRule's InkOnStrongAbove */
+    --ts-state-ink-on-strong-above: 0.42;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's FaceVoice */
+    --ts-avatar-badge-face-voice: 0.06;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's BadgeShare */
+    --ts-avatar-badge-share: 0.44;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's ThinkArc */
+    --ts-avatar-badge-think-arc: 0.22;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's OutInk */
+    --ts-avatar-badge-out-ink: 0.45;
+    /* U-CL K9b (AT-198): was AvatarBadgeRule's OutStarShare */
+    --ts-avatar-badge-out-star-share: 0.46;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeTiltShare */
+    --ts-balloon-tape-tilt-share: 0.35;
+    /* U-CL K9b (AT-198): was FullBalloonRule's TapeWave */
+    --ts-balloon-tape-wave: 1.6;
+    /* U-CL K9b (AT-198): was FullBalloonView's TailDeep */
+    --ts-balloon-tail-deep: 0.28;
+    /* U-CL K9b (AT-198): was EdgeIndicatorView's PlateR share */
+    --ts-edge-plate-share: 0.7;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-guide: 43;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-story: 206;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-media: 338;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-save: 142;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-play: 270;
+    /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
+    --ts-role-hue-saved: 352;
+    /* U-CL K9b (AT-198): was SubRowView's MistPeak */
+    --ts-subrow-mist-peak: 0.5;
+    /* U-CL K9b (AT-198): was SubRowView's CutFloor */
+    --ts-subrow-cut-floor: 0.15;
+    /* U-CL K9b (AT-198): was TsNavBar's HiOver */
+    --ts-navbar-hi-over: 0.333333343;
+    /* U-CL K9b (AT-198): was TsPointer's OddTilt */
+    --ts-pointer-odd-tilt: -0.7;
+    /* U-CL K9b (AT-198): was TsPointer's EvenTilt */
+    --ts-pointer-even-tilt: 0.6;
+    /* U-CL K9b (AT-198): was TsMediaFrame's ArchRise */
+    --ts-media-arch-rise-frame: 0.5;
+    /* U-CL K9b (AT-198): was TsIllustration's Line */
+    --ts-illustration-line-share: 0.06;
+    /* U-CL K9b (AT-198): was TsIllustration's Corner */
+    --ts-illustration-corner-share: 0.32;
+    /* U-CL K9b (AT-198): was TsIllustration's Dot */
+    --ts-illustration-dot-share: 0.09;
+    /* U-CL K9b (AT-198): was TsStamp's SmallThumbs */
+    --ts-stamp-small-thumbs: 1;
+    /* U-CL K9b (AT-198): was TsStamp's LargeThumbs */
+    --ts-stamp-large-thumbs: 2;
+    /* U-CL K9b (AT-198): TileRule's GroundAlpha for its client to pass (A6: the card's tile rows) */
+    --ts-tile-ground-alpha: 0.16;
+    /* U-CL K9b (AT-198): TileRule's CornerAlpha for its client to pass (A6) */
+    --ts-tile-corner-alpha: 0.55;
+    /* U-CL K9b (AT-198): TileRule's PetalAlpha for its client to pass (A6) */
+    --ts-tile-petal-alpha: 1;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -485,6 +821,58 @@
     --ts-stagger: 0.04s;
     --ts-duration-blink: 1.2s;
     --ts-duration-spring: 0.35s;
+    /* U-CL K9b (AT-198): was DemoHandRule's GlideS */
+    --ts-duration-demo-hand-glide: 0.62s;
+    /* U-CL K9b (AT-198): was DemoHandRule's PressS */
+    --ts-duration-demo-hand-press: 0.12s;
+    /* U-CL K9b (AT-198): was DemoHandRule's UpS */
+    --ts-duration-demo-hand-up: 0.14s;
+    /* U-CL K9b (AT-198): was DemoHandRule's WaitS */
+    --ts-duration-demo-hand-wait: 0.06s;
+    /* U-CL K9b (AT-198): was DemoHandRule's LiftS */
+    --ts-duration-demo-hand-lift: 0.26s;
+    /* U-CL K9b (AT-198): was DemoHandRule's TrailS */
+    --ts-duration-demo-hand-trail: 0.09s;
+    /* U-CL K9b (AT-198): was DemoHandRule's RippleS */
+    --ts-duration-demo-hand-ripple: 0.36s;
+    /* U-CL K9b (AT-198): was DemoHandRule's BetweenS */
+    --ts-duration-demo-hand-between: 0.25s;
+    /* U-CL K9b (AT-198): was DemoHandRule's HandOffS */
+    --ts-duration-demo-hand-off: 0.2s;
+    /* U-CL K9b (AT-198): was DemoHandRule's PillBobS */
+    --ts-duration-demo-hand-pill-bob: 0.5s;
+    /* U-CL K9b (AT-198): was DemoHandRule's DragS */
+    --ts-duration-demo-hand-drag: 3s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's ZoomS */
+    --ts-duration-show-frame-zoom: 0.6s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BackS */
+    --ts-duration-show-frame-back: 0.4s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's CloseAfterS */
+    --ts-duration-show-frame-close-after: 1.2s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's HoldS */
+    --ts-duration-show-frame-hold: 3s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's ReducedFadeS */
+    --ts-duration-show-frame-reduced-fade: 0.2s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarFadeS */
+    --ts-duration-show-bar-fade: 0.36s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarBreathS */
+    --ts-duration-show-bar-breath: 1.8s;
+    /* U-CL K9b (AT-198): was ShowFrameRule's BarBreathAfterS */
+    --ts-duration-show-bar-breath-after: 0.5s;
+    /* U-CL K9b (AT-198): was LiveStateRule's RestPeriodS */
+    --ts-duration-live-rest: 9s;
+    /* U-CL K9b (AT-198): was LiveStateRule's ThinkPeriodS */
+    --ts-duration-live-think: 2.4s;
+    /* U-CL K9b (AT-198): was LiveStateRule's LightsCycleS */
+    --ts-duration-live-lights: 24s;
+    /* U-CL K9b (AT-198): was TsLight's SweepPeriod */
+    --ts-duration-light-sweep: 5s;
+    /* U-CL K9b (AT-198): was TsAvatarButton's ThinkTurnS */
+    --ts-duration-avatar-think-turn: 1.4s;
+    /* U-CL K9b (AT-198): was NavBarShapeRule's SlideSeconds */
+    --ts-duration-navbar-slide: 0.5s;
+    /* U-CL K9b (AT-198): was TsIllustration's LoopS */
+    --ts-duration-illustration-loop: 6s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -498,6 +886,8 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
+    /* U-CL K9b (AT-193, C1-12): the chosen disc's soft blur, its alpha (none: Playful) */
+    --ts-chosen-blur-alpha: 0;
     /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
     --ts-bg: var(--ts-pal-glass-stone-50-c);
     /* A block: the opaque surface inside its rim (R12.5) */
@@ -1103,6 +1493,75 @@
     --ts-text-halo-drop: 1px;
     --ts-text-halo-blur: 8px;
     --ts-text-halo-close-width: 0.5px;
+    --ts-chosen-blur-size: 0px;
+    --ts-chosen-blur-down: 0px;
+    --ts-demo-hand-lift: 12px;
+    --ts-demo-hand-ripple: 44px;
+    --ts-demo-hand-pill-w: 46px;
+    --ts-demo-hand-pill-h: 26px;
+    --ts-demo-hand-pill-bob: 4px;
+    --ts-demo-hand-ring: 40px;
+    --ts-show-frame-corner-min: 12px;
+    --ts-show-frame-corner-max: 26px;
+    --ts-show-frame-stroke: 3px;
+    --ts-show-frame-under: 1px;
+    --ts-show-frame-point: 44px;
+    --ts-show-frame-close: 32px;
+    --ts-show-bar-width: 4px;
+    --ts-show-bar-gap: 10px;
+    --ts-show-bar-inset: 4px;
+    --ts-demo-hand-trail-width: 6px;
+    --ts-demo-hand-ripple-line: 2px;
+    --ts-demo-hand-pill-line: 2.2px;
+    --ts-halo-rim: 1.5px;
+    --ts-halo-spark-edge-width: 4.6px;
+    --ts-halo-spark-width: 3px;
+    --ts-light-star: 12px;
+    --ts-hand-tall-pill: 72px;
+    --ts-hand-dash-on: 5px;
+    --ts-hand-dash-off: 4px;
+    --ts-comet-glow-width: 3px;
+    --ts-readalong-sliver: 6px;
+    --ts-readalong-pad-x: 4px;
+    --ts-readalong-pad-y: 1px;
+    --ts-readalong-underline: 2px;
+    --ts-recorder-blur: 6px;
+    --ts-avatar-ring-gap: 5px;
+    --ts-avatar-badge-out: 4px;
+    --ts-avatar-ripple-in: 7px;
+    --ts-avatar-ripple-out: 13px;
+    --ts-avatar-voice-halo: 7px;
+    --ts-avatar-badge-ring-rest: 3px;
+    --ts-avatar-badge-ring-voice: 3px;
+    --ts-avatar-badge-min: 20px;
+    --ts-balloon-tape-along: 16px;
+    --ts-balloon-tape-h: 17px;
+    --ts-balloon-tape-min-w: 34px;
+    --ts-balloon-tape-pad: 14px;
+    --ts-balloon-tape-tail: 6px;
+    --ts-balloon-tape-words: 11px;
+    --ts-balloon-halo: 2px;
+    --ts-balloon-tail-stroke: 1.4px;
+    --ts-balloon-band-stroke: 1.6px;
+    --ts-edge-glow-along: 180px;
+    --ts-edge-glow-depth: 26px;
+    --ts-edge-mid-depth: 8px;
+    --ts-edge-chevron-inset: 6px;
+    --ts-edge-plate-rim: 1.5px;
+    --ts-edge-chevron-room-gap: 12px;
+    --ts-avatar-s: 44px;
+    --ts-avatar-m: 52px;
+    --ts-avatar-l: 64px;
+    --ts-scroll-roller-h: 17px;
+    --ts-scroll-knob-room: 12px;
+    --ts-scroll-roller-line: 1px;
+    --ts-scroll-knob-line: 0.8px;
+    --ts-subrow-mist: 32px;
+    --ts-navbar-edge-step: 2px;
+    --ts-navbar-hair-width: 1px;
+    --ts-path-fade-width: 36px;
+    --ts-path-bottom-room: 96px;
+    --ts-fade-strip: 28px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1171,6 +1630,105 @@
     --ts-illustration-ring-1-alpha: 0.85;
     --ts-illustration-ring-2-alpha: 0.5;
     --ts-illustration-ring-3-alpha: 0.25;
+    --ts-demo-hand-opacity: 0.72;
+    --ts-demo-hand-press-scale: 0.86;
+    --ts-demo-hand-ripple-from: 0.35;
+    --ts-demo-hand-pill-low: 0.74;
+    --ts-demo-hand-pill-high: 0.2;
+    --ts-demo-hand-scroll-min-ms: 500;
+    --ts-demo-hand-scroll-max-ms: 1200;
+    --ts-demo-hand-scroll-base-ms: 450;
+    --ts-demo-hand-scroll-ms-per-pt: 0.75;
+    --ts-demo-hand-ring-opacity: 0.55;
+    --ts-demo-hand-veil-share: 0.5;
+    --ts-demo-hand-trail-share: 0.8;
+    --ts-demo-hand-ripple-edge-share: 0.6;
+    --ts-demo-hand-edge-share: 1.3;
+    --ts-show-frame-corner-share: 0.28;
+    --ts-show-bar-breath-low: 0.78;
+    --ts-halo-spark-edge-alpha: 0.55;
+    --ts-halo-thin-share: 0.5;
+    --ts-live-speak-width-max: 2;
+    --ts-live-speak-glow-min: 0.7;
+    --ts-live-speak-glow-max: 1.6;
+    --ts-light-birth-share: 0.875;
+    --ts-topbar-fade-knee: 0.35;
+    --ts-topbar-fade-knee-alpha: 0.55;
+    --ts-topbar-fade-hold: 0.45;
+    --ts-hand-tail-half-share: 0.8;
+    --ts-comet-tail-share: 0.22;
+    --ts-comet-head-soft: 0.01;
+    --ts-comet-tail-thin: 0.5;
+    --ts-comet-glow-alpha: 0.3;
+    --ts-readalong-glide-share: 0.55;
+    --ts-readalong-newline-share: 0.5;
+    --ts-readalong-sentence-share: 0.6;
+    --ts-readalong-fade-ms: 700;
+    --ts-wave-still-share: 0.28;
+    --ts-wave-bar-share: 0.42;
+    --ts-wave-rest-1: 0.45;
+    --ts-wave-rest-2: 0.7;
+    --ts-wave-rest-3: 0.9;
+    --ts-wave-rest-4: 0.6;
+    --ts-wave-rest-5: 1;
+    --ts-wave-rest-6: 0.75;
+    --ts-wave-rest-7: 0.55;
+    --ts-wave-rest-8: 0.85;
+    --ts-wave-rest-9: 0.5;
+    --ts-wave-pace-1: 5.1;
+    --ts-wave-pace-2: 7.3;
+    --ts-wave-pace-3: 6.2;
+    --ts-wave-pace-4: 8.4;
+    --ts-wave-pace-5: 5.7;
+    --ts-wave-pace-6: 7.9;
+    --ts-wave-pace-7: 6.6;
+    --ts-wave-pace-8: 8.8;
+    --ts-wave-pace-9: 5.4;
+    --ts-readalong-head-light: 0.46;
+    --ts-readalong-head-dark: 0.28;
+    --ts-readalong-tail: 0.34;
+    --ts-recorder-glow-size: 3.4;
+    --ts-recorder-glow-quiet: 0.6;
+    --ts-recorder-glow-loud: 1;
+    --ts-recorder-glow-band: 0.09;
+    --ts-avatar-track-alpha: 0.14;
+    --ts-avatar-ripple-near-alpha: 0.22;
+    --ts-avatar-ripple-far-alpha: 0.1;
+    --ts-avatar-paused-face: 0.6;
+    --ts-state-strong-saturation: 0.9;
+    --ts-state-strong-lightness: 0.52;
+    --ts-state-light-saturation: 0.85;
+    --ts-state-light-lightness: 0.86;
+    --ts-state-ink-on-strong-above: 0.42;
+    --ts-avatar-badge-face-voice: 0.06;
+    --ts-avatar-badge-share: 0.44;
+    --ts-avatar-badge-think-arc: 0.22;
+    --ts-avatar-badge-out-ink: 0.45;
+    --ts-avatar-badge-out-star-share: 0.46;
+    --ts-balloon-tape-tilt-share: 0.35;
+    --ts-balloon-tape-wave: 1.6;
+    --ts-balloon-tail-deep: 0.28;
+    --ts-edge-plate-share: 0.7;
+    --ts-role-hue-guide: 43;
+    --ts-role-hue-story: 206;
+    --ts-role-hue-media: 338;
+    --ts-role-hue-save: 142;
+    --ts-role-hue-play: 270;
+    --ts-role-hue-saved: 352;
+    --ts-subrow-mist-peak: 0.5;
+    --ts-subrow-cut-floor: 0.15;
+    --ts-navbar-hi-over: 0.333333343;
+    --ts-pointer-odd-tilt: -0.7;
+    --ts-pointer-even-tilt: 0.6;
+    --ts-media-arch-rise-frame: 0.5;
+    --ts-illustration-line-share: 0.06;
+    --ts-illustration-corner-share: 0.32;
+    --ts-illustration-dot-share: 0.09;
+    --ts-stamp-small-thumbs: 1;
+    --ts-stamp-large-thumbs: 2;
+    --ts-tile-ground-alpha: 0.16;
+    --ts-tile-corner-alpha: 0.55;
+    --ts-tile-petal-alpha: 1;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -1192,6 +1750,32 @@
     --ts-stagger: 0.04s;
     --ts-duration-blink: 1.2s;
     --ts-duration-spring: 0.35s;
+    --ts-duration-demo-hand-glide: 0.62s;
+    --ts-duration-demo-hand-press: 0.12s;
+    --ts-duration-demo-hand-up: 0.14s;
+    --ts-duration-demo-hand-wait: 0.06s;
+    --ts-duration-demo-hand-lift: 0.26s;
+    --ts-duration-demo-hand-trail: 0.09s;
+    --ts-duration-demo-hand-ripple: 0.36s;
+    --ts-duration-demo-hand-between: 0.25s;
+    --ts-duration-demo-hand-off: 0.2s;
+    --ts-duration-demo-hand-pill-bob: 0.5s;
+    --ts-duration-demo-hand-drag: 3s;
+    --ts-duration-show-frame-zoom: 0.6s;
+    --ts-duration-show-frame-back: 0.4s;
+    --ts-duration-show-frame-close-after: 1.2s;
+    --ts-duration-show-frame-hold: 3s;
+    --ts-duration-show-frame-reduced-fade: 0.2s;
+    --ts-duration-show-bar-fade: 0.36s;
+    --ts-duration-show-bar-breath: 1.8s;
+    --ts-duration-show-bar-breath-after: 0.5s;
+    --ts-duration-live-rest: 9s;
+    --ts-duration-live-think: 2.4s;
+    --ts-duration-live-lights: 24s;
+    --ts-duration-light-sweep: 5s;
+    --ts-duration-avatar-think-turn: 1.4s;
+    --ts-duration-navbar-slide: 0.5s;
+    --ts-duration-illustration-loop: 6s;
     --ts-ease: ease-out-cubic;
     --ts-ease-emphasis: ease-out-back;
     --ts-ease-emphasis-out: ease-out-circ;
@@ -1205,6 +1789,7 @@
     --ts-tint-cue: 60;
     --ts-tint-focus: 100;
     --ts-tint-focus-halo: 0;
+    --ts-chosen-blur-alpha: 0;
     --ts-bg: rgb(16, 15, 13);
     --ts-surface: rgb(38, 35, 31);
     --ts-chosen-face: var(--ts-surface);
@@ -1570,6 +2155,8 @@
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.9);
     --ts-glow-ring-w: 2px;
+    --ts-chosen-blur-size: 3px;
+    --ts-chosen-blur-down: 2px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 12;
@@ -1578,6 +2165,13 @@
     --ts-glow-edge-mid: 0.24;
     --ts-glow-burst: 1;
     --ts-glass-opacity: 0.5;
+    --ts-glow-rim: 0;
+    --ts-glow-rim-a: 0;
+    --ts-glow-drop-1: 0;
+    --ts-glow-drop-1-a: 0;
+    --ts-glow-drop-2: 0;
+    --ts-glow-drop-2-a: 0;
+    --ts-chosen-blur-alpha: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
@@ -1607,6 +2201,8 @@
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
     --ts-glow-ring-w: 1.5px;
+    --ts-chosen-blur-size: 3px;
+    --ts-chosen-blur-down: 2px;
     --ts-glow-ring-a: 0.78;
     --ts-glow-halo-a: 0.22;
     --ts-glow-halo-blur: 10;
@@ -1615,6 +2211,13 @@
     --ts-glow-edge-mid: 0.12;
     --ts-glow-burst: 0.55;
     --ts-glass-opacity: 0.92;
+    --ts-glow-rim: 0;
+    --ts-glow-rim-a: 0;
+    --ts-glow-drop-1: 0;
+    --ts-glow-drop-1-a: 0;
+    --ts-glow-drop-2: 0;
+    --ts-glow-drop-2-a: 0;
+    --ts-chosen-blur-alpha: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
@@ -1747,6 +2350,12 @@
     --ts-glow-edge-peak: 0.66;
     --ts-glow-edge-mid: 0.22;
     --ts-glow-burst: 1;
+    --ts-glow-rim: 1;
+    --ts-glow-rim-a: 1;
+    --ts-glow-drop-1: 5;
+    --ts-glow-drop-1-a: 0.7;
+    --ts-glow-drop-2: 11;
+    --ts-glow-drop-2-a: 0.38;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -1841,6 +2450,12 @@
     --ts-glow-edge-mid: 0.1;
     --ts-glow-burst: 0.65;
     --ts-icon-stroke-scale: 0.8;
+    --ts-glow-rim: 1;
+    --ts-glow-rim-a: 0.45;
+    --ts-glow-drop-1: 4;
+    --ts-glow-drop-1-a: 0.46;
+    --ts-glow-drop-2: 9;
+    --ts-glow-drop-2-a: 0.2;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

@@ -1,0 +1,878 @@
+[
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "MaxOpacity",
+  "value": "0.72",
+  "token": "--ts-demo-hand-opacity"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PressScale",
+  "value": "0.86",
+  "token": "--ts-demo-hand-press-scale"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "LiftPx",
+  "value": "12",
+  "token": "--ts-demo-hand-lift"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "GlideS",
+  "value": "0.62",
+  "token": "--ts-duration-demo-hand-glide"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PressS",
+  "value": "0.12",
+  "token": "--ts-duration-demo-hand-press"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "UpS",
+  "value": "0.14",
+  "token": "--ts-duration-demo-hand-up"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "WaitS",
+  "value": "0.06",
+  "token": "--ts-duration-demo-hand-wait"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "LiftS",
+  "value": "0.26",
+  "token": "--ts-duration-demo-hand-lift"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "TrailS",
+  "value": "0.09",
+  "token": "--ts-duration-demo-hand-trail"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RippleSize",
+  "value": "44",
+  "token": "--ts-demo-hand-ripple"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RippleFrom",
+  "value": "0.35",
+  "token": "--ts-demo-hand-ripple-from"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RippleS",
+  "value": "0.36",
+  "token": "--ts-duration-demo-hand-ripple"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "BetweenS",
+  "value": "0.25",
+  "token": "--ts-duration-demo-hand-between"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "HandOffS",
+  "value": "0.2",
+  "token": "--ts-duration-demo-hand-off"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillWidth",
+  "value": "46",
+  "token": "--ts-demo-hand-pill-w"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillHeight",
+  "value": "26",
+  "token": "--ts-demo-hand-pill-h"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillBob",
+  "value": "4",
+  "token": "--ts-demo-hand-pill-bob"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillBobS",
+  "value": "0.5",
+  "token": "--ts-duration-demo-hand-pill-bob"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillLow",
+  "value": "0.74",
+  "token": "--ts-demo-hand-pill-low"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "PillHigh",
+  "value": "0.2",
+  "token": "--ts-demo-hand-pill-high"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "ScrollMinMs",
+  "value": "500",
+  "token": "--ts-demo-hand-scroll-min-ms"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "ScrollMaxMs",
+  "value": "1200",
+  "token": "--ts-demo-hand-scroll-max-ms"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "ScrollBaseMs",
+  "value": "450",
+  "token": "--ts-demo-hand-scroll-base-ms"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "ScrollMsPerPt",
+  "value": "0.75",
+  "token": "--ts-demo-hand-scroll-ms-per-pt"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RingSize",
+  "value": "40",
+  "token": "--ts-demo-hand-ring"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "DragS",
+  "value": "3",
+  "token": "--ts-duration-demo-hand-drag"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RingOpacity",
+  "value": "0.55",
+  "token": "--ts-demo-hand-ring-opacity"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "VeilShare",
+  "value": "0.5",
+  "token": "--ts-demo-hand-veil-share"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "TrailShare",
+  "value": "0.8",
+  "token": "--ts-demo-hand-trail-share"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "RippleEdgeShare",
+  "value": "0.6",
+  "token": "--ts-demo-hand-ripple-edge-share"
+ },
+ {
+  "type": "TileStories.Services.DemoHandRule",
+  "member": "EdgeShare",
+  "value": "1.3",
+  "token": "--ts-demo-hand-edge-share"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "CornerShare",
+  "value": "0.28",
+  "token": "--ts-show-frame-corner-share"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "CornerMin",
+  "value": "12",
+  "token": "--ts-show-frame-corner-min"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "CornerMax",
+  "value": "26",
+  "token": "--ts-show-frame-corner-max"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "Stroke",
+  "value": "3",
+  "token": "--ts-show-frame-stroke"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "Under",
+  "value": "1",
+  "token": "--ts-show-frame-under"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "PointSize",
+  "value": "44",
+  "token": "--ts-show-frame-point"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "ZoomS",
+  "value": "0.6",
+  "token": "--ts-duration-show-frame-zoom"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BackS",
+  "value": "0.4",
+  "token": "--ts-duration-show-frame-back"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "CloseAfterS",
+  "value": "1.2",
+  "token": "--ts-duration-show-frame-close-after"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "HoldS",
+  "value": "3",
+  "token": "--ts-duration-show-frame-hold"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "ReducedFadeS",
+  "value": "0.2",
+  "token": "--ts-duration-show-frame-reduced-fade"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "CloseDrawn",
+  "value": "32",
+  "token": "--ts-show-frame-close"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarWidth",
+  "value": "4",
+  "token": "--ts-show-bar-width"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarGap",
+  "value": "10",
+  "token": "--ts-show-bar-gap"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarInset",
+  "value": "4",
+  "token": "--ts-show-bar-inset"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarFadeS",
+  "value": "0.36",
+  "token": "--ts-duration-show-bar-fade"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarBreathLow",
+  "value": "0.78",
+  "token": "--ts-show-bar-breath-low"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarBreathS",
+  "value": "1.8",
+  "token": "--ts-duration-show-bar-breath"
+ },
+ {
+  "type": "TileStories.Services.ShowFrameRule",
+  "member": "BarBreathAfterS",
+  "value": "0.5",
+  "token": "--ts-duration-show-bar-breath-after"
+ },
+ {
+  "type": "TileStories.Services.TsHalo",
+  "member": "RimPx",
+  "value": "1.5",
+  "token": "--ts-halo-rim"
+ },
+ {
+  "type": "TileStories.Services.TsHalo",
+  "member": "SparkEdgeAlpha",
+  "value": "0.55",
+  "token": "--ts-halo-spark-edge-alpha"
+ },
+ {
+  "type": "TileStories.Services.TsHalo",
+  "member": "ThinShare",
+  "value": "0.5",
+  "token": "--ts-halo-thin-share"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "RestPeriodS",
+  "value": "9",
+  "token": "--ts-duration-live-rest"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "ThinkPeriodS",
+  "value": "2.4",
+  "token": "--ts-duration-live-think"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "LightsCycleS",
+  "value": "24",
+  "token": "--ts-duration-live-lights"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "SpeakWidthMax",
+  "value": "2",
+  "token": "--ts-live-speak-width-max"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "SpeakGlowMin",
+  "value": "0.7",
+  "token": "--ts-live-speak-glow-min"
+ },
+ {
+  "type": "TileStories.Services.LiveStateRule",
+  "member": "SpeakGlowMax",
+  "value": "1.6",
+  "token": "--ts-live-speak-glow-max"
+ },
+ {
+  "type": "TileStories.Services.TsLight",
+  "member": "SweepPeriod",
+  "value": "5",
+  "token": "--ts-duration-light-sweep"
+ },
+ {
+  "type": "TileStories.Services.TsLight",
+  "member": "BirthShare",
+  "value": "0.875",
+  "token": "--ts-light-birth-share"
+ },
+ {
+  "type": "TileStories.Services.TsLight",
+  "member": "StarSize",
+  "value": "12",
+  "token": "--ts-light-star"
+ },
+ {
+  "type": "TileStories.Services.TopBarRule",
+  "member": "RampKnee",
+  "value": "0.35",
+  "token": "--ts-topbar-fade-knee"
+ },
+ {
+  "type": "TileStories.Services.TopBarRule",
+  "member": "KneeAlpha",
+  "value": "0.55",
+  "token": "--ts-topbar-fade-knee-alpha"
+ },
+ {
+  "type": "TileStories.Services.TopBarRule",
+  "member": "GradientHold",
+  "value": "0.45",
+  "token": "--ts-topbar-fade-hold"
+ },
+ {
+  "type": "TileStories.Services.TsRoughFrame",
+  "member": "TallPill",
+  "value": "72",
+  "token": "--ts-hand-tall-pill"
+ },
+ {
+  "type": "TileStories.Services.TsRoughFrame",
+  "member": "TailHalfShare",
+  "value": "0.8",
+  "token": "--ts-hand-tail-half-share"
+ },
+ {
+  "type": "TileStories.Services.CometRule",
+  "member": "TailShare",
+  "value": "0.22",
+  "token": "--ts-comet-tail-share"
+ },
+ {
+  "type": "TileStories.Services.CometRule",
+  "member": "HeadSoft",
+  "value": "0.01",
+  "token": "--ts-comet-head-soft"
+ },
+ {
+  "type": "TileStories.Services.CometRule",
+  "member": "TailThin",
+  "value": "0.5",
+  "token": "--ts-comet-tail-thin"
+ },
+ {
+  "type": "TileStories.Services.TsComet",
+  "member": "GlowWidth",
+  "value": "3",
+  "token": "--ts-comet-glow-width"
+ },
+ {
+  "type": "TileStories.Services.TsComet",
+  "member": "GlowAlpha",
+  "value": "0.3",
+  "token": "--ts-comet-glow-alpha"
+ },
+ {
+  "type": "TileStories.Services.ReadAlongBandRule",
+  "member": "GlideShare",
+  "value": "0.55",
+  "token": "--ts-readalong-glide-share"
+ },
+ {
+  "type": "TileStories.Services.ReadAlongBandRule",
+  "member": "Sliver",
+  "value": "6",
+  "token": "--ts-readalong-sliver"
+ },
+ {
+  "type": "TileStories.Services.ReadAlongBandRule",
+  "member": "NewLineShare",
+  "value": "0.5",
+  "token": "--ts-readalong-newline-share"
+ },
+ {
+  "type": "TileStories.Services.ReadAlongBandRule",
+  "member": "SentenceShare",
+  "value": "0.6",
+  "token": "--ts-readalong-sentence-share"
+ },
+ {
+  "type": "TileStories.Services.TsReadAlong",
+  "member": "PadX",
+  "value": "4",
+  "token": "--ts-readalong-pad-x"
+ },
+ {
+  "type": "TileStories.Services.TsReadAlong",
+  "member": "PadY",
+  "value": "1",
+  "token": "--ts-readalong-pad-y"
+ },
+ {
+  "type": "TileStories.Services.TsReadAlong",
+  "member": "Underline",
+  "value": "2",
+  "token": "--ts-readalong-underline"
+ },
+ {
+  "type": "TileStories.Services.TsReadAlong",
+  "member": "FadeMs",
+  "value": "700",
+  "token": "--ts-readalong-fade-ms"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceWave",
+  "member": "StillShare",
+  "value": "0.28",
+  "token": "--ts-wave-still-share"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceWave",
+  "member": "BarShare",
+  "value": "0.42",
+  "token": "--ts-wave-bar-share"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceRecorder",
+  "member": "BlurPx",
+  "value": "6",
+  "token": "--ts-recorder-blur"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceRecorder",
+  "member": "GlowSize",
+  "value": "3.4",
+  "token": "--ts-recorder-glow-size"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceRecorder",
+  "member": "GlowQuiet",
+  "value": "0.6",
+  "token": "--ts-recorder-glow-quiet"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceRecorder",
+  "member": "GlowLoud",
+  "value": "1",
+  "token": "--ts-recorder-glow-loud"
+ },
+ {
+  "type": "TileStories.Services.TsVoiceRecorder",
+  "member": "GlowBand",
+  "value": "0.09",
+  "token": "--ts-recorder-glow-band"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "RingGap",
+  "value": "5",
+  "token": "--ts-avatar-ring-gap"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "BadgeOut",
+  "value": "4",
+  "token": "--ts-avatar-badge-out"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "RippleIn",
+  "value": "7",
+  "token": "--ts-avatar-ripple-in"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "RippleOut",
+  "value": "13",
+  "token": "--ts-avatar-ripple-out"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "VoiceHalo",
+  "value": "7",
+  "token": "--ts-avatar-voice-halo"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "TrackAlpha",
+  "value": "0.14",
+  "token": "--ts-avatar-track-alpha"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "RippleNearA",
+  "value": "0.22",
+  "token": "--ts-avatar-ripple-near-alpha"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "RippleFarA",
+  "value": "0.10",
+  "token": "--ts-avatar-ripple-far-alpha"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "PausedFace",
+  "value": "0.6",
+  "token": "--ts-avatar-paused-face"
+ },
+ {
+  "type": "TileStories.Services.TsAvatarButton",
+  "member": "ThinkTurnS",
+  "value": "1.4",
+  "token": "--ts-duration-avatar-think-turn"
+ },
+ {
+  "type": "TileStories.Services.ButtonStateRule",
+  "member": "StrongSaturation",
+  "value": "0.90",
+  "token": "--ts-state-strong-saturation"
+ },
+ {
+  "type": "TileStories.Services.ButtonStateRule",
+  "member": "StrongLightness",
+  "value": "0.52",
+  "token": "--ts-state-strong-lightness"
+ },
+ {
+  "type": "TileStories.Services.ButtonStateRule",
+  "member": "LightSaturation",
+  "value": "0.85",
+  "token": "--ts-state-light-saturation"
+ },
+ {
+  "type": "TileStories.Services.ButtonStateRule",
+  "member": "LightLightness",
+  "value": "0.86",
+  "token": "--ts-state-light-lightness"
+ },
+ {
+  "type": "TileStories.Services.ButtonStateRule",
+  "member": "InkOnStrongAbove",
+  "value": "0.42",
+  "token": "--ts-state-ink-on-strong-above"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "RingRest",
+  "value": "3",
+  "token": "--ts-avatar-badge-ring-rest"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "RingVoice",
+  "value": "3",
+  "token": "--ts-avatar-badge-ring-voice"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "FaceVoice",
+  "value": "0.06",
+  "token": "--ts-avatar-badge-face-voice"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "BadgeShare",
+  "value": "0.44",
+  "token": "--ts-avatar-badge-share"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "BadgeMin",
+  "value": "20",
+  "token": "--ts-avatar-badge-min"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "ThinkArc",
+  "value": "0.22",
+  "token": "--ts-avatar-badge-think-arc"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "OutInk",
+  "value": "0.45",
+  "token": "--ts-avatar-badge-out-ink"
+ },
+ {
+  "type": "TileStories.Services.AvatarBadgeRule",
+  "member": "OutStarShare",
+  "value": "0.46",
+  "token": "--ts-avatar-badge-out-star-share"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeAlong",
+  "value": "16",
+  "token": "--ts-balloon-tape-along"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeTiltShare",
+  "value": "0.35",
+  "token": "--ts-balloon-tape-tilt-share"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeH",
+  "value": "17",
+  "token": "--ts-balloon-tape-h"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeMinW",
+  "value": "34",
+  "token": "--ts-balloon-tape-min-w"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapePad",
+  "value": "14",
+  "token": "--ts-balloon-tape-pad"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeTail",
+  "value": "6",
+  "token": "--ts-balloon-tape-tail"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeWave",
+  "value": "1.6",
+  "token": "--ts-balloon-tape-wave"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonRule",
+  "member": "TapeWordsPx",
+  "value": "11",
+  "token": "--ts-balloon-tape-words"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonView",
+  "member": "HaloPx",
+  "value": "2",
+  "token": "--ts-balloon-halo"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonView",
+  "member": "TailStroke",
+  "value": "1.4",
+  "token": "--ts-balloon-tail-stroke"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonView",
+  "member": "BandStroke",
+  "value": "1.6",
+  "token": "--ts-balloon-band-stroke"
+ },
+ {
+  "type": "TileStories.Services.FullBalloonView",
+  "member": "TailDeep",
+  "value": "0.28",
+  "token": "--ts-balloon-tail-deep"
+ },
+ {
+  "type": "TileStories.Services.EdgeIndicatorView",
+  "member": "GlowAlong",
+  "value": "180",
+  "token": "--ts-edge-glow-along"
+ },
+ {
+  "type": "TileStories.Services.EdgeIndicatorView",
+  "member": "GlowDepth",
+  "value": "26",
+  "token": "--ts-edge-glow-depth"
+ },
+ {
+  "type": "TileStories.Services.EdgeIndicatorView",
+  "member": "MidDepth",
+  "value": "8",
+  "token": "--ts-edge-mid-depth"
+ },
+ {
+  "type": "TileStories.Services.EdgeIndicatorView",
+  "member": "ChevronInset",
+  "value": "6",
+  "token": "--ts-edge-chevron-inset"
+ },
+ {
+  "type": "TileStories.Services.EdgeIndicatorView",
+  "member": "PlateRim",
+  "value": "1.5",
+  "token": "--ts-edge-plate-rim"
+ },
+ {
+  "type": "TileStories.Services.NavBarShapeRule",
+  "member": "SlideSeconds",
+  "value": "0.5",
+  "token": "--ts-duration-navbar-slide"
+ },
+ {
+  "type": "TileStories.Services.ScrollPaper",
+  "member": "RollerH",
+  "value": "17",
+  "token": "--ts-scroll-roller-h"
+ },
+ {
+  "type": "TileStories.Services.ScrollPaper",
+  "member": "KnobRoom",
+  "value": "12",
+  "token": "--ts-scroll-knob-room"
+ },
+ {
+  "type": "TileStories.Services.SubRowView",
+  "member": "MistW",
+  "value": "32",
+  "token": "--ts-subrow-mist"
+ },
+ {
+  "type": "TileStories.Services.SubRowView",
+  "member": "MistPeak",
+  "value": "0.5",
+  "token": "--ts-subrow-mist-peak"
+ },
+ {
+  "type": "TileStories.Services.SubRowView",
+  "member": "CutFloor",
+  "value": "0.15",
+  "token": "--ts-subrow-cut-floor"
+ },
+ {
+  "type": "TileStories.Services.TsNavBar",
+  "member": "HiOver",
+  "value": "0.33333334",
+  "token": "--ts-navbar-hi-over"
+ },
+ {
+  "type": "TileStories.Services.TsNavBar",
+  "member": "EdgeStep",
+  "value": "2",
+  "token": "--ts-navbar-edge-step"
+ },
+ {
+  "type": "TileStories.Services.TsPointer",
+  "member": "OddTilt",
+  "value": "-0.7",
+  "token": "--ts-pointer-odd-tilt"
+ },
+ {
+  "type": "TileStories.Services.TsPointer",
+  "member": "EvenTilt",
+  "value": "0.6",
+  "token": "--ts-pointer-even-tilt"
+ },
+ {
+  "type": "TileStories.Services.TsMediaFrame",
+  "member": "ArchRise",
+  "value": "0.5",
+  "token": "--ts-media-arch-rise-frame"
+ },
+ {
+  "type": "TileStories.Services.TsIllustration",
+  "member": "LoopS",
+  "value": "6",
+  "token": "--ts-duration-illustration-loop"
+ },
+ {
+  "type": "TileStories.Services.TsIllustration",
+  "member": "Line",
+  "value": "0.06",
+  "token": "--ts-illustration-line-share"
+ },
+ {
+  "type": "TileStories.Services.TsIllustration",
+  "member": "Corner",
+  "value": "0.32",
+  "token": "--ts-illustration-corner-share"
+ },
+ {
+  "type": "TileStories.Services.TsIllustration",
+  "member": "Dot",
+  "value": "0.09",
+  "token": "--ts-illustration-dot-share"
+ },
+ {
+  "type": "TileStories.Services.TsStamp",
+  "member": "SmallThumbs",
+  "value": "1",
+  "token": "--ts-stamp-small-thumbs"
+ },
+ {
+  "type": "TileStories.Services.TsStamp",
+  "member": "LargeThumbs",
+  "value": "2",
+  "token": "--ts-stamp-large-thumbs"
+ },
+ {
+  "type": "TileStories.Services.PathLineView",
+  "member": "FadeWidth",
+  "value": "36",
+  "token": "--ts-path-fade-width"
+ },
+ {
+  "type": "TileStories.Services.PathListView",
+  "member": "BottomRoom",
+  "value": "96",
+  "token": "--ts-path-bottom-room"
+ }
+]

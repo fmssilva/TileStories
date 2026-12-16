@@ -98,7 +98,7 @@ namespace TileStories.Services
         private void ReadStroke()
         {
             if (customStyle.TryGetValue(LocalStroke, out float local) && local > 0f) _stroke = local;
-            else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s * (theme.TryNumber(StrokeScaleToken, out float k) && k > 0f ? k : 1f);
+            else if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) { _stroke = s; if (theme.TryNumber(StrokeScaleToken, out float k) && k > 0f) _stroke *= k; }
             MarkDirtyRepaint();
         }
 

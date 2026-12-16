@@ -25,7 +25,7 @@ namespace TileStories.Services
         public static readonly string[] Indicators = { IndicatorRaised, IndicatorPill, IndicatorUnderline, IndicatorNone };
         public const string HiRaised = "raised", HiLit = "lit";
         // NB-55: the share of the lit disc over the bar's top at rest
-        public const float HiOver = 1f / 3f;
+        public static float HiOver => KitTheme.Number("--ts-navbar-hi-over");
         public const string HighlightOne = "one", HighlightNone = "none";
         public static readonly string[] HiLooks = { HiRaised, HiLit };
         public static readonly string[] HighlightValues = { HighlightOne, HighlightNone };
@@ -106,7 +106,7 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<float> PillInsetToken = new("--ts-navbar-pill-inset");
         private static readonly CustomStyleProperty<float> HiGrowToken = new("--navbar-hi-grow");
 
-        private const float EdgeStep = 2f;
+        private static float EdgeStep => KitTheme.Number("--ts-navbar-edge-step");
         private readonly List<Item> _items = new();
         private readonly List<ItemLook> _looks = new();
         private IVisualElementScheduledItem _slide;
@@ -576,7 +576,7 @@ namespace TileStories.Services
             if (line.HasValue)
             {
                 painter.strokeColor = line.Value;
-                painter.lineWidth = 1f;
+                painter.lineWidth = KitTheme.Number("--ts-navbar-hair-width");
                 painter.Stroke();
             }
         }
