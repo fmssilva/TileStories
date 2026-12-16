@@ -81,3 +81,4 @@
 
 /* over a picture: Premium's glass volume (U-CL K6: from Surfaces.uss, at its owner) */
 .ts-glass-vol .ts-chip--over-media > .ts-volume { display: flex; --vol: "glass"; }
+.ts-style-balloons .ts-chip--on { border-width: 0; }

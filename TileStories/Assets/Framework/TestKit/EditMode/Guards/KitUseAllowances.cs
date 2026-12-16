@@ -7,8 +7,6 @@ namespace TileStories.Editor.Tests
 {
     public static class KitUseAllowances
     {
-        // G-T v2 (U-CL K9b): the kit's numbers that are shape, behaviour or a11y, not look -- kept by name, each with its reason. A kept
-        // name's declaration is never counted; a look number is a theme token (or an option field its client sets), never kept here.
         public static readonly Dictionary<string, Dictionary<string, string>> KeptNumbers = new()
         {
             ["Assets/Framework/Services/LookKit/PathCrumbFitRule.cs"] = new()
@@ -133,6 +131,11 @@ namespace TileStories.Editor.Tests
                 ["Tau"] = "shape: a turn in radians",
                 ["BalloonPear"] = "shape: the balloon outline's pear (the hand path's own geometry)",
                 ["steps"] = "shape: a curve's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandPenRule.cs"] = new()
+            {
+                ["CornerReach"] = "shape: how far along the path a corner's turn is measured (the pen's own geometry)",
+                ["SeamLift"] = "shape: how far the seam's overrun lifts off the line, in line widths",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveStateRule.cs"] = new()
             {
@@ -398,19 +401,12 @@ namespace TileStories.Editor.Tests
             ["G-I"] = new()
             {
             },
-            // G-K (U-CL K10, KIT-20; U-CL A5 design pass): one owner, KitPaint -- the colours the kit computes at run time (a role face per
-            // hue x state x knob, a nav item's data token, a token times an alpha token, an ink at the alpha its disc needs for 3:1, an
-            // icon's ink by a token named at run time, a light's mesh base); its clients (ButtonStates, TsNavBar, TsChevron, TsBadge,
-            // TsAvatarButton, TsLight, TsIcon) call it
             ["G-K"] = new()
             {
                 ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (2, "A5 design pass: the kit's one colour write (a face and an ink), each client named in its header"),
             },
             ["G-T"] = new()
             {
-                // G-T v2 (U-CL K9b): the kit's look numbers are the theme's (AT-198); what stays is a look value a LookKit client passes in its
-                // A-round (the card's tile rows and tone; tokens --ts-tile-*-alpha waiting) and the
-                // entry sizes (--ts-entry-*, D-5, KIT-C2-24)
                 ["Assets/Framework/Services/LookKit/TileRow.cs"] = (4, "A6 (the part alphas and the paper: the card passes --ts-tile-*-alpha)"),
                 ["Assets/Framework/Services/LookKit/Tone.cs"] = (1, "A6 (the tone's placeholder ink: the card's hero words pass theirs)"),
                 ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs"] = (4, "A1 (the entry sizes: --ts-entry-*, D-5, KIT-C2-24)"),

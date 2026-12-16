@@ -393,3 +393,4 @@
 .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-chevron-light-face); border-color: var(--ts-glass-over-edge); }
 .ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-chevron-light-face); }
+.ts-style-balloons .ts-btn--glass, .ts-style-balloons .ts-btn--outline, .ts-style-balloons .ts-btn--outline-bold { border-width: 0; }

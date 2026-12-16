@@ -2363,7 +2363,7 @@
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-glass: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-band: var(--ts-pal-balloons-stone-50-e);
-    --ts-navbar-glass: var(--ts-pal-balloons-stone-50-e);
+    --ts-navbar-glass: rgba(255, 248, 236, 0.7);
     --ts-glass-ground: var(--ts-pal-balloons-stone-50-e);
     --ts-tag: var(--ts-pal-balloons-grey-50);
     --ts-locate-chip: var(--ts-pal-balloons-grey-50);
@@ -2371,15 +2371,15 @@
     --ts-chrome-glass-hero: var(--ts-pal-balloons-blue-800);
     --ts-bg: var(--ts-pal-balloons-stone-50);
     --ts-sheet-open: var(--ts-pal-balloons-stone-50-e);
-    --ts-panel: var(--ts-pal-balloons-stone-50-e);
+    --ts-panel: rgba(255, 248, 236, 0.7);
     --ts-ink: var(--ts-pal-balloons-blue-800);
     --ts-ink-2: var(--ts-pal-balloons-blue-700-b);
-    --ts-app-glass: var(--ts-pal-balloons-stone-50-e);
+    --ts-app-glass: rgba(255, 248, 236, 0.7);
     --ts-app-glass-edge: var(--ts-pal-balloons-blue-800);
     --ts-dot-ring: var(--ts-pal-balloons-stone-50-e);
-    --ts-glass-over: var(--ts-pal-balloons-stone-50-e);
+    --ts-glass-over: rgba(255, 248, 236, 0.7);
     --ts-glass-over-ink: var(--ts-pal-balloons-blue-800);
-    --ts-glass-read: var(--ts-pal-balloons-stone-50-e);
+    --ts-glass-read: rgba(255, 248, 236, 0.7);
     --ts-glass-over-edge: var(--ts-pal-balloons-blue-800);
     --ts-glass-over-shadow: var(--ts-pal-balloons-blue-800);
     --ts-glass-over-on: var(--ts-pal-balloons-grey-50);
@@ -2438,10 +2438,13 @@
     --ts-path-ink: var(--ts-pal-glass-blue-650);
     --ts-guide-label: rgb(114, 76, 22);
     --ts-gold-ink: rgb(160, 120, 69);
-    --ts-glass-stage: rgba(255, 248, 236, 0.3);
+    --ts-glass-stage: rgba(255, 248, 236, 0.82);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
+    --ts-glass-panel: rgba(255, 248, 236, 0.7);
     --ts-glow-ring-w: 2px;
+    --ts-hand-normal: 2px;
+    --ts-hand-bold: 3px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -2455,6 +2458,12 @@
     --ts-glow-drop-1-a: 0.7;
     --ts-glow-drop-2: 11;
     --ts-glow-drop-2-a: 0.38;
+    --ts-hand-lo: 0.5;
+    --ts-hand-hi: 1.5;
+    --ts-hand-swell: 1.4;
+    --ts-hand-corner-thin: 0.65;
+    --ts-hand-seam: 8;
+    --ts-hand-amp: 1.3;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -2463,27 +2472,27 @@
     --ts-surface-2: var(--ts-pal-balloons-blue-700);
     --ts-bar: var(--ts-pal-balloons-blue-700);
     --ts-sheet-open: var(--ts-pal-balloons-blue-800-b);
-    --ts-panel: var(--ts-pal-balloons-blue-800-b);
+    --ts-panel: rgba(38, 46, 107, 0.92);
     --ts-ink: var(--ts-pal-balloons-stone-50-e);
     --ts-ink-2: var(--ts-pal-balloons-slate-100);
-    --ts-app-glass: var(--ts-pal-balloons-blue-700-c);
+    --ts-app-glass: rgba(38, 46, 107, 0.92);
     --ts-chrome-glass: var(--ts-pal-balloons-blue-700-c);
     --ts-chrome-band: var(--ts-pal-balloons-blue-700-c);
-    --ts-navbar-glass: var(--ts-pal-balloons-blue-700-c);
+    --ts-navbar-glass: rgba(38, 46, 107, 0.9);
     --ts-glass-ground: var(--ts-pal-balloons-blue-700-c);
     --ts-shine: rgba(255, 255, 255, 0.55);
     --ts-app-glass-edge: var(--ts-pal-balloons-slate-900);
     --ts-dot-ring: var(--ts-pal-balloons-stone-50-e);
-    --ts-glass-over: var(--ts-pal-balloons-blue-700-c);
+    --ts-glass-over: rgba(38, 46, 107, 0.92);
     --ts-glass-over-ink: var(--ts-pal-balloons-stone-50-e);
-    --ts-glass-read: var(--ts-pal-balloons-blue-700-c);
+    --ts-glass-read: rgba(38, 46, 107, 0.92);
     --ts-glass-over-edge: var(--ts-pal-balloons-slate-900);
     --ts-glass-over-shadow: var(--ts-pal-balloons-slate-900);
     --ts-glass-over-on: var(--ts-pal-balloons-blue-800);
-    --ts-tonal: var(--ts-pal-balloons-blue-700);
+    --ts-tonal: rgba(38, 46, 107, 0.9);
     --ts-outline: var(--ts-pal-balloons-stone-50-e);
     --ts-shadow-hard: var(--ts-pal-balloons-slate-900);
-    --ts-action-button: var(--ts-pal-balloons-blue-700);
+    --ts-action-button: rgba(38, 46, 107, 0.9);
     --ts-tag: var(--ts-pal-balloons-blue-700);
     --ts-wall-label: var(--ts-pal-balloons-blue-700-c);
     --ts-wall-string: var(--ts-accent);
@@ -2527,7 +2536,7 @@
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
     --ts-shine-disc: rgba(255, 255, 255, 0.55);
-    --ts-chip-face: rgb(59, 66, 121);
+    --ts-chip-face: rgba(38, 46, 107, 0.9);
     --ts-ink-3: rgb(201, 197, 230);
     --ts-line: rgb(143, 141, 184);
     --ts-veil: rgba(14, 18, 54, 0.98);
@@ -2540,21 +2549,32 @@
     --ts-glass-stage: rgba(38, 46, 107, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
+    --ts-glass-panel: rgba(38, 46, 107, 0.92);
     --ts-glow-ring-w: 1.5px;
+    --ts-hand-normal: 2px;
+    --ts-hand-bold: 2.6px;
     --ts-glow-ring-a: 0.75;
-    --ts-glow-halo-a: 0.2;
+    --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 9;
     --ts-glow-halo-spread: 0;
     --ts-glow-edge-peak: 0.38;
     --ts-glow-edge-mid: 0.1;
     --ts-glow-burst: 0.65;
-    --ts-icon-stroke-scale: 0.8;
+    --ts-icon-stroke-scale: 0.6;
     --ts-glow-rim: 1;
     --ts-glow-rim-a: 0.45;
     --ts-glow-drop-1: 4;
     --ts-glow-drop-1-a: 0.46;
     --ts-glow-drop-2: 9;
     --ts-glow-drop-2-a: 0.2;
+    --ts-hand-lo: 0.5;
+    --ts-hand-hi: 1.5;
+    --ts-hand-swell: 1.4;
+    --ts-hand-corner-thin: 0.65;
+    --ts-hand-seam: 8;
+    --ts-hand-amp: 1.3;
+    --ts-hand-ink-share: 0.88;
+    --ts-chevron-stroke-bold: 2.4;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

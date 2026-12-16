@@ -270,8 +270,8 @@ namespace TileStories.Services
             double[] ph = { R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28 };
             double per = 0;
             for (int i = 0; i < N; i++) { var a = P[i]; var b = P[(i + 1) % N]; per += Hyp(b.X - a.X, b.Y - a.Y); }
-            double wave = s.Pen?.Wave ?? 1, swell = s.Pen?.Swell ?? 1;
-            double k1 = Math.Max(2, Round(per / (170 * wave))), k2 = Math.Max(3, Round(per / (60 * wave))), k3 = Math.Max(2, Round(per * swell / 120));
+            double swell = s.Pen?.Swell ?? 1;
+            double k1 = Math.Max(2, Round(per / 170)), k2 = Math.Max(3, Round(per / 60)), k3 = Math.Max(2, Round(per * swell / 120));
             var g = new HandCentreLine { C = new double[N][], W = new double[N], Open = new bool[N], Tip = new bool[N], Per = per };
             for (int i = 0; i < N; i++)
             {

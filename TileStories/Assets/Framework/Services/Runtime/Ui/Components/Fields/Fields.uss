@@ -124,3 +124,4 @@
 .ts-style-balloons .ts-field--chrome > .ts-field__glass, .ts-style-balloons .ts-field--chrome .ts-icon { color: var(--ts-ink); }
 .ts-style-balloons .ts-field--chrome .unity-base-text-field__input { color: var(--ts-ink); }
 .ts-style-balloons .ts-field--chrome.ts-field--material-glass > .ts-field__glass, .ts-style-balloons .ts-field--chrome.ts-field--material-glass .ts-icon { color: var(--ts-glass-over-ink); }
+.ts-style-balloons .ts-field--error, .ts-style-balloons .ts-field--chrome, .ts-style-balloons .ts-field--button { border-width: 0; }

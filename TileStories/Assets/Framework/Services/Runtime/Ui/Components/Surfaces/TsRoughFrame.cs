@@ -249,16 +249,9 @@ namespace TileStories.Services
             var pen = new HandPen();
             pen.CornerThin = Num(theme, "--ts-hand-corner-thin", pen.CornerThin);
             pen.Seam = Num(theme, "--ts-hand-seam", pen.Seam);
-            pen.Nib = Num(theme, "--ts-hand-nib", pen.Nib);
-            pen.NibAngle = Num(theme, "--ts-hand-nib-angle", pen.NibAngle);
-            pen.Cross = Num(theme, "--ts-hand-cross", pen.Cross);
-            pen.Dry = Num(theme, "--ts-hand-dry", pen.Dry);
-            pen.Grain = Num(theme, "--ts-hand-grain", pen.Grain);
             pen.InkShare = Num(theme, "--ts-hand-ink-share", pen.InkShare);
-            pen.Fade = Num(theme, "--ts-hand-fade", pen.Fade);
-            pen.Wave = Num(theme, "--ts-hand-wave", pen.Wave);
             pen.Swell = Num(theme, "--ts-hand-swell", pen.Swell);
-            return pen.Plain && pen.Wave == 1 && pen.Swell == 1 ? null : pen;
+            return pen.Plain && pen.Swell == 1 ? null : pen;
         }
 
         private static Color Colour(ThemeResolver theme, string token) => theme.TryColour(token, out var c) ? c : default;

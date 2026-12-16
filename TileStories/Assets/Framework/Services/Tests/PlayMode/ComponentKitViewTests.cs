@@ -10,22 +10,15 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The kit's later views and the three label families, resolved in four looks.
-    // The kit's later views (segmented, slider, tile, stamp, sheet, top bar, dialog, bubble, badge, progress, media frame, chip row,
-    // masked image) built under the four look roots (ThemeController.ApplyLook: Premium / Playful x light / dark) on a real runtime panel
-    // (the shared PanelSettings' copy drawing into a texture, on a host the scene never saves), read back from resolvedStyle: what each view promises in
-    // every look. The families: app chrome (the search pill: a chip over the camera), wall content (a picture in the look's motif under a
-    // display title) and system notices (TsNotice) each read as ground, face and shape; every two differ in at least two (the Lab's
-    // test15k [families]); no notice is glass, serif or drawn; no chrome takes a motif.
+    // The kit's later views and the three label families, resolved in four looks on a real runtime panel, read back from resolvedStyle.
+    // Views: segmented, slider, tile, stamp, sheet, top bar, dialog, bubble, badge, progress, media frame, chip row, masked image.
+    // Families (app chrome, wall content, system notices) differ in two of ground, face, shape; no notice is glass, serif or drawn.
     [Category("Services")]
     public class ComponentKitViewTests
     {
         private const int MaxFrames = 240;
-        // Layout rounding on a panel (px)
         private const float LayoutTolerancePx = 1.5f;
-        // Glass is a ground that lets the camera through
         private const float GlassAlphaBelow = 0.95f;
-        // The Lab's ink / paper split on the ground's luminance (dsSigns)
         private const float InkInDarkAbove = 0.5f, InkInLightBelow = 0.12f;
         private const float PageWidthPx = 390f, PageHeightPx = 1400f;
 
@@ -67,7 +60,6 @@ namespace TileStories.Tests
             public TsHills Hills;
             public TsIcon IconTheme, IconLocal;
             public VisualElement HillBox;
-            // the K7 media parts (K8, S9)
             public VisualElement TileRow, Transport;
             public TsMediaTile MediaTile;
             public TsCompare Compare;
@@ -85,8 +77,6 @@ namespace TileStories.Tests
         private VisualElement _top;
         private readonly List<Look> _looks = new();
 
-        // One runtime panel (the shared PanelSettings' copy drawing into a texture: the app's own text and theme sheet, no Game view,
-        // no focus), on a host the scene never saves
         [UnitySetUp]
         public IEnumerator OpenTheFourLooks()
         {
@@ -105,11 +95,9 @@ namespace TileStories.Tests
             foreach (var (style, mode) in Looks) _looks.Add(Build(style, mode));
             for (int f = 0; f < MaxFrames && !Ready(); f++)
             {
-                // - one player-loop frame: the panel lays out
                 yield return null;
             }
             Assert.IsTrue(Ready(), $"the four looks never laid out within {MaxFrames} editor frames -- SETUP (panel) is wrong");
-            // - a second pass for what the first layout decides (the segmented list, the chip row's fade, the squares)
             for (int f = 0; f < 6; f++) yield return null;
         }
 
@@ -169,7 +157,6 @@ namespace TileStories.Tests
             l.MediaArch = new TsMediaFrame(null, "", "arch");
             l.LookMasked = new TsMaskedImage();
             l.LookMasked.style.height = 120;
-            // the three families
             l.Chrome = new TsChip("Search the wall", "suggestion") { Icon = "search", OverMedia = true };
             var plate = new TsMaskedImage();
             plate.style.height = 120;
@@ -262,7 +249,6 @@ namespace TileStories.Tests
                          sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
                          l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time })
             {
-                // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
                 e.style.flexShrink = 0f;
                 root.Add(e);
             }
@@ -270,7 +256,6 @@ namespace TileStories.Tests
             return l;
         }
 
-        // ----- the families (step 3) -----
 
         private (string ground, string face, string shape) Signs(Look l, VisualElement part, VisualElement words, bool picture)
         {
@@ -308,7 +293,6 @@ namespace TileStories.Tests
 
         private static VisualElement Part(VisualElement view, string cls) => view.Q(className: cls) ?? throw new AssertionException($"{view.name}: a {cls} part");
 
-        // Each App tab part, the shape the generator draws it in Playful and its face token ("" = a clear face: the line only)
         private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
         {
             ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-panel"),
@@ -380,7 +364,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(Visibility.Visible, row.Tab.resolvedStyle.visibility, $"{l}: Lines Both: the short line shows");
                 Assert.Greater(row.Tab.layout.width, 0f, $"{l}: the short line spans its button");
                 Assert.Greater(row.Rule.layout.width, row.Tab.layout.width, $"{l}: the long line runs across the row, wider than the short one");
-                // - OT-45/127: the two lines one colour and one thickness (the Lab's nav.css; Playful: the same hand stroke)
                 Assert.AreEqual(row.Tab.layout.height, row.Rule.layout.height, 0.01f, $"{l}: the short and the long line one thickness");
                 if (Hand(row.Rule) is { } rs && Hand(row.Tab) is { } ts)
                 {
@@ -447,8 +430,6 @@ namespace TileStories.Tests
             }
         }
 
-        // AT-98 (U-AT3a4): an icon draws at its own --icon-stroke where its USS sets one (the bar: --ts-navbar-stroke 1.8), whatever the
-        // look's --ts-icon-stroke, so the bar's glyphs keep the AT2 line in Playful (whose look stroke is 3) too
         [Test]
         public void Icon_ALocalStroke_WinsOverTheLooks()
         {
@@ -566,7 +547,6 @@ namespace TileStories.Tests
             }
         }
 
-        // AT-93/AT-99: Playful's round icon-button discs stay round (the low wobble the bar's balloon has)
         [UnityTest]
         public IEnumerator IconButton_PlayfulDisc_HasTheRoundWobble()
         {
@@ -589,8 +569,6 @@ namespace TileStories.Tests
             }
         }
 
-        // A plain icon (no stroke of its own) draws at its look's --ts-icon-stroke from the moment it joins the look (U-AT3a4: Playful light drew 2);
-        // Playful dark at 0.8 of it (AT-122)
         [UnityTest]
         public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke_PlayfulDarkThinner()
         {
@@ -603,12 +581,12 @@ namespace TileStories.Tests
             }
             for (int f = 0; f < 4; f++) yield return null;
             foreach (var (l, i) in icons)
-                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" && l.Mode == "dark" ? 0.8f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
-            Assert.AreEqual(2.4f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "AT-122: Playful dark's glyphs at 2.4, not the ink blot's 3");
+                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" && l.Mode == "dark" ? 0.6f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
+            Assert.AreEqual(1.8f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "AT-212: Playful dark's glyphs one lighter step, at 1.8");
         }
 
         [UnityTest]
-        public IEnumerator Panel_TheStageKind_IsTheSeeThroughPlate_LighterThanGlass()
+        public IEnumerator Panel_TheStageKind_IsThePlateOverThePicture_FirmerThanGlassInPlayfulLight()
         {
             var panels = new List<(Look l, TsPanel stage, TsPanel glass)>();
             foreach (var l in _looks)
@@ -629,11 +607,12 @@ namespace TileStories.Tests
                     Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
                     AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
                 }
-                Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
+                if (l.Style == "playful" && l.Mode == "light")
+                    Assert.Greater(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: AT-211, the title plate firmer than the clear glass");
+                else Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
             }
         }
 
-        // AT-101 (md-22): Playful's chosen Field button draws its line in its words' ink; the accent stays on the halo
         [UnityTest]
         public IEnumerator FieldButton_PlayfulChosen_LineAndWordsInOneInk()
         {
@@ -727,7 +706,6 @@ namespace TileStories.Tests
             Assert.AreEqual(("picture", "serif", "arch"), premium, "Premium's wall content: the picture in its Arch motif under the serif display");
         }
 
-        // ----- the views -----
 
         [Test]
         public void Segmented_TheChosenSegment_ShowsTheLooksPick_AndAWordTooWide_MakesAList()
@@ -744,8 +722,6 @@ namespace TileStories.Tests
             }
         }
 
-        // EN-21, AT-112: the plain Segmented (the language chip) tells its chosen segment apart in every look; Playful's track and pill wear
-        // the normal hand line (md-02 yl), its chosen pill the accent with its words on it
         [Test]
         public void Segmented_ThePlainOne_ShowsItsChosenSegment_AndPlayfulWearsTheHandLine()
         {
@@ -765,7 +741,6 @@ namespace TileStories.Tests
             }
         }
 
-        // AT-50: the camera's scan frame is the Show frame's scan look: light corners on the scrim, no dark line, no tint
         [Test]
         public void ShowFrame_TheScanLook_DrawsTheScrimsLightWithNoDarkLine()
         {
@@ -813,7 +788,6 @@ namespace TileStories.Tests
             }
         }
 
-        // K7's media parts (K8, S9): each attaches with its block class and a real size in every look
         [Test]
         public void TheMediaParts_AttachWithTheirBlock_AndARealSize_InEveryLook()
         {
@@ -834,7 +808,6 @@ namespace TileStories.Tests
             }
         }
 
-        // TsIllustration's kinds (AT-184): the azulejo grid, the effect's disc in three widening rings, the camera-off pictogram on its disc
         [Test]
         public void Illustration_TheThreeKinds_DrawTheirOwnParts()
         {
@@ -852,7 +825,6 @@ namespace TileStories.Tests
             }
         }
 
-        // TsProgress time (AT-183, D-22): the rest thin, the current span the bar's height, the names under them, the knob on the line
         [Test]
         public void ProgressTime_TheRestThin_TheCurrentSpanTheBarsHeight_TheNamesUnder()
         {
@@ -984,7 +956,6 @@ namespace TileStories.Tests
             Assert.Greater(_looks[1].Media.Image.Material.GetVector("_Dim").w, 0f, "dark mode dims a picture");
         }
 
-        // ----- reading the look -----
 
         private static Color Token(Look l, string token)
         {
@@ -1000,7 +971,6 @@ namespace TileStories.Tests
             return px;
         }
 
-        // Colours as the panel resolved them (8-bit) against the theme's value
         private static void AssertColour(Color expected, Color seen, string what)
         {
             Color32 a = expected, b = seen;

@@ -112,19 +112,6 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_C1Options([Values(ComponentGalleryC1Study.LineFamily, ComponentGalleryC1Study.GlassFamily, ComponentGalleryC1Study.BoldFamily)] string family)
-        {
-            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c1", "opt");
-            var plan = ComponentGalleryC1Study.Plan(family);
-            Assert.Greater(plan.Count, 0, "precondition: the family's variants");
-            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
-                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
-            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
-            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
-            Debug.Log("[U-CL C1] options " + family + ": " + _harness.Study.Done);
-        }
-
-        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Options()
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "opt");
