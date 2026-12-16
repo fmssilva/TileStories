@@ -56,6 +56,9 @@ namespace TileStories.Services
             Left = left;
         }
 
+        // True when the safe area is edge to edge (nothing to keep clear)
+        public bool IsEmpty => Top == 0f && Right == 0f && Bottom == 0f && Left == 0f;
+
         public override string ToString() => Top + "," + Right + "," + Bottom + "," + Left;
     }
 

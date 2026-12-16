@@ -207,3 +207,41 @@
 .ts-sheet__row-layer--on { opacity: 1; }
 .ts-motion-reduced .ts-sheet__row-layer { transition-duration: 0s; }
 .ts-sheet__edge { position: absolute; left: 0; top: 0; height: var(--ts-dock-progress); background-color: var(--ts-accent); }
+
+/* ----- Fade (TsFade, U-CL K4, D-21): a drawn gradient filling its parent, its stops the token --fade-stops names, its colour --fade-colour
+   (the page's ground by default) ----- */
+.ts-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --fade-colour: var(--ts-page-ground); }
+
+/* ----- Picture backdrop (TsBackdrop, U-CL K4; was the entry pages' own): the picture large and alive ----- */
+.ts-backdrop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+.ts-backdrop__pic {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-size: cover; background-position: 30% center;
+    transition-property: scale; transition-duration: var(--ts-duration-drift); transition-timing-function: var(--ts-ease-in-out);
+}
+.ts-backdrop__pic--far { scale: 1.08 1.08; }
+.ts-backdrop__veil { display: none; }
+/* a figure page keeps a clear band (44 %, 30 % on a landscape phone), a words page the picture faint behind the words (24 %, the veil
+   40 % at the top, 82 % on a landscape phone): the veil drawn in the page's ground, its stops the Lab's gradient as the old sprites
+   held it (alphas converted for linear blending), one token per kind and format, its value per mode */
+.ts-backdrop--figure .ts-backdrop__pic, .ts-backdrop--words .ts-backdrop__pic { background-position: 30% 35%; }
+.ts-backdrop--figure .ts-backdrop__veil, .ts-backdrop--words .ts-backdrop__veil { display: flex; }
+.ts-backdrop--figure > .ts-backdrop__veil { --fade-stops: "--ts-backdrop-veil-figure"; }
+.ts-fmt-phone-l .ts-backdrop--figure > .ts-backdrop__veil { --fade-stops: "--ts-backdrop-veil-figure-land"; }
+.ts-backdrop--words > .ts-backdrop__veil { --fade-stops: "--ts-backdrop-veil-words"; }
+.ts-fmt-phone-l .ts-backdrop--words > .ts-backdrop__veil { --fade-stops: "--ts-backdrop-veil-words-land"; }
+/* Playful's figure pages: the ground rises as two hills over the picture (the accent behind, tilted; the page's ground in front,
+   outlined), their tops a touch target above the band (as percentages per format: USS has no calc()) */
+.ts-style-balloons .ts-backdrop--figure .ts-backdrop__veil { display: none; }
+.ts-style-balloons .ts-backdrop--figure > .ts-backdrop__pic { bottom: auto; height: 50%; }
+.ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-backdrop__pic { height: 42%; }
+/* a landscape tablet: the band high (the Lab's hello.jpg), so the figure's question and ways sit on the ground beside it, clear of it */
+.ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-backdrop__pic { height: 44%; }
+.ts-style-balloons .ts-backdrop--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 40%; bottom: 0; }
+.ts-style-balloons .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 38%; }
+.ts-style-balloons.ts-fmt-tablet-p .ts-backdrop--figure > .ts-hills > .ts-hill { top: 40%; }
+.ts-style-balloons.ts-fmt-tablet-p .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 38.5%; }
+.ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 18%; left: -8%; right: -8%; }
+.ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
+.ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
+.ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }

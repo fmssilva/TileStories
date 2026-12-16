@@ -24,8 +24,8 @@ namespace TileStories.Tests
         public void ComputePadding_top_notch_maps_to_top_padding()
         {
             var pad = SafeAreaHelper.ComputePadding(new Rect(0, 0, 1920, 990), new Vector2(1920, 1080));
-            Assert.That(pad.top, Is.EqualTo(90f).Within(1e-5f));
-            Assert.That(pad.bottom, Is.EqualTo(0f).Within(1e-5f));
+            Assert.That(pad.Top, Is.EqualTo(90f).Within(1e-5f));
+            Assert.That(pad.Bottom, Is.EqualTo(0f).Within(1e-5f));
             Assert.IsFalse(pad.IsEmpty);
         }
 
@@ -35,8 +35,8 @@ namespace TileStories.Tests
         public void ComputePadding_bottom_cutout_maps_to_bottom_padding()
         {
             var pad = SafeAreaHelper.ComputePadding(new Rect(0, 100, 1920, 980), new Vector2(1920, 1080));
-            Assert.That(pad.bottom, Is.EqualTo(100f).Within(1e-5f));
-            Assert.That(pad.top, Is.EqualTo(0f).Within(1e-5f));
+            Assert.That(pad.Bottom, Is.EqualTo(100f).Within(1e-5f));
+            Assert.That(pad.Top, Is.EqualTo(0f).Within(1e-5f));
         }
     }
 }

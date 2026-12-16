@@ -88,7 +88,7 @@ namespace TileStories.AppShell
         // "visit" or "" (one page, one question)
         public ChooseView(Texture2D picture, IReadOnlyList<string> questions, ChooseOptions options, Func<IReadOnlyList<QuickIcon>> quickItems,
             Action<string> quick, Action<string, string> pick, Action go, Action skip, string page = "")
-            : base(EntryBackdrop.Words, picture)
+            : base(TsBackdrop.Words, picture)
         {
             AddToClassList("chs");
             _page = page ?? "";

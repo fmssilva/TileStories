@@ -2974,6 +2974,46 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'AT-108 (md-22): the raised well, MD-166''s raised shadow'
+      - name: --ts-backdrop-veil-figure
+        value: 0.002 0.055, 0.143 0.149, 0.182 0.184, 0.256 0.329, 0.342 0.545, 0.408
+          0.737, 0.439 0.835, 0.998 0.835
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilFigure.png within 2/255'
+      - name: --ts-backdrop-veil-figure-land
+        value: 0.002 0.055, 0.119 0.173, 0.166 0.302, 0.217 0.482, 0.268 0.686, 0.299
+          0.831, 0.998 0.835
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilFigureLand.png within 2/255'
+      - name: --ts-backdrop-veil-words
+        value: 0.002 0.243, 0.096 0.357, 0.158 0.545, 0.232 0.808, 0.24 0.835, 0.998
+          0.835
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilWords.png within 2/255'
+      - name: --ts-backdrop-veil-words-land
+        value: 0.002 0.718, 0.107 0.753, 0.244 0.835, 0.998 0.835
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilWordsLand.png within 2/255'
+      - name: --ts-start-ramp
+        value: 0.002 0, 0.197 0.051, 0.404 0.157, 0.51 0.231, 0.643 0.353, 0.76 0.471,
+          0.951 0.62, 0.998 0.659
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryRamp.png within 2/255'
+      - name: --ts-start-ramp-body
+        value: 0.008 0.659, 0.711 0.847, 0.992 0.933
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryRampBody.png within 2/255'
       gradients: []
   - key: dark
     tokens:
@@ -4471,6 +4511,46 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'AT-108 (built from MD-166): the raised well, MD-166''s raised shadow'
+      - name: --ts-backdrop-veil-figure
+        value: 0.002 0.231, 0.115 0.431, 0.178 0.529, 0.232 0.678, 0.291 0.804, 0.354
+          0.898, 0.42 0.965, 0.459 0.976, 0.998 0.976
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilFigureDark.png within 2/255'
+      - name: --ts-backdrop-veil-figure-land
+        value: 0.002 0.231, 0.072 0.416, 0.119 0.522, 0.158 0.678, 0.209 0.831, 0.252
+          0.918, 0.299 0.976, 0.998 0.976
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilFigureLandDark.png within 2/255'
+      - name: --ts-backdrop-veil-words
+        value: 0.002 0.631, 0.1 0.765, 0.139 0.851, 0.197 0.937, 0.244 0.976, 0.998
+          0.976
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilWordsDark.png within 2/255'
+      - name: --ts-backdrop-veil-words-land
+        value: 0.002 0.949, 0.279 0.976, 0.998 0.976
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryVeilWordsLandDark.png within 2/255'
+      - name: --ts-start-ramp
+        value: 0.002 0, 0.186 0.22, 0.295 0.38, 0.42 0.537, 0.584 0.725, 0.721 0.843,
+          0.822 0.89, 0.998 0.945
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryRampDark.png within 2/255'
+      - name: --ts-start-ramp-body
+        value: 0.008 0.945, 0.711 0.984, 0.992 0.996
+        role: 
+        state: 0
+        note: 'AT-156 (U-CL K4, D-21): the drawn fade''s stops (share alpha, top
+          to bottom), sampled from EntryRampBodyDark.png within 2/255'
       gradients: []
   knobs:
   - knob: accent

@@ -47,8 +47,7 @@ namespace TileStories.AppShell
         {
             var formats = ThemeController.Formats;
             if (formats == null || formats.Count == 0 || Screen.width <= 0 || Screen.height <= 0) return;
-            var pad = SafeAreaHelper.GetCurrent();
-            var now = ScreenFormatRule.Now(Screen.width, Screen.height, DpiNow, new SafeInsets(pad.top, pad.right, pad.bottom, pad.left), formats,
+            var now = ScreenFormatRule.Now(Screen.width, Screen.height, DpiNow, SafeAreaHelper.GetCurrent(), formats,
                 ThemeController.FormatRule);
             ThemeController.SetFormat(now);
         }

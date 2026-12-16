@@ -556,7 +556,7 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** planned
 - **Parts, in order:** `ap:tpl` Page templates (M2.1)
-- **Unity:** PageView Sheet page + Item page (Services/Runtime/Ui/Screens), TsSheet
+- **Unity:** TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gallery TplSheet/TplFull/TplList/TplForm/TplAr
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |

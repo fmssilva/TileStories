@@ -24,23 +24,6 @@ namespace TileStories.Services
         public double Bottom => T + H;
     }
 
-    // The notch's margins (SafeAreaHelper's numbers, px): the band keeps this far in from each screen edge, on top of its margin
-    public readonly struct ScreenInsets
-    {
-        public readonly double Left;
-        public readonly double Top;
-        public readonly double Right;
-        public readonly double Bottom;
-
-        public ScreenInsets(double left, double top, double right, double bottom)
-        {
-            Left = left;
-            Top = top;
-            Right = right;
-            Bottom = bottom;
-        }
-    }
-
     // The one free band of the screen (the Lab's worldBand): the rectangle every world class keeps to, the open controls' rectangles, and
     // the foot (px between the band's bottom and the screen's)
     public sealed class ScreenBand
@@ -89,7 +72,7 @@ namespace TileStories.Services
 
         // The rectangles with no height are not on the screen (hidden elements): ignored
         public static ScreenBand Of(double screenW, double screenH, double margin, double gap, IEnumerable<ScreenRect> topRows = null, ScreenRect? bar = null,
-            IEnumerable<ScreenRect> controls = null, ScreenInsets insets = default)
+            IEnumerable<ScreenRect> controls = null, SafeInsets insets = default)
         {
             double top = margin + insets.Top, bot = screenH - margin - insets.Bottom, right = screenW - margin - insets.Right, left = margin + insets.Left;
             foreach (var b in topRows ?? new ScreenRect[0])

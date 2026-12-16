@@ -1,7 +1,7 @@
 /* Explore's head (ExploreView), as the Lab's screen/explore.css: the title, its line, the row "Turn on the camera" while the camera is
-   refused. Its list is M2b6's. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
+   refused. Its list is M2b6's. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only; the frame and
+   its ground are TsScreen's (page form). */
 
-.xp { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); }
 .xp__col {
     flex-direction: column; width: 100%; align-self: center;
     margin-top: var(--ts-touch-target); padding-left: var(--ts-space-4); padding-right: var(--ts-space-4);

@@ -323,3 +323,11 @@
 .ts-avbtn--normal > .ts-avbtn__badge { background-color: var(--ts-panel); }
 .ts-avbtn--normal > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-ink); }
 .ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: 0.96 0.96; }
+
+/* ----- Button stack (TsButtonStack, U-CL K4): side by side at one width, --ts-space-2 apart; stacked full width when a label does not fit ----- */
+.ts-button-stack { flex-direction: row; }
+.ts-button-stack > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; margin-top: 0; margin-left: var(--ts-space-2); }
+.ts-button-stack > .ts-button-stack__first { margin-left: 0; }
+.ts-button-stack--stacked { flex-direction: column; }
+.ts-button-stack--stacked > .ts-btn { flex-basis: auto; margin-left: 0; margin-top: var(--ts-space-2); }
+.ts-button-stack--stacked > .ts-button-stack__first { margin-top: 0; }

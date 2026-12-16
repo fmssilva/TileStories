@@ -77,10 +77,9 @@
 .ts-fmt-phone-l .cam.cam--off .entry-page__words-c { flex-grow: 0; flex-basis: auto; align-items: center; }
 .ts-fmt-phone-l .cam.cam--off .entry-page__hello, .ts-fmt-phone-l .cam.cam--off .entry-page__line { -unity-text-align: upper-center; }
 
-/* ----- round L3g: the panel over the wall (the Lab's present.css .gdpg-panel): no backdrop, no top strip; the page's layer clear (it
+/* ----- round L3g: the panel over the wall (the Lab's present.css .gdpg-panel): no backdrop, no top strip; the page's layer clear (TsScreen's over form: it
    still takes every tap), a sheet at the foot. Premium: the hairline edge (USS draws no shadow); Playful: the outline and its lip ----- */
-.entry-page--panel { background-color: initial; }
-.entry-page--panel > .entry-bg, .entry-page--panel .entry-page__top { display: none; }
+.entry-page--panel > .ts-backdrop, .entry-page--panel .entry-page__top { display: none; }
 .entry-page--panel > .entry-page__safe { justify-content: flex-end; }
 .entry-page--panel .entry-page__body {
     flex-grow: 0; flex-shrink: 1;

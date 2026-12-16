@@ -13,10 +13,11 @@ namespace TileStories.Services
     // head on the Panel bar Opaque (MD-482) with the Screen || Wall disc (MD-278, PagePlaceRule), one head row (the page's filters or controls)
     // and the content; on the screen the row sits flush under the head (MD-337), in the world the head stays on top and the row and content
     // ride a dock (TsSheet) at the foot. With no world to stand in the disc asks the host to show the page on the wall (ShowOnWallAsked,
-    // MD-599: the card's show on wall). Plain C#: built into the layer it is handed.
+    // MD-599: the card's show on wall). Plain C#: built into the layer it is handed, its root the kit's page frame (TsScreen: the
+    // Sheet page its sheet form, the item page its over form; the client brings the item page's ground).
     public sealed class PageView
     {
-        public VisualElement Root { get; }
+        public TsScreen Root { get; }
         public TsTopBar Bar { get; }
         public VisualElement Page { get; }
         // The path's list this view opened (null until the first)
@@ -62,7 +63,7 @@ namespace TileStories.Services
         // `sheetPage`: the Sheet page form (its head on the Panel bar Opaque with the place disc, the head row, the dock)
         public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false)
         {
-            Root = new VisualElement { name = rootName };
+            Root = new TsScreen(sheetPage ? TsScreen.SheetForm : TsScreen.OverForm) { name = rootName };
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)

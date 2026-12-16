@@ -49,6 +49,12 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.DemoItem: return ComponentGalleryDemoPages.Item(backdrop);
                 case ComponentGalleryHarness.Page.DemoGuide: return ComponentGalleryDemoPages.Guide(backdrop);
                 case ComponentGalleryHarness.Page.DemoSettings: return ComponentGalleryDemoPages.Settings(backdrop);
+                case ComponentGalleryHarness.Page.Explore: return new TileStories.AppShell.ExploreView(true, null);
+                case ComponentGalleryHarness.Page.TplSheet: return ComponentGalleryTemplates.Sheet(backdrop);
+                case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop);
+                case ComponentGalleryHarness.Page.TplList: return ComponentGalleryTemplates.List(backdrop);
+                case ComponentGalleryHarness.Page.TplForm: return ComponentGalleryTemplates.Form(backdrop);
+                case ComponentGalleryHarness.Page.TplAr: return ComponentGalleryTemplates.Ar(backdrop);
                 default: return Kit();
             }
         }

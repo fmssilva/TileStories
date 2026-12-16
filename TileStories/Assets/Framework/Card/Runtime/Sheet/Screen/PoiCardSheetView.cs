@@ -923,18 +923,18 @@ namespace TileStories.Card
             float w = parent.layout.width, h = parent.layout.height;
             if (float.IsNaN(w) || w <= 0f) return;
             var insets = SafeAreaHelper.PanelInsets(Layer);
-            var box = CardBoxRule.Of(ThemeController.Format?.Format, w - insets.left - insets.right, h);
-            Offset(Layer.style.top, new StyleLength(insets.top), v => Layer.style.top = v);
-            Offset(Layer.style.bottom, new StyleLength(insets.bottom), v => Layer.style.bottom = v);
+            var box = CardBoxRule.Of(ThemeController.Format?.Format, w - insets.Left - insets.Right, h);
+            Offset(Layer.style.top, new StyleLength(insets.Top), v => Layer.style.top = v);
+            Offset(Layer.style.bottom, new StyleLength(insets.Bottom), v => Layer.style.bottom = v);
             if (box.Kind == CardBoxRule.Kind.Bottom)
             {
-                Offset(Layer.style.left, new StyleLength(insets.left), v => Layer.style.left = v);
-                Offset(Layer.style.right, new StyleLength(insets.right), v => Layer.style.right = v);
+                Offset(Layer.style.left, new StyleLength(insets.Left), v => Layer.style.left = v);
+                Offset(Layer.style.right, new StyleLength(insets.Right), v => Layer.style.right = v);
                 Offset(Layer.style.width, new StyleLength(StyleKeyword.Null), v => Layer.style.width = v);
             }
             else
             {
-                Offset(Layer.style.left, new StyleLength(insets.left + box.Left), v => Layer.style.left = v);
+                Offset(Layer.style.left, new StyleLength(insets.Left + box.Left), v => Layer.style.left = v);
                 Offset(Layer.style.right, new StyleLength(StyleKeyword.Auto), v => Layer.style.right = v);
                 Offset(Layer.style.width, new StyleLength(box.Width), v => Layer.style.width = v);
             }

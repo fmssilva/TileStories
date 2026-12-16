@@ -91,7 +91,6 @@ namespace TileStories.Editor.Tests
             {
                 ["Assets/Framework/AppShell/Runtime/Main/ArPopHost.cs"] = (2, "A2"),
                 ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/CameraPageView.cs"] = (1, "A1"),
-                ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryBackdrop.cs"] = (1, "A1"),
                 ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPreview.cs"] = (1, "A1"),
                 ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = (2, "A1"),
                 ["Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs"] = (1, "A9"),

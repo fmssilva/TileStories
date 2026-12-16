@@ -13,12 +13,13 @@ namespace TileStories.AppShell
     // chip when the wall offers two or more languages), the middle (a figure, a title, lines: it scrolls when it must) and the foot
     // (the buttons, at the thumb). Kinds: figure (Hello: a clear band of the picture above the figure) and words (the consent, the
     // privacy sheet: the picture faint behind the words). A tablet in portrait keeps a reading column; a landscape screen puts the
-    // foot beside the middle (Entry.uss on the root's format classes). The safe area pads the parts, never the backdrop. The page's
-    // ground is there at once and takes every tap; its parts enter one after another, each with its own preset (PlayEntrance), at
+    // foot beside the middle (Entry.uss on the root's format classes). On the kit's page frame (TsScreen: paper form, the first
+    // pages' paper; the camera's panel the over form, no ground) with its picture backdrop (TsBackdrop) and its safe area, which pads
+    // the parts, never the backdrop; the middle is the kit's page scroller (TsScroll). The page's ground is there at once and takes every tap; its parts enter one after another, each with its own preset (PlayEntrance), at
     // once under Calm and Reduce Motion.
-    public class EntryPageView : VisualElement
+    public class EntryPageView : TsScreen
     {
-        public const string Block = "entry-page";
+        public new const string Block = "entry-page";
         public const string WaitingClass = Block + "__part--waiting";
         public const string StaggerToken = "--ts-stagger";
 
@@ -29,55 +30,45 @@ namespace TileStories.AppShell
         private IReadOnlyList<string> _codes = Array.Empty<string>();
         private (int At, int Count) _progress;
 
-        public EntryBackdrop Backdrop { get; }
         public VisualElement Top { get; }
         public VisualElement DotsPill { get; }
         public TsDots Dots { get; }
         public VisualElement LangSlot { get; }
         public TsSegmented Lang { get; private set; }
         public VisualElement Body { get; }
-        public ScrollView Mid { get; }
+        public TsScroll Mid { get; }
         public VisualElement Foot { get; }
         // The parts' entrance is still playing (the last part not yet started)
         public bool Entering { get; private set; }
 
-        // kind: EntryBackdrop.Figure or EntryBackdrop.Words; picture: the wall's
-        public EntryPageView(string kind, Texture2D picture)
+        // kind: TsBackdrop.Figure, Words or Panel; picture: the wall's
+        public EntryPageView(string kind, Texture2D picture) : base(kind == TsBackdrop.Panel ? OverForm : PaperForm)
         {
             AddToClassList(Block);
             AddToClassList(Block + "--" + kind);
             pickingMode = PickingMode.Position;
-            Add(Backdrop = new EntryBackdrop(kind, picture));
-            _safe = El(this, "__safe");
+            Backdrop = new TsBackdrop(kind, picture);
+            _safe = Safe;
+            _safe.AddToClassList(Block + "__safe");
             Top = El(_safe, "__top");
             DotsPill = El(Top, "__dots");
             DotsPill.Add(Dots = new TsDots(0, 0));
             LangSlot = El(Top, "__lang");
             Body = El(_safe, "__body");
-            Mid = new ScrollView(ScrollViewMode.Vertical)
-            {
-                verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            // - the middle's words sit centred while they fit and scroll when they do not: its content is at least the viewport's height
+            //   (never on the camera's panel: it is as tall as its content, and the floor would only ever grow it)
+            Mid = new TsScroll { FillPage = kind != TsBackdrop.Panel, Centre = true };
             Mid.AddToClassList(Block + "__mid");
             Body.Add(Mid);
             Foot = El(Body, "__foot");
-            // - the middle's words sit centred while they fit and scroll when they do not: its content is at least the viewport's height
-            //   (never on the camera's panel: it is as tall as its content, and the floor would only ever grow it)
-            Mid.contentViewport.RegisterCallback<GeometryChangedEvent>(e =>
-            {
-                if (kind != EntryBackdrop.Panel) Mid.contentContainer.style.minHeight = e.newRect.height;
-            });
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 AppWords.Changed += OnWords;
-                ThemeController.FormatChanged += PadSafe;
-                PadSafe();
                 OnWords();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
             {
                 AppWords.Changed -= OnWords;
-                ThemeController.FormatChanged -= PadSafe;
             });
         }
 
@@ -201,16 +192,6 @@ namespace TileStories.AppShell
                     if (last) Entering = false;
                 }).StartingIn((long)(i * stagger * 1000f));
             }
-        }
-
-        // Keep the parts inside the safe area (the backdrop stays full-bleed)
-        private void PadSafe()
-        {
-            var insets = ThemeController.Format != null ? ThemeController.Format.Insets : default;
-            _safe.style.paddingLeft = insets.Left;
-            _safe.style.paddingRight = insets.Right;
-            _safe.style.paddingTop = insets.Top;
-            _safe.style.paddingBottom = insets.Bottom;
         }
     }
 }

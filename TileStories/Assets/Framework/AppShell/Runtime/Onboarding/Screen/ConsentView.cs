@@ -19,7 +19,6 @@ namespace TileStories.AppShell
     // replaces the last in place. Each tap goes through ConsentFlowRule; a closed step hands its result to `answered`.
     public sealed class ConsentView : EntryPageView
     {
-        public const string StackedClass = Block + "__acts--stacked";
 
         public const string ListsClass = Block + "__gs", YesListClass = Block + "__g--yes", NoListClass = Block + "__g--no";
 
@@ -33,7 +32,8 @@ namespace TileStories.AppShell
         private readonly int _aloneAge;
         private readonly bool _studyOn;
         private readonly Action<ConsentTapResult> _answered;
-        private readonly VisualElement _words, _lines, _lists, _acts, _links;
+        private readonly VisualElement _words, _lines, _lists, _links;
+        private readonly TsButtonStack _acts;
         private readonly TsText _eyebrow, _title, _age, _promise, _ai;
         private readonly TsButton _yes, _no, _more, _child;
 
@@ -52,7 +52,7 @@ namespace TileStories.AppShell
 
         // aloneAge: who may say yes alone; studyOn: the study's line first; answered: the step closed (Yes or No); more: the privacy sheet
         public ConsentView(Texture2D picture, int aloneAge, bool studyOn, Action<ConsentTapResult> answered, Action more)
-            : base(EntryBackdrop.Words, picture)
+            : base(TsBackdrop.Words, picture)
         {
             AddToClassList("consent");
             _aloneAge = aloneAge;
@@ -67,14 +67,15 @@ namespace TileStories.AppShell
             _lists = El(_words, "__gs");
             _promise = Text(_words, "caption", "__promise");
             _ai = Text(_words, "caption", "__ai");
-            _acts = El(Foot, "__acts");
+            _acts = new TsButtonStack();
+            _acts.AddToClassList(Block + "__acts");
+            Foot.Add(_acts);
             // - No on the left, Yes on the right: the same size, the colour alone says which is which (a consent freely given)
             _no = Button(_acts, "outline-bold", () => Tap(ConsentTap.No), "__no");
             _yes = Button(_acts, "positive", () => Tap(ConsentTap.Yes), "__yes");
             _links = El(Foot, "__links");
             _more = Button(_links, "text", more, "__more");
             _child = Button(_links, "text", () => Tap(ConsentTap.Child), "__child");
-            _acts.RegisterCallback<GeometryChangedEvent>(_ => FitActs());
             // - the page's parts one after another (the stagger apart), the answers last (the Lab's entrance strip)
             EntrancePart(Top, "fade");
             EntrancePart(_eyebrow, "fade");
@@ -142,7 +143,7 @@ namespace TileStories.AppShell
             Say(_no, AppWords.Get(w.No));
             Say(_more, AppWords.Get("fb_consent_more"));
             Say(_child, AppWords.Get("fb_consent_who_child"));
-            FitActs();
+            _acts.Fit();
         }
 
         // One list: its heading (the eyebrow's role), then each line with the list's mark
@@ -174,26 +175,6 @@ namespace TileStories.AppShell
             words.AddToClassList(Block + "__line-words");
             row.Add(words);
             return row;
-        }
-
-        // Yes and No side by side while both labels fit their half; else one above the other (the Lab's flex-wrap)
-        private void FitActs()
-        {
-            float room = _acts.contentRect.width;
-            if (float.IsNaN(room) || room <= 0f) return;
-            float half = room / 2f;
-            bool stack = Wider(_yes, half) || Wider(_no, half);
-            if (stack != _acts.ClassListContains(StackedClass)) _acts.EnableInClassList(StackedClass, stack);
-        }
-
-        // The button's words plus its side padding are wider than `room`
-        private static bool Wider(TsButton b, float room)
-        {
-            var words = b.Q<Label>();
-            if (words == null) return false;
-            float text = words.MeasureTextSize(b.Words ?? "", 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
-            float pad = b.resolvedStyle.paddingLeft + b.resolvedStyle.paddingRight + b.resolvedStyle.borderLeftWidth + b.resolvedStyle.borderRightWidth;
-            return text + pad > room;
         }
     }
 }

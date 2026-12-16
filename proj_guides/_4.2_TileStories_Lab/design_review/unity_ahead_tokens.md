@@ -80,3 +80,4 @@ Tokens a Unity round decided before the Lab. Source: `ThemeTableImport.UnityAhea
 | `--ts-subrow-arc-fade` (number, shared) | AT-126 how far the Sub-row arc fades towards its tips (edge option arc / arc-relief) | `1` |
 | `--ts-button-glass` / `--ts-button-glass-edge` (colour, role) | AT-127 the glass button's own face and edge | role `--ts-glass-bar` / `--ts-app-glass-edge` |
 | `--ts-chevron-stroke-bold` / `--ts-chevron-light-face` / `--ts-chevron-light-alpha` (Page/PageTokens.uss, kit sheet) | AT-128 the chevron look option bold / bold-light | `2.6` (Playful `3.2`) / `var(--ts-glass-over)` / `0.75` |
+| `--ts-backdrop-veil-figure` / `-figure-land` / `--ts-backdrop-veil-words` / `-words-land` / `--ts-start-ramp` / `--ts-start-ramp-body` (stop list, per mode) | AT-156 (U-CL K4, D-21) the drawn fade's stops: the entry veils and Start's ramps, were 12 tinted PNGs | sampled from the PNGs within 2/255, e.g. light figure `0.002 0.055, 0.143 0.149, ..., 0.998 0.835` |

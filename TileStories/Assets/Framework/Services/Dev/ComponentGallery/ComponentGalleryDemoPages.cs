@@ -192,7 +192,7 @@ namespace TileStories.DevTools
         private static readonly (string words, string icon, string family)[] Groups =
             { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
-        private static VisualElement NavBar(int chosen, int lit)
+        internal static VisualElement NavBar(int chosen, int lit)
         {
             var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
             foreach (var (words, icon, family) in Groups)

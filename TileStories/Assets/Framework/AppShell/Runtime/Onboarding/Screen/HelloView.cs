@@ -47,7 +47,7 @@ namespace TileStories.AppShell
         public (int Line, int Word) Lit => _lit;
 
         // guided / own: the two ways in; minutes: the tour's length at the visitor's Depth (0: unknown, the line left out)
-        public HelloView(Texture2D picture, Action guided, Action own, int minutes = 0) : base(EntryBackdrop.Figure, picture)
+        public HelloView(Texture2D picture, Action guided, Action own, int minutes = 0) : base(TsBackdrop.Figure, picture)
         {
             AddToClassList("hello");
             _guided = guided;

@@ -76,7 +76,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, "A2 (H1)"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (3, "A1 (O1)"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "A1 (O1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (34, "A1 (O1)"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (16, "A1 (O1)"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "A8"),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7 (AT-58)"),
@@ -271,6 +271,76 @@ namespace TileStories.Editor.Tests
             var stray = classes.Where(c => c.StartsWith(TsSurface.Block) || c.StartsWith(TsMaterial.Prefix)).Where(c => !known.Contains(c)).ToList();
             Assert.IsEmpty(stray, "a theme material names a class no surface kind or wear material has:\n" + string.Join("\n", stray));
             Assert.IsFalse(known.Contains(TsMaterial.Prefix + "glass") || known.Contains(TsMaterial.Prefix + "solid--lip"), "the old glass and solid-lip materials are gone");
+        }
+
+        // G-G (U-CL K4, D-6): a page's ground is the page frame's (TsScreen: one --ts-page-ground per form, set in Page.uss). A domain sheet
+        // paints no full-bleed ground (absolute, inset 0, in --ts-bg or --ts-sheet-open) and never sets or reads the ground token; today's
+        // lines are a ratchet, each with the round that stands its page on TsScreen
+        private static readonly Dictionary<string, string> Grounds = new()
+        {
+            ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss :: .app-screens__ground"] = "A2: the screens' ground under a page in passage becomes a TsScreen page form",
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-takeover"] = "A7: the card's full page (TakeoverView on PageView's over form) takes the page form's ground",
+        };
+        private static readonly Regex GroundPaint = new(@"^var\(--ts-(?:bg|sheet-open)\)$");
+
+        public static List<string> GroundFindings(string path, string text)
+        {
+            var found = new List<string>();
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                string body = rule.Substring(open + 1);
+                var props = new Dictionary<string, string>();
+                foreach (string d in body.Split(';').Where(x => x.Contains(':')))
+                    props[d.Substring(0, d.IndexOf(':')).Trim()] = d.Substring(d.IndexOf(':') + 1).Trim();
+                bool fullBleed = props.TryGetValue("position", out string pos) && pos == "absolute"
+                    && new[] { "left", "top", "right", "bottom" }.All(k => props.TryGetValue(k, out string v) && v == "0");
+                bool ground = props.TryGetValue("background-color", out string bg) && GroundPaint.IsMatch(bg);
+                if (!(fullBleed && ground) && !body.Contains(TsScreen.GroundToken)) continue;
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string sel = Space.Replace(raw.Trim(), " ");
+                    if (sel.Length > 0) found.Add(path + " :: " + sel);
+                }
+            }
+            return found;
+        }
+
+        [Test, Category("Core")]
+        public void NoDomainSheet_PaintsAPageGround_TheFrameDoes()
+        {
+            var found = new List<string>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (DomainSheet(p)) found.AddRange(GroundFindings(p, File.ReadAllText(p)));
+                }
+            Assert.IsTrue(found.Count > 0 || Grounds.Count == 0, "precondition: the domain sheets were read");
+            var fresh = found.Where(f => !Grounds.ContainsKey(f)).ToList();
+            var stale = Grounds.Keys.Where(k => !found.Contains(k)).ToList();
+            Assert.IsEmpty(fresh, "a domain sheet paints a page ground (stand the page on TsScreen; its form brings the ground):\n" + string.Join("\n", fresh));
+            Assert.IsEmpty(stale, "fixed: take these lines off the ground allow-list:\n" + string.Join("\n", stale));
+        }
+
+        [TestCase(".x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); }")]
+        [TestCase(".x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-sheet-open); }")]
+        [TestCase(".x-page { --ts-page-ground: var(--ts-surface); }")]
+        [TestCase(".x-page__band { background-color: var(--ts-page-ground); }")]
+        public void APlantedGround_TurnsTheGroundGuardRed(string line)
+        {
+            const string path = "Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss";
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(GroundFindings(path, text).Count + 1, GroundFindings(path, text + "\n" + line + "\n").Count, line);
+        }
+
+        [Test]
+        public void AFullBleedScrimOrAnInsetGround_StaysGreen()
+        {
+            const string path = "Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss";
+            Assert.IsEmpty(GroundFindings(path, ".x-dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); }\n" +
+                ".x-pill { background-color: var(--ts-sheet-open); }\n.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }"));
         }
 
         [Test]

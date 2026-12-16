@@ -252,7 +252,7 @@ namespace TileStories.Editor.Tests
             int top = order.IndexOf(hello.Top), title = order.IndexOf(hello.Title), line = order.IndexOf(hello.Line), ask = order.IndexOf(hello.Ask), ways = order.IndexOf(hello.Ways);
             Assert.That(top >= 0 && top < title && title < line && line < ask && ask < ways, "a screen reader's order: top, title, line, question, the two ways");
             Assert.IsTrue(hello.Figure.ClassListContains(MascotFigureView.Block), "the guide's figure");
-            Assert.IsTrue(hello.Backdrop.ClassListContains(EntryBackdrop.Block + "--" + EntryBackdrop.Figure), "a figure page: the clear band");
+            Assert.IsTrue(hello.Backdrop.ClassListContains(TsBackdrop.Block + "--" + TsBackdrop.Figure), "a figure page: the clear band");
         }
     }
 }

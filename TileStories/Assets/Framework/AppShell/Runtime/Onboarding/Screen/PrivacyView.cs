@@ -31,7 +31,7 @@ namespace TileStories.AppShell
 
         // metricsOn: the switch shows; on: the answer now is yes; switched: the switch moved; close: Close
         public PrivacyView(Texture2D picture, bool metricsOn, bool studyOn, Func<bool> on, Action<bool> switched, Action close)
-            : base(EntryBackdrop.Words, picture)
+            : base(TsBackdrop.Words, picture)
         {
             AddToClassList("privacy");
             _studyOn = studyOn;

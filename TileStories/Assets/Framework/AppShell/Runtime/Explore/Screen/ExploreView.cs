@@ -7,11 +7,11 @@ namespace TileStories.AppShell
     // Explore's head: the title, its line and, while the camera is refused, the row "Turn on the camera".
     // Explore, the no-camera home (the Lab's screen/explore.js; round L3d's r2_xprefused): its head today, its list is M2b6's. The title
     // (explore_title, display) and its line (explore_line); while the camera is refused a tonal row with the camera mark, "Turn on the
-    // camera" (explore_cam), its line (explore_cam_line) and a chevron: a tap asks the phone again (else opens its Settings). The safe
-    // area pads the column (SafeAreaHelper's insets through ThemeController.Format).
-    public sealed class ExploreView : VisualElement
+    // camera" (explore_cam), its line (explore_cam_line) and a chevron: a tap asks the phone again (else opens its Settings). On the kit's
+    // page frame (TsScreen, page form: the app's ground); the safe area pads the whole page (its column keeps its own gutters).
+    public sealed class ExploreView : TsScreen
     {
-        public const string Block = "xp";
+        public new const string Block = "xp";
 
         private readonly VisualElement _col;
         private readonly TsText _title, _line, _camTitle, _camLine;
@@ -22,9 +22,10 @@ namespace TileStories.AppShell
         public bool CameraRowShown => !_cam.ClassListContains(Block + "__off");
 
         // cameraOff: the camera refused (the row shows); turnOn: the row's tap
-        public ExploreView(bool cameraOff, Action turnOn)
+        public ExploreView(bool cameraOff, Action turnOn) : base(PageForm)
         {
             AddToClassList(Block);
+            KeepSafe(this);
             pickingMode = PickingMode.Position;
             _col = El(this, "__col");
             _title = new TsText("", "display");
@@ -53,14 +54,11 @@ namespace TileStories.AppShell
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 AppWords.Changed += Fill;
-                ThemeController.FormatChanged += PadSafe;
-                PadSafe();
                 Fill();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
             {
                 AppWords.Changed -= Fill;
-                ThemeController.FormatChanged -= PadSafe;
             });
         }
 
@@ -81,16 +79,6 @@ namespace TileStories.AppShell
             _camTitle.Words = AppWords.Get("explore_cam");
             _camLine.Words = AppWords.Get("explore_cam_line");
             UIAccessibility.SetRoleAndLabel(_cam, "button", _camTitle.Words);
-        }
-
-        private void PadSafe()
-        {
-            var insets = ThemeController.Format != null ? ThemeController.Format.Insets : default;
-            // - the root holds the safe area: the column keeps its own gutters (Explore.uss)
-            style.paddingLeft = insets.Left;
-            style.paddingRight = insets.Right;
-            style.paddingTop = insets.Top;
-            style.paddingBottom = insets.Bottom;
         }
     }
 }

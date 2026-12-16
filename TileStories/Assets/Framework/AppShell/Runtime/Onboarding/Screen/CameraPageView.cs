@@ -50,7 +50,7 @@ namespace TileStories.AppShell
 
         // place: the name the demo's open marker shows ("" none)
         public CameraPageView(Texture2D picture, string place, Action allow, Action later, Action settings, Action offGo)
-            : base(EntryBackdrop.Panel, null)
+            : base(TsBackdrop.Panel, null)
         {
             AddToClassList("cam");
             UIAccessibility.SetRoleAndLabel(this, "dialog", "");

@@ -1,42 +1,21 @@
-/* The entry's pages: the backdrop, Playful's hills and Start.
-   EntryBackdrop, TsHills (Services) and StartView's sheet (AppShell/Runtime/Onboarding/Screen), as the Lab's screen/start.css. Keyed on the root's classes (ts-style-*, ts-voice-*, ts-fmt-*). Tokens only: a
+/* The entry's pages: Start's band and the first pages' frame.
+   StartView's and EntryPageView's sheet (AppShell/Runtime/Onboarding/Screen), as the Lab's screen/start.css; the backdrop and the frame are the kit's (TsBackdrop, TsScreen). Keyed on the root's classes (ts-style-*, ts-voice-*, ts-fmt-*). Tokens only: a
    multiple of a token is built from token-sized parts (USS has no calc()); the entry's type sizes are the generated sheet's
    --ts-entry-* (per format and text step). */
 
-/* ----- the backdrop: the picture large and alive ----- */
-.entry-bg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
-.entry-bg__pic {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-size: cover; background-position: 30% center;
-    transition-property: scale; transition-duration: var(--ts-duration-drift); transition-timing-function: var(--ts-ease-in-out);
-}
-.entry-bg__pic--far { scale: 1.08 1.08; }
-.entry-bg__veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
-
 /* ----- Start ----- */
-.st { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-bg); }
 .st__in { position: absolute; left: 0; right: 0; bottom: 0; flex-direction: column; }
-/* the band's top: 3.5 touch targets of ramp, clear to the ground (the Lab's four eased steps, in the sprite). One sprite pair per
-   mode: the Lab blends in sRGB, this project in linear, so each ramp's alphas are the Lab's converted for its own case (light: the
-   light ground over the picture's dark ink; dark: the dark ground over its white tiles), else the dark band is too thin for 4.5:1 */
-.st__ramp {
-    flex-direction: column; flex-shrink: 0;
-    background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRamp.png");
-    background-size: 100% 100%;
-    -unity-background-image-tint-color: var(--ts-bg);
-}
+/* the band's top: 3.5 touch targets of ramp, clear to the ground (the Lab's four eased steps), drawn by the fade part in the page's
+   ground (D-21). Its stops per mode (--ts-start-ramp*): the Lab blends in sRGB, this project in linear, so each ramp's alphas are the
+   Lab's converted for its own case (light: the light ground over the picture's dark ink; dark: the dark ground over its white tiles) */
+.st__ramp { flex-direction: column; flex-shrink: 0; }
 .st__unit { height: var(--ts-touch-target); flex-shrink: 0; }
 .st__half { height: var(--ts-space-5); flex-shrink: 0; }
 .st__more { display: none; flex-shrink: 0; }
 .st__body {
     flex-direction: column; align-items: center;
     padding-left: var(--ts-space-5); padding-right: var(--ts-space-5); padding-bottom: var(--ts-space-6);
-    background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBody.png");
-    background-size: 100% 100%;
-    -unity-background-image-tint-color: var(--ts-bg);
 }
-.ts-mode-dark .st__ramp { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampDark.png"); }
-.ts-mode-dark .st__body { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBodyDark.png"); }
 .st__safe { width: 100%; flex-direction: column; align-items: center; }
 .st__col { width: 100%; max-width: var(--ts-fmt-column); flex-direction: column; }
 .st__words { flex-direction: column; align-items: center; min-width: 0; margin-bottom: var(--ts-space-5); }
@@ -69,8 +48,7 @@
 .ts-fmt-land .st__load { justify-content: flex-start; }
 
 /* ----- Playful: two layered hills (the accent behind, tilted; the panel in front, outlined), the words on the panel ----- */
-.ts-style-balloons .st__ramp { background-image: none; }
-.ts-style-balloons .st__body { background-image: none; }
+.ts-style-balloons .st__ramp > .ts-fade, .ts-style-balloons .st__body > .ts-fade { display: none; }
 .ts-style-balloons .st__unit--1, .ts-style-balloons .st__unit--2, .ts-style-balloons .st__half { display: none; }
 .ts-style-balloons .st__more { display: flex; height: var(--ts-space-6); margin-bottom: var(--ts-space-3); }
 .ts-style-balloons.ts-fmt-land .st__more { height: var(--ts-space-5); margin-bottom: 0; }
@@ -80,40 +58,7 @@
 .ts-style-balloons.ts-fmt-land .st__in > .ts-hills > .ts-hill { left: -8%; right: -8%; }
 .ts-style-balloons .st .st__title { rotate: -1.2deg; }
 
-/* ----- the first pages' backdrop: a figure page keeps a clear band (44 %, 30 % on a landscape phone), a words page the picture faint
-   behind the words (24 %, the veil 40 % at the top, 82 % on a landscape phone). The Lab's veil gradient is one vertical sprite per
-   kind, format and mode (its alphas converted for linear blending), tinted with the page's ground ----- */
-.entry-bg--figure .entry-bg__pic, .entry-bg--words .entry-bg__pic { background-position: 30% 35%; }
-.entry-bg--figure .entry-bg__veil, .entry-bg--words .entry-bg__veil {
-    display: flex; background-size: 100% 100%; -unity-background-image-tint-color: var(--ts-sheet-open);
-}
-.entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigure.png"); }
-.ts-mode-dark .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureDark.png"); }
-.ts-fmt-phone-l .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureLand.png"); }
-.ts-mode-dark.ts-fmt-phone-l .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureLandDark.png"); }
-.entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWords.png"); }
-.ts-mode-dark .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsDark.png"); }
-.ts-fmt-phone-l .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsLand.png"); }
-.ts-mode-dark.ts-fmt-phone-l .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsLandDark.png"); }
-/* Playful's figure pages: the ground rises as two hills over the picture (the accent behind, tilted; the page's ground in front,
-   outlined), their tops a touch target above the band (as percentages per format: USS has no calc()) */
-.ts-style-balloons .entry-bg--figure .entry-bg__veil { display: none; }
-.ts-style-balloons .entry-bg--figure > .entry-bg__pic { bottom: auto; height: 50%; }
-.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .entry-bg__pic { height: 42%; }
-/* a landscape tablet: the band high (the Lab's hello.jpg), so Azu's question and ways sit on the ground beside him, clear of it */
-.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 44%; }
-.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 40%; bottom: 0; }
-.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38%; }
-.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill { top: 40%; }
-.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38.5%; }
-.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill { top: 18%; left: -8%; right: -8%; }
-.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
-.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .ts-hills > .ts-hill--back { top: 24%; }
-.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill--back { top: 14%; }
-
 /* ----- the first pages' frame (EntryPageView): the top strip, the middle, the foot; the page's ground takes every tap ----- */
-.entry-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-sheet-open); }
-.entry-page__safe { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
 .entry-page__part--waiting { opacity: 0; }
 .entry-page__off { display: none; }
 .entry-page__top {
@@ -135,7 +80,6 @@
     padding-left: var(--ts-space-5); padding-right: var(--ts-space-5); padding-bottom: var(--ts-space-6);
 }
 .entry-page__mid { flex-grow: 1; flex-shrink: 1; min-height: 0; }
-.entry-page__mid .unity-scroll-view__content-container { justify-content: center; }
 .entry-page__foot { flex-shrink: 0; flex-direction: column; width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
 .entry-page__foot > .ts-btn { margin-top: var(--ts-space-2); }
 
@@ -169,12 +113,6 @@
 .entry-page__ic > .ts-icon { scale: 0.75 0.75; -unity-background-image-tint-color: var(--ts-accent-text); }
 .entry-page .entry-page__line-words { flex-shrink: 1; align-self: center; font-size: var(--ts-entry-body); color: var(--ts-ink); white-space: normal; }
 /* Yes and No the same size, side by side (one above the other when a label does not fit its half); the links under them */
-.entry-page__acts { flex-direction: row; }
-.entry-page__acts > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; margin-top: 0; }
-.entry-page__acts > .entry-page__no { margin-right: var(--ts-space-2); }
-.entry-page__acts--stacked { flex-direction: column; }
-.entry-page__acts--stacked > .ts-btn { flex-basis: auto; }
-.entry-page__acts--stacked > .entry-page__no { margin-right: 0; margin-bottom: var(--ts-space-2); }
 /* round L3g: the consent's two lists (We collect: a check on the positive tone; We never collect: a cross on the tonal disc), one under
    the other on a phone, side by side on a landscape or wide screen; the promise, then the AI line */
 .entry-page__gs { flex-direction: column; margin-top: var(--ts-space-4); }

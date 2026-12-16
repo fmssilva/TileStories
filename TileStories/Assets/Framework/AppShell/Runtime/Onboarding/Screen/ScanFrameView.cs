@@ -51,7 +51,7 @@ namespace TileStories.AppShell
             _frame.RegisterCallback<TransitionEndEvent>(e => { if (e.target == _frame && e.stylePropertyNames.Contains(move)) Breathe(); });
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
-                schedule.Execute(Breathe).StartingIn(EntryBackdrop.FirstLegAfterMs);
+                schedule.Execute(Breathe).StartingIn(TsBackdrop.FirstLegAfterMs);
                 _lock = schedule.Execute(Found).StartingIn(FindingMs);
             });
         }

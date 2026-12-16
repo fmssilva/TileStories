@@ -130,7 +130,7 @@ namespace TileStories.Wall
             // - the notch's insets (Screen.safeArea: origin bottom-left; its top inset is the height above its yMax)
             var safe = Screen.safeArea;
             var insets = safe.width > 0 && safe.height > 0
-                ? new ScreenInsets(safe.xMin * f.PtPerPx, (Screen.height - safe.yMax) * f.PtPerPx, (Screen.width - safe.xMax) * f.PtPerPx, safe.yMin * f.PtPerPx)
+                ? new SafeInsets((float)((Screen.height - safe.yMax) * f.PtPerPx), (float)((Screen.width - safe.xMax) * f.PtPerPx), (float)(safe.yMin * f.PtPerPx), (float)(safe.xMin * f.PtPerPx))
                 : default;
             var bars = Rows(WorldRow.Bar);
             return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World, App), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);

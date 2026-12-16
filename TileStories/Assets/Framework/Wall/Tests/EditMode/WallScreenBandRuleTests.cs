@@ -65,11 +65,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(55, BandNamed("phone_notch_status_dock").Y0, "47 px of status dock and a gap");
             Assert.AreEqual(96, BandNamed("tablet_portrait").Y0, "the lower of the status dock and the search");
             // the same notch as SafeAreaHelper's insets: on top of the margin, all round
-            var b = ScreenBandRule.Of(390, 844, 16, 8, insets: new ScreenInsets(10, 47, 20, 34));
+            var b = ScreenBandRule.Of(390, 844, 16, 8, insets: new SafeInsets(47, 20, 34, 10));
             Assert.AreEqual((26d, 63d, 354d, 794d, 50d), (b.X0, b.Y0, b.X1, b.Y1, b.Foot));
             // a top row lower than the insets wins; an inset lower than the rows wins
-            Assert.AreEqual(111, ScreenBandRule.Of(390, 844, 16, 8, new[] { new ScreenRect(16, 55, 358, 48) }, insets: new ScreenInsets(0, 47, 0, 0)).Y0);
-            Assert.AreEqual(63, ScreenBandRule.Of(390, 844, 16, 8, new[] { new ScreenRect(16, 0, 358, 20) }, insets: new ScreenInsets(0, 47, 0, 0)).Y0);
+            Assert.AreEqual(111, ScreenBandRule.Of(390, 844, 16, 8, new[] { new ScreenRect(16, 55, 358, 48) }, insets: new SafeInsets(47, 0, 0, 0)).Y0);
+            Assert.AreEqual(63, ScreenBandRule.Of(390, 844, 16, 8, new[] { new ScreenRect(16, 0, 358, 20) }, insets: new SafeInsets(47, 0, 0, 0)).Y0);
         }
 
         [Test]

@@ -94,5 +94,29 @@ namespace TileStories.Tests
             yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K3a] " + written);
         }
+
+        // U-CL K4: the pages on the screen frame (TsScreen, TsBackdrop, TsScroll, TsButtonStack), 4 looks x 4 formats; their neighbours on phone
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_FramePages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Consent,
+                ComponentGalleryHarness.Page.Guardian, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.Camera,
+                ComponentGalleryHarness.Page.CameraOff, ComponentGalleryHarness.Page.Explore }, w => written = w, null,
+                new[] { "phone", "phone_land", "tablet", "tablet_land" });
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Sheet, ComponentGalleryHarness.Page.PageBars,
+                ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGallery }, w => written += w, null, new[] { "phone" });
+            Debug.Log("[U-CL K4] " + written);
+        }
+
+        // U-CL K4: the App tab's Pages templates (Sheet, Full, List, Form, AR) on the page frame, 4 looks, phone and tablet
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PageTemplates()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.TplSheet, ComponentGalleryHarness.Page.TplFull, ComponentGalleryHarness.Page.TplList,
+                ComponentGalleryHarness.Page.TplForm, ComponentGalleryHarness.Page.TplAr }, w => written = w, null, new[] { "phone", "tablet" });
+            Debug.Log("[U-CL K4 templates] " + written);
+        }
     }
 }

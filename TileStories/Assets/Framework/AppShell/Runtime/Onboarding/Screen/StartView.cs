@@ -9,19 +9,19 @@ namespace TileStories.AppShell
     // Start: the wall's picture large, the app's name and the loader; no button.
     // Start: the wall's picture large, and at the foot the eyebrow, the app's name, its line and the loader (the Lab's screen/start.js
     // startHtml; round L3g: a title moment with no button, every launch, handing over by itself: AppFlowRule.Hold and Ready). The
-    // words sit on a band of the page's own ground: Premium a soft ramp (a ramp sprite tinted with the ground), Playful two layered
-    // hills. A landscape screen puts the words left and the loader right (Entry.uss on the root's format classes).
+    // words sit on a band of the page's own ground: Premium a soft ramp (the kit's fade, drawn in the ground), Playful two layered
+    // hills. A landscape screen puts the words left and the loader right (Entry.uss on the root's format classes). On the kit's page
+    // frame (TsScreen, page form: the app's ground) with its picture backdrop; the words keep inside the safe area, the band full-bleed.
     // Words: the app's word table, redrawn when it changes. Leaving, the band goes first (the words leave, then the picture clears).
-    public sealed class StartView : VisualElement, IScreenLeave
+    public sealed class StartView : TsScreen, IScreenLeave
     {
-        public const string Block = "st";
+        public new const string Block = "st";
         public const int RampUnits = 3;
 
         private readonly TsText _eyebrow, _title, _line, _loading;
         private readonly VisualElement _safe, _band, _words;
         // The width the title was last fitted to (a new width, new words or a new look fit it again)
 
-        public EntryBackdrop Backdrop { get; }
         // The band at the foot: the words and the loader (it leaves first)
         public VisualElement Band => _band;
         public TsText Title => _title;
@@ -29,20 +29,23 @@ namespace TileStories.AppShell
         public TsText LoadingLine => _loading;
 
         // settings: Loading lines; picture: the wall's
-        public StartView(StartScreenSettings settings, Texture2D picture)
+        public StartView(StartScreenSettings settings, Texture2D picture) : base(PageForm)
         {
             settings = settings ?? new StartScreenSettings();
             AddToClassList(Block);
-            Add(Backdrop = new EntryBackdrop(EntryBackdrop.Start, picture));
+            Backdrop = new TsBackdrop(TsBackdrop.Start, picture);
 
             var band = _band = El(this, "__in");
             band.Add(new TsHills());
             var ramp = El(band, "__ramp");
+            ramp.Add(new TsFade("--ts-start-ramp"));
             for (int i = 0; i < RampUnits; i++) El(ramp, "__unit").AddToClassList(Block + "__unit--" + i);
             El(ramp, "__half");
             El(ramp, "__more");
             var body = El(band, "__body");
+            body.Add(new TsFade("--ts-start-ramp-body"));
             _safe = El(body, "__safe");
+            KeepSafe(_safe, top: false);
             var col = El(_safe, "__col");
 
             var words = _words = El(col, "__words");
@@ -65,13 +68,10 @@ namespace TileStories.AppShell
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 AppWords.Changed += Fill;
-                ThemeController.FormatChanged += PadSafe;
-                PadSafe();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
             {
                 AppWords.Changed -= Fill;
-                ThemeController.FormatChanged -= PadSafe;
             });
         }
 
@@ -94,14 +94,5 @@ namespace TileStories.AppShell
 
         // The band (the words, the loader) fades away, then `then` (the host clears the picture)
         public void Leave(Action then) => UiMotion.Exit(_band, AppScreensHost.ExitPreset, done: then);
-
-        // Keep the words inside the safe area (the picture and the band stay full-bleed)
-        private void PadSafe()
-        {
-            var insets = ThemeController.Format != null ? ThemeController.Format.Insets : default;
-            _safe.style.paddingLeft = insets.Left;
-            _safe.style.paddingRight = insets.Right;
-            _safe.style.paddingBottom = insets.Bottom;
-        }
     }
 }

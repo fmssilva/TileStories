@@ -3028,7 +3028,7 @@
        "help": "A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).",
        "block": "M2.1",
        "shown": "planned",
-       "unity": "PageView Sheet page + Item page (Services/Runtime/Ui/Screens), TsSheet",
+       "unity": "TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gallery TplSheet/TplFull/TplList/TplForm/TplAr",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
         "node": "1.2.8"
