@@ -17,10 +17,10 @@ Shared (worker writes by it, Architect reviews by it).
 - `PascalCase` types/methods/public props; `camelCase` locals/params; `_camelCase` private serialized fields.
 
 ## 3. Comments
-- **Every code file opens with a header comment;** line 1 = what it is, ≤ 15 words, no history (ctx.py's description; `--check` lists longer ones). Detail on the next lines (`--find` reads them). Same limit for a `notes.tsv` row.
-- **No other comments**: no per-method or inline comments; names and small functions say what code does.
-- One exception: one line for a non-obvious EXTERNAL constraint (an engine bug, a platform quirk, a measured limit). Never a comment that explains or excuses a shortcut: a hack is fixed, not commented.
-- Existing comments stay until a code-health round removes them; never add new ones.
+- **Every code file opens with a header comment, ≤ 3 lines:** line 1 = what it does, ≤ 15 words, no history (ctx.py's project map reads it; `--check` lists longer ones); lines 2-3 optional detail (`--find` reads them). Same limit for a `notes.tsv` row.
+- **No other comments**: no per-method, XML-doc or inline comments; names and small functions say what code does.
+- One exception: one line starting `// EXTERNAL:` for a non-obvious outside constraint (an engine bug, a platform quirk, a measured limit). Never a comment that explains or excuses a shortcut: a hack is fixed, not commented.
+- **Every file a round touches leaves clean (developer, 16 Dec):** every comment but the header and `EXTERNAL:` lines removed; each shortcut or smell those comments excused fixed in the same round (out of scope → one report line, never a comment); the file's structure re-read (one job, short methods, clear order). `python tools/comments_check.py <base>` = 0 lines at finish.
 
 ## 4. Text, logs, asserts
 - **ASCII only:** code, comments, logs, Editor labels/help, file names (`[ok]`, `->`). No emoji. Exception: a label may show " \u00b7 " (middle dot) written as the escape in source.

@@ -4,6 +4,7 @@ Shared (worker before its report, Architect before a commit).
 ## 1. Done
 - Proof (`00` §4): compile, named tests at zero failures (`40` §4), captures judged (`40` §5), assets refreshed.
 - `python tools/ctx.py --check`: new files described (warns until the migration, then fails).
+- `python tools/comments_check.py <round base>`: 0 stray comment lines in the files the round touched (`20` §3); the report names each smell fixed or left.
 - No strays: scratch files, `InitTestScene*`, unexplained untracked files.
 
 ## 2. Guides in place
