@@ -15,19 +15,13 @@ namespace TileStories.Tests
     // The render half (glass, rim, scrim over a photo) is ThemeFrameSceneTests / PoiCardHeroSceneTests.
     internal static class ThemeContrastAudit
     {
-        // The grounds text is drawn on: a block, a button / chip, the app ground, the chrome bar
         public static readonly string[] Surfaces = { "--ts-surface", "--ts-surface-2", "--ts-bg", "--ts-bar" };
-        // Every colour a text is written in (the card's sheets: color: var(...)); accent is used as a text colour too, and the Open Row's
-        // shine is the brightest colour its words take
         public static readonly string[] TextRoles = { "--ts-ink", "--ts-ink-2", "--ts-ink-3", "--ts-accent-text", "--ts-accent", "--ts-accent-shine", "--ts-correct", "--ts-wrong" };
-        // The body text roles APCA judges
         public static readonly string[] BodyRoles = { "--ts-ink", "--ts-ink-2" };
-        // Marks that carry meaning without words: a meaningful border, an accent outline, the status fallback rings
         public static readonly string[] MarkRoles =
             { "--ts-line", "--ts-accent", "--ts-status-0", "--ts-status-1", "--ts-status-2", "--ts-status-3", "--ts-status-4" };
         public static readonly string[] Families = { "meta", "about", "media", "guides", "stories", "ar", "play", "visit", "community", "navigation" };
 
-        // One measured pair: what, its value, the bar it must clear
         public readonly struct Pair
         {
             public readonly string Name; public readonly float Value; public readonly float Bar;
@@ -36,8 +30,6 @@ namespace TileStories.Tests
             public override string ToString() => $"{Name} {Value:0.00} (needs {Bar:0.#})";
         }
 
-        // Every pair of `mode` (with `accent`'s values laid over it, or none), named "<mode>[/<accent>]: <fg> on <bg> <kind>". Read through
-        // the theme's resolver, as the app reads it: a colour that is a role (a palette colour, --ts-pal-*) counts with its target's value
         public static List<Pair> Measure(ThemeAsset theme, string mode, ThemeKnobOption accent = null, bool accentFillOnly = false)
         {
             var look = theme.ResolverFor(mode, accent != null ? new[] { accent.knob + "-" + accent.option } : null);
@@ -50,13 +42,10 @@ namespace TileStories.Tests
                 foreach (string ground in Surfaces)
                     pairs.Add(new Pair(tag + ink + " on " + ground, UIAccessibility.ContrastRatio(C(ink), C(ground)),
                         accentFillOnly && ink == "--ts-accent-text" ? UIAccessibility.MinRatioNormalText : UIAccessibility.MinRatioEnhancedText));
-            // - a poll's results bar tints a block: the words over it read on the blend (the project blends in LINEAR light)
             foreach (string ground in new[] { "--ts-surface", "--ts-surface-2" })
                 pairs.Add(new Pair(tag + "--ts-ink on --ts-result-fill over " + ground,
                     UIAccessibility.ContrastRatio(C("--ts-ink"), LinearOver(C("--ts-result-fill"), C(ground))), UIAccessibility.MinRatioEnhancedText));
             pairs.Add(new Pair(tag + "--ts-on-accent on --ts-accent", UIAccessibility.ContrastRatio(C("--ts-on-accent"), C("--ts-accent")), UIAccessibility.MinRatioEnhancedText));
-            // - the hero's words over its scrim over the WORST pixel any picture can have, pure white (P4.4b part 2: a guarantee for every
-            //   picture, not a measure of today's; the render half is PoiCardHeroSceneTests' worst-pixel scan)
             foreach (string words in new[] { "--ts-on-scrim", "--ts-on-scrim-2" })
                 pairs.Add(new Pair(tag + words + " on --ts-scrim-hero over white", UIAccessibility.ContrastRatio(C(words), LinearOver(C("--ts-scrim-hero"), Color.white)),
                     UIAccessibility.MinRatioEnhancedText));
@@ -76,11 +65,10 @@ namespace TileStories.Tests
             return pairs;
         }
 
-        // `top` (with its alpha) laid over an opaque `under`, blended in linear light as the project renders
         public static Color LinearOver(Color top, Color under) =>
             Color.Lerp(under.linear, new Color(top.r, top.g, top.b, 1f).linear, top.a).gamma;
 
-        public static readonly string[] AccentGlyphs = { "glyph", "mark", "star", "add-mark", "ring", "rough" };
+        public static readonly string[] AccentGlyphs = { "glyph", "mark", "star", "add-mark", "ring", "rough", "now-dash" };
 
         public static List<(string File, string Selector, string Body)> UssRules()
         {
@@ -106,7 +94,6 @@ namespace TileStories.Tests
             return at >= 0 ? last.Substring(at + 2) : last.StartsWith("ts-") ? last.Substring(3) : last;
         }
 
-        // The theme's accent options (knob "accent")
         public static List<ThemeKnobOption> Accents(ThemeAsset theme) => theme.Knobs.Where(k => k.knob == "accent").ToList();
     }
 
@@ -125,8 +112,6 @@ namespace TileStories.Tests
         private static string Failures(IEnumerable<ThemeContrastAudit.Pair> pairs) =>
             string.Join("\n", pairs.Where(p => !p.Passes).Select(p => p.ToString()));
 
-        // Every mode: every text >= 7:1 on every ground, body APCA >= 75, marks and family fills >= 4.5:1, ink on a fill >= 7:1. The measured
-        // table is written to TestEvidence/Theme/contrast_<mode>.txt (the guide's Build log quotes it)
         [Test]
         public void EveryMode_EveryPairThatHoldsTextOrMeaning_ClearsItsBar()
         {
@@ -142,7 +127,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Every accent option of the curated list (R12.4: a wall picks one, never a free colour), in every mode
         [Test]
         public void EveryAccentOption_InEveryMode_ClearsEveryBar()
         {
@@ -187,7 +171,6 @@ namespace TileStories.Tests
                 "the element a selector styles");
         }
 
-        // Mutation proof: a failing value turns the audit red, naming the pair -- for a mode's text, a mark, a family ink and an accent option
         [Test]
         public void AFailingValue_IsCaught_NamingThePair()
         {
@@ -252,7 +235,6 @@ namespace TileStories.Tests
             File.WriteAllLines(TestEvidence.PathFor("Theme", "contrast_kit_pieces.txt"), table);
         }
 
-        // The APCA function against the algorithm's known values (APCA-W3 0.0.98G-4g)
         [Test]
         public void ApcaLc_MatchesTheReferenceValues()
         {

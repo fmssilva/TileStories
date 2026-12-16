@@ -11,10 +11,6 @@ namespace TileStories.Editor
     // The one switch for unattended runs, and Preflight, the check before any run.
     // While it is on, no question, notice, popup or file panel waits for a person.
     // On when any source is: batch mode, a test run (armed and disarmed by the run's one hook, TestRunBoundary), a named session
-    // (Begin("mcp"), the menu TileStories/Automation/Unattended) or the environment variable TILESTORIES_UNATTENDED=1. The test run
-    // and the session live in SessionState: they survive a domain reload and end with the Editor. Under it EditorDecision answers each
-    // question's safe default and logs it, EditorNotice and EditorPopup open nothing, EditorFilePicker picks nothing
-    // (_5.1 "Dialogs and unattended runs"). Preflight() is the one check before a test run, Play or a build.
     [InitializeOnLoad]
     public static class EditorAutomation
     {
@@ -26,30 +22,24 @@ namespace TileStories.Editor
 
         static EditorAutomation()
         {
-            // - once per Editor session (not per domain reload), after the startup scene is open
             if (Application.isBatchMode || SessionState.GetBool(StartCheckedKey, false)) return;
             SessionState.SetBool(StartCheckedKey, true);
             EditorApplication.delayCall += WarnIfStartedOnUntitled;
         }
 
-        // True while nobody is there to answer
         public static bool Unattended => IsUnattended(Application.isBatchMode, TestRunArmed, BegunBy, EnvironmentValue);
 
-        // Pure: the switch from its four sources
         internal static bool IsUnattended(bool batchMode, bool testRunArmed, string begunBy, string environmentValue) =>
             batchMode || testRunArmed || !string.IsNullOrEmpty(begunBy) || environmentValue == "1";
 
-        // Who began the named session ("mcp", "menu"), or "" when none
         public static string BegunBy => SessionState.GetString(BegunByKey, "");
         public static bool TestRunArmed => TestRunStartedUtc.HasValue;
 
-        // When the run hook armed the current test run, or null
         internal static DateTime? TestRunStartedUtc =>
             long.TryParse(SessionState.GetString(TestRunStartKey, ""), out long ticks) ? new DateTime(ticks, DateTimeKind.Utc) : (DateTime?)null;
 
         private static string EnvironmentValue => Environment.GetEnvironmentVariable(EnvironmentVariable);
 
-        // The sources on now, named for a log line or the chip
         public static IReadOnlyList<string> ActiveSources
         {
             get
@@ -63,10 +53,8 @@ namespace TileStories.Editor
             }
         }
 
-        // The sources a person should be told about in the POI Editor: the session, the variable, batch mode (a test run alone never)
         internal static bool ShowsChip => Application.isBatchMode || BegunBy != "" || EnvironmentValue == "1";
 
-        // Start a named unattended session (an MCP-driven agent's first call: Begin("mcp"))
         public static void Begin(string by)
         {
             Debug.Assert(!string.IsNullOrWhiteSpace(by), "[EditorAutomation] Begin needs a name (\"mcp\")");
@@ -74,7 +62,6 @@ namespace TileStories.Editor
             Debug.Log("[EditorAutomation] unattended on (" + by + "): questions answer Cancel");
         }
 
-        // End the named session; the other sources stay as they are
         public static void End()
         {
             if (BegunBy == "") return;
@@ -82,7 +69,6 @@ namespace TileStories.Editor
             SessionState.EraseString(BegunByKey);
         }
 
-        // The run hook's two calls (TestRunBoundary): before the run enters Play Mode, after it leaves
         internal static void ArmTestRun() => SessionState.SetString(TestRunStartKey, DateTime.UtcNow.Ticks.ToString());
         internal static void DisarmTestRun() => SessionState.EraseString(TestRunStartKey);
 
@@ -100,12 +86,23 @@ namespace TileStories.Editor
             return true;
         }
 
-        // ---------- Preflight ----------
+        // EXTERNAL: PlayModeView.enterPlayModeBehavior is internal; a Play Focused Game view raises Unity whenever a test enters Play Mode.
+        static bool KeepGameViewUnfocused()
+        {
+            var view = typeof(EditorWindow).Assembly.GetType("UnityEditor.PlayModeView");
+            var behaviour = view?.GetProperty("enterPlayModeBehavior", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            if (behaviour == null) return false;
+            var unfocused = System.Enum.Parse(behaviour.PropertyType, "PlayUnfocused");
+            bool changed = false;
+            foreach (var window in Resources.FindObjectsOfTypeAll(view))
+            {
+                if (Equals(behaviour.GetValue(window), unfocused)) continue;
+                behaviour.SetValue(window, unfocused);
+                changed = true;
+            }
+            return changed;
+        }
 
-        // Make the Editor ready for a test run, Play or a build, or say why not, in one line (also logged). Opens the wall's saved
-        // scene when the active one is a clean Untitled scene or a test run's leftover; refuses a compile, a running test run, unsaved
-        // changes (naming the scene: it never saves or discards them) and a rig holding stand-in markers (it never clears them);
-        // deletes leftover Assets/InitTestScene*.unity and closes every EditorPopup.
         public static string Preflight()
         {
             var done = new List<string>();
@@ -136,6 +133,7 @@ namespace TileStories.Editor
                 int popups = Resources.FindObjectsOfTypeAll<EditorPopup>().Length;
                 EditorPopup.CloseAll();
                 if (popups > 0) done.Add("closed " + popups + " popup(s)");
+                if (KeepGameViewUnfocused()) done.Add("set the Game view to Play Unfocused");
                 line = "[Preflight] ready" + (done.Count > 0 ? ": " + string.Join(", ", done) : "");
             }
             if (refusal != null) Debug.LogWarning(line);
@@ -143,7 +141,6 @@ namespace TileStories.Editor
             return line;
         }
 
-        // The Editor's state as the rule reads it
         private static PreflightState CurrentState()
         {
             Scene active = SceneManager.GetActiveScene();
@@ -160,7 +157,6 @@ namespace TileStories.Editor
             };
         }
 
-        // Delete the Test Framework's leftover scenes of an aborted run (never the active one)
         private static int DeleteLeftoverInitTestScenes()
         {
             int deleted = 0;
@@ -173,7 +169,6 @@ namespace TileStories.Editor
             return deleted;
         }
 
-        // One warning when the Editor starts on an Untitled scene: an MCP test run waits, unstarted, on one
         private static void WarnIfStartedOnUntitled()
         {
             if (string.IsNullOrEmpty(SceneManager.GetActiveScene().path))

@@ -7,9 +7,6 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The four demo pages as real page trees (U-CL K10, D-27, AT-131/136): one TsScreen each, layered the same way -- the head (the top
-    // bar, then a sub-row or filters when the page has one), the body (the content panels), the foot (the nav bar, the item bar or the
-    // sub-row) and, for the gallery, the screen's dock over its body, standing on the foot (DockAboveFoot). The A-rounds copy this tree; their look is the A-rounds' (design pass).
     public static class ComponentGalleryDemoPages
     {
         public const string Block = "cg-demo";
@@ -30,7 +27,6 @@ namespace TileStories.DevTools
             var picture = new TsMediaFrame(backdrop) { name = "demo-picture" };
             picture.AddToClassList(Block + "__picture");
             picture.AddToClassList(Measured + "-picture");
-            // - U-CL A5 study (defect 9): the veil over the dock's picture, as the gallery's over the grid under its open panel
             if (Opt(study, "veil", "off") == "on") picture.Add(new TsVeil { name = "demo-veil" });
             dock.Add(picture);
             var hint = El(Block + "__hint");
@@ -38,7 +34,6 @@ namespace TileStories.DevTools
             hint.Add(ring);
             hint.RegisterCallback<GeometryChangedEvent>(_ => ring.Put(new Vector2(hint.layout.width * 0.62f, hint.layout.height * 0.24f), 1f));
             stage.Insert(1, hint);
-            // - the dock over the body, standing on the nav bar (TsScreen.DockAboveFoot, AT-202)
             screen.Dock = dock;
             screen.DockAboveFoot = true;
             dock.Open("demo");
@@ -72,7 +67,6 @@ namespace TileStories.DevTools
             text.AddToClassList(Block + "__panel");
             var chevron = new TsChevron(TsChevron.Down, TsChevron.Primary) { name = "demo-item-chevron" };
             chevron.AddToClassList(Block + "__corner");
-            // - the head (eyebrow, title) keeps the corner chevron's room: the title wraps before it (md-12; U-CL A5 defect 21)
             var head = El(Block + "__head");
             head.Add(new TsText("1662" + Dot + "A print", "eyebrow"));
             head.Add(Marked(new TsText("The royal procession crosses the square", "title")));
@@ -98,7 +92,6 @@ namespace TileStories.DevTools
             var (stage, screen) = Stage(backdrop, "demo-guide", study);
             screen.PageHead.Add(TopBar("The Ribeira Palace", false, true, study));
             var body = Content(screen);
-            // - the content sits on the foot, over the camera's picture (the page's own order: hero, the guide's panel, its chips)
             body.Add(El(Block + "__grow"));
             var hero = new TsPanel("stage") { name = "demo-guide-hero" };
             hero.AddToClassList(Block + "__hero");
@@ -120,7 +113,6 @@ namespace TileStories.DevTools
                 if (frame != null) frame.CometAt = 0.32f;
             }
             body.Add(panel);
-            // - the eyebrow sits straight on the camera's picture: the kit's on-picture words (U-CL A5 defect 17); plain: the page's ink
             body.Add(new TsText("See it as", "eyebrow") { On = study != null && study.Plain ? "" : "picture" });
             var chips = new TsChipRow(false) { name = "demo-chips" };
             chips.Add(new TsChip("Everything", "filter", true));
@@ -221,11 +213,6 @@ namespace TileStories.DevTools
             return El("cg-navbar " + Block + "__nav", bar);
         }
 
-        // U-CL A5 study (AT-197, the Playful clear bar over a picture), not a shipped look: "clear-scrim" = the clear bar with no face, its
-        // words and icons in on-scrim with their halo, over a navy ramp in --ts-chrome-glass-hero (opaque) drawn edge to edge from
-        // 1.6 bars above the bar (clear) down to the screen's foot (strong; the study's "ramp" = the alphas at half way, at the bar's
-        // top and at the foot); "clear-frost" = the bar's hand pill in --ts-navbar-glass at the study's "frost" alpha (light, dark),
-        // its words the bar's ink; "clear-solid" = the solid bar (--ts-bar, the bar's ink). The labels' boxes go to the log (Measure)
         private const string ClearStudy = "clear-";
 
         private static string ClearStudyFill(string look) =>
@@ -256,7 +243,6 @@ namespace TileStories.DevTools
             scrim.AddManipulator(painter);
             scrim.style.position = Position.Absolute;
             scrim.style.left = scrim.style.right = scrim.style.bottom = 0f;
-            // - on the stage, over the camera's picture and under the page (the screen's foot clips what leaves it)
             stage.Insert(Mathf.Min(1, stage.childCount), scrim);
             float Rise() => 1.6f * bar.BarHeight;
             scrim.RegisterCallback<GeometryChangedEvent>(e =>
@@ -268,9 +254,6 @@ namespace TileStories.DevTools
             bar.RegisterCallback<GeometryChangedEvent>(_ => scrim.style.height = Rise() + bar.BarHeight + bar.resolvedStyle.marginBottom);
         }
 
-        // U-CL A5 study: the words a contrast measure reads (the nav bar's labels, the chips' words, the texts marked Measured) and the
-        // veiled pictures, each its box on the stage (pt) and its ink, logged once laid out ([U-CL A5] measure ...; read by the sheet's
-        // script against the print)
         public const string Measured = "cg-measured";
 
         private static void Measure(VisualElement stage, string variant)
@@ -296,7 +279,7 @@ namespace TileStories.DevTools
                     stage.Query<TextElement>(className: "ts-chip__words").ForEach(l => Add(l, "chip", Ink(l)));
                     stage.Query<TextElement>(className: Measured).ForEach(l => Add(l, "text", Ink(l)));
                     stage.Query<VisualElement>(className: Measured + "-picture").ForEach(p => Add(p, "picture", "none"));
-                    Debug.Log(string.Format(inv, "[U-CL A5] measure {0} {1} {2} {3} stage {4:0.#}x{5:0.#} :: {6}", variant, stage.name,
+                    TsLog.Info(string.Format(inv, "[U-CL A5] measure {0} {1} {2} {3} stage {4:0.#}x{5:0.#} :: {6}", variant, stage.name,
                         ThemeController.IsPlayful(stage) ? "playful" : "premium", ThemeController.IsDark(stage) ? "dark" : "light", o.width, o.height,
                         string.Join(";", parts)));
                 }).StartingIn(200);
@@ -311,7 +294,6 @@ namespace TileStories.DevTools
 
         private static string Opt(ComponentGalleryStudy.State study, string key, string fallback) => study != null ? study.Opt(key, fallback) : fallback;
 
-        // The demo's stage (the camera's stand-in under the page, unless plain) and its page: a TsScreen over what the stage paints
         private static (VisualElement stage, TsScreen screen) Stage(Texture2D backdrop, string name, ComponentGalleryStudy.State study)
         {
             var stage = El(Block);
@@ -329,7 +311,6 @@ namespace TileStories.DevTools
             return (stage, screen);
         }
 
-        // The page's content column in its body (the layer the content panels stack in)
         private static VisualElement Content(TsScreen screen)
         {
             var content = El(Block + "__content");

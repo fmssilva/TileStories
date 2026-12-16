@@ -41,7 +41,7 @@ namespace TileStories.Editor.Tests
         public void TheDotInTheWords_WearsTheGoldDotToken_WholeAndFading()
         {
             string whole = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
-            StringAssert.Contains("<color=#D6A23A>\u25cf</color> 6", whole, "the dot gold, the number the words' own");
+            StringAssert.IsMatch(@"<color=#D6A23A><size=[\d.]+px><voffset=-0\.12em>\u25cf</voffset></size></color> 6", whole, "the dot gold at the wall-dot size, the number the words' own");
             string faded = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
             StringAssert.Contains("<color=#D6A23A", faded, "fading: still gold, with the letter's alpha");
             Assert.AreEqual(Mathf.RoundToInt(Width(faded) / 10f), TsField.AlphasOf(faded).Length, "every letter still carries its alpha");
@@ -79,7 +79,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(f.OpenHalo.parent);
         }
 
-        // AT-100 (md-22): the open field's halo is a crisp band of --ts-field-open-halo in the accent ring, no blur, no drop
         [Test]
         public void Open_TheHaloIsACrispBandOfItsToken_InTheAccentRing()
         {
