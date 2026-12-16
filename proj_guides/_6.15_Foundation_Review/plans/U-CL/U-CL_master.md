@@ -349,6 +349,8 @@ Ordering notes:
 - **Overlaps with queued rounds** (Architect to re-sequence §9): U-AT4 fix (4) top bar and (2) field rest are kit-look work on the parts K2/K6 restructure → run after K2 or fold in; U-AT2 «ALSO (a)/(b)» = K1 (roots) and K8 (CardIcons); U-CH phase B rows are absorbed (M1 → A5, G1 → A3, O2 → A1, G9 → K10, K1 → K9a, GG7 → K1; G5 obsolete); U-MD4c look parts wait for A5; U-DC23 card diffs sit on A6-A11; U-ST1 (Settings) and «You» build on K2/K4/K6 (D-29).
 
 ---
+**Carried from K6 (a759dff, Arq 16 dez):** kit options with no client or mockup yet are built with their first domain client in the area round, never as a local copy: TsListRow flush / lead kinds / line / info (A-rounds using them), TsChoice answer + SetWords + tilt (A11 games), TsSegmented SetWords + glass surface (A14 Find), TsChip shrinkable + icon-only (A3 Guide, A7 Card), TsStepper (study first, then A4/A7), nav progress bar family tint (A7). EditorIndex lines for TsPressable / TsDivider / TsOpenRow / control forms / TsParts.Pill: Architect places them at Z.
+
 ## 6. Developer decisions needed (each with a recommendation)
 **Status (Arq 15 dez 23:30, provisional):** D-1..D-29 run on the recommendation until the developer says otherwise. Every look-moving one (D-4, D-8, D-18, D-19, D-21, D-25, D-28) is shown on its round's ×4 sheet for his OK before that round's commit is final.
 | id | decision | recommendation |
