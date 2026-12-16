@@ -9973,6 +9973,7 @@ MonoBehaviour:
     - .card-facts__value
     - .card-fun__paragraph
     - .ts-timeline__date
+    - .ts-timeline__label
     - .poi-card-mini__title
     - .card-rich__heading
     - .card-story__title

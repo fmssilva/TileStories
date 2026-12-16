@@ -314,7 +314,10 @@ namespace TileStories.Tests
                     yield return Print("u_dc3_11_ghalf" + look);
                     if (pl)
                     {
-                        Assert.AreEqual(_tour.Runner.Word >= 0, strip.Caption.text.Contains("<u>"), "the word being said underlined (when a word is being said): " + _tour.Runner.Word + " " + strip.Caption.text);
+                        // - DC-176/DC-263: the caption is plain words, never a tag; the word being said lights through the read-along
+                        //   (TsReadAlong on the strip's caption or the block in view, DC-199)
+                        Assert.IsFalse(strip.Caption.text.Contains("<u>"), "no underline tag in the caption: " + strip.Caption.text);
+                        if (_tour.Runner.Word >= 0) Assert.IsNotNull(_tour.Reading.On, "the word being said lights through the read-along: " + _tour.Runner.Word);
                         yield return Tap(strip.Back);
                         Assert.IsTrue(_tour.Runner.Playing, "-10 s keeps the guide on");
                         yield return Tap(strip.Capsule);
@@ -332,7 +335,9 @@ namespace TileStories.Tests
                     Card.Sheet.SetStop(SheetStopRule.Stop.Full);
                     yield return Frames(12);
                     Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Half -> Full");
-                    Assert.IsTrue(Card.Sheet.FootPieceShown, "WP-123: the strip at Full");
+                    Assert.IsTrue(Card.Sheet.FootPieceShown, "WP-123: the strip at Full (parent " + Card.Sheet.FootPiece?.parent?.name + ", display "
+                        + Card.Sheet.FootPiece?.resolvedStyle.display + ", piece " + (Card.Sheet.FootPiece == strip) + ", open " + Card.Sheet.IsOpen
+                        + ", look " + look + ", guide " + _tour.Runner.Phase + " playing " + _tour.Runner.Playing + ", flow " + Card.FlowOn + ")");
                     var bar = Card.Sheet.Slots.Bar;
                     bool barShown = bar?.Drawing != null && bar.Root.resolvedStyle.display == DisplayStyle.Flex;
                     if (barShown) Assert.LessOrEqual(strip.worldBound.yMax, bar.Drawing.Row.worldBound.yMin + 1f, "above the section bar");

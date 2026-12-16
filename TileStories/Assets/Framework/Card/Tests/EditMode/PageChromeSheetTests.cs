@@ -67,7 +67,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(AppWords.Get("path_back"), back.tooltip, "‹: one page back");
             Assert.AreNotEqual("path_back", back.tooltip, "the word exists");
             Assert.AreEqual(context.Strings.Get(CardStrings.Keys.Close), close.tooltip, "✕ off the path: the card's Close");
-            Assert.Less(sheet.Takeover.Bar.IndexOf(close), sheet.Takeover.Bar.IndexOf(sheet.Takeover.Bar.BackChevron), "✕ at the left, ‹ at the right");
+            // - AT-144: the Top bar's buttons stand in its row (TsTopBar.Bar): the lead ✕ first, ‹ after the title
+            var row = sheet.Takeover.Bar.Bar;
+            Assert.AreEqual(0, row.IndexOf(close), "✕ in the lead slot");
+            Assert.Less(row.IndexOf(close), row.IndexOf(sheet.Takeover.Bar.BackChevron), "✕ at the left, ‹ at the right");
         }
 
         [Test]

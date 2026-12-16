@@ -135,8 +135,9 @@ namespace TileStories.Services
         // Add an action: the main one first ("main"), the other a text button (set Kind before adding actions)
         public TsButton AddAction(string words, Action clicked, string kind = "text")
         {
-            // - on a system notice's plate a text action is underlined (the plate's words, never the accent: the Lab's look)
-            var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? TsText.Underline(words) : words, kind, "s", clicked);
+            // - on a system notice's plate a text action is underlined (the plate's words, never the accent: the Lab's look); the underline
+            //   is a link's only, so the link writes it here (AT-161, NoMarkTagTests), never a kit text mark
+            var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? "<u>" + words + "</u>" : words, kind, "s", clicked);
             button.AddToClassList(Block + "__act");
             _acts.Add(button);
             ShowActions();

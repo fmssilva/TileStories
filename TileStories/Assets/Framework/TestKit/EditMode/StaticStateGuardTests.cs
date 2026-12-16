@@ -17,6 +17,10 @@ namespace TileStories.Editor.Tests
     public class StaticStateGuardTests
     {
         // - "Type.member": the statics that are not visit or session state, each with its reason
+        // The App tab's look study (U-AT5, DevTools: never shipped, AT-142): StaticState (AppShell) cannot see DevTools; the study ends with
+        // its own ResetOptions, and its option statics leave in U-CL K10 (one theme-option mechanism)
+        private const string StudyWhy = "the App tab's dev look study (DevTools, never shipped, AT-142): not visit state; it resets itself (ResetOptions), gone in U-CL K10";
+
         private static readonly Dictionary<string, string> AllowList = new()
         {
             ["BlockRegistry._shared"] = "the shared registry of block kinds: composed at load (the built-ins, then the app's at BeforeSceneLoad); a reset would drop the app's kinds",
@@ -45,6 +49,11 @@ namespace TileStories.Editor.Tests
             ["MarkerCircleSpriteFactory.s_ringCache"] = "a cache of generated ring sprites by size (the factory clears it at SubsystemRegistration)",
             ["MarkerCircleSpriteFactory.s_filledCache"] = "a cache of generated disc sprites by size (the factory clears it at SubsystemRegistration)",
             ["ScreenUIHit.Hits"] = "a scratch buffer, cleared before each use",
+            ["ComponentGalleryStudy.Current"] = StudyWhy,
+            ["ComponentGalleryStudy.Done"] = StudyWhy,
+            ["ComponentGalleryStudy.Plain"] = StudyWhy,
+            ["ComponentGalleryStudy.Running"] = StudyWhy,
+            ["ComponentGalleryStudy.Style"] = StudyWhy,
             ["FacetSelection.None"] = "an empty set returned for a group with no pick, never written",
         };
 

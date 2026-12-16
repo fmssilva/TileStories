@@ -16,6 +16,9 @@ namespace TileStories.Services
         private static readonly ConditionalWeakTable<VisualElement, object> Watched = new(), Heard = new();
         private static bool _keys;
 
+        // A fresh visit starts on the pointer: no focus ring until a key moves the focus (StaticState)
+        public static void ResetStaticState() => _keys = false;
+
         // Set `root`'s one modifier of `option` to `value` (block--value), removing the option's other values it had
         public static void Modifier(VisualElement root, string block, string[] values, string value)
         {

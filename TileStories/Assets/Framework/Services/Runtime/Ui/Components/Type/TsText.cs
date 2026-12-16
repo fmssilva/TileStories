@@ -12,7 +12,7 @@ namespace TileStories.Services
     // generated sheet (the theme's display selectors); every size but Tab follows the text step. Options (AT-146): Weight (the role's, bold or regular), Italic, Ellipsis (one line, cut with an
     // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate). USS has no text-transform: an eyebrow in caps
     // (Premium's eyebrow option, --ts-type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
-    // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong / Underline mark a piece of words inside a line (rich text).
+    // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong marks a piece of words inside a line (rich text).
     // A text is flush (no margin, no padding, wrapping); UnityBox keeps the box a Unity Label draws (its margins, padding, one line, the
     // parent's ink): the kit's words that were a raw Label before K3a keep it, so their place is unchanged until their round decides.
     [UxmlElement]
@@ -142,9 +142,9 @@ namespace TileStories.Services
             set { if (_words != (value ?? "")) Words = value; }
         }
 
-        // A piece of words in bold / underlined inside a line (rich text: the one place the kit writes marks)
+        // A piece of words in bold inside a line (rich text: the one place the kit writes marks). No underline mark: an underline is a
+        // link's (AT-161), and the word being said lights through TsReadAlong (DC-176)
         public static string Strong(string words) => "<b>" + words + "</b>";
-        public static string Underline(string words) => "<u>" + words + "</u>";
 
         private void Show() => base.text = _caps ? _words.ToUpperInvariant() : _words;
     }

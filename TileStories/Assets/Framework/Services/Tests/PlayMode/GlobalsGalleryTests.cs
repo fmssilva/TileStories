@@ -109,6 +109,15 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K4] " + written);
         }
 
+        // U-CL K4f: the Type options demo (Kit: no underline mark, AT-161) and the timeline lanes' date face (md-11, AT-162), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K4fPages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Timeline }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K4f] " + written);
+        }
+
         // U-CL K4: the App tab's Pages templates (Sheet, Full, List, Form, AR) on the page frame, 4 looks, phone and tablet
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_PageTemplates()

@@ -37,7 +37,12 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(2, lane.Head.childCount, "one title line: the date and the name with its count");
             }
             Assert.IsTrue(t.LaneList[0].Box.ClassListContains(TsTimeline.Block + "__lane--first"));
-            Assert.AreEqual("title", t.LaneList[0].Label.Role, "the date in the title face");
+            // - md-11 (AT-162): the date in the display face at the label's size (body, bold): the label role + the theme's display list
+            var date = t.LaneList[0].Label;
+            Assert.AreEqual("label", date.Role, "the date at the label's size (md-11: 16 pt bold)");
+            Assert.IsTrue(date.ClassListContains(TsTimeline.Block + "__label"));
+            CollectionAssert.Contains(ThemeController.Load(ThemeController.DefaultThemeKey).Type.displaySelectors, "." + TsTimeline.Block + "__label",
+                "the date in the display face (the theme's display selectors)");
         }
 
         [Test]
