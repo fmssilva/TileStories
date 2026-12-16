@@ -449,6 +449,7 @@ namespace TileStories.DevTools
             "guide" => ComponentGalleryHarness.Page.DemoGuide,
             "media" => ComponentGalleryHarness.Page.Media,
             "full" => ComponentGalleryHarness.Page.TplFull,
+            "world" => ComponentGalleryHarness.Page.DemoWorld,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

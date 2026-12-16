@@ -1,4 +1,4 @@
-// U-AT5: the four demo pages open in the four looks, over the camera and plain, each with one page top bar (AT-204).
+// The demo pages open in the four looks; the world page carries its world bars, no page top bar.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -91,6 +91,37 @@ namespace TileStories.Tests
                 }
             }
         }
+        [UnityTest]
+        public IEnumerator WorldPage_OpensInEveryLook_WithItsWorldBarsAndNoPageTopBar()
+        {
+            var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            _harness.Show(ComponentGalleryHarness.Page.DemoWorld, -1);
+            for (int f = 0; f < 4; f++) yield return null;
+            var columns = root.Query(className: "cg-col").ToList();
+            Assert.AreEqual(ComponentGalleryHarness.Looks.Length, columns.Count, "one column per look");
+            foreach (var col in columns)
+            {
+                string where = "world " + string.Join(" ", col.GetClasses());
+                Assert.IsNotNull(col.Q(className: "cg-pic"), where + ": over the camera");
+                var screen = col.Q<TsScreen>();
+                Assert.IsNotNull(screen, where + ": the page is a TsScreen");
+                var field = col.Q<TsField>("search-bar");
+                Assert.IsNotNull(field, where + ": the real search field");
+                Assert.IsTrue(screen.PageHead.Contains(field), where + ": the search row in the head");
+                Assert.AreEqual(0, col.Query<TsTopBar>().ToList().Count, where + ": no page top bar over the world (AT-204 is a page's)");
+                Assert.IsTrue(screen.PageFoot.Contains(col.Q("demo-world-bar")), where + ": the main bar in the foot");
+                foreach (string part in new[] { "demo-world-gear", "demo-world-ar", "demo-zoom-add", "demo-zoom-expand", "demo-zoom-minus", "demo-world-bar" })
+                {
+                    var e = col.Q(part);
+                    Assert.IsNotNull(e, where + ": " + part);
+                    Assert.Greater(e.layout.height, 0f, where + ": " + part + " laid out");
+                }
+                var row = col.Q("demo-world-row");
+                float left = row.layout.width - row.Q(className: "cg-demo__world-trail").layout.width;
+                Assert.AreEqual(Mathf.Max(0f, left), field.layout.width, 1f, where + ": the field takes the row the top discs leave");
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Demo([Values("before", "after", "p3a")] string run)
         {
@@ -139,6 +170,23 @@ namespace TileStories.Tests
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             Debug.Log("[U-CL C2] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Count * 4, _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C3Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c3", "opt");
+            var plan = ComponentGalleryC3Study.Plan();
+            Assert.AreEqual(3 + 7 * 3, plan.Count, "precondition: today and f27 Premium a-d, Playful a-c on world, guide and full");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            for (int i = 0; i < 2 * plan.Count(p => p.page == "full"); i++)
+                LogAssert.Expect(LogType.Exception, new System.Text.RegularExpressions.Regex("exceeds the limit of 65535"));
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C3] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
     }
 }

@@ -38,6 +38,7 @@ namespace TileStories.DevTools
             col.Add(new TsListRow("Lost", "1 November 1755"));
             body.Add(col);
             screen.PageFoot.Add(ComponentGalleryDemoPages.NavBar(0, -1, study));
+            if (ComponentGalleryC3Study.On(study)) ComponentGalleryC3Study.Dress(screen, study);
             return screen;
         }
 

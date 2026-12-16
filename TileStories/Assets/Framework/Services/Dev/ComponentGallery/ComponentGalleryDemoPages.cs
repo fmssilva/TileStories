@@ -120,7 +120,53 @@ namespace TileStories.DevTools
             chips.Add(new TsChip("Daily life"));
             body.Add(chips);
             screen.PageFoot.Add(NavBar(-1, 0, study));
+            if (ComponentGalleryC3Study.On(study)) ComponentGalleryC3Study.Dress(stage, study);
             return stage;
+        }
+
+        public static VisualElement World(Texture2D backdrop, ComponentGalleryStudy.State study = null)
+        {
+            var (stage, screen) = Stage(backdrop, "demo-world", study);
+            var row = El(Block + "__world-row");
+            row.name = "demo-world-row";
+            screen.PageHead.Add(row);
+            var search = new TileStories.Find.SearchOverlayView(row);
+            ComponentGalleryC3Study.Mark(search.Field);
+            var trail = El(Block + "__world-trail");
+            foreach (string icon in new[] { "gear", "ar" })
+            {
+                var top = new TsIconButton(icon, "glass", "m") { name = "demo-world-" + icon };
+                ComponentGalleryC3Study.Mark(top);
+                trail.Add(top);
+            }
+            row.Add(trail);
+            var zoom = El(Block + "__world-zoom");
+            zoom.name = "demo-world-zoom";
+            foreach (string icon in new[] { "add", "expand", "minus" })
+            {
+                var disc = new TsIconButton(icon, "glass", "m") { OverMedia = true, name = "demo-zoom-" + icon };
+                ComponentGalleryC3Study.Mark(disc);
+                zoom.Add(disc);
+            }
+            stage.Add(zoom);
+            screen.PageFoot.Add(MainBar());
+            if (ComponentGalleryC3Study.On(study)) ComponentGalleryC3Study.Dress(stage, study);
+            return stage;
+        }
+
+        private static VisualElement MainBar()
+        {
+            var items = new List<TsNavBar.ItemLook>();
+            foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"),
+                    ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });
+            var bar = new TsNavBar { name = "demo-world-bar" };
+            bar.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items);
+                bar.Highlight(1);
+            });
+            return El("cg-navbar " + Block + "__nav", bar);
         }
 
         public static VisualElement Settings(Texture2D backdrop, ComponentGalleryStudy.State study = null)

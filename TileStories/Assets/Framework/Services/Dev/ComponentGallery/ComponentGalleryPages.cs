@@ -6,9 +6,8 @@ using TileStories.Services;
 namespace TileStories.DevTools
 {
     // The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
-    // The ComponentGallery's pages, built from the kit's views only (Phase A, fabricated words from the Lab's English): the kit's
-    // families in their states, and the entry screens -- Start, Hello, Choose, the consent -- as the Lab's m20 prints
-    // draw them. Start, Hello and the consent are the real views (AppShell), their words from the word table.
+    // Phase A, fabricated words from the Lab's English: the kit's families in their states, and the entry screens
+    // (Start, Hello, Choose, the consent) as the real AppShell views with their words from the word table.
     public static class ComponentGalleryPages
     {
         public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop, ComponentGalleryStudy.State study = null)
@@ -48,6 +47,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.DemoItem: return ComponentGalleryDemoPages.Item(backdrop, study);
                 case ComponentGalleryHarness.Page.DemoGuide: return ComponentGalleryDemoPages.Guide(backdrop, study);
                 case ComponentGalleryHarness.Page.DemoSettings: return ComponentGalleryDemoPages.Settings(backdrop, study);
+                case ComponentGalleryHarness.Page.DemoWorld: return ComponentGalleryDemoPages.World(backdrop, study);
                 case ComponentGalleryHarness.Page.Explore: return new TileStories.AppShell.ExploreView(true, null);
                 case ComponentGalleryHarness.Page.TplSheet: return ComponentGalleryTemplates.Sheet(backdrop);
                 case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop, study);
@@ -67,7 +67,6 @@ namespace TileStories.DevTools
             return e;
         }
 
-        // A gallery section: its eyebrow title, then its parts (every gallery page's one helper)
         internal static VisualElement Section(string title, params VisualElement[] kids)
         {
             var s = El("cg-section", new TsText(title, "eyebrow"));
@@ -79,9 +78,6 @@ namespace TileStories.DevTools
 
         private static VisualElement Labeled(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
 
-        // ----- Downloads: Settings' Downloads area in each state of the visit pack, and the pack's offer in the dock -----
-        // Each state on its own memory store and a 50 MB stand-in (a print never touches the visitor's store); the last row every medium
-        // installed (the January build: On your phone, no button)
         private static VisualElement Downloads(Texture2D backdrop)
         {
             var page = Page();
@@ -124,7 +120,6 @@ namespace TileStories.DevTools
             public long? FreeBytes { get; }
         }
 
-        // ----- the kit: every family in its states -----
         private static VisualElement Kit()
         {
             var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
@@ -188,7 +183,6 @@ namespace TileStories.DevTools
             scroll.Add(Section("Surfaces", solid, glass, ink));
 
             var messages = new List<VisualElement>();
-            // - every form of an app-state notice in each of its three looks (a banner with its action, a mark, the ok state)
             foreach (string look in TsNotice.Looks)
             {
                 var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = "cloud", Sub = "What you send goes later.", Wide = true, Look = look };
@@ -237,7 +231,6 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        // A kit page that scrolls (the print grows to its whole height)
         private static ScrollView Page()
         {
             var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
@@ -245,7 +238,6 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        // A picture area of the page (the backdrop under a part that floats over the camera)
         private static VisualElement Picture(Texture2D backdrop, string cls = "cg-shot")
         {
             var shot = El(cls);
@@ -255,10 +247,8 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        // The look's own pick for a selected segment (Premium a raised thumb, Playful the accent fill: the Lab's def per style)
         private static string SegmentPick(VisualElement under) => under.ClassListContains("ts-style-balloons") ? "fill" : "thumb";
 
-        // ----- Controls: the segmented control and the slider -----
         private static VisualElement Controls()
         {
             var page = Page();
@@ -283,14 +273,12 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // The look's root a part sits under (the column ThemeController marked)
         private static VisualElement Root(VisualElement e)
         {
             for (var p = e; p != null; p = p.parent) if (p.ClassListContains(ThemeController.AppClass)) return p;
             return e;
         }
 
-        // ----- Lists and messages: tiles, stamps, badges, progress, the chip row -----
         private static VisualElement Lists(Texture2D backdrop)
         {
             var page = Page();
@@ -322,7 +310,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Talk: the bubble's tails, glass over the camera, the psst bubble, floating -----
         private static VisualElement Talk(Texture2D backdrop)
         {
             var page = Page();
@@ -352,7 +339,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Page bars: the Panel bar's surfaces and sides, the item page's head on it, the Item bar (all, filtered) -----
         private static VisualElement PageBars(Texture2D backdrop)
         {
             var page = Page();
@@ -446,7 +432,6 @@ namespace TileStories.DevTools
             return El("cg-navbar", bar);
         }
 
-        // A Top bar with its title in the row (Compact) or under it (Large), one button at each end, on a Panel bar surface
         private static TsPanelBar Titled(string title, string lead, string trail, string form, string surface)
         {
             var bar = new TsTopBar(null, null, null) { Form = form };
@@ -477,7 +462,6 @@ namespace TileStories.DevTools
             return shot;
         }
 
-        // ----- Page marks: the Chevron family, the Point marker on a picture, States > Empty (Coming soon) -----
         private static VisualElement PageMarks(Texture2D backdrop)
         {
             var page = Page();
@@ -510,7 +494,6 @@ namespace TileStories.DevTools
             return marker;
         }
 
-        // ----- Overlays: the top bar's three surfaces, the dialog, the sheet -----
         private static VisualElement Overlays(Texture2D backdrop)
         {
             var page = Page();
@@ -538,7 +521,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Media: the media frame and the content motifs -----
         private static VisualElement Media(Texture2D backdrop)
         {
             var page = Page();
@@ -647,9 +629,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- States: the App tab's button states (AT-25, AT-32, AT-43; the OT5 board design_review/ot5/st__*.jpg) -----
-        // Normal · CTA · Selected · CTA + Selected for the icon button (a role and the Guide), the Button, then On tap's row in place and
-        // the bar: Explore chosen with the ✦ lit, then the ✦ chosen (its strong face, still lit)
         private static readonly string[] StateNames = { "Normal", "CTA", "Selected", "CTA + Sel." };
 
         private static VisualElement States(Texture2D backdrop)
@@ -724,8 +703,6 @@ namespace TileStories.DevTools
             return El("cg-navbar", bar);
         }
 
-        // ----- Avatar: the guide's one button (DC-57, DC-64, DC-83), the lit panel and its top row (DC-55, DC-69), the CTA Button kind
-        // (DC-72), the send plane (DC-93) and the bar's lit item (DC-71) -----
         private static TsAvatarButton Avatar(string size, AvatarState state, bool selected = false, float progress = 0.4f, float level = 0f)
         {
             var b = new TsAvatarButton(size) { State = state, Selected = selected, Progress = progress, Level = level };
@@ -776,7 +753,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // The main bar (Explore · ✦ · You) with `chosen` chosen and `lit` lit
         private static VisualElement MainBar(int chosen, int lit)
         {
             var bar = new TsNavBar();
@@ -785,7 +761,6 @@ namespace TileStories.DevTools
             foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
                     ChosenToken = accent, DiscInkToken = NavBarLookRule.InkOn(accent) });
-            // - the main screen's look: Playful's bar solid (known once the bar sits under its look's root)
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
             return El("cg-navbar", bar);
@@ -885,13 +860,10 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Recorder: the Voice recorder's states over the guide's lit panel (DC-78, DC-84, DC-92, DC-99), the ask bar raised on it with
-        // its lines and short words (DC-90, DC-100 a, DC-102, DC-104) and Send in its three places (DC-93) -----
         public static string AskLong => AppWords.Get("ask_bar_ph");
         public static string AskShort => AppWords.Get("ask_bar_ph_short");
         public const string AskTyped = "Was the King's Tower where the ministry is now? And who lived in it, before the earthquake took it? And is any of it left to see today? Could I walk there from here?";
 
-        // A take's levels for the prints: a voice-like spread of loud and quiet
         public static float[] TakeLevels(int count = 160)
         {
             var levels = new float[count];
@@ -906,8 +878,6 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The guide's real panel (GuidePanelView, U-DC8) over the picture: its head, the context line, two suggested questions, the ask bar
-        // with the given words; a posed recorder over it when given
         public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, TsVoiceRecorder recorder = null, string width = "")
         {
             var shot = Picture(backdrop, width == "narrow" ? "cg-shot cg-shot--rec cg-shot--rec-auto" : "cg-shot cg-shot--rec");
@@ -960,7 +930,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Read: the App tab's read-along (TsReadAlong; DC-175, LY2 screen 7) on a block's text, posed head by head -----
         private const string ReadWords = "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus.";
 
         private static VisualElement Read(Texture2D backdrop)
@@ -987,7 +956,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // Hello while Azu says his line: the read-along on it (no rich-text mark), the head on its fourth word
         private static VisualElement HelloRead(Texture2D backdrop)
         {
             var view = (TileStories.AppShell.HelloView)Hello(backdrop);
@@ -1008,7 +976,6 @@ namespace TileStories.DevTools
             var read = TsReadAlong.On(text);
             read.Mode = mode;
             read.Trail = trail;
-            // - posed once the glyphs are laid out (the head past the end: the line said)
             text.RegisterCallback<GeometryChangedEvent>(_ => read.Pose(System.Math.Min(head, read.WordTexts.Count > 0 ? read.WordTexts.Count : head)));
         }
 
@@ -1038,11 +1005,9 @@ namespace TileStories.DevTools
             return row;
         }
 
-        // ----- Start: the real view (AppShell's StartView) with its words from the word table, a first run -----
         private static VisualElement Start(Texture2D backdrop) =>
             new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), backdrop);
 
-        // ----- Hello: the real view (AppShell's HelloView, the guide's still) with its words from the word table, the EN and PT chip -----
         private static VisualElement Hello(Texture2D backdrop)
         {
             var view = new TileStories.AppShell.HelloView(backdrop, null, null);
@@ -1051,7 +1016,6 @@ namespace TileStories.DevTools
             return view;
         }
 
-        // ----- Choose: the real view (AppShell's ChooseView): the quick icons, the welcome, the look and who is exploring -----
         private static VisualElement Choose(Texture2D backdrop)
         {
             var options = new TileStories.AppShell.ChooseOptions
@@ -1064,7 +1028,6 @@ namespace TileStories.DevTools
             return view;
         }
 
-        // ----- the consent: the real page (AppShell's ConsentView: the adult's step, the guardian's, the child's) with the EN and PT chip -----
         private static VisualElement Consent(Texture2D backdrop, TileStories.Services.ConsentStep step = TileStories.Services.ConsentStep.Adult)
         {
             var view = new TileStories.AppShell.ConsentView(backdrop, TileStories.AppShell.AppConsent.AloneAge, false, null, null);
@@ -1073,7 +1036,6 @@ namespace TileStories.DevTools
             return view;
         }
 
-        // ----- the camera's panel: the real view (AppShell's CameraPageView), asking or refused -----
         private static VisualElement Camera(Texture2D backdrop, bool off)
         {
             var view = new TileStories.AppShell.CameraPageView(backdrop, "St George's Castle", null, null, null, null);
