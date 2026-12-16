@@ -75,7 +75,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Unity only via the MCP; one job (`40` §4, `unity-test-run`).
 - Never `git checkout`/`switch` while Unity is open.
 - `ts_heavy.lock` = Unity only (one Unity job). Lab/study captures and Lab builds may run beside it (≤ 2 browsers). FULL and device builds run alone. ≥ 4 GB available; never build Unity during a test run.
-- **Unity open > 12 h** (`Get-Process Unity` StartTime), runs suddenly slow, or before a heavy block → restart it yourself (window fixtures slow down 2× in an old session); never ask the developer.
+- **Unity open a long time or runs suddenly slow:** a worker never restarts Unity, because the Editor belongs to the developer or the Architect. Note the uptime (`Get-Process Unity` StartTime) and the run times in the report. If runs become unusable, stop and report. Only the Architect decides on a restart.
 - **Restart Unity:** no run, compile, held lock or dirty scene → `execute_code` `EditorApplication.OpenProject(<project dir>)` (direct; the delayCall form did not fire, U-FX9) → wait for `mcpforunity://editor/state`. MCP not back → relaunch detached (path below).
 - **Machine facts:**
   - MCP instance `TileStories@d41388e4a2b2ebd4`;
