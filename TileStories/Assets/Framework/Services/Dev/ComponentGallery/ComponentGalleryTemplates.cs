@@ -1,15 +1,12 @@
-// U-CL K4 page templates: the App tab's five page forms on TsScreen.
+// U-CL K4 page templates (1.2.8, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head,
+// scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
+// Words are placeholders; the camera's stand-in is the wall's picture full-bleed under the page.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The App tab's five page templates from kit parts on the page frame.
-    // The App tab's Pages templates (1.2.8, AT-13/14): Sheet page (PageView's sheet form), Full page with hero (page form, the picture
-    // backdrop, the head, a scroll, the nav bar at the foot), List page (page form, a large head over a list), Form page (paper form,
-    // the head, rows of controls, a button stack at the foot) and AR screen (over form on the camera, a dock at the foot). Words are
-    // placeholders; every part is the kit's.
     public static class ComponentGalleryTemplates
     {
         private const string Dot = ComponentGalleryMediaControls.Dot;
@@ -30,7 +27,8 @@ namespace TileStories.DevTools
         public static VisualElement Full(Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             var screen = new TsScreen(TsScreen.PageForm) { name = "tpl-full", Backdrop = new TsBackdrop(TsBackdrop.Words, backdrop) };
-            screen.PageHead.Add(Head("The Ribeira Palace", false, true));
+            var head = Head("The Ribeira Palace", false, true);
+            screen.PageHead.Add(ComponentGalleryC2Study.On(study) ? ComponentGalleryC2Study.Dress(head, study) : head);
             var body = screen.PageBody;
             var col = new TsPanel("glass") { name = "tpl-full-panel" };
             col.Add(new TsText("About", "eyebrow"));
@@ -95,7 +93,6 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The camera's stand-in: the wall's picture full-bleed under the page
         private static VisualElement Stage(Texture2D backdrop, string name)
         {
             var stage = new VisualElement { name = name };

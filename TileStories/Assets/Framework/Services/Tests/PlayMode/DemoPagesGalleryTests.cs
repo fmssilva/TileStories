@@ -1,4 +1,4 @@
-// U-AT5: the four demo pages open in the four looks, over the camera and plain.
+// U-AT5: the four demo pages open in the four looks, over the camera and plain, each with one page top bar (AT-204).
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -73,6 +73,7 @@ namespace TileStories.Tests
                     var screen = col.Q<TsScreen>();
                     Assert.IsNotNull(screen, where + ": the page is a TsScreen");
                     Assert.IsTrue(screen.PageHead.Contains(col.Q("demo-topbar")), where + ": the top bar in the page's head");
+                    Assert.AreEqual(1, col.Query<TsTopBar>().Where(b => b.Form != TsTopBar.InPanel).ToList().Count, where + ": one page top bar (AT-204)");
                     Assert.IsTrue(screen.PageFoot.Contains(col.Q(foot)), where + ": " + foot + " in the page's foot");
                     if (page == ComponentGalleryHarness.Page.DemoGallery)
                     {
@@ -122,6 +123,22 @@ namespace TileStories.Tests
             Assert.IsNotNull(write, "precondition: the theme sheet's writer");
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             Debug.Log("[U-CL A5] options: " + _harness.Study.Done);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C2Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c2", "opt");
+            var plan = ComponentGalleryC2Study.Plan();
+            Assert.AreEqual(3 + 5 * 3 + 1, plan.Count, "precondition: today and f26 a-e on item, full and settings, f26 r on item");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            for (int i = 0; i < 2 * plan.Count(p => p.page == "settings"); i++)
+                LogAssert.Expect(LogType.Exception, new System.Text.RegularExpressions.Regex("exceeds the limit of 65535"));
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            Debug.Log("[U-CL C2] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Count * 4, _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in the four looks");
         }
     }
 }

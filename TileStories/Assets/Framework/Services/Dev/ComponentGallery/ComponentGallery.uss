@@ -127,7 +127,8 @@
 .cg-demo__content > .cg-demo__grow { flex-grow: 1; flex-shrink: 1; margin-bottom: 0; }
 .cg-demo__row { flex-direction: row; align-items: center; justify-content: space-between; flex-grow: 1; flex-shrink: 1; min-width: 0; }
 .cg-demo__row > .ts-seg { margin-right: var(--ts-space-3); }
-.cg-demo__band { margin-bottom: var(--ts-space-2); }
+/* U-CL C2 phase 1 (ComponentGalleryC2Study): the option's glow round a head disc, a TsVolume of the study's own kind */
+.cg-c2-glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c2glow"; }
 .cg-demo__grow { flex-grow: 1; }
 .cg-demo__panel { padding: var(--ts-space-3); }
 .cg-demo__panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }

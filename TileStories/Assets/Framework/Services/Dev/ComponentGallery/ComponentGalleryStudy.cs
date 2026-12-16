@@ -1,4 +1,6 @@
-// U-AT5 look study: named family variants as theme cells and kit options, laid in memory.
+// U-AT5 look study: named family variants as theme cells and kit options, laid in memory; a harness owns its State (U-CL K10, no
+// statics): the variant shown, its ground, the column style being built (its kit options over the app's) and the run's progress.
+// Phase 1b adds bolder D/E variants; f17-f22 are U-CL A5's option sheets (DemoPagesGalleryTests.Prints_A5Options).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,8 +31,6 @@ namespace TileStories.DevTools
         public const string Glass = "glass", Balloons = "balloons", Light = "light", Dark = "dark";
         public static readonly int[] PremiumLooks = { 0, 1 }, PlayfulLooks = { 2, 3 }, DarkLooks = { 1, 3 }, AllLooks = { 0, 1, 2, 3 };
 
-        // A harness's study state (U-CL K10: the harness's own, no statics): the variant shown, its ground, the column's style
-        // being built, and the run's progress
         public sealed class State
         {
             public bool Plain { get; set; }
@@ -48,10 +48,8 @@ namespace TileStories.DevTools
 
             public string Opt(string key, string fallback) => Option(key, Style, fallback);
 
-            // The column about to be built: its look's style picks the variant's options
             public void UseOptions(string look) => Style = look == "playful" ? Balloons : Glass;
 
-            // The study's kit options for the look UseOptions picked, over the app's (a column's root classes: KitOptions)
             public Dictionary<string, string> PartOptions() => new(ThemeController.PartOptions)
             {
                 [KitOptions.Chevron.Name] = Opt("chevron", TsChevron.Looks[0]),
@@ -193,7 +191,6 @@ namespace TileStories.DevTools
                 C(Glass, Dark, "--ts-raised-drop", "0 2px 4px rgba(0,0,0,.55), 0 10px 24px rgba(0,0,0,.55)"),
             }),
 
-            // Phase 1b: two bolder variants (D, E) for the families phase 1 left nearly alike on screen, on all four looks (F8: dark only)
             V("f2", "d", "Floating", "settings", AllLooks, "plain", new[]
             {
                 C(Glass, Light, "--ts-glass-drop", "0 0 0 1px rgba(20,17,13,.30), 0 6px 12px rgba(20,17,13,.28), 0 36px 64px -8px rgba(20,17,13,.70)"),
@@ -310,9 +307,6 @@ namespace TileStories.DevTools
             V("f13", "b", "Bolder", "item", AllLooks, "camera", None, ("chevron", "bold")),
             V("f13", "c", "Bolder, light face", "item", AllLooks, "camera", None, ("chevron", "bold-light")),
 
-            V("f14", "a", "Capsule (today)", "item", AllLooks, "camera", None, ("topbar", "capsule")),
-            V("f14", "b", "Gradient 90 to 0", "item", AllLooks, "camera", None, ("topbar", "gradient"), ("title@balloons", "medium")),
-            V("f14", "c", "Page band", "item", AllLooks, "camera", None, ("topbar", "page"), ("title@balloons", "medium")),
             V("f14", "d", "Capsule, title medium", "item", AllLooks, "camera", None, ("topbar", "capsule"), ("title@balloons", "medium")),
 
             V("f15", "a", "Today", "guide", AllLooks, "camera", None, ("navbar", "today")),
@@ -330,18 +324,13 @@ namespace TileStories.DevTools
             V("f16", "a", "No comet", "guide", PlayfulLooks, "camera", None, ("comet", "off")),
             V("f16", "b", "Comet on the hand line", "guide", PlayfulLooks, "camera", None, ("comet", "hand")),
 
-            // U-CL A5 (AT-197): the Playful clear nav bar over a picture (ComponentGalleryDemoPages.ClearStudyLook)
             V("f17", "a", "Navy ramp, halo words", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-scrim"), ("ramp", "0.35 0.82 0.94")),
             V("f17", "b", "Frosted pill (0.72 light, 0.94 dark)", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-frost"), ("frost", "0.72 0.94")),
             V("f17", "c", "Always solid", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-solid")),
 
-            // U-CL A5 (AT-199): the media frame's arch (TsMediaFrame.ArchRise) on the App tab's Media page
             V("f18", "a", "Half circle 0.5", "media", AllLooks, "plain", None),
             V("f18", "b", "Flatter 0.32 (--ts-arch-rise)", "media", AllLooks, "plain", new[] { C("", "", "--ts-media-arch-rise-frame", "0.32") }),
 
-            // U-CL A5 P3a option sheets (the token-value defects; DemoPagesGalleryTests.Prints_A5Options): 9 the veil per mode (over the demo
-            // gallery's dock picture; z = no veil, the reference), 15 Premium dark's panel glass over the camera, 16 Premium dark's nav glass
-            // over the camera, 18 Premium's chosen chip over the camera
             V("f19", "z", "No veil (reference)", "gallery", AllLooks, "plain", None),
             V("f19", "a", "Today: light 0.72, dark 0.82", "gallery", AllLooks, "plain", None, ("veil", "on")),
             V("f19", "b", "Dark 0.92, light 0.72", "gallery", AllLooks, "plain", new[] { C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
@@ -373,7 +362,6 @@ namespace TileStories.DevTools
 
         public static Variant Today() => new() { Family = "t", Key = "t", Name = "Today", Page = "", Looks = AllLooks };
 
-        // Phase 1b: the families it adds to, and the strongest of each laid together (F6 D answers «Playful dark buttons too bright»)
         public static readonly string[] BolderFamilies = { "f2", "f7", "f8", "f9" };
         public static readonly string[] StrongestKeys = { "f2e", "f6d", "f7e", "f8e", "f9e" };
 
@@ -460,6 +448,7 @@ namespace TileStories.DevTools
             "item" => ComponentGalleryHarness.Page.DemoItem,
             "guide" => ComponentGalleryHarness.Page.DemoGuide,
             "media" => ComponentGalleryHarness.Page.Media,
+            "full" => ComponentGalleryHarness.Page.TplFull,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

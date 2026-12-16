@@ -44,7 +44,7 @@ namespace TileStories.DevTools
         public static VisualElement Item(Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             var (stage, screen) = Stage(backdrop, "demo-item", study);
-            screen.PageHead.Add(TopBar("The royal procession", true, false, study));
+            screen.PageHead.Add(TopBar("The royal procession", true, false, study, "A print" + Dot + "1662"));
             var body = Content(screen);
             var top = new TsPanel("glass") { name = "demo-item-panel" };
             top.AddToClassList(Block + "__panel");
@@ -127,6 +127,7 @@ namespace TileStories.DevTools
         {
             var (stage, screen) = Stage(backdrop, "demo-settings", study);
             screen.PageHead.Add(TopBar("Settings", true, false, study));
+            if (ComponentGalleryC2Study.On(study)) ComponentGalleryC2Study.Under(screen, stage);
             var panel = new TsPanel("glass") { name = "demo-settings-panel" };
             panel.AddToClassList(Block + "__panel");
             panel.Add(new TsText("Look", "eyebrow"));
@@ -171,21 +172,15 @@ namespace TileStories.DevTools
             return sub;
         }
 
-        private static VisualElement TopBar(string title, bool back, bool down, ComponentGalleryStudy.State study)
+        private static VisualElement TopBar(string title, bool back, bool down, ComponentGalleryStudy.State study, string subtitle = "")
         {
             var bar = new TsTopBar(() => { }, () => { }, () => { }, () => { }) { name = "demo-topbar" };
             bar.SetTitle(title);
             bar.SetEnd(back, down);
             bar.SetDiscs("m");
-            string look = Opt(study, "topbar", "capsule");
-            if (look == "capsule")
-            {
-                bar.OverMedia = study == null || !study.Plain;
-                return bar;
-            }
-            var band = new TsPanelBar(bar, look == "page" ? TsPanelBar.Page : TsPanelBar.Gradient, TsPanelBar.Top) { name = "demo-topband" };
-            band.AddToClassList(Block + "__band");
-            return band;
+            if (ComponentGalleryC2Study.On(study)) return ComponentGalleryC2Study.Dress(bar, study, subtitle);
+            bar.OverMedia = study == null || !study.Plain;
+            return bar;
         }
 
         private static readonly (string words, string icon, string family)[] Groups =
