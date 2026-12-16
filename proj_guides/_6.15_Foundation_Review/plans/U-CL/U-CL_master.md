@@ -368,6 +368,7 @@ After every K round is done, each A-round runs in 3 parts. Its pages are only sh
   - option mock-ups (at most 3, rendered in Unity on the real page, with a recommendation) only where a real choice exists: depth, glass, shadow, borders vs none, minimal vs immersive.
 - **Locking:** once the developer confirms a round, its components are locked. A golden print per component is guarded by a pixel test, so later rounds only validate what is new.
 - **Order:** the first A-round is the area that uses the most shared components (top bar, sub-row, panels, nav bar), so the later rounds have the least left to decide.
+- **Developer decision, 16 Dec: Media goes first.** A5 (gallery) and A4 (item page) run as the first A-rounds, before A1. The rest of the order is unchanged.
 
 ## 6. Developer decisions needed (each with a recommendation)
 **Status (Arq 15 dez 23:30, provisional):** D-1..D-29 run on the recommendation until the developer says otherwise. Every look-moving one (D-4, D-8, D-18, D-19, D-21, D-25, D-28) is shown on its round's ×4 sheet for his OK before that round's commit is final.
