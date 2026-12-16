@@ -23,6 +23,7 @@ namespace TileStories.Services
         private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "caption", pickingMode = PickingMode.Ignore };
         private TsBadge _tag;
         private TsIconButton _control;
+        private VisualElement _fill;
         private string _shape = "rounded", _controlKind = "none";
 
         public TsMediaFrame() : this(null) { }
@@ -52,6 +53,35 @@ namespace TileStories.Services
 
         // The corner: Rounded (the medium radius, it follows Roundness) or Arch (a rounded top over the medium feet)
         [UxmlAttribute] public string Shape { get => _shape; set { _shape = Array.IndexOf(Shapes, value) >= 0 ? value : "rounded"; TsParts.Option(this, Block, "shape", Shapes, _shape); _picture.Motif = _shape == "arch" ? "arch" : "soft"; _picture.OwnRise = _shape == "arch" ? ArchRise : float.NaN; } }
+
+        // Flush (AT-172): the frame fills its own box, square-cornered (a page's picture placed by its client: md-09, md-12, md-23)
+        [UxmlAttribute] public bool Flush { get => ClassListContains(Block + "--flush"); set => EnableInClassList(Block + "--flush", value); }
+
+        // Its fill (AT-172; MD-42): the picture again, blurred and cropped to cover, for the client to lay behind the frame where the
+        // picture does not reach (a picture flatter than 2:1 or taller than its stage); made on first use
+        public VisualElement Fill
+        {
+            get
+            {
+                if (_fill != null) return _fill;
+                _fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };
+                _fill.AddToClassList(Block + "__fill");
+                if (Picture != null) _fill.style.backgroundImage = Picture;
+                return _fill;
+            }
+        }
+
+        // The thumb wear (AT-172; KIT-29): every small picture cropped to fill on the medium radius (s: the small; round: the disc thumb, its
+        // light outline: a point's crop, md-04), on the picture ground unless `ground` is false; its part gives its size
+        public static readonly string[] ThumbRadii = { "m", "s", "round" };
+
+        public static void Thumb(VisualElement picture, string radius = "m", bool ground = true)
+        {
+            picture.AddToClassList("ts-thumb");
+            picture.EnableInClassList("ts-thumb--s", radius == "s");
+            picture.EnableInClassList("ts-thumb--round", radius == "round");
+            picture.EnableInClassList("ts-thumb--ground", ground);
+        }
 
         // Pictures at full strength in dark too (Dim in dark: Off)
         [UxmlAttribute] public bool DimOff { get => ClassListContains(Block + "--dim-off"); set => EnableInClassList(Block + "--dim-off", value); }

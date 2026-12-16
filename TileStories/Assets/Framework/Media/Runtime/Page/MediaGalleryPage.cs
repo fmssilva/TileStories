@@ -151,8 +151,7 @@ namespace TileStories.Media
             Scroll.Add(Grid);
             Soon = new VisualElement { name = "soon" };
             Soon.AddToClassList(Block + "__soon");
-            var piece = new ComingSoonPiece();
-            Soon.Add(piece.Root);
+            Soon.Add(new TsIllustration());
             _soonTitle = new TsText("", "title") { name = "soon-title" };
             _soonLine = new TsText("", "body") { name = "soon-line" };
             Soon.Add(_soonTitle);

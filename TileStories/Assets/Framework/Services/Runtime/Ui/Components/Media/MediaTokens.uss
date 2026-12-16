@@ -1,4 +1,4 @@
-/* The media parts' sizes: the time bar's (TsSegmentBar) lengths on the app.
+/* The media parts' sizes: the time bar's (TsSegmentBar) lengths, the media tile's wide row, on the app; the demo arc's dashes on the arc.
    MD-343, MD-477, MD-561: a 32 pt touch band round the line, >= 12 pt clear under it, the names' row, the knob, the mark;
    fixed at every density. */
 
@@ -8,4 +8,19 @@
     --ts-segbar-names: 24px;
     --ts-segbar-knob: 16px;
     --ts-segbar-mark: 2px;
+    /* the media tile's wide row (md-01: the audio) and its cover */
+    --ts-media-tile-wide-row: 76px;
+    --ts-media-tile-wide-cover: 64px;
+    /* the compare frame's handle line (TsCompare, md-07) */
+    --ts-compare-line: 2px;
+}
+
+/* the frame's fill (TsMediaFrame.Fill, MD-42): the picture's own blur behind it */
+.ts-media__fill { filter: blur(24px); }
+
+/* the demo ring's dashed turn arc over a 3D tile (TsDemoArc, MD-156): its line, dash and gap, the plain numbers (pt) it reads */
+.ts-demo-arc {
+    --ts-demo-arc-line: 3;
+    --ts-demo-arc-dash: 7;
+    --ts-demo-arc-gap: 6;
 }

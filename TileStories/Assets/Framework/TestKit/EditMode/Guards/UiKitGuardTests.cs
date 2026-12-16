@@ -28,11 +28,11 @@ namespace TileStories.Editor.Tests
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 10,
             // - the page parts' own token sheet (U-MD6b-1: the Item bar, the Chevron, the Point marker, the empty state)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 12,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss"] = 18,
             // - the media parts' own token sheet (MD-343: the time bar's touch band, clear gap, names, knob, mark)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 5,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/MediaTokens.uss"] = 9,
             // - the Timeline's own token sheet (MD-06, md-11: the events' dot, ring and cell, the lanes' ring column, the now line)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 8,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TimelineTokens.uss"] = 7, // K7: the event dot went to the theme (--ts-dot-event)
             // - the dock's own token sheet (MD-264, 266: the grab zone, the handle's height, the progress edge; MD-650: the 6 pt gap under the grab zone)
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
@@ -70,8 +70,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // A8
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // A8
             // - the media page's own token sheet (M15): its px are token definitions; A5 moves the blur and the offset to tokens
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 34, // U-CL K5: --md-dot, --md-wall-dot* went to the kit
-            ["Assets/Framework/Media/Runtime/Page/MediaTileMotion.cs"] = 1, // K7 (M13)
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 24, // U-CL K5: --md-dot, --md-wall-dot* went to the kit; K7: the tile, compare, fill and illustration sizes
             ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // A4
             ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // A4 (GG4: a local painter)
             ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // A4

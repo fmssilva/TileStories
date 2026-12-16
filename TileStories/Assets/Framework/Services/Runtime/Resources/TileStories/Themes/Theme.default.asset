@@ -1377,6 +1377,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: AT-163 the wall dot's light ring (TsStatusDot wall; was --md-wall-dot-ring)
+    - name: --ts-dot-event
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: AT-174 a timeline point's accent dot (TsStatusDot event; was --ts-timeline-dot)
     - name: --ts-bubble-max-width
       value:
         value: 85

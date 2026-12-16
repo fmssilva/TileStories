@@ -57,7 +57,7 @@
     margin-left: var(--ts-space-2);
 }
 
-.md-gallery__column > .md-tile {
+.md-gallery__column > .ts-media-tile {
     flex-grow: 0;
     flex-basis: auto;
 }
@@ -87,7 +87,7 @@
     margin-top: 0;
 }
 
-.md-gallery--dock .md-gallery__row > .md-tile--big {
+.md-gallery--dock .md-gallery__row > .ts-media-tile--big {
     flex-grow: 2;
     flex-basis: var(--ts-space-2);
 }

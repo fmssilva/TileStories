@@ -102,7 +102,7 @@ namespace TileStories.Guide
             if (line) _caption.AddManipulator(_lineTap);
             if (!line)
             {
-                Back = new TsIconButton("back10", "glass", "s", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS)) { name = BackName, tooltip = AppWords.Get("dock_back10") };
+                Back = TsTransport.Key("back10", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
                 _row.Add(Back);
                 Capsule = new GuideCapsule(AvatarBadgeRule.M) { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
                 Capsule.clicked += TogglePause;
@@ -112,24 +112,18 @@ namespace TileStories.Guide
             if (!line)
             {
                 // - WP-124: the pause and a tap on the capsule are the same
-                Pause = new TsIconButton("pause", "main", "l", TogglePause) { name = PauseName };
+                Pause = TsTransport.Key("pause", TogglePause, name: PauseName);
                 Pause.AddToClassList(Block + "__pause");
                 _row.Add(Pause);
             }
             if (MiniRule.StopButtonShown(controls, true))
             {
-                Stop = new TsIconButton("stop", "glass", "s", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo))) { name = StopName, tooltip = AppWords.Get("guide_stop_ask") };
+                Stop = TsTransport.Key("stop", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
                 _row.Add(Stop);
             }
             _row.Add(Up);
         }
 
-        private void TogglePause()
-        {
-            var runner = _host()?.Runner;
-            if (runner == null) return;
-            if (runner.Phase == TourPhase.Paused) runner.Resume();
-            else runner.Pause();
-        }
+        private void TogglePause() => _host()?.Runner?.TogglePause();
     }
 }

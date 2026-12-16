@@ -11,11 +11,6 @@
     border-radius: var(--ts-radius-m);
 }
 
-/* a Media tile of a 3D or 360 on the card keeps Media's beige stage over this ground (MD-679: this sheet sits deeper than MediaTile.uss) */
-.card-image.md-tile--stage {
-    background-color: var(--ts-media-stage);
-}
-
 .card-image__picture {
     position: absolute;
     left: 0;
@@ -575,74 +570,16 @@
     white-space: normal;
 }
 
-/* ---- before_after: After fills the frame, Before over it cut at the handle ---- */
-
-.card-before-after__frame {
-    height: var(--ts-media-height);
-    overflow: hidden;
-    border-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-}
+/* ---- before_after (TsCompare): each CardImage fills its holder of the kit's compare frame ---- */
 
 .card-before-after__after,
 .card-before-after__before {
     position: absolute;
     left: 0;
     top: 0;
+    right: 0;
     bottom: 0;
     border-radius: 0;
-}
-
-.card-before-after__after {
-    right: 0;
-}
-
-.card-before-after__clip {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    overflow: hidden;
-}
-
-.card-before-after__handle {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: var(--ts-slider-line);
-    translate: -50% 0;
-    background-color: var(--ts-ink);
-    align-items: center;
-    justify-content: center;
-}
-
-.card-before-after__knob {
-    width: var(--ts-touch-target);
-    height: var(--ts-touch-target);
-    flex-shrink: 0;
-    border-radius: var(--ts-pill-radius);
-    border-width: var(--ts-slider-line);
-    border-color: var(--ts-ink);
-    background-color: var(--ts-surface);
-}
-
-.card-before-after__label {
-    position: absolute;
-    top: var(--ts-space-2);
-    padding: var(--ts-space-1) var(--ts-space-2);
-    border-radius: var(--ts-radius-s);
-    background-color: var(--ts-surface);
-    color: var(--ts-ink);
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-}
-
-.card-before-after__label--before {
-    left: var(--ts-space-2);
-}
-
-.card-before-after__label--after {
-    right: var(--ts-space-2);
 }
 
 /* ---- zoom_image: the picture's size and place come from ZoomPanRule ---- */

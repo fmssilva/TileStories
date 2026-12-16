@@ -3,8 +3,7 @@
    ring column, ring, rail, the now lane's room for its line, and the dashed now line's height on the scroll viewport. */
 
 .ts-app {
-    /* events: the 12 pt dot, the 16 pt Now ring, the 160 pt narrowest cell of the swipe strip, the 2 pt line between dots */
-    --ts-timeline-dot: 12px;
+    /* events: the 16 pt Now ring (the 12 pt dot: the theme's --ts-dot-event), the 160 pt narrowest cell of the swipe strip, the 2 pt line between dots */
     --ts-timeline-now: 16px;
     --ts-timeline-cell: 160px;
     --ts-timeline-rail: 2px;

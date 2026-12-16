@@ -16,9 +16,7 @@ namespace TileStories.Media
     // free = its cover), a 3D or 360 turns slowly while any of it is in view (Turn; paused off screen), Reduce Motion = Still.
     public sealed class MediaTileMotion
     {
-        public const string ArcClass = "md-tile__arc";
         private const long TickMs = 33;
-        private static readonly CustomStyleProperty<Color> ArcColour = new("--ts-on-scrim");
 
         public MediaTileView Tile { get; }
         public MediaTileMotionRule.Motion Motion { get; }
@@ -31,7 +29,7 @@ namespace TileStories.Media
         public TurntableState Turntable { get; private set; }
         public PanoramaViewState Panorama { get; private set; }
         public TsDemoRing Ring { get; }
-        public VisualElement Arc { get; }
+        public TsDemoArc Arc { get; }
         public ICardPreviewSlot Slot { get; }
         public VideoTrack Loop { get; }
         // A test holds the clock (prints at 0 / 1.5 / 3 s): ticks change nothing
@@ -47,7 +45,6 @@ namespace TileStories.Media
         private readonly (float From, float To) _span;
         private IVisualElementScheduledItem _tick;
         private float _loopAt;
-        private Color _arcColour = Color.white;
         private bool _stopped;
 
         // `key`: the preview slot's (unique per tile); `playing`: the tag's words; `revealed`: the sheet shows the blocks now
@@ -85,10 +82,7 @@ namespace TileStories.Media
             {
                 if (Kind == MediaRecordKinds.Model)
                 {
-                    Arc = new VisualElement { name = "arc", pickingMode = PickingMode.Ignore };
-                    Arc.AddToClassList(ArcClass);
-                    Arc.generateVisualContent += PaintArc;
-                    Arc.RegisterCallback<CustomStyleResolvedEvent>(_ => { if (Arc.customStyle.TryGetValue(ArcColour, out var c)) _arcColour = c; });
+                    Arc = new TsDemoArc();
                     tile.Root.Insert(tile.Root.IndexOf(tile.Live) + 1, Arc);
                 }
                 Ring = new TsDemoRing();
@@ -242,9 +236,7 @@ namespace TileStories.Media
 
         private void ShowRing(float ring, float arc)
         {
-            if (Arc == null) return;
-            Arc.style.opacity = arc;
-            Arc.style.display = arc > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            Arc?.Show(arc);
         }
 
         // The tile against its scroll's view: any of it seen, all of it seen (no scroll: both); the sheet hiding the blocks: neither (also out of sight under a page over them: the one video player goes to the page's tile)
@@ -257,27 +249,6 @@ namespace TileStories.Media
             var tile = Tile.Root.worldBound;
             if (view.width <= 0f || view.height <= 0f) return (false, false);
             return (tile.Overlaps(view), view.Contains(tile.min) && view.Contains(tile.max - Vector2.one));
-        }
-
-        // The dashed arc over the model while the ring turns it: a third of a circle round the tile's middle, its dashes in --ts-on-scrim
-        private void PaintArc(MeshGenerationContext mgc)
-        {
-            var r = Arc.contentRect;
-            if (r.width < 1f || r.height < 1f) return;
-            var p = mgc.painter2D;
-            p.strokeColor = _arcColour;
-            p.lineWidth = 3f;
-            p.lineCap = LineCap.Round;
-            var centre = new Vector2(r.width * 0.5f, r.height * 0.62f);
-            float radius = r.height * 0.5f;
-            const float from = 205f, to = 335f, dash = 7f, gap = 6f;
-            float step = (dash + gap) / radius * Mathf.Rad2Deg, length = dash / radius * Mathf.Rad2Deg;
-            for (float a = from; a < to; a += step)
-            {
-                p.BeginPath();
-                p.Arc(centre, radius, Angle.Degrees(a), Angle.Degrees(Mathf.Min(a + length, to)));
-                p.Stroke();
-            }
         }
     }
 }

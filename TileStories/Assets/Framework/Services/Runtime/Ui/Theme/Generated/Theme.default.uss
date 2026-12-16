@@ -1169,6 +1169,8 @@
     --ts-dot-wall-s: 15px;
     /* AT-163 the wall dot's light ring (TsStatusDot wall; was --md-wall-dot-ring) */
     --ts-dot-wall-ring: 2px;
+    /* AT-174 a timeline point's accent dot (TsStatusDot event; was --ts-timeline-dot) */
+    --ts-dot-event: 12px;
     --ts-bubble-max-width: 85%;
     --ts-thumb-size: 64px;
     --ts-bar-height: 44px;

@@ -26,15 +26,9 @@
     background-color: var(--ts-clear);
 }
 .ts-mini__pic {
-    flex-shrink: 0;
     width: var(--ts-chrome-disc);
     height: var(--ts-chrome-disc);
     margin-right: var(--ts-space-2);
-    background-size: cover;
-    border-top-left-radius: var(--ts-radius-s);
-    border-top-right-radius: var(--ts-radius-s);
-    border-bottom-left-radius: var(--ts-radius-s);
-    border-bottom-right-radius: var(--ts-radius-s);
 }
 .ts-mini__words { flex-grow: 1; flex-shrink: 1; flex-direction: column; align-items: flex-start; }
 .ts-mini__title { color: var(--ts-ink); padding: 0; margin: 0; }
@@ -44,7 +38,7 @@
 /* row 1's foot: a face's line under the row (a Media item's time bar, its chapter marks) */
 .ts-mini__foot { padding: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); }
 /* the cover's kind mark (a Media item: headphones for an audio, play for a video) on the picture's corner */
-.ts-mini__pic { justify-content: flex-end; align-items: flex-start; background-color: var(--ts-surface-2); }
+.ts-mini__pic { justify-content: flex-end; align-items: flex-start; }
 .ts-mini__mark { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-glass-panel); color: var(--ts-ink); }
 .ts-mini__caption {
     color: var(--ts-ink);
@@ -61,7 +55,7 @@
     align-items: center;
     padding: var(--ts-space-1);
 }
-.ts-mini__pop-pic { width: var(--ts-touch-target); height: var(--ts-touch-target); margin-right: var(--ts-space-2); background-size: cover; border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.ts-mini__pop-pic { width: var(--ts-touch-target); height: var(--ts-touch-target); margin-right: var(--ts-space-2); }
 .ts-mini__pop-words { flex-direction: column; align-items: flex-start; margin-right: var(--ts-space-2); }
 .ts-mini__pop-eyebrow { color: var(--ts-ink-2); padding: 0; margin: 0; }
 .ts-mini__pop-title { color: var(--ts-ink); padding: 0; margin: 0; }
@@ -89,3 +83,6 @@
     margin: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2);
 }
 .ts-mini--pop-media .ts-mini__pop-title { white-space: normal; }
+
+/* The transport row (TsTransport, AT-173): its keys spread across one line (the guide's options sheet) */
+.ts-transport { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--ts-space-2); }

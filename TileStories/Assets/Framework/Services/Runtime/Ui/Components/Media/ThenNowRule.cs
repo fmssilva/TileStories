@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace TileStories.Media
+namespace TileStories.Services
 {
-    // Then and now's one slider (MD-110, 581), pure: the handle's place and what the Fade shows.
+    // Then and now's one slider (MD-110, 581; TsCompare, AT-171), pure: the handle's place and what the Fade shows.
     // Position 0..1 = how much of "then" shows: Slide cuts the then picture at the handle (then on the left of it), Fade lays then over now
     // at that opacity. A press or a drag at x in a frame `width` wide puts the handle there; a frame with no width keeps it. The item page's
     // then and now and the card's before/after block both read it (one mechanism).

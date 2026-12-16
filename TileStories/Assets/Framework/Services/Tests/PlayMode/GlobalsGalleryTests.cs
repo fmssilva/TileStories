@@ -138,5 +138,18 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.Avatar, ComponentGalleryHarness.Page.Fields }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K5] " + written);
         }
+
+        // U-CL K7: every page that shows a media part (tile, compare, frame, thumbs, transport, time bar, stops, empty state), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K7Pages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Media, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Marks,
+                ComponentGalleryHarness.Page.Timeline, ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists,
+                ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.PageMarks,
+                ComponentGalleryHarness.Page.CameraOff, ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.DemoGallery,
+                ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K7] " + written);
+        }
     }
 }

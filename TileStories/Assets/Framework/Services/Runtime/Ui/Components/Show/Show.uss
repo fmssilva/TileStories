@@ -56,3 +56,13 @@
     border-color: var(--ts-chrome-glass-hero);
     background-color: var(--ts-on-scrim);
 }
+
+/* The Demo hand's turn arc (TsDemoArc, MD-156): it covers its holder (a 3D tile); its dashes are painted from --ts-demo-arc-* */
+.ts-demo-arc {
+    --ts-demo-arc-ink: var(--ts-on-scrim);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}

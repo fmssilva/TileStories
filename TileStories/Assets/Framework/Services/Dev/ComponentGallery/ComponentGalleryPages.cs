@@ -556,6 +556,15 @@ namespace TileStories.DevTools
                 new TsText("On a medium: its tag and its one control", "caption"),
                 new TsMediaFrame(backdrop) { Tag = "Video \u00b7 0:55", Control = "play" },
                 new TsMediaFrame(backdrop) { Tag = "360\u00b0", Control = "expand" },
+                new TsText("Media tile", "title"),
+                new TsText("A grid's tile: big with its Full disc, a video's Play, a mark; the card's (Size s) with its kind chip", "caption"), MediaTiles(backdrop),
+                new TsText("The audio's wide row", "caption"), El("cg-row", MediaTile(backdrop, "wide", t => t.Gallery(false, false, false, "Audio · 2:10", "The bells of the chapel"))),
+                new TsText("Compare", "title"),
+                new TsText("Then over now, cut at the handle; a press or a drag moves it", "caption"), Compare(backdrop),
+                new TsText("Transport", "title"),
+                new TsText("Its keys: back 10, previous, pause, next, forward 10, stop (the dock's size)", "caption"), Transport(),
+                new TsText("Stops and points", "title"),
+                new TsText("A stop at rest, chosen, a moment's; a timeline point and the Now point", "caption"), Stops(),
                 new TsText("Picture link", "title"),
                 new TsText("A link to a media item inside words: its picture, its kind, its name", "caption"),
                 new TsPictureLink(backdrop, "3D", "The palace in 3D"),
@@ -565,6 +574,54 @@ namespace TileStories.DevTools
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif, with the hero scrim", "caption"), look));
             return page;
+        }
+
+        private static VisualElement MediaTile(Texture2D backdrop, string shape, System.Action<TsMediaTile> form, string size = "m")
+        {
+            var tile = new TsMediaTile { Shape = shape, Size = size };
+            tile.SetPicture(backdrop);
+            form?.Invoke(tile);
+            if (shape != "wide") tile.style.height = 120;
+            return tile;
+        }
+
+        private static VisualElement MediaTiles(Texture2D backdrop)
+        {
+            var row = El("cg-row");
+            row.Add(MediaTile(backdrop, "big", t => { t.ShowTag("Playing"); t.Gallery(false, true, true); }));
+            row.Add(MediaTile(backdrop, "square", t => { t.ShowChip("0:55", "play"); t.Gallery(true, false, false); }));
+            row.Add(MediaTile(backdrop, "square", t => { t.Mark = true; t.ShowChip("360", "compass"); t.Stage = true; }));
+            row.Add(MediaTile(backdrop, "square", t => t.ShowChip("3", "animate"), "s"));
+            foreach (var t in row.Children()) t.style.marginRight = 8;
+            return row;
+        }
+
+        private static VisualElement Compare(Texture2D backdrop)
+        {
+            var compare = new TsCompare { Framed = true };
+            compare.SetPictures(backdrop, null);
+            compare.SetTags("1750", "Today");
+            compare.Use(ThenNowRule.Slide, 0.4f);
+            return compare;
+        }
+
+        private static VisualElement Transport()
+        {
+            var row = TsTransport.Row("cg-transport");
+            foreach (string key in new[] { "back10", "prev", "pause", "next", "fwd10", "stop" }) row.Add(TsTransport.Key(key, null));
+            return row;
+        }
+
+        private static VisualElement Stops()
+        {
+            var row = El("cg-row");
+            row.Add(new TsStatusDot("stop"));
+            row.Add(new TsStatusDot("stop") { On = true });
+            row.Add(new TsStatusDot("stop") { Moment = true });
+            row.Add(new TsStatusDot("event"));
+            row.Add(new TsStatusDot("event") { On = true });
+            foreach (var d in row.Children()) d.style.marginRight = 16;
+            return row;
         }
 
         private static VisualElement Nav(Texture2D backdrop)

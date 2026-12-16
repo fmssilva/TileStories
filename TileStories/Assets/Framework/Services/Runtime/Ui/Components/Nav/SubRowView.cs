@@ -222,9 +222,8 @@ namespace TileStories.Services
         private static void Dot(VisualElement stop, string words)
         {
             var cell = Part("dot-cell");
-            var dot = Part("dot");
-            dot.Add(new TsHalo { Soft = true });
-            dot.Add(new TsRing());
+            var dot = new TsStatusDot("stop") { name = "dot" };
+            dot.AddToClassList(Block + "__dot");
             cell.Add(dot);
             stop.Add(cell);
             var label = new TsText(words, "caption") { UnityBox = true, pickingMode = PickingMode.Ignore };
@@ -387,6 +386,8 @@ namespace TileStories.Services
             {
                 On(_periodDots[i], i == _chosenDot);
                 _periodDots[i].EnableInClassList(Block + "__stop--moment", i == _momentDot);
+                var dot = _periodDots[i].Q<TsStatusDot>();
+                if (dot != null) dot.Moment = i == _momentDot;
             }
         }
 
@@ -394,6 +395,8 @@ namespace TileStories.Services
         private static void On(VisualElement stop, bool on)
         {
             stop.EnableInClassList(Block + "__stop--on", on);
+            var dot = stop.Q<TsStatusDot>();
+            if (dot != null) dot.On = on;
             var words = stop.Q<TsText>(className: Block + "__stop-words");
             if (words != null) words.Weight = on ? "bold" : "role";
         }

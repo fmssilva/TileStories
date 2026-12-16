@@ -91,7 +91,7 @@ namespace TileStories.Card
                 ShowBar(slot);
                 return;
             }
-            var frames = slot.Query(className: "card-image").ToList();
+            var frames = CardImage.FramesIn(slot);
             if (frames.Count == 0) { ShowBar(slot); return; }
             var frame = frames[Mathf.Clamp(mark.Item, 0, frames.Count - 1)];
             if (mark.Kind == Kind.Picture) { ShowPicture(frame); return; }

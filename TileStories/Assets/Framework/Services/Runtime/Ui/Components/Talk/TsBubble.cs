@@ -46,6 +46,7 @@ namespace TileStories.Services
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
             _picture.AddToClassList(Block + "__picture");
+            TsMediaFrame.Thumb(_picture, "s", false);
             _picture.style.display = DisplayStyle.None;
             _in.Add(_sign);
             _words.AddToClassList(Block + "__text");

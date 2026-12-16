@@ -207,3 +207,12 @@
 .ts-screen__foot { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
 /* the page scroller (TsScroll): Centre keeps short content in the middle of the view */
 .ts-scroll--centre .unity-scroll-view__content-container { justify-content: center; }
+
+/* ----- The empty state's illustration (TsIllustration, AT-175; md-17): the azulejo grid on its glass plate, the hole in the wall's
+   gold, the missing tile flying in from the top right and landed in the hole ----- */
+.ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-glass-tab); }
+.ts-illustration__grid { width: var(--ts-illustration-grid); flex-direction: row; flex-wrap: wrap; }
+.ts-illustration__tile, .ts-illustration__hole { width: var(--ts-illustration-tile); height: var(--ts-illustration-tile); margin: var(--ts-illustration-gap) 0 0 var(--ts-illustration-gap); }
+.ts-illustration__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
+.ts-illustration__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
+.ts-illustration__flying { position: absolute; left: var(--ts-illustration-hole-at); top: var(--ts-illustration-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }

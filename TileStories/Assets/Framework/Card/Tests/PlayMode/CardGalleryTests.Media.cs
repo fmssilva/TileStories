@@ -317,8 +317,8 @@ namespace TileStories.Tests
             Rect frame = slider.Frame.worldBound;
             Assert.AreEqual(0.5f, slider.Position, 1e-4f, "Start At unset: half and half");
             Assert.AreEqual(frame.width * 0.5f, slider.BeforeClip.worldBound.width, 1f, "Before shows left of the handle");
-            Assert.AreEqual("Before", slider.BeforeLabel.text);
-            Assert.AreEqual("After", slider.AfterLabel.text);
+            Assert.AreEqual("Before", slider.BeforeLabel.Words);
+            Assert.AreEqual("After", slider.AfterLabel.Words);
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(slider.Knob.worldBound.width, slider.Knob.worldBound.height), "the knob >= 44");
             yield return PixelAt(slider.Frame, new Vector2(frame.xMin + frame.width * 0.25f, frame.center.y + 20f), c => AssertColour(PictureColour("before.png"), c, "left of the handle: Before"));
             yield return PixelAt(slider.Frame, new Vector2(frame.xMin + frame.width * 0.75f, frame.center.y + 20f), c => AssertColour(PictureColour("after.png"), c, "right of the handle: After"));
@@ -336,12 +336,34 @@ namespace TileStories.Tests
 
             yield return ShowBlock("before_after_slider_labels", v => slider = (BeforeAfterBlockView)v);
             Assert.AreEqual(0.3f, slider.Position, 1e-4f, "Start At");
-            Assert.AreEqual("1740, before the earthquake", slider.BeforeLabel.text, "the block's own words");
-            Assert.AreEqual("Today", slider.AfterLabel.text);
+            Assert.AreEqual("1740, before the earthquake", slider.BeforeLabel.Words, "the block's own words");
+            Assert.AreEqual("Today", slider.AfterLabel.Words);
 
             yield return ShowBlock("before_after_slider_missing", v => slider = (BeforeAfterBlockView)v);
             Assert.IsNull(slider.After.Texture, "a missing After file: the unavailable frame, no exception");
             Assert.IsNotNull(slider.Before.Texture);
+        }
+
+        // U-CL K7: the before_after block with its own words, 4 looks (the compare's before / after sheet)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K7BeforeAfter()
+        {
+            try
+            {
+                foreach (var (theme, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(theme);
+                    ThemeController.SetMode(mode);
+                    yield return ShowBlock("before_after_slider_labels", _ => { });
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return Render("k7_before_after_" + theme + "_" + mode);
+                }
+            }
+            finally
+            {
+                ThemeController.SetTheme("");
+                ThemeController.SetMode("");
+            }
         }
 
         [UnityTest]

@@ -265,14 +265,9 @@
 /* (its line: a TsDivider track) */
 .ts-subrow__dot-cell { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); align-items: center; justify-content: center; }
 .ts-subrow__stop { align-items: center; margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
-.ts-subrow__dot { width: var(--ts-subrow-kind-disc-h); height: var(--ts-subrow-kind-disc-h); border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
 .ts-subrow__stop-line { flex-direction: row; align-items: center; margin-top: var(--ts-space-1); }
 .ts-subrow__stop-words { margin: 0; padding: 0; color: var(--ts-ink); }
-.ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
-.ts-subrow__dot > .ts-halo { display: none; }
-.ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot > .ts-halo { display: flex; }
 .ts-subrow__stop--on > .ts-subrow__stop-line > .ts-subrow__stop-words { color: var(--ts-accent-text); }
-.ts-subrow__stop--moment > .ts-subrow__dot-cell > .ts-subrow__dot > .ts-ring { display: flex; color: var(--ts-wall-mark); }
 .ts-subrow__inner { margin-top: var(--ts-space-3); padding: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); background-color: var(--ts-surface); }
 .ts-subrow__inner-rule { position: absolute; left: var(--ts-radius-l); right: var(--ts-radius-l); top: 0; height: var(--ts-chosen-border); background-color: var(--ts-accent-ring); }
 .ts-subrow__inner-title { margin: 0; padding: 0; color: var(--ts-accent-text); }

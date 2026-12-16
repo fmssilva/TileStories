@@ -538,6 +538,7 @@ namespace TileStories.Media
             card.AddToClassList(Block + "__invite");
             var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__invite-thumb");
+            TsMediaFrame.Thumb(thumb, "m", false);
             if (picture != null) thumb.style.backgroundImage = picture;
             else thumb.style.display = DisplayStyle.None;
             card.Add(thumb);
@@ -555,6 +556,7 @@ namespace TileStories.Media
         {
             var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__thumb");
+            TsMediaFrame.Thumb(thumb, "round");
             if (picture == null || box.width <= 0f || box.height <= 0f) return thumb;
             thumb.style.backgroundImage = picture;
             thumb.style.backgroundSize = new BackgroundSize(Length.Percent(100f / box.width), Length.Percent(100f / box.height));

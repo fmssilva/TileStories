@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(row.PeriodKeys[0].ClassListContains("ts-subrow__key--on"));
             Assert.IsTrue(row.PeriodDots[1].ClassListContains("ts-subrow__stop--on"), "the chosen dot");
             Assert.IsTrue(row.PeriodDots[2].ClassListContains("ts-subrow__stop--moment"), "the moment");
-            Assert.IsNotNull(row.PeriodDots[2].Q(className: "ts-subrow__dot").Q<TsRing>(), "the moment's gold ring");
+            Assert.IsNotNull(row.PeriodDots[2].Q<TsStatusDot>().Q<TsRing>(), "the moment's gold ring");
         }
 
         [Test]

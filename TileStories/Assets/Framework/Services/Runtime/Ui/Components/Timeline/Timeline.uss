@@ -137,11 +137,7 @@
 }
 
 .ts-timeline__dot {
-    width: var(--ts-timeline-dot);
-    height: var(--ts-timeline-dot);
     flex-shrink: 0;
-    border-radius: var(--ts-timeline-dot);
-    background-color: var(--ts-accent);
 }
 
 /* (the rails: TsDivider rail, down; across on the horizontal track) */
@@ -171,15 +167,7 @@
     padding: 0;
 }
 
-/* the Now point: a larger hollow ring and its word as the headline of that point */
-.ts-timeline__event--now .ts-timeline__dot {
-    width: var(--ts-timeline-now);
-    height: var(--ts-timeline-now);
-    border-radius: var(--ts-timeline-now);
-    border-width: var(--ts-timeline-rail);
-    border-color: var(--ts-accent);
-    background-color: var(--ts-surface);
-}
+/* (the Now point: TsStatusDot event, On: a larger hollow ring; its word the headline of that point) */
 
 .ts-timeline__track-content {
     flex-direction: row;

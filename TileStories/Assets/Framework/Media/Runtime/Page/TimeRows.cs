@@ -72,8 +72,9 @@ namespace TileStories.Media
                 }
                 else
                 {
-                    var disc = new TsIconButton(key.Icon, key.Main ? "main" : "glass", key.Main ? "l" : "m", () => tapped?.Invoke(id))
-                        { name = "key-" + id, tooltip = AppWords.Get("md_key_" + id) };
+                    var disc = TsTransport.Key(key.Icon, () => tapped?.Invoke(id), "m");
+                    disc.name = "key-" + id;
+                    disc.tooltip = AppWords.Get("md_key_" + id);
                     button = disc;
                 }
                 button.AddToClassList(MediaItemPage.Block + "__key");

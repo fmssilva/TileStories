@@ -26,6 +26,7 @@ namespace TileStories.Services
             TsParts.AddFrameAndRing(this);
             TsSurface.Wear(this, "card");
             _pic.AddToClassList(Block + "__pic");
+            TsMediaFrame.Thumb(_pic);
             Add(_pic);
             var text = new VisualElement { name = "text", pickingMode = PickingMode.Ignore };
             text.AddToClassList(Block + "__text");

@@ -409,7 +409,8 @@ namespace TileStories.Card
 
         private VisualElement Picture(string placeId, string blockKey, int index)
         {
-            var frames = Slot(placeId, blockKey)?.Query(className: "card-image").ToList();
+            var slot = Slot(placeId, blockKey);
+            var frames = slot != null ? CardImage.FramesIn(slot) : null;
             return frames != null && index < frames.Count ? frames[index] : null;
         }
 
@@ -417,7 +418,7 @@ namespace TileStories.Card
         private int PictureCount(POIData place, string blockKey)
         {
             var slot = Slot(place.id, blockKey);
-            if (slot != null) return slot.Query(className: "card-image").ToList().Count;
+            if (slot != null) return CardImage.FramesIn(slot).Count;
             return BlockMediaRule.Images(place.card?.blocks?.FirstOrDefault(b => b != null && b.key == blockKey)).Count;
         }
 

@@ -1,20 +1,20 @@
+// The empty state's picture: the azulejo grid with its flying missing tile.
 using UnityEngine;
 using UnityEngine.UIElements;
-using TileStories.Services;
 
-namespace TileStories.Media
+namespace TileStories.Services
 {
-    // Coming soon's picture (md-17; MD-489, V1): a 3 x 3 grid of azulejos with its middle tile missing (a dashed gold outline) and the
-    // missing tile flying in from the top right -- it lands for its flight (--ts-duration-blink) every LoopS and lifts away again;
-    // under Reduce motion it stays where it waits. Each tile is drawn (quarter circles at its corners, a dot in its middle, in the
-    // accent) so it reads in every look.
-    // Plain C#: the page adds Root.
-    public sealed class ComingSoonPiece
+    // The empty state's illustration (AT-175; md-17, MD-489, V1), for TsEmptyState's slot: a 3 x 3 grid of azulejos on a glass plate,
+    // its middle tile missing (the wall's gold outline) and the missing tile flying in from the top right -- it lands for its flight
+    // (--ts-duration-blink) every LoopS and lifts away again; Reduce motion: it stays where it waits. Each tile is drawn (quarter
+    // circles at its corners, a dot in its middle, in the accent) so it reads in every look. Its host ticks it (Tick). Page.uss.
+    public sealed class TsIllustration : VisualElement
     {
-        public const string Block = "md-soon";
+        public const string Block = "ts-illustration";
         public const float LoopS = 6f;
+        // The tile's drawing: its line, its corner arcs' radius and its dot's radius, shares of its width
+        public const float Line = 0.06f, Corner = 0.32f, Dot = 0.09f;
 
-        public VisualElement Root { get; }
         public VisualElement Grid { get; }
         public VisualElement Hole { get; }
         public VisualElement Flying { get; }
@@ -22,10 +22,11 @@ namespace TileStories.Media
 
         private float _t;
 
-        public ComingSoonPiece()
+        public TsIllustration()
         {
-            Root = new VisualElement { name = "md-soon", pickingMode = PickingMode.Ignore };
-            Root.AddToClassList(Block);
+            name = Block;
+            pickingMode = PickingMode.Ignore;
+            AddToClassList(Block);
             Grid = new VisualElement { name = "grid", pickingMode = PickingMode.Ignore };
             Grid.AddToClassList(Block + "__grid");
             for (int i = 0; i < 9; i++)
@@ -39,10 +40,10 @@ namespace TileStories.Media
                 }
                 Grid.Add(Tile("tile-" + i));
             }
-            Root.Add(Grid);
+            Add(Grid);
             Flying = Tile("flying");
             Flying.AddToClassList(Block + "__flying");
-            Root.Add(Flying);
+            Add(Flying);
         }
 
         // The loop's clock (seconds since the last call); Reduce motion: still
@@ -83,8 +84,8 @@ namespace TileStories.Media
             var p = ctx.painter2D;
             p.strokeColor = e.resolvedStyle.color;
             p.fillColor = e.resolvedStyle.color;
-            p.lineWidth = w * 0.06f;
-            float r = w * 0.32f;
+            p.lineWidth = w * Line;
+            float r = w * Corner;
             var corners = new[] { new Vector2(0f, 0f), new Vector2(w, 0f), new Vector2(w, h), new Vector2(0f, h) };
             float[] from = { 0f, 90f, 180f, 270f };
             for (int i = 0; i < 4; i++)
@@ -94,7 +95,7 @@ namespace TileStories.Media
                 p.Stroke();
             }
             p.BeginPath();
-            p.Arc(new Vector2(w / 2f, h / 2f), w * 0.09f, Angle.Degrees(0f), Angle.Degrees(360f));
+            p.Arc(new Vector2(w / 2f, h / 2f), w * Dot, Angle.Degrees(0f), Angle.Degrees(360f));
             p.Fill();
         }
     }

@@ -214,4 +214,4 @@
 .ts-bubble--note .ts-bubble__sign { display: none; }
 .ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }
-.ts-bubble__picture { width: var(--ts-space-6); height: var(--ts-space-6); margin-left: var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); -unity-background-scale-mode: scale-and-crop; flex-shrink: 0; }
+.ts-bubble__picture { width: var(--ts-space-6); height: var(--ts-space-6); margin-left: var(--ts-space-2); }

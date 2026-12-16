@@ -37,7 +37,8 @@ namespace TileStories.Services
 
         public sealed class Event
         {
-            public VisualElement Box, Dot, Rail, Body;
+            public VisualElement Box, Rail, Body;
+            public TsStatusDot Dot;
             public TsText Date, Title;
             public bool IsNow;
         }
@@ -370,6 +371,7 @@ namespace TileStories.Services
             else e = NewEvent();
             e.IsNow = isNow;
             e.Box.EnableInClassList(Block + "__event--now", isNow);
+            e.Dot.On = isNow;
             e.Date.Role = isNow ? "heading" : "caption";
             e.Date.text = date ?? "";
             e.Title.text = title ?? "";
@@ -401,7 +403,7 @@ namespace TileStories.Services
         {
             var e = new Event
             {
-                Box = new VisualElement(), Dot = new VisualElement(), Rail = new TsDivider(TsDivider.Rail, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
+                Box = new VisualElement(), Dot = new TsStatusDot("event"), Rail = new TsDivider(TsDivider.Rail, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
                 Title = new TsText("", "label") { UnityBox = true },
             };
             e.Box.AddToClassList(Block + "__event");

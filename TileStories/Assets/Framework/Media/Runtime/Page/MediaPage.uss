@@ -22,23 +22,10 @@
 
 /* the picture: its frame by ItemFrameRule, its own blur filling round it, the points over it (markers centred on their boxes) */
 .md-picture { overflow: hidden; }
-.md-picture__fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-picture__frame { position: absolute; }
-.md-picture__frame > .ts-media__frame { height: 100%; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .md-picture__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-picture__marker { position: absolute; translate: -50% -50%; }
 .md-picture__chosen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-
-/* then and now: the now picture under, the then picture cut at the handle; the year tags at the top corners */
-.md-thennow { overflow: hidden; }
-.md-thennow__picture { position: absolute; left: 0; top: 0; bottom: 0; right: 0; background-size: cover; }
-.md-thennow__clip { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; }
-.md-thennow__clip > .md-thennow__picture { right: auto; }
-.md-thennow__handle { position: absolute; top: 0; bottom: 0; width: var(--md-handle); translate: -50% 0; background-color: var(--ts-on-accent); align-items: center; justify-content: center; overflow: visible; }
-.md-thennow__knob { position: absolute; }
-.md-thennow__tag { position: absolute; top: var(--ts-space-3); }
-.md-thennow__tag--then { left: var(--ts-space-3); }
-.md-thennow__tag--now { right: var(--ts-space-3); }
 
 /* the 3D (md-05, ModelPiece, MD-252): the model on the kit's stage plate (TsPanel stage, AT-123: see-through, the camera behind; solid:
    the glass panel's face), the commands on the denser glass band; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
@@ -81,12 +68,6 @@
 /* Coming soon: the grid of tiles and its hole */
 .md-page__plate--soon { flex-grow: 1; flex-shrink: 1; }
 .md-page__plate--soon > .md-page__stage { flex-grow: 1; justify-content: center; }
-.md-soon { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-glass-tab); }
-.md-soon__grid { width: var(--md-soon-grid); flex-direction: row; flex-wrap: wrap; }
-.md-soon__tile, .md-soon__hole { width: var(--md-soon-tile); height: var(--md-soon-tile); margin: var(--md-soon-gap) 0 0 var(--md-soon-gap); }
-.md-soon__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
-.md-soon__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
-.md-soon__flying { position: absolute; left: var(--md-soon-hole-at); top: var(--md-soon-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }
 
 /* the panel: glass under the plate, its grabber and ⌄, one scroll, one inset at its foot (MD-569) */
 .md-panel { flex-grow: 1; flex-shrink: 1; margin-top: var(--ts-space-2); padding: var(--ts-space-2) 0 0 0; }
@@ -97,7 +78,7 @@
 .md-panel__points { margin-top: var(--ts-space-3); }
 .md-panel__entry { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
 .md-panel__entry-words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
-.md-panel__thumb { width: var(--md-thumb); height: var(--md-thumb); border-radius: var(--ts-radius-round); border-width: var(--ts-outline-width); border-color: var(--ts-on-accent); background-color: var(--ts-surface-2); flex-shrink: 0; }
+.md-panel__thumb { width: var(--md-thumb); height: var(--md-thumb); }
 .md-panel__raised { margin-top: var(--ts-space-2); }
 /* a 3D's chosen part or tour stop: its card under the first line; the stop's eyebrow between its chevrons */
 .md-panel__feature { margin-top: var(--ts-space-2); }
@@ -108,7 +89,7 @@
 .md-panel__link { margin-top: var(--ts-space-3); align-self: flex-start; }
 .md-panel__invites { margin-top: var(--ts-space-3); }
 .md-panel__invite { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); padding: var(--ts-space-2); }
-.md-panel__invite-thumb { width: var(--md-invite-thumb); height: var(--md-invite-thumb); border-radius: var(--ts-radius-m); background-size: cover; flex-shrink: 0; }
+.md-panel__invite-thumb { width: var(--md-invite-thumb); height: var(--md-invite-thumb); }
 
 /* Full (md-23): the picture over the whole page, the head on glass, the commands one glass row over the Item bar; bare: only ⌃ */
 .md-page--full .md-page__plate { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-width: 0; border-radius: 0; background-color: var(--ts-clear); }

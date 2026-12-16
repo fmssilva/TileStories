@@ -7,15 +7,8 @@
     /* the panel's point rows: their 48 pt round thumbs; the invitation cards' 72 pt thumbs */
     --md-thumb: 48px;
     --md-invite-thumb: 72px;
-    /* the then and now's handle: a 2 pt line */
-    --md-handle: 2px;
     /* the tablet's one column (MD-33, 390) */
     --md-column: 480px;
-    /* Coming soon's grid: 3 tiles of 56 pt, 4 pt apart */
-    --md-soon-tile: 56px;
-    --md-soon-gap: 4px;
-    --md-soon-grid: 184px;
-    --md-soon-hole-at: 68px;
     /* Full: the commands' row over the Item bar */
     --md-full-commands-at: 100px;
     /* the time kinds (md-03, 04): the time bar's line on the frame's foot (half its touch band over the frame); the Effect's disc and
@@ -34,9 +27,6 @@
     --md-float-top: 112px;
     --md-full-bar-at: 172px;
     --md-full-caption-at: 240px;
-    /* the gallery (md-01): the audio's wide row and its cover */
-    --md-wide-row: 76px;
-    --md-wide-cover: 64px;
     /* the dock's layout C (md-28): one row of 74 pt tiles */
     --md-strip-tile: 74px;
 }
@@ -74,9 +64,3 @@
     --md-part-fade: var(--ts-hair);
 }
 
-/* a picture's own blur behind it (ItemFrameRule's fill) */
-.md-picture__fill { filter: blur(24px); }
-
-/* Coming soon's tile flying in from the top right, and landed in the hole */
-.md-soon__flying { translate: 72px -96px; rotate: 18deg; }
-.md-soon__flying--landed { translate: 0 0; rotate: 0deg; }

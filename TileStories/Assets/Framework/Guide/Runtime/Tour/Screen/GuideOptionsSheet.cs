@@ -53,15 +53,14 @@ namespace TileStories.Guide
             TimeBar.Clocks("", "");
             Add(TimeBar);
 
-            var controls = new VisualElement { name = "guide-options-controls" };
-            controls.AddToClassList(Block + "__controls");
+            var controls = TsTransport.Row("guide-options-controls");
             Speed = new TsChip("1x", "filter", false, NextSpeed) { name = SpeedName };
-            PrevButton = new TsIconButton("prev", "glass", "s", () => Runner?.Previous()) { name = PrevName, tooltip = AppWords.Get("dock_seek") };
-            BackButton = new TsIconButton("back10", "glass", "s", () => Runner?.SeekBy(-TourRunner.SeekS)) { name = BackName, tooltip = AppWords.Get("dock_back10") };
-            PauseButton = new TsIconButton("pause", "main", "l", TogglePause) { name = PauseName };
-            FwdButton = new TsIconButton("fwd10", "glass", "s", () => Runner?.SeekBy(TourRunner.SeekS)) { name = FwdName, tooltip = AppWords.Get("dock_fwd10") };
-            NextButton = new TsIconButton("next", "glass", "s", () => Runner?.Next()) { name = NextName, tooltip = AppWords.Get("dock_seek") };
-            StopButton = new TsIconButton("stop", "glass", "s", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo))) { name = StopName, tooltip = AppWords.Get("guide_stop_ask") };
+            PrevButton = TsTransport.Key("prev", () => Runner?.Previous(), name: PrevName, tooltip: AppWords.Get("dock_seek"));
+            BackButton = TsTransport.Key("back10", () => Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
+            PauseButton = TsTransport.Key("pause", () => Runner?.TogglePause(), name: PauseName);
+            FwdButton = TsTransport.Key("fwd10", () => Runner?.SeekBy(TourRunner.SeekS), name: FwdName, tooltip: AppWords.Get("dock_fwd10"));
+            NextButton = TsTransport.Key("next", () => Runner?.Next(), name: NextName, tooltip: AppWords.Get("dock_seek"));
+            StopButton = TsTransport.Key("stop", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
             foreach (var c in new VisualElement[] { Speed, PrevButton, BackButton, PauseButton, FwdButton, NextButton, StopButton }) controls.Add(c);
             Add(controls);
 
@@ -160,14 +159,6 @@ namespace TileStories.Guide
             if (player == null) return;
             var options = _host()?.Voice?.Plan?.Speeds ?? AudioSpeedRule.OptionsOf(AudioSpeedRule.Wide);
             player.SetSpeed(AudioSpeedRule.Next(options, player.Speed));
-        }
-
-        private void TogglePause()
-        {
-            var runner = Runner;
-            if (runner == null) return;
-            if (runner.Phase == TourPhase.Paused) runner.Resume();
-            else runner.Pause();
         }
 
         private void Send(string words)

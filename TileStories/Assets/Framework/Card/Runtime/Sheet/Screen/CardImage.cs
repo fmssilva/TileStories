@@ -21,6 +21,10 @@ namespace TileStories.Card
         // width / height of the loaded picture (1 when none)
         public float Aspect => Texture != null && Texture.height > 0 ? (float)Texture.width / Texture.height : 1f;
 
+        // A block's pictures in their order: its card pictures and its media tiles (TsMediaTile, AT-170), what the show marks and targets
+        public static System.Collections.Generic.List<VisualElement> FramesIn(VisualElement slot) =>
+            slot.Query<VisualElement>().Where(e => e.ClassListContains("card-image") || e.ClassListContains(TsMediaTile.Block)).ToList();
+
         public CardImage(string modifierClass = null)
         {
             Root = new VisualElement();

@@ -1,11 +1,11 @@
 using NUnit.Framework;
-using TileStories.Media;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
     // ThenNowRule (MD-110, 581): the handle follows the finger inside the frame, clamped; no width keeps it; Slide cuts then at the
     // handle, Fade lays it whole at the handle's opacity
-    [Category("Media")]
+    [Category("Services")]
     public class ThenNowRuleTests
     {
         [Test]

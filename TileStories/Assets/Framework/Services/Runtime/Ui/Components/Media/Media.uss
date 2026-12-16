@@ -27,6 +27,9 @@
     background-color: var(--ts-video-letterbox);
 }
 .ts-media--shape-arch > .ts-media__frame { border-top-left-radius: 0; border-top-right-radius: 0; background-color: var(--ts-clear); }
+.ts-media--flush > .ts-media__frame { height: 100%; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+/* the fill (MD-42): the picture again, blurred, covering the stage behind the frame */
+.ts-media__fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --ts-masked-dim: var(--ts-picture-dim); }
 .ts-media--dim-off .ts-media__picture { --ts-masked-dim: var(--ts-clear); }
 .ts-media__tag { position: absolute; left: var(--ts-space-3); top: var(--ts-space-3); }
@@ -87,3 +90,169 @@
 .ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; }
 .ts-segbar--marks { margin-bottom: 0; }
 .ts-segbar--marks > .ts-segbar__band { height: var(--ts-space-3); }
+
+/* ----- The media tile (TsMediaTile, AT-170; MD-141, 156, 353): its picture, moving frames, tag and kind chip; the Gallery form's parts ----- */
+.ts-media-tile {
+    flex-grow: 1;
+    flex-basis: 0;
+    overflow: hidden;
+    border-radius: var(--ts-radius-l);
+    background-color: var(--ts-surface-2);
+}
+
+/* Size s: the medium radius (the card's tiles, md-25) */
+.ts-media-tile--s {
+    border-radius: var(--ts-radius-m);
+}
+
+/* a 3D or 360 tile stands on the light beige stage in every look (MD-679), over any ground its client gives it */
+.ts-media-tile.ts-media-tile--stage {
+    background-color: var(--ts-media-stage);
+}
+
+.ts-media-tile--big {
+    flex-grow: 1.3;
+}
+
+.ts-media-tile__picture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+/* the moving frames (a loop, a 3D or 360 rendered at the tile's size) over the picture */
+.ts-media-tile__live {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+.ts-media-tile__tag {
+    position: absolute;
+    left: var(--ts-space-2);
+    top: var(--ts-space-2);
+}
+
+.ts-media-tile__chip {
+    position: absolute;
+    left: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+}
+
+/* the gallery's tile (md-01, U-MD4b): the chip at the top, the video's Play disc in the middle, the big tile's Full disc in its corner,
+   the gold dot of a record with a place on the wall (part 2), the audio's wide row (cover, kind line, title, the accent Play) */
+.ts-media-tile--gallery > .ts-media-tile__chip {
+    top: var(--ts-space-2);
+    bottom: auto;
+}
+
+.ts-media-tile__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.ts-media-tile__full {
+    position: absolute;
+    right: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+}
+
+.ts-media-tile--gallery.ts-media-tile--mark > .ts-media-tile__chip {
+    top: auto;
+    bottom: var(--ts-space-2);
+}
+
+/* the gold dot (md-02, md-28; TsStatusDot wall, size s on the dense grid): placed at the tile's top right */
+.ts-media-tile__wall-dot {
+    position: absolute;
+    right: var(--ts-space-1);
+    top: var(--ts-space-1);
+}
+
+.ts-media-tile--wide {
+    flex-direction: row;
+    align-items: center;
+    height: var(--ts-media-tile-wide-row);
+    padding: var(--ts-space-2);
+}
+
+.ts-media-tile--wide > .ts-media-tile__picture {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--ts-media-tile-wide-cover);
+    height: 100%;
+    border-radius: var(--ts-radius-m);
+}
+
+.ts-media-tile__wide {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-left: var(--ts-space-3);
+}
+
+.ts-media-tile__wide-words {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.ts-media-tile__wide > .ts-media-tile__wide-words > .ts-type {
+    margin: 0;
+    padding: 0;
+}
+
+/* (the wide row's title on one line under its kind line, md-01, MD-282: TsText Ellipsis) */
+
+.ts-media-tile__wide-play {
+    flex-shrink: 0;
+    margin-left: var(--ts-space-2);
+}
+
+/* ----- The compare frame (TsCompare, AT-171; md-07, MD-110, 581): the now picture under, the then picture cut at the handle (its white
+   line and the glass compare disc), the glass tags at the top corners ----- */
+.ts-compare { overflow: hidden; }
+.ts-compare--framed { height: var(--ts-media-height); border-radius: var(--ts-radius-m); background-color: var(--ts-surface-2); }
+.ts-compare__picture { position: absolute; left: 0; top: 0; bottom: 0; right: 0; background-size: cover; }
+.ts-compare__clip { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; }
+.ts-compare__clip > .ts-compare__picture { right: auto; }
+.ts-compare__handle { position: absolute; top: 0; bottom: 0; width: var(--ts-compare-line); translate: -50% 0; background-color: var(--ts-on-accent); align-items: center; justify-content: center; overflow: visible; }
+.ts-compare__knob { position: absolute; }
+.ts-compare__tag { position: absolute; top: var(--ts-space-3); }
+.ts-compare__tag--then { left: var(--ts-space-3); }
+.ts-compare__tag--now { right: var(--ts-space-3); }
+
+/* ----- The thumb (TsMediaFrame.Thumb, AT-172; KIT-29): every small picture (a list row's, a tile's, the Mini's and its pop's, a
+   bubble's, the item panel's) -- cropped to fill, on the medium radius (s: the small; round: the disc thumb in its light outline), on
+   the picture ground; the part gives its size ----- */
+.ts-thumb {
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-and-crop;
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+}
+.ts-thumb--s {
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+}
+.ts-thumb--round {
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-on-accent);
+}
+.ts-thumb--ground { background-color: var(--ts-surface-2); }

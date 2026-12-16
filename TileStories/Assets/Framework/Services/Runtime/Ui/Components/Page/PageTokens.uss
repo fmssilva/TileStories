@@ -2,6 +2,11 @@
    TsItemBar, TsChevron, TsPointMarker, TsEmptyState: their lengths on .ts-app, the plain numbers a part reads on the part itself. */
 
 .ts-app {
+    /* the empty state's illustration (TsIllustration, md-17): 3 tiles of 56 pt, 4 pt apart, the hole's place */
+    --ts-illustration-tile: 56px;
+    --ts-illustration-gap: 4px;
+    --ts-illustration-grid: 184px;
+    --ts-illustration-hole-at: 68px;
     /* the Item bar (MD-247): 44 pt thumbs 6 pt apart, the open one's 3 pt ring 2 pt off its picture */
     --ts-itembar-thumb: 44px;
     --ts-itembar-thumb-radius: 8px;
@@ -38,3 +43,7 @@
     --ts-chevron-light-alpha: 0.75;
 }
 .ts-style-balloons .ts-chevron { --ts-chevron-stroke-bold: 3.2; }
+
+/* the illustration's tile flying in from the top right, and landed in the hole */
+.ts-illustration__flying { translate: 72px -96px; rotate: 18deg; }
+.ts-illustration__flying--landed { translate: 0 0; rotate: 0deg; }

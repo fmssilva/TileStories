@@ -140,7 +140,7 @@ namespace TileStories.Tests
             var a = row.PeriodKeys[0].worldBound;
             var b = row.PeriodKeys[1].worldBound;
             Assert.AreEqual(gap, b.xMin - a.xMax, 0.6f, "2 pt between keys");
-            var d = row.PeriodDots[0].Q(className: "ts-subrow__dot").layout;
+            var d = row.PeriodDots[0].Q<TsStatusDot>().layout;
             Assert.AreEqual((dot, dot), (d.width, d.height), "22 pt dots");
             yield return null;
         }

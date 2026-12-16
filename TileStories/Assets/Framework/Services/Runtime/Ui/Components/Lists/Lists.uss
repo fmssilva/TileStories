@@ -15,14 +15,7 @@
 .ts-row__pic {
     width: var(--ts-thumb-size);
     height: var(--ts-thumb-size);
-    flex-shrink: 0;
     margin-right: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-    -unity-background-scale-mode: scale-and-crop;
 }
 .ts-row__text { flex-grow: 1; flex-shrink: 1; }
 .ts-row__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
@@ -47,14 +40,7 @@
 .ts-tile__pic {
     width: var(--ts-thumb-size);
     height: var(--ts-thumb-size);
-    flex-shrink: 0;
     margin-right: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-    -unity-background-scale-mode: scale-and-crop;
 }
 .ts-tile__text { flex-grow: 1; flex-shrink: 1; }
 .ts-tile__name { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; -unity-text-align: upper-left; }

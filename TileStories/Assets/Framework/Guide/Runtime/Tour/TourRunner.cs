@@ -113,6 +113,13 @@ namespace TileStories.Guide
             Phase = TourPhase.Paused;
         }
 
+        // The one pause key (the strip's, the Mini's, the options sheet's; WP-124): paused resumes, else holds
+        public void TogglePause()
+        {
+            if (Phase == TourPhase.Paused) Resume();
+            else Pause();
+        }
+
         // Say the held word again from its start (between two steps: the beat again)
         public void Resume()
         {

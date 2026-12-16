@@ -37,7 +37,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-picture__frame > .ts-media__frame"] = "A4: the picture frame's corners come from TsMediaFrame",
             ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "A5 (caps from TsText.Caps since U-AT2): the accent overline becomes a kit type tone",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
@@ -303,6 +302,59 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(ControlPaint(KitRoot + "/Buttons/Buttons.uss", ".ts-ibtn--face-tab > .ts-ibtn__disc { background-color: var(--ts-clear); }"), "the owner's own form stays green");
         }
 
+        // U-CL K7 (AT-176): a transport row is the kit's (TsTransport) -- three or more of its keys (back 10, forward 10, previous, next,
+        // play, pause, stop) built as icon buttons in one file outside the kit is a second transport
+        private static readonly Regex TransportKey = new(@"new TsIconButton\(\s*""(back10|fwd10|prev|next|play|pause|stop)""");
+
+        public static bool BuildsATransport(string text) => TransportKey.Matches(text).Count >= 3;
+
+        [Test]
+        public void ATransport_IsTheKits()
+        {
+            var files = Directory.GetFiles("Assets/Framework", "*.cs", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.StartsWith(KitRoot) && !p.Contains("/Tests/") && !p.Contains("/Dev/")).ToList();
+            Assert.IsTrue(files.Any(p => p.EndsWith("/GuideOptionsSheet.cs")), "precondition: the domains' code was read");
+            var found = files.Where(p => BuildsATransport(File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(found, "a file builds its own transport keys (use TsTransport.Key and TsTransport.Row):\n" + string.Join("\n", found));
+            Assert.IsTrue(BuildsATransport("a = new TsIconButton(\"back10\", \"glass\", \"s\"); b = new TsIconButton(\"pause\", \"main\", \"l\"); c = new TsIconButton(\"fwd10\", \"glass\", \"s\");"), "a planted row of three keys turns it red");
+            Assert.IsFalse(BuildsATransport("a = TsTransport.Key(\"back10\", null); b = TsTransport.Key(\"pause\", null); c = new TsIconButton(\"play\", \"main\", \"l\"); d = new TsIconButton(\"share\", \"glass\", \"s\");"), "the kit's keys and one lone disc stay green");
+        }
+
+        // U-CL K7 (AT-176; KIT-29): a small picture's face (its corners and its crop) is the kit's thumb wear (TsMediaFrame.Thumb); a sheet
+        // outside the kit that rounds and crops a thumb, pic or picture part keeps only its size and place
+        private static readonly Regex ThumbPart = new(@"(thumb|__pic|picture)(?![a-z])");
+
+        public static List<string> ThumbPaint(string path, string text)
+        {
+            var found = new List<string>();
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                var props = rule.Substring(open + 1).Split(';').Where(x => x.Contains(':')).Select(x => x.Split(':')[0].Trim()).ToList();
+                if (!props.Any(p => p.StartsWith("border") && p.Contains("radius")) || !props.Any(p => p == "background-size" || p == "-unity-background-scale-mode")) continue;
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string s = Space.Replace(raw.Trim(), " ");
+                    if (s.Length > 0 && ThumbPart.IsMatch(Compound.Split(s).Last())) found.Add(path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        [Test]
+        public void AThumb_WearsTheKitsThumb()
+        {
+            var sheets = Directory.GetFiles("Assets/Framework", "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.StartsWith("Assets/Framework/Services/Runtime/Ui/")).ToList();
+            Assert.IsTrue(sheets.Any(p => p.EndsWith("/MediaPage.uss")), "precondition: the domains' sheets were read");
+            var found = sheets.SelectMany(p => ThumbPaint(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(found, "a sheet paints its own thumb (wear TsMediaFrame.Thumb; keep its size):\n" + string.Join("\n", found));
+            const string planted = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
+            Assert.AreEqual(1, ThumbPaint(planted, ".md-x__thumb { width: 48px; border-radius: var(--ts-radius-m); background-size: cover; }").Count, "a planted rounded, cropped thumb turns it red");
+            Assert.IsEmpty(ThumbPaint(planted, ".md-x__thumb { width: var(--md-thumb); height: var(--md-thumb); }\n.md-x__card { border-radius: var(--ts-radius-m); background-size: cover; }"), "a thumb's size and another part's face stay green");
+        }
+
         // The theme's materials (U-CL K3b, D-20): a class the theme names is a surface kind (TsSurface) or a wear material (TsMaterial)
         [Test]
         public void TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial()
@@ -333,11 +385,7 @@ namespace TileStories.Editor.Tests
             ["dot Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss :: .card-locator__dot"] = "A9: the locator's dot becomes a TsStatusDot",
             ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
             ["dot Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss :: .card-icon__dot"] = "A7: the card icon's dot becomes a TsStatusDot",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss :: .ts-subrow__stop--on > .ts-subrow__dot-cell > .ts-subrow__dot"] = "K7: the Sub-row's stop dots become TsStatusDot",
             ["dot Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss :: .ts-vrec__dot"] = "K10: the recorder's dot becomes a TsStatusDot",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Timeline/Timeline.uss :: .ts-timeline__dot"] = "K7: the timeline's dots become TsStatusDot",
-            ["dot Assets/Framework/Services/Runtime/Ui/Components/Timeline/Timeline.uss :: .ts-timeline__event--now .ts-timeline__dot"] = "K7: the timeline's dots become TsStatusDot",
             ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };
         private static readonly string[] MarkOwners = { "/Components/Messages/Messages.uss" };

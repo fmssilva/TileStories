@@ -37,6 +37,7 @@ namespace TileStories.Services
             _close.clicked += () => CloseTapped?.Invoke();
             row.Add(_close);
             _pic.AddToClassList(Block + "__pic");
+            TsMediaFrame.Thumb(_pic, "s");
             _open.Add(_pic);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
@@ -59,6 +60,7 @@ namespace TileStories.Services
             Add(_caption);
             TsSurface.Wear(_pop, "card", "s");
             _popPic.AddToClassList(Block + "__pop-pic");
+            TsMediaFrame.Thumb(_popPic, "s", false);
             _pop.Add(_popPic);
             var popWords = new VisualElement { pickingMode = PickingMode.Ignore };
             popWords.AddToClassList(Block + "__pop-words");

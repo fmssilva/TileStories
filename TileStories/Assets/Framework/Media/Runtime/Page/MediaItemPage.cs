@@ -42,7 +42,7 @@ namespace TileStories.Media
         public TsChevron FullUp { get; }
         public PicturePiece Picture { get; private set; }
         public ThenNowPiece ThenNow { get; private set; }
-        public ComingSoonPiece Soon { get; private set; }
+        public TsIllustration Soon { get; private set; }
         public SeeThroughRuler SeeThrough { get; private set; }
         public TsSegmented SlideFade { get; private set; }
         public bool IsFull => State.FullShownAt >= 0f;
@@ -472,8 +472,8 @@ namespace TileStories.Media
             Plate.Kind = "stage";
             Plate.AddToClassList(Block + "__plate--soon");
             Commands.style.display = DisplayStyle.None;
-            Soon = new ComingSoonPiece();
-            Stage.Add(Soon.Root);
+            Soon = new TsIllustration();
+            Stage.Add(Soon);
             var missing = _media?.State.Missing;
             var from = Find(LeafOf(missing?.From ?? ""));
             string name = SoonName(from, missing?.From);

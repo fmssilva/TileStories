@@ -18,7 +18,7 @@ namespace TileStories.Card
     //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
     //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
     //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
-    // The tiles are MediaHighlightsRule.Tiles. Each tile wears card-image, so the card's show targets and show mark find it as a picture
+    // The tiles are MediaHighlightsRule.Tiles. The card's show targets and show mark find each tile as a picture (CardImage.FramesIn)
     // of the block (m:<record>, the gold corners: MD-537). Only classes here; Media.uss holds every size and colour.
     public sealed class GalleryMediaLook
     {
@@ -224,9 +224,8 @@ namespace TileStories.Card
             }
             else
             {
-                tile = new MediaTileView();
+                tile = new MediaTileView("s");
                 tile.Root.AddToClassList("card-tap");
-                tile.Root.AddToClassList("card-image");
                 tile.Tapped += t => { if (t.Record != null) _context?.OpenMedia?.Invoke(CarouselRule.KeyOf(t.Record), t.Root); };
             }
             tile.Root.EnableInClassList(MediaTileView.Block + "--big", big);

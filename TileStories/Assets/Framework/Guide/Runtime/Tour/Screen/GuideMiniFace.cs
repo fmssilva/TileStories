@@ -122,7 +122,7 @@ namespace TileStories.Guide
             _back = _stop = null;
             if (controls == MiniRule.ControlsLine) return;
             // - WP-108: back 10 s at the left of the guide's capsule
-            _back = new TsIconButton("back10", "glass", "s", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS)) { name = BackName };
+            _back = TsTransport.Key("back10", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName);
             _back.tooltip = AppWords.Get("dock_back10");
             mini.Controls.Add(_back);
             _capsule = new GuideCapsule { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
@@ -130,19 +130,13 @@ namespace TileStories.Guide
             mini.Controls.Add(_capsule);
             if (MiniRule.StopButtonShown(controls, true))
             {
-                _stop = new TsIconButton("stop", "glass", "s", () => CloseTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo))) { name = StopName };
+                _stop = TsTransport.Key("stop", () => CloseTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName);
                 _stop.tooltip = AppWords.Get("guide_stop_ask");
                 mini.Controls.Add(_stop);
             }
         }
 
-        private void TogglePause()
-        {
-            var runner = _host()?.Runner;
-            if (runner == null) return;
-            if (runner.Phase == TourPhase.Paused) runner.Resume();
-            else runner.Pause();
-        }
+        private void TogglePause() => _host()?.Runner?.TogglePause();
 
         private void OnClose() => CloseTapped?.Invoke(MiniRule.CloseAsks(Playing, _settings()?.stop_undo));
 

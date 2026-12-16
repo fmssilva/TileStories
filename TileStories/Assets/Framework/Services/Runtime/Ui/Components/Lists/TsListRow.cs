@@ -80,7 +80,7 @@ namespace TileStories.Services
             set
             {
                 if (value == null) { _picture?.RemoveFromHierarchy(); _picture = null; return; }
-                if (_picture == null) { _picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore }; _picture.AddToClassList(Block + "__pic"); Insert(0, _picture); }
+                if (_picture == null) { _picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore }; _picture.AddToClassList(Block + "__pic"); TsMediaFrame.Thumb(_picture); Insert(0, _picture); }
                 _picture.style.backgroundImage = new StyleBackground(value);
             }
         }

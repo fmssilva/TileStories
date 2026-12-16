@@ -16,7 +16,7 @@ namespace TileStories.Media
         public const string Block = "md-picture";
 
         public VisualElement Root { get; }
-        public VisualElement Fill { get; }
+        public VisualElement Fill => Frame.Fill;
         public TsMediaFrame Frame { get; }
         public VisualElement Points { get; }
         public TsShowFrame Chosen { get; }
@@ -33,13 +33,10 @@ namespace TileStories.Media
             Picture = picture;
             Root = new VisualElement { name = "md-picture" };
             Root.AddToClassList(Block);
-            Fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };
-            Fill.AddToClassList(Block + "__fill");
-            if (picture != null) Fill.style.backgroundImage = picture;
-            Root.Add(Fill);
-            Frame = new TsMediaFrame(picture) { name = "frame" };
+            Frame = new TsMediaFrame(picture) { name = "frame", Flush = true };
             Frame.AddToClassList(Block + "__frame");
             Frame.pickingMode = PickingMode.Ignore;
+            Root.Add(Frame.Fill);
             Root.Add(Frame);
             Points = new VisualElement { name = "points", pickingMode = PickingMode.Ignore };
             Points.AddToClassList(Block + "__points");

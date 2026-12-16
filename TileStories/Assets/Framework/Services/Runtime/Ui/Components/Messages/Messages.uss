@@ -170,6 +170,15 @@
 .ts-status-dot--tone-info { background-color: var(--ts-system-info); }
 .ts-status-dot--tone-warn { background-color: var(--ts-system-warn); }
 .ts-status-dot--tone-ok { background-color: var(--ts-system-ok); }
+/* stop (AT-174; md-22): hollow at rest; on: the accent at the chosen size with its soft halo; moment: the wall's gold ring */
+.ts-status-dot--stop { width: var(--ts-subrow-kind-disc-h); height: var(--ts-subrow-kind-disc-h); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
+.ts-status-dot--stop.ts-status-dot--on { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
+.ts-status-dot--stop > .ts-halo { display: none; }
+.ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }
+.ts-status-dot--moment > .ts-ring { display: flex; color: var(--ts-wall-mark); }
+/* event (AT-174; md-11): the accent dot; on: the Now point, a larger hollow ring */
+.ts-status-dot--event { width: var(--ts-dot-event); height: var(--ts-dot-event); background-color: var(--ts-accent); }
+.ts-status-dot--event.ts-status-dot--on { width: var(--ts-timeline-now); height: var(--ts-timeline-now); border-width: var(--ts-timeline-rail); border-color: var(--ts-accent); background-color: var(--ts-surface); }
 
 /* ----- Pill (TsBadge.Wear, U-CL K5): the kit's one pill geometry, round or tag; tight: no padding above and below. The part that
    wears it paints its face (a badge here, the recon tag, the countdown, the pointer, the path's pill) ----- */
