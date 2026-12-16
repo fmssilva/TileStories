@@ -33,16 +33,18 @@
 .ts-type.ts-type--align-end { -unity-text-align: middle-right; }
 .ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
 
-/* the look's eyebrow: Premium caps and tracked, Playful sentence case */
-.ts-style-glass .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
-.ts-style-balloons .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
+/* the look's eyebrow: the theme's caps (--ts-eyebrow-caps: Premium caps, Playful sentence case), Premium tracked */
+.ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }
+.ts-style-glass .ts-type--eyebrow { letter-spacing: var(--ts-open-eyebrow-tracking); }
+.ts-style-balloons .ts-type--eyebrow { letter-spacing: 0; }
 /* caps and tracked in every look (TsText.Caps, AT-49): a label that is always the eyebrow's Premium form */
-.ts-type.ts-type--caps { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
+.ts-type.ts-type--caps { --type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 
 /* the tiles loader: five azulejo tiles (the accent's two corner quarters and its centre dot on its wash), each swinging between
    its low form and its full form (TsTiles flips ts-tiles__tile--low per tile, in turn). Premium breathes; Playful hops. Each loader
-   declares --ts-loader-beat: an element with a custom property is told when its style resolves (a look or a motion class changed). */
-.ts-tiles { flex-direction: row; --ts-loader-beat: var(--ts-duration-slower); }
+   declares the part contract --loader-beat: an element with a custom property is told when its style resolves (a look or a motion
+   class changed; without it the loaders keep moving under Reduce Motion, U-CL K9a proof). Its beat itself is read from the theme. */
+.ts-tiles { flex-direction: row; --loader-beat: var(--ts-duration-slower); }
 .ts-tiles__tile {
     width: var(--ts-space-5);
     height: var(--ts-space-5);
@@ -85,13 +87,13 @@
     border-color: var(--ts-outline);
     transition-timing-function: var(--ts-ease-emphasis);
 }
-.ts-style-balloons .ts-tiles__tile--odd { rotate: -4deg; }
-.ts-style-balloons .ts-tiles__tile--even { rotate: 4deg; }
+.ts-style-balloons .ts-tiles__tile--odd { rotate: var(--ts-tilt-tile-odd); }
+.ts-style-balloons .ts-tiles__tile--even { rotate: var(--ts-tilt-tile-even); }
 .ts-style-balloons .ts-tiles__tile--low { translate: 0 var(--ts-space-2); }
 
 /* the spinner: a round track, its top quarter the accent, turning (TsSpinner restarts the turn each beat) */
 .ts-spinner {
-    --ts-loader-beat: var(--ts-duration-slower);
+    --loader-beat: var(--ts-duration-slower);
     flex-shrink: 0;
     width: var(--ts-icon-button-m);
     height: var(--ts-icon-button-m);
@@ -106,7 +108,7 @@
 .ts-spinner--turn { rotate: 360deg; transition-property: rotate; transition-duration: var(--ts-duration-slower); transition-timing-function: linear; }
 
 /* the skeleton: a picture and two lines per row, breathing (TsSkeleton flips ts-skeleton--low) */
-.ts-skeleton { flex-direction: column; width: 100%; --ts-loader-beat: var(--ts-duration-slower); }
+.ts-skeleton { flex-direction: column; width: 100%; --loader-beat: var(--ts-duration-slower); }
 .ts-skeleton__row { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-3); }
 .ts-skeleton__pic, .ts-skeleton__line {
     background-color: var(--ts-hair);

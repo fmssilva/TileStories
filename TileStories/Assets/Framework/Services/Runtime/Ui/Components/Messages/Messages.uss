@@ -148,7 +148,7 @@
 .ts-status-dot--chosen { background-color: var(--ts-accent); }
 .ts-status-dot__half { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background-color: var(--ts-dot-look); }
 .ts-status-dot__mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
-.ts-status-dot--ok.ts-status-dot--beat { scale: 1.22 1.22; }
+.ts-status-dot--ok.ts-status-dot--beat { scale: var(--ts-dot-beat-scale) var(--ts-dot-beat-scale); }
 .ts-status-dot--look.ts-status-dot--beat { rotate: 180deg; }
 .ts-status-dot--gone.ts-status-dot--beat { opacity: var(--ts-gone-dot); }
 .ts-status-dot--wall {
@@ -323,17 +323,17 @@
 
 /* Time (AT-183; MD-343, 477, 561): a 32 pt touch band round the line, >= 12 pt clear under it; spans 3 pt apart (the caller's), the rest
    at --ts-segment-height and the current one the bar's --ts-progress-height, lit (D-22); the numbered names under them; the touched
-   name over the band. Its sizes: --ts-scrub-* and --ts-segbar-* (MediaTokens.uss). */
+   name over the band. Its sizes: the theme's --ts-scrub-* and --ts-progress-time-*. */
 .ts-progress--time { flex-direction: column; align-items: stretch; width: auto; flex-shrink: 0; margin-bottom: var(--ts-scrub-clear); }
 .ts-progress__band { height: var(--ts-scrub-band); justify-content: center; }
 .ts-progress__time-track { height: var(--ts-progress-height); }
 .ts-progress__span { position: absolute; top: 0; bottom: 0; margin: auto 0; height: var(--ts-segment-height); overflow: hidden; border-radius: var(--ts-radius-s); background-color: var(--ts-progress-track); }
 .ts-progress__span--current { height: var(--ts-progress-height); }
 .ts-progress__span-fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
-.ts-progress__knob { position: absolute; top: 0; bottom: 0; margin: auto 0; width: var(--ts-segbar-knob); height: var(--ts-segbar-knob); translate: -50% 0; border-radius: var(--ts-radius-round); border-width: var(--ts-segbar-mark); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
-.ts-progress__names { height: var(--ts-segbar-names); }
+.ts-progress__knob { position: absolute; top: 0; bottom: 0; margin: auto 0; width: var(--ts-progress-time-knob); height: var(--ts-progress-time-knob); translate: -50% 0; border-radius: var(--ts-radius-round); border-width: var(--ts-progress-time-mark); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
+.ts-progress__names { height: var(--ts-progress-time-names); }
 .ts-progress__name { position: absolute; top: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
-.ts-progress__name--current { color: var(--ts-accent-text); border-top-width: var(--ts-segbar-mark); border-top-color: var(--ts-accent); }
+.ts-progress__name--current { color: var(--ts-accent-text); border-top-width: var(--ts-progress-time-mark); border-top-color: var(--ts-accent); }
 .ts-progress__name { -unity-text-align: upper-center; padding-top: var(--ts-space-1); }
 .ts-progress__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; }
 .ts-progress--marks { margin-bottom: 0; }
@@ -366,7 +366,7 @@
 .ts-recon--compact { left: var(--ts-space-1); bottom: var(--ts-space-1); padding: var(--ts-space-1); }
 .ts-recon--kind-imagined { position: relative; left: auto; bottom: auto; background-color: var(--ts-accent); }
 .ts-recon--kind-imagined > .ts-recon__w, .ts-recon--kind-imagined > .ts-icon { color: var(--ts-on-accent); }
-.ts-recon:active, .ts-recon.ts--pressed { scale: 0.97 0.97; }
+.ts-recon:active, .ts-recon.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); }
 .ts-recon--inert:active { scale: 1 1; }
 .ts-style-balloons .ts-recon { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-recon > .ts-frame {

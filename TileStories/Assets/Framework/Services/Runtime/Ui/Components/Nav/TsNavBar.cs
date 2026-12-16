@@ -13,6 +13,7 @@ namespace TileStories.Services
         public const string ItemClass = Block + "__item";
         public const string ChosenClass = Block + "__item--chosen";
         public const string OverHeroClass = Block + "--over-hero";
+        public const string HaloClass = Block + "--halo";
         public const string BoldClass = Block + "--bold";
 
         public const string Bottom = "bottom", Top = "top";
@@ -103,7 +104,7 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<float> FilledDiscToken = new("--ts-navbar-disc-filled");
         private static readonly CustomStyleProperty<float> CradleGapToken = new("--ts-navbar-cradle-gap");
         private static readonly CustomStyleProperty<float> PillInsetToken = new("--ts-navbar-pill-inset");
-        private static readonly CustomStyleProperty<float> HiGrowToken = new("--ts-navbar-hi-grow");
+        private static readonly CustomStyleProperty<float> HiGrowToken = new("--navbar-hi-grow");
 
         private const float EdgeStep = 2f;
         private readonly List<Item> _items = new();
@@ -185,6 +186,9 @@ namespace TileStories.Services
         public int ChosenIndex { get; private set; } = -1;
         public Look Shown { get; private set; } = new Look();
         public bool OverHero { get; private set; }
+
+        // The words' halo over a picture (clear fill): off by default, the card's bar turns it on (U-CL K9a AT-190; the theme's --ts-text-halo-*)
+        public bool Halo { get => ClassListContains(HaloClass); set => EnableInClassList(HaloClass, value); }
         public bool OverImage => OverHero && Shown.Fill != FillSolid;
         public bool Playful => ClosestStyle() == "balloons";
 

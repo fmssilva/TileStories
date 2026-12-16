@@ -171,8 +171,39 @@ namespace TileStories.Editor
             ("", "--ts-button-pad", "20px", "AT-106 the M pill's sides (md-17: See the palace's N + Back on one 390 pt row)"),
         };
 
+        // The component kit's own sizes and look values (U-CL K9a, AT-186): every kit sheet's token and literal, moved into the theme's shared
+        // and style sets, each row's note naming the sheet it left; Unity's until the Lab writes them (list: design_review/unity_ahead_tokens.md)
+        public static readonly string[] KitTokens =
+        {
+            "--ts-scrub-band", "--ts-scrub-clear", "--ts-progress-time-names", "--ts-progress-time-knob", "--ts-progress-time-mark",
+            "--ts-media-tile-wide-row", "--ts-media-tile-wide-cover", "--ts-compare-line", "--ts-navbar-pad", "--ts-navbar-icon",
+            "--ts-navbar-disc-icon-raised", "--ts-navbar-disc-icon-filled", "--ts-subrow-close-lift", "--ts-scroll-close-lift",
+            "--ts-subrow-kind-gap", "--ts-subrow-kind-side", "--ts-subrow-head-halo-room", "--ts-subrow-head-halo-pull",
+            "--ts-navbar-height-compact", "--ts-navbar-inset", "--ts-navbar-float-gap", "--ts-navbar-room", "--ts-navbar-bump-half",
+            "--ts-navbar-raised-radius", "--ts-navbar-cradle-gap", "--ts-navbar-disc-filled", "--ts-navbar-stroke", "--ts-navbar-stroke-bold",
+            "--ts-navbar-disc-stroke", "--ts-subrow-close-alpha", "--ts-illustration-tile", "--ts-illustration-gap", "--ts-illustration-grid",
+            "--ts-illustration-hole-at", "--ts-illustration-disc", "--ts-illustration-ring-1", "--ts-illustration-ring-2",
+            "--ts-illustration-ring-3", "--ts-illustration-ring-1-line", "--ts-illustration-ring-line", "--ts-itembar-thumb",
+            "--ts-itembar-thumb-radius", "--ts-itembar-gap", "--ts-itembar-ring", "--ts-itembar-ring-gap", "--ts-point-marker",
+            "--ts-point-marker-radius", "--ts-point-marker-ring", "--ts-point-marker-badge", "--ts-point-marker-badge-radius",
+            "--ts-point-marker-badge-icon", "--ts-point-marker-badge-shift", "--ts-itembar-thumb-step", "--ts-itembar-swipe",
+            "--ts-chevron-secondary-alpha", "--ts-chevron-breath", "--ts-chevron-stroke-bold", "--ts-chevron-light-alpha", "--ts-chevron-face",
+            "--ts-chevron-light-face", "--ts-dock-grab-zone", "--ts-dock-head-gap", "--ts-dock-grabber-height", "--ts-dock-progress",
+            "--ts-timeline-now", "--ts-timeline-cell", "--ts-timeline-rail", "--ts-timeline-marker", "--ts-timeline-ring-top",
+            "--ts-timeline-rail-left", "--ts-timeline-tag", "--ts-timeline-now-at", "--ts-timeline-glide-ms", "--ts-timeline-dash-step",
+            "--ts-timeline-dash-gap-step", "--ts-timeline-dash-width", "--ts-demo-arc-line", "--ts-demo-arc-dash", "--ts-demo-arc-gap",
+            "--ts-navbar-hi-grow", "--ts-panelbar-fade-from", "--ts-itembar-inset", "--ts-itembar-float-gap", "--ts-chevron-tab-alpha",
+            "--ts-eyebrow-caps", "--ts-press-scale", "--ts-press-scale-avatar", "--ts-press-scale-soft", "--ts-press-scale-tile", "--ts-cta-scale",
+            "--ts-cta-scale-disc", "--ts-cta-lift", "--ts-dot-beat-scale", "--ts-backdrop-far-scale", "--ts-tilt-celebrate", "--ts-tilt-frame",
+            "--ts-tilt-tape", "--ts-tape-stretch", "--ts-tilt-hill", "--ts-tilt-tile-odd", "--ts-tilt-tile-even", "--ts-illustration-fly-x",
+            "--ts-illustration-fly-y", "--ts-illustration-fly-turn", "--ts-illustration-ring-1-alpha", "--ts-illustration-ring-2-alpha",
+            "--ts-illustration-ring-3-alpha", "--ts-media-fill-blur", "--ts-text-halo-drop", "--ts-text-halo-blur", "--ts-text-halo-close-width",
+            "--ts-avatar-icon-ink"
+        };
+
         // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume; AT-156 (U-CL K4, D-21): the drawn fade's stop lists, the old veil and ramp sprites sampled); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
-        public static readonly IReadOnlyCollection<string> UnityAhead = new HashSet<string> { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-chosen-blur", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" };
+        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-chosen-blur", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" }
+            .Concat(KitTokens).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {
@@ -421,11 +452,13 @@ namespace TileStories.Editor
         private static Color Colour(TokenDef t) =>
             ThemeTableRule.Rgba(t.Value) != null ? ThemeAsset.ColourOf(t.Value) : throw new ArgumentException(t.Name + ": '" + t.Value + "' is not a colour");
 
-        private static ThemeLength Length(TokenDef t)
+        // A length row's value and unit: px, %, em or deg (an angle, U-CL K9a)
+        public static ThemeLength Length(TokenDef t)
         {
             string v = t.Value.Trim();
-            var unit = v.EndsWith("%") ? ThemeLengthUnit.Percent : v.EndsWith("em") ? ThemeLengthUnit.Em : ThemeLengthUnit.Px;
-            string num = v.EndsWith("%") ? v.TrimEnd('%') : v.EndsWith("em") ? v.Substring(0, v.Length - 2) : v.EndsWith("px") ? v.Substring(0, v.Length - 2) : v;
+            var unit = v.EndsWith("%") ? ThemeLengthUnit.Percent : v.EndsWith("em") ? ThemeLengthUnit.Em : v.EndsWith("deg") ? ThemeLengthUnit.Deg : ThemeLengthUnit.Px;
+            string num = v.EndsWith("%") ? v.TrimEnd('%') : v.EndsWith("em") ? v.Substring(0, v.Length - 2) : v.EndsWith("deg") ? v.Substring(0, v.Length - 3)
+                : v.EndsWith("px") ? v.Substring(0, v.Length - 2) : v;
             return new ThemeLength { value = Float(t, num), unit = unit };
         }
 

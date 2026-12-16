@@ -123,7 +123,11 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.Flex, panel.FullScreenButton.resolvedStyle.display);
             Assert.AreEqual("Full screen", panel.FullScreenButton.tooltip);
             foreach (var button in new[] { panel.PlayOverlay, panel.FullScreenButton, panel.CaptionsButton })
-                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(button.worldBound.width, button.worldBound.height), button.name + " is finger-sized");
+            {
+                // - a kit part's finger target is its TouchBound (the chip's hit strip, AT-54), never only its drawing
+                var hit = button is TsPressable kit ? kit.TouchBound : button.worldBound;
+                Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(hit.width, hit.height), button.name + " is finger-sized: " + hit);
+            }
             Assert.AreEqual(CardVideoState.Idle, Video.State, "nothing plays until asked");
             Color seen = default;
             // - a point beside the round play button (its glyph sits in the middle of the surface)
@@ -173,7 +177,7 @@ namespace TileStories.Tests
             VideoBlockView view = null;
             yield return Show("video_inline_poster", v => view = v);
             var panel = view.Panel;
-            Assert.AreEqual("Captions", panel.CaptionsButton.text);
+            Assert.AreEqual("Captions", panel.CaptionsButton.Words);
             Assert.AreEqual(DisplayStyle.None, panel.CaptionLine.resolvedStyle.display, "off until the visitor switches them on");
             yield return Tap(panel.CaptionsButton);
             Assert.IsTrue(panel.CaptionsShown);

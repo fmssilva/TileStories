@@ -22,9 +22,9 @@ namespace TileStories.Services
         public static string AppLook { get; private set; } = "plain";
         public static void UseLook(string look) => AppLook = Array.IndexOf(Looks, look) >= 0 ? look : Looks[0];
         public static void ResetStaticState() => AppLook = Looks[0];
-        private static readonly CustomStyleProperty<Color> FaceToken = new("--ts-chevron-face");
-        private static readonly CustomStyleProperty<float> SecondaryAlphaToken = new("--ts-chevron-secondary-alpha");
-        private static readonly CustomStyleProperty<float> BreathToken = new("--ts-chevron-breath");
+        private static readonly CustomStyleProperty<Color> FaceToken = new("--chevron-face");
+        private static readonly CustomStyleProperty<float> SecondaryAlphaToken = new("--chevron-secondary-alpha");
+        private static readonly CustomStyleProperty<float> BreathToken = new("--chevron-breath");
 
         private string _form = Primary;
         private string _direction = Down;

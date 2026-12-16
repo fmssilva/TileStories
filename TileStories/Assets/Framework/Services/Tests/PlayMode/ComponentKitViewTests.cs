@@ -457,7 +457,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(ThemeController.TryResolverFor(l.IconTheme, out var theme), $"{l}: a resolver");
                 Assert.IsTrue(theme.TryPixels(TsIcon.StrokeToken, out float look), $"{l}: the look has {TsIcon.StrokeToken}");
                 Assert.IsTrue(l.IconLocal.customStyle.TryGetValue(TsIcon.LocalStroke, out float local), $"{l}: precondition: the bar's USS gives its icon an --icon-stroke");
-                Assert.AreEqual(1.8f, local, 0.001f, $"{l}: the bar's line is the AT2 print's 1.8 (NavTokens --ts-navbar-stroke)");
+                Assert.AreEqual(1.8f, local, 0.001f, $"{l}: the bar's line is the AT2 print's 1.8 (the theme's --ts-navbar-stroke)");
                 Assert.AreEqual(local, l.IconLocal.Stroke, 0.001f, $"{l}: the bar icon draws at its own stroke, not the look's {look}");
             }
             Assert.IsTrue(_looks.Any(l => ThemeController.TryResolverFor(l.IconTheme, out var t) && t.TryPixels(TsIcon.StrokeToken, out float s) && Mathf.Abs(s - 1.8f) > 0.1f),

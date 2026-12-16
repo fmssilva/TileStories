@@ -263,7 +263,7 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string[]> ControlOwners = new()
         {
             ["ibtn"] = new[] { "/Buttons/Buttons.uss" }, ["btn"] = new[] { "/Buttons/Buttons.uss" },
-            ["chevron"] = new[] { "/Buttons/Buttons.uss", "/Page/Page.uss", "/Page/PageTokens.uss" },
+            ["chevron"] = new[] { "/Buttons/Buttons.uss", "/Page/Page.uss" },
             ["row"] = new[] { "/Lists/Lists.uss" }, ["list"] = new[] { "/Lists/Lists.uss" }, ["chip"] = new[] { "/Chips/Chips.uss" },
             ["seg"] = new[] { "/Controls/Controls.uss" }, ["choice"] = new[] { "/Talk/Talk.uss" },
         };

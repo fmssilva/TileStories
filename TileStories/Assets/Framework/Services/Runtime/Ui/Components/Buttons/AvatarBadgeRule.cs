@@ -23,7 +23,7 @@ namespace TileStories.Services
     {
         public const string S = "s", M = "m", L = "l";
         public static readonly string[] Sizes = { S, M, L };
-        public const float TargetFloor = 44f;
+        public const float TargetFloor = UIAccessibility.MinTapTarget;
         public const float RingRest = 3f, RingVoice = 3f, FaceVoice = 0.06f;
         // The badge's share of the button, its least size, and the think arc's share of the ring
         public const float BadgeShare = 0.44f, BadgeMin = 20f, ThinkArc = 0.22f;

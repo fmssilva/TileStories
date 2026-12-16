@@ -167,7 +167,7 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.SpeedChip.worldBound.width, view.SpeedChip.worldBound.height + 2f * view.SpeedChip.Slop), "the chip is a finger-sized target (the kit chip's hit strip, AT-54)");
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.SpeedChip.TouchBound.width, view.SpeedChip.TouchBound.height), "the chip is a finger-sized target (the kit chip's hit strip, AT-54)");
             Assert.GreaterOrEqual(CardTestInput.Contrast(view.SpeedChip.Q<Label>(className: TsChip.Block + "__words").resolvedStyle.color, CardTestInput.EffectiveBackground(view.SpeedChip)), UIAccessibility.MinRatioNormalText, "chip contrast");
             yield return Tap(view.PlayButton);
             foreach (var (label, speed) in new[] { ("1.25x", 1.25f), ("1.5x", 1.5f), ("0.75x", 0.75f), ("1x", 1f) })

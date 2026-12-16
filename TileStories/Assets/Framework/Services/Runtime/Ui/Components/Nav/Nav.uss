@@ -114,8 +114,9 @@
 .ts-navbar--labels-text .ts-navbar__label { margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
 .ts-navbar--top .ts-navbar__label { margin: 0 0 var(--ts-space-1) 0; }
-.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
+/* the words' halo over a picture: only a bar with the halo option (TsNavBar.Halo; the card's bar) */
+.ts-navbar--halo.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
+    text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     -unity-text-outline-width: var(--ts-text-halo-close-width);
     -unity-text-outline-color: var(--ts-text-halo);
 }
@@ -134,7 +135,8 @@
     border-radius: var(--ts-tab-underline);
 }
 
-.ts-navbar { --ts-navbar-hi-grow: 8; }
+/* the lit item's growth, the theme's (TsNavBar reads it on the bar: a part with a custom property is told when its look changes) */
+.ts-navbar { --navbar-hi-grow: var(--ts-navbar-hi-grow); }
 .ts-navbar__hi { position: absolute; display: none; }
 /* the lit item (AT-25, OT-78): the CTA's normal face lit gold (TsHalo); chosen too, the strong accent face (ButtonStates) */
 .ts-navbar__hi-face { align-items: center; justify-content: center; background-color: var(--ts-sheet-open); }
@@ -209,7 +211,7 @@
 .ts-pointer--look-dot, .ts-pointer--look-arrow { justify-content: center; padding: 0; }
 .ts-pointer--look-chip > .ts-pointer__dot { margin-left: var(--ts-space-1); }
 .ts-pointer--target { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.ts-pointer:active, .ts-pointer.ts--pressed { scale: 0.97 0.97; }
+.ts-pointer:active, .ts-pointer.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); }
 .ts-motion-reduced .ts-pointer:active, .ts-motion-reduced .ts-pointer.ts--pressed { scale: 1 1; }
 
 .ts-style-balloons .ts-pointer { border-color: var(--ts-clear); background-color: var(--ts-clear); }

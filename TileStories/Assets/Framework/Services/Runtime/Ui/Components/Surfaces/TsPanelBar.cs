@@ -24,7 +24,7 @@ namespace TileStories.Services
         private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
         public static readonly string[] Sides = { Top, Bottom };
         private static readonly CustomStyleProperty<Color> FadeColour = new("--ts-panelbar-fade");
-        private static readonly CustomStyleProperty<float> FadeFrom = new("--ts-panelbar-fade-from");
+        private static readonly CustomStyleProperty<float> FadeFrom = new("--panelbar-fade-from");
 
         private readonly VisualElement _fade = new() { name = "fade", pickingMode = PickingMode.Ignore };
         private readonly FadePainter _painter = new(new FadeOptions(null));

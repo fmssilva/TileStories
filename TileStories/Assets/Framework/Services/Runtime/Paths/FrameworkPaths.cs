@@ -61,8 +61,6 @@ namespace TileStories.Services
         public const string ComponentsUss = UiComponents + "/Components.uss";
         public const string ElementTokensUss = UiComponents + "/ElementTokens.uss";
         public const string CardTokensUss = Cards + "/CardTokens.uss";
-        public const string NavTokensUss = ServicesRoot + "/Runtime/Ui/Components/Nav/NavTokens.uss";
-        public const string TimelineTokensUss = ServicesRoot + "/Runtime/Ui/Components/Timeline/TimelineTokens.uss";
         public const string PoiCardUss = Cards + "/PoiCard.uss";
         public const string ZoomControlUxml = Zoom + "/ZoomControlView.uxml";
         public const string ZoomControlUss = Zoom + "/ZoomControlView.uss";

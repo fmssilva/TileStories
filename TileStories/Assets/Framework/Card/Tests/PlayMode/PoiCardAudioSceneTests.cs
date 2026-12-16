@@ -133,7 +133,7 @@ namespace TileStories.Tests
             Assert.AreEqual(26, player.Cues.Count, "the captions file loaded and parsed (the English guide's 26 cues)");
             Assert.AreEqual(DisplayStyle.Flex, player.CaptionsButton.style.display.value);
             Assert.AreEqual(DisplayStyle.Flex, player.SpeedChip.style.display.value);
-            Assert.AreEqual("1x", player.SpeedChip.text);
+            Assert.AreEqual("1x", player.SpeedChip.Words);
             Assert.IsFalse(player.CaptionsShown, "captions are off until the visitor switches them on");
             Assert.IsTrue(player.ClipAvailable, "the real narration loaded through the wall's Media Folder");
             Assert.AreEqual("0:00 / 2:44", player.TimeText.text, "its real length: 164.52 s");
@@ -158,7 +158,7 @@ namespace TileStories.Tests
             foreach (string speed in new[] { "1.25x", "1.5x", "2x", "0.5x", "0.75x", "1x" })
             {
                 yield return CardTestInput.TapInReach(Sheet, player.SpeedChip);
-                Assert.AreEqual(speed, player.SpeedChip.text, "the Wide list: half speed to double");
+                Assert.AreEqual(speed, player.SpeedChip.Words, "the Wide list: half speed to double");
             }
             Assert.AreEqual("Portugal, promotional audio", player.Title.text);
         }
@@ -474,7 +474,7 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             var player = Player;
             Assert.AreEqual("Ouça", Sheet.Stack.HeadingOf(player).Words);
-            Assert.AreEqual("Legendas", player.CaptionsButton.text);
+            Assert.AreEqual("Legendas", player.CaptionsButton.Words);
             yield return CardTestInput.TapInReach(Sheet, player.PlayButton);
             Assert.AreEqual("Pausar", player.PlayButton.tooltip);
             yield return CardTestInput.TapInReach(Sheet, player.CaptionsButton);

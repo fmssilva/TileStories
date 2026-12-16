@@ -36,6 +36,10 @@ namespace TileStories.Services
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 
+        // Where a finger hits it, in panel space: its own box, or more where the part reaches past its drawing (TsChip's hit strip).
+        // A finger-size check reads this, never the drawn box (U-CL K6f)
+        public virtual UnityEngine.Rect TouchBound => worldBound;
+
         // The action's role colour (the theme's --ts-role-<role>; ButtonStateRule.Roles), "" for none
         public string Role
         {

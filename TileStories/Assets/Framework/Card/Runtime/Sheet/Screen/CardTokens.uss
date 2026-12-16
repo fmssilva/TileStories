@@ -84,11 +84,9 @@
        units) read by PoiCardSheetView on this card root; the outline of its Listen button on the plate */
     --ts-hero-min-height: 200;
     --ts-hero-outline-width: 2px;
-    /* Words On Picture's halo round every letter of the hero (_3.3 P3c addendum): its soft glow (the text-shadow's blur; its colour is the
-       theme's --ts-text-halo) and its close shade (the text's outline, in that same colour: its width) */
-    --ts-text-halo-blur: 8px;
-    --ts-text-halo-close-width: 0.5px;
-    /* ...and its second layer, a back label under every word: a fuller outline round its letters and a wider glow (the same colour) */
+    /* Words On Picture's halo round every letter of the hero (_3.3 P3c addendum): its soft glow and close shade are the theme's
+       (--ts-text-halo-blur, --ts-text-halo-close-width, U-CL K9a AT-190); its second layer, a back label under every word: a fuller
+       outline round its letters and a wider glow (the same colour) */
     --ts-text-halo-wide-width: 1.5px;
     --ts-text-halo-wide-blur: 18px;
     /* the hero's kicker and its one line (the title is the theme's --ts-size-hero / -narrow) */
@@ -121,7 +119,7 @@
     --ts-open-divider-gap: 40px;
     --ts-open-ornament-tile: 22px;
     --ts-open-ornament-line: 72px;
-    /* The Navigation bar on the card (v5): its height and raised disc over the theme's (the rest: Nav/NavTokens.uss) */
+    /* The Navigation bar on the card (v5): its height and raised disc over the theme's (the rest: the theme's --ts-navbar-*) */
     --ts-navbar-height: 62;
     --ts-navbar-disc-raised: 40;
     /* what a bar floating at the bottom takes off the stack's foot and the hero's words: its gap + height + room (20 + 62 + 26), so the

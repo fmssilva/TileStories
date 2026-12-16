@@ -121,7 +121,7 @@
 }
 
 /* ----- Panel bar (MD-482): the surface under a row (the Top bar, TsTopBar, or a client's row); gradient, opaque, glass band or over a picture ----- */
-.ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --ts-panelbar-fade-from: 0.9; padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.ts-panelbar { --ts-panelbar-fade: var(--ts-top-fade); --panelbar-fade-from: var(--ts-panelbar-fade-from); padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .ts-panelbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-panelbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
 .ts-panelbar--glass > .ts-panelbar__fade { display: none; }
@@ -179,7 +179,7 @@
 }
 .ts-hill--back > .ts-frame { --hand-face: var(--ts-accent); }
 /* the back hill's tilt (the Lab's .ts-hill--back): every client the same */
-.ts-hill--back { rotate: -3deg; translate: -3% 0; }
+.ts-hill--back { rotate: var(--ts-tilt-hill); translate: -3% 0; }
 
 /* TsHalo: the gold light round a lit part, filling the part it lights and painted outside it only (GlowRule) */
 .ts-halo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -212,7 +212,7 @@
     background-size: cover; background-position: 30% center;
     transition-property: scale; transition-duration: var(--ts-duration-drift); transition-timing-function: var(--ts-ease-in-out);
 }
-.ts-backdrop__pic--far { scale: 1.08 1.08; }
+.ts-backdrop__pic--far { scale: var(--ts-backdrop-far-scale) var(--ts-backdrop-far-scale); }
 .ts-backdrop__veil { display: none; }
 /* a figure page keeps a clear band (44 %, 30 % on a landscape phone), a words page the picture faint behind the words (24 %, the veil
    40 % at the top, 82 % on a landscape phone): the veil drawn in the page's ground, its stops the Lab's gradient as the old sprites

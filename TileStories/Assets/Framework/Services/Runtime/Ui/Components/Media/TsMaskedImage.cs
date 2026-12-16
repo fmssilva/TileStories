@@ -8,7 +8,7 @@ namespace TileStories.Services
     // A picture clipped to a content motif (the Lab's components/shapes.js .ts-shape): Soft, Arch, Scallop or Cartouche -- the look's
     // (its root's ts-motif-<option>, 1.2.1 Shape motif) unless the use sets its own -- cover-fitted, with the scrim, the dark mode's dim
     // and the Reveal (0 -> 1, UiMotion's Reveal preset). Its own copy of the TsMaskedImage material (its size and picture are its own),
-    // read from its tokens: --ts-masked-motif (0-3), --ts-masked-rise (--ts-arch-rise), RadiusToken, --ts-masked-scrim (a colour,
+    // read from its tokens: --masked-motif (0-3), --ts-masked-rise (--ts-arch-rise), RadiusToken, --ts-masked-scrim (a colour,
     // clear = none), --ts-masked-scrim-start (%), --ts-masked-dim (a colour at its alpha). A material paints its element's children too: it holds none.
     [UxmlElement]
     public partial class TsMaskedImage : VisualElement
@@ -17,7 +17,7 @@ namespace TileStories.Services
         public const string MaterialPath = "TileStories/Ui/TsMaskedImage";
         public static readonly string[] Motifs = { "soft", "arch", "scallop", "cartouche" };
 
-        private static readonly CustomStyleProperty<float> MotifProperty = new("--ts-masked-motif");
+        private static readonly CustomStyleProperty<float> MotifProperty = new("--masked-motif");
         private static readonly CustomStyleProperty<float> RiseProperty = new("--ts-masked-rise");
         private static readonly CustomStyleProperty<Color> ScrimProperty = new("--ts-masked-scrim");
         private static readonly CustomStyleProperty<float> ScrimStartProperty = new("--ts-masked-scrim-start");

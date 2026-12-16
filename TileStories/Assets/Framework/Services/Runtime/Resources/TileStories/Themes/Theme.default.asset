@@ -118,6 +118,24 @@ MonoBehaviour:
       state: 0
       note: 'AT-127 the glass button''s edge: the app glass edge until the study''s
         pick'
+    - name: --ts-chevron-face
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-glass-bar
+      state: 0
+      note: 'U-CL K9a (AT-186): the chevron''s face (TsChevron, MD-483); was PageTokens.uss''
+        own'
+    - name: --ts-chevron-light-face
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-glass-over
+      state: 0
+      note: 'U-CL K9a (AT-186): the light bold chevron''s face; was PageTokens.uss''
+        own'
+    - name: --ts-avatar-icon-ink
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-pal-glass-stone-950
+      state: 0
+      note: 'U-CL K9a (AT-186): the avatar button''s icon ink (KIT-13); was Buttons.uss''
+        own'
     lengths:
     - name: --ts-line-width
       value:
@@ -880,6 +898,510 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line''s two weights'
+    - name: --ts-scrub-band
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the time bar''s touch band (TsProgress time, MD-343);
+        was MediaTokens.uss'' own'
+    - name: --ts-scrub-clear
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the clear room under the time bar''s line (MD-343);
+        was MediaTokens.uss'' own'
+    - name: --ts-progress-time-names
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the time bar''s names row (TsProgress time, MD-477;
+        was --ts-segbar-names); was MediaTokens.uss'' own'
+    - name: --ts-progress-time-knob
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the time bar''s knob (MD-477; was --ts-segbar-knob);
+        was MediaTokens.uss'' own'
+    - name: --ts-progress-time-mark
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the time bar''s mark and knob ring (MD-477; was --ts-segbar-mark);
+        was MediaTokens.uss'' own'
+    - name: --ts-media-tile-wide-row
+      value:
+        value: 76
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the media tile''s wide row (TsMediaTile, md-01);
+        was MediaTokens.uss'' own'
+    - name: --ts-media-tile-wide-cover
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the media tile''s wide cover (md-01); was MediaTokens.uss''
+        own'
+    - name: --ts-compare-line
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the compare frame''s handle line (TsCompare, md-07);
+        was MediaTokens.uss'' own'
+    - name: --ts-navbar-pad
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the nav bar row''s side padding; was NavTokens.uss''
+        own'
+    - name: --ts-navbar-icon
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the nav bar''s icons; was NavTokens.uss'' own'
+    - name: --ts-navbar-disc-icon-raised
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the raised disc''s icon; was NavTokens.uss'' own'
+    - name: --ts-navbar-disc-icon-filled
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the filled disc''s icon; was NavTokens.uss'' own'
+    - name: --ts-subrow-close-lift
+      value:
+        value: -21
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Sub-row chevron''s lift (OT-104, OT-113); was
+        NavTokens.uss'' own'
+    - name: --ts-scroll-close-lift
+      value:
+        value: -12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the scroll''s chevron on its top roller (OT-104);
+        was NavTokens.uss'' own'
+    - name: --ts-subrow-kind-gap
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the gap between the Sub-row kinds (OT-117); was NavTokens.uss''
+        own'
+    - name: --ts-subrow-kind-side
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Sub-row kinds'' side padding (OT-117); was NavTokens.uss''
+        own'
+    - name: --ts-subrow-head-halo-room
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Sub-row head halo''s room; was NavTokens.uss''
+        own'
+    - name: --ts-subrow-head-halo-pull
+      value:
+        value: -8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Sub-row head halo''s pull; was NavTokens.uss''
+        own'
+    - name: --ts-illustration-tile
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the empty state''s tiles (TsIllustration, md-17);
+        was PageTokens.uss'' own'
+    - name: --ts-illustration-gap
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the illustration tiles'' gap; was PageTokens.uss''
+        own'
+    - name: --ts-illustration-grid
+      value:
+        value: 184
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the illustration''s grid; was PageTokens.uss'' own'
+    - name: --ts-illustration-hole-at
+      value:
+        value: 68
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the illustration''s hole; was PageTokens.uss'' own'
+    - name: --ts-illustration-disc
+      value:
+        value: 80
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s disc (md-04); was PageTokens.uss''
+        own'
+    - name: --ts-illustration-ring-1
+      value:
+        value: 96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s inner ring; was PageTokens.uss'' own'
+    - name: --ts-illustration-ring-2
+      value:
+        value: 128
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s middle ring; was PageTokens.uss'' own'
+    - name: --ts-illustration-ring-3
+      value:
+        value: 152
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s outer ring; was PageTokens.uss'' own'
+    - name: --ts-illustration-ring-1-line
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the inner ring''s line; was PageTokens.uss'' own'
+    - name: --ts-illustration-ring-line
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the outer rings'' line; was PageTokens.uss'' own'
+    - name: --ts-itembar-thumb
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar''s thumbs (MD-247); was PageTokens.uss''
+        own'
+    - name: --ts-itembar-thumb-radius
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar thumbs'' corner; was PageTokens.uss''
+        own'
+    - name: --ts-itembar-gap
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar thumbs'' gap; was PageTokens.uss'' own'
+    - name: --ts-itembar-ring
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the open thumb''s ring; was PageTokens.uss'' own'
+    - name: --ts-itembar-ring-gap
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the open thumb ring''s gap; was PageTokens.uss''
+        own'
+    - name: --ts-point-marker
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Point marker''s disc (MD-405); was PageTokens.uss''
+        own'
+    - name: --ts-point-marker-radius
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Point marker''s corner; was PageTokens.uss''
+        own'
+    - name: --ts-point-marker-ring
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Point marker''s white ring; was PageTokens.uss''
+        own'
+    - name: --ts-point-marker-badge
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Point marker''s link badge; was PageTokens.uss''
+        own'
+    - name: --ts-point-marker-badge-radius
+      value:
+        value: 7
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the link badge''s corner; was PageTokens.uss'' own'
+    - name: --ts-point-marker-badge-icon
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the link badge''s icon; was PageTokens.uss'' own'
+    - name: --ts-point-marker-badge-shift
+      value:
+        value: -5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the link badge''s shift; was PageTokens.uss'' own'
+    - name: --ts-dock-grab-zone
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the dock''s grab zone (TsSheet, MD-264); was SheetTokens.uss''
+        own'
+    - name: --ts-dock-head-gap
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the dock''s room under the grab zone (MD-650); was
+        SheetTokens.uss'' own'
+    - name: --ts-dock-grabber-height
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the dock handle''s height (MD-266); was SheetTokens.uss''
+        own'
+    - name: --ts-dock-progress
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the dock''s progress edge (MD-267); was SheetTokens.uss''
+        own'
+    - name: --ts-timeline-now
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Timeline''s Now ring (TsTimeline, MD-06); was
+        TimelineTokens.uss'' own'
+    - name: --ts-timeline-cell
+      value:
+        value: 160
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the swipe strip''s narrowest cell; was TimelineTokens.uss''
+        own'
+    - name: --ts-timeline-rail
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the line between dots; was TimelineTokens.uss'' own'
+    - name: --ts-timeline-marker
+      value:
+        value: 34
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the lanes'' ring column (md-11); was TimelineTokens.uss''
+        own'
+    - name: --ts-timeline-ring-top
+      value:
+        value: 11
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the lane ring''s top; was TimelineTokens.uss'' own'
+    - name: --ts-timeline-rail-left
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the lanes'' rail inset; was TimelineTokens.uss''
+        own'
+    - name: --ts-timeline-tag
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the now line''s tag; was TimelineTokens.uss'' own'
+    - name: --ts-timeline-now-at
+      value:
+        value: 28
+        unit: 1
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the now line''s place on the scroll viewport (md-11);
+        was TimelineTokens.uss'' own'
+    - name: --ts-cta-lift
+      value:
+        value: -6
+        unit: 1
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the CTA''s rise (translate); was Buttons.uss'' own'
+    - name: --ts-tilt-celebrate
+      value:
+        value: -8
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the celebrate stamp''s tilt; was Components.uss''
+        own'
+    - name: --ts-tilt-frame
+      value:
+        value: -2
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): Playful''s frame material tilt; was Materials.uss''
+        own'
+    - name: --ts-tilt-tape
+      value:
+        value: -28
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the tape''s tilt; was Materials.uss'' own'
+    - name: --ts-tilt-hill
+      value:
+        value: -3
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the back hill''s tilt; was Surfaces.uss'' own'
+    - name: --ts-tilt-tile-odd
+      value:
+        value: -4
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): Playful''s loader tiles, odd; was Type.uss'' own'
+    - name: --ts-tilt-tile-even
+      value:
+        value: 4
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): Playful''s loader tiles, even; was Type.uss'' own'
+    - name: --ts-illustration-fly-x
+      value:
+        value: 72
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the illustration''s flying tile, from the right;
+        was PageTokens.uss'' own'
+    - name: --ts-illustration-fly-y
+      value:
+        value: -96
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the flying tile, from the top; was PageTokens.uss''
+        own'
+    - name: --ts-illustration-fly-turn
+      value:
+        value: 18
+        unit: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the flying tile''s turn; was PageTokens.uss'' own'
+    - name: --ts-media-fill-blur
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the frame fill''s picture blur (TsMediaFrame.Fill,
+        MD-42); was MediaTokens.uss'' own'
+    - name: --ts-text-halo-drop
+      value:
+        value: 1
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the words'' halo drop (the halo option: the nav bar''s
+        clear form over a picture); was Nav.uss'' own'
+    - name: --ts-text-halo-blur
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the words'' halo glow (text-shadow blur; AT-190);
+        was CardTokens.uss'' own'
+    - name: --ts-text-halo-close-width
+      value:
+        value: 0.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the words'' halo close shade (text outline; AT-190);
+        was CardTokens.uss'' own'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -1010,6 +1532,247 @@ MonoBehaviour:
       state: 0
       note: 'AT-126 the Sub-row arc line''s fade along its corner arc (1: to clear);
         U-AT5 study A16'
+    - name: --ts-navbar-height-compact
+      value: 52
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the compact nav bar''s height (TsNavBar); was NavTokens.uss''
+        own'
+    - name: --ts-navbar-inset
+      value: 16
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the floating bar''s side inset; was NavTokens.uss''
+        own'
+    - name: --ts-navbar-float-gap
+      value: 20
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the floating bar''s gap to the foot; was NavTokens.uss''
+        own'
+    - name: --ts-navbar-room
+      value: 26
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the bar''s room for its raised disc; was NavTokens.uss''
+        own'
+    - name: --ts-navbar-bump-half
+      value: 50
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the raised bump''s half width (NavBarShapeRule);
+        was NavTokens.uss'' own'
+    - name: --ts-navbar-raised-radius
+      value: 18
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the raised bar''s corner; was NavTokens.uss'' own'
+    - name: --ts-navbar-cradle-gap
+      value: 4
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the cradle''s gap round the raised disc; was NavTokens.uss''
+        own'
+    - name: --ts-navbar-disc-filled
+      value: 32
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the filled chosen disc; was NavTokens.uss'' own'
+    - name: --ts-navbar-stroke
+      value: 1.8
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the bar icons'' line (pt; --icon-stroke); was NavTokens.uss''
+        own'
+    - name: --ts-navbar-stroke-bold
+      value: 2.6
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the bold bar icons'' line; was NavTokens.uss'' own'
+    - name: --ts-navbar-disc-stroke
+      value: 2
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the disc icon''s line; was NavTokens.uss'' own'
+    - name: --ts-subrow-close-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Sub-row chevron''s alpha (OT-104); was NavTokens.uss''
+        own'
+    - name: --ts-itembar-thumb-step
+      value: 50
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar''s thumb step (TsItemBar); was PageTokens.uss''
+        own'
+    - name: --ts-itembar-swipe
+      value: 44
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar''s swipe (TsItemBar); was PageTokens.uss''
+        own'
+    - name: --ts-chevron-secondary-alpha
+      value: 0.4
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Secondary chevron''s face alpha (TsChevron, MD-483);
+        was PageTokens.uss'' own'
+    - name: --ts-chevron-breath
+      value: 1.6
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Alert chevron''s breath, s (TsChevron); was PageTokens.uss''
+        own'
+    - name: --ts-chevron-stroke-bold
+      value: 2.6
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the bold chevron''s line; was PageTokens.uss'' own'
+    - name: --ts-chevron-light-alpha
+      value: 0.75
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the light bold chevron''s face alpha; was PageTokens.uss''
+        own'
+    - name: --ts-timeline-glide-ms
+      value: 360
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the glide to a lane, ms (TsTimeline); was TimelineTokens.uss''
+        own'
+    - name: --ts-timeline-dash-step
+      value: 6
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the now line''s dash; was TimelineTokens.uss'' own'
+    - name: --ts-timeline-dash-gap-step
+      value: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the now line''s dash gap; was TimelineTokens.uss''
+        own'
+    - name: --ts-timeline-dash-width
+      value: 2
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the now line''s width; was TimelineTokens.uss'' own'
+    - name: --ts-demo-arc-line
+      value: 3
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the demo arc''s line (TsDemoArc, MD-156); was MediaTokens.uss''
+        own'
+    - name: --ts-demo-arc-dash
+      value: 7
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the demo arc''s dash; was MediaTokens.uss'' own'
+    - name: --ts-demo-arc-gap
+      value: 6
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the demo arc''s gap; was MediaTokens.uss'' own'
+    - name: --ts-navbar-hi-grow
+      value: 8
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the lit item''s growth (TsNavBar, AT-25); was Nav.uss''
+        own'
+    - name: --ts-panelbar-fade-from
+      value: 0.9
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the panel bar''s fade start (TsPanelBar); was Surfaces.uss''
+        own'
+    - name: --ts-itembar-inset
+      value: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar''s frame: no floating inset (md-09);
+        was PageTokens.uss'' own'
+    - name: --ts-itembar-float-gap
+      value: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the Item bar''s frame: no floating gap (md-09); was
+        PageTokens.uss'' own'
+    - name: --ts-chevron-tab-alpha
+      value: 1
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the tab chevron''s face alpha; was Page.uss'' own'
+    - name: --ts-eyebrow-caps
+      value: 0
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the eyebrow''s caps (TsText; 1 = upper-cased): sentence
+        case; was Type.uss'' own'
+    - name: --ts-press-scale
+      value: 0.95
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): a button''s press (TsButton, TsIconButton''s disc);
+        was Buttons.uss'' own'
+    - name: --ts-press-scale-avatar
+      value: 0.96
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the avatar button''s press; was Buttons.uss'' own'
+    - name: --ts-press-scale-soft
+      value: 0.97
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): a soft part''s press (suggestion chip, Field button,
+        recon, pointer); was Chips/Fields/Messages/Nav.uss'' own'
+    - name: --ts-press-scale-tile
+      value: 0.98
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): a tile''s press; was Lists.uss'' own'
+    - name: --ts-cta-scale
+      value: 1.06
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the CTA button''s lift (scale); was Buttons.uss''
+        own'
+    - name: --ts-cta-scale-disc
+      value: 1.08
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the CTA icon button disc''s lift (scale); was Buttons.uss''
+        own'
+    - name: --ts-dot-beat-scale
+      value: 1.22
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the OK status dot''s beat; was Messages.uss'' own'
+    - name: --ts-backdrop-far-scale
+      value: 1.08
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the far backdrop picture''s scale; was Surfaces.uss''
+        own'
+    - name: --ts-tape-stretch
+      value: 1.4
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the tape''s width stretch; was Materials.uss'' own'
+    - name: --ts-illustration-ring-1-alpha
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s inner ring; was Page.uss'' own'
+    - name: --ts-illustration-ring-2-alpha
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s middle ring; was Page.uss'' own'
+    - name: --ts-illustration-ring-3-alpha
+      value: 0.25
+      role: 
+      state: 0
+      note: 'U-CL K9a (AT-186): the effect''s outer ring; was Page.uss'' own'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -1369,7 +2132,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: AT-163 the wall's gold dot on the dense grid (TsStatusDot wall s; was --md-wall-dot-s)
+      note: AT-163 the wall's gold dot on the dense grid (TsStatusDot wall s; was
+        --md-wall-dot-s)
     - name: --ts-dot-wall-ring
       value:
         value: 2
@@ -1504,7 +2268,8 @@ MonoBehaviour:
       value: 3
       role: 
       state: 0
-      note: AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own)
+      note: AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar;
+        was NavTokens.uss' own)
     durations: []
     easings: []
     fontStyles: []
@@ -7905,6 +8670,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+      - name: --ts-eyebrow-caps
+        value: 1
+        role: 
+        state: 0
+        note: 'U-CL K9a (AT-186): Premium''s eyebrow: caps; was Type.uss'' own'
       durations: []
       easings:
       - name: --ts-ease-emphasis
@@ -8827,6 +9597,27 @@ MonoBehaviour:
         state: 3
         note: 'AT-116 (Arq 15 dez, provisional): Playful keeps its tilts whatever
           the wobble pick; neat smooths the line only'
+      - name: --ts-cta-scale
+        value: 1.08
+        role: 
+        state: 0
+        note: 'U-CL K9a (AT-186): Playful''s CTA button; was Buttons.uss'' own'
+      - name: --ts-cta-scale-disc
+        value: 1.1
+        role: 
+        state: 0
+        note: 'U-CL K9a (AT-186): Playful''s CTA disc; was Buttons.uss'' own'
+      - name: --ts-navbar-cradle-gap
+        value: 7
+        role: 
+        state: 0
+        note: 'U-CL K9a (AT-186): Playful''s cradle gap; was NavTokens.uss'' own'
+      - name: --ts-chevron-stroke-bold
+        value: 3.2
+        role: 
+        state: 0
+        note: 'U-CL K9a (AT-186): Playful''s bold chevron line; was PageTokens.uss''
+          own'
       durations: []
       easings: []
       fontStyles: []

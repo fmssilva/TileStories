@@ -85,7 +85,7 @@ namespace TileStories.Services
         }
 
         public static string LengthText(ThemeLength l) =>
-            Number(l.value) + (l.unit == ThemeLengthUnit.Percent ? "%" : l.unit == ThemeLengthUnit.Em ? "em" : "px");
+            Number(l.value) + (l.unit == ThemeLengthUnit.Percent ? "%" : l.unit == ThemeLengthUnit.Em ? "em" : l.unit == ThemeLengthUnit.Deg ? "deg" : "px");
 
         // EaseOutCubic -> ease-out-cubic (USS's own keyword, the Lab's name)
         public static string EaseText(EasingMode e)

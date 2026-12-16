@@ -16,8 +16,8 @@ namespace TileStories.Services
     {
         public const string Block = "ts-itembar";
         public const string Surface = "item_bar";
-        private static readonly CustomStyleProperty<float> ThumbStepToken = new("--ts-itembar-thumb-step");
-        private static readonly CustomStyleProperty<float> SwipeToken = new("--ts-itembar-swipe");
+        private static readonly CustomStyleProperty<float> ThumbStepToken = new("--itembar-thumb-step");
+        private static readonly CustomStyleProperty<float> SwipeToken = new("--itembar-swipe");
 
         public readonly struct Thumb
         {

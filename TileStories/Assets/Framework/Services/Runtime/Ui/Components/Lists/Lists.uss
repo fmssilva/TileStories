@@ -46,7 +46,7 @@
 .ts-tile__name { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; -unity-text-align: upper-left; }
 .ts-tile__line { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; -unity-text-align: upper-left; }
 .ts-tile__line--none { display: none; }
-.ts-tile:active, .ts-tile.ts--pressed { scale: 0.98 0.98; }
+.ts-tile:active, .ts-tile.ts--pressed { scale: var(--ts-press-scale-tile) var(--ts-press-scale-tile); }
 .ts-motion-reduced .ts-tile:active, .ts-motion-reduced .ts-tile.ts--pressed { scale: 1 1; }
 .ts-style-balloons .ts-tile:active > .ts-frame, .ts-style-balloons .ts-tile.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-tile:active, .ts-style-balloons .ts-tile.ts--pressed { scale: 1 1; translate: 0 var(--ts-lip-m); }
@@ -54,7 +54,7 @@
 
 /* ----- Stamp: a square tile of the wall; collected the accent frame and the seal, not yet the slot and its symbol ----- */
 .ts-stamp {
-    --ts-stamp-tilt: 0;
+    --stamp-tilt: 0;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -105,7 +105,7 @@
 .ts-style-balloons .ts-stamp--got > .ts-frame { --hand-ink: var(--ts-accent); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; }
 .ts-style-balloons .ts-stamp__seal { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; }
-.ts-style-balloons .ts-stamp--got { --ts-stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.ts-style-balloons .ts-stamp--got { --stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
 .ts-style-glass .ts-stamp--got { border-width: var(--ts-chosen-border); }
 
 /* ----- List states: pressed (the shade), focus (the ring), chosen (the family's wash and its edge); the list's dividers; Playful a hand box ----- */

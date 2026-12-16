@@ -178,8 +178,6 @@ namespace TileStories.Tests
         // asset; ThemeUssStaleTests holds it equal to the asset). One place each, never both (ThemeTokenGuardTests)
         public static string TokenFiles() =>
             System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +
-            System.IO.File.ReadAllText(FrameworkPaths.NavTokensUss) + "\n" +
-            System.IO.File.ReadAllText(FrameworkPaths.TimelineTokensUss) + "\n" +
             System.IO.File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
 
         // A --ts-* size token as its one source defines it (the card's tokens or the theme): "24px", or a plain number the C#

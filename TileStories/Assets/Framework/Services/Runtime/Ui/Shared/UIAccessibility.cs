@@ -58,9 +58,11 @@ namespace TileStories.Services
         public static bool MeetsContrastAA(Color foreground, Color background, bool largeOrUIC = false) =>
             ContrastRatio(foreground, background) >= (largeOrUIC ? MinRatioLargeTextOrUIComponent : MinRatioNormalText);
 
-        // WCAG 2.5.5 minimum target size: 44x44 physical pixels (dp).
+        // WCAG 2.5.5 minimum target size: 44x44 physical pixels (dp). The one owner of the finger floor (U-CL K9a, C1-5, AT-191): an
+        // accessibility rule, not a look, so no theme token moves it; the kit's hit strips and targets read it
+        public const float MinTapTarget = 44f;
         public static bool MeetsMinTapTarget(float widthPx, float heightPx) =>
-            widthPx >= 44f && heightPx >= 44f;
+            widthPx >= MinTapTarget && heightPx >= MinTapTarget;
 
         // Set a readable accessible name + role on an interactive element so a
         // screen reader announces intent instead of an empty/generic label.

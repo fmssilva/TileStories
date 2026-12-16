@@ -29,6 +29,9 @@ namespace TileStories.Services
         private Color _rest;
         private readonly IVisualElementScheduledItem _tick;
 
+        // The wave's clock (s), as the recorder's and the light's: a test sets its own (U-CL K9a, KIT-C2-22)
+        public System.Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
+
         public TsVoiceWave()
         {
             AddToClassList(Block);
@@ -126,7 +129,7 @@ namespace TileStories.Services
             var p = mgc.painter2D;
             p.lineWidth = width;
             p.lineCap = LineCap.Round;
-            float t = Time.realtimeSinceStartup;
+            float t = Clock();
             var rest = _rest.a > 0f ? _rest : resolvedStyle.color;
             for (int i = 0; i < count; i++)
             {

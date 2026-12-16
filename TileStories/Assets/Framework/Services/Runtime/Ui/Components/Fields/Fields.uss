@@ -75,7 +75,7 @@
 .ts-field__words-box { flex-shrink: 1; min-width: 0; overflow: hidden; }
 .ts-field__words { margin: 0; padding: 0; white-space: nowrap; color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-field__filter { flex-shrink: 0; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-left: var(--ts-space-2); color: var(--ts-ink); }
-.ts-field--button:active, .ts-field--button.ts--pressed { scale: 0.97 0.97; background-color: var(--ts-surface-2); }
+.ts-field--button:active, .ts-field--button.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); background-color: var(--ts-surface-2); }
 .ts-field--button.ts-field--chosen { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .ts-field--chosen > .ts-field__words-box > .ts-field__words, .ts-field--chosen > .ts-field__filter { color: var(--ts-accent-text); }
 .ts-motion-reduced .ts-field--button:active, .ts-motion-reduced .ts-field--button.ts--pressed { scale: 1 1; }

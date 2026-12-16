@@ -4,6 +4,10 @@
    Events (the Stories block's look, moved from Card's Stories.uss): a marker (dot + rail to the next dot) and a body (date, title, the
    client's text); horizontal turns the marker into a row and lays the events side by side in the swipe track. */
 
+/* the glide to a lane (ms; Reduce Motion jumps) and the now line's dash, its gap and its width (pt): the theme's, read by TsTimeline on its parts */
+.ts-timeline { --timeline-glide-ms: var(--ts-timeline-glide-ms); }
+.ts-timeline__now-dash { --timeline-dash-step: var(--ts-timeline-dash-step); --timeline-dash-gap-step: var(--ts-timeline-dash-gap-step); --timeline-dash-width: var(--ts-timeline-dash-width); }
+
 /* ---- lanes ---- */
 
 .ts-timeline--lanes {

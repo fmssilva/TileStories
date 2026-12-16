@@ -156,10 +156,9 @@ namespace TileStories.Editor.Tests
             {
                 ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonRule.cs"] = (5, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonView.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = (5, "K9b"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = (4, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/ButtonStateRule.cs"] = (5, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Chips/TsChip.cs"] = (1, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = (7, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Fields/FieldLinesRule.cs"] = (2, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Icons/IconPathRule.cs"] = (1, "K9b"),
@@ -205,7 +204,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Services/Runtime/Ui/Shared/PinchRule.cs"] = (1, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Shared/ScreenBandRule.cs"] = (1, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Shared/TapRule.cs"] = (2, "K9b"),
-                ["Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs"] = (3, "K9b"),
+                ["Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs"] = (4, "K9b"), // K9a: + MinTapTarget, the finger floor's one owner (C1-5, AT-191; TsChip, AvatarBadgeRule, ShowFrameRule read it)
                 ["Assets/Framework/Services/Runtime/Ui/Show/ShowTargetRegistry.cs"] = (1, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/BrightLightRule.cs"] = (2, "K9b"),
                 ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs"] = (2, "K9b"),

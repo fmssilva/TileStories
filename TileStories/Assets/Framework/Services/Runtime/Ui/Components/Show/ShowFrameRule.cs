@@ -19,7 +19,7 @@ namespace TileStories.Services
         // ---- the timing (s) ----
         public const float ZoomS = 0.6f, BackS = 0.4f, CloseAfterS = 1.2f, HoldS = 3f, ReducedFadeS = 0.2f;
         // The soft close: drawn 32 pt, tapped 44 pt
-        public const float CloseDrawn = 32f, CloseTarget = 44f;
+        public const float CloseDrawn = 32f, CloseTarget = UIAccessibility.MinTapTarget;
 
         public static float CornerLength(float w, float h) => Mathf.Clamp(CornerShare * Mathf.Min(w, h), CornerMin, CornerMax);
 

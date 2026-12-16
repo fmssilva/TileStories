@@ -165,11 +165,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-locator-dot"] = "A9",
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot"] = "A4 (the mini plan's dot)",
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot-size"] = "A4 (the mini plan's dot)",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge"] = "K9a",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-radius"] = "K9a",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-icon"] = "K9a",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/PageTokens.uss :: --ts-point-marker-badge-shift"] = "K9a",
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetTokens.uss :: --ts-dock-progress"] = "K9a",
         };
         private static readonly System.Text.RegularExpressions.Regex MarkToken = new(@"(?m)^\s*(--[a-z0-9-]*(?:dot|pill|badge|progress|segment)[a-z0-9-]*)\s*:");
 

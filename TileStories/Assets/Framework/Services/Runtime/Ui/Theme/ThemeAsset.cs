@@ -203,7 +203,8 @@ namespace TileStories.Services
         public ThemeLengthUnit unit;
     }
 
-    public enum ThemeLengthUnit { Px, Percent, Em }
+    // Deg (U-CL K9a, AT-186): an angle, a kit part's tilt (rotate: var(--ts-tilt-...)); appended, so the asset's stored units keep their meaning
+    public enum ThemeLengthUnit { Px, Percent, Em, Deg }
 
     // A mode (ts-mode-<key>): the values that change with it
     [Serializable]

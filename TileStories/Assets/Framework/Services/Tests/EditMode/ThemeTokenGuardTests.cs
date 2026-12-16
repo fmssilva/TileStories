@@ -27,8 +27,6 @@ namespace TileStories.Tests
         // The known exceptions, each with its reason and owner: "<domain> <token>"
         private static readonly Dictionary<string, string> UsedFromAnotherDomain = new()
         {
-            ["kit --ts-text-halo-blur"] = "K9a: the Navigation bar's label halo (Nav.uss) reads the card's CardTokens; outside the card it has no blur",
-            ["kit --ts-text-halo-close-width"] = "K9a: the Navigation bar's label outline (Nav.uss) reads the card's CardTokens",
             ["Media --ts-navbar-clearance"] = "A5: the gallery's foot room (MediaGallery.uss) reads the card's CardTokens",
         };
 
@@ -37,6 +35,8 @@ namespace TileStories.Tests
             ["Card --ts-navbar-height"] = "the card's Navigation bar's height (v5's) over the theme's",
             ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
             ["kit --ts-navbar-glass"] = "the Item bar's frame (md-09) on the panels' glass: a var() of a theme token, so every mode still follows",
+            ["kit --ts-navbar-inset"] = "the Item bar's frame (md-09): no floating inset, a var() of the theme's --ts-itembar-inset (U-CL K9a)",
+            ["kit --ts-navbar-float-gap"] = "the Item bar's frame (md-09): no floating gap, a var() of the theme's --ts-itembar-float-gap (U-CL K9a)",
         };
 
         private static bool Runtime(string path)
@@ -109,7 +109,8 @@ namespace TileStories.Tests
             var card = Used(domains["Card"].Select(Text));
             Assert.Greater(card.Count(theme.Contains), 30, "the card uses the theme's tokens");
             Assert.Greater(card.Count(Declared(new[] { Text(CardTokens) }).Contains), 30, "the card uses its own tokens");
-            Assert.Greater(Used(domains[Kit].Select(Text)).Count(kit.Contains), 30, "the kit uses its own tokens");
+            // - the kit's sizes and look values are the theme's since U-CL K9a (AT-186): it holds only re-points onto its parts
+            Assert.Greater(Used(domains[Kit].Select(Text)).Count(theme.Contains), 200, "the kit uses the theme's tokens");
         }
 
         [Test]
@@ -163,19 +164,17 @@ namespace TileStories.Tests
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (105, "A6"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (103, "A6"), // U-CL K9a: -2, the halo's blur and close width to the theme
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
             ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = (32, "A5 (--md-* deleted)"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };
 
-        private static readonly Regex PartContract = new(@"^--(hand|vol|wave-rest|icon-stroke)");
-
         private static readonly Regex PropertyDeclaration = new(@"(?<=[{;]\s*)(--[a-z0-9-]+)\s*:");
 
         public static int PrivateTokens(string text) =>
-            PropertyDeclaration.Matches(Use.Replace(text, "")).Cast<Match>().Select(m => m.Groups[1].Value).Count(t => !PartContract.IsMatch(t));
+            PropertyDeclaration.Matches(Use.Replace(text, "")).Cast<Match>().Select(m => m.Groups[1].Value).Count(t => !TsParts.IsContract(t));
 
         [Test]
         public void NoDomainSheet_DefinesATokenSetOfItsOwn_BeyondItsAllowance()
@@ -198,6 +197,60 @@ namespace TileStories.Tests
         {
             Assert.AreEqual(expected, PrivateTokens(line), line);
         }
+
+        // G-T, the kit's side (U-CL K9a, AT-187): the kit's sheets hold no look value of their own -- no custom property with a number
+        // but a part's contract name (TsParts.ContractNames: a switch, or a theme token re-pointed onto the part), and no scale, rotate,
+        // translate, opacity, filter or text-shadow written as a number: each is a var() of the theme. Geometry stays: a share (%),
+        // nothing (0), the identity (scale and opacity 1) and a half or whole turn (180deg, 360deg). Its px are UiKitGuardTests'.
+        private static readonly Regex SheetDeclaration = new(@"(?<=[{;])\s*(-{0,2}[a-z][a-z0-9-]*)\s*:\s*([^;{}]*)");
+        private static readonly Regex Number = new(@"(?<![\w.-])(-?\d*\.?\d+)(px|deg|%|ms|s)?(?![\w.])");
+        private static readonly Regex VarOrString = new(@"var\([^)]*\)|""[^""]*""");
+        private static readonly HashSet<string> LookProperties = new() { "scale", "rotate", "translate", "opacity", "filter", "text-shadow" };
+
+        public static List<string> KitLookValues(string text)
+        {
+            var found = new List<string>();
+            foreach (Match m in SheetDeclaration.Matches(Comment.Replace(text, "")))
+            {
+                string property = m.Groups[1].Value, value = m.Groups[2].Value.Trim(), bare = VarOrString.Replace(value, "");
+                if (property.StartsWith("--"))
+                {
+                    if (!TsParts.IsContract(property) && Regex.IsMatch(bare, @"\d")) found.Add(property + ": " + value);
+                    continue;
+                }
+                if (!LookProperties.Contains(property)) continue;
+                foreach (Match n in Number.Matches(bare))
+                {
+                    string unit = n.Groups[2].Value;
+                    float x = float.Parse(n.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                    bool geometry = unit == "%" || x == 0f || (unit == "" && x == 1f && (property == "scale" || property == "opacity"))
+                        || (property == "rotate" && unit == "deg" && (x == 180f || x == 360f));
+                    if (!geometry) { found.Add(property + ": " + value); break; }
+                }
+            }
+            return found;
+        }
+
+        [Test, Category("Core")]
+        public void TheKitsSheets_HoldNoLookValue()
+        {
+            var sheets = Sheets(FrameworkPaths.ServicesRoot + "/Runtime/Ui").Where(p => !p.Contains("/Dev/")).ToList();
+            Assert.Greater(sheets.Count, 20, "precondition: the kit's sheets were read");
+            var found = sheets.SelectMany(p => KitLookValues(File.ReadAllText(p)).Select(v => p + " :: " + v)).ToList();
+            Assert.IsEmpty(found, "a kit sheet holds a look value of its own (it goes into the theme; the sheet says var()):\n" + string.Join("\n", found));
+        }
+
+        [TestCase(".x { --ts-x: 4px; }", 1)]
+        [TestCase(".x { scale: 0.97 0.97; }", 1)]
+        [TestCase(".x { rotate: -8deg; }", 1)]
+        [TestCase(".x { opacity: 0.85; }", 1)]
+        [TestCase(".x { filter: blur(24px); }", 1)]
+        [TestCase(".x { --chevron-secondary-alpha: 1; --x-switch: 2; }", 1)]
+        [TestCase(".x { --hand: \"pill\"; --masked-motif: 3; --ts-navbar-inset: var(--ts-itembar-inset); }", 0)]
+        [TestCase(".x { translate: -50% 0; scale: 1 1; rotate: 180deg; opacity: 0; }", 0)]
+        [TestCase(".x { scale: var(--ts-press-scale) var(--ts-press-scale); rotate: var(--ts-tilt-hill); } /* scale: 0.9 */", 0)]
+        public void APlantedKitLookValue_IsCounted(string text, int expected) =>
+            Assert.AreEqual(expected, KitLookValues(text).Count, text);
 
         [Test]
         public void TheCardsOwnTokens_HoldNoColour()

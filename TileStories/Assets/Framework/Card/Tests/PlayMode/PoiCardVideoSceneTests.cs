@@ -250,7 +250,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Em vídeo", Sheet.Stack.HeadingOf(Inline).Words);
             Assert.AreEqual("Capítulo a capítulo", Sheet.Stack.HeadingOf(Teaser).Words);
             Assert.AreEqual("Ecrã inteiro", Inline.Panel.FullScreenButton.tooltip);
-            Assert.AreEqual("Legendas", Inline.Panel.CaptionsButton.text);
+            Assert.AreEqual("Legendas", Inline.Panel.CaptionsButton.Words);
             // - _3.3 P1b: Per Language media -- the Portuguese card reads the clip's Portuguese captions, not the English file
             Assert.AreEqual(3, Inline.Panel.Cues.Count, "the Portuguese captions file loaded and parsed");
             StringAssert.StartsWith("A atravessar a Praça do Comércio", Inline.Panel.Cues[0].Text, "its first cue is Portuguese");

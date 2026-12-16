@@ -11,7 +11,7 @@ namespace TileStories.Services
     // Stat, Ornament. Type.uss gives each its size token, weight and ink; the display roles take the theme's display face through the
     // generated sheet (the theme's display selectors); every size but Tab follows the text step. Options (AT-146): Weight (the role's, bold or regular), Italic, Ellipsis (one line, cut with an
     // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate). USS has no text-transform: an eyebrow in caps
-    // (Premium's eyebrow option, --ts-type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
+    // (Premium's eyebrow option, --type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
     // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong marks a piece of words inside a line (rich text).
     // A text is flush (no margin, no padding, wrapping); UnityBox keeps the box a Unity Label draws (its margins, padding, one line, the
     // parent's ink): the kit's words that were a raw Label before K3a keep it, so their place is unchanged until their round decides.
@@ -23,7 +23,7 @@ namespace TileStories.Services
         public static readonly string[] Weights = { "role", "bold", "regular" };
         public static readonly string[] Aligns = { "", "start", "center", "end" };
         public static readonly string[] Ons = { "", "scrim" };
-        private static readonly CustomStyleProperty<float> CapsProperty = new("--ts-type-caps");
+        private static readonly CustomStyleProperty<float> CapsProperty = new("--type-caps");
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush";
 

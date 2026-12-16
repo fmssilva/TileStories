@@ -64,7 +64,7 @@
 .ts-btn--full.ts-btn--l { min-height: var(--ts-button-height-l); }
 
 /* the press itself is the style's press role (UiEffects.Press: Glass dim and shrink, Balloons lip down); .ts--pressed = its held pose, for the kit's state rows */
-.ts-btn.ts--pressed { scale: 0.95 0.95; opacity: var(--ts-press-opacity); }
+.ts-btn.ts--pressed { scale: var(--ts-press-scale) var(--ts-press-scale); opacity: var(--ts-press-opacity); }
 .ts-btn:disabled { opacity: var(--ts-alpha-faint); scale: 1 1; }
 
 /* over a picture: the hero's dark glass and light words; the one loud action white-filled (the accent fails on a photo's worst pixel) */
@@ -93,7 +93,7 @@
    set by ButtonStates), CTA = the normal face lit gold (TsHalo) a touch bigger and raised; CTA + Selected = both */
 .ts-btn--strong { background-color: var(--ts-accent); border-color: var(--ts-clear); }
 .ts-btn--strong > .ts-btn__words, .ts-btn--strong > .ts-icon { color: var(--ts-on-accent); }
-.ts-btn--cta { scale: 1.06 1.06; translate: 0 -6%; }
+.ts-btn--cta { scale: var(--ts-cta-scale) var(--ts-cta-scale); translate: 0 var(--ts-cta-lift); }
 
 /* Playful: every button and disc wears the hand generator (TsRoughFrame, the Lab's --hand contract); states are its lip, ring or face */
 .ts-style-balloons .ts-btn {
@@ -140,7 +140,7 @@
 .ts-style-balloons .ts-btn.ts--key-focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-btn--strong > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--strong > .ts-btn__words, .ts-style-balloons .ts-btn--strong > .ts-icon { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-btn--cta { scale: 1.08 1.08; }
+.ts-style-balloons .ts-btn--cta { scale: var(--ts-cta-scale) var(--ts-cta-scale); }
 /* CTA + Selected (AT-96, AT-64): the strong face, ONE bold line (the CTA's), the gold light outside it; no second ring */
 .ts-btn.ts-btn--checked { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .ts-btn--checked > .ts-btn__words, .ts-btn--checked > .ts-icon { color: var(--ts-ink); }
@@ -194,12 +194,12 @@
 /* plain (MD-628, the Lab's P3.4a2): the glyph on its panel with no disc ground */
 .ts-ibtn--plain > .ts-ibtn__disc, .ts-ibtn--plain.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
-.ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: var(--ts-press-opacity); }
+.ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: var(--ts-press-scale) var(--ts-press-scale); opacity: var(--ts-press-opacity); }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
 /* the App tab's states (AT-25; ButtonStates): Selected = the strong face, CTA = lit gold (TsHalo), a touch bigger and raised */
 .ts-ibtn--strong > .ts-ibtn__disc { background-color: var(--ts-accent); border-color: var(--ts-clear); }
 .ts-ibtn--strong > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
-.ts-ibtn--cta > .ts-ibtn__disc { scale: 1.08 1.08; translate: 0 -6%; }
+.ts-ibtn--cta > .ts-ibtn__disc { scale: var(--ts-cta-scale-disc) var(--ts-cta-scale-disc); translate: 0 var(--ts-cta-lift); }
 /* Saved (OT-131): the heart in the Saved red (Premium on the glass; Playful the cream on the red paper) */
 .ts-ibtn--role-saved > .ts-ibtn__disc > .ts-icon { color: var(--ts-role-saved-ink); }
 .ts-style-balloons .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
@@ -224,7 +224,7 @@
 .ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
-.ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: 1.1 1.1; }
+.ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: var(--ts-cta-scale-disc) var(--ts-cta-scale-disc); }
 .ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
 .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
@@ -286,12 +286,12 @@
     border-color: var(--ts-panel);
     background-color: var(--ts-wall-mark);
 }
-.ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-pal-glass-stone-950); }
+.ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-avatar-icon-ink); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge { background-color: var(--ts-accent); }
 .ts-avbtn--accent-badge > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-on-accent); }
 .ts-avbtn--normal > .ts-avbtn__badge { background-color: var(--ts-panel); }
 .ts-avbtn--normal > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-ink); }
-.ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: 0.96 0.96; }
+.ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: var(--ts-press-scale-avatar) var(--ts-press-scale-avatar); }
 
 /* ----- Button stack (TsButtonStack, U-CL K4): side by side at one width, --ts-space-2 apart; stacked full width when a label does not fit ----- */
 .ts-button-stack { flex-direction: row; }
@@ -339,7 +339,7 @@
 .ts-ibtn--face-tab, .ts-ibtn--face-seal, .ts-ibtn--face-round { border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
 .ts-ibtn--face-tab > .ts-ibtn__disc, .ts-ibtn--face-seal > .ts-ibtn__disc, .ts-ibtn--face-round > .ts-ibtn__disc { width: var(--ts-subrow-kind-disc-w); height: var(--ts-subrow-kind-disc-h); background-color: var(--ts-clear); border-width: 0; }
 .ts-ibtn--face-tab > .ts-ibtn__disc > .ts-icon, .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-icon, .ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
-.ts-ibtn--face-tab > .ts-ibtn__label, .ts-ibtn--face-seal > .ts-ibtn__label, .ts-ibtn--face-round > .ts-ibtn__label { margin-top: 1px; }
+.ts-ibtn--face-tab > .ts-ibtn__label, .ts-ibtn--face-seal > .ts-ibtn__label, .ts-ibtn--face-round > .ts-ibtn__label { margin-top: var(--ts-line-width); }
 /* the ⌄ of a Sub-row (TsChevron.Wear row-close): the small soft disc (its face the Secondary form's), the second ink; on an arc edge
    inked in the bold stroke, edged on the alone row's arc (OT-104/113); on the scroll's roller the cream ink (OT-104) */
 .ts-chevron--row-close .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); border-width: 0; }

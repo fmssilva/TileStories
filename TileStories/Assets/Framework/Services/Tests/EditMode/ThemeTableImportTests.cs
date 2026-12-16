@@ -74,5 +74,18 @@ namespace TileStories.Editor.Tests
 
             CollectionAssert.IsEmpty(before.Except(Rows(_copy)), "a row of the shipped asset the import lost (a Unity-only row: UnityAhead, UnityAdds or kept data)");
         }
+
+        // U-CL K9a (AT-186): a length row reads its unit (an angle in deg: a kit part's tilt) and writes back as the Lab writes it
+        [TestCase("-8deg", -8f, ThemeLengthUnit.Deg)]
+        [TestCase("18deg", 18f, ThemeLengthUnit.Deg)]
+        [TestCase("72px", 72f, ThemeLengthUnit.Px)]
+        [TestCase("-6%", -6f, ThemeLengthUnit.Percent)]
+        public void ALengthRow_ReadsItsUnit_AndWritesBackTheSame(string text, float value, ThemeLengthUnit unit)
+        {
+            var length = ThemeTableImport.Length(new TokenDef("--ts-k9a-probe", TokenKind.Lengths, text));
+            Assert.AreEqual(value, length.value, 1e-6, text + ": its number");
+            Assert.AreEqual(unit, length.unit, text + ": its unit");
+            Assert.AreEqual(text, ThemeAssetTable.LengthText(length), text + ": written back");
+        }
     }
 }

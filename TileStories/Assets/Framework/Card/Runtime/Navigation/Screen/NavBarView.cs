@@ -21,7 +21,7 @@ namespace TileStories.Card
 
         public NavBarView()
         {
-            Drawing = new TsNavBar();
+            Drawing = new TsNavBar { Halo = true };
             Drawing.Tapped += OnTapped;
             Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = GuideName, pickingMode = PickingMode.Ignore };
             Guide.AddToClassList(GuideClass);

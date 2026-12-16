@@ -12,7 +12,7 @@ namespace TileStories.Services
     //     and its tag (NowLine) sit at a fixed height of the client's scroll viewport (--ts-timeline-now-at); the lane under it is the now
     //     lane (TimelineNowRule). Use(scroll) hands the one ScrollView: a visitor's scroll raises Scrolled and, when the lane under the
     //     line changes, NowPicked (the anchor keeps that lane where it was while the lanes above close); ScrollToLane glides there
-    //     (--ts-timeline-glide-ms; Reduce Motion = a jump) and never raises NowPicked. A tap on a closed lane = a visitor's pick.
+    //     (--timeline-glide-ms, the theme's --ts-timeline-glide-ms; Reduce Motion = a jump) and never raises NowPicked. A tap on a closed lane = a visitor's pick.
     //   - events (the Stories block): a dot on one line per event, its date, title and the client's Body; vertical down the card,
     //     horizontal side by side in Track (a swipe strip, its events' widths the client's); the rail runs to the next dot, none after the last.
     [UxmlElement]
@@ -23,10 +23,10 @@ namespace TileStories.Services
         public const string Vertical = "vertical", Horizontal = "horizontal";
         public static readonly string[] Looks = { Lanes, Events };
         public static readonly string[] Directions = { Vertical, Horizontal };
-        private static readonly CustomStyleProperty<float> GlideToken = new("--ts-timeline-glide-ms");
-        private static readonly CustomStyleProperty<float> DashToken = new("--ts-timeline-dash-step");
-        private static readonly CustomStyleProperty<float> GapToken = new("--ts-timeline-dash-gap-step");
-        private static readonly CustomStyleProperty<float> WidthToken = new("--ts-timeline-dash-width");
+        private static readonly CustomStyleProperty<float> GlideToken = new("--timeline-glide-ms");
+        private static readonly CustomStyleProperty<float> DashToken = new("--timeline-dash-step");
+        private static readonly CustomStyleProperty<float> GapToken = new("--timeline-dash-gap-step");
+        private static readonly CustomStyleProperty<float> WidthToken = new("--timeline-dash-width");
 
         public sealed class Lane
         {

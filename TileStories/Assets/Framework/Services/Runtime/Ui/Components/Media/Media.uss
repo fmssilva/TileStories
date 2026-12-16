@@ -4,16 +4,16 @@
    root's ts-motif-<option>), the arch's rise, the radius, the scrim and the dim. Playful's frame: the sticker outline on its lip. */
 
 .ts-masked {
-    --ts-masked-motif: 0;
+    --masked-motif: 0;
     --ts-masked-rise: var(--ts-arch-rise);
     --ts-masked-scrim: var(--ts-clear);
     --ts-masked-scrim-start: var(--ts-scrim-start);
     --ts-masked-dim: var(--ts-clear);
     background-color: var(--ts-video-letterbox);
 }
-.ts-motif-arch .ts-masked { --ts-masked-motif: 1; }
-.ts-motif-scallop .ts-masked { --ts-masked-motif: 2; }
-.ts-motif-cartouche .ts-masked { --ts-masked-motif: 3; }
+.ts-motif-arch .ts-masked { --masked-motif: 1; }
+.ts-motif-scallop .ts-masked { --masked-motif: 2; }
+.ts-motif-cartouche .ts-masked { --masked-motif: 3; }
 .ts-masked--scrim { --ts-masked-scrim: var(--ts-scrim-hero); }
 
 .ts-media { width: 100%; }
@@ -29,7 +29,7 @@
 .ts-media--shape-arch > .ts-media__frame { border-top-left-radius: 0; border-top-right-radius: 0; background-color: var(--ts-clear); }
 .ts-media--flush > .ts-media__frame { height: 100%; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 /* the fill (MD-42): the picture again, blurred, covering the stage behind the frame */
-.ts-media__fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
+.ts-media__fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; filter: blur(var(--ts-media-fill-blur)); }
 .ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --ts-masked-dim: var(--ts-picture-dim); }
 .ts-media--dim-off .ts-media__picture { --ts-masked-dim: var(--ts-clear); }
 .ts-media__tag { position: absolute; left: var(--ts-space-3); top: var(--ts-space-3); }

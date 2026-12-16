@@ -13,6 +13,27 @@ namespace TileStories.Services
         public const string RingClass = "ts-ring";
         public const string PressedClass = "ts--pressed";
         public const string FocusClass = "ts--focus", KeyFocusClass = "ts--key-focus";
+
+        // The kit parts' contract names (U-CL K9a, KIT-C2-22): the custom properties a part's C# reads on the part itself -- a form switch
+        // (--masked-motif, --type-caps, --stamp-tilt), the hand line's and the volume's settings, the fade's stops, or a theme token
+        // re-pointed onto its part (.ts-chevron { --chevron-face: var(--ts-chevron-face) }: an element's custom style holds its own
+        // properties, never its root's). Never a --ts-* name: a look value is the theme's. A prefix ending in '-' names a family;
+        // ThemeTokenGuardTests reads this list (a sheet's literal is allowed only on a contract name)
+        public static readonly string[] ContractNames =
+        {
+            "--hand", "--vol", "--wave-rest", "--icon-stroke", "--fade-", "--masked-motif", "--stamp-tilt", "--type-caps",
+            "--chevron-", "--itembar-", "--timeline-", "--demo-arc-", "--panelbar-", "--navbar-hi-grow", "--loader-beat",
+        };
+
+        // Whether `property` ("--chevron-face") is a kit part's contract name
+        public static bool IsContract(string property)
+        {
+            if (string.IsNullOrEmpty(property)) return false;
+            foreach (string name in ContractNames)
+                if (name.EndsWith("-") ? property.StartsWith(name, System.StringComparison.Ordinal)
+                    : property == name || property.StartsWith(name + "-", System.StringComparison.Ordinal)) return true;
+            return false;
+        }
         private static readonly ConditionalWeakTable<VisualElement, object> Watched = new(), Heard = new();
         private static readonly ConditionalWeakTable<VisualElement, PillFit> Pills = new();
         private static bool _keys;

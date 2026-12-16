@@ -14,7 +14,7 @@ namespace TileStories.Services
     {
         public const string Block = "ts-stamp";
         public static readonly string[] Sizes = { "s", "m", "l" };
-        private static readonly CustomStyleProperty<float> Tilt = new("--ts-stamp-tilt");
+        private static readonly CustomStyleProperty<float> Tilt = new("--stamp-tilt");
         // Each size's width in thumbs (m fills its cell); every stamp is square
         private const float SmallThumbs = 1f, LargeThumbs = 2f;
         private float _thumbPx;
