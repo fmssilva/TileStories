@@ -28,8 +28,6 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<string> ShineProperty = new("--hand-shine");
         private static readonly CustomStyleProperty<string> OpenProperty = new("--hand-open");
         private static readonly CustomStyleProperty<string> InkSwapProperty = new("--hand-ink-swap");
-        // AT-93 (U-AT3a4): a part's own wobble (a token or a number; the look's --ts-wobble when lower), its shine's colour (else
-        // --ts-shine), and how far its line may reach past the box on each side (the shape is drawn inset to stay inside it)
         private static readonly CustomStyleProperty<string> WobbleProperty = new("--hand-wobble");
         private static readonly CustomStyleProperty<Color> ShineColProperty = new("--hand-shine-col");
         private static readonly CustomStyleProperty<string> OuterProperty = new("--hand-outer");
@@ -72,7 +70,6 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public int Seed { get => _seed; set { _seed = value; Refresh(); } }
-        // A face its part computes (a button's strong role tone, ButtonStateRule) over the USS --hand-face; null = the USS face
         public Color? FaceOverride { get => _faceOverride; set { if (_faceOverride == value) return; _faceOverride = value; Refresh(); } }
         private Color? _faceOverride;
         [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
@@ -184,6 +181,7 @@ namespace TileStories.Services
             if (kind == HandShapeKind.Pill && h > TallPill) { kind = HandShapeKind.Box; radius = Px(theme, "--ts-radius-xl"); }
             var line = HandLine.For(ThemeController.AssetFor(this));
             float wobble = Px(theme, "--ts-wobble");
+            if (theme.TryNumber("--ts-hand-amp", out float amp)) wobble = amp;
             if (Clean(_c.Wobble) != "") wobble = Mathf.Min(wobble, Px(theme, _c.Wobble));
             var spec = new HandSpec
             {
@@ -199,8 +197,9 @@ namespace TileStories.Services
                 OpenBottom = Clean(_c.Open) == "b", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
-            // - a part that says how far its line may reach past its box: the shape inset so the line's outer edge stays there (the bar's
-            //   36 pt disc reads ~39 pt, as the print, not ~42; the box and the layout keep their size)
+            spec.Lo = Num(theme, "--ts-hand-lo", spec.Lo);
+            spec.Hi = Num(theme, "--ts-hand-hi", spec.Hi);
+            spec.Pen = Pen(theme);
             if (Clean(_c.Outer) != "")
             {
                 float inset = Mathf.Max(0f, (float)spec.Lw * 0.5f + (float)spec.Amp - Px(theme, _c.Outer));
@@ -219,7 +218,6 @@ namespace TileStories.Services
             return spec;
         }
 
-        // A paint-only sibling added later (the controls' relief hooks, AT-132) carries this class and does not move its neighbours' seeds
         public const string SeedSkip = "ts-seed-skip";
 
         private int AutoSeed()
@@ -242,6 +240,25 @@ namespace TileStories.Services
             if (v == "") return 0f;
             if (v.StartsWith("--")) return theme.TryPixels(v, out float px) ? px : theme.TryNumber(v, out float n) ? n : 0f;
             return float.TryParse(v.Replace("px", ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f) ? f : 0f;
+        }
+
+        private static double Num(ThemeResolver theme, string token, double fallback) => theme.TryNumber(token, out float v) ? v : fallback;
+
+        private static HandPen Pen(ThemeResolver theme)
+        {
+            var pen = new HandPen();
+            pen.CornerThin = Num(theme, "--ts-hand-corner-thin", pen.CornerThin);
+            pen.Seam = Num(theme, "--ts-hand-seam", pen.Seam);
+            pen.Nib = Num(theme, "--ts-hand-nib", pen.Nib);
+            pen.NibAngle = Num(theme, "--ts-hand-nib-angle", pen.NibAngle);
+            pen.Cross = Num(theme, "--ts-hand-cross", pen.Cross);
+            pen.Dry = Num(theme, "--ts-hand-dry", pen.Dry);
+            pen.Grain = Num(theme, "--ts-hand-grain", pen.Grain);
+            pen.InkShare = Num(theme, "--ts-hand-ink-share", pen.InkShare);
+            pen.Fade = Num(theme, "--ts-hand-fade", pen.Fade);
+            pen.Wave = Num(theme, "--ts-hand-wave", pen.Wave);
+            pen.Swell = Num(theme, "--ts-hand-swell", pen.Swell);
+            return pen.Plain && pen.Wave == 1 && pen.Swell == 1 ? null : pen;
         }
 
         private static Color Colour(ThemeResolver theme, string token) => theme.TryColour(token, out var c) ? c : default;

@@ -44,7 +44,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // each page's parts, and the one in its foot (U-CL K10, D-27: a TsScreen, the top bar in its head, the content in its body)
         private static readonly (ComponentGalleryHarness.Page page, string[] parts, string foot)[] Pages =
         {
             (ComponentGalleryHarness.Page.DemoGallery, new[] { "demo-dock", "demo-filters", "demo-filter-subrow", "demo-field", "demo-hint", "demo-navbar" }, "demo-navbar"),
@@ -77,7 +76,6 @@ namespace TileStories.Tests
                     Assert.IsTrue(screen.PageFoot.Contains(col.Q(foot)), where + ": " + foot + " in the page's foot");
                     if (page == ComponentGalleryHarness.Page.DemoGallery)
                     {
-                        // - U-CL A5: the screen's dock, standing on the nav bar (TsScreen.DockAboveFoot): the bar seen and tappable
                         Assert.AreSame(col.Q("demo-dock"), screen.Dock, where + ": the dock is the screen's");
                         Assert.LessOrEqual(screen.Dock.worldBound.yMax, screen.PageFoot.worldBound.yMin + 0.5f, where + ": the dock ends at the foot's top");
                         Assert.Greater(screen.Dock.Surface.worldBound.height, 0f, where + ": the dock drawn");
@@ -92,8 +90,6 @@ namespace TileStories.Tests
                 }
             }
         }
-        // U-CL A5: the demo gallery page (and the other three, for the where-used sheets) in the four looks, over the camera and plain,
-        // copied to TestEvidence/U-CL/a5/demo_<run>/
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Demo([Values("before", "after", "p3a")] string run)
         {
@@ -115,10 +111,19 @@ namespace TileStories.Tests
             finally { _harness.Study.Plain = false; }
         }
 
-        // U-CL A5 option sheets: the study's families f17 (AT-197, the Playful clear nav bar over a picture, the guide page) and, P3a, f19-f22
-        // (the token-value defects 9, 15, 16, 18 on the demo pages), each a whole page per look, to TestEvidence/U-CL/a5/opt/. A token cell
-        // is a var() the theme sheet carries: the sheet is written again for each variant, and back to the asset's own at the end
-        // (ThemeUssGenerator.Write, an Editor type: found by name, this assembly does not reference the Editor's)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C1Options([Values(ComponentGalleryC1Study.LineFamily, ComponentGalleryC1Study.GlassFamily, ComponentGalleryC1Study.BoldFamily)] string family)
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c1", "opt");
+            var plan = ComponentGalleryC1Study.Plan(family);
+            Assert.Greater(plan.Count, 0, "precondition: the family's variants");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            Debug.Log("[U-CL C1] options " + family + ": " + _harness.Study.Done);
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Options()
         {

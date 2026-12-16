@@ -23,13 +23,13 @@ namespace TileStories.Services
         public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
         public bool Volume, OpenBottom;
-        // The shine stays in its corner (a wide bar whose first item sits under the long stroke: --hand-shine "corner"; a circle: a thin arc near its rim, AT-90)
         public bool ShineCorner;
         public HandTail Tail;
         public double[] Edge;
         public double EdgeStep = 2;
         public char EdgeSide = 't';
         public string EdgeKey = "";
+        public HandPen Pen;
 
         public double EdgeAt(double x)
         {
@@ -40,7 +40,7 @@ namespace TileStories.Services
         }
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}|{Pen?.Key()}";
     }
 
     public struct HandPoly
@@ -228,13 +228,10 @@ namespace TileStories.Services
             return ring;
         }
 
-        // The balloon (AT-26/33, the OT3 board's handOutline "balloon"): a pear, wider at the top, its foot narrowing to a soft point, and
-        // under it the knot where its line ties: the neck closes in, then a small flared tie at the box's bottom centre (Knot)
         public const double BalloonPear = 0.17;
 
         public static double BalloonKnotH(double h) => Math.Max(6, Math.Min(16, h * 0.14));
 
-        // The balloon's pear in a w x h box (its knot included), as the frame draws it: a halo lights round it (TsHalo's balloon)
         public static List<Vector2> BalloonOutline(double w, double h)
         {
             var o = new List<Vector2>();
@@ -254,7 +251,6 @@ namespace TileStories.Services
                 if (sn > 0.9 && Math.Abs(x - cx) < kw) continue;
                 outp.Add(new P(x, y));
             }
-            // - the knot: right to left along the bottom (the ring runs clockwise), between the last point right of the middle and the first left
             int k = -1;
             for (int j = 1; j < outp.Count && k < 0; j++) if (outp[j - 1].X > cx && outp[j].X < cx && outp[j].Y > cy) k = j;
             if (k < 0) k = outp.Count / 2;
@@ -274,7 +270,8 @@ namespace TileStories.Services
             double[] ph = { R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28 };
             double per = 0;
             for (int i = 0; i < N; i++) { var a = P[i]; var b = P[(i + 1) % N]; per += Hyp(b.X - a.X, b.Y - a.Y); }
-            double k1 = Math.Max(2, Round(per / 170)), k2 = Math.Max(3, Round(per / 60)), k3 = Math.Max(2, Round(per / 120));
+            double wave = s.Pen?.Wave ?? 1, swell = s.Pen?.Swell ?? 1;
+            double k1 = Math.Max(2, Round(per / (170 * wave))), k2 = Math.Max(3, Round(per / (60 * wave))), k3 = Math.Max(2, Round(per * swell / 120));
             var g = new HandCentreLine { C = new double[N][], W = new double[N], Open = new bool[N], Tip = new bool[N], Per = per };
             for (int i = 0; i < N; i++)
             {
@@ -352,7 +349,8 @@ namespace TileStories.Services
                 }
                 else Add(geo, fd, s.Face);
             }
-            Ribbon(geo, G.C, G.W, G.Open, gaps, 0, 0, ink);
+            if (s.Pen != null && !s.Pen.Plain) HandPenRule.Ink(geo, s, G, gaps, ink);
+            else Ribbon(geo, G.C, G.W, G.Open, gaps, 0, 0, ink);
             if (s.Face.a > 0.5f) Shine(s, R, geo);
             geo.Top = (float)ot; geo.Right = (float)or; geo.Bottom = (float)ob; geo.Left = (float)ol;
             return geo;
@@ -373,7 +371,7 @@ namespace TileStories.Services
             return o;
         }
 
-        private static void Ribbon(HandGeometry geo, double[][] C, double[] W, bool[] open, List<double[]> gaps, double dx, double dy, Color col)
+        internal static void Ribbon(HandGeometry geo, double[][] C, double[] W, bool[] open, List<double[]> gaps, double dx, double dy, Color col)
         {
             int N = C.Length;
             bool InGap(int k)
@@ -443,7 +441,6 @@ namespace TileStories.Services
             double wm = Math.Max(1.6, Math.Min(Math.Min(w, hh) * 0.1, 7));
             if (s.Shape == HandShapeKind.Circle || s.Shape == HandShapeKind.Balloon)
             {
-                // - the balloon's shine on its body (above the knot)
                 if (s.Shape == HandShapeKind.Balloon) h = (h - BalloonKnotH(h)) / 1.05;
                 double k = s.ShineCorner ? 0.8 : 0.64, rx = w / 2 * k, ry = h / 2 * k, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
                 for (int i = 0; i <= 12; i++) { double a = a0 + (a1 - a0) * i / 12; pts.Add(new[] { w / 2 + rx * Math.Cos(a), h / 2 + ry * Math.Sin(a) }); }

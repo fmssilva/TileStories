@@ -1,0 +1,194 @@
+// A Playful outline, rule or underline is drawn by the one hand painter (HandShapeRule via TsRoughFrame), never a USS border or own stroke.
+// Marks (dots, rings, knobs, thumbs, badges) stay straight; today's straight outlines are a shrink-only allowance per file (U-CL C1).
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+
+namespace TileStories.Editor.Tests
+{
+    [Category("TestKit")]
+    public class PlayfulOutlineGuardTests
+    {
+        private const string Owner = "U-CL C1 propagate";
+        private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" };
+        private static readonly string[] Skipped = { "/Tests/", "/TestKit/", "/Generated", "/Dev/", "/DevTools/", "/Editor/" };
+        private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
+        private static readonly Regex Space = new(@"\s+");
+        private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
+        private static readonly Regex Width = new(@"^border(-(top|bottom|left|right))?-width$");
+        private static readonly Regex Zero = new(@"^0(px)?(\s+0(px)?)*$");
+        private static readonly Regex Hairline = new(@"--ts-(line-width|hair|outline-width|tab-underline|rule)");
+        private static readonly Regex Mark = new(@"(dot|ring|knob|thumb|spinner|badge|seal|monogram|sample|marker|number|loupe|you|disc|hole|picture|portrait|stamp|mk|celebrate)(--|__|$)");
+        private const string Playful = "ts-style-balloons", Premium = "ts-style-glass", Painter = "TsRoughFrame.cs";
+
+        public static readonly Dictionary<string, string> MarkPainters = new()
+        {
+            ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonView.cs"] = "the balloon's string and tape",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = "the edge chevron",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Icons/TsIcon.cs"] = "icons",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Messages/TsProgress.cs"] = "progress ring",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/ScrollPaper.cs"] = "the scroll's wood and paper",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsIllustration.cs"] = "pictures",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = "the demo hand's arc",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoHand.cs"] = "the demo hand",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsShowFrame.cs"] = "camera corners",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = "glow",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceWave.cs"] = "voice wave",
+            ["Assets/Framework/Services/Runtime/Ui/Components/TsRing.cs"] = "focus ring",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsReadAlong.cs"] = "read-along mark",
+            ["Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs"] = "effect",
+            ["Assets/Framework/Services/Runtime/Ui/Effects/Comet/TsComet.cs"] = "effect",
+            ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = "the mascot's jump trail",
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = "the balloons' strings",
+        };
+
+        public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
+        {
+            ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss"] = (1, Owner),
+            ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, Owner),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (7, Owner),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/About/About.uss"] = (7, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (4, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss"] = (2, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/Play/Play.uss"] = (5, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss"] = (5, Owner),
+            ["Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss"] = (2, Owner),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, Owner),
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (16, Owner),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, Owner),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (9, Owner),
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, Owner),
+            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (2, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/Buttons.uss"] = (3, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Chips/Chips.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Controls/Controls.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Fields/Fields.uss"] = (3, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss"] = (2, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss"] = (3, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss"] = (7, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss"] = (2, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (2, Owner),
+            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (3, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs"] = (1, Owner),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = (1, Owner),
+            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = (1, Owner),
+            ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (1, Owner),
+        };
+
+        private static bool Draws(Dictionary<string, string> props) =>
+            props.Any(p => (Width.IsMatch(p.Key) && !Zero.IsMatch(p.Value)) || ((p.Key == "height" || p.Key == "width") && Hairline.IsMatch(p.Value)));
+
+        private static string Subject(string selector)
+        {
+            var found = Class.Matches(selector);
+            return found.Count == 0 ? "" : found[found.Count - 1].Groups[1].Value;
+        }
+
+        private static IEnumerable<(List<string> selectors, Dictionary<string, string> props)> Rules(string text)
+        {
+            foreach (string chunk in Comment.Replace(text, "").Split('}'))
+            {
+                int open = chunk.IndexOf('{');
+                if (open < 0) continue;
+                var props = new Dictionary<string, string>();
+                foreach (string d in chunk.Substring(open + 1).Split(';'))
+                {
+                    int at = d.IndexOf(':');
+                    if (at > 0) props[d.Substring(0, at).Trim()] = d.Substring(at + 1).Trim();
+                }
+                yield return (chunk.Substring(0, open).Split(',').Select(s => Space.Replace(s.Trim(), " ")).Where(s => s.Length > 0).ToList(), props);
+            }
+        }
+
+        public static HashSet<string> Covered(IEnumerable<string> sheets)
+        {
+            var covered = new HashSet<string>();
+            foreach (string text in sheets)
+                foreach (var (selectors, _) in Rules(text))
+                    foreach (string s in selectors.Where(s => s.Contains(Playful))) covered.Add(Subject(s));
+            return covered;
+        }
+
+        public static List<string> Findings(string path, string text, HashSet<string> covered)
+        {
+            var found = new List<string>();
+            foreach (var (selectors, props) in Rules(text))
+            {
+                if (!Draws(props)) continue;
+                foreach (string s in selectors)
+                {
+                    if (s.Contains(Premium) || Mark.IsMatch(Subject(s))) continue;
+                    if (s.Contains(Playful))
+                    {
+                        if (!(props.TryGetValue("border-color", out string ink) && ink.Contains("--ts-clear"))) found.Add(path + " :: " + s);
+                    }
+                    else if (!covered.Contains(Subject(s))) found.Add(path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        public static bool StrokesOwnLine(string path, string code) =>
+            code.Contains(".Stroke()") && !path.EndsWith(Painter) && !MarkPainters.ContainsKey(path);
+
+        private static IEnumerable<string> Files(string pattern) =>
+            Roots.SelectMany(r => Directory.GetFiles(r, pattern, SearchOption.AllDirectories)).Select(f => f.Replace('\\', '/'))
+                .Where(f => !Skipped.Any(f.Contains));
+
+        private static Dictionary<string, int> Today()
+        {
+            var sheets = Files("*.uss").ToDictionary(f => f, File.ReadAllText);
+            var covered = Covered(sheets.Values);
+            var counts = new Dictionary<string, int>();
+            foreach (var (path, text) in sheets)
+            {
+                int n = Findings(path, text, covered).Count;
+                if (n > 0) counts[path] = n;
+            }
+            foreach (string f in Files("*.cs"))
+                if (StrokesOwnLine(f, File.ReadAllText(f))) counts[f] = 1;
+            return counts;
+        }
+
+        [Test]
+        public void EveryPlayfulOutline_IsDrawnByTheHandPainter_BeyondItsAllowance()
+        {
+            var counts = Today();
+            Assert.Greater(counts.Count, 10, "precondition: today's straight outlines were read");
+            var over = counts.Where(c => c.Value > (Allowed.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => c.Key + " (" + c.Value + ")").ToList();
+            var lower = Allowed.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
+                .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();
+            Assert.IsEmpty(over, "a Playful outline drawn without the hand painter (give its part a .ts-frame --hand, or name it a mark):\n" + string.Join("\n", over));
+            Assert.IsEmpty(lower, "fewer straight outlines than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        [TestCase(".md-x__card { border-width: var(--ts-line-width); border-color: var(--ts-hair); }", 1)]
+        [TestCase(".md-x__rule { height: var(--ts-line-width); background-color: var(--ts-hair); }", 1)]
+        [TestCase(".ts-style-balloons .md-x__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); }", 1)]
+        [TestCase(".md-x__status-dot { border-width: var(--ts-line-width); }", 0)]
+        [TestCase(".ts-style-glass .md-x__card { border-width: var(--ts-line-width); }", 0)]
+        [TestCase(".md-x__card { border-width: 0; }", 0)]
+        public void APlantedOutline_IsFound_AndAMarkOrAPremiumRuleIsNot(string uss, int expected)
+        {
+            Assert.AreEqual(expected, Findings("Assets/Framework/Media/Runtime/Page/Planted.uss", uss, new HashSet<string>()).Count, uss);
+        }
+
+        [Test]
+        public void APlantedOwnStroke_IsFound_AndThePainterAndTheMarksAreNot()
+        {
+            const string code = "p.lineWidth = 1f; p.Stroke();";
+            Assert.IsTrue(StrokesOwnLine("Assets/Framework/Media/Runtime/Page/Planted.cs", code), "a domain view stroking its own outline");
+            Assert.IsFalse(StrokesOwnLine("Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsRoughFrame.cs", code), "the painter");
+            Assert.IsFalse(StrokesOwnLine("Assets/Framework/Services/Runtime/Ui/Components/Icons/TsIcon.cs", code), "a mark");
+        }
+    }
+}
