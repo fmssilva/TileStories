@@ -9,7 +9,6 @@ namespace TileStories.Card
     // The card's Navigation Bar: its action items (the Guide, DC-43) and its groups bound onto the kit's TsNavBar as it is (DC-97). The
     // first action is the bar's lit item, its face the App tab's Avatar button (S) dressed with the guide's mascot; a tap on it runs its
     // action, a tap on a group jumps to the group's first block, unless GroupIntercept takes it (a page over the blocks: Media's gallery
-    // for the Media family, U-MD4b), the group then lit.
     public sealed class NavBarView : INavElementView
     {
         public const string ElementKey = "nav_bar";
@@ -22,6 +21,7 @@ namespace TileStories.Card
         public NavBarView()
         {
             Drawing = new TsNavBar { Halo = true };
+            Drawing.AddToClassList(TsSurface.OverContentClass);
             Drawing.Tapped += OnTapped;
             Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = GuideName, pickingMode = PickingMode.Ignore };
             Guide.AddToClassList(GuideClass);
@@ -31,11 +31,8 @@ namespace TileStories.Card
 
         public TsNavBar Drawing { get; }
         public VisualElement Root => Drawing;
-        // The groups this card shows (the action items not among them)
         public IReadOnlyList<NavBarRule.Entry> Entries => _entries;
-        // The action items before the groups, in the bar's order (the Guide first)
         public IReadOnlyList<ShownItem> Actions => _actions;
-        // The Guide's face on the lit item (shown while the bar has an action item)
         public TsAvatarButton Guide { get; }
         public CardNavBarSettings Settings { get; private set; }
 
@@ -62,7 +59,6 @@ namespace TileStories.Card
                 nav.CurrentBlockChanged += OnCurrentBlockChanged;
                 nav.Scrolled += OnScrolled;
                 OnCurrentBlockChanged(nav.CurrentBlock);
-                // - the stack may not be laid out yet (a rebind from a config edit): read again once the bar has its size
                 Drawing.RegisterCallback<GeometryChangedEvent>(OnLaidOut);
             }
             else Drawing.Choose(-1);
@@ -83,7 +79,6 @@ namespace TileStories.Card
             ShowGuide();
         }
 
-        // Jump to group `index` (an index of Entries)
         public bool Tap(int index)
         {
             if (index < 0 || index >= _entries.Count || _nav == null) return false;
@@ -95,27 +90,20 @@ namespace TileStories.Card
             return _nav.JumpToBlock(_entries[index].FirstTarget, ElementKey);
         }
 
-        // The sheet's say before a group jumps: true = handled there (the group lit, no jump)
         public System.Func<NavBarRule.Entry, bool> GroupIntercept { get; set; }
 
-        // Run action item `index` (an index of Actions) for the card's place
         public bool TapAction(int index) =>
             index >= 0 && index < _actions.Count && (Intercept?.Invoke(_actions[index].Action) == true
                 || PoiCardHost.RunAction(_actions[index].Action, _place, "the card's bar"));
 
-        // The sheet's say before an action item runs: true = handled there (DC-43: the Guide with the card's guide panel in view only
-        // focuses its field)
         public System.Func<string, bool> Intercept { get; set; }
 
-        // A tap on the drawing's item `index`: the action items first, then the groups
         private void OnTapped(int index)
         {
             if (index < _actions.Count) TapAction(index);
             else Tap(index - _actions.Count);
         }
 
-        // The first action item is the lit one (the App tab's Highlight, NB-18), its face the Avatar button in the lit disc's place: the
-        // disc's own face hides, the button rides in it (it takes no tap: the lit disc's own click runs the action)
         private void ShowGuide()
         {
             bool lit = _actions.Count > 0 && TsNavBar.AppHighlight == TsNavBar.HighlightOne;
@@ -126,7 +114,6 @@ namespace TileStories.Card
             Drawing.HiFace.style.display = lit ? DisplayStyle.None : StyleKeyword.Null;
         }
 
-        // An action item's look: its words under the lit face, its icon the action's (shown only where the face is not)
         private static TsNavBar.ItemLook ActionLook(ShownItem item) => new()
         {
             Words = AppWords.Get(item.Word),
@@ -168,7 +155,6 @@ namespace TileStories.Card
             };
         }
 
-        // The first layout after a Bind: choose again what the card's position says, as a scroll would (OnScrolled)
         private void OnLaidOut(GeometryChangedEvent _)
         {
             Drawing.UnregisterCallback<GeometryChangedEvent>(OnLaidOut);

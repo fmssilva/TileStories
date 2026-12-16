@@ -294,3 +294,4 @@
 .ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); }
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
 .ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; }
+.ts-style-balloons .ts-over-content { --ts-navbar-glass: var(--ts-glass-firm); }

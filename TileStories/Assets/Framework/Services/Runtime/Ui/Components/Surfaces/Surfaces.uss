@@ -238,3 +238,4 @@
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
 .ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }
+.ts-style-balloons .ts-over-content { --ts-panel: var(--ts-glass-firm); --ts-glass-panel: var(--ts-glass-firm); --ts-app-glass: var(--ts-glass-firm); --ts-glass-over: var(--ts-glass-firm); --ts-glass-read: var(--ts-glass-firm); }

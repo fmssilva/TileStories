@@ -12348,6 +12348,12 @@ MonoBehaviour:
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
+        - name: --ts-glass-firm
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
+            the firm face over page content and the title plate'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12919,10 +12925,11 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glass-stage
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.3}
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.82}
           role: 
-          state: 3
-          note: 
+          state: 0
+          note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
+            the firm face over page content and the title plate'
         - name: --ts-topbar-over-media
           value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
           role: 
@@ -12939,6 +12946,12 @@ MonoBehaviour:
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
+        - name: --ts-glass-firm
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
+            the firm face over page content and the title plate'
         lengths:
         - name: --ts-glow-ring-w
           value:

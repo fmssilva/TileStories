@@ -1,22 +1,19 @@
-// TsSurface: the App tab's one surface kind set, worn by panels and cards.
+// TsSurface: the App tab's one surface kind set, worn by panels and cards (glass, solid, ink, raised, stage, card).
+// Size is the face's radius; Wear adds Playful's hand frame and Premium's volume child; TsPanel is the container that wears it.
+// OverContentClass marks a page over its own content (card, gallery, nav bar): Playful's glass faces turn firm there (AT-213).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The surface kind set: the face every panel and every card wears.
-    // One vocabulary (U-CL K3b, KIT-24/25): glass, solid, ink (the inverse plate), raised (the well, AT-77/108), stage (the plate over the
-    // wall, AT-123) and card (a compact card on a surface: a choice, a tile, a pop, a timeline lane). Size s | m | l = the face's radius
-    // (m, l, xl; Playful's hand one step rounder). Open top: no top edge, square top corners (a panel hung from a bar). Wear gives the
-    // element the hand frame Playful draws it with (Hand: off for a part that draws its own, the Bubble) and Premium's volume child; the
-    // look is Surfaces.uss's alone. TsPanel is the container that wears it; TsMaterial dresses non-panels only (balloon, paper).
     public static class TsSurface
     {
         public const string Block = "ts-surface";
         public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage", "card" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top";
+        public const string OverContentClass = "ts-over-content";
 
         public static void Wear(VisualElement el, string kind, string size = "m", bool hand = true)
         {

@@ -13,47 +13,20 @@ namespace TileStories.Media
     // Media's gallery page (MD-107: one page, two places; md-01 on the screen, U-MD4b part 1): the place's media as one grid under the
     // family's overline ("MEDIA", MD-567: no path line at the gallery level) and the top line (MD-168/184/480): the Segmented
     // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = MediaTimelineView, U-MD5b; Coming soon with no lanes)
-    // and the Field-button at the right, the size of its words (GalleryFilterRule.Summary: "All items (N)", a kind's word and count, the
-    // period's words; chosen = !IsAll; open = the panel shows). The Field opens the one filter panel (GalleryFilterBar, MD-481): the
-    // top line becomes its head, the App tab's solid panel round both (MD-686). A pick filters through MediaService.Filter (the list the item page keeps,
-    // MD-111) and a period moves the wall's clock (TimeState.SetTime / SetZoom, TimeMover.Visitor, MD-51/75).
-    // The grid (MD-131/282): MediaTileView tiles shaped by GalleryTileRule (the big tile first: the gallery's lead while the filter is
-    // All in story order, MediaHighlightsRule.Lead, MD-681; md-01's tall video with two beside it, MD-678; audio one wide row), each
-    // tile's height from its width; a tap opens the item with the filtered list (GalleryTile); the big tile's corner disc opens it in Full (Q8).
-    // The World place (PlaceIn, md-02 / md-10 / md-28, U-MD4b part 2): the same page in a dock over the wall (TsSheet). The line rides the
-    // dock's head row (DockHeadRule), its Field's words as on the screen (MD-699); no overline, no collapse (MD-677 is the screen's); the
-    // grid scales with the dock (GridScaleRule on every HeightChanged; the pinch wins, MD-280), marks only, the big tile 2 x 2 at 3 columns,
-    // a row cut by the dock's foot fading out (TsScroll mask fade, Cut); low or sideways = layout C (md-28): "12 media, dot 6 on the wall"
-    // (the items the filter shows, MD-702) and one filter button (the dock rises with the panel open), a bare list row, over one row of
-    // tiles scrolling sideways (moving as the grid's, faded at its ends: TsScroll, Edges); a slow release under the second break rests where that one row fits, no glass under it (the dock's magnet, MD-700); tiles of
-    // records with a place on the wall carry the gold dot (MD-640).
-    // Plain C#: AppShell mounts Root (MD-571: the card never builds it) and Disposes it; the page follows MediaService.Changed.
     public sealed class MediaGalleryPage : IDisposable
     {
         public const string Block = "md-gallery";
 
         public VisualElement Root { get; }
         public TsScroll Scroll { get; }
-        // The family's overline: the kit's eyebrow with its lead rule («— MEDIA», D-14)
         public TsText Overline { get; }
-        // The top line's place in the page and, while open, the one panel round the line and the filters (MD-481, MD-686: the App
-        // tab's solid panel, its face, volume and shadow; the When block raised inside it is the Sub-row's well)
         public VisualElement Top { get; }
         public TsPanel Panel { get; }
-        // The bar on scroll (MD-130/323/450, GalleryCollapseRule): Collapsed pins the top line flush at the page's top (the kit's Top bar,
-        // form Pinned, holding the line: it rises in over --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page
-        // with the veil; the top again = Open in flow
         public GalleryBar Bar { get; private set; } = GalleryBar.Open;
         public TsTopBar Pinned { get; }
         public TsVeil Veil { get; }
         private float _lastY;
-        // The pinch as columns (MD-133/323/338/451, GridDensityRule): two fingers on the grid; while they move the density dots show the
-        // columns they would give (lit = the count), held DensityShownMs after the lift; the lift sets the columns (pinned for the session,
-        // MediaState.ColumnsPinned) and the grid fades in at its new density over --ts-duration-fade
         public TwoFingerPinch Pinch { get; } = new TwoFingerPinch();
-        // The tiles' previews (UseMotion; MediaTileMotion in gallery mode): a video loops, a 3D or 360 turns; Reduce Motion = still; off
-        // screen = paused. Each video tile in view leases a muted preview owner from the pool (VideoPreviewPool, MD-698: at most 3 move);
-        // with no pool the card's ONE video player plays the first video tile only (the others show their cover)
         public IReadOnlyList<MediaTileMotion> Motions => _motions;
         private readonly List<MediaTileMotion> _motions = new();
         private ICardPreview _preview;
@@ -70,9 +43,7 @@ namespace TileStories.Media
         public TsField Field { get; }
         public GalleryFilterBar Filters { get; }
         public VisualElement Grid { get; }
-        // Coming soon (no lanes): the App tab's Empty state, the theme's illustration in its slot
         public TsEmptyState Soon { get; }
-        // The Timeline view (md-11): its lanes in the page's one scroll, its now line over it; the now lane's tiles are the grid's (3 a row)
         public MediaTimelineView Timeline { get; }
         public const int LaneColumns = 3;
         public IReadOnlyList<MediaTileView> Tiles => _tiles;
@@ -80,7 +51,6 @@ namespace TileStories.Media
         public TsSheet Dock { get; private set; }
         public bool InDock => Dock != null;
         public GridLayout Layout { get; private set; } = GridLayout.Grid;
-        // Layout C's head: a bare list row, its words with the wall's gold dot, the filter button at its end
         public TsListRow StripHead { get; }
         public TsIconButton StripFilter { get; }
         public TsScroll Strip { get; }
@@ -104,6 +74,7 @@ namespace TileStories.Media
             _clock = clock;
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
+            Root.AddToClassList(TsSurface.OverContentClass);
             Scroll = new TsScroll { name = "scroll" };
             Scroll.AddToClassList(Block + "__scroll");
             Root.Add(Scroll);
@@ -112,7 +83,6 @@ namespace TileStories.Media
             Overline.AddToClassList(Block + "__overline");
             Scroll.Add(Overline);
 
-            // - the line's place in the flow (held while the line is pinned: no jump)
             Top = new VisualElement { name = "top" };
             Line = new VisualElement { name = "line" };
             Line.AddToClassList(Block + "__line");
@@ -165,7 +135,6 @@ namespace TileStories.Media
             Pinned.style.display = DisplayStyle.None;
             Root.Add(Pinned);
             Scroll.verticalScroller.valueChanged += _ => Step(GalleryBarEvent.Scroll);
-            // - the kit's round dots on their glass pill, lit up to the columns (U-CH M4)
             Density = new TsDots(GridDensityRule.Max, -1, "round") { name = "density", Pill = true, Upto = true };
             Density.AddToClassList(Block + "__density");
             Density.style.display = DisplayStyle.None;
@@ -189,7 +158,6 @@ namespace TileStories.Media
             Root.RemoveFromHierarchy();
         }
 
-        // Draw the page from Media's state (the gallery level's set, list and filter)
         public void Refresh()
         {
             if (_media == null || !_media.IsOpen || _media.Levels.LastOrDefault() != MediaDepthRule.Gallery) return;
@@ -222,7 +190,6 @@ namespace TileStories.Media
             ShowView();
         }
 
-        // The page's place (MD-226, PagePlaceRule): `dock` = the World place, the page in that dock over the wall; null = the screen
         public void PlaceIn(TsSheet dock)
         {
             if (Dock == dock) return;
@@ -269,8 +236,6 @@ namespace TileStories.Media
             return _media != null && _media.State.Columns > 0 ? _media.State.Columns : kit != null && kit.columns > 0 ? kit.columns : 2;
         }
 
-        // A new size (a turn sideways): the redraw waits for the next frame, never inside the layout pass that sent it (a grid swapped
-        // there lays out again in the same update: "Layout update is struggling")
         private void Rescale(GeometryChangedEvent e)
         {
             if (_rescale) return;
@@ -279,8 +244,6 @@ namespace TileStories.Media
         }
         private bool _rescale;
 
-        // Layout C's one row as the dock's magnet (MD-700): the dock's head and the scroll's top, one --ts-media-strip-tile row, the content's
-        // foot and what lies under the scroll; drawn under the second break (none when that row is no lower)
         private (float Height, float Below) StripMagnet()
         {
             var surface = Dock?.Motion.Surface;
@@ -293,15 +256,12 @@ namespace TileStories.Media
             return row < below ? (row, below) : (0f, 0f);
         }
 
-        // Layout C's tile: the theme's row (U-CL A5), the sheet's width and height
         public const string StripTileToken = "--ts-media-strip-tile";
 
-        // The dock's grid: a row cut by the dock's foot fades out over its own height (TsScroll, Cut: over the wall); on the screen every row whole
         private void FadeGrid() => Scroll.MaskFade(Grid, InDock && !InStrip ? TsScroll.Mask.Cut : TsScroll.Mask.Off);
 
         private void Scale(float pt) => Scale(pt, true);
 
-        // The dock's height as the grid's layout and columns (GridScaleRule): a change redraws the grid and fades it in
         private void Scale(float pt, bool draw)
         {
             if (!InDock || pt <= 0f) return;
@@ -318,7 +278,6 @@ namespace TileStories.Media
             Grid.schedule.Execute(() => Grid.RemoveFromClassList(Block + "__grid--swap"));
         }
 
-        // The dock's head (DockHeadRule: the line with 2+ kinds or more than 6 items, else the grip alone) and layout C's words
         private void ShowDockHead(MediaSet set, int count, int onWall)
         {
             var kit = _media.Settings?.gallery;
@@ -326,7 +285,6 @@ namespace TileStories.Media
             StripHead.Words = string.Format(AppWords.Get("md_gal_strip"), count, onWall);
         }
 
-        // Layout C's button: the dock rises to its half with the panel open
         private void OpenFromStrip()
         {
             if (!InDock) return;
@@ -335,7 +293,6 @@ namespace TileStories.Media
             ShowFilters(true);
         }
 
-        // The card's preview and video owners for the tiles' motion (AppShell, MD-571: the card never builds the page); the grid redrawn
         public void UseMotion(ICardPreview preview, ICardVideo video, bool reduceMotion, string poiId, VideoPreviewPool previews = null)
         {
             (_preview, _video, _reduceMotion, _poiId, _previews) = (preview, video, reduceMotion, poiId ?? "", previews);
@@ -359,14 +316,11 @@ namespace TileStories.Media
         {
             Density.style.display = DisplayStyle.Flex;
             Density.At = columns - 1;
-            // - over the grid's pictures, under the controls (U-CL A5 defect 8: an overlay never cuts a neighbour's line): the grid's top,
-            //   or the viewport's when the grid has scrolled under it (the dots' own room above them: the sheet's margin)
             if (Grid.panel == null || float.IsNaN(Grid.worldBound.y)) return;
             float top = Mathf.Max(Grid.worldBound.y, Scroll.contentViewport.worldBound.y) - Root.worldBound.y;
             Density.style.top = top;
         }
 
-        // The pinch's columns: pinned for the session, the grid drawn again and faded in; the dots go DensityShownMs later
         public void SetColumns(int columns)
         {
             ShowDensity(columns);
@@ -393,7 +347,6 @@ namespace TileStories.Media
             }
         }
 
-        // One scroll moment or tap through GalleryCollapseRule
         public void Step(GalleryBarEvent e)
         {
             if (InDock) return;
@@ -436,8 +389,6 @@ namespace TileStories.Media
                 DrawFilters(_media.Set, _media.State.Filter ?? new GalleryFilter(), _time?.Invoke(), _media.State.List.Count);
         }
 
-        // The line and the filters where the bar is (the page's top, or pinned): inside the panel while open, else the line bare on the
-        // grid and on the Timeline alike (md-01; MD-701: one minimal bar, never a plate of its own on the Timeline)
         private void Seat()
         {
             if (InDock)
@@ -467,7 +418,6 @@ namespace TileStories.Media
                 Top.Add(Filters.Root);
             }
             var held = FiltersOpen ? Panel : Line;
-            // - pinned: the Top bar holds the line (or the panel round it); open: both back in the page's flow
             if (Bar != GalleryBar.Open)
             {
                 Pinned.Hold(held);
@@ -486,7 +436,6 @@ namespace TileStories.Media
                 string.IsNullOrEmpty(kit.periods?.look) ? MediaKitDefaults.PeriodsLook : kit.periods.look);
         }
 
-        // A pick in the panel: the gallery filters; a new period moves the wall's clock there
         private void Pick(GalleryFilter next)
         {
             var was = _media.State.Filter;
@@ -510,7 +459,6 @@ namespace TileStories.Media
         private static bool SamePeriod(TimeTag a, TimeTag b) => a != null && b != null && a.axis == b.axis && a.zoom == b.zoom && a.era == b.era
             && (a.stops?.FirstOrDefault() ?? "") == (b.stops?.FirstOrDefault() ?? "");
 
-        // The Field's words for a period: an era's short name, a stop's date (its name for today), a moment's time
         private static string PeriodWords(TimeTag period, TimeRule time)
         {
             if (period == null || time == null) return "";
@@ -522,7 +470,6 @@ namespace TileStories.Media
             return TimeControlRule.TickWord(time, time.YearsAxis?.stops?.FirstOrDefault(s => s.id == id), lang, AppWords.Audience);
         }
 
-        // The filtered list's records; the gallery's lead (MD-681) leads while the filter is All in story order (one reader: MediaHighlightsRule)
         private List<MediaRecord> Records(MediaSet set, GalleryFilter filter)
         {
             var items = set?.Items ?? new List<MediaRecord>();
@@ -565,7 +512,6 @@ namespace TileStories.Media
             StartMotions();
         }
 
-        // The now lane's tiles (MediaTimelineView): the grid's rows at LaneColumns, the lane's tiles only
         private void DrawLane(VisualElement into, List<MediaRecord> records)
         {
             ClearTiles();
@@ -642,7 +588,6 @@ namespace TileStories.Media
             return tile;
         }
 
-        // A tile's height from its width (GalleryTileRule.Height, a lane tile LaneHeight); a tall tile, a wide row and the dock's 2 x 2 take theirs from the row
         private void Size(MediaTileView tile)
         {
             if (tile.TileShape == TileShape.Tall || tile.TileShape == TileShape.Wide || tile.Root.ClassListContains(Block + "__strip-tile")
@@ -659,7 +604,6 @@ namespace TileStories.Media
             _media.Open(_media.Set, CarouselRule.KeyOf(tile.Record), new MediaOrigin(_media.Origin?.Path ?? "", tile.Root, "", MediaOrigin.Kind.GalleryTile), full);
         }
 
-        // The chip's words at 1-3 columns (md-01): the kind, its length for the time kinds; none on a picture or an audio
         private static string ChipOf(MediaRecord record, string kind)
         {
             switch (kind)
@@ -675,7 +619,6 @@ namespace TileStories.Media
             }
         }
 
-        // The audio row's kind line (MD-282): its length and chapters; a record with no length yet says only its kind
         private static string AudioLine(MediaRecord record)
         {
             if (record.length <= 0f) return AppWords.Get("md_rail_" + MediaRecordKinds.Audio);
