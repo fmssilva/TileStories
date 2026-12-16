@@ -348,7 +348,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"] = (3, "A5"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (2, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = (3, "A4"),
@@ -384,32 +383,26 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (2, "A6"),
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (2, "A14"),
                 ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"] = (3, "A5"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (2, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (3, "A4"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },
             ["G-I"] = new()
             {
-                ["Assets/Framework/Media/Runtime/Rules/CarouselRule.cs"] = (3, "A5 (the carousel's kind marks as text: no runtime client today)"),
             },
-            // G-K (U-CL K10, KIT-20 remainders, accepted to stay in C# until the design pass picks their look)
+            // G-K (U-CL K10, KIT-20; U-CL A5 design pass): one owner, KitPaint -- the colours the kit computes at run time (a role face per
+            // hue x state x knob, a nav item's data token, a token times an alpha token, an ink at the alpha its disc needs for 3:1, an
+            // icon's ink by a token named at run time, a light's mesh base); its clients (ButtonStates, TsNavBar, TsChevron, TsBadge,
+            // TsAvatarButton, TsLight, TsIcon) call it
             ["G-K"] = new()
             {
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/ButtonStates.cs"] = (2, "A5 design pass (the role faces and their ink: HSL per role hue x state x Button colours knob, Playful through the frame face)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (8, "A5 design pass (each item's colours from its own data token, the chosen disc, the pill wash of the chosen colour)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsChevron.cs"] = (1, "A5 design pass (the secondary disc: the face token times its alpha token; USS has no color-mix)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Messages/TsBadge.cs"] = (1, "A5 design pass (the soon wash: the face token times its wash token; USS has no color-mix)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = (1, "A5 design pass (the ✦'s ink at the alpha its disc needs for 3:1, DC-190; USS has no color-mix)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = (1, "A5 design pass (not a look: the base colour that gives the light's material its own mesh, U-DC12)"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Icons/TsIcon.cs"] = (2, "A5 design pass (an icon's ink by the token its owner names at run time: a class per token would be one per data colour)"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (2, "A5 design pass: the kit's one colour write (a face and an ink), each client named in its header"),
             },
             ["G-T"] = new()
             {
                 // G-T v2 (U-CL K9b): the kit's look numbers are the theme's (AT-198); what stays is a look value a LookKit client passes in its
-                // A-round (the card's tile rows and tone, the gallery's fade strip; tokens --ts-tile-*-alpha, --ts-fade-strip waiting) and the
+                // A-round (the card's tile rows and tone; tokens --ts-tile-*-alpha waiting) and the
                 // entry sizes (--ts-entry-*, D-5, KIT-C2-24)
-                ["Assets/Framework/Services/LookKit/FadeEdgeRule.cs"] = (1, "A5 (StripWidth: the gallery passes --ts-fade-strip)"),
                 ["Assets/Framework/Services/LookKit/TileRow.cs"] = (4, "A6 (the part alphas and the paper: the card passes --ts-tile-*-alpha)"),
                 ["Assets/Framework/Services/LookKit/Tone.cs"] = (1, "A6 (the tone's placeholder ink: the card's hero words pass theirs)"),
                 ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs"] = (4, "A1 (the entry sizes: --ts-entry-*, D-5, KIT-C2-24)"),

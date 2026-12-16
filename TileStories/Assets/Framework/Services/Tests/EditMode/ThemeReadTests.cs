@@ -17,6 +17,8 @@ namespace TileStories.Editor.Tests
             .Concat(new[] { TsComet.WidthToken, "--ts-focus-gap", "--ts-focus-width", "--ts-radius-xl", SubRowArc.WidthToken, SubRowArc.FadeToken })
             // the kit's own look numbers KitTheme reads (Part 2: the shared set, so in every look)
             .Concat(ThemeTableImport.K9bTokens)
+            // Media's page sizes and colours (U-CL A5: were MediaPageTokens.uss' --md-*)
+            .Concat(ThemeTableImport.A5Tokens)
             .ToArray();
 
         private static bool Holds(ThemeResolver r, string token) =>

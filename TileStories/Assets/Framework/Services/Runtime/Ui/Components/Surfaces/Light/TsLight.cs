@@ -338,7 +338,7 @@ namespace TileStories.Services
             e.style.position = Position.Absolute;
             e.style.left = e.style.top = e.style.right = e.style.bottom = 0f;
             // - a material paints the element's own mesh: no background, no mesh (U-DC12)
-            e.style.backgroundColor = MeshBase;
+            KitPaint.Face(e, MeshBase);
             return e;
         }
 

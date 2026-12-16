@@ -1,7 +1,8 @@
-/* Media's gallery page (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline, the top line (the Segmented and the Field-button at the
+/* Media's gallery page (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline (the kit's eyebrow with its lead rule), the top line (the Segmented and the Field-button at the
    right, no plate, MD-480), the one filter panel round the line while open (MD-481, MD-686: the App tab's solid panel), the grid's rows (the
    big tile, a tall tile with its column of two, pairs, the audio's wide row; 8 pt apart), the Timeline view and Coming soon (no lanes). Imported by
-   the theme (TileStoriesTheme.tss). */
+   the theme (TileStoriesTheme.tss). The page's room only: every look is its kit part's (U-CL A5); the room under the card's bar is the
+   card's (PoiCard.uss, the page slot). */
 
 .md-gallery {
     flex-grow: 1;
@@ -12,7 +13,7 @@
 }
 
 .md-gallery__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
-    padding: var(--ts-space-3) var(--ts-space-4) var(--ts-navbar-clearance) var(--ts-space-4);
+    padding: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4);
 }
 
 .md-gallery__overline {
@@ -77,8 +78,8 @@
 }
 
 /* the World place (md-02, md-10, md-28): the page in the dock over the wall; the dock gives the sides; the line on its head row; the big
-   tile 2 x 2 at 3 columns (its width = two columns and the gap between them); layout C: the words, the gold dot and the one button, one
-   row of tiles scrolling sideways */
+   tile 2 x 2 at 3 columns (its width = two columns and the gap between them); layout C: a bare list row (the words with the gold dot,
+   the one button at its end) over one row of tiles scrolling sideways */
 .md-gallery--dock .md-gallery__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
     padding: 0 0 var(--ts-space-4) 0;
 }
@@ -96,23 +97,6 @@
     flex-grow: 1;
 }
 
-.md-gallery__strip-head {
-    flex-grow: 1;
-    flex-direction: row;
-    align-items: center;
-}
-
-.md-gallery__strip-head > .ts-type {
-    margin: 0;
-    padding: 0;
-}
-
-.md-gallery__strip-dot { margin: 0 var(--ts-space-1); }
-
-.md-gallery__strip-filter {
-    margin-left: auto;
-}
-
 .md-gallery__strip > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
     flex-direction: row;
 }
@@ -121,8 +105,8 @@
     flex-grow: 0;
     flex-shrink: 0;
     flex-basis: auto;
-    width: var(--md-strip-tile);
-    height: var(--md-strip-tile);
+    width: var(--ts-media-strip-tile);
+    height: var(--ts-media-strip-tile);
     margin-right: var(--ts-space-2);
 }
 
@@ -150,11 +134,6 @@
     padding: var(--ts-space-6) var(--ts-space-4);
 }
 
-.md-gallery__soon > .ts-type {
-    -unity-text-align: middle-center;
-    margin-top: var(--ts-space-3);
-}
-
 /* the panel's body (GalleryFilterBar): its rows, then the foot (the order button, N shown, the close chevron) */
 .md-filters {
     margin-top: var(--ts-space-2);
@@ -176,25 +155,6 @@
     flex-direction: row;
     justify-content: space-between;
 }
-
-/* the bar collapsed (MD-130, GalleryCollapseRule): the top line pinned flush at the page's top on the sheet's paper, rising in over
-   --ts-duration-fade (Reduce Motion: 0, a cut); Over: the panel opens there over the page, the veil under it closes it */
-.md-gallery__pinned {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    padding: var(--ts-space-2) var(--ts-space-4);
-    background-color: var(--ts-glass-sheet);
-    translate: 0 -100%;
-    transition-property: translate;
-    transition-duration: var(--ts-duration-fade);
-}
-
-.md-gallery__pinned--in {
-    translate: 0 0;
-}
-
 
 /* the pinch (MD-133/323): the density dots over the grid's top while the fingers move (lit = the columns), the grid fading in at its
    new density over --ts-duration-fade (Reduce Motion: a cut) */

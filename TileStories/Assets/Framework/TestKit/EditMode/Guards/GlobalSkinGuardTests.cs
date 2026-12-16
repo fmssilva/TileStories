@@ -37,7 +37,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaTile.uss :: .md-overline > .ts-type.md-overline__words"] = "A5 (caps from TsText.Caps since U-AT2): the accent overline becomes a kit type tone",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
@@ -57,7 +56,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
-            ["state Assets/Framework/Media/Runtime/Page/MediaGallery.uss :: .md-gallery__pinned--in"] = "A5 (M10): the pinned strip slides in with a kit state",
             // - U-CL K3b: a domain type that derives from a kit part (GuidePanelView, GuideCardStrip : TsPanel) paints the part through its own block
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel"] = "A3: the ask panel's extra-large radius = TsPanel Size l (padding 3, radius xl)",
             ["paint Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss :: .guide-strip"] = "A3: the strip's extra-large radius = TsPanel Size l",
@@ -195,13 +193,13 @@ namespace TileStories.Editor.Tests
 
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x .ts-subrow__close { opacity: 0.9; }", "paint")]
         [TestCase("Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss", ".card-x--on { background-color: var(--ts-ink); }", "state")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaTile.uss", ".md-x { --hand-lw: 1.2; }", "hand")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { --hand-lw: 1.2; }", "hand")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x .ts-bubble--solid { background-color: var(--ts-ink); }", "paint")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x > .ts-icon { color: var(--ts-ink); }", "paint")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x--lit { opacity: 0.5; }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x--in { opacity: 0.5; }", "state")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaTile.uss", ".ts-style-balloons .md-x { margin-top: var(--ts-space-2); }", "look")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaTile.uss", ".ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }", "look")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".ts-style-balloons .md-x { margin-top: var(--ts-space-2); }", "look")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }", "look")]
         public void OnePlantedLine_InADomainSheet_TurnsTheGuardRed(string path, string line, string kind)
         {
             var blocks = KitBlocks();
@@ -535,6 +533,36 @@ namespace TileStories.Editor.Tests
             const string path = "Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss";
             Assert.IsEmpty(GroundFindings(path, ".x-dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); }\n" +
                 ".x-pill { background-color: var(--ts-sheet-open); }\n.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }"));
+        }
+
+        // KIT-30 (U-CL A5): the App tab's gallery sheet paints no surface of its own -- a demo's head row, panel, plate or stage is a kit part
+        // (TsPanel kinds, TsMediaFrame). Today's painted rules are named, each with its owner; a new one turns this red
+        public const string GallerySheet = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGallery.uss";
+        private static readonly Dictionary<string, string> GalleryPaints = new()
+        {
+            [".cg-col"] = "D-1: the gallery's own column ground (dev chrome, not a demo)",
+            [".cg-section"] = "D-1: the gallery's own section rule (dev chrome, not a demo)",
+            [".cg-shot"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-shot--tall"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-frame"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-sheet-shot"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-fx-stage"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-subject"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-fx-preview"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-page"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-fx-slide"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-fx-slide--next"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-fx-picture"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-read-block"] = "A5 P3 (KIT-30: the demo stage part)",
+            [".cg-read-cap"] = "A5 P3 (KIT-30: the demo stage part)", [".cg-tl-tile"] = "A5 P3 (KIT-30: the demo stage part)",
+        };
+        private static readonly Regex GalleryPaint = new(@"(?<![\w-])(?:background-color|border(?:-top|-right|-bottom|-left)?-color|border(?:-top|-bottom)-(?:left|right)-radius)\s*:(?>\s*)(?!var\(--ts-clear\))");
+
+        public static List<string> GalleryPaintRules(string text) =>
+            Regex.Matches(Regex.Replace(text, @"/\*.*?\*/", "", RegexOptions.Singleline), @"([^{}]*)\{([^{}]*)\}").Cast<Match>()
+                .Where(m => GalleryPaint.IsMatch(m.Groups[2].Value)).Select(m => m.Groups[1].Value.Trim()).ToList();
+
+        [Test]
+        public void TheGallerySheet_PaintsNoSurfaceOfItsOwn_ButTheNamedOnes()
+        {
+            var rules = GalleryPaintRules(File.ReadAllText(GallerySheet));
+            Assert.IsEmpty(rules.Where(r => !GalleryPaints.ContainsKey(r)).ToList(), "a gallery demo paints its own surface (KIT-30: use a kit part)");
+            Assert.IsEmpty(GalleryPaints.Keys.Where(k => !rules.Contains(k)).ToList(), "named paints the sheet holds no more: drop them");
+            Assert.AreEqual(1, GalleryPaintRules(".cg-x { background-color: var(--ts-glass-sheet); }\n.cg-y { background-color: var(--ts-clear); }").Count, "a planted paint is caught, a clear face is not");
         }
 
         [Test]

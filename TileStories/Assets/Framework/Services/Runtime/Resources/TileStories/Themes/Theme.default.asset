@@ -136,6 +136,56 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the avatar button''s icon ink (KIT-13); was Buttons.uss''
         own'
+    - name: --ts-media-plan-line
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-accent
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-line)'
+    - name: --ts-media-plan-cone
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-accent
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-cone)'
+    - name: --ts-media-plan-dot
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-accent
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-dot)'
+    - name: --ts-media-part-1
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-stories
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-1)'
+    - name: --ts-media-part-2
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-media
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-2)'
+    - name: --ts-media-part-3
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-play
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-3)'
+    - name: --ts-media-part-4
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-guides
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-4)'
+    - name: --ts-media-part-5
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-visit
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-5)'
+    - name: --ts-media-part-6
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-family-community
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-6)'
+    - name: --ts-media-part-fade
+      value: {r: 0, g: 0, b: 0, a: 0}
+      role: --ts-hair
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-part-fade)'
     lengths:
     - name: --ts-line-width
       value:
@@ -1881,6 +1931,132 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9b (AT-198): FadeEdgeRule''s StripWidth for its client to pass
         (A5: the gallery)'
+    - name: --ts-media-side
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-side)'
+    - name: --ts-media-row
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-row)'
+    - name: --ts-media-thumb
+      value:
+        value: 48
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-thumb)'
+    - name: --ts-media-invite-thumb
+      value:
+        value: 72
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-invite-thumb)'
+    - name: --ts-media-column
+      value:
+        value: 480
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-column)'
+    - name: --ts-media-full-commands-at
+      value:
+        value: 100
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-full-commands-at)'
+    - name: --ts-media-bar-lift
+      value:
+        value: -16
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-bar-lift)'
+    - name: --ts-media-wave-w
+      value:
+        value: 160
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-wave-w)'
+    - name: --ts-media-wave-h
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-wave-h)'
+    - name: --ts-media-float-w
+      value:
+        value: 176
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-float-w)'
+    - name: --ts-media-float-h
+      value:
+        value: 99
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-float-h)'
+    - name: --ts-media-float-top
+      value:
+        value: 112
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-float-top)'
+    - name: --ts-media-full-bar-at
+      value:
+        value: 172
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-full-bar-at)'
+    - name: --ts-media-full-caption-at
+      value:
+        value: 240
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-full-caption-at)'
+    - name: --ts-media-strip-tile
+      value:
+        value: 74
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-strip-tile)'
+    - name: --ts-media-plan-size
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-size)'
+    - name: --ts-media-plan-ring
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-ring)'
+    - name: --ts-media-plan-dot-size
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-dot-size)'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -2764,6 +2940,26 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): TileRule''s PetalAlpha for its client to pass (A6)'
+    - name: --ts-media-stage-tallest
+      value: 360
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-stage-tallest)'
+    - name: --ts-media-pano-aspect
+      value: 1.4286
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-pano-aspect)'
+    - name: --ts-media-plan-cone-alpha
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-plan-cone-alpha)'
+    - name: --ts-media-model-aspect
+      value: 1.3333
+      role: 
+      state: 0
+      note: 'U-CL A5 (was MediaPageTokens.uss --md-model-aspect)'
     durations:
     - name: --ts-duration
       value: 0.22

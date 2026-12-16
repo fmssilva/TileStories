@@ -21,9 +21,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWidth_IsTheComponentsOwn_ElseTheStrips28()
         {
-            Assert.AreEqual(28f, FadeEdgeRule.StripWidth);
-            Assert.AreEqual(28f, FadeEdgeRule.Width(0f));
-            Assert.AreEqual(40f, FadeEdgeRule.Width(40f));
+            Assert.AreEqual(28f, TileStories.Services.KitTheme.Number("--ts-fade-strip"), "the strip's width is the theme's (U-CL A5)");
+            Assert.AreEqual(28f, FadeEdgeRule.Width(0f, 28f));
+            Assert.AreEqual(40f, FadeEdgeRule.Width(40f, 28f));
             Assert.AreEqual(FadeMode.Mask, FadeEdgeRule.ModeOver(true), "over glass or the camera the content fades");
             Assert.AreEqual(FadeMode.Ink, FadeEdgeRule.ModeOver(false), "over a plain ground a band of it does");
         }

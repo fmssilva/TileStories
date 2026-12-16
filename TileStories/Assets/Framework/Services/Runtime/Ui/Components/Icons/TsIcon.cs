@@ -104,8 +104,7 @@ namespace TileStories.Services
 
         private void ReadInk()
         {
-            if (_ink != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(_ink, out Color colour)) style.color = colour;
-            else style.color = StyleKeyword.Null;
+            KitPaint.Ink(this, _ink != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(_ink, out Color colour) ? colour : KitPaint.Sheet);
         }
 
         // Stroke (and fill) the drawing, scaled from its 24-unit box into the content box, centred

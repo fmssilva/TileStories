@@ -1042,9 +1042,13 @@
     -unity-background-scale-mode: scale-and-crop;
 }
 
-/* ---- the Gallery's media looks (md-25; GalleryMediaLook): the overline (MediaTile.uss, Media's), the sentence in the
+/* ---- the Gallery's media looks (md-25; GalleryMediaLook): the overline (the kit's eyebrow with its lead rule), the sentence in the
    title face, the mosaic of media tiles (the big one, then a column of two; a strip or a wow block = one row), the row link on the
    surface -- the accent inks the rule, the overline and the link (md-25 Premium blue, ly_best_yl Playful orange) ---- */
+.card-media-look__overline {
+    margin-bottom: var(--ts-space-2);
+}
+
 .card-media-look__sentence {
     font-size: var(--ts-size-heading);
     white-space: normal;

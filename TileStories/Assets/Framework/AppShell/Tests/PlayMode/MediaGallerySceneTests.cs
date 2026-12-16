@@ -577,7 +577,7 @@ namespace TileStories.Tests
             Assert.AreEqual(Color.clear, Card.Sheet.PageSlot.resolvedStyle.backgroundColor, "no paper between the head and the dock: the wall seen");
             Assert.AreEqual(DisplayStyle.None, Card.Sheet.PageStrip.resolvedStyle.display, "no compact strip over the wall (MD-677 is the screen's)");
             Assert.AreEqual(DisplayStyle.None, Page.Overline.resolvedStyle.display, "no overline in the dock");
-            int onWall = GalleryFilterRule.OnWall(Media.Set);
+            int onWall = GalleryFilterRule.OnWall(Media.Set.Items);
             Assert.AreEqual(6, onWall, "precondition: six records with a place on the wall");
             if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
             else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
@@ -644,14 +644,13 @@ namespace TileStories.Tests
             table.Append("260 -> " + Page.Layout + "; ");
             Assert.AreEqual(GridLayout.Strip, Page.Layout, "260: layout C (md-28)");
             Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "the strip's head on the head row");
-            Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 6).Replace("\u25cf ", ""), Page.StripLead.text + Page.StripRest.text,
-                "13 media . (dot) 6 on the wall (MD-388)");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 6), Page.StripHead.Words,
+                "13 media . (dot) 6 on the wall (MD-388; the items shown, MD-702)");
+            Assert.IsTrue(Page.StripHead.WallDot, "the dot in the wall's gold (a bare list row's words, U-CL A5)");
             Assert.AreEqual(DisplayStyle.Flex, Page.Strip.resolvedStyle.display);
             Assert.AreEqual(DisplayStyle.None, Page.Grid.resolvedStyle.display);
             var tile = Page.Tiles[0].Root.worldBound;
-            var strip = System.Text.RegularExpressions.Regex.Match(File.ReadAllText("Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"), @"--md-strip-tile:\s*([0-9.]+)px");
-            Assert.IsTrue(strip.Success, "--md-strip-tile in MediaPageTokens.uss");
-            Assert.AreEqual(float.Parse(strip.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture), tile.width, 0.6f, "74 pt tiles");
+            Assert.AreEqual(KitTheme.Number("--ts-media-strip-tile"), tile.width, 0.6f, "74 pt tiles (the theme's --ts-media-strip-tile)");
             Assert.AreEqual(tile.width, tile.height, 0.6f);
             Assert.Greater(Page.Tiles.Last().Root.worldBound.xMax, Page.Strip.worldBound.xMax, "one row scrolling sideways, cut at the right");
             yield return Lift();
@@ -918,6 +917,73 @@ namespace TileStories.Tests
                 Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, media.Root.layout.y - 120f);
                 yield return CardTestInput.Settle(1f);
                 yield return Print("card_media_start_pl");
+            }
+        }
+
+        // U-CL A5: every gallery page state in one look (run = before | after | a pick's name): md-01 grid, md-22 open + a period + its
+        // moment, md-11 Timeline, the bar pinned on scroll, Over with its veil, the pinch's dots; the dock at 440 / 300 / 260 (md-02/10/28),
+        // the low dock with a filter (MD-702) and the Timeline in the dock
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_A5Gallery([Values("before", "after")] string run, [Values("pl", "pd", "yl", "yd")] string look)
+        {
+            string folder = "U-CL/a5/gal_" + run;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                ThemeController.SetTheme(look[0] == 'p' ? "premium" : "playful");
+                ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
+                yield return WithTheMockupKinds(6);
+                yield return OpenGallery();
+                yield return CardTestInput.Settle(1f);
+                yield return Print("01_grid_" + look, folder);
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("02_open_" + look, folder);
+                int quake = Page.Filters.Points.ToList().FindIndex(st => st.id == "quake");
+                if (quake >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+                yield return CardTestInput.Settle(0.6f);
+                if (Page.Filters.MomentStops.Count > 1) yield return Tap(Page.Filters.MomentStops[1]);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("03_open_moment_" + look, folder);
+                Page.ShowFilters(false);
+                Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                yield return CardTestInput.Settle(0.4f);
+                yield return Tap(Page.Views.Items[1]);
+                yield return CardTestInput.Settle(0.8f);
+                yield return Print("04_timeline_" + look, folder);
+                yield return Tap(Page.Views.Items[0]);
+                yield return CardTestInput.Settle(0.4f);
+                Page.Scroll.scrollOffset = new Vector2(0f, 400f);
+                yield return CardTestInput.Settle(0.8f);
+                yield return Print("05_pinned_" + look, folder);
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("06_over_" + look, folder);
+                yield return Tap(Page.Veil);
+                Page.Scroll.scrollOffset = Vector2.zero;
+                yield return CardTestInput.Settle(0.4f);
+                Page.Pinch.Begin();
+                Page.Pinch.Spread(0.67f);
+                yield return CardTestInput.Settle(0.2f);
+                yield return Print("07_pinch_" + look, folder);
+                Page.Pinch.End();
+                yield return CardTestInput.Settle(0.6f);
+                Media.State.Columns = 0;
+                Media.State.ColumnsPinned = false;
+                yield return OpenInDock();
+                foreach (float pt in new[] { 440f, 300f, 260f })
+                {
+                    yield return HoldAt(pt);
+                    yield return Print("08_dock_" + pt + "_" + look, folder);
+                }
+                yield return HoldAt(440f);
+                yield return Tap(Page.Views.Items[1]);
+                yield return CardTestInput.Settle(0.6f);
+                yield return Print("09_dock_timeline_" + look, folder);
+                yield return Tap(Page.Views.Items[0]);
+                Media.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, Clock.Rule, System.DateTime.Now.Year);
+                yield return HoldAt(260f);
+                yield return Print("10_dock_low_filtered_" + look, folder);
+                Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
             }
         }
 

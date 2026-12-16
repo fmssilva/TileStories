@@ -9,7 +9,7 @@ namespace TileStories.DevTools
 {
     // The four demo pages as real page trees (U-CL K10, D-27, AT-131/136): one TsScreen each, layered the same way -- the head (the top
     // bar, then a sub-row or filters when the page has one), the body (the content panels), the foot (the nav bar, the item bar or the
-    // sub-row) and, for the gallery, the dock over its body. The A-rounds copy this tree; their look is the A-rounds' (design pass).
+    // sub-row) and, for the gallery, the screen's dock over its body, standing on the foot (DockAboveFoot). The A-rounds copy this tree; their look is the A-rounds' (design pass).
     public static class ComponentGalleryDemoPages
     {
         public const string Block = "cg-demo";
@@ -19,9 +19,6 @@ namespace TileStories.DevTools
         {
             var (stage, screen) = Stage(backdrop, "demo-gallery", study);
             screen.PageHead.Add(TopBar("The Ribeira Palace", false, true, study));
-            var content = Content(screen);
-            var host = El(Block + "__dock-host");
-            content.Add(host);
             var dock = new TsSheet(true) { name = "demo-dock", Head = DockHead.FilterRow, BlockCm = _ => 12f };
             var seg = new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" };
             var field = new TsField("button") { name = "demo-field", Lead = "All" + Dot + "12", Size = "compact", Open = true };
@@ -38,7 +35,9 @@ namespace TileStories.DevTools
             hint.Add(ring);
             hint.RegisterCallback<GeometryChangedEvent>(_ => ring.Put(new Vector2(hint.layout.width * 0.62f, hint.layout.height * 0.24f), 1f));
             stage.Insert(1, hint);
-            host.Add(dock);
+            // - the dock over the body, standing on the nav bar (TsScreen.DockAboveFoot, AT-202)
+            screen.Dock = dock;
+            screen.DockAboveFoot = true;
             dock.Open("demo");
             screen.PageFoot.Add(NavBar(2, -1, study));
             return stage;

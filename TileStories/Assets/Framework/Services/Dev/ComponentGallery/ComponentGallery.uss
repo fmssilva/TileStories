@@ -30,14 +30,11 @@
 .cg-seg { flex-direction: row; }
 .cg-hello { align-items: center; flex-grow: 1; justify-content: center; }
 .cg-hello > * { margin-bottom: var(--ts-space-3); -unity-text-align: middle-center; }
-.cg-mascot { width: var(--ts-thumb-size); height: var(--ts-thumb-size); align-items: center; justify-content: center; border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); background-color: var(--ts-result-fill); }
-.cg-mascot > .ts-icon { width: var(--ts-icon-button-m); height: var(--ts-icon-button-m); color: var(--ts-accent-text); }
 .cg-foot > * { margin-bottom: var(--ts-space-3); align-self: stretch; }
 .cg-foot > .ts-btn--text { align-self: center; }
 
 .cg-start { justify-content: flex-end; }
 .cg-pic { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-background-scale-mode: scale-and-crop; }
-.cg-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background-color: var(--ts-scrim-hero); }
 .cg-start__in { padding: var(--ts-space-5); }
 .cg-start__in > * { margin-bottom: var(--ts-space-3); }
 .cg-start__in .ts-type { color: var(--ts-on-scrim); }
@@ -100,11 +97,12 @@
 .cg-marker--a { left: 20%; top: 30%; }
 .cg-marker--b { left: 50%; top: 55%; }
 .cg-marker--c { left: 80%; top: 35%; }
-/* U-MD2b: the md-10 head row on the dock's glass, the md-22 panel, the celebration stages */
-.cg-md-head { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--ts-space-2) var(--ts-space-4); margin-bottom: var(--ts-space-2); background-color: var(--ts-glass-sheet); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+/* U-MD2b: the md-10 head row (a bare row; on the kit's glass panel when shown alone, U-CL A5 KIT-30), the md-22 panel (the kit's glass
+   panel), the celebration stages */
+.cg-md-head { flex-direction: row; align-items: center; justify-content: space-between; }
 .cg-md-head > .ts-seg { margin-right: var(--ts-space-3); }
-.cg-md-panel { padding: var(--ts-space-3); background-color: var(--ts-glass-panel); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
-.cg-md-panel > .cg-md-head { background-color: var(--ts-clear); padding: 0 0 var(--ts-space-2) 0; }
+.cg-md-plate { margin-bottom: var(--ts-space-2); }
+.cg-md-panel > .cg-md-head { margin-bottom: var(--ts-space-2); }
 .cg-cell > .cg-fx-stage { flex-grow: 0; flex-basis: auto; width: var(--ts-demo-stage-s); height: var(--ts-demo-stage-s); }
 .cg-narrow { width: 50%; }
 
@@ -113,7 +111,7 @@
 .cg-sheet-line { flex-shrink: 0; flex-direction: row; align-items: flex-start; }
 .cg-sheet-shot { flex-grow: 1; flex-basis: 0; height: var(--ts-demo-stage-m); overflow: hidden; margin-right: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-sheet-controls { flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; }
-.ts-sheet__row-layer > .cg-md-head, .ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; padding: 0; margin: 0; background-color: var(--ts-clear); }
+.ts-sheet__row-layer > .cg-md-head, .ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 /* the stages span the phone's whole width, as a dock does; only the titles keep the page's sides */
 .cg-sheet-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4) 0; }
 .cg-sheet-page .cg-section > .ts-type { margin-left: var(--ts-space-4); margin-right: var(--ts-space-4); }
@@ -143,7 +141,6 @@
 .cg-demo__corner { position: absolute; right: var(--ts-space-2); top: var(--ts-space-2); }
 .cg-demo__guide { padding: var(--ts-space-3); }
 .cg-demo__guide > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__content > .cg-demo__dock-host { flex-grow: 1; flex-shrink: 1; }
 .cg-demo__filters { padding: var(--ts-space-2); margin-bottom: var(--ts-space-2); flex-shrink: 0; }
 .cg-demo__filters > * { flex-shrink: 0; }
 .ts-sheet__body > .cg-demo__picture { flex-shrink: 0; }

@@ -29,6 +29,7 @@ namespace TileStories.Tests
         private MediaService Media => MediaService.Of(Session);
         private VisualElement Page => Screens.PagesLayer.Q("md-item");
         private string _suffix = "";
+        private string _folder = Folder;
 
         private static MediaRecord Picture(string id, string file, string name, string year, string kind = MediaRecordKinds.Picture) =>
             new MediaRecord
@@ -310,7 +311,7 @@ namespace TileStories.Tests
             yield return Frames(4);
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(_folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -380,6 +381,31 @@ namespace TileStories.Tests
                 Media.Close();
             }
             _suffix = "";
+        }
+
+        // U-CL A5: the item pages' pixel gate for the --md-* move (value-equal): the seven screens x 4 looks, twice before and twice after
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_A5Item([Values("before", "before2", "after", "after2")] string run,
+            [Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            Look(parts[0], parts[1]);
+            _folder = "U-CL/a5/item_" + run;
+            _suffix = "_" + pair;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    yield return Screens7();
+                }
+            }
+            finally
+            {
+                _folder = Folder;
+                _suffix = "";
+                Look("premium", "light");
+            }
         }
 
         // U-CL K8: an audio item with no picture (md-04: the Effect's disc and rings), 4 looks

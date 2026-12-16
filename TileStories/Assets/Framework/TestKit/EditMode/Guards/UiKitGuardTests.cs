@@ -59,8 +59,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // A8
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // A8
-            // - the media page's own token sheet (M15): its px are token definitions; A5 moves the blur and the offset to tokens
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = 18, // U-CL K5: --md-dot, --md-wall-dot* went to the kit; K7: the tile, compare, fill and illustration sizes; K8: the effect's disc and rings
             ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // A4
             ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // A4 (GG4: a local painter)
             ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // A4

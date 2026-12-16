@@ -173,7 +173,7 @@ namespace TileStories.Services
         {
             if (!_out || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-ink", out var ink)) return;
             float alpha = theme.TryColour("--ts-tonal", out var disc) ? AvatarBadgeRule.OutInkAlpha(ink, disc) : AvatarBadgeRule.OutInk;
-            _star.style.color = WithAlpha(ink, alpha);
+            KitPaint.Ink(_star, WithAlpha(ink, alpha));
         }
 
         private void PaintRing(MeshGenerationContext mgc)

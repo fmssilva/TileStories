@@ -19,8 +19,8 @@ namespace TileStories.DevTools
         {
             var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             page.AddToClassList("cg-page");
-            page.Add(Section("md-10: the head row, compact", Head("Grid", "Timeline", "All" + Dot + "12", Dot + "all time" + Dot + "story", "md10-media"),
-                Head3(), Head("List", "Timeline", "All" + Dot + "5", Dot + "the wall around it", "md10-animate")));
+            page.Add(Section("md-10: the head row, compact (on the kit's glass panel)", Plate(Head("Grid", "Timeline", "All" + Dot + "12", Dot + "all time" + Dot + "story", "md10-media")),
+                Plate(Head3()), Plate(Head("List", "Timeline", "All" + Dot + "5", Dot + "the wall around it", "md10-animate"))));
             page.Add(Section("Field button: normal, pressed, chosen, open",
                 Line(Cell("Normal", Field("field-normal", false, false, false)), Cell("Pressed", Field("field-pressed", true, false, false))),
                 Line(Cell("Chosen", Field("field-chosen", false, true, false)), Cell("Open", Field("field-open", false, false, true))),
@@ -40,6 +40,15 @@ namespace TileStories.DevTools
             var seg = new TsSegmented(new[] { a, b }, 0, "auto") { Size = "compact", name = name + "-seg" };
             var field = new TsField("button") { Lead = lead, Rest = rest, Size = "compact", name = name + "-field" };
             return El("cg-md-head", seg, field);
+        }
+
+        // A head row shown alone: on the kit's glass panel, as the dock's row stands on its glass (KIT-30: no plate of the gallery's own)
+        private static TsPanel Plate(VisualElement row)
+        {
+            var plate = new TsPanel("glass");
+            plate.AddToClassList("cg-md-plate");
+            plate.Add(row);
+            return plate;
         }
 
         internal static VisualElement Head3()
@@ -71,7 +80,11 @@ namespace TileStories.DevTools
             sub.MomentDot = 2;
             var inner = sub.AddInner("1 NOVEMBER 1755" + Dot + "4");
             inner.Add(Line(new TsText("9:40", "caption"), new TsText("10:00", "caption"), new TsText("11:00", "caption"), new TsText("2 Nov", "caption")));
-            return El("cg-md-panel", head, sub);
+            var panel = new TsPanel("glass") { name = "md22-panel" };
+            panel.AddToClassList("cg-md-panel");
+            panel.Add(head);
+            panel.Add(sub);
+            return panel;
         }
 
         private static VisualElement Well(string look)

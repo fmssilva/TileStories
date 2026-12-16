@@ -107,7 +107,7 @@ namespace TileStories.Services
             {
                 var face = _face;
                 face.a *= _secondaryAlpha;
-                Disc.style.backgroundColor = _form == Secondary ? face : new StyleColor(StyleKeyword.Null);
+                KitPaint.Face(Disc, _form == Secondary ? face : KitPaint.Sheet);
             }
             bool breathe = _form == Alert && _breath > 0f && panel != null && !TsParts.LoopsStill(this);
             if (breathe && _breathing == null)

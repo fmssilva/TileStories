@@ -13,7 +13,8 @@ namespace TileStories.Media
     public sealed class PanoramaPiece
     {
         public const string Block = "md-pano";
-        private static readonly CustomStyleProperty<float> AspectToken = new("--md-pano-aspect");
+        // the stage's aspect: a theme row (U-CL A5)
+        public const string AspectToken = "--ts-media-pano-aspect";
         private const float EaseShare = 0.25f;
         // A sensor reading that moved the view by less than this is noise: no new frame (PanoramaBlockView's own)
         private const float SensorNoiseDegrees = 0.05f;
@@ -44,7 +45,7 @@ namespace TileStories.Media
         private PanoramaGyroFollower _follower;
         private IVisualElementScheduledItem _ease, _sensor;
         private PanoramaViewState _target;
-        private float _aspect = 1.4f;
+        private float _aspect = KitTheme.Number(AspectToken);
         private float _width, _tallest;
         private bool _cover, _attitudeBegun;
 
@@ -257,7 +258,7 @@ namespace TileStories.Media
 
         private void Restyled(CustomStyleResolvedEvent _)
         {
-            if (Root.customStyle.TryGetValue(AspectToken, out float a) && a > 0f) _aspect = a;
+            if (KitTheme.Number(AspectToken) is var a && a > 0f) _aspect = a;
             Size();
             Render();
         }

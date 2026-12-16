@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWordsFade_ByTheirOwnAlpha_WholeInside_NothingPastTheRoom()
         {
-            string markup = TsField.FadeMarkup("All \u00b7 12", " \u00b7 all time \u00b7 story", Width, 150f, FadeEdgeRule.Width(0f));
+            string markup = TsField.FadeMarkup("All \u00b7 12", " \u00b7 all time \u00b7 story", Width, 150f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)));
             var alphas = TsField.AlphasOf(markup);
             Assert.AreEqual(27, alphas.Length, "every letter carries its alpha");
             Assert.AreEqual(1f, alphas[0], 1e-3f, "the first letter whole");
@@ -32,7 +32,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void WordsThatFit_ShowWhole_NoAlpha()
         {
-            string markup = TsField.FadeMarkup("Any time", "", Width, 200f, FadeEdgeRule.Width(0f));
+            string markup = TsField.FadeMarkup("Any time", "", Width, 200f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)));
             Assert.AreEqual("<b>Any time</b>", markup);
             Assert.AreEqual(0, TsField.AlphasOf(markup).Length);
         }
@@ -40,12 +40,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheDotInTheWords_WearsTheGoldDotToken_WholeAndFading()
         {
-            string whole = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f), "D6A23A");
+            string whole = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
             StringAssert.Contains("<color=#D6A23A>\u25cf</color> 6", whole, "the dot gold, the number the words' own");
-            string faded = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, FadeEdgeRule.Width(0f), "D6A23A");
+            string faded = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
             StringAssert.Contains("<color=#D6A23A", faded, "fading: still gold, with the letter's alpha");
             Assert.AreEqual(Mathf.RoundToInt(Width(faded) / 10f), TsField.AlphasOf(faded).Length, "every letter still carries its alpha");
-            StringAssert.DoesNotContain("<color", TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f)), "no token: the words' own colour");
+            StringAssert.DoesNotContain("<color", TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken))), "no token: the words' own colour");
             Assert.AreEqual("--ts-wall-mark", TsField.DotToken, "the tiles' gold dot");
         }
 

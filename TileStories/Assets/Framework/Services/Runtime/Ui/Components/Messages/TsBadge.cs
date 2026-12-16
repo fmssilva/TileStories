@@ -59,7 +59,7 @@ namespace TileStories.Services
         {
             var face = _soon;
             face.a *= _wash;
-            style.backgroundColor = _form == "soon" ? face : new StyleColor(StyleKeyword.Null);
+            KitPaint.Face(this, _form == "soon" ? face : KitPaint.Sheet);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }

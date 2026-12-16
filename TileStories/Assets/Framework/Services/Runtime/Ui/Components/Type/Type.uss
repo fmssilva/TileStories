@@ -28,6 +28,8 @@
 .ts-type.ts-type--italic { -unity-font-style: italic; }
 .ts-type.ts-type--italic.ts-type--weight-bold { -unity-font-style: bold-and-italic; }
 .ts-type.ts-type--ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a section's overline (U-CL A5, D-14; md-01 / md-25): a short accent rule, then the words in the accent's ink and bold */
+.ts-type.ts-type--lead-rule { padding-left: var(--ts-space-6); color: var(--ts-accent-text); -unity-font-style: bold; }
 .ts-type.ts-type--align-start { -unity-text-align: middle-left; }
 .ts-type.ts-type--align-center { -unity-text-align: middle-center; }
 .ts-type.ts-type--align-end { -unity-text-align: middle-right; }

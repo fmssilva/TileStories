@@ -15,8 +15,6 @@ namespace TileStories.Media
     public sealed class MediaTileView
     {
         public const string Block = TsMediaTile.Block;
-        // The family's overline (a rule and the eyebrow; MediaTile.uss): the Best of's and the gallery page's
-        public const string Overline = "md-overline";
 
         public TsMediaTile Root { get; }
         public VisualElement Picture => Root.Picture;

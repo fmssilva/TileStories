@@ -23,9 +23,9 @@ namespace TileStories.Media
     // The World place (PlaceIn, md-02 / md-10 / md-28, U-MD4b part 2): the same page in a dock over the wall (TsSheet). The line rides the
     // dock's head row (DockHeadRule), its Field's words as on the screen (MD-699); no overline, no collapse (MD-677 is the screen's); the
     // grid scales with the dock (GridScaleRule on every HeightChanged; the pinch wins, MD-280), marks only, the big tile 2 x 2 at 3 columns,
-    // a row cut by the dock's foot fading out (FadeEdgeRule, Mask); low or sideways = layout C (md-28): "12 media, dot 6 on the wall" and
-    // one filter button (the dock rises with the panel open) over one row of tiles scrolling sideways (moving as the grid's, faded at its
-    // ends); a slow release under the second break rests where that one row fits, no glass under it (the dock's magnet, MD-700); tiles of
+    // a row cut by the dock's foot fading out (TsScroll mask fade, Cut); low or sideways = layout C (md-28): "12 media, dot 6 on the wall"
+    // (the items the filter shows, MD-702) and one filter button (the dock rises with the panel open), a bare list row, over one row of
+    // tiles scrolling sideways (moving as the grid's, faded at its ends: TsScroll, Edges); a slow release under the second break rests where that one row fits, no glass under it (the dock's magnet, MD-700); tiles of
     // records with a place on the wall carry the gold dot (MD-640).
     // Plain C#: AppShell mounts Root (MD-571: the card never builds it) and Disposes it; the page follows MediaService.Changed.
     public sealed class MediaGalleryPage : IDisposable
@@ -33,16 +33,18 @@ namespace TileStories.Media
         public const string Block = "md-gallery";
 
         public VisualElement Root { get; }
-        public ScrollView Scroll { get; }
-        public VisualElement Overline { get; }
+        public TsScroll Scroll { get; }
+        // The family's overline: the kit's eyebrow with its lead rule («— MEDIA», D-14)
+        public TsText Overline { get; }
         // The top line's place in the page and, while open, the one panel round the line and the filters (MD-481, MD-686: the App
         // tab's solid panel, its face, volume and shadow; the When block raised inside it is the Sub-row's well)
         public VisualElement Top { get; }
         public TsPanel Panel { get; }
-        // The bar on scroll (MD-130/323/450, GalleryCollapseRule): Collapsed pins the top line flush at the page's top (it rises in over
-        // --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page with the veil; the top again = Open in flow
+        // The bar on scroll (MD-130/323/450, GalleryCollapseRule): Collapsed pins the top line flush at the page's top (the kit's Top bar,
+        // form Pinned, holding the line: it rises in over --ts-duration-fade; Reduce Motion cuts), Over opens the panel there over the page
+        // with the veil; the top again = Open in flow
         public GalleryBar Bar { get; private set; } = GalleryBar.Open;
-        public VisualElement Pinned { get; }
+        public TsTopBar Pinned { get; }
         public TsVeil Veil { get; }
         private float _lastY;
         // The pinch as columns (MD-133/323/338/451, GridDensityRule): two fingers on the grid; while they move the density dots show the
@@ -68,7 +70,8 @@ namespace TileStories.Media
         public TsField Field { get; }
         public GalleryFilterBar Filters { get; }
         public VisualElement Grid { get; }
-        public VisualElement Soon { get; }
+        // Coming soon (no lanes): the App tab's Empty state, the theme's illustration in its slot
+        public TsEmptyState Soon { get; }
         // The Timeline view (md-11): its lanes in the page's one scroll, its now line over it; the now lane's tiles are the grid's (3 a row)
         public MediaTimelineView Timeline { get; }
         public const int LaneColumns = 3;
@@ -77,12 +80,10 @@ namespace TileStories.Media
         public TsSheet Dock { get; private set; }
         public bool InDock => Dock != null;
         public GridLayout Layout { get; private set; } = GridLayout.Grid;
-        public VisualElement StripHead { get; }
-        public TsText StripLead { get; }
-        public TsText StripRest { get; }
-        public TsStatusDot StripDot { get; }
+        // Layout C's head: a bare list row, its words with the wall's gold dot, the filter button at its end
+        public TsListRow StripHead { get; }
         public TsIconButton StripFilter { get; }
-        public ScrollView Strip { get; }
+        public TsScroll Strip { get; }
         public bool FiltersOpen { get; private set; }
         public bool TimelineShown => Views.Chosen == 1;
 
@@ -94,7 +95,6 @@ namespace TileStories.Media
         private readonly List<MediaTileView> _tiles = new();
         private readonly List<MediaTileView> _pool = new();
         private readonly List<string> _loaded = new();
-        private readonly TsText _soonTitle, _soonLine;
 
         public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null)
         {
@@ -104,24 +104,16 @@ namespace TileStories.Media
             _clock = clock;
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            Scroll = new ScrollView(ScrollViewMode.Vertical) { name = "scroll", verticalScrollerVisibility = ScrollerVisibility.Hidden,
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            Scroll = new TsScroll { name = "scroll" };
             Scroll.AddToClassList(Block + "__scroll");
             Root.Add(Scroll);
 
-            Overline = new VisualElement { name = "overline", pickingMode = PickingMode.Ignore };
-            Overline.AddToClassList(MediaTileView.Overline);
-            var rule = new VisualElement { pickingMode = PickingMode.Ignore };
-            rule.AddToClassList(MediaTileView.Overline + "__rule");
-            Overline.Add(rule);
-            var words = new TsText(AppWords.Get("family_media"), "eyebrow") { pickingMode = PickingMode.Ignore, Caps = true };
-            words.AddToClassList(MediaTileView.Overline + "__words");
-            Overline.Add(words);
+            Overline = new TsText(AppWords.Get("family_media"), "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
             Overline.AddToClassList(Block + "__overline");
             Scroll.Add(Overline);
 
+            // - the line's place in the flow (held while the line is pinned: no jump)
             Top = new VisualElement { name = "top" };
-            Top.AddToClassList(Block + "__top");
             Line = new VisualElement { name = "line" };
             Line.AddToClassList(Block + "__line");
             Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { Size = "compact", name = "views" };
@@ -149,45 +141,30 @@ namespace TileStories.Media
             Grid = new VisualElement { name = "grid" };
             Grid.AddToClassList(Block + "__grid");
             Scroll.Add(Grid);
-            Soon = new VisualElement { name = "soon" };
+            Soon = new TsEmptyState("", "") { name = "soon" };
             Soon.AddToClassList(Block + "__soon");
-            Soon.Add(new TsIllustration());
-            _soonTitle = new TsText("", "title") { name = "soon-title" };
-            _soonLine = new TsText("", "body") { name = "soon-line" };
-            Soon.Add(_soonTitle);
-            Soon.Add(_soonLine);
+            Soon.Illustration.Add(new TsIllustration());
             Scroll.Add(Soon);
             Timeline = new MediaTimelineView(Scroll, Root, time, clock, sweeper, DrawLane);
             Scroll.Add(Timeline.Timeline);
-            Strip = new ScrollView(ScrollViewMode.Horizontal) { name = "strip", verticalScrollerVisibility = ScrollerVisibility.Hidden,
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            Strip = new TsScroll(ScrollViewMode.Horizontal) { name = "strip" };
             Strip.AddToClassList(Block + "__strip");
             Strip.style.display = DisplayStyle.None;
-            Strip.horizontalScroller.valueChanged += _ => FadeStrip();
-            Strip.RegisterCallback<GeometryChangedEvent>(_ => FadeStrip());
+            Strip.MaskFade(Strip.contentContainer, TsScroll.Mask.Edges);
             Scroll.Add(Strip);
-            StripHead = new VisualElement { name = "strip-head" };
-            StripHead.AddToClassList(Block + "__strip-head");
-            StripLead = new TsText("", "label") { name = "strip-lead", pickingMode = PickingMode.Ignore };
-            StripDot = new TsStatusDot("wall") { name = "strip-dot", Size = "xs" };
-            StripDot.AddToClassList(Block + "__strip-dot");
-            StripRest = new TsText("", "label") { name = "strip-rest", pickingMode = PickingMode.Ignore };
+            StripHead = new TsListRow { name = "strip-row", Bare = true, WallDot = true };
             StripFilter = new TsIconButton("sliders", "glass", "m", OpenFromStrip) { name = "strip-filter" };
-            StripFilter.AddToClassList(Block + "__strip-filter");
-            foreach (var part in new VisualElement[] { StripLead, StripDot, StripRest, StripFilter }) StripHead.Add(part);
+            StripHead.Trailing = StripFilter;
 
             Veil = new TsVeil { name = "veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.style.display = DisplayStyle.None;
             Veil.RegisterCallback<ClickEvent>(_ => Step(GalleryBarEvent.VeilTap));
             Root.Add(Veil);
-            Pinned = new VisualElement { name = "pinned" };
-            Pinned.AddToClassList(Block + "__pinned");
+            Pinned = new TsTopBar(null, null, null) { name = "pinned", Form = TsTopBar.Pinned };
             Pinned.style.display = DisplayStyle.None;
             Root.Add(Pinned);
-            Scroll.verticalScroller.valueChanged += _ => { Step(GalleryBarEvent.Scroll); FadeGrid(); };
-            Scroll.RegisterCallback<GeometryChangedEvent>(_ => FadeGrid());
-            Grid.RegisterCallback<GeometryChangedEvent>(_ => FadeGrid());
+            Scroll.verticalScroller.valueChanged += _ => Step(GalleryBarEvent.Scroll);
             // - the kit's round dots on their glass pill, lit up to the columns (U-CH M4)
             Density = new TsDots(GridDensityRule.Max, -1, "round") { name = "density", Pill = true, Upto = true };
             Density.AddToClassList(Block + "__density");
@@ -221,7 +198,7 @@ namespace TileStories.Media
             var time = _time?.Invoke();
             Views.style.display = GalleryFilterRule.HasTimeline(set, time) ? DisplayStyle.Flex : DisplayStyle.None;
             var records = Records(set, filter);
-            int onWall = GalleryFilterRule.OnWall(set);
+            int onWall = GalleryFilterRule.OnWall(records);
             var (lead, after) = GalleryFilterRule.Summary(AppWords.Get("md_gal_lead"),
                 string.IsNullOrEmpty(filter.Kind) ? AppWords.Get("md_gal_all_items") : AppWords.Get("md_rail_" + filter.Kind), records.Count, PeriodWords(filter.Period, time));
             Field.Lead = lead;
@@ -302,13 +279,13 @@ namespace TileStories.Media
         }
         private bool _rescale;
 
-        // Layout C's one row as the dock's magnet (MD-700): the dock's head and the scroll's top, one --md-strip-tile row, the content's
+        // Layout C's one row as the dock's magnet (MD-700): the dock's head and the scroll's top, one --ts-media-strip-tile row, the content's
         // foot and what lies under the scroll; drawn under the second break (none when that row is no lower)
         private (float Height, float Below) StripMagnet()
         {
             var surface = Dock?.Motion.Surface;
             var view = Scroll.contentViewport.worldBound;
-            float tile = StripTile();
+            float tile = KitTheme.Number(StripTileToken);
             if (surface == null || tile <= 0f || float.IsNaN(view.height) || view.height <= 0f) return (0f, 0f);
             var content = Scroll.contentContainer.resolvedStyle;
             float row = view.yMin - surface.worldBound.yMin + content.paddingTop + tile + content.paddingBottom + surface.worldBound.yMax - view.yMax;
@@ -316,32 +293,11 @@ namespace TileStories.Media
             return row < below ? (row, below) : (0f, 0f);
         }
 
-        // Layout C's tile as laid out (--md-strip-tile, a length USS hands no custom-property float for): measured while the strip
-        // shows, kept for the next time
-        private float StripTile()
-        {
-            if (InStrip && Strip.contentContainer.childCount > 0)
-            {
-                float height = Strip.contentContainer[0].resolvedStyle.height;
-                if (!float.IsNaN(height) && height > 0f) _stripTile = height;
-            }
-            return _stripTile;
-        }
-        private float _stripTile;
+        // Layout C's tile: the theme's row (U-CL A5), the sheet's width and height
+        public const string StripTileToken = "--ts-media-strip-tile";
 
-        // The dock's grid: a row cut by the dock's foot fades out over its own height (Mask: over the wall); on the screen every row whole
-        private void FadeGrid()
-        {
-            var view = Scroll.contentViewport.worldBound;
-            bool fade = InDock && !InStrip && !float.IsNaN(view.height) && view.height > 0f;
-            foreach (var row in Grid.Children())
-            {
-                var at = row.worldBound;
-                row.style.opacity = fade && at.height > 0f
-                    ? new StyleFloat(FadeEdgeRule.AlphaAt(at.yMin - view.yMin, view.height, FadeEdges.End, at.height))
-                    : new StyleFloat(StyleKeyword.Null);
-            }
-        }
+        // The dock's grid: a row cut by the dock's foot fades out over its own height (TsScroll, Cut: over the wall); on the screen every row whole
+        private void FadeGrid() => Scroll.MaskFade(Grid, InDock && !InStrip ? TsScroll.Mask.Cut : TsScroll.Mask.Off);
 
         private void Scale(float pt) => Scale(pt, true);
 
@@ -367,11 +323,7 @@ namespace TileStories.Media
         {
             var kit = _media.Settings?.gallery;
             Dock.Head = DockHeadRule.Of(GalleryFilterRule.Kinds(set, kit?.kinds_order).Count, set?.Items?.Count ?? 0, false);
-            string words = string.Format(AppWords.Get("md_gal_strip"), count, onWall);
-            int dot = words.IndexOf('\u25cf');
-            StripLead.Words = dot < 0 ? words : words.Substring(0, dot);
-            StripRest.Words = dot < 0 ? "" : words.Substring(dot + 1).TrimStart();
-            StripDot.style.display = dot < 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            StripHead.Words = string.Format(AppWords.Get("md_gal_strip"), count, onWall);
         }
 
         // Layout C's button: the dock rises to its half with the panel open
@@ -455,7 +407,7 @@ namespace TileStories.Media
             {
                 Seat();
                 Top.style.minHeight = StyleKeyword.Null;
-                Pinned.RemoveFromClassList(Block + "__pinned--in");
+                Pinned.PinnedIn = false;
                 Pinned.style.display = DisplayStyle.None;
             }
             else if (was == GalleryBar.Open)
@@ -463,7 +415,7 @@ namespace TileStories.Media
                 Top.style.minHeight = Line.layout.height;
                 Seat();
                 Pinned.style.display = DisplayStyle.Flex;
-                Pinned.schedule.Execute(() => Pinned.EnableInClassList(Block + "__pinned--in", Bar != GalleryBar.Open));
+                Pinned.schedule.Execute(() => Pinned.PinnedIn = Bar != GalleryBar.Open);
             }
             if (next == GalleryBar.Over) ShowFilters(true);
             Veil.style.display = next == GalleryBar.Over ? DisplayStyle.Flex : DisplayStyle.None;
@@ -499,17 +451,25 @@ namespace TileStories.Media
                 return;
             }
             StripHead.RemoveFromHierarchy();
-            var host = Bar == GalleryBar.Open ? Top : Pinned;
             if (FiltersOpen)
             {
                 Panel.Add(Line);
                 Panel.Add(Filters.Root);
-                host.Insert(0, Panel);
+            }
+            else
+            {
+                Panel.RemoveFromHierarchy();
+                Top.Add(Filters.Root);
+            }
+            var held = FiltersOpen ? Panel : Line;
+            // - pinned: the Top bar holds the line (or the panel round it); open: both back in the page's flow
+            if (Bar != GalleryBar.Open)
+            {
+                Pinned.Hold(held);
                 return;
             }
-            Panel.RemoveFromHierarchy();
-            host.Insert(0, Line);
-            host.Add(Filters.Root);
+            Pinned.Hold(null);
+            Top.Insert(0, held);
         }
 
         private void DrawFilters(MediaSet set, GalleryFilter filter, TimeRule time, int shown)
@@ -574,8 +534,9 @@ namespace TileStories.Media
             Strip.style.display = InStrip ? DisplayStyle.Flex : DisplayStyle.None;
             Timeline.Shown = timeline && !soon;
             Soon.style.display = soon ? DisplayStyle.Flex : DisplayStyle.None;
-            _soonTitle.text = AppWords.Get("md_gal_soon");
-            _soonLine.text = string.Format(AppWords.Get("md_gal_soon_line"), _media?.State.List.Count ?? 0);
+            Soon.Title.Words = AppWords.Get("md_gal_soon");
+            Soon.Line.Words = string.Format(AppWords.Get("md_gal_soon_line"), _media?.State.List.Count ?? 0);
+            FadeGrid();
         }
 
         private void DrawGrid(List<MediaRecord> records)
@@ -591,23 +552,12 @@ namespace TileStories.Media
                     tile.Root.AddToClassList(Block + "__strip-tile");
                     Strip.Add(tile.Root);
                 }
-                FadeStrip();
                 StartMotions();
                 return;
             }
             Grid.EnableInClassList(Block + "__grid--dense", GridDensityRule.MarkOnly(Columns));
             DrawRows(Grid, records, Columns, false);
             StartMotions();
-        }
-
-        // Layout C's ends (FadeEdgeRule, Mask over the dock's glass): each tile's alpha at its middle
-        private void FadeStrip()
-        {
-            float view = Strip.contentViewport.layout.width, content = Strip.contentContainer.layout.width, x = Strip.scrollOffset.x;
-            if (float.IsNaN(view) || view <= 0f) return;
-            var edges = FadeEdgeRule.Edges(x, view, content);
-            foreach (var child in Strip.contentContainer.Children())
-                child.style.opacity = FadeEdgeRule.AlphaAt(child.layout.xMin - x, view, edges, FadeEdgeRule.StripWidth);
         }
 
         // The now lane's tiles (MediaTimelineView): the grid's rows at LaneColumns, the lane's tiles only
@@ -737,7 +687,6 @@ namespace TileStories.Media
             {
                 tile.Root.RemoveFromClassList(Block + "__tile--next");
                 tile.Root.RemoveFromClassList(Block + "__strip-tile");
-                tile.Root.style.opacity = StyleKeyword.Null;
                 tile.Root.style.height = StyleKeyword.Null;
                 tile.Unbind();
                 _pool.Add(tile);

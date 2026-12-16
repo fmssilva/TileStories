@@ -27,6 +27,9 @@
 /* expanded (MD-154): the About words under the line; the progress line of a playing row under the words */
 .ts-row__about { color: var(--ts-ink); padding: 0; margin: var(--ts-space-2) 0 0 0; white-space: normal; }
 .ts-row__progress { margin-top: var(--ts-space-2); }
+/* bare (U-CL A5): one line in a host's row -- no height, room, divider or press of its own; the end part at the line's end */
+.ts-row.ts-row--bare { flex-grow: 1; min-height: 0; padding: 0; border-bottom-width: 0; }
+.ts-row--bare > .ts-row__end--disc { margin-right: 0; }
 
 /* ----- Tile: a thumb, a name and a line on its card surface (TsSurface), the whole tile one button ----- */
 .ts-tile {
@@ -110,6 +113,7 @@
 
 /* ----- List states: pressed (the shade), focus (the ring), chosen (the family's wash and its edge); the list's dividers; Playful a hand box ----- */
 .ts-row:active, .ts-row.ts--pressed { background-color: var(--ts-press-shade); }
+.ts-row--bare:active, .ts-row--bare.ts--pressed { background-color: var(--ts-clear); }
 .ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-chosen-border); border-left-color: var(--ts-accent); }
 .ts-list { flex-direction: column; }
 .ts-list > .ts-row--last { border-bottom-width: 0; }

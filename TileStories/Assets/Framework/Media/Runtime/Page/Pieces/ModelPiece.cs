@@ -17,9 +17,9 @@ namespace TileStories.Media
         public const string SeeThrough = "see_through", Solid = "solid";
         // The family dots the automatic part slots take, in order (MD-469: the section colours)
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
-        private static readonly CustomStyleProperty<float> AspectToken = new("--md-model-aspect");
-        private static readonly CustomStyleProperty<Color> FadeToken = new("--md-part-fade");
-        private static readonly CustomStyleProperty<Color>[] PartTokens = Families.Select((_, i) => new CustomStyleProperty<Color>("--md-part-" + (i + 1))).ToArray();
+        // the stage's aspect and the parts' colours: theme rows (U-CL A5; the colours per look, read on the element)
+        public const string AspectToken = "--ts-media-model-aspect", FadeToken = "--ts-media-part-fade";
+        private static readonly string[] PartTokens = Families.Select((_, i) => "--ts-media-part-" + (i + 1)).ToArray();
         private const float DegreesPerUnit = 0.3f;
         private const float EaseShare = 0.25f;
 
@@ -53,7 +53,7 @@ namespace TileStories.Media
         private readonly List<(string Address, MediaPoint Point)> _points = new();
         private IVisualElementScheduledItem _ease;
         private TurntableState _target;
-        private float _aspect = 4f / 3f;
+        private float _aspect = KitTheme.Number(AspectToken);
         private float _width, _tallest;
         private bool _cover;
 
@@ -172,7 +172,7 @@ namespace TileStories.Media
         {
             int slot = Math.Max(0, Parts.ToList().IndexOf(part));
             string family = Array.IndexOf(Families, part?.color ?? "") >= 0 ? part.color : Families[slot % Families.Length];
-            return Root.customStyle.TryGetValue(PartTokens[Array.IndexOf(Families, family)], out var c) ? c : Color.clear;
+            return ThemeController.TryResolverFor(Root, out var theme) && theme.TryColour(PartTokens[Array.IndexOf(Families, family)], out var c) ? c : Color.clear;
         }
 
         public string FamilyOf(MediaPart part)
@@ -196,7 +196,7 @@ namespace TileStories.Media
             var parts = Slot?.Parts;
             if (parts == null) return;
             bool lit = PartsOn || ChosenPart != "";
-            Root.customStyle.TryGetValue(FadeToken, out var fade);
+            var fade = ThemeController.TryResolverFor(Root, out var theme) && theme.TryColour(FadeToken, out var f) ? f : default;
             parts.Paint(path =>
             {
                 if (!lit) return null;
@@ -323,7 +323,7 @@ namespace TileStories.Media
 
         private void Restyled(CustomStyleResolvedEvent _)
         {
-            if (Root.customStyle.TryGetValue(AspectToken, out float a) && a > 0f) _aspect = a;
+            if (KitTheme.Number(AspectToken) is var a && a > 0f) _aspect = a;
             Size();
             Paint();
             Render();

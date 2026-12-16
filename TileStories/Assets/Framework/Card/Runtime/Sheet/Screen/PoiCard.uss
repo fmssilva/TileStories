@@ -295,6 +295,11 @@
     background-color: var(--ts-glass-sheet);
 }
 
+/* the page's own scroll ends above the card's floating bar (U-CL A5: the card's token, read by the card; Media's gallery) */
+.poi-card__page-slot > * > .ts-scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding-bottom: var(--ts-navbar-clearance);
+}
+
 /* A page over the wall (PoiCardSheetView.ShowPage overWall, MD-226): the slot between the head and the bar, no paper (the wall seen) */
 .poi-card--over-wall .poi-card__page-slot {
     background-color: var(--ts-clear);

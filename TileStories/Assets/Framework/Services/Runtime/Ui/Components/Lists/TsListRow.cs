@@ -46,7 +46,15 @@ namespace TileStories.Services
         [UxmlAttribute] public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         [UxmlAttribute] public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 
-        [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
+        [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
+
+        // Bare (U-CL A5): the row's parts on one line with no height, room, divider or press of its own (a dock head's words and its
+        // button, md-28); the host's row gives the room
+        public const string BareClass = Block + "--bare";
+        [UxmlAttribute] public bool Bare { get => ClassListContains(BareClass); set { EnableInClassList(BareClass, value); focusable = !value; } }
+
+        // A ● in the words wears the wall's gold (TsText.WallDot: «12 media · ● 6 on the wall», MD-640)
+        [UxmlAttribute] public bool WallDot { get => _words.WallDot; set => _words.WallDot = value; }
 
         [UxmlAttribute]
         public string Line

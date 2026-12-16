@@ -339,19 +339,19 @@ namespace TileStories.Services
                 bool chosen = i == ChosenIndex, hi = i == HighlightIndex && !chosen;
                 var item = _looks[i];
                 Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
-                _items[i].Icon.style.color = chosen ? chosenColour : icon;
-                _items[i].Label.style.color = overImage ? white
-                    : Colour(NavBarLookRule.LabelToken(chosen, hi, item.IconToken, item.ChosenToken, item.ChosenWordsToken));
+                KitPaint.Ink(_items[i].Icon, chosen ? chosenColour : icon);
+                KitPaint.Ink(_items[i].Label, overImage ? white
+                    : Colour(NavBarLookRule.LabelToken(chosen, hi, item.IconToken, item.ChosenToken, item.ChosenWordsToken)));
                 _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi)
                     ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
             }
             string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";
             Color discInk = overImage ? Opaque(Colour("--ts-scrim-hero")) : Colour(inkToken ?? "--ts-on-accent");
-            Disc.style.backgroundColor = playful ? default : chosenColour;
+            KitPaint.Face(Disc, playful ? default : chosenColour);
             DiscFrame.FaceOverride = playful ? chosenColour : null;
             Blur.SoftColour = chosenColour;
             Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
-            DiscIcon.style.color = discInk;
+            KitPaint.Ink(DiscIcon, discInk);
             // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face in its group colour (AT-92)
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
             // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen); a look whose face is too light for that gold
@@ -360,14 +360,14 @@ namespace TileStories.Services
             if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
             var hiLook = HighlightIndex >= 0 && HighlightIndex < _looks.Count ? _looks[HighlightIndex] : default;
             string hiFace = HighlightChosen ? hiLook.ChosenToken : null;
-            HiFace.style.backgroundColor = hiFace != null && !playful ? Colour(hiFace) : new StyleColor(StyleKeyword.Null);
+            KitPaint.Face(HiFace, hiFace != null && !playful ? Colour(hiFace) : KitPaint.Sheet);
             var hiFrame = HiFace.Q<TsRoughFrame>();
             if (hiFrame != null) hiFrame.FaceOverride = hiFace != null && playful ? Colour(hiFace) : null;
-            HiIcon.style.color = HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold;
+            KitPaint.Ink(HiIcon, HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold);
             var wash = chosenColour;
             wash.a = KitTheme.Number(overImage ? "--ts-navbar-wash-over" : "--ts-navbar-wash");
-            Pill.style.backgroundColor = wash;
-            Underline.style.backgroundColor = chosenColour;
+            KitPaint.Face(Pill, wash);
+            KitPaint.Face(Underline, chosenColour);
             Surface.MarkDirtyRepaint();
         }
 

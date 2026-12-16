@@ -10,7 +10,8 @@ namespace TileStories.Services
     // --ts-sheet-open: Hello, Consent, Privacy, Choose, the camera's), sheet (no ground of its own: its head and dock bring the paper, the
     // Sheet page) and over (no ground: a page over what its client paints, the item and card pages). Slots, all on demand: the backdrop
     // (TsBackdrop, always first, full-bleed), the safe area (Safe: padded from the format's insets, the backdrop never), and in it the
-    // head (PageHead: a TsTopBar), the body (PageBody: a TsScroll) and the foot (PageFoot: a TsButtonStack or a nav bar), and the Dock (a TsSheet, over the rest).
+    // head (PageHead: a TsTopBar), the body (PageBody: a TsScroll) and the foot (PageFoot: a TsButtonStack or a nav bar), and the Dock (a TsSheet, over the rest;
+    // DockAboveFoot: it stands on the foot, the nav bar seen and tappable under it, U-CL A5).
     // KeepSafe pads any other part of the page the same way (a band that stays full-bleed while its words keep inside).
     [UxmlElement]
     public partial class TsScreen : VisualElement
@@ -26,7 +27,7 @@ namespace TileStories.Services
         private TsScroll _body;
         private TsSheet _dock;
         private readonly List<(VisualElement Part, bool Top)> _kept = new();
-        private bool _onPanel;
+        private bool _onPanel, _aboveFoot;
 
         public TsScreen() : this(PageForm) { }
 
@@ -34,6 +35,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             ScreenForm = form;
+            RegisterCallback<GeometryChangedEvent>(_ => FitDock());
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 _onPanel = true;
@@ -89,7 +91,19 @@ namespace TileStories.Services
                 _dock?.RemoveFromHierarchy();
                 _dock = value;
                 if (value != null) Add(value);
+                FitDock();
             }
+        }
+
+        // The dock stands on the foot: its layer ends at the foot's top (the nav bar stays seen and tappable); off = over the whole page
+        [UxmlAttribute] public bool DockAboveFoot { get => _aboveFoot; set { _aboveFoot = value; FitDock(); } }
+
+        private void FitDock()
+        {
+            if (_dock == null) return;
+            float top = _foot == null ? float.NaN : _foot.worldBound.yMin - worldBound.yMin, height = layout.height;
+            _dock.style.bottom = _aboveFoot && !float.IsNaN(top) && !float.IsNaN(height) && height > 0f
+                ? new StyleLength(Math.Max(0f, height - top)) : new StyleLength(StyleKeyword.Null);
         }
 
         // Pad `part` from the format's insets now and at each format change (`top` false: its top stays, the notch's side is the page's)
@@ -109,6 +123,7 @@ namespace TileStories.Services
             _body.AddToClassList(Block + "__body");
             Safe.Add(_body);
             _foot = Slot("__foot");
+            _foot.RegisterCallback<GeometryChangedEvent>(_ => FitDock());
         }
 
         private VisualElement Slot(string name)

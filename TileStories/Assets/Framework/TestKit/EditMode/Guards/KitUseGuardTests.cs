@@ -32,7 +32,8 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(files.Any(f => f.path.Contains("/DevTools/") || f.path.Contains("/Dev/")), "precondition: dev tools are exempt (D-1)");
             var allowed = KitUseAllowances.ByGuard[guard];
             var counts = files.Select(f => (f.path, n: KitUseGuardSpec.Count(guard, f.path, f.text))).Where(c => c.n > 0).ToList();
-            Assert.Greater(counts.Sum(c => c.n), 0, "precondition: the rule finds today's legacy");
+            // - not vacuous: a guard with allowances finds them; a guard at zero (G-I since U-CL A5) is held by its planted lines below
+            if (allowed.Count > 0) Assert.Greater(counts.Sum(c => c.n), 0, "precondition: the rule finds today's legacy");
             var fail = new List<string>();
             var lower = new List<string>();
             foreach (var (path, n) in counts)
@@ -186,8 +187,6 @@ namespace TileStories.Editor.Tests
         {
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-icon-dot"] = "A7",
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-locator-dot"] = "A9",
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot"] = "A4 (the mini plan's dot)",
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss :: --md-plan-dot-size"] = "A4 (the mini plan's dot)",
         };
         private static readonly System.Text.RegularExpressions.Regex MarkToken = new(@"(?m)^\s*(--[a-z0-9-]*(?:dot|pill|badge|progress|segment)[a-z0-9-]*)\s*:");
 

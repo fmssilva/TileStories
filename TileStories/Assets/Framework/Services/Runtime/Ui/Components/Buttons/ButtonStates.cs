@@ -46,10 +46,10 @@ namespace TileStories.Services
             // - a look that draws no glass draws its parts with the hand frame (Playful): the strong tone is the frame's face
             var frame = face.Q<TsRoughFrame>("frame");
             if (frame != null) frame.FaceOverride = drawn ? colour : null;
-            face.style.backgroundColor = colour.HasValue && !drawn ? colour.Value : new StyleColor(StyleKeyword.Null);
+            KitPaint.Face(face, colour.HasValue && !drawn ? colour.Value : KitPaint.Sheet);
             bool inked = colour.HasValue && ButtonStateRule.Strong(state);
             foreach (var e in inks)
-                if (e != null) e.style.color = inked ? ink : new StyleColor(StyleKeyword.Null);
+                if (e != null) KitPaint.Ink(e, inked ? ink : KitPaint.Sheet);
         }
 
         // Paint `show` again whenever the part joins a panel or the app's mode changes (a part's own custom style may never resolve)

@@ -27,7 +27,6 @@ namespace TileStories.Tests
         // The known exceptions, each with its reason and owner: "<domain> <token>"
         private static readonly Dictionary<string, string> UsedFromAnotherDomain = new()
         {
-            ["Media --ts-navbar-clearance"] = "A5: the gallery's foot room (MediaGallery.uss) reads the card's CardTokens",
         };
 
         private static readonly Dictionary<string, string> DeclaredOverTheTheme = new()
@@ -166,7 +165,6 @@ namespace TileStories.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (103, "A6"), // U-CL K9a: -2, the halo's blur and close width to the theme
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = (32, "A5 (--md-* deleted)"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };

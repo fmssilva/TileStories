@@ -40,18 +40,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", CarouselRule.Next(new string[0], "a", 1));
             Assert.AreEqual((2, 0), (CarouselRule.Position(list, "b"), CarouselRule.Position(list, "zz")), "«2 of 3»");
         }
-
-        [Test]
-        public void EachKind_HasItsMark_AVideoItsLength()
-        {
-            Assert.AreEqual("0:55", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Video, length = 55 }));
-            Assert.AreEqual("", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Video }), "a video with no length yet: no mark");
-            Assert.AreEqual("3D", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Model }));
-            Assert.AreEqual("360°", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Panorama }));
-            Assert.AreEqual("⇆", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Picture, then_now = { now = "wall" } }));
-            Assert.AreEqual("✦", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Animation }));
-            Assert.AreEqual("♪", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Audio }));
-            Assert.AreEqual("", CarouselRule.Mark(new MediaRecord { kind = MediaRecordKinds.Picture }));
-        }
     }
 }

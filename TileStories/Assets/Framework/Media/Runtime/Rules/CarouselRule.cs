@@ -6,11 +6,10 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // The item page's list and its marks (MD-111; the list = the item bar's, MD-247, «3 of 12»), pure.
+    // The item page's list (MD-111; the list = the item bar's, MD-247, «3 of 12»), pure.
     //   - ListFor: opened from the gallery = the gallery's list with its filter (kind, period, order: GalleryFilterRule, the one filter); from
     //     anywhere else (a block, the guide, On tap, the wall) = All. The list is record ids; an implicit record (no id yet) is listed by its file.
     //   - Next: a step along the list, clamped at both ends (no wrap: no line asks for one).
-    //   - Mark: the thumbnail's kind mark: «0:55» a video's length · «3D» · «360°» · «⇆» then & now · «✦» animation · «♪» audio · «» picture.
     public static class CarouselRule
     {
         // A record's key in a list: its id, else its file (an implicit record, MD-302)
@@ -40,16 +39,5 @@ namespace TileStories.Media
             for (int i = 0; i < (list?.Count ?? 0); i++) if (list[i] == item) return i;
             return -1;
         }
-
-        public static string Mark(MediaRecord r) => MediaKindsRule.KindOf(r) switch
-        {
-            MediaRecordKinds.Video => r.length > 0 ? AudioTimeRule.Format(r.length) : "",
-            MediaRecordKinds.Model => "3D",
-            MediaRecordKinds.Panorama => "360°",
-            MediaKindsRule.ThenNow => "⇆",
-            MediaRecordKinds.Animation => "✦",
-            MediaRecordKinds.Audio => "♪",
-            _ => "",
-        };
     }
 }

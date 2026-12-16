@@ -109,9 +109,9 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Chosen { get => _chosen; set { _chosen = value; ShowButtonState(); } }
         [UxmlAttribute] public bool Open { get => _open; set { _open = value; ShowButtonState(); } }
         public bool ShowPressed { get => _box.ClassListContains(TsParts.PressedClass); set => _box.EnableInClassList(TsParts.PressedClass, value); }
-        public float FadeWidth => FadeEdgeRule.Width(0f);
-        public const char Dot = '\u25cf';
-        public const string DotToken = "--ts-wall-mark";
+        public float FadeWidth => FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken));
+        public const char Dot = TsText.WallDotGlyph;
+        public const string DotToken = TsText.WallDotToken;
 
         // `dot`: the dot's colour as RRGGBB (null: the words' own)
         public static string FadeMarkup(string lead, string rest, Func<string, float> widthOf, float room, float fade, string dot = null)
@@ -160,7 +160,7 @@ namespace TileStories.Services
         private static string Escape(string words, string dot = null)
         {
             words = words.Replace("<", "<noparse><</noparse>");
-            return dot != null ? words.Replace(Dot.ToString(), "<color=#" + dot + ">" + Dot + "</color>") : words;
+            return TsText.DotMarkup(words, dot);
         }
 
         private void ShowWords()

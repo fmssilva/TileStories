@@ -209,10 +209,15 @@ namespace TileStories.Services
         // Pinned: in view at the scroll's top (rising in) or out above it
         public bool PinnedIn { get => ClassListContains(PinnedInClass); set => EnableInClassList(PinnedInClass, value); }
 
-        // A client's row in place of the bar's own (a pinned search line); null gives the bar's row back
+        // A client's row in place of the bar's own (a pinned search line, the gallery's top line); null gives the bar's row back. The row
+        // let go leaves the bar only if it is still here (its client may have placed it already) and drops the held mark
         public void Hold(VisualElement row)
         {
-            _held?.RemoveFromHierarchy();
+            if (_held != null && _held != row)
+            {
+                _held.RemoveFromClassList(RootClass + "__held");
+                if (_held.parent == this) _held.RemoveFromHierarchy();
+            }
             _held = row;
             Bar.style.display = row == null ? DisplayStyle.Flex : DisplayStyle.None;
             if (row == null) return;

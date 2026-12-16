@@ -51,14 +51,10 @@ namespace TileStories.Card
         {
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            Overline = new VisualElement { name = "overline", pickingMode = PickingMode.Ignore };
-            Overline.AddToClassList(MediaTileView.Overline);
-            var rule = new VisualElement { name = "rule", pickingMode = PickingMode.Ignore };
-            rule.AddToClassList(MediaTileView.Overline + "__rule");
-            Overline.Add(rule);
-            OverlineWords = new TsText("", "eyebrow") { name = "overline-words", pickingMode = PickingMode.Ignore };
-            OverlineWords.AddToClassList(MediaTileView.Overline + "__words");
-            Overline.Add(OverlineWords);
+            // - the overline: the kit's eyebrow with its lead rule (U-CL A5, D-14), one element
+            OverlineWords = new TsText("", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, LeadRule = true };
+            OverlineWords.AddToClassList(Block + "__overline");
+            Overline = OverlineWords;
             Sentence = new TsText("", "title") { name = "sentence", pickingMode = PickingMode.Ignore };
             Sentence.AddToClassList(Block + "__sentence");
             Mosaic = new VisualElement { name = "mosaic" };

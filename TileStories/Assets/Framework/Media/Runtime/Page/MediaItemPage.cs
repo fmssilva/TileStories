@@ -23,7 +23,8 @@ namespace TileStories.Media
     public sealed class MediaItemPage
     {
         public const string Block = "md-page";
-        private static readonly CustomStyleProperty<float> TallestToken = new("--md-stage-tallest");
+        // the stage's tallest frame: a theme row (U-CL A5)
+        public const string TallestToken = "--ts-media-stage-tallest";
 
         public MediaRecord Record { get; }
         public MediaItemState State { get; }
@@ -720,7 +721,7 @@ namespace TileStories.Media
         {
             float w = Stage.contentRect.width;
             if (float.IsNaN(w) || w <= 0f) return;
-            float tallest = IsFull ? View.Page.contentRect.height : View.Page.customStyle.TryGetValue(TallestToken, out float t) ? t : 0f;
+            float tallest = IsFull ? View.Page.contentRect.height : KitTheme.Number(TallestToken);
             // - the style not resolved yet: try again next frame (a few times)
             if (tallest <= 0f) { if (_fitTries++ < 30) Stage.schedule.Execute(Fit); return; }
             if (IsFull) { Picture?.Cover(w, tallest); Model?.Cover(w, tallest); Panorama?.Cover(w, tallest); }

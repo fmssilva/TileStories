@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Media
 {
@@ -11,12 +12,9 @@ namespace TileStories.Media
         public const string Block = "md-plan";
         // The arc's points per 90 degrees of cone
         private const int StepsPerQuarter = 8;
-        private static readonly CustomStyleProperty<Color> LineToken = new("--md-plan-line");
-        private static readonly CustomStyleProperty<Color> ConeToken = new("--md-plan-cone");
-        private static readonly CustomStyleProperty<Color> DotToken = new("--md-plan-dot");
-        private static readonly CustomStyleProperty<float> RingToken = new("--md-plan-ring");
-        private static readonly CustomStyleProperty<float> DotSizeToken = new("--md-plan-dot-size");
-        private static readonly CustomStyleProperty<float> ConeAlphaToken = new("--md-plan-cone-alpha");
+        // the drawing's theme rows (U-CL A5: the shared set; the colours per look, read on the element)
+        public const string LineToken = "--ts-media-plan-line", ConeToken = "--ts-media-plan-cone", DotToken = "--ts-media-plan-dot";
+        public const string RingToken = "--ts-media-plan-ring", DotSizeToken = "--ts-media-plan-dot-size", ConeAlphaToken = "--ts-media-plan-cone-alpha";
 
         public (float From, float To) Cone { get; private set; }
 
@@ -58,19 +56,29 @@ namespace TileStories.Media
 
         private void Restyled()
         {
-            if (customStyle.TryGetValue(LineToken, out var line)) _line = line;
-            if (customStyle.TryGetValue(ConeToken, out var cone)) _cone = cone;
-            if (customStyle.TryGetValue(DotToken, out var dot)) _dot = dot;
-            if (customStyle.TryGetValue(RingToken, out float ring)) _ring = ring;
-            if (customStyle.TryGetValue(DotSizeToken, out float size)) _dotSize = size;
-            if (customStyle.TryGetValue(ConeAlphaToken, out float alpha)) _coneAlpha = alpha;
+            ReadTheme();
             MarkDirtyRepaint();
+        }
+
+        // The look's colours (the accent, per look) and the shared sizes, read again at each drawing
+        private void ReadTheme()
+        {
+            if (ThemeController.TryResolverFor(this, out var theme))
+            {
+                if (theme.TryColour(LineToken, out var line)) _line = line;
+                if (theme.TryColour(ConeToken, out var cone)) _cone = cone;
+                if (theme.TryColour(DotToken, out var dot)) _dot = dot;
+            }
+            _ring = KitTheme.Number(RingToken);
+            _dotSize = KitTheme.Number(DotSizeToken);
+            _coneAlpha = KitTheme.Number(ConeAlphaToken);
         }
 
         private void Draw(MeshGenerationContext context)
         {
             var rect = contentRect;
             if (!(rect.width > 0f) || !(rect.height > 0f)) return;
+            ReadTheme();
             var centre = rect.center;
             float radius = Mathf.Min(rect.width, rect.height) * 0.5f - _ring;
             var paint = context.painter2D;

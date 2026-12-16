@@ -144,7 +144,8 @@ namespace TileStories.Editor.Tests
             {
                 new MediaRecord { id = "a", world = { verb = MediaWorldVerbs.Fit } }, new MediaRecord { id = "b" }, new MediaRecord { id = "c", world = { verb = MediaWorldVerbs.Float } },
             });
-            Assert.AreEqual(2, GalleryFilterRule.OnWall(set));
+            Assert.AreEqual(2, GalleryFilterRule.OnWall(set.Items));
+            Assert.AreEqual(1, GalleryFilterRule.OnWall(set.Items.Take(2)), "MD-702: the records shown, not the set");
             Assert.AreEqual(0, GalleryFilterRule.OnWall(null));
             Assert.IsTrue(CommonSlotsRule.HasWallPlace(set.Items[0]) && !CommonSlotsRule.HasWallPlace(set.Items[1]), "one reader for both");
         }

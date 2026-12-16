@@ -74,7 +74,14 @@ namespace TileStories.Tests
                     Assert.IsNotNull(screen, where + ": the page is a TsScreen");
                     Assert.IsTrue(screen.PageHead.Contains(col.Q("demo-topbar")), where + ": the top bar in the page's head");
                     Assert.IsTrue(screen.PageFoot.Contains(col.Q(foot)), where + ": " + foot + " in the page's foot");
-                    Assert.IsTrue(screen.PageBody.Contains(col.Q(parts[0])), where + ": " + parts[0] + " in the page's body");
+                    if (page == ComponentGalleryHarness.Page.DemoGallery)
+                    {
+                        // - U-CL A5: the screen's dock, standing on the nav bar (TsScreen.DockAboveFoot): the bar seen and tappable
+                        Assert.AreSame(col.Q("demo-dock"), screen.Dock, where + ": the dock is the screen's");
+                        Assert.LessOrEqual(screen.Dock.worldBound.yMax, screen.PageFoot.worldBound.yMin + 0.5f, where + ": the dock ends at the foot's top");
+                        Assert.Greater(screen.Dock.Surface.worldBound.height, 0f, where + ": the dock drawn");
+                    }
+                    else Assert.IsTrue(screen.PageBody.Contains(col.Q(parts[0])), where + ": " + parts[0] + " in the page's body");
                     foreach (string part in parts)
                     {
                         var e = col.Q(part);
@@ -83,6 +90,28 @@ namespace TileStories.Tests
                     }
                 }
             }
+        }
+        // U-CL A5: the demo gallery page (and the other three, for the where-used sheets) in the four looks, over the camera and plain,
+        // copied to TestEvidence/U-CL/a5/demo_<run>/
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_A5Demo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "demo_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings };
+            try
+            {
+                foreach (bool plain in new[] { false, true })
+                {
+                    _harness.Study.Plain = plain;
+                    string written = "";
+                    yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+                    foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                        System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, (plain ? "plain_" : "camera_") + f), true);
+                }
+            }
+            finally { _harness.Study.Plain = false; }
         }
     }
 }

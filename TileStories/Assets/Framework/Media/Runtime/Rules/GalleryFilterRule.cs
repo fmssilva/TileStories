@@ -73,7 +73,8 @@ namespace TileStories.Media
         public static (string Lead, string After) Summary(string leadFormat, string kindWord, int count, string periodWords) =>
             (string.Format(leadFormat ?? "{0} {1}", kindWord ?? "", count), periodWords ?? "");
 
-        public static int OnWall(MediaSet set) => (set?.Items ?? new List<MediaRecord>()).Count(CommonSlotsRule.HasWallPlace);
+        // The records shown with a place on the wall (MD-702: the low dock counts the items the filter shows, not the whole set)
+        public static int OnWall(IEnumerable<MediaRecord> records) => (records ?? new List<MediaRecord>()).Count(CommonSlotsRule.HasWallPlace);
 
         // No kind and no period: the Field-button's «chosen» ring is off (U-MD4b)
         public static bool IsAll(GalleryFilter filter) => filter == null || (string.IsNullOrEmpty(filter.Kind) && filter.Period == null);

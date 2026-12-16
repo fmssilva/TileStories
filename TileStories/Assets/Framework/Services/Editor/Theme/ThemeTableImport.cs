@@ -251,9 +251,22 @@ namespace TileStories.Editor
             "--ts-navbar-wash", "--ts-navbar-wash-over",
         };
 
+        // U-CL A5 (Q2, value-equal): Media's item and gallery page sizes, the 3D's and the panorama's aspects, the mini-plan's drawing and
+        // the 3D's part colours (were MediaPageTokens.uss' --md-*: the theme's shared set, read by var() and KitTheme / the element's resolver)
+        public static readonly string[] A5Tokens =
+        {
+            "--ts-media-side", "--ts-media-row", "--ts-media-thumb", "--ts-media-invite-thumb", "--ts-media-column",
+            "--ts-media-full-commands-at", "--ts-media-bar-lift", "--ts-media-wave-w", "--ts-media-wave-h", "--ts-media-float-w",
+            "--ts-media-float-h", "--ts-media-float-top", "--ts-media-full-bar-at", "--ts-media-full-caption-at", "--ts-media-strip-tile",
+            "--ts-media-plan-size", "--ts-media-plan-ring", "--ts-media-plan-dot-size", "--ts-media-stage-tallest",
+            "--ts-media-pano-aspect", "--ts-media-plan-cone-alpha", "--ts-media-model-aspect", "--ts-media-plan-line",
+            "--ts-media-plan-cone", "--ts-media-plan-dot", "--ts-media-part-1", "--ts-media-part-2", "--ts-media-part-3",
+            "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
+        };
+
         // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume; AT-156 (U-CL K4, D-21): the drawn fade's stop lists, the old veil and ramp sprites sampled); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
         public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" }
-            .Concat(KitTokens).Concat(K9bTokens).ToHashSet();
+            .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {

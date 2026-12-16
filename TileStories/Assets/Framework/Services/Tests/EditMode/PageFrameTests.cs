@@ -31,6 +31,9 @@ namespace TileStories.Editor.Tests
             var head = s.PageHead;
             s.Backdrop = new TsBackdrop(TsBackdrop.Words, null);
             s.Dock = new TsSheet(true);
+            Assert.IsFalse(s.DockAboveFoot, "the dock over the whole page by default");
+            s.DockAboveFoot = true;
+            Assert.AreEqual(StyleKeyword.Null, s.Dock.style.bottom.keyword, "no layout yet: the dock's own bottom");
             Assert.AreSame(s.Backdrop, s[0], "the backdrop under everything, even when it comes last");
             Assert.AreSame(s.Safe, s[1]);
             Assert.AreSame(s.Dock, s[s.childCount - 1]);

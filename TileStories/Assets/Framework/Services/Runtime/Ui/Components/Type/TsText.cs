@@ -13,6 +13,8 @@ namespace TileStories.Services
     // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate). USS has no text-transform: an eyebrow in caps
     // (Premium's eyebrow option, --type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
     // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong marks a piece of words inside a line (rich text).
+    // LeadRule (U-CL A5, D-14): a short accent rule before the words, the words in the accent's ink and bold (a section's overline,
+    // «— MEDIA», md-01 / md-25). WallDot (U-CH M2): a ● in the words wears the wall's gold (--ts-wall-mark, the tiles' dot; TsField's too).
     // A text is flush (no margin, no padding, wrapping); UnityBox keeps the box a Unity Label draws (its margins, padding, one line, the
     // parent's ink): the kit's words that were a raw Label before K3a keep it, so their place is unchanged until their round decides.
     [UxmlElement]
@@ -26,9 +28,13 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<float> CapsProperty = new("--type-caps");
         public const string CapsClass = Block + "--caps";
         public const string FlushClass = Block + "--flush";
+        public const string LeadRuleClass = Block + "--lead-rule";
+        public const char WallDotGlyph = '\u25cf';
+        public const string WallDotToken = "--ts-wall-mark";
 
         private string _role = "body", _words = "", _fitLook = "";
-        private bool _caps, _fitted;
+        private bool _caps, _fitted, _wallDot;
+        private bool _leadRule;
         private float _fitWidth = -1f;
 
         public TsText() : this("", "body") { }
@@ -45,10 +51,20 @@ namespace TileStories.Services
             {
                 _caps = e.customStyle.TryGetValue(CapsProperty, out float c) && c > 0f;
                 Show();
+                if (_leadRule) MarkDirtyRepaint();
                 if (Fits && LookNow() != _fitLook) Refit();
             });
-            RegisterCallback<AttachToPanelEvent>(_ => parent?.RegisterCallback<GeometryChangedEvent>(Moved));
-            RegisterCallback<DetachFromPanelEvent>(_ => parent?.UnregisterCallback<GeometryChangedEvent>(Moved));
+            RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                parent?.RegisterCallback<GeometryChangedEvent>(Moved);
+                // - the wall's gold is the look's: read once the text has its theme root, and again at each mode change
+                WatchDot();
+            });
+            RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                parent?.UnregisterCallback<GeometryChangedEvent>(Moved);
+                ThemeController.ModeChanged -= ShowDot;
+            });
         }
 
         private bool Fits => Array.IndexOf(DisplayFitRule.Roles, _role) >= 0;
@@ -135,6 +151,57 @@ namespace TileStories.Services
             set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); }
         }
 
+        // A short accent rule before the words, the words in the accent's ink and bold (a section's overline). The rule is drawn on the
+        // text's own mesh (a text element lays out with no child: a child would cost it its measured height), --ts-space-5 long and
+        // --ts-chosen-border thick, round-ended, in --ts-accent, centred on the words' height; the words start --ts-space-6 in (Type.uss)
+        public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-chosen-border", RuleInkToken = "--ts-accent";
+
+        [UxmlAttribute]
+        public bool LeadRule
+        {
+            get => _leadRule;
+            set
+            {
+                if (value == _leadRule) return;
+                _leadRule = value;
+                EnableInClassList(LeadRuleClass, value);
+                if (value) generateVisualContent += DrawRule; else generateVisualContent -= DrawRule;
+                MarkDirtyRepaint();
+            }
+        }
+
+        private void DrawRule(MeshGenerationContext context)
+        {
+            float height = layout.height;
+            if (float.IsNaN(height) || height <= 0f || !ThemeController.TryResolverFor(this, out var theme)
+                || !theme.TryPixels(RuleLengthToken, out float length) || !theme.TryPixels(RuleWidthToken, out float width)
+                || !theme.TryColour(RuleInkToken, out var ink) || length <= width) return;
+            var paint = context.painter2D;
+            paint.strokeColor = ink;
+            paint.lineWidth = width;
+            paint.lineCap = LineCap.Round;
+            paint.BeginPath();
+            paint.MoveTo(new Vector2(width * 0.5f, height * 0.5f));
+            paint.LineTo(new Vector2(length - width * 0.5f, height * 0.5f));
+            paint.Stroke();
+        }
+
+        // A ● in the words wears the wall's gold (the place's spots on the wall)
+        [UxmlAttribute] public bool WallDot { get => _wallDot; set { _wallDot = value; WatchDot(); Show(); } }
+
+        // Only a text with the dot listens to the mode (most texts never do)
+        private void WatchDot()
+        {
+            ThemeController.ModeChanged -= ShowDot;
+            if (!_wallDot || panel == null) return;
+            ThemeController.ModeChanged += ShowDot;
+            Show();
+        }
+
+        // `words` (already escaped) with each ● in `hex` (RRGGBB); null hex: the words' own ink
+        public static string DotMarkup(string words, string hex) =>
+            hex == null || words == null ? words : words.Replace(WallDotGlyph.ToString(), "<color=#" + hex + ">" + WallDotGlyph + "</color>");
+
         // Writing the label's text writes its words (so a caps look keeps them)
         public override string text
         {
@@ -146,6 +213,17 @@ namespace TileStories.Services
         // link's (AT-161), and the word being said lights through TsReadAlong (DC-176)
         public static string Strong(string words) => "<b>" + words + "</b>";
 
-        private void Show() => base.text = _caps ? _words.ToUpperInvariant() : _words;
+        private void ShowDot()
+        {
+            if (_wallDot) Show();
+        }
+
+        private void Show()
+        {
+            string shown = _caps ? _words.ToUpperInvariant() : _words;
+            if (_wallDot && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(WallDotToken, out var gold))
+                shown = DotMarkup(shown.Replace("<", "<noparse><</noparse>"), ColorUtility.ToHtmlStringRGB(gold));
+            base.text = shown;
+        }
     }
 }

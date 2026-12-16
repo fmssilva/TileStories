@@ -89,6 +89,26 @@
     --ts-chevron-light-face: var(--ts-glass-over);
     /* U-CL K9a (AT-186): the avatar button's icon ink (KIT-13); was Buttons.uss' own */
     --ts-avatar-icon-ink: var(--ts-pal-glass-stone-950);
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-line) */
+    --ts-media-plan-line: var(--ts-accent);
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-cone) */
+    --ts-media-plan-cone: var(--ts-accent);
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-dot) */
+    --ts-media-plan-dot: var(--ts-accent);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-1) */
+    --ts-media-part-1: var(--ts-family-stories);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-2) */
+    --ts-media-part-2: var(--ts-family-media);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-3) */
+    --ts-media-part-3: var(--ts-family-play);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-4) */
+    --ts-media-part-4: var(--ts-family-guides);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-5) */
+    --ts-media-part-5: var(--ts-family-visit);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-6) */
+    --ts-media-part-6: var(--ts-family-community);
+    /* U-CL A5 (was MediaPageTokens.uss --md-part-fade) */
+    --ts-media-part-fade: var(--ts-hair);
     --ts-line-width: 1px;
     /* Type */
     --ts-size-body: 16px;
@@ -478,6 +498,42 @@
     --ts-path-bottom-room: 96px;
     /* U-CL K9b (AT-198): FadeEdgeRule's StripWidth for its client to pass (A5: the gallery) */
     --ts-fade-strip: 28px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-side) */
+    --ts-media-side: 8px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-row) */
+    --ts-media-row: 64px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-thumb) */
+    --ts-media-thumb: 48px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-invite-thumb) */
+    --ts-media-invite-thumb: 72px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-column) */
+    --ts-media-column: 480px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-full-commands-at) */
+    --ts-media-full-commands-at: 100px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-bar-lift) */
+    --ts-media-bar-lift: -16px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-wave-w) */
+    --ts-media-wave-w: 160px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-wave-h) */
+    --ts-media-wave-h: 32px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-float-w) */
+    --ts-media-float-w: 176px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-float-h) */
+    --ts-media-float-h: 99px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-float-top) */
+    --ts-media-float-top: 112px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-full-bar-at) */
+    --ts-media-full-bar-at: 172px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-full-caption-at) */
+    --ts-media-full-caption-at: 240px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-strip-tile) */
+    --ts-media-strip-tile: 74px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-size) */
+    --ts-media-plan-size: 64px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-ring) */
+    --ts-media-plan-ring: 2px;
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-dot-size) */
+    --ts-media-plan-dot-size: 8px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -801,6 +857,14 @@
     --ts-tile-corner-alpha: 0.55;
     /* U-CL K9b (AT-198): TileRule's PetalAlpha for its client to pass (A6) */
     --ts-tile-petal-alpha: 1;
+    /* U-CL A5 (was MediaPageTokens.uss --md-stage-tallest) */
+    --ts-media-stage-tallest: 360;
+    /* U-CL A5 (was MediaPageTokens.uss --md-pano-aspect) */
+    --ts-media-pano-aspect: 1.4286;
+    /* U-CL A5 (was MediaPageTokens.uss --md-plan-cone-alpha) */
+    --ts-media-plan-cone-alpha: 0.3;
+    /* U-CL A5 (was MediaPageTokens.uss --md-model-aspect) */
+    --ts-media-model-aspect: 1.3333;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1324,6 +1388,16 @@
     --ts-chevron-face: var(--ts-glass-bar);
     --ts-chevron-light-face: var(--ts-glass-over);
     --ts-avatar-icon-ink: var(--ts-pal-glass-stone-950);
+    --ts-media-plan-line: var(--ts-accent);
+    --ts-media-plan-cone: var(--ts-accent);
+    --ts-media-plan-dot: var(--ts-accent);
+    --ts-media-part-1: var(--ts-family-stories);
+    --ts-media-part-2: var(--ts-family-media);
+    --ts-media-part-3: var(--ts-family-play);
+    --ts-media-part-4: var(--ts-family-guides);
+    --ts-media-part-5: var(--ts-family-visit);
+    --ts-media-part-6: var(--ts-family-community);
+    --ts-media-part-fade: var(--ts-hair);
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
@@ -1563,6 +1637,24 @@
     --ts-path-fade-width: 36px;
     --ts-path-bottom-room: 96px;
     --ts-fade-strip: 28px;
+    --ts-media-side: 8px;
+    --ts-media-row: 64px;
+    --ts-media-thumb: 48px;
+    --ts-media-invite-thumb: 72px;
+    --ts-media-column: 480px;
+    --ts-media-full-commands-at: 100px;
+    --ts-media-bar-lift: -16px;
+    --ts-media-wave-w: 160px;
+    --ts-media-wave-h: 32px;
+    --ts-media-float-w: 176px;
+    --ts-media-float-h: 99px;
+    --ts-media-float-top: 112px;
+    --ts-media-full-bar-at: 172px;
+    --ts-media-full-caption-at: 240px;
+    --ts-media-strip-tile: 74px;
+    --ts-media-plan-size: 64px;
+    --ts-media-plan-ring: 2px;
+    --ts-media-plan-dot-size: 8px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1732,6 +1824,10 @@
     --ts-tile-ground-alpha: 0.16;
     --ts-tile-corner-alpha: 0.55;
     --ts-tile-petal-alpha: 1;
+    --ts-media-stage-tallest: 360;
+    --ts-media-pano-aspect: 1.4286;
+    --ts-media-plan-cone-alpha: 0.3;
+    --ts-media-model-aspect: 1.3333;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
