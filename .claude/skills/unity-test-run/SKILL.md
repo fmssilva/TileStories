@@ -24,7 +24,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
 
 ## 3. Wait without polling
-- `get_test_job` raises Unity (server focus nudge after 3 s of no progress; can't disable) and costs a turn. **Never `wait_timeout`**: it polls and raises Unity every 1-10 s for the whole run (`utils/focus_nudge.py`). Architect reruns too.
+- Unity stays behind: `40` §3 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the server's focus nudge (`utils/focus_nudge.py`, can't disable).
 1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
 2. Start; one line: what runs + expected time (§5).
 3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**.

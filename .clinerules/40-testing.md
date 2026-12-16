@@ -55,7 +55,10 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 ## 4. Running (recipe: `unity-test-run`)
 - Only MCP `run_tests`. Never chain `TestRunnerApi` (blocking modal).
 - **Compile clean first.** Never compile, save a `.cs` or import during a run (kills it, orphans the job).
-- **Wait for `[TestRun] ended`** after the run's log offset (one background watcher). No `get_test_job` before it (raises Unity, costs a turn), never with `wait_timeout` (raises it every 1-10 s); then once.
+- **Unity stays behind (developer works in other apps; a run that raises Unity is a bug):**
+  - Wait for `[TestRun] ended` after the run's log offset (one background watcher); then `get_test_job` once. Never before it, never with `wait_timeout` (each call raises Unity).
+  - Game view = «Play Unfocused» (a Live or PlayMode test entering Play Mode raises a «Play Focused» one); Preflight checks it.
+  - No capture or helper window left open; prints render off-screen.
 - **`test_names`, `group_names` = JSON arrays.** A comma string runs 0 tests.
 - **Zero failures, never a count.** New tests present by name; unchanged total = stale build.
 - **Copy `TestResults.xml` after every run** (all failures past the 25 cap; next run overwrites).
