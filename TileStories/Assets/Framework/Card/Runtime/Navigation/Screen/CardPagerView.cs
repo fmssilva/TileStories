@@ -69,7 +69,7 @@ namespace TileStories.Card
                 Root.AddToClassList(sideClass);
                 var row = new VisualElement { pickingMode = PickingMode.Ignore };
                 row.AddToClassList("card-pager__peek-row");
-                Icon = CardIcons.Create();
+                Icon = CardIconKeys.Slot();
                 Icon.pickingMode = PickingMode.Ignore;
                 Icon.AddToClassList("card-pager__peek-icon");
                 Words = new Label { pickingMode = PickingMode.Ignore };
@@ -217,7 +217,7 @@ namespace TileStories.Card
             var s = _model.Sections[section];
             string words = s.LabelKey != null && _strings != null ? _strings.Get(s.LabelKey) : "";
             cue.Words.text = string.IsNullOrEmpty(words) ? s.Key : words;
-            CardIcons.SetKey(cue.Icon, s.IconKey);
+            CardIconKeys.Set(cue.Icon, s.IconKey);
             cue.Icon.style.display = s.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
             cue.Tint.Clear();
             cue.Tint.Icon(cue.Icon, s.ColorToken);

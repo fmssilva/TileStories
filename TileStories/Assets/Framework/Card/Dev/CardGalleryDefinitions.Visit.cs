@@ -190,19 +190,19 @@ namespace TileStories.Card
 
         private static void AddPracticalInfo(List<Entry> list)
         {
-            var shortRows = new[] { (CardIcons.Time, "Open", "Every day, 9:00 to 21:00"), (CardIcons.Ticket, "Tickets", "15 EUR") };
+            var shortRows = new[] { (CardIconKeys.Time, "Open", "Every day, 9:00 to 21:00"), (CardIconKeys.Ticket, "Tickets", "15 EUR") };
             // - every icon of the set once
             var longRows = new[]
             {
-                (CardIcons.Time, "Open", "Every day, 9:00 to 21:00 from March to October, and 9:00 to 18:00 in winter"),
-                (CardIcons.Ticket, "Tickets", "15 EUR, free for children under 12 and for residents on Sunday mornings"),
-                (CardIcons.Access, "Getting in", "Steep cobbled streets; tram 28 stops at the gate"),
-                (CardIcons.Location, "Where", "Upper old town, above the river"),
-                (CardIcons.Light, "Best light", "Late afternoon, from the west terrace"),
-                (CardIcons.Info, "Good to know", "The walls are open to the wind: bring a jacket"),
+                (CardIconKeys.Time, "Open", "Every day, 9:00 to 21:00 from March to October, and 9:00 to 18:00 in winter"),
+                (CardIconKeys.Ticket, "Tickets", "15 EUR, free for children under 12 and for residents on Sunday mornings"),
+                (CardIconKeys.Access, "Getting in", "Steep cobbled streets; tram 28 stops at the gate"),
+                (CardIconKeys.Location, "Where", "Upper old town, above the river"),
+                (CardIconKeys.Light, "Best light", "Late afternoon, from the west terrace"),
+                (CardIconKeys.Info, "Good to know", "The walls are open to the wind: bring a jacket"),
             };
             // - no icon (the words stay in line), an action's icon (not offered here: drawn as none), no label (left out), no value
-            var partialRows = new[] { ("", "Open", "Every day"), (CardIcons.ShowOnWall, "Tickets", "15 EUR"), (CardIcons.Info, "", "No label"), (CardIcons.Location, "Where", "") };
+            var partialRows = new[] { ("", "Open", "Every day"), (CardIconKeys.ShowOnWall, "Tickets", "15 EUR"), (CardIconKeys.Info, "", "No label"), (CardIconKeys.Location, "Where", "") };
             foreach (var variant in BuiltInBlocks.PracticalInfo.Variants)
             {
                 list.Add(new Entry(BuiltInBlocks.PracticalInfoKind, variant, "short", PracticalBlock(variant, shortRows)));

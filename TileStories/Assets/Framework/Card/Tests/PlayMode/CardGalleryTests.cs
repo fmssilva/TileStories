@@ -296,13 +296,16 @@ namespace TileStories.Tests
         // Save what the Game view shows under TestEvidence/Card
         private static IEnumerator Render(string name) => CardGalleryChecks.Render(name);
 
-        // A star glyph's own centre in panel units: CardIcons.StarCentre inside the largest centred square of the glyph (as Draw paints it)
+        // A star glyph's own centre in panel units: the mean of the kit star's corners (24-unit grid) inside the largest centred square of
+        // the glyph (as TsIcon draws it)
         private static Vector2 StarCentreOf(VisualElement glyph)
         {
             Rect box = glyph.worldBound;
             float side = Mathf.Min(box.width, box.height);
             var origin = new Vector2(box.x + (box.width - side) * 0.5f, box.y + (box.height - side) * 0.5f);
-            return origin + CardIcons.StarCentre * side;
+            var corners = IconPathRule.Parse(UiIcons.Of("star")).Where(o => o.Op != IconOp.Kind.Close).Select(o => new Vector2(o.X, o.Y)).ToList();
+            var mean = corners.Aggregate(Vector2.zero, (a, b) => a + b) / corners.Count;
+            return origin + mean / 24f * side;
         }
             // ---------------- Tier 2: pictures (_3.1 step 7) ----------------
 

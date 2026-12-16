@@ -24,7 +24,7 @@ namespace TileStories.Card
         public VisualElement Frames { get; }
         public Button PlayOverlay { get; }
         public Button PlayButton { get; }
-        public CardIcons.VectorGlyph PlayGlyph { get; }
+        public TsIcon PlayGlyph { get; }
         public Label TimeText { get; }
         public Label Note { get; }
         public TsChip CaptionsButton { get; }
@@ -65,7 +65,7 @@ namespace TileStories.Card
             Frames.AddToClassList("card-video__frames");
             PlayOverlay = new Button { name = "card-video-play-overlay" };
             PlayOverlay.AddToClassList("card-video__overlay");
-            var overlayGlyph = CardIcons.CreateVector(CardIcons.Shape.Play);
+            var overlayGlyph = CardIconKeys.Glyph("play");
             overlayGlyph.Filled = true;
             overlayGlyph.AddToClassList("card-video__overlay-glyph");
             PlayOverlay.Add(overlayGlyph);
@@ -79,7 +79,7 @@ namespace TileStories.Card
             PlayButton = new Button { name = "card-video-play" };
             PlayButton.AddToClassList("card-audio__play");
             PlayButton.AddToClassList("card-tap");
-            PlayGlyph = CardIcons.CreateVector(CardIcons.Shape.Play);
+            PlayGlyph = CardIconKeys.Glyph("play");
             PlayGlyph.Filled = true;
             PlayGlyph.AddToClassList("card-audio__glyph");
             PlayButton.Add(PlayGlyph);
@@ -99,7 +99,7 @@ namespace TileStories.Card
             FullScreenButton = new Button { name = "card-video-full-screen" };
             FullScreenButton.AddToClassList("card-video__full-screen");
             FullScreenButton.AddToClassList("card-tap");
-            var fullGlyph = CardIcons.CreateVector(CardIcons.Shape.FullScreen);
+            var fullGlyph = CardIconKeys.Glyph("expand");
             fullGlyph.AddToClassList("card-video__full-screen-glyph");
             FullScreenButton.Add(fullGlyph);
             FullScreenButton.clicked += () => FullScreenRequested?.Invoke();
@@ -206,7 +206,7 @@ namespace TileStories.Card
             // - the texture's pixels change every frame without UI Toolkit knowing: ask for a repaint
             if (ShowsFrames) Frames.MarkDirtyRepaint();
 
-            PlayGlyph.Kind = playing ? CardIcons.Shape.Pause : CardIcons.Shape.Play;
+            PlayGlyph.Key = playing ? "pause" : "play";
             PlayButton.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.tooltip = _strings?.Get(CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.style.display = playing || !ClipAvailable ? DisplayStyle.None : DisplayStyle.Flex;

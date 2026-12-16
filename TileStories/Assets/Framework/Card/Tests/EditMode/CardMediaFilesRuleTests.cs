@@ -82,7 +82,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "images/then.jpg" }, Files(Place(ba)), "the after picture is the wall today, not one of the place's media");
             BlockKindDefinition Kind(BlockFieldType type) => new BlockKindDefinition
             {
-                Key = "picture_note", Family = "about", Format = CardOptions.FormatRead, IconKey = CardIcons.Info, DisplayName = "Note",
+                Key = "picture_note", Family = "about", Format = CardOptions.FormatRead, IconKey = CardIconKeys.Info, DisplayName = "Note",
                 Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline },
                 Fields = new[] { new BlockFieldDefinition { Key = "picture", Type = type, InMediaSet = true } },
             };

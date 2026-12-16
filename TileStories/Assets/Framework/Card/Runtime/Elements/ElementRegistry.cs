@@ -69,7 +69,7 @@ namespace TileStories.Card
             if (string.IsNullOrWhiteSpace(d.DisplayName)) return "no display name";
             // - one icon set for kinds and elements: a typo would draw an empty icon
             if (string.IsNullOrWhiteSpace(d.IconKey)) return "no icon";
-            if (!Contains(CardIcons.All, d.IconKey)) return "its icon '" + d.IconKey + "' is not one of the card's icons (CardIcons.All)";
+            if (!Contains(CardIconKeys.All, d.IconKey)) return "its icon '" + d.IconKey + "' is not one of the card's icons (CardIconKeys.All)";
 
             // - the row's fields: content and style share one row, so one key space, and none of the row's own keys
             var all = new List<BlockFieldDefinition>();

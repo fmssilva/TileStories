@@ -57,7 +57,7 @@ namespace TileStories.Card
                 bool hasIcon = _withIcons && section.IconKey != null;
                 if (tab.Icon != null)
                 {
-                    CardIcons.SetKey(tab.Icon, section.IconKey);
+                    CardIconKeys.Set(tab.Icon, section.IconKey);
                     tab.Icon.style.display = NavLabelRule.ShowsIcon(labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
                     _tint.Icon(tab.Icon, section.ColorToken);
                 }

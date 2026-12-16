@@ -129,9 +129,8 @@
     opacity: 0;
 }
 
-.poi-card--bars-on-hero .poi-card__menu-button .card-icon__bar,
-.poi-card--bars-on-hero .poi-card__menu-button .card-icon__dot {
-    background-color: var(--ts-on-scrim);
+.poi-card--bars-on-hero .poi-card__menu-button .card-icon__glyph {
+    color: var(--ts-on-scrim);
 }
 
 /* The menu button (_3.2 step 8): a round button with three bars, left of the header's right end; it is there only while the card has a Menu */

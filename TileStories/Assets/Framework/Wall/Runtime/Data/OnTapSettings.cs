@@ -16,7 +16,7 @@ namespace TileStories.Data
     {
         public List<ItemRef> buttons = new()
         {
-            new ItemRef("guide", "spark", "tap_guide"), new ItemRef("card", "info", "tap_about"),
+            new ItemRef("guide", "sparkles", "tap_guide"), new ItemRef("card", "info", "tap_about"),
             new ItemRef("media", "image", "tap_media"), new ItemRef("save", "heart", "tap_save"),
         };
         public List<ItemRef> media = new()

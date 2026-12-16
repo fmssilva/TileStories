@@ -14,28 +14,11 @@ namespace TileStories.Services
         public const string LayerClass = "ts-demo-hand", VeilClass = "ts-demo-hand__veil", LabelClass = "ts-demo-hand__label";
         public const string LayerName = "ts-demo-hand";
 
-        // The finger (the Lab's GD_FINGER, viewBox 40 x 52, its tip at 14, 4): a closed path of lines and cubic curves, scaled by 0.75
-        private static readonly Vector2[] Finger =
-        {
-            // M, then per segment: (C: c1, c2, end) or (L: end, end, end)
-            new(14f, 4f),
-            new(16.8f, 4f), new(18.6f, 6f), new(18.6f, 8.8f),
-            new(18.6f, 23.4f), new(18.6f, 23.4f), new(18.6f, 23.4f),
-            new(20.2f, 23.2f), new(20.2f, 23.2f), new(20.2f, 23.2f),
-            new(21.6f, 21f), new(25f, 21.2f), new(26f, 23.8f),
-            new(27.6f, 22.2f), new(30.8f, 22.9f), new(31.4f, 25.4f),
-            new(33.2f, 24.4f), new(36f, 25.6f), new(36f, 28.4f),
-            new(36f, 38f), new(36f, 38f), new(36f, 38f),
-            new(36f, 45.6f), new(30.2f, 50.6f), new(23f, 50.6f),
-            new(17.6f, 50.6f), new(14.4f, 48f), new(11.6f, 43.4f),
-            new(5f, 33.6f), new(5f, 33.6f), new(5f, 33.6f),
-            new(3.6f, 31.2f), new(5.6f, 28.6f), new(8.2f, 29.4f),
-            new(10.2f, 31f), new(10.2f, 31f), new(10.2f, 31f),
-            new(10.2f, 8.8f), new(10.2f, 8.8f), new(10.2f, 8.8f),
-            new(10.2f, 6f), new(11.6f, 4f), new(14f, 4f),
-        };
-        private const float FingerScale = DemoHandRule.Width / 40f;
-        private static readonly Vector2 FingerTip = new(14f, 4f);
+        // The finger: the kit's one drawing of it, UiIcons hand (the Lab's GD_FINGER on the 24-unit grid: x 0.44 + 3.2, y 0.44 + 0.56;
+        // its tip at 9.36, 2.32), at DemoHandRule.Width for the Lab's 40 units
+        private static readonly System.Collections.Generic.List<IconOp> Finger = IconPathRule.Parse(UiIcons.Of("hand"));
+        private const float FingerScale = DemoHandRule.Width / (40f * 0.44f);
+        private static readonly Vector2 FingerTip = new(9.36f, 2.32f);
 
         // What is painted now (panel points)
         public bool HandShown { get; private set; }
@@ -297,9 +280,12 @@ namespace TileStories.Services
                 return tip + new Vector2(d.x * c - d.y * s, d.x * s + d.y * c);
             }
             p.BeginPath();
-            p.MoveTo(At(Finger[0]));
-            for (int i = 1; i + 2 < Finger.Length; i += 3)
-                p.BezierCurveTo(At(Finger[i]), At(Finger[i + 1]), At(Finger[i + 2]));
+            foreach (var op in Finger)
+            {
+                if (op.Op == IconOp.Kind.Move) p.MoveTo(At(new Vector2(op.X, op.Y)));
+                else if (op.Op == IconOp.Kind.Line) p.LineTo(At(new Vector2(op.X, op.Y)));
+                else if (op.Op == IconOp.Kind.Cubic) p.BezierCurveTo(At(new Vector2(op.X1, op.Y1)), At(new Vector2(op.X2, op.Y2)), At(new Vector2(op.X, op.Y)));
+            }
             p.ClosePath();
             p.fillColor = fill;
             p.Fill();

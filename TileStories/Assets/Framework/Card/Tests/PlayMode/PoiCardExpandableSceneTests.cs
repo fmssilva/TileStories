@@ -250,7 +250,7 @@ namespace TileStories.Tests
             var slot = Stack.SlotOfBlock(key);
             Assert.IsNotNull(slot, "precondition: " + key + " sits in the stack");
             return slot.Query<Button>().ToList().Count(b =>
-                b.Query<CardIcons.VectorGlyph>().ToList().Any(g => g.Kind == CardIcons.Shape.FullScreen)
+                b.Query<TsIcon>().ToList().Any(g => g.Key == "expand")
                 && b.resolvedStyle.display == DisplayStyle.Flex && b.worldBound.width > 0f
                 && AllAncestorsShown(b, slot));
         }

@@ -183,7 +183,7 @@ namespace TileStories.Tests
 
             yield return OpenFull("lamp");
             var player = Player;
-            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the player shows what it started");
+            Assert.AreEqual("pause", player.PlayGlyph.Key, "the player shows what it started");
             Assert.AreEqual("0:06 / 2:44", player.TimeText.text);
             yield return CardTestInput.TapInReach(Sheet, player.CaptionsButton);
             Assert.IsTrue(player.CaptionsShown, "a real tap switched the captions on");
@@ -242,7 +242,7 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp", Card.ShownPoiId, "its card is open again");
             Assert.IsTrue(Sheet.IsOpen);
             Assert.IsFalse(Mini.IsShown, "the card holds the player again");
-            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind, "the reopened card shows the audio that kept playing");
+            Assert.AreEqual("pause", Player.PlayGlyph.Key, "the reopened card shows the audio that kept playing");
             Assert.AreEqual("0:10 / 2:44", Player.TimeText.text, "at the same place: it never restarted");
             Assert.AreEqual(1, _out.LoadCount, "one load from the first tap to now");
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
@@ -324,7 +324,7 @@ namespace TileStories.Tests
             Assert.IsFalse(Mini.IsShown, "a card is open, so no mini-player");
             yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Assert.AreEqual("lamp_military", _audio.Current.PoiId, "the tone is the current audio at once");
-            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind);
+            Assert.AreEqual("pause", Player.PlayGlyph.Key);
             Assert.AreEqual("guide_castle_en", _out.Clip.name, "the narration is still what plays, fading");
             _now += 0.25f;
             _audio.Tick();
@@ -346,7 +346,7 @@ namespace TileStories.Tests
             Advance(30f);
             Assert.AreEqual("lamp", _audio.Current.PoiId, "the tone ended: the narration started by itself");
             Assert.AreEqual("guide_castle_en", _out.Clip.name);
-            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind);
+            Assert.AreEqual("pause", Player.PlayGlyph.Key);
             Assert.AreEqual(DisplayStyle.None, Player.Note.resolvedStyle.display);
             Assert.AreEqual(0, _audio.Queue.Count);
         }
@@ -385,7 +385,7 @@ namespace TileStories.Tests
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "the audio never noticed");
             Assert.AreEqual(position, _audio.Position, 0.01f, "at the same second");
             Assert.AreEqual(loads, _out.LoadCount, "not loaded again");
-            Assert.AreEqual(CardIcons.Shape.Pause, Player.PlayGlyph.Kind, "the rebound player shows it playing");
+            Assert.AreEqual("pause", Player.PlayGlyph.Key, "the rebound player shows it playing");
             Assert.IsTrue(_audio.IsCurrent(Player.Track), "a renamed block is still the same audio");
             Advance(2f);
             Assert.AreEqual("0:09 / 2:44", Player.TimeText.text, "and it plays on");
@@ -413,7 +413,7 @@ namespace TileStories.Tests
             yield return Push(config => Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BuiltInBlocks.AudioGuideClipField).asset = EnglishPath);
             var player = Player;
             Assert.AreEqual(EnglishPath, player.Track.ClipPath, "the player now names the English clip");
-            Assert.AreEqual(CardIcons.Shape.Play, player.PlayGlyph.Kind, "another clip is another audio: it is not the one playing");
+            Assert.AreEqual("play", player.PlayGlyph.Key, "another clip is another audio: it is not the one playing");
             Assert.AreEqual("0:00 / 3:11", player.TimeText.text, "with its own length");
             Assert.AreEqual(GuidePath, _audio.Current.ClipPath, "the narration plays on, untouched");
             Assert.AreEqual(1, _out.LoadCount);
@@ -422,7 +422,7 @@ namespace TileStories.Tests
             Assert.AreEqual(EnglishPath, _audio.Current.ClipPath, "asked for: the English clip is the current audio (Switch)");
             Advance(0.5f);
             Assert.AreEqual("guide_paco_en", _out.Clip.name, "after the fade it is what plays");
-            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "and the player shows it playing");
+            Assert.AreEqual("pause", player.PlayGlyph.Key, "and the player shows it playing");
         }
 
         // ---------------- interruptions through the real MonoBehaviour ----------------

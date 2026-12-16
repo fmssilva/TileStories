@@ -9,7 +9,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The pure rules of step 8A-fix (_3.1): the swipe's grab rule, the vector glyphs' outlines, and the show-after-reading placement
+    // The pure rules of step 8A-fix (_3.1): the swipe's grab rule, the card words' kit drawings, and the show-after-reading placement
     // rule with the Editor warning that uses it; and the card's pages (_3.2 step 14): which page a swipe lands on, how a drag follows the
     // finger, and which drags a paged area leaves to the parts inside it.
     [Category("Card")]
@@ -76,48 +76,36 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, SwipePageRule.DragOffset(0f, hasPrevious: false, hasNext: false));
         }
 
-        // ---------------- CardIcons vector glyphs ----------------
+        // ---------------- CardIconKeys: every card word is a kit drawing ----------------
 
+        // AT-177: the card draws no icon of its own -- each word of its data maps once to a UiIcons key the kit's TsIcon draws
         [Test]
-        public void EveryVectorShape_HasOutlines_InsideTheUnitSquare()
+        public void EveryCardWord_MapsToAKitDrawing_AnUnknownWordDrawsNothing()
         {
-            foreach (CardIcons.Shape shape in System.Enum.GetValues(typeof(CardIcons.Shape)))
+            foreach (string word in CardIconKeys.All)
             {
-                var outlines = CardIcons.OutlinesOf(shape);
-                Assert.IsNotEmpty(outlines, shape + " draws something");
-                Assert.Greater(CardIcons.StrokeUnits(shape), 0f, shape + " has a stroke");
-                foreach (var outline in outlines)
-                {
-                    Assert.GreaterOrEqual(outline.Points.Length, 2, shape + ": an outline joins points");
-                    foreach (var p in outline.Points)
-                    {
-                        Assert.That(p.x, Is.InRange(0f, 1f), shape + " x in 0..1");
-                        Assert.That(p.y, Is.InRange(0f, 1f), shape + " y in 0..1");
-                    }
-                }
+                string key = CardIconKeys.KitKeyOf(word);
+                Assert.IsNotEmpty(key, word + " maps to a kit key");
+                Assert.IsNotEmpty(UiIcons.Of(key), word + ": the kit draws " + key);
+                Assert.IsNotEmpty(IconPathRule.Parse(UiIcons.Of(key)), word + ": " + key + " parses");
             }
+            Assert.AreEqual("", CardIconKeys.KitKeyOf("no_such_word"));
+            Assert.AreEqual("", CardIconKeys.KitKeyOf(null));
         }
 
-        // P4.4b part 2: the card's settings button is a gear -- eight teeth (four points each: base, tip, tip, base) around a centred hole
         [Test]
-        public void TheGear_HasEightTeethAroundACentredHole()
+        public void ASlot_HoldsOneTsIcon_DrawingItsWord()
         {
-            var gear = CardIcons.OutlinesOf(CardIcons.Shape.Gear);
-            Assert.AreEqual(2, gear.Count, "the wheel and the hole");
-            Assert.IsTrue(gear.All(o => o.Closed));
-            var wheel = gear[0].Points;
-            Assert.AreEqual(8 * 4, wheel.Length, "eight teeth");
-            var centre = new UnityEngine.Vector2(0.5f, 0.5f);
-            for (int tooth = 0; tooth < 8; tooth++)
-            {
-                float baseRadius = (wheel[tooth * 4] - centre).magnitude, tipRadius = (wheel[tooth * 4 + 1] - centre).magnitude;
-                Assert.Greater(tipRadius, baseRadius, "tooth " + tooth + " stands out of the wheel");
-                Assert.Less((wheel[tooth * 4 + 1] - wheel[tooth * 4 + 2]).magnitude, (wheel[tooth * 4] - wheel[tooth * 4 + 3]).magnitude, "its tip narrower than its base");
-            }
-            var hole = gear[1].Points;
-            float holeRadius = (hole[0] - centre).magnitude;
-            Assert.IsTrue(hole.All(p => UnityEngine.Mathf.Abs((p - centre).magnitude - holeRadius) < 1e-4f), "a round hole, centred");
-            Assert.Less(holeRadius, (wheel[0] - centre).magnitude, "inside the wheel");
+            var slot = CardIconKeys.Slot();
+            Assert.IsTrue(slot.ClassListContains(CardIconKeys.SlotClass));
+            Assert.IsNull(CardIconKeys.KeyOf(slot), "no word yet");
+            CardIconKeys.Set(slot, CardIconKeys.Time);
+            Assert.AreEqual(CardIconKeys.Time, CardIconKeys.KeyOf(slot));
+            Assert.AreEqual("clock", CardIconKeys.GlyphOf(slot).Key);
+            Assert.IsTrue(CardIconKeys.GlyphOf(slot).ClassListContains(CardIconKeys.GlyphClass));
+            CardIconKeys.Set(slot, "no_such_word");
+            Assert.IsNull(CardIconKeys.KeyOf(slot));
+            Assert.AreEqual("", CardIconKeys.GlyphOf(slot).Key, "an unknown word draws nothing");
         }
 
         // A language in the card's settings is named as its speakers name it (the wall's record, 8.1); a code with no name shows the code
@@ -131,38 +119,6 @@ namespace TileStories.Editor.Tests
             langs.list.Add(new WallLanguage { code = "fr" });
             Assert.AreEqual("FR", WallLanguageRule.NameOf(langs, "fr"), "no name: the code");
             Assert.AreEqual("FR", WallLanguageRule.NameOf(null, "fr"));
-        }
-
-        [Test]
-        public void TheStar_HasFivePoints_TheTickAndCrossAreOpenLines_TheThumbsAreClosedAndMirrored()
-        {
-            var star = CardIcons.OutlinesOf(CardIcons.Shape.Star).Single();
-            Assert.IsTrue(star.Closed, "a star can be filled");
-            Assert.AreEqual(10, star.Points.Length, "five outer and five inner points");
-            Assert.AreEqual(0.5f, star.Points[0].x, 1e-4f, "the first point is straight up");
-            Assert.Less(star.Points[0].y, star.Points[1].y, "...and it is the highest");
-
-            Assert.IsFalse(CardIcons.OutlinesOf(CardIcons.Shape.Tick).Single().Closed, "a tick is a line");
-            var cross = CardIcons.OutlinesOf(CardIcons.Shape.Cross);
-            Assert.AreEqual(2, cross.Count, "a cross is two lines");
-            Assert.IsTrue(cross.All(o => !o.Closed));
-
-            var up = CardIcons.OutlinesOf(CardIcons.Shape.ThumbUp);
-            var down = CardIcons.OutlinesOf(CardIcons.Shape.ThumbDown);
-            Assert.AreEqual(2, up.Count, "the hand and the cuff");
-            Assert.IsTrue(up.All(o => o.Closed));
-            Assert.AreEqual(up.Count, down.Count);
-            for (int i = 0; i < up.Count; i++)
-            {
-                Assert.AreEqual(up[i].Points.Length, down[i].Points.Length);
-                for (int k = 0; k < up[i].Points.Length; k++)
-                {
-                    Assert.AreEqual(up[i].Points[k].x, down[i].Points[k].x, 1e-5f, "the thumb down is the thumb up turned over: same x");
-                    Assert.AreEqual(1f - up[i].Points[k].y, down[i].Points[k].y, 1e-5f, "...mirrored in y");
-                }
-            }
-            float upTop = up.SelectMany(o => o.Points).Min(p => p.y);
-            Assert.Less(upTop, 0.2f, "the thumb up points up");
         }
 
         // ---------------- show after reading ----------------

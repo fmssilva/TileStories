@@ -87,7 +87,7 @@ namespace TileStories.Card
             TeaserName.AddToClassList("card-preview__teaser-name");
             TeaserOpenButton = new Button { name = "card-preview-teaser-open" };
             TeaserOpenButton.AddToClassList("card-video__overlay"); // the shared round media-overlay button (video's own)
-            var glyph = CardIcons.CreateVector(CardIcons.Shape.FullScreen);
+            var glyph = CardIconKeys.Glyph("expand");
             glyph.AddToClassList("card-video__overlay-glyph");
             TeaserOpenButton.Add(glyph);
             TeaserOpenButton.clicked += OpenFullScreen;

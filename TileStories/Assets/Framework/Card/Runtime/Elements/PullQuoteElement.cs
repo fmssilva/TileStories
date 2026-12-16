@@ -1,4 +1,5 @@
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -9,7 +10,7 @@ namespace TileStories.Card
     public sealed class PullQuoteElement : VisualElement, IElementComponent
     {
         public VisualElement Root => this;
-        public CardIcons.VectorGlyph Mark { get; }
+        public TsIcon Mark { get; }
         public CardTextView Quote { get; }
         public Label Attribution { get; }
         public VisualElement Bar { get; }
@@ -22,7 +23,7 @@ namespace TileStories.Card
         public PullQuoteElement()
         {
             ElementStyle.Init(this, BuiltInElements.PullQuote);
-            Mark = CardIcons.CreateVector(CardIcons.Shape.QuoteOpen);
+            Mark = CardIconKeys.Glyph("quote");
             Mark.name = "ts-el-quote-mark";
             Mark.AddToClassList("ts-el-pull-quote__mark");
             Quote = new CardTextView("ts-el__paragraph");

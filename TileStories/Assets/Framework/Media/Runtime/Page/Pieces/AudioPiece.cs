@@ -15,12 +15,13 @@ namespace TileStories.Media
     public sealed class AudioPiece
     {
         public const string Block = "md-audio";
-        public const int Rings = 3;
 
         public VisualElement Root { get; }
         public AudioPictureRule.Picture Kind { get; }
-        public VisualElement Disc { get; private set; }
-        public List<VisualElement> RingList { get; } = new();
+        // Effect: the kit's picture (TsIllustration effect, AT-184), its disc and rings (the innermost first)
+        public TsIllustration Effect { get; private set; }
+        public VisualElement Disc => Effect?.Disc;
+        public List<VisualElement> RingList => Effect?.Rings ?? new List<VisualElement>();
         public TsVoiceWave Wave { get; private set; }
         public VisualElement Picture { get; private set; }
         public Image Loop { get; private set; }
@@ -99,23 +100,9 @@ namespace TileStories.Media
 
         private void DrawEffect()
         {
-            var rings = new VisualElement { name = "rings", pickingMode = PickingMode.Ignore };
-            rings.AddToClassList(Block + "__rings");
-            Root.Add(rings);
-            for (int i = Rings; i >= 1; i--)
-            {
-                var ring = new VisualElement { name = "ring-" + i, pickingMode = PickingMode.Ignore };
-                ring.AddToClassList(Block + "__ring");
-                ring.AddToClassList(Block + "__ring--" + i);
-                rings.Add(ring);
-                RingList.Insert(0, ring);
-            }
-            Disc = new VisualElement { name = "disc", pickingMode = PickingMode.Ignore };
-            Disc.AddToClassList(Block + "__disc");
-            var cover = _load(_record?.preview?.image ?? "");
-            if (cover != null) Disc.style.backgroundImage = cover;
-            else Disc.AddToClassList(Block + "__disc--material");
-            rings.Add(Disc);
+            Effect = new TsIllustration("effect") { name = "rings" };
+            Effect.Cover(_load(_record?.preview?.image ?? ""));
+            Root.Add(Effect);
             Wave = new TsVoiceWave { name = "wave", pickingMode = PickingMode.Ignore };
             Wave.AddToClassList(Block + "__wave");
             Root.Add(Wave);

@@ -1,4 +1,4 @@
-/* The media parts' sizes: the time bar's (TsSegmentBar) lengths, the media tile's wide row, on the app; the demo arc's dashes on the arc.
+/* The media parts' sizes: the time bar's lengths (TsProgress time), the media tile's wide row, on the app; the demo arc's dashes on the arc.
    MD-343, MD-477, MD-561: a 32 pt touch band round the line, >= 12 pt clear under it, the names' row, the knob, the mark;
    fixed at every density. */
 

@@ -28,8 +28,8 @@ namespace TileStories.Editor.Tests
         public void Play_ReadsGames_InEveryLanguage_WithTheKitsStar()
         {
             Assert.IsTrue(BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Play, out var play));
-            Assert.AreEqual(CardIcons.Star, play.IconKey, "the kit's star");
-            CollectionAssert.Contains(CardIcons.KitKeys, play.IconKey, "drawn by the kit's TsIcon");
+            Assert.AreEqual(CardIconKeys.Star, play.IconKey, "the kit's star");
+            Assert.AreEqual("star", CardIconKeys.KitKeyOf(play.IconKey), "drawn by the kit's TsIcon");
             Assert.AreEqual("Games", new CardStrings(AppWords.Table, "en", AppWords.Audience).Get(play.LabelKey));
             Assert.AreEqual("Jogos", new CardStrings(AppWords.Table, "pt", AppWords.Audience).Get(play.LabelKey));
         }

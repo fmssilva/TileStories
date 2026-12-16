@@ -53,7 +53,7 @@ namespace TileStories.Editor.Tests
 
         private static readonly BlockKindDefinition ProbeKind = new()
         {
-            Key = "service_probe", Family = "meta", Format = CardOptions.FormatRead, IconKey = CardIcons.Info, DisplayName = "Service probe", Help = "test kind",
+            Key = "service_probe", Family = "meta", Format = CardOptions.FormatRead, IconKey = CardIconKeys.Info, DisplayName = "Service probe", Help = "test kind",
             Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline },
         };
 

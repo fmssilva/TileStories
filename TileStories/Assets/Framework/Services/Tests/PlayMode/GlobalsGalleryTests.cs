@@ -151,5 +151,17 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K7] " + written);
         }
+
+        // U-CL K8: every page that shows an icon, the time bar or an illustration (icons, marks, bars, talk, lists, camera off, Explore), phone, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K8Pages()
+        {
+            string written = null;
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Marks,
+                ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.Lists, ComponentGalleryHarness.Page.CameraOff,
+                ComponentGalleryHarness.Page.Explore, ComponentGalleryHarness.Page.PageMarks, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Controls,
+                ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
+            Debug.Log("[U-CL K8] " + written);
+        }
     }
 }

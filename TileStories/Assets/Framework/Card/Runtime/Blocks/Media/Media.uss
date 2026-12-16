@@ -256,13 +256,8 @@
     text-overflow: ellipsis;
 }
 
-.card-hero__primary .card-action .card-icon__frame {
-    border-color: var(--ts-on-scrim);
-}
-
-.card-hero__primary .card-action .card-icon__bar,
-.card-hero__primary .card-action .card-icon__dot {
-    background-color: var(--ts-on-scrim);
+.card-hero__primary .card-action .card-icon__glyph {
+    color: var(--ts-on-scrim);
 }
 
 /* the plate (Text Only, Compact, a picture look without its picture): no picture, the words in the card's own ink */
@@ -318,13 +313,8 @@
     color: var(--ts-on-accent);
 }
 
-.card-hero--plate .card-hero__primary .card-action .card-icon__frame {
-    border-color: var(--ts-on-accent);
-}
-
-.card-hero--plate .card-hero__primary .card-action .card-icon__bar,
-.card-hero--plate .card-hero__primary .card-action .card-icon__dot {
-    background-color: var(--ts-on-accent);
+.card-hero--plate .card-hero__primary .card-action .card-icon__glyph {
+    color: var(--ts-on-accent);
 }
 
 /* model_turntable: the SAME preview view fills the frame (no block margin, no drag hint), its stage the whole frame */

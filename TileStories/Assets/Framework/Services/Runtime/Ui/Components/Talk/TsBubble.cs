@@ -42,7 +42,7 @@ namespace TileStories.Services
             hierarchy.Add(_tail);
             _in.AddToClassList(Block + "__in");
             _sign.AddToClassList(Block + "__sign");
-            _sign.Add(new TsIcon("spark"));
+            _sign.Add(new TsIcon("sparkles"));
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
             _picture.AddToClassList(Block + "__picture");

@@ -14,13 +14,6 @@ namespace TileStories.Card
     {
         public const string ElementKey = "nav_bar";
 
-        private sealed class CardBarIcons : TsNavBar.IIcons
-        {
-            public VisualElement Create() => CardIcons.Create();
-            public void Set(VisualElement icon, string key) => CardIcons.SetKey(icon, key);
-            public void Tint(VisualElement icon, Color colour) => CardIcons.Tint(icon, colour);
-        }
-
         private List<NavBarRule.Entry> _entries = new();
         private IReadOnlyList<ShownItem> _actions = System.Array.Empty<ShownItem>();
         private NavController _nav;
@@ -28,7 +21,7 @@ namespace TileStories.Card
 
         public NavBarView()
         {
-            Drawing = new TsNavBar(new CardBarIcons());
+            Drawing = new TsNavBar();
             Drawing.Tapped += OnTapped;
             Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = GuideName, pickingMode = PickingMode.Ignore };
             Guide.AddToClassList(GuideClass);
@@ -167,8 +160,8 @@ namespace TileStories.Card
             return new TsNavBar.ItemLook
             {
                 Words = NavBarRule.Words(item, strings),
-                Icon = item.Icon,
-                SelectedIcon = item.SelectedIcon,
+                Icon = CardIconKeys.KitKeyOf(item.Icon),
+                SelectedIcon = CardIconKeys.KitKeyOf(item.SelectedIcon),
                 IconToken = NavBarLookRule.IconToken(NavBarRule.IconColour(Settings), item.ColorToken),
                 ChosenToken = chosen,
                 DiscInkToken = selected == CardOptions.NavBarColourInk ? "--ts-surface" : NavBarLookRule.InkOn(chosen),

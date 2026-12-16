@@ -85,7 +85,7 @@ namespace TileStories.Editor.Tests
         public void APinnedAction_GoesFirstWhenOffered_TheOthersKeepTheirOrder()
         {
             var r = LabActionsFixture.Registry();
-            r.Register(new ActionDef("what_next", "What next?", "spark", "wn_title", c => true, offers: c => c.Has("tour_ended"), pin: ActionPin.First));
+            r.Register(new ActionDef("what_next", "What next?", "sparkles", "wn_title", c => true, offers: c => c.Has("tour_ended"), pin: ActionPin.First));
             var items = new[] { new ItemRef("card"), new ItemRef("save"), new ItemRef("what_next"), new ItemRef("ask") };
             Assert.AreEqual("what_next,card,save,ask", Keys(ItemListRule.Resolve(items, r, Row, LabActionsFixture.Place("paco", "tour_ended")).Shown));
             Assert.AreEqual("card,save,ask", Keys(ItemListRule.Resolve(items, r, Row, LabActionsFixture.Place("paco")).Shown));

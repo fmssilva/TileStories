@@ -7,7 +7,11 @@
 //   G-P  a painter (generateVisualContent / Painter2D) outside the kit and LookKit.
 //   G-H  a head built outside the Top bar (TsTopBar): in domain C#, a class name that ends in head, header, top, top-bar or band (a
 //        heuristic); in the kit, a part with a head or top-row class that makes its own close, back or down control (TsTopBar owns them).
-//   G-I  an icon outside TsIcon: CardIcons, VectorGlyph, or TsIcon("chev"|"up"|"next"|"back") used as a control.
+//   G-I  an icon outside TsIcon (K8, AT-185): (a) the old card sets' names (CardIcons, VectorGlyph); (b) TsIcon("chev"|"up"|"down"|"next"|
+//        "prev"|"back"), a control's chevron (TsChevron); (c) a string or char literal that is one symbol glyph (an arrow, a shape, a
+//        dingbat, an emoji: words keep their glyphs, a lone one is an icon); (d) a picture set from C# on an icon-named element (TsIcon
+//        Sprite holds author art); (f) a literal kit icon name UiIcons does not draw. Sheet side, (e): a background-image under an icon or
+//        glyph selector outside the kit's Icons (IconPictureLines).
 //   G-T  a numeric look constant in the kit's C# (const / static readonly float, int or double).
 // Read: every runtime C# file of the Framework and the apps; never tests, Editor code, Dev galleries or DevTools (D-1: dev-only
 // tools are exempt from the kit rule).
@@ -16,6 +20,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -41,7 +46,14 @@ namespace TileStories.Editor.Tests
         public const string TypeOwner = Kit + "Type/Type.uss";
         private static readonly Regex TypeLine = new(@"(?<![\w-])(?:font-size|-unity-font-style|-unity-font|-unity-font-definition|text-overflow|letter-spacing)\s*:");
         private static readonly Regex Rule = new(@"([^{}]*)\{([^{}]*)\}");
-        private static readonly Regex Icon = new(@"\bCardIcons\.|\bVectorGlyph\b|new\s+TsIcon\(\s*""(?:chev|up|next|back)""\s*\)");
+        private static readonly Regex Icon = new(@"\bCardIcons\b|\bVectorGlyph\b|new\s+TsIcon\(\s*""(?:chev|up|down|next|prev|back)""\s*\)");
+        private static readonly Regex LoneGlyph = new(
+            @"""(?:[\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2B00-\u2BFF\u2039\u203A]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDEFF]|\uD83E[\uDD00-\uDDFF])\uFE0F?""|'[\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2B00-\u2BFF\u2039\u203A]'");
+        private static readonly Regex IconPicture = new(@"\w*[Ii]con\w*\.style\.backgroundImage\s*=(?!=)");
+        private static readonly Regex IconName = new(@"(?:new\s+TsIcon\(|new\s+TsIconButton\(|CardIconKeys\.Glyph\()\s*""([^""]+)""");
+        private static readonly Regex PictureLine = new(@"(?<![\w-])background-image\s*:");
+        private static readonly Regex IconSelector = new(@"(?:icon|glyph)", RegexOptions.IgnoreCase);
+        public const string IconsOwner = Kit + "Icons/";
         private static readonly Regex Constant = new(@"\b(?:const|static\s+readonly)\s+(?:float|int|double)\s+\w+\s*=\s*-?\d");
 
         // A runtime C# file the guards read (D-1: Dev and DevTools exempt)
@@ -65,10 +77,20 @@ namespace TileStories.Editor.Tests
                 case "G-C": return ui ? 0 : LookStyle.Matches(code).Count + RichText.Matches(code).Count;
                 case "G-P": return ui || p.StartsWith(LookKit) ? 0 : Painter.Matches(code).Count;
                 case "G-H": return !ui ? HeadClass.Matches(code).Count : p == TopBarOwner || !KitHeadClass.IsMatch(code) ? 0 : HeadControl.Matches(code).Count;
-                case "G-I": return p.Contains("/Icons/") || p.EndsWith("/CardIcons.cs") ? 0 : Icon.Matches(code).Count;
+                case "G-I": return p.Contains("/Icons/") ? 0 : Icon.Matches(code).Count + LoneGlyph.Matches(code).Count + IconPicture.Matches(code).Count
+                    + IconName.Matches(code).Cast<Match>().Count(m => UiIcons.Of(m.Groups[1].Value) == "");
                 case "G-T": return ui ? Constant.Matches(code).Count : 0;
                 default: throw new KeyNotFoundException(guard);
             }
+        }
+
+        // G-I, sheet side (e): the pictures painted under an icon or glyph selector in one sheet (0 in the kit's Icons); comments never count
+        public static int IconPictureLines(string path, string text)
+        {
+            string p = (path ?? "").Replace('\\', '/');
+            if (!p.EndsWith(".uss") || p.StartsWith(IconsOwner)) return 0;
+            string sheet = Regex.Replace(text ?? "", @"/\*.*?\*/", "", RegexOptions.Singleline);
+            return Rule.Matches(sheet).Cast<Match>().Where(r => IconSelector.IsMatch(r.Groups[1].Value)).Sum(r => PictureLine.Matches(r.Groups[2].Value).Count);
         }
 
         // The type lines in one UI sheet (0 for Type.uss, the theme's own sheets and a sheet outside the App tab's UI); comments never count

@@ -105,7 +105,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("up", mini.EndButton.Icon, "Up brings the page back");
             Assert.AreEqual(DisplayStyle.Flex, mini.EndButton.style.display.value);
             Assert.AreEqual(DisplayStyle.Flex, mini.Foot.style.display.value, "the time bar at the foot");
-            Assert.IsNotNull(mini.Foot.Q<TsSegmentBar>("mini-bar"));
+            Assert.IsNotNull(mini.Foot.Q<TsProgress>("mini-bar"));
             Assert.AreEqual("1:28", MiniPlayerRule.MediaLine(0, 1, 88f, "{0} of {1}"), "an item alone: only the time");
         }
 

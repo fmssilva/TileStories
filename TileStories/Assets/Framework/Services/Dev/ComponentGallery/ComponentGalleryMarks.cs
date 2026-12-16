@@ -86,13 +86,13 @@ namespace TileStories.DevTools
 
         private static VisualElement TimeBar()
         {
-            var bar = new TsSegmentBar { name = "marks-timebar" };
+            var bar = new TsProgress("time", 0f) { name = "marks-timebar" };
             bar.style.width = 320;
-            bar.Show(new List<TsSegmentBar.Span>
+            bar.Show(new List<TsProgress.Span>
             {
-                new TsSegmentBar.Span(0f, 96f, false, 1f, "1 The square"),
-                new TsSegmentBar.Span(99f, 120f, true, 0.4f, "2 The tower"),
-                new TsSegmentBar.Span(222f, 98f, false, 0f, "3 The quake"),
+                new TsProgress.Span(0f, 96f, false, 1f, "1 The square"),
+                new TsProgress.Span(99f, 120f, true, 0.4f, "2 The tower"),
+                new TsProgress.Span(222f, 98f, false, 0f, "3 The quake"),
             }, true);
             bar.ShowKnob(147f);
             bar.ShowTouched("2 The tower", 159f);

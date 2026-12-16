@@ -21,7 +21,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition NavContents = new()
         {
             Key = NavContentsKind,
-            IconKey = CardIcons.Sources,
+            IconKey = CardIconKeys.Sources,
             Family = BuiltInFamilies.Navigation,
             Format = CardOptions.FormatInteract,
             LabelKey = CardStrings.Keys.KindNavContents,

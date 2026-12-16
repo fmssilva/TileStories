@@ -24,8 +24,8 @@ namespace TileStories.Tests
         private static Color BorderOf(VisualElement e) => e.resolvedStyle.borderTopColor;
 
         // The mark a choice shows (a tick or a cross), or null when it shows none: the element must really be laid out, not only classed
-        private static CardIcons.Shape? MarkOf(KnowledgeCheckBlockView.Choice choice) =>
-            CardTestInput.IsShown(choice.Mark, choice.Button) && choice.Mark.worldBound.width > 4f ? choice.Mark.Kind : (CardIcons.Shape?)null;
+        private static string MarkOf(KnowledgeCheckBlockView.Choice choice) =>
+            CardTestInput.IsShown(choice.Mark, choice.Button) && choice.Mark.worldBound.width > 4f ? choice.Mark.Key : null;
 
         // 8A-fix: right / wrong is never the colour alone -- the right choice carries a tick, the wrong one picked a cross, the others
         // nothing, and the verdict's words start with the same shape. `wrongChoice` -1 = nothing wrong to show.
@@ -33,11 +33,11 @@ namespace TileStories.Tests
         {
             for (int i = 0; i < quiz.Choices.Count; i++)
             {
-                CardIcons.Shape? expected = i == rightChoice ? CardIcons.Shape.Tick : i == wrongChoice ? CardIcons.Shape.Cross : (CardIcons.Shape?)null;
+                string expected = i == rightChoice ? "check" : i == wrongChoice ? "close" : null;
                 Assert.AreEqual(expected, MarkOf(quiz.Choices[i]), "choice " + i + " carries its own mark, as an element and not only a class");
             }
             Assert.IsTrue(CardTestInput.IsShown(quiz.VerdictMark, quiz.Result), "the verdict has its icon");
-            Assert.AreEqual(wrongChoice >= 0 ? CardIcons.Shape.Cross : CardIcons.Shape.Tick, quiz.VerdictMark.Kind, "a tick before a right verdict, a cross before a wrong one");
+            Assert.AreEqual(wrongChoice >= 0 ? "close" : "check", quiz.VerdictMark.Key, "a tick before a right verdict, a cross before a wrong one");
             Assert.Less(quiz.VerdictMark.worldBound.xMax, quiz.Verdict.worldBound.xMin + 1f, "the icon comes before the words");
         }
 
@@ -356,7 +356,7 @@ namespace TileStories.Tests
             yield return ScrollAndTap(poll.Options[1].Button);
             Assert.AreEqual(1, poll.Voted);
             Assert.IsTrue(CardTestInput.IsShown(poll.Options[1].Mark, poll.Options[1].Button) && poll.Options[1].Mark.worldBound.width > 4f, "the picked option carries a tick ELEMENT");
-            Assert.AreEqual(CardIcons.Shape.Tick, poll.Options[1].Mark.Kind);
+            Assert.AreEqual("check", poll.Options[1].Mark.Key);
             Assert.IsTrue(CardTestInput.IsShown(poll.Options[1].Caption, poll.Options[1].Button));
             Assert.AreEqual("Your choice", poll.Options[1].Caption.text, "the caption, from the card strings");
             Assert.IsFalse(CardTestInput.IsShown(poll.Options[0].Caption, poll.Options[0].Button) || CardTestInput.IsShown(poll.Options[2].Mark, poll.Options[2].Button), "only the picked option is marked");

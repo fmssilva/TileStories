@@ -95,7 +95,7 @@ namespace TileStories.Card
 
         // Open over the card: the head's title is `nameOfPage(page)` for the page shown; `pageCount` pages (a chip
         // each when more than one, named by its page), at `start`. `iconOfPage` (optional) gives a
-        // CardIcons key per page: such a chip shows that icon instead of a number, and the chip of the page being read adds the page's name
+        // CardIconKeys key per page: such a chip shows that icon instead of a number, and the chip of the page being read adds the page's name
         // beside it (a block's siblings: its kind's icon says what each one is); null or a null key keeps the page number. `returnTo` (optional):
         // each page's address on the app's path (CardPath; null: no line). `chrome` (optional): what the Page Chrome shows until a page of a
         // block says otherwise (ApplyChrome); null = both parts
@@ -119,7 +119,7 @@ namespace TileStories.Card
                     int page = i;
                     var chip = new TsChip("", "filter", false, () => ShowPage(page));
                     chip.AddToClassList("card-takeover__chip");
-                    var icon = CardIcons.Create();
+                    var icon = CardIconKeys.Slot();
                     icon.AddToClassList("card-takeover__chip-icon");
                     var words = chip.Q<Label>(className: TsChip.Block + "__words");
                     chip.Insert(chip.IndexOf(words), icon);
@@ -133,7 +133,7 @@ namespace TileStories.Card
                 //   name is the chip's tooltip (and accessible name), whatever it shows
                 _chips[i].Words = hasIcon ? NameOf(i) : (i + 1).ToString();
                 _chips[i].EnableInClassList(IconChipClass, hasIcon);
-                CardIcons.SetKey(_chipIcons[i], hasIcon ? iconKey : null);
+                CardIconKeys.Set(_chipIcons[i], hasIcon ? iconKey : null);
                 _chipIcons[i].style.display = hasIcon ? DisplayStyle.Flex : DisplayStyle.None;
                 _chipWords[i].style.display = hasIcon ? DisplayStyle.None : DisplayStyle.Flex;
                 _chips[i].tooltip = NameOf(i);

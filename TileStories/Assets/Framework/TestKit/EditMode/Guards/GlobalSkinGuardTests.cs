@@ -43,7 +43,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
             // - GG2, GG3, GG6: kit modifiers, TsIcon and the lit / in states
             ["paint Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss :: .xp__cam-ic > .ts-icon"] = "A2 (H1): the camera row becomes TsOpenRow (AT-48)",
-            ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam__off > .ts-icon"] = "A1 (O5): Camera off uses the kit's empty state",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--no .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--yes .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
@@ -71,7 +70,7 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, (int count, string owner)> LookSwitches = new()
         {
             ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, "A2 (H1)"),
-            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (3, "A1 (O1)"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (2, "A1 (O1)"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (6, "A1 (O1)"),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (16, "A1 (O1)"),
             ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (1, "A10"),
@@ -384,7 +383,6 @@ namespace TileStories.Editor.Tests
             ["line Assets/Framework/Card/Runtime/Blocks/Play/Play.uss :: .card-collect__track"] = "A11: the collect block's track becomes a TsProgress",
             ["dot Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss :: .card-locator__dot"] = "A9: the locator's dot becomes a TsStatusDot",
             ["line Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss :: .nav-progress__bar"] = "A7: the navigation's progress becomes a TsProgress (its tinted pieces need the Fill's family tint, with the card navigation)",
-            ["dot Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss :: .card-icon__dot"] = "A7: the card icon's dot becomes a TsStatusDot",
             ["dot Assets/Framework/Services/Runtime/Ui/Components/Talk/Talk.uss :: .ts-vrec__dot"] = "K10: the recorder's dot becomes a TsStatusDot",
             ["line Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss :: .ts-time__track"] = "A13: the time control's track becomes a TsProgress",
         };

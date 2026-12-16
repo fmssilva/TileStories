@@ -125,13 +125,6 @@
 .md-video__caption { position: absolute; left: var(--ts-space-5); right: var(--ts-space-5); bottom: var(--ts-space-5); margin: 0; }
 .md-audio { align-items: center; justify-content: center; }
 .md-audio--effect { background-color: var(--ts-surface-2); }
-.md-audio__rings { width: var(--md-ring-3); height: var(--md-ring-3); align-items: center; justify-content: center; }
-.md-audio__ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-color: var(--ts-accent); border-radius: var(--ts-radius-round); }
-.md-audio__ring--1 { width: var(--md-ring-1); height: var(--md-ring-1); border-width: var(--md-ring-1-line); opacity: 0.85; }
-.md-audio__ring--2 { width: var(--md-ring-2); height: var(--md-ring-2); border-width: var(--md-ring-line); opacity: 0.5; }
-.md-audio__ring--3 { width: var(--md-ring-3); height: var(--md-ring-3); border-width: var(--md-ring-line); opacity: 0.25; }
-.md-audio__disc { width: var(--md-disc); height: var(--md-disc); border-radius: var(--ts-radius-round); border-width: var(--md-ring-1-line); border-color: var(--ts-on-accent); background-size: cover; background-color: var(--ts-surface); }
-.md-audio__disc--material { background-color: var(--ts-accent); }
 .md-audio__wave { position: absolute; bottom: var(--ts-space-2); width: var(--md-wave-w); height: var(--md-wave-h); align-self: center; color: var(--ts-accent-text); }
 .md-audio__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-audio__dots { position: absolute; bottom: var(--ts-space-3); align-self: center; }

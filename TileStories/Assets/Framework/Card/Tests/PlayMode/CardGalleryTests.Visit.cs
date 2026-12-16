@@ -20,51 +20,28 @@ namespace TileStories.Tests
     {
         // ---------------- practical_info + the card's icon set ----------------
 
-        // The parts of an icon that are drawn (shown and of real size)
-        private static int DrawnParts(VisualElement icon) =>
-            icon.Q(className: "card-icon__glyph").Children().Count(p => p.resolvedStyle.display == DisplayStyle.Flex && p.worldBound.width > 0f && p.worldBound.height > 0f);
-
-        // An icon the App tab draws (CardIcons.KitKeys, U-AT3a4): its TsIcon shown, with a drawing
+        // An icon the App tab draws (AT-177, every card icon): its TsIcon shown at a real size, with a drawing
         private static bool DrawnByKit(VisualElement icon) =>
-            icon.Q<TsIcon>("kit") is { } kit && kit.resolvedStyle.display == DisplayStyle.Flex && kit.worldBound.width > 0f && UiIcons.Of(kit.Key) != "";
+            CardIconKeys.GlyphOf(icon) is { } kit && kit.resolvedStyle.display == DisplayStyle.Flex && kit.worldBound.width > 0f && UiIcons.Of(kit.Key) != "";
 
-        // The colour an icon is drawn in: the kit line's colour, else its ring's line, else its first shown bar or dot
-        private static Color IconInk(VisualElement icon)
-        {
-            if (DrawnByKit(icon)) return icon.Q<TsIcon>("kit").resolvedStyle.color;
-            var shown = icon.Q(className: "card-icon__glyph").Children().Where(p => p.resolvedStyle.display == DisplayStyle.Flex).ToList();
-            var frame = shown.FirstOrDefault(p => p.ClassListContains("card-icon__frame"));
-            return frame != null ? frame.resolvedStyle.borderTopColor : shown[0].resolvedStyle.backgroundColor;
-        }
+        // The colour an icon is drawn in: its line's colour
+        private static Color IconInk(VisualElement icon) => CardIconKeys.GlyphOf(icon).resolvedStyle.color;
 
         [UnityTest]
         public IEnumerator PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut()
         {
             PracticalInfoBlockView info = null;
             yield return ShowBlock("practical_info_rows_long", v => info = (PracticalInfoBlockView)v);
-            CollectionAssert.AreEqual(BuiltInBlocks.PracticalInfoIcons.OrderBy(k => k), info.Rows.Select(r => CardIcons.KeyOf(r.Icon)).OrderBy(k => k), "every icon of the set once");
+            CollectionAssert.AreEqual(BuiltInBlocks.PracticalInfoIcons.OrderBy(k => k), info.Rows.Select(r => CardIconKeys.KeyOf(r.Icon)).OrderBy(k => k), "every icon of the set once");
             var drawings = new System.Collections.Generic.HashSet<string>();
             foreach (var row in info.Rows)
             {
-                var glyph = row.Icon.Q(className: "card-icon__glyph");
-                // - a kit key (the App tab's line icon) is one drawing of its own; the others are drawn from at least two parts
-                if (DrawnByKit(row.Icon))
-                {
-                    drawings.Add("kit:" + row.Icon.Q<TsIcon>("kit").Key);
-                    Assert.IsTrue(row.Icon.worldBound.Overlaps(row.Icon.Q<TsIcon>("kit").worldBound), CardIcons.KeyOf(row.Icon) + ": its line inside the icon");
-                    Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(IconInk(row.Icon), CardTestInput.EffectiveBackground(row.Icon)),
-                        UIAccessibility.MinRatioLargeTextOrUIComponent, CardIcons.KeyOf(row.Icon) + ": the icon reads on its badge (3:1, a UI component)");
-                    continue;
-                }
-                Assert.GreaterOrEqual(DrawnParts(row.Icon), 2, CardIcons.KeyOf(row.Icon) + ": drawn from at least two parts");
-                foreach (var part in glyph.Children())
-                    if (part.resolvedStyle.display == DisplayStyle.Flex)
-                        Assert.IsTrue(row.Icon.worldBound.Overlaps(part.worldBound), CardIcons.KeyOf(row.Icon) + ": its parts inside the icon");
-                // - a fingerprint of which parts show where: two keys must never draw the same picture
-                drawings.Add(string.Join("|", glyph.Children().Where(p => p.resolvedStyle.display == DisplayStyle.Flex)
-                    .Select(p => p.worldBound.x - glyph.worldBound.x + "," + (p.worldBound.y - glyph.worldBound.y) + "," + p.worldBound.width + "," + p.worldBound.height + "," + p.resolvedStyle.rotate.angle.value)));
+                // - every icon is the App tab's line icon, one drawing of its own: two keys must never draw the same picture
+                Assert.IsTrue(DrawnByKit(row.Icon), CardIconKeys.KeyOf(row.Icon) + ": drawn by the kit's TsIcon");
+                drawings.Add(CardIconKeys.GlyphOf(row.Icon).Key);
+                Assert.IsTrue(row.Icon.worldBound.Overlaps(CardIconKeys.GlyphOf(row.Icon).worldBound), CardIconKeys.KeyOf(row.Icon) + ": its line inside the icon");
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(IconInk(row.Icon), CardTestInput.EffectiveBackground(row.Icon)),
-                    UIAccessibility.MinRatioLargeTextOrUIComponent, CardIcons.KeyOf(row.Icon) + ": the icon reads on its badge (3:1, a UI component)");
+                    UIAccessibility.MinRatioLargeTextOrUIComponent, CardIconKeys.KeyOf(row.Icon) + ": the icon reads on its badge (3:1, a UI component)");
             }
             Assert.AreEqual(info.Rows.Count, drawings.Count, "six different pictures");
             for (int i = 1; i < info.Rows.Count; i++)
@@ -89,12 +66,9 @@ namespace TileStories.Tests
             yield return ShowBlock("actions_pill_row_short", v => actions = (ActionsBlockView)v);
             var icon = actions.Actions[0].Icon;
             Assert.IsTrue(icon.ClassListContains("card-icon"), "the card's one icon set");
-            Assert.AreEqual(CardIcons.ShowOnWall, CardIcons.KeyOf(icon));
-            var frame = icon.Q(className: "card-icon__frame");
-            var dot = icon.Q(className: "card-icon__dot");
-            Assert.AreEqual(2, DrawnParts(icon), "a ring and a dot");
-            Assert.AreEqual(frame.worldBound.center.x, dot.worldBound.center.x, 0.5f, "the dot in the ring's centre");
-            Assert.AreEqual(frame.worldBound.center.y, dot.worldBound.center.y, 0.5f);
+            Assert.AreEqual(CardIconKeys.ShowOnWall, CardIconKeys.KeyOf(icon));
+            Assert.IsTrue(DrawnByKit(icon), "the kit's target");
+            Assert.AreEqual("onWall", CardIconKeys.GlyphOf(icon).Key);
 
             yield return ShowBlock("actions_circles_short", v => actions = (ActionsBlockView)v);
             icon = actions.Actions[0].Icon;
@@ -105,7 +79,7 @@ namespace TileStories.Tests
 
             yield return ShowBlock("actions_sticky_cta_short", v => actions = (ActionsBlockView)v);
             var sticky = actions.Actions[0];
-            Assert.AreEqual(sticky.Label.resolvedStyle.color, sticky.Icon.Q(className: "card-icon__frame").resolvedStyle.borderTopColor, "on the accent button the icon wears the button's text colour");
+            Assert.AreEqual(sticky.Label.resolvedStyle.color, IconInk(sticky.Icon), "on the accent button the icon wears the button's text colour");
         }
 
         // ---------------- wall_locator (Tier 2 group B) ----------------

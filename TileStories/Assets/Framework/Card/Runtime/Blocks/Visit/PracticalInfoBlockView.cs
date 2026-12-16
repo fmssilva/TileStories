@@ -5,7 +5,7 @@ using TileStories.Data;
 namespace TileStories.Card
 {
     // The practical_info block (_3.1 Tier 1 group B): what a visitor needs to plan a visit. rows: one row per item -- an icon
-    // from the card's one USS-drawn set (CardIcons, the same the actions use), the label and the value -- split by hairlines.
+    // from the kit's line icons (CardIconKeys, the same the actions use), the label and the value -- split by hairlines.
     // A row with no icon keeps its words in line with the others (the icon's space stays); a row with no label is left out
     // (ItemIsComplete). Only classes here; Visit.uss draws it.
     public sealed class PracticalInfoBlockView : IBlockView
@@ -45,7 +45,7 @@ namespace TileStories.Card
                 // - only the practical keys: an action's icon (or a stale word) draws nothing, the words stay in line
                 string icon = read.ItemValue(item, BuiltInBlocks.PracticalInfoIconField);
                 bool drawn = System.Array.IndexOf(BuiltInBlocks.PracticalInfoIcons, icon) >= 0;
-                CardIcons.SetKey(row.Icon, drawn ? icon : null);
+                CardIconKeys.Set(row.Icon, drawn ? icon : null);
                 // - no icon: no empty badge either, but its space stays so every row's words start on one line
                 row.Icon.style.visibility = drawn ? Visibility.Visible : Visibility.Hidden;
                 row.Label.text = read.ItemText(item, BuiltInBlocks.PracticalInfoLabelField);
@@ -66,7 +66,7 @@ namespace TileStories.Card
         // One row: its icon beside the label and value
         private static Row NewRow()
         {
-            var row = new Row { Box = new VisualElement(), Icon = CardIcons.Create(), Label = new Label(), Value = new Label() };
+            var row = new Row { Box = new VisualElement(), Icon = CardIconKeys.Slot(), Label = new Label(), Value = new Label() };
             row.Box.AddToClassList("card-practical__row");
             row.Icon.AddToClassList("card-practical__icon");
             var words = new VisualElement();

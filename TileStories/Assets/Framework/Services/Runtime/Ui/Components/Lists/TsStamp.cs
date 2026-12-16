@@ -19,11 +19,11 @@ namespace TileStories.Services
         private const float SmallThumbs = 1f, LargeThumbs = 2f;
         private float _thumbPx;
 
-        private readonly TsIcon _glyph = new("spark") { name = "glyph" };
+        private readonly TsIcon _glyph = new("sparkles") { name = "glyph" };
         private readonly VisualElement _seal = new() { name = "seal", pickingMode = PickingMode.Ignore };
         private string _size = "m";
 
-        public TsStamp() : this(false, "spark") { }
+        public TsStamp() : this(false, "sparkles") { }
 
         public TsStamp(bool collected, string symbol, Texture2D picture = null, string size = "m")
         {

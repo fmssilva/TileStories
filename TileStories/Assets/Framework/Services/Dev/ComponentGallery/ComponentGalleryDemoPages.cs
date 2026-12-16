@@ -149,7 +149,7 @@ namespace TileStories.DevTools
         {
             var sub = new SubRowView { Alone = true, Shown = true, EdgeLook = ComponentGalleryStudy.Opt("subrow", "rule"), name = "demo-subrow" };
             foreach (var (words, icon) in new[] { ("Gallery", "image"), ("Then & now", "compare"), ("3D", "model3d"), ("360°", "compass") })
-                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "spark");
+                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;
             foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
             sub.ChosenDot = 1;
@@ -160,7 +160,7 @@ namespace TileStories.DevTools
         {
             var sub = new SubRowView { Alone = true, Shown = true, Head = true, name = "demo-filter-subrow" };
             foreach (var (words, icon) in new[] { ("All", "grid"), ("3D", "model3d"), ("360°", "compass"), ("Animations", "animate"), ("Then & now", "compare") })
-                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "spark");
+                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;
             sub.Kinds[3].Cta = true;
             foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) sub.AddPeriodKey(era);
@@ -194,7 +194,7 @@ namespace TileStories.DevTools
 
         internal static VisualElement NavBar(int chosen, int lit)
         {
-            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "sparkles", SelectedIcon = "sparkles", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
             foreach (var (words, icon, family) in Groups)
             {
                 string token = "--ts-family-" + family;

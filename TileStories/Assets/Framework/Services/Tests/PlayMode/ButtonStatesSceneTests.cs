@@ -94,12 +94,12 @@ namespace TileStories.Tests
                 row.Add(l.Media[k]);
             }
             root.Add(row);
-            l.Guide = new TsButton("Guide", "tonal", "s") { Icon = "spark", Role = "guide", Selected = true };
-            l.GuideCta = new TsButton("Guide", "tonal", "s") { Icon = "spark", Role = "guide", Cta = true };
+            l.Guide = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Selected = true };
+            l.GuideCta = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Cta = true };
             root.Add(l.Guide);
             root.Add(l.GuideCta);
             l.SubRow = new SubRowView();
-            l.SubRow.AddButton("Guide", "spark", "guide");
+            l.SubRow.AddButton("Guide", "sparkles", "guide");
             l.SubRow.AddButton("Media", "image", "media");
             l.SubRow.Open = 1;
             root.Add(l.SubRow);

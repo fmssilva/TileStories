@@ -219,7 +219,7 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp");
             var info = Sheet.Stack.BoundViews.OfType<PracticalInfoBlockView>().Single();
-            CollectionAssert.AreEqual(new[] { "time", "ticket", "access", "location", "light", "info" }, info.Rows.Select(r => CardIcons.KeyOf(r.Icon)));
+            CollectionAssert.AreEqual(new[] { "time", "ticket", "access", "location", "light", "info" }, info.Rows.Select(r => CardIconKeys.KeyOf(r.Icon)));
             CollectionAssert.AreEqual(new[] { "Open", "Tickets", "Getting in", "Where", "Best light", "Good to know" }, info.Rows.Select(r => r.Label.text));
             Sheet.Stack.Scroll.ScrollTo(info.Root);
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);

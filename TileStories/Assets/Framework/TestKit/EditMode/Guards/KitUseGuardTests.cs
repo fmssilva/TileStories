@@ -68,6 +68,13 @@ namespace TileStories.Editor.Tests
         [TestCase("G-H", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.AddToClassList(\"md-x__head\");")]
         [TestCase("G-H", "Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanel.cs", "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"chev\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = CardIcons.Create();")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"down\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var s = \"\u2726\";")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "char c = '\u2192';")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "_kindIcon.style.backgroundImage = new StyleBackground(s);")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"nosuchdrawing\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var b = new TsIconButton(\"nosuchdrawing\", \"glass\", \"s\");")]
         [TestCase("G-T", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "private const float Gap = 6f;")]
         public void OnePlantedLine_TurnsItsGuardRed(string guard, string path, string line)
         {
@@ -85,6 +92,12 @@ namespace TileStories.Editor.Tests
         [TestCase("G-H", KitUseGuardSpec.TopBarOwner, "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-H", "Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs", "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"close\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var k = CardIconKeys.Glyph(\"star\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var s = \"Tap \u2726 for help\";")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var s = \"Loading\u2026\";")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "_photo.style.backgroundImage = new StyleBackground(s);")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon { Sprite = art };")]
+        [TestCase("G-I", "Assets/Framework/Services/Runtime/Ui/Components/Icons/UiIcons.cs", "var s = \"\u2726\";")]
         [TestCase("G-T", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "private const float Gap = 6f;")]
         public void AnAllowedLine_LeavesItsGuardGreen(string guard, string path, string line)
         {
@@ -116,6 +129,33 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.TypeLines(path, text) + expected, KitUseGuardSpec.TypeLines(path, text + "\n" + rule + "\n"), rule);
             Assert.AreEqual(0, KitUseGuardSpec.TypeLines(KitUseGuardSpec.TypeOwner, rule), "Type.uss owns type");
         }
+
+        // G-I, sheet side (K8, AT-185): an icon is a TsIcon (its art, TsIcon Sprite); no sheet paints a picture under an icon or glyph selector
+        [Test, Category("Core")]
+        public void NoSheet_PaintsAnIcon_AsAPicture()
+        {
+            var bad = new List<string>();
+            int read = 0;
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (p.Contains("/Generated") || p.Contains("/Tests/")) continue;
+                    read++;
+                    int n = KitUseGuardSpec.IconPictureLines(p, File.ReadAllText(p));
+                    if (n > 0) bad.Add(p + " = " + n);
+                }
+            Assert.Greater(read, 50, "precondition: the sheets were read");
+            Assert.IsEmpty(bad, "an icon's picture is TsIcon's (Sprite for author art, D-10):\n" + string.Join("\n", bad));
+        }
+
+        [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__icon { background-image: url('x.png'); }", 1)]
+        [TestCase("Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss", ".minimap-glyph { width: 4px; background-image: resource('x'); }", 1)]
+        [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__photo { background-image: url('x.png'); }", 0)]
+        [TestCase("Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss", ".ts-ontap__icon { -unity-background-image-tint-color: red; }", 0)]
+        [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Icons/Icons.uss", ".ts-icon { background-image: url('x.png'); }", 0)]
+        public void APlantedIconPicture_IsCounted(string path, string rule, int expected) =>
+            Assert.AreEqual(expected, KitUseGuardSpec.IconPictureLines(path, rule), rule);
 
         // G-T, sheet side (U-CL K5): a mark's size or colour (a dot, a pill, a badge, a progress or a segment) is a theme token; a sheet
         // defines none of its own. Today's lines are a ratchet, each with its round

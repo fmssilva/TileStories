@@ -52,7 +52,7 @@ namespace TileStories.Media
         public AudioPiece Audio { get; private set; }
         public AnimationOverlay Animation { get; private set; }
         public ItemPlayback Playback { get; private set; }
-        public TsSegmentBar TimeBar { get; private set; }
+        public TsProgress TimeBar { get; private set; }
         public Dictionary<string, VisualElement> Keys { get; private set; } = new();
         public bool WordsOn { get; private set; } = true;
         public IReadOnlyList<MediaRecord> Animations => _animations;
@@ -287,7 +287,7 @@ namespace TileStories.Media
                 Stage.Add(Audio.Root);
                 if (Audio.LoopClip != "" && _videoOwner != null) _videoOwner.PlayLoop(_loop = new VideoTrack(ItemPlayback.PoiOf(Record), Audio.LoopClip, "", true));
             }
-            TimeBar = new TsSegmentBar { name = "time-bar" };
+            TimeBar = new TsProgress("time", 0f) { name = "time-bar" };
             TimeBar.AddToClassList(Block + "__timebar");
             Plate.Insert(Plate.IndexOf(Commands), TimeBar);
             TimeBar.Resized += _ => ShowTime();
@@ -339,7 +339,7 @@ namespace TileStories.Media
             var chapters = ItemPlayback.ChaptersOf(Record, length);
             _segments = SegmentBarRule.Layout(chapters, length, TimeBar.Width, 3f, now);
             bool names = SegmentBarRule.NamesFit(_segments, TimeBar.Measure);
-            TimeBar.Show(_segments.Select(g => new TsSegmentBar.Span(g.X, g.Width, g.Current, g.Fill, g.Caption)).ToList(), names);
+            TimeBar.Show(_segments.Select(g => new TsProgress.Span(g.X, g.Width, g.Current, g.Fill, g.Caption)).ToList(), names);
             TimeBar.ShowKnob(TimeBar.Width > 0f && length > 0f ? SegmentBarRule.XAt(_segments, now) : -1f);
             bool touched = !names && _touchedName != "" && Time.realtimeSinceStartup - _touchedAt < SegmentBarRule.NameSeconds;
             TimeBar.ShowTouched(touched ? _touchedName : "", _touchedX);

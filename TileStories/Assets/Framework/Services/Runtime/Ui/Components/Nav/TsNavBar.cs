@@ -92,20 +92,6 @@ namespace TileStories.Services
             }
         }
 
-        public interface IIcons
-        {
-            VisualElement Create();
-            void Set(VisualElement icon, string key);
-            void Tint(VisualElement icon, Color colour);
-        }
-
-        private sealed class KitIcons : IIcons
-        {
-            public VisualElement Create() => new TsIcon();
-            public void Set(VisualElement icon, string key) => ((TsIcon)icon).Key = key;
-            public void Tint(VisualElement icon, Color colour) => icon.style.color = colour;
-        }
-
         private static readonly CustomStyleProperty<float> HeightToken = new("--ts-navbar-height");
         private static readonly CustomStyleProperty<float> CompactHeightToken = new("--ts-navbar-height-compact");
         private static readonly CustomStyleProperty<float> InsetToken = new("--ts-navbar-inset");
@@ -122,16 +108,12 @@ namespace TileStories.Services
         private const float EdgeStep = 2f;
         private readonly List<Item> _items = new();
         private readonly List<ItemLook> _looks = new();
-        private readonly IIcons _icons;
         private IVisualElementScheduledItem _slide;
         private bool _sliding;
         private float _slideFrom, _slideStart;
 
-        public TsNavBar() : this(null) { }
-
-        public TsNavBar(IIcons icons)
+        public TsNavBar()
         {
-            _icons = icons ?? new KitIcons();
             name = "nav-bar";
             pickingMode = PickingMode.Ignore;
             AddToClassList(Block);
@@ -159,7 +141,7 @@ namespace TileStories.Services
             DiscFrame = TsParts.Frame();
             Disc.Add(DiscFrame);
             Disc.AddManipulator(new Clickable(() => Tapped?.Invoke(ChosenIndex)));
-            DiscIcon = _icons.Create();
+            DiscIcon = new TsIcon();
             DiscIcon.AddToClassList(Block + "__disc-icon");
             Disc.Add(DiscIcon);
             Add(Disc);
@@ -168,7 +150,7 @@ namespace TileStories.Services
             HiFace = Part("hi-face", PickingMode.Ignore);
             HiFace.Add(TsParts.Frame());
             HiFace.Add(new TsVolume { name = "volume" });
-            HiIcon = _icons.Create();
+            HiIcon = new TsIcon();
             HiIcon.AddToClassList(Block + "__disc-icon");
             HiFace.Add(HiIcon);
             Hi.Add(HiFace);
@@ -284,13 +266,13 @@ namespace TileStories.Services
                 item.Label.Weight = chosen ? "bold" : "role";
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
-                _icons.Set(item.Icon, key);
+                ((TsIcon)item.Icon).Key = key;
                 item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
                 item.Icon.style.opacity = chosen && disc || i == HighlightIndex ? 0f : 1f;
                 item.Label.style.display = NavBarLookRule.ShowsWords(Shown.Labels, hasIcon, chosen) ? DisplayStyle.Flex : DisplayStyle.None;
             }
-            if (index >= 0 && index < _looks.Count) _icons.Set(DiscIcon, _looks[index].SelectedIcon);
-            if (HighlightIndex >= 0) _icons.Set(HiIcon, _looks[HighlightIndex].Icon);
+            if (index >= 0 && index < _looks.Count) ((TsIcon)DiscIcon).Key = _looks[index].SelectedIcon;
+            if (HighlightIndex >= 0) ((TsIcon)HiIcon).Key = _looks[HighlightIndex].Icon;
             Paint();
             Place(!first);
         }
@@ -298,7 +280,7 @@ namespace TileStories.Services
         private Item NewItem(int index)
         {
             var button = new TsPressable(ItemClass, () => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
-            var icon = _icons.Create();
+            var icon = new TsIcon();
             icon.AddToClassList(Block + "__icon");
             button.Add(icon);
             var label = new TsText("", "tab") { UnityBox = true, pickingMode = PickingMode.Ignore };
@@ -365,7 +347,7 @@ namespace TileStories.Services
                 bool chosen = i == ChosenIndex, hi = i == HighlightIndex && !chosen;
                 var item = _looks[i];
                 Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
-                _icons.Tint(_items[i].Icon, chosen ? chosenColour : icon);
+                _items[i].Icon.style.color = chosen ? chosenColour : icon;
                 _items[i].Label.style.color = overImage ? white
                     : Colour(NavBarLookRule.LabelToken(chosen, hi, item.IconToken, item.ChosenToken, item.ChosenWordsToken));
                 _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi)
@@ -377,7 +359,7 @@ namespace TileStories.Services
             DiscFrame.FaceOverride = playful ? chosenColour : null;
             Blur.SoftColour = chosenColour;
             Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
-            _icons.Tint(DiscIcon, discInk);
+            DiscIcon.style.color = discInk;
             // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face in its group colour (AT-92)
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
             // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen); a look whose face is too light for that gold
@@ -389,7 +371,7 @@ namespace TileStories.Services
             HiFace.style.backgroundColor = hiFace != null && !playful ? Colour(hiFace) : new StyleColor(StyleKeyword.Null);
             var hiFrame = HiFace.Q<TsRoughFrame>();
             if (hiFrame != null) hiFrame.FaceOverride = hiFace != null && playful ? Colour(hiFace) : null;
-            _icons.Tint(HiIcon, HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold);
+            HiIcon.style.color = HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold;
             var wash = chosenColour;
             wash.a = overImage ? 0.2f : 0.12f;
             Pill.style.backgroundColor = wash;

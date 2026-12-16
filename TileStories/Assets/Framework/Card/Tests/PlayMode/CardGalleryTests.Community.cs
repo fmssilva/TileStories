@@ -91,7 +91,7 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { true, true, true, true, false }, feedback.Votes.Select(v => v.Glyph.Filled).ToList(),
                 "the stars up to the vote are filled: a property of the drawn star");
             // - a real render, in BOTH modes (_3.3 P4.4b): the centre of a filled star is the star's colour, the centre of an outlined one is
-            //   the card behind it -- read at the star's own centre (CardIcons.StarCentre), one pixel; both marks >= 3:1 on that ground
+            //   the card behind it -- read at the star's own centre (the kit star's centre), one pixel; both marks >= 3:1 on that ground
             var on = feedback.Votes[0].Glyph;
             var off = feedback.Votes[4].Glyph;
             try

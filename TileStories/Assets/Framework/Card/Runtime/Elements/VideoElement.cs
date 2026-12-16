@@ -51,7 +51,7 @@ namespace TileStories.Card
             PlayDisc = new VisualElement { name = "ts-el-video-play", pickingMode = PickingMode.Ignore };
             PlayDisc.AddToClassList("card-video__overlay");
             PlayDisc.AddToClassList("ts-el-video__play");
-            var glyph = CardIcons.CreateVector(CardIcons.Shape.Play);
+            var glyph = CardIconKeys.Glyph("play");
             glyph.Filled = true;
             glyph.pickingMode = PickingMode.Ignore;
             glyph.AddToClassList("card-video__overlay-glyph");

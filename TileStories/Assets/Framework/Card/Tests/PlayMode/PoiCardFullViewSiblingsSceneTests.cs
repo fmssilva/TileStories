@@ -274,7 +274,7 @@ namespace TileStories.Tests
             try
             {
                 foreach (bool current in new[] { false, true })
-                    foreach (string key in CardIcons.All)
+                    foreach (string key in CardIconKeys.All)
                     {
                         var cell = new VisualElement();
                         cell.style.width = 54f;
@@ -285,8 +285,8 @@ namespace TileStories.Tests
                         chip.AddToClassList(TakeoverView.IconChipClass);
                         if (current) chip.AddToClassList(TakeoverView.CurrentChipClass);
                         chip.style.width = chip.style.height = 46f;
-                        var icon = CardIcons.Create();
-                        CardIcons.SetKey(icon, key);
+                        var icon = CardIconKeys.Slot();
+                        CardIconKeys.Set(icon, key);
                         icon.style.scale = new Scale(new Vector3(1.6f, 1.6f, 1f));
                         chip.Add(icon);
                         var label = new Label(key) { pickingMode = PickingMode.Ignore };
@@ -329,7 +329,7 @@ namespace TileStories.Tests
                     var chip = Takeover.Chips[i];
                     Assert.IsTrue(Sheet.Stack.TryGetEntryOfBlock(siblingKeys[i], out var entry), "precondition: the sibling is on the card");
                     BlockRegistry.Shared.TryGet(entry.Instance.kind, out var kind);
-                    Assert.AreEqual(kind.IconKey, CardIcons.KeyOf(Takeover.ChipIcon(i)), language + ": chip " + i + " wears its kind's icon");
+                    Assert.AreEqual(kind.IconKey, CardIconKeys.KeyOf(Takeover.ChipIcon(i)), language + ": chip " + i + " wears its kind's icon");
                     Assert.AreEqual(Nav.RowOf(siblingKeys[i]).Words, chip.tooltip, language + ": chip " + i + " is named by its block's words");
                     Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(chip.worldBound.width, chip.worldBound.height + 2f * ((TsChip)chip).Slop),
                         language + ": chip " + i + " is a whole touch target (" + chip.worldBound.size + ")");

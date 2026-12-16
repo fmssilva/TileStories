@@ -65,7 +65,7 @@ namespace TileStories.Card
             Mosaic.AddToClassList(Block + "__mosaic");
             Explore = new TsListRow("") { name = "explore" };
             Explore.AddToClassList(Block + "__explore");
-            Explore.Trailing = new TsIcon("chev");
+            Explore.Trailing = TsChevron.Glyph(TsChevron.Right);
             Explore.Tapped += OpenGallery;
             Root.RegisterCallback<PointerDownEvent>(e => _pressOnBlock = OnBlockNotATile(e.target as VisualElement), TrickleDown.TrickleDown);
             Root.RegisterCallback<ClickEvent>(BlockTapped);

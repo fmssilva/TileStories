@@ -152,7 +152,7 @@ namespace TileStories.DevTools
             scroll.Add(Section("Chips",
                 new TsText("Chip", "title"),
                 Row(family, history, art),
-                Row(new TsChip("Who built it?", "suggestion"), new TsChip("Tell me more", "suggestion") { Icon = "spark" }),
+                Row(new TsChip("Who built it?", "suggestion"), new TsChip("Tell me more", "suggestion") { Icon = "sparkles" }),
                 Row(new TsChip("Speed", "suggestion") { Value = "1x" }, Labeled("Pressed", new TsChip("Story", "filter", true) { ShowPressed = true }))));
 
             var on = new TsSwitch(true);
@@ -211,7 +211,7 @@ namespace TileStories.DevTools
             list.AddOption("Fun", "Short stories, games and a playful guide", "people");
             list.Select(0);
             var grid = new TsChoice("grid");
-            grid.AddOption("Premium", "Calm and elegant", "spark");
+            grid.AddOption("Premium", "Calm and elegant", "sparkles");
             grid.AddOption("Playful", "Hand-drawn and fun", "sparkles");
             grid.Select(1);
             scroll.Add(Section("Choices", list, grid));
@@ -419,7 +419,7 @@ namespace TileStories.DevTools
             var col = new List<VisualElement>();
             for (int chosen = -1; chosen < BarGroups.Length; chosen++)
             {
-                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "sparkles", SelectedIcon = "sparkles", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
                 foreach (var (words, icon, family) in BarGroups)
                 {
                     string token = "--ts-family-" + family;
@@ -430,7 +430,7 @@ namespace TileStories.DevTools
             foreach (int chosen in new[] { -1, 0 })
             {
                 var items = new List<TsNavBar.ItemLook>();
-                foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "spark"), ("You", "user") })
+                foreach (var (words, icon) in new[] { ("Explore", "list"), ("Guide", "sparkles"), ("You", "user") })
                     items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"), ChosenToken = NavBarLookRule.MainChosen, DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen) });
                 col.Add(Bar(items, chosen, 1, "cg-globals-main-" + (chosen < 0 ? "rest" : "explore")));
             }
@@ -663,11 +663,11 @@ namespace TileStories.DevTools
             }
             var buttons = Row();
             for (int k = 0; k < 4; k++)
-                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = "spark", Role = "guide", Cta = k % 2 == 1, Selected = k >= 2 });
+                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Cta = k % 2 == 1, Selected = k >= 2 });
             var onTap = Picture(backdrop);
             onTap.style.height = StyleKeyword.Auto;
             var panel = new TsPanel("glass");
-            panel.Add(Row(new TsIconButton("spark", "glass") { Role = "guide", Label = "Guide", Cta = true },
+            panel.Add(Row(new TsIconButton("sparkles", "glass") { Role = "guide", Label = "Guide", Cta = true },
                 new TsIconButton("info", "glass") { Role = "story", Label = "About" },
                 new TsIconButton("image", "glass") { Role = "media", Label = "Media", Strong = true },
                 new TsIconButton("heart", "glass") { Role = "save", Label = "Save" }));
@@ -675,7 +675,7 @@ namespace TileStories.DevTools
             page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",
                 new TsText("Icon button: Normal, CTA, Selected, CTA + Selected", "caption"), IconRow("image", "media", "Media"),
-                new TsText("Icon button, the Guide", "caption"), IconRow("spark", "guide", "Guide"),
+                new TsText("Icon button, the Guide", "caption"), IconRow("sparkles", "guide", "Guide"),
                 new TsText("Button, the Guide", "caption"), buttons,
                 new TsText("In place: On tap's row (Guide lit, Media open)", "caption"), onTap,
                 new TsText("Bar: Explore chosen, the ✦ lit", "caption"), MainBar(0, 1),
@@ -1028,7 +1028,7 @@ namespace TileStories.DevTools
         private static SubRowView SubRow(int open, string lines)
         {
             var row = new SubRowView { Lines = lines };
-            row.AddButton("Guide", "spark", "guide");
+            row.AddButton("Guide", "sparkles", "guide");
             row.AddButton("About", "info", "story");
             row.AddButton("Media", "image", "media");
             row.AddButton("Save", "heart", "save");

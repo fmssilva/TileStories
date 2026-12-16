@@ -18,12 +18,12 @@ namespace TileStories.Card
         public VisualElement Tile { get; }
         public VisualElement Stamp { get; }
         // The star inside the stamp: outlined = not collected, filled = collected
-        public CardIcons.VectorGlyph StampStar { get; }
+        public TsIcon StampStar { get; }
         public Label Series { get; }
         public Label ItemName { get; }
         public Button Add { get; }
         public Label AddLabel { get; }
-        public CardIcons.VectorGlyph AddMark { get; }
+        public TsIcon AddMark { get; }
         public Label Progress { get; }
         public VisualElement ProgressTrack { get; }
         public VisualElement ProgressFill { get; }
@@ -56,7 +56,7 @@ namespace TileStories.Card
             Tile.AddToClassList("card-collect__tile");
             Stamp = new VisualElement { pickingMode = PickingMode.Ignore };
             Stamp.AddToClassList("card-collect__stamp");
-            StampStar = CardIcons.CreateVector(CardIcons.Shape.Star);
+            StampStar = CardIconKeys.Glyph("star");
             StampStar.AddToClassList("card-collect__star");
             Stamp.Add(StampStar);
             var words = new VisualElement();
@@ -74,7 +74,7 @@ namespace TileStories.Card
             Add.AddToClassList("card-collect__add");
             Add.AddToClassList("card-pill");
             Add.AddToClassList("card-tap");
-            AddMark = CardIcons.CreateVector(CardIcons.Shape.Tick);
+            AddMark = CardIconKeys.Glyph("check");
             AddMark.AddToClassList("card-collect__add-mark");
             AddLabel = new Label { pickingMode = PickingMode.Ignore };
             AddLabel.AddToClassList("card-collect__add-label");

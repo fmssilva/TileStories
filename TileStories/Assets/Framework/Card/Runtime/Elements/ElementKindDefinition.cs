@@ -21,7 +21,7 @@ namespace TileStories.Card
         public string DisplayName;
         // The Editor (i) text: framework-authored, app-agnostic
         public string Help;
-        // A CardIcons key: the element table's and the "+ Add element" menu's icon
+        // A CardIconKeys key: the element table's and the "+ Add element" menu's icon
         public string IconKey;
         public ElementCategory Category;
         // The content sub-fields, as an Items row's (never Items or Elements: rows cannot nest). Null = none (a divider)

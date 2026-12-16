@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         // D.app.onTap's three lists, as the Lab ships them
         public static List<ItemRef> Buttons() => new List<ItemRef>
         {
-            new ItemRef("card", "lines", "tap_story"), new ItemRef("guide", "spark", "tap_guide"),
+            new ItemRef("card", "lines", "tap_story"), new ItemRef("guide", "sparkles", "tap_guide"),
             new ItemRef("save", "heart", "tap_save"), new ItemRef("media", "image", "tap_media"),
         };
 
@@ -45,7 +45,7 @@ namespace TileStories.Editor.Tests
             var place = new[] { ActionScope.Place };
             r.Register(new ActionDef("card", "Open the card", "lines", "tap_story", Log("card")));
             r.Register(new ActionDef("tour", "Start a tour here", "tour", "tap_guide", Log("tour")));
-            r.Register(new ActionDef("guide", "The guide on this place (its tour, else Ask)", "spark", "tap_guide", Log("guide")));
+            r.Register(new ActionDef("guide", "The guide on this place (its tour, else Ask)", "sparkles", "tap_guide", Log("guide")));
             r.Register(new ActionDef("ask", "Ask the guide", "chat", "tap_guide", Log("ask")));
             r.Register(new ActionDef("save", "Save to My list", "heart", "tap_save", Log("save"), stays: true));
             r.Register(mediaSlot != null ? mediaSlot(r) : new ActionDef("media", "The place's media (one: its own button; several: Media and its chooser)", "image", "tap_media",

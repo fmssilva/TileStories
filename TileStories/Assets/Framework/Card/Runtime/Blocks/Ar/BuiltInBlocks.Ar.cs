@@ -19,7 +19,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition ShowOnWall = new()
         {
             Key = ShowOnWallKind,
-            IconKey = CardIcons.ShowOnWall,
+            IconKey = CardIconKeys.ShowOnWall,
             Family = BuiltInFamilies.Ar,
             Format = CardOptions.FormatModel,
             // - the button lowers the card to the wall's camera view: nothing to see without the camera
@@ -54,7 +54,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition PlaceInAr = new()
         {
             Key = PlaceInArKind,
-            IconKey = CardIcons.Cube,
+            IconKey = CardIconKeys.Cube,
             Family = BuiltInFamilies.Ar,
             Format = CardOptions.FormatModel,
             // - the model stands in the room through the camera

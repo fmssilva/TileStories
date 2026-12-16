@@ -381,5 +381,31 @@ namespace TileStories.Tests
             }
             _suffix = "";
         }
+
+        // U-CL K8: an audio item with no picture (md-04: the Effect's disc and rings), 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K8Audio()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                foreach (var pair in new[] { "premium_light", "premium_dark", "playful_light", "playful_dark" })
+                {
+                    var parts = pair.Split('_');
+                    Look(parts[0], parts[1]);
+                    for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
+                    var records = Records();
+                    records.Add(Picture("m_k8_voice", "audio/guide_castle_en.mp3", "Guided tour of the castle", "", MediaRecordKinds.Audio));
+                    Media.UseRecords(records);
+                    Media.Open(Set(records), "m_k8_voice", new MediaOrigin("poi:" + Place));
+                    yield return Frames(10);
+                    yield return Print("k8_audio_" + pair);
+                    Media.Close();
+                    AppScreens.Router?.ClosePath();
+                    yield return Frames(2);
+                }
+                Look("premium", "light");
+            }
+        }
     }
 }

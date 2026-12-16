@@ -100,7 +100,7 @@ namespace TileStories.Editor.Tests
         {
             BlockKindDefinition Kind(params string[] needs) => new()
             {
-                Key = "needs_probe", Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIcons.Info, DisplayName = "Probe",
+                Key = "needs_probe", Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIconKeys.Info, DisplayName = "Probe",
                 Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline }, Needs = needs,
             };
             string problem = BlockRegistry.Validate(Kind("wifi"));

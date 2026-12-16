@@ -47,15 +47,7 @@
 .cam-view__c--bl { left: var(--ts-space-2); bottom: var(--ts-space-2); border-left-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
 .cam-view__c--br { right: var(--ts-space-2); bottom: var(--ts-space-2); border-right-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
 
-/* refused: the camera-off mark on a rounded disc of the page's ground */
-.cam__off {
-    align-items: center; justify-content: center; padding: var(--ts-space-3);
-    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-line); color: var(--ts-ink);
-    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
-}
-.ts-style-balloons .cam__off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
-.cam__off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); -unity-background-image-tint-color: var(--ts-ink); }
+/* refused: the camera-off mark is the kit's (TsIllustration camera-off, AT-184); the page places it */
 /* the off page's words sit a little lower: the disc on the band's edge, the title under it (the Lab's figure page) */
 .cam.cam--off .entry-page__fig { padding-top: var(--ts-entry-figure); }
 /* the page's title and line: the words page's sizes (Hello's greeting is larger) */

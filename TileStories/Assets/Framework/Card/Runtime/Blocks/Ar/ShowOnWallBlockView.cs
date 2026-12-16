@@ -43,8 +43,8 @@ namespace TileStories.Card
             Button.AddToClassList("card-show-on-wall__button");
             Button.AddToClassList("card-pill");
             Button.AddToClassList("card-tap");
-            Icon = CardIcons.Create();
-            CardIcons.SetKey(Icon, CardIcons.ShowOnWall);
+            Icon = CardIconKeys.Slot();
+            CardIconKeys.Set(Icon, CardIconKeys.ShowOnWall);
             Icon.AddToClassList("card-show-on-wall__icon");
             ButtonLabel = new Label { pickingMode = PickingMode.Ignore };
             ButtonLabel.AddToClassList("card-show-on-wall__label");

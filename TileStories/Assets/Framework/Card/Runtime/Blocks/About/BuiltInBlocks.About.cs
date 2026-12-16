@@ -126,7 +126,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Header = new()
         {
             Key = HeaderKind,
-            IconKey = CardIcons.Info,
+            IconKey = CardIconKeys.Info,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindHeader,
@@ -292,7 +292,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Status = new()
         {
             Key = StatusKind,
-            IconKey = CardIcons.ShowOnWall,
+            IconKey = CardIconKeys.ShowOnWall,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatLook,
             LabelKey = CardStrings.Keys.KindStatus,
@@ -320,7 +320,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition QuickFacts = new()
         {
             Key = QuickFactsKind,
-            IconKey = CardIcons.Info,
+            IconKey = CardIconKeys.Info,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindQuickFacts,
@@ -372,7 +372,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition FunFact = new()
         {
             Key = FunFactKind,
-            IconKey = CardIcons.Light,
+            IconKey = CardIconKeys.Light,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindFunFact,
@@ -415,7 +415,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition PullQuote = new()
         {
             Key = PullQuoteKind,
-            IconKey = CardIcons.Chat,
+            IconKey = CardIconKeys.Chat,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindPullQuote,
@@ -450,7 +450,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition ProcessSteps = new()
         {
             Key = ProcessStepsKind,
-            IconKey = CardIcons.Time,
+            IconKey = CardIconKeys.Time,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindProcessSteps,
@@ -480,7 +480,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Swatches = new()
         {
             Key = SwatchesKind,
-            IconKey = CardIcons.Grid,
+            IconKey = CardIconKeys.Grid,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatLook,
             LabelKey = CardStrings.Keys.KindSwatches,
@@ -522,7 +522,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Actions = new()
         {
             Key = ActionsKind,
-            IconKey = CardIcons.Ticket,
+            IconKey = CardIconKeys.Ticket,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatInteract,
             LabelKey = CardStrings.Keys.KindActions,
@@ -579,7 +579,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Story = new()
         {
             Key = StoryKind,
-            IconKey = CardIcons.Book,
+            IconKey = CardIconKeys.Book,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindStory,
@@ -607,7 +607,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition RichText = new()
         {
             Key = RichTextKind,
-            IconKey = CardIcons.Sources,
+            IconKey = CardIconKeys.Sources,
             Family = BuiltInFamilies.About,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindRichText,

@@ -120,7 +120,7 @@ namespace TileStories.Editor.Tests
             Key = "picture",
             Family = "media",
             Format = CardOptions.FormatLook,
-            IconKey = CardIcons.Info,
+            IconKey = CardIconKeys.Info,
             DisplayName = "Picture",
             Variants = new[] { "plain" },
             DefaultVariant = "plain",
@@ -222,7 +222,7 @@ namespace TileStories.Editor.Tests
             var words = new BlockFieldDefinition { Key = "words", Type = BlockFieldType.LocalizedText, PerLanguage = true };
             var text = new BlockKindDefinition
             {
-                Key = "bad", Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIcons.Light, Variants = new[] { "plain" },
+                Key = "bad", Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIconKeys.Light, Variants = new[] { "plain" },
                 DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline }, Fields = new[] { words },
             };
             StringAssert.Contains("only an Asset field", BlockRegistry.Validate(text));

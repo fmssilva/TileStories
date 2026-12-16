@@ -73,7 +73,7 @@ namespace TileStories.Card
                 segment.Label.text = string.IsNullOrEmpty(words) ? section.Key : words;
                 segment.Button.tooltip = segment.Label.text;
                 bool hasIcon = section.IconKey != null;
-                CardIcons.SetKey(segment.Icon, section.IconKey);
+                CardIconKeys.Set(segment.Icon, section.IconKey);
                 segment.Icon.style.display = hasIcon ? DisplayStyle.Flex : DisplayStyle.None;
                 segment.Label.style.display = hasIcon ? DisplayStyle.None : DisplayStyle.Flex;
                 _tint.Icon(segment.Icon, section.ColorToken);
@@ -102,7 +102,7 @@ namespace TileStories.Card
         {
             var button = new Button(() => _nav?.JumpTo(index, BuiltInNavElements.ProgressMap)) { name = "nav-progress-segment-" + index };
             button.AddToClassList("nav-progress__segment");
-            var icon = CardIcons.Create();
+            var icon = CardIconKeys.Slot();
             icon.AddToClassList("nav-progress__icon");
             var label = new Label { pickingMode = PickingMode.Ignore };
             label.AddToClassList("nav-progress__label");

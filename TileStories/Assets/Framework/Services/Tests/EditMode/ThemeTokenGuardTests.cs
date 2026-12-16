@@ -165,7 +165,7 @@ namespace TileStories.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (105, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = (38, "A5 (--md-* deleted)"),
+            ["Assets/Framework/Media/Runtime/Page/MediaPageTokens.uss"] = (32, "A5 (--md-* deleted)"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };

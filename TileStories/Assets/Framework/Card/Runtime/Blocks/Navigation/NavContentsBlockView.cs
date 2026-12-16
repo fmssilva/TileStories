@@ -32,7 +32,7 @@ namespace TileStories.Card
         {
             public readonly Button Button;
             public readonly VisualElement Marker;
-            public readonly CardIcons.VectorGlyph Tick;
+            public readonly TsIcon Tick;
             public readonly Label Heading;
             public readonly Label Minutes;
             public string BlockKey { get; internal set; }
@@ -40,7 +40,7 @@ namespace TileStories.Card
             public string SectionKey { get; internal set; }
             public bool IsRead => Button.ClassListContains(ReadClass);
 
-            internal Row(Button button, VisualElement marker, CardIcons.VectorGlyph tick, Label heading, Label minutes)
+            internal Row(Button button, VisualElement marker, TsIcon tick, Label heading, Label minutes)
             {
                 Button = button;
                 Marker = marker;
@@ -158,7 +158,7 @@ namespace TileStories.Card
                 title.SectionKey = section.Key;
                 title.Words.text = Words(section.LabelKey, section.Key);
                 // - a format section has no icon: its words say it alone (NavLabelRule)
-                CardIcons.SetKey(title.Icon, section.IconKey);
+                CardIconKeys.Set(title.Icon, section.IconKey);
                 title.Icon.style.display = section.IconKey != null && !SectionsFirst ? DisplayStyle.Flex : DisplayStyle.None;
                 title.Words.style.display = SectionsFirst ? DisplayStyle.None : DisplayStyle.Flex;
                 title.Header.Root.style.display = SectionsFirst ? DisplayStyle.Flex : DisplayStyle.None;
@@ -270,7 +270,7 @@ namespace TileStories.Card
             button.AddToClassList("nav-contents__row");
             var marker = new VisualElement { pickingMode = PickingMode.Ignore };
             marker.AddToClassList("nav-contents__marker");
-            var tick = CardIcons.CreateVector(CardIcons.Shape.Tick);
+            var tick = CardIconKeys.Glyph("check");
             tick.AddToClassList("nav-contents__tick");
             marker.Add(tick);
             var heading = new Label { pickingMode = PickingMode.Ignore };
@@ -288,7 +288,7 @@ namespace TileStories.Card
         {
             var root = new VisualElement { name = "nav-contents-section-" + index, pickingMode = PickingMode.Ignore };
             root.AddToClassList("nav-contents__section");
-            var icon = CardIcons.Create();
+            var icon = CardIconKeys.Slot();
             icon.AddToClassList("nav-contents__section-icon");
             var words = new Label { pickingMode = PickingMode.Ignore };
             words.AddToClassList("nav-contents__section-words");

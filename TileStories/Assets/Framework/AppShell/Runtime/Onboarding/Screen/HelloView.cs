@@ -130,7 +130,7 @@ namespace TileStories.AppShell
             _ways = new TsChoice("list");
             string guidedLine = _minutes > 0 ? string.Format(CultureInfo.InvariantCulture, AppWords.Get("gd_pg_guided_l"), _minutes) : "";
             UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_guided"), guidedLine, "tour"), "button", AppWords.Get("gd_pg_guided"));
-            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_own"), AppWords.Get("gd_pg_own_l"), "spark"), "button", AppWords.Get("gd_pg_own"));
+            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_own"), AppWords.Get("gd_pg_own_l"), "sparkles"), "button", AppWords.Get("gd_pg_own"));
             _ways.Picked += i => (i == Guided ? _guided : _own)?.Invoke();
             _waysSlot.Add(_ways);
             Speak();

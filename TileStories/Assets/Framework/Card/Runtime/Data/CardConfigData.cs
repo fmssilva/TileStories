@@ -287,7 +287,7 @@ namespace TileStories.Data
         // else the key
         [Scoped(ScopeKind.Words)]
         public List<ScopeCell> label = new();
-        // CardIcons keys: the group's icon, and the one it wears while chosen ("" = the same icon)
+        // CardIconKeys keys: the group's icon, and the one it wears while chosen ("" = the same icon)
         public string icon = "";
         public string icon_selected = "";
         // The name of a THEME colour (--ts-family-*, --ts-accent); "" = the first family's own colour

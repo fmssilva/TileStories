@@ -325,8 +325,8 @@ namespace TileStories.Card
             // - no glyph text: three bars drawn by the icon set; its name (tooltip) comes from CardStrings
             MenuButton = new Button(() => Overlay.OpenMenu()) { name = "poi-card-menu-button" };
             MenuButton.AddToClassList("poi-card__menu-button");
-            var menuIcon = CardIcons.Create();
-            CardIcons.SetKey(menuIcon, CardIcons.Menu);
+            var menuIcon = CardIconKeys.Slot();
+            CardIconKeys.Set(menuIcon, CardIconKeys.Menu);
             MenuButton.Add(menuIcon);
             Root.Add(MenuButton);
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow

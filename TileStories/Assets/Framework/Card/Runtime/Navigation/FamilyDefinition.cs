@@ -16,7 +16,7 @@ namespace TileStories.Card
         // The words a visitor reads for this family: a CardStrings key, so it is localized and a wall can reword
         // it in Card Texts. Empty for a family that is never shown as a navigation target.
         public string LabelKey;
-        // The family's icon: one of CardIcons.All (a line icon drawn by the card's stylesheet, no picture). An app family picks one too
+        // The family's icon: one of CardIconKeys.All (a line icon drawn by the card's stylesheet, no picture). An app family picks one too
         public string IconKey;
         // The family's colour, as the name of a THEME colour ("--ts-family-about", Theme.default.asset): a view reads it through
         // CardTokenColours (the theme it sits under), so the value stays data. An app family names one of the theme's colours

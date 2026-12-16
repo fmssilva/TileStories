@@ -17,7 +17,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Feedback = new()
         {
             Key = FeedbackKind,
-            IconKey = CardIcons.Chat,
+            IconKey = CardIconKeys.Chat,
             Family = BuiltInFamilies.Community,
             Format = CardOptions.FormatInteract,
             LabelKey = CardStrings.Keys.KindFeedback,

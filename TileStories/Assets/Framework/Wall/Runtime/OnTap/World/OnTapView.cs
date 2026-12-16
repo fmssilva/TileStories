@@ -287,9 +287,8 @@ namespace TileStories.Wall
                 // - its category's icon, the marker's own (the Lab's tcpWords: the category's symbol)
                 if (_words.EyebrowIcon != null)
                 {
-                    var icon = new VisualElement { name = "ontap-category", pickingMode = PickingMode.Ignore };
+                    var icon = new TsIcon { name = "ontap-category", Sprite = _words.EyebrowIcon };
                     icon.AddToClassList(Block + "__category");
-                    icon.style.backgroundImage = new StyleBackground(_words.EyebrowIcon);
                     eb.Add(icon);
                 }
                 eb.Add(new TsText(_words.Eyebrow.ToUpperInvariant(), "eyebrow"));

@@ -67,6 +67,13 @@ namespace TileStories.Tests
             public TsHills Hills;
             public TsIcon IconTheme, IconLocal;
             public VisualElement HillBox;
+            // the K7 media parts (K8, S9)
+            public VisualElement TileRow, Transport;
+            public TsMediaTile MediaTile;
+            public TsCompare Compare;
+            public TsIllustration Azulejo, Effect, CameraOff;
+            public TsStatusDot Stop, Event;
+            public TsProgress Time;
             public readonly Dictionary<string, VisualElement> Mats = new();
             public int Taps;
             public override string ToString() => Style + " " + Mode;
@@ -195,7 +202,7 @@ namespace TileStories.Tests
             l.Choice.AddOption("Fun", "Short stories", "people");
             l.Choice.Select(0);
             l.SubRow = new SubRowView();
-            l.SubRow.AddButton("Guide", "spark", "guide");
+            l.SubRow.AddButton("Guide", "sparkles", "guide");
             l.SubRow.AddButton("Media", "image", "media");
             l.SubRow.AddSub("Gallery");
             l.SubRow.Open = 1;
@@ -222,6 +229,28 @@ namespace TileStories.Tests
             l.IconTheme = new TsIcon("list");
             l.IconLocal = new TsIcon("list");
             l.IconLocal.AddToClassList("ts-navbar__icon");
+            l.TileRow = new VisualElement { name = "tile-row" };
+            l.TileRow.style.flexDirection = FlexDirection.Row;
+            l.TileRow.style.height = 120f;
+            l.MediaTile = new TsMediaTile();
+            l.TileRow.Add(l.MediaTile);
+            l.Compare = new TsCompare { Framed = true };
+            l.Transport = TsTransport.Row("transport");
+            foreach (string key in new[] { "back10", "play", "fwd10" }) l.Transport.Add(TsTransport.Key(key, () => l.Taps++));
+            l.Azulejo = new TsIllustration();
+            l.Effect = new TsIllustration("effect");
+            l.CameraOff = new TsIllustration("camera-off");
+            l.Stop = new TsStatusDot("stop");
+            l.Event = new TsStatusDot("event");
+            l.Time = new TsProgress("time", 0f);
+            l.Time.style.width = 320f;
+            l.Time.Show(new List<TsProgress.Span>
+            {
+                new TsProgress.Span(0f, 96f, false, 1f, "1 The square"),
+                new TsProgress.Span(99f, 120f, true, 0.4f, "2 The tower"),
+                new TsProgress.Span(222f, 98f, false, 0f, "3 The quake"),
+            }, true);
+            l.Time.ShowKnob(147f);
             foreach (string kind in TsMaterial.Kinds)
             {
                 var piece = new VisualElement { name = "mat-" + kind };
@@ -230,7 +259,8 @@ namespace TileStories.Tests
                 l.Mats[kind] = piece;
             }
             foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
-                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal })
+                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
+                         l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
                 e.style.flexShrink = 0f;
@@ -780,6 +810,61 @@ namespace TileStories.Tests
                 Assert.AreEqual(4, segs.Count, $"{l}: one segment per step");
                 Assert.IsTrue(segs[0].ClassListContains("ts-progress__seg--read") && segs[1].ClassListContains("ts-progress__seg--on") && !segs[2].ClassListContains("ts-progress__seg--read"),
                     $"{l}: the read step, the current one, the rest");
+            }
+        }
+
+        // K7's media parts (K8, S9): each attaches with its block class and a real size in every look
+        [Test]
+        public void TheMediaParts_AttachWithTheirBlock_AndARealSize_InEveryLook()
+        {
+            foreach (var l in _looks)
+            {
+                foreach (var (part, block) in new (VisualElement, string)[]
+                {
+                    (l.MediaTile, TsMediaTile.Block), (l.Compare, TsCompare.Block), (l.Transport, TsTransport.Block), (l.Azulejo, TsIllustration.Block),
+                    (l.Effect, TsIllustration.Block), (l.CameraOff, TsIllustration.Block), (l.Stop, TsStatusDot.Block), (l.Event, TsStatusDot.Block), (l.Time, TsProgress.Block),
+                })
+                {
+                    Assert.IsTrue(part.ClassListContains(block), $"{l}: {part.name} wears {block}");
+                    Assert.Greater(part.layout.width, 0f, $"{l}: {part.name} ({block}) has a width");
+                    Assert.Greater(part.layout.height, 0f, $"{l}: {part.name} ({block}) has a height");
+                }
+                Assert.IsTrue(l.Transport.Children().Any(k => k.ClassListContains(TsTransport.Block + "__key--main")), $"{l}: the transport's play is its main key");
+                Assert.IsTrue(l.Stop.ClassListContains(TsStatusDot.Block + "--stop") && l.Event.ClassListContains(TsStatusDot.Block + "--event"), $"{l}: the stop and event dots");
+            }
+        }
+
+        // TsIllustration's kinds (AT-184): the azulejo grid, the effect's disc in three widening rings, the camera-off pictogram on its disc
+        [Test]
+        public void Illustration_TheThreeKinds_DrawTheirOwnParts()
+        {
+            foreach (var l in _looks)
+            {
+                Assert.IsNotNull(l.Azulejo.Grid, $"{l}: the azulejo grid");
+                Assert.AreEqual(3, l.Effect.Rings.Count, $"{l}: three rings");
+                Assert.Less(l.Effect.Disc.layout.width, l.Effect.Rings[0].layout.width, $"{l}: the disc inside the first ring");
+                Assert.Less(l.Effect.Rings[0].layout.width, l.Effect.Rings[1].layout.width, $"{l}: the rings widen outward");
+                Assert.Less(l.Effect.Rings[1].layout.width, l.Effect.Rings[2].layout.width, $"{l}: ...to the third");
+                Assert.IsTrue(l.Effect.Disc.ClassListContains(TsIllustration.Block + "__disc--material"), $"{l}: no cover: the theme's material");
+                var icon = l.CameraOff.Q<TsIcon>();
+                Assert.AreEqual("cameraOff", icon?.Key, $"{l}: the camera-off pictogram");
+                Assert.AreEqual(Px(l, "--ts-touch-target"), icon.layout.width, LayoutTolerancePx, $"{l}: the pictogram is a touch target wide");
+            }
+        }
+
+        // TsProgress time (AT-183, D-22): the rest thin, the current span the bar's height, the names under them, the knob on the line
+        [Test]
+        public void ProgressTime_TheRestThin_TheCurrentSpanTheBarsHeight_TheNamesUnder()
+        {
+            foreach (var l in _looks)
+            {
+                Assert.AreEqual(3, l.Time.Segments.Count, $"{l}: one span each");
+                Assert.AreEqual(Px(l, "--ts-segment-height"), l.Time.Segments[0].layout.height, LayoutTolerancePx, $"{l}: the rest is --ts-segment-height");
+                Assert.AreEqual(Px(l, "--ts-progress-height"), l.Time.Segments[1].layout.height, LayoutTolerancePx, $"{l}: the current span is --ts-progress-height");
+                Assert.AreEqual(0.4f * l.Time.Segments[1].layout.width, l.Time.Segments[1][0].layout.width, LayoutTolerancePx, $"{l}: the current span filled as far as it played");
+                Assert.IsTrue(l.Time.NamesShown, $"{l}: the names under the spans");
+                Assert.GreaterOrEqual(l.Time.Captions[0].worldBound.yMin, l.Time.Band.worldBound.yMax - LayoutTolerancePx, $"{l}: ...under the band");
+                Assert.AreEqual(DisplayStyle.Flex, l.Time.Knob.resolvedStyle.display, $"{l}: the knob shows the time now");
             }
         }
 

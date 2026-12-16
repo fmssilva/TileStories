@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
             var registry = new ActionRegistry();
             CardShowActions.Register(registry);
             var seen = new List<(string Target, string Says)>();
-            registry.Register(new ActionDef(ShowTarget.Action, "Show", "spark", "show_target",
+            registry.Register(new ActionDef(ShowTarget.Action, "Show", "sparkles", "show_target",
                 c => { seen.Add((c.Arg(ShowTarget.TargetArg), c.Arg(ShowTarget.SaysArg))); return true; }));
             var args = new Dictionary<string, string> { [CardShowActions.BlockArg] = "b_gal", [CardShowActions.ItemArg] = "1", [CardShowActions.SaysArg] = "Look." };
             Assert.IsTrue(registry.Run(CardShowActions.ShowMedia, new ActionContext { Place = "paco", Args = args }));

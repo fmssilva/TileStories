@@ -147,7 +147,7 @@ namespace TileStories.Tests
             Assert.IsTrue(panel.ShowsFrames, "the first frame arrived");
             Assert.AreEqual(DisplayStyle.None, panel.PlayOverlay.resolvedStyle.display, "the big play button gives way while it plays");
             Assert.AreEqual("0:02 / 0:12", panel.TimeText.text);
-            Assert.AreEqual(CardIcons.Shape.Pause, panel.PlayGlyph.Kind);
+            Assert.AreEqual("pause", panel.PlayGlyph.Key);
             yield return CardGalleryChecks.PixelAt(panel.Surface, Beside(panel.Surface), c => seen = c);
             Assert.IsFalse(Near(PosterColour, seen), "the video's frame shows now, not the poster: " + seen);
             yield return CardGalleryChecks.Render("Card_video_inline_poster_playing");
@@ -384,7 +384,7 @@ namespace TileStories.Tests
             yield return TapInReach(video.Panel.PlayOverlay);
             Assert.AreEqual(CardVideoState.Playing, Video.State);
             Assert.AreEqual(CardAudioState.Paused, _harness.AudioService.State, "the video started: the audio guide paused");
-            Assert.AreEqual(CardIcons.Shape.Play, audioView.PlayGlyph.Kind, "its button offers play again");
+            Assert.AreEqual("play", audioView.PlayGlyph.Key, "its button offers play again");
 
             yield return TapInReach(audioView.PlayButton);
             Assert.AreEqual(CardAudioState.Playing, _harness.AudioService.State);

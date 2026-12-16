@@ -7,6 +7,13 @@
     --ts-illustration-gap: 4px;
     --ts-illustration-grid: 184px;
     --ts-illustration-hole-at: 68px;
+    /* the effect (TsIllustration effect, md-04): an 80 pt disc in rings of 96, 128 and 152 pt, the inner ring's line 4 pt, the others 2 */
+    --ts-illustration-disc: 80px;
+    --ts-illustration-ring-1: 96px;
+    --ts-illustration-ring-2: 128px;
+    --ts-illustration-ring-3: 152px;
+    --ts-illustration-ring-1-line: 4px;
+    --ts-illustration-ring-line: 2px;
     /* the Item bar (MD-247): 44 pt thumbs 6 pt apart, the open one's 3 pt ring 2 pt off its picture */
     --ts-itembar-thumb: 44px;
     --ts-itembar-thumb-radius: 8px;

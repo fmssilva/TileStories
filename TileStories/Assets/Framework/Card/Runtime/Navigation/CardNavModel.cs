@@ -49,7 +49,7 @@ namespace TileStories.Card
             public readonly string Key;
             // The visitor's words for it: a CardStrings key (the family's LabelKey, or the format's)
             public readonly string LabelKey;
-            // A family's icon (CardIcons) and colour token; null for a format, which has neither (it always shows its words)
+            // A family's icon (CardIconKeys) and colour token; null for a format, which has neither (it always shows its words)
             public readonly string IconKey;
             public readonly string ColorToken;
             public readonly IReadOnlyList<Kind> Kinds;

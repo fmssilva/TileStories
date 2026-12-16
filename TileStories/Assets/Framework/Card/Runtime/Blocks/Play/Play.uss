@@ -143,7 +143,7 @@
 }
 
 /* ---- the marks: a tick on the right choice, a cross on the wrong one picked, and one before the verdict's words. The colour is
-   never the only signal: the shape says it too (a vector glyph, CardIcons). Hidden until the question is answered. ---- */
+   never the only signal: the shape says it too (the kit's TsIcon, CardIconKeys). Hidden until the question is answered. ---- */
 
 .card-quiz__mark {
     display: none;

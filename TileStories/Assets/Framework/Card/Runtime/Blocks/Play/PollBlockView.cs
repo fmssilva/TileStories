@@ -20,7 +20,7 @@ namespace TileStories.Card
             public TsListRow Button;
             public VisualElement Fill;
             public Label Text;
-            public CardIcons.VectorGlyph Mark;
+            public TsIcon Mark;
             public Label Caption;
             public Label Percent;
             // The authored row this option is (what the vote is stored under)
@@ -162,7 +162,7 @@ namespace TileStories.Card
                 Button = button,
                 Fill = new VisualElement { pickingMode = PickingMode.Ignore },
                 Text = button.Q<Label>(className: TsListRow.Block + "__words"),
-                Mark = CardIcons.CreateVector(CardIcons.Shape.Tick),
+                Mark = CardIconKeys.Glyph("check"),
                 Caption = new Label { pickingMode = PickingMode.Ignore },
                 Percent = new Label { pickingMode = PickingMode.Ignore },
             };

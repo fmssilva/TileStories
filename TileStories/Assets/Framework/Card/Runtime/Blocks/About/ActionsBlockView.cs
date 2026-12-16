@@ -11,7 +11,7 @@ namespace TileStories.Card
     // (the first button) full width, pinned to the card's footer (BlockKindDefinition.FooterVariants) -- one button is what
     // fits under the header at every stop; a stack of them would not be sticky at all. A button with no words of its own
     // reads its action's card text (ActionsRule); an action this framework does not know (a later tier's) is left out:
-    // never a button that does nothing. Icons are the card's one USS-drawn set (CardIcons), keyed by the action.
+    // never a button that does nothing. Icons are the kit's line icons, keyed by the action (CardIconKeys).
     public sealed class ActionsBlockView : IBlockView
     {
         public sealed class Action
@@ -54,7 +54,7 @@ namespace TileStories.Card
                 action.Target = button.Target;
                 // - a row with no words of its own reads its action's card text (Open Block: its target's heading first)
                 action.Label.text = ActionsRule.Words(button, context.Poi, context.At, context.Strings);
-                CardIcons.SetKey(action.Icon, button.Action);
+                CardIconKeys.Set(action.Icon, button.Action);
                 // - the pill row wears the card's one pill shape (CardParts.uss), shared with story_chapters' buttons
                 action.Button.EnableInClassList("card-pill", context.Variant == BuiltInBlocks.ActionsPillRow);
                 Root.Add(action.Button);
@@ -79,7 +79,7 @@ namespace TileStories.Card
         // One button: its icon and words, its click wired once to whatever action it carries at the time
         private Action NewAction()
         {
-            var action = new Action { Icon = CardIcons.Create(), Label = new Label { pickingMode = PickingMode.Ignore } };
+            var action = new Action { Icon = CardIconKeys.Slot(), Label = new Label { pickingMode = PickingMode.Ignore } };
             action.Button = new Button(() => Run(action));
             action.Button.AddToClassList("card-action");
             action.Button.AddToClassList("card-tap");

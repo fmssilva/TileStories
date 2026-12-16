@@ -24,7 +24,7 @@ namespace TileStories.Card
             public Label Text;
             public CardImage Image;
             // The tick (the right choice) or cross (the wrong one picked) drawn on the choice once answered: the colour is never the only signal
-            public CardIcons.VectorGlyph Mark;
+            public TsIcon Mark;
             public int Index;
         }
 
@@ -38,7 +38,7 @@ namespace TileStories.Card
         public VisualElement Result { get; }
         public VisualElement VerdictRow { get; }
         // Before the verdict's words: a tick for a right answer, a cross for a wrong one
-        public CardIcons.VectorGlyph VerdictMark { get; }
+        public TsIcon VerdictMark { get; }
         public Label Verdict { get; }
         public Label Explanation { get; }
         public VisualElement Nav { get; }
@@ -92,7 +92,7 @@ namespace TileStories.Card
             Result.AddToClassList("card-quiz__result");
             VerdictRow = new VisualElement();
             VerdictRow.AddToClassList("card-quiz__verdict-row");
-            VerdictMark = CardIcons.CreateVector(CardIcons.Shape.Tick);
+            VerdictMark = CardIconKeys.Glyph("check");
             VerdictMark.AddToClassList("card-quiz__mark");
             Verdict = new Label();
             Verdict.AddToClassList("card-quiz__verdict");
@@ -223,10 +223,10 @@ namespace TileStories.Card
         }
 
         // Show `mark` as a tick, as a cross, or not at all (its colour follows its class; the shape carries the meaning too)
-        private static void SetMark(CardIcons.VectorGlyph mark, bool tick, bool cross)
+        private static void SetMark(TsIcon mark, bool tick, bool cross)
         {
             mark.style.display = tick || cross ? DisplayStyle.Flex : DisplayStyle.None;
-            mark.Kind = tick ? CardIcons.Shape.Tick : CardIcons.Shape.Cross;
+            mark.Key = tick ? "check" : "close";
             mark.EnableInClassList("card-quiz__mark--tick", tick);
             mark.EnableInClassList("card-quiz__mark--cross", cross);
         }
@@ -253,7 +253,7 @@ namespace TileStories.Card
             choice.Button.AddToClassList("card-tap");
             choice.Text.AddToClassList("card-quiz__choice-text");
             choice.Image.Root.pickingMode = PickingMode.Ignore;
-            choice.Mark = CardIcons.CreateVector(CardIcons.Shape.Tick);
+            choice.Mark = CardIconKeys.Glyph("check");
             choice.Mark.AddToClassList("card-quiz__mark");
             choice.Mark.AddToClassList("card-quiz__choice-mark");
             choice.Button.Add(choice.Image.Root);

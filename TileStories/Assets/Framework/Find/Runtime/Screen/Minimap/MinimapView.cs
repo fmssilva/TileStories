@@ -138,9 +138,8 @@ namespace TileStories.Find
                 Sprite sprite = icons != null ? icons.Get(categories.ResolveIconKey(poi.category)) : null;
                 if (sprite != null)
                 {
-                    var icon = new VisualElement { name = "minimap-icon-" + poi.id, pickingMode = PickingMode.Ignore };
+                    var icon = new TsIcon { name = "minimap-icon-" + poi.id, Sprite = sprite };
                     icon.AddToClassList("minimap-icon");
-                    icon.style.backgroundImage = new StyleBackground(sprite);
                     dot.Add(icon);
                 }
             }

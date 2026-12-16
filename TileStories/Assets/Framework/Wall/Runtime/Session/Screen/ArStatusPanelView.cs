@@ -87,7 +87,7 @@ namespace TileStories.Wall
             {
                 string key = r.Key;
                 row.Tapped += () => Acted?.Invoke(key);
-                if (key == ArStatusRule.ActSettings) row.Trailing = new TsIcon("chev");
+                if (key == ArStatusRule.ActSettings) row.Trailing = TsChevron.Glyph(TsChevron.Right);
             }
             return row;
         }

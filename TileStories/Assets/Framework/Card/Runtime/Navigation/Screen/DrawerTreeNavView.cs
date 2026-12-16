@@ -108,7 +108,7 @@ namespace TileStories.Card
                 _passingOfSection.Add(passing);
                 row.Label.text = Words(section.LabelKey, section.Key, _strings);
                 row.Button.tooltip = row.Label.text;
-                CardIcons.SetKey(row.Icon, section.IconKey);
+                CardIconKeys.Set(row.Icon, section.IconKey);
                 row.Icon.style.display = section.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
                 _tint.Icon(row.Icon, section.ColorToken);
                 // - an outline says how much is behind each line: the counts are its point, so they are always shown

@@ -171,7 +171,7 @@ namespace TileStories.Editor.Tests
                 var block = poi.card.blocks.Single(b => b.key == siblings[i]);
                 BlockRegistry.Shared.TryGet(block.kind, out var kind);
                 string when = language + " chip " + i + " (" + block.kind + ")";
-                Assert.AreEqual(kind.IconKey, CardIcons.KeyOf(takeover.ChipIcon(i)), when + ": its block's KIND icon");
+                Assert.AreEqual(kind.IconKey, CardIconKeys.KeyOf(takeover.ChipIcon(i)), when + ": its block's KIND icon");
                 icons.Add(kind.IconKey);
                 Assert.AreEqual(DisplayStyle.Flex, takeover.ChipIcon(i).style.display.value, when + ": the icon is drawn");
                 Assert.IsTrue(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass), when + ": an icon chip");

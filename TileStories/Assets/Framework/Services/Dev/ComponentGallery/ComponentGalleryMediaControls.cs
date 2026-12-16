@@ -62,7 +62,7 @@ namespace TileStories.DevTools
                 new TsField("button") { name = "md22-field", Lead = "All" + Dot + "12", Size = "compact", Open = true });
             var sub = new SubRowView { Alone = true, Shown = true, Head = true, name = "md22-subrow" };
             foreach (var (words, icon) in new[] { ("All", "grid"), ("3D", "model3d"), ("360\u00b0", "compass"), ("Animations", "animate"), ("Then & now", "compare"), ("Photos", "image") })
-                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "spark");
+                sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;
             sub.Kinds[3].Cta = true;
             foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE", "MODERN" }) sub.AddPeriodKey(era);

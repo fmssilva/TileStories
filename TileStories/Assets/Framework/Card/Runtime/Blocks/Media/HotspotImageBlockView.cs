@@ -264,9 +264,9 @@ namespace TileStories.Card
         {
             var badge = new VisualElement { pickingMode = PickingMode.Ignore };
             badge.AddToClassList("card-hotspot__jump");
-            var icon = CardIcons.Create();
+            var icon = CardIconKeys.Slot();
             icon.pickingMode = PickingMode.Ignore;
-            CardIcons.SetKey(icon, CardIcons.OpenBlock);
+            CardIconKeys.Set(icon, CardIconKeys.OpenBlock);
             badge.Add(icon);
             return badge;
         }

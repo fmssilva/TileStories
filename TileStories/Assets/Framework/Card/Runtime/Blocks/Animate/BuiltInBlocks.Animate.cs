@@ -18,7 +18,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Animate = new()
         {
             Key = AnimateKind,
-            IconKey = CardIcons.Animate,
+            IconKey = CardIconKeys.Animate,
             Family = BuiltInFamilies.Animate,
             Format = CardOptions.FormatWatch,
             LabelKey = CardStrings.Keys.KindAnimate,

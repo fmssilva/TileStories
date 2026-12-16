@@ -26,7 +26,7 @@ namespace TileStories.Card
         private string _photoPath = "";
         private Texture2D _photo;
         private TsIcon _mark;
-        private TsSegmentBar _bar;
+        private TsProgress _bar;
 
         public CardMiniFace(ICardAudio audio) => _audio = audio;
 
@@ -124,7 +124,7 @@ namespace TileStories.Card
             _mark = new TsIcon { name = "mini-mark", pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
             _mark.AddToClassList(TsMini.Block + "__mark");
             mini.Pic.Add(_mark);
-            _bar = new TsSegmentBar { name = "mini-bar", Marks = true, pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            _bar = new TsProgress("time", 0f) { name = "mini-bar", Marks = true, pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
             mini.Foot.Add(_bar);
             if (_photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
         }
@@ -195,8 +195,8 @@ namespace TileStories.Card
             mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
             mini.End("up", _strings?.Get(CardStrings.Keys.FlowUp) ?? "", OnOpen);
             var segments = SegmentBarRule.Layout(ItemPlayback.ChaptersOf(held.Record, length), length, _bar.Width, 3f, position);
-            var spans = new System.Collections.Generic.List<TsSegmentBar.Span>();
-            foreach (var g in segments) spans.Add(new TsSegmentBar.Span(g.X, g.Width, g.Current, g.Fill, ""));
+            var spans = new System.Collections.Generic.List<TsProgress.Span>();
+            foreach (var g in segments) spans.Add(new TsProgress.Span(g.X, g.Width, g.Current, g.Fill, ""));
             _bar.Show(spans, false);
             mini.ShowFoot(true);
         }

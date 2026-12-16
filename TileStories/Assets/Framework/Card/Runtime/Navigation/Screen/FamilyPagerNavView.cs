@@ -40,7 +40,7 @@ namespace TileStories.Card
             middle.AddToClassList("nav-pager__middle");
             NameRow = new VisualElement { pickingMode = PickingMode.Ignore };
             NameRow.AddToClassList("nav-pager__name");
-            Icon = CardIcons.Create();
+            Icon = CardIconKeys.Slot();
             Icon.AddToClassList("nav-pager__icon");
             Icon.pickingMode = PickingMode.Ignore;
             Words = new Label { pickingMode = PickingMode.Ignore };
@@ -100,7 +100,7 @@ namespace TileStories.Card
             // - the visitor's word for the section (its family's, or its format's), the key only when no table names it
             string words = section.LabelKey != null && _strings != null ? _strings.Get(section.LabelKey) : "";
             Words.text = string.IsNullOrEmpty(words) ? section.Key : words;
-            CardIcons.SetKey(Icon, section.IconKey);
+            CardIconKeys.Set(Icon, section.IconKey);
             Icon.style.display = section.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
             _tint.Icon(Icon, section.ColorToken);
             string format = _strings?.Get(CardStrings.Keys.NavPagerPosition) ?? "";

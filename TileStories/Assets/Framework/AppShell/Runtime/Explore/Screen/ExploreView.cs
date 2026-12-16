@@ -46,7 +46,7 @@ namespace TileStories.AppShell
             _camLine = new TsText("", "caption");
             _camLine.AddToClassList(Block + "__cam-l");
             words.Add(_camLine);
-            var chev = new TsIcon("chev");
+            var chev = TsChevron.Glyph(TsChevron.Right);
             chev.AddToClassList(Block + "__chev");
             _cam.Add(chev);
             _col.Add(_cam);

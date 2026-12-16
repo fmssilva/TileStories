@@ -13,13 +13,10 @@ namespace TileStories.Editor.Tests
     // What a navigation element needs to draw a family and a kind (_3.2 step 6): every family registered in the app's registry has an icon
     // the card's set really draws and a colour the app theme really holds, and every kind has words in English and Portuguese.
     // Read over BlockRegistry.Shared -- the framework's families and kinds AND the app's -- so a tenth family or a new kind cannot be
-    // registered without them. Icons: the stylesheets read as text. Colours: the theme asset, through the resolver C# paints with.
+    // registered without them. Icons: the kit's drawings (CardIconKeys). Colours: the theme asset, through the resolver C# paints with.
     [Category("Card")]
     public class FamilyIconAndWordsTests
     {
-        private static string AllStylesheets() =>
-            string.Join("\n", Directory.GetFiles(Application.dataPath, "*.uss", SearchOption.AllDirectories).Select(File.ReadAllText));
-
         private static ThemeAsset Theme()
         {
             var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
@@ -30,15 +27,14 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryRegisteredFamily_HasAnIconTheSetDraws_AndAColourTheThemeHolds()
         {
-            string uss = AllStylesheets();
             var theme = Theme().ResolverFor(Theme().DefaultMode);
             var families = BlockRegistry.Shared.Families;
             Assert.GreaterOrEqual(families.Count, 9, "precondition: the nine built-in families are registered");
             foreach (var family in families)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(family.IconKey), family.Key + ": has an icon");
-                CollectionAssert.Contains(CardIcons.All, family.IconKey, family.Key + ": its icon is one the set has");
-                DrawnBySetOrKit(family.IconKey, uss, family.Key);
+                CollectionAssert.Contains(CardIconKeys.All, family.IconKey, family.Key + ": its icon is one the set has");
+                DrawnByTheKit(family.IconKey, family.Key);
                 StringAssert.StartsWith("--ts-", family.ColorToken ?? "", family.Key + ": its colour is a token");
                 Assert.IsTrue(theme.TryColour(family.ColorToken, out _), family.Key + ": the theme holds " + family.ColorToken);
             }
@@ -131,21 +127,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void EveryIconOfTheSet_IsDrawnByTheStylesheet()
+        public void EveryIconOfTheSet_IsDrawnByTheKit()
         {
-            string uss = AllStylesheets();
-            foreach (string key in CardIcons.All) DrawnBySetOrKit(key, uss, key);
+            foreach (string key in CardIconKeys.All) DrawnByTheKit(key, key);
         }
 
-        // An icon of the set is drawn by its stylesheet, or -- a kit key (CardIcons.KitKeys: Games' star, U-DC7; the families' info, picture,
-        // book and location, U-AT3a4) -- by the App tab's TsIcon
-        private static void DrawnBySetOrKit(string key, string uss, string who)
-        {
-            if (((System.Collections.Generic.IList<string>)CardIcons.KitKeys).Contains(key))
-                Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(CardIcons.KitDrawingOf(key)), who + ": the kit's TsIcon draws " + key);
-            else
-                StringAssert.Contains(".card-icon--" + key + " ", uss, who + ": a stylesheet draws " + key);
-        }
+        // An icon of the set is drawn by the App tab's TsIcon (AT-177: every card word maps to a UiIcons key)
+        private static void DrawnByTheKit(string key, string who) =>
+            Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(CardIconKeys.KitKeyOf(key)), who + ": the kit's TsIcon draws " + key);
 
         [Test]
         public void EveryRegisteredKind_HasWordsForAVisitor_InEnglishAndPortuguese()

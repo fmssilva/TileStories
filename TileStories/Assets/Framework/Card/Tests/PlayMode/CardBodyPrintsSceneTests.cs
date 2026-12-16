@@ -93,6 +93,31 @@ namespace TileStories.Tests
             yield return Frames(8);
         }
 
+        // U-CL K8: the card's bar and its family icons at Full, and at Half, 4 looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K8CardBar()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                foreach (var (style, mode) in Looks)
+                {
+                    string look = Look(style, mode);
+                    yield return Full();
+                    yield return Print("k8_bar_full_" + look);
+                    yield return SectionAtTop("About");
+                    yield return Print("k8_bar_about_" + look);
+                    Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Frames(6);
+                    yield return Print("k8_bar_half_" + look);
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.EffectsDone();
+                }
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Body_Phone_FourLooks()
         {

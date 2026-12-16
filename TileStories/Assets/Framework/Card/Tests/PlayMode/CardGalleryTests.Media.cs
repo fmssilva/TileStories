@@ -366,6 +366,38 @@ namespace TileStories.Tests
             }
         }
 
+        // U-CL K8: every block that draws an icon, 4 looks (the card icons' before / after sheets)
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_K8CardIcons()
+        {
+            string[] blocks =
+            {
+                "actions_circles_short", "actions_pill_row_short", "actions_sticky_cta_short", "practical_info_rows_long", "feedback_thumbs_short",
+                "feedback_stars_short", "knowledge_check_true_false_swipe_short", "knowledge_check_multiple_choice_short", "poll_bars_short",
+                "collect_add_to_story_defaults", "hotspot_image_numbered_short", "show_on_wall_button_short", "pull_quote_serif_short",
+                "story_magazine_sheet_divider", "audio_guide_player_short", "video_inline_poster", "video_chapters_poster", "model_3d_turntable_default",
+            };
+            try
+            {
+                foreach (var (theme, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(theme);
+                    ThemeController.SetMode(mode);
+                    foreach (string block in blocks)
+                    {
+                        yield return ShowBlock(block, _ => { });
+                        yield return CardTestInput.Settle(0.3f);
+                        yield return Render("k8_" + block + "_" + theme + "_" + mode);
+                    }
+                }
+            }
+            finally
+            {
+                ThemeController.SetTheme("");
+                ThemeController.SetMode("");
+            }
+        }
+
         [UnityTest]
         public IEnumerator ZoomImage_CtrlWheelZoomsAboutThePointer_ADragPans_AndAtOneAPlainWheelScrollsTheStack()
         {

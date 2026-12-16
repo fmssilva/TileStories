@@ -21,7 +21,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition AudioGuide = new()
         {
             Key = AudioGuideKind,
-            IconKey = CardIcons.Listen,
+            IconKey = CardIconKeys.Listen,
             Family = BuiltInFamilies.Guides,
             Format = CardOptions.FormatListen,
             // - a recording in a gallery or on a wall is meant for headphones (the filter answers "I have no headphones")

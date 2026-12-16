@@ -26,7 +26,7 @@ namespace TileStories.Card
             Root.AddToClassList(RootClass);
             Pill = new VisualElement { name = "card-section-opener-pill", pickingMode = PickingMode.Ignore };
             Pill.AddToClassList(RootClass + "__pill");
-            Icon = CardIcons.Create();
+            Icon = CardIconKeys.Slot();
             Icon.AddToClassList(RootClass + "__icon");
             Name = new Label { name = "card-section-opener-name", pickingMode = PickingMode.Ignore };
             Name.AddToClassList(RootClass + "__name");
@@ -50,7 +50,7 @@ namespace TileStories.Card
         // words, CardLayoutRule.OpenerShowsWords)
         public void Show(string iconKey, string colorToken, string name, string meta)
         {
-            CardIcons.SetKey(Icon, iconKey);
+            CardIconKeys.Set(Icon, iconKey);
             bool lineOnly = string.IsNullOrEmpty(name);
             Root.EnableInClassList(LineOnlyClass, lineOnly);
             Pill.style.display = lineOnly ? DisplayStyle.None : DisplayStyle.Flex;

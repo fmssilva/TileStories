@@ -33,7 +33,7 @@ namespace TileStories.Tests
             ("tape", "media", "image", new(328, 120), new Vector2(345, 250), "Media"),
             ("short", "save", "heart", new(80, 330), new Vector2(96, 410), "Save"),
             ("long", "story", "info", new(195, 330), new Vector2(165, 630), "About"),
-            ("pulled", "guide", "spark", new(70, 470), new Vector2(-200, 560), "Guide"),
+            ("pulled", "guide", "sparkles", new(70, 470), new Vector2(-200, 560), "Guide"),
         };
 
         private sealed class Look

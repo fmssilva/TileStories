@@ -74,9 +74,9 @@ namespace TileStories.Card
                 tab => tab.Button.RemoveFromHierarchy());
             More = Slot(NavTab.Create("nav-bottom-bar-more", 0, true, OpenMore));
             More.Button.name = "nav-bottom-bar-more";
-            CardIcons.SetKey(More.Icon, CardIcons.More);
-            MoreArrow = CardIcons.Create();
-            CardIcons.SetKey(MoreArrow, CardIcons.OpenBlock);
+            CardIconKeys.Set(More.Icon, CardIconKeys.More);
+            MoreArrow = CardIconKeys.Slot();
+            CardIconKeys.Set(MoreArrow, CardIconKeys.OpenBlock);
             MoreArrow.AddToClassList("nav-bar__arrow");
             More.Button.Add(MoreArrow);
             _tint = new NavTint(Root);
@@ -180,7 +180,7 @@ namespace TileStories.Card
             // - an icon alone still names its slot (tooltip: what a screen reader and a long press read)
             tab.Button.tooltip = tab.Label.text;
             bool hasIcon = section.IconKey != null;
-            CardIcons.SetKey(tab.Icon, section.IconKey);
+            CardIconKeys.Set(tab.Icon, section.IconKey);
             ShowLabels(tab, hasIcon, labels, alwaysWords);
             _tint.Icon(tab.Icon, section.ColorToken);
         }
@@ -212,7 +212,7 @@ namespace TileStories.Card
             string words = section != null ? SectionWords(section, _strings) : _strings?.Get(CardStrings.Keys.NavMore) ?? "";
             More.Label.text = words;
             More.Button.tooltip = words;
-            CardIcons.SetKey(More.Icon, section != null ? section.IconKey : CardIcons.More);
+            CardIconKeys.Set(More.Icon, section != null ? section.IconKey : CardIconKeys.More);
             _tint.Icon(More.Icon, section?.ColorToken);
             ShowLabels(More, hasIcon: section == null || section.IconKey != null, _labels, alwaysWords: false);
             MoreArrow.style.display = section != null ? DisplayStyle.Flex : DisplayStyle.None;

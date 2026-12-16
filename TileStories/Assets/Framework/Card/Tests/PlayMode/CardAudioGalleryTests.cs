@@ -92,7 +92,7 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            Assert.AreEqual(CardIcons.Shape.Play, view.PlayGlyph.Kind, "idle: the play shape");
+            Assert.AreEqual("play", view.PlayGlyph.Key, "idle: the play shape");
             Assert.AreEqual("0:00 / 0:12", Words(view), "the clip's real length is known before it plays");
             Assert.AreEqual(0f, view.Scrubber.Fraction);
             Assert.AreEqual("1x", view.SpeedChip.Words);
@@ -105,7 +105,7 @@ namespace TileStories.Tests
             Assert.AreEqual(CardAudioState.Playing, Audio.State, "a real tap started it");
             Assert.IsTrue(Audio.IsCurrent(view.Track));
             Assert.IsTrue(Output.IsPlaying);
-            Assert.AreEqual(CardIcons.Shape.Pause, view.PlayGlyph.Kind, "the button now offers pause");
+            Assert.AreEqual("pause", view.PlayGlyph.Key, "the button now offers pause");
             Assert.AreEqual("Pause", view.PlayButton.tooltip);
             Assert.IsTrue(view.Root.ClassListContains("card-audio--playing"));
 
@@ -118,7 +118,7 @@ namespace TileStories.Tests
             yield return Tap(view.PlayButton);
             Assert.AreEqual(CardAudioState.Paused, Audio.State);
             Assert.IsFalse(Output.IsPlaying);
-            Assert.AreEqual(CardIcons.Shape.Play, view.PlayGlyph.Kind);
+            Assert.AreEqual("play", view.PlayGlyph.Key);
             _harness.AdvanceAudio(2f);
             Assert.AreEqual("0:03 / 0:12", Words(view), "paused: the time stands still");
 
@@ -279,13 +279,13 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
 
             yield return Tap(first.PlayButton);
-            Assert.AreEqual(CardIcons.Shape.Pause, player.PlayGlyph.Kind, "the first started it: the second shows it playing");
+            Assert.AreEqual("pause", player.PlayGlyph.Key, "the first started it: the second shows it playing");
             _harness.AdvanceAudio(4f);
             Assert.AreEqual(Words(first), Words(player), "the same time on both");
             _harness.Sheet.Stack.Scroll.ScrollTo(_harness.Sheet.Stack.SlotOf(player));
             yield return CardTestInput.Settle(0.15f);
             yield return Tap(player.PlayButton);
-            Assert.AreEqual(CardIcons.Shape.Play, first.PlayGlyph.Kind, "the second paused it: the first shows it paused");
+            Assert.AreEqual("play", first.PlayGlyph.Key, "the second paused it: the first shows it paused");
             Assert.AreEqual(1, Output.LoadCount, "one audio, one load");
         }
 
@@ -340,7 +340,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Audio.IsCurrent(firstTrack), "opening another card does not stop the first audio (Keep Audio Playing)");
             yield return Tap(second.PlayButton);
             Assert.IsTrue(Audio.IsCurrent(second.Track), "the tapped audio is the current one at once");
-            Assert.AreEqual(CardIcons.Shape.Pause, second.PlayGlyph.Kind, "its button already says pause");
+            Assert.AreEqual("pause", second.PlayGlyph.Key, "its button already says pause");
             Assert.AreEqual("short.mp3", Output.Clip.name, "the first sound is still what plays, fading");
             _harness.AdvanceAudio(0.25f);
             Assert.AreEqual(0.5f, Output.Volume, 0.05f, "halfway through the fade");
@@ -365,7 +365,7 @@ namespace TileStories.Tests
             Assert.AreEqual("short.mp3", Output.Clip.name, "the first keeps playing");
             Assert.AreEqual("Up next", second.Note.text, "the block says it waits its turn");
             Assert.AreEqual(DisplayStyle.Flex, second.Note.resolvedStyle.display);
-            Assert.AreEqual(CardIcons.Shape.Play, second.PlayGlyph.Kind, "it is not playing yet");
+            Assert.AreEqual("play", second.PlayGlyph.Key, "it is not playing yet");
             Assert.IsTrue(second.Root.ClassListContains("card-audio--queued"));
 
             yield return Tap(second.PlayButton);
@@ -377,7 +377,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 40 && Audio.IsCurrent(second.Track) == false; i++) _harness.AdvanceAudio(0.5f);
             Assert.IsTrue(Audio.IsCurrent(second.Track), "the first ended: the queued audio plays by itself");
             Assert.AreEqual("long.mp3", Output.Clip.name);
-            Assert.AreEqual(CardIcons.Shape.Pause, second.PlayGlyph.Kind);
+            Assert.AreEqual("pause", second.PlayGlyph.Key);
             Assert.AreEqual(DisplayStyle.None, second.Note.resolvedStyle.display, "no longer waiting");
         }
 
@@ -422,7 +422,7 @@ namespace TileStories.Tests
             Assert.IsTrue(_harness.Sheet.IsOpen, "a tap on the title showed the card again");
             Assert.IsFalse(mini.IsShown, "the card holds the player again");
             var again = _harness.Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
-            Assert.AreEqual(CardIcons.Shape.Pause, again.PlayGlyph.Kind, "the reopened card shows the audio that kept playing");
+            Assert.AreEqual("pause", again.PlayGlyph.Key, "the reopened card shows the audio that kept playing");
             Assert.AreEqual(CardAudioState.Playing, Audio.State);
         }
 

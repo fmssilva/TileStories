@@ -1,7 +1,7 @@
 /* The guides family's looks (_3.1 Tier 4): what the visitor listens to -- audio_guide, in a player or as a chip under the header.
    Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3, _3.3).
    UI Toolkit USS only: no sibling selectors (an import ERROR that drops the whole sheet), no % radius, no web-CSS gap / cursor / calc.
-   The play / pause shapes are painted vector glyphs (CardIcons): no glyph font, no picture. */
+   The play / pause shapes are the kit's TsIcons (CardIconKeys): no glyph font, no picture. */
 
 /* ---- audio_guide: the top row -- the round play / pause button, then the title and the time ---- */
 

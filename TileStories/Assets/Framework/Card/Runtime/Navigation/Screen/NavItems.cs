@@ -40,7 +40,7 @@ namespace TileStories.Card
             if (withIcon)
             {
                 button.AddToClassList("nav-tabs__tab--icon");
-                icon = CardIcons.Create();
+                icon = CardIconKeys.Slot();
                 icon.AddToClassList("nav-tabs__icon");
                 button.Add(icon);
             }
@@ -179,7 +179,7 @@ namespace TileStories.Card
 
         public void Clear() => _parts.Clear();
 
-        // An icon made by CardIcons.Create, in the token's colour (null token = the stylesheet's own). Painting an icon again replaces its
+        // An icon slot made by CardIconKeys.Slot, in the token's colour (null token = the stylesheet's own). Painting an icon again replaces its
         // colour (a bar's More slot takes the colour of the section it stands for, and back)
         public void Icon(VisualElement icon, string token)
         {
@@ -208,7 +208,7 @@ namespace TileStories.Card
             {
                 bool resolved = CardTokenColours.TryResolve(_root, token, out Color colour);
                 var paint = resolved ? new StyleColor(colour) : new StyleColor(StyleKeyword.Null);
-                if (how == Paint.Icon) CardIcons.Tint(target, resolved ? colour : (Color?)null);
+                if (how == Paint.Icon) { if (CardIconKeys.GlyphOf(target) is { } glyph) glyph.Ink = token; }
                 else if (how == Paint.Ink) target.style.color = paint;
                 else target.style.backgroundColor = paint;
             }

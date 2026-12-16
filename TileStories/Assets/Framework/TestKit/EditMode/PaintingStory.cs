@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
         // A composed kind as an app would declare it: a required Elements Page and nothing else of its own
         public static BlockKindDefinition StoryKind() => new()
         {
-            Key = StoryKindKey, Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIcons.Book,
+            Key = StoryKindKey, Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = CardIconKeys.Book,
             LabelKey = CardStrings.Keys.KindRichText, DisplayName = "Test Story", Help = "A composed block of element rows.",
             Variants = new[] { "page" }, DefaultVariant = "page", DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
             Fields = new[] { new BlockFieldDefinition { Key = PageField, Type = BlockFieldType.Elements, Label = "Page", Required = true, Help = "The rows." } },

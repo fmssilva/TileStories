@@ -12,8 +12,9 @@ namespace TileStories.AppShell
     // three markers appear one after another and the top one opens its name (the wall's first place), on a loop; still with all shown
     // under Calm and Reduce Motion. Then the title (gd_pg_cam_t), its line (gd_pg_cam), Turn on the camera (main: the phone's request)
     // and Continue without camera (outline: the wall's photo, AppFlowRule.CamLater). Refused (and while the phone's Settings are open):
-    // the camera-off pictogram on a disc, gd_pg_off_t, gd_pg_off, Continue with the photo (main: AppFlowRule.CamOffGo) and Open Settings
-    // (outline). Direct (the pages Off: the phone's request alone): the viewfinder only, no words, no button. The panel enters first
+    // the camera-off pictogram on a disc (TsIllustration camera-off), gd_pg_off_t, gd_pg_off, Continue with the photo (main:
+    // AppFlowRule.CamOffGo) and Open Settings (outline). Direct
+    // (the pages Off: the phone's request alone): the viewfinder only, no words, no button. The panel enters first
     // (it rises), then its parts, the buttons last. Formats (Camera.uss): a column on a portrait screen (centred, narrower on a
     // tablet), viewfinder | words | buttons on a landscape phone, viewfinder beside the words over two side-by-side buttons on a
     // landscape tablet.
@@ -87,9 +88,8 @@ namespace TileStories.AppShell
             }
             _art.Add(_view);
             _view.RegisterCallback<GeometryChangedEvent>(e => _view.style.height = e.newRect.width * ViewRatio);
-            _off = new VisualElement { pickingMode = PickingMode.Ignore };
+            _off = new TsIllustration("camera-off");
             _off.AddToClassList("cam__off");
-            _off.Add(new TsIcon("cameraOff"));
             _art.Add(_off);
             _words = El(mid, "__words-c");
             _title = Text(_words, "display", "__hello");

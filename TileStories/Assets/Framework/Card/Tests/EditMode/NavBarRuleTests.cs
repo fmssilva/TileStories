@@ -71,7 +71,7 @@ namespace TileStories.Editor.Tests
             BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Play, out var play);
             var games = items.Single(i => i.Key == BuiltInFamilies.Play);
             Assert.AreEqual(play.IconKey, games.Icon);
-            Assert.AreEqual(CardIcons.Star, games.Icon, "Games wears the kit's star");
+            Assert.AreEqual(CardIconKeys.Star, games.Icon, "Games wears the kit's star");
             Assert.AreEqual(play.IconKey, games.SelectedIcon, "no chosen icon of its own: the same icon");
             Assert.AreEqual(play.ColorToken, games.ColorToken);
             Assert.AreEqual(play.LabelKey, games.LabelKey);
@@ -90,13 +90,13 @@ namespace TileStories.Editor.Tests
         {
             var nav = new CardNavigationSettings();
             nav.bar.items.Add(new CardNavBarItem { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Guides },
-                icon = CardIcons.Video, icon_selected = CardIcons.Play, color = "--ts-accent" });
+                icon = CardIconKeys.Video, icon_selected = CardIconKeys.Play, color = "--ts-accent" });
             nav.bar.items.Add(new CardNavBarItem { key = BuiltInFamilies.About, families = new List<string> { BuiltInFamilies.About } });
             nav.bar.items.Add(new CardNavBarItem { key = BuiltInFamilies.Visit, shown = false, families = new List<string> { BuiltInFamilies.Visit } });
             var items = NavBarRule.Items(nav, BlockRegistry.Shared);
             CollectionAssert.AreEqual(new[] { "group_1", BuiltInFamilies.About }, items.Select(i => i.Key).ToList(), "the rows' order, the hidden one out");
-            Assert.AreEqual(CardIcons.Video, items[0].Icon);
-            Assert.AreEqual(CardIcons.Play, items[0].SelectedIcon);
+            Assert.AreEqual(CardIconKeys.Video, items[0].Icon);
+            Assert.AreEqual(CardIconKeys.Play, items[0].SelectedIcon);
             Assert.AreEqual("--ts-accent", items[0].ColorToken);
             BlockRegistry.Shared.TryGetFamily(BuiltInFamilies.Media, out var media);
             Assert.AreEqual(media.LabelKey, items[0].LabelKey, "no words of its own: its first family's");

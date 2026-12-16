@@ -159,12 +159,12 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Playing, _video.State);
             Assert.AreEqual(CardAudioState.Paused, _audio.State, "the video started: the audio guide paused, not stopped");
             Assert.AreEqual(5f, _audio.Position, 0.01f, "at its place");
-            Assert.AreEqual(CardIcons.Shape.Play, Guide.PlayGlyph.Kind, "the player offers play again");
+            Assert.AreEqual("play", Guide.PlayGlyph.Key, "the player offers play again");
 
             yield return TapGuide();
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "a real tap resumed the audio");
             Assert.AreEqual(CardVideoState.Paused, _video.State, "and the video paused");
-            Assert.AreEqual(CardIcons.Shape.Play, Inline.Panel.PlayGlyph.Kind);
+            Assert.AreEqual("play", Inline.Panel.PlayGlyph.Key);
         }
 
         // _3.1 [9B follow-up], step 15.1: the visitor starts the Lamp's narration while another point's still plays (the wall's Audio Overlap
@@ -198,7 +198,7 @@ namespace TileStories.Tests
             Assert.IsFalse(_audioOut.IsPlaying, "but it does NOT play under the video");
             Assert.AreEqual(CardAudioState.Paused, _audio.State, "the narration ends the fade paused");
             Assert.AreEqual(CardVideoState.Playing, _video.State, "the video plays on");
-            Assert.AreEqual(CardIcons.Shape.Play, Guide.PlayGlyph.Kind, "the player offers Play: the visitor starts it when they want");
+            Assert.AreEqual("play", Guide.PlayGlyph.Key, "the player offers Play: the visitor starts it when they want");
         }
 
         [UnityTest]

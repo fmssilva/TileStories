@@ -127,7 +127,7 @@ namespace TileStories.Editor.Tests
             ("map", "Open the search's map", "compass", "main_bar_map", "app", "screen/main.js"),
             ("card", "Open the card", "lines", "tap_story", "place,guide", "screen/router.js"),
             ("tour", "Start a tour here", "tour", "tap_guide", "place,guide", "screen/router.js"),
-            ("guide", "The guide on this place (its tour, else Ask)", "spark", "tap_guide", "place", "screen/router.js"),
+            ("guide", "The guide on this place (its tour, else Ask)", "sparkles", "tap_guide", "place", "screen/router.js"),
             ("ask", "Ask the guide", "chat", "tap_guide", "place,guide,app", "screen/router.js"),
             ("save", "Save to My list", "heart", "tap_save", "place", "screen/you.js"),
             ("you", "Open You", "user", "main_bar_you", "app", "screen/you.js"),

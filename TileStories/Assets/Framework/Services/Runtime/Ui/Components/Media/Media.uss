@@ -74,23 +74,6 @@
 .ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; color: var(--ts-accent-text); }
 .ts-plink__next { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); }
 
-/* The time bar (TsSegmentBar; MD-343, 477, 561): a 32 pt touch band round the line, >= 12 pt clear under it; segments 3 pt apart (the
-   caller's spans), the current one taller and lit; the numbered names under them; the touched name over the band. */
-.ts-segbar { flex-shrink: 0; margin-bottom: var(--ts-scrub-clear); }
-.ts-segbar__band { height: var(--ts-scrub-band); justify-content: center; }
-.ts-segbar__track { height: var(--ts-progress-height); }
-.ts-segbar__seg { position: absolute; top: 0; bottom: 0; margin: auto 0; height: var(--ts-segment-height); overflow: hidden; border-radius: var(--ts-radius-s); background-color: var(--ts-progress-track); }
-.ts-segbar__seg--current { height: var(--ts-progress-height); }
-.ts-segbar__fill { position: absolute; left: 0; top: 0; bottom: 0; background-color: var(--ts-accent); }
-.ts-segbar__knob { position: absolute; top: 0; bottom: 0; margin: auto 0; width: var(--ts-segbar-knob); height: var(--ts-segbar-knob); translate: -50% 0; border-radius: var(--ts-radius-round); border-width: var(--ts-segbar-mark); border-color: var(--ts-on-accent); background-color: var(--ts-accent); }
-.ts-segbar__names { height: var(--ts-segbar-names); }
-.ts-segbar__name { position: absolute; top: 0; margin: 0; padding: 0; color: var(--ts-ink-2); }
-.ts-segbar__name--current { color: var(--ts-accent-text); border-top-width: var(--ts-segbar-mark); border-top-color: var(--ts-accent); }
-.ts-segbar__name { -unity-text-align: upper-center; padding-top: var(--ts-space-1); }
-.ts-segbar__touched { position: absolute; bottom: 100%; translate: -50% 0; margin: 0; }
-.ts-segbar--marks { margin-bottom: 0; }
-.ts-segbar--marks > .ts-segbar__band { height: var(--ts-space-3); }
-
 /* ----- The media tile (TsMediaTile, AT-170; MD-141, 156, 353): its picture, moving frames, tag and kind chip; the Gallery form's parts ----- */
 .ts-media-tile {
     flex-grow: 1;

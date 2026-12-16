@@ -172,6 +172,9 @@ namespace TileStories.Tests
             var icon = Host.View.Q("ontap-category");
             Assert.IsNotNull(icon, "the eyebrow's category icon");
             Assert.AreEqual(Marker().CategoryIcon, icon.resolvedStyle.backgroundImage.sprite, "its marker's own icon");
+            Assert.IsTrue(icon is TileStories.Services.TsIcon { Sprite: not null } && icon.ClassListContains(TileStories.Services.TsIcon.SpriteClass), "the kit's icon showing author art (TsIcon Sprite, D-10)");
+            Assert.IsFalse(icon.ClassListContains(TileStories.Services.TsIcon.UssClass), "...sized by its place (the eyebrow), not the kit's icon box");
+            Assert.AreEqual(icon.layout.width, icon.layout.height, 0.5f, "...a square");
             yield return FingerOn(Host.Panel.Document, Host.View.Q("ontap-title"));
             yield return Frames(6);
             Assert.AreEqual(Place, Card.ShownPoiId, "the panel's tap opened the card (About)");

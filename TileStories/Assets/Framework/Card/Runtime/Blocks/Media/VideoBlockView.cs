@@ -58,7 +58,7 @@ namespace TileStories.Card
             TeaserPoster = new CardImage("card-video__poster");
             TeaserButton = new Button { name = "card-video-teaser-open" };
             TeaserButton.AddToClassList("card-video__overlay");
-            var glyph = CardIcons.CreateVector(CardIcons.Shape.Play);
+            var glyph = CardIconKeys.Glyph("play");
             glyph.Filled = true;
             glyph.AddToClassList("card-video__overlay-glyph");
             TeaserButton.Add(glyph);

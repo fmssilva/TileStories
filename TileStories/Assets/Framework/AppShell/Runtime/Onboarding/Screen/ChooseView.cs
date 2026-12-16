@@ -53,7 +53,7 @@ namespace TileStories.AppShell
         // Playful's cards lean a little, alternately (the Lab's :nth-child(4n+k) tilt)
         public static readonly IReadOnlyList<string> Tilts = new[] { "ts-tilt-a", "ts-tilt-b", "ts-tilt-c", "ts-tilt-d" };
         // Each option's icon by its place in the list (the Lab's: the look's spark and sparkle, the audiences' magnifier and people)
-        public static readonly IReadOnlyList<string> StyleIcons = new[] { "spark", "sparkle" }, AudienceIcons = new[] { "expert", "people" };
+        public static readonly IReadOnlyList<string> StyleIcons = new[] { "sparkles", "sparkle" }, AudienceIcons = new[] { "expert", "people" };
 
         private readonly IReadOnlyList<string> _questions;
         private readonly ChooseOptions _options;

@@ -26,7 +26,7 @@ namespace TileStories.Card
     // `space` (the element Words On Picture draws on), so its layer and strength follow the words whatever their length, language or stop.
     public static class InkRects
     {
-        // Every shown label's words and every shown icon (CardIcons' card-icon, a card-glyph) under `root`, into `into` -- except under an
+        // Every shown label's words and every shown icon (a card-icon slot, a card-glyph mark) under `root`, into `into` -- except under an
         // element with its own solid background (a pill button): it already carries its words, a shade round it would only darken the picture
         public static void Collect(VisualElement root, VisualElement space, List<Ink> into)
         {

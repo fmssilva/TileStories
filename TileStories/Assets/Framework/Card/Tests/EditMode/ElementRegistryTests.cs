@@ -146,7 +146,7 @@ namespace TileStories.Editor.Tests
             BuiltInElements.Register(registry);
             var map = new ElementKindDefinition
             {
-                Key = "map_snippet", DisplayName = "Map Snippet", IconKey = CardIcons.Location, Category = ElementCategory.Media,
+                Key = "map_snippet", DisplayName = "Map Snippet", IconKey = CardIconKeys.Location, Category = ElementCategory.Media,
                 Help = "A small map.", Media = MediaKind.Image, MinMedia = 1, MaxMedia = 1, SecondsPerMedia = 5f, SearchesCaptions = true,
                 MotionChoices = new[] { ElementOptions.MotionAuto, ElementOptions.MotionNone }, AutoMotion = ElementOptions.MotionNone,
                 PreviewRole = ElementPreviewRole.Picture,
@@ -220,7 +220,7 @@ namespace TileStories.Editor.Tests
         // A small valid text element: one required text, one closed style, reveal on entry
         private static ElementKindDefinition Valid() => new()
         {
-            Key = "note", DisplayName = "Note", IconKey = CardIcons.Info, Category = ElementCategory.Text, Help = "A note.",
+            Key = "note", DisplayName = "Note", IconKey = CardIconKeys.Info, Category = ElementCategory.Text, Help = "A note.",
             Fields = new[] { new BlockFieldDefinition { Key = "text", Type = BlockFieldType.LocalizedLongText, Label = "Text", Required = true } },
             StyleFields = new[] { Choice("size") },
             MotionChoices = new[] { ElementOptions.MotionAuto, ElementOptions.MotionNone, ElementOptions.MotionReveal }, AutoMotion = ElementOptions.MotionReveal,

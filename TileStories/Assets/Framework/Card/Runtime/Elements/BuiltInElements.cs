@@ -96,20 +96,20 @@ namespace TileStories.Card
         // The v1 set, new definitions each call
         public static IReadOnlyList<ElementKindDefinition> All() => new[]
         {
-            Text(Title, "Title", CardIcons.Book, ElementPreviewRole.Title, BlockFieldType.LocalizedText,
+            Text(Title, "Title", CardIconKeys.Book, ElementPreviewRole.Title, BlockFieldType.LocalizedText,
                 "The story's title, the largest words of the page.", ToneNeutral, SizeLarge),
-            Text(Eyebrow, "Eyebrow", CardIcons.Info, ElementPreviewRole.TitleLead, BlockFieldType.LocalizedText,
+            Text(Eyebrow, "Eyebrow", CardIconKeys.Info, ElementPreviewRole.TitleLead, BlockFieldType.LocalizedText,
                 "A few small words above a title that set the scene (a place, a date, a theme).", ToneFamily, SizeSmall),
-            Text(Heading, "Heading", CardIcons.Sources, ElementPreviewRole.Title, BlockFieldType.LocalizedText,
+            Text(Heading, "Heading", CardIconKeys.Sources, ElementPreviewRole.Title, BlockFieldType.LocalizedText,
                 "A heading that opens a new part of the page.", ToneNeutral, SizeMedium),
-            Text(Lede, "Lede", CardIcons.Sources, ElementPreviewRole.Text, BlockFieldType.LocalizedLongText,
+            Text(Lede, "Lede", CardIconKeys.Sources, ElementPreviewRole.Text, BlockFieldType.LocalizedLongText,
                 "The opening paragraph that sums the story up, larger than the text after it. " + LongTextHelp, ToneNeutral, SizeLarge),
-            WithStyle(Text(Paragraph, "Paragraph", CardIcons.Sources, ElementPreviewRole.Text, BlockFieldType.LocalizedLongText,
+            WithStyle(Text(Paragraph, "Paragraph", CardIconKeys.Sources, ElementPreviewRole.Text, BlockFieldType.LocalizedLongText,
                 "A paragraph of the story. Drop Cap raises its first letter. " + LongTextHelp, ToneNeutral, SizeMedium),
                 Choice(DropCapStyle, "Drop Cap", Off, new[] { Off, On }, new[] { "Off", "On" }, "Raise the paragraph's first letter beside its first lines.")),
             new ElementKindDefinition
             {
-                Key = Callout, DisplayName = "Callout", IconKey = CardIcons.Light, Category = ElementCategory.Text,
+                Key = Callout, DisplayName = "Callout", IconKey = CardIconKeys.Light, Category = ElementCategory.Text,
                 Help = "A highlighted box for something the reader should not miss, with an optional title. " + LongTextHelp,
                 Fields = new[]
                 {
@@ -122,7 +122,7 @@ namespace TileStories.Card
             },
             new ElementKindDefinition
             {
-                Key = PullQuote, DisplayName = "Pull Quote", IconKey = CardIcons.Chat, Category = ElementCategory.Text,
+                Key = PullQuote, DisplayName = "Pull Quote", IconKey = CardIconKeys.Chat, Category = ElementCategory.Text,
                 Help = "A sentence lifted out of the story in large type, with who said it.",
                 Fields = new[]
                 {
@@ -135,7 +135,7 @@ namespace TileStories.Card
             },
             new ElementKindDefinition
             {
-                Key = List, DisplayName = "List", IconKey = CardIcons.Menu, Category = ElementCategory.Text,
+                Key = List, DisplayName = "List", IconKey = CardIconKeys.Menu, Category = ElementCategory.Text,
                 Help = "A short list, one item per line, with bullets or numbers.",
                 Fields = new[] { TextSub(TextField, "Items", BlockFieldType.LocalizedLongText, true, "One item per line.") },
                 StyleFields = new[]
@@ -146,16 +146,16 @@ namespace TileStories.Card
                 MotionChoices = TextMotions, AutoMotion = ElementOptions.MotionReveal,
                 PreviewRole = ElementPreviewRole.None, SearchFields = new[] { TextField },
             },
-            Media(Picture, "Picture", CardIcons.Picture, MediaKind.Image, 1, 1, PictureSeconds, PictureMotions, ElementOptions.MotionParallax,
+            Media(Picture, "Picture", CardIconKeys.Picture, MediaKind.Image, 1, 1, PictureSeconds, PictureMotions, ElementOptions.MotionParallax,
                 new[] { ElementOptions.TapOpenViewer, ElementOptions.TapNone }, WidthInset,
                 "One picture across the page." + CaptionHelp),
-            Media(PicturePair, "Picture Pair", CardIcons.Split, MediaKind.Image, 2, 2, PictureSeconds, PairMotions, ElementOptions.MotionReveal,
+            Media(PicturePair, "Picture Pair", CardIconKeys.Split, MediaKind.Image, 2, 2, PictureSeconds, PairMotions, ElementOptions.MotionReveal,
                 new[] { ElementOptions.TapOpenViewer, ElementOptions.TapNone }, WidthInset,
                 "Two pictures side by side, for a comparison or two views of one thing." + CaptionHelp),
-            Media(Carousel, "Carousel", CardIcons.Grid, MediaKind.Image, 2, CarouselMaxPictures, CarouselPictureSeconds, StripMotions, ElementOptions.MotionReveal,
+            Media(Carousel, "Carousel", CardIconKeys.Grid, MediaKind.Image, 2, CarouselMaxPictures, CarouselPictureSeconds, StripMotions, ElementOptions.MotionReveal,
                 null, WidthFullBleed,
                 "A strip of pictures the reader swipes through (2 to " + CarouselMaxPictures + ")." + CaptionHelp),
-            WithFields(Media(Video, "Video", CardIcons.Video, MediaKind.Video, 1, 1, VideoSeconds, StripMotions, ElementOptions.MotionReveal,
+            WithFields(Media(Video, "Video", CardIconKeys.Video, MediaKind.Video, 1, 1, VideoSeconds, StripMotions, ElementOptions.MotionReveal,
                 new[] { ElementOptions.TapPlayInPlace, ElementOptions.TapOpenPlayer }, WidthInset,
                 "A video clip shown by its poster until it plays, with a caption and a credit."),
                 new BlockFieldDefinition
@@ -165,7 +165,7 @@ namespace TileStories.Card
                 }),
             new ElementKindDefinition
             {
-                Key = Divider, DisplayName = "Divider", IconKey = CardIcons.More, Category = ElementCategory.Structure,
+                Key = Divider, DisplayName = "Divider", IconKey = CardIconKeys.More, Category = ElementCategory.Structure,
                 Help = "A pause between two parts of the page: a thin line or a small tile ornament.",
                 StyleFields = new[]
                 {
@@ -175,7 +175,7 @@ namespace TileStories.Card
             },
             new ElementKindDefinition
             {
-                Key = Spacer, DisplayName = "Spacer", IconKey = CardIcons.More, Category = ElementCategory.Structure,
+                Key = Spacer, DisplayName = "Spacer", IconKey = CardIconKeys.More, Category = ElementCategory.Structure,
                 Help = "Extra space between two rows, when a part of the page needs room to breathe.",
                 StyleFields = new[] { Size(SizeMedium) },
                 MotionChoices = new[] { ElementOptions.MotionAuto, ElementOptions.MotionNone }, AutoMotion = ElementOptions.MotionNone,

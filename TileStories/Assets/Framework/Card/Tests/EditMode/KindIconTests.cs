@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
             foreach (var kind in BlockRegistry.Shared.All)
             {
                 Assert.IsFalse(string.IsNullOrWhiteSpace(kind.IconKey), kind.Key + " has an icon");
-                CollectionAssert.Contains(CardIcons.All, kind.IconKey, kind.Key + ": '" + kind.IconKey + "' is one the set draws");
+                CollectionAssert.Contains(CardIconKeys.All, kind.IconKey, kind.Key + ": '" + kind.IconKey + "' is one the set draws");
             }
         }
 
@@ -31,7 +31,7 @@ namespace TileStories.Editor.Tests
                 Key = "icon_probe", Family = BuiltInFamilies.About, Format = CardOptions.FormatRead, IconKey = icon, DisplayName = "Probe",
                 Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline },
             };
-            Assert.IsNull(BlockRegistry.Validate(Kind(CardIcons.Info)), "a kind with a real icon registers");
+            Assert.IsNull(BlockRegistry.Validate(Kind(CardIconKeys.Info)), "a kind with a real icon registers");
             Assert.AreEqual("no icon", BlockRegistry.Validate(Kind(null)));
             Assert.AreEqual("no icon", BlockRegistry.Validate(Kind("  ")));
             StringAssert.Contains("not one of the card's icons", BlockRegistry.Validate(Kind("sparkles")), "a typo is named, not drawn as an empty chip");
@@ -69,7 +69,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(media.Length, media.Select(Icon).Distinct().Count(), "seven Media kinds, seven different icons");
             Assert.AreNotEqual(Icon(BuiltInBlocks.Panorama360Kind), Icon(BuiltInBlocks.GalleryKind), "the 360 panorama is not the gallery (the step 16 finding)");
             Assert.AreNotEqual(Icon(BuiltInBlocks.Panorama360Kind), Icon(BuiltInBlocks.Model3DKind));
-            Assert.AreEqual(CardIcons.Cube, Icon(BuiltInBlocks.PlaceInArKind), "a model placed in the room wears the model's cube");
+            Assert.AreEqual(CardIconKeys.Cube, Icon(BuiltInBlocks.PlaceInArKind), "a model placed in the room wears the model's cube");
         }
     }
 }

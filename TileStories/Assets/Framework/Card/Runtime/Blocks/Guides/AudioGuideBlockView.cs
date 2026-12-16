@@ -19,7 +19,7 @@ namespace TileStories.Card
     {
         public VisualElement Root { get; }
         public Button PlayButton { get; }
-        public CardIcons.VectorGlyph PlayGlyph { get; }
+        public TsIcon PlayGlyph { get; }
         public Label Title { get; }
         public Label TimeText { get; }
         public Label Note { get; }
@@ -52,7 +52,7 @@ namespace TileStories.Card
             PlayButton = new Button { name = "card-audio-play" };
             PlayButton.AddToClassList("card-audio__play");
             PlayButton.AddToClassList("card-tap");
-            PlayGlyph = CardIcons.CreateVector(CardIcons.Shape.Play);
+            PlayGlyph = CardIconKeys.Glyph("play");
             PlayGlyph.Filled = true;
             PlayGlyph.AddToClassList("card-audio__glyph");
             PlayButton.Add(PlayGlyph);
@@ -170,7 +170,7 @@ namespace TileStories.Card
             float position = current ? _audio.Position : 0f;
             float length = current && _audio.Length > 0f ? _audio.Length : _clipLength;
 
-            PlayGlyph.Kind = playing ? CardIcons.Shape.Pause : CardIcons.Shape.Play;
+            PlayGlyph.Key = playing ? "pause" : "play";
             PlayButton.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             Root.EnableInClassList("card-audio--playing", playing);
             Root.EnableInClassList("card-audio--queued", queued);

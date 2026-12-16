@@ -6,6 +6,8 @@
 // MD-137, 341, 626), To the screen, the pair of On the wall (md-28's head; MD-625), and Order (md-22's foot: down and up arrows).
 // Turn with the phone: a phone in a circling arrow (icons_ref/turn_phone_ref.png, AT-119). Drawn to the AT2 bar print (at2_bar_colours, U-AT3a4; keep them when re-exporting): Image (a landscape frame, the sun top left, one
 // slope), Book open (two square pages on a notched spine), Pin (the wider ring), List (Explore: three dots and three lines), User.
+// Ahead of the Lab, drawn to the el-icons line weight (U-CL K8, D-25 / AT-178; keep them when re-exporting): Video, Panorama, Timeline,
+// Chart, Sources, Die, Azulejo, Quote (filled), Hand (the guide's demo finger, read by TsDemoHand) and Jump to (an arrow down to a line). One sign for the guide: Sparkles (AT-181).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -36,7 +38,6 @@ namespace TileStories.Services
             ["mic"] = "<path d=\"M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3\"/>",
             ["sliders"] = "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>",
             ["up"] = "<path d=\"M5 15l7-7 7 7\"/>",
-            ["spark"] = "<path d=\"M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z\"/>",
             ["list"] = "<path d=\"M3.5 6h.01M3.5 12h.01M3.5 18h.01M8 6h12.5M8 12h12.5M8 18h12.5\"/>",
             ["frame"] = "<path d=\"M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4\"/>",
             ["compass"] = "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
@@ -115,6 +116,16 @@ namespace TileStories.Services
             ["turnPhone"] = "<rect x=\"8\" y=\"2.5\" width=\"8\" height=\"19\" rx=\"2\"/><path d=\"M11 4.6h2M11.2 19.3h1.6\"/><path d=\"M8 9.7A10.4 3.6 0 1 0 14.2 16.5\"/><path d=\"M12.3 14.9l1.9 1.6-1.9 1.6\"/><path d=\"M15.9 16.3A10.4 3.6 0 0 0 16 9.7\"/>",
             ["toScreen"] = "<rect x=\"10.4\" y=\"1.8\" width=\"8.2\" height=\"13\" rx=\"1.8\"/><path d=\"M13.5 4.4h2\"/><path d=\"M2.6 21.4l7.2-7.2\"/><path d=\"M4.4 14.2h5.4v5.4\"/>",
             ["order"] = "<path d=\"M8 4v16M4.5 16.5 8 20l3.5-3.5M16 20V4M12.5 7.5 16 4l3.5 3.5\"/>",
+            ["video"] = "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M10 9.3v5.4l4.5-2.7z\"/>",
+            ["panorama"] = "<path d=\"M2.5 7.5c6.3-1.8 12.7-1.8 19 0v9c-6.3-1.8-12.7-1.8-19 0z\"/><path d=\"M6.5 15l3.5-3.6 2.6 2.6 2.2-2 2.7 2.7\"/>",
+            ["timeline"] = "<path d=\"M3 12h18M12 7.5v9\"/><circle cx=\"6.5\" cy=\"12\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"12\" r=\"1.8\"/>",
+            ["chart"] = "<path d=\"M4 20h16M7.5 20v-6M12 20V6M16.5 20v-9.5\"/>",
+            ["sources"] = "<path d=\"M6 3h8.5L19 7.5V21H6z\"/><path d=\"M14.5 3v4.5H19M9 11.5h7M9 14.5h7M9 17.5h4.5\"/>",
+            ["die"] = "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.2\"/><circle cx=\"8.6\" cy=\"8.6\" r=\"1.1\"/><circle cx=\"12\" cy=\"12\" r=\"1.1\"/><circle cx=\"15.4\" cy=\"15.4\" r=\"1.1\"/>",
+            ["azulejo"] = "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path d=\"M12 5.16C14.16 8.76 15.24 9.84 18.84 12C15.24 14.16 14.16 15.24 12 18.84C9.84 15.24 8.76 14.16 5.16 12C8.76 9.84 9.84 8.76 12 5.16Z\"/><circle cx=\"12\" cy=\"12\" r=\"1.1\"/>",
+            ["quote"] = "<circle cx=\"7.5\" cy=\"15\" r=\"3\"/><path d=\"M4.6 14.4C4.6 10 6.6 7.2 10 5.6l.9 1.4C8.6 8.4 7.6 10.4 7.6 13z\"/><circle cx=\"16.5\" cy=\"15\" r=\"3\"/><path d=\"M13.6 14.4C13.6 10 15.6 7.2 19 5.6l.9 1.4C17.6 8.4 16.6 10.4 16.6 13z\"/>",
+            ["hand"] = "<path d=\"M9.36 2.32C10.592 2.32 11.384 3.2 11.384 4.432L11.384 10.856L12.088 10.768C12.704 9.8 14.2 9.888 14.64 11.032C15.344 10.328 16.752 10.636 17.016 11.736C17.808 11.296 19.04 11.824 19.04 13.056L19.04 17.28C19.04 20.624 16.488 22.824 13.32 22.824C10.944 22.824 9.536 21.68 8.304 19.656L5.4 15.344C4.784 14.288 5.664 13.144 6.808 13.496L7.688 14.2L7.688 4.432C7.688 3.2 8.304 2.32 9.36 2.32Z\"/>",
+            ["jumpTo"] = "<path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14\"/>",
         };
 
         public static readonly IReadOnlyDictionary<string, string> Frames = new Dictionary<string, string>
@@ -141,7 +152,7 @@ namespace TileStories.Services
 
         // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
         // of the Lab's set, keep it when re-exporting)
-        private static readonly HashSet<string> Solid = new HashSet<string> { "send", "trash" };
+        private static readonly HashSet<string> Solid = new HashSet<string> { "send", "trash", "quote" };
 
         public static bool IsSolid(string key) => key != null && Solid.Contains(key);
 

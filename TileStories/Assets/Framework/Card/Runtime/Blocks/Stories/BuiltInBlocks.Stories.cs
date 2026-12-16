@@ -42,7 +42,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Timeline = new()
         {
             Key = TimelineKind,
-            IconKey = CardIcons.Timeline,
+            IconKey = CardIconKeys.Timeline,
             Family = BuiltInFamilies.Stories,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindTimeline,
@@ -80,7 +80,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Person = new()
         {
             Key = PersonKind,
-            IconKey = CardIcons.People,
+            IconKey = CardIconKeys.People,
             Family = BuiltInFamilies.Stories,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindPerson,
@@ -103,7 +103,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition StoryChapters = new()
         {
             Key = StoryChaptersKind,
-            IconKey = CardIcons.Book,
+            IconKey = CardIconKeys.Book,
             Family = BuiltInFamilies.Stories,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindStoryChapters,
@@ -134,7 +134,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition ComparePoints = new()
         {
             Key = ComparePointsKind,
-            IconKey = CardIcons.Split,
+            IconKey = CardIconKeys.Split,
             Family = BuiltInFamilies.Stories,
             Format = CardOptions.FormatLook,
             LabelKey = CardStrings.Keys.KindComparePoints,
@@ -220,7 +220,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Dialogue = new()
         {
             Key = DialogueKind,
-            IconKey = CardIcons.Chat,
+            IconKey = CardIconKeys.Chat,
             Family = BuiltInFamilies.Stories,
             Format = CardOptions.FormatInteract,
             LabelKey = CardStrings.Keys.KindDialogue,

@@ -41,7 +41,7 @@ namespace TileStories.Card
             Toggle = new Button(() => Toggled?.Invoke()) { name = "card-compact-toggle" };
             Toggle.AddToClassList("card-compact__toggle");
             Toggle.AddToClassList("card-tap");
-            Icon = CardIcons.Create();
+            Icon = CardIconKeys.Slot();
             Icon.AddToClassList("card-compact__icon");
             Icon.pickingMode = PickingMode.Ignore;
             var texts = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -60,7 +60,7 @@ namespace TileStories.Card
             FullView = new Button(() => FullViewRequested?.Invoke()) { name = "card-compact-full-view" };
             FullView.AddToClassList("card-compact__full-view");
             FullView.AddToClassList("card-tap");
-            var glyph = CardIcons.CreateVector(CardIcons.Shape.FullScreen);
+            var glyph = CardIconKeys.Glyph("expand");
             glyph.AddToClassList("card-compact__full-view-glyph");
             glyph.pickingMode = PickingMode.Ignore;
             FullView.Add(glyph);
@@ -78,7 +78,7 @@ namespace TileStories.Card
             Words.EnableInClassList("card-compact__words--teaser", row.FromFirstWords);
             Meta.text = row.Meta;
             Meta.style.display = row.Meta.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            CardIcons.SetKey(Icon, row.IconKey);
+            CardIconKeys.Set(Icon, row.IconKey);
             Icon.style.display = row.IconKey != null ? DisplayStyle.Flex : DisplayStyle.None;
             _tint.Clear();
             _tint.Icon(Icon, row.ColorToken);

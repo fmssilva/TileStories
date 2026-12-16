@@ -1,7 +1,7 @@
 /* The community family's looks (_3.1 Tier 3): what the visitor tells back -- feedback.
    Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
    _3.3). UI Toolkit USS only: no sibling selectors (an import ERROR that drops the whole sheet), no % radius, no web-CSS
-   gap / cursor / calc. Thumbs and stars are painted vector glyphs (CardIcons): no glyph font, no picture. */
+   gap / cursor / calc. Thumbs and stars are the kit's TsIcons (CardIconKeys): no glyph font, no picture. */
 
 /* ---- feedback: the question, the row of thumbs or stars, the thank-you ---- */
 
@@ -30,7 +30,7 @@
     padding: 0;
 }
 
-/* a star: a painted vector glyph (CardIcons.VectorGlyph) -- its colour is this `color`, its size this box; it is an outline while off
+/* a star: the kit's TsIcon (CardIconKeys.Glyph) -- its colour is this `color`, its size this box; it is an outline while off
    and filled once voted (the shape carries "on") */
 .card-feedback__glyph {
     width: var(--ts-vote-glyph);

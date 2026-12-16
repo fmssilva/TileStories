@@ -23,7 +23,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Sources = new()
         {
             Key = SourcesKind,
-            IconKey = CardIcons.Sources,
+            IconKey = CardIconKeys.Sources,
             Family = BuiltInFamilies.Meta,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindSources,

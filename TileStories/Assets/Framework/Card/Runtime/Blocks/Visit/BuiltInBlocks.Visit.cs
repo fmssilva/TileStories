@@ -15,8 +15,8 @@ namespace TileStories.Card
         public const string PracticalInfoIconField = "icon";
         public const string PracticalInfoLabelField = "label";
         public const string PracticalInfoValueField = "value";
-        // The icons a row may pick: the visit-information keys of the card's one icon set (CardIcons)
-        public static readonly string[] PracticalInfoIcons = { CardIcons.Time, CardIcons.Access, CardIcons.Location, CardIcons.Info, CardIcons.Ticket, CardIcons.Light };
+        // The icons a row may pick: the visit-information words of the card's icons (CardIconKeys)
+        public static readonly string[] PracticalInfoIcons = { CardIconKeys.Time, CardIconKeys.Access, CardIconKeys.Location, CardIconKeys.Info, CardIconKeys.Ticket, CardIconKeys.Light };
 
         public const string WallLocatorKind = "wall_locator";
         public const string WallLocatorStrip = "strip";
@@ -41,7 +41,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition WallLocator = new()
         {
             Key = WallLocatorKind,
-            IconKey = CardIcons.Location,
+            IconKey = CardIconKeys.Location,
             Family = BuiltInFamilies.Visit,
             Format = CardOptions.FormatLook,
             LabelKey = CardStrings.Keys.KindWallLocator,
@@ -64,7 +64,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition TodayMap = new()
         {
             Key = TodayMapKind,
-            IconKey = CardIcons.Time,
+            IconKey = CardIconKeys.Time,
             Family = BuiltInFamilies.Visit,
             Format = CardOptions.FormatLook,
             LabelKey = CardStrings.Keys.KindTodayMap,
@@ -110,7 +110,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition Related = new()
         {
             Key = RelatedKind,
-            IconKey = CardIcons.Grid,
+            IconKey = CardIconKeys.Grid,
             Family = BuiltInFamilies.Visit,
             Format = CardOptions.FormatInteract,
             LabelKey = CardStrings.Keys.KindRelated,
@@ -159,7 +159,7 @@ namespace TileStories.Card
         public static readonly BlockKindDefinition PracticalInfo = new()
         {
             Key = PracticalInfoKind,
-            IconKey = CardIcons.Info,
+            IconKey = CardIconKeys.Info,
             Family = BuiltInFamilies.Visit,
             Format = CardOptions.FormatRead,
             LabelKey = CardStrings.Keys.KindPracticalInfo,

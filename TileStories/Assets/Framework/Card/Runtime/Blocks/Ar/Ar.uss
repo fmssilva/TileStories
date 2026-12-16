@@ -19,13 +19,8 @@
 }
 
 /* on the accent pill the icon is drawn in the button's text colour (as the sticky actions button) */
-.card-show-on-wall__button .card-icon__frame {
-    border-color: var(--ts-on-accent);
-}
-
-.card-show-on-wall__button .card-icon__bar,
-.card-show-on-wall__button .card-icon__dot {
-    background-color: var(--ts-on-accent);
+.card-show-on-wall__button .card-icon__glyph {
+    color: var(--ts-on-accent);
 }
 
 .card-show-on-wall__label {

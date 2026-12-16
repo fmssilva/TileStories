@@ -256,7 +256,7 @@ namespace TileStories.Editor
         {
             var keys = new List<string> { "" };
             var labels = new List<string> { blankLabel };
-            foreach (string key in CardIcons.All)
+            foreach (string key in CardIconKeys.All)
             {
                 keys.Add(key);
                 labels.Add(ObjectNames.NicifyVariableName(key.Replace('_', ' ')));

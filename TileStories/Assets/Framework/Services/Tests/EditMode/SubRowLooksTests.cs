@@ -79,7 +79,7 @@ namespace TileStories.Editor.Tests
             var row = new SubRowView { Alone = true, Shown = true, Head = true };
             Assert.IsTrue(row.ClassListContains("ts-subrow--head"), "md-22: the panel head form");
             var all = row.AddKind("All", "grid");
-            var cube = row.AddKind("3D", "spark");
+            var cube = row.AddKind("3D", "sparkles");
             row.ChosenKind = 0;
             Assert.IsTrue(all.Checked, "MD-607: the kit's Checked form, the accent ring");
             Assert.AreEqual(("chosen", "check"), (all.Status, all.Dot.Q<TsIcon>("mark").Key), "the chosen's badge: the disc's dot with its check");

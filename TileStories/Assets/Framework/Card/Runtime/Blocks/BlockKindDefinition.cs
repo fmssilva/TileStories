@@ -19,7 +19,7 @@ namespace TileStories.Card
         // nothing needed, which is most kinds. Set here, never per block: a wall author does not have to say an audio guide needs headphones.
         // The card's menus filter on it (NavFacetRule)
         public IReadOnlyList<string> Needs;
-        // The kind's own icon (_3.2 step 17a): a CardIcons key, what a sibling chip of the card's full view shows for a block of this kind, so
+        // The kind's own icon (_3.2 step 17a): a CardIconKeys key, what a sibling chip of the card's full view shows for a block of this kind, so
         // a visitor tells a 360 panorama from a gallery at a glance. Required, like Format: a kind with none would draw an empty chip
         public string IconKey;
         // The words a visitor reads for the kind (_3.2 step 6): a CardStrings key -- the framework's table for a built-in kind, the app's own

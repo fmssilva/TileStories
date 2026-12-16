@@ -57,8 +57,8 @@ namespace TileStories.Card
             _strings = context?.Strings;
             foreach (var slot in Items)
             {
-                var arrow = CardIcons.Create();
-                CardIcons.SetKey(arrow, CardIcons.OpenBlock);
+                var arrow = CardIconKeys.Slot();
+                CardIconKeys.Set(arrow, CardIconKeys.OpenBlock);
                 arrow.AddToClassList("nav-bar__arrow");
                 slot.Button.Add(arrow);
                 _arrows.Add((slot, arrow));
