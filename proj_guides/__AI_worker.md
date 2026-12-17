@@ -139,7 +139,7 @@ Model: Opus. Report extras: where-used inventory (every page head, file:line), s
 ### `U-CL C3 · App tab · world bars + nav bar, 4 styles (component round 3; study then propagate)`
 Goal: AT-205 + AT-197: the bars over the world (search bar, top bar over the camera, button bars in the world) and the nav bar, one kit look each, more glow and glass; nav bar = AT-197 B frosted pill (light) + see-through in dark. Good options in all 4 looks on one example page per case; dev picks; then every user wears it. Replaces: local world-bar looks (SearchUI search-top, card nav-top strip, any page-local bar paint).
 Packet: none (this entry + the rules). Decisions: AT-197/203/205, AT-210..213 (Playful line/glass/context), AT-204 (the page top bar is C2's, not this round); every ID ticked. Look reference: none yet (the options are the study); today = a separate reference sheet. Editor nodes: none.
-TEST PLAN: phase 1 = demo pages open in every look + the new world-bar guard (planted red once) + prints. Stop when: phase 1 sheets `at1/u_cl/c3_*.jpg` viewed, report; phase 2 after the pick. Out: page top bar (C2), panels (C4).
+TEST PLAN: Feature tier as `40` §2 says (the whole EditMode half, which holds the theme and guard fixtures, + the named PlayMode fixtures); phase 1 also the new world-bar guard (planted red once) + prints. Stop when: phase 1 sheets `at1/u_cl/c3_*.jpg` viewed, report; phase 2 after the pick. Out: page top bar (C2), panels (C4).
 Model: Opus. Report extras: where-used inventory (file:line), sheet paths, contrast numbers, comments_check = 0.
 
 ### `U-CL · ALL DOMAINS · every page built only from App-tab kit parts (TOP PRIORITY, 15 Dec 21:40; replaces U-PG)`
