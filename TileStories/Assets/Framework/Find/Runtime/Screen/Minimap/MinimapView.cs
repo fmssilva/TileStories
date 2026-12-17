@@ -8,11 +8,9 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The minimap (spec _2.6 section 8): a flat overview of every POI, one dot per POI placed by
-    // MinimapLayout at where its marker really stands -- a UI element, not a second camera. Dots follow the result set (outside it they are
-    // hidden) and the selection (the selected dot grows, the others fade). Tapping the map selects the
-    // POI whose dot centre is nearest, so overlapping hit zones in a crowd resolve deterministically.
-    // Plain C#: built into the parent the search UI hands it; styled by SearchUI.uss.
+    // The minimap (spec _2.6 section 8): a flat overview, one dot per POI at its marker's place (MinimapLayout); dots follow the result set
+    // and the selection; a tap selects the nearest dot's POI. Plain C#: built into the parent the search UI hands it, on the kit's glass
+    // surface; placed by SearchUI.uss.
     public sealed class MinimapView : IDisposable
     {
         public const float SelectedScale = 1.5f;
@@ -28,6 +26,7 @@ namespace TileStories.Find
         {
             Root = new VisualElement { name = "minimap" };
             Root.AddToClassList("search-panel");
+            TsSurface.Wear(Root, "glass");
             Root.AddToClassList("minimap");
             _map = new VisualElement { name = "minimap-map" };
             _map.AddToClassList("minimap-map");
@@ -48,16 +47,12 @@ namespace TileStories.Find
         public bool IsShown => Root.style.display != DisplayStyle.None;
         public void SetShown(bool shown) => Root.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
 
-        // Every dot's map position (0..1, bottom-left origin), for tests and the readout
         public IReadOnlyDictionary<string, Vector2> Positions => _positions;
 
-        // The dot element of a POI (null if it has none)
         public VisualElement DotOf(string poiId) => _dots.TryGetValue(poiId, out var d) ? d : null;
 
-        // Whether a POI's dot is on the map right now (inside the result set, or no result set)
         public bool IsDotShown(string poiId) => _dots.ContainsKey(poiId) && (_visibleIds == null || _visibleIds.Contains(poiId));
 
-        // Rebuild every dot: one per POI at its world position, coloured by the wall's `style`; `icons` is only used for the mini_icons style
         public void Rebuild(IReadOnlyList<(POIData poi, Vector3 world)> points, MinimapSettings settings, SpriteKeyLibrary icons, WallMarkerStyle style)
         {
             style ??= WallMarkerStyle.Default;
@@ -90,14 +85,12 @@ namespace TileStories.Find
             ApplySelection(SelectionEventBus.CurrentPoiId);
         }
 
-        // Show only these POIs' dots (null = every dot)
         public void SetVisibleIds(ICollection<string> ids)
         {
             _visibleIds = ids == null ? null : new HashSet<string>(ids);
             ApplyVisibility();
         }
 
-        // A tap at a map position (0..1, bottom-left origin): selects the nearest shown dot
         public void TapAt(Vector2 normalized)
         {
             string nearest = null;
@@ -111,7 +104,6 @@ namespace TileStories.Find
             if (nearest != null) SelectionEventBus.Select(nearest);
         }
 
-        // One hit zone (the tap target, invisible) centred on the POI, with the visible dot inside it
         private VisualElement AddDot(POIData poi, Vector2 p, float dotPx, float tapPx, string iconStyle, SpriteKeyLibrary icons, CategoryPalette categories)
         {
             var hit = new VisualElement { name = "minimap-hit-" + poi.id, tooltip = PlaceText.Name(poi), pickingMode = PickingMode.Ignore };
@@ -129,7 +121,6 @@ namespace TileStories.Find
             dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius =
                 dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = dotPx * 0.5f;
 
-            // - the dot's colour and icon are the POI's own data (its category), not a design value
             if (iconStyle != SelectFilterSearchOptions.IconDotsOnly)
                 dot.style.backgroundColor = categories.ResolveColor(poi.category);
             if (iconStyle == SelectFilterSearchOptions.IconMini)

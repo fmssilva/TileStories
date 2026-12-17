@@ -54,7 +54,6 @@ namespace TileStories.Find
             _filters.name = FiltersName;
             parent.Add(Field);
 
-            // - the kit's thin line lit whole while the app listens (FIND-8)
             _listenBar = new TsProgress("bar", 1f) { name = "search-listen-bar", tooltip = VoiceActivityIndicatorView.ListenBarLabel, Listening = true };
             _listenBar.AddToClassList("listen-bar");
             _listenBar.style.display = DisplayStyle.None;
@@ -63,6 +62,7 @@ namespace TileStories.Find
 
             Suggestions = new VisualElement { name = "search-suggestions" };
             Suggestions.AddToClassList("search-panel");
+            TsSurface.Wear(Suggestions, "glass");
             Suggestions.AddToClassList("search-suggestions");
             Suggestions.style.display = DisplayStyle.None;
             below.Add(Suggestions);

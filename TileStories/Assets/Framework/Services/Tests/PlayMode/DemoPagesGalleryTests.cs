@@ -144,6 +144,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C3Demo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c3", "p2_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoWorld, ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.Media };
+            string written = "";
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Options()
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "opt");

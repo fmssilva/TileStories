@@ -4,48 +4,27 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The bar bar_sheet is built on (_3.2 section 5.2, canvas B1, L1): a bar in the thumb zone with up to Bar Slots sections, each an
-    // icon tab (its family's icon in its colour, its word; Labels picks icon, word or both) sharing the width equally. When the card has
-    // more sections than slots the last slot is More (NavOntologyRule.SectionsInBar, read through the model's BarSections /
-    // MoreSections): a tap opens a small list of the sections that did not fit, just above the bar -- inside the bottom area, so it slides
-    // away with it -- or, when the wall set a Menu, that menu over the card (step 8). The section being read is marked twice (underline AND
-    // bolder words); one in the overflow marks More, which then SHOWS that section -- its icon and word, with the small "opens a list" arrow
-    // -- because the bar's job is to say where the visitor is and "More" does not (step 8), and its row in the list.
-    // The list is a client of the card's overlay owner (CardMenuOverlay): it closes on Back, a jump, a scroll, another menu or list opening
-    // and every rebind there, one rule for everything open over the card; the bar keeps only its own toggle (More again).
-    // Views only: built from NavTab, NavTint and the model, no shared part of its own.
-    //
-    // bar_sheet is a THIN SUBCLASS of this bar -- the same slots, More and mark; it decides a tap differently. The protected members below
-    // are exactly that seam.
+    // The bottom bar (_3.2 section 5.2, B1): up to Bar Slots icon tabs sharing the width; the rest under More, a list above the bar or the
+    // wall's Menu (NavOntologyRule.SectionsInBar); the section read is marked, More shows an overflow section; the list is a client of
+    // the card's overlay owner (CardMenuOverlay). Views only; bar_sheet is a thin subclass (the protected members are its hooks).
     public abstract class BottomBarNavView : INavElementView
     {
-        // On the root while the More list is open
         public const string MoreOpenClass = "nav-bar--more-open";
-        // What the overlay owner knows the More list as while it is open
         public const string MoreListKey = "more_list";
 
         public VisualElement Root { get; }
-        // The row of slots, and the More list above it
         public VisualElement Bar { get; }
         public VisualElement MoreList { get; }
-        // One tab per section the bar shows by itself (Index = the section's index in the model)
         public IReadOnlyList<NavTab> Items => _items.Shown;
-        // The last slot when sections overflow (hidden otherwise)
         public NavTab More { get; }
-        // One row per overflow section, in the model's order (Index = the row's place; its section is Items.Count + Index)
         public IReadOnlyList<NavTab> MoreRows => _rows.Shown;
         public bool HasMore { get; private set; }
         public bool MoreOpen { get; private set; }
-        // The marked section (-1 = none) -- a section of the overflow marks More
         public int CurrentIndex { get; private set; } = -1;
-        // The small "opens a list" arrow on More, shown while More stands for a section of its list
         public VisualElement MoreArrow { get; }
 
-        // The key the element is registered under: what its nav_jump events name (BuiltInNavElements)
         protected string ElementKey { get; }
-        // The controller of the card bound now (null while unbound)
         protected NavController Nav => _nav;
-        // The card's overlay owner (null where the caller has none: the list then opens and closes by itself)
         protected CardMenuOverlay Overlay => _overlay;
 
         private readonly ElementPool<NavTab> _items;
@@ -64,6 +43,7 @@ namespace TileStories.Card
             Root.AddToClassList("nav-bar");
             MoreList = new VisualElement { name = "nav-bottom-bar-more-list" };
             MoreList.AddToClassList("nav-bar__more-list");
+            TsSurface.Strip(MoreList, false);
             Bar = new VisualElement { name = "nav-bottom-bar-items" };
             Bar.AddToClassList("nav-bar__items");
             Root.Add(MoreList);
@@ -101,7 +81,6 @@ namespace TileStories.Card
             if (HasMore)
             {
                 Bar.Add(More.Button);
-                // - a list is read as a list: every row says its words, its icon beside them
                 foreach (var section in model.MoreSections)
                 {
                     var row = _rows.Take();
@@ -130,8 +109,6 @@ namespace TileStories.Card
             ShowMore(false);
         }
 
-        // More was tapped: the wall's Menu over the card when it set one (step 8), else the small list of the rest -- opened through the
-        // overlay owner, or closed again (the slot's own toggle)
         public virtual void OpenMore()
         {
             if (!HasMore) return;
@@ -149,17 +126,14 @@ namespace TileStories.Card
             _overlay?.Open(MoreListKey, null, () => ShowMore(false));
         }
 
-        // A tap on a slot or on a row of More's list (`section` = its index in the model): the bar jumps. bar_sheet decides differently
         public virtual void Tap(int section) => JumpTo(section);
 
-        // Jump to a section as this element (the jump closes More's list: the overlay owner hears every jump)
         protected void JumpTo(int section)
         {
             CloseMore();
             _nav?.JumpTo(section, ElementKey);
         }
 
-        // Close More's list, through the overlay owner when it is the one open there
         protected void CloseMore()
         {
             if (_overlay != null && _overlay.OpenKey == MoreListKey) _overlay.Close();
@@ -173,11 +147,9 @@ namespace TileStories.Card
             Root.EnableInClassList(MoreOpenClass, open);
         }
 
-        // A section's words and icon (in its family's colour) on a tab. `alwaysWords`: a list row keeps its words whatever Labels says
         private void Fill(NavTab tab, CardNavModel.Section section, CardStrings strings, string labels, bool alwaysWords)
         {
             tab.Label.text = SectionWords(section, strings);
-            // - an icon alone still names its slot (tooltip: what a screen reader and a long press read)
             tab.Button.tooltip = tab.Label.text;
             bool hasIcon = section.IconKey != null;
             CardIconKeys.Set(tab.Icon, section.IconKey);
@@ -185,14 +157,12 @@ namespace TileStories.Card
             _tint.Icon(tab.Icon, section.ColorToken);
         }
 
-        // Which of a tab's icon and words show: by the Labels setting, except a list row, which is read as a list and always says its words
         private void ShowLabels(NavTab tab, bool hasIcon, string labels, bool alwaysWords)
         {
             tab.Icon.style.display = NavLabelRule.ShowsIcon(labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
             tab.Label.style.display = alwaysWords || NavLabelRule.ShowsWords(labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // The spy moved: mark the bar's slot of that section -- More for one in the overflow -- and its row in the list
         protected virtual void OnCurrentChanged(int index)
         {
             CurrentIndex = index;
@@ -202,8 +172,6 @@ namespace TileStories.Card
             ShowMoreSlot(index);
         }
 
-        // What the More slot says: "More" and its dots -- or, while the section being read is one of its list, THAT section's icon (in its
-        // colour) and word with the "opens a list" arrow. Still one slot, and a tap on it still opens the list (or the Menu)
         private void ShowMoreSlot(int index)
         {
             if (!HasMore || _model == null) return;
@@ -218,14 +186,12 @@ namespace TileStories.Card
             MoreArrow.style.display = section != null ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // A section's visitor words (its key when no words are found)
         private static string SectionWords(CardNavModel.Section section, CardStrings strings)
         {
             string words = section.LabelKey != null && strings != null ? strings.Get(section.LabelKey) : "";
             return string.IsNullOrEmpty(words) ? section.Key : words;
         }
 
-        // Does the section being read sit in the overflow (so More stands for it)?
         private bool MoreMarks(int index) => HasMore && index >= _items.Shown.Count;
 
         private static NavTab Slot(NavTab tab)

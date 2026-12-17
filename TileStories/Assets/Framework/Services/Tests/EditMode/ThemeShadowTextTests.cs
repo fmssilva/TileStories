@@ -16,7 +16,6 @@ namespace TileStories.Editor.Tests
     {
         private const string Frozen = "Assets/Framework/Services/Tests/EditMode/K9bShadowText.json";
 
-        // (place, name, text) of every frozen row (the two chosen-blur texts are not shadows: three typed tokens now, C1-12, ChosenBlurRuleTests)
         private static List<(string place, string name, string text)> FrozenRows()
         {
             var rows = new List<(string, string, string)>();
@@ -53,19 +52,20 @@ namespace TileStories.Editor.Tests
             var shipped = AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath);
             var expected = FrozenRows().Where(r => r.name != "--ts-chosen-blur").Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
             Assert.AreEqual(44, expected.Count, "precondition: 46 rows less the two chosen-blur texts");
-            var now = AssetRows(shipped).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
+            var frozen = new HashSet<string>(FrozenRows().Select(r => r.name));
+            bool Later(string name) => !frozen.Contains(name) && ThemeTableImport.UnityAhead.Contains(name);
+            var now = AssetRows(shipped).Where(r => !Later(r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
             CollectionAssert.AreEqual(expected, now, "the shipped asset written as the Lab's text");
 
             var copy = UnityEngine.Object.Instantiate(shipped);
             try
             {
-                // Unity's own adds come back from UnityAdds on import, not from the table: out of the text first (as the Lab's text lacks them)
                 foreach (var add in ThemeTableImport.UnityAdds)
                     foreach (var (place, set) in ThemeTableImport.SetsOf(copy))
                         if (set != null && place == (add.mode == "" ? "shared" : "mode:" + add.mode))
                         { set.colours.RemoveAll(t => t.name == add.token); set.lengths.RemoveAll(t => t.name == add.token); }
                 ThemeTableImport.Apply(copy, copy.ToTable());
-                var again = AssetRows(copy).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
+                var again = AssetRows(copy).Where(r => !Later(r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
                 CollectionAssert.AreEqual(expected, again, "imported again from that text");
             }
             finally { UnityEngine.Object.DestroyImmediate(copy); }

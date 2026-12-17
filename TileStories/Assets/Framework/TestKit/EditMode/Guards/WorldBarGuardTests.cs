@@ -12,7 +12,6 @@ namespace TileStories.Editor.Tests
     [Category("TestKit")]
     public class WorldBarGuardTests
     {
-        private const string C3 = "U-CL C3 phase 2 (the world bars and the nav bar wear the kit)";
         private const string Kit = "/Services/Runtime/Ui/";
         private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" };
         private static readonly string[] Skipped = { "/Tests/", "/TestKit/", "/Generated", "/Dev/", "/DevTools/", "/Editor/" };
@@ -31,11 +30,6 @@ namespace TileStories.Editor.Tests
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
-            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = (1, C3 + ": the main bar's fill picked by style (the kit picks it by context)"),
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (1, C3 + ": the legacy bottom bar's more list (onto TsNavBar)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (2, C3 + ": the card's nav-top pill and nav-bottom ground"),
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (2, C3 + " / U-CL A14: the suggestions panel and the view switch's ground"),
-            ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss"] = (1, C3 + " / U-CL A12: the zoom chip's opacity"),
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (3, "U-CL A13: the time control's own entry and action chips"),
         };
 

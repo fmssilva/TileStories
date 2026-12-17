@@ -52,6 +52,11 @@
 /* NB-57: the glass search row wears Premium glass's volume (the Lab's .ts-glass-vol .ts-field--chrome.ts-mat-glass) */
 .ts-glass-vol .ts-field--chrome > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
+/* over the world (TsSurface.OverWorldClass, AT-216/217): the search row's glass in its soft neutral glow, every style; Premium's neutral
+   edge (never gold), Playful keeps its hand ink */
+.ts-style-glass .ts-over-world .ts-field--chrome { border-color: var(--ts-world-edge); }
+.ts-over-world .ts-field--chrome > .ts-volume { display: flex; --vol: "world"; }
+.ts-over-world .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
 .ts-field--chrome > .ts-field__glass, .ts-field--chrome .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }

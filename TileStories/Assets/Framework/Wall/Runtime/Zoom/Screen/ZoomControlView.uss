@@ -1,6 +1,6 @@
 /* The wall's zoom controls (WP-101), App tab pieces only, tokens only: the column (App tab icon buttons, glass over the wall, at the
    trailing edge as the Lab's .mn-zoom); the dock at the bottom-right above the bar (its foot set from the bar's row in code) holding
-   the "2x" pill (an App tab chip, translucent) or the one corner button. */
+   the "2x" pill (an App tab chip) or the one corner button. */
 .ts-zoom-control {
   position: absolute;
   top: 44%;
@@ -26,6 +26,3 @@
   align-items: flex-end;
 }
 
-.ts-zoom-control__pill {
-  opacity: 0.88;
-}

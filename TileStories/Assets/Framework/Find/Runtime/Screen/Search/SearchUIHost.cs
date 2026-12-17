@@ -7,12 +7,9 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The visitor's search, filter and select UI in a wall scene (spec _2.6): the ONE place its views are
-    // composed. It builds the search bar, the filter tray, the view switch, the results list and the minimap
-    // into its own UIDocument (the POI Detail Card is its own scene object, PoiCardHost), rebuilds them
-    // whenever the wall's searchable data changes (FindHost.Of(WallSession).SearchDataChanged) and pushes the one result
-    // set to all of them and to the markers (SelectionHighlightController). Every decision is a pure rule (ResultSetCoordinator,
-    // SearchPanelsRule, FilterTrayView.BuildOptions); this class only wires and applies them.
+    // The visitor's search, filter and select UI in a wall scene (spec _2.6), the ONE place its views are composed into its UIDocument and
+    // rebuilt when the searchable data changes (FindHost.SearchDataChanged); it pushes the result set to them and the markers. Every
+    // decision is a pure rule (ResultSetCoordinator, SearchPanelsRule, FilterTrayView.BuildOptions); the search row is over the world.
     [RequireComponent(typeof(UIDocument))]
     public sealed class SearchUIHost : MonoBehaviour
     {
@@ -34,7 +31,6 @@ namespace TileStories.Find
         public ResultsListView List { get; private set; }
         public MinimapView Minimap { get; private set; }
 
-        // The last computed result set (what every surface shows)
         public ResultSetState State { get; private set; } = new();
         public string Query { get; private set; } = "";
         public SearchPanels Panels { get; private set; }
@@ -45,10 +41,8 @@ namespace TileStories.Find
         private VisualElement _row;
         private System.Action _unrow;
 
-        // The UI's root element (null before it is built), for tests and screenshots
         public VisualElement Root => _root;
 
-        // Wire to a wall (scene setup, tests)
         public void Bind(WallSession session, StyleSheet sheet = null)
         {
             Unsubscribe();
@@ -69,10 +63,8 @@ namespace TileStories.Find
             SelectionEventBus.OnMarkerSelected += OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared += OnSelectionCleared;
             VisitorReset.Done += OnNewVisitor;
-            // - the rows read each place's name in the visitor's language: a switch writes them again
             AppWords.Changed += OnWordsChanged;
             if (FindHost.Of(wallSession).SearchIndex != null) Rebuild();
-            // - the search row bounds the wall's world from above (the wall panels, the names keep under it)
             _unrow = WorldLayer.Of(wallSession).Add(WorldRow.Top, () => ScreenFrame.RectOf(_row));
         }
 
@@ -98,14 +90,12 @@ namespace TileStories.Find
             SearchBar = null;
         }
 
-        // Search a query as if the visitor typed it (suggestions, voice, the Editor's "Try a query")
         public void SetQuery(string query)
         {
             if (SearchBar == null) return;
             SearchBar.SetQuery(query);
         }
 
-        // Rebuild every view for the wall's current searchable data and settings
         public void Rebuild()
         {
             if (wallSession == null) return;
@@ -157,14 +147,13 @@ namespace TileStories.Find
             var bottom = new VisualElement { name = "search-bottom", pickingMode = PickingMode.Ignore };
             bottom.AddToClassList("search-bottom");
 
-            // - draw order = child order: the map under the bottom panels,
-            //   the top bar (and its filter tray) over everything
             Minimap = new MinimapView(_root);
             _root.Add(bottom);
             _root.Add(top);
 
             var row = _row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
             row.AddToClassList("search-row");
+            row.AddToClassList(TsSurface.OverWorldClass);
             top.Add(row);
             SearchBar = new SearchOverlayView(row);
             TopTrailing = new VisualElement { name = "search-trailing", pickingMode = PickingMode.Ignore };
@@ -172,7 +161,6 @@ namespace TileStories.Find
             row.Add(TopTrailing);
             ViewModes = new ViewModeControl(top);
             Tray = new FilterTrayView(top);
-            // - the results under the field and its view switch, in the top column (drawn over the wall and the bar's pills)
             List = new ResultsListView(top);
 
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
@@ -199,7 +187,6 @@ namespace TileStories.Find
             ApplyPanels();
         }
 
-        // Recompute the one result set and push it to every surface
         public void Refresh()
         {
             if (_root == null || wallSession == null) return;
@@ -225,8 +212,6 @@ namespace TileStories.Find
             ApplyPanels();
         }
 
-        // Something covers the top of the screen (the POI Detail Card at its full stop): the bar, the filter tray and the
-        // view switch step aside until it moves away. The search keeps its query and filters meanwhile.
         public void SetTopCoveredByCard(bool covered)
         {
             if (_topCovered == covered) return;
@@ -234,8 +219,6 @@ namespace TileStories.Find
             ApplyPanels();
         }
 
-        // The top row's right edge this far in from the screen's (pt; 0 = its own margin): the room a landscape's rail or a tablet's side
-        // card takes at the right (LY-05, LY-18); the row centres in what is left
         public void SetRightInset(float right)
         {
             if (_top == null) return;
@@ -243,7 +226,6 @@ namespace TileStories.Find
             if (_top.style.right != value) _top.style.right = value;
         }
 
-        // Whether the top (bar, tray, view switch) is on screen now
         public bool TopShown => _top != null && _top.resolvedStyle.display != DisplayStyle.None;
 
         private void ApplyPanels()
@@ -260,7 +242,6 @@ namespace TileStories.Find
 
         private void OnSelectionChanged(string poiId)
         {
-            // - picking a result while searching is the moment a query proved useful: remember it
             if (!string.IsNullOrEmpty(Query))
             {
                 _recent?.Add(Query);
@@ -269,7 +250,6 @@ namespace TileStories.Find
             ApplyPanels();
         }
 
-        // The study's `search use` for a text search: once per query (compared here, never written)
         private void LogTextSearch(string query)
         {
             if (!StudyEventRule.SearchTextDue(query, _loggedQuery)) return;
@@ -278,7 +258,6 @@ namespace TileStories.Find
         }
         private string _loggedQuery;
 
-        // New visitor: the recent searches and the last view are read again from the visitor's store (now empty)
         private void OnNewVisitor()
         {
             _loggedQuery = null;
@@ -287,8 +266,6 @@ namespace TileStories.Find
 
         private void OnSelectionCleared() => ApplyPanels();
 
-        // Every running marker's POI and where the marker really stands (its true place, before any
-        // displacement nudge): the minimap draws what is on the wall, a demo's stage included
         private List<(POIData, Vector3)> MarkerPoints()
         {
             var points = new List<(POIData, Vector3)>();

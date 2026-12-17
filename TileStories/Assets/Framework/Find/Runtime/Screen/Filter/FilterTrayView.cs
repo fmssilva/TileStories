@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Find
@@ -14,15 +15,11 @@ namespace TileStories.Find
         public List<(string key, string label)> Choices = new();
     }
 
-    // The facet filter tray (spec _2.6 section 7, NN/G's "faceted search with a tray"): one chip per
-    // taxonomy row of each enabled facet group, toggling a chip updates the results at once (no Apply).
-    // Plain C#: built into the parent element the search UI hands it; styled by SearchUI.uss.
     public sealed class FilterTrayView
     {
         public VisualElement Root { get; }
         public FacetSelection Selection { get; } = new();
 
-        // Raised after the visitor changed any filter
         public event Action Changed;
 
         private readonly ScrollView _groups;
@@ -31,9 +28,9 @@ namespace TileStories.Find
         {
             Root = new VisualElement { name = "filter-tray" };
             Root.AddToClassList("search-panel");
+            TsSurface.Wear(Root, "glass");
             Root.AddToClassList("filter-tray");
 
-            // - a scroll view: a wall with many rows gets a scrolling tray, never overlapping groups
             _groups = new ScrollView(ScrollViewMode.Vertical) { name = "filter-groups" };
             _groups.AddToClassList("filter-groups");
             Root.Add(_groups);
@@ -50,7 +47,6 @@ namespace TileStories.Find
 
         public void SetOpen(bool open) => Root.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
 
-        // Rebuild the chips for this taxonomy; active filters whose row still exists stay on
         public void Rebuild(IReadOnlyList<FacetGroupOptions> groups)
         {
             _groups.Clear();
@@ -88,7 +84,6 @@ namespace TileStories.Find
                     Selection.Set(group, key, true);
         }
 
-        // Turn one filter value on or off (the relax button, tests): the same result as tapping its chip
         public void SetFacet(FacetGroup group, string key, bool on)
         {
             Root.Q<Toggle>($"facet-{group}-{key}")?.SetValueWithoutNotify(on);
@@ -103,9 +98,6 @@ namespace TileStories.Find
             Changed?.Invoke();
         }
 
-        // The tray's groups for a wall: only enabled facet groups whose table has rows; each chip reads
-        // the row's label (a level's name, a badge's label), the key only when the row has no label. Then one
-        // group per Keyword Field marked Filter, whose chips are the keywords the POIs hold in it (A-Z).
         public static List<FacetGroupOptions> BuildOptions(WallConfigData config, FilterSettings filter)
         {
             var groups = new List<FacetGroupOptions>();
@@ -128,7 +120,6 @@ namespace TileStories.Find
             return groups;
         }
 
-        // One chip per distinct keyword (case and spaces ignored, first spelling kept) the POIs hold in this field
         private static void AddFieldGroup(List<FacetGroupOptions> groups, SearchFieldDefinition field, List<POIData> pois)
         {
             var labels = new SortedDictionary<string, string>(StringComparer.Ordinal);

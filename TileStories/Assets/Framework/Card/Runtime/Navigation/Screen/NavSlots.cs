@@ -2,61 +2,48 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The navigation slots of the card's sheet (_3.2 section 4.2) and the element each one shows:
-    //   - TOP: a strip in the sheet's root between the header (with its pinned top part) and the stack's ScrollView -- outside the scroll,
-    //     so a jump lands a block at the viewport's top with no offset for it, and under the header's peek part, so it never moves a stop
-    //   - BOTTOM (step 7a): the last part of the sheet's bottom area, under the sticky CTA footer -- the CTA stays nearest the content, the
-    //     bar sits in the thumb zone. Below the header too, so it never moves a stop either
-    //   - MENU (step 8): no place in the sheet -- the element is bound here like the others and the card's overlay owner (CardMenuOverlay)
-    //     draws it over the card, on a scrim, when the header's menu button (or a bar's More) opens it
-    // Which element a slot holds is NavSlotRule's; WHEN a held element shows (the stop, the scroll, the room) is CardChromeRule's, applied
-    // by the sheet's CardChromeView. An element is made by the NavElementRegistry and pooled per key (ElementPool), so a card switch
-    // rebinds the same view. The sheet owns one, next to its NavController.
+    // The card sheet's navigation slots (_3.2 section 4.2): TOP between the header and the stack, BOTTOM closing the bottom area, MENU
+    // drawn by the overlay owner; which element is NavSlotRule's, when it shows CardChromeRule's (CardChromeView); elements pooled per key.
+    // The slots wear the kit: the top a solid surface, the bottom a strip, both off while they hold the Navigation Bar (it draws its own).
     public sealed class NavSlots
     {
         public VisualElement Top { get; }
         public VisualElement Bottom { get; }
-        // The element bound in each slot now (null = none) and its key
         public INavElementView TopView { get; private set; }
         public string TopKey { get; private set; }
         public INavElementView BottomView { get; private set; }
         public string BottomKey { get; private set; }
-        // The MENU element (step 8): bound like the others, but never parented here -- the card's overlay owner (CardMenuOverlay) draws its
-        // root on the scrim while it is open, and the header's menu button exists only while one is bound
         public INavElementView MenuView { get; private set; }
         public string MenuKey { get; private set; }
-        // The Navigation Bar (_3.3 S4a review): one view, bound into the top or the bottom host while card_settings.navigation.bar is on --
-        // the card then draws no other navigation element (their settings are kept). TopView / BottomView name it while it is there
         public NavBarView Bar { get; } = new NavBarView();
         public const string TopBarClass = "poi-card__nav-top--bar";
         public const string BottomBarClass = "poi-card__nav-bottom--bar";
-        // On the sheet's root while the bar floats at the bottom: the stack keeps its end clear of it (PoiCard.uss)
         public const string SheetBarBottomClass = "poi-card--bar-bottom";
 
         private readonly NavElementRegistry _registry;
         private readonly VisualElement _sheetRoot;
         private readonly Dictionary<string, ElementPool<INavElementView>> _pools = new();
 
-        // `sheetRoot`: the sheet's root; `stackScroll`: the stack's ScrollView inside it, which the top slot goes right before;
-        // `bottomArea`: the sheet's bottom area (the footer first), which the bottom slot closes
         public NavSlots(VisualElement sheetRoot, ScrollView stackScroll, VisualElement bottomArea, NavElementRegistry registry)
         {
             _registry = registry;
             _sheetRoot = sheetRoot;
             Top = new VisualElement { name = "poi-card-nav-top" };
             Top.AddToClassList("poi-card__nav-top");
+            TsSurface.Wear(Top, "solid", "l", false);
             sheetRoot.Insert(sheetRoot.IndexOf(stackScroll), Top);
             Top.style.display = DisplayStyle.None;
             Bottom = new VisualElement { name = "poi-card-nav-bottom" };
             Bottom.AddToClassList("poi-card__nav-bottom");
+            TsSurface.Strip(Bottom, true);
             bottomArea.Add(Bottom);
             Bottom.style.display = DisplayStyle.None;
         }
 
-        // Show this card's element in each slot (none when the rule says so), bound to its model and controller
         public void Bind(CardNavModel model, NavController nav, BlockBindContext context)
         {
             Unbind();
@@ -82,8 +69,6 @@ namespace TileStories.Card
             }
         }
 
-        // The bar in its host (the top one under the chrome row, or the bottom one, floating over the stack's foot), when the card shows
-        // navigation and two groups at least
         private void BindBar(CardNavModel model, NavController nav, BlockBindContext context, CardNavigationSettings settings)
         {
             Bar.Bind(model, nav, context);
@@ -96,10 +81,10 @@ namespace TileStories.Card
             var host = bottom ? Bottom : Top;
             host.Add(Bar.Root);
             host.style.display = DisplayStyle.Flex;
-            // - the host is clear and full width (the bar draws its own margins): its gutters and the gap under the bar are the card's
             host.pickingMode = PickingMode.Ignore;
             Top.EnableInClassList(TopBarClass, !bottom);
             Bottom.EnableInClassList(BottomBarClass, bottom);
+            TsSurface.Off(host, true);
             _sheetRoot.EnableInClassList(SheetBarBottomClass, bottom);
             if (bottom)
             {
@@ -113,7 +98,6 @@ namespace TileStories.Card
             }
         }
 
-        // Every slot empty again (the card closed, or is rebinding)
         public void Unbind()
         {
             bool barBound = TopKey == NavBarView.ElementKey || BottomKey == NavBarView.ElementKey;
@@ -126,6 +110,8 @@ namespace TileStories.Card
             }
             Top.RemoveFromClassList(TopBarClass);
             Bottom.RemoveFromClassList(BottomBarClass);
+            TsSurface.Off(Top, false);
+            TsSurface.Off(Bottom, false);
             Top.pickingMode = PickingMode.Position;
             Bottom.pickingMode = PickingMode.Position;
             _sheetRoot.RemoveFromClassList(SheetBarBottomClass);
@@ -142,7 +128,6 @@ namespace TileStories.Card
             Bottom.style.display = DisplayStyle.None;
         }
 
-        // One slot: a view of the element `key` names (null = none), bound and shown in `slot`
         private (INavElementView View, string Key) BindSlot(VisualElement slot, string key, CardNavModel model, NavController nav, BlockBindContext context)
         {
             if (key == null) return (null, null);
@@ -154,7 +139,6 @@ namespace TileStories.Card
             return (view, key);
         }
 
-        // The element registered under a key for this slot, or null
         private Func<string, NavElementDefinition> ElementOf(string slot) => key =>
             _registry.TryGet(key, out var definition) && definition.Slot == slot ? definition : null;
 

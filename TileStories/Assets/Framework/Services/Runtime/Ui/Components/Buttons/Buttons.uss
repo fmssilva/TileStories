@@ -309,6 +309,16 @@
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-ibtn--in-head > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }
 .ts-glass-vol .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume { display: none; }
+/* over the world (AT-216/217): a glass disc in the world's soft neutral glow and Premium's neutral edge; the lit, solid, main, plain, in-field
+   and checked discs keep their own */
+.ts-style-glass .ts-over-world .ts-ibtn > .ts-ibtn__disc { border-color: var(--ts-world-edge); }
+.ts-style-glass .ts-over-world .ts-ibtn--main > .ts-ibtn__disc, .ts-style-glass .ts-over-world .ts-ibtn--strong > .ts-ibtn__disc, .ts-style-glass .ts-over-world .ts-ibtn--plain > .ts-ibtn__disc { border-color: var(--ts-clear); }
+.ts-style-glass .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc { border-color: var(--ts-button-glass-edge); }
+.ts-style-glass .ts-over-world .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
+.ts-style-glass .ts-over-world .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-accent); }
+.ts-over-world .ts-ibtn > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "world"; }
+.ts-over-world .ts-ibtn--solid > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--main > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--strong > .ts-ibtn__disc > .ts-volume,
+.ts-over-world .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc > .ts-volume { display: none; }
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-topbar-over-media); border-color: var(--ts-clear); }
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-style-balloons .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); }

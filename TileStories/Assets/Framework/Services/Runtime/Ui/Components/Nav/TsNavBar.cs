@@ -24,7 +24,6 @@ namespace TileStories.Services
         public static readonly string[] Fills = { FillSolid, FillGlass, FillClear };
         public static readonly string[] Indicators = { IndicatorRaised, IndicatorPill, IndicatorUnderline, IndicatorNone };
         public const string HiRaised = "raised", HiLit = "lit";
-        // NB-55: the share of the lit disc over the bar's top at rest
         public static float HiOver => KitTheme.Number("--ts-navbar-hi-over");
         public const string HighlightOne = "one", HighlightNone = "none";
         public static readonly string[] HiLooks = { HiRaised, HiLit };
@@ -32,7 +31,6 @@ namespace TileStories.Services
 
         public const float DepthDefault = -1f;
 
-        // The app's picks (the part options KitOptions.NavHighlight / NavHiLook / NavDepth, app/design.json components)
         public static string AppHighlight => KitOptions.NavHighlight.App;
         public static string AppHiLook => KitOptions.NavHiLook.App;
         public static float AppDepth => KitOption.Number(KitOptions.NavDepth.App);
@@ -109,7 +107,6 @@ namespace TileStories.Services
             Surface = Part("surface", PickingMode.Ignore);
             Surface.generateVisualContent += PaintSurface;
             Add(Surface);
-            // NB-57: Premium glass's volume (the line with shine, the foot shade, the edge shadow) on the bar's straight body
             Body = Part("body", PickingMode.Ignore);
             Body.Add(new TsVolume { name = "volume" });
             Add(Body);
@@ -174,8 +171,17 @@ namespace TileStories.Services
         public int ChosenIndex { get; private set; } = -1;
         public Look Shown { get; private set; } = new Look();
         public bool OverHero { get; private set; }
+        public bool OverWorld
+        {
+            get
+            {
+                for (var e = parent; e != null; e = e.parent) if (e.ClassListContains(TsSurface.OverWorldClass)) return true;
+                return false;
+            }
+        }
 
-        // The words' halo over a picture (clear fill): off by default, the card's bar turns it on (U-CL K9a AT-190; the theme's --ts-text-halo-*)
+        public static Look WorldLook() => new Look { Fill = FillGlass, Indicator = IndicatorRaised };
+
         public bool Halo { get => ClassListContains(HaloClass); set => EnableInClassList(HaloClass, value); }
         public bool OverImage => OverHero && Shown.Fill != FillSolid;
         public bool Playful => ThemeController.IsPlayful(this);
@@ -326,7 +332,8 @@ namespace TileStories.Services
             string fillToken = look.Fill == FillSolid ? "--ts-bar"
                 : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : "--ts-navbar-glass")
                 : !OverHero ? "--ts-bar" : look.AtBottom ? null : "--ts-scrim-hero";
-            string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null : "--ts-hair";
+            string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null
+                : look.Fill == FillGlass && OverWorld ? "--ts-world-edge" : "--ts-hair";
             PaintedFill = playful ? default : Colour(fillToken);
             PaintedLine = playful ? default : Colour(lineToken);
             PaintedShadow = !playful && look.IsFloating && look.Fill == FillSolid;
@@ -352,10 +359,7 @@ namespace TileStories.Services
             Blur.SoftColour = chosenColour;
             Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
             KitPaint.Ink(DiscIcon, discInk);
-            // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face in its group colour (AT-92)
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
-            // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen); a look whose face is too light for that gold
-            //   darkens it in --ts-navbar-cta-ink (Premium light: 3:1 on the cream face)
             Color gold = Colour("--ts-navbar-cta-ink");
             if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
             var hiLook = HighlightIndex >= 0 && HighlightIndex < _looks.Count ? _looks[HighlightIndex] : default;
@@ -496,7 +500,6 @@ namespace TileStories.Services
             Hi.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (!shown) return;
             Hi.style.left = centre - HiSize * 0.5f;
-            // - NB-55: at rest a third of it over the bar's top (its centre a sixth below the edge); chosen too, centred on the edge (its bell)
             float over = HighlightChosen ? 0.5f : HiOver;
             float sink = HighlightChosen ? NavBarShapeRule.Sink(Shown.Depth, HiSize * 0.5f) : 0f;
             if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * over + sink : BarHeight - HiSize * (1f - over) - sink;
@@ -509,7 +512,6 @@ namespace TileStories.Services
             Hi.MarkDirtyRepaint();
         }
 
-        // The volume's box: the bar's body (its bell, when one rises, has no rounded-rect volume: the box hides then)
         private void PlaceBody(bool shown)
         {
             Body.EnableInClassList(Block + "__body--off", !shown);
@@ -551,8 +553,6 @@ namespace TileStories.Services
                     case NavBarShapeRule.Op.Line: painter.LineTo(at = c.P1 + offset); break;
                     case NavBarShapeRule.Op.Quad: painter.QuadraticCurveTo(c.P1 + offset, at = c.P2 + offset); break;
                     case NavBarShapeRule.Op.Cubic: painter.BezierCurveTo(c.P1 + offset, c.P2 + offset, at = c.P3 + offset); break;
-                    // - a path already back at its start: closing it again adds a zero-length side whose join the stroke draws as a
-                    //   hairline spike up the left edge (navbar _todo «Premium: hairline on the left edge»); the fill closes it anyway
                     case NavBarShapeRule.Op.Close: if ((at - start).sqrMagnitude > 1e-4f) painter.ClosePath(); break;
                 }
             }

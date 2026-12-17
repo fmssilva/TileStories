@@ -10628,6 +10628,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium light A wears no line'
+        - name: --ts-world-edge
+          value: {r: 1, g: 1, b: 1, a: 0.95}
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -10968,6 +10973,98 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium light A: the soft glow under the
             veil (provisional) (TsVolume kind topbar-glow on each head disc)'
+        - name: --ts-world-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colourRole: 
+              colourText: rgba(255,255,255,.9)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.45}
+              colourRole: 
+              colourText: rgba(255,255,255,.45)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 20
+              spread: -14
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(255,255,255,.26)
+            - inset: 1
+              x: 0
+              y: -16
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.2)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-world-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colourRole: 
+              colourText: rgba(20,17,13,.36)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colourRole: 
+              colourText: rgba(20,17,13,.22)
+            - inset: 0
+              x: 0
+              y: 22
+              blur: 40
+              spread: -12
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.52}
+              colourRole: 
+              colourText: rgba(20,17,13,.52)
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 10
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.75}
+              colourRole: 
+              colourText: rgba(255,255,255,.75)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         fadeStops: []
         gradients: []
     - key: dark
@@ -11121,6 +11218,11 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium dark B: the horizon line at the
             bar''s foot'
+        - name: --ts-world-edge
+          value: {r: 1, g: 0.973, b: 0.925, a: 0.5}
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11477,6 +11579,98 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium dark B wears a line, no glow (TsVolume
             kind topbar-glow on each head disc)'
+        - name: --ts-world-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: rgba(255,255,255,1)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.34}
+              colourRole: 
+              colourText: rgba(255,255,255,.34)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 20
+              spread: -14
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(255,255,255,.26)
+            - inset: 1
+              x: 0
+              y: -16
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.62}
+              colourRole: 
+              colourText: rgba(0,0,0,.62)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-world-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.4}
+              colourRole: 
+              colourText: rgba(0,0,0,.4)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 30
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 10
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.28}
+              colourRole: 
+              colourText: rgba(255,248,236,.28)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         fadeStops: []
         gradients: []
     effects:
@@ -12430,6 +12624,11 @@ MonoBehaviour:
           note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
             colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
             or drops it)'
+        - name: --ts-world-edge
+          value: {r: 0.106, g: 0.078, b: 0.275, a: 1}
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12585,6 +12784,28 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful light A: the soft glow under the
             veil (TsVolume kind topbar-glow on each head disc)'
+        - name: --ts-world-volume
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-world-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 10
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.9}
+              colourRole: 
+              colourText: rgba(255,248,236,.9)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         fadeStops: []
         gradients: []
     - key: dark
@@ -13064,6 +13285,11 @@ MonoBehaviour:
           note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
             colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
             or drops it)'
+        - name: --ts-world-edge
+          value: {r: 0.024, g: 0.039, b: 0.133, a: 1}
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13227,6 +13453,28 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful dark B wears a hand line, no glow
             (TsVolume kind topbar-glow on each head disc)'
+        - name: --ts-world-volume
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-world-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 10
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.4}
+              colourRole: 
+              colourText: rgba(255,248,236,.4)
+          role: 
+          state: 0
+          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         fadeStops: []
         gradients: []
     effects:

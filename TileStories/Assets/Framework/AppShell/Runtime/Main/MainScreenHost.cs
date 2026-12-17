@@ -10,19 +10,13 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // The main AR screen's chrome: top buttons, action bar, the Mini's place, the guide's panel.
-    // On the boot's app object (as AppNoticesHost). The bar, the foot slot and the panel stand on a chrome layer of the screens' document
-    // (over the wall, under the screens); the top buttons go into the search's top row (SearchUIHost.TopTrailing). Each list is an item
-    // list over the action registry; what shows is ActionBarRule's. While the guide speaks over the card at Half or Full, the guide's strip
-    // stands at the card's foot (GuideCardStrip, WP-123) and its Up opens the guide's options over the card (GuideOptionsSheet, WP-125).
-    // One Azu (DC-192): each frame the Avatar buttons of the card and the guide go into one AvatarSlots list, with the facts read here
-    // (a panel open, the guide showing, the recorder); the Guide's MascotPresenceHost gives the face to one and the ✦ to the rest. The bar's
-    // ✦ opens the guide's panel growing from itself, stays Selected while it is open, and closes it.
+    // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and
+    // the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
+    // one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's ✦ opens the guide's panel.
     public sealed class MainScreenHost : MonoBehaviour
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
         public const string PanelClass = "main-chrome__panel", TopButtonClass = "main-chrome__top-button", StopClass = "main-chrome__stop";
-        // LY-05: a phone held sideways with 1.3.4 › A phone held sideways = Rail: the bar a column at the right, the Mini at the foot's left
         public const string RailClass = "main-chrome--rail", LandBarFoot = "foot";
         public static readonly ItemListSpec BarSpec = new ItemListSpec("Action bar > Buttons", ActionScope.App, ActionBarRule.Max, "button");
         public static readonly ItemListSpec TopSpec = new ItemListSpec("Top buttons", ActionScope.App, 3, "button");
@@ -56,22 +50,17 @@ namespace TileStories.AppShell
         public VisualElement Layer => _layer;
         public VisualElement Foot => _foot;
         public GuidePanelView Panel => _panel;
-        // The guide's panel in its three places: the card's, the floating one, this one over the Mini or the bar (U-DC8)
         public GuidePanelHost GuidePanels => _guidePanels;
-        // Where the one Azu is (DC-192) and the Avatar buttons it chose among this frame
         public MascotPresenceHost Presence => _presence;
-        // Azu out on the card (U-DC20): the figure, the drag home, the button's look
         public AzuOnCardView AzuOnCard => _azu;
         public AvatarSlots AvatarSlots => _slots;
         public IReadOnlyList<TsIconButton> TopButtons => _trailing != null ? _trailing.Query<TsIconButton>(className: TopButtonClass).ToList() : new List<TsIconButton>();
         public bool BarShown => _foot != null && Bar.parent != null && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
-        // The bar stands as a rail at the right (a phone held sideways, LY-05)
         public bool Rail { get; private set; }
         public bool PanelShown => _panel != null && _panel.style.display == DisplayStyle.Flex;
 
         public static MainScreenHost Current => FindFirstObjectByType<MainScreenHost>();
 
-        // A domain's page covers the main screen (Media's item page, MD-583): the chrome and the top row give way to it
         public static System.Func<bool> PageOver { get; set; }
 
         public static void ResetStaticState() => PageOver = null;
@@ -113,7 +102,6 @@ namespace TileStories.AppShell
             var wall = AppLaunchHost.Wall;
             bool tourOn = wall != null && GuideTourHost.Of(wall).Runner?.Playing == true;
             var state = router.State;
-            // - LY-19: a tablet held sideways keeps the bar beside the card's side sheet (the chrome's layer ends at the sheet)
             var sheet = _card?.Sheet;
             float side = sheet != null && sheet.IsOpen && sheet.Box.OneStop && sheet.Stop != SheetStopRule.Stop.Peek ? sheet.Box.Width : 0f;
             bool wide = format != null && format.wide;
@@ -126,7 +114,6 @@ namespace TileStories.AppShell
             _layer.style.display = barShows && !page ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(GuideActions.Panel) ? DisplayStyle.Flex : DisplayStyle.None;
-            // - over the card at Half or Full the panel floats over the card (GuidePanelHost); the main one is the one off the card
             bool panelOpen = router.IsOpen(GuideActions.Panel);
             if (_guidePanels.CardUp) _panel.style.display = DisplayStyle.None;
             _guidePanels.Tick(panelOpen, PanelShown);
@@ -135,8 +122,6 @@ namespace TileStories.AppShell
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(page || !ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays, wide));
-            // - the top row keeps clear of the rail and of a tablet's side card at the right (LY-05, LY-18), and a tablet's column card
-            //   keeps it room above its Full stop (LY-18)
             float railRoom = PlaceRail();
             _search?.SetRightInset(Mathf.Max(railRoom, wide && side > 0f ? side + BarGap : 0f));
             if (sheet != null) sheet.TopReserve ??= TopRowFoot;
@@ -144,7 +129,6 @@ namespace TileStories.AppShell
             UiEffects.Driver.Tick();
         }
 
-        // DC-192: the main panel grows from the bar's ✦ (the style's panel-enter role from the ✦'s place on its foot; Reduce Motion a fade)
         private void GrowPanel()
         {
             bool shown = PanelShown;
@@ -158,8 +142,6 @@ namespace TileStories.AppShell
             _panelWasShown = shown;
         }
 
-        // DC-192, DC-199: the card's and the guide's Avatar buttons in one list (the open panel first, then the main one, then the card's
-        // own), the facts only this root can read, then the Guide's presence decides
         private void SyncPresence(bool panelOpen)
         {
             _slots.Clear();
@@ -174,7 +156,6 @@ namespace TileStories.AppShell
             bool open = panelOpen && (PanelShown || (floating != null && !floating.Collapsed)) || cardHead;
             var facts = new PresenceInput
             {
-                // - 7.1 The mascot has no switch in the data yet: always on
                 MascotOn = true,
                 RecorderOpen = Recording(_panel) || Recording(floating) || Recording(_guidePanels.OnCard),
                 PanelOpen = open,
@@ -187,8 +168,6 @@ namespace TileStories.AppShell
             _presence.Tick(_slots, facts);
         }
 
-        // U-DC20: what the card shows round Azu (the corners on a picture's part, the free band, the words in view, the card's top row and
-        // foot as obstacles); no place when the card is not up
         private AzuCardScene CardScene()
         {
             var sheet = _card?.Sheet;
@@ -229,10 +208,8 @@ namespace TileStories.AppShell
             };
         }
 
-        // The bar's gap to the screen's edge (pt; the floating bar's own --ts-navbar-float-gap)
         private float BarGap => Mathf.Max(0f, Bar.FootClearance - Bar.BarHeight);
 
-        // The top row's foot plus a gap (pt from the screen's top), the room a tablet's column card keeps above its Full stop; NaN unknown
         private float TopRowFoot()
         {
             var row = _search?.TopTrailing;
@@ -240,8 +217,6 @@ namespace TileStories.AppShell
             return row.worldBound.yMax + BarGap;
         }
 
-        // LY-05: the bar as a rail -- the one Navigation bar turned a quarter (its items turned back upright, their order reversed so the
-        // first stands at the top), out of the foot so the foot holds the Mini at the left; back into the foot at the foot
         private void ShapeBar(bool rail)
         {
             if (rail) _layer.Add(Bar);
@@ -255,11 +230,9 @@ namespace TileStories.AppShell
                 Bar.style.left = Bar.style.top = Bar.style.width = StyleKeyword.Null;
                 _panel.style.marginRight = StyleKeyword.Null;
             }
-            // - the bar's own margins and items come back with its next draw
             _drawn = "";
         }
 
-        // The rail's place each frame (its length is the screen's height less a gap at each end); the room it takes at the right (pt), 0 off
         private float PlaceRail()
         {
             if (!Rail) return 0f;
@@ -270,7 +243,6 @@ namespace TileStories.AppShell
             Bar.style.width = length;
             Bar.style.left = w - gap - thick / 2f - length / 2f;
             Bar.style.top = h / 2f - thick / 2f;
-            // - the guide's panel stands beside the rail (LY-06)
             float room = thick + 2f * gap;
             _panel.style.marginRight = room;
             return room;
@@ -278,10 +250,8 @@ namespace TileStories.AppShell
 
         private static bool Recording(GuidePanelView view) => view != null && view.Recorder.Mode != RecorderMode.Idle;
 
-        // Home on the main screen: his corner on the wall (U-DC21) while he shows there; else the bar's ✦ (he comes out of it, goes back in)
         private Vector2? HomeSpot() => _azuWall?.HomeCentre ?? (BarShown && Bar.HighlightShown ? Bar.Hi.worldBound.center : (Vector2?)null);
 
-        // Azu on the wall shows on the main AR screen (no card up, no entry page) while he is home or on the wall and not in the air
         private bool AzuOnWallShows()
         {
             var place = _presence?.Place;
@@ -291,8 +261,6 @@ namespace TileStories.AppShell
             return sheet == null || !sheet.IsOpen || sheet.Stop == SheetStopRule.Stop.Peek;
         }
 
-        // The Mini (Card's shell and driver, built with the card): the guide's face joins it, and it stands in the foot where the bar was
-        // (Replaces the bar: the bar hides while it shows) or above the bar
         private void SyncMini(string place)
         {
             if (_card == null && Time.frameCount % FindEvery == 0) _card = FindFirstObjectByType<PoiCardHost>();
@@ -310,7 +278,6 @@ namespace TileStories.AppShell
                 _guideFace.OpenRequested += _ => OpenCard();
                 _guideFace.PopRequested += (_, block) => { OpenCard(); _card.Sheet?.ScrollToBlock(block, null); };
             }
-            // - a wall scene loaded again brings a new card and its own driver: the guide's face joins that one
             if (_wiredDriver != driver)
             {
                 _wiredDriver = driver;
@@ -320,9 +287,7 @@ namespace TileStories.AppShell
             var shell = driver.Mini;
             if (shell.parent != _foot) _foot.Insert(0, shell);
             shell.Up = !ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, place);
-            // - Mini only (WP-110): the guide's media as a small panel above the Mini at the right; with the tablet it stays the chip
             shell.PopAsMedia = _card.FlowPlace == CardFlowRule.Place.Mini;
-            // - the card layer's own token classes would pin the Mini to the default look: the app's theme reaches it here
             shell.RemoveFromClassList("poi-card-mini");
             shell.RemoveFromClassList("ts-card");
             shell.RemoveFromClassList("ts-theme-default");
@@ -331,8 +296,6 @@ namespace TileStories.AppShell
         public GuideCardStrip GuideStrip => _strip;
         public GuideOptionsSheet GuideOptions => _options;
 
-        // The guide's strip at the card's foot while the guide speaks and the card is at Half or Full (the flow's screen states); the
-        // options over the card follow it out
         private void SyncGuideStrip(bool tourOn)
         {
             var sheet = _card?.Sheet;
@@ -346,10 +309,7 @@ namespace TileStories.AppShell
             var place = _card.FlowPlace;
             bool shows = _card.FlowOn && GuideMiniRule.StripShows(tourOn, place == CardFlowRule.Place.Half || place == CardFlowRule.Place.Full);
             sheet.SetFootPiece(shows ? _strip : null);
-            // - LY-28: the strip reads the guide; the card's own panel gives way while it shows
             sheet.HeroPieceAway = shows;
-            // - the options and "Stop the visit?" are see-through glass (the App tab's sheet role): the strip steps out from under them,
-            //   keeping its place at the foot (one guide control in view at a time)
             _strip.style.visibility = _options != null || _stopSheet != null ? Visibility.Hidden : Visibility.Visible;
             if (shows)
             {
@@ -363,7 +323,6 @@ namespace TileStories.AppShell
 
         private static GuideTourHost TourHost() => AppLaunchHost.Wall != null ? GuideTourHost.Of(AppLaunchHost.Wall) : null;
 
-        // The strip's Up: the guide's options over the card (one at a time)
         public void OpenOptions()
         {
             var layer = _card?.Sheet?.Layer;
@@ -371,24 +330,18 @@ namespace TileStories.AppShell
             _options = new GuideOptionsSheet(TourHost, () => AppLaunchHost.Wall?.Config?.guide?.tour);
             _options.Minimised += CloseOptions;
             _options.StopTapped += OnStripStop;
-            // - AR-12: until the guide's Ask lands, a question opens the guide's panel (the Lab's Ask until Ask lands)
             _options.Asked += _ => { CloseOptions(); Run(GuideActions.Panel, "the guide's options"); };
             layer.Add(_options);
             _options.Tick();
-            // - E5: the options' sheet grows out of the strip at the screen's foot (the style's panel-enter role from its bottom edge:
-            //   Glass grows, Balloons bounces; Reduce Motion: a fade or a cut). A sheet is moved in place, never re-parented (its
-            //   buttons keep their taps)
             UiEffects.Enter(_options.Surface, EffectRoles.EnterPanel, pivot: FootPivot);
         }
 
-        // The options shrink back into the strip at the foot, then leave
         private static readonly Vector2 FootPivot = new Vector2(0.5f, 1f);
         public void CloseOptions()
         {
             var options = _options;
             _options = null;
             if (options == null) return;
-            // - a leaving sheet takes no more taps (the strip under it gets them)
             options.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             if (options.panel == null) return;
             UiEffects.Leave(options.Surface, EffectRoles.EnterPanel, pivot: FootPivot, done: () =>
@@ -398,10 +351,8 @@ namespace TileStories.AppShell
             });
         }
 
-        // Stop on the strip or in the options: "Stop the visit?" over the card (the chrome's layer is hidden while the card is up)
         private void OnStripStop(bool ask)
         {
-            // - one sheet at a time: the options give way to the question (Continue goes back to the strip)
             CloseOptions();
             AskStop(ask, _card?.Sheet?.Layer, 0f);
         }
@@ -411,7 +362,6 @@ namespace TileStories.AppShell
             if (_card?.Sheet != null && _card.Sheet.Stop == SheetStopRule.Stop.Peek) _card.Sheet.SetStop(SheetStopRule.Stop.Half);
         }
 
-        // X on the Mini while the guide speaks: ask "Stop the visit?" (the guide pauses, the Mini stays until answered) or stop at once
         private void OnMiniClose(bool ask) => AskStop(ask, _layer, _foot.resolvedStyle.height);
 
         private void AskStop(bool ask, VisualElement parent, float bottom)
@@ -448,7 +398,6 @@ namespace TileStories.AppShell
             SelectionEventBus.Clear();
         }
 
-        // The bar and the guide's panel bound the wall's world (WorldLayer: the wall panels and the names keep clear of them), once per wall
         private void Register(WallSession wall)
         {
             if (wall == _rowsWall) return;
@@ -459,12 +408,8 @@ namespace TileStories.AppShell
             var layer = WorldLayer.Of(wall);
             var bar = layer.Add(WorldRow.Bar, () => ScreenFrame.RectOf(Bar));
             var panel = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_panel));
-            // - DC-289: the chat floating over the card (and its folded Mini) covers the camera too: the band ends at its top, so no world
-            //   frame or edge guide is drawn over it (the card's sheet and Mini register in PoiCardHost)
             var chat = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_guidePanels?.Floating));
-            // - the chosen place guided while the card is at Half (DC-80/87/88): the camera's area ends at the sheet's top
             layer.Chosen.HalfTop = CardHalfTop;
-            // - Azu on the wall (U-DC21): the Wall's figure, dressed by the mascot's reader; his walk and cell from guide.json
             _azuWall = layer.Azu;
             _azuWall.Dress = (e, pose) => MascotProfile.Dress(e, pose, null, MascotProfile.Entry(AppLaunchHost.Wall?.Config?.guide?.mascot));
             _azuWall.Walks = () => AzuPlacement.OnWall(AppLaunchHost.Wall?.Config?.guide?.azu?.world?.walks, ThemeController.Theme);
@@ -473,7 +418,6 @@ namespace TileStories.AppShell
             _unrows = () => { bar(); panel(); chat(); layer.Chosen.HalfTop = () => null; layer.Azu.Shows = () => false; _azuWall = null; };
         }
 
-        // The card's sheet top (pt) while it stands at Half; null at Full, in the Mini, closed
         private double? CardHalfTop()
         {
             var sheet = _card?.Sheet;
@@ -489,29 +433,23 @@ namespace TileStories.AppShell
             _layer = new VisualElement { name = "main-chrome", pickingMode = PickingMode.Ignore };
             _layer.AddToClassList(LayerClass);
             screens.Root.Insert(Mathf.Min(1, screens.Root.childCount), _layer);
-            // - the guide's panel off the card: over the Mini, or over the bar (DC-45); its rows were the Guide scope's actions, Start the
-            //   tour the only one, now the panel's head (U-DC8)
             _panel = new GuidePanelView(GuidePanelPlace.Mini) { name = "main-guide-panel" };
             _panel.AddToClassList(PanelClass);
             _layer.Add(_panel);
             _guidePanels = new GuidePanelHost(_panel, () => _card, () => AppActions.Current)
             {
-                // - DC-268: Azu looking at the thing gives the Live comet its side
                 ShowSide = () => _azu?.LookShare,
-                // - DC-199: the rims stand still while Azu flies
                 AzuFlying = () => _presence?.Jump != null && _presence.Jump.Flying,
-                // - the card's guide strip is a caption the read-along may light (its sentence, plain words)
                 StripCaption = () => _strip != null && _strip.panel != null && _strip.Caption.resolvedStyle.display != DisplayStyle.None ? _strip.Caption : null,
             };
-            // - the jump layer over every screen (the card's sheet shares this panel: one space for both ends)
             var jump = new MascotJumpView();
             screens.Root.Add(jump);
             _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot, WallAt = () => _azuWall?.At };
-            // - Azu out on the card: one layer over the screens too, under the jump (he lands, then stands there)
             _azu = new AzuOnCardView(_presence) { Settings = () => AppLaunchHost.Wall?.Config?.guide?.mascot };
             screens.Root.Insert(screens.Root.IndexOf(jump), _azu);
             _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
             _foot.AddToClassList(FootClass);
+            _foot.AddToClassList(TsSurface.OverWorldClass);
             _layer.Add(_foot);
             Bar = new TsNavBar { name = "main-bar" };
             Bar.AddToClassList(BarClass);
@@ -523,7 +461,7 @@ namespace TileStories.AppShell
         private void DrawBar(List<ShownItem> items)
         {
             _barItems = items;
-            var look = new TsNavBar.Look { Fill = Bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised };
+            var look = TsNavBar.WorldLook();
             Bar.Show(look, items.Select(it => new TsNavBar.ItemLook
             {
                 Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
@@ -531,7 +469,6 @@ namespace TileStories.AppShell
                 DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen),
             }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);
-            // - a rail: each item's icon over its words, upright (the bar is turned a quarter; its column turned back)
             foreach (var item in Bar.Items)
             {
                 item.Button.style.flexDirection = Rail ? FlexDirection.RowReverse : StyleKeyword.Null;
@@ -558,9 +495,6 @@ namespace TileStories.AppShell
             }
         }
 
-        // The main panel's height cap (App > 1.3.4 > the guide's panel: its share of the screen); it is as tall as its content under it
-        // The app's guide panel height (a share of the screen) as its cap; on a low screen (phone landscape) the panel gives way by steps
-        // inside it and under the top row (LY2-17: the ask bar never cut)
         private void DrawPanel()
         {
             _panel.style.maxHeight = Length.Percent(AppLaunchHost.Settings.main.guidePanel.h);

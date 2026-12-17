@@ -25,6 +25,16 @@
 .ts-surface--raised > .ts-volume { display: flex; --vol: "well"; }
 .ts-surface--card { background-color: var(--ts-surface); }
 .ts-surface--open-top { border-top-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* a flat strip (TsSurface.Strip): the card face ruled at its foot, or at its top -- Premium's hairline, Playful's open hand line (its rule);
+   off = a host that paints nothing (a part draws its own face) */
+.ts-surface--strip { border-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-glass .ts-surface--strip { border-bottom-width: var(--ts-line-width); border-color: var(--ts-line); }
+.ts-style-glass .ts-surface--strip-top { border-bottom-width: 0; border-top-width: var(--ts-line-width); }
+.ts-surface__rule { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: var(--ts-space-2); }
+.ts-surface--strip-top > .ts-surface__rule { top: 0; bottom: auto; }
+.ts-style-balloons .ts-surface--strip > .ts-surface__rule { display: flex; --hand: "line"; --hand-ink: var(--ts-line); }
+.ts-surface.ts-surface--off { background-color: var(--ts-clear); border-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-surface--off > .ts-surface__rule, .ts-style-balloons .ts-surface--off > .ts-surface__rule { display: none; }
 
 .ts-style-balloons .ts-surface--hand { border-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons .ts-surface--hand > .ts-frame {

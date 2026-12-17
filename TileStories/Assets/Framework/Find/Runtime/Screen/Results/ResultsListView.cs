@@ -6,11 +6,9 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The results list (spec _2.6 section 9): UI Toolkit's virtualised ListView (only visible rows are
-    // built), one row per result -- the POI's name and "category - level" -- in ranked order. Tapping a
-    // row selects that POI through SelectionEventBus, like tapping its marker. With no results it shows
-    // the wall's no-results message and, when there is one, a one-tap "remove this filter" button.
-    // Plain C#: built into the parent the search UI hands it; styled by SearchUI.uss.
+    // The results list (spec _2.6 section 9): a virtualised ListView, one row per result (name, category - level) in ranked order; a tap
+    // selects through SelectionEventBus; with none, the wall's no-results message and a one-tap remove-filter button. Plain C#, on the
+    // kit's glass surface; placed by SearchUI.uss.
     public sealed class ResultsListView : IDisposable
     {
         public sealed class Row
@@ -32,6 +30,7 @@ namespace TileStories.Find
         {
             Root = new VisualElement { name = "results-panel" };
             Root.AddToClassList("search-panel");
+            TsSurface.Wear(Root, "glass");
             Root.AddToClassList("results-panel");
 
             _list = new ListView
@@ -70,7 +69,6 @@ namespace TileStories.Find
         public void SetShown(bool shown) => Root.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
         public bool IsShown => Root.style.display != DisplayStyle.None;
 
-        // Show these rows; with none, `emptyMessage` and (when relaxText is set) a button running relaxAction
         public void ShowRows(IReadOnlyList<Row> rows, string emptyMessage, string relaxText, Action relaxAction)
         {
             _rows.Clear();
@@ -86,7 +84,6 @@ namespace TileStories.Find
             _relax.style.display = empty && relaxText != null ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // Tap a row by POI id, exactly as a visitor's tap would
         public void TapRow(string poiId) => SelectionEventBus.Select(poiId);
 
         private VisualElement MakeRow()

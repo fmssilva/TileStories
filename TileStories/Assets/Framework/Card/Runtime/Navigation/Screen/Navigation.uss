@@ -321,12 +321,9 @@
     background-color: var(--ts-clear);
 }
 
-/* the list of the sections More holds: one row per section, the icon beside its word, the whole row the tap target */
+/* the list of the sections More holds (the kit's strip, TsSurface.Strip): one row per section, the icon beside its word, the whole row the tap target */
 .nav-bar__more-list {
     padding: var(--ts-space-1) var(--ts-space-2);
-    border-bottom-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    background-color: var(--ts-surface);
 }
 
 .nav-bar__more-row {

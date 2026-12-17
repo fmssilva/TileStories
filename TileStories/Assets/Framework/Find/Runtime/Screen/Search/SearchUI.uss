@@ -53,14 +53,10 @@
     margin-left: var(--ts-space-2);
 }
 
+/* a panel under the search row: the kit's glass surface (TsSurface.Wear), its place only here */
 .search-panel {
     margin-top: var(--ts-space-2);
     padding: var(--ts-space-2);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-bottom-right-radius: var(--ts-radius-l);
-    background-color: var(--surface);
     color: var(--text-primary);
 }
 
@@ -80,10 +76,9 @@
     border-radius: 8px;
 }
 
-/* the view switch: the App tab's Segmented control (TsSegmented, Controls.uss) on the sheets' surface */
+/* the view switch: the App tab's Segmented control (TsSegmented, Controls.uss) on its own track */
 .view-modes {
     margin-top: var(--ts-space-2);
-    background-color: var(--surface);
 }
 
 .view-modes > .ts-seg__item {

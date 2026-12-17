@@ -175,15 +175,11 @@
    the blocks scrolling past read as passing under it. Its element's own look is Navigation.uss */
 .poi-card__nav-top {
     /* FLOATING (S4a review): a pill under the bar, its tabs inside -- out of the flow, so its coming never moves the stack. Opaque (the
-       bar's ground): the older elements' words keep their contrast; the Navigation Bar draws its own fill (.poi-card__nav-top--bar) */
+       kit's solid surface, NavSlots): the older elements' words keep their contrast; the Navigation Bar draws its own fill (off) */
     position: absolute;
     left: var(--ts-space-3);
     right: var(--ts-space-3);
     top: var(--ts-nav-float-top);
-    background-color: var(--ts-bar);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-glass-edge);
-    border-radius: var(--ts-radius-xl);
     overflow: hidden;
     transition-property: opacity, translate;
     transition-duration: var(--ts-duration);
@@ -197,9 +193,6 @@
 .poi-card__nav-top--bar {
     left: 0;
     right: 0;
-    background-color: var(--ts-clear);
-    border-width: 0;
-    border-radius: 0;
     overflow: visible;
 }
 
@@ -211,8 +204,6 @@
     left: 0;
     right: 0;
     bottom: 100%;
-    background-color: var(--ts-clear);
-    border-top-width: 0;
 }
 
 .poi-card--bar-bottom .poi-card__stack .unity-scroll-view__content-container {
@@ -577,13 +568,10 @@
     background-color: var(--ts-bar);
 }
 
-/* The bottom navigation slot (NavSlots): opaque, with a line above it so the content never reads as running into the bar. Its element's
-   own look is Navigation.uss */
+/* The bottom navigation slot (NavSlots): the kit's strip ruled at its top, so the content never reads as running into the bar. Its
+   element's own look is Navigation.uss */
 .poi-card__nav-bottom {
     flex-shrink: 0;
-    background-color: var(--ts-surface);
-    border-top-width: var(--ts-line-width);
-    border-color: var(--ts-line);
 }
 
 /* The bottom area hidden by CardChromeRule (CardChromeView: at peek, while the reader moves down, where the stop has no room for it):
