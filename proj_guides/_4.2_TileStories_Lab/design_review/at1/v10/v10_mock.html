@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>V10 · Painéis em 3 cores, Playful azul-escuro + dourado, conversa do Guia</title>
+<style>
+@font-face{font-family:Atk;src:url(../../../../design_examples/glass_panels/v8_mock/f/AtkinsonHyperlegibleNext-Regular.ttf);font-weight:400}
+@font-face{font-family:Atk;src:url(../../../../design_examples/glass_panels/v8_mock/f/AtkinsonHyperlegibleNext-Bold.ttf);font-weight:700}
+@font-face{font-family:Fra;src:url(../../../../design_examples/glass_panels/v8_mock/f/Fraunces-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Fred;src:url(../../../../design_examples/glass_panels/v8_mock/f/Fredoka-Medium.ttf);font-weight:500}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+body{margin:0;background:#efebe3;font-family:Atk,system-ui}
+.sheet{display:inline-block;padding:10px 10px 14px;background:#efebe3;margin:0 0 24px;vertical-align:top}
+.sheet h2{font:700 20px/1.2 system-ui,Segoe UI;margin:4px 4px 2px;color:#1d1a15}
+.sheet .sub{font:13px/1.4 system-ui,Segoe UI;color:#5a5246;margin:0 4px 8px;max-width:1580px}
+.doc{font:14px/1.5 system-ui,Segoe UI;color:#1d1a15;max-width:1180px;padding:4px 14px 20px}
+.doc h1{font-size:24px;margin:10px 0 4px}.doc h2{font-size:18px;margin:18px 0 4px}.doc li{margin:2px 0}
+.doc code{background:#e6dfd2;padding:0 4px;border-radius:4px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:6px}
+.cap{font:700 14px/1.2 system-ui,Segoe UI;color:#1d1a15;height:20px;white-space:nowrap}
+.note{font:12.5px/1.35 system-ui,Segoe UI;color:#3d362d;width:380px;white-space:normal}
+.pair .note{width:790px}
+.tag{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
+table.rev{border-collapse:collapse;font:13px/1.35 system-ui,Segoe UI;color:#1d1a15;background:#fff}
+table.rev th,table.rev td{border:1px solid #d8d0c2;padding:4px 8px;text-align:left;vertical-align:top}
+table.rev th{background:#e6dfd2} td.ok{color:#1f6f43;font-weight:700} td.bad{color:#a32b1d;font-weight:700}
+
+/* ---------- looks = V8 final (AT-238/240) ---------- */
+.phone{position:relative;width:390px;height:720px;overflow:hidden;background:url(../../../../design_examples/glass_panels/v8_mock/wall.jpg) 36% 40%/auto 1180px;color:var(--ink);font-family:Atk}
+.phone.tall{height:844px;background-position:30% 22%}
+.lpl{--ink:#14110D;--ink2:#3D362D;--fGlass:rgba(251,250,247,.72);--fNest:rgba(250,248,244,.90);--fBar:rgba(251,250,247,.62);--fDisc:rgba(251,250,247,.80);--fSel:#1E3A8A;--onSel:#fff;
+ --r1:rgba(255,255,255,1);--r2:rgba(255,255,255,.72);--r3:rgba(20,17,13,.40);--thread:rgba(20,17,13,.16);--rw:2.5px;--drop:0 10px 20px -10px rgba(20,17,13,.38),0 2px 4px -1px rgba(20,17,13,.14);
+ --goldInk:rgb(158,119,47);--fLive:rgba(253,250,243,.40);--L1:rgba(242,181,68,.95);--L2:rgba(125,160,220,.70);--L3:rgba(236,160,60,.80);--glow:rgba(242,181,68,.40);
+ --g1:#FFF4D2;--g2:rgba(233,178,74,.95);--g3:rgba(150,100,24,.70);--crw:2px;--chalo:rgba(242,181,68,.42);
+ --fAzu:rgba(238,231,218,.94);--raH:rgba(242,181,68,.58);--raT:rgba(242,181,68,.44)}
+.lpd{--ink:#F6F1E8;--ink2:#D9D1C3;--fGlass:rgba(26,27,30,.74);--fNest:rgba(12,11,10,.80);--fBar:rgba(26,27,30,.70);--fDisc:rgba(30,31,35,.72);--fSel:#E2D8C6;--onSel:#1A1206;--rw:0px;
+ --goldInk:#F2B544;--fLive:rgba(12,11,10,.56);--L1:rgba(242,181,68,1);--L2:rgba(214,150,60,1);--L3:rgba(140,90,30,.9);--glow:rgba(242,181,68,.30);
+ --g1:#FFE7AE;--g2:rgba(242,181,68,.85);--g3:rgba(184,128,44,.45);--crw:1.5px;--chalo:rgba(242,181,68,.30);
+ --fAzu:rgba(46,44,41,.92);--raH:rgba(242,181,68,.24);--raT:rgba(242,181,68,.18)}
+.lyl{--ink:#14110D;--ink2:#3D362D;--fGlass:rgba(251,250,247,.72);--fNest:rgba(250,248,244,.90);--fBar:rgba(251,250,247,.62);--fDisc:rgba(251,250,247,.80);--fSel:#1E3A8A;--onSel:#fff;
+ --r1:rgba(255,255,255,1);--r2:rgba(255,255,255,.72);--r3:rgba(20,17,13,.40);--rw:2.5px;--drop:0 10px 20px -10px rgba(20,17,13,.38),0 2px 4px -1px rgba(20,17,13,.14);--hand:#1B1446;--handN:rgba(27,20,70,.35);
+ --goldInk:rgb(160,120,69);--fLive:rgba(253,250,243,.40);--L1:rgba(242,181,68,.95);--L2:rgba(125,160,220,.70);--L3:rgba(236,160,60,.80);--glow:rgba(242,181,68,.40);--chalo:rgba(242,181,68,.42);
+ --fAzu:rgba(238,231,218,.94);--raH:rgba(242,181,68,.58);--raT:rgba(242,181,68,.44)}
+.lyd{--ink:#FFF8EC;--ink2:#DCD6F5;--fGlass:rgba(38,46,107,.78);--fNest:rgba(24,32,80,.82);--fBar:rgba(38,46,107,.76);--fDisc:rgba(38,46,107,.80);--fSel:#93B5EE;--onSel:#10173A;--rw:0px;
+ --drop:0 6px 12px -4px rgba(0,0,0,.5);--hand:rgba(255,248,236,.88);--handN:rgba(214,226,255,.45);--lit:rgba(214,226,255,.85);
+ --goldInk:#F2B544;--fLive:rgba(10,20,64,.55);--L1:rgba(240,178,72,1);--L2:rgba(200,138,60,1);--L3:rgba(60,80,170,.80);--glow:rgba(240,178,72,.30);--chalo:rgba(240,178,72,.32);
+ --fAzu:rgba(58,68,138,.90);--raH:rgba(242,181,68,.24);--raT:rgba(242,181,68,.18)}
+
+/* ---------- V10 A · 3 colours: near-solid faces (base), gold only Guide/CTA, a little see-through ---------- */
+.lpl.c3,.lyl.c3{--goldInk:#7A5A1E;--fGlass:rgba(251,250,247,.92);--fNest:rgba(255,254,251,.96);--fBar:rgba(251,250,247,.88);--fDisc:rgba(251,250,247,.92);--fLive:rgba(253,250,243,.58)}
+.lpd.c3{--fGlass:rgba(26,27,30,.94);--fNest:rgba(12,11,10,.94);--fBar:rgba(26,27,30,.90);--fDisc:rgba(30,31,35,.92);--fLive:rgba(12,11,10,.66)}
+.lyd.c3{--fGlass:rgba(38,46,107,.94);--fNest:rgba(24,32,80,.94);--fBar:rgba(38,46,107,.90);--fDisc:rgba(38,46,107,.92);--fLive:rgba(10,20,64,.64)}
+/* Playful dark, deeper navy (V10 ask 2) */
+.lyd.navy{--fGlass:rgba(17,26,72,.94);--fNest:rgba(10,16,50,.94);--fBar:rgba(17,26,72,.90);--fDisc:rgba(17,26,72,.92);--fAzu:rgba(40,54,118,.92);--L3:rgba(30,60,170,.85)}
+
+/* V8 volume (the decided recipes) */
+.v{position:relative;box-sizing:border-box}
+.v.glass{background:var(--fGlass)} .v.nested{background:var(--fNest)} .v.bar{background:var(--fBar)} .v.disc{background:var(--fDisc)}
+.v.sel{background:var(--fSel);color:var(--onSel)}
+.v::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:var(--rw);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ background:linear-gradient(180deg,var(--r1) 0%,var(--r2) 38%,var(--r3) 100%)}
+.lpl .v,.lyl .v{box-shadow:0 0 0 .75px var(--thread,transparent),var(--drop)}
+.lpl .v::after,.lyl .v:not(.disc)::after{content:"";position:absolute;left:7%;right:7%;top:3.5px;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 30%,#fff 70%,rgba(255,255,255,0))}
+.lyl .v:not(.disc)::after{left:14%;right:14%}
+.lpd .v{box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.85),inset 0 0 0 1.5px rgba(255,255,255,.24),0 12px 24px -10px rgba(0,0,0,.65)}
+.lpd .v.nested{box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.7),inset 0 0 0 1.5px rgba(255,255,255,.2),0 10px 20px -10px rgba(0,0,0,.6)}
+.lyd .v{box-shadow:inset 0 2px 0 var(--lit),var(--drop)}
+.lyd .v::before{display:none}
+.hand{position:absolute;pointer-events:none;overflow:visible;z-index:4}
+.cg{position:absolute;pointer-events:none;overflow:visible;z-index:4}
+.lyl .cg{filter:drop-shadow(0 0 .9px rgba(27,20,70,.55))}
+
+/* ---------- layout ---------- */
+.abs{position:absolute} .flex{display:flex;align-items:center}
+.disc{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t-title{font-family:Fra;font-weight:600} .play .t-title{font-family:Fred;font-weight:500}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.play .eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
+.eyebrow.caps{text-transform:uppercase!important;letter-spacing:.08em!important;font-size:12px!important}
+.chip{height:36px;border-radius:18px;padding:0 14px;display:flex;align-items:center;font-size:14px;white-space:nowrap}
+.lbl{font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}
+
+/* ---------- the Guide's Live panel (V9 A) ---------- */
+.live{border-radius:24px}
+.lclip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0}
+.lights{position:absolute;inset:-30px}
+.lights i{position:absolute;border-radius:50%;filter:blur(22px);animation:var(--anim) 24s ease-in-out infinite;animation-delay:calc(var(--t,0) * -1s);animation-play-state:var(--ps,running)}
+.lights i:nth-child(1){left:0px;top:60px;width:290px;height:220px;background:radial-gradient(closest-side,var(--L1),transparent);--anim:d1}
+.lights i:nth-child(2){left:190px;top:130px;width:260px;height:210px;background:radial-gradient(closest-side,var(--L2),transparent);--anim:d2}
+.lights i:nth-child(3){left:120px;top:-10px;width:220px;height:150px;background:radial-gradient(closest-side,var(--L3),transparent);--anim:d3}
+@keyframes d1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(120px,70px) scale(1.15)}66%{transform:translate(40px,140px) scale(.9)}}
+@keyframes d2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-150px,-60px) scale(.9)}66%{transform:translate(-60px,-120px) scale(1.2)}}
+@keyframes d3{0%,100%{transform:translate(0,0)}50%{transform:translate(-90px,150px) scale(1.1)}}
+.frost{position:absolute;inset:0;border-radius:inherit;background:var(--fLive);-webkit-backdrop-filter:blur(14px) saturate(1.08);backdrop-filter:blur(14px) saturate(1.08)}
+.live>.in{position:relative;z-index:3}
+.live.v::before{z-index:2;background:linear-gradient(180deg,var(--g1,var(--r1)) 0%,var(--g2,var(--r2)) 38%,var(--g3,var(--r3)) 100%)}
+.lpl .live.v,.lyl .live.v{box-shadow:0 0 0 .75px rgba(20,17,13,.16),0 0 24px -2px var(--glow),var(--drop)}
+.lpd .live.v{box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,231,174,.85),inset 0 0 0 1.5px rgba(242,181,68,.30),0 0 24px -2px var(--glow),0 12px 24px -10px rgba(0,0,0,.65)}
+.lyd .live.v{box-shadow:inset 0 2px 0 var(--lit),0 0 24px -2px var(--glow),var(--drop)}
+.cometG{position:absolute;inset:-7px;border-radius:31px;pointer-events:none;z-index:5;filter:blur(5px);opacity:1}
+.comet{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;padding:var(--cw,3px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ background:conic-gradient(from var(--ang),rgba(242,181,68,0) 0deg,rgba(242,181,68,.18) 40deg,rgba(242,181,68,.65) 90deg,rgba(248,196,90,.98) 108deg,#FFF8E0 114deg,#FFF8E0 120deg,rgba(255,248,224,0) 124deg,rgba(242,181,68,0) 360deg);
+ animation:spin 9s linear infinite;animation-delay:calc(var(--t,0) * -1s);animation-play-state:var(--ps,running)}
+.cometG .comet{inset:7px;padding:7px}
+@keyframes spin{from{--ang:var(--a0,-120deg)}to{--ang:calc(var(--a0,-120deg) + 360deg)}}
+.think .comet{animation-duration:2.4s}
+.think .comet.two{--a0:60deg}
+.comet.two{display:none}.think .comet.two{display:block}
+.still .comet,.still .cometG{display:none}
+.still{--ps:paused;--t:0}
+.handC{-webkit-mask:var(--hm) 0 0/100% 100% no-repeat;mask:var(--hm) 0 0/100% 100% no-repeat;padding:0}
+.ctaA{box-shadow:0 0 0 .75px rgba(20,17,13,.20),0 0 14px 1px var(--chalo),var(--drop)!important}
+.ctaA::before{padding:var(--crw,2px)!important;display:block!important;background:linear-gradient(180deg,#FFF1C8 0%,#F2B544 45%,#B8802C 100%)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important}
+.lpd .ctaA{box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 14px 0 var(--chalo),0 12px 24px -10px rgba(0,0,0,.65)!important}
+.lyd .ctaA,.lyl .ctaA{box-shadow:0 0 14px 1px var(--chalo),var(--drop)!important}
+.play .ctaA::before{display:none!important}
+
+/* ---------- V10 ask 2 · navy + gold grounds for the Guide panel (TsLight shape option) ---------- */
+.gnd{position:absolute;inset:0}
+.gnd svg{position:absolute;inset:0;width:100%;height:100%}
+.flare{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,246,214,1),rgba(255,200,96,.75) 30%,rgba(242,160,50,.25) 62%,rgba(242,160,50,0));
+ mix-blend-mode:screen;animation:fl 12s ease-in-out infinite;animation-delay:calc(var(--t,0) * -1s);animation-play-state:var(--ps,running)}
+@keyframes fl{0%{left:-4%;top:104%;opacity:0}15%{opacity:1}30%{left:30%;top:80%}55%{left:58%;top:54%}80%{left:84%;top:26%;opacity:1}100%{left:104%;top:10%;opacity:0}}
+.drift{animation:dr 24s ease-in-out infinite alternate;animation-delay:calc(var(--t,0) * -1s);animation-play-state:var(--ps,running)}
+@keyframes dr{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.spk{transform-box:fill-box;transform-origin:center;animation:tw 3s ease-in-out infinite;animation-delay:calc(var(--t,0) * -1s);animation-play-state:var(--ps,running)}
+@keyframes tw{0%,100%{transform:scale(.55);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+.gRib .frost,.gWav .frost{background:var(--fGnd,rgba(8,14,46,.30));-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+.gWavL .frost{background:rgba(253,250,243,.40);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+/* a navy island in the light page (Playful light A/B): the panel carries the dark inks */
+.island{--ink:#FFF8EC;--ink2:#DCD6F5;--goldInk:#F2B544;--fNest:rgba(10,16,50,.94);--fDisc:rgba(17,26,72,.92);--handN:rgba(214,226,255,.45);--glow:rgba(240,178,72,.34);color:var(--ink)}
+.lyl .island.live.v{box-shadow:0 0 0 .75px rgba(20,17,13,.2),0 0 24px -2px var(--glow),var(--drop)}
+.lyl .island .v.nested{box-shadow:inset 0 2px 0 rgba(214,226,255,.75),0 6px 12px -4px rgba(0,0,0,.5)}
+.lyl .island .v.nested::after,.lyl .island .v.nested::before{display:none}
+
+/* ---------- V10 ask 3 · the Guide chat ---------- */
+.thread{position:absolute;left:14px;right:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden;
+ -webkit-mask:linear-gradient(180deg,transparent 0,#000 24px);mask:linear-gradient(180deg,transparent 0,#000 24px)}
+.bub{box-sizing:border-box;border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.36;max-width:84%;position:relative}
+.bub.mine{align-self:flex-end;background:var(--fSel);color:var(--onSel);border-radius:18px 18px 6px 18px}
+.bub.azu{align-self:flex-start;background:var(--fAzu);color:var(--ink);border-radius:18px 18px 18px 6px}
+.bub .who{font-size:13px;font-weight:700;color:var(--goldInk);display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.ra{border-radius:4px;background:linear-gradient(90deg,var(--raT),var(--raH));box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 1px;
+ text-decoration:underline;text-decoration-color:var(--goldInk);text-underline-offset:3px;text-decoration-thickness:1.5px}
+/* bubble options */
+.oB .bub.azu{background:var(--fNest)} .oB .bub.mine{background:var(--fSel)}
+.oC .bub.azu{background:none;padding-left:2px;max-width:96%}
+.oD .bub.azu{background:rgba(242,181,68,.10);box-shadow:inset 0 0 0 1px rgba(158,119,47,.30)}
+.lpd.oD .bub.azu,.lyd.oD .bub.azu{background:rgba(242,181,68,.10);box-shadow:inset 0 0 0 1px rgba(242,181,68,.30)}
+.dots{display:flex;gap:6px;padding:6px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--goldInk);opacity:.8}.dots i:nth-child(2){opacity:.55}.dots i:nth-child(3){opacity:.3}
+.st-rise .ans{transform:translateY(12px);opacity:.5}
+.st-sent .ans,.st-think .ans,.st-sent .acts,.st-think .acts{display:none}
+.st-think .typing{display:block!important}
+.st-sent .ra,.st-think .ra,.st-rise .ra{background:none;text-decoration:none}
+.fadeR{-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+/* contrast capture: text invisible, everything else the same */
+.notext .in *, .notext .thread *, .notext [data-m]{color:transparent!important;text-decoration-color:transparent!important}
+.notext .dots i{opacity:0}
+</style></head><body>
+<div id="root"></div>
+<script>
+const I={x:"M6 6l12 12M18 6L6 18",down:"M6 9l6 6 6-6",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5",mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3",
+ info:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v6 M12 7.5v.01",book:"M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z",img:"M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4",star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",pin:"M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",check:"M5 12l4 4 10-10",
+ eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z",
+ menu:"M4 7h16 M4 12h16 M4 17h16",user:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6",ar:"M4 8V5h3 M17 5h3v3 M20 16v3h-3 M7 19H4v-3 M12 7l5 3v5l-5 3-5-3v-5z"};
+const ico=(k,s,c)=>`<svg class="ico" viewBox="0 0 24 24" style="${s?`width:${s}px;height:${s}px;`:''}${c?`color:${c}`:''}"><path d="${I[k]}"/></svg>`;
+const spark=(c,s=24)=>`<svg viewBox="0 0 24 24" style="width:${s}px;height:${s}px;flex:none"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="${c}"/></svg>`;
+const AZU='../../../lab_src/assets/mascot/thumbs/azu.png';
+const ROLE={pl:['#0E6E6A','#7A4E22','#1E5BB8','#B8322A','#1F7A3A'],pd:['#6FD0C8','#D9B58A','#8FB6F0','#F08A80','#7CCB8E'],yl:['#0E6E6A','#7A4E22','#1E5BB8','#B8322A','#1F7A3A'],yd:['#6FD0C8','#E6C79C','#9CC0F4','#F59A8E','#8BD69C']};
+
+/* the Guide panel's ground: V9 lights | navy ribbon (ref wave) | navy waves + gold lines (ref lines) | pale waves (light) */
+function ground(g){
+ if(g=='rib')return `<div class="gnd"><svg viewBox="0 0 358 236" preserveAspectRatio="none"><defs>
+  <linearGradient id="nv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1236"/><stop offset=".6" stop-color="#11205A"/><stop offset="1" stop-color="#0B1642"/></linearGradient>
+  <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4FA8" stop-opacity=".9"/><stop offset=".5" stop-color="#16307A" stop-opacity=".85"/><stop offset="1" stop-color="#0C1A4C" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5E1C"/><stop offset=".45" stop-color="#E9B455"/><stop offset=".7" stop-color="#FFF0C4"/><stop offset="1" stop-color="#B8802C"/></linearGradient></defs>
+  <rect width="358" height="236" fill="url(#nv)"/>
+  <g class="drift"><path d="M-30 262 C 70 236, 130 160, 210 132 S 320 52, 400 22 L 400 64 C 320 92, 280 150, 215 172 S 80 268, -30 290 Z" fill="url(#rb)"/>
+  <path d="M-30 262 C 70 236, 130 160, 210 132 S 320 52, 400 22" fill="none" stroke="url(#gd)" stroke-width="1.8"/>
+  <path d="M-30 276 C 70 250, 136 178, 212 150 S 322 74, 400 42" fill="none" stroke="url(#gd)" stroke-width="1" opacity=".85"/>
+  <path d="M-30 290 C 80 268, 140 196, 215 172 S 320 92, 400 64" fill="none" stroke="#C89A48" stroke-width=".9" opacity=".6"/></g></svg>
+  <div class="flare"></div></div>`;
+ if(g=='wav'||g=='wavL'){const L=g=='wavL';return `<div class="gnd"><svg viewBox="0 0 358 236" preserveAspectRatio="none">
+  <rect width="358" height="236" fill="${L?'#F6F2EA':'#0A1238'}"/>
+  <g class="drift">
+  <path d="M-30 70 C 60 30, 140 110, 230 60 S 360 20, 400 40 L 400 -10 L -30 -10Z" fill="${L?'#DDE3F2':'#16286E'}"/>
+  <path d="M-30 150 C 70 100, 150 170, 240 120 S 350 70, 400 90 L 400 260 L -30 260Z" fill="${L?'#D2DAF0':'#122062'}" opacity=".95"/>
+  <path d="M-30 210 C 80 180, 160 240, 250 200 S 350 160, 400 180 L 400 260 L -30 260Z" fill="${L?'#C3CDEA':'#08103A'}"/>
+  <path d="M-30 72 C 60 32, 140 112, 230 62 S 360 22, 400 42" fill="none" stroke="${L?'#B98A36':'#D9A54A'}" stroke-width="1.2"/>
+  <path d="M-30 110 C 90 150, 170 30, 260 70 S 350 110, 400 60" fill="none" stroke="${L?'#B98A36':'#D9A54A'}" stroke-width=".9" opacity=".85"/>
+  <path d="M-30 212 C 80 182, 160 242, 250 202 S 350 162, 400 182" fill="none" stroke="${L?'#B98A36':'#D9A54A'}" stroke-width="1"/>
+  <path class="spk" d="M296 50 l2 -9 2 9 9 2 -9 2 -2 9 -2 -9 -9 -2z" fill="#FFF3CC"/>
+  <path class="spk" style="animation-delay:calc(var(--t,0) * -1s - 1.4s)" d="M300 118 l1.6 -7 1.6 7 7 1.6 -7 1.6 -1.6 7 -1.6 -7 -7 -1.6z" fill="#FFF3CC"/></g></svg></div>`}
+ return `<div class="lights"><i></i><i></i><i></i></div>`}
+const gcls={rib:'gRib',wav:'gWav',wavL:'gWavL'};
+
+function scr(look,o={}){const play=look[0]=='y';const C='ctaA';const g=o.g||'';const isl=o.island?'island':'';return `
+<div class="v glass abs" style="left:16px;right:16px;top:228px;height:84px;border-radius:20px;padding:12px 16px">
+ <div class="eyebrow" style="font-size:11px" data-m="plate eyebrow">Lisbon · c. 1500 to 1755</div>
+ <div class="t-title" style="font-size:25px;line-height:1.1;margin-top:3px" data-m="plate title">The Ribeira Palace</div>
+ <div style="font-size:13px;color:var(--ink2);margin-top:2px" data-m="plate line">Royal Government · Lost</div></div>
+<div class="v glass live abs ${gcls[g]||''} ${isl}" data-live style="left:16px;right:16px;top:326px;height:236px;padding:16px">
+ <div class="lclip">${ground(g)}<div class="frost"></div></div>
+ <div class="cometG"><div class="comet"></div><div class="comet two"></div></div><div class="comet"></div><div class="comet two"></div>
+ <div class="in">
+  <div class="flex" style="gap:12px">
+   <div class="v disc ${C}" style="width:58px;height:58px;flex:none;background:var(--fDisc) url(${AZU}) center 4px/52px no-repeat">
+    <div class="abs disc" style="right:-3px;bottom:-3px;width:22px;height:22px;background:#F2B544;color:#1A1206;font-size:10px">▶</div></div>
+   <div style="flex:1;line-height:1.25"><div style="font-weight:700;font-size:15.5px;text-decoration:underline;text-decoration-color:rgba(242,181,68,.6);text-underline-offset:3px" data-m="panel lead">Tap and I'll show you the Ribeira Palace</div>
+    <div style="font-size:13px;color:var(--ink2);margin-top:3px" data-m="panel line">3 min · Azu, your guide</div></div></div>
+  <div class="eyebrow caps" style="margin-top:14px;color:var(--goldInk)" data-m="Try asking">Try asking</div>
+  <div class="flex" style="gap:8px;margin-top:8px"><div class="v nested chip" data-m="chip">What happened in 1755?</div><div class="v nested chip">Who lived here?</div></div>
+  <div class="v nested flex" style="margin-top:12px;height:48px;border-radius:24px;padding:0 6px 0 14px">${ico('search',19)}<span style="margin-left:10px;flex:1;font-size:15px;color:var(--ink2)" data-m="ask bar">Ask me anything</span>
+   <div class="v disc" style="width:38px;height:38px">${ico('mic',18)}</div></div></div></div>
+<div class="abs" style="left:18px;top:576px;font-size:12px;font-weight:700;color:var(--ink2)">See it as</div>
+<div class="abs flex" style="left:16px;top:596px;gap:8px"><div class="v sel chip">${ico('check',16)}<span style="margin-left:6px;font-weight:700">Everything</span></div><div class="v nested chip">Architecture</div><div class="v nested chip">Daily life</div></div>
+<div class="v bar abs flex" style="left:16px;right:16px;top:648px;height:62px;border-radius:31px;justify-content:space-around;padding:0 6px">
+ <div class="col" style="align-items:center;gap:2px;width:50px"><div class="v disc ${C}" style="width:52px;height:52px;margin-top:-26px">${spark(play||look=='pd'?'#F2B544':'#B27C16')}</div><div class="lbl" style="color:var(--goldInk)">Guide</div></div>
+ ${[['info','About'],['book','Stories'],['img','Media'],['star','Games'],['pin','Visit']].map((a,i)=>`<div class="col" style="align-items:center;gap:2px">${ico(a[0],20,ROLE[look][i])}<div class="lbl" style="color:${ROLE[look][i]}">${a[1]}</div></div>`).join('')}</div>`}
+
+/* the chat over the wall (gu1b_10 frame, DC-313/342/348/362) */
+function chat(look,o={}){const play=look[0]=='y';const H=430,T=338;return `
+<div class="v bar abs flex" style="left:16px;top:54px;width:252px;height:48px;border-radius:24px;padding:0 6px 0 14px">${ico('search',20)}<span style="margin-left:10px;flex:1;font-size:16px">Search or ask</span><div class="v disc" style="width:36px;height:36px">${ico('mic',17)}</div></div>
+<div class="v disc abs" style="left:280px;top:56px;width:44px;height:44px">${ico('gear',20)}</div>
+<div class="v disc abs" style="left:332px;top:56px;width:44px;height:44px">${ico('ar',20)}</div>
+<div class="v glass abs" style="left:196px;top:214px;height:34px;border-radius:12px;padding:0 12px;display:flex;align-items:center;white-space:nowrap"><span class="t-title" style="font-size:16px">The Domed church</span></div>
+<div class="v glass live abs ${o.think?'think':''}" data-live style="left:12px;right:12px;top:${T}px;height:${H}px;border-radius:26px">
+ <div class="lclip">${ground('')}<div class="frost"></div></div>
+ <div class="cometG"><div class="comet"></div><div class="comet two"></div></div><div class="comet"></div><div class="comet two"></div>
+ <div class="abs" style="left:50%;top:7px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--ink2);opacity:.45;z-index:3"></div>
+ <div class="in" style="position:absolute;inset:0">
+  <div class="abs flex" style="left:14px;right:12px;top:20px;gap:12px">
+   <div class="v disc ctaA" style="width:54px;height:54px;flex:none;background:var(--fDisc) url(${AZU}) center 4px/48px no-repeat">
+    <div class="abs disc" style="right:-3px;bottom:-3px;width:22px;height:22px;background:#F2B544;color:#1A1206;font-size:9px;font-weight:700">❚❚</div></div>
+   <div style="flex:1;line-height:1.2"><div style="font-weight:700;font-size:17px" data-m="head">Answering you…</div><div style="font-size:13.5px;color:var(--ink2);margin-top:3px" data-m="head line">Azu, your guide</div></div>
+   <div class="v disc" style="width:40px;height:40px">${ico('gear',19)}</div><div class="v disc" style="width:40px;height:40px">${ico('down',19)}</div></div>
+  <div class="abs" style="left:16px;top:86px"><div class="eyebrow caps" data-m="looking eyebrow">You're looking at</div>
+   <div style="font-size:14.5px;font-weight:700;margin-top:3px" data-m="looking line">The wall · 3 places in view</div></div>
+  <div class="thread" style="top:132px;height:190px">
+   <div class="bub azu" style="opacity:.9">…and the whole front was painted in blue and white tiles.</div>
+   <div class="bub mine" data-m="visitor bubble">Where was the palace?</div>
+   <div class="bub azu typing" style="display:none"><div class="who">${spark('var(--goldInk)',13).replace('fill="var(--goldInk)"','fill="currentColor"')}Azu</div><div class="dots"><i></i><i></i><i></i></div></div>
+   <div class="bub azu ans"><div class="who" data-m="Azu label">${spark('currentColor',13)}Azu</div><span data-m="Azu answer">Right on the river, where the big square opens today. <span class="ra" data-m="read-along">The tall tower on the right</span> was its Torreão.</span></div>
+  </div>
+  <div class="abs flex acts" style="left:14px;right:0;top:${H-100}px;gap:8px">
+   <div class="v nested chip" style="height:38px;border-radius:19px;padding:0 14px 0 6px;gap:8px;flex:none"><span class="disc" style="width:28px;height:28px;background:rgba(127,127,127,.14)">${ico('eye',16)}</span><span data-m="pill">Show me on the wall</span></div>
+   <div class="v nested chip fadeR" style="height:38px;border-radius:19px;flex:none" data-m="suggestion">What happened in 1755?</div></div>
+  <div class="v nested abs flex" style="left:14px;right:14px;top:${H-56}px;height:44px;border-radius:22px;padding:0 5px 0 14px">${ico('search',18)}<span style="margin-left:10px;flex:1;font-size:14.5px;color:var(--ink2)" data-m="ask bar">…or ask me anything and we'll chat</span>
+   <div class="v disc" style="width:34px;height:34px">${ico('mic',17)}</div></div>
+ </div></div>
+<div class="v bar abs flex" style="left:40px;right:40px;top:774px;height:62px;border-radius:31px;justify-content:space-between;padding:0 34px">
+ <div class="col" style="align-items:center;gap:2px">${ico('menu',22)}<div class="lbl">Explore</div></div>
+ <div class="v disc sel" style="width:60px;height:60px;margin-top:-24px">${spark(look[1]=='d'?'#1A1206':'#fff',26)}</div>
+ <div class="col" style="align-items:center;gap:2px">${ico('user',22)}<div class="lbl">You</div></div></div>`}
+
+const LOOK={pl:'Premium claro',pd:'Premium escuro',yl:'Playful claro',yd:'Playful escuro'};
+function phone(look,cls,st='',o={}){return `<div class="phone l${look} ${look[0]=='y'?'play':''} ${cls}" style="${st}" data-look="${look}">${scr(look,o)}</div>`}
+function chatPhone(look,cls,st='',o={}){return `<div class="phone tall l${look} ${look[0]=='y'?'play':''} ${cls}" style="${st}" data-look="${look}">${chat(look,o)}</div>`}
+function crop(html,top,h){return `<div style="width:390px;height:${h}px;overflow:hidden;position:relative"><div style="position:absolute;top:-${top}px">${html}</div></div>`}
+function sheet(id,title,sub,cols){return `<div class="sheet" id="${id}"><h2>${title}</h2><div class="sub">${sub}</div><div class="row">${cols.map(c=>`<div class="col ${c.pair?'pair':''}"><div class="cap">${c.cap}</div>${c.html}${c.note?`<div class="note">${c.note}</div>`:''}</div>`).join('')}</div></div>`}
+const P='--t:3;--ps:paused';const P8='--t:8;--ps:paused';
+const ALL=['pl','pd','yl','yd'];
+/* one caption line per look on the 3-colour sheets: face value + what you see of the wall (written after viewing the prints) */
+const NOTE3={
+ pl:'V10 A: painel .92 · interior .96 · barra .88 · disco .92 · fosco do Guia .58 · tinta dourada do texto #7A5A1E (era 3,0:1, agora ≥ 4,5:1). Parede: só a sombra dos azulejos (as linhas azuis e o edifício quase desaparecem; antes liam-se através do painel).',
+ pd:'V10 A: painel .94 · interior .94 · barra .90 · disco .92 · fosco do Guia .66. Parede: só um esboço escuro dos azulejos na placa do título; o painel lê-se preto + dourado.',
+ yl:'V10 A: como o Premium claro (.92 / .96 / .88 / .92, fosco .58, tinta dourada #7A5A1E) + a linha à mão. Parede: um eco suave dos azulejos; o painel do Guia fica creme com as luzes douradas.',
+ yd:'V10 A: painel .94 · interior .94 · barra .90 · disco .92 · fosco do Guia .64 (navy do V8). Parede: um leve eco azul dos azulejos; a página lê-se navy + dourado no Guia.'};
+const R=[];const q=new URLSearchParams(location.search);
+R.push(`<div class="doc"><h1>V10 · Painéis em 3 cores, Playful azul-escuro + dourado, a conversa do Guia</h1>
+Base = V9 A decidido (AT-242) e o vidro V8 (AT-240). Três perguntas, cada uma com a versão recomendada primeiro. ~4 min.</div>`);
+/* ask 1 */
+for(const [id,ls,t] of [['v10_3c_light',['pl','yl'],'claros'],['v10_3c_dark',['pd','yd'],'escuros']])
+ R.push(sheet(id,`1 · Três cores (base, dourado, um pouco transparente) · looks ${t}`,'Cada look: V9 A (hoje, vidro V8) | V10 A RECOMENDADO (a face dos painéis quase cheia). O aro, a sombra, os brilhos e os tamanhos ficam os do V8; o dourado só no Guia e no CTA (AT-217).',
+  ls.map(l=>({pair:1,cap:LOOK[l]+' · V9 A (hoje) | V10 A RECOMENDADO',html:`<div class="row">${phone(l,'',P)}${phone(l,'c3',P)}</div>`,note:NOTE3[l]}))));
+const ALPH=[['.86',.86],['.92 RECOMENDADO',.92],['.96',.96],['cheio 1',1]];
+const rgbOf={pl:'251,250,247',yd:'38,46,107'};
+R.push(sheet('v10_3c_opts','1 · Opções da face · Premium claro (em cima) e Playful escuro (em baixo)','Só a face dos painéis muda (barra e discos −.04 / ±0); o fosco do painel do Guia fica o do A. .86 deixa ver demasiado os azulejos atrás das palavras; .96 e cheio perdem o «um pouco transparente».',
+ ALPH.map(([n,a])=>({cap:'Face '+n,html:['pl','yd'].map(l=>crop(phone(l,'c3',P+`;--fGlass:rgba(${rgbOf[l]},${a});--fBar:rgba(${rgbOf[l]},${Math.min(1,a-.04)});--fDisc:rgba(${rgbOf[l]},${a})`),210,380)).join('<div style="height:6px"></div>')}))));
+/* ask 2 */
+R.push(sheet('v10_yd','2 · Playful escuro · azul-escuro + dourado','A RECOMENDADO = painéis num navy mais fundo; o chão do painel do Guia = uma fita navy com bordas douradas e um clarão quente que corre por ela (ref. «onda de luz»). B = ondas navy em camadas com linhas douradas finas e brilhos nos cruzamentos (ref. «linhas»). C = as cores do V9 A (controlo). Fora do painel do Guia e do CTA nada é dourado.',
+ [{cap:'Playful escuro · A RECOMENDADO',html:phone('yd','c3 navy',P8,{g:'rib'})},{cap:'Playful escuro · B ondas + linhas',html:phone('yd','c3 navy',P8,{g:'wav'})},{cap:'Playful escuro · C V9 A (controlo)',html:phone('yd','c3',P8)}]));
+R.push(sheet('v10_yl','2 · Playful claro · azul-escuro + dourado','A RECOMENDADO = a página fica clara; o painel do Guia = uma ilha navy com a fita dourada (as mesmas peças, as tintas do escuro dentro). B = ilha navy com ondas e linhas douradas. C = painel creme com ondas azul-pálido e linhas douradas.',
+ [{cap:'Playful claro · A RECOMENDADO',html:phone('yl','c3',P8,{g:'rib',island:1})},{cap:'Playful claro · B ilha com ondas',html:phone('yl','c3',P8,{g:'wav',island:1})},{cap:'Playful claro · C creme com ondas',html:phone('yl','c3',P8,{g:'wavL'})}]));
+R.push(sheet('v10_yd_motion','2 · Movimento · Playful escuro A','O clarão percorre a fita em 12 s e a fita oscila devagar (24 s); o cometa dá 1 volta em 9 s sobre a linha à mão. Reduzir movimento = tudo parado, sem cometa.',
+ [0,3,6,9].map(t=>({cap:t+' s',html:crop(phone('yd','c3 navy',`--t:${t};--ps:paused`,{g:'rib'}),316,256)})).concat([{cap:'Reduzir movimento',html:crop(phone('yd','c3 navy still','',{g:'rib'}),316,256)}])));
+/* ask 3 */
+R.push(sheet('v10_chat_rec','3 · A conversa no painel do Guia · RECOMENDADO · 4 looks','Sobre a parede (gu1b_10, RA primeiro): cabeça «Answering you…» com ❚❚, «You\'re looking at» uma vez, as mensagens a esvair por baixo da cabeça, a resposta do Azu com a leitura acesa, a pílula «Show me on the wall», a barra de perguntar. Mensagens = faces lisas e suaves, sem volume nem linha (DC-288, LY2-29); as ações levantadas com o vidro V8 (LY2-34). Painel com as 3 cores do V10 A.',
+ ALL.map(l=>({cap:LOOK[l]+' · A RECOMENDADO',html:chatPhone(l,'c3',P)}))));
+const OB={A:['','A lisas RECOMENDADO'],B:['oB','B vidro do kit'],C:['oC','C sem bolha'],D:['oD','D tingida + fio']};
+R.push(sheet('v10_chat_opts','3 · Opções das mensagens · Premium claro (em cima) e Playful escuro (em baixo)','B = as mensagens com a face de vidro interior do kit (aro V8): competem com as ações, que deixam de ser as únicas levantadas. C = a resposta do Azu sem bolha: lê-se como texto do painel e a conversa perde o ritmo. D = face dourada clara com um fio: mais dourado, mas fica perto do CTA.',
+ Object.keys(OB).map(k=>({cap:OB[k][1],html:['pl','yd'].map(l=>crop(chatPhone(l,'c3 '+OB[k][0],P),330,420)).join('<div style="height:6px"></div>')}))));
+R.push(sheet('v10_chat_motion','3 · Movimento da conversa · Premium claro','Pergunta enviada → a pensar (2 cometas, 2,4 s, três pontos) → a resposta sobe (efeito «Rise») → a leitura acesa desliza pelas palavras. Reduzir movimento = sem cometa, luzes paradas, a resposta aparece já no sítio.',
+ [['enviada','st-sent'],['a pensar','st-think'],['a subir','st-rise'],['a ler','']].map(([c,s])=>({cap:c,html:crop(chatPhone('pl','c3 '+s,'--t:2;--ps:paused',{think:s=='st-think'}),330,420)})).concat([{cap:'Reduzir movimento',html:crop(chatPhone('pl','c3 still',''),330,420)}])));
+R.push(`<div class="sheet" id="v10_contrast"><h2>Contraste nos píxeis finais</h2><div class="sub">Pior píxel por baixo de cada texto (2.º percentil) em 4 momentos do ciclo de luz; mínimo: 7:1 nos textos principais dos painéis do Guia, 4,5:1 no resto.</div><div id="ctab"></div></div>`);
+R.push(`<div class="doc"><h2>Decisões a confirmar</h2><ul>
+<li>Painéis: face quase cheia (.92 claro / .94 escuro), aro V8 igual → <b>Recomendado: V10 A</b> (a página lê-se base + dourado; a parede só como eco).</li>
+<li>Playful escuro → <b>Recomendado: A</b> navy mais fundo + fita dourada com clarão no painel do Guia; dourado em mais nenhum painel.</li>
+<li>Playful claro → <b>Recomendado: A</b> ilha navy com a fita dourada no painel do Guia; o resto claro.</li>
+<li>Mensagens da conversa → <b>Recomendado: A</b> lisas e suaves (já decidido: DC-288, LY2-29); visitante no acento (navy / marfim / céu), Azu um tom ao lado do painel.</li></ul>
+<h2>No Editor</h2><ul><li>Sem linhas novas para A: a face é a linha já existente 1.2.10 › Materials › Glass (alfa por look); 1.2.4 › bubble só leitura.</li>
+<li>Se a fita ou as ondas forem escolhidas: um valor novo em 1.2.10 › «Live light» (Comet · Still · Off) → um campo «Ground»: Lights · Ribbon · Waves.</li></ul>
+<h2>Na estrutura do código</h2><ul><li><code>Framework/Services/Runtime/Ui/Theme</code> (tokens <code>--ts-glass-*</code>) · <code>Components/Surfaces/Light/TsLight.cs</code> (forma do chão, só se escolhida) · <code>Components/Talk/Talk.uss</code> (TsBubble Mine/Azu: já lisos) · <code>Guide/Runtime/Ask/Screen/GuidePanelView.cs</code>, <code>Ask/GuideThread.cs</code> sem mudança.</li></ul>
+<h2>Nos dados</h2><ul><li>Só valores de tokens do tema por Estilo × Modo; nenhum ficheiro novo.</li></ul></div>`);
+const only=q.get('s');
+if(only){const keep=R.filter(h=>h.includes(`id="${only}"`));R.length=0;R.push(...keep)}
+document.getElementById('root').innerHTML=R.join('');
+for(const c of document.querySelectorAll('.cap'))c.innerHTML=c.textContent.replace('RECOMENDADO','')+(c.textContent.includes('RECOMENDADO')?'<span class="tag">RECOMENDADO</span>':'');
+
+/* the global hand line (AT-210), as the V8/V9 mock; never on chat bubbles (AT-67) */
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function handPath(w,h,r,base,R){const AMP=1.3*Math.max(.35,Math.min(1,Math.min(w,h)/110));r=Math.min(r,w/2,h/2);const P=[],st=2.5,PI=Math.PI;
+ const ln=(x0,y0,x1,y1,nx,ny)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(0,Math.round(L/st));for(let i=0;i<n;i++){const t=i/n;P.push([x0+(x1-x0)*t,y0+(y1-y0)*t,nx,ny,0])}};
+ const arc=(cx,cy,a0)=>{const n=Math.max(3,Math.round(PI/2*r/st));for(let i=0;i<n;i++){const a=a0+PI/2*i/n;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a),Math.cos(a),Math.sin(a),1])}};
+ ln(r,0,w-r,0,0,-1);arc(w-r,r,-PI/2);ln(w,r,w,h-r,1,0);arc(w-r,h-r,0);ln(w-r,h,r,h,0,1);arc(r,h-r,PI/2);ln(0,h-r,0,r,-1,0);arc(r,r,PI);
+ const N=P.length;const cf=P.map((p,i)=>{let s=0;for(let k=-4;k<=4;k++)s+=P[(i+k+N)%N][4];return s/9});
+ const f1=R()*6.28,f2=R()*6.28,f3=R()*6.28,s0=Math.floor(R()*N),o=Math.round(8/st),T=N+o;const Lp=[],Rp=[];
+ for(let k=0;k<=T;k++){const i=(s0+k)%N,p=P[i],t=k/N;let off=AMP*(0.6*Math.sin(6.28*t*3+f1)+0.4*Math.sin(6.28*t*7+f2));if(k>N)off+=(k-N)/o*2.2;
+  let wd=base*(1+0.4*Math.sin(6.28*t*2+f3))*(1-0.55*cf[i]);const e=Math.min(1,k/5,(T-k)/5);wd*=0.25+0.75*e;
+  const cx=p[0]+p[2]*off,cy=p[1]+p[3]*off;Lp.push([cx+p[2]*wd/2,cy+p[3]*wd/2]);Rp.push([cx-p[2]*wd/2,cy-p[3]*wd/2])}
+ return 'M'+Lp.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'L'+Rp.reverse().map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'}
+function hands(){for(const ph of document.querySelectorAll('.phone.play')){let seed=7;
+ for(const v of ph.querySelectorAll('.v')){if(v.closest('.thread'))continue;const cs=getComputedStyle(v.closest('.island')&&v!==v.closest('.island')?v.closest('.island'):ph);
+  const w=v.offsetWidth,h=v.offsetHeight,r=parseFloat(getComputedStyle(v).borderTopLeftRadius)||0;
+  const nested=v.classList.contains('nested');const bold=v.classList.contains('ctaA');
+  const ink=nested?cs.getPropertyValue('--handN'):cs.getPropertyValue('--hand');const base=nested?1.3:bold?(ph.classList.contains('lyd')?2.4:2.6):(w<60?1.8:2.0);
+  const d=handPath(w,h,r,base,rng(seed+=101));
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','hand');
+  svg.style.left='-8px';svg.style.top='-8px';svg.setAttribute('width',w+16);svg.setAttribute('height',h+16);svg.setAttribute('viewBox',`-8 -8 ${w+16} ${h+16}`);
+  svg.innerHTML=`<path d="${d}" fill="${ink}"/>`;v.appendChild(svg);
+  if(v.matches('[data-live]')){const fat=handPath(w,h,r,base*2.2,rng(seed));const m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w+16}' height='${h+16}' viewBox='-8 -8 ${w+16} ${h+16}'><path d='${fat}' fill='black'/></svg>`)}")`;
+   for(const c of v.querySelectorAll(':scope>.comet,:scope>.cometG>.comet')){c.classList.add('handC');c.style.setProperty('--hm',m);c.style.inset='-8px';c.style.borderRadius='0'}
+   v.querySelector('.cometG').style.inset='0';v.querySelector('.cometG').style.borderRadius='0'}
+  if(bold&&!v.classList.contains('glass')){const b=document.createElementNS('http://www.w3.org/2000/svg','svg');b.setAttribute('class','cg');b.style.right='-12px';b.style.top='-14px';b.setAttribute('width',22);b.setAttribute('height',22);b.setAttribute('viewBox','0 0 22 22');
+   b.innerHTML=`<path d="M4 18 L8 8 M11 19 L17 11 M3 11 L4 3" stroke="#F2B544" stroke-width="2.6" stroke-linecap="round"/>`;v.appendChild(b)}
+  if(!nested&&!bold&&w>=44&&!v.classList.contains('sel')){const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.setAttribute('class','cg');const disc=v.classList.contains('disc');
+   const sc=disc?Math.max(.45,w/90):.7;c.style.left=(disc?w*.17:Math.max(6,r*.22))+'px';c.style.top=(disc?h*.15:Math.max(4,r*.18))+'px';
+   c.setAttribute('width',34*sc);c.setAttribute('height',24*sc);c.setAttribute('viewBox','0 0 34 24');const gi=ph.classList.contains('lyd')?'rgba(214,226,255,.85)':'rgba(255,255,255,.9)';
+   c.innerHTML=`<path d="M3 21 C3 11 8 4.5 18 3.2" stroke="${gi}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 2.8 L29 2.4" stroke="${gi}" stroke-width="3" stroke-linecap="round"/>`;v.appendChild(c)}}}}
+/* the contrast table, filled by the capture script (window.CT) */
+function fillCT(rows){document.getElementById('ctab')&&(document.getElementById('ctab').innerHTML=`<table class="rev"><tr><th>Folha · look · versão</th><th>Texto</th><th>Pior (2.º perc.)</th><th>Mínimo pedido</th><th></th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(1)}:1</td><td>${r[3]}:1</td><td class="${r[2]>=r[3]?'ok':'bad'}">${r[2]>=r[3]?'ok':'abaixo'}</td></tr>`).join('')}</table>`)}
+if(window.CT_ROWS)fillCT(window.CT_ROWS);
+document.fonts.ready.then(()=>{hands();setTimeout(()=>document.body.dataset.ready=1,300)});
+</script><script src="v10_contrast.js" onerror="0"></script><script>if(window.CT_ROWS)fillCT(window.CT_ROWS)</script></body></html>
