@@ -124,6 +124,18 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `U-CL SWEEP · App tab · proof the V8 glass is on every real page + the final kit index (17 Dec)`
+Goal: AT-240/241: prove, page by page, that every real app page (Entry, Home/world, AR status, On tap, card, Media item + gallery, Guide panel, Settings) in the 4 looks wears the V8 glass through the global tokens; every piece that does not (local paint, a kind not migrated, a page outside the kit) is listed with its owner and fixed at the App-tab owner (rule 8). Also the one index of final kit components that every later page must use: `proj_guides/domains/app-tab/_kit_index.md` (per component: name, file, demo page, decision IDs, its V8 print), so no agent builds anything different. Replaces: nothing (the guard exceptions stay with their owners).
+Packet: none. Decisions: `decisions/app-tab.md` AT-136..141, AT-233..241; every ID ticked. Look reference: `design_examples/glass_panels/v8_final_DECIDED.jpg` + the DemoV8 sheets `design_review/at1/u_cl/v8_unity_*.jpg`. Editor nodes: none.
+TEST PLAN: plan gate first (plan sheet, §3.5); prints ×4 looks per page beside DemoV8; GlobalSkinGuard; runs per `40` §4. Stop when: the sweep sheets + off-token list + the index are viewed, fixes at the owner done, report. Out: Guide/CTA redesign (V9), sizes (AT-241).
+Model: Opus.
+
+### `V9 · App tab · Guide AI panel + CTA + effects review and improvement mockup, 4 looks (study; 17 Dec)`
+Goal: AT-241: review everything the Guide AI panel, the CTA buttons and the effects already have (gold comet contour, the gradient cloud in motion, live lights, halos, gold rules AT-217) against every decision and print, and show in one simple mockup what to improve now that the V8 glass is final. Recommended first, then variations; the 4 looks; motion shown (frames or a short clip). Replaces: nothing until the pick.
+Packet: none. Decisions: `decisions/app-tab.md` AT-217/221/231/233-241, `decisions/detail-card.md` (Guide: DC-55..264 that AT-217 lists), `decisions/styles.md` ST-07/30 + your feature search; every ID ticked. Look reference: `proj_guides/design_examples/glass_guide_cta/` (4 images + README), `design_examples/glass_panels/v8_final_DECIDED.jpg`, the decided Guide/CTA prints your search finds. Editor nodes: none.
+TEST PLAN: plan gate first (plan sheet, §3.5); captures per `design-study`. Stop when: page + prints viewed, report (Architect publishes). Out: Unity.
+Model: Opus.
+
 ### `U-CL VOL · App tab · the decided V8 glass in Unity, 4 looks (TOP PRIORITY, 17 Dec; before C8/C6)`
 Goal: AT-240: the V8 final mockup in Unity. (1) The App-tab theme tokens carry the decided glass in all 4 looks (AT-238 values); (2) an App-tab demo page in Unity with the same demo frame as the mockup (panel, panel on a panel, disc bar with the lit CTA, buttons) built only from those global tokens and kit parts; (3) a side-by-side sheet mockup | Unity per look + diff list proving they are the same. Every page that wears these kinds follows the tokens. Replaces: today's volume/drop/glass tokens per look (migrated); the f38 study cells (deleted).
 Packet: none. Decisions: `decisions/app-tab.md` AT-233..240 (+ the IDs of your approved plan sheet); every ID ticked. Look reference: `proj_guides/design_examples/glass_panels/v8_final_DECIDED.jpg` (= `design_review/at1/v8/v8_final.jpg`) and its study page `proj_guides/design_examples/glass_panels/v8_mock/mock.html?r=3`. Editor nodes: none.
