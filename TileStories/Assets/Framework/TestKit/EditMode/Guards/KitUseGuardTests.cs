@@ -32,7 +32,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(files.Any(f => f.path.Contains("/DevTools/") || f.path.Contains("/Dev/")), "precondition: dev tools are exempt (D-1)");
             var allowed = KitUseAllowances.ByGuard[guard];
             var counts = files.Select(f => (f.path, n: KitUseGuardSpec.Count(guard, f.path, f.text))).Where(c => c.n > 0).ToList();
-            // - not vacuous: a guard with allowances finds them; a guard at zero (G-I since U-CL A5) is held by its planted lines below
             if (allowed.Count > 0) Assert.Greater(counts.Sum(c => c.n), 0, "precondition: the rule finds today's legacy");
             var fail = new List<string>();
             var lower = new List<string>();
@@ -61,9 +60,9 @@ namespace TileStories.Editor.Tests
         [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var x = new Label(\"a\");")]
         [TestCase("G-K", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "_words.style.color = ink;")]
         [TestCase("G-K", "Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "style.backgroundColor = c;")]
-        [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Button b = new();")]
+        [TestCase("G-L", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "TextField t = new();")]
         [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", "var x = new Label(\"a\");")]
-        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs", "var b = new Button(() => { });")]
+        [TestCase("G-L", "Assets/Framework/Services/Runtime/Ui/Components/Talk/TsChoice.cs", "var w = new Label(\"x\");")]
         [TestCase("G-I", "Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs", "var i = new TsIcon(\"chev\");")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
         [TestCase("G-C", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "string s = \"<color=#FFF>\";")]
@@ -94,7 +93,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(before + 1, KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
         }
 
-        // G-T v2 (U-CL K9b): every number of a planted table counts
         [Test]
         public void APlantedLookTable_CountsEveryNumber()
         {
@@ -129,7 +127,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.Count(guard, path, text), KitUseGuardSpec.Count(guard, path, text + "\n" + line + "\n"), line);
         }
 
-        // K3a (AT-149): only Type.uss sets type; every other UI sheet places and inks its words
         [Test, Category("Core")]
         public void NoUiSheet_SetsType_OutsideTypeUss()
         {
@@ -154,7 +151,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, KitUseGuardSpec.TypeLines(KitUseGuardSpec.TypeOwner, rule), "Type.uss owns type");
         }
 
-        // G-I, sheet side (K8, AT-185): an icon is a TsIcon (its art, TsIcon Sprite); no sheet paints a picture under an icon or glyph selector
         [Test, Category("Core")]
         public void NoSheet_PaintsAnIcon_AsAPicture()
         {
@@ -181,8 +177,6 @@ namespace TileStories.Editor.Tests
         public void APlantedIconPicture_IsCounted(string path, string rule, int expected) =>
             Assert.AreEqual(expected, KitUseGuardSpec.IconPictureLines(path, rule), rule);
 
-        // G-T, sheet side (U-CL K5): a mark's size or colour (a dot, a pill, a badge, a progress or a segment) is a theme token; a sheet
-        // defines none of its own. Today's lines are a ratchet, each with its round
         private static readonly Dictionary<string, string> MarkTokens = new()
         {
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-icon-dot"] = "A7",
@@ -212,7 +206,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, MarkTokenLines("x.uss", ".x {\n    --md-x-dot: 4px;\n    color: var(--ts-dot-size);\n}").Count, "a planted definition is caught, a use is not");
         }
 
-        // G-H, kit side (U-CL D-3): one head part; the old head type and the Panel bar's own title form are gone
         [Test]
         public void TheKit_HasOneHead_TheTopBar()
         {

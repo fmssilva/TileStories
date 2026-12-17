@@ -28,7 +28,7 @@ namespace TileStories.DevTools
             public Dictionary<string, string> Options = new();
         }
 
-        public const string Glass = "glass", Balloons = "balloons", Light = "light", Dark = "dark";
+        public const string Glass = "glass", Balloons = "balloons", Light = "light", Dark = "dark", KnobCell = "knob:";
         public static readonly int[] PremiumLooks = { 0, 1 }, PlayfulLooks = { 2, 3 }, DarkLooks = { 1, 3 }, AllLooks = { 0, 1, 2, 3 };
 
         public sealed class State
@@ -382,6 +382,12 @@ namespace TileStories.DevTools
 
         private static ThemeTokenSet SetOf(ThemeAsset asset, Cell cell)
         {
+            if (cell.Style.StartsWith(KnobCell))
+            {
+                string[] ko = cell.Style.Substring(KnobCell.Length).Split('/');
+                var option = asset.Knobs.FirstOrDefault(o => o.knob == ko[0] && o.option == ko[1]);
+                return cell.Mode == "" ? option?.shared : option?.modes.Find(m => m.key == cell.Mode)?.tokens;
+            }
             if (cell.Style == "") return cell.Mode == "" ? asset.Shared : asset.Mode(cell.Mode)?.tokens;
             var style = asset.Styles.FirstOrDefault(s => s.key == cell.Style);
             return style?.modes.Find(m => m.key == cell.Mode)?.tokens;
@@ -450,6 +456,7 @@ namespace TileStories.DevTools
             "media" => ComponentGalleryHarness.Page.Media,
             "full" => ComponentGalleryHarness.Page.TplFull,
             "world" => ComponentGalleryHarness.Page.DemoWorld,
+            "states" => ComponentGalleryHarness.Page.States,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

@@ -2231,6 +2231,7 @@
     --ts-topbar-alpha: 0.94;
     --ts-eyebrow-caps: 1;
     --ts-topbar-title-medium: 0;
+    --ts-cta-rim-gold: 0;
     --ts-ease-emphasis: ease-out-circ;
     --ts-ease-wobble: ease-out-circ;
     --ts-ease-land: ease-out-circ;
@@ -2260,6 +2261,7 @@
     --ts-topbar-sheen: rgba(255, 255, 255, 0.9);
     --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-world-edge: rgba(255, 255, 255, 0.95);
+    --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2308,6 +2310,7 @@
     --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
     --ts-topbar-line: rgba(242, 181, 68, 0.75);
     --ts-world-edge: rgba(255, 248, 236, 0.5);
+    --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2366,6 +2369,7 @@
     --ts-navbar-cradle-gap: 7;
     --ts-chevron-stroke-bold: 3.2;
     --ts-topbar-title-medium: 1;
+    --ts-cta-rim-gold: 0;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
@@ -2457,6 +2461,7 @@
     --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-c3-ring: rgb(255, 255, 255);
     --ts-world-edge: rgb(27, 20, 70);
+    --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 3px;
@@ -2570,6 +2575,7 @@
     --ts-topbar-line: rgba(255, 248, 236, 0.8);
     --ts-c3-ring: rgb(255, 248, 236);
     --ts-world-edge: rgb(6, 10, 34);
+    --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 2.6px;

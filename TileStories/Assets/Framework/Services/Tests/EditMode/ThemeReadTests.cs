@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     {
         public static readonly string[] PartReads = GlowRule.Tokens
             .Concat(new[] { ChosenBlurRule.Alpha, ChosenBlurRule.Size, ChosenBlurRule.Down })
+            .Concat(new[] { TsHalo.HaloToken, TsHalo.RimGoldToken })
             .Concat(new[] { TsComet.WidthToken, "--ts-focus-gap", "--ts-focus-width", "--ts-radius-xl", SubRowArc.WidthToken, SubRowArc.FadeToken })
             .Concat(ThemeTableImport.K9bTokens)
             .Concat(ThemeTableImport.A5Tokens)

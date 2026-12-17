@@ -10476,6 +10476,12 @@ MonoBehaviour:
         role: 
         state: 0
         note: 'U-CL C2 phase 2 (AT-214): Premium keeps its title face'
+      - name: --ts-cta-rim-gold
+        value: 0
+        role: 
+        state: 0
+        note: 'U-CL C5 (AT-217): 1 = Playful''s CTA rim in the wall''s gold (0: white/cream
+          rim)'
       durations: []
       easings:
       - name: --ts-ease-emphasis
@@ -10633,6 +10639,12 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-cta-halo
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: --ts-pal-glass-orange-400
+          state: 0
+          note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
+            today; the ring stays --ts-wall-mark)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11223,6 +11235,12 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-cta-halo
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: --ts-pal-glass-orange-400
+          state: 0
+          note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
+            today; the ring stays --ts-wall-mark)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12140,6 +12158,12 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C2 phase 2 (AT-214): Playful titles wear the title-medium weight
           (less bold)'
+      - name: --ts-cta-rim-gold
+        value: 0
+        role: 
+        state: 0
+        note: 'U-CL C5 (AT-217): 1 = Playful''s CTA rim in the wall''s gold (0: white/cream
+          rim)'
       durations: []
       easings: []
       fontStyles: []
@@ -12629,6 +12653,12 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-cta-halo
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: --ts-pal-glass-orange-400
+          state: 0
+          note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
+            today; the ring stays --ts-wall-mark)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13290,6 +13320,12 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-cta-halo
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: --ts-pal-glass-orange-400
+          state: 0
+          note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
+            today; the ring stays --ts-wall-mark)'
         lengths:
         - name: --ts-glow-ring-w
           value:

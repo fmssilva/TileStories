@@ -1,29 +1,6 @@
-// The kit-use guards' rules: what runtime C# and the UI's sheets must not hold.
-// Each guard counts its hits per file; KitUseGuardTests holds the counts to KitUseAllowances (a ratchet: a file may only go down).
-//   G-L  raw Label / Button / Toggle / TextField built in place of the kit's parts (files that use UnityEngine.UIElements only); the
-//        kit too (K3a: its words are TsText), except the Field's own TextField (TsField is the kit's one text input).
-//   G-C  a look set from C# outside the kit (`.style.<colour, border, radius, font, opacity, scale, outline, shadow> =`) and
-//        rich-text colour, alpha or bold built in a C# string.
-//   G-P  a painter (generateVisualContent / Painter2D) outside the kit and LookKit.
-//   G-H  a head built outside the Top bar (TsTopBar): in domain C#, a class name that ends in head, header, top, top-bar or band (a
-//        heuristic); in the kit, a part with a head or top-row class that makes its own close, back or down control (TsTopBar owns them).
-//   G-I  an icon outside TsIcon (K8, AT-185): (a) the old card sets' names (CardIcons, VectorGlyph); (b) TsIcon("chev"|"up"|"down"|"next"|
-//        "prev"|"back"), a control's chevron (TsChevron); (c) a string or char literal that is one symbol glyph (an arrow, a shape, a
-//        dingbat, an emoji: words keep their glyphs, a lone one is an icon); (d) a picture set from C# on an icon-named element (TsIcon
-//        Sprite holds author art); (f) a literal kit icon name UiIcons does not draw. Sheet side, (e): a background-image under an icon or
-//        glyph selector outside the kit's Icons (IconPictureLines).
-//   G-K  a colour the kit writes from C# (`style.<color, backgroundColor, tint, border colour> =` in Ui/, U-CL K10, KIT-20): a look is
-//        a modifier class and a var() in the part's sheet; what stays (a colour computed per role, per data, an alpha USS cannot
-//        multiply) is allowed by name with its reason, owned by the A5 design pass.
-//   G-T  a look number in the kit's C# (the App tab's Ui/ and LookKit), v2 (U-CL K9b): every number literal in a const or static readonly
-//        declaration (a value, an array, a table built with new), a painter's lineWidth set to a literal, a colour literal (new Color(..),
-//        Color32, Color.white / black, in a declaration too) and a literal fallback after a theme read (TryPixels(..) ? v : 2f). A 0 fallback is
-//        exempt (U-CL K9b Q1, accepted): it is C2-3's "draws nothing" path, not a look value. A number that is shape,
-//        behaviour or a11y, not look (a curve's kappa, a tap's slop), is kept by name with its reason in KitUseAllowances.KeptNumbers.
-// Read: every runtime C# file of the Framework and the apps (and LookKit, read by G-T alone); never tests, Editor code, Dev galleries or DevTools (D-1: dev-only
-// tools are exempt from the kit rule).
-// Type lines (K3a, AT-149): a sheet of the App tab's UI sets no size, weight, style, cut or spacing of text; Type.uss alone does
-// (TsText roles and options). A rule on Unity's own inner parts (a .unity- selector, the Field's input) is outside the rule.
+// The kit-use guards' rules (G-L raw Label/TextField, G-C a look from C#, G-P a painter, G-H a head outside TsTopBar, G-I an icon outside
+// TsIcon, G-K a kit colour from C#, G-T a look number in kit C#; type lines: only Type.uss sets text type, K3a), counted per file, held to
+// KitUseAllowances. Reads runtime C# of the Framework and apps (LookKit for G-T only); never tests, Editor, Dev or DevTools. Controls: G-B.
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -40,7 +17,7 @@ namespace TileStories.Editor.Tests
         public static readonly string[] Guards = { "G-L", "G-C", "G-P", "G-H", "G-I", "G-K", "G-T" };
 
         private static readonly Regex RawControl = new(
-            @"\bnew\s+(?:UnityEngine\.UIElements\.)?(?:Label|Button|Toggle|TextField)\s*[({]|(?<![\w.])(?:Label|Button|Toggle|TextField)\s+_?\w+\s*=\s*new\s*\(");
+            @"\bnew\s+(?:UnityEngine\.UIElements\.)?(?:Label|TextField)\s*[({]|(?<![\w.])(?:Label|TextField)\s+_?\w+\s*=\s*new\s*\(");
         private static readonly Regex LookStyle = new(
             @"\.style\.(?:color|backgroundColor|backgroundImage|unityBackgroundImageTintColor|border(?:Top|Right|Bottom|Left)?(?:Color|Width)|border(?:Top|Bottom)(?:Left|Right)Radius|unityFont\w*|fontSize|unityFontStyleAndWeight|opacity|scale|unityTextOutline\w*|textShadow|letterSpacing)\s*=(?!=)");
         private static readonly Regex KitColour = new(
@@ -71,7 +48,6 @@ namespace TileStories.Editor.Tests
         private static readonly Regex NamedColour = new(@"\bColor\.(?:white|black)\b");
         private static readonly Regex ReadFallback = new(@"\bTry(?:Pixels|Number|Colour|Easing|Shadow|Stops|GetValue|Resolve\w*)\s*\([^;]*?\?[^;:]*:\s*-?(?!0*\.?0*[fFdD]?(?![\w.]))(?:\d|\.\d)");
 
-        // G-T v2: one file's look numbers (comments and strings never count; a kept name's declaration never counts)
         public static int LookNumbers(string path, string code)
         {
             string p = (path ?? "").Replace('\\', '/');
@@ -90,7 +66,6 @@ namespace TileStories.Editor.Tests
             return n + LineWidth.Matches(code).Count + ColourLiteral.Matches(code).Count + ReadFallback.Matches(code).Count;
         }
 
-        // A runtime C# file the guards read (D-1: Dev and DevTools exempt)
         public static bool Scanned(string path)
         {
             string p = (path ?? "").Replace('\\', '/');
@@ -99,7 +74,6 @@ namespace TileStories.Editor.Tests
             return p.Contains("/Runtime/") || p.StartsWith("Assets/Apps/") || p.StartsWith(LookKit);
         }
 
-        // One guard's hits in one file (0 where the guard does not read that file); comments never count
         public static int Count(string guard, string path, string text)
         {
             string p = (path ?? "").Replace('\\', '/');
@@ -120,7 +94,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // G-I, sheet side (e): the pictures painted under an icon or glyph selector in one sheet (0 in the kit's Icons); comments never count
         public static int IconPictureLines(string path, string text)
         {
             string p = (path ?? "").Replace('\\', '/');
@@ -129,7 +102,6 @@ namespace TileStories.Editor.Tests
             return Rule.Matches(sheet).Cast<Match>().Where(r => IconSelector.IsMatch(r.Groups[1].Value)).Sum(r => PictureLine.Matches(r.Groups[2].Value).Count);
         }
 
-        // The type lines in one UI sheet (0 for Type.uss, the theme's own sheets and a sheet outside the App tab's UI); comments never count
         public static int TypeLines(string path, string text)
         {
             string p = (path ?? "").Replace('\\', '/');

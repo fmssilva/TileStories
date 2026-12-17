@@ -186,5 +186,20 @@ namespace TileStories.Tests
             Debug.Log("[U-CL C3] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C5Options([Values("f29", "f30", "f31", "f32")] string family)
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c5", "opt");
+            var plan = ComponentGalleryC5Study.Plan(family);
+            Assert.Greater(plan.Count, 0, "precondition: the family's options and pages");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C5] options " + family + ": " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
+        }
     }
 }

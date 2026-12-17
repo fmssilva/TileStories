@@ -33,6 +33,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (3, "U-CL A13: the time control's own entry and action chips"),
         };
 
+        public static bool IsBar(string cls) => Bar.IsMatch(cls);
+
         private static bool Paints(Dictionary<string, string> props) => props.Any(p =>
             (p.Key == "background-color" && !p.Value.Contains("--ts-clear")) || p.Key == "background-image"
             || (p.Key == "opacity" && !Zero.IsMatch(p.Value))

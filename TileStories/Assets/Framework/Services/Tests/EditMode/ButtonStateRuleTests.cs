@@ -80,13 +80,10 @@ namespace TileStories.Editor.Tests
                 var ink = ButtonStateRule.OnStrong(face, dark, light);
                 float a = ButtonStateRule.Luminance(face), b = ButtonStateRule.Luminance(ink);
                 float ratio = (Mathf.Max(a, b) + 0.05f) / (Mathf.Min(a, b) + 0.05f);
-                // - the Lab's onStrong split (0.42): a few mid tones fall a little short of 4.5 with the pure split; 3:1 is the floor for
-                //   an icon (WCAG non-text) and every one of the five roles reaches it
                 Assert.GreaterOrEqual(ratio, 3f, $"{kv.Key}: its icon on the strong face ({ratio:0.0}:1)");
             }
         }
 
-        // U-CL K9b (C2-1): the glows are the theme's --ts-glow-* rows per style x mode, read for the look
         private static ThemeResolver Look(string style, string mode) =>
             UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath).ResolverFor(mode, new[] { "style-" + style });
 
@@ -102,9 +99,10 @@ namespace TileStories.Editor.Tests
             var fd = GlowRule.Of(Look("balloons", "dark"));
             Assert.AreEqual((true, 0.45f, 4f, 0.46f, 9f, 0.20f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark: cream rim 45 %, 4 px 46 %, 9 px 20 %");
             Assert.IsFalse(pl.Rim || pd.Rim, "Premium lights a ring, no rim");
+            Assert.Less(pd.HaloA, pl.HaloA, "Premium dark: a softer halo (never a lighthouse)");
+            Assert.Less(fd.Drop1A + fd.Drop2A, fl.Drop1A + fl.Drop2A, "Playful dark: softer drop glows (never a lighthouse)");
             foreach (var (light, dark) in new[] { (pl, pd), (fl, fd) })
             {
-                Assert.Less(dark.HaloA, light.HaloA, "dark: a softer halo (never a lighthouse)");
                 Assert.Less(dark.EdgePeak, light.EdgePeak, "dark: a softer edge glow");
                 Assert.Less(dark.Burst, light.Burst, "dark: a softer burst");
             }
