@@ -124,6 +124,12 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `V8 · App tab · glass panels mockup, 4 looks (study; 17 Dec 13:00; beside U-CL VOL)`
+Goal: AT-235: one mockup page showing the developer's glass style on the App-tab pieces (panels, level-2 card, solid card, buttons, discs, world bar) in Premium light, Premium dark, Playful light, Playful dark; Playful = that glass mixed with cartoon + the hand line. Recommended whole first, options as variations. Its pick becomes the volume reference for U-CL VOL. Replaces: nothing (V7l stays as history).
+Packet: none. Decisions: `decisions/app-tab.md` AT-206/210/216/217/224/232-235, `decisions/styles.md` ST-53..57/87 + your feature search; every ID ticked. Look reference: `proj_guides/design_examples/glass_panels/` (5 images + README), the decided prints your feature search finds (start `design_review/v7l/`, `at1/u_cl/c1_line_a_zoom.jpg`, `c4p2_item_zoom.jpg`). Editor nodes: none.
+TEST PLAN: plan gate first (plan sheet, §3.5); captures per `design-study`. Stop when: page + prints viewed, report (Architect publishes). Out: Unity, colours of the palettes (AT-221).
+Model: Opus.
+
 ### `U-CL VOL · App tab · the volume language = the decided mockup (TOP PRIORITY, 17 Dec 12:00; before C8/C6)`
 Goal: AT-234 + AT-233: every panel, card, button, disc and world bar in all 4 looks wears the volume and shine the developer decided in the Lab (V7l B and its history), with flat faces. Replaces: today's Unity volume tokens per look.
 Packet: none. Decisions: `decisions/styles.md` ST-02..ST-88 (volume history), `decisions/app-tab.md` AT-203/207/221-224/232-234; every ID ticked. Look reference: the decided mockup prints your feature search finds (start: `design_review/v7l_premium_volume.html`, `design_review/v7l/`). Editor nodes: none.

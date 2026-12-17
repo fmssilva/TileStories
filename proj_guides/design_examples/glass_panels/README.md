@@ -1,0 +1,9 @@
+# Glass panels: references (the developer, 2026-12-17)
+The style the developer wants for panels, buttons and discs in every look: glassmorphism with the shine on the edge.
+- `dark_navy_thin_rim_corner_glints.png`: dark. Thin bright rim, short white glints (light catches) on the top edge and corners, flat see-through face.
+- `dark_blue_neon_rim_on_pattern.png`: dark. Blue-white lit rim over a pattern; the light concentrated on the top and bottom edges, the face clear.
+- `light_blue_frosted_soft_rim.png`: light. Frosted face, a soft white rim, a soft drop; the edge gives the volume.
+- `light_grey_frosted_edge_glints.png`: light. Frosted panels, small glints on the edges, faces flat.
+- `light_clear_glass_bevel_rim.png`: light. Clear glass with a bevelled rim: lighter on top, darker on the lower edge; the face stays flat.
+- **Common to all:** flat face (AT-233); relief and shine come only from the rim (a thin bright line, graded, with glints where the light hits) (AT-234).
+- **Playful** = the same glass, mixed with cartoon and hand-drawn (the hand line, AT-206/210).
