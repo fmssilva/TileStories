@@ -7,3 +7,4 @@ The style the developer wants for panels, buttons and discs in every look: glass
 - `light_clear_glass_bevel_rim.png`: light. Clear glass with a bevelled rim: lighter on top, darker on the lower edge; the face stays flat.
 - **Common to all:** flat face (AT-233); relief and shine come only from the rim (a thin bright line, graded, with glints where the light hits) (AT-234).
 - **Playful** = the same glass, mixed with cartoon and hand-drawn (the hand line, AT-206/210).
+- `dark_ui_kit_glass_controls.png`: dark. A full glass UI kit (buttons, discs, search bars, sliders, switches, tabs, panels): each piece = a flat see-through face, a thin bright rim lit on the top edge, a darker lower edge and a short drop; one cool accent (teal) for state.
