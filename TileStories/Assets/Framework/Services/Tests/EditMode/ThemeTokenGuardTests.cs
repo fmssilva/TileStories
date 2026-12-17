@@ -7,12 +7,9 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // A var() whose token nobody defines paints TRANSPARENT, silently -- no warning, no error (_3.3 R8 S1). Since the theme pipeline
-    // (_3.3 P4.1) a token lives in one of three places: the app theme (generated from the theme asset, on the app root), the kit's own
-    // token sheets (Services/Runtime/Ui, on every panel through the theme) or a domain's own sheets (CardTokens.uss for the card). These
-    // tests hold every name each domain's stylesheets use to one of those places, and every name to ONE of them (a sheet re-declaring a
-    // theme token would shadow every mode). The domains are computed (AT-51): every Framework folder with runtime USS, the kit apart,
-    // the apps' block sheets with the card (it loads them after its own).
+    // A var() whose token nobody defines paints transparent, silently. A token lives in one place: the app theme, the kit's token sheets
+    // or a domain's own sheets; these tests hold every name each domain's stylesheets use to one of them, and every name to ONE of them.
+    // Named exceptions: DeclaredOverTheTheme (AT-213 over-content) and the private allowances (a ratchet).
     [Category("Services")]
     public class ThemeTokenGuardTests
     {
@@ -24,7 +21,6 @@ namespace TileStories.Tests
         private static readonly Regex Use = new(@"var\(\s*(--[a-z0-9-]+)");
         private static readonly Regex Declaration = new(@"(--[a-z0-9-]+)\s*:");
 
-        // The known exceptions, each with its reason and owner: "<domain> <token>"
         private static readonly Dictionary<string, string> UsedFromAnotherDomain = new()
         {
         };
@@ -35,6 +31,11 @@ namespace TileStories.Tests
             ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
             ["kit --ts-navbar-glass"] = "the Item bar's frame (md-09) on the panels' glass: a var() of a theme token, so every mode still follows",
             ["kit --ts-navbar-inset"] = "the Item bar's frame (md-09): no floating inset, a var() of the theme's --ts-itembar-inset (U-CL K9a)",
+            ["kit --ts-panel"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
+            ["kit --ts-glass-panel"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
+            ["kit --ts-app-glass"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
+            ["kit --ts-glass-over"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
+            ["kit --ts-glass-read"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
             ["kit --ts-navbar-float-gap"] = "the Item bar's frame (md-09): no floating gap, a var() of the theme's --ts-itembar-float-gap (U-CL K9a)",
         };
 
@@ -48,8 +49,6 @@ namespace TileStories.Tests
             ? Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')).Where(Runtime).ToArray()
             : new string[0];
 
-        // Each domain and the stylesheets it is drawn with: the kit (all of Services), every other Framework folder with runtime USS,
-        // the apps' sheets with the card's
         private static Dictionary<string, string[]> Domains()
         {
             var domains = new Dictionary<string, string[]> { [Kit] = Sheets(FrameworkPaths.ServicesRoot) };
@@ -68,7 +67,6 @@ namespace TileStories.Tests
         private static HashSet<string> Used(IEnumerable<string> texts) =>
             new(texts.SelectMany(t => Use.Matches(t).Cast<Match>().Select(m => m.Groups[1].Value)));
 
-        // - a declaration is a name followed by ':' that is not inside var( ... ) -- strip the uses first
         private static HashSet<string> Declared(IEnumerable<string> texts) =>
             new(texts.SelectMany(t => Declaration.Matches(Use.Replace(t, "")).Cast<Match>().Select(m => m.Groups[1].Value)));
 
@@ -79,7 +77,6 @@ namespace TileStories.Tests
             return Declared(files.Select(Text));
         }
 
-        // The tokens a domain's texts use that neither the theme, the kit nor the domain itself defines
         private static List<string> Undefined(string domain, string[] texts, HashSet<string> theme, HashSet<string> kit)
         {
             var own = Declared(texts);
@@ -104,11 +101,9 @@ namespace TileStories.Tests
             var allUsed = Used(domains.Values.SelectMany(f => f).Select(Text));
             var stale = UsedFromAnotherDomain.Keys.Where(k => !allUsed.Contains(k.Split(' ')[1])).ToList();
             Assert.IsEmpty(stale, "these exceptions are used no more: drop them:\n" + string.Join("\n", stale));
-            // - not vacuous: the card and the kit really are written with tokens of every kind
             var card = Used(domains["Card"].Select(Text));
             Assert.Greater(card.Count(theme.Contains), 30, "the card uses the theme's tokens");
             Assert.Greater(card.Count(Declared(new[] { Text(CardTokens) }).Contains), 30, "the card uses its own tokens");
-            // - the kit's sizes and look values are the theme's since U-CL K9a (AT-186): it holds only re-points onto its parts
             Assert.Greater(Used(domains[Kit].Select(Text)).Count(theme.Contains), 200, "the kit uses the theme's tokens");
         }
 
@@ -120,7 +115,6 @@ namespace TileStories.Tests
             Assert.IsEmpty(twice, "these re-declare a theme token (they would hide every mode and knob of the theme):\n" + string.Join("\n", twice));
         }
 
-        // The mutation proof: one token nobody defines, and one theme token re-declared, planted in a domain's sheet, turn the checks red
         [Test]
         public void OnePlantedToken_TurnsTheChecksRed()
         {
@@ -139,8 +133,6 @@ namespace TileStories.Tests
 
         private static readonly Regex FontProperty = new(@"-unity-font(-definition)?\s*:");
 
-        // The app's faces are the THEME's (_3.3 P4.3, R12.3): only the generated theme names a font. A sheet that set one itself would
-        // fork the type (a theme or knob change would skip it), and a TMP asset given by USS blanks a label silently (R8 S2)
         [Test]
         public void NoStylesheetOutsideTheGeneratedTheme_SetsAFont()
         {
@@ -152,18 +144,15 @@ namespace TileStories.Tests
             CollectionAssert.Contains(sheets, FrameworkPaths.ThemeTss, "precondition: ...and the panel's theme");
             var offenders = sheets.Where(p => FontProperty.IsMatch(Text(p))).ToList();
             Assert.IsEmpty(offenders, "these set a font themselves (the theme's type roles decide every face): " + string.Join(", ", offenders));
-            // - not vacuous: the generated theme does set the faces, and the pattern finds it there
             Assert.IsTrue(Directory.GetFiles(ThemeFolder, "*.uss").Any(p => FontProperty.IsMatch(Text(p))), "the generated theme sets the faces");
         }
 
-        // G-T (U-CL K1): a domain sheet defines no token set of its own -- no --ts-* outside the theme and the kit, no other custom
-        // property but a kit part's contract; today's sets are a ratchet per file, each with the U-CL round that moves them
         private static readonly Dictionary<string, (int count, string owner)> PrivateTokenSets = new()
         {
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (1, "A1"),
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (7, "A8"),
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (103, "A6"), // U-CL K9a: -2, the halo's blur and close width to the theme
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (100, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
@@ -196,10 +185,6 @@ namespace TileStories.Tests
             Assert.AreEqual(expected, PrivateTokens(line), line);
         }
 
-        // G-T, the kit's side (U-CL K9a, AT-187): the kit's sheets hold no look value of their own -- no custom property with a number
-        // but a part's contract name (TsParts.ContractNames: a switch, or a theme token re-pointed onto the part), and no scale, rotate,
-        // translate, opacity, filter or text-shadow written as a number: each is a var() of the theme. Geometry stays: a share (%),
-        // nothing (0), the identity (scale and opacity 1) and a half or whole turn (180deg, 360deg). Its px are UiKitGuardTests'.
         private static readonly Regex SheetDeclaration = new(@"(?<=[{;])\s*(-{0,2}[a-z][a-z0-9-]*)\s*:\s*([^;{}]*)");
         private static readonly Regex Number = new(@"(?<![\w.-])(-?\d*\.?\d+)(px|deg|%|ms|s)?(?![\w.])");
         private static readonly Regex VarOrString = new(@"var\([^)]*\)|""[^""]*""");

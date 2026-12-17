@@ -12,16 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The card's OPEN sections on the REAL scene (_3.3 fourth round, P3; SectionSheets + OpenSectionView over the Look Kit) with the Ribeira
-    // Palace's card and real input:
-    //   - the default: Blocks Open (no frame, no glass sheet, no opener), one section per Navigation Bar group, each opened by its Start
-    //     (Tiles) and its eyebrow (the 28 x 3 rule in the group's colour over its name), its blocks open with a hairline between two
-    //   - every option value changes what the visitor sees (one case per value), the pairs that interact (Start x Colour on the render,
-    //     Motion x Reduce Motion), the group's Section Style over the card's Start, Cards keeping today's framed look
-    //   - the Reveal follows the Start row's place under REAL drags, both ways (Replay Every Pass / Once), Reduce Motion whole throughout
-    //   - Tint Depth: a band under the Start fading to the paper at its depth, on the render
-    //   - every eyebrow and body text >= 7:1 on the render over every Start at Intensity max, light and dark
-    // Renders in TestEvidence/Premium/P3/.
+    // The card's OPEN sections on the REAL scene with the Ribeira Palace's card and real input: the default Blocks Open, every option value,
+    // the pairs that interact, the Reveal under real drags, Tint Depth on the render, and the landing under the top band's foot.
+    // Prints feed the sections sheets.
     [Category("Card")]
     public class PoiCardSectionsSceneTests : SearchSceneFixture
     {
@@ -40,7 +33,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The card's settings pushed live as `edit` sets them over the framework's defaults
         private IEnumerator Push(System.Action<CardSettings> edit)
         {
             var copy = ConfigCopy();
@@ -50,7 +42,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // The Ribeira Palace's card at `stop`, scrolled to its top, the hero held still
         private IEnumerator Open(System.Action<CardSettings> edit = null, SheetStopRule.Stop stop = SheetStopRule.Stop.Full)
         {
             CardTestInput.HoldTheWallStill(Sheet);
@@ -66,13 +57,10 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilStill(Sheet);
         }
 
-        // The open sections shown now, in scroll order (a bare navigation run is none)
         private List<SectionSheets.Sheet> Sections =>
             Stack.Sheets.All.Where(s => s.Root.ClassListContains(SectionSheets.OpenClass) && s.Root.resolvedStyle.display == DisplayStyle.Flex
                 && s.Open.Edge.resolvedStyle.display == DisplayStyle.Flex).ToList();
 
-        // Scroll a section's top just under the floating chrome -- its Start row high in the view, so its Reveal is whole -- the motion held
-        // still (a still picture to read)
         private IEnumerator ShowSection(SectionSheets.Sheet section)
         {
             Scroll.scrollOffset = new Vector2(0f, Stack.TopInScroll(section.Root) - Stack.LandingInset);
@@ -96,8 +84,6 @@ namespace TileStories.Tests
             return c;
         }
 
-        // The ground's strongest stop is the theme's tint at `amount` over the open sheet, as the tint rule draws it (SectionStyleRule.Tint:
-        // v6's mix, EditMode-tested) -- read from the theme by the section's own Colour token
         private static void TintedAt(SectionSheets.Sheet section, float amount, string what)
         {
             var o = section.Open;
@@ -110,7 +96,6 @@ namespace TileStories.Tests
             Assert.Less(((Vector4)expected - (Vector4)strongest).magnitude, 0.01f, what + ": expected " + (Color32)expected + ", drawn " + (Color32)strongest);
         }
 
-        // A label of a pull quote block (its words are display text)
         private static bool InPullQuote(VisualElement e)
         {
             for (var at = e; at != null; at = at.parent) if (at.ClassListContains("card-quote")) return true;
@@ -131,8 +116,6 @@ namespace TileStories.Tests
             Assert.Greater(slots.Count, 4, "precondition: the Ribeira Palace's card has blocks in its scroll");
             Assert.IsFalse(slots.Any(s => s.ClassListContains(BlockFrame.FramedClass)), "no block framed");
             Assert.IsTrue(slots.All(s => s.ClassListContains(BlockStackView.OpenSlotClass)), "every scroll block open");
-            // - the sections are RUNS of one bar group, in the scroll's order: the card's targets walked in order, each read as its bar group
-            //   (a family no group holds as itself), neighbours of one group joined -- an authored order that comes back to a group opens it again
             var bar = Sheet.Slots.Bar;
             var sections = Sections;
             var items = NavBarRule.Items(Card.Sheet.Context.Settings.navigation, BlockRegistry.Shared);
@@ -140,13 +123,10 @@ namespace TileStories.Tests
             foreach (string target in Sheet.Nav.Model.Targets)
             {
                 Assert.IsTrue(Sheet.Nav.TryGetEntry(target, out var entry), "precondition: target " + target + " is bound");
-                // - the entry's own family: a block the stack places names it (the Best of and the wow block in About, MD-669 / U-MD12c)
                 int group = NavBarRule.ItemOfFamily(items, entry.Family);
                 string key = group >= 0 ? items[group].Key : entry.Family;
                 if (expected.Count == 0 || expected[^1] != key) expected.Add(key);
             }
-            // - a section that holds no navigation target (the meta family's Sources, "always last", which the bar does not take you to) is
-            //   still drawn; the walk above names the others
             var targetSlots = new HashSet<VisualElement>(Sheet.Nav.Model.Targets.Select(t => Stack.SlotOfBlock(t)));
             var navigated = sections.Where(s => s.Slots.Any(targetSlots.Contains)).ToList();
             Assert.LessOrEqual(sections.Count - navigated.Count, 1, "precondition: at most the meta run holds no target (" + string.Join(", ", sections.Except(navigated).Select(s => s.Run.Family)) + ")");
@@ -176,23 +156,19 @@ namespace TileStories.Tests
                 TintedAt(sections[i], 0.12f, what + ": the fade at Intensity 0.12 where it begins");
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, o.GroundOptions.Stops.Last().Offset - o.GroundOptions.Stops.First().Offset, 0.5f,
                     what + ": over Tint Depth's 120");
-                // - blocks inside a section: apart by space, no line (U-DC24, LY2 s02); each block on the section's gutter, with its eyebrow
                 var shown = sections[i].Slots.Where(s => s.resolvedStyle.display == DisplayStyle.Flex).ToList();
                 for (int b = 0; b < shown.Count; b++)
                     Assert.AreEqual(0f, shown[b].resolvedStyle.borderTopWidth, 0.01f, what + " block " + b + ": no line above it");
                 for (int b = 1; b < shown.Count; b++)
                     Assert.Greater(shown[b].resolvedStyle.paddingTop, 0f, what + " block " + b + ": space above it");
             }
-            // - PART 4: the body inside an open section is the theme's open size (17), the lede its own
             var paragraphs = slots.SelectMany(s => s.Query<Label>(className: "card-text__paragraph").ToList())
                 .Where(l => !l.ClassListContains("card-text__lede") && l.resolvedStyle.display == DisplayStyle.Flex).ToList();
-            // - a pull quote's words are display text (its serif look is larger by design), never body
             var prose = paragraphs.Where(l => !l.ClassListContains("ts-el__paragraph") && !InPullQuote(l)).ToList();
             Assert.Greater(prose.Count, 2, "precondition: the card's blocks draw body paragraphs");
             float open = CardTestInput.TokenPx("--ts-size-body-open");
             Assert.AreEqual(17f, open, "the theme's open body size");
             foreach (var p in prose) Assert.AreEqual(open, p.resolvedStyle.fontSize, 0.01f, "body '" + p.text.Substring(0, Mathf.Min(24, p.text.Length)) + "' at the open size");
-            // - a composed block's paragraph or lede keeps its row's Size option (ElementTokens.uss's sizes), never the open body size over it
             string components = System.IO.File.ReadAllText(FrameworkPaths.ElementTokensUss);
             int composed = 0;
             foreach (var p in paragraphs.Where(l => l.ClassListContains("ts-el__paragraph")))
@@ -203,7 +179,6 @@ namespace TileStories.Tests
                 string kind = element.ClassListContains("ts-el-lede") ? "lede" : element.ClassListContains("ts-el-paragraph") ? "body" : null;
                 string size = new[] { "s", "m", "l" }.FirstOrDefault(k => element.ClassListContains("ts-el--size-" + k));
                 if (kind == null || size == null) continue;
-                // - the size's own value: a px number, or the theme's token it names
                 var m = System.Text.RegularExpressions.Regex.Match(components, "--ts-el-" + kind + "-" + size + @":\s*(?:([0-9.]+)px|var\((--[a-z0-9-]+)\))");
                 Assert.IsTrue(m.Success, "precondition: ElementTokens.uss sizes --ts-el-" + kind + "-" + size);
                 float want = m.Groups[1].Success ? float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : CardTestInput.TokenPx(m.Groups[2].Value);
@@ -225,7 +200,6 @@ namespace TileStories.Tests
             foreach (string v in CardOptions.Blocks) yield return "blocks=" + v;
         }
 
-        // One case per option value: the value is what the running card's sections draw, read off the card and rendered (light and dark)
         [Ignore("redesign: the open sections' option values rendered light / dark; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryOptionValue_ChangesWhatTheSectionsDraw([ValueSource(nameof(OptionValues))] string option)
@@ -235,7 +209,6 @@ namespace TileStories.Tests
             {
                 var s = c.sections;
                 if (key == "start") s.start = value;
-                // - a divider stands only before a start that is no ornament of its own (one ornament per boundary): read on a Fade start
                 if (key == "divider") { s.divider = value; s.divider_image = "images/paco_gallery_1"; s.start = CardOptions.SectionStartFade; }
                 if (key == "colour") s.colour = value;
                 if (key == "motion") s.motion = value;
@@ -287,7 +260,6 @@ namespace TileStories.Tests
                     if (value == CardOptions.SectionDividerAzulejo) Assert.AreEqual(second.Edge.layout.width, second.DividerTiles.layout.width, 1f, "a strip of tiles across");
                     if (value == CardOptions.SectionDividerMosaic || value == CardOptions.SectionDividerImage)
                         Assert.IsNotNull(second.DividerStrip.resolvedStyle.backgroundImage.texture, value + ": the strip's picture repeated");
-                    // - one ornament per boundary: the divider stands before a plain start (Fade here), which draws no row of its own
                     Assert.AreEqual(DisplayStyle.None, second.StartTiles.resolvedStyle.display, value + ": no tile row under the divider");
                     break;
                 case "colour":
@@ -299,7 +271,6 @@ namespace TileStories.Tests
                     Assert.AreEqual(value, second.Style.Motion);
                     break;
                 case "vary":
-                    // - By Group walks the bar's groups (a run of a family no group holds has no place in that walk)
                     if (value == CardOptions.SectionVaryByGroup)
                         foreach (var s in sections.Where(s => s.GroupIndex >= 0))
                             Assert.AreEqual(SectionStyleRule.ByGroupStarts[s.GroupIndex % 3], s.Open.Style.Start, s.Group.Key + ": v6's walk");
@@ -321,7 +292,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilStill(Sheet);
         }
 
-        // The option's renders: light and dark at Full (Starts and Dividers also at Half, scrolled to the same section)
         private IEnumerator Renders(string option)
         {
             string name = option.Replace('=', '_');
@@ -348,8 +318,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        // Start x Colour on the render: the section's ground, just under its start, takes each colour's tint -- three different pixels for
-        // the three colours, and none at all under Plain
         [Ignore("redesign: Start x Colour tints on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator StartTimesColour_TheGroundUnderTheStart_IsTintedByEachColour_OnTheRender()
@@ -362,12 +330,10 @@ namespace TileStories.Tests
                     yield return Open(c => { c.sections.start = start; c.sections.colour = colour; c.sections.intensity = CardSectionSettings.IntensityMax; });
                     var section = Sections[1];
                     yield return ShowSection(section);
-                    // - the section's top a third down the view: its start and the tint under it in sight, clear of the chrome over the top
                     Scroll.scrollOffset = new Vector2(0f, Stack.TopInScroll(section.Root) - Scroll.contentViewport.layout.height / 3f);
                     yield return CardTestInput.UntilStill(Sheet);
                     Texture2D shot = null;
                     yield return ThemePixelSet.GrabStill($"ground_{start}_{colour}", null, r => shot = r);
-                    // - 8 pt under the start (the edge: its divider and shape), where the tint is at its strongest, at the left gutter (no word there)
                     var edge = ThemePixelSet.ScreenRectOf(section.Open.Edge, shot);
                     var ground = ThemePixelSet.ScreenRectOf(section.Open.Ground, shot);
                     float scale = 1f / ThemePixelSet.PanelUnitsPerPixel(section.Open.Ground);
@@ -389,15 +355,12 @@ namespace TileStories.Tests
             }
         }
 
-        // How many of a section's Start tiles have turned at least half way now, and whether every one is whole (turned and at alpha 1)
         private static int TurnedTiles(SectionSheets.Sheet section, int count) =>
             Enumerable.Range(0, count).Count(i => (section.Open.StartTileOptions.ScaleOf?.Invoke(i) ?? 1f) >= 0.5f);
         private static bool AllWhole(SectionSheets.Sheet section, int count) =>
             Enumerable.Range(0, count).All(i => Mathf.Abs((section.Open.StartTileOptions.ScaleOf?.Invoke(i) ?? 1f) - 1f) < 1e-3f
                 && Mathf.Abs((section.Open.StartTileOptions.AlphaOf?.Invoke(i) ?? 1f) - 1f) < 1e-3f);
 
-        // The Reveal's progress the row's place gives, measured on the screen and NOT asked of the card: 0 as the Start row's bottom clears
-        // the Navigation Bar's top (its band, as drawn), 1 once it is a third of the way up the visible card (the stack's viewport)
         private float MeasuredProgress(SectionSheets.Sheet section)
         {
             float rowBottom = section.Open.Edge.worldBound.yMax;
@@ -407,10 +370,6 @@ namespace TileStories.Tests
             return Mathf.Clamp01((barTop - rowBottom) / (barTop - third));
         }
 
-        // P3d PART 1 (the P3c review c, second pass b) with REAL finger strokes: the Start row's tiles turn in order with its place -- none
-        // while it is under the Navigation Bar, about half of them half way up its travel, all of them a third of the way up the card; real
-        // strokes back down past the bar turn them out again (Replay Every Pass) or leave them whole (Once); Reduce Motion whole throughout.
-        // Renders of the half-way row in TestEvidence/Premium/P3d/
         [UnityTest]
         [TestCase(CardOptions.SectionReplayEveryPass, ExpectedResult = null)]
         [TestCase("reduce", ExpectedResult = null)]
@@ -425,8 +384,6 @@ namespace TileStories.Tests
             var bar = Sheet.Slots.Bar;
             Assert.IsNotNull(bar.Root.parent, "precondition: the default Navigation Bar floats at the bottom");
             var section = Sections[1];
-            // - the golden card's About is long: the row brought to the bar's top edge first (under it, no tile turned), the strokes then
-            //   carry it up its whole travel
             Scroll.scrollOffset += new Vector2(0f, section.Open.StartTilesRow.worldBound.yMin - (bar.Drawing.Row.worldBound.yMin + 4f));
             yield return CardTestInput.UntilStill(Sheet);
             int count = LookKit.TileRule.CountFor(section.Open.StartTilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
@@ -434,8 +391,6 @@ namespace TileStories.Tests
             Assert.Greater(section.Open.Edge.worldBound.yMax, bar.Drawing.Row.worldBound.yMin, "precondition: the row is under the bar's top");
             Assert.AreEqual(reduce ? count : 0, TurnedTiles(section, count), reduce ? "Reduce Motion: whole before it moved" : "under the bar: no tile turned");
 
-            // - small real strokes up the card (each moves the stack ~1.7x the finger: about a fifth of the row's travel), the reading taken
-            //   at rest after each, until the row is past a third of the way up
             var readings = new List<(float P, int Turned)>();
             float halfP = float.NaN;
             int halfTurned = -1;
@@ -461,13 +416,11 @@ namespace TileStories.Tests
             {
                 Assert.IsFalse(float.IsNaN(halfP), "precondition: a rest half way up the travel (0.3 .. 0.7): " + log);
                 Assert.AreEqual(count * halfP, halfTurned, 3f, "half way up (" + halfP.ToString("0.00") + "): about half the tiles turned -- " + log);
-                // - in order with the place: more of the travel never turns fewer tiles
                 for (int i = 1; i < readings.Count; i++)
                     if (readings[i].P >= readings[i - 1].P) Assert.GreaterOrEqual(readings[i].Turned, readings[i - 1].Turned, "the tiles follow the place: " + log);
             }
             Assert.IsTrue(AllWhole(section, count), "a third of the way up: every tile whole");
 
-            // - real strokes back DOWN the card until the row is under the bar's top again
             for (int stroke = 0; stroke < 60 && MeasuredProgress(section) > 0f; stroke++)
             {
                 var reach = CardTestInput.ReachableStack(Sheet);
@@ -480,10 +433,6 @@ namespace TileStories.Tests
             else Assert.AreEqual(0, TurnedTiles(section, count), "Every Pass: back under the bar, the tiles turned out");
         }
 
-        // U-DC28 (DC-326): the guide's panel after the hero at Full (DC-324) leaves About's Start row over the Navigation Bar with the card at
-        // its top, short of a third of the way up -- where the travel alone would leave it half turned. It is whole at rest (dc-03), and real
-        // strokes up the card and back to its top keep it whole: it was never scrolled in from under the bar. A row scrolled in still turns
-        // (RealDrags_...)
         [UnityTest]
         public IEnumerator AtFullRest_AStartAlreadyOverTheBar_IsWhole_AndStaysWholeUnderRealStrokes()
         {
@@ -514,7 +463,6 @@ namespace TileStories.Tests
             Assert.IsTrue(AllWhole(section, count), "back at the top: whole");
         }
 
-        // The Start row as drawn now, saved for the look
         private IEnumerator SaveRow(SectionSheets.Sheet section, string name)
         {
             CardTestInput.HoldSectionsStill(Sheet);
@@ -525,8 +473,6 @@ namespace TileStories.Tests
             Object.Destroy(shot);
         }
 
-        // A revealed Start row shows every tile on the render; Drift slides the divider, the Start rests; Reduce Motion holds both still. One
-        // ornament per boundary: the Tiles Start is read on the default card (no divider before it), the sliding divider before a Fade start
         [UnityTest]
         public IEnumerator ARevealedRow_DrawsEveryTile_DriftSlidesTheDividerUnlessReduced_TheStartRests()
         {
@@ -555,8 +501,6 @@ namespace TileStories.Tests
                 section = Sections[1];
                 Assert.AreEqual(DisplayStyle.Flex, section.Open.Divider.resolvedStyle.display, "precondition: before a Fade start the divider is drawn");
                 now = 0;
-                // - the push re-showed the sections while the card still held the pass before's scroll (this row in view): its drift began on
-                //   that pass's clock. Stopped here, it starts again on the test's clock the moment the row shows below
                 foreach (var s in Sections)
                 {
                     s.Open.Clock = () => now;
@@ -572,12 +516,6 @@ namespace TileStories.Tests
             }
         }
 
-        // P3d PART 2 (the P3c review d): the tint is a band under the Start that fades to the paper at Tint Depth -- read on the RENDER, the
-        // same pixel at the same scroll in renders that differ ONLY in the tint (the blocks over the ground identical, so they cancel out):
-        //   - right under the Start the tint is there (the default depth at Intensity max vs min)
-        //   - the default 120 still tints at 60 where a 40 depth is the paper; at 130 both are the paper
-        //   - 340 still tints at 160 where 120 is the paper; at 380 both are the paper
-        // Light and dark (TestEvidence/Premium/P3d/)
         [Ignore("redesign: the tint band's fade on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheTint_IsABandUnderTheStart_FadingToThePaperAtTintDepth_OnTheRender([Values("light", "dark")] string mode)
@@ -610,7 +548,6 @@ namespace TileStories.Tests
                     groundTop = section.Open.Edge.layout.height;
                     System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3d", $"tint_{name}_{mode}.png"), shot.EncodeToPNG());
                 }
-                // - the right gutter (no words there), `y` down the ground from under the Start
                 Color At(string shot, float y) => shots[shot].GetPixel(Mathf.RoundToInt(ground.xMax - 8f * px), Mathf.RoundToInt(ground.yMax - (groundTop + y) * px));
                 float Diff(string a, string b, float y) => ((Vector4)At(a, y) - (Vector4)At(b, y)).magnitude;
                 string Pair(string a, string b, float y) => " (" + (Color32)At(a, y) + " / " + (Color32)At(b, y) + " at " + y + ")";
@@ -627,8 +564,6 @@ namespace TileStories.Tests
             }
         }
 
-        // PART 3a: a revealed Start row shows EVERY tile -- each turned whole, at alpha 1, inside the card's width -- and each is drawn on the
-        // render: its up petal (full tint) stands out of the ground under the row. A finished Reveal once left only its last two tiles
         private IEnumerator EveryTileOfTheStartRowIsDrawnWhole(SectionSheets.Sheet section, string what)
         {
             var o = section.Open;
@@ -643,8 +578,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(1f, tiles.AlphaOf?.Invoke(i) ?? 1f, 0.001f, what + ": tile " + i + " at alpha 1");
                 Assert.Less(i * tiles.Pitch, row.contentRect.width, what + ": tile " + i + " starts inside the card");
             }
-            // - the section's top a third down the view (its row in sight, clear of the chrome and the bar); every section runs on the test's
-            //   frozen clock, so the render holds still -- and is NOT finished by hand: the row is read as the Reveal itself left it
             Scroll.scrollOffset = new Vector2(0f, Stack.TopInScroll(section.Root) - Scroll.contentViewport.layout.height / 3f);
             yield return CardTestInput.UntilStill(Sheet);
             Texture2D shot = null;
@@ -653,12 +586,9 @@ namespace TileStories.Tests
             {
                 var area = ThemePixelSet.ScreenRectOf(row, shot);
                 float px = 1f / ThemePixelSet.PanelUnitsPerPixel(row);
-                // - the ground right under the row: the paper the tiles are told apart from
                 Color ground = shot.GetPixel(area.xMin + Mathf.RoundToInt(6f * px), area.yMin - Mathf.RoundToInt(6f * px));
                 for (int i = 0; i < count; i++)
                 {
-                    // - the DOWN petal's middle, unit point (12, 17): the row's rounded top corners (radius 24) clip the first and last
-                    //   tiles' upper halves by design
                     float x = i * tiles.Pitch + 12f, y = 17f;
                     if (x >= row.contentRect.width) continue;
                     var petal = shot.GetPixel(area.xMin + Mathf.RoundToInt(x * px), area.yMax - Mathf.RoundToInt(y * px));
@@ -670,7 +600,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // The group's Section Style overrides the card's Start for that group alone
         [UnityTest]
         public IEnumerator AGroupsSectionStyle_OverridesTheCardsStart_ForThatGroupAlone()
         {
@@ -690,8 +619,6 @@ namespace TileStories.Tests
             yield return Save("group_section_style_wave");
         }
 
-        // Every eyebrow and every body text of the section's first block keep 7:1 on the render, over every Start at Intensity max, light and
-        // dark (the words drawn, then cleared: the ink against what lies under it)
         [Ignore("redesign: eyebrow and body contrast over every Start on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryEyebrowAndBodyText_Keeps7To1_OverEveryStart_AtIntensityMax_LightAndDark()
@@ -705,7 +632,6 @@ namespace TileStories.Tests
                     yield return Open(c => { c.sections.start = start; c.sections.intensity = CardSectionSettings.IntensityMax; });
                     ThemeController.SetMode(mode);
                     yield return CardTestInput.Settle(0.2f);
-                    // - Bands tints every other section: the second section is a tinted one
                     var section = Sections[1];
                     yield return ShowSection(section);
                     var firstSlot = section.Slots.First(s => s.resolvedStyle.display == DisplayStyle.Flex);
@@ -713,8 +639,6 @@ namespace TileStories.Tests
                     words.AddRange(firstSlot.Query<Label>().ToList().Where(l => l.resolvedStyle.display == DisplayStyle.Flex && !string.IsNullOrWhiteSpace(l.text)
                         && l.worldBound.yMax < Scroll.contentViewport.worldBound.yMax && l.worldBound.height > 0f).Take(6));
                     var colours = words.ToDictionary(l => l, l => l.resolvedStyle.color);
-                    // - what each label's INLINE colour was (most have none: their colour is the stylesheet's, per mode): put back as it was --
-                    //   restoring the resolved colour as an inline one pinned this mode's ink on the pooled labels for the next mode's pass
                     var inline = words.ToDictionary(l => l, l => l.style.color);
                     Texture2D drawn = null, under = null;
                     try
@@ -744,9 +668,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(worst, Aaa, "every eyebrow and body text keeps 7:1 -- worst: " + worstWhat + "\n" + string.Join("\n", report));
         }
 
-        // _3.3 P3a review (e): a REAL tap on each Navigation Bar group lands its section's Start fully below the Top Band -- the tile row's top
-        // at the band's foot (one pixel), never dissolved in its fade -- with the band as Fade and as Glass. A section the scroll's end clamps
-        // lands lower, never higher. Renders in TestEvidence/Premium/P3b/
         [UnityTest]
         public IEnumerator ARealJumpToEachGroup_LandsItsStartWholeBelowTheTopBand([Values(CardOptions.TopBandFade, CardOptions.TopBandGlass)] string band)
         {
@@ -769,7 +690,7 @@ namespace TileStories.Tests
                 Assert.IsFalse(Sheet.Root.Q(className: BlockStackView.BarsOnHeroClass) != null || Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass),
                     "precondition: past the hero, the Top Band is drawn");
                 var start = section.Open.Edge.worldBound;
-                float bandFoot = Sheet.ChromeBand.worldBound.yMax;
+                float bandFoot = Sheet.Root.worldBound.yMin + Sheet.BandFoot;
                 string what = $"{band} group {i} '{bar.Drawing.Items[bar.Actions.Count + i].Label.text}'";
                 Assert.GreaterOrEqual(start.yMin, bandFoot - onePixel, what + ": the Start's top below the Top Band's foot (" + start.yMin + " vs " + bandFoot + ")");
                 float range = Scroll.contentContainer.layout.height - Scroll.contentViewport.layout.height;

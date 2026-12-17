@@ -1,14 +1,14 @@
-/* Explore's head (ExploreView), as the Lab's screen/explore.css: the title, its line, the row "Turn on the camera" while the camera is
+/* Explore's head (ExploreView), as the Lab's screen/explore.css: the kit Top bar (Large: the title, its line), the row "Turn on the camera" while the camera is
    refused. Its list is M2b6's. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only; the frame and
    its ground are TsScreen's (page form). */
 
 .xp__col {
     flex-direction: column; width: 100%; align-self: center;
-    margin-top: var(--ts-touch-target); padding-left: var(--ts-space-4); padding-right: var(--ts-space-4);
+    padding-left: var(--ts-space-4); padding-right: var(--ts-space-4);
 }
 .xp__off { display: none; }
-.xp .xp__t { color: var(--ts-ink); font-size: var(--ts-entry-display); }
-.xp .xp__l { color: var(--ts-ink-2); margin-top: var(--ts-space-1); margin-bottom: var(--ts-space-4); white-space: normal; }
+/* the head: the kit Top bar in its Large form (AT-214), flush with the column's gutters */
+.xp .xp__bar { padding-left: 0; padding-right: 0; }
 .xp__cam {
     flex-direction: row; align-items: center; min-height: var(--ts-touch-target);
     padding: var(--ts-space-3); margin: 0;

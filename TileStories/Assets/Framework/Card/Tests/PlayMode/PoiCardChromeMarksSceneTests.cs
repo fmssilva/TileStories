@@ -12,11 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the premium target's chrome (_3.3 S4 third round, v5; _Test_Suite_1.md F2) on the REAL LivingRoomScene: the X and the
-    // settings marks read at 7:1 against what they are drawn over -- measured on the real Game view's render, not on token arithmetic: over
-    // the hero's picture and after it (the card's ink on the light glass both, audit 1.7: the top strip is its ground over the picture), for every hero picture of the test wall (its darkest and its lightest among them), light and dark, at every stop. Each
-    // stop's render is the evidence the visual check reads (TestEvidence/Premium/P1/). After the hero the chrome row sits on one dense band
-    // (no text through it, the title bare and at 7:1; TestEvidence/Premium/P2/).
+    // Phase B of the card's chrome on the REAL LivingRoomScene: the X and the settings marks read at 7:1 against what they are drawn over,
+    // measured on the real Game view's render, over every hero picture of the test wall and past the hero (the top band under the row).
+    // Each stop's render is the visual check's evidence (TestEvidence/Premium/P1, P2).
     [Category("Card")]
     [Ignore("redesign: the chrome marks' contrast and band on the render; the card onto the global tokens G1-G43, M2b")]
     public class PoiCardChromeMarksSceneTests : SearchSceneFixture
@@ -37,7 +35,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // Where a mark is read: at rest at a stop, or at Full past the hero (the bar's own glass then)
         public enum Place { Peek, Half, Full, AfterTheHero }
 
         [UnityTest]
@@ -45,7 +42,6 @@ namespace TileStories.Tests
             [ValueSource(nameof(HeroPictures))] string poi, [Values("light", "dark")] string mode)
         {
             ThemeController.SetMode(mode);
-            // - the looks that move by themselves are measured still (the video loop on its poster, the turntable at rest)
             CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             CardTestInput.HoldTheWallStill(Sheet);
             SelectionEventBus.Select(poi);
@@ -63,7 +59,6 @@ namespace TileStories.Tests
                 yield return CardTestInput.Settle();
                 if (place == Place.AfterTheHero)
                 {
-                    // - a card whose blocks are too short to scroll its hero away never shows the chrome after the hero: nothing to read there
                     var scroll = Sheet.Stack.Scroll;
                     float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
                     if (range < Header.HeroBottom())
@@ -77,7 +72,6 @@ namespace TileStories.Tests
                 yield return CardTestInput.UntilStill(Sheet);
                 CardTestInput.HoldSectionsStill(Sheet);
                 bool onHero = Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass);
-                // - the place is what it says: the marks over the picture at Half and Full at the top, off it at Peek and past the hero
                 Assert.AreEqual(place == Place.Half || place == Place.Full, onHero, "precondition: at " + place + " the marks are " + (onHero ? "" : "not ") + "over the hero");
 
                 var marks = new[] { ("X", Sheet.CloseGlyph) };
@@ -86,7 +80,6 @@ namespace TileStories.Tests
                 try
                 {
                     yield return ThemePixelSet.GrabStill($"marks_{poi}_{mode}_{place}", null, r => drawn = r);
-                    // - the marks made clear, everything else the same: what each is read against
                     foreach (var (_, glyph) in marks) { glyph.style.color = Color.clear; glyph.MarkDirtyRepaint(); }
                     yield return ThemePixelSet.GrabStill($"marks_under_{poi}_{mode}_{place}", null, r => under = r);
                     foreach (var (name, glyph) in marks)
@@ -111,11 +104,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(worstOfAll, Aaa, "the X and settings keep 7:1 against what they are drawn over -- worst: " + worstWhat + "\n" + string.Join("\n", report));
         }
 
-        // The chrome row after the hero (_3.3 S4 third round, v6; P2 PART 4 + its addendum), per Top Band: FADE (the default) -- the sheet's own
-        // colour, solid through the row, fading to nothing below it, no hairline -- or GLASS -- a dense band with a hairline at its foot. Either
-        // way the block text under the row never reads (ink seen through it against the surface seen through it stays under 1.25:1, blended
-        // in linear light as the project renders, at the row's lowest line), the title is bare (no pill, no outline) and at 7:1 on the real
-        // render; over the hero the band is gone. Renders in TestEvidence/Premium/P2/.
         [UnityTest]
         public IEnumerator AfterTheHero_TheChromeRowSitsOnItsTopBand_NoTextThroughIt_TheTitleBare_At7To1(
             [Values("painting", "lamp")] string poi, [Values("light", "dark")] string mode,
@@ -129,7 +117,6 @@ namespace TileStories.Tests
             copy.card_settings.container.top_band = topBand;
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
-            // - the push re-applies the wall's Default Mode: the mode measured is set after it, and proven
             ThemeController.SetMode(mode);
             yield return null;
             Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
@@ -139,10 +126,10 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
-            var band = Sheet.ChromeBand;
+            var band = Sheet.TopBand;
             Assert.IsTrue(Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass), "precondition: at the top of Full the chrome is on the hero");
             Assert.Less(band.resolvedStyle.opacity, 0.01f, "over the hero the band is gone (the picture shows to the top)");
-            Assert.AreEqual(!fade, band.ClassListContains(PoiCardSheetView.ChromeBandGlassClass), "the band the wall's Top Band picks");
+            Assert.AreEqual(!fade, band.Surface == TsPanelBar.Glass, "the band the wall's Top Band picks");
 
             var scroll = Sheet.Stack.Scroll;
             float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
@@ -153,7 +140,6 @@ namespace TileStories.Tests
             CardTestInput.HoldSectionsStill(Sheet);
             Assert.IsFalse(Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass), "precondition: past the hero");
 
-            // - the band covers the whole chrome row: from the sheet's top to below the marks and the title
             var row = band.worldBound;
             Assert.AreEqual(Sheet.Root.worldBound.yMin, row.yMin, OnePixel, "from the sheet's top");
             Assert.AreEqual(Sheet.Root.worldBound.width, row.width, OnePixel, "edge to edge");
@@ -166,13 +152,11 @@ namespace TileStories.Tests
             if (fade)
             {
                 Assert.AreEqual(0f, band.resolvedStyle.borderBottomWidth, 0.001f, "Fade: no hairline, no edge");
-                // - AT-65: the top bar's Page surface -- the card's colour at --ts-topbar-alpha to --ts-topbar-under under the buttons, then
-                //   --ts-topbar-fade to nothing
-                var stops = Sheet.TopFade.Options.Stops;
+                var stops = Sheet.TopBand.Fade.Stops;
                 Assert.Greater(stops.Count, 1, "precondition: Fade draws the Page surface");
                 Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
                 float alpha = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopShade, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
+            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopBand, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
                 float barUnder = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
                 float rowFoot = Mathf.Max(Sheet.CloseButton.worldBound.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax) - row.yMin;
                 float strip = TopBarRule.SolidTo(Sheet.ButtonsFoot(), barUnder);
@@ -181,8 +165,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(alpha, tint.a, 0.01f, "AT-65: the sheet's colour at --ts-topbar-alpha under the row");
                 Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
                 Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + ramp, below: false).a, 0.02f, "then --ts-topbar-fade to nothing");
-                Assert.AreEqual(strip + ramp, row.height, OnePixel, "the band as tall as the surface");
-                // - the page under the cut, as drawn (logged: the card's own alpha decides how much shows)
+                Assert.AreEqual(strip + ramp, band.Q(className: TsPanelBar.Block + "__fade").layout.height, OnePixel, "the surface as tall as its solid part and ramp");
                 var t = tint.linear;
                 Color Over(Color under) => Color.Lerp(under.linear, new Color(t.r, t.g, t.b, 1f), tint.a).gamma;
                 through = CardTestInput.Contrast(Over(ink), Over(surface));
@@ -193,11 +176,9 @@ namespace TileStories.Tests
                 through = CardTestInput.Contrast(CardTestInput.GroundOver(band, ink, Sheet.Root), CardTestInput.GroundOver(band, surface, Sheet.Root));
             }
             if (!fade) Assert.Less(through, 1.25f, "block text under the band: " + through.ToString("0.00") + ":1 against its own page, seen through the band");
-            // - the handle and the bar row are clear: the band is the ONE ground
             Assert.Less(Sheet.Handle.resolvedStyle.backgroundColor.a, 0.01f, "the grab row adds no second glass");
             Assert.Less(Sheet.Stack.HeaderSlot.Q(className: "poi-card__header")?.resolvedStyle.backgroundColor.a ?? 0f, 0.01f, "nor the bar row");
 
-            // - the title bare: no outline, no pill
             var title = Header.Root.Q<Label>(className: "card-header__title");
             Assert.IsNotNull(title, "precondition: the bar's title");
             Assert.IsTrue(Header.BarTitleShown, "precondition: past the hero the bar shows the title");
@@ -205,7 +186,6 @@ namespace TileStories.Tests
                 + title.resolvedStyle.borderRightWidth, 0.001f, "no outline round the title");
             Assert.Less(title.resolvedStyle.backgroundColor.a, 0.01f, "no pill behind it");
 
-            // - the title at 7:1 on the real render (its ink against the band and whatever lies under it, as drawn)
             var titleColour = title.resolvedStyle.color;
             Texture2D drawn = null, under = null;
             try

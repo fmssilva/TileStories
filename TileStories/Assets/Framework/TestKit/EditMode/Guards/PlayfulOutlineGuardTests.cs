@@ -61,7 +61,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, A8),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (16, A7),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, A6),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (9, A6),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (8, A6),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, A14),
             ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (2, A5),
             ["Assets/Framework/Services/Runtime/Ui/Components/Controls/Controls.uss"] = (1, Rule),

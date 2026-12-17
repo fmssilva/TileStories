@@ -1,4 +1,6 @@
-// The App tab's global elements in their clients, per look, for the U-AT3 sheets.
+// The App tab's global elements in their clients, per look, for the U-AT3 sheets,
+// and the U-CL C2 pages on the kit top bar (TestEvidence/U-CL/c2p2_<run>).
+// Explicit prints only; the sheets are the evidence.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -135,7 +137,6 @@ namespace TileStories.Tests
                     Debug.Log("[U-AT3a] path " + where + " '" + part.text + "' ink #" + ColorUtility.ToHtmlStringRGB(part.resolvedStyle.color) + " rect " + part.worldBound);
         }
 
-        // painting card > its gallery page > the lamp's card (3rd page: the path under the title) > the lamp's gallery page
         private IEnumerator PathShots()
         {
             AppScreens.Router.ClosePath();
@@ -179,7 +180,6 @@ namespace TileStories.Tests
             yield return Print(id);
         }
 
-        // The bars, the head's chevrons and the Visit blocks' chevrons in the card; the main bar on the AR screen
         private IEnumerator GlobalShots()
         {
             yield return OpenCard(SheetStopRule.Stop.Full);
@@ -241,7 +241,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-AT3a4 Q1: the Visit practical rows (Where = the kit pin, Good to know = the kit info) above the bar
         private IEnumerator VisitRowsShot()
         {
             yield return OpenCard(SheetStopRule.Stop.Full);
@@ -259,7 +258,6 @@ namespace TileStories.Tests
             yield return Print("card-visit-rows");
         }
 
-        // U-CL K2: the card and Media heads before and after the merge into TsTopBar
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_OneHead_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
             [Values("before", "after")] string run)
@@ -291,7 +289,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL K5: the path's «…» pill under a page title and in the capsule, 4 looks (before / after sheets)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K5Path([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
             [Values("before", "after")] string run)
@@ -304,6 +301,26 @@ namespace TileStories.Tests
             {
                 yield return null;
                 yield return PathShots();
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C2Pages_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("before", "after")] string run)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            _folder = "U-CL/c2p2_" + run;
+            _suffix = "_" + look;
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                yield return Shots();
+                AppScreens.Router.Go(RouterRule.Explore, RouterRule.Closed, true);
+                yield return Frames(8);
+                yield return Print("e0-explore");
+                AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
+                yield return Frames(4);
             }
         }
     }

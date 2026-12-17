@@ -1,5 +1,6 @@
-// C2-3 (U-CL K9b): a kit part reads a theme token with no fallback of its own -- without it the part draws nothing and the look logs it
+// C2-3 (U-CL K9b): a kit part reads a theme token with no fallback of its own: without it the part draws nothing and the look logs it
 // once (ThemeResolver.Missing). So every token a part reads must be in every look the app can show: each style x mode of the shipped theme.
+// Unity-ahead rows (ThemeTableImport.AheadAt) are skipped where the Lab has none.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -11,13 +12,10 @@ namespace TileStories.Editor.Tests
     [Category("Services")]
     public class ThemeReadTests
     {
-        // The tokens kit parts read with no fallback (each round that drops a fallback adds its reads here)
         public static readonly string[] PartReads = GlowRule.Tokens
             .Concat(new[] { ChosenBlurRule.Alpha, ChosenBlurRule.Size, ChosenBlurRule.Down })
             .Concat(new[] { TsComet.WidthToken, "--ts-focus-gap", "--ts-focus-width", "--ts-radius-xl", SubRowArc.WidthToken, SubRowArc.FadeToken })
-            // the kit's own look numbers KitTheme reads (Part 2: the shared set, so in every look)
             .Concat(ThemeTableImport.K9bTokens)
-            // Media's page sizes and colours (U-CL A5: were MediaPageTokens.uss' --md-*)
             .Concat(ThemeTableImport.A5Tokens)
             .ToArray();
 
@@ -40,11 +38,8 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(missing, "a look lacks a token a part reads (the part would draw nothing):\n" + string.Join("\n", missing));
         }
 
-        // C2-1 / AT-43 parity: the glows the theme gives equal the C# table they replaced (HEAD 8b592a4 GlowRule: one look per style
-        // family x mode, no knob changed them), under every knob option laid on its own and the bright sun
         private static readonly Dictionary<string, float[]> OldGlowTable = new Dictionary<string, float[]>
         {
-            // RingW, RingA, HaloA, HaloBlur, HaloSpread, EdgePeak, EdgeMid, Burst, Rim (1/0), RimA, Drop1, Drop1A, Drop2, Drop2A
             ["glass/light"] = new[] { 2f, 1f, 0.42f, 12f, 2f, 0.72f, 0.24f, 1f, 0f, 0f, 0f, 0f, 0f, 0f },
             ["glass/dark"] = new[] { 1.5f, 0.78f, 0.22f, 10f, 0f, 0.40f, 0.12f, 0.55f, 0f, 0f, 0f, 0f, 0f, 0f },
             ["balloons/light"] = new[] { 2f, 1f, 0.40f, 11f, 1f, 0.66f, 0.22f, 1f, 1f, 1f, 5f, 0.70f, 11f, 0.38f },
@@ -69,14 +64,13 @@ namespace TileStories.Editor.Tests
                         var now = new[] { g.RingW, g.RingA, g.HaloA, g.HaloBlur, g.HaloSpread, g.EdgePeak, g.EdgeMid, g.Burst, g.Rim ? 1f : 0f, g.RimA, g.Drop1, g.Drop1A, g.Drop2, g.Drop2A };
                         looks++;
                         for (int i = 0; i < now.Length; i++)
-                            if (System.Math.Abs(now[i] - old[i]) > 1e-5f) diffs.Add(string.Join("+", pick) + "/" + mode.key + " " + GlowRule.Tokens[i] + " = " + now[i] + " (was " + old[i] + ")");
+                            if (System.Math.Abs(now[i] - old[i]) > 1e-5f && !ThemeTableImport.AheadAt("style:" + style.key + "/mode:" + mode.key, GlowRule.Tokens[i])) diffs.Add(string.Join("+", pick) + "/" + mode.key + " " + GlowRule.Tokens[i] + " = " + now[i] + " (was " + old[i] + ")");
                     }
                 }
             Assert.Greater(looks, 8, "precondition: the knob options were laid");
             Assert.IsEmpty(diffs, string.Join("\n", diffs));
         }
 
-        // KitTheme reads the framework theme's shared set alone: every K9b kit token is there, in px, a number or a duration
         [Test, Category("Core")]
         public void EveryKitThemeToken_IsInTheSharedSet()
         {

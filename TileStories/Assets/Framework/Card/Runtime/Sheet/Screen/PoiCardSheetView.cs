@@ -17,10 +17,9 @@ namespace TileStories.Card
         public VisualElement Layer { get; }
         public VisualElement Root { get; }
         public VisualElement Handle { get; }
-        public VisualElement TopShade { get; }
-        public VisualElement ChromeBand { get; }
-        public const string ChromeBandGlassClass = "poi-card__chrome-band--glass";
-        public FadePainter TopFade { get; } = new(new FadeOptions(null));
+        public TsPanelBar TopBand { get; }
+        public const string TopBandClass = "poi-card__band";
+        public float BandFoot => _solid + (_topBandGlass ? 0f : _barRamp);
         public const string TopBandGlassClass = "poi-card--band-glass";
         public const string CardColourToken = "--ts-glass-sheet";
         private bool _topBandGlass;
@@ -97,7 +96,7 @@ namespace TileStories.Card
             Root.EnableInClassList(OverWallClass, wall);
             Flow.Where.Icon = wall ? "toScreen" : "onWall";
             PlacePageRoom();
-            ChromeBand.style.visibility = on && !wall ? Visibility.Hidden : StyleKeyword.Null;
+            TopBand.style.visibility = on && !wall ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
             UpdateBarOverHero();
@@ -105,8 +104,7 @@ namespace TileStories.Card
 
         private void PlacePageRoom()
         {
-            float strip = TopShade.layout.height;
-            float head = float.IsNaN(strip) || strip <= 0f ? Stack.LandingInset : strip - _barUnder;
+            float head = _solid <= 0f ? Stack.LandingInset : _solid - _barUnder;
             bool wall = PageOverWall && PageShown;
             PageSlot.style.paddingTop = wall ? 0f : head;
             PageSlot.style.top = wall ? head : StyleKeyword.Null;
@@ -184,21 +182,6 @@ namespace TileStories.Card
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
             Root.Add(Handle);
-            TopShade = new VisualElement { name = "poi-card-top-shade", pickingMode = PickingMode.Ignore };
-            TopShade.AddToClassList("poi-card__top-shade");
-            TopShade.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
-            TopShade.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
-            TopShade.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
-            Root.Add(TopShade);
-            ChromeBand = new VisualElement { name = "poi-card-chrome-band", pickingMode = PickingMode.Ignore };
-            ChromeBand.AddToClassList("poi-card__chrome-band");
-            ChromeBand.AddManipulator(TopFade);
-            ChromeBand.RegisterCallback<GeometryChangedEvent>(_ =>
-            {
-                PlaceTopStrip();
-                RecomputeStops();
-            });
-            Root.Add(ChromeBand);
 
             _registry = registry;
             Stack = new BlockStackView(Root, Root, registry);
@@ -236,6 +219,17 @@ namespace TileStories.Card
             Root.Add(CloseButton);
 
             Flow = new CardFlowHeader(Root, CloseButton);
+            TopBand = Flow.Bar.BandIn(Root, TsPanelBar.Page);
+            TopBand.name = "poi-card-band";
+            TopBand.AddToClassList(TopBandClass);
+            TopBand.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
+            TopBand.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
+            TopBand.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
+            TopBand.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                PlaceTopStrip();
+                RecomputeStops();
+            });
 
             MenuButton = new Button(() => Overlay.OpenMenu()) { name = "poi-card-menu-button" };
             MenuButton.AddToClassList("poi-card__menu-button");
@@ -243,7 +237,7 @@ namespace TileStories.Card
             CardIconKeys.Set(menuIcon, CardIconKeys.Menu);
             MenuButton.Add(menuIcon);
             Root.Add(MenuButton);
-            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
+            foreach (var floating in new[] { TopBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
                 floating.BringToFront();
 
             Layer.Add(Root);
@@ -298,7 +292,7 @@ namespace TileStories.Card
             _halfMaxRatio = CardSheetOptions.HalfRatio(halfMaxRatio);
             _fullHeight = context.Settings?.container?.full_height ?? CardOptions.FullHeightTop;
             _topBandGlass = context.Settings?.container?.top_band == CardOptions.TopBandGlass;
-            ChromeBand.EnableInClassList(ChromeBandGlassClass, _topBandGlass);
+            TopBand.Surface = _topBandGlass ? TsPanelBar.Glass : TsPanelBar.Page;
             Root.EnableInClassList(TopBandGlassClass, _topBandGlass);
             PlaceTopStrip();
             NameClose(context.Strings);
@@ -655,7 +649,7 @@ namespace TileStories.Card
             var router = Path.Router;
             if (router == null || !IsOpen) return;
             if (Stop == SheetStopRule.Stop.Half) SetStop(SheetStopRule.Stop.Full);
-            PathList = PathListView.Open(Flow.Root, TopShade, router, Context?.Media) ?? PathList;
+            PathList = PathListView.Open(Flow.Root, TopBand, router, Context?.Media) ?? PathList;
         }
 
         public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) =>
@@ -699,7 +693,7 @@ namespace TileStories.Card
             Motion.SetStops(Box.OneStop ? new SheetStopRule.Stops(stops.Peek, stops.Full, stops.Full) : stops);
             float stackTop = float.IsNaN(Stack.Scroll.layout.yMin) ? 0f : Stack.Scroll.layout.yMin;
             float landing = Slots.TopView != null && !float.IsNaN(Slots.Top.layout.yMax) ? Slots.Top.layout.yMax - stackTop : peek;
-            if (!float.IsNaN(ChromeBand.layout.yMax)) landing = Mathf.Max(landing, ChromeBand.layout.yMax - stackTop);
+            if (_solid > 0f) landing = Mathf.Max(landing, BandFoot - stackTop);
             Stack.SetInsets(peek, landing);
             float hero = HeroWithPiece(HeroMost);
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
@@ -813,33 +807,21 @@ namespace TileStories.Card
             return foot;
         }
 
-        private float _barAlpha = 1f, _barUnder, _barRamp;
+        private float _barUnder, _barRamp, _solid;
 
         private void PlaceTopStrip()
         {
-            if (ThemeController.TryResolverFor(TopShade, out var theme))
+            if (ThemeController.TryResolverFor(TopBand, out var theme))
             {
-                if (!theme.TryNumber("--ts-topbar-alpha", out _barAlpha)) _barAlpha = 1f;
                 if (!theme.TryPixels("--ts-topbar-under", out _barUnder)) _barUnder = 0f;
                 if (!theme.TryPixels("--ts-topbar-fade", out _barRamp)) _barRamp = 0f;
             }
-            float height = TopBarRule.SolidTo(ButtonsFoot(), _barUnder);
+            float foot = ButtonsFoot();
+            float height = TopBarRule.SolidTo(foot, _barUnder);
             if (height <= 0f) return;
-            if (Mathf.Abs(TopShade.resolvedStyle.height - height) > 0.01f) TopShade.style.height = height;
-            if (!CardTokenColours.TryResolve(TopShade, CardColourToken, out Color card))
-            {
-                TopFade.Options = new FadeOptions(null);
-                return;
-            }
-            if (_topBandGlass)
-            {
-                ChromeBand.style.height = StyleKeyword.Null;
-                TopFade.Options = new FadeOptions(null);
-                return;
-            }
-            float band = height + _barRamp;
-            if (Mathf.Abs(ChromeBand.resolvedStyle.height - band) > 0.01f) ChromeBand.style.height = band;
-            TopFade.Options = new FadeOptions(TopBarRule.Page(card, _barAlpha, height, _barRamp));
+            _solid = height;
+            if (Mathf.Abs(TopBand.resolvedStyle.height - height) > 0.01f) TopBand.style.height = height;
+            TopBand.Foot = foot;
         }
 }
 }

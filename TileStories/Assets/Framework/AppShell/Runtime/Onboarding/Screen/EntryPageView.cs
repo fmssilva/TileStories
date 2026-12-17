@@ -8,15 +8,9 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The first pages' frame: the backdrop, the top strip, the middle and the foot.
-    // The first pages' frame (the Lab's gdPagePaint and fbPageHtml): the entry's backdrop, a top strip (the pages' dots, the language
-    // chip when the wall offers two or more languages), the middle (a figure, a title, lines: it scrolls when it must) and the foot
-    // (the buttons, at the thumb). Kinds: figure (Hello: a clear band of the picture above the figure) and words (the consent, the
-    // privacy sheet: the picture faint behind the words). A tablet in portrait keeps a reading column; a landscape screen puts the
-    // foot beside the middle (Entry.uss on the root's format classes). On the kit's page frame (TsScreen: paper form, the first
-    // pages' paper; the camera's panel the over form, no ground) with its picture backdrop (TsBackdrop) and its safe area, which pads
-    // the parts, never the backdrop; the middle is the kit's page scroller (TsScroll). The page's ground is there at once and takes every tap; its parts enter one after another, each with its own preset (PlayEntrance), at
-    // once under Calm and Reduce Motion.
+    // The first pages' frame (the Lab's gdPagePaint and fbPageHtml): the backdrop, the top strip (a bare kit top bar: dots, language chip),
+    // the middle (figure, title, lines; the kit's page scroller) and the foot (the buttons, at the thumb). Kinds: figure and words.
+    // On the kit's page frame (TsScreen) with its picture backdrop and safe area; the parts enter one after another (PlayEntrance).
     public class EntryPageView : TsScreen
     {
         public new const string Block = "entry-page";
@@ -31,6 +25,7 @@ namespace TileStories.AppShell
         private (int At, int Count) _progress;
 
         public VisualElement Top { get; }
+        public TsTopBar Strip { get; }
         public VisualElement DotsPill { get; }
         public TsDots Dots { get; }
         public VisualElement LangSlot { get; }
@@ -38,10 +33,8 @@ namespace TileStories.AppShell
         public VisualElement Body { get; }
         public TsScroll Mid { get; }
         public VisualElement Foot { get; }
-        // The parts' entrance is still playing (the last part not yet started)
         public bool Entering { get; private set; }
 
-        // kind: TsBackdrop.Figure, Words or Panel; picture: the wall's
         public EntryPageView(string kind, Texture2D picture) : base(kind == TsBackdrop.Panel ? OverForm : PaperForm)
         {
             AddToClassList(Block);
@@ -51,12 +44,17 @@ namespace TileStories.AppShell
             _safe = Safe;
             _safe.AddToClassList(Block + "__safe");
             Top = El(_safe, "__top");
-            DotsPill = El(Top, "__dots");
+            Strip = new TsTopBar(null, null, null) { name = "entry-page-strip" };
+            Strip.AddToClassList(Block + "__strip");
+            Strip.SetLook(false, false);
+            Strip.SetEnd(false, false);
+            Top.Add(Strip);
+            DotsPill = El(null, "__dots");
             DotsPill.Add(Dots = new TsDots(0, 0));
-            LangSlot = El(Top, "__lang");
+            Strip.Lead(DotsPill);
+            LangSlot = El(null, "__lang");
+            Strip.AddTrail(LangSlot);
             Body = El(_safe, "__body");
-            // - the middle's words sit centred while they fit and scroll when they do not: its content is at least the viewport's height
-            //   (never on the camera's panel: it is as tall as its content, and the floor would only ever grow it)
             Mid = new TsScroll { FillPage = kind != TsBackdrop.Panel, Centre = true };
             Mid.AddToClassList(Block + "__mid");
             Body.Add(Mid);
@@ -76,11 +74,10 @@ namespace TileStories.AppShell
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore };
             e.AddToClassList(Block + name);
-            parent.Add(e);
+            parent?.Add(e);
             return e;
         }
 
-        // A text of the page's own, with its class
         protected static TsText Text(VisualElement parent, string role, string name)
         {
             var t = new TsText("", role);
@@ -89,7 +86,6 @@ namespace TileStories.AppShell
             return t;
         }
 
-        // A button of the foot (or `parent`), its words and label filled with the page's words
         protected static TsButton Button(VisualElement parent, string kind, Action tap, string name)
         {
             var b = new TsButton("", kind, "m", tap) { Full = true };
@@ -98,14 +94,12 @@ namespace TileStories.AppShell
             return b;
         }
 
-        // Words and a screen reader's label on a button
         protected static void Say(TsButton button, string words)
         {
             button.Words = words;
             UIAccessibility.SetRoleAndLabel(button, "button", words);
         }
 
-        // The pages' progress: page `at` (from 0) of `count`; one page or none shows no dots
         public void SetProgress(int at, int count)
         {
             _progress = (at, count);
@@ -120,7 +114,6 @@ namespace TileStories.AppShell
             }
         }
 
-        // The language chip: the wall's languages (shown with two or more), the visitor's marked; pick: a segment tapped
         public void SetLanguages(IReadOnlyList<string> codes, string now, Action<string> pick)
         {
             _codes = codes ?? Array.Empty<string>();
@@ -156,15 +149,11 @@ namespace TileStories.AppShell
             Fill();
         }
 
-        // The page's words in the visitor's language (each page fills its own)
         protected virtual void Fill() { }
 
-        // A part of the entrance, in reading order, with its preset (EnterExitPresetRule's key); pieces: its pieces as they are when it
-        // plays, each entering with its own index (the side preset's alternate sides), all at the part's moment
         protected void EntrancePart(VisualElement part, string preset, Func<VisualElement, IEnumerable<VisualElement>> pieces = null) =>
             _parts.Add((part, preset, pieces));
 
-        // The parts come in one after another (the stagger token apart), each with its own preset; at once under Calm and Reduce
         public void PlayEntrance()
         {
             if (ThemeController.Motion != MotionLevel.Follow || _parts.Count == 0) return;
@@ -179,7 +168,6 @@ namespace TileStories.AppShell
                 {
                     if (pieces != null)
                     {
-                        // - the pieces take their from-state before the part shows, so nothing flashes at rest
                         int k = 0;
                         foreach (var piece in pieces(part).ToList()) UiMotion.Enter(piece, preset, k++);
                         part.RemoveFromClassList(WaitingClass);

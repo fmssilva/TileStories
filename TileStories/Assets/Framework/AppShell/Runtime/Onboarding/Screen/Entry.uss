@@ -72,6 +72,9 @@
     background-color: var(--ts-sheet-open);
 }
 .entry-page__dots--off { visibility: hidden; }
+/* the strip is the kit Top bar (AT-214): the dots pill as its lead, the language chip in its trail, no title, flush with the page's sides */
+.entry-page__strip { flex-grow: 1; padding: 0; }
+.entry-page__strip .ts-topbar__head { margin: 0; }
 /* the language chip: the App tab's Segmented as it is (EN-21); here only its segments' size (a finger's target each) */
 .entry-page__lang .ts-seg__item { flex-grow: 0; flex-basis: auto; min-width: var(--ts-touch-target); min-height: var(--ts-touch-target); }
 

@@ -27,8 +27,7 @@ namespace TileStories.DevTools
         public static VisualElement Full(Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             var screen = new TsScreen(TsScreen.PageForm) { name = "tpl-full", Backdrop = new TsBackdrop(TsBackdrop.Words, backdrop) };
-            var head = Head("The Ribeira Palace", false, true);
-            screen.PageHead.Add(ComponentGalleryC2Study.On(study) ? ComponentGalleryC2Study.Dress(head, study) : head);
+            Wear(screen, Head("The Ribeira Palace", false, true));
             var body = screen.PageBody;
             var col = new TsPanel("glass") { name = "tpl-full-panel" };
             col.Add(new TsText("About", "eyebrow"));
@@ -47,7 +46,7 @@ namespace TileStories.DevTools
             var screen = new TsScreen(TsScreen.PageForm) { name = "tpl-list" };
             var head = Head("Explore", false, false);
             head.Form = TsTopBar.Large;
-            screen.PageHead.Add(head);
+            Wear(screen, head);
             foreach (var (words, line) in new[] { ("The Ribeira Palace", "Royal home" + Dot + "1500-1755"), ("The Royal Opera", "Opened March 1755"), ("The square", "Today's Praça do Comércio"), ("The river front", "Ships and trade"), ("The earthquake", "1 November 1755") })
                 screen.PageBody.Add(new TsListRow(words, line) { Picture = backdrop, Trailing = new TsChevron(TsChevron.Right, TsChevron.Secondary) });
             return screen;
@@ -56,7 +55,7 @@ namespace TileStories.DevTools
         public static VisualElement Form(Texture2D backdrop)
         {
             var screen = new TsScreen(TsScreen.PaperForm) { name = "tpl-form" };
-            screen.PageHead.Add(Head("Your visit", false, false));
+            Wear(screen, Head("Your visit", false, false));
             var body = screen.PageBody;
             body.Add(new TsText("Who's exploring", "eyebrow"));
             body.Add(new TsSegmented(new[] { "Expert", "Fun" }, 0, "auto"));
@@ -75,7 +74,7 @@ namespace TileStories.DevTools
         {
             var stage = Stage(backdrop, "tpl-ar");
             var screen = new TsScreen(TsScreen.OverForm) { name = "tpl-ar-screen" };
-            screen.PageHead.Add(Head("The Ribeira Palace", false, true));
+            Wear(screen, Head("The Ribeira Palace", false, true));
             var dock = new TsSheet(true) { name = "tpl-ar-dock", Head = DockHead.FilterRow, BlockCm = _ => 6f };
             dock.FilterRow.Add(new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" });
             dock.Add(new TsListRow("Lights on at dusk", "0:20" + Dot + "loops") { Picture = backdrop });
@@ -83,6 +82,12 @@ namespace TileStories.DevTools
             stage.Add(screen);
             dock.Open("demo");
             return stage;
+        }
+
+        private static void Wear(TsScreen screen, TsTopBar bar)
+        {
+            screen.PageHead.Add(bar);
+            bar.Surface = TsPanelBar.Gradient;
         }
 
         private static TsTopBar Head(string title, bool back, bool down)

@@ -8,6 +8,8 @@
 .ts-topbar {
     flex-shrink: 0;
     padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
+    --topbar-line: var(--ts-topbar-line);
+    --topbar-title-medium: var(--ts-topbar-title-medium);
 }
 
 .ts-topbar__row {
@@ -44,6 +46,8 @@
 .ts-topbar__title--out { opacity: 0; }
 .ts-topbar__subtitle { margin: 0; padding: 0; }
 .ts-topbar__large { padding: 0; margin: 0; }
+/* Large: room under the subtitle for the foot line (AT-214 look B) */
+.ts-topbar--large { padding-bottom: var(--ts-space-2); }
 .ts-topbar__head--path-only > .ts-topbar__title { position: absolute; }
 /* In a panel (a sheet's or a panel's head): no inset of its own (the panel's), the heading over its line, both wrapping */
 .ts-topbar--in-panel { padding: 0; }
@@ -252,3 +256,12 @@
 }
 .ts-style-balloons .ts-illustration--camera-off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
 .ts-illustration--camera-off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); }
+
+/* ----- The Top bar's own surface marks (AT-214): the foot line (look B: Premium a straight line, TsTopBar paints it across; Playful the
+   open hand line) at the row's foot on its band, and the discs' glow (look A, the theme's --ts-topbar-glow-drop) ----- */
+.ts-topbar__line { position: absolute; left: 0; right: 0; height: var(--ts-topbar-line-width); }
+.ts-style-balloons .ts-topbar__line { height: var(--ts-space-2); }
+.ts-topbar__line-hand { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-style-balloons .ts-topbar__line-hand { --hand: "line"; --hand-ink: var(--ts-topbar-line); }
+.ts-topbar__glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "topbar-glow"; }
+.ts-topbar__band-in { position: absolute; left: 0; top: 0; right: 0; }

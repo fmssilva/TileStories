@@ -93,17 +93,10 @@
     --ts-hero-line-size: 15px;
     /* the gap under the hero's last row (the actions) and the foot of what the sheet shows: the words sit low, the picture clear */
     --ts-hero-words-inset: 4px;
-    /* the floating chrome (S4a review): the grab row, the slim bar's top and height, the strip's top (the bar's foot + a gap), the top
-       strip's height until the row is laid out (TopStripRule then takes it to 12 pt under the buttons' foot, LY2-38) */
+    /* the floating chrome (S4a review): the slim bar's top and the strip's top (the bar's foot + a gap); the top band's reach is the kit
+       Top bar's own (PoiCardSheetView.TopBand) */
     --ts-bar-top: 2px;
     --ts-nav-float-top: 54px;
-    --ts-top-shade-height: 150px;
-    /* the chrome band after the hero (PoiCard.uss): the grab row and the bar row (--ts-bar-top + --ts-bar-height) and a little under them,
-       down to where a Top bar / strip floats (--ts-nav-float-top) */
-    --ts-chrome-band-height: 54px;
-    /* the FADE band (Top Band = Fade: the page's cut, LY2-32): its height until the row is laid out (TopStripRule then takes it to the
-       strip's foot + the cut's 22 pt ramp) */
-    --ts-top-fade-height: 76px;
     /* OPEN sections (_3.3 P3, v6's Sections): the side gutter (and minus it: a picture's bleed to the screen's edges), the section's top over its
        eyebrow (the first's a little less), its foot, the space over a block after the first, the eyebrow and its 28 x 3 rule,
        the start's tiles (24 with 1 pt joints, top corners 24) and wave, the gap a drawn start keeps under a divider, the ornament's tile and lines */

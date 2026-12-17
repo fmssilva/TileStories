@@ -136,6 +136,12 @@ namespace TileStories.Editor.Tests
             {
                 ["CornerReach"] = "shape: how far along the path a corner's turn is measured (the pen's own geometry)",
                 ["SeamLift"] = "shape: how far the seam's overrun lifts off the line, in line widths",
+                ["EndShare"] = "shape: how much of the open line's length its ends taper over (the pen's own geometry, AT-214)",
+                ["EndThin"] = "shape: the open line's width at its very ends, a share of its pressed width (AT-214)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TopBarRule.cs"] = new()
+            {
+                ["LineIn"] = "shape: the share of the foot line's width it takes to reach full ink from each side (AT-214 B)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveStateRule.cs"] = new()
             {
@@ -323,7 +329,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (2, "A14"),
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs"] = (1, "A14"),
                 ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs"] = (1, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs"] = (1, "A4"),
@@ -394,7 +399,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (2, "A6"),
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (2, "A14"),
                 ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (2, "A4"),
+                ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, "A4"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (3, "A4"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },

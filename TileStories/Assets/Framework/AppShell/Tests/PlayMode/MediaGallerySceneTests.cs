@@ -17,13 +17,9 @@ using GridLayout = TileStories.Media.GridLayout;
 
 namespace TileStories.Tests
 {
-    // Media's gallery page in the card on the REAL LivingRoom painting (U-MD4b part 1, md-01 / md-22; its implicit set, dated in step 0):
-    // a real tap on the card bar's Media opens the gallery over the blocks (MD-326 CardBar, All; the card's head and bar stay); the
-    // Field-button opens the one panel (MD-481); a kind filters the grid and the Field's words; a period filters and moves the wall's
-    // clock (TimeState, MD-51/75); a tile opens its item with the filtered list (GalleryTile) and Back returns to the gallery with its
-    // filter; another bar group closes the gallery. The open panel is the App tab's solid panel round the line and the filters, the line
-    // bare when closed (MD-686); the rail keeps the kit's kinds order, never the set's (MD-683: the painting's set with md-22's 3D, 360
-    // and animation added in memory). The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b, x2).
+    // Media's gallery page in the card on the REAL LivingRoom painting (U-MD4b, md-01 / md-22): a real tap on the card bar's Media opens it,
+    // the Field opens the one panel, a kind or a period filters, a tile opens its item and Back returns with the filter; the rail keeps
+    // the kit's kinds order. The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b).
     [Category("AppShell")]
     [Category("Media")]
     public class MediaGallerySceneTests : SearchSceneFixture
@@ -65,7 +61,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
-        // The bar's Media item, tapped for real
         private IEnumerator TapBarMedia()
         {
             var bar = Card.Sheet.Slots.Bar;
@@ -84,8 +79,6 @@ namespace TileStories.Tests
             yield return CardTestInput.EffectsDone();
         }
 
-        // md-22's kinds on the painting: an animation, a 3D and a 360 put first in its set (in memory; Restore puts the wall's back);
-        // `onWall` of its records (every other one, md-02's 6) given a place on the wall, as copies
         private IEnumerator WithTheMockupKinds(int onWall = 0)
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -133,7 +126,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Card.Sheet.PageShown, "in the card's page slot");
         }
 
-        // md-22 (AT-104): the gallery covers the hero, so the card's head sits on the page, never «over a picture»
         [UnityTest]
         public IEnumerator TheGalleryPage_PutsTheCardsHead_OnThePageSurface()
         {
@@ -174,9 +166,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Card.Sheet.PageShown, "the page slot empties");
         }
 
-        // MD-677: the gallery opened from the card's bar or See all is the card's own page -- no line on the router's path, the card's head
-        // keeps its down (no back), an item opened from a tile returns to the gallery on the card's address, and the card's down closes it.
-        // DC-190/192: the page over the blocks puts no Azu in the hidden stack, so the bar's Guide still wears his face (not the out mark)
         [UnityTest]
         public IEnumerator TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu()
         {
@@ -197,7 +186,7 @@ namespace TileStories.Tests
             var strip = Card.Sheet.PageStrip;
             Assert.AreEqual(DisplayStyle.Flex, strip.resolvedStyle.display, "the card's compact strip shows over the page (MD-677, md-01)");
             Assert.Greater(strip.worldBound.height, 0f);
-            Assert.AreEqual(Card.Sheet.TopShade.worldBound.yMax - CardTestInput.TokenPx("--ts-topbar-under"), strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
+            Assert.AreEqual(Card.Sheet.TopBand.worldBound.yMax - CardTestInput.TokenPx("--ts-topbar-under"), strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
             Assert.AreEqual(Card.Sheet.Root.worldBound.yMin, Card.Sheet.PageSlot.worldBound.yMin, 1f, "the page's paper from the card's top: nothing behind the card under the head's fade");
             var presence = MainScreenHost.Current.Presence;
             Assert.AreNotEqual(MascotPlace.Out, presence.Place, "Azu is not out over the gallery");
@@ -218,8 +207,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Card.Sheet.PageShown, "the page slot empties");
         }
 
-        // MD-130/323/450 (GalleryCollapseRule): a scroll down pins the top line flush at the page's top; its Field opens the panel Over
-        // the page with the veil; the veil closes it to Collapsed; the top again = the line back in the page's flow
         [UnityTest]
         public IEnumerator Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens()
         {
@@ -245,9 +232,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display);
         }
 
-        // MD-133/323/338 (GridDensityRule): two fingers apart = fewer columns, together = more; the density dots show while they move and
-        // DensityShownMs after; the columns stay for the session (ColumnsPinned); MarkOnly from 4. The steps of TwoFingerPinch (Begin /
-        // Spread / End) are its fingers' (two-finger input is not simulated here)
         [UnityTest]
         public IEnumerator Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned()
         {
@@ -279,9 +263,6 @@ namespace TileStories.Tests
             Media.State.ColumnsPinned = false;
         }
 
-        // The tiles' previews (step 5, MD-698): every video tile loops through a muted owner leased from the gallery's preview pool while
-        // it is in view (at most VideoPreviewPool.Cap at once), never the card's one player; off screen = paused and its owner given back;
-        // Reduce Motion = all still
         [UnityTest]
         public IEnumerator Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill()
         {
@@ -315,8 +296,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, pool.Leased, "...and no owner leased");
         }
 
-        // 1.2.12 Gallery looks (step 7): Periods look Header (default, md-22) = each era key over its own points, the keys spanning the
-        // points' row; Tabs = plain tabs; Titled sections (MD-682) = the titles Kind / When / Order only, the order one button in the foot
         [UnityTest]
         public IEnumerator Looks_HeaderSpansTheEraKeys_TabsAndTitledSections()
         {
@@ -399,8 +378,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(line.worldBound.center.y, m.Q(className: SubRowView.Block + "__dot").worldBound.center.y, 1.5f, m.name + " sits on the track");
         }
 
-        // MD-683: the rail = All, then the kinds present in the kit's kinds order (md-22: 3D, 360, Animations, Then & now, Photos, Videos,
-        // Audio), never the order the set holds them in
         [UnityTest]
         public IEnumerator TheRail_FollowsTheKitsKindsOrder_NotTheSets()
         {
@@ -415,8 +392,6 @@ namespace TileStories.Tests
             Assert.AreEqual(MediaRecordKinds.Model, Page.Filters.KindKeys[1], "3D first");
         }
 
-        // MD-686 (md-22): open = ONE panel, the App tab's solid panel, round the top line and the filters, the When block raised inside it
-        // (the Sub-row's well); closed = the line bare in the page (MD-480), no panel; Over (pinned) = the same panel
         [UnityTest]
         public IEnumerator TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare()
         {
@@ -455,7 +430,6 @@ namespace TileStories.Tests
             Assert.AreSame(Page.Panel, Page.Line.parent);
         }
 
-        // MD-282 (md-01): the audio record = one wide row; its kind line over its one-line title, both inside the row
         [UnityTest]
         public IEnumerator TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow()
         {
@@ -508,11 +482,9 @@ namespace TileStories.Tests
             Assert.AreEqual(Media.Set.Items.Count, Page.Tiles.Count);
         }
 
-        // ----- part 2: the World place (md-02, md-10, md-28) -----
 
         private MediaGalleryMount Mount => MediaGalleryMount.Current;
 
-        // The gallery opened from the bar, then the card's disc: the same page in the dock over the wall
         private IEnumerator OpenInDock(bool open = true)
         {
             if (open) yield return OpenGallery();
@@ -529,7 +501,6 @@ namespace TileStories.Tests
             + " field " + Page.Field.worldBound + " '" + Page.Field.Lead + Page.Field.Rest + "' slot " + Card.Sheet.PageSlot.worldBound + " bar " + Card.Sheet.Slots.Bar.Drawing.worldBound
             + " tiles " + string.Join(" ", Page.Tiles.Take(8).Select(t => t.TileShape + ":" + t.Root.worldBound + (t.WallDot.resolvedStyle.display == DisplayStyle.Flex ? "*" : "")));
 
-        // A finger on the dock's handle, moved by hand to `pt` and held there (still down): the dock's height is the finger's
         private IEnumerator HandleTo(float pt)
         {
             var dock = Mount.Dock;
@@ -554,9 +525,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.6f);
         }
 
-        // MD-226/402 (U-MD4b part 2): the card's disc puts the SAME page in the dock over the wall -- the card's head and bar stay, the
-        // ground between clear, the line on the dock's head row, the Field's "all time . (dot) N" (MD-388), gold dots on the tiles with a
-        // place on the wall (MD-640; none on the screen), no overline -- and back; the place is remembered for the next opening (place.last)
         [UnityTest]
         public IEnumerator TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack()
         {
@@ -606,9 +574,6 @@ namespace TileStories.Tests
             yield return Tap(Card.Sheet.Flow.Where);
         }
 
-        // MD-248/268/451 (GridScaleRule), measured by a real finger on the handle: 440 = 3 columns with the big tile 2 x 2 (md-02), 300 =
-        // 4 (ly_dock_300) with the row cut by the foot fading, 260 = layout C (md-28: 74 pt tiles, the strip's words and one filter button)
-        // and released there the dock draws down to that one row (MD-700); sideways = layout C
         [UnityTest]
         public IEnumerator TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways()
         {
@@ -669,7 +634,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Layout C's one button: the dock rises to its half with the panel open; a period there filters and moves the wall's clock (MD-51)
         [UnityTest]
         public IEnumerator TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock()
         {
@@ -695,7 +659,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(Media.State.Filter.Period, "and filters");
         }
 
-        // MD-280: after a pinch the dock's height no longer changes the columns; low (< 280) is still layout C
         [UnityTest]
         public IEnumerator APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip()
         {
@@ -727,7 +690,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL A5 (defect 2): where the now line sits against the now lane's box (pt on the screen) and the scroll's numbers
         private string NowLineMeasure()
         {
             var tl = Page.Timeline.Timeline;
@@ -741,14 +703,12 @@ namespace TileStories.Tests
                 Page.Scroll.contentContainer.layout.height, tl.resolvedStyle.paddingBottom);
         }
 
-        // The dock held at `pt` for a print (the rest's own height comes from a release; a print holds it where md-02/md-28 stand)
         private IEnumerator HoldAt(float pt)
         {
             Mount.Dock.Motion.ApplyHeight(pt);
             yield return CardTestInput.Settle(0.6f);
         }
 
-        // md-02 (440), md-10 (the head), the 300 dock (4 columns), md-28 (260 and sideways) in the four looks; Timeline in the dock
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Dock([Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -792,8 +752,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // U-CL K5: the gallery's marks in the dock over the wall, 4 looks: the tiles' gold dots (300), layout C's strip head with its dot
-        // (260), the pinch's density dots (3 columns)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K5([Values("before", "after")] string run, [Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -814,8 +772,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-MD4c M19 (a study, deleted after the pick): the whole set grouped by the wall's periods, 1755 chosen, Premium light; each
-        // option at the top and scrolled into its sections (MediaPeriodGridStudy, Dev)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_M19Study([Values("A", "B", "C")] string option)
         {
@@ -844,8 +800,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-MD4c in the four looks: the grid's previews a second apart (M10), the dock at 300 with its cut row fading and released low
-        // where its one row fits (M16); Premium light also the rail with 1755 chosen on the screen, in the dock and on the Timeline (M2)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Round4c([Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -918,7 +872,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The card's own Media section start (the tile row the gallery's strip copies, MD-677): the reference print before the strip
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_CardsMediaSectionStart()
         {
@@ -934,9 +887,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL A5: every gallery page state in one look (run = before | after | a pick's name): md-01 grid, md-22 open + a period + its
-        // moment, md-11 Timeline, the bar pinned on scroll, Over with its veil, the pinch's dots; the dock at 440 / 300 / 260 (md-02/10/28),
-        // the low dock with a filter (MD-702) and the Timeline in the dock
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Gallery([Values("before", "after", "p3a")] string run, [Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -965,7 +915,6 @@ namespace TileStories.Tests
                 yield return CardTestInput.Settle(0.8f);
                 yield return Print("04_timeline_" + look, folder);
                 Debug.Log("[U-CL A5] now line " + look + ": " + NowLineMeasure());
-                // - Coming soon (the Timeline with no lanes: a kind with fewer than GalleryFilterRule.TimelineMin dated media), forced
                 string soonKind = null;
                 foreach (string kind in Page.Filters.KindKeys.Where(k => k != "").ToList())
                 {
@@ -1002,7 +951,6 @@ namespace TileStories.Tests
                     yield return HoldAt(pt);
                     yield return Print("08_dock_" + pt + "_" + look, folder);
                 }
-                // - the low stop as a visitor leaves it (a real finger to 260, lifted: the dock draws down to its one row, MD-700)
                 yield return HandleTo(260f);
                 yield return Lift();
                 yield return CardTestInput.Settle(0.8f);
@@ -1020,7 +968,6 @@ namespace TileStories.Tests
             }
         }
 
-        // md-22 in the four looks: the panel open over the painting with md-22's kinds (filters_md22_<look>), and the quake's moment open
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Filters([Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -1045,7 +992,6 @@ namespace TileStories.Tests
             }
         }
 
-        // md-01 in the four looks, then md-22 (the panel open) and the Field's states
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Gallery()
         {

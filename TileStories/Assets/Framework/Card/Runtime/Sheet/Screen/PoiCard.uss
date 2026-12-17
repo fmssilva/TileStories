@@ -77,13 +77,9 @@
     position: absolute;
 }
 
-/* The top bar's solid reach (AT-65, TopBarRule.SolidTo): sized by PoiCardSheetView, no paint (over the picture the bar has no band) */
-.poi-card__top-shade {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: var(--ts-top-shade-height);
+/* The card's top band (AT-65/214): the kit Top bar's own surface behind the card's head row (TsTopBar.BandIn: Page, the card's colour
+   solid to the buttons' foot then the ramp; Glass when the wall's Top Band says so), edge to edge from the sheet's top. Gone over the picture */
+.poi-card__band {
     border-top-left-radius: var(--ts-radius-l);
     border-top-right-radius: var(--ts-radius-l);
     opacity: 1;
@@ -91,41 +87,8 @@
     transition-duration: var(--ts-duration);
 }
 
-.poi-card--band-glass .poi-card__top-shade {
-    opacity: 0;
-}
-
-.poi-card--band-glass.poi-card--bars-on-hero .poi-card__top-shade {
-    opacity: 1;
-}
-
-/* The chrome band (_3.3 S4 third round, v6): what the whole chrome row -- the grab row, the X, the title, settings -- sits on wherever the
-   bars are not on the hero's picture (Peek over the camera, a plate header, the blocks scrolling under); the card's Top Band picks it
-   (PoiCardSheetView). FADE, the default: the top bar's Page surface (AT-65, TopBarRule.Page, PoiCardSheetView.TopFade) -- the card's
-   colour at --ts-topbar-alpha to 6 pt under the buttons, then 22 pt to nothing (x 0.55 at 35 %). Gone over the picture */
-.poi-card__chrome-band {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: var(--ts-top-fade-height);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    opacity: 1;
-    transition-property: opacity;
-    transition-duration: var(--ts-duration);
-}
-
-/* GLASS (Top Band = Glass): a dense glass band as tall as the row, a hairline at its foot */
-.poi-card__chrome-band--glass {
-    height: var(--ts-chrome-band-height);
-    background-color: var(--ts-chrome-band);
-    border-bottom-width: var(--ts-line-width);
-    border-color: var(--ts-hair);
-}
-
-.poi-card--bars-on-hero .poi-card__chrome-band,
-.poi-card--head-on-picture .poi-card__chrome-band {
+.poi-card--bars-on-hero .poi-card__band,
+.poi-card--head-on-picture .poi-card__band {
     opacity: 0;
 }
 

@@ -8,7 +8,7 @@ namespace TileStories.Services
 {
     // The Panel bar (1.2.4, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
     // base bar): Gradient (FadePainter: top 90 % solid to the row's foot then clear, bottom clear -> 90 %), Opaque, Glass, Page and Over
-    // a picture (TopBarRule) or Auto (over a picture while one reaches under it); a head slot is the icon button's head context (D-7).
+    // a picture (TopBarRule) or Auto (over a picture while one reaches under it); Foot = the row's foot of a bar laid beside it (the card).
     [UxmlElement]
     public partial class TsPanelBar : VisualElement
     {
@@ -30,7 +30,7 @@ namespace TileStories.Services
         private float _fadeFrom;
         private Color _sheet, _dark;
         private float _alpha = 1f, _ramp, _under, _veil;
-        private float _pictureReach = float.NaN, _statusBar;
+        private float _pictureReach = float.NaN, _statusBar, _foot = float.NaN;
 
         public TsPanelBar() : this(null, Gradient, Top) { }
 
@@ -77,6 +77,10 @@ namespace TileStories.Services
 
         public float PictureReach { get => _pictureReach; set { _pictureReach = value; Show(); } }
 
+        public FadeOptions Fade => _painter.Options;
+
+        public float Foot { get => _foot; set { if (_foot.Equals(value)) return; _foot = value; Paint(); } }
+
         public float StatusBar { get => _statusBar; set { _statusBar = Mathf.Max(0f, value); Paint(); } }
 
         private void Paint()
@@ -84,7 +88,7 @@ namespace TileStories.Services
             string shown = Shown;
             if (_side == Top && (shown == Page || shown == OverMedia))
             {
-                float solid = TopBarRule.SolidTo(Mathf.Max(1f, layout.height), _under);
+                float solid = TopBarRule.SolidTo(Mathf.Max(1f, float.IsNaN(_foot) ? layout.height : _foot), _under);
                 float reach = shown == Page ? solid + _ramp : _statusBar;
                 if (Mathf.Abs(_fade.resolvedStyle.height - reach) > 0.01f) _fade.style.height = reach;
                 _painter.Options = new FadeOptions(shown == Page ? TopBarRule.Page(_sheet, _alpha, solid, _ramp) : TopBarRule.Veil(_dark, _veil, _statusBar));
@@ -105,6 +109,7 @@ namespace TileStories.Services
 
         private float RowFoot()
         {
+            if (!float.IsNaN(_foot)) return _foot;
             foreach (var child in Children())
                 if (child != _fade && child is not TsRoughFrame && child.resolvedStyle.display != DisplayStyle.None) return child.layout.yMax;
             return 0f;

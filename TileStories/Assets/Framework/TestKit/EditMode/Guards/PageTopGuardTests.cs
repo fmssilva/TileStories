@@ -1,6 +1,6 @@
 // G-T (U-CL C2, AT-204): a page's top is the one kit top bar's (TsTopBar on its Panel bar: the 0 to 90 % gradient, TopBarRule's stops).
 // No other code draws top stops or builds a top Panel bar, no domain sheet paints or sizes its own top shade, band or fade, nor defines
-// its height token; today's are a shrink-only allowance per file, each with the round that moves its page onto the kit top bar.
+// its height token. No allowance is left (U-CL C2 phase 2: every page wears the kit top bar, AT-214).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,7 +12,6 @@ namespace TileStories.Editor.Tests
     [Category("TestKit")]
     public class PageTopGuardTests
     {
-        private const string C2 = "U-CL C2 phase 2 (every page wears the kit top bar)";
         private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" };
         private static readonly string[] Skipped = { "/Tests/", "/TestKit/", "/Generated", "/Dev/", "/DevTools/", "/Editor/" };
         private static readonly string[] Owners =
@@ -31,14 +30,7 @@ namespace TileStories.Editor.Tests
         private static readonly Regex BandToken = new(@"^--[a-z0-9-]*(top-(fade|shade|band)|chrome-band|topbar|top-bar)[a-z0-9-]*$");
         private static readonly Regex Zero = new(@"^0(px)?$");
 
-        public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
-        {
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (1, C2 + ": the card's own top fade (TopFade, TopBarRule.Page)"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (3, C2 + ": the card's top shade and chrome band"),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (3, C2 + ": the card's top shade, chrome band and fade heights"),
-            ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, C2 + ": the item page's head on its own Auto Panel bar"),
-            ["Assets/Framework/Services/Runtime/Ui/Screens/PageView.cs"] = (1, C2 + ": the sheet page's Opaque head"),
-        };
+        public static readonly Dictionary<string, (int count, string owner)> Allowed = new();
 
         private static bool Paints(Dictionary<string, string> props) => props.Any(p =>
             (p.Key == "background-color" && !p.Value.Contains("--ts-clear")) || p.Key == "background-image" || p.Key == "height"
@@ -80,17 +72,20 @@ namespace TileStories.Editor.Tests
             Roots.SelectMany(r => Directory.GetFiles(r, pattern, SearchOption.AllDirectories)).Select(f => f.Replace('\\', '/'))
                 .Where(f => !Skipped.Any(f.Contains));
 
-        private static Dictionary<string, int> Today()
+        private static Dictionary<string, int> Today(out int read)
         {
             var counts = new Dictionary<string, int>();
+            read = 0;
             foreach (string f in Files("*.uss").Where(f => !f.Contains("/Services/Runtime/Ui/")))
             {
                 int n = SheetFindings(f, File.ReadAllText(f)).Count;
+                read++;
                 if (n > 0) counts[f] = n;
             }
             foreach (string f in Files("*.cs"))
             {
                 int n = CodeFindings(f, File.ReadAllText(f)).Count;
+                read++;
                 if (n > 0) counts[f] = n;
             }
             return counts;
@@ -99,8 +94,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void OnlyTheTopBar_PaintsAPageTop_BeyondItsAllowance()
         {
-            var counts = Today();
-            Assert.Greater(counts.Count, 0, "precondition: today's own page tops were read");
+            var counts = Today(out int read);
+            Assert.Greater(read, 100, "precondition: the domains' sheets and sources were read");
             var over = counts.Where(c => c.Value > (Allowed.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => c.Key + " (" + c.Value + ")").ToList();
             var lower = Allowed.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
                 .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();

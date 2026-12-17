@@ -123,7 +123,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_A5Demo([Values("before", "after", "p3a")] string run)
+        public IEnumerator Prints_A5Demo([Values("before", "after", "p3a", "c2_before", "c2_after")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "demo_" + run);
@@ -154,22 +154,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(write, "precondition: the theme sheet's writer");
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             Debug.Log("[U-CL A5] options: " + _harness.Study.Done);
-        }
-
-        [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_C2Options()
-        {
-            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c2", "opt");
-            var plan = ComponentGalleryC2Study.Plan();
-            Assert.AreEqual(3 + 5 * 3 + 1, plan.Count, "precondition: today and f26 a-e on item, full and settings, f26 r on item");
-            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
-                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
-            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
-            for (int i = 0; i < 2 * plan.Count(p => p.page == "settings"); i++)
-                LogAssert.Expect(LogType.Exception, new System.Text.RegularExpressions.Regex("exceeds the limit of 65535"));
-            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
-            Debug.Log("[U-CL C2] options: " + _harness.Study.Done);
-            Assert.AreEqual(plan.Count * 4, _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in the four looks");
         }
 
         [UnityTest, Explicit("prints")]

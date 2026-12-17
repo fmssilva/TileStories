@@ -173,7 +173,6 @@ namespace TileStories.DevTools
         {
             var (stage, screen) = Stage(backdrop, "demo-settings", study);
             screen.PageHead.Add(TopBar("Settings", true, false, study));
-            if (ComponentGalleryC2Study.On(study)) ComponentGalleryC2Study.Under(screen, stage);
             var panel = new TsPanel("glass") { name = "demo-settings-panel" };
             panel.AddToClassList(Block + "__panel");
             panel.Add(new TsText("Look", "eyebrow"));
@@ -224,9 +223,9 @@ namespace TileStories.DevTools
             bar.SetTitle(title);
             bar.SetEnd(back, down);
             bar.SetDiscs("m");
-            if (ComponentGalleryC2Study.On(study)) return ComponentGalleryC2Study.Dress(bar, study, subtitle);
-            bar.OverMedia = study == null || !study.Plain;
-            return bar;
+            if (subtitle != "") bar.Subtitle = subtitle;
+            bar.Surface = TsPanelBar.Gradient;
+            return bar.Band;
         }
 
         private static readonly (string words, string icon, string family)[] Groups =

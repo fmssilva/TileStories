@@ -246,7 +246,7 @@ namespace TileStories.Editor
             "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
         };
 
-        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-glow", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium" }
+        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-glow-drop", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium", "--ts-c3-ring" }
             .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
@@ -301,24 +301,43 @@ namespace TileStories.Editor
             }
         }
 
+        private const string C1Pen = "AT-210 (U-CL C1): Playful's pen and its numbers", C1Glass = "AT-211/213 (U-CL C1): Playful's glass by context";
+        private static readonly string[] Pen = { "--ts-hand-amp", "--ts-hand-corner-thin", "--ts-hand-hi", "--ts-hand-ink-share", "--ts-hand-lo", "--ts-hand-seam", "--ts-hand-swell" };
+
+        public static readonly (string place, string[] tokens, string reason)[] UnityAheadAt =
+        {
+            ("style:balloons/mode:light", Pen, C1Pen),
+            ("style:balloons/mode:dark", Pen, C1Pen),
+            ("style:balloons/mode:light", new[] { "--ts-glass-firm", "--ts-navbar-glass", "--ts-panel", "--ts-app-glass", "--ts-glass-over", "--ts-glass-read",
+                "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a" }, C1Glass),
+            ("style:balloons/mode:dark", new[] { "--ts-glass-firm", "--ts-navbar-glass", "--ts-panel", "--ts-app-glass", "--ts-glass-over", "--ts-glass-read",
+                "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a", "--ts-tonal", "--ts-action-button", "--ts-chip-face" }, C1Glass),
+            ("style:balloons/mode:dark", new[] { "--ts-icon-stroke-scale", "--ts-chevron-stroke-bold" }, "AT-212 (U-CL C1): Playful dark's strokes one lighter step"),
+        };
+
+        public static bool AheadAt(string place, string token) => UnityAheadAt.Any(a => a.place == place && Array.IndexOf(a.tokens, token) >= 0);
+
+        public static bool AheadIn(string selector, string token) => UnityAheadAt.Any(a => Array.IndexOf(a.tokens, token) >= 0
+            && selector.Contains(".ts-" + a.place.Substring(0, a.place.IndexOf('/')).Replace(':', '-')) && selector.Contains(".ts-" + a.place.Substring(a.place.IndexOf('/') + 1).Replace(':', '-')));
+
         public static List<AheadRow> AheadRows(IEnumerable<(string place, ThemeTokenSet set)> sets)
         {
             var adds = new HashSet<string>(UnityAdds.Select(a => a.token));
-            bool Ahead(string name) => UnityAhead.Contains(name) && !adds.Contains(name);
+            bool Ahead(string place, string name) => (UnityAhead.Contains(name) || AheadAt(place, name)) && !adds.Contains(name);
             var rows = new List<AheadRow>();
             foreach (var (place, s) in sets)
             {
                 if (s == null) continue;
-                rows.AddRange(s.colours.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.colours), t.name, t)));
-                rows.AddRange(s.lengths.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.lengths), t.name, t)));
-                rows.AddRange(s.numbers.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.numbers), t.name, t)));
-                rows.AddRange(s.durations.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.durations), t.name, t)));
-                rows.AddRange(s.easings.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.easings), t.name, t)));
-                rows.AddRange(s.fontStyles.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.fontStyles), t.name, t)));
-                rows.AddRange(s.tints.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.tints), t.name, t)));
-                rows.AddRange(s.shadows.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.shadows), t.name, t)));
-                rows.AddRange(s.fadeStops.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.fadeStops), t.name, t)));
-                rows.AddRange(s.gradients.Where(t => Ahead(t.name)).Select(t => new AheadRow(place, nameof(s.gradients), t.name, t)));
+                rows.AddRange(s.colours.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.colours), t.name, t)));
+                rows.AddRange(s.lengths.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.lengths), t.name, t)));
+                rows.AddRange(s.numbers.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.numbers), t.name, t)));
+                rows.AddRange(s.durations.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.durations), t.name, t)));
+                rows.AddRange(s.easings.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.easings), t.name, t)));
+                rows.AddRange(s.fontStyles.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.fontStyles), t.name, t)));
+                rows.AddRange(s.tints.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.tints), t.name, t)));
+                rows.AddRange(s.shadows.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.shadows), t.name, t)));
+                rows.AddRange(s.fadeStops.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.fadeStops), t.name, t)));
+                rows.AddRange(s.gradients.Where(t => Ahead(place, t.name)).Select(t => new AheadRow(place, nameof(s.gradients), t.name, t)));
             }
             return rows;
         }

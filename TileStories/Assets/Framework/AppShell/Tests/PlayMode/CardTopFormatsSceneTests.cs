@@ -1,7 +1,6 @@
-// U-DC22 on the real LivingRoom scene: the card's top strip (LY2-38: one strip, the card's colour 100 % at the top -> 0 % 12 pt under the
-// buttons, Half and Full), the hero's words (LY2-14, LY2-30) and the domain's formats (phone/tablet x portrait/landscape: the main
-// guide panel clear of the bar and the card, the guide's Mini clear of the block it reads, the chosen place at Half). Prints:
-// TestEvidence/U-DC22/<state>_<format>_<style>_<mode>.png.
+// U-DC22 on the real LivingRoom scene: the card's top band (the kit top bar's band, the card's colour fading under the buttons),
+// the hero's words and the domain's formats (phone/tablet x portrait/landscape, guide panel and Mini clear, the chosen place at Half).
+// Prints: TestEvidence/U-DC22/<state>_<format>_<style>_<mode>.png.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -67,7 +66,6 @@ namespace TileStories.Tests
             return style + "_" + mode;
         }
 
-        // Azu's jump (DC-191/192: its comet, Playful's motion lines and dust) is a 0.6 s move; a print waits for him to land
         private static IEnumerator Print(string name)
         {
             for (int i = 0; i < 120 && Main?.Presence?.Jump != null && Main.Presence.Jump.Playing; i++) yield return null;
@@ -92,7 +90,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
         }
 
-        // The Full card (the sheet's own rise: the head's one disc goes to the wall, MD-284)
         private IEnumerator Full()
         {
             yield return Open();
@@ -104,7 +101,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The lowest point of the top row (X · the head: disc, Down), in the sheet's space
         private float ButtonsFoot()
         {
             float foot = Sheet.CloseButton.layout.yMax;
@@ -114,7 +110,6 @@ namespace TileStories.Tests
             return foot;
         }
 
-        // A page button of the stack (a card action below the hero) brought under the top row's middle
         private IEnumerator PageButtonUnderTheRow()
         {
             float rowMid = Sheet.CloseButton.worldBound.center.y;
@@ -133,27 +128,24 @@ namespace TileStories.Tests
         private void LogTop(string tag)
         {
             Debug.Log("[U-DC22] " + tag + ": close " + Sheet.CloseButton.worldBound + " head " + Sheet.Flow.Root.worldBound + " down "
-                + Sheet.Flow.Down.worldBound + " foot " + ButtonsFoot() + " strip " + Sheet.TopShade.worldBound + " band " + Sheet.ChromeBand.worldBound
+                + Sheet.Flow.Down.worldBound + " foot " + ButtonsFoot() + " strip " + Sheet.TopBand.worldBound + " band " + Sheet.TopBand.worldBound
                 + " sheet " + Sheet.Root.worldBound + " scroll " + Sheet.Stack.Scroll.contentViewport.worldBound);
         }
 
-        // ---- behaviour ----
 
-        // AT-65 (replaces LY2-38/NB-96's strip): over the picture the bar has no band; past it the Page surface -- the card's colour at
-        // --ts-topbar-alpha to --ts-topbar-under under the buttons, then --ts-topbar-fade to nothing, x 0.55 at 35 %
         [UnityTest]
         public IEnumerator TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt()
         {
             yield return Open();
             float under = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
             float alpha = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopShade, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
+            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopBand, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
             void AssertReach(string where) =>
-                Assert.AreEqual(Sheet.ButtonsFoot() + under, Sheet.TopShade.layout.height, 0.5f, where + ": the solid reach, --ts-topbar-under under the buttons");
+                Assert.AreEqual(Sheet.ButtonsFoot() + under, Sheet.TopBand.layout.height, 0.5f, where + ": the solid reach, --ts-topbar-under under the buttons");
             AssertReach("Half");
             Assert.IsTrue(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "Half: the head over the hero's picture");
             yield return new WaitForSecondsRealtime(0.6f);
-            Assert.AreEqual(0f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "Half: no band over the picture");
+            Assert.AreEqual(0f, Sheet.TopBand.resolvedStyle.opacity, 0.01f, "Half: no band over the picture");
             yield return Full();
             AssertReach("Full, over the hero");
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
@@ -161,16 +153,15 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "precondition: past the hero");
             AssertReach("Full, past the hero");
-            var cut = Sheet.TopFade.Options.Stops;
-            float strip = Sheet.TopShade.layout.height;
+            var cut = Sheet.TopBand.Fade.Stops;
+            float strip = Sheet.TopBand.layout.height;
             Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, 0f).a, 0.01f, "the sheet's colour at --ts-topbar-alpha at the top");
             Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "...down to the solid reach");
             Assert.AreEqual(alpha * TopBarRule.KneeAlpha, LookKit.FadeRule.ColourAt(cut, strip + ramp * TopBarRule.RampKnee).a, 0.01f, "x 0.55 at 35 % of the ramp");
             Assert.Less(LookKit.FadeRule.ColourAt(cut, strip + ramp, below: false).a, 0.01f, "then nothing");
-            Assert.AreEqual(1f, Sheet.ChromeBand.resolvedStyle.opacity, 0.01f, "the Page surface shows past the hero");
+            Assert.AreEqual(1f, Sheet.TopBand.resolvedStyle.opacity, 0.01f, "the Page surface shows past the hero");
         }
 
-        // LY2-14: the hero's title has no outline and no back label (its text-shadow left Media.uss; resolvedStyle does not carry it)
         [UnityTest]
         public IEnumerator TheHerosTitle_IsBare()
         {
@@ -182,7 +173,6 @@ namespace TileStories.Tests
             Assert.IsNotEmpty(header.Words.HaloLabels, "the other words keep theirs");
         }
 
-        // DC-291: the chat's head says the context once -- in «You're reading», never again in the head's lines
         [UnityTest]
         public IEnumerator TheChatHead_SaysTheContextOnce_InYoureReading()
         {
@@ -204,7 +194,6 @@ namespace TileStories.Tests
             Main.GuidePanels.Pinned = null;
         }
 
-        // DC-199: the Live rim's comet stands still while Azu flies, and runs on from there after
         [UnityTest]
         public IEnumerator TheLiveRim_StandsStillWhileAzuFlies()
         {
@@ -235,7 +224,6 @@ namespace TileStories.Tests
             finally { Main.GuidePanels.AzuFlying = flying; Main.GuidePanels.Pinned = null; }
         }
 
-        // DC-174/196: the zoom's soft close is a 32 pt disc in a 44+ pt target, in every density
         [UnityTest]
         public IEnumerator TheZoomsClose_IsA32PtDisc()
         {
@@ -250,7 +238,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(frame.CloseButton.worldBound.width, ShowFrameRule.CloseTarget, "a whole target");
         }
 
-        // Phone landscape: the main guide panel stands above the bar and under the top row, its ask bar whole (LY-06, LY2-17)
         [UnityTest]
         public IEnumerator PhoneLandscape_TheMainPanel_FitsBetweenTheTopRowAndTheBar_ItsAskBarWhole()
         {
@@ -264,7 +251,6 @@ namespace TileStories.Tests
                 yield return Frames(8);
                 var panel = Main.Panel.worldBound;
                 var bar = Main.Bar.worldBound;
-                // - the bar a rail at the right (LY-05, the default): the panel's column beside it, on the screen
                 if (Main.Rail) Assert.LessOrEqual(panel.xMax, bar.xMin + 0.5f, "beside the rail");
                 else Assert.LessOrEqual(panel.yMax, bar.yMin + 0.5f, "above the bar");
                 Assert.LessOrEqual(panel.yMax, Main.Panel.panel.visualTree.worldBound.yMax + 0.5f, "on the screen");
@@ -277,7 +263,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Phone landscape: the block the guide reads is lifted clear of its Mini at the foot
         [UnityTest]
         public IEnumerator PhoneLandscape_TheBlockBeingRead_ClearsTheGuidesMini()
         {
@@ -301,9 +286,7 @@ namespace TileStories.Tests
             }
         }
 
-        // ---- the visual walk (prints only) ----
 
-        // The top strip at Half (over the hero) and Full (at the top and a page button under the row), phone portrait, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopStrip()
         {
@@ -326,19 +309,16 @@ namespace TileStories.Tests
                     yield return PageButtonUnderTheRow();
                     LogTop("full scrolled " + look);
                     yield return Print("3_full_scrolled_phone_" + look);
-                    // - the option set aside: the strip alone, no cut (the page under the row)
-                    Sheet.ChromeBand.style.opacity = 0f;
+                    Sheet.TopBand.style.opacity = 0f;
                     yield return new WaitForSecondsRealtime(0.6f);
                     yield return Print("3b_full_scrolled_nocut_phone_" + look);
-                    Sheet.ChromeBand.style.opacity = StyleKeyword.Null;
+                    Sheet.TopBand.style.opacity = StyleKeyword.Null;
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
                 }
             }
         }
 
-        // The formats: the main guide panel (no card; the card at Peek), the chat over the card, the guide's Mini reading a block, the
-        // zoom's close; Premium light and Playful dark (the LY2 formats pair), each format
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Formats([Values("premium_light", "playful_dark")] string pair)
         {
@@ -350,7 +330,6 @@ namespace TileStories.Tests
                 {
                     yield return null;
                     string tag = "_" + f.Name + "_" + look;
-                    // - the main screen's guide panel, no card
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
                     Router.Open(GuideActions.Panel);
@@ -360,7 +339,6 @@ namespace TileStories.Tests
                     yield return Print("4_main_panel" + tag);
                     Router.Close(GuideActions.Panel);
                     yield return CardTestInput.EffectsDone();
-                    // - the card open (its first stop in this format), then the chat over it
                     yield return Open();
                     yield return Print("5_card" + tag);
                     Router.Open(GuideActions.Panel);
@@ -370,7 +348,6 @@ namespace TileStories.Tests
                     thread.Said("King Manuel I moved the court here around 1500. Shall I show you the palace in the old drawing?");
                     yield return Frames(8);
                     yield return Print("6_chat" + tag);
-                    // - the guide reads a block: its Mini («Showing you») and the block's last line
                     Assert.IsTrue(Card.ShowBlock(Painting, Text, CardShowMark.Mark.Block(), "For about 250 years the kings of Portugal lived by the river."));
                     yield return CardTestInput.UntilStill(Sheet);
                     yield return new WaitForSecondsRealtime(1.2f);
@@ -388,7 +365,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-DC11 in the other formats: the chosen place at the card's first stop, in view (the corners) and off the right (the edge guide)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_ChosenPlace([Values("premium_light", "playful_dark")] string pair)
         {
@@ -445,7 +421,6 @@ namespace TileStories.Tests
             yield return Frames(3);
         }
 
-        // The guide's zoom on a small detail: its soft close's disc (32 pt)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_ZoomClose()
         {

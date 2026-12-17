@@ -10951,7 +10951,7 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
-        - name: --ts-topbar-glow
+        - name: --ts-topbar-glow-drop
           value:
             layers:
             - inset: 0
@@ -10967,7 +10967,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium light A: the soft glow under the
-            veil (provisional)'
+            veil (provisional) (TsVolume kind topbar-glow on each head disc)'
         fadeStops: []
         gradients: []
     - key: dark
@@ -11470,12 +11470,13 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
-        - name: --ts-topbar-glow
+        - name: --ts-topbar-glow-drop
           value:
             layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Premium dark B wears a line, no glow'
+          note: 'U-CL C2 phase 2 (AT-214): Premium dark B wears a line, no glow (TsVolume
+            kind topbar-glow on each head disc)'
         fadeStops: []
         gradients: []
     effects:
@@ -12422,6 +12423,13 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful light A wears no line'
+        - name: --ts-c3-ring
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
+            colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
+            or drops it)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12560,7 +12568,7 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
-        - name: --ts-topbar-glow
+        - name: --ts-topbar-glow-drop
           value:
             layers:
             - inset: 0
@@ -12576,7 +12584,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful light A: the soft glow under the
-            veil'
+            veil (TsVolume kind topbar-glow on each head disc)'
         fadeStops: []
         gradients: []
     - key: dark
@@ -13049,6 +13057,13 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful dark B: the hand line at the bar''s
             foot (--hand: line)'
+        - name: --ts-c3-ring
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 1}
+          role: 
+          state: 0
+          note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
+            colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
+            or drops it)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13205,12 +13220,13 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
-        - name: --ts-topbar-glow
+        - name: --ts-topbar-glow-drop
           value:
             layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Playful dark B wears a hand line, no glow'
+          note: 'U-CL C2 phase 2 (AT-214): Playful dark B wears a hand line, no glow
+            (TsVolume kind topbar-glow on each head disc)'
         fadeStops: []
         gradients: []
     effects:

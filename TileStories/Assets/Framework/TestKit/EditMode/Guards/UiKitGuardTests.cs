@@ -5,71 +5,58 @@ using NUnit.Framework;
 
 namespace TileStories.Editor.Tests
 {
-    // The UI kit's literal guard: no literal colour or px in UI files.
-    // The UI kit's literal guard (M2.0 step 10; _6.0 section 1): no literal colour or px in a UI sheet, no literal colour or style value
-    // in a UI view -- every value a token (LiteralGuardSpec's rules and files). Today's legacy is a ratchet: each file may hold at most
-    // its allowance, and a file that holds fewer asks for the allowance to come down. A new file has none.
+    // The UI kit's literal guard (M2.0 step 10): no literal colour or px in a UI sheet, no literal colour or style value in a UI view.
+    // Every value a token (LiteralGuardSpec's rules and files). Today's legacy is a ratchet: each file may hold at most its allowance,
+    // and a file that holds fewer asks for the allowance to come down. A new file has none.
     [Category("TestKit")]
     public class UiKitGuardTests
     {
-        // The legacy, counted by the first run (2026-12-01): a file's literals; only ever lowered
         private static readonly Dictionary<string, int> Allowance = new()
         {
             ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
-            // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 88, // DC-121: 94 at U-DC7, +2 from U-DC8 (e0dc148), -1 U-DC11, -2 U-DC24 (the open rule on tokens), -3 U-MD5b (the timeline's to TimelineTokens), -2 U-CL K9a (the halo's blur and close width to the theme)
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 85,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 22, // U-AT2: the minimap dot's edge is a token (--ts-minimap-dot-edge); U-CL K5: the listening line is TsProgress
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 22,
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 5,
-            // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset (U-AT1: the rest are
-            //   layout geometry -- positions, a control's own sizes -- or colours computed from tokens: VolumeRule, HandShapeRule)
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
-            // - DC-119: the Avatar button's face scale follows the voice each frame
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
-            // - DC-150, U-DC13: a Live layer fills its surface (insets 0) and needs a background, or UITK makes no mesh for its material
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = 2,
-            // - the show mark's zoom (style.scale / translate from ShowFrameRule, U-DC15)
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
-            // - U-DC20: Azu on the card, his still mirrored toward the thing and lifted (CarriedScale) under the finger
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
-            // - the theme asset turns the Lab's css colour into a Color (ColourOf): data parsing, not a view
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 18,
-            // - GG5: the files the computed roots added, each with the round that turns its literals into tokens
-            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1, // A2
-            ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1, // A1
-            ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3, // A6
-            ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1, // A6
-            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2, // A10
-            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1, // A11
-            ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1, // A11
-            ["Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs"] = 1, // A11
-            ["Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs"] = 1, // A11
-            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 23, // A8
-            // - the card elements' own token sheet (AT-49): its px are token definitions
+            ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1,
+            ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs"] = 3,
+            ["Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = 2,
+            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = 23,
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,
-            ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3, // A8
-            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2, // A8
-            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1, // A4
-            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4, // A4 (GG4: a local painter)
-            ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1, // A4
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36, // A12
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1, // A12
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10, // A12
-            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2, // A12
-            ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3, // A12
+            ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3,
+            ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2,
+            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1,
+            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4,
+            ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1,
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36,
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1,
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10,
+            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2,
+            ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3,
         };
 
-        // Every UI file LiteralGuardSpec reads, with its kind
         private static List<(string path, GuardFileKind kind)> Files()
         {
             var files = new List<(string, GuardFileKind)>();
@@ -106,7 +93,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(lower, "fewer literals than allowed: lower the allowance:\n" + string.Join("\n", lower));
         }
 
-        // The mutation proof: one literal colour, or one literal px, inserted into a kit sheet turns its verdict red
         [Test]
         public void OneInsertedLiteral_InAKitSheet_TurnsTheGuardRed()
         {

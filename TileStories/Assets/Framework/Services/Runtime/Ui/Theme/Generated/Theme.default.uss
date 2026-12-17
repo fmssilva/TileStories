@@ -2453,6 +2453,7 @@
     --ts-glass-firm: rgba(255, 248, 236, 0.92);
     --ts-top-fade: var(--ts-pal-balloons-stone-50);
     --ts-topbar-line: rgba(0, 0, 0, 0);
+    --ts-c3-ring: rgb(255, 255, 255);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 3px;
@@ -2564,6 +2565,7 @@
     --ts-glass-firm: rgba(38, 46, 107, 0.92);
     --ts-top-fade: rgb(16, 23, 58);
     --ts-topbar-line: rgba(255, 248, 236, 0.8);
+    --ts-c3-ring: rgb(255, 248, 236);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 2.6px;

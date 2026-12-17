@@ -8,11 +8,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Lab to Unity theme parity test: every look's tokens and the sheet, against theme.json.
-    // The Lab -> Unity parity test (the port of test10g): the shipped ThemeAsset, read as a table, resolves every look exactly as the Lab
-    // does (theme.json's expected looks, written by the Lab itself) and writes the Lab's sheet. Lab-only tokens (a shadow's geometry,
-    // the layers) are not the asset's; Unity's named differences are ThemeTableImport.UnityKeeps (a value) and UnityAdds (a token the Lab
-    // retired that a Unity reader still draws with).
+    // The Lab to Unity theme parity test (the port of test10g): the shipped ThemeAsset resolves every look as the Lab does and writes its sheet.
+    // Lab-only tokens are not the asset's; Unity's named differences are ThemeTableImport.UnityKeeps, UnityAdds and UnityAhead (also per place).
+    // theme.json holds the Lab's expected looks.
     [Category("Services")]
     public class ThemeParityTests
     {
@@ -24,12 +22,10 @@ namespace TileStories.Editor.Tests
             ThemeTableImport.UnityKeeps.Concat(ThemeTableImport.UnityAdds).Any(k => k.token == token && (k.mode == "" || k.mode == "card" || k.mode == mode) &&
                 string.Equals(k.value, value, System.StringComparison.OrdinalIgnoreCase));
 
-        // A value a knob option gives that a style picks in Unity over the Lab's pick (ThemeTableImport.UnityPicks)
         private static bool PickedByUnity(ThemeTable table, string token, string value) =>
             ThemeTableImport.UnityPicks.Any(p => table.Knobs.Any(o => o.Knob == p.knob && o.Option == p.option &&
                 o.Shared.All.Any(d => d.Name == token && string.Equals(d.Value, value, System.StringComparison.OrdinalIgnoreCase))));
 
-        // The Lab's table without its Lab-only tokens, with Unity's named differences when asked (what the asset holds)
         private static ThemeTable LabWithoutLabOnly(bool unityNamed = false)
         {
             var lab = LabThemeJson.Load().Table;
@@ -70,7 +66,6 @@ namespace TileStories.Editor.Tests
             return t;
         }
 
-        // Every look the Lab resolved: every name and value the same (colours by hex, any case); the lists name what differs
         [Test, Category("Core")]
         public void EveryLook_TheAssetResolvesEveryTokenAsTheLab()
         {
@@ -86,10 +81,9 @@ namespace TileStories.Editor.Tests
                 foreach (var kv in look.Values)
                 {
                     string name = kv.Key, want = kv.Value;
-                    // - a value only a Lab-only token gives (a shadow's geometry, a layer) is not the asset's to hold
                     if (!string.Equals(held[name], want, System.StringComparison.OrdinalIgnoreCase)) { labOnly++; continue; }
                     string got = mine[name];
-                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || FollowsUnityAhead(look.Values, mine, want, got) || PickedByUnity(table, name, got)) { kept++; continue; }
+                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || ThemeTableImport.AheadAt("style:" + look.Picks.GetValueOrDefault("style", "") + "/mode:" + look.Mode, name) || FollowsUnityAhead(look.Values, mine, want, got) || PickedByUnity(table, name, got)) { kept++; continue; }
                     if (got != null && string.Equals(got, want, System.StringComparison.OrdinalIgnoreCase)) matched++;
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
@@ -100,13 +94,10 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
         }
 
-        // A token that reads a Unity-ahead token in this look (the bars' glass is --ts-glass-over): the Lab's value is the Lab's of that
-        // token and Unity's is Unity's
         private static bool FollowsUnityAhead(List<KeyValuePair<string, string>> lab, ResolvedTheme mine, string want, string got) =>
             got != null && lab.Any(kv => UnityAhead.Contains(kv.Key) && mine[kv.Key] != null
                 && string.Equals(kv.Value, want, System.StringComparison.OrdinalIgnoreCase) && string.Equals(mine[kv.Key], got, System.StringComparison.OrdinalIgnoreCase));
 
-        // The asset holds the Lab's catalogue, Themes and materials as the Lab does
         [Test]
         public void TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem()
         {
@@ -126,7 +117,6 @@ namespace TileStories.Editor.Tests
                 "no style knob option (the catalogue holds the styles), no Glass, no Block cards (V7a)");
         }
 
-        // The card-level metrics have one home, the theme: CardTokens.uss no longer declares any of them
         [Test]
         public void TheCardLevelMetrics_LiveOnlyInTheTheme()
         {
@@ -134,23 +124,18 @@ namespace TileStories.Editor.Tests
             var declared = new HashSet<string>(Regex.Matches(uss, @"(--ts-[a-z0-9-]+)\s*:").Cast<Match>().Select(m => m.Groups[1].Value));
             var card = Theme().ToTable().Card.All;
             Assert.Greater(card.Count, 20, "precondition: the theme holds the Lab's card metrics");
-            // - the two the card's C# reads from its own root (a custom property is only in the customStyle of the element that declares
-            //   it, R8 S1): NavBarView keeps the card's 62 / 40 until the M2 card restyle takes the Lab's 64 / 48
             var ownForCSharp = new[] { "--ts-navbar-height", "--ts-navbar-disc-raised" };
             Assert.IsEmpty(card.Where(t => declared.Contains(t.Name) && !ownForCSharp.Contains(t.Name)).Select(t => t.Name),
                 "declared twice: the theme and CardTokens.uss");
         }
 
-        // The generated rules: the asset's sheet is the Lab's (its rules, order and USS values), Lab-only tokens aside -- what
-        // GeneratedSheetSpecTests proves of the Lab's own table against the sheet the Lab writes
         private static readonly IReadOnlyCollection<string> UnityAhead = ThemeTableImport.UnityAhead;
 
         [Test]
         public void TheSheet_TheAssetWritesTheLabsRules()
         {
-            // - the formats' rules are Unity's precomputed calc() (GeneratedSheetSpec.FormatRules): the Lab's sheet has none
             List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t).Where(r => !r.Selector.Contains(GeneratedSheetSpec.FormatClassPrefix))
-                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss && !UnityAhead.Contains(d.Name)).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
+                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss && !UnityAhead.Contains(d.Name) && !ThemeTableImport.AheadIn(r.Selector, d.Name)).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
                 .Where(r => r.Item2.Count > 0).ToList();
             var want = Uss(LabWithoutLabOnly(unityNamed: true));
             var got = Uss(Theme().ToTable());

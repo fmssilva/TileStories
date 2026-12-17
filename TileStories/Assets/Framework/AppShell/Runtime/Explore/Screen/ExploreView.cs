@@ -4,36 +4,34 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // Explore's head: the title, its line and, while the camera is refused, the row "Turn on the camera".
-    // Explore, the no-camera home (the Lab's screen/explore.js; round L3d's r2_xprefused): its head today, its list is M2b6's. The title
-    // (explore_title, display) and its line (explore_line); while the camera is refused a tonal row with the camera mark, "Turn on the
-    // camera" (explore_cam), its line (explore_cam_line) and a chevron: a tap asks the phone again (else opens its Settings). On the kit's
-    // page frame (TsScreen, page form: the app's ground); the safe area pads the whole page (its column keeps its own gutters).
+    // Explore, the no-camera home (the Lab's screen/explore.js): the kit top bar in its Large form carries the title and its line.
+    // While the camera is refused a tonal row asks for it again (camera mark, words, chevron); a tap asks the phone or opens Settings.
+    // On the kit's page frame (TsScreen, page form); the safe area pads the whole page.
     public sealed class ExploreView : TsScreen
     {
         public new const string Block = "xp";
 
         private readonly VisualElement _col;
-        private readonly TsText _title, _line, _camTitle, _camLine;
+        private readonly TsTopBar _head;
+        private readonly TsText _camTitle, _camLine;
         private readonly Button _cam;
 
-        public TsText Title => _title;
+        public TsText Title => _head.LargeTitle;
+        public TsTopBar Head => _head;
         public Button CameraRow => _cam;
         public bool CameraRowShown => !_cam.ClassListContains(Block + "__off");
 
-        // cameraOff: the camera refused (the row shows); turnOn: the row's tap
         public ExploreView(bool cameraOff, Action turnOn) : base(PageForm)
         {
             AddToClassList(Block);
             KeepSafe(this);
             pickingMode = PickingMode.Position;
             _col = El(this, "__col");
-            _title = new TsText("", "display");
-            _title.AddToClassList(Block + "__t");
-            _col.Add(_title);
-            _line = new TsText("", "caption");
-            _line.AddToClassList(Block + "__l");
-            _col.Add(_line);
+            _head = new TsTopBar(null, null, null) { name = "xp-bar", Form = TsTopBar.Large };
+            _head.AddToClassList(Block + "__bar");
+            _col.Add(_head);
+            _head.Surface = TsPanelBar.Gradient;
+            _head.SetEnd(false, false);
             _cam = new Button(() => turnOn?.Invoke());
             _cam.RemoveFromClassList(Button.ussClassName);
             _cam.AddToClassList(Block + "__cam");
@@ -74,8 +72,8 @@ namespace TileStories.AppShell
 
         private void Fill()
         {
-            _title.Words = AppWords.Get("explore_title");
-            _line.Words = AppWords.Get("explore_line");
+            _head.SetTitle(AppWords.Get("explore_title"));
+            _head.Subtitle = AppWords.Get("explore_line");
             _camTitle.Words = AppWords.Get("explore_cam");
             _camLine.Words = AppWords.Get("explore_cam_line");
             UIAccessibility.SetRoleAndLabel(_cam, "button", _camTitle.Words);
