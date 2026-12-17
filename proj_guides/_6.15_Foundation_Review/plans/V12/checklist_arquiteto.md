@@ -1,0 +1,20 @@
+# V12 · Architect checklist (plan gate, 17 Dec)
+Plan: `plan.md`. Images opened by me: the 7 embedded (v8_final_DECIDED, v10_3c_light/dark, sweep_settings/entry/media/world_after) + the decided prints it names: `u_cl/c6_options_premium_light.jpg` (AT-226 D = row 1 sunk well), `at1/at1_navbar_folha_19.jpg` (nav bar raised disc), `sweep_world_after` (Home + Explore).
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Every ask of AT-246: sunken item bar · system alerts on Home, varied · switch/slider/segmented · Entry choice cards · Downloads plate · nav raised disc · sub row · 7 parts without a demo page | ✓ 6 sheets |
+| 2 | Decided work found, not reinvented: AT-226 D (= the «barra afundada»), NB-101 cradle, AT-225 D sub row, PR-27/ST-83/PR-31 alerts, AT-112 > AT-67 for segmented | ✓ |
+| 3 | Recommended first in 4 looks; B/C in Premium light + Playful dark | ✓ |
+| 4 | Alerts: «a different CTA» asked by the developer → shown as an option even though PR-27 says alerts are never glass; the developer decides | ✓ q1 (A solid + status light rec, C glass ring shown) |
+| 5 | Warn colour apart from the CTA gold (ΔE ≥ 20, measured) | ✓ q2 |
+| 6 | Playful dark navy (AT-221), Playful light chosen = navy (V10 A) | ✓ q3/q6 |
+| 7 | Contrast on the final pixels; motion strip | ✓ |
+| 8 | 4 dimensions per component; Unity path named (NavBarShapeRule for the cradle volume) | ✓ q5 |
+| 9 | No Unity, no commit, 1 browser | ✓ |
+
+Add at GO:
+- Embed in the plan the decided prints you name per component (c6_options col D, md-12-item-photo, at1_navbar_folha_19, at1_subrow_maqueta_r11 / c8_subrow_settings), not only their names (§3.5).
+- Alerts: make the exploration varied as the developer asked: at least 5 forms on the Home (A rec + e.g. banner under the search, toast, centred panel, status-ring CTA-like, inline chip), each with the same 6 states shown at least once.
+- Add the SWEEP «off» pieces that have no look yet: the «Through time» pill (A13) and the AR head badge (A2), in the controls sheet.
+GO, q1-q6 as recommended.
