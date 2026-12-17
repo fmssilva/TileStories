@@ -176,7 +176,7 @@ namespace TileStories.Services
                 h += b.borderTopWidth + b.borderBottomWidth;
             }
             if (!ThemeController.TryResolverFor(this, out var theme)) return null;
-            var kind = shape switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "balloon" => HandShapeKind.Balloon, "hill" => HandShapeKind.Hill, "brush" => HandShapeKind.Brush, _ => HandShapeKind.Box };
+            var kind = shape switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "balloon" => HandShapeKind.Balloon, "hill" => HandShapeKind.Hill, "brush" => HandShapeKind.Brush, "line" => HandShapeKind.Line, _ => HandShapeKind.Box };
             float radius = Px(theme, _c.Radius);
             if (kind == HandShapeKind.Pill && h > TallPill) { kind = HandShapeKind.Box; radius = Px(theme, "--ts-radius-xl"); }
             var line = HandLine.For(ThemeController.AssetFor(this));
@@ -187,7 +187,7 @@ namespace TileStories.Services
             {
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, Clean(_c.Weight) == "bold" ? "--ts-hand-bold" : "--ts-hand-normal"), Breaks = _c.HasBreaks ? _c.Breaks : 0,
-                Amp = Mathf.Min(wobble, Mathf.Min(w, h) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
+                Amp = Mathf.Min(wobble, (kind == HandShapeKind.Line ? w : Mathf.Min(w, h)) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
                 Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),

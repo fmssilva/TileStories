@@ -6,19 +6,15 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The Panel bar: the surface of a page's top or bottom bar (gradient, opaque, glass, page, over a picture) holding its row.
-    // The App tab's Panel bar (1.2.4, MD-482): its surface -- Gradient (the page's colour fading to clear: top 90 -> 0 %, bottom 0 -> 90 %,
-    // LookKit's FadePainter), Opaque (the page's own colour), Glass (the chrome band), Page and Over a picture (TopBarRule) or Auto
-    // (Over a picture while a picture reaches under it) -- under the row a client hands it: at the top the Top bar (TsTopBar, the one
-    // head, U-CL D-3) or any head row (a search field), at the foot a base bar. A Top bar in its Compact or Large form takes the bar's
-    // own inset (titled).
+    // The Panel bar (1.2.4, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
+    // base bar): Gradient (FadePainter: top 90 % solid to the row's foot then clear, bottom clear -> 90 %), Opaque, Glass, Page and Over
+    // a picture (TopBarRule) or Auto (over a picture while one reaches under it); a head slot is the icon button's head context (D-7).
     [UxmlElement]
     public partial class TsPanelBar : VisualElement
     {
         public const string Block = "ts-panelbar";
         public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media", Page = "page", Auto = "auto";
         public const string Top = "top", Bottom = "bottom";
-        // A head button in the bar's slot: the icon button's head context (its face is Buttons.uss', D-7)
         public const string SlotClass = TsIconButton.Block + "--in-" + TsIconButton.InHead;
         public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto };
         private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
@@ -83,7 +79,6 @@ namespace TileStories.Services
 
         public float StatusBar { get => _statusBar; set { _statusBar = Mathf.Max(0f, value); Paint(); } }
 
-        // The gradient: the page's colour at the bar's outer edge (top bar: its top; bottom bar: its foot), clear at its inner edge
         private void Paint()
         {
             string shown = Shown;
@@ -99,7 +94,7 @@ namespace TileStories.Services
             var from = _fadeColour;
             from.a *= _fadeFrom;
             float h = Mathf.Max(1f, layout.height);
-            if (_side == Top) _painter.Options = new FadeOptions(TopBarRule.Gradient(from, h));
+            if (_side == Top) _painter.Options = new FadeOptions(TopBarRule.Gradient(from, h, RowFoot()));
             else
             {
                 var clear = from;
@@ -108,10 +103,16 @@ namespace TileStories.Services
             }
         }
 
+        private float RowFoot()
+        {
+            foreach (var child in Children())
+                if (child != _fade && child is not TsRoughFrame && child.resolvedStyle.display != DisplayStyle.None) return child.layout.yMax;
+            return 0f;
+        }
+
         [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : Gradient; Show(); } }
         [UxmlAttribute] public string Side { get => _side; set { _side = Array.IndexOf(Sides, value) >= 0 ? value : Top; TsParts.Modifier(this, Block, Sides, _side); Paint(); } }
 
-        // Over a picture: the row's buttons take their dark discs
         private void Show()
         {
             string shown = Shown;

@@ -9,16 +9,13 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // Lays the Lab's theme table into the ThemeAsset, keeping Unity's named exceptions.
-    // Lays a ThemeTable (the Lab's theme.json, LabThemeJson) into a ThemeAsset: every token, knob option, cut set, the style catalogue
-    // (own picks, face, palette, material), the Themes and the materials' options, each value parsed into the asset's kind. Lab-only
-    // tokens stay out. Notes the asset already holds are kept by name. One Undo step. Menu: TileStories > Theme > Import the Lab's
-    // theme (then Regenerate USS in the asset's Inspector); ThemeParityTests then shows nothing left.
+    // Lays the Lab's theme table (LabExport/theme.json) into the ThemeAsset: every token, knob option, cut set, style and material, Lab-only
+    // tokens out, the asset's notes kept, Unity's named exceptions kept (UnityKeeps / UnityAdds / UnityPicks, the Unity-ahead token lists:
+    // design_review/unity_ahead_tokens.md). One Undo step; menu TileStories > Theme > Import the Lab's theme; ThemeParityTests shows what is left.
     public static class ThemeTableImport
     {
         public const string AssetPath = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";
 
-        // Import LabExport/theme.json into the shipped theme asset and regenerate its stylesheet
         [MenuItem("TileStories/Theme/Import the Lab's theme")]
         public static void ImportShipped()
         {
@@ -29,8 +26,6 @@ namespace TileStories.Editor
             TsLog.Info("[Theme] imported " + LabThemeJson.ThemePath + " into " + AssetPath + " and regenerated its stylesheet");
         }
 
-        // Where Unity keeps its own value over the Lab's, each with its reason (the parity test lists these as the named differences):
-        // mode ("" = shared), token, Unity's value as the Lab writes it
         public static readonly (string mode, string token, string value, string reason)[] UnityKeeps =
         {
             ("dark", "--ts-surface-2", "#26231F", "the Lab's #302D28 fails Unity's linear-light contrast audit (ThemeContrastTests): --ts-line 4.40, " +
@@ -102,8 +97,6 @@ namespace TileStories.Editor
             ("", "--ts-subrow-close", "26px", "AT-79 (DC-94) the Sub-row close at 26 pt (d06), over the Lab's 28"),
         };
 
-        // Tokens the Lab retired that a Unity reader still draws with, each until the round that moves its reader (the parity test lists
-        // them as named differences): mode, token, Unity's value as the Lab writes it, reason
         private const string CardSheetGlass = "the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family " +
             "glass with V7a: out when the card's restyle moves the sheets onto a material";
         private const string AnimateFamily = "MD-623 + AT-66: the Animate family in its group colour (magenta); its variants by the rule of GroupColours";
@@ -112,15 +105,12 @@ namespace TileStories.Editor
         private const string OnWallMark = "U-AT5 study input: the words on the wall's gold (the In place chip): 9:1 in every look; gold on gold was 1:1 in the dark looks";
         private const string MinimapDotEdge = "U-AT2 (AT-51) the minimap dot's dark edge, the search sheet's last literal colour (SearchUI.uss): the same in every look";
         private const string MediaStage = "MD-679 the 3D and 360 tiles' stage: light beige in every look, as the mockup (md-01, ly_gal_s_pd/yd)";
-        // A style's own pick Unity keeps over the Lab's (the parity test names it): style, knob, option, reason
         public static readonly (string style, string knob, string option, string reason)[] UnityPicks =
         {
             ("balloons", "wobble", "neat", "AT-113 (AT-64/72): Playful's line is one smooth closed line, only its width varies; the Lab still picks sketchy"),
         };
-        // The style's own picks with Unity's picks laid over them
         public static IEnumerable<KeyValuePair<string, string>> OwnPicks(string style, IReadOnlyDictionary<string, string> own) =>
             own.Select(kv => UnityPicks.FirstOrDefault(p => p.style == style && p.knob == kv.Key) is var pick && pick.knob != null ? new KeyValuePair<string, string>(kv.Key, pick.option) : kv);
-        // A Unity add is a length when it is written in px (mode "": every mode), else a colour of its mode
         public static TokenKind KindOf(string value) => value != null && value.EndsWith("px") ? TokenKind.Lengths : TokenKind.Colours;
         public static readonly (string mode, string token, string value, string reason)[] UnityAdds =
         {
@@ -171,8 +161,6 @@ namespace TileStories.Editor
             ("", "--ts-button-pad", "20px", "AT-106 the M pill's sides (md-17: See the palace's N + Back on one 390 pt row)"),
         };
 
-        // The component kit's own sizes and look values (U-CL K9a, AT-186): every kit sheet's token and literal, moved into the theme's shared
-        // and style sets, each row's note naming the sheet it left; Unity's until the Lab writes them (list: design_review/unity_ahead_tokens.md)
         public static readonly string[] KitTokens =
         {
             "--ts-scrub-band", "--ts-scrub-clear", "--ts-progress-time-names", "--ts-progress-time-knob", "--ts-progress-time-mark",
@@ -201,13 +189,10 @@ namespace TileStories.Editor
             "--ts-avatar-icon-ink"
         };
 
-        // U-CL K9b (AT-192/193): the chosen blur's three typed values (were --ts-chosen-blur's text, AT-62) and Playful's glow rim and drops
-        // (were GlowRule's C# table; the Lab writes the other --ts-glow-* rows)
         public static readonly string[] K9bTokens =
         {
             "--ts-chosen-blur-alpha", "--ts-chosen-blur-size", "--ts-chosen-blur-down",
             "--ts-glow-rim", "--ts-glow-rim-a", "--ts-glow-drop-1", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a",
-            // the kit's own look numbers that were C# constants (AT-198, KIT-17/18, C2-2): the shared set, each note naming its file
             "--ts-avatar-badge-face-voice", "--ts-avatar-badge-min", "--ts-avatar-badge-out", "--ts-avatar-badge-out-ink", "--ts-avatar-badge-out-star-share",
             "--ts-avatar-badge-ring-rest", "--ts-avatar-badge-ring-voice", "--ts-avatar-badge-share", "--ts-avatar-badge-think-arc", "--ts-avatar-l",
             "--ts-avatar-m", "--ts-avatar-paused-face", "--ts-avatar-ring-gap", "--ts-avatar-ripple-far-alpha", "--ts-avatar-ripple-in",
@@ -242,17 +227,14 @@ namespace TileStories.Editor
             "--ts-show-frame-corner-share", "--ts-show-frame-point", "--ts-show-frame-stroke", "--ts-show-frame-under", "--ts-stamp-large-thumbs",
             "--ts-stamp-small-thumbs", "--ts-state-ink-on-strong-above", "--ts-state-light-lightness", "--ts-state-light-saturation",
             "--ts-state-strong-lightness", "--ts-state-strong-saturation", "--ts-subrow-cut-floor", "--ts-subrow-mist", "--ts-subrow-mist-peak",
-            "--ts-tile-corner-alpha", "--ts-tile-ground-alpha", "--ts-tile-petal-alpha", "--ts-topbar-fade-hold", "--ts-topbar-fade-knee",
+            "--ts-tile-corner-alpha", "--ts-tile-ground-alpha", "--ts-tile-petal-alpha", "--ts-topbar-fade-knee",
             "--ts-topbar-fade-knee-alpha", "--ts-wave-bar-share", "--ts-wave-pace-1", "--ts-wave-pace-2", "--ts-wave-pace-3", "--ts-wave-pace-4",
             "--ts-wave-pace-5", "--ts-wave-pace-6", "--ts-wave-pace-7", "--ts-wave-pace-8", "--ts-wave-pace-9", "--ts-wave-rest-1", "--ts-wave-rest-2",
             "--ts-wave-rest-3", "--ts-wave-rest-4", "--ts-wave-rest-5", "--ts-wave-rest-6", "--ts-wave-rest-7", "--ts-wave-rest-8", "--ts-wave-rest-9",
             "--ts-wave-still-share",
-            // U-CL K10 (KIT-20, AT-200): the nav bar pill's washes (were TsNavBar literals)
             "--ts-navbar-wash", "--ts-navbar-wash-over",
         };
 
-        // U-CL A5 (Q2, value-equal): Media's item and gallery page sizes, the 3D's and the panorama's aspects, the mini-plan's drawing and
-        // the 3D's part colours (were MediaPageTokens.uss' --md-*: the theme's shared set, read by var() and KitTheme / the element's resolver)
         public static readonly string[] A5Tokens =
         {
             "--ts-media-side", "--ts-media-row", "--ts-media-thumb", "--ts-media-invite-thumb", "--ts-media-column",
@@ -264,8 +246,7 @@ namespace TileStories.Editor
             "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
         };
 
-        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass; MD-02/252/312/385: the media, stage and button-tab glass roles; OT-131: the Saved role; DC-95/101: Gold ink; DC-78/99: the recorder's veil; DC-100 a: the raised field; DC-152/155, LY2-34: the Live lights and comet, the veil's glass, the raised volume; MD-623: the Animate family; AT-C1: the page opens in ~0.3 s; AT-65: the top bar; AT-64: the hand line weights; AT-62: the chosen blur; AT-80: the lit Guide's label; AT-81: the path line's ink; NB-57: the picture piece's volume; AT-156 (U-CL K4, D-21): the drawn fade's stop lists, the old veil and ramp sprites sampled); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md).
-        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset" }
+        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-glow", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium" }
             .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
@@ -376,7 +357,6 @@ namespace TileStories.Editor
             list.Add(row);
         }
 
-        // Replace the asset's values with the table's
         public static void Apply(ThemeAsset asset, ThemeTable table)
         {
             if (asset == null || table == null) throw new ArgumentNullException(asset == null ? nameof(asset) : nameof(table));
@@ -440,23 +420,16 @@ namespace TileStories.Editor
             EditorUtility.SetDirty(asset);
         }
 
-        // A style's own picks the asset holds for keys that are no theme knob (data another domain declares on the style, e.g. On tap's
-        // recipe, OnTapComposeRule.StyleRecipeKey): the Lab's theme table does not carry them, so a re-import keeps them
         private static IEnumerable<ThemeKnobOwn> OwnBeyondTheKnobs(ThemeAsset asset, ThemeTable table, StyleDef style) =>
-            // - an asset from before the catalogue held them on the style knob's option of the Theme wearing this style
             (asset.Styles.FirstOrDefault(s => s.key == style.Option)?.own
                 ?? asset.Knobs.FirstOrDefault(k => k.knob == "style" && table.StyleOf(k.option) == style.Option)?.own ?? new List<ThemeKnobOwn>())
             .Where(own => !ThemeTable.KnobOrder.Contains(own.knob) && !RetiredKnobs.Contains(own.knob) && !style.Own.ContainsKey(own.knob));
 
-        // A style's effect per role (U-FX3, App > 1.2.9) is Unity's own: the Lab's theme table does not carry it, so a re-import keeps the
-        // asset's picks; a style the asset lacks starts with none (the Framework's defaults)
         private static List<ThemeEffectRole> EffectsOf(ThemeAsset asset, string style) =>
             new(asset.Styles.FirstOrDefault(s => s.key == style)?.effects ?? new List<ThemeEffectRole>());
 
-        // Knobs the Lab retired (V7a: Glass -> the material's Glass opacity, Block cards -> Roundness): an old style's pick of them is dropped
         private static readonly string[] RetiredKnobs = { "glass", "cards" };
 
-        // Unity's own value of one token over the table's, in its kind (a colour, a length or a number)
         private static bool Keep(ThemeTokenSet set, string name, string value)
         {
             var def = new TokenDef(name, TokenKind.Colours, value);
@@ -488,7 +461,6 @@ namespace TileStories.Editor
             return notes;
         }
 
-        // One table set as an asset set; a value that does not parse as its kind is refused, naming the token
         private static ThemeTokenSet SetOf(TokenSet from, IReadOnlyDictionary<string, string> notes)
         {
             var s = new ThemeTokenSet();
@@ -506,7 +478,6 @@ namespace TileStories.Editor
                     case TokenKind.Durations: s.durations.Add(Tok(t, r ? 0f : Float(t, t.Value.TrimEnd('s')), role, note)); break;
                     case TokenKind.Easings: s.easings.Add(Tok(t, r ? default : Ease(t), role, note)); break;
                     case TokenKind.Tints: s.tints.Add(Tok(t, r ? 0f : Float(t, t.Value), role, note)); break;
-                    // - typed (U-CL K9b, D-26): a stop list is a fade's, any other a shadow list; ThemeShadowText writes either back byte for byte
                     case TokenKind.Shadows when ThemeShadowText.IsStops(t.Value): s.fadeStops.Add(Tok(t, ThemeShadowText.ParseStops(t.Value), "", note)); break;
                     case TokenKind.Shadows: s.shadows.Add(Tok(t, ThemeShadowText.Parse(t.Value), "", note)); break;
                     case TokenKind.Gradients: s.gradients.Add(Tok(t, t.Value, "", note)); break;
@@ -521,7 +492,6 @@ namespace TileStories.Editor
         private static Color Colour(TokenDef t) =>
             ThemeTableRule.Rgba(t.Value) != null ? ThemeAsset.ColourOf(t.Value) : throw new ArgumentException(t.Name + ": '" + t.Value + "' is not a colour");
 
-        // A length row's value and unit: px, %, em or deg (an angle, U-CL K9a)
         public static ThemeLength Length(TokenDef t)
         {
             string v = t.Value.Trim();

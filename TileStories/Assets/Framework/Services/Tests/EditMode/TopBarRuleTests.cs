@@ -1,4 +1,4 @@
-// The top bar's surfaces (AT-65): the Page ramp, the status-bar veil, the picture switch.
+// The top bar's surfaces (AT-65, AT-214): the Gradient solid under the row, the Page ramp, the status-bar veil, the picture switch.
 using NUnit.Framework;
 using TileStories.LookKit;
 using TileStories.Services;
@@ -28,13 +28,23 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheGradientSurface_HoldsItsColourToNearHalf_ThenFadesThroughTheKnee()
+        public void TheGradientSurface_IsSolidUnderTheWholeRow_ThenFadesThroughTheKnee()
         {
             var from = new Color(0.1f, 0.1f, 0.1f, 0.9f);
-            var stops = TopBarRule.Gradient(from, 100f);
-            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 44f).a, 1e-4f, "U-AT5 study: the page's colour held to 45 % of the bar, under the title");
-            Assert.Greater(FadeRule.ColourAt(stops, 60f).a, 0.9f * 0.5f, "U-AT5 study: stronger than the plain 90 -> 0 ramp under the title");
-            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 100f).a, 1e-4f, "clear at the bar's foot");
+            var stops = TopBarRule.Gradient(from, 80f, 48f);
+            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 0f).a, 1e-4f, "AT-204: 90 % at the top");
+            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 47.9f).a, 1e-4f, "AT-214: the page's colour solid under the whole row (its bottom line too)");
+            Assert.AreEqual(0.9f * 0.55f, FadeRule.ColourAt(stops, 48f + 32f * 0.35f).a, 1e-4f, "x 0.55 at 35 % of the ramp");
+            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 80f, below: false).a, 1e-4f, "clear at the bar's foot");
+        }
+
+        [TestCase(float.NaN, 0f)]
+        [TestCase(-5f, 0f)]
+        [TestCase(120f, 80f)]
+        public void TheGradient_ClampsTheRowFoot_IntoTheBar(float rowFoot, float solid)
+        {
+            var stops = TopBarRule.Gradient(new Color(1f, 1f, 1f, 0.9f), 80f, rowFoot);
+            Assert.AreEqual(solid, stops[1].Offset, 1e-4f, "solid to the row's foot, inside the bar");
         }
 
         [Test]

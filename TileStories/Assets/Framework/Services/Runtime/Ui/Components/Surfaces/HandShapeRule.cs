@@ -6,7 +6,7 @@ using TileStories.LookKit;
 namespace TileStories.Services
 {
     // The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
-    public enum HandShapeKind { Box, Pill, Circle, Hill, Brush, Balloon }
+    public enum HandShapeKind { Box, Pill, Circle, Hill, Brush, Balloon, Line }
 
     public sealed class HandTail
     {
@@ -316,6 +316,7 @@ namespace TileStories.Services
             var R = Rnd(s.Seed);
             var geo = new HandGeometry();
             if (s.Shape == HandShapeKind.Brush) { Brush(s, R, geo); return geo; }
+            if (s.Shape == HandShapeKind.Line) { HandPenRule.Line(geo, s, R); return geo; }
             var G = Centre(s, R);
             var gaps = G.Gaps;
             var ink = Ink(s);

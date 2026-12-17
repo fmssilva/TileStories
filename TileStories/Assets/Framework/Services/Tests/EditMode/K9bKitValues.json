@@ -384,12 +384,6 @@
   "token": "--ts-topbar-fade-knee-alpha"
  },
  {
-  "type": "TileStories.Services.TopBarRule",
-  "member": "GradientHold",
-  "value": "0.45",
-  "token": "--ts-topbar-fade-hold"
- },
- {
   "type": "TileStories.Services.TsRoughFrame",
   "member": "TallPill",
   "value": "72",

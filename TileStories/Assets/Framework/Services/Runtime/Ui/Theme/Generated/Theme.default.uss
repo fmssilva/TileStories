@@ -534,6 +534,11 @@
     --ts-media-plan-ring: 2px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-dot-size) */
     --ts-media-plan-dot-size: 8px;
+    /* U-CL C2 phase 2 (AT-214): the Gradient top bar's ramp below its row: the page colour is solid under the whole row, then
+       fades to clear over this length */
+    --ts-topbar-gradient-ramp: 32px;
+    /* U-CL C2 phase 2 (AT-214): the top bar's foot line (look B: Premium dark horizon line, Playful dark hand line) */
+    --ts-topbar-line-width: 2px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -703,8 +708,6 @@
     --ts-topbar-fade-knee: 0.35;
     /* U-CL K9b (AT-198): was TopBarRule's KneeAlpha */
     --ts-topbar-fade-knee-alpha: 0.55;
-    /* U-CL K9b (AT-198): was TopBarRule's GradientHold */
-    --ts-topbar-fade-hold: 0.45;
     /* U-CL K9b (AT-198): was TsRoughFrame's TailHalfShare */
     --ts-hand-tail-half-share: 0.8;
     /* U-CL K9b (AT-198): was CometRule's TailShare */
@@ -1655,6 +1658,8 @@
     --ts-media-plan-size: 64px;
     --ts-media-plan-ring: 2px;
     --ts-media-plan-dot-size: 8px;
+    --ts-topbar-gradient-ramp: 32px;
+    --ts-topbar-line-width: 2px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1747,7 +1752,6 @@
     --ts-light-birth-share: 0.875;
     --ts-topbar-fade-knee: 0.35;
     --ts-topbar-fade-knee-alpha: 0.55;
-    --ts-topbar-fade-hold: 0.45;
     --ts-hand-tail-half-share: 0.8;
     --ts-comet-tail-share: 0.22;
     --ts-comet-head-soft: 0.01;
@@ -2226,6 +2230,7 @@
     --ts-glass-drift-k: 72;
     --ts-topbar-alpha: 0.94;
     --ts-eyebrow-caps: 1;
+    --ts-topbar-title-medium: 0;
     --ts-ease-emphasis: ease-out-circ;
     --ts-ease-wobble: ease-out-circ;
     --ts-ease-land: ease-out-circ;
@@ -2253,6 +2258,7 @@
     --ts-glass-stage: rgba(251, 250, 247, 0.3);
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.9);
+    --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2299,6 +2305,7 @@
     --ts-glass-stage: rgba(26, 27, 30, 0.3);
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
+    --ts-topbar-line: rgba(242, 181, 68, 0.75);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2356,6 +2363,7 @@
     --ts-cta-scale-disc: 1.1;
     --ts-navbar-cradle-gap: 7;
     --ts-chevron-stroke-bold: 3.2;
+    --ts-topbar-title-medium: 1;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
@@ -2443,6 +2451,8 @@
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(255, 248, 236, 0.7);
     --ts-glass-firm: rgba(255, 248, 236, 0.92);
+    --ts-top-fade: var(--ts-pal-balloons-stone-50);
+    --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 3px;
@@ -2552,6 +2562,8 @@
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(38, 46, 107, 0.92);
     --ts-glass-firm: rgba(38, 46, 107, 0.92);
+    --ts-top-fade: rgb(16, 23, 58);
+    --ts-topbar-line: rgba(255, 248, 236, 0.8);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 2.6px;

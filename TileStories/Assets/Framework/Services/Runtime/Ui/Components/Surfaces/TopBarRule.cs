@@ -1,4 +1,5 @@
-// The top bar's surfaces as fade stops: Gradient (held to near half its height, U-AT5 study), Page and Over a picture.
+// The top bar's surfaces as fade stops: Gradient (the page's colour solid under the whole row, then the ramp: AT-204/214), Page and
+// Over a picture.
 using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
@@ -9,9 +10,11 @@ namespace TileStories.Services
     {
         public static float RampKnee => KitTheme.Number("--ts-topbar-fade-knee");
         public static float KneeAlpha => KitTheme.Number("--ts-topbar-fade-knee-alpha");
-        public static float GradientHold => KitTheme.Number("--ts-topbar-fade-hold");
-
-        public static List<FadeStop> Gradient(Color from, float height) => Page(from, from.a, height * GradientHold, height * (1f - GradientHold));
+        public static List<FadeStop> Gradient(Color from, float height, float rowFoot)
+        {
+            float solid = float.IsNaN(rowFoot) ? 0f : Mathf.Clamp(rowFoot, 0f, height);
+            return Page(from, from.a, solid, height - solid);
+        }
 
         public static float SolidTo(float buttonsFoot, float under) =>
             float.IsNaN(buttonsFoot) || buttonsFoot <= 0f ? 0f : buttonsFoot + Mathf.Max(0f, under);

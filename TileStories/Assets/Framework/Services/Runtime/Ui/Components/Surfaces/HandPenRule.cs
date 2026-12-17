@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start.
+    // The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start;
+// Line (AT-214): the open hand line (a top bar's foot, C4's dividers), thin into both ends, the ink as the client gives it.
     public sealed class HandPen
     {
         public double CornerThin, Seam, InkShare = 1, Swell = 1;
@@ -18,6 +19,7 @@ namespace TileStories.Services
     {
         private const double CornerReach = 8;
         private const double SeamLift = 0.9;
+        private const double EndShare = 0.14, EndThin = 0.3;
 
         public static void Ink(HandGeometry geo, HandSpec s, HandCentreLine g, List<double[]> gaps, Color ink)
         {
@@ -26,6 +28,31 @@ namespace TileStories.Services
             ink.a *= (float)Math.Max(0, Math.Min(1, pen.InkShare));
             HandShapeRule.Ribbon(geo, g.C, w, g.Open, gaps, 0, 0, ink);
             if (pen.Seam > 0) Overlap(geo, g, w, ink, pen.Seam, s.Lw);
+        }
+
+        public static void Line(HandGeometry geo, HandSpec s, Func<double> R)
+        {
+            double w = Math.Max(1, s.W), y = s.H / 2, amp = s.Amp, swell = s.Pen?.Swell ?? 1;
+            int n = (int)Math.Max(8, Math.Round(w / Math.Max(1, s.Step)));
+            double p0 = R() * 6.28, p1 = R() * 6.28, p2 = R() * 6.28;
+            double k1 = Math.Max(1, Math.Round(w / 170)), k2 = Math.Max(2, Math.Round(w / 60)), k3 = Math.Max(2, Math.Round(w * swell / 120));
+            var pts = new List<Vector2>(n + 1);
+            var ws = new List<double>(n + 1);
+            for (int i = 0; i <= n; i++)
+            {
+                double t = (double)i / n;
+                double dy = amp * (0.65 * Math.Sin(2 * Math.PI * k1 * t + p0) + 0.35 * Math.Sin(2 * Math.PI * k2 * t + p1));
+                double press = 0.5 + 0.5 * Math.Sin(2 * Math.PI * k3 * t + p2);
+                double end = EndThin + (1 - EndThin) * Smooth(Math.Min(t, 1 - t) / EndShare);
+                pts.Add(V(w * t, y + dy));
+                ws.Add(s.Lw * (s.Lo + (s.Hi - s.Lo) * press) * end);
+            }
+            var ink = s.Ink;
+            if (s.Pen != null) ink.a *= (float)Math.Max(0, Math.Min(1, s.Pen.InkShare));
+            Open(geo, pts, ws, ink);
+            geo.Ink = ink;
+            float o = (float)Math.Ceiling(s.Lw * s.Hi / 2 + amp + 1);
+            geo.Top = o; geo.Bottom = o; geo.Left = 1; geo.Right = 1;
         }
 
         private static double[] Widths(HandSpec s, HandCentreLine g)

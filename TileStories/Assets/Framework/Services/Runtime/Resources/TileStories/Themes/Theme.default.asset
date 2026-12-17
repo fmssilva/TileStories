@@ -2057,6 +2057,23 @@ MonoBehaviour:
       role: 
       state: 0
       note: U-CL A5 (was MediaPageTokens.uss --md-plan-dot-size)
+    - name: --ts-topbar-gradient-ramp
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C2 phase 2 (AT-214): the Gradient top bar''s ramp below its row:
+        the page colour is solid under the whole row, then fades to clear over this
+        length'
+    - name: --ts-topbar-line-width
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C2 phase 2 (AT-214): the top bar''s foot line (look B: Premium
+        dark horizon line, Playful dark hand line)'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -2548,11 +2565,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TopBarRule''s KneeAlpha'
-    - name: --ts-topbar-fade-hold
-      value: 0.45
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TopBarRule''s GradientHold'
     - name: --ts-hand-tail-half-share
       value: 0.8
       role: 
@@ -10459,6 +10471,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 'U-CL K9a (AT-186): Premium''s eyebrow: caps; was Type.uss'' own'
+      - name: --ts-topbar-title-medium
+        value: 0
+        role: 
+        state: 0
+        note: 'U-CL C2 phase 2 (AT-214): Premium keeps its title face'
       durations: []
       easings:
       - name: --ts-ease-emphasis
@@ -10606,6 +10623,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-line
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Premium light A wears no line'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -10929,6 +10951,23 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
+        - name: --ts-topbar-glow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 16
+              spread: 3
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.4}
+              colourRole: 
+              colourText: rgba(242,181,68,.40)
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Premium light A: the soft glow under the
+            veil (provisional)'
         fadeStops: []
         gradients: []
     - key: dark
@@ -11076,6 +11115,12 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
+        - name: --ts-topbar-line
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.75}
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Premium dark B: the horizon line at the
+            bar''s foot'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11425,6 +11470,12 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
+        - name: --ts-topbar-glow
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Premium dark B wears a line, no glow'
         fadeStops: []
         gradients: []
     effects:
@@ -11888,6 +11939,12 @@ MonoBehaviour:
         state: 0
         note: 'U-CL K9a (AT-186): Playful''s bold chevron line; was PageTokens.uss''
           own'
+      - name: --ts-topbar-title-medium
+        value: 1
+        role: 
+        state: 0
+        note: 'U-CL C2 phase 2 (AT-214): Playful titles wear the title-medium weight
+          (less bold)'
       durations: []
       easings: []
       fontStyles: []
@@ -12354,6 +12411,17 @@ MonoBehaviour:
           state: 0
           note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
             the firm face over page content and the title plate'
+        - name: --ts-top-fade
+          value: {r: 0.96862745, g: 0.9490196, b: 0.90588236, a: 1}
+          role: --ts-pal-balloons-stone-50
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): the top bar''s surface is the page colour
+            (Playful light: --ts-bg)'
+        - name: --ts-topbar-line
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Playful light A wears no line'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12491,7 +12559,24 @@ MonoBehaviour:
         easings: []
         fontStyles: []
         tints: []
-        shadows: []
+        shadows:
+        - name: --ts-topbar-glow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 16
+              spread: 3
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.69411767, b: 0.2901961, a: 0.55}
+              colourRole: 
+              colourText: rgba(255,177,74,.55)
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Playful light A: the soft glow under the
+            veil'
         fadeStops: []
         gradients: []
     - key: dark
@@ -12952,6 +13037,18 @@ MonoBehaviour:
           state: 0
           note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
             the firm face over page content and the title plate'
+        - name: --ts-top-fade
+          value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): the top bar''s surface is the page colour
+            (Playful dark: --ts-bg)'
+        - name: --ts-topbar-line
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.8}
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Playful dark B: the hand line at the bar''s
+            foot (--hand: line)'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13107,7 +13204,13 @@ MonoBehaviour:
         easings: []
         fontStyles: []
         tints: []
-        shadows: []
+        shadows:
+        - name: --ts-topbar-glow
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 'U-CL C2 phase 2 (AT-214): Playful dark B wears a hand line, no glow'
         fadeStops: []
         gradients: []
     effects:

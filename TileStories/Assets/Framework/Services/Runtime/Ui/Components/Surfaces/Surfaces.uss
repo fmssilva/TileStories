@@ -130,7 +130,7 @@
 .ts-panelbar--opaque { background-color: var(--ts-panel); }
 .ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
 .ts-panelbar--row { padding: 0; }
-.ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-space-5); }
+.ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-topbar-gradient-ramp); }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
 /* a Top bar in its Compact or Large form: the bar's own inset round it (the title's column 16 pt from the edge) */
 .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--top { padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
