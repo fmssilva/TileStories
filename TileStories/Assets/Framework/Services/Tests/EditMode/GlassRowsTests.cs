@@ -20,7 +20,6 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void DropTheCopy() => Object.DestroyImmediate(_copy);
 
-        // MD-02/252/385: the roles' values per style and mode as decided; Playful has no media glass of its own (its solid face) but a 30 % stage
         [Test]
         public void TheMediaAndStageGlass_AreTheDecidedValues_PerStyleAndMode_AndTabIsReadOnly()
         {
@@ -79,18 +78,22 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Playful_SetsNoGlassOfItsOwn_SoItsCellIsSolid_AndRefusesAnEdit()
+        public void Playful_SetsItsPanelAndStageGlass_AndTheOtherRowsStaySolid()
         {
-            // - the 3D stage's glass is the one Playful sets (0.30 in both styles, MD-252)
-            Assert.AreEqual(0.3f, GlassRows.Own(_copy, "balloons", "light", "--ts-glass-stage").Value, 0.001f);
-            foreach (var token in GlassRows.TokenOf.Values.Where(t => t != "--ts-glass-stage"))
+            foreach (string mode in new[] { "light", "dark" })
+            {
+                Assert.AreEqual(0.3f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-stage").Value, 0.001f, "MD-252 stage " + mode);
+                Assert.AreEqual(mode == "light" ? 0.70f : 0.92f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-panel").Value, 0.001f, "AT-211 panel " + mode);
+            }
+            Assert.IsTrue(GlassRows.Set(_copy, "balloons", "light", "--ts-glass-panel", 0.66f), "Playful's own panel glass takes an edit");
+            Assert.AreEqual(0.66f, GlassRows.Own(_copy, "balloons", "light", "--ts-glass-panel").Value, 1e-4f);
+            foreach (var token in GlassRows.TokenOf.Values.Where(t => t != "--ts-glass-stage" && t != "--ts-glass-panel"))
             {
                 Assert.IsNull(GlassRows.Own(_copy, "balloons", "light", token), token + ": Playful draws its own ground");
                 Assert.IsFalse(GlassRows.Set(_copy, "balloons", "light", token, 0.7f), token);
             }
         }
 
-        // ST-88: a sheet over another is near solid in Premium, so the card's title never ghosts through the options
         [Test]
         public void TheStackedGlass_IsNearSolid_AndMoreSolidThanTheSheet()
         {

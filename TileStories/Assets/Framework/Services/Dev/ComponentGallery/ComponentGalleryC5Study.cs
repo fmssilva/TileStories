@@ -158,7 +158,7 @@ namespace TileStories.DevTools
             return found.Where(e => e.parent != null).Distinct();
         }
 
-        private static void Layer(VisualElement target, string cls, bool over)
+        internal static void Layer(VisualElement target, string cls, bool over)
         {
             var volume = new TsVolume { name = cls };
             volume.RemoveFromClassList(TsVolume.Block);

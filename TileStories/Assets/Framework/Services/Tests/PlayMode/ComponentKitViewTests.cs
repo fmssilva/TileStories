@@ -586,30 +586,40 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Panel_TheStageKind_IsThePlateOverThePicture_FirmerThanGlassInPlayfulLight()
+        public IEnumerator Panel_TheStage_LetsTheWallThrough_AndTheTitlePlate_IsFirmerThanGlassInPlayful()
         {
-            var panels = new List<(Look l, TsPanel stage, TsPanel glass)>();
+            var panels = new List<(Look l, TsPanel stage, TsPanel plate, TsPanel glass)>();
             foreach (var l in _looks)
             {
                 var stage = new TsPanel("stage");
+                var plate = new TsPanel("plate");
                 var glass = new TsPanel("glass");
                 l.Root.Add(stage);
+                l.Root.Add(plate);
                 l.Root.Add(glass);
-                panels.Add((l, stage, glass));
+                panels.Add((l, stage, plate, glass));
             }
             for (int f = 0; f < 4; f++) yield return null;
-            foreach (var (l, stage, glass) in panels)
+            foreach (var (l, stage, plate, glass) in panels)
             {
                 Assert.AreEqual("stage", stage.Kind, $"{l}: the kind is known");
-                if (l.Style == "premium") AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
+                Assert.AreEqual("plate", plate.Kind, $"{l}: the plate kind is known");
+                if (l.Style == "premium")
+                {
+                    AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
+                    AssertColour(Token(l, "--ts-glass-stage"), plate.resolvedStyle.backgroundColor, $"{l}: the plate reads the stage glass (pixel-equal)");
+                }
                 else
                 {
                     Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
                     AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
+                    Assert.IsTrue(plate.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color face), $"{l}: the plate's hand face");
+                    AssertColour(Token(l, "--ts-glass-plate"), face, $"{l}: the plate's hand face is its own glass");
+                    if (l.Mode == "light") Assert.Greater(Token(l, "--ts-glass-plate").a, Token(l, "--ts-glass-panel").a, $"{l}: AT-211, the title plate firmer than the clear glass");
+                    else Assert.AreEqual(0.82f, Token(l, "--ts-glass-plate").a, 0.005f, $"{l}: AT-213, the dark title plate firms like light (~82 %)");
                 }
-                if (l.Style == "playful" && l.Mode == "light")
-                    Assert.Greater(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: AT-211, the title plate firmer than the clear glass");
-                else Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
+                Assert.AreEqual(0.30f, Token(l, "--ts-glass-stage").a, 0.005f, $"{l}: MD-252, the stage at 30 %");
+                Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
             }
         }
 

@@ -93,7 +93,7 @@ namespace TileStories.DevTools
             screen.PageHead.Add(TopBar("The Ribeira Palace", false, true, study));
             var body = Content(screen);
             body.Add(El(Block + "__grow"));
-            var hero = new TsPanel("stage") { name = "demo-guide-hero" };
+            var hero = new TsPanel("plate") { name = "demo-guide-hero" };
             hero.AddToClassList(Block + "__hero");
             hero.Add(new TsText("Lisbon" + Dot + "c. 1500 to 1755", "eyebrow"));
             hero.Add(new TsText("The Ribeira Palace", "display"));

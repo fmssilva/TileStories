@@ -15,11 +15,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The Media item page on the REAL LivingRoom (U-MD6b-2): opened through MediaService, mounted by AppMediaHost on the pages layer.
-    // Real taps: a point chooses it (gold corners, the panel's raised entry) and the same point again lets it go; See through opens its
-    // ruler at 50 % and ✓ closes it; Full shows its commands, they hide after FullViewRule's seconds and a touch brings them back; a swipe
-    // on the Item bar opens the next item; ‹ goes one page back through the router. The prints (Explicit) are the seven screens' Unity
-    // side for tools/sheet.py: TestEvidence/U-MD6b/part2/<screen>[_<style>_<mode>].png.
+    // The Media item page on the REAL LivingRoom (U-MD6b-2), opened through MediaService on the pages layer. Real taps: a point chosen and let go,
+    // See through's ruler, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back. Prints (Explicit): the seven screens
+    // (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's 3D and 360 stage before and after.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaItemPageSceneTests : SearchSceneFixture
@@ -74,7 +72,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // inCard: the visitor's way through the card (the card up, its gallery a SeeAll page in it, MD-677), the item over it
         private IEnumerator Open(string item, bool path, bool inCard = false)
         {
             for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
@@ -105,7 +102,6 @@ namespace TileStories.Tests
 
         private static Vector2 Middle(VisualElement e) => e.worldBound.center;
 
-        // MD-579: a record's About blocks show in its panel, drawn by the card's own views; a record without any shows caption and credit alone
         [UnityTest]
         public IEnumerator AnItemsAboutBlocks_ShowInItsPanel_InTheCardsViews()
         {
@@ -164,14 +160,11 @@ namespace TileStories.Tests
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return Open("m_procession", true);
-                // - the app's own parts but the pages and the layers over them: the screens, the main chrome, the mascot's (Azu in the world);
-                //   never the path list, an overlay the host leaves alone (AppScreensHost; a card's earlier one may still hang there, closed)
                 var host = Screens;
                 var others = host.PagesLayer.parent.Children().Where(e => e != host.PagesLayer && e != host.OverlaysLayer && e != host.NoticesLayer && e != host.EntryLayer
                     && !(e is PathListView)).ToList();
                 Assert.IsTrue(others.Any(e => e.name == "azu-world"), "precondition: Azu in the world hangs on the app's root");
                 foreach (var e in others) Assert.AreEqual(Visibility.Hidden, e.resolvedStyle.visibility, "under the page: " + e.name + " " + string.Join(".", e.GetClasses()));
-                // - the card's document and the time control's: drawn under the app's screens, out of sight under the page
                 var under = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Where(d => d.name == "PoiCard" || d.name == "TimeControl").ToList();
                 Assert.AreEqual(2, under.Count, "precondition: the card and the time control are documents of their own");
                 Assert.IsTrue(under.All(d => d.rootVisualElement.resolvedStyle.visibility == Visibility.Hidden && d.rootVisualElement.resolvedStyle.opacity == 0f),
@@ -248,11 +241,9 @@ namespace TileStories.Tests
             return style + "_" + mode;
         }
 
-        // Through point 2's link (The Torreão) to m_palace_3d, which is not on this wall: the page Coming soon opens on
         private IEnumerator FollowTheMissingLink()
         {
             yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
-            // - the raised entry's link may sit under the panel's fold (the list reads from its head): bring it into view first
             var link = Page.Q<TsPictureLink>("link");
             link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
             yield return Frames(2);
@@ -260,9 +251,6 @@ namespace TileStories.Tests
             yield return Frames(4);
         }
 
-        // md-17 (MD-676, 605, 677): a link to a target not there yet names it by the link's point, never by a record id, in the head and
-        // the title; «The link came from» names the picture and the point's number; the CTA says the place's short name when it has one
-        // (else «See all n») and lands on the place's gallery in the card, the item page gone
         [UnityTest]
         public IEnumerator ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard()
         {
@@ -332,7 +320,6 @@ namespace TileStories.Tests
             yield return Print("md-16");
             Media.Close();
             AppScreens.Router.ClosePath();
-            // - md-17 as a visitor reaches it: the card's gallery, the picture, point 2's link (the path is the router's)
             yield return Open("m_procession", true, inCard: true);
             yield return FollowTheMissingLink();
             yield return Print("md-17");
@@ -383,7 +370,6 @@ namespace TileStories.Tests
             _suffix = "";
         }
 
-        // U-CL A5: the item pages' pixel gate for the --md-* move (value-equal): the seven screens x 4 looks, twice before and twice after
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Item([Values("before", "before2", "after", "after2", "p3a")] string run,
             [Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
@@ -408,7 +394,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL K8: an audio item with no picture (md-04: the Effect's disc and rings), 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K8Audio()
         {
@@ -430,6 +415,44 @@ namespace TileStories.Tests
                     AppScreens.Router?.ClosePath();
                     yield return Frames(2);
                 }
+                Look("premium", "light");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C4Stage([Values("before", "after")] string run)
+        {
+            _folder = "U-CL/c4/stage_" + run;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    foreach (var pair in new[] { "premium_light", "premium_dark", "playful_light", "playful_dark" })
+                    {
+                        var parts = pair.Split('_');
+                        Look(parts[0], parts[1]);
+                        for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
+                        var records = Records();
+                        records.Add(new MediaRecord { id = "m_c4_model", kind = MediaRecordKinds.Model, file = "default:azulejo_arch" });
+                        records.Add(new MediaRecord { id = "m_c4_pano", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" });
+                        Media.UseRecords(records);
+                        foreach (string id in new[] { "m_c4_model", "m_c4_pano" })
+                        {
+                            Media.Open(Set(records), id, new MediaOrigin("poi:" + Place));
+                            yield return Frames(20);
+                            Assert.AreEqual("stage", Page.Q<TsPanel>("plate")?.Kind, "precondition: " + id + " stands on the stage plate");
+                            yield return Print(id + "_" + pair);
+                            Media.Close();
+                            AppScreens.Router?.ClosePath();
+                            yield return Frames(2);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                _folder = Folder;
                 Look("premium", "light");
             }
         }

@@ -14,12 +14,11 @@ namespace TileStories.Tests
     public class GlassRoleGuardTests
     {
         public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read",
-            // - U-MD2a: behind media on the camera, the 3D stage, the button tab under a piece
-            "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab" };
+            "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab",
+            "--ts-glass-plate" };
         private static readonly string[] RawGlass = { "--ts-app-glass", "--ts-glass-over" };
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
-        // a surface's fill: its background, or the Playful hand frame's face
         private static readonly Regex Fill = new(@"(background-color|--hand-face)\s*:\s*([^;}]+)");
         private static readonly Regex Literal = new(@"rgba\(|#[0-9a-fA-F]{8}\b");
 
@@ -61,6 +60,8 @@ namespace TileStories.Tests
                 Assert.IsTrue(playful.Success, "Playful " + mode);
                 StringAssert.Contains("--ts-glass-stage: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the stage glass too (30 % in both styles)");
                 StringAssert.DoesNotContain("--ts-glass-media:", playful.Groups[1].Value, "Playful: media is its solid face, no own glass");
+                StringAssert.Contains("--ts-glass-plate: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the title plate's own, firmer glass (AT-211/213)");
+                StringAssert.DoesNotContain("--ts-glass-plate:", rule.Groups[1].Value, "Premium " + mode + ": the plate reads its stage glass (pixel-equal)");
             }
         }
     }

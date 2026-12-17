@@ -9,15 +9,13 @@ namespace TileStories.Editor.Tests
     // The one generated sheet (core/theme.js applyTokens, themeTextRules, themeClasses; services/motion.js's cut rule; M2 step 0 #2):
     // the same rules, in the same order, with the same declarations as the Lab writes (theme.json's expected sheet, written by the Lab;
     // its format rules aside: Unity writes its own from the asset's formats); root classes only; what USS writes and what it never does;
-    // the classes an app root carries
     [Category("Services")]
     public class GeneratedSheetSpecTests
     {
         private static ThemeTable Table => LabThemeJson.Load().Table;
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
-        // - the media, stage and tab glass (U-MD2a) are Unity-ahead: the Lab's sheet does not hold them yet
-        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab" };
+        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-glass-plate" };
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()

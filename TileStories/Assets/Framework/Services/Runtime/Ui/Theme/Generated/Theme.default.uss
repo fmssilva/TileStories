@@ -1358,6 +1358,9 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
+    /* U-CL C4 (AT-123/211): the title plate over a picture; Premium reads the stage glass it wore until C4 (pixel-equal),
+       Playful sets its own */
+    --ts-glass-plate: var(--ts-glass-stage);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -2163,6 +2166,7 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
+    --ts-glass-plate: var(--ts-glass-stage);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 2px;
     --ts-rim-sweep-arc: 40;
@@ -2452,7 +2456,8 @@
     --ts-path-ink: var(--ts-pal-glass-blue-650);
     --ts-guide-label: rgb(114, 76, 22);
     --ts-gold-ink: rgb(160, 120, 69);
-    --ts-glass-stage: rgba(255, 248, 236, 0.82);
+    --ts-glass-stage: rgba(255, 248, 236, 0.3);
+    --ts-glass-plate: rgba(255, 248, 236, 0.82);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(255, 248, 236, 0.7);
@@ -2566,7 +2571,8 @@
     --ts-path-ink: var(--ts-accent-text);
     --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);
-    --ts-glass-stage: rgba(38, 46, 107, 0.82);
+    --ts-glass-stage: rgba(38, 46, 107, 0.3);
+    --ts-glass-plate: rgba(38, 46, 107, 0.82);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(38, 46, 107, 0.92);

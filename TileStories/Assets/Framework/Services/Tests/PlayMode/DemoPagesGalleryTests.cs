@@ -158,6 +158,34 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C4Plate([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c4", "plate_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            string written = "";
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.States }, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(2 * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "both pages in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C4Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c4", "opt");
+            var plan = ComponentGalleryC4Study.Plan();
+            Assert.AreEqual(4 * 4, plan.Count, "precondition: f28 a-d on the guide, item, gallery and settings pages");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C4] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_A5Options()
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "a5", "opt");
