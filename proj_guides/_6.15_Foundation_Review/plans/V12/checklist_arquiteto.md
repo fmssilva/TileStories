@@ -42,3 +42,16 @@ Images: all already opened by me this day (v12_bars of V12 = cradle, at1_navbar_
 | 4 | Filter hierarchy measured per level ≥ 3:1 vs its parent, faces flat (AT-233); numbers reported if a level can't reach it | ✓ c3, q3 |
 | 5 | One lighter chevron recipe for the whole family | ✓ q2 |
 GO, q1-q3 as recommended.
+
+## V12 FINAL gate (plan §10, 17 Dec, AT-251)
+| # | Check | Result |
+|---|---|---|
+| 1 | Every component names its Unity kit print + the tokens it copies (the proof table) | ✓ §10 |
+| 2 | Values exported from the Theme (uss + asset) into `v12_tokens.js`; the page reads only `var(--ts-…)` | ✓ |
+| 3 | Playful = the kit painter stroke (`--ts-hand-*`) on every part, small parts with the kit's thin corners | ✓ q3 |
+| 4 | Nav bar = NavBarShapeRule at −1 (rounded cradle, kit/Nav) | ✓ |
+| 5 | Only new value named: the sunk well (re-value `--ts-well-*`, AT-249/250) | ✓ q2 |
+| 6 | ⌃ centred under the chosen key | ✓ |
+| 7 | Bar label 7:1: draw with the token; a failing label = one token value reported | ✓ q1 |
+Add at GO: read the tokens from git HEAD (`git show HEAD:<path>`), not the working tree — the U-CL GUIDE worker is editing the Theme now; then apply the decided V10 A face values (AT-244/245: .92/.96/.88/.92 light, .94/.94/.90/.92 dark, the gold text ink) as the one named override layer, since they are decided but not yet in HEAD.
+GO, q1-q3 as recommended.
