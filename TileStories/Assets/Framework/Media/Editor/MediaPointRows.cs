@@ -1,4 +1,5 @@
-// Library > 5.1 All media > a record > Points & links and Linked from (the points drawer's host for a record)
+// 5.1 All media > a record: Points & links and Linked from, points drawer's host.
+// One host for both drawers of a record's points (5.1 here, 3.3.6 Card > Details); Opens targets are built only when read.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,14 +13,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // A media record's points with a link, edited in one place (MD-403, 412, 437-442):
-    //   - Points & links (N): the one drawer (RegionDrawer) on the record's picture, N = every point of the record (MediaPointRule.All).
-    //     A photo: click = a point, drag = a box. A 360 with its picture in the project: click = a direction. Others (3D, video, audio, a
-    //     picture that is not there): the table alone; the 3D preview's click and the player's moment come with their pages (U-MD8, U-MD7).
-    //   - Linked from: read only, every point of the wall that opens this record or one of its points, each a Go to › its record
-    //     (MediaPointChecks.LinkedFrom; computed, never stored).
-    //   - Host: the callbacks both hosts of the drawer share (5.1 here, 3.3.6 Card › Details from the window), so the same table with the
-    //     same columns draws in both; the host makes the record the first time a point is added when the picture has none yet.
     public static class MediaPointRows
     {
         public const string PointsRow = "library.all-media.points-and-links", LinkedFromRow = "library.all-media.linked-from";
@@ -28,9 +21,16 @@ namespace TileStories.Editor
         public const string NoPicture = "The picture is not in this project: its points are listed without it.";
         public const string NothingLinks = "Nothing links here yet";
 
-        // The drawer's host for a record: its points in table order, what a click makes, add and remove, the languages, the Opens menu
-        // (the 7.5 targets by name, read under `home`), the broken links' words and the Play paths. `make` gives the record when the
-        // picture has none yet (3.3.6); the caller sets the picture, its key and the row's own Play
+        internal sealed class TargetsOnRead : IReadOnlyList<RegionPicker.Target>
+        {
+            private readonly Lazy<List<RegionPicker.Target>> _list;
+            public TargetsOnRead(Func<List<RegionPicker.Target>> build) => _list = new Lazy<List<RegionPicker.Target>>(build);
+            public RegionPicker.Target this[int index] => _list.Value[index];
+            public int Count => _list.Value.Count;
+            public IEnumerator<RegionPicker.Target> GetEnumerator() => _list.Value.GetEnumerator();
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
         public static RegionDrawer.Host HostFor(WallDocumentSet docs, MediaRecord record, Func<MediaRecord> make, MediaPointRule.Home home,
             string place, IReadOnlyList<string> languages)
         {
@@ -43,7 +43,7 @@ namespace TileStories.Editor
                 Home = home,
                 Languages = languages ?? new List<string>(),
                 OpensHome = place,
-                Targets = RegionPicker.Targets(docs?.Config, docs?.Items(WallRegistrations.Media), place),
+                Targets = new TargetsOnRead(() => RegionPicker.Targets(docs?.Config, docs?.Items(WallRegistrations.Media), place)),
                 Broken = p => p != null && p.id != null && broken.TryGetValue(p.id, out var words) ? words : "",
                 PartName = id => PlaceText.Editor(parts?.FirstOrDefault(x => x != null && x.id == id)?.name),
                 PlayPath = POIEditorToolWindow.ShowOnGameView,
@@ -57,7 +57,6 @@ namespace TileStories.Editor
             return host;
         }
 
-        // «poi:<place>/m:<record>/d:<point>» (a photo's) or «…/p:<point>» (a 360's or 3D's): the point on the Game view
         public static string PathOf(string place, MediaRecord record, MediaPoint point)
         {
             if (string.IsNullOrEmpty(place) || record == null || string.IsNullOrEmpty(record.id) || point == null) return "";
@@ -65,8 +64,6 @@ namespace TileStories.Editor
             return ShowTarget.Child(ShowTarget.Child(place, ShowTarget.Media, record.id), MediaPointRule.PrefixOf(home), point.id);
         }
 
-        // A new point in the record's own list for what the click makes: a photo's region (its box), a 360's or 3D's point (its id never
-        // given before). The drawer writes a 360 point's direction
         public static MediaPoint Add(ref MediaRecord record, Func<MediaRecord> make, MediaPointRule.Home home, Rect rect)
         {
             record ??= make?.Invoke();
@@ -132,7 +129,6 @@ namespace TileStories.Editor
                 RegionDrawer.Draw(host);
                 return;
             }
-            // - no picture to draw on: the table alone, and why there is no clicking
             host.Add = null;
             RegionDrawer.Rows(host);
             string line = timed ? VideoLine : kind == MediaRecordKinds.Model ? ModelLine : draws && !string.IsNullOrEmpty(r.file) ? NoPicture : "";

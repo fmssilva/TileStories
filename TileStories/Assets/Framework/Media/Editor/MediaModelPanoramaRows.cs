@@ -1,4 +1,6 @@
-// Library > 5.1 All media > a 3D or a 360 record: the fields of that kind, editable (MD-331, 332, 350, 356, 474)
+// 5.1 All media > a 3D or 360 record: its kind's editable fields.
+// MD-331/332/350/356/474. 360: Name, Group, Order, Entry view, North. 3D: Entry view, Real size, Stands, Parts, Tour.
+// Words name things, never ids; an entry view is the author's only when set ("The app's default" writes nothing; yaw 0 is a view).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,13 +14,6 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor
 {
-    // The two groups of 5.1 a 3D or a 360 record shows (the index nodes library.all-media.model / .panorama), each row one field of the
-    // record, drawn on the record the accordion hands in (EditorPartContext.Item):
-    //   - 360: Name, Group, Order, Entry view, North. Its points are in «Points & links».
-    //   - 3D: Entry view, Real size, Stands, Parts (a list, each with its words, nodes picked by name from the model, what it opens, when it
-    //     stood and its colour: automatic until the palette, U-MD8b) and Tour (a list of stops).
-    // An entry view is the author's only when it is set: «The app's default» writes nothing; «This view» sets yaw, pitch and zoom (yaw 0 is
-    // a view). Words name things, never ids. Every edit writes the field it changes, in place; the shell makes the one Undo step.
     public static class MediaModelPanoramaRows
     {
         private const string P = "library.all-media.";
@@ -36,14 +31,11 @@ namespace TileStories.Editor
         public static readonly string[] StandsKeys = { "", MediaStands.Wall, MediaStands.Float };
         public static readonly string[] StandsWords = { "Ground (default)", "Wall", "Float" };
 
-        // The part ids and point ids a new part must not take
         private const string PartPrefix = "pt";
         private const string NodeRemoveKey = "(remove)";
         private const string NoStopKey = "";
 
         private static MediaRecord R(EditorPartContext ctx) => ctx.Item as MediaRecord;
-
-        // ---- 360 ----
 
         [EditorRow(ViewName)]
         private static void DrawViewName(EditorPartContext ctx, EditorIndex.Row row)
@@ -83,8 +75,6 @@ namespace TileStories.Editor
             if (!Mathf.Approximately(now, r.panorama.north)) r.panorama.north = Mathf.Repeat(now, 360f);
         }
 
-        // ---- 3D ----
-
         [EditorRow(ModelEntry)]
         private static void DrawModelEntry(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -121,7 +111,7 @@ namespace TileStories.Editor
             var parts = r.model.parts;
             POIEditorToolWindow.DrawReadOnlyField(row.Name, parts.Count == 0 ? "None" : parts.Count + (parts.Count == 1 ? " part" : " parts"), row.Help);
             var nodes = new Lazy<List<string>>(() => ModelNodes.OfFile(r.file, ctx.Documents?.Config?.card_settings?.media_resources_path));
-            var targets = new Lazy<List<RegionPicker.Target>>(() => RegionPicker.Targets(ctx.Documents?.Config, ctx.Documents?.Items(WallRegistrations.Media),
+            var targets = new MediaPointRows.TargetsOnRead(() => RegionPicker.Targets(ctx.Documents?.Config, ctx.Documents?.Items(WallRegistrations.Media),
                 MediaRecordRows.HomeOf(ctx.Documents, r)));
             var time = new TimeRule(ctx.Record(WallTimeRegistrations.Time), DateTime.UtcNow.Year);
             using (new EditorGUI.IndentLevelScope())
@@ -158,8 +148,6 @@ namespace TileStories.Editor
             }
         }
 
-        // The nodes a part covers: each by name (pick another or take it out), then one to add. A model that is not in the project: a text
-        // field with the names written by hand (a path root/node, a name alone, commas between)
         private static void DrawNodes(MediaPart part, Lazy<List<string>> nodes)
         {
             part.nodes ??= new List<string>();
@@ -191,14 +179,13 @@ namespace TileStories.Editor
             if (!string.IsNullOrEmpty(add)) part.nodes.Add(add);
         }
 
-        // «Opens»: the menu of the 7.5 targets by name (the points' own, RegionPicker)
-        private static void DrawOpens(MediaRecord r, MediaPart part, Lazy<List<RegionPicker.Target>> targets, EditorPartContext ctx)
+        private static void DrawOpens(MediaRecord r, MediaPart part, IReadOnlyList<RegionPicker.Target> targets, EditorPartContext ctx)
         {
             string home = MediaRecordRows.HomeOf(ctx.Documents, r);
             POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _);
             EditorGUILayout.PrefixLabel("Opens");
-            string shown = RegionPicker.Label(targets.Value, part.opens, home);
-            string picked = RegionPicker.Draw(shown, part.opens, home, targets.Value, "Part opens", Mathf.Max(40f, rowWidth - EditorGUIUtility.labelWidth - 36f), out Rect at);
+            string shown = RegionPicker.Label(targets, part.opens, home);
+            string picked = RegionPicker.Draw(shown, part.opens, home, targets, "Part opens", Mathf.Max(40f, rowWidth - EditorGUIUtility.labelWidth - 36f), out Rect at);
             Probe("Part opens", at);
             HelpInfoButton.Draw("Opens", "What a tap on this part opens: another media (the part as a model of its own), a block of a place... Nothing: only its text.");
             POIEditorToolWindow.EditorRowEnd();
@@ -238,7 +225,6 @@ namespace TileStories.Editor
                 stops.Add(new MediaTourStop());
         }
 
-        // What a stop shows, by name: a part, a point, or a view only
         private static void DrawStopTarget(MediaModel model, MediaTourStop stop)
         {
             var keys = new List<string> { NoStopKey }; var words = new List<string> { "(a view only)" };
@@ -269,17 +255,13 @@ namespace TileStories.Editor
             return "";
         }
 
-        // ---- shared cells ----
-
         private static string Title(int i, string name, string none) => (i + 1) + ". " + Name(name, none);
         private static string Name(string name, string none) => string.IsNullOrWhiteSpace(name) ? none : name;
 
-        // An entry view: «The app's default» (nothing written) or «This view» with yaw, pitch and zoom on one line. Returns the view to store
         public static MediaView EntryView(string label, MediaView view, string help)
         {
             view ??= new MediaView();
-            // - the numbers' row is decided before the pick: a control that appears in the pass of the pick that makes it breaks IMGUI's
-            //   layout (the edit would be lost to the exception); it shows from the next pass
+            // EXTERNAL: IMGUI throws when a control appears in the pass of the pick that makes it; the numbers show from the next pass
             bool showNumbers = MediaViewRule.IsSet(view);
             string now = showNumbers ? "view" : "";
             string picked = POIEditorToolWindow.DrawPopupField(label, now, ViewKeys, ViewWords, help);
@@ -289,7 +271,6 @@ namespace TileStories.Editor
                 else { view.has_view = false; view.yaw = 0f; view.pitch = 0f; view.zoom = 0f; }
             }
             if (!showNumbers) return view;
-            // - three plain rows like every other number row: they stay aligned and readable at any width
             float yaw = Number(label + " yaw", view.yaw, "Degrees turned right of the picture's centre (0 straight ahead).");
             float pitch = Number(label + " pitch", view.pitch, "Degrees up (negative: down).");
             float zoom = Number(label + " zoom", view.zoom, "1 is normal, 2 twice as close (0: normal).");
@@ -299,7 +280,6 @@ namespace TileStories.Editor
             return view;
         }
 
-        // A number in the row recipe, its value column reported to the tests
         private static float Number(string label, float value, string help)
         {
             POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _);

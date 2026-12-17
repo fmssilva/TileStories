@@ -1,8 +1,6 @@
-// No code reads Button.text off a kit tap part (U-CL K6f): TsPressable's parts (TsButton, TsIconButton, TsChip...) carry their words in a
-// TsText (Words), so Button.text is always empty there and a check on it passes or fails on nothing.
-// The kit's tap parts are found by reflection; the members typed as one (or as a list of them) by reflection over the app's assemblies
-// (a name also declared with another type somewhere is left out: the scan cannot tell them apart); every .cs under Assets/Framework and
-// Assets/Apps, runtime and tests, is scanned for <member>.text, <list>...(x => x.text) and a local `var x = new <Part>(...)` read as x.text.
+// No code reads Button.text off a kit tap part: its words are its TsText.
+// (U-CL K6f) Button.text is always empty there. Tap parts and the members typed as one come from reflection; every .cs under
+// Framework and Apps is scanned for member.text, list(x => x.text) and new-part locals; a file with no .text read is skipped.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -26,7 +24,6 @@ namespace TileStories.Editor.Tests
 
         private static bool IsPart(Type t) => t != null && typeof(TsPressable).IsAssignableFrom(t);
 
-        // The element type of a list-like member (T[] or a generic enumerable of T), else null
         private static Type ItemOf(Type t)
         {
             if (t.IsArray) return t.GetElementType();
@@ -39,7 +36,6 @@ namespace TileStories.Editor.Tests
         [OneTimeSetUp]
         public void ReadTheAssemblies() => _names = Known();
 
-        // The kit's tap parts and the members typed as one, unambiguous across the app's assemblies
         public static Names Known()
         {
             var names = new Names();
@@ -63,15 +59,17 @@ namespace TileStories.Editor.Tests
             return names;
         }
 
-        // The .text reads off a kit tap part in one file's code (comments never count)
+        private static readonly Regex AnyTextRead = new Regex(@"\.\s*text\b");
+        private static readonly Regex MemberTextRead = new Regex(@"\b(\w+)\s*\.\s*text\b");
+
         public static List<string> Hits(string text, Names names)
         {
             string code = LiteralGuardSpec.StripComments(text ?? "", true);
             var hits = new List<string>();
-            foreach (Match m in Regex.Matches(code, @"\b(\w+)\s*\.\s*text\b"))
+            if (!AnyTextRead.IsMatch(code)) return hits;
+            var reads = MemberTextRead.Matches(code).Cast<Match>().ToList();
+            foreach (Match m in reads)
                 if (names.Single.Contains(m.Groups[1].Value)) hits.Add(m.Value);
-            // - a lambda reading x.text, then the names before it in its statement (anchored on the lambda: a scan from every word would
-            //   crawl a long data file)
             foreach (Match m in Regex.Matches(code, @"\(\s*(\w+)\s*=>\s*\1\s*\.\s*text\b"))
             {
                 int from = code.LastIndexOfAny(new[] { ';', '{', '}' }, m.Index) + 1;
@@ -79,7 +77,7 @@ namespace TileStories.Editor.Tests
             }
             var locals = Regex.Matches(code, @"\b(?:var|\w+)\s+(\w+)\s*=\s*new\s+(\w+)\s*[({]").Cast<Match>()
                 .Where(m => names.Parts.Contains(m.Groups[2].Value)).Select(m => m.Groups[1].Value).ToHashSet();
-            foreach (Match m in Regex.Matches(code, @"\b(\w+)\s*\.\s*text\b"))
+            foreach (Match m in reads)
                 if (locals.Contains(m.Groups[1].Value) && !names.Single.Contains(m.Groups[1].Value)) hits.Add(m.Value);
             return hits;
         }
@@ -104,7 +102,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(bad, "a kit tap part's words are its Words (TsText); its Button.text is always empty:\n" + string.Join("\n", bad));
         }
 
-        // The mutation proof: a planted read turns the scan red; a label's, a raw button's and the Words stay green
         [TestCase("Assert.AreEqual(\"Captions\", panel.CaptionsButton.text);", 1)]
         [TestCase("var chip = new TsChip(\"x\"); Assert.AreEqual(\"x\", chip.text);", 1)]
         [TestCase("var words = panel.AskChips.Select(c => c.text).ToList();", 1)]
