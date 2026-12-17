@@ -23,6 +23,34 @@ code{font-size:12.5px}
 .mf.seen{border-color:#555}.pend.seen{background:#555}
 main img{max-width:100%;height:auto;cursor:zoom-in}#rev-unity figure{margin:12px 0}#rev-unity figcaption{max-width:none}#zv{position:fixed;inset:0;background:rgba(20,16,10,.92);overflow:auto;z-index:99;display:none;cursor:zoom-out}#zv img{max-width:none;display:block;margin:20px auto}</style></head><body><main>
 
+<section class="mf" id="v8-vidro"><h1><span class="pend">DECIDE AGORA</span>V8 vidro · Painéis, botões e discos com o brilho na borda (17 dez)</h1>
+<p class="lead">O estilo das tuas 6 referências (vidro com brilho na borda) nas peças da tab App: um painel, um painel dentro de um painel e botões + discos, sobre a foto da parede, nos 4 looks. Primeiro a versão recomendada, depois uma variante. ~3 min. A tua escolha passa ao Unity pela ronda U-CL VOL (AT-235).</p>
+<h2>Versão recomendada</h2>
+<ul>
+<li><b>A face fica plana</b> (uma cor só, sem gradiente, AT-233). O relevo e o brilho vêm só da borda (AT-234).</li>
+<li><b>Premium:</b> o aro é graduado, branco vivo em cima e a apagar até um fio escuro em baixo, com 2 reflexos (um traço no topo e uma estrela no canto) e uma sombra curta por baixo. Os discos têm um reflexo às 10 h.</li>
+<li><b>Playful:</b> o mesmo vidro, mas o contorno continua a ser a linha à mão (AT-210). Lá dentro leva a borda de cima acesa e <b>2 traços de brilho desenhados à mão</b> no canto de cima à esquerda (o toque cartoon).</li>
+<li><b>Dourado só no CTA aceso</b> («On the wall»), AT-217. Cores e transparências ficam as de hoje (AT-221/222).</li>
+<li><b>Contraste do texto no painel</b>, medido sobre o pior ponto da parede (meta ≥ 4,5): Premium claro 9,4 · Premium escuro 13,0 · Playful claro 8,0 · Playful escuro 9,3.</li>
+</ul>
+<figure><img src="at1/v8/v8_rec.jpg" alt="V8 recomendado 4 looks"><figcaption><b>Opção A · RECOMENDADO</b> · Premium claro, Premium escuro, Playful claro, Playful escuro. Painel (em cima), painel dentro do painel («Lights on at dusk»), uma barra de discos com o CTA aceso, e botões principal + secundário + disco.</figcaption></figure>
+<h2>Variante</h2>
+<figure><img src="at1/v8/v8_var.jpg" alt="V8 variante 4 looks"><figcaption><b>Opção B</b> · Premium = a «linha com brilho» da V7l tal como a decidiste (ST-53/55), com a face plana e sem reflexos: é mais calma, mas brilha menos do que as referências. Playful = a linha à mão sem os traços de brilho: fica mais limpo, mas perde o toque de vidro cartoon.</figcaption></figure>
+<h2>As tuas referências</h2>
+<figure><img src="at1/v8/v8_refs.jpg" alt="referências de vidro"><figcaption>As 6 referências (<code>design_examples/glass_panels/</code>). Têm em comum a face plana, um aro fino e claro, reflexos nos cantos e no topo, e uma sombra suave.</figcaption></figure>
+<h2>Decisões a confirmar</h2>
+<div class="dec">
+1. Premium (claro e escuro) → <b>Recomendado: A</b>, aro graduado + reflexos (é o que as referências mostram; a B é a V7l sem brilho a mais).<br>
+2. Playful (claro e escuro) → <b>Recomendado: A</b>, com os traços de brilho desenhados (vidro + cartoon + linha à mão, como pediste).<br>
+3. Os reflexos ficam só nas peças grandes e nos discos, nunca nos botões de texto pequenos → <b>Recomendado: sim</b> (nos botões pequenos parecem sujidade).
+</div>
+<h2>No Editor · Código · Dados</h2>
+<ul>
+<li><b>Editor:</b> nenhuma linha nova. Os valores aparecem em App › Tokens › Vidro.</li>
+<li><b>Código (Unity):</b> uma só regra para todas as peças, no dono do kit. O aro graduado <b>já existe</b>: <code>VolumeRule</code>, a cor graduada de cada camada (U-CL VOL). Os reflexos são uma camada pequena (sprite) do <code>TsVolume</code> e a sombra é a de hoje: no máximo 4 camadas por peça (ST-56). No Playful, a linha à mão continua a ser desenhada por <code>HandShapeRule</code>, e os traços de brilho são um traço novo do mesmo lápis. Não há blur por trás, porque o Unity não o faz (ST-05).</li>
+<li><b>Dados:</b> os tokens de volume do tema por estilo × modo, mais um token proposto <code>--ts-glass-glint</code> (força dos reflexos; 0 = desligado). Só entra depois da tua escolha.</li>
+</ul>
+</section>
 <section class="mf" id="u-cl"><h1><span class="pend">REVÊ</span>U-CL · Limpeza: cada peça vem do kit do App tab (16 dez)</h1>
 <p><b>O que é:</b> auditoria de todas as páginas (8 áreas, ~350 defeitos com prova ficheiro:linha) → plano de 28 rondas: kit primeiro (K1–K10), depois cada área (A1–A14), fecho Z. Plano e decisões D-1..29: <code>plans/U-CL/U-CL_master.md</code>. Valores de aspeto ficam iguais; só a estrutura muda. Os estudos de aspeto voltam depois, nas páginas limpas.</p>
 <p><b>Feito:</b> K1 proteções (catraca: nada pode voltar a crescer) · K2a/K2b um só cabeçalho no kit, <b>TsTopBar</b> (página, cápsula, dentro de painel, fixo) · K3a um só texto, <b>TsText</b> (63 textos soltos do kit → 0) + uma só legenda · K3b um só conjunto de superfícies (<b>TsSurface</b>), pega <b>TsGrabber</b>, véu único · K4 moldura das páginas · K5 marcas · K6 controlos · K7 peças da Media · K8 ícones só do kit.</p>
