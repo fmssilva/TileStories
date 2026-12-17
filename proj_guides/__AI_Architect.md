@@ -73,7 +73,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **The command:** one entry in `__AI_worker.md` §9 «And now» (template there): WHAT, the packet, the exact look-reference print paths, the tests by name. The launch prompt: "Follow `proj_guides/__AI_worker.md`; your round: §9 «<round>»". Entry removed when the round closes.
 - **Exception:** a new task type outside the normal flow (a script, an audit, a one-off) → a direct brief, and if it repeats, its how goes into a skill.
 - **Check the code before proposing:** grep what the code already does; write it as a hypothesis for the worker to verify; reject any plan step without "existing: …" / "none found: …" (`__AI_worker.md` §3.2).
-- **Plan gate (every round but fixes):** the worker does STEP 1, hands back plan + the five answers, waits; I fix the home of any gap and answer by SendMessage within the turn.
+- **Plan gate (every round but fixes; I never waive it):** the worker does STEP 1 and hands back its plan sheet (`__AI_worker.md` §3.5) + the five answers, waits. I open every image beside the decision files myself and write my own checklist: each newest decided mockup + ID → the plan line/image that carries it (missing = back). Then SendUserFile the plan sheet + my checklist to the developer, same turn; go after. I fix the home of any gap.
+- **HOW self-check before any §9 entry or SendMessage:** values, layers or a look described in my words = HOW → replace with the decision IDs + mockup print paths (the worker's plan says how).
 - **Separate critic** only for shared ground (one fresh read-only subagent, same five questions).
 - Chat: a 3-6 line summary.
 

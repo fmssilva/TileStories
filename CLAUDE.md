@@ -15,4 +15,4 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 6. Never print, paste, log or commit a key. Never switch off a tool's safety check.
 7. Look reference = the decision doc + its approved mockup prints, never the Lab. Unity skin = the mockup: side-by-side sheet + diff list; no look adaptation; can't match → stop, ask (`visual-check` §1).
 8. A look defect is fixed at its App-tab owner (token, kit component, kind), never in the domain page that showed it; a missing element is added to the kit first. Look values are picked from Unity option sheets on the App tab's demo pages.
-9. Every worker plans like half an architect: a full workspace «feature search» (all names/wordings, all decision files, plans, logs, prints, git history, as a dated timeline) before building; the brief is never the whole truth (`__AI_worker.md` §2).
+9. Every worker plans like half an architect: full workspace feature search, the 4 dimensions, a plan sheet with the decided mockup images per component + an ID checklist (`__AI_worker.md` §3.5); the Architect never waives it, never writes HOW, proves each decision is in the plan and sends the sheet to the developer.

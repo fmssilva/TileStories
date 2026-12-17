@@ -52,6 +52,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
    - TESTS: the layers needed (`40` §2); real fixtures, real input.
 4. **Decisions:** (a) taken (clear winner); (b) real trade-offs → take the recommendation, log the question (§5).
 5. **Plan gate** (every round but fix rounds): the plan opens with the base it starts from (what exists: code, Editor rows, options, pages, with paths), then the decisions checklist, then the duplication audit ('one home confirmed' / merge steps), then the steps; hand it back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
+   - **Plan sheet = the proof (never skipped; no brief may waive it):** `_6.15_Foundation_Review/plans/<round>/plan.md`, short, images embedded. Per component: the newest decided mockup print(s) (path, date, decision IDs) + one line per dimension (design · code · Editor · data) saying how it is built. Then the checklist table `ID | what it says | where in the plan + which image shows it`, every ID from your feature search. Simple and clear; no image = not planned.
 
 ## 4. STEP 2 · Act
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
