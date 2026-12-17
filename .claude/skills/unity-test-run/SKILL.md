@@ -28,7 +28,8 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
 2. Start; one line: what runs + expected time (§5).
 3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**.
-4. On wake: `get_test_job` once. (`editor/state` reads don't nudge.)
+4. Sleep: no Unity call until the watcher wakes you (the hook `test_job_guard.py` denies an early `get_test_job`; a deny = keep sleeping).
+5. On wake: `get_test_job` once. (`editor/state` reads don't nudge.) Report the server log's «nudge» count since round start = 0.
 - "Background" only if both `TestRunBoundary` lines say `(Unity behind)`; "(in front)" = green but proves nothing about focus.
 - While a run goes, edit only outside `Assets/` (a saved `.cs` recompiles when a Live test enters Play Mode → "Unexpected assembly reload", run lost).
 - Full EditMode: confirm the end with `get_test_job` once; a Live test's `[TestRun] ended` mid-run is not the run's end.
