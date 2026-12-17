@@ -9,20 +9,13 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
-    // Hierarchy Levels table (_2.3_Marker_Hierarchy.md section 6): the three checkbox columns
-    // (Show Marker Label?, Pulse, Spin Ring) must react to a REAL mouse click where the
-    // developer sees the checkbox. The whole production window draws inside a host window
-    // (real OnGUI, real scroll view, real DrawFramedFoldout indent scope -- the exact stack
-    // that once shifted the checkbox hit area off its glyph), and the click is a real
-    // MouseDown + MouseUp pair sent to that host. No mocks: the assertion reads the config.
+    // Hierarchy Levels table checkboxes react to a real click where the developer sees them.
+    // The production window draws inside a host window; clicks go through SendEvent (_2.3 section 6).
     [Category("PoiEditor")]
     public class HierarchyTableClickTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
 
-        // Hosts the real POIEditorToolWindow.OnGUI. RootScreen is this window's GUI origin in
-        // screen space, so a rect the probe reports (converted to screen space inside its own
-        // clip context) maps back to exact host-local mouse coordinates.
         private sealed class Host : EditorWindow
         {
             public static POIEditorToolWindow Editor;
@@ -50,7 +43,7 @@ namespace TileStories.Editor.Tests
             _config = new WallConfigData
             {
                 pois = new List<POIData>(),
-                marker_outline_mode = "uniform",           // Spin Ring column shown
+                marker_outline_mode = "uniform",
                 effect_defaults = new EffectDefaults(),
                 hierarchy_levels = new List<HierarchyLevelEntry>
                 {
@@ -64,7 +57,7 @@ namespace TileStories.Editor.Tests
                 }
             };
             _config.effect_defaults.effects_enabled = true;
-            _config.effect_defaults.pulse.enabled = true;  // Pulse checkbox enabled
+            _config.effect_defaults.pulse.enabled = true;
 
             _editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(_editor, _config);
@@ -76,9 +69,9 @@ namespace TileStories.Editor.Tests
 
             Host.Editor = _editor;
             Host.Repaints = 0;
-            _folds = new OutlineFoldsPinned();  // the session's outline folds never decide what is drawn
+            _folds = new OutlineFoldsPinned();
             _host = ScriptableObject.CreateInstance<Host>();
-            _host.ShowUtility();
+            UnityBehind.ShowUtility(_host);
             _host.position = new Rect(40f, 40f, 1800f, 900f);
         }
 
@@ -101,7 +94,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(Host.Repaints, before, "the host window must have repainted");
         }
 
-        // A real left click at the centre of the checkbox the developer sees
         private void Click(string column)
         {
             Assert.IsTrue(_screenRects.TryGetValue(column + "#0", out Rect screenRect),
@@ -144,22 +136,16 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator PulseCheckbox_IgnoresClicks_WhilePulseIsOffWallWide()
         {
-            // The DisabledScope must still hold after the fix: a switched-off effect cannot be ticked.
             _config.effect_defaults.pulse.enabled = false;
             yield return WaitForRepaint();
             Click("pulse");
             Assert.IsFalse(_config.hierarchy_levels[0].pulse, "Pulse is off wall-wide, so its column must stay read-only");
         }
 
-        // The row's trash button, clicked for real while a POI still uses the level: the question's
-        // "Delete anyway" must delete the row and its Cancel must keep it (the answer is scripted
-        // through EditorDecision.Responder; the click, the guard and the table code are real).
         [UnityTest]
         public IEnumerator DeletingALevelStillInUse_AsksFirst_CancelKeepsIt_DeleteAnywayDeletesIt()
         {
             _config.pois.Add(new POIData { id = "poi_a", hierarchy_level_key = "level_1" });
-            // the full table is wider than a laptop screen (the host is clamped to it) and IMGUI drops a
-            // click outside the visible area: hide the optional columns so the trash is really on screen
             _config.effect_defaults.effects_enabled = false;
             _config.marker_outline_mode = "none";
             var asked = new List<DecisionRequest>();

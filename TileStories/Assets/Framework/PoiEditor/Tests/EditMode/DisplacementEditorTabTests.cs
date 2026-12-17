@@ -14,10 +14,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Global Scene > Displacement in the real POIEditorToolWindow (_2.5): the (i) help and Test guide contract
-    // (ASCII, app-agnostic, Editor Tab controls only, every drawn row and every option explained, nothing the
-    // runtime contradicts), undo/redo of every field through the window's real history, the live Play Mode
-    // fingerprints, the real OnGUI in every branch, and the Live Displacement Readout's wording.
+    // Tests Global Scene > Displacement in the real POI Editor window (_2.5).
+    // Help and guide contract, undo/redo of every field, the live Play Mode push and the readout.
     [Category("PoiEditor")]
     public class DisplacementEditorTabTests
     {
@@ -50,12 +48,9 @@ namespace TileStories.Editor.Tests
             return File.ReadAllText(path);
         }
 
-        // ---- help and guides ----
-
         [Test]
         public void EveryHelpAndGuide_IsAscii_AppAgnostic_AndNamesNoCodeOrDoc()
         {
-            // - code names, doc names, a wall's real POIs, raw saved option values, and claims the runtime disproves
             string[] forbidden =
             {
                 ".cs", ".md", "LODController", "WallSession", "MarkerOverlapResolver", "Evaluate(", "step 8", "LivingRoom",
@@ -79,7 +74,6 @@ namespace TileStories.Editor.Tests
             foreach (string block in new[] { "SETUP", "OVERLAP DETECTION", "RESOLUTION", "LEADER LINES", "DEMO CONTROLS" })
                 StringAssert.Contains(block + "\n", guide, "one block per sub-section");
 
-            // - every labelled row the section really draws (read from its source, so a new row cannot be forgotten)
             var drawn = Regex.Matches(SectionSource(), "Draw(?:Toggle|Popup|Slider|IntSlider|Scalar|Int)Field\\(\"([^\"]+)\"")
                 .Cast<Match>().Select(m => m.Groups[1].Value).Distinct().ToList();
             Assert.GreaterOrEqual(drawn.Count, 15, "precondition: the section's rows were found");
@@ -112,11 +106,8 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(Options(arrays + "Options").Length, Options(arrays + "Labels").Length, arrays + ": one label per option");
         }
 
-        // ---- undo / redo ----
-
         private static IEnumerable<FieldInfo> Fields(Type t) => t.GetFields(BindingFlags.Public | BindingFlags.Instance);
 
-        // A different, valid value for any displacement field
         private static object Changed(FieldInfo f, object current)
         {
             if (f.FieldType == typeof(bool)) return !(bool)current;
@@ -171,8 +162,6 @@ namespace TileStories.Editor.Tests
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
 
-        // ---- live Play Mode ----
-
         [Test]
         public void LiveFingerprints_ChangeForEveryFieldOfTheirOwnBlock_AndNothingElse()
         {
@@ -210,8 +199,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(appliers.Any(a => a is LivePlayModeDisplacementDemoApplier), "the demo applier is registered");
         }
 
-        // ---- the real OnGUI ----
-
         private sealed class DisplacementHarness : EditorWindow
         {
             public static bool DidDraw;
@@ -245,7 +232,7 @@ namespace TileStories.Editor.Tests
             DisplacementHarness.LeaderLines = leaderLines;
             DisplacementHarness.Demo = demo;
             DisplacementHarness.DidDraw = false;
-            var window = EditorWindow.GetWindow<DisplacementHarness>(true, "DisplacementHarness");
+            var window = UnityBehind.OpenUtility<DisplacementHarness>("DisplacementHarness");
             window.position = new Rect(0f, 0f, 600f, 900f);
             window.Repaint();
             for (int i = 0; i < 60 && !DisplacementHarness.DidDraw; i++)
@@ -254,8 +241,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(DisplacementHarness.DidDraw, "the harness OnGUI ran");
             Assert.IsNull(DisplacementHarness.Thrown, "DrawGlobalDisplacementSection must not throw: " + DisplacementHarness.Thrown);
         }
-
-        // ---- readout ----
 
         [Test]
         public void LiveReadout_PrintsEveryNumberOnItsOwnLine()

@@ -13,17 +13,13 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The LOD and Zoom sections of the POI Editor (_2.4_Marker_LOD.md section 6): real clicks on the
-    // real window, the Suggest Values contract, the section's show-this-row rules against the
-    // runtime's own rules, and the help / guide text contract (_5.1_Editor_Tab.md, "Domain Manual
-    // Tests"). No mocks: the window is the production POIEditorToolWindow hosted in a real OnGUI.
+    // Tests the POI Editor's LOD and Zoom sections with real clicks (_2.4_Marker_LOD.md section 6).
+    // Suggest Values, the show-this-row rules against the runtime's, and the help / guide text contract.
     [Category("PoiEditor")]
     public class LodZoomEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;
-
-        // ---------------- real clicks on the Distance Bands table ----------------
 
         private sealed class Host : EditorWindow
         {
@@ -55,9 +51,9 @@ namespace TileStories.Editor.Tests
             POIEditorToolWindow.LodBandCellRectProbe = (column, row, rect) => _cells[column + "#" + row] = GUIUtility.GUIToScreenRect(rect);
             Host.Editor = _editor;
             Host.Repaints = 0;
-            _folds = new OutlineFoldsPinned();  // the session's outline folds never decide what is drawn
+            _folds = new OutlineFoldsPinned();
             _host = ScriptableObject.CreateInstance<Host>();
-            _host.ShowUtility();
+            UnityBehind.ShowUtility(_host);
             _host.position = new Rect(40f, 40f, 900f, 1400f);
             return config;
         }
@@ -81,8 +77,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(Host.Repaints, before, "the host window must have repainted");
         }
 
-        // Scroll the window so the cell sits where a click reaches it: the host is only as tall as the screen allows, and how far
-        // down a row sits depends on what the tab's outline draws above it (a control below the visible edge is probed but takes no click)
         private IEnumerator ScrollIntoView(string cell)
         {
             Assert.IsTrue(_cells.TryGetValue(cell, out Rect screen), "precondition: '" + cell + "' was drawn");
@@ -108,7 +102,7 @@ namespace TileStories.Editor.Tests
         {
             pois = new List<POIData>(),
             hierarchy_levels = new List<HierarchyLevelEntry>(),
-            lod_settings = new LodSettings(), // the three framework default bands
+            lod_settings = new LodSettings(),
         };
 
         [UnityTest]
@@ -118,11 +112,11 @@ namespace TileStories.Editor.Tests
             yield return WaitForRepaint();
 
             yield return ScrollIntoView("delete#1");
-            Click("delete#1"); // the 7 m row
+            Click("delete#1");
             CollectionAssert.AreEqual(new[] { 2f, 9999f }, config.lod_settings.bands.Select(b => b.max_distance_m).ToArray(),
                 "the clicked row, and only it, is removed");
             Assert.IsTrue((bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(_editor), "marks the config unsaved");
-            yield return WaitForRepaint(); // a broken layout group would log an error here (and fail this test)
+            yield return WaitForRepaint();
 
             _host.SendEvent(new Event { type = EventType.KeyDown, keyCode = KeyCode.Z, control = true });
             var live = (WallConfigData)typeof(POIEditorToolWindow).GetField("_config", Instance).GetValue(_editor);
@@ -164,17 +158,14 @@ namespace TileStories.Editor.Tests
             Assert.AreNotEqual(lodBefore, JsonUtility.ToJson(config.lod_settings), "precondition: something was suggested");
         }
 
-        // ---------------- the section's rules agree with the runtime ----------------
-
         private static readonly string[] Modes = { "none", "select_hide", "cluster", "shrink_and_fade", "hybrid" };
 
-        // Every density state the runtime can reach for this mode, over a range of neighbour counts
         private static HashSet<DensityState> Reachable(string mode, bool safetyNet)
         {
             var s = new LodSettings { density_response_mode = mode, density_safety_escalation_enabled = safetyNet };
             var states = new HashSet<DensityState>();
             for (int n = 0; n <= 40; n++)
-                foreach (bool selectedToHide in new[] { false, true }) // Select & Hide's priority selection (Crowded At) decides this
+                foreach (bool selectedToHide in new[] { false, true })
                     states.Add(LODController.ComputeTargetDensityState(n, s, s.shrink_start_neighbor_count, s.cluster_min_count, selectedToHide));
             return states;
         }
@@ -186,20 +177,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(noNet.Contains(DensityState.Shrinking), LodEditorRules.UsesShrink(mode), mode + ": Shrink rows");
             Assert.AreEqual(noNet.Contains(DensityState.Clustered) || noNet.Contains(DensityState.Shrinking) && mode == "shrink_and_fade",
                 LodEditorRules.UsesCrowdedCount(mode), mode + ": Crowded At row");
-            // Clusters sub-foldout: shown exactly when the runtime can build a cluster with these settings
             foreach (bool net in new[] { false, true })
             {
                 var s = new LodSettings { density_response_mode = mode, density_safety_escalation_enabled = net };
                 Assert.AreEqual(RuntimeCanCluster(s), LodEditorRules.CanBuildClusters(s), mode + " safety=" + net + ": Clusters sub-foldout");
             }
 
-            // Safety Net rows: shown exactly when switching the net on changes whether clusters can happen
             bool netMatters = RuntimeCanCluster(new LodSettings { density_response_mode = mode, density_safety_escalation_enabled = true })
                               != RuntimeCanCluster(new LodSettings { density_response_mode = mode, density_safety_escalation_enabled = false });
             Assert.AreEqual(netMatters, LodEditorRules.UsesSafetyNet(mode), mode + ": Safety Net rows");
         }
 
-        // Can LODController turn some marker into a cluster member with these settings? (its own rules)
         private static bool RuntimeCanCluster(LodSettings s) => Enumerable.Range(0, 41).Any(n => new[] { false, true }.Any(selectedToHide =>
             LODController.ComputeTargetDensityState(n, s, s.shrink_start_neighbor_count, s.cluster_min_count, selectedToHide) == DensityState.Clustered
             && LODController.ShouldAggregate(new VisualUnit { densityState = DensityState.Clustered, neighborCount = n }, s)));
@@ -217,8 +205,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNotEmpty(LodEditorRules.BandProblems(new List<LodBandEntry> { new LodBandEntry { max_distance_m = 5f, max_visible_count = 0 } }),
                 "Max markers 0 would hide every marker");
         }
-
-        // ---------------- help / guide text contract ----------------
 
         private static readonly string[] Prefixes = { "Lod", "Zoom", "DemoField" };
 
@@ -250,7 +236,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsTrue(pair.Value.All(c => c < 128), pair.Key + " must be ASCII only");
                 foreach (string term in ForbiddenTerms)
                     StringAssert.DoesNotContain(term, pair.Value, pair.Key + " must not contain '" + term + "'");
-                // "the Displacement section" names a window section; "section 6.2" would point at a doc
                 Assert.IsFalse(Regex.IsMatch(pair.Value, @"section \d"), pair.Key + " must not point at a document section");
             }
         }
@@ -288,7 +273,6 @@ namespace TileStories.Editor.Tests
                 foreach (string label in Labels(field))
                     StringAssert.Contains(label, all, "option '" + label + "' (" + field + ") must be explained");
 
-            // every labelled control the LOD / Zoom sections draw is named in their help or guides
             string source = File.ReadAllText(EditorPaths.PoiEditorGlobalScene + "/POIEditorToolWindow.LodZoom.cs");
             source = source.Substring(source.IndexOf("// ---- LOD section ----", System.StringComparison.Ordinal));
             var labels = Regex.Matches(source, @"Draw(?:Toggle|Scalar|Int|Popup|Slider|IntSlider)Field\(""([^""]+)""")

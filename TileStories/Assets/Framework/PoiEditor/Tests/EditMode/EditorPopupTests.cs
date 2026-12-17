@@ -12,16 +12,14 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The ONE non-blocking popup kind (EditorPopup), driven for real: real windows on screen, real
-    // mouse clicks and key presses sent with SendEvent, the real POI Editor factories and config
-    // history. Every help (i), Details note, symbol picker, "Aa" label style and notice uses it.
+    // Tests the one non-blocking popup kind (EditorPopup) with real windows, clicks and keys.
+    // Every help (i), Details note, symbol picker, "Aa" label style and notice uses it.
     [Category("PoiEditor")]
     public class EditorPopupTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private const string TestKey = "test-only-popup-notice-key";
 
-        // A window with two real (i) buttons at fixed rects, drawn by the one shared HelpInfoButton
         private sealed class HelpHost : EditorWindow
         {
             public static readonly Rect First = new Rect(10f, 10f, 22f, 18f);
@@ -44,7 +42,7 @@ namespace TileStories.Tests
         {
             EditorPopup.CloseAll();
             HelpHost.Repaints = 0;
-            EditorPopup.ShowWhileUnattended = true;   // these tests open real popups in an unattended run
+            EditorPopup.ShowWhileUnattended = true;
         }
 
         [TearDown]
@@ -77,14 +75,12 @@ namespace TileStories.Tests
         private IEnumerator OpenHost()
         {
             _host = ScriptableObject.CreateInstance<HelpHost>();
-            _host.ShowUtility();
+            UnityBehind.ShowUtility(_host);
             _host.position = new Rect(80f, 80f, 200f, 60f);
-            _host.Focus();
+            UnityBehind.Focus(_host);
             for (int i = 0; i < 120 && HelpHost.Repaints == 0; i++) { _host.Repaint(); yield return null; }
             Assert.Greater(HelpHost.Repaints, 0, "precondition: the host drew its (i) buttons");
         }
-
-        // ---------- help (i) ----------
 
         [UnityTest]
         public IEnumerator AClickOnAnInfoButton_OpensAFloatingDraggablePopup_WithTheHelpText()
@@ -101,7 +97,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Body of the first help text.", help.Body);
             Assert.IsFalse(popup.docked, "a floating utility window, never a docked tab");
 
-            // draggable: the developer can put it anywhere, e.g. clear of the Game view
             var moved = new Rect(420f, 260f, popup.position.width, popup.position.height);
             popup.position = moved;
             yield return Frames();
@@ -142,8 +137,6 @@ namespace TileStories.Tests
             yield return Frames();
             Assert.IsTrue(popup == null, "Esc closes a popup");
 
-            // a WORKING popup (help, note, picker, label style) closes with its title bar's X: no
-            // home-made Close / Cancel / OK button. Only a MESSAGE (NoticePopup) has an OK button.
             string folder = System.IO.Path.GetFullPath(EditorPaths.PoiEditorPopups);
             string[] popups = System.IO.Directory.GetFiles(folder, "*.cs");
             Assert.Greater(popups.Length, 0, "not vacuous: the scan read the shared popups in " + folder);
@@ -154,8 +147,6 @@ namespace TileStories.Tests
                     System.IO.Path.GetFileName(file));
             }
         }
-
-        // ---------- note (Details) and picker: config edits through the window's mutation scope ----------
 
         private void Owner(WallConfigData config)
         {
@@ -180,12 +171,10 @@ namespace TileStories.Tests
             EntryDetailsPopup.TextAreaRectProbe = r => textArea = r;
             EditorPopup popup = EditorPopup.Show(note);
             popup.position = new Rect(120f, 120f, 340f, 200f);
-            // - an IMGUI text area only edits while its window has focus
-            popup.Focus();
+            UnityBehind.Focus(popup);
             for (int i = 0; i < 120 && textArea.height == 0f; i++) { popup.Repaint(); yield return null; }
             Assert.Greater(textArea.height, 0f, "precondition: the note drew its text area");
 
-            // a real click into the text area, then real key presses
             Click(popup, textArea.center);
             popup.Repaint();
             yield return Frames();
@@ -200,7 +189,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Call<bool>("CanUndoConfigChange"), "each keystroke is an undo step");
 
             Call<object>("UndoConfigChange");
-            // its next OnGUI checks IsAlive BEFORE drawing, so it can never write into the dead copy
             for (int i = 0; i < 120 && popup != null; i++) { popup.Repaint(); yield return null; }
             Assert.IsTrue(popup == null,
                 "an undo replaced the config the note was opened on: it must close, never write into a dead copy");
@@ -253,9 +241,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---------- unattended: a popup request opens nothing ----------
-
-        // While unattended (this run) and no test asks, Show opens no window: nobody reads it and it would take the focus
         [Test]
         public void Unattended_APopupRequest_OpensNoWindow()
         {
@@ -269,12 +254,9 @@ namespace TileStories.Tests
             Assert.IsEmpty(Resources.FindObjectsOfTypeAll<EditorPopup>(), "no popup window exists");
         }
 
-        // ---------- notices: a message with an OK button, and nothing waits for it ----------
-
         private EditorPopup _notice;
         private Rect _okRect, _checkboxRect;
 
-        // Queue a notice and run the REAL editor-update pump (with the old modal dialog this call never returned)
         private IEnumerator ShowNotice(string key)
         {
             EditorNotice.Unhide(TestKey);
@@ -351,7 +333,7 @@ namespace TileStories.Tests
             yield return ShowNotice(TestKey);
             Click(_notice, _checkboxRect.center);
             yield return Frames();
-            _notice.Close();   // what the title bar's X does
+            _notice.Close();
             yield return WaitClosed();
             Assert.IsTrue(EditorNotice.IsHidden(TestKey), "the box counts however the notice is closed");
         }

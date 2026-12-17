@@ -16,12 +16,7 @@ using TileStories.Wall;
 namespace TileStories.Editor.Tests
 {
     // Rows drawn from the index in the real POI Editor window, and a planted index.
-    // 1.2.1 Looks, 1.2.5 Motion, 1.2.3's passives and 1.5's one row.
-    // Each row's label and (i) are the index's, in its order; a knob shows and edits the cell of the window's scope and nothing
-    // else; the plain rows write their field; every edit is one Undo step, marks the wall unsaved and changes the live push's
-    // fingerprint; drawing never writes. A planted index proves the switch, a nested group and a row not bound yet.
-    // A popup's menu cannot be clicked from a test: the pick is handed in (EditorRowDrawers.PickForTest) on a real input event,
-    // and everything after it is the window's own path.
+    // 1.2.1 Looks, 1.2.5 Motion, 1.2.3's passives and 1.5's one row: label, (i), order and the edited cell come from the index.
     [Category("PoiEditor")]
     public class EditorRowDrawersTests
     {
@@ -29,7 +24,6 @@ namespace TileStories.Editor.Tests
         private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:comp", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
 
         private PoiEditorWindowHost _window;
-        // Each row drawn on the last repaint, in order: id -> (family, label, help, value)
         private readonly List<(string Id, string Family, string Label, string Help, string Value)> _drawn = new List<(string, string, string, string, string)>();
         private readonly Dictionary<string, string> _foldouts = new Dictionary<string, string>();
 
@@ -77,7 +71,6 @@ namespace TileStories.Editor.Tests
 
         private IEditorPartHost PartHost => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
 
-        // Hand the row its pick on a real input event (the window compares the wall's documents around it)
         private void Pick(string rowId, string value)
         {
             EditorRowDrawers.PickForTest = (row, shown) => row.Id == rowId ? value : null;
@@ -85,14 +78,12 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.PickForTest = null;
         }
 
-        // An input event every window takes, focused or not, that no control reacts to: the pick rides on it
         private static Event InputEvent() => new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" };
 
         private AppDesignSettings Design => PartHost.Record(AppShellRegistrations.Design);
         private string DesignText() => JsonUtility.ToJson(Design);
         private static string Fingerprint(WallConfigData config) => new LivePlayModeDesignApplier().Fingerprint(config);
 
-        // The open wall's design with every knob's four cells filled (each style's own), so a pick can change one cell only
         private ScopeDimensions FillEveryKnob()
         {
             var dims = new ScopeDimensions(Table.Themes, Table.ModeKeys, null, null, null);
@@ -109,12 +100,10 @@ namespace TileStories.Editor.Tests
             var node = Node("app.design-system.looks");
             var rows = node.RowsOf("ap:look").ToList();
             var live = rows.Skip(1).Where(r => EditorRowDispatch.IsLive(Index, node, r)).ToList();
-            // - the glass rows (U-AT1) are sliders on the theme asset, not knob choices; a read-only line (Gold ink, U-DC5) is no choice
             var choices = live.Take(live.Count - 1).Where(r => !GlassRows.TokenOf.ContainsKey(r.Id) && r.Kind != EditorIndex.KindPassive).ToList();
             Assert.AreEqual(("app.design-system.looks.styles", "app.design-system.looks.formats-the-tablet-layout"), (rows[0].Id, live.Last().Id),
                 "precondition: Styles first, Formats the last built row");
             Assert.AreEqual(choices.Count - 1, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are Bright light and the knobs");
-            // - Styles is its own view (a foldout); every other row goes through a family drawer or the dimmed line
             Assert.AreEqual(rows[0].Name + " (" + Table.StyleDefs.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
             var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(rows.Skip(1).Select(r => r.Id), drawn.Select(d => d.Id), "the index's order");
@@ -149,7 +138,6 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             var dims = FillEveryKnob();
-            // - every built, bound cell row of 1.2.1 and 1.2.9: each a knob
             var knobRows = new[] { (Node("app.design-system.looks"), "ap:look"), (Node("app.design-system.effect-defaults"), "ap:fxdef") }
                 .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r) && !GlassRows.TokenOf.ContainsKey(r.Id))).ToList();
             Assert.AreEqual(ThemeCellRule.KnobsOf(Table).Count(k => knobRows.Any(r => DesignRows.KnobOf(r)?.Key == k.Key)), knobRows.Count,
@@ -195,7 +183,6 @@ namespace TileStories.Editor.Tests
         public IEnumerator OnAnUnsetKnob_APickFillsItsEmptyCells_AndTheStylesOwnIsMarked()
         {
             yield return OpenApp(TestWall.Load());
-            // - the first knob row (a planned cell row of a block not built, Glass opacity, is no knob)
             var row = Node("app.design-system.looks").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
@@ -220,7 +207,6 @@ namespace TileStories.Editor.Tests
                 ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.bright_light.mode, BrightLightRule.Off),
                 ("app.design-system.motion.under-reduce-motion", "cut", c => c.motion_reduced, "cut"),
                 ("app.design-system.components.app-state-notices", "edge", c => c.components.notice, "edge"),
-                // - 0.62 is not on the index's 0.05 step: the row snaps it inside its range
                 ("app.policy.performance.bright-light-from", "0.62", c => c.bright_light.threshold.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), "0.60"),
             };
             foreach (var edit in edits)
@@ -282,8 +268,6 @@ namespace TileStories.Editor.Tests
             foreach (string role in TsText.Roles) StringAssert.Contains(EditorRowDrawers.NameOf(role), Value("app.design-system.primitives.type-roles"));
         }
 
-        // The rows of a node the way the outline draws them: its parts in order, each part's rows in order; the components list is
-        // drawn by its own drawer (a foldout), so its nested rows stand for it
         private static IEnumerable<EditorIndex.Row> DrawnOrder(EditorIndex.Node node) =>
             node.Parts.Where(p => p.Flag != EditorIndex.FlagLab).SelectMany(p => node.RowsOf(p.Id)).Where(r => r.Flag != EditorIndex.FlagLab)
                 .SelectMany(r => r.Kind == EditorIndex.KindList && r.Rows.Count > 0 ? r.Rows : new List<EditorIndex.Row> { r });
@@ -328,7 +312,6 @@ namespace TileStories.Editor.Tests
                 }
             }
             Assert.AreEqual(3, live.Keys.Count(id => _drawn.Any(d => d.Id == id)), "the three rows are drawn");
-            // - 1.3.3's row has its drawer and its value; in the index it sits inside another part's item list, so its part draws no row yet
             Assert.IsTrue(EditorRowRegistry.Drawers.ContainsKey("app.screens.settings-and-you.what-the-app-remembers"));
             Assert.GreaterOrEqual(dimmed, 5, "precondition: the parts' other rows were checked (the later blocks' and the consent's words)");
             StringAssert.Contains("card open / close", live["app.feedback.event-list"]);
@@ -360,7 +343,6 @@ namespace TileStories.Editor.Tests
                         Assert.AreEqual(EditorRowDispatch.PlannedLine(node, row), d.Label, row.Id + ": a dimmed line with its block");
                     else
                     {
-                        // - a row named like its part stands under the part's title: no second name
                         bool flat = node.Parts.Any(p => p.Id == row.Part && p.Name == row.Name);
                         Assert.AreEqual((flat ? "" : row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
                     }
@@ -398,7 +380,6 @@ namespace TileStories.Editor.Tests
             Has("Badge", TsBadge.Forms.Concat(TsBadge.PillShapes));
             foreach (string size in TsButton.Sizes) StringAssert.Contains(size.ToUpperInvariant(), lines["Button"], "the button's sizes");
 
-            // - the three references: each shows its node's tab on a real input event
             foreach (var (id, node, tab) in new[]
             {
                 ("app.design-system.ui-components.components-navigation-bar", "4.6 Card Controls", "card"),
@@ -413,8 +394,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(tab, typeof(POIEditorToolWindow).GetField("_selectedTab", Instance).GetValue(_window.Editor), id + ": it shows its node's tab");
             }
         }
-
-        // ---- a planted index on a host of the test's own: a switch, a nested group over an item's field, a row not bound yet
 
         private sealed class PlantedRecord
         {
@@ -468,7 +447,7 @@ namespace TileStories.Editor.Tests
             EditorPartContext.SetOpen("p:x", "r.more", true);
             var window = ScriptableObject.CreateInstance<PlantedWindow>();
             window.Draw = () => EditorRowDispatch.DrawRows(context, index, node, node.Parts[0]);
-            window.ShowUtility();
+            UnityBehind.ShowUtility(window);
             window.position = new Rect(60f, 60f, 500f, 300f);
             PoiEditorWindowHost.PaintNow(window);
 

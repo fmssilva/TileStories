@@ -13,11 +13,8 @@ using TileStories.Editor.Tests;
 
 namespace TileStories.Tests
 {
-    // Real-code EditMode tests for the per-POI Facing feature: X/Y/Z sync with the scene
-    // transform, the Verified lock on facing, the auto-reveal state, and the config round
-    // trip. Uses a real window instance, a real rig GameObject and the real LivingRoom
-    // config -- no mocks. Nothing here calls TogglePoiVerification (its unlock path opens
-    // a modal dialog); tests set position_verified directly instead.
+    // Tests the per-POI Facing rows: scene sync, the Verified lock, auto-reveal and round trip.
+    // Real window instance, real rig GameObject, the LivingRoom data.
     [Category("PoiEditor")]
     public class PoiFacingLockAndSyncTests
     {
@@ -61,8 +58,6 @@ namespace TileStories.Tests
             return (T)field.GetValue(target);
         }
 
-        // ---- sync: orientation, not euler triples ----
-
         [Test]
         public void Sync_EquivalentEulerTriple_ReportsNoChange_AndKeepsStoredAngles()
         {
@@ -78,8 +73,6 @@ namespace TileStories.Tests
             Assert.AreEqual(30f, poi.editor_rotation_deg, 1e-4f);
             Assert.AreEqual(20f, poi.editor_rotation_z_deg, 1e-4f);
         }
-
-        // ---- lock rule (pure) ----
 
         [Test]
         public void RotationLock_VerifiedAndRotated_BlocksAndRestoresStoredAngles()
@@ -124,8 +117,6 @@ namespace TileStories.Tests
             Assert.IsFalse(POIEditorToolWindow.AreFacingSlidersEditable(MakePoi(0, 0, 0, true)));
             Assert.IsFalse(POIEditorToolWindow.AreFacingSlidersEditable(null));
         }
-
-        // ---- real rig: what the window does with a transform edit ----
 
         [Test]
         public void ProcessEdit_Unverified_SceneRotationBecomesAuthoredFacing_AndTransformIsKept()
@@ -194,8 +185,6 @@ namespace TileStories.Tests
             Assert.AreEqual(string.Empty, rotateToolMessage, "...but silently, exactly as before.");
         }
 
-        // ---- MarkerEditDetector ----
-
         [Test]
         public void Detector_FirstSightAndUnchangedPose_AreNotEdits()
         {
@@ -223,8 +212,6 @@ namespace TileStories.Tests
             Assert.IsFalse(detector.Observe("b", Vector3.zero, Quaternion.identity), "After Reset the next observation is a first sight.");
         }
 
-        // ---- reveal state ----
-
         [Test]
         public void Reveal_SwitchesToSpecificMarkerTab_ExpandsPoiAndPosition_AndQueuesScroll()
         {
@@ -238,8 +225,6 @@ namespace TileStories.Tests
             Assert.IsTrue(GetField<bool>(_window, "_showPoiPosition"));
             Assert.AreEqual("poi_a", GetField<string>(_window, "_pendingScrollPoiId"));
         }
-
-        // ---- real IMGUI: three Facing rows ----
 
         private sealed class FacingRowsHarness : EditorWindow
         {
@@ -273,10 +258,10 @@ namespace TileStories.Tests
             FacingRowsHarness.Editable = editable;
             for (int i = 0; i < 3; i++) FacingRowsHarness.SliderRects[i] = default;
 
-            var window = EditorWindow.GetWindow<FacingRowsHarness>(true, "FacingRowsHarness");
+            var window = UnityBehind.OpenUtility<FacingRowsHarness>("FacingRowsHarness");
             window.minSize = new Vector2(200f, 120f);
             window.position = new Rect(0f, 0f, 700f, 140f);
-            window.Focus();
+            UnityBehind.Focus(window);
             window.Repaint();
 
             for (int i = 0; i < 60 && (!FacingRowsHarness.DidDraw || FacingRowsHarness.SliderRects[2].width < 40f); i++)
@@ -317,9 +302,6 @@ namespace TileStories.Tests
             Assert.AreEqual(56f, FacingRowsHarness.Returned[2], 1e-4f);
         }
 
-        // ---- real config: all three angles survive Save/Load and reach StreamingAssets ----
-
-
         [Test]
         public void LivingRoomConfig_AllThreeFacingAnglesRoundTripThroughJson_PerPoi()
         {
@@ -345,8 +327,6 @@ namespace TileStories.Tests
         [Test]
         public void LivingRoomConfig_StreamingAssetsCopyCarriesSameFacingAnglesAsAuthoringConfig()
         {
-            // - the baked copy is what a device reads (the old StreamingAssets config.json is gone)
-            // - the dev test places never ship (WallDataBaker.IndexText drops them)
             var authoring = TestWall.Load();
             authoring.pois.RemoveAll(p => p.dev_fixture);
             var streaming = BakedWall.Load();

@@ -6,16 +6,23 @@ using TileStories.Data;
 
 namespace TileStories.Tests
 {
-    // Tier-0 tests for POIEditorToolWindow.ValidateHierarchyLevelKeys
-    // (spec _2_3 section 11b via _2.7 entry 2.3-j): covers BOTH failure modes --
-    // unset key (new warning) and stale key reference (existing behaviour).
-    // Pure data validation, no scene or rendering.
+    // Tests ValidateHierarchyLevelKeys: unset keys and stale key references.
+    // Pure data validation, no scene.
     [Category("PoiEditor")]
     public class HierarchyLevelKeyValidationTests
     {
+        private static TileStories.Editor.POIEditorToolWindow _window;
+
+        [TearDown]
+        public void DestroyWindow()
+        {
+            if (_window != null) UnityEngine.Object.DestroyImmediate(_window);
+            _window = null;
+        }
+
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)
         {
-            var window = EditorWindow.GetWindow<TileStories.Editor.POIEditorToolWindow>();
+            var window = _window = UnityEngine.ScriptableObject.CreateInstance<TileStories.Editor.POIEditorToolWindow>();
             var field = typeof(TileStories.Editor.POIEditorToolWindow).GetField("_config",
                 BindingFlags.NonPublic | BindingFlags.Instance);
             field?.SetValue(window, config);
@@ -72,10 +79,6 @@ namespace TileStories.Tests
             StringAssert.AreEqualIgnoringCase("<empty>", issues[0].value);
         }
 
-        // Regression (P5, developer feedback on a confusing dialog): the problem/fix text must lead
-        // with the UI-facing name ("Hierarchy Level", the dropdown label) and say which tab it is
-        // in, not just the raw JSON field name -- a developer reading the popup should not need to
-        // already know the config schema to act on it.
         [Test]
         public void EmptyKey_FixHint_NamesTheRealTabAndDropdown()
         {
@@ -112,8 +115,6 @@ namespace TileStories.Tests
         [Test]
         public void EmptyLevelsTable_EmptyKey_ShowsAddRowFixHint()
         {
-            // hierarchy_levels left null -> levelKeys empty -> the fixHint must
-            // tell the developer to add a row first, not to assign a key.
             var config = ConfigWithLevels(null);
             AddPoi(config, "poi_a", "");
             var issues = InvokeValidator(CreateWindowWithConfig(config), "ValidateHierarchyLevelKeys");

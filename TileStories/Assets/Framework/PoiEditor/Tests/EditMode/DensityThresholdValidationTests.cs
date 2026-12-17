@@ -5,16 +5,23 @@ using TileStories.Data;
 
 namespace TileStories.Tests
 {
-    // Tier-0 tests for POIEditorToolWindow.ValidateDensityThresholds
-    // (spec _2_4 section 6 via _2.7 entry 2.4-d): the shrink/cluster threshold
-    // ordering rule, wired through the existing LODController.IsDensityConfigValid
-    // detector. Pure data validation, no scene or rendering.
+    // Tests the shrink/cluster threshold ordering rule of ValidateDensityThresholds.
+    // Pure data validation through LODController.IsDensityConfigValid; no scene.
     [Category("PoiEditor")]
     public class DensityThresholdValidationTests
     {
+        private static TileStories.Editor.POIEditorToolWindow _window;
+
+        [TearDown]
+        public void DestroyWindow()
+        {
+            if (_window != null) UnityEngine.Object.DestroyImmediate(_window);
+            _window = null;
+        }
+
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)
         {
-            var window = EditorWindow.GetWindow<TileStories.Editor.POIEditorToolWindow>();
+            var window = _window = UnityEngine.ScriptableObject.CreateInstance<TileStories.Editor.POIEditorToolWindow>();
             var field = typeof(TileStories.Editor.POIEditorToolWindow).GetField("_config",
                 BindingFlags.NonPublic | BindingFlags.Instance);
             field?.SetValue(window, config);
@@ -68,7 +75,7 @@ namespace TileStories.Tests
         public void NullLodSettings_ProducesNoIssues()
         {
             var config = new TileStories.Data.WallConfigData();
-            config.lod_settings = null; // guard clause must not throw
+            config.lod_settings = null;
             var issues = InvokeValidator(CreateWindowWithConfig(config));
             Assert.AreEqual(0, issues.Count);
         }

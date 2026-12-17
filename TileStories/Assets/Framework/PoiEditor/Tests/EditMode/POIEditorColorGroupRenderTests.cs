@@ -1,14 +1,4 @@
-// POIEditorColorGroupRenderTests.cs
-//
-// REAL rendered-layout test for the Marker Table's Color group (developer-reported:
-// color picker rendered too wide/non-square, the gap before it to the Symbol group
-// looked collapsed, and the gap before the delete button looked no bigger than any
-// other column gap -- "this has been happening for ages"). Like
-// POIEditorCoordinateRowRenderTests, this does not guess at geometry: it opens a real
-// EditorWindow, drives the ACTUAL production DrawSymbolTable<CategoryStyleEntry> (via
-// reflection, since it is a private generic method) inside a genuine OnGUI pass with
-// one fabricated category row, and asserts on the REAL GUILayoutUtility rects the
-// controls drew, captured through DrawSymbolTable's captureFirstRowRects test seam.
+// Tests the Marker Table Color group's real drawn layout in a harness window.
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -45,9 +35,6 @@ namespace TileStories.Tests
             {
                 DidDraw = true;
 
-                // Mirror the real ambient indent when the Marker section's table
-                // renders: DrawTabContentContainer's IndentLevelScope (+1) +
-                // DrawFramedFoldout("Marker", ...)'s content IndentLevelScope (+1).
                 EditorGUI.indentLevel += 2;
                 try
                 {
@@ -120,10 +107,10 @@ namespace TileStories.Tests
             ColorGroupHarness.KeywordsTailRect = default;
             ColorGroupHarness.DeleteRect = default;
 
-            var window = EditorWindow.GetWindow<ColorGroupHarness>(true, "ColorGroupHarness");
+            var window = TileStories.Editor.UnityBehind.OpenUtility<ColorGroupHarness>("ColorGroupHarness");
             window.minSize = new Vector2(200f, 120f);
             window.position = new Rect(0f, 0f, windowWidth, 120f);
-            window.Focus();
+            TileStories.Editor.UnityBehind.Focus(window);
             window.Repaint();
 
             for (int i = 0; i < 60 && (!ColorGroupHarness.DidDraw || ColorGroupHarness.DeleteRect.width < 5f); i++)
@@ -186,10 +173,6 @@ namespace TileStories.Tests
                 "The pre-color gap must render visibly bigger than an ordinary between-groups gap");
         }
 
-        // GUILayout's own default inter-control spacing, additive on top of any explicit
-        // GUILayout.Space() between two controls in the same row (this file's Lesson 3;
-        // measured directly here via the two gap tests below, both landing at
-        // constant + 3f).
         private const float GUILayoutAutoSpacing = 3f;
 
         [UnityTest]

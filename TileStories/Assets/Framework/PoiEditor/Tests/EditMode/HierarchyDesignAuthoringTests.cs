@@ -10,9 +10,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Hierarchy Levels domain (_2.3_Marker_Hierarchy.md), authoring side. Mirrors
-    // EffectsAuthoringTests' guide-contract shape: reads the Test sub-foldout's guide
-    // constants and default foldout state by reflection, real code only, no mocks.
+    // Tests the Hierarchy Levels authoring side (_2.3_Marker_Hierarchy.md).
+    // Guide constants and default foldout state read by reflection; the table drawn in a real harness window.
     [Category("PoiEditor")]
     public class HierarchyDesignAuthoringTests
     {
@@ -45,9 +44,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Untick 'Add Hierarchy demo grid'", deviceGuide, "Device guide must say to switch the dev-only grid off");
         }
 
-        // Every text the developer reads in the window (the hierarchy and labels (i) helps and guides)
-        // points at Editor Tab controls only: never a project doc, a code file or class, one specific
-        // wall, or a column name that no longer exists (_5.1_Editor_Tab.md, "Domain Manual Tests").
         [Test]
         public void HierarchyAndLabelTexts_NameOnlyEditorControls_NoDocsCodeWallNamesOrStaleColumnNames()
         {
@@ -75,9 +71,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void HierarchyTestGuides_DoNotHardcodeAWallsRealPoiIdsOrCategories()
         {
-            // Guide text must describe framework behaviour, not one specific wall's taxonomy
-            // (_5.1_Editor_Tab.md, "Domain Manual Tests" > "Guide content must stay app-agnostic").
-            // These are the real LivingRoom POI ids/categories that must never be assumed to exist.
             var t = typeof(POIEditorToolWindow);
             var forbidden = new[] { "lamp", "painting_", "camera_", "dev_marker_", "dev_disp_", "lamp_military", "lamp_economic" };
 
@@ -92,8 +85,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void HierarchyTest_FoldoutState_MatchesTheDomainManualTestsConvention()
         {
-            // Test foldout opens by default; its three guides start collapsed
-            // (_5.1_Editor_Tab.md, "Domain Manual Tests").
             var window = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             try
             {
@@ -117,9 +108,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void HierarchyLevelEntry_SearchKeywords_RoundTripsThroughJson()
         {
-            // Tier 0: the new Search Keywords table column writes entry.search_keywords,
-            // an existing schema field (_2.6_Select_Filter_Search.md section 6). Confirm
-            // the data layer itself round-trips correctly, independent of the OnGUI cell.
             var entry = new global::TileStories.Data.HierarchyLevelEntry
             {
                 key = "level_1",
@@ -132,15 +120,6 @@ namespace TileStories.Editor.Tests
 
             CollectionAssert.AreEqual(entry.search_keywords, roundTripped.search_keywords);
         }
-
-        // ---- Live Play Mode fingerprint ownership: each hierarchy-level column belongs to
-        // exactly one applier (_5.1_Editor_Tab.md "PlayMode Live Config"). Size/Show Label/
-        // Rotate Contour/Reveal timing belong to LivePlayModeMarkerApplier (WallSession.
-        // ApplyMarkerSettings already re-applies hierarchy levels to every real marker; this
-        // fix wires the fingerprint so the dispatcher actually calls it). Ripple/Halo/Pulse
-        // stay owned by LivePlayModeEffectsApplier; Facing Override by
-        // LivePlayModeOrientationApplier -- confirmed here so an edit to one domain's column
-        // never silently re-triggers a different domain's re-apply.
 
         private static global::TileStories.Data.WallConfigData MakeConfigWithOneLevel()
         {
@@ -206,8 +185,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EffectsApplier_Fingerprint_IgnoresColumnsOwnedByTheMarkerApplier()
         {
-            // Symmetric check: a Size/Show Label/Rotate/Reveal edit must not re-trigger a
-            // needless effects rebuild either.
             var applier = new LivePlayModeEffectsApplier();
             var baseline = MakeConfigWithOneLevel();
             baseline.effect_defaults = new global::TileStories.Data.EffectDefaults();
@@ -219,9 +196,6 @@ namespace TileStories.Editor.Tests
             sizeEdited.hierarchy_levels[0].reveal_delay_s = 9f;
             Assert.AreEqual(baseFp, applier.Fingerprint(sizeEdited), "Size/Reveal belong to the marker applier, not effects");
         }
-
-        // ---- Dropdown options actually parse at runtime (mirrors MarkerDesignAuthoringTests'
-        // "every editor-offered option parses at runtime" convention -- the free_colors bug class).
 
         [Test]
         public void RippleAndHaloDropdownOptions_AllParseToTheExpectedEffectFlag()
@@ -276,11 +250,6 @@ namespace TileStories.Editor.Tests
                     "'" + level.facing_mode_override + "' must round-trip through the real resolver unchanged");
         }
 
-        // ---- Real OnGUI smoke test: the redesigned table (header + Priority/Details/Size/Text
-        // Label/Ripple/Halo/Pulse/Spin Ring/Reveal/Facing/Search Keywords/Remove columns) must
-        // draw without throwing, in every branch the section's own code conditionally hides a
-        // column (Outline enabled/disabled -> Spin Ring shown/hidden; Pulse effect enabled/
-        // disabled -> Pulse checkbox enabled/disabled), across an empty and a populated table.
         private sealed class HierarchyTableHarness : EditorWindow
         {
             public static bool DidDraw;
@@ -342,10 +311,10 @@ namespace TileStories.Editor.Tests
             HierarchyTableHarness.DidDraw = false;
             HierarchyTableHarness.Thrown = null;
 
-            var window = EditorWindow.GetWindow<HierarchyTableHarness>(true, "HierarchyTableHarness");
+            var window = UnityBehind.OpenUtility<HierarchyTableHarness>("HierarchyTableHarness");
             window.minSize = new Vector2(200f, 120f);
             window.position = new Rect(0f, 0f, 1400f, 400f);
-            window.Focus();
+            UnityBehind.Focus(window);
             window.Repaint();
 
             for (int i = 0; i < 60 && !HierarchyTableHarness.DidDraw; i++)

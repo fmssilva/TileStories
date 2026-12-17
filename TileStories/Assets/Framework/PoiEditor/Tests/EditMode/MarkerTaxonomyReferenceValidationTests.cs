@@ -6,15 +6,23 @@ using TileStories.Data;
 
 namespace TileStories.Tests
 {
-    // Tier-0 tests for POIEditorToolWindow.ValidateMarkerTaxonomyReferences (_2.2.1/2/3): a POI's
-    // category / badge_category / status_level_key / custom_symbol_key must resolve to a real
-    // taxonomy row, or the editor silently degrades at runtime with no warning. Pure data, no scene.
+    // Tests that every POI taxonomy reference resolves to a real row (_2.2.1/2/3).
+    // category, badge_category, status_level_key and custom_symbol_key; pure data, no scene.
     [Category("PoiEditor")]
     public class MarkerTaxonomyReferenceValidationTests
     {
+        private static TileStories.Editor.POIEditorToolWindow _window;
+
+        [TearDown]
+        public void DestroyWindow()
+        {
+            if (_window != null) UnityEngine.Object.DestroyImmediate(_window);
+            _window = null;
+        }
+
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(WallConfigData config)
         {
-            var window = EditorWindow.GetWindow<TileStories.Editor.POIEditorToolWindow>();
+            var window = _window = UnityEngine.ScriptableObject.CreateInstance<TileStories.Editor.POIEditorToolWindow>();
             var field = typeof(TileStories.Editor.POIEditorToolWindow).GetField("_config", BindingFlags.NonPublic | BindingFlags.Instance);
             field?.SetValue(window, config);
             return window;
@@ -80,8 +88,6 @@ namespace TileStories.Tests
         [Test]
         public void UnknownStatusLevelKey_WhenStatusUnknown_ProducesNoIssue()
         {
-            // status_unknown POIs render the universal "?" badge regardless of status_level_key,
-            // so a stale key here is harmless and must not be flagged.
             var config = BaseConfig();
             config.pois.Add(new POIData { id = "a", category = "religious", has_status = true, status_unknown = true, status_level_key = "ghost_level" });
             Assert.IsEmpty(Validate(config));
@@ -100,9 +106,6 @@ namespace TileStories.Tests
         [Test]
         public void EmptyTaxonomyTables_NeverFlagAnyPoi()
         {
-            // A brand-new wall with no taxonomy authored yet has nothing to validate against --
-            // every POI reference is "unresolved" only in the sense that nothing exists yet, which
-            // is not the same bug as a stale reference into a real, non-empty table.
             var config = new WallConfigData { pois = new List<POIData>() };
             config.pois.Add(new POIData { id = "a", category = "anything", badge_category = "anything", has_status = true, status_level_key = "anything" });
             Assert.IsEmpty(Validate(config));

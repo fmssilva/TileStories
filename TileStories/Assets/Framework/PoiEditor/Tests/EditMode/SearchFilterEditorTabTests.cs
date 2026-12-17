@@ -16,12 +16,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // App > Find (1.3.7) in the real POIEditorToolWindow (_2.6): the help and guide contract
-    // (ASCII, app-agnostic, Editor Tab controls only, every drawn row and option explained, labels that fit),
-    // every field of select_filter_search and search_demo -- walked by reflection so a new field cannot be
-    // forgotten -- through undo / redo, the JSON round trip and the live Play Mode fingerprints, the shipped
-    // configs, the validation, the real OnGUI in every branch, the readout wording, and the per-POI keyword
-    // drawer never writing the config just by drawing.
+    // Tests App > Find (1.3.7) in the real POI Editor window (_2.6).
+    // Help and guide contract, every select_filter_search and search_demo field, and each branch drawing without throwing.
     [Category("PoiEditor")]
     public class SearchFilterEditorTabTests
     {
@@ -57,7 +53,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly string[] GuideNames = { "SearchSceneTestGuide", "SearchPlaymodeTestGuide", "SearchDeviceTestGuide" };
 
-        // (label array, the runtime's option values it must line up with)
         private static readonly (string labels, string[] values)[] OptionPairs =
         {
             ("ZoomTriggerLabels", SelectFilterSearchOptions.Triggers), ("SearchModeLabels", SelectFilterSearchOptions.Modes),
@@ -74,8 +69,6 @@ namespace TileStories.Editor.Tests
         private static List<string> DrawnLabels() =>
             Regex.Matches(SectionSource(), "(?:Draw(?:Toggle|Popup|Slider|IntSlider|Scalar|Int)Field|DrawTextRow|DrawVector3Row)\\(\"([^\"]+)\"")
                 .Cast<Match>().Select(m => m.Groups[1].Value).Distinct().ToList();
-
-        // ---- help and guides ----
 
         [Test]
         public void EveryHelpAndGuide_IsAscii_AppAgnostic_AndNamesNoCodeOrDoc()
@@ -138,9 +131,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(values.Length, Labels(labels).Length, labels + ": one label per runtime value");
         }
 
-        // ---- every field, walked ----
-
-        // Every leaf field under a settings object: (path, owner getter, field)
         private static List<(string path, Func<WallConfigData, object> owner, FieldInfo field)> Leaves()
         {
             var leaves = new List<(string, Func<WallConfigData, object>, FieldInfo)>();
@@ -173,7 +163,6 @@ namespace TileStories.Editor.Tests
             { "no_results_filters_message", new[] { "No filter match", "Still no filter match" } },
         };
 
-        // A different, valid value for any leaf
         private static object Changed(FieldInfo f, object current)
         {
             if (f.FieldType == typeof(bool)) return !(bool)current;
@@ -244,7 +233,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedConfigs_UseTheBlock_NoOldFlatField_AndBothCopiesAgreeOnIt()
         {
-            // - the authored markers.json and the baked copy (what a device reads)
             string apps = File.ReadAllText(Path.Combine(TestPaths.WallData, "markers.json"));
             string streaming = BakedWall.IndexText();
             foreach (string flat in new[] { "\"selection_highlight_enabled\"", "\"minimap_enabled\"", "\"search_filter_select_enabled\"", "\"wall_bounds\"", "\"zoom_on_select_trigger\"" })
@@ -257,8 +245,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(JsonUtility.ToJson(a.select_filter_search), JsonUtility.ToJson(s.select_filter_search), "both copies agree");
             Assert.IsFalse(s.search_demo.enabled, "the shipped copy has the dev-only demo off");
         }
-
-        // ---- live Play Mode ----
 
         [Test]
         public void LiveFingerprints_ChangeForEveryFieldOfTheirOwn_AndNothingElse()
@@ -333,8 +319,6 @@ namespace TileStories.Editor.Tests
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
 
-        // ---- validation, guard ----
-
         [Test]
         public void Validation_ReportsEachUnknownOption_AndNothingForKnownOnes()
         {
@@ -403,8 +387,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Demo Test Cases", guide);
         }
 
-        // ---- the real OnGUI ----
-
         private sealed class Harness : EditorWindow
         {
             public static bool DidDraw;
@@ -443,7 +425,7 @@ namespace TileStories.Editor.Tests
             Harness.Method = method;
             Harness.Args = poiArg ? new object[1] : null;
             Harness.DidDraw = false;
-            var window = EditorWindow.GetWindow<Harness>(true, "SearchFilterHarness");
+            var window = UnityBehind.OpenUtility<Harness>("SearchFilterHarness");
             window.position = new Rect(0f, 0f, 700f, 1400f);
             window.Repaint();
             for (int i = 0; i < 60 && !Harness.DidDraw; i++)
@@ -480,14 +462,12 @@ namespace TileStories.Editor.Tests
             yield return DrawOnce(c =>
             {
                 c.search_fields.Add(new SearchFieldDefinition { key = "era", label = "Era", forced = true });
-                c.pois[0].search_keyword_fields.Clear();      // the POI has no list for 'era' yet
+                c.pois[0].search_keyword_fields.Clear();
             }, "DrawPoiSearchKeywordsField", poiArg: true);
             Assert.AreEqual(Harness.ConfigBefore, Harness.ConfigAfter,
                 "drawing a POI's Search Keywords must not add an empty keyword list (it used to, on every draw)");
         }
 
-        // 3.3.1 Name and summary (word cells): one box per wall language, real typing in the Portuguese box writes the pt cell only (the
-        // summary at the scope bar's audience), the visitor in pt reads it, English keeps its own, and one Ctrl+Z takes each edit back
         [UnityTest]
         public IEnumerator NameAndSummary_TypingInThePortugueseBox_WritesThePtCellOnly_AndOneUndoTakesItBack()
         {

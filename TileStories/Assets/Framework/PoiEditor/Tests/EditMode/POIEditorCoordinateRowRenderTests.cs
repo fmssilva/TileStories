@@ -1,14 +1,4 @@
-// POIEditorCoordinateRowRenderTests.cs
-//
-// REAL rendered-layout test for the per-POI coordinate row (x [val] y [val] z [val]).
-// That row's axis letters were invisible for a long time, so this test does not guess at
-// geometry: it opens a real EditorWindow, drives the production DrawCoordinateRow inside
-// a genuine OnGUI pass at the same indent the Position foldout uses, and asserts on the
-// ACTUAL GUILayoutUtility rects the controls drew:
-//   - the axis letter must have a REAL width (a sliver here is exactly the bug),
-//   - the letter must sit immediately left of its own value field,
-//   - the row must fit inside the visible panel (right margin included, so the last
-//     pixels are not hidden under the ScrollView's vertical scrollbar).
+// Tests the per-POI coordinate row's real drawn layout (x, y, z values) in a harness window.
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
@@ -31,8 +21,6 @@ namespace TileStories.Tests
             private void OnGUI()
             {
                 DidDraw = true;
-                // Mirror DrawPositionTabs' net indent: POI foldout (+1) + framed-foldout
-                // content (+1) == +2 (the row itself runs its controls at indent 0).
                 EditorGUI.indentLevel += 2;
                 try
                 {
@@ -55,13 +43,12 @@ namespace TileStories.Tests
             CoordinateRowHarness.FirstValueRect = default;
             CoordinateRowHarness.LastValueRect = default;
 
-            var window = EditorWindow.GetWindow<CoordinateRowHarness>(true, "CoordinateRowHarness");
+            var window = TileStories.Editor.UnityBehind.OpenUtility<CoordinateRowHarness>("CoordinateRowHarness");
             window.minSize = new Vector2(200f, 80f);
             window.position = new Rect(0f, 0f, windowWidth, 80f);
-            window.Focus();
+            TileStories.Editor.UnityBehind.Focus(window);
             window.Repaint();
 
-            // Wait until OnGUI actually ran and laid the row out.
             for (int i = 0; i < 60 && (!CoordinateRowHarness.DidDraw || CoordinateRowHarness.LastValueRect.width < 40f); i++)
                 yield return null;
 

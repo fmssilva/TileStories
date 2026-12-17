@@ -11,16 +11,12 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // A POI's Category / Badge category / Hierarchy Level / Status level popups REFERENCE a
-    // taxonomy row by key. A plain popup shows index 0 for a key it cannot find and writes index 0
-    // back on the next pass, so merely opening a POI whose key went stale (row deleted, typo in the
-    // JSON) silently rewrote it. ReferencePopupOptions keeps the stale key as "<key> (missing)".
+    // A POI's taxonomy popups keep a stale key instead of writing back row 0.
+    // Drawn in a real host window over the real POI Editor.
     [Category("PoiEditor")]
     public class PoiReferencePopupTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-
-        // ---------------- pure option building ----------------
 
         [Test]
         public void Build_KnownKey_IsSelected_AndMapsBackToItself()
@@ -64,9 +60,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "a", "b" }, o.Labels);
         }
 
-        // ---------------- the real window ----------------
-
-        // Hosts the real POIEditorToolWindow.OnGUI (same host pattern as HierarchyTableClickTests)
         private sealed class Host : EditorWindow
         {
             public static POIEditorToolWindow Editor;
@@ -113,7 +106,7 @@ namespace TileStories.Editor.Tests
             Host.Editor = editor;
             Host.Repaints = 0;
             var host = ScriptableObject.CreateInstance<Host>();
-            host.ShowUtility();
+            UnityBehind.ShowUtility(host);
             host.position = new Rect(40f, 40f, 900f, 900f);
             try
             {

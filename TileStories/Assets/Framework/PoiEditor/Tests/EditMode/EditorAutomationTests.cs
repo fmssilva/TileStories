@@ -13,8 +13,7 @@ using UnityEngine.TestTools;
 namespace TileStories.Tests
 {
     // The unattended switch: its sources, the run hook, the chip and file picks.
-    // The four sources, the named session's Begin / End in SessionState, the run hook that arms every test run, the POI Editor's
-    // chip with its End button (a real window, real clicks) and a file pick that picks nothing.
+    // The named session's Begin / End, the run hook that arms every test run, the chip's End button and a file pick that picks nothing.
     [Category("PoiEditor")]
     public class EditorAutomationTests
     {
@@ -43,8 +42,6 @@ namespace TileStories.Tests
             if (_begunBefore != "") EditorAutomation.Begin(_begunBefore);
         }
 
-        // ---------- the four sources ----------
-
         [Test]
         public void EachSourceAlone_TurnsItOn_NoneLeavesItOff()
         {
@@ -56,7 +53,6 @@ namespace TileStories.Tests
             Assert.IsFalse(EditorAutomation.IsUnattended(false, false, "", "0"), "the variable at anything but 1: off");
         }
 
-        // Begin and End write the session to SessionState (a domain reload keeps it; the Editor's end clears it), and so does the run hook
         [Test]
         public void TheSessionAndTheTestRun_LiveInSessionState()
         {
@@ -80,8 +76,6 @@ namespace TileStories.Tests
             CollectionAssert.DoesNotContain(EditorAutomation.ActiveSources, EditorAutomation.EnvironmentVariable + "=1");
         }
 
-        // Every test run is unattended: the run's one hook (TestRunBoundary, an assembly PrebuildSetup that runs before Play Mode for
-        // every run, every assembly) armed this one; nothing else arms the flag. Disarmed, nothing is left on (planted case)
         [Test]
         public void EveryTestRun_IsArmedByTheRunHook()
         {
@@ -98,9 +92,6 @@ namespace TileStories.Tests
             Assert.IsTrue(EditorAutomation.Unattended, "re-armed");
         }
 
-        // ---------- the chip ----------
-
-        // A test run alone draws no chip; a named session draws it with End; End turns the session off and the chip goes
         [UnityTest]
         public IEnumerator TheChip_ShowsForASession_AndItsEndButtonEndsIt()
         {
@@ -127,9 +118,6 @@ namespace TileStories.Tests
             Assert.IsEmpty(drawn, "the chip is gone");
         }
 
-        // ---------- a file pick ----------
-
-        // One Scene Configuration path row, drawn by the real DrawPathRow
         private sealed class PathRowHost : EditorWindow
         {
             public string Path = "Assets/Apps/LivingRoom/Data";
@@ -139,7 +127,6 @@ namespace TileStories.Tests
             private void OnGUI()
             {
                 POIEditorToolWindow.DrawPathRow("Wall data folder", ref Path, null, out _, out _, out Rect browse);
-                // - a Layout event's rects are placeholders: keep the painted one
                 if (Event.current.type == EventType.Repaint) { Browse = browse; Repaints++; }
             }
         }
@@ -154,20 +141,19 @@ namespace TileStories.Tests
             Assert.IsNull(EditorFilePicker.PickFile("Select file", Application.dataPath, "prefab"));
         }
 
-        // A real click on a path row's browse button: nothing picked, the field keeps its value
         [UnityTest]
         public IEnumerator Unattended_ABrowseClick_LeavesTheFieldUnchanged()
         {
             Assert.IsTrue(EditorAutomation.Unattended, "precondition: unattended, so no OS panel can open");
             _pathHost = ScriptableObject.CreateInstance<PathRowHost>();
-            _pathHost.ShowUtility();
+            UnityBehind.ShowUtility(_pathHost);
             _pathHost.position = new Rect(80f, 80f, 700f, 60f);
-            _pathHost.Focus();
+            UnityBehind.Focus(_pathHost);
             for (int i = 0; i < 120 && _pathHost.Repaints == 0; i++) { _pathHost.Repaint(); yield return null; }
             Assert.Greater(_pathHost.Browse.width, 10f, "precondition: the browse button was painted");
 
             LogAssert.Expect(LogType.Log, "[EditorFilePicker] unattended: \"Select Wall data folder\" -> nothing picked");
-            _pathHost.Focus();
+            UnityBehind.Focus(_pathHost);
             _pathHost.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = _pathHost.Browse.center });
             _pathHost.SendEvent(new Event { type = EventType.MouseUp, button = 0, clickCount = 1, mousePosition = _pathHost.Browse.center });
 

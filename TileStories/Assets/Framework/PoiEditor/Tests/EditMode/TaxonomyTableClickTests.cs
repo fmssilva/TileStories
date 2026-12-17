@@ -11,12 +11,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Marker / Badge symbol tables and the Outline Types table: a text cell must take the click
-    // where the developer sees it. Label-less EditorGUI cells run their rect through
-    // EditorGUI.IndentedRect, so inside a section (indentLevel 1) they used to be drawn 15 px right
-    // of the space the table reserved for them: the left part of every cell was dead. The REAL
-    // window draws inside a host (real OnGUI, real DrawFramedFoldout indent scope) and receives a
-    // real MouseDown/MouseUp 4 px inside the reserved cell (same pattern as HierarchyTableClickTests).
+    // Symbol and Outline Types table text cells take the click where the developer sees them.
+    // The production window draws inside a host window; clicks go through SendEvent.
     [Category("PoiEditor")]
     public class TaxonomyTableClickTests
     {
@@ -61,7 +57,6 @@ namespace TileStories.Editor.Tests
             _editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             var type = typeof(POIEditorToolWindow);
             type.GetField("_config", Instance).SetValue(_editor, _config);
-            // The framework library is already an asset: the Marker section then never has to create a wall library file
             type.GetField("_wallIconLibrary", Instance).SetValue(_editor,
                 AssetDatabase.LoadAssetAtPath<SpriteKeyLibrary>(FrameworkPaths.MarkerIconLibrary));
             type.GetField(sectionFoldoutField, Instance).SetValue(_editor, true);
@@ -72,9 +67,9 @@ namespace TileStories.Editor.Tests
 
             Host.Editor = _editor;
             Host.Repaints = 0;
-            _folds = new OutlineFoldsPinned();  // the session's outline folds never decide what is drawn
+            _folds = new OutlineFoldsPinned();
             _host = ScriptableObject.CreateInstance<Host>();
-            _host.ShowUtility();
+            UnityBehind.ShowUtility(_host);
             _host.position = new Rect(40f, 40f, 1800f, 900f);
         }
 
@@ -98,7 +93,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(Host.Repaints, before, "the host window must have repainted");
         }
 
-        // A real left click 4 px inside the cell's reserved left edge, vertically centred
         private IEnumerator ClickLeftEdge(string table)
         {
             Assert.IsTrue(_screenRects.TryGetValue(table + "#0", out Rect screenRect),
@@ -129,8 +123,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(EditorGUIUtility.editingTextField, "clicking the left edge of the Category label cell must start editing it");
         }
 
-        // U-DC25 (DC-311): the categories table has the «Line symbol» column (the hero line's symbol), the badge table has not; a pick of the
-        // list writes the category's symbol key, None clears it
         [UnityTest]
         public IEnumerator CategoriesTable_HasALineSymbolColumn_BadgesHaveNot_APickWritesTheKey()
         {
@@ -150,7 +142,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_screenRects.ContainsKey("Line symbol#0"), "badges have no line symbol");
         }
 
-        // U-DC25 print (visual-check: the window's own pixels, GUIView.GrabPixels): the categories table with the Line symbol column; by name only
         [UnityTest, Explicit("prints")]
         public IEnumerator Print_CategoriesTable_WithTheLineSymbolColumn()
         {

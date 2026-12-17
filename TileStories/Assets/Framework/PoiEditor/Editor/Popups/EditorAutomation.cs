@@ -86,23 +86,6 @@ namespace TileStories.Editor
             return true;
         }
 
-        // EXTERNAL: PlayModeView.enterPlayModeBehavior is internal; a Play Focused Game view raises Unity whenever a test enters Play Mode.
-        static bool KeepGameViewUnfocused()
-        {
-            var view = typeof(EditorWindow).Assembly.GetType("UnityEditor.PlayModeView");
-            var behaviour = view?.GetProperty("enterPlayModeBehavior", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
-            if (behaviour == null) return false;
-            var unfocused = System.Enum.Parse(behaviour.PropertyType, "PlayUnfocused");
-            bool changed = false;
-            foreach (var window in Resources.FindObjectsOfTypeAll(view))
-            {
-                if (Equals(behaviour.GetValue(window), unfocused)) continue;
-                behaviour.SetValue(window, unfocused);
-                changed = true;
-            }
-            return changed;
-        }
-
         public static string Preflight()
         {
             var done = new List<string>();
@@ -133,7 +116,7 @@ namespace TileStories.Editor
                 int popups = Resources.FindObjectsOfTypeAll<EditorPopup>().Length;
                 EditorPopup.CloseAll();
                 if (popups > 0) done.Add("closed " + popups + " popup(s)");
-                if (KeepGameViewUnfocused()) done.Add("set the Game view to Play Unfocused");
+                if (UnityBehind.PlayModeViewsUnfocused()) done.Add("set the Game view to Play Unfocused");
                 line = "[Preflight] ready" + (done.Count > 0 ? ": " + string.Join(", ", done) : "");
             }
             if (refusal != null) Debug.LogWarning(line);

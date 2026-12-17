@@ -10,8 +10,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // A new POI's default level follows the developer's own priority numbers, the Priority
-    // rules hold, and every row of the symbol picker is clickable anywhere.
+    // A new POI's default level follows the priority numbers; the symbol picker rows click anywhere.
     [Category("PoiEditor")]
     public class HierarchyPriorityAndPickerTests
     {
@@ -28,7 +27,6 @@ namespace TileStories.Tests
         public void HighestPriorityLevel_TieGoesToTheEarlierRow_AndUnsetUsesRowPosition()
         {
             Assert.AreEqual("a", POIEditorToolWindow.HighestPriorityLevelKey(new List<HierarchyLevelEntry> { L("a", 7), L("b", 7) }));
-            // b is unset (0) -> row position 2, which beats a's explicit 5, exactly as the runtime ranks them.
             Assert.AreEqual("b", POIEditorToolWindow.HighestPriorityLevelKey(new List<HierarchyLevelEntry> { L("a", 5), L("b", 0) }));
         }
 
@@ -60,8 +58,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, POIEditorToolWindow.NextLowestPriority(null));
         }
 
-        // A file without Priority loads 0 = unset. Load stores the order the runtime ALREADY gave each level, so
-        // the value is explicit from then on and nothing changes meaning (drawing used to write 1 = top priority).
         [Test]
         public void FillUnsetPriorities_StoresExactlyTheRuntimeOrder_AndLeavesSetOnesAlone()
         {
@@ -84,13 +80,10 @@ namespace TileStories.Tests
             Assert.AreEqual(0, POIEditorToolWindow.FillUnsetLevelPriorities(null));
         }
 
-        // A blank-key row is not a level: the new-POI default counts rows exactly like the runtime does
         [Test]
         public void HighestPriorityLevel_ABlankKeyRowAbove_DoesNotShiftTheRowOrder()
         {
             var levels = new List<HierarchyLevelEntry> { L("", 0), L("b", 0), L("a", 1) };
-            // runtime: b = the FIRST keyed row -> 1, a = 1; the tie goes to the earlier row, b.
-            // Counting every row (the old copy of the rule) made b = 2 and picked a.
             Assert.AreEqual("b", POIEditorToolWindow.HighestPriorityLevelKey(levels));
             var resolver = new MarkerHierarchyResolver(levels);
             Assert.IsTrue(resolver.TryResolvePriority("b", out int b));
@@ -104,7 +97,6 @@ namespace TileStories.Tests
             StringAssert.Contains("Mathf.Max(1, EditorGUI.IntField(priorityFieldRect, entry.priority))", src);
         }
 
-        // Real popup drawn in a real editor window and clicked with real events.
         private sealed class PopupHost : EditorWindow
         {
             public ExistingSymbolPickerPopup Popup;
@@ -136,9 +128,8 @@ namespace TileStories.Tests
             {
                 host.Popup = new ExistingSymbolPickerPopup(library, null, k => picked = k);
                 host.position = new Rect(100f, 100f, 260f, 300f);
-                host.ShowUtility();
+                UnityBehind.ShowUtility(host);
                 host.Repaint();
-                // Rows start at the top (the title is in the window's title bar): row 2 spans y 40-80.
                 float y = 60f;
                 host.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = new Vector2(x, y) });
                 Assert.AreEqual("second", picked);
@@ -152,16 +143,14 @@ namespace TileStories.Tests
             }
         }
 
-        // ---- symbol picker: the whole row is the button ----
-
         private static readonly Rect Row = new Rect(0f, 40f, 240f, 40f);
 
         private static Event Mouse(EventType type, Vector2 pos, int button = 0) =>
             new Event { type = type, mousePosition = pos, button = button };
 
-        [TestCase(20f, 60f)]   // thumbnail
-        [TestCase(90f, 60f)]   // name text
-        [TestCase(230f, 45f)]  // empty space at the right end
+        [TestCase(20f, 60f)]
+        [TestCase(90f, 60f)]
+        [TestCase(230f, 45f)]
         public void PickerRow_LeftClickAnywhereInsideTheRow_Picks(float x, float y)
         {
             Assert.IsTrue(ExistingSymbolPickerPopup.IsPickClick(Mouse(EventType.MouseDown, new Vector2(x, y)), Row));
