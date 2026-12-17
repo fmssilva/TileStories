@@ -131,6 +131,44 @@
 }
 .ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; color: var(--ts-ink); white-space: nowrap; }
 
+/* ----- Command rows (AT-208, MD-475/476, U-CL C6): row 1 the item's commands, the rule, row 2 the slots every item has ----- */
+/* each floor's face, inset, radius and relief (volume kinds commands-item / commands-all), the rule's ink and its lit line, the theme's */
+.ts-commands { flex-shrink: 0; }
+.ts-commands__floor--item {
+    margin: 0 var(--ts-commands-item-inset);
+    border-radius: var(--ts-commands-item-radius);
+    background-color: var(--ts-commands-item-face);
+}
+.ts-commands__floor--all {
+    margin: 0 var(--ts-commands-all-inset) var(--ts-commands-all-inset) var(--ts-commands-all-inset);
+    border-radius: var(--ts-commands-all-radius);
+    background-color: var(--ts-commands-all-face);
+}
+.ts-commands__floor--item > .ts-volume { display: flex; --vol: "commands-item"; }
+.ts-commands__floor--all > .ts-volume { display: flex; --vol: "commands-all"; }
+.ts-commands__item { height: var(--ts-media-row); flex-direction: row; align-items: center; padding: 0 var(--ts-space-3); }
+.ts-commands__rule {
+    height: var(--ts-line-width);
+    margin: var(--ts-commands-gap) 0;
+    border-bottom-width: var(--ts-commands-rule-lit-width);
+    border-bottom-color: var(--ts-commands-rule-lit);
+    background-color: var(--ts-commands-rule);
+}
+.ts-commands__all { height: var(--ts-media-row); flex-direction: row; align-items: center; justify-content: space-around; padding: 0 var(--ts-space-2); }
+.ts-commands__slot, .ts-commands__gap { flex-grow: 1; flex-basis: 0; align-items: center; }
+.ts-commands--banded { background-color: var(--ts-glass-narrow); }
+.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-glass-narrow); }
+.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
+.ts-commands--one > .ts-commands__floor > .ts-volume { display: none; }
+.ts-commands--one > .ts-commands__floor--item { flex-grow: 0; }
+.ts-commands--one > .ts-commands__floor--all { flex-grow: 1; }
+.ts-commands--one .ts-commands__item { padding: 0 var(--ts-space-1); }
+.ts-commands--one > .ts-commands__rule { width: var(--ts-line-width); height: auto; margin: var(--ts-space-3) 0; border-bottom-width: 0; }
+.ts-commands--one .ts-commands__all { justify-content: space-between; padding: 0 var(--ts-space-1) 0 var(--ts-space-2); }
+.ts-commands--one .ts-commands__gap { display: none; }
+.ts-commands--one .ts-commands__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.ts-commands--one .ts-ibtn__label { margin-left: 0; margin-right: 0; }
+
 /* ----- Chevron (MD-483): Primary = the glass Icon button; Secondary = its face at 40 % (TsChevron), no edge, no shadow; Alert = the CTA ----- */
 /* its face, the Secondary's alpha and the Alert's breath, the theme's, read by TsChevron on the part */
 .ts-chevron {

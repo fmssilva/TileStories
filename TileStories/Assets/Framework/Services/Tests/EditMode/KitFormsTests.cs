@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills.
+    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills, the command rows.
     // (U-CL K6) A part puts a form on a control and the owner sheet paints it (KIT-12, C1-4); one role list
     // (C1-1); the chevron's glyph (KIT-36); the divider; the pill's round ends (AT-169).
     [Category("Services")]
@@ -114,6 +114,27 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(d.ClassListContains("ts-divider--rail") || d.ClassListContains("ts-divider--down"));
             Assert.IsTrue(d.ClassListContains("ts-divider--track") && d.ClassListContains("ts-divider--across"));
             Assert.AreEqual(PickingMode.Ignore, d.pickingMode, "a line takes no tap");
+        }
+
+        [Test]
+        public void TheCommandRows_HoldTwoFloorsAndARule_InOneFormAtATime()
+        {
+            var rows = new TsCommandRows();
+            Assert.AreEqual(new[] { rows.ItemFloor, rows.Rule, rows.AllFloor }, rows.Children().ToArray(), "row 1's floor, the rule, row 2's floor (MD-475)");
+            Assert.IsTrue(rows.ItemFloor.Children().First().ClassListContains("ts-volume") && rows.AllFloor.Children().First().ClassListContains("ts-volume"), "each floor its own relief");
+            Assert.AreEqual(PickingMode.Ignore, rows.Rule.pickingMode, "the rule takes no tap");
+            var gap = rows.AddGap();
+            var slot = rows.AddSlot(new TsIconButton("full", "glass", "m"));
+            Assert.AreEqual(new VisualElement[] { gap, slot }, rows.All.Children().ToArray(), "every item's commands on row 2");
+            Assert.IsTrue(slot.ClassListContains("ts-commands__slot") && gap.ClassListContains("ts-commands__gap"));
+            Assert.IsTrue(rows.ClassListContains("ts-commands--floors"), "under the piece by default");
+            foreach (string form in TsCommandRows.Forms)
+            {
+                rows.Form = form;
+                Assert.AreEqual(new[] { "ts-commands--" + form }, rows.GetClasses().Where(c => c.StartsWith("ts-commands--")).ToArray(), form);
+            }
+            rows.Form = "nope";
+            Assert.AreEqual(TsCommandRows.Floors, rows.Form, "an unknown form: the floors");
         }
 
         [TestCase(24f, 40f, 20f)]

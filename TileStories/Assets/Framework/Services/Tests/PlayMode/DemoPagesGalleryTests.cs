@@ -47,10 +47,11 @@ namespace TileStories.Tests
         private static readonly (ComponentGalleryHarness.Page page, string[] parts, string foot)[] Pages =
         {
             (ComponentGalleryHarness.Page.DemoGallery, new[] { "demo-dock", "demo-filters", "demo-filter-subrow", "demo-field", "demo-hint", "demo-navbar" }, "demo-navbar"),
-            (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-action-onWall", "demo-item-text", "demo-item-chevron", "demo-item-row", "demo-itembar" }, "demo-itembar"),
+            (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-commands", "demo-see-through", "demo-action-onWall", "demo-item-text", "demo-item-chevron", "demo-item-row", "demo-itembar" }, "demo-itembar"),
             (ComponentGalleryHarness.Page.DemoGuide, new[] { "demo-guide-panel", "demo-chips", "demo-navbar" }, "demo-navbar"),
             (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub", "demo-slider", "demo-subrow" }, "demo-subrow"),
             (ComponentGalleryHarness.Page.DemoSubRow, new[] { "demo-when-subrow", "demo-media-subrow", "demo-navbar" }, "demo-media-subrow"),
+            (ComponentGalleryHarness.Page.DemoCommands, new[] { "demo-audio", "demo-commands-audio", "demo-commands-model", "demo-commands-pano", "demo-commands-full" }, "demo-commands-full"),
         };
 
         [UnityTest]
@@ -212,6 +213,22 @@ namespace TileStories.Tests
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             for (int f = 0; f < 3; f++) yield return null;
             Debug.Log("[U-CL C8] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C6Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c6", "opt");
+            var plan = ComponentGalleryC6Study.Plan();
+            plan.AddRange(ComponentGalleryC6Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryC5Study.GroundOf(p))));
+            Assert.AreEqual(5 * 2, plan.Count, "precondition: f34 a-d + today on the item and Command rows pages");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C6] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
 

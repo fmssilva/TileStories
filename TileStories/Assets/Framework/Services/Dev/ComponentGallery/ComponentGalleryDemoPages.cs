@@ -1,4 +1,4 @@
-// U-AT5 demo pages: four real screens from kit parts, over the camera or plain.
+// U-AT5 demo pages: real screens from kit parts (gallery, item, guide, settings, commands), over the camera or plain.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -47,7 +47,7 @@ namespace TileStories.DevTools
             screen.PageHead.Add(TopBar("The royal procession", true, false, study, "A print" + Dot + "1662"));
             var body = Content(screen);
             var top = new TsPanel("glass") { name = "demo-item-panel" };
-            top.AddToClassList(Block + "__panel");
+            top.AddToClassList(Block + "__plate");
             var picture = new TsMediaFrame(backdrop) { name = "demo-item-picture" };
             picture.AddToClassList(Block + "__picture");
             var one = new TsPointMarker(1) { name = "demo-point-1" };
@@ -58,10 +58,7 @@ namespace TileStories.DevTools
             picture.Add(one);
             picture.Add(two);
             top.Add(picture);
-            var actions = El(Block + "__actions");
-            foreach (var (glyph, words, cta) in new[] { ("animate", "Animate" + Dot + "3", false), ("compose", "Compose", false), ("onWall", "On the wall", true), ("expand", "Full", false) })
-                actions.Add(new TsIconButton(glyph, "glass", "m") { Label = words, Cta = cta, name = "demo-action-" + glyph });
-            top.Add(actions);
+            top.Add(Commands("demo-commands", TsCommandRows.Floors, Slots4, new TsIconButton("eye", "glass", "m") { Label = "See through", name = "demo-see-through" }));
             body.Add(top);
             var text = new TsPanel("glass") { name = "demo-item-text" };
             text.AddToClassList(Block + "__panel");
@@ -85,6 +82,50 @@ namespace TileStories.DevTools
             bar.Show(thumbs, 0);
             screen.PageFoot.Add(bar);
             return stage;
+        }
+
+        private static readonly (string glyph, string words, bool cta)[] Slots4 =
+            { ("animate", "Animate" + Dot + "3", false), ("compose", "Compose", false), ("onWall", "On the wall", true), ("expand", "Full", false) };
+
+        public static VisualElement CommandsPage(Texture2D backdrop, ComponentGalleryStudy.State study = null)
+        {
+            var (stage, screen) = Stage(backdrop, "demo-commands-page", study);
+            screen.PageHead.Add(TopBar("Command rows", true, false, study, "Audio" + Dot + "3D" + Dot + "360" + Dot + "Full"));
+            var body = Content(screen);
+            body.Add(Plate(backdrop, "glass", "demo-audio", Commands("demo-commands-audio", TsCommandRows.Floors,
+                new[] { ("", "", false), ("compose", "Compose", false), ("onWall", "On the wall", true), ("expand", "Full", false) },
+                new TsButton("1x", "outline", "s"), TsTransport.Key("back10", null, "m"), TsTransport.Key("play", null, "m"), TsTransport.Key("fwd10", null, "m"),
+                new TsButton("Words", "glass", "s"))));
+            body.Add(Plate(backdrop, "stage", "demo-model", Commands("demo-commands-model", TsCommandRows.Banded, Slots4,
+                new TsButton("Parts" + Dot + "4", "outline", "s") { Icon = "grid" }, new TsButton("Tour" + Dot + "4", "outline", "s") { Icon = "play" })));
+            body.Add(Plate(backdrop, "stage", "demo-pano", Commands("demo-commands-pano", TsCommandRows.Banded,
+                new[] { ("", "", false), ("", "", false), ("onWall", "On the wall", true), ("expand", "Step in", false) },
+                new TsIconButton("turnPhone", "glass", "m") { Label = "Turn with the phone" })));
+            var full = Commands("demo-commands-full", TsCommandRows.One, Slots4, new TsIconButton("eye", "glass", "m") { Label = "See through" });
+            full.AddToClassList(Block + "__full-row");
+            screen.PageFoot.Add(full);
+            return stage;
+        }
+
+        private static TsPanel Plate(Texture2D backdrop, string kind, string name, TsCommandRows commands)
+        {
+            var plate = new TsPanel(kind) { name = name };
+            plate.AddToClassList(Block + "__plate");
+            var strip = new TsMediaFrame(backdrop) { name = name + "-picture" };
+            strip.AddToClassList(Block + "__strip");
+            plate.Add(strip);
+            plate.Add(commands);
+            return plate;
+        }
+
+        private static TsCommandRows Commands(string name, string form, (string glyph, string words, bool cta)[] slots, params VisualElement[] item)
+        {
+            var rows = new TsCommandRows { name = name, Form = form };
+            foreach (var key in item) rows.Item.Add(key);
+            foreach (var (glyph, words, cta) in slots)
+                if (glyph == "") rows.AddGap();
+                else rows.AddSlot(new TsIconButton(glyph, "glass", "m") { Label = words, Cta = cta, name = "demo-action-" + glyph });
+            return rows;
         }
 
         public static VisualElement Guide(Texture2D backdrop, ComponentGalleryStudy.State study = null)

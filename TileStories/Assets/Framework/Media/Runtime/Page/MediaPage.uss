@@ -10,11 +10,6 @@
 
 .md-page__plate { flex-shrink: 0; padding: 0; overflow: hidden; }
 .md-page__stage { flex-shrink: 0; width: 100%; align-items: center; overflow: hidden; }
-.md-page__commands { flex-shrink: 0; }
-.md-page__kinds { height: var(--ts-media-row); flex-direction: row; align-items: center; padding: 0 var(--ts-space-3); }
-.md-page__rule { height: var(--ts-line-width); background-color: var(--ts-hair); }
-.md-page__base { height: var(--ts-media-row); flex-direction: row; align-items: center; justify-content: space-around; padding: 0 var(--ts-space-2); }
-.md-page__slot, .md-page__slot-gap { flex-grow: 1; flex-basis: 0; align-items: center; }
 
 .md-page__itembar { flex-shrink: 0; margin-top: var(--ts-space-2); }
 .md-page__full-up { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); display: none; }
@@ -27,8 +22,7 @@
 .md-picture__chosen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
 /* the 3D (md-05, ModelPiece, MD-252): the model on the kit's stage plate (TsPanel stage, AT-123: see-through, the camera behind; solid:
-   the glass panel's face), the commands on the denser glass band; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
-.md-page__plate--model > .md-page__commands { background-color: var(--ts-glass-panel); }
+   the glass panel's face), the commands the kit's banded Command rows; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
 .md-page__plate--model > .md-page__stage { align-items: stretch; }
 .md-model { overflow: hidden; }
 .md-model--solid { background-color: var(--ts-glass-panel); }
@@ -42,7 +36,6 @@
 .md-model__marker { position: absolute; translate: -50% -50%; }
 
 /* a 360 (md-06, MD-14): the view in its window, the kit's stage plate behind it until it draws (never black); its points; the mini-plan tile */
-.md-page__plate--pano > .md-page__commands { background-color: var(--ts-glass-panel); }
 .md-page__plate--pano > .md-page__stage { align-items: stretch; }
 .md-pano { overflow: hidden; }
 .md-pano__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -95,15 +88,7 @@
 .md-page--full .md-page__stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-page--full .md-panel { display: none; }
 .md-page--full .md-page__column { justify-content: flex-end; }
-.md-page--full .md-page__commands { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-commands-at); flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-glass-panel); }
-.md-page--full .md-page__kinds { flex-grow: 0; padding: 0 var(--ts-space-1); }
-.md-page--full .md-page__rule { width: var(--ts-line-width); height: auto; margin: var(--ts-space-3) 0; }
-.md-page--full .md-page__base { flex-grow: 1; }
-.md-page--full .md-page__slot-gap { display: none; }
-.md-page--full .md-page__base { justify-content: space-between; padding: 0 var(--ts-space-1) 0 var(--ts-space-2); }
-/* md-23: the five labels share one row: a label's own side margins go, the row's free room parts them */
-.md-page--full .md-page__commands .ts-ibtn__label { margin-left: 0; margin-right: 0; }
-.md-page--full .md-page__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.md-page--full .md-page__commands { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-commands-at); }
 /* a time kind's Full: one row, 1x <10 play 10> CC + Full; Compose and On the wall come back on leaving Full (U-MD7c) */
 .md-page--full .md-page__slot--off-full { display: none; }
 #md-item.md-page--full > .md-page__head { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); top: var(--ts-media-side); }

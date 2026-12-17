@@ -25,7 +25,7 @@ namespace TileStories.Media
         public VisualElement Column { get; }
         public TsPanel Plate { get; }
         public VisualElement Stage { get; }
-        public VisualElement Commands { get; }
+        public TsCommandRows Commands { get; }
         public VisualElement KindRow { get; }
         public VisualElement BaseBar { get; }
         public List<TsIconButton> Slots { get; } = new();
@@ -101,10 +101,13 @@ namespace TileStories.Media
             Column.Add(Plate);
             Stage = Part(Plate, "stage");
             Stage.RegisterCallback<PointerDownEvent>(_ => Touched(), TrickleDown.TrickleDown);
-            Commands = Part(Plate, "commands");
-            KindRow = Part(Commands, "kinds");
-            Part(Commands, "rule").pickingMode = PickingMode.Ignore;
-            BaseBar = Part(Commands, "base");
+            Commands = new TsCommandRows { name = "commands" };
+            Commands.AddToClassList(Block + "__commands");
+            Commands.Item.AddToClassList(Block + "__kinds");
+            Commands.All.AddToClassList(Block + "__base");
+            Plate.Add(Commands);
+            KindRow = Commands.Item;
+            BaseBar = Commands.All;
             Panel = new MediaItemPanel();
             Column.Add(Panel.Root);
             Panel.LinkTapped += opens => _media?.Follow(opens, Here());
@@ -552,15 +555,13 @@ namespace TileStories.Media
             var slots = CommonSlotsRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record));
             foreach (var slot in slots)
             {
-                if (slot.IsEmpty) { BaseBar.Add(Part(null, "slot-gap")); continue; }
+                if (slot.IsEmpty) { Commands.AddGap(); continue; }
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
                 var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn ? ToggleFull : null)
                     { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Form = ButtonStateRule.FormChecked };
                 if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
-                button.AddToClassList(Block + "__slot");
-                Slots.Add(button);
-                BaseBar.Add(button);
+                Slots.Add(Commands.AddSlot(button));
             }
         }
 
@@ -615,7 +616,7 @@ namespace TileStories.Media
             float need = 0f;
             foreach (var row in new[] { KindRow, BaseBar })
                 foreach (var child in row.Children())
-                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(Block + "__slot-gap"))
+                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(TsCommandRows.Block + "__gap"))
                         need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
             float room = Commands.contentRect.width;
             if (float.IsNaN(room) || room <= 0f) return;
@@ -637,6 +638,7 @@ namespace TileStories.Media
         private void ShowFull()
         {
             View.Root.EnableInClassList(Block + "--full", IsFull);
+            Commands.Form = IsFull ? TsCommandRows.One : Plate.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
             if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
             Head.Surface = TsPanelBar.Auto;
             Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;

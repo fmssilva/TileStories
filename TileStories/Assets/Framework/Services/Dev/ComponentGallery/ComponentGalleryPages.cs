@@ -49,6 +49,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.DemoSettings: return ComponentGalleryDemoPages.Settings(backdrop, study);
                 case ComponentGalleryHarness.Page.DemoWorld: return ComponentGalleryDemoPages.World(backdrop, study);
                 case ComponentGalleryHarness.Page.DemoSubRow: return ComponentGalleryDemoPages.SubRowPage(backdrop, study);
+                case ComponentGalleryHarness.Page.DemoCommands: return ComponentGalleryDemoPages.CommandsPage(backdrop, study);
                 case ComponentGalleryHarness.Page.Explore: return new TileStories.AppShell.ExploreView(true, null);
                 case ComponentGalleryHarness.Page.TplSheet: return ComponentGalleryTemplates.Sheet(backdrop);
                 case ComponentGalleryHarness.Page.TplFull: return ComponentGalleryTemplates.Full(backdrop, study);

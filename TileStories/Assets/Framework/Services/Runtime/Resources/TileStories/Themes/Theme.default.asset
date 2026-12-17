@@ -2074,6 +2074,52 @@ MonoBehaviour:
       state: 0
       note: 'U-CL C2 phase 2 (AT-214): the top bar''s foot line (look B: Premium
         dark horizon line, Playful dark hand line)'
+    - name: --ts-commands-item-inset
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208): row 1''s floor inset from the plate''s sides; 0 until
+        C6''s pick'
+    - name: --ts-commands-all-inset
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208): row 2''s floor inset from the plate''s sides and foot;
+        0 until C6''s pick'
+    - name: --ts-commands-item-radius
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208): row 1''s floor corner radius; 0 until C6''s pick'
+    - name: --ts-commands-all-radius
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208): row 2''s floor corner radius; 0 until C6''s pick'
+    - name: --ts-commands-rule-lit-width
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208, MD-476): the rule''s lit line, its width; 0 until C6''s
+        pick'
+    - name: --ts-commands-gap
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C6 (AT-208): the room above and below the rule between the command
+        rows; 0 until C6''s pick'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -5153,6 +5199,37 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
           own ink; the accent until the dark looks'' non-gold pick (C5)'
+      - name: --ts-glass-narrow
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-glass-panel
+        state: 0
+        note: 'U-CL C6 (AT-207, MD-252, AT-123): the narrow bars'' glass (a stage
+          plate''s command band, Full''s one row), darker than tall panels; the panel
+          glass until C6''s pick'
+      - name: --ts-commands-item-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
+          item''s commands); clear until C6''s pick'
+      - name: --ts-commands-all-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 2 face (every
+          item''s commands); clear until C6''s pick'
+      - name: --ts-commands-rule
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-hair
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475): the rule between the two command rows, its
+          ink'
+      - name: --ts-commands-rule-lit
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-476): the rule''s lit line under it (an engraved
+          rule); clear until C6''s pick'
       lengths:
       - name: --ts-rim-band
         value:
@@ -6795,6 +6872,37 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
           own ink; the accent until the dark looks'' non-gold pick (C5)'
+      - name: --ts-glass-narrow
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-glass-panel
+        state: 0
+        note: 'U-CL C6 (AT-207, MD-252, AT-123): the narrow bars'' glass (a stage
+          plate''s command band, Full''s one row), darker than tall panels; the panel
+          glass until C6''s pick'
+      - name: --ts-commands-item-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
+          item''s commands); clear until C6''s pick'
+      - name: --ts-commands-all-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 2 face (every
+          item''s commands); clear until C6''s pick'
+      - name: --ts-commands-rule
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-hair
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-475): the rule between the two command rows, its
+          ink'
+      - name: --ts-commands-rule-lit
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C6 (AT-208, MD-476): the rule''s lit line under it (an engraved
+          rule); clear until C6''s pick'
       lengths:
       - name: --ts-rim-band
         value:

@@ -15,7 +15,7 @@ namespace TileStories.Tests
     {
         public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read",
             "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab",
-            "--ts-glass-plate" };
+            "--ts-glass-plate", "--ts-glass-narrow" };
         private static readonly string[] RawGlass = { "--ts-app-glass", "--ts-glass-over" };
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);

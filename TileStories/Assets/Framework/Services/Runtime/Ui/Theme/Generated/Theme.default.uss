@@ -539,6 +539,18 @@
     --ts-topbar-gradient-ramp: 32px;
     /* U-CL C2 phase 2 (AT-214): the top bar's foot line (look B: Premium dark horizon line, Playful dark hand line) */
     --ts-topbar-line-width: 2px;
+    /* U-CL C6 (AT-208): row 1's floor inset from the plate's sides; 0 until C6's pick */
+    --ts-commands-item-inset: 0px;
+    /* U-CL C6 (AT-208): row 2's floor inset from the plate's sides and foot; 0 until C6's pick */
+    --ts-commands-all-inset: 0px;
+    /* U-CL C6 (AT-208): row 1's floor corner radius; 0 until C6's pick */
+    --ts-commands-item-radius: 0px;
+    /* U-CL C6 (AT-208): row 2's floor corner radius; 0 until C6's pick */
+    --ts-commands-all-radius: 0px;
+    /* U-CL C6 (AT-208, MD-476): the rule's lit line, its width; 0 until C6's pick */
+    --ts-commands-rule-lit-width: 0px;
+    /* U-CL C6 (AT-208): the room above and below the rule between the command rows; 0 until C6's pick */
+    --ts-commands-gap: 0px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1367,6 +1379,17 @@
     /* U-CL C8 (AT-219, OT-127, AT-217): the Sub-row's one top line, its own ink; the accent until the dark looks' non-gold
        pick (C5) */
     --ts-subrow-line: var(--ts-accent);
+    /* U-CL C6 (AT-207, MD-252, AT-123): the narrow bars' glass (a stage plate's command band, Full's one row), darker than
+       tall panels; the panel glass until C6's pick */
+    --ts-glass-narrow: var(--ts-glass-panel);
+    /* U-CL C6 (AT-208, MD-475/476): the Command rows' row 1 face (this item's commands); clear until C6's pick */
+    --ts-commands-item-face: var(--ts-clear);
+    /* U-CL C6 (AT-208, MD-475/476): the Command rows' row 2 face (every item's commands); clear until C6's pick */
+    --ts-commands-all-face: var(--ts-clear);
+    /* U-CL C6 (AT-208, MD-475): the rule between the two command rows, its ink */
+    --ts-commands-rule: var(--ts-hair);
+    /* U-CL C6 (AT-208, MD-476): the rule's lit line under it (an engraved rule); clear until C6's pick */
+    --ts-commands-rule-lit: var(--ts-clear);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -1669,6 +1692,12 @@
     --ts-media-plan-dot-size: 8px;
     --ts-topbar-gradient-ramp: 32px;
     --ts-topbar-line-width: 2px;
+    --ts-commands-item-inset: 0px;
+    --ts-commands-all-inset: 0px;
+    --ts-commands-item-radius: 0px;
+    --ts-commands-all-radius: 0px;
+    --ts-commands-rule-lit-width: 0px;
+    --ts-commands-gap: 0px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -2175,6 +2204,11 @@
     --ts-glass-tab: var(--ts-app-glass);
     --ts-glass-plate: var(--ts-glass-stage);
     --ts-subrow-line: var(--ts-accent);
+    --ts-glass-narrow: var(--ts-glass-panel);
+    --ts-commands-item-face: var(--ts-clear);
+    --ts-commands-all-face: var(--ts-clear);
+    --ts-commands-rule: var(--ts-hair);
+    --ts-commands-rule-lit: var(--ts-clear);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 2px;
     --ts-rim-sweep-arc: 40;

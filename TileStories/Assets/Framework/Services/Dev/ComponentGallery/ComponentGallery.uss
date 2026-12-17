@@ -148,7 +148,10 @@
 .cg-demo__sub { padding: var(--ts-space-2) var(--ts-space-3); }
 .cg-demo__line { flex-direction: row; align-items: center; }
 .cg-demo__line > * { margin-right: var(--ts-space-2); }
-.cg-demo__actions { flex-direction: row; justify-content: space-around; }
+/* U-CL C6: an item plate as md-12 (the piece to the plate's edges, the kit's Command rows under it); the Commands page's plates a strip */
+.cg-demo__plate { padding: 0; overflow: hidden; margin-bottom: var(--ts-space-2); flex-shrink: 0; }
+.cg-demo__strip { height: var(--ts-demo-stage-s); }
+.cg-demo__full-row { margin: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .cg-demo__picture { height: var(--ts-demo-stage-m); }
 .cg-demo__point { position: absolute; left: 18%; top: 30%; }
 .cg-demo__point--two { left: 74%; top: 18%; }

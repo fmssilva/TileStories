@@ -47,7 +47,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (1, "C4 p2"),
             ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (1, "C4 p2"),
             ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss"] = (1, "C4 p2"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (3, "C6"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (1, "C4 p2"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (1, "C4 p2"),
         };

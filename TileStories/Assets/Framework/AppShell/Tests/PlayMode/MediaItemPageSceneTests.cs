@@ -17,7 +17,7 @@ namespace TileStories.Tests
 {
     // The Media item page on the REAL LivingRoom (U-MD6b-2), opened through MediaService on the pages layer. Real taps: a point chosen and let go,
     // See through's ruler, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back. Prints (Explicit): the seven screens
-    // (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's 3D and 360 stage before and after.
+    // (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's stage and C6's command rows before and after.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaItemPageSceneTests : SearchSceneFixture
@@ -415,6 +415,50 @@ namespace TileStories.Tests
                     AppScreens.Router?.ClosePath();
                     yield return Frames(2);
                 }
+                Look("premium", "light");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C6Commands([Values("before", "after")] string run)
+        {
+            _folder = "U-CL/c6/item_" + run;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    foreach (var pair in new[] { "premium_light", "premium_dark", "playful_light", "playful_dark" })
+                    {
+                        var parts = pair.Split('_');
+                        Look(parts[0], parts[1]);
+                        for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
+                        var records = Records();
+                        records.Add(Picture("m_c6_voice", "audio/guide_castle_en.mp3", "Guided tour of the castle", "", MediaRecordKinds.Audio));
+                        records.Add(new MediaRecord { id = "m_c6_model", kind = MediaRecordKinds.Model, file = "default:azulejo_arch" });
+                        records.Add(new MediaRecord { id = "m_c6_pano", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" });
+                        Media.UseRecords(records);
+                        foreach (string id in new[] { "m_procession", "m_square", "m_c6_voice", "m_c6_model", "m_c6_pano", "full" })
+                        {
+                            Media.Open(Set(records), id == "full" ? "m_procession" : id, new MediaOrigin("poi:" + Place));
+                            yield return Frames(20);
+                            Assert.IsNotNull(Page.Q("commands"), "precondition: " + id + " shows its command rows");
+                            if (id == "full")
+                            {
+                                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                                yield return Frames(6);
+                            }
+                            yield return Print(id + "_" + pair);
+                            Media.Close();
+                            AppScreens.Router?.ClosePath();
+                            yield return Frames(2);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                _folder = Folder;
                 Look("premium", "light");
             }
         }

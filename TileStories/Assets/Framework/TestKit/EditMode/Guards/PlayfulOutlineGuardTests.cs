@@ -13,7 +13,7 @@ namespace TileStories.Editor.Tests
     {
         private const string A1 = "U-CL A1", A2 = "U-CL A2", A3 = "U-CL A3", A4 = "U-CL A4", A5 = "U-CL A5", A6 = "U-CL A6", A7 = "U-CL A7", A8 = "U-CL A8",
             A9 = "U-CL A9", A10 = "U-CL A10", A11 = "U-CL A11", A12 = "U-CL A12", A13 = "U-CL A13", A14 = "U-CL A14",
-            C3 = "U-CL C3 nav bar", C4 = "U-CL C4 panels", Rule = "U-CL C1 open hand rule (kit part to add)";
+            C3 = "U-CL C3 nav bar", C4 = "U-CL C4 panels", C6 = "U-CL C4 panels (1) + C6 command rows' rule (2, was MediaPage A5)", Rule = "U-CL C1 open hand rule (kit part to add)";
         private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" };
         private static readonly string[] Skipped = { "/Tests/", "/TestKit/", "/Generated", "/Dev/", "/DevTools/", "/Editor/" };
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
@@ -63,13 +63,12 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, A6),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (6, A6),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, A14),
-            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (2, A5),
             ["Assets/Framework/Services/Runtime/Ui/Components/Controls/Controls.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss"] = (2, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss"] = (3, C4),
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss"] = (7, C3),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss"] = (1, C4),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss"] = (3, C6),
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss"] = (2, C4),
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (1, Rule),
