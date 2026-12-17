@@ -124,16 +124,10 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
-### `V8 · App tab · glass panels mockup, 4 looks (study; 17 Dec 13:00; beside U-CL VOL)`
-Goal: AT-235: one mockup page showing the developer's glass style on the App-tab pieces (panels, level-2 card, solid card, buttons, discs, world bar) in Premium light, Premium dark, Playful light, Playful dark; Playful = that glass mixed with cartoon + the hand line. Recommended whole first, options as variations. Its pick becomes the volume reference for U-CL VOL. Replaces: nothing (V7l stays as history).
-Packet: none. Decisions: `decisions/app-tab.md` AT-206/210/216/217/224/232-235, `decisions/styles.md` ST-53..57/87 + your feature search; every ID ticked. Look reference: `proj_guides/design_examples/glass_panels/` (5 images + README), the decided prints your feature search finds (start `design_review/v7l/`, `at1/u_cl/c1_line_a_zoom.jpg`, `c4p2_item_zoom.jpg`). Editor nodes: none.
-TEST PLAN: plan gate first (plan sheet, §3.5); captures per `design-study`. Stop when: page + prints viewed, report (Architect publishes). Out: Unity, colours of the palettes (AT-221).
-Model: Opus.
-
-### `U-CL VOL · App tab · the volume language = the decided mockup (TOP PRIORITY, 17 Dec 12:00; before C8/C6)`
-Goal: AT-234 + AT-233: every panel, card, button, disc and world bar in all 4 looks wears the volume and shine the developer decided in the Lab (V7l B and its history), with flat faces. Replaces: today's Unity volume tokens per look.
-Packet: none. Decisions: `decisions/styles.md` ST-02..ST-88 (volume history), `decisions/app-tab.md` AT-203/207/221-224/232-234; every ID ticked. Look reference: the decided mockup prints your feature search finds (start: `design_review/v7l_premium_volume.html`, `design_review/v7l/`). Editor nodes: none.
-TEST PLAN: plan gate first (plan sheet, §3.5); then Feature tier + the theme/guard fixtures that read volume; runs per `40` §4. Stop when: plan sheet handed back (wait for the go); after the go, option sheets beside the mockups viewed, report. Out: colours, layout.
+### `U-CL VOL · App tab · the decided V8 glass in Unity, 4 looks (TOP PRIORITY, 17 Dec; before C8/C6)`
+Goal: AT-240: the V8 final mockup in Unity. (1) The App-tab theme tokens carry the decided glass in all 4 looks (AT-238 values); (2) an App-tab demo page in Unity with the same demo frame as the mockup (panel, panel on a panel, disc bar with the lit CTA, buttons) built only from those global tokens and kit parts; (3) a side-by-side sheet mockup | Unity per look + diff list proving they are the same. Every page that wears these kinds follows the tokens. Replaces: today's volume/drop/glass tokens per look (migrated); the f38 study cells (deleted).
+Packet: none. Decisions: `decisions/app-tab.md` AT-233..240 (+ the IDs of your approved plan sheet); every ID ticked. Look reference: `proj_guides/design_examples/glass_panels/v8_final_DECIDED.jpg` (= `design_review/at1/v8/v8_final.jpg`) and its study page `proj_guides/design_examples/glass_panels/v8_mock/mock.html?r=3`. Editor nodes: none.
+TEST PLAN: plan gate first: a short update of `plans/U-CL-VOL/plan.md` for this goal (§3.5); then Feature tier + the theme/guard fixtures that read volume; runs per `40` §4. Stop when: the side-by-side sheets ×4 are viewed and the diff list is empty or each line says why; report. Out: palettes (AT-221), layout.
 Model: Opus.
 
 ### `U-FOCUS · tests · nothing in a test run raises Unity (TOP PRIORITY, 17 Dec 09:00; runs right after C5 p2)`
