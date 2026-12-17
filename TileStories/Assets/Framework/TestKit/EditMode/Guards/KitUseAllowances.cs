@@ -9,6 +9,10 @@ namespace TileStories.Editor.Tests
     {
         public static readonly Dictionary<string, Dictionary<string, string>> KeptNumbers = new()
         {
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowEdgeRule.cs"] = new()
+            {
+                ["StepsPerQuarter"] = "geometry: how finely the Sub-row line's turn is cut to carry its fade (no look value; U-CL C8)",
+            },
             ["Assets/Framework/Services/LookKit/PathCrumbFitRule.cs"] = new()
             {
                 ["RootShare"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",

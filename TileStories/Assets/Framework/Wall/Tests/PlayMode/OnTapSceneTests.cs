@@ -18,7 +18,6 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
-        // calibrated on the wall with its dev test places (the visitor's wall, without them: OnTapVisitorWallSceneTests, OT-118)
         protected override bool ShowsDevTestPlaces => true;
         private WallPanelView _panel;
 
@@ -56,8 +55,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The Ribeira Palace (the OT5 boards' place: every header word and a picture), else St George's Castle, brought to the screen's
-        // lower middle (the float opens above it, as the boards)
         private MarkerView Anchor()
         {
             var cam = Camera.main;
@@ -68,7 +65,6 @@ namespace TileStories.Tests
             return m;
         }
 
-        // On tap for `poiId` in the look now: the app's default row (OT-11) and Media's kinds (the host resolves them over the actions, 4b)
         private OnTapView Open(string poiId)
         {
             var view = OpenOn(Session, poiId, out _panel);
@@ -84,7 +80,6 @@ namespace TileStories.Tests
             var view = new OnTapView(OnTapPlaceWords.Of(session, poiId), row, kinds, ThemeController.Theme == "playful");
             panel = WallPanelView.Make(session, poiId, WorldClasses.Panel, null, view.Content);
             Assert.IsNotNull(panel, "the panel was made beside " + poiId);
-            // - the line's shape from the style's plan, as OnTapHost sets it (OT-120: a soft S in both styles)
             var styleRecipe = OnTapComposeRule.StyleRecipeOf(ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey)));
             panel.LineKind = OnTapComposeRule.PlanFor(s, styleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(390, true))[OnTapComposeRule.Line];
             Assert.AreEqual("string", panel.LineKind, "OT-120: the main line a soft S in " + ThemeController.Theme);
@@ -105,7 +100,6 @@ namespace TileStories.Tests
                 ThemeController.SetTheme(style);
                 ThemeController.SetMode(mode);
                 yield return Frames(2);
-                // - OT-128: the host shows the open place's marker Selected (OnTapFlowTests proves the host does it); here for the prints
                 anchor.SetSelected(true);
                 var view = Open(anchor.PoiId);
                 yield return Frames(6);
@@ -113,9 +107,6 @@ namespace TileStories.Tests
                     + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
                 yield return Print("open_" + style + "_" + mode);
                 CloseCheckClosed(view, anchor, style, mode);
-                // - U-OT12 close check, the closed float: Premium (OT-63/69) the Guide wears its icon, compact (icon over word); (OT-80) the
-                //   words sit at the foot right over the row, the picture fills the top. Playful (OT-09) the picture balloon; (OT-79) each
-                //   button balloon on its slot from the main balloon's centre; (OT-74) the split knot under the main balloon
                 float closedH = view.Content.DesignSize.y;
                 if (style == "premium")
                 {
@@ -138,7 +129,6 @@ namespace TileStories.Tests
                     }
                     Assert.Greater(view.Split.y, OnTapView.Centre.y + OnTapView.BodyH / 2f, "OT-74: the split knot under the main balloon");
                 }
-                // - OT-27: Saved = the heart filled and the word Saved; again = Save
                 view.SetSaved(true);
                 yield return Frames(3);
                 yield return Print("saved_" + style + "_" + mode);
@@ -150,7 +140,6 @@ namespace TileStories.Tests
                 view.SetSaved(false);
                 Assert.IsFalse(heart.Filled, "OT-27: unsaved again");
                 Assert.AreEqual("save", view.Button("save").Role, "OT-131: unsaved, the Save role again");
-                // - the zoom at 2x on the wall's default Zoom controls (None + pill): the pill alone, no column (WP-101)
                 var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
                 var pillAt = ScreenFrame.RectOf(zoomView.Pill);
                 var panelBox = zoomView.Root.panel.visualTree.layout;
@@ -158,14 +147,12 @@ namespace TileStories.Tests
                 Assert.IsTrue(panelBox.Contains(zoomView.Pill.worldBound.center) && zoomView.Pill.worldBound.center.x > panelBox.width / 2 && zoomView.Pill.worldBound.center.y > panelBox.height / 2,
                     "on the screen, bottom right: " + zoomView.Pill.worldBound);
                 Assert.IsNull(ScreenFrame.RectOf(zoomView.Root.Q("zoom-button-strip")), "no column under None + pill");
-                // - held (two fingers, WP-102): the CTA gold glow behind the body; moved: the reset on its top right (WP-100); home: both gone
                 _panel.State.Zoom = 1.12;
                 _panel.SetHeld(true);
                 yield return Frames(4);
                 if (style == "premium") Assert.AreEqual(DisplayStyle.Flex, _panel.HeldGlow.parent.resolvedStyle.display, "the glow while held");
                 else
                 {
-                    // - OT-112: behind each balloon's own pear, none on the panel
                     Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no panel glow round the bunch");
                     Assert.AreEqual(TsHalo.Balloon, view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, "the main balloon's pear lit");
                     foreach (var t in view.Ties) Assert.AreEqual(TsHalo.Balloon, t.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, t.name + "'s pear lit");
@@ -177,7 +164,6 @@ namespace TileStories.Tests
                 if (style == "playful") Assert.IsNull(view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName), "the balloons' glow gone once let go");
                 Assert.AreEqual(DisplayStyle.Flex, _panel.ResetButton.resolvedStyle.display, "the reset while moved");
                 yield return Print("moved_" + style + "_" + mode);
-                // - U-OT13: the reset never covers the words (Playful: on the balloon's top rim, outside it)
                 var docRoot = _panel.Document.rootVisualElement;
                 Rect reset = In(_panel.ResetButton.Q(className: TsIconButton.Block + "__disc"), docRoot);
                 foreach (var part in new[] { view.Q(className: OnTapView.Block + "__eyebrow"), view.Q("ontap-title"), view.Q("ontap-subtitle") })
@@ -189,15 +175,12 @@ namespace TileStories.Tests
                 double scale0 = _panel.Scale;
                 view.OpenMedia(true);
                 yield return Frames(2);
-                // - OT-51 (Premium) / OT-114 (Playful): the kinds arrive by the style's entrance, not at once
                 var ks = view.Kinds.resolvedStyle;
                 Assert.IsTrue(ks.scale.value.x < 0.999f || ks.scale.value.y < 0.999f || ks.opacity < 0.999f, style + " " + mode + ": the kinds enter (scale " + ks.scale.value + ", opacity " + ks.opacity + ")");
                 yield return Frames(28);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " line " + _panel.LineKind + " seen " + (_panel.LineSeen?.Count ?? 0));
                 yield return Print("media_" + style + "_" + mode);
                 CloseCheckMedia(view, style, mode);
-                // - OT-64: the kinds compact, icon over word; OT-75: Premium grows only with Media open; OT-121: Playful's main balloon turns
-                //   onto the line, its foot toward the split knot
                 var k0 = view.Kinds.Kinds[0];
                 Assert.LessOrEqual(In(k0.Q<TsIcon>(), view).center.y, In(k0.Q(className: TsIconButton.Block + "__label"), view).yMin, "OT-64: " + k0.name + "'s icon over its word");
                 if (style == "premium") Assert.Greater(view.Content.DesignSize.y, closedH + 20f, "OT-75: the panel grew with Media open");
@@ -206,24 +189,22 @@ namespace TileStories.Tests
                 Rect chev = In(kinds.Chevron, kinds), first = In(kinds.Kinds[0], kinds);
                 if (style == "premium")
                 {
-                    // - OT-113: the chevron right on the line, the line running under it to the row's end; OT-105: the kinds at the normal gap
-                    Rect line = In(kinds.Rule, kinds), disc = In(kinds.Chevron.Q(className: TsIconButton.Block + "__disc"), kinds);
-                    Assert.AreEqual(line.center.y, disc.center.y, 2f, "the chevron's centre on the line " + line + " / " + disc);
-                    Assert.GreaterOrEqual(line.xMax, disc.center.x, "the line runs to the row's end, under the chevron");
+                    Rect arc = In(kinds.Arc, kinds), disc = In(kinds.Chevron.Q(className: TsIconButton.Block + "__disc"), kinds);
+                    var edge = kinds.Arc.Shown;
+                    Assert.IsTrue(edge.Drawn, "precondition: Premium draws its line with the one line part (AT-219)");
+                    Assert.AreEqual(arc.yMin + edge.Y, disc.center.y, 2f, "the chevron's centre on the line " + arc + " / " + disc);
+                    Assert.GreaterOrEqual(arc.xMin + edge.X1 + edge.Y, disc.center.x, "the line runs to the row's end, under the chevron");
                     for (int k = 1; k < kinds.Kinds.Count; k++)
                         Assert.AreEqual(In(kinds.Kinds[1], kinds).xMin - In(kinds.Kinds[0], kinds).xMax, In(kinds.Kinds[k], kinds).xMin - In(kinds.Kinds[k - 1], kinds).xMax, 0.5f,
                             "one normal gap between kinds, none widened to cut a kind in half (" + k + ")");
                 }
                 else
                 {
-                    // - OT-104: on the top roller's right end, over the kinds; OT-107: no line of the main balloon's own (only the main line)
                     Assert.Less(chev.center.y, first.yMin, "the chevron on the top roller, over the kinds");
                     Assert.Greater(chev.center.x, kinds.layout.width / 2f, "at its right end");
                     Assert.AreEqual(0, view.Main.LinePoints.Count, "no knot -> main balloon segment");
-                    // - OT-114: the scroll's top by Media's top; OT-118: opening it never shrank the bunch; OT-111: one line width
                     var media = view.Ties[view.Buttons.ToList().IndexOf(view.Button(OnTapRule.MediaSlotKey))];
                     Assert.AreEqual(media.Centre.y - OnTapView.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
-                    // - OT-118: the bunch slides (flush to the band before any shrink) and keeps its closed scale
                     Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.99, "the bunch slid, kept its closed scale (" + _panel.Tier + ")");
                     Assert.AreEqual(OnTapView.LinePx, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main line at the strings' width");
                     foreach (var t in view.Ties) Assert.AreEqual(OnTapView.LinePx, t.LineWidth, 1e-3f);
@@ -236,7 +217,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ----- U-OT13 close check: the decided looks, read as resolved (tokens, faces, geometry) in the look now -----
 
         private static Color Tok(VisualElement under, string token)
         {
@@ -257,8 +237,6 @@ namespace TileStories.Tests
             return (h < 15f / 360f || h > 335f / 360f) && sat > 0.5f;
         }
 
-        // Closed: OT-128 the marker Selected; OT-130 the name on its Highlight; OT-22/23 each button its role (Playful: its role's paper,
-        // its tape's ink 4.5:1); OT-19/58 the line's tones; OT-108 the main balloon's volume and gold lip
         private void CloseCheckClosed(OnTapView view, MarkerView anchor, string style, string mode)
         {
             string l = style + " " + mode + ": ";
@@ -282,12 +260,10 @@ namespace TileStories.Tests
                 Assert.AreEqual(kv.Value, b.Role, l + "OT-22/23: " + b.name + "'s role");
                 if (style != "playful") continue;
                 var face = Hand(Disc(b))?.Face ?? default;
-                // - the Guide is the CTA (OT-C3): its face is the role's, lit gold round it
                 Near(Tok(view, "--ts-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
                 var tie = view.Ties[view.Buttons.ToList().IndexOf(b)];
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-22: " + b.name + "'s tape words 4.5:1");
             }
-            // - OT-19 (Premium: the panel's ink line, a fine pale edge) / OT-58 (Playful: the balloon skin)
             Assert.IsNotNull(_panel.Line, l + "precondition: the line");
             Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-mat-balloon"), _panel.Line.Core, l + "OT-19/58: the line's core");
             Near(Tok(view, style == "premium" ? "--ts-ontap-halo" : "--ts-outline"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
@@ -303,7 +279,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Saved (OT-131): the App tab's Saved role, red in both styles, its heart 4.5:1 on its face
         private static void CloseCheckSaved(OnTapView view, string style, string mode)
         {
             string l = style + " " + mode + ": ";
@@ -325,8 +300,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Media open: OT-57 the kinds compact, each a 44 pt target; OT-71/77 Premium's raised row rounded at every corner on the bar glass;
-        // OT-106 Playful's kinds: the icon in the media ink on the media disc, 4.5:1 (dark: white on the darker pink)
         private void CloseCheckMedia(OnTapView view, string style, string mode)
         {
             string l = style + " " + mode + ": ";
@@ -337,8 +310,8 @@ namespace TileStories.Tests
             if (style == "premium")
             {
                 float dh = 0f;
-                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-subrow-kind-disc-h", out dh), "precondition: the compact disc's token");
-                Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "OT-57: the compact kind's disc");
+                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-chrome-disc", out dh), "precondition: the r11 disc's token");
+                Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "AT-219: the kind is r11's round disc");
                 var row = view.Kinds.SecondRow.resolvedStyle;
                 theme.TryPixels("--ts-subrow-row-radius", out float r);
                 foreach (var corner in new[] { row.borderTopLeftRadius, row.borderTopRightRadius, row.borderBottomLeftRadius, row.borderBottomRightRadius })
@@ -355,14 +328,12 @@ namespace TileStories.Tests
             }
         }
 
-        // An element's box in another's own space (design px; a world-space document's worldBound is in its world units)
         private static Rect In(VisualElement e, VisualElement root)
         {
             Vector2 a = e.ChangeCoordinatesTo(root, Vector2.zero), b = e.ChangeCoordinatesTo(root, e.layout.size);
             return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
         }
 
-        // A button's size on the screen (px): its box's corners in the document's own space through its transform
         private Vector2 SeenSize(VisualElement el)
         {
             var t = _panel.Document.transform;
@@ -372,8 +343,6 @@ namespace TileStories.Tests
             return new Vector2(Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y));
         }
 
-        // Near the wall (the zoom far in, as a visitor a step from the tiles): the panel stays on the screen and readable, its buttons
-        // keep their 44 pt finger size, in both looks. Prints: OnTap_near_<zoom>_<style>.png
         [UnityTest]
         public IEnumerator NearTheWall_ThePanelStaysOnTheScreen_ItsButtonsKeepAFingersSize()
         {
@@ -405,11 +374,6 @@ namespace TileStories.Tests
                     yield return Frames(2);
                 }
         }
-        // The panel's size by the screen (WP-118..121, WC-S1 model C), Premium light on the flat wall: it opens at 6 cm on the screen (dp),
-        // within 20-60 % of the short side; walking (the zoom: x2 = half the distance) it follows at half; the pinch reaches 90 % of the
-        // short side; the reset opens it again at 6 cm where the visitor stands; turning the tablet keeps the cm. Formats in dp: the phone
-        // 390 x 844, the tablet 1008 x 1443 (16.0 x 22.9 cm, the study's 11"). On tap's touch floor (0.92 of its 280 px body, WP-42) stays.
-        // Prints: OnTap_size_<format>_<at>.png
         [UnityTest]
         public IEnumerator TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats()
         {
@@ -440,7 +404,6 @@ namespace TileStories.Tests
                         Assert.AreEqual(Expect(k) / WorldSizeRule.DpPerCm, body / WorldSizeRule.DpPerCm, 0.2, format + " at " + at + ": the body's cm");
                         yield return Print("size_" + format + "_" + at);
                     }
-                    // - the pinch past 60 % (the visitor's), at most 90 % of the short side; then the reset: 6 cm again at 4 m
                     _panel.State.Zoom = 3;
                     yield return Frames(4);
                     double pinched = BodyPt() * _panel.State.Zoom;
@@ -456,7 +419,6 @@ namespace TileStories.Tests
                     yield return Print("size_" + format + "_reset");
                     if (format == "tablet_portrait")
                     {
-                        // - turning the tablet keeps the cm
                         double before = BodyPt();
                         using (new CardTestInput.FixedGameViewSize(h, w))
                         {
@@ -470,8 +432,6 @@ namespace TileStories.Tests
                 }
         }
 
-        // The pinched panel over the wall (U-WC4): the other places' markers under it give way (hidden, no taps: WP-48), a finger on each
-        // of its buttons reaches the button, the time chip hides under it; no marker's words seen from behind
         private IEnumerator UnderThePinchedPanel(OnTapView view, MarkerView anchor, string format)
         {
             var cam = Camera.main;
@@ -512,9 +472,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // U-OT12 (OT-07, WP-42/68): every On tap button takes a finger 44 pt wide and tall in the four looks, the drawing unchanged
-        // (WP7: 41 x 54 pt Premium, 35 x 43 pt Playful at the floor; here pinched in to it): a real finger 21.5 pt right of its centre, then 21.5 pt
-        // under it, reaches the button and runs its action; its hit strip is clear
         [UnityTest]
         public IEnumerator EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks()
         {
@@ -532,7 +489,6 @@ namespace TileStories.Tests
                 var view = Open(anchor.PoiId);
                 string pressed = null;
                 view.Pressed += a => pressed ??= a;
-                // - pinched in to the least: the float at its touch floor (WP-42: 0.92 of its design; the bunch's 0.78), drawn under 44 pt
                 _panel.State.Zoom = WallPanelState.ZoomMin;
                 yield return Frames(8);
                 foreach (var btn in view.Buttons.ToList())
@@ -560,7 +516,6 @@ namespace TileStories.Tests
                         if (view.MediaOpen) { view.OpenMedia(false); yield return Frames(6); }
                     }
                 }
-                // - the target (its box + the strip) at least 44 pt each way at the floor (pt per design px from the panel's box)
                 float k = (float)(_panel.Box.W / _panel.DesignSize.x);
                 Debug.Log("[OnTap] touch " + style + " " + mode + ": floor scale " + k.ToString("F3") + " pt/px (pinch " + _panel.State.Zoom.ToString("F2") + ")");
                 foreach (var btn in view.Buttons)
@@ -571,13 +526,9 @@ namespace TileStories.Tests
             }
         }
 
-        // The body's width on the screen now (dp), before the visitor's pinch
         private double BodyPt() => _panel.Content.Body.width * _panel.Scale;
     }
 
-    // On tap on the visitor's wall (no dev test places: the painting's place as the visitor sees it), Playful light, phone portrait:
-    // opening Media the bunch only slides and keeps its closed scale, never under the Lab's body scale (OT-118, WP-127).
-    // Prints: TestEvidence/Wall/OnTap_visitor_<state>_playful_light.png
     [Category("Wall")]
     public class OnTapVisitorWallSceneTests : SearchSceneFixture
     {

@@ -40,7 +40,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
-            // - GG2, GG3, GG6: kit modifiers, TsIcon and the lit / in states
             ["paint Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss :: .xp__cam-ic > .ts-icon"] = "A2 (H1): the camera row becomes TsOpenRow (AT-48)",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--no .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
             ["paint Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss :: .entry-page__g--yes .entry-page__ic > .ts-icon"] = "A1 (O3): the Entry lines' icons become a kit row's",
@@ -56,15 +55,12 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
-            // - U-CL K3b: a domain type that derives from a kit part (GuidePanelView, GuideCardStrip : TsPanel) paints the part through its own block
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel"] = "A3: the ask panel's extra-large radius = TsPanel Size l (padding 3, radius xl)",
             ["paint Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss :: .guide-strip"] = "A3: the strip's extra-large radius = TsPanel Size l",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
 
-        // GG1: a domain sheet that switches on the look (.ts-style-* / .ts-mode-* / .ts-voice-*) forks the kit's looks; today's selectors are a
-        // ratchet per file, each with the round that moves them into the kit's options (a file may only go down)
         private static readonly Dictionary<string, (int count, string owner)> LookSwitches = new()
         {
             ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, "A2 (H1)"),
@@ -101,8 +97,6 @@ namespace TileStories.Editor.Tests
             return blocks;
         }
 
-        // U-CL K3b: the blocks of the domain types that derive from a kit part (GuidePanelView : TsPanel): the element IS the kit part, so a
-        // rule whose subject is that block paints the part (its own __ elements stay the domain's)
         public static HashSet<string> SubclassBlocks()
         {
             var kitTypes = new HashSet<string>();
@@ -222,7 +216,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(Findings(path, ".guide-options__row { background-color: var(--ts-ink); }\n.guide-options { margin-top: var(--ts-space-2); }", blocks, subs));
         }
 
-        // Kit side (U-CL K3b): a surface's face (.ts-surface*, .ts-panel*) is painted in Surfaces.uss and Materials.uss only
         public static List<string> SurfacePaint(string path, string text)
         {
             var found = new List<string>();
@@ -254,9 +247,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(SurfacePaint(planted, ".ts-panel__head { padding: 0; }\n.ts-panelbar { background-color: var(--ts-ink); }"), "elements, other blocks and placement stay green");
         }
 
-        // Kit side (U-CL K6, KIT-12, C1-4): a control's face (a button, an icon button, the chevron, a row, a list, a chip, the segmented
-        // control, a choice, and their elements) is painted in its owner's sheet only; another kit part puts a form on it (Context, Face,
-        // Tone, TsChevron.Wear), it never re-skins it. Placement (Layout, translate) stays the host's.
         private static readonly Regex ControlBlock = new(@"\.ts-(ibtn|btn|chevron|row|list|chip|seg|choice)(?![a-z0-9]|-(?!-))");
         private static readonly Dictionary<string, string[]> ControlOwners = new()
         {
@@ -296,11 +286,59 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, ControlPaint(KitRoot + "/Nav/Nav.uss", ".ts-subrow__close .ts-ibtn__disc { background-color: var(--ts-clear); }").Count, "a planted disc re-skin turns it red");
             Assert.AreEqual(1, ControlPaint("Assets/Framework/Services/Runtime/Ui/Path/Path.uss", ".ts-path-list__here.ts-row--chosen { background-color: var(--ts-surface); }").Count, "a planted chosen-row re-skin turns it red");
             Assert.IsEmpty(ControlPaint(KitRoot + "/Nav/Nav.uss", ".ts-subrow__subs > .ts-btn { margin: 0 var(--ts-space-2) 0 0; }\n.ts-subrow__inner > .ts-chevron { position: absolute; translate: 0 -50%; }"), "placement stays green");
-            Assert.IsEmpty(ControlPaint(KitRoot + "/Buttons/Buttons.uss", ".ts-ibtn--face-tab > .ts-ibtn__disc { background-color: var(--ts-clear); }"), "the owner's own form stays green");
+            Assert.IsEmpty(ControlPaint(KitRoot + "/Buttons/Buttons.uss", ".ts-ibtn--face-round > .ts-ibtn__disc { background-color: var(--ts-clear); }"), "the owner's own form stays green");
         }
 
-        // U-CL K7 (AT-176): a transport row is the kit's (TsTransport) -- three or more of its keys (back 10, forward 10, previous, next,
-        // play, pause, stop) built as icon buttons in one file outside the kit is a second transport
+        private static readonly Regex SubRowInlinePaint = new(
+            @"\.(Chevron|Arc|SecondRow|Tab|Rule|Kinds\[[^\]]*\])\.style\.(opacity|backgroundColor|borderTopColor|borderBottomColor|borderLeftColor|borderRightColor|color|unityBackgroundImageTintColor)\s*=");
+        private static readonly Dictionary<string, string> SubRowStrips = new()
+        {
+            ["tab"] = "the chosen kind's tab in the main-row mode (Nav.uss; retired with that mode, C8 phase 2)",
+            ["rule"] = "the main-row and Playful hand rule (Nav.uss; the Premium rule edge is SubRowArc since C8)",
+            ["inner-rule"] = "the inner row's top line (Nav.uss; to SubRowArc in C8 phase 2)",
+        };
+
+        public static List<string> SubRowLinePainters(string path, string text)
+        {
+            var found = new List<string>();
+            bool owner = path.EndsWith("/Components/Nav/Nav.uss");
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                var props = rule.Substring(open + 1).Split(';').Where(x => x.Contains(':')).Select(x => x.Split(':')[0].Trim()).ToList();
+                if (!props.Contains("height") || !props.Contains("background-color")) continue;
+                foreach (string raw in rule.Substring(0, open).Split(','))
+                {
+                    string s = Space.Replace(raw.Trim(), " ");
+                    var m = s.Length > 0 ? Regex.Match(Compound.Split(s).Last(), @"\.ts-subrow__([a-z-]+)") : Match.Empty;
+                    if (m.Success && !(owner && SubRowStrips.ContainsKey(m.Groups[1].Value))) found.Add(path + " :: " + s);
+                }
+            }
+            return found;
+        }
+
+        public static bool PaintsASubRowPart(string code) => code.Contains("SubRowView") && SubRowInlinePaint.IsMatch(code);
+
+        [Test]
+        public void TheSubRowLine_AndItsLightClose_AreTheKits()
+        {
+            var code = Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.StartsWith(KitRoot + "/Nav/") && !p.Contains("/Tests/") && !p.Contains("/TestKit/")).ToList();
+            Assert.IsTrue(code.Any(p => p.EndsWith("/OnTapView.cs")), "precondition: the Sub-row's users were read");
+            var inline = code.Where(p => PaintsASubRowPart(File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(inline, "a file paints a Sub-row part inline (wear a form the kit paints):\n" + string.Join("\n", inline));
+            var sheets = Directory.GetFiles("Assets", "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
+                .Where(p => !p.Contains("/Generated")).ToList();
+            Assert.IsTrue(sheets.Any(p => p.EndsWith("/Components/Nav/Nav.uss")), "precondition: the kit's sheets were read");
+            var strips = sheets.SelectMany(p => SubRowLinePainters(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(strips, "a sheet draws a second Sub-row line (the line is SubRowArc's or one of Nav.uss's named strips):\n" + string.Join("\n", strips));
+            Assert.AreEqual(1, SubRowLinePainters(KitRoot + "/Nav/Nav.uss", ".ts-style-glass .ts-subrow__row { height: 3px; background-color: var(--ts-gold); }").Count, "a planted gold strip turns it red");
+            Assert.AreEqual(1, SubRowLinePainters("Assets/Apps/X/X.uss", ".x .ts-subrow__rule { height: 3px; background-color: var(--ts-accent); }").Count, "a named strip outside its owner turns it red");
+            Assert.IsTrue(PaintsASubRowPart("var row = new SubRowView(); row.Chevron.style.opacity = 1f;"), "a planted inline close paint turns it red");
+            Assert.IsFalse(PaintsASubRowPart("var row = new SubRowView(); row.Chevron.style.translate = new Translate(0, 0);"), "placement stays green");
+        }
+
         private static readonly Regex TransportKey = new(@"new TsIconButton\(\s*""(back10|fwd10|prev|next|play|pause|stop)""");
 
         public static bool BuildsATransport(string text) => TransportKey.Matches(text).Count >= 3;
@@ -317,8 +355,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BuildsATransport("a = TsTransport.Key(\"back10\", null); b = TsTransport.Key(\"pause\", null); c = new TsIconButton(\"play\", \"main\", \"l\"); d = new TsIconButton(\"share\", \"glass\", \"s\");"), "the kit's keys and one lone disc stay green");
         }
 
-        // U-CL K7 (AT-176; KIT-29): a small picture's face (its corners and its crop) is the kit's thumb wear (TsMediaFrame.Thumb); a sheet
-        // outside the kit that rounds and crops a thumb, pic or picture part keeps only its size and place
         private static readonly Regex ThumbPart = new(@"(thumb|__pic|picture)(?![a-z])");
 
         public static List<string> ThumbPaint(string path, string text)
@@ -352,7 +388,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(ThumbPaint(planted, ".md-x__thumb { width: var(--md-thumb); height: var(--md-thumb); }\n.md-x__card { border-radius: var(--ts-radius-m); background-size: cover; }"), "a thumb's size and another part's face stay green");
         }
 
-        // The theme's materials (U-CL K3b, D-20): a class the theme names is a surface kind (TsSurface) or a wear material (TsMaterial)
         [Test]
         public void TheThemesMaterialClasses_AreASurfaceKind_OrAWearMaterial()
         {
@@ -365,12 +400,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(known.Contains(TsMaterial.Prefix + "glass") || known.Contains(TsMaterial.Prefix + "solid--lip"), "the old glass and solid-lip materials are gone");
         }
 
-        // G-S marks (U-CL K5, D-22): a dot, a pill or a progress line is drawn by the kit's marks only (TsProgress, TsDots, TsStatusDot,
-        // TsBadge and its Wear: Messages.uss). Kept narrow, so a real control is never caught: a dot = a painted square named *dot, or a
-        // round painted square at a dot's size; a pill = a painted pill-radius box with padding named *tag/pill/badge/dots/count/label/stamp;
-        // a line = a painted bar at the progress or segment height (or 2-6 px) named *progress/track/fill. A control (its element a
-        // btn, chip, seg, disc, knob, thumb...; a slider, switch or field anywhere) is never a mark. Today's lines are a ratchet, each with
-        // the round that moves it onto the kit's mark
         private static readonly Dictionary<string, string> Marks = new()
         {
             ["pill Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss :: .cam-view__tag"] = "A1: the camera's tag becomes a TsBadge",
@@ -465,9 +494,6 @@ namespace TileStories.Editor.Tests
                 ".x-y__play { padding: 4px 8px; border-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }"), "a knob, a slider's track and a pill-shaped button are controls");
         }
 
-        // G-G (U-CL K4, D-6): a page's ground is the page frame's (TsScreen: one --ts-page-ground per form, set in Page.uss). A domain sheet
-        // paints no full-bleed ground (absolute, inset 0, in --ts-bg or --ts-sheet-open) and never sets or reads the ground token; today's
-        // lines are a ratchet, each with the round that stands its page on TsScreen
         private static readonly Dictionary<string, string> Grounds = new()
         {
             ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss :: .app-screens__ground"] = "A2: the screens' ground under a page in passage becomes a TsScreen page form",
@@ -535,8 +561,6 @@ namespace TileStories.Editor.Tests
                 ".x-pill { background-color: var(--ts-sheet-open); }\n.x-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }"));
         }
 
-        // KIT-30 (U-CL A5): the App tab's gallery sheet paints no surface of its own -- a demo's head row, panel, plate or stage is a kit part
-        // (TsPanel kinds, TsMediaFrame). Today's painted rules are named, each with its owner; a new one turns this red
         public const string GallerySheet = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGallery.uss";
         private static readonly Dictionary<string, string> GalleryPaints = new()
         {

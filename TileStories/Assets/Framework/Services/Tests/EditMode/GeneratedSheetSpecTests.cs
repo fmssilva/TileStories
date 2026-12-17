@@ -15,7 +15,7 @@ namespace TileStories.Editor.Tests
         private static ThemeTable Table => LabThemeJson.Load().Table;
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
-        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-glass-plate" };
+        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-glass-plate", "--ts-subrow-line" };
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()

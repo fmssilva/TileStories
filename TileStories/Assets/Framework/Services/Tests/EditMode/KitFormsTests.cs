@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Services;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
@@ -16,19 +17,51 @@ namespace TileStories.Editor.Tests
         {
             var row = new SubRowView();
             var kind = row.AddKind("Photos", "photo");
-            Assert.IsTrue(kind.ClassListContains("ts-ibtn--face-tab"), "row: the kinds are tabs");
+            Assert.AreEqual("round", kind.Face, "row: the kinds are r11's round discs (AT-219)");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.RowClose), "its ⌄ is the row's close");
-            Assert.IsFalse(row.Chevron.Wearing(TsChevron.Inked) || row.Chevron.Wearing(TsChevron.OnPaper), "the rule edge: plain");
+            Assert.IsFalse(row.Chevron.Wearing(TsChevron.OnPaper), "off the roller: the light disc");
+            Assert.IsTrue(row.Arc.Straight, "the rule edge: the line straight between the corners");
             row.Layout = "scroll";
             Assert.AreEqual("seal", kind.Face, "scroll: the kinds are seals");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.OnPaper), "on the roller");
             row.Layout = "row";
             row.Alone = true;
             row.EdgeLook = "arc";
-            Assert.IsTrue(row.Chevron.Wearing(TsChevron.Inked) && row.Chevron.Wearing(TsChevron.Edged), "the alone row's arc: inked and edged");
+            Assert.IsFalse(row.Arc.Straight, "the arc edge: the line runs to the tips");
+            Assert.AreEqual(new[] { TsChevron.RowClose }, TsChevron.Wears.Where(row.Chevron.Wearing).ToArray(), "the arc edge: the same light ⌄, nothing bolder (dev 17 Dec)");
+            Assert.AreEqual(TsChevron.Secondary, row.Chevron.Form, "the Secondary chevron (AT-75)");
             row.Head = true;
             Assert.AreEqual("round", kind.Face, "in a panel's head: round discs");
-            Assert.IsFalse(kind.ClassListContains("ts-ibtn--face-tab"), "one face at a time");
+            Assert.AreEqual(1, kind.GetClasses().Count(c => c.StartsWith("ts-ibtn--face-")), "one face at a time");
+        }
+
+        [Test]
+        public void TheSubRowLine_RunsStraightBetweenTheCorners_OrTurnsDownThemByTheSweep()
+        {
+            var rule = SubRowEdgeRule.Of(400f, 20f, 3f, 0f, 1f);
+            Assert.AreEqual(21.5f, rule.X0, 0.001f, "rule: the round end starts where the corner ends");
+            Assert.AreEqual(400f - 21.5f, rule.X1, 0.001f);
+            Assert.AreEqual(1.5f, rule.Y, 0.001f, "on the top edge");
+            Assert.IsEmpty(rule.Right, "rule: no turn");
+
+            var arc = SubRowEdgeRule.Of(400f, 20f, 3f, 90f, 0f);
+            Assert.AreEqual(SubRowEdgeRule.StepsPerQuarter, arc.Right.Count, "90: a whole quarter down each corner");
+            Assert.AreEqual(-90f, arc.Right[0].From, 0.001f, "the right turn starts at the top");
+            Assert.AreEqual(0f, arc.Right.Last().To, 0.001f, "and ends at the side's tip");
+            Assert.AreEqual(-180f, arc.Left.Last().From, 0.001f, "the left turn mirrors it");
+            Assert.IsTrue(arc.Right.All(t => Mathf.Approximately(t.Alpha, 1f)), "fade 0: whole ink");
+            Assert.AreEqual(new Vector2(20f, 20f), arc.LeftCentre, "the turn follows the corner");
+
+            var half = SubRowEdgeRule.Of(400f, 20f, 3f, 45f, 1f);
+            Assert.AreEqual(SubRowEdgeRule.StepsPerQuarter / 2, half.Right.Count, "45: half a quarter");
+            Assert.AreEqual(-45f, half.Right.Last().To, 0.001f);
+            for (int i = 1; i < half.Right.Count; i++) Assert.Less(half.Right[i].Alpha, half.Right[i - 1].Alpha, "the ink fades along the turn");
+            Assert.Less(half.Right.Last().Alpha, 0.1f, "fade 1: nearly clear at the end");
+
+            Assert.IsFalse(SubRowEdgeRule.Of(0.5f, 20f, 3f, 90f, 1f).Drawn, "no width: no line");
+            Assert.IsFalse(SubRowEdgeRule.Of(400f, 20f, 0f, 90f, 1f).Drawn, "no line width: no line");
+            var square = SubRowEdgeRule.Of(400f, 0f, 3f, 90f, 1f);
+            Assert.IsTrue(square.Drawn && square.Right.Count == 0, "square corners: one straight line, no turn");
         }
 
         [Test]

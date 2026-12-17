@@ -1,4 +1,5 @@
-// The Sub-row's top line run to its tips, round the corners, fading along the arc.
+// The Sub-row's one top line (SubRowEdgeRule): straight between the corners on the rule edge, run to the tips, round the corners and
+// fade along the arc on an arc edge (AT-126, A16, AT-219). Its ink is the line's own token (--ts-subrow-line, OT-127, AT-217).
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -6,8 +7,9 @@ namespace TileStories.Services
 {
     public sealed class SubRowArc : VisualElement
     {
-        public const string ColourToken = "--ts-accent", WidthToken = "--ts-subrow-row-edge", FadeToken = "--ts-subrow-arc-fade";
-        public const int Steps = 12;
+        public const string ColourToken = "--ts-subrow-line", WidthToken = "--ts-subrow-row-edge", FadeToken = "--ts-subrow-arc-fade", SweepToken = "--ts-subrow-arc-sweep";
+
+        private bool _straight = true;
 
         public SubRowArc()
         {
@@ -18,41 +20,45 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(_ => MarkDirtyRepaint());
         }
 
+        public bool Straight { get => _straight; set { if (_straight == value) return; _straight = value; MarkDirtyRepaint(); } }
+
         public float Drawn { get; private set; }
+        public float Sweep { get; private set; }
+        public SubRowEdgeRule.Edge Shown { get; private set; }
 
         private void Paint(MeshGenerationContext mgc)
         {
             Drawn = 0f;
+            Sweep = 0f;
             var box = parent;
-            if (box == null || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(ColourToken, out var ink)) return;
-            float w = layout.width, h = layout.height;
-            if (float.IsNaN(w) || w < 1f || h < 1f) return;
-            // the look's line and fade (U-CL K9b, C2-3: no fallback of its own; a look without them draws no arc and logs it once)
+            if (box == null || !ThemeController.TryResolverFor(this, out var theme)) return;
+            if (!theme.TryColour(ColourToken, out var ink)) { theme.Missing(ColourToken); return; }
             if (!theme.TryPixels(WidthToken, out float line)) { theme.Missing(WidthToken); return; }
             if (!theme.TryNumber(FadeToken, out float fade)) { theme.Missing(FadeToken); return; }
-            if (line <= 0f) return;
-            fade = Mathf.Clamp01(fade);
-            float r = Mathf.Min(box.resolvedStyle.borderTopLeftRadius, Mathf.Min(w, h) / 2f) - line / 2f;
-            if (r <= 0f) return;
-            float y = line / 2f, x0 = line / 2f + r, x1 = w - line / 2f - r;
+            if (!theme.TryNumber(SweepToken, out float sweep)) { theme.Missing(SweepToken); return; }
+            if (float.IsNaN(layout.height) || layout.height < 1f) return;
+            float corner = Mathf.Min(box.resolvedStyle.borderTopLeftRadius, layout.height / 2f);
+            var edge = SubRowEdgeRule.Of(layout.width, corner, line, _straight ? 0f : sweep, fade);
+            if (!edge.Drawn) return;
             var p = mgc.painter2D;
             p.lineWidth = line;
             p.lineCap = LineCap.Round;
             p.strokeColor = ink;
             p.BeginPath();
-            p.MoveTo(new Vector2(x0, y));
-            p.LineTo(new Vector2(x1, y));
+            p.MoveTo(new Vector2(edge.X0, edge.Y));
+            p.LineTo(new Vector2(edge.X1, edge.Y));
             p.Stroke();
-            for (int i = 0; i < Steps; i++)
+            for (int i = 0; i < edge.Right.Count; i++)
             {
-                float a0 = 90f * i / Steps, a1 = 90f * (i + 1) / Steps;
                 var c = ink;
-                c.a *= Mathf.Lerp(1f, 1f - fade, (i + 0.5f) / Steps);
+                c.a *= edge.Right[i].Alpha;
                 p.strokeColor = c;
-                Corner(p, new Vector2(x1, y + r), r, -90f + a0, -90f + a1);
-                Corner(p, new Vector2(x0, y + r), r, -90f - a1, -90f - a0);
+                Corner(p, edge.RightCentre, edge.Radius, edge.Right[i].From, edge.Right[i].To);
+                Corner(p, edge.LeftCentre, edge.Radius, edge.Left[i].From, edge.Left[i].To);
             }
-            Drawn = x1 - x0;
+            Shown = edge;
+            Drawn = edge.X1 - edge.X0;
+            Sweep = edge.Right.Count > 0 ? edge.Right[edge.Right.Count - 1].To + 90f : 0f;
         }
 
         private static void Corner(Painter2D p, Vector2 centre, float r, float from, float to)

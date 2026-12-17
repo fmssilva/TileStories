@@ -457,6 +457,7 @@ namespace TileStories.DevTools
             "full" => ComponentGalleryHarness.Page.TplFull,
             "world" => ComponentGalleryHarness.Page.DemoWorld,
             "states" => ComponentGalleryHarness.Page.States,
+            "subrow" => ComponentGalleryHarness.Page.DemoSubRow,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

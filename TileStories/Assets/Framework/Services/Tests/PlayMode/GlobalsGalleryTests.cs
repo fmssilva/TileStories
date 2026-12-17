@@ -55,7 +55,6 @@ namespace TileStories.Tests
             Debug.Log("[U-AT3a] " + written);
         }
 
-        // U-AT3b: the part-2 globals in their gallery pages (segmented, chips, veils, show and scan frames, icons), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Part2Pages()
         {
@@ -66,7 +65,6 @@ namespace TileStories.Tests
             Debug.Log("[U-AT3b] " + written);
         }
 
-        // U-AT4: the pages that show the worst kit diffs (hand line, segmented, fields, glass, volume, top bar, contrast, type), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_KitDiffPages()
         {
@@ -77,7 +75,6 @@ namespace TileStories.Tests
             Debug.Log("[U-AT4] " + written);
         }
 
-        // U-CL K2: every page that shows a head (bars, globals, sheet, the four demo pages), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_HeadPages()
         {
@@ -88,7 +85,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K2] " + written);
         }
 
-        // U-CL K3a: every gallery page (the kit's text parts live on all of them), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_EveryPage()
         {
@@ -98,7 +94,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K3a] " + written);
         }
 
-        // U-CL K4: the pages on the screen frame (TsScreen, TsBackdrop, TsScroll, TsButtonStack), 4 looks x 4 formats; their neighbours on phone
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_FramePages()
         {
@@ -112,7 +107,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K4] " + written);
         }
 
-        // U-CL K4f: the Type options demo (Kit: no underline mark, AT-161) and the timeline lanes' date face (md-11, AT-162), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K4fPages()
         {
@@ -121,7 +115,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K4f] " + written);
         }
 
-        // U-CL K4: the App tab's Pages templates (Sheet, Full, List, Form, AR) on the page frame, 4 looks, phone and tablet
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_PageTemplates()
         {
@@ -131,7 +124,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K4 templates] " + written);
         }
 
-        // U-CL K5: every page that shows a progress line, dots, a status dot or a word pill, phone, 4 looks (before / after sheets)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K5Pages()
         {
@@ -142,7 +134,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K5] " + written);
         }
 
-        // U-CL K7: every page that shows a media part (tile, compare, frame, thumbs, transport, time bar, stops, empty state), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K7Pages()
         {
@@ -155,7 +146,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K7] " + written);
         }
 
-        // U-CL K8: every page that shows an icon, the time bar or an illustration (icons, marks, bars, talk, lists, camera off, Explore), phone, 4 looks
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K8Pages()
         {
@@ -167,9 +157,6 @@ namespace TileStories.Tests
             Debug.Log("[U-CL K8] " + written);
         }
 
-        // U-CL K9a: the kit's tokens and look values, resolved on probes of each part, in the 4 looks, compact density and the tablet
-        // format, written as JSON (TestEvidence/U-CL/K9a/<tag>.json): the before / after proof that moving them into the theme kept
-        // every value (the token boards)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K9aTokenValues()
         {
@@ -189,12 +176,10 @@ namespace TileStories.Tests
                 ThemeController.ApplyLook(col, c.style, c.mode);
                 foreach (string x in c.extra) col.AddToClassList(x);
                 root.Add(col);
-                // - the root itself: the theme's and the kit's tokens on .ts-app (an element's customStyle holds its own, not its root's)
                 probes.Add((c.name, "(root)", col));
                 foreach (string probe in K9aTokens.Probes)
                 {
                     VisualElement parent = col, el = null;
-                    // - "a b > c": nested probes, outermost first ("|" separates the levels; "." joins classes)
                     foreach (string level in probe.Split('|'))
                     {
                         el = new VisualElement();
@@ -202,7 +187,6 @@ namespace TileStories.Tests
                         parent.Add(el);
                         parent = el;
                     }
-                    // - a fixed box: a share (translate -6 %) reads as points
                     el.style.position = Position.Absolute;
                     el.style.width = 100f;
                     el.style.height = 50f;
@@ -238,10 +222,6 @@ namespace TileStories.Tests
             root.Clear();
         }
 
-        // U-CL K9a (AT-190): the nav bar words' halo, per look, two bands (over a picture | off it), each light | dark, three prints:
-        // halo_<look>_<before|after>.png a bar without the halo option (outside the card: no halo, after = before),
-        // halo_<look>_card.png the card's bar (Halo on), halo_<look>_cardref.png the HEAD card halo set inline on a bar without the option
-        // (0 1px 8px, outline 0.5px, --ts-text-halo): card = cardref -> TestEvidence/U-CL/K9a/
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K9aHalo()
         {
@@ -344,7 +324,6 @@ namespace TileStories.Tests
         }
     }
 
-    // U-CL K9a: the kit's tokens (old and new names) and the probes they are read on ("a.b|c" = c inside a.b)
     public static class K9aTokens
     {
         public static readonly string[] Names =
@@ -388,7 +367,7 @@ namespace TileStories.Tests
             "ts-recon.ts--pressed", "ts-pointer.ts--pressed", "ts-celebrate__stamp", "ts-status-dot.ts-status-dot--ok.ts-status-dot--beat",
             "ts-status-dot.ts-status-dot--look.ts-status-dot--beat", "ts-mat-frame", "ts-mat-tape", "ts-hill.ts-hill--back",
             "ts-backdrop__pic.ts-backdrop__pic--far", "ts-tiles__tile.ts-tiles__tile--odd", "ts-tiles__tile.ts-tiles__tile--even", "ts-illustration__ring.ts-illustration__ring--1",
-            "ts-illustration__ring.ts-illustration__ring--2", "ts-illustration__ring.ts-illustration__ring--3", "ts-illustration__flying", "ts-ibtn--face-tab|ts-ibtn__label",
+            "ts-illustration__ring.ts-illustration__ring--2", "ts-illustration__ring.ts-illustration__ring--3", "ts-illustration__flying", "ts-ibtn--face-round|ts-ibtn__label",
             "ts-navbar.ts-navbar--over-hero.ts-navbar--fill-clear|ts-navbar__label", "ts-media__fill",
         };
     }

@@ -9,18 +9,6 @@ namespace TileStories.Services
     // The Sub-row: a row of buttons whose open one shows its second row under it.
     // The App tab's Sub-row (1.2.4; OT-44..51, OT-57, OT-64, OT-66, OT-71, OT-76, OT-77): its own row of pills, or Alone (OT-49): only the
     // second row, for a client that draws its own buttons (On tap) and puts Tab under its open one. Kinds (AddKind) are the compact size:
-    // icon over word, one line (OT-57/64). Layout: Row (the raised glass level, rounded corners, its long line on top; OT-71/77) or
-    // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it on the Sub-row's own line (OT-104:
-    // Row: the end of its long line, which stops short of it; Scroll: the top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
-    // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js), only at the
-    // container's edge when there is no room (OT-117), the kind it cuts fading itself (OT-113); the kinds close together (OT-117).
-    // U-MD2b (MD-148, 166, 167, 185, 336, 392, 483): the well's look (raised, sunk, glow) and the period keys' look (raised,
-    // glow_underline, outline: 2 pt gaps, 22 pt dots, the chosen in accent and ~30 pt (MD-680), the moment in CTA gold), app picks or per
-    // row; every dot sits in a cell the chosen's size, so the dates keep one line and the track runs through the dots' centres; the inner
-    // line (four round corners, its up a Secondary TsChevron on the tab glass, centred on its accent top line; its stops = AddInnerDot, on
-    // their own track; while it shows, the chosen moment's date wears a small up mark, md-22). The well is the When block
-    // (keys, dots, inner line; MD-148/166); the inner title in caps (md-22). Head (md-22, MD-481): the open filters' panel head, no long line nor chevron, its kinds round
-    // discs over their words, the chosen ringed in accent with its check (ChosenKind), a CTA kind lit gold.
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -57,20 +45,15 @@ namespace TileStories.Services
         private string _lines = "", _layout = "row";
         private bool _alone, _shown;
         private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
-        // The mist's width (pt: --ts-space-6, the Lab's)
         public static float MistW => KitTheme.Number("--ts-subrow-mist");
-        // The mist's most opaque, at the row's very edge (OT-105: soft, never a solid band)
         public static float MistPeak => KitTheme.Number("--ts-subrow-mist-peak");
-        // A cut kind's opacity as its last sliver leaves (OT-113)
         public static float CutFloor => KitTheme.Number("--ts-subrow-cut-floor");
 
-        // The mist at the row's far edge while kinds wait past it (OT-47)
         public VisualElement Mist { get; }
         public bool Over => ClassListContains(Block + "--over");
         public bool AtEnd => ClassListContains(Block + "--end");
 
         public event Action<int> OpenChanged;
-        // The chevron pressed (Alone: the client closes its open button)
         public event Action Closed;
 
         public SubRowView()
@@ -87,7 +70,6 @@ namespace TileStories.Services
             Arc = new SubRowArc();
             _row.Add(Arc);
             TsParts.Volume(_row);
-            // - one line that never wraps: past the row's width it slides (OT-47)
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
             Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
@@ -137,7 +119,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); ShowKinds(); } }
 
-        // Only the second row: the client's own buttons open it (Shown)
         [UxmlAttribute] public bool Alone { get => _alone; set { _alone = value; Show(); } }
         public bool Shown { get => _alone ? _shown : _open >= 0; set { _shown = value; Show(); } }
 
@@ -203,7 +184,6 @@ namespace TileStories.Services
             return body;
         }
 
-        // A stop on an inner line's body (the moment's zoom stops): the period dots' look, on the body's own track (added with the first)
         public Button AddInnerDot(VisualElement body, string words, bool on, Action clicked = null)
         {
             if (body.childCount == 0) body.Add(Track());
@@ -241,8 +221,6 @@ namespace TileStories.Services
             return track;
         }
 
-        // The era keys' layout (MD-120/134, 1.2.12 Periods look): Header = each key over its own points, its share of the row (SpanKey;
-        // md-22), Tabs = the eras as plain tabs with a line between them; KeyLayout "" = the keys centred (the App tab's Sub-row)
         public static readonly string[] KeyLayouts = { "header", "tabs" };
 
         public void UseKeyLayout(string layout)
@@ -276,7 +254,6 @@ namespace TileStories.Services
             return button;
         }
 
-        // A kind in the second row, the compact size: its icon over its word (one line; 32 pt seen, 44 pt to the touch)
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
             var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words, Form = ButtonStateRule.FormChecked };
@@ -301,7 +278,6 @@ namespace TileStories.Services
             OpenChanged?.Invoke(_open);
         }
 
-        // Over: the kinds pass the slide's width (the mist shows, the row keeps room past the last); End: scrolled to the last (it goes)
         private void Measure()
         {
             float view = Slide.contentViewport.layout.width, all = _subs.layout.width;
@@ -310,7 +286,6 @@ namespace TileStories.Services
             bool end = over && Slide.scrollOffset.x + view >= all - 1f;
             EnableInClassList(Block + "--over", over);
             EnableInClassList(Block + "--end", end);
-            // - OT-113: the kind the container's edge cuts fades by how much of it is cut (the fade on the button itself); the rest whole
             float edge = Slide.scrollOffset.x + view;
             foreach (var k in _kinds)
             {
@@ -319,14 +294,11 @@ namespace TileStories.Services
                 k.style.opacity = seen >= 1f ? 1f : Mathf.Lerp(CutFloor, 1f, seen * seen);
             }
             if (!over) return;
-            // - its colour the ground it stands on (the first opaque background up from the row)
             Color ground = default;
             for (var e = (VisualElement)_row; e != null && ground.a < 0.5f; e = e.parent) ground = e.resolvedStyle.backgroundColor;
-            // - none found: the look's surface
             if (ground.a < 0.5f && ThemeController.TryResolverFor(this, out var theme)) theme.TryColour("--ts-surface", out ground);
             var clear = ground;
             clear.a = 0f;
-            // - a soft mist (OT-105): it never turns solid, so the kind leaving under it still shows, in the dark too
             var soft = ground;
             soft.a = Mathf.Min(ground.a, MistPeak);
             _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW, soft) }, true);
@@ -343,19 +315,16 @@ namespace TileStories.Services
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
             TsParts.Option(this, Block, EdgeOption, EdgeLooks, ShownEdgeLook);
+            if (Arc != null) Arc.Straight = ShownEdgeLook == EdgeLooks[0];
             ShowFaces();
         }
 
-        // The kit faces its buttons wear for the layout, the head and the edge (U-CL K6: Buttons.uss paints them, never this sheet):
-        // the kinds a tab, a seal on the scroll, a round disc in the head; the ⌄ soft, inked and edged on an arc, cream on the roller
         private void ShowFaces()
         {
             if (Chevron == null) return;
-            bool scroll = _layout == "scroll", arc = ShownEdgeLook != EdgeLooks[0];
-            string face = Head ? "round" : scroll ? "seal" : "tab";
+            bool scroll = _layout == "scroll";
+            string face = scroll ? "seal" : "round";
             foreach (var kind in _kinds) kind.Face = face;
-            Chevron.Wear(TsChevron.Inked, arc);
-            Chevron.Wear(TsChevron.Edged, arc && _alone && !scroll);
             Chevron.Wear(TsChevron.OnPaper, scroll);
         }
 
@@ -372,7 +341,6 @@ namespace TileStories.Services
             }
         }
 
-        // A stop on (chosen): its words bold in the accent
         private static void On(VisualElement stop, bool on)
         {
             stop.EnableInClassList(Block + "__stop--on", on);
@@ -382,7 +350,6 @@ namespace TileStories.Services
             if (words != null) words.Weight = on ? "bold" : "role";
         }
 
-        // The kinds: the chosen one strong; in the Head, their words a caption, bold only when checked
         private void ShowKinds()
         {
             ShowFaces();

@@ -2204,6 +2204,12 @@ MonoBehaviour:
       state: 0
       note: 'AT-126 the Sub-row arc line''s fade along its corner arc (1: to clear);
         U-AT5 study A16'
+    - name: --ts-subrow-arc-sweep
+      value: 90
+      role: 
+      state: 0
+      note: 'U-CL C8 (A16, AT-219): how far the Sub-row''s top line turns down each
+        corner on an arc edge, in degrees (90: to the side''s tip)'
     - name: --ts-navbar-height-compact
       value: 52
       role: 
@@ -5141,6 +5147,12 @@ MonoBehaviour:
         state: 3
         note: 'U-CL C4 (AT-123/211): the title plate over a picture; Premium reads
           the stage glass it wore until C4 (pixel-equal), Playful sets its own'
+      - name: --ts-subrow-line
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-accent
+        state: 0
+        note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
+          own ink; the accent until the dark looks'' non-gold pick (C5)'
       lengths:
       - name: --ts-rim-band
         value:
@@ -6777,6 +6789,12 @@ MonoBehaviour:
         state: 3
         note: 'U-CL C4 (AT-123/211): the title plate over a picture; Premium reads
           the stage glass it wore until C4 (pixel-equal), Playful sets its own'
+      - name: --ts-subrow-line
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-accent
+        state: 0
+        note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
+          own ink; the accent until the dark looks'' non-gold pick (C5)'
       lengths:
       - name: --ts-rim-band
         value:
@@ -12624,8 +12642,8 @@ MonoBehaviour:
           value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.82}
           role: 
           state: 3
-          note: 'AT-211/213 (U-CL C4): the title plate over the picture, firmer
-            than the clear glass (~82 %)'
+          note: 'AT-211/213 (U-CL C4): the title plate over the picture, firmer than
+            the clear glass (~82 %)'
         - name: --ts-topbar-over-media
           value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
           role: 

@@ -124,6 +124,31 @@ namespace TileStories.DevTools
             return stage;
         }
 
+        public static VisualElement SubRowPage(Texture2D backdrop, ComponentGalleryStudy.State study = null)
+        {
+            var (stage, screen) = Stage(backdrop, "demo-subrow-page", study);
+            screen.PageHead.Add(TopBar("The Ribeira Palace", false, true, study));
+            var body = Content(screen);
+            var picture = new TsMediaFrame(backdrop) { name = "demo-subrow-picture" };
+            picture.AddToClassList(Block + "__picture");
+            body.Add(picture);
+            var when = new SubRowView { Alone = true, Shown = true, EdgeLook = Opt(study, "subrow", "rule"), name = "demo-when-subrow" };
+            foreach (string year in new[] { "1128", "1700", "1755", "Today" }) when.AddPeriodDot(year);
+            when.ChosenDot = 2;
+            when.MomentDot = 2;
+            var inner = when.AddInner("1 NOVEMBER 1755" + Dot + "4");
+            foreach (var (hour, on) in new[] { ("9:40", true), ("10:00", false), ("11:00", false) }) when.AddInnerDot(inner, hour, on);
+            body.Add(when);
+            body.Add(El(Block + "__grow"));
+            var kinds = new SubRowView { Alone = true, Shown = true, EdgeLook = Opt(study, "subrow", "rule"), name = "demo-media-subrow" };
+            foreach (var (words, icon) in new[] { ("Gallery", "image"), ("Then & now", "compare"), ("3D", "model3d"), ("360°", "compass") })
+                kinds.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
+            kinds.ChosenKind = 0;
+            screen.PageFoot.Add(El(Block + "__subrow", kinds));
+            screen.PageFoot.Add(NavBar(2, -1, study));
+            return stage;
+        }
+
         public static VisualElement World(Texture2D backdrop, ComponentGalleryStudy.State study = null)
         {
             var (stage, screen) = Stage(backdrop, "demo-world", study);

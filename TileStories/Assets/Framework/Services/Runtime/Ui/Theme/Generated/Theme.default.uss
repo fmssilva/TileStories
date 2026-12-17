@@ -573,6 +573,9 @@
     --ts-demo-edge: 1.3;
     /* AT-126 the Sub-row arc line's fade along its corner arc (1: to clear); U-AT5 study A16 */
     --ts-subrow-arc-fade: 1;
+    /* U-CL C8 (A16, AT-219): how far the Sub-row's top line turns down each corner on an arc edge, in degrees (90: to the
+       side's tip) */
+    --ts-subrow-arc-sweep: 90;
     /* U-CL K9a (AT-186): the compact nav bar's height (TsNavBar); was NavTokens.uss' own */
     --ts-navbar-height-compact: 52;
     /* U-CL K9a (AT-186): the floating bar's side inset; was NavTokens.uss' own */
@@ -1361,6 +1364,9 @@
     /* U-CL C4 (AT-123/211): the title plate over a picture; Premium reads the stage glass it wore until C4 (pixel-equal),
        Playful sets its own */
     --ts-glass-plate: var(--ts-glass-stage);
+    /* U-CL C8 (AT-219, OT-127, AT-217): the Sub-row's one top line, its own ink; the accent until the dark looks' non-gold
+       pick (C5) */
+    --ts-subrow-line: var(--ts-accent);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -1688,6 +1694,7 @@
     --ts-demo-ripple-edge: 0.6;
     --ts-demo-edge: 1.3;
     --ts-subrow-arc-fade: 1;
+    --ts-subrow-arc-sweep: 90;
     --ts-navbar-height-compact: 52;
     --ts-navbar-inset: 16;
     --ts-navbar-float-gap: 20;
@@ -2167,6 +2174,7 @@
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
     --ts-glass-plate: var(--ts-glass-stage);
+    --ts-subrow-line: var(--ts-accent);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 2px;
     --ts-rim-sweep-arc: 40;

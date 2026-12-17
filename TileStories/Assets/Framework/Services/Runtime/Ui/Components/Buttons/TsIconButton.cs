@@ -7,20 +7,15 @@ namespace TileStories.Services
     // The Icon button: a glass, solid or main disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
     // The Icon button (the Lab's components/buttons.js "iconButton"): a disc in a 48 pt target, glass or solid, S 36 / M 44 / L 52, the
     // main action's accent disc, plain (the glyph with no disc ground), over a picture; an optional label under it; an animated glyph
-    // (TsAnimatedIcon) in place of the still one. Buttons.uss draws it on the theme's tokens.
     [UxmlElement]
     public partial class TsIconButton : TsPressable
     {
         public const string Block = "ts-ibtn";
         public static readonly string[] Kinds = { "glass", "solid", "main", "plain" };
         public static readonly string[] Sizes = { "s", "m", "l" };
-        // Where it stands: chrome (anywhere), in a field (the field's tool), in a head (a bar's slot: the Top bar's and the card's ‹ ✕ ⌄)
         public static readonly string[] Contexts = { "chrome", "field", "head" };
         public const string InHead = "head";
-        // Its face when a kit part wears it (U-CL K6; "" = its kind's): tab = a Sub-row kind (the compact tab, icon over word), seal = a
-        // kind on the scroll (the round seal disc), round = a kind in a panel's head (the chrome disc, the chosen ringed), balloon = the
-        // disc wearing the Full balloon's pear (FullBalloonView). Buttons.uss paints each.
-        public static readonly string[] Faces = { "tab", "seal", "round", "balloon" };
+        public static readonly string[] Faces = { "seal", "round", "balloon" };
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private TsIcon _icon = new();
@@ -50,9 +45,6 @@ namespace TileStories.Services
             RegisterCallback<GeometryChangedEvent>(_ => FitHit());
         }
 
-        // The least finger target in this element's own px (44 pt by default, AT-54; 0 = its layout): a client drawn smaller than it is laid out (a world-space
-        // float scaled under 1, On tap) asks for 44 pt / its scale; a clear hit strip round the drawing, unchanged (as TsChip's; a parent
-        // that clips its children clips the strip)
         public float HitFloor { get => _hitFloor; set { _hitFloor = Mathf.Max(0f, value); FitHit(); } }
         public Vector2 Slop => _slop;
         private readonly VisualElement _hit = new() { name = "hit" };
@@ -84,7 +76,6 @@ namespace TileStories.Services
         private string _face = "";
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
-        // The words under the disc ("" for none)
         [UxmlAttribute]
         public string Label
         {
@@ -97,7 +88,6 @@ namespace TileStories.Services
             }
         }
 
-        // The words' role and their weight at rest (small, bold); a checked button's words are bold
         public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
         public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }
 
@@ -108,7 +98,6 @@ namespace TileStories.Services
             _label.Weight = Checked ? "bold" : _labelWeight;
         }
 
-        // The glyph on the disc (a client that fills it: the recorder's pause and play)
         public TsIcon Glyph => _icon;
         public TsAnimatedIcon Animated => _icon as TsAnimatedIcon;
 
@@ -123,13 +112,10 @@ namespace TileStories.Services
         public string Status { get => _dot.Status; set { _status = value ?? ""; ShowState(); } }
         public TsStatusDot Dot => _dot;
 
-        // Open (a panel it opened is up: the AR pop, a Sub-row) is the Strong state
         public bool Open { get => Strong; set => Strong = value; }
         private string _status = "";
 
-        // A field's tool that is on (the search box's Filters): the field's own look (Fields.uss), not the App tab's Selected
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
-        // The lit gold's shape round the face: a disc, or the balloon's pear when the face wears it (a Full balloon, OT-112/116)
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
         private string _haloShape = TsHalo.Disc;
         protected override void ShowState()

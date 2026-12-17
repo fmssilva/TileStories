@@ -7,8 +7,6 @@ namespace TileStories.Services
     // The Chevron: Primary opens a panel or page, Secondary a row, Alert points the way.
     // The App tab's Chevron family (1.2.4, MD-483), defined once: Primary = the glass disc (S 36 in the 48 pt target) with its edge,
     // raised (open or close a panel or a page); Secondary = the disc's face at 40 %, no edge, no shadow (open a row, the filters;
-    // MD-336/392); Alert = the CTA's gold ring and a glow that breathes every 1.6 s (the way to a container in the world), still under
-    // reduced motion. Up, down, left or right.
     [UxmlElement]
     public partial class TsChevron : VisualElement
     {
@@ -40,7 +38,6 @@ namespace TileStories.Services
             Disc = Button.Q(className: TsIconButton.Block + "__disc");
             Direction = direction;
             Form = form;
-            // - the look: the part option KitOptions.Chevron (the root's, read again once attached)
             ShowLook();
             RegisterCallback<AttachToPanelEvent>(_ => ShowLook());
             RegisterCallback<CustomStyleResolvedEvent>(e =>
@@ -54,8 +51,6 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => StopBreathing());
         }
 
-        // The chevron's bare glyph, no disc and no tap of its own (U-CL K6, KIT-36): a mark in a larger target or a line (a row's ›, a
-        // marker's badge, the lock's ⌃, a stop's ⌃, the pointer's arrow); its size and ink are its place's
         public static TsIcon Glyph(string direction)
         {
             var glyph = new TsIcon(GlyphKey(direction));
@@ -69,7 +64,6 @@ namespace TileStories.Services
         public VisualElement Disc { get; }
         public bool Breathing => _breathing != null;
 
-        // Drawn inside a larger tap target (a row, a card): it takes no tap or focus of its own
         public bool Passive
         {
             get => pickingMode == PickingMode.Ignore;
@@ -80,11 +74,8 @@ namespace TileStories.Services
             }
         }
 
-        // Where a kit part wears it (U-CL K6; any together, Buttons.uss paints each): row-close = a Sub-row's ⌄ (the small soft disc, the
-        // second ink), inked = on an arc edge (the ink and the bold stroke), edged = on the alone row's arc (its edge line), on-paper =
-        // on the scroll's roller (the cream ink), on-tab = on the inner panel's tab (the tab glass, whole)
-        public const string RowClose = "row-close", Inked = "inked", Edged = "edged", OnPaper = "on-paper", OnTab = "on-tab";
-        public static readonly string[] Wears = { RowClose, Inked, Edged, OnPaper, OnTab };
+        public const string RowClose = "row-close", OnPaper = "on-paper", OnTab = "on-tab";
+        public static readonly string[] Wears = { RowClose, OnPaper, OnTab };
         public void Wear(string wear, bool on) { if (Array.IndexOf(Wears, wear) >= 0) EnableInClassList(Block + "--" + wear, on); }
         public bool Wearing(string wear) => ClassListContains(Block + "--" + wear);
 

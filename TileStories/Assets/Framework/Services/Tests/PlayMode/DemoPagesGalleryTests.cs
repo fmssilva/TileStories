@@ -50,6 +50,7 @@ namespace TileStories.Tests
             (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-action-onWall", "demo-item-text", "demo-item-chevron", "demo-item-row", "demo-itembar" }, "demo-itembar"),
             (ComponentGalleryHarness.Page.DemoGuide, new[] { "demo-guide-panel", "demo-chips", "demo-navbar" }, "demo-navbar"),
             (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub", "demo-slider", "demo-subrow" }, "demo-subrow"),
+            (ComponentGalleryHarness.Page.DemoSubRow, new[] { "demo-when-subrow", "demo-media-subrow", "demo-navbar" }, "demo-media-subrow"),
         };
 
         [UnityTest]
@@ -155,6 +156,62 @@ namespace TileStories.Tests
             foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
                 System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
             Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
+        [UnityTest]
+        public IEnumerator SubRowPage_TheLightCloseSitsOnTheLine_ARealTapClosesTheRow()
+        {
+            var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            _harness.Study.Plain = false;
+            for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+            {
+                _harness.Show(ComponentGalleryHarness.Page.DemoSubRow, look);
+                for (int f = 0; f < 4; f++) yield return null;
+                string where = ComponentGalleryHarness.Looks[look].style + " " + ComponentGalleryHarness.Looks[look].mode;
+                var row = root.Q<SubRowView>("demo-media-subrow");
+                Assert.IsNotNull(row, where + ": precondition: the Media kinds' Sub-row");
+                Assert.AreEqual(DisplayStyle.Flex, row.SecondRow.resolvedStyle.display, where + ": precondition: the row shows");
+                Assert.AreEqual(4, row.Kinds.Count, where + ": precondition: Gallery, Then & now, 3D, 360°");
+                Assert.IsTrue(row.Kinds.All(k => k.Face == "round"), where + ": the kinds are r11's round discs");
+                if (look < 2) Assert.Greater(row.Arc.Drawn, 0f, where + ": Premium draws its top line with the one line part");
+                float alpha = 0f;
+                Assert.IsTrue(ThemeController.TryResolverFor(row, out var theme) && theme.TryNumber("--ts-subrow-close-alpha", out alpha), where + ": precondition: the ⌄'s alpha token");
+                Assert.Greater(alpha, 0f, where + ": precondition: a visible ⌄");
+                var close = row.Chevron;
+                Assert.AreEqual(alpha, close.resolvedStyle.opacity, 0.01f, where + ": the ⌄ at the row's alpha, never opaque (DC-89)");
+                Assert.AreEqual(TsChevron.Secondary, close.Form, where + ": the Secondary chevron (AT-75)");
+                var disc = close.Q(className: TsIconButton.Block + "__disc");
+                Assert.IsNotNull(disc, where + ": precondition: its disc");
+                Assert.Greater(disc.resolvedStyle.borderTopWidth, 0f, where + ": the thin glass disc's hairline (d06)");
+                var c = disc.worldBound.center;
+                float top = row.SecondRow.worldBound.yMin, half = disc.worldBound.height / 2f;
+                Assert.Greater(half, 0f, where + ": precondition: the disc laid out");
+                Assert.Less(Mathf.Abs(c.y - top), 2f * half, where + ": the ⌄ sits on the line (DC-82)");
+                Assert.Greater(c.x, row.SecondRow.worldBound.xMin + 0.75f * row.SecondRow.worldBound.width, where + ": at the right (DC-94)");
+                bool closed = false;
+                row.Closed += () => closed = true;
+                yield return CardTestInput.Tap(row.panel, c);
+                yield return null;
+                Assert.IsTrue(closed, where + ": a real tap on the ⌄ closes the row");
+                Assert.IsFalse(row.Shown, where + ": closed");
+                Assert.AreEqual(DisplayStyle.None, row.SecondRow.resolvedStyle.display, where + ": closed: no row");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C8Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c8", "opt");
+            var plan = ComponentGalleryC8Study.Plan();
+            plan.AddRange(ComponentGalleryC8Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryC5Study.GroundOf(p))));
+            Assert.AreEqual(5 * 3, plan.Count, "precondition: f33 a-d + today on the Sub-row, gallery and settings pages");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C8] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
 
         [UnityTest, Explicit("prints")]
