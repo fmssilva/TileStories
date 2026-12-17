@@ -10,6 +10,12 @@ ENDED = b"[TestRun] ended"
 
 
 def deny(reason):
+    try:
+        import time
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_job_guard.log"), "a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S") + "\tdenied\t" + reason[:60] + "\n")
+    except OSError:
+        pass
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "deny",
