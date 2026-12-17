@@ -4,7 +4,8 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Premium's volume child: VolumeRule's layers of the theme's --ts-<kind>-volume and --ts-<kind>-drop shadows, painted past its parent's box.
+    // Premium's volume child: VolumeRule's layers of the theme's --ts-<kind>-volume and --ts-<kind>-drop shadows, painted past its parent's box;
+    // on attach it gives its parent one TsGlint, placed in front of the parent's hand line (or of itself) and behind the content.
     [UxmlElement]
     public partial class TsVolume : VisualElement
     {
@@ -26,12 +27,35 @@ namespace TileStories.Services
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
-            RegisterCallback<CustomStyleResolvedEvent>(e => { e.customStyle.TryGetValue(KindProperty, out string k); _kind = (k ?? "").Trim().Trim('"'); Refresh(); });
-            RegisterCallback<AttachToPanelEvent>(_ => { parent?.RegisterCallback<GeometryChangedEvent>(Moved); Refresh(); });
+            RegisterCallback<CustomStyleResolvedEvent>(e => { e.customStyle.TryGetValue(KindProperty, out string k); _kind = (k ?? "").Trim().Trim('"'); Refresh(); Glint()?.MarkDirtyRepaint(); });
+            RegisterCallback<AttachToPanelEvent>(_ => { parent?.RegisterCallback<GeometryChangedEvent>(Moved); GiveGlint(); Refresh(); });
             RegisterCallback<DetachFromPanelEvent>(_ => parent?.UnregisterCallback<GeometryChangedEvent>(Moved));
         }
 
         private void Moved(GeometryChangedEvent e) => MarkDirtyRepaint();
+
+        public TsGlint Glint()
+        {
+            if (parent == null) return null;
+            foreach (var child in parent.hierarchy.Children())
+                if (child is TsGlint g) return g;
+            return null;
+        }
+
+        private void GiveGlint()
+        {
+            if (parent == null) return;
+            var glint = Glint();
+            if (glint == null)
+            {
+                glint = new TsGlint { name = "glint" };
+                parent.hierarchy.Add(glint);
+            }
+            VisualElement behind = this;
+            foreach (var child in parent.hierarchy.Children())
+                if (child is TsRoughFrame) behind = child;
+            if (glint.parent == behind.parent && glint != behind) glint.PlaceInFront(behind);
+        }
 
         private void Refresh()
         {
@@ -51,7 +75,7 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Bottom}";
+        private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";
 
         private static List<ShadowLayer> Layers(ThemeResolver theme, string token) =>
             theme.TryShadow(token, out var shadow) ? ThemeShadowText.Layers(shadow) : new List<ShadowLayer>();

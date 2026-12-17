@@ -88,6 +88,10 @@ namespace TileStories.Editor.Tests
             var g = ThemeShadowText.Layers(ThemeShadowText.Parse(graded));
             Assert.AreEqual((2, true, false), (g.Count, g[0].Graded, g[1].Graded));
             Assert.AreEqual(0.3f, g[0].Bottom.a, 1e-4f);
+            const string three = "inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))";
+            Assert.AreEqual(three, ThemeShadowText.Write(ThemeShadowText.Parse(three)), "a mid stop comes back byte for byte");
+            var t = ThemeShadowText.Layers(ThemeShadowText.Parse(three));
+            Assert.AreEqual((1, 0.38f, 0.72f), (t.Count, t[0].MidAt, UnityEngine.Mathf.Round(t[0].Mid.a * 100f) / 100f));
             Assert.IsTrue(ThemeShadowText.IsStops("0.002 0.055, 0.998 0.835"));
             Assert.IsFalse(ThemeShadowText.IsStops("0 0 0 0 transparent"));
         }

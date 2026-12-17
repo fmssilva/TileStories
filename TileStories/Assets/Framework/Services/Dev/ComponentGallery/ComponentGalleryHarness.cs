@@ -15,7 +15,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoWorld, DemoSubRow, DemoCommands, DemoTimeline }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoWorld, DemoSubRow, DemoCommands, DemoTimeline, DemoV8 }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -75,7 +75,7 @@ namespace TileStories.DevTools
             Study.UseOptions(style);
             ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            var built = ComponentGalleryPages.Build(page, backdrop, Study);
+            var built = page == Page.DemoV8 ? ComponentGalleryV8Page.Build(backdrop) : ComponentGalleryPages.Build(page, backdrop, Study);
             col.Add(built);
             return col;
         }

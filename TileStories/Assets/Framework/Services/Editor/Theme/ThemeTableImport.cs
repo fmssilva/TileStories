@@ -304,6 +304,11 @@ namespace TileStories.Editor
         private const string C1Pen = "AT-210 (U-CL C1): Playful's pen and its numbers", C1Glass = "AT-211/213 (U-CL C1): Playful's glass by context";
         private const string C4B = "AT-224 (U-CL C4 p2): Premium panels B, each level read by its lit edge";
         private static readonly string[] C4Edge = { "--ts-glass-volume", "--ts-solid-volume", "--ts-app-glass-edge" };
+        private const string V8 = "AT-238/240 (U-CL VOL): the decided V8 glass, its rim, drop, faces and glints in the four looks";
+        private static readonly string[] V8Glass = { "--ts-glass-volume", "--ts-glass-drop", "--ts-solid-volume", "--ts-solid-drop", "--ts-control-volume", "--ts-control-drop",
+            "--ts-world-volume", "--ts-world-drop", "--ts-nested-volume", "--ts-nested-drop", "--ts-glass-panel", "--ts-glass-nested", "--ts-app-glass", "--ts-button-glass",
+            "--ts-glint", "--ts-glint-halo", "--ts-glint-stroke", "--ts-glint-buttons", "--ts-glint-halo-size", "--ts-glint-line", "--ts-glint-line-inset", "--ts-glint-line-y",
+            "--ts-glint-low-top", "--ts-glint-points", "--ts-glint-star", "--ts-glint-streak" };
         private static readonly string[] Pen = { "--ts-hand-amp", "--ts-hand-corner-thin", "--ts-hand-hi", "--ts-hand-ink-share", "--ts-hand-lo", "--ts-hand-seam", "--ts-hand-swell" };
 
         public static readonly (string place, string[] tokens, string reason)[] UnityAheadAt =
@@ -321,6 +326,12 @@ namespace TileStories.Editor
             ("style:glass/mode:dark", C4Edge, C4B),
             ("style:balloons/mode:light", new[] { "--ts-glass-drop" }, "AT-224 (U-CL C4 p2): Playful's glass panels wear a lit ring"),
             ("style:balloons/mode:dark", new[] { "--ts-glass-drop" }, "AT-224 (U-CL C4 p2): Playful's glass panels wear a lit ring"),
+            ("style:glass/mode:light", V8Glass, V8),
+            ("style:glass/mode:dark", V8Glass, V8),
+            ("style:balloons/mode:light", V8Glass, V8),
+            ("style:balloons/mode:dark", V8Glass, V8),
+            ("style:balloons/mode:light", new[] { "--ts-bg", "--ts-ink", "--ts-ink-2", "--ts-ink-3", "--ts-tonal" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
+            ("knob:accent/marigold/mode:light", new[] { "--ts-accent", "--ts-accent-text", "--ts-on-accent" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
         };
 
         public static bool AheadAt(string place, string token) => UnityAheadAt.Any(a => (a.place == place || (a.place.IndexOf('/') < 0 && place.EndsWith("/" + a.place)))

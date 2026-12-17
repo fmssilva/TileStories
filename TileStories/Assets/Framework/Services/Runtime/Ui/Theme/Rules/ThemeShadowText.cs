@@ -1,5 +1,5 @@
 // The Lab's shadow and fade-stop text <-> the theme's typed values (U-CL K9b, D-26): "inset 0 1px 0 rgba(255,255,255,.9), 0 3px 6px #000" into layers and back
-// byte for byte; Layers gives the ones Unity draws (a literal or graded "linear-gradient(top, bottom)" colour, seen, two lengths at least).
+// byte for byte; Layers gives the ones Unity draws (a literal or graded "linear-gradient(top, [mid N%,] bottom)" colour, seen, two lengths at least).
 // Stop lists ("0.002 0.055, 0.143 0.149") are a fade's (share, alpha) pairs, not shadows.
 using System.Collections.Generic;
 using System.Globalization;
@@ -69,10 +69,10 @@ namespace TileStories.Services
             {
                 if (l.lengths < 2 || !string.IsNullOrEmpty(l.spreadRole)) continue;
                 string text = l.colourText ?? "";
-                bool graded = VolumeRule.TryGradient(text, out var top, out var bottom);
+                bool graded = VolumeRule.TryGradient(text, out var top, out var mid, out float midAt, out var bottom);
                 if (!graded && !VolumeRule.TryColour(text, out _)) continue;
                 if (!(l.colour.a > 0f) && !(graded && bottom.a > 0f)) continue;
-                drawn.Add(new ShadowLayer { Inset = l.inset, X = l.x, Y = l.y, Blur = l.blur, Spread = l.spread, Colour = graded ? top : l.colour, Bottom = bottom, Graded = graded });
+                drawn.Add(new ShadowLayer { Inset = l.inset, X = l.x, Y = l.y, Blur = l.blur, Spread = l.spread, Colour = graded ? top : l.colour, Mid = mid, MidAt = midAt, Bottom = bottom, Graded = graded });
             }
             return drawn;
         }

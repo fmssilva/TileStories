@@ -99,6 +99,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AGradedContourWithAMidStop_PassesThroughItsMidColourAtItsShare()
+        {
+            var rim = VolumeRule.Parse("inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))");
+            Assert.AreEqual(1, rim.Count, "a three-stop colour is one drawn layer");
+            Assert.AreEqual(0.38f, rim[0].MidAt, 1e-4f);
+            Assert.AreEqual(0.72f, VolumeRule.At(rim[0], Face, 38f).a, 0.01f, "the mid colour at 38 % of the height");
+            Assert.AreEqual(1f, VolumeRule.At(rim[0], Face, 38f).r, 0.01f, "still white there");
+            var foot = VolumeRule.At(rim[0], Face, 100f);
+            Assert.AreEqual(20f / 255f, foot.r, 0.01f, "the dark thread colour at the foot");
+            Assert.AreEqual(0.40f, foot.a, 0.01f);
+            Assert.AreEqual(0.86f, VolumeRule.At(rim[0], Face, 19f).a, 0.01f, "half way to the mid stop, half way between");
+            Assert.IsFalse(VolumeRule.TryGradient("linear-gradient(#FFF, #FFF 120%, #000)", out _, out _, out _, out _), "a mid share outside the face is not a gradient");
+        }
+
+        [Test]
         public void ARoundedFace_NarrowsAtItsCorners()
         {
             Assert.IsTrue(Face.Span(0.5f, out float a0, out float a1));

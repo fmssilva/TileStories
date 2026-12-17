@@ -1,0 +1,114 @@
+glass	light	--ts-glass-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+glass	light	--ts-glass-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+balloons	light	--ts-glass-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+balloons	light	--ts-glass-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+glass	dark	--ts-glass-volume	inset 0 2px 0 rgba(255,255,255,.85), inset 0 0 0 1.5px rgba(255,255,255,.24)
+glass	dark	--ts-glass-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65)
+balloons	dark	--ts-glass-volume	inset 0 2px 0 rgba(214,226,255,.85)
+balloons	dark	--ts-glass-drop	0 6px 12px -4px rgba(0,0,0,.5)
+glass	light	--ts-solid-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+glass	light	--ts-solid-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+balloons	light	--ts-solid-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+balloons	light	--ts-solid-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+glass	dark	--ts-solid-volume	inset 0 2px 0 rgba(255,255,255,.5), inset 0 0 0 1.5px rgba(255,255,255,.13)
+glass	dark	--ts-solid-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65)
+balloons	dark	--ts-solid-volume	inset 0 2px 0 rgba(214,226,255,.85)
+balloons	dark	--ts-solid-drop	0 6px 12px -4px rgba(0,0,0,.5)
+glass	light	--ts-control-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+glass	light	--ts-control-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+balloons	light	--ts-control-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+balloons	light	--ts-control-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+glass	dark	--ts-control-volume	inset 0 2px 0 rgba(255,255,255,.85), inset 0 0 0 1.5px rgba(255,255,255,.24)
+glass	dark	--ts-control-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65)
+balloons	dark	--ts-control-volume	inset 0 2px 0 rgba(214,226,255,.85)
+balloons	dark	--ts-control-drop	0 6px 12px -4px rgba(0,0,0,.5)
+glass	light	--ts-world-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+glass	light	--ts-world-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14), 0 0 10px 2px rgba(255,255,255,.75)
+glass	dark	--ts-world-volume	inset 0 2px 0 rgba(255,255,255,.85), inset 0 0 0 1.5px rgba(255,255,255,.24)
+glass	dark	--ts-world-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65), 0 0 10px 2px rgba(255,248,236,.28)
+balloons	light	--ts-world-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+balloons	light	--ts-world-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14), 0 0 10px 2px rgba(255,248,236,.9)
+balloons	dark	--ts-world-volume	inset 0 2px 0 rgba(214,226,255,.85)
+balloons	dark	--ts-world-drop	0 6px 12px -4px rgba(0,0,0,.5), 0 0 10px 2px rgba(255,248,236,.4)
+glass	light	--ts-nested-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+glass	light	--ts-nested-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 6px 12px -8px rgba(20,17,13,.30)
+balloons	light	--ts-nested-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+balloons	light	--ts-nested-drop	0 6px 12px -8px rgba(20,17,13,.30)
+glass	dark	--ts-nested-volume	inset 0 2px 0 rgba(255,255,255,.7), inset 0 0 0 1.5px rgba(255,255,255,.2)
+glass	dark	--ts-nested-drop	0 0 0 1px rgba(0,0,0,.5), 0 10px 20px -10px rgba(0,0,0,.6)
+balloons	dark	--ts-nested-volume	inset 0 2px 0 rgba(214,226,255,.85)
+balloons	dark	--ts-nested-drop	0 6px 12px -4px rgba(0,0,0,.5)
+glass	light	--ts-glass-panel	#FBFAF7@.645
+glass	light	--ts-app-glass	#FBFAF7@.535
+glass	light	--ts-button-glass	#FBFAF7@.785
+glass	light	--ts-glass-nested	#FAF8F4@.89
+glass	dark	--ts-glass-panel	#1A1B1E@.92
+glass	dark	--ts-app-glass	#1A1B1E@.88
+glass	dark	--ts-button-glass	#1E1F23@.805
+glass	dark	--ts-glass-nested	#0C0B0A@.915
+balloons	light	--ts-glass-panel	#FBFAF7@.645
+balloons	light	--ts-app-glass	#FBFAF7@.535
+balloons	light	--ts-button-glass	#FBFAF7@.785
+balloons	light	--ts-glass-nested	#FAF8F4@.89
+balloons	dark	--ts-glass-panel	#262E6B@.915
+balloons	dark	--ts-app-glass	#262E6B@.895
+balloons	dark	--ts-button-glass	#262E6B@.85
+balloons	dark	--ts-glass-nested	#182050@.885
+glass	light	--ts-app-glass-edge	#000000@0
+glass	dark	--ts-app-glass-edge	#000000@0
+glass	light	--ts-glint-line	1
+glass	light	--ts-glint-line-inset	0.07
+glass	light	--ts-glint-line-y	3.5
+glass	light	--ts-glint-points	0
+glass	light	--ts-glint-streak	3
+glass	light	--ts-glint-star	12
+glass	light	--ts-glint-halo-size	0.8
+glass	light	--ts-glint-buttons	0
+glass	light	--ts-glint-low-top	0
+glass	light	--ts-glint	#FFFFFF@1
+glass	light	--ts-glint-halo	#14110D@.30
+glass	light	--ts-glint-stroke	#000000@0
+glass	dark	--ts-glint-line	0
+glass	dark	--ts-glint-line-inset	0
+glass	dark	--ts-glint-line-y	0
+glass	dark	--ts-glint-points	0
+glass	dark	--ts-glint-streak	3
+glass	dark	--ts-glint-star	12
+glass	dark	--ts-glint-halo-size	0
+glass	dark	--ts-glint-buttons	0
+glass	dark	--ts-glint-low-top	0
+glass	dark	--ts-glint	#FFFFFF@1
+glass	dark	--ts-glint-halo	#000000@0
+glass	dark	--ts-glint-stroke	#000000@0
+balloons	light	--ts-glint-line	1
+balloons	light	--ts-glint-line-inset	0.14
+balloons	light	--ts-glint-line-y	3.5
+balloons	light	--ts-glint-points	1.7
+balloons	light	--ts-glint-streak	4
+balloons	light	--ts-glint-star	15
+balloons	light	--ts-glint-halo-size	1
+balloons	light	--ts-glint-buttons	1
+balloons	light	--ts-glint-low-top	1
+balloons	light	--ts-glint	#FFFFFF@1
+balloons	light	--ts-glint-halo	#1B1446@.55
+balloons	light	--ts-glint-stroke	#000000@0
+balloons	dark	--ts-glint-line	0
+balloons	dark	--ts-glint-line-inset	0
+balloons	dark	--ts-glint-line-y	0
+balloons	dark	--ts-glint-points	1.3
+balloons	dark	--ts-glint-streak	3
+balloons	dark	--ts-glint-star	12
+balloons	dark	--ts-glint-halo-size	2
+balloons	dark	--ts-glint-buttons	1
+balloons	dark	--ts-glint-low-top	0
+balloons	dark	--ts-glint	#E2ECFF@1
+balloons	dark	--ts-glint-halo	#E2ECFF@.6
+balloons	dark	--ts-glint-stroke	#D6E2FF@.85
+balloons	light	--ts-bg	#F4F0E8
+balloons	light	--ts-ink	#14110D
+balloons	light	--ts-ink-2	#3D362D
+balloons	light	--ts-ink-3	#4F473C
+balloons	light	--ts-tonal	#E9E3D8
+knob:accent/marigold	light	--ts-accent	#1E3A8A
+knob:accent/marigold	light	--ts-accent-text	#1E3A8A
+knob:accent/marigold	light	--ts-on-accent	#FFFFFF

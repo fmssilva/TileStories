@@ -1,0 +1,10 @@
+{"all": [
+ "!boxes 2-10: kit sizes, not glass (layout is Out in AT-240): kit disc m = 44 (mock 46/48), chevron 36 (mock 40), raised nested padding 12 (mock 16 -> 88 vs 96 high), icons 20 (mock 22-24), key row spaced by the kit's label widths",
+ "Unity face alpha = the AT-238 alpha seen through Unity's linear blending (V8 wall, mean error <= 6/255, rows 11-14); dark panels +.015 so the worst-pixel contrast keeps AT-238 (rows 15-16)",
+ "wall photo: same file, same 36% 46% / 1180 px placement; the |diff| shows 1-2 px resampling edges only"
+],
+"premium_light": ["glints 0 (AT-239 'nao quero isso'): no streak/star on the panel corner and no star on the discs, the top line only; the mock's faint streak/star is not built", "CTA 'On the wall': Premium light lit ring as the mock (accent ring)"],
+"premium_dark": ["glints 0 by AT-238 (Premium dark has no glint); top inner line 2px .85 + rim 1.5px .24 as the mock"],
+"playful_light": ["!CTA 'On the wall': Unity keeps today's burst strokes over the lit ring (CTA kind is Out in AT-240); the mock shows the ring only", "hand line: the kit's Playful hand line (navy) on every V8 kind as the mock; Unity's wobble is the kit's seed, the mock's is CSS"],
+"playful_dark": ["!CTA 'On the wall': Unity keeps today's burst strokes over the lit ring (CTA kind is Out in AT-240); the mock shows the ring only", "hand line: the kit's light hand line as the mock; strokes (corner) on panels and discs, not on buttons, as the mock"]
+}

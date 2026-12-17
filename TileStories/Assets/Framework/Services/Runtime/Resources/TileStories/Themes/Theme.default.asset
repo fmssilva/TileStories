@@ -7701,19 +7701,19 @@ MonoBehaviour:
       tokens:
         colours:
         - name: --ts-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-orange-400
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
           state: 0
           note: 'Accent: the heritage option of the accent knob (light cobalt, dark
             gold)'
         - name: --ts-accent-text
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-orange-750-b
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
           state: 0
           note: 
         - name: --ts-on-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-800
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
           state: 0
           note: 
         - name: --ts-accent-ring
@@ -10810,8 +10810,8 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-app-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.535}
+          role: 
           state: 3
           note: 
         - name: --ts-chrome-glass
@@ -10883,7 +10883,7 @@ MonoBehaviour:
           state: 3
           note: 'DC-100 a: the ask bar raised off the light lit panel, near white'
         - name: --ts-glass-panel
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.72}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.645}
           role: 
           state: 3
           note: ST-82 Premium light panels a touch see-through, shows a little less
@@ -10942,7 +10942,32 @@ MonoBehaviour:
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
         - name: --ts-app-glass-edge
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-button-glass
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.785}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-nested
+          value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.89}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-stroke
+          value: {r: 0, g: 0, b: 0, a: 0}
           role: 
           state: 0
           note: 
@@ -11047,6 +11072,51 @@ MonoBehaviour:
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
             was GlowRule''s C# table'
+        - name: --ts-glint-line
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-inset
+          value: 0.07
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-y
+          value: 3.5
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-points
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-streak
+          value: 3
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-star
+          value: 12
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo-size
+          value: 0.8
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-buttons
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-low-top
+          value: 0
+          role: 
+          state: 0
+          note: 
         durations: []
         easings: []
         fontStyles: []
@@ -11063,44 +11133,15 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 2
+              y: 0
               blur: 0
-              spread: 0
-              lengths: 3
+              spread: 2.5
+              lengths: 4
               spreadRole: 
               colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,1)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(255,255,255,.85)
-            - inset: 1
-              x: 0
-              y: 20
-              blur: 20
-              spread: -14
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.55}
-              colourRole: 
-              colourText: rgba(255,255,255,.55)
-            - inset: 1
-              x: 0
-              y: -14
-              blur: 18
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 3
           note: 
@@ -11111,32 +11152,32 @@ MonoBehaviour:
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 0.75
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
               colourRole: 
-              colourText: rgba(20,17,13,.36)
+              colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 3
-              blur: 6
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
-              colourRole: 
-              colourText: rgba(20,17,13,.22)
-            - inset: 0
-              x: 0
-              y: 22
-              blur: 40
-              spread: -12
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.52}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(20,17,13,.52)
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 3
           note: 
@@ -11145,24 +11186,15 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 2
+              y: 0
               blur: 0
-              spread: 0
-              lengths: 3
+              spread: 2.5
+              lengths: 4
               spreadRole: 
               colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,1)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(255,255,255,.85)
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 3
           note: 
@@ -11173,32 +11205,32 @@ MonoBehaviour:
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 0.75
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
               colourRole: 
-              colourText: rgba(20,17,13,.26)
+              colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 3
-              blur: 6
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.18}
-              colourRole: 
-              colourText: rgba(20,17,13,.18)
-            - inset: 0
-              x: 0
-              y: 22
-              blur: 40
-              spread: -12
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(20,17,13,.40)
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 3
           note: 
@@ -11271,44 +11303,15 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.9}
-              colourRole: 
-              colourText: rgba(255,255,255,.9)
-            - inset: 1
-              x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 2.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.45}
+              colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,.45)
-            - inset: 1
-              x: 0
-              y: 18
-              blur: 20
-              spread: -14
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.26}
-              colourRole: 
-              colourText: rgba(255,255,255,.26)
-            - inset: 1
-              x: 0
-              y: -16
-              blur: 20
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-              colourRole: 
-              colourText: rgba(20,17,13,.2)
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
@@ -11319,32 +11322,32 @@ MonoBehaviour:
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 0.75
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
               colourRole: 
-              colourText: rgba(20,17,13,.36)
+              colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 3
-              blur: 6
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
-              colourRole: 
-              colourText: rgba(20,17,13,.22)
-            - inset: 0
-              x: 0
-              y: 22
-              blur: 40
-              spread: -12
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.52}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(20,17,13,.52)
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
             - inset: 0
               x: 0
               y: 0
@@ -11365,32 +11368,32 @@ MonoBehaviour:
               x: 0
               y: 0
               blur: 0
-              spread: 0.5
+              spread: 0.75
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
               colourRole: 
-              colourText: rgba(20,17,13,.10)
+              colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 1
-              blur: 2
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-              colourRole: 
-              colourText: rgba(20,17,13,.20)
-            - inset: 0
-              x: 0
-              y: 3
-              blur: 6
-              spread: -2
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(20,17,13,.22)
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 0
           note: 'AT-223 (U-CL C5 p2): Premium light controls'' relief: a grey glow
@@ -11436,24 +11439,15 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1.5
+              y: 0
               blur: 0
-              spread: 0
-              lengths: 3
+              spread: 2.5
+              lengths: 4
               spreadRole: 
               colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,1)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
-              colourRole: 
-              colourText: rgba(20,17,13,.22)
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 0
           note: 
@@ -11462,24 +11456,41 @@ MonoBehaviour:
             layers:
             - inset: 0
               x: 0
-              y: 1
-              blur: 1
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
-              colourRole: 
-              colourText: rgba(20,17,13,.10)
-            - inset: 0
-              x: 0
-              y: 4
-              blur: 8
-              spread: -3
+              y: 0
+              blur: 0
+              spread: 0.75
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.24}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
               colourRole: 
-              colourText: rgba(20,17,13,.24)
+              colourText: rgba(20,17,13,.16)
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 0
           note: 
@@ -11499,8 +11510,8 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-app-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.88}
+          role: 
           state: 3
           note: 
         - name: --ts-chrome-glass
@@ -11595,7 +11606,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glass-panel
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.94}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.92}
           role: 
           state: 3
           note: U-GL1 Premium dark panels on the same logic as light
@@ -11674,7 +11685,32 @@ MonoBehaviour:
           state: 0
           note: 'AT-221: the amber between'
         - name: --ts-app-glass-edge
-          value: {r: 1, g: 1, b: 1, a: 0.24}
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-button-glass
+          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.805}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-nested
+          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.915}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-stroke
+          value: {r: 0, g: 0, b: 0, a: 0}
           role: 
           state: 0
           note: 
@@ -11779,6 +11815,51 @@ MonoBehaviour:
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
             was GlowRule''s C# table'
+        - name: --ts-glint-line
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-inset
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-y
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-points
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-streak
+          value: 3
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-star
+          value: 12
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo-size
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-buttons
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-low-top
+          value: 0
+          role: 
+          state: 0
+          note: 
         durations: []
         easings: []
         fontStyles: []
@@ -11800,9 +11881,9 @@ MonoBehaviour:
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
               colourRole: 
-              colourText: rgba(255,255,255,.9)
+              colourText: rgba(255,255,255,.85)
             - inset: 1
               x: 0
               y: 0
@@ -11810,29 +11891,9 @@ MonoBehaviour:
               spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.32}
+              colour: {r: 1, g: 1, b: 1, a: 0.24}
               colourRole: 
-              colourText: rgba(255,255,255,.32)
-            - inset: 1
-              x: 0
-              y: 18
-              blur: 18
-              spread: -14
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.14}
-              colourRole: 
-              colourText: rgba(255,255,255,.14)
-            - inset: 1
-              x: 0
-              y: -14
-              blur: 18
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.45}
-              colourRole: 
-              colourText: rgba(0,0,0,.45)
+              colourText: rgba(255,255,255,.24)
           role: 
           state: 3
           note: 
@@ -11851,24 +11912,14 @@ MonoBehaviour:
               colourText: rgba(0,0,0,.5)
             - inset: 0
               x: 0
-              y: 2
-              blur: 4
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.4}
-              colourRole: 
-              colourText: rgba(0,0,0,.4)
-            - inset: 0
-              x: 0
-              y: 14
-              blur: 30
-              spread: -8
+              y: 12
+              blur: 24
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
               colourRole: 
-              colourText: rgba(0,0,0,.6)
+              colourText: rgba(0,0,0,.65)
           role: 
           state: 3
           note: 
@@ -11882,9 +11933,9 @@ MonoBehaviour:
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.7}
+              colour: {r: 1, g: 1, b: 1, a: 0.5}
               colourRole: 
-              colourText: rgba(255,255,255,.7)
+              colourText: rgba(255,255,255,.5)
             - inset: 1
               x: 0
               y: 0
@@ -11892,9 +11943,9 @@ MonoBehaviour:
               spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colour: {r: 1, g: 1, b: 1, a: 0.13}
               colourRole: 
-              colourText: rgba(255,255,255,.26)
+              colourText: rgba(255,255,255,.13)
           role: 
           state: 3
           note: 
@@ -11944,29 +11995,19 @@ MonoBehaviour:
               spread: 1
               lengths: 4
               spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.45}
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
               colourRole: 
-              colourText: rgba(0,0,0,.45)
+              colourText: rgba(0,0,0,.5)
             - inset: 0
               x: 0
-              y: 2
-              blur: 4
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.4}
-              colourRole: 
-              colourText: rgba(0,0,0,.40)
-            - inset: 0
-              x: 0
-              y: 14
-              blur: 30
+              y: 12
+              blur: 24
               spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
               colourRole: 
-              colourText: rgba(0,0,0,.60)
+              colourText: rgba(0,0,0,.65)
           role: 
           state: 3
           note: 
@@ -12029,44 +12070,24 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 1}
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
               colourRole: 
-              colourText: rgba(255,255,255,1)
+              colourText: rgba(255,255,255,.85)
             - inset: 1
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.34}
+              colour: {r: 1, g: 1, b: 1, a: 0.24}
               colourRole: 
-              colourText: rgba(255,255,255,.34)
-            - inset: 1
-              x: 0
-              y: 18
-              blur: 20
-              spread: -14
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.26}
-              colourRole: 
-              colourText: rgba(255,255,255,.26)
-            - inset: 1
-              x: 0
-              y: -16
-              blur: 20
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.62}
-              colourRole: 
-              colourText: rgba(0,0,0,.62)
+              colourText: rgba(255,255,255,.24)
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
@@ -12085,24 +12106,14 @@ MonoBehaviour:
               colourText: rgba(0,0,0,.5)
             - inset: 0
               x: 0
-              y: 2
-              blur: 4
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.4}
-              colourRole: 
-              colourText: rgba(0,0,0,.4)
-            - inset: 0
-              x: 0
-              y: 14
-              blur: 30
-              spread: -8
+              y: 12
+              blur: 24
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
               colourRole: 
-              colourText: rgba(0,0,0,.6)
+              colourText: rgba(0,0,0,.65)
             - inset: 0
               x: 0
               y: 0
@@ -12121,24 +12132,102 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colour: {r: 1, g: 1, b: 1, a: 0.7}
               colourRole: 
-              colourText: rgba(255,255,255,.6)
+              colourText: rgba(255,255,255,.7)
             - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.2}
+              colourRole: 
+              colourText: rgba(255,255,255,.2)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.24}
+              colourRole: 
+              colourText: rgba(255,255,255,.24)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-drop
+          value:
+            layers:
+            - inset: 0
               x: 0
               y: 0
               blur: 0
               spread: 1
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.22}
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
               colourRole: 
-              colourText: rgba(255,255,255,.22)
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
           role: 
           state: 0
           note: 
@@ -12684,8 +12773,8 @@ MonoBehaviour:
             the project blends in LINEAR light: a white mark keeps 7:1 over a white
             sky only on a ground of luminance <= 0.10, measured on the render (PoiCardChromeMarksSceneTests)'
         - name: --ts-bg
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50
+          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 1}
+          role: 
           state: 0
           note: 'Surfaces (_3.3 P4.4b, measured: ThemeContrastTests)'
         - name: --ts-sheet-open
@@ -12702,18 +12791,18 @@ MonoBehaviour:
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-ink
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-800
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 1}
+          role: 
           state: 0
           note: 'Text: solid ink only (D1: no alpha on text), every role >= 7:1 on
             every surface it sits on'
         - name: --ts-ink-2
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-b
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 1}
+          role: 
           state: 0
           note: 
         - name: --ts-app-glass
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.7}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.535}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -12761,8 +12850,8 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-tonal
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-d
+          value: {r: 0.9137255, g: 0.8901961, b: 0.84705883, a: 1}
+          role: 
           state: 0
           note: 
         - name: --ts-outline
@@ -12994,7 +13083,7 @@ MonoBehaviour:
           note: 'AT-115 (U-AT4): Playful''s chip face with no hand line (AT-67),
             measured on at2_contour_rec (light #F2E9E1)'
         - name: --ts-ink-3
-          value: {r: 0.2901961, g: 0.27058825, b: 0.4392157, a: 1}
+          value: {r: 0.30980393, g: 0.2784314, b: 0.23529412, a: 1}
           role: 
           state: 3
           note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
@@ -13066,7 +13155,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         - name: --ts-glass-panel
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.7}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.645}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -13108,6 +13197,31 @@ MonoBehaviour:
             today; the ring stays --ts-wall-mark)'
         - name: --ts-nested-line
           value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.35}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-button-glass
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.785}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-nested
+          value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.89}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.55}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-stroke
+          value: {r: 0, g: 0, b: 0, a: 0}
           role: 
           state: 0
           note: 
@@ -13258,6 +13372,51 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-glint-line
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-inset
+          value: 0.14
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-y
+          value: 3.5
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-points
+          value: 1.7
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-streak
+          value: 4
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-star
+          value: 15
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo-size
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-buttons
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-low-top
+          value: 1
+          role: 
+          state: 0
+          note: 
         durations: []
         easings: []
         fontStyles: []
@@ -13282,13 +13441,44 @@ MonoBehaviour:
             veil (TsVolume kind topbar-glow on each head disc)'
         - name: --ts-world-volume
           value:
-            layers: []
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-world-drop
           value:
             layers:
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
             - inset: 0
               x: 0
               y: 0
@@ -13307,24 +13497,24 @@ MonoBehaviour:
             layers:
             - inset: 0
               x: 0
-              y: 0
-              blur: 0
-              spread: 2.5
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(255,255,255,.95)
+              colourText: rgba(20,17,13,.38)
             - inset: 0
               x: 0
-              y: 0
-              blur: 10
-              spread: 3
+              y: 2
+              blur: 4
+              spread: -1
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
               colourRole: 
-              colourText: rgba(255,255,255,.6)
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 0
           note: 
@@ -13333,14 +13523,134 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 3
+              y: 0
               blur: 0
-              spread: 0
-              lengths: 3
+              spread: 2.5
+              lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,.85)
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-solid-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-solid-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
           role: 
           state: 0
           note: 
@@ -13395,7 +13705,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-app-glass
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.895}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -13793,7 +14103,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         - name: --ts-glass-panel
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.915}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -13867,6 +14177,31 @@ MonoBehaviour:
           note: 'AT-221: Playful dark CTA line, cream less white'
         - name: --ts-nested-line
           value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.45}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-button-glass
+          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.85}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-nested
+          value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 0.885}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint
+          value: {r: 0.8862745, g: 0.9254902, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo
+          value: {r: 0.8862745, g: 0.9254902, b: 1, a: 0.6}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-stroke
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
           role: 
           state: 0
           note: 
@@ -14035,6 +14370,51 @@ MonoBehaviour:
           state: 0
           note: 'AT-212 (U-CL C1, Arq 16 Dec, provisional): Playful dark strokes
             one lighter step'
+        - name: --ts-glint-line
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-inset
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-y
+          value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-points
+          value: 1.3
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-streak
+          value: 3
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-star
+          value: 12
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-halo-size
+          value: 2
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-buttons
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-low-top
+          value: 0
+          role: 
+          state: 0
+          note: 
         durations: []
         easings: []
         fontStyles: []
@@ -14049,13 +14429,33 @@ MonoBehaviour:
             (TsVolume kind topbar-glow on each head disc)'
         - name: --ts-world-volume
           value:
-            layers: []
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(214,226,255,.85)
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-world-drop
           value:
             layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
             - inset: 0
               x: 0
               y: 0
@@ -14074,24 +14474,14 @@ MonoBehaviour:
             layers:
             - inset: 0
               x: 0
-              y: 0
-              blur: 0
-              spread: 2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.5}
-              colourRole: 
-              colourText: rgba(214,226,255,.5)
-            - inset: 0
-              x: 0
-              y: 0
+              y: 6
               blur: 12
-              spread: 2
+              spread: -4
               lengths: 4
               spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.24}
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
               colourRole: 
-              colourText: rgba(214,226,255,.24)
+              colourText: rgba(0,0,0,.5)
           role: 
           state: 0
           note: 
@@ -14100,24 +14490,110 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 3
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
               colourRole: 
-              colourText: rgba(255,255,255,.6)
+              colourText: rgba(214,226,255,.85)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-volume
+          value:
+            layers:
             - inset: 1
               x: 0
-              y: 18
-              blur: 18
-              spread: -10
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(214,226,255,.85)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-solid-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(214,226,255,.85)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-solid-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
               lengths: 4
               spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.2}
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
               colourRole: 
-              colourText: rgba(214,226,255,.2)
+              colourText: rgba(0,0,0,.5)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(214,226,255,.85)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-control-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
           role: 
           state: 0
           note: 

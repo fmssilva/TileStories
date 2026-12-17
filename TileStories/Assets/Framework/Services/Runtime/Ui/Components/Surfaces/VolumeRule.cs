@@ -7,12 +7,12 @@ using TileStories.LookKit;
 namespace TileStories.Services
 {
     // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
-    // A graded layer (colour "linear-gradient(top, bottom)", AT-234) runs from its top colour to its bottom colour down the face: the lit-top, dark-bottom contour.
+    // A graded layer (colour "linear-gradient(top, [mid N%,] bottom)", AT-234/238) runs from its top colour to its bottom colour down the face: the lit-top, dark-bottom contour.
     public struct ShadowLayer
     {
         public bool Inset, Graded;
-        public float X, Y, Blur, Spread;
-        public Color Colour, Bottom;
+        public float X, Y, Blur, Spread, MidAt;
+        public Color Colour, Mid, Bottom;
     }
 
     public readonly struct RRect
@@ -69,7 +69,7 @@ namespace TileStories.Services
         public static ShadowLayer OverGround(ShadowLayer s, Color ground)
         {
             s.Colour = Seen(s.Colour, ground);
-            if (s.Graded) s.Bottom = Seen(s.Bottom, ground);
+            if (s.Graded) { s.Bottom = Seen(s.Bottom, ground); s.Mid = Seen(s.Mid, ground); }
             return s;
         }
 
@@ -82,8 +82,13 @@ namespace TileStories.Services
             return c;
         }
 
-        public static Color At(ShadowLayer s, RRect face, float y) =>
-            s.Graded && face.H > 0f ? Color.Lerp(s.Colour, s.Bottom, Mathf.Clamp01((y - face.Y) / face.H)) : s.Colour;
+        public static Color At(ShadowLayer s, RRect face, float y)
+        {
+            if (!s.Graded || face.H <= 0f) return s.Colour;
+            float t = Mathf.Clamp01((y - face.Y) / face.H);
+            if (s.MidAt <= 0f || s.MidAt >= 1f) return Color.Lerp(s.Colour, s.Bottom, t);
+            return t < s.MidAt ? Color.Lerp(s.Colour, s.Mid, t / s.MidAt) : Color.Lerp(s.Mid, s.Bottom, (t - s.MidAt) / (1f - s.MidAt));
+        }
 
         private static float Lum(Color c) => ToneRule.Luminance(c);
 
@@ -155,20 +160,32 @@ namespace TileStories.Services
         private static VolumeQuad Quad(float x0, float x1, float y0, float y1, Color top, Color bottom) =>
             new() { X0 = x0, X1 = x1, Y0 = y0, Y1 = y1, Top = top, Bottom = bottom };
 
-        public static bool TryGradient(string text, out Color top, out Color bottom)
+        public static bool TryGradient(string text, out Color top, out Color bottom) => TryGradient(text, out top, out _, out _, out bottom);
+
+        public static bool TryGradient(string text, out Color top, out Color mid, out float midAt, out Color bottom)
         {
-            top = bottom = Color.clear;
+            top = mid = bottom = Color.clear;
+            midAt = 0f;
             const string Head = "linear-gradient(";
             if (text == null || !text.StartsWith(Head) || !text.EndsWith(")")) return false;
             string inner = text.Substring(Head.Length, text.Length - Head.Length - 1);
-            int depth = 0, cut = -1;
-            for (int i = 0; i < inner.Length && cut < 0; i++)
+            var parts = new List<string>();
+            int depth = 0, from = 0;
+            for (int i = 0; i <= inner.Length; i++)
             {
-                if (inner[i] == '(') depth++;
-                else if (inner[i] == ')') depth--;
-                else if (inner[i] == ',' && depth == 0) cut = i;
+                char c = i < inner.Length ? inner[i] : ',';
+                if (c == '(') depth++;
+                else if (c == ')') depth--;
+                else if (c == ',' && depth == 0) { parts.Add(inner.Substring(from, i - from).Trim()); from = i + 1; }
             }
-            return cut > 0 && TryColour(inner.Substring(0, cut).Trim(), out top) && TryColour(inner.Substring(cut + 1).Trim(), out bottom);
+            if (parts.Count == 2) return TryColour(parts[0], out top) && TryColour(parts[1], out bottom);
+            if (parts.Count != 3 || !TryColour(parts[0], out top) || !TryColour(parts[2], out bottom)) return false;
+            int at = parts[1].LastIndexOf(' ');
+            if (at < 0 || !parts[1].EndsWith("%")) return false;
+            string share = parts[1].Substring(at + 1, parts[1].Length - at - 2);
+            if (!float.TryParse(share, NumberStyles.Float, CultureInfo.InvariantCulture, out midAt)) return false;
+            midAt /= 100f;
+            return midAt > 0f && midAt < 1f && TryColour(parts[1].Substring(0, at).Trim(), out mid);
         }
 
         public static bool TryColour(string text, out Color c)

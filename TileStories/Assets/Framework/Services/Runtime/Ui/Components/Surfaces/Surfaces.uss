@@ -22,7 +22,7 @@
 .ts-surface--ink { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); color: var(--ts-on-scrim); }
 .ts-surface--ink .ts-type { color: var(--ts-on-scrim); }
 .ts-surface--ink .ts-type--caption, .ts-surface--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
-.ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
+.ts-panel.ts-panel--nested { background-color: var(--ts-glass-nested); border-width: 0; }
 .ts-surface--raised { background-color: var(--ts-sheet-open); border-color: var(--ts-glass-over-edge); }
 .ts-surface--raised > .ts-volume { display: flex; --vol: "well"; }
 .ts-surface--card { background-color: var(--ts-surface); }
@@ -49,9 +49,9 @@
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-surface--size-s > .ts-frame { --hand-r: "--ts-radius-l"; }
-.ts-style-balloons .ts-surface--glass > .ts-frame { --hand-face: var(--ts-glass-panel); }
-.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-glass-stage); }
-.ts-style-balloons .ts-surface--plate > .ts-frame { --hand-face: var(--ts-glass-plate); }
+.ts-style-balloons .ts-surface--glass > .ts-frame { --hand-face: var(--ts-glass-panel); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-glass-stage); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--plate > .ts-frame { --hand-face: var(--ts-glass-plate); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--raised > .ts-frame { --hand-face: var(--ts-sheet-open); }
 .ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
@@ -72,11 +72,12 @@
 }
 /* the level-2 panel (AT-203/224): its face on the hand painter's thin line in Playful, the face under it rounded as the line */
 .ts-style-balloons .ts-panel--nested > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-shine: "none"; --hand-volume: "off"; --hand-ink: var(--ts-nested-line); }
-.ts-style-balloons .ts-panel--nested { background-color: var(--ts-surface-2); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
-.ts-style-balloons .ts-panel--nested.ts-surface--size-s { border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+.ts-style-balloons .ts-panel.ts-panel--nested { background-color: var(--ts-glass-nested); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
+.ts-style-balloons .ts-panel.ts-panel--nested.ts-surface--size-s { border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 
 /* Premium's volume (TsVolume): the glass or solid shadows of the Glass style's Volume option, where the Lab wears them */
 .ts-volume { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
+.ts-glint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-glass-vol .ts-surface--glass > .ts-volume, .ts-glass-vol .ts-surface--stage > .ts-volume, .ts-glass-vol .ts-surface--plate > .ts-volume, .ts-glass-vol .ts-mat-frame > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-surface--solid > .ts-volume, .ts-glass-vol .ts-sheet > .ts-volume { display: flex; --vol: "solid"; }
 /* (a button's and a chip's own volume over a picture or in a head: Buttons.uss, Chips.uss) */
