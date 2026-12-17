@@ -156,3 +156,27 @@ Unity, Lab src, the Guide panel (V11), commits. Outputs only under `design_revie
 - b-q4 **Well depth flush** may crowd row 1 on small phones. → **Rec:** depth = disc height + 4 pt, row height unchanged (the well eats into the panel's padding, not the content).
 
 **V12b GO (Architect, 17 Dec): q1-q4 as recommended. Built:** `v12_item`, `v12_controls`, `v12_bars`, `v12_parts` (re-captured; V12 prints kept as `*_v12.jpg`), new `v12_ontap`, `v12_media`, `v12_contrast` (+ non-text ≥ 3:1 rows). The V12 option sheets that V12b replaces (`item_opts`, `controls_opts`, `bars_opts`) left the page; their V12 prints stay as history. Category amber `#D97706` vs CTA gold `#F2B544`: ΔE76 ≈ 27 (≥ 20, no conflict note needed beyond the line on the sheet).
+
+## 9. V12c · revisions after AT-250 (17 Dec) — plan update
+
+**Decided, untouched:** item well (b1), controls (b2), the On tap balloon (b4) except its labels, the rest of V12b (AT-250). Same page, same capture; the V12b prints being replaced are kept as `*_v12b.jpg` (before | after).
+
+| # | Change (AT-250 words) | Images | What the sheet shows (one version, rec) | Measure | IDs |
+|---|---|---|---|---|---|
+| c1 | Nav bar «mantém a afundar»: −1 cradle under the chosen disc; the bell is dropped | `v12_bars_v12.jpg` (V12 A cradle, the base), `at1_navbar_folha_19`, `v12_bars.jpg` (b3 bell, replaced) | `v12_bars.jpg`: the V12 A cradle (bar sinks under the chosen disc, an air ring, V8 rim along the cradle, disc = group colour + soft blur) on the card bar + the Home bar, 4 looks; the Media sheet's card bar follows | every bar label ≥ 7:1 (8 labels × 4 looks) | NB-06/18/20/99/101, AT-84/89/243, AT-250 (AT-249 «as is» replaced) |
+| c2 | On tap ribbon labels: light in Playful light, dark in Playful dark | `v12_ontap.jpg` | `v12_ontap.jpg`: ribbons swap — light look = cream tag + dark ink; dark look = navy/ink tag + cream ink, the hand line on the tag in the look's line colour | ribbons ≥ 4.5:1 | OT-22/24, AT-250 |
+| c3 | Media filter panel: depth, light and shadow per look so **panel › timeline 1 › sub timeline 2** reads, above all in the dark looks; sub-row chevron discs on a more transparent base, the glyph lighter | `v12_media.jpg` (b5, the base), `md-22-filters-open` | `v12_media.jpg` again, 4 looks × 2 levels: **panel** = raised nested glass (V8 rim + light line + drop), clearly lighter than the page in the dark looks; **timeline 1** = the deep well (dark floor, lit lower lip); **sub timeline 2** = a raised plate inside the well (lighter face than the well, top light line, short drop onto the well floor); chevron discs (the 2nd-line ⌃, the footer ⌃, the field ⌃ glyph) = see-through base (≈ .35 alpha, hairline rim) and a 1.6 px glyph instead of 2.2 | each level's edge vs its parent ≥ 3:1 (panel vs page, well vs panel, sub plate vs well), 4 looks; text as before | MD-127/147/167/481, AT-225/233/234, AT-250 |
+
+![V12 cradle (c1 base)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_bars_v12.jpg)
+![nav bar decided folha 19](../../../_4.2_TileStories_Lab/design_review/at1/at1_navbar_folha_19.jpg)
+![V12b bars (bell, replaced)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_bars.jpg)
+![V12b On tap (c2 base)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_ontap.jpg)
+![V12b Media (c3 base)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_media.jpg)
+![filters open, 2 levels](../../../domains/media/screens/md-22-filters-open.jpg)
+
+**V12c questions (recommendation taken unless the GO says otherwise)**
+- c-q1 **Unity today draws the bell** (`NavBarShapeRule` bump), so the cradle needs the −1 branch the rule already has (Deformation below 0, `EdgeRise`). → **Rec:** the mockup draws the V12 A cradle; the Unity round sets the bar's deformation to −1 (a value, not new code) and the V8 rim follows the path.
+- c-q2 **«chevrons da sub linha»** = which discs? → **Rec:** every chevron disc in the filter panel (the 2nd-line ⌃, the footer ⌃) and the sub row ⌄ disc (AT-225 D) share the one lighter recipe; the Field's ⌃ is a glyph only (no disc), it gets the thinner stroke too.
+- c-q3 **3:1 for nested surfaces in the dark looks** may need visible rims. → **Rec:** reach it with the V8 light line on the raised levels (panel, sub plate) and the lit lip on the well, faces stay flat (AT-233); if a level can't reach 3:1 without a hard outline, report the number and the trade-off.
+
+**V12c GO (Architect, 17 Dec): q1-q3 as recommended. Built:** `v12_bars` (−1 cradle, NB-101 stands), `v12_ontap` (ribbons follow the mode), `v12_media` (panel › timeline 1 › sub timeline 2 hierarchy + lighter chevrons), `v12_contrast`; the V12b prints kept as `*_v12b.jpg`. Premium light: the raised levels carry a 1 px ink hairline (the graded rim off on them) to reach 3:1; the dark looks reach it with the light line and the lit well lip.

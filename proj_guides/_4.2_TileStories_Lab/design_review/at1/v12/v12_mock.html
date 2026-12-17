@@ -150,6 +150,20 @@ table.rev th{background:#e6dfd2} td.ok{color:#1f6f43;font-weight:700} td.bad{col
 .lyd .trk.sl.well.deep{background:rgba(196,212,255,.50);box-shadow:inset 0 2px 2px rgba(0,0,0,.60),0 1px 0 rgba(214,226,255,.26)}
 .lpl .trk.sl.well.deep,.lyl .trk.sl.well.deep{background:rgba(20,17,13,.46);box-shadow:inset 0 2px 2px rgba(20,17,13,.35),0 1px 0 rgba(255,255,255,.9)}
 .cut{display:block;margin:6px 0 2px}
+/* V12c · filter panel hierarchy (AT-250): panel (raised) › timeline 1 (the deep well) › sub timeline 2 (raised plate in the well); each edge ≥ 3:1 vs its parent */
+.lpl .v.lvP,.lyl .v.lvP{background:rgba(255,255,255,.985);box-shadow:inset 0 0 0 1px rgba(20,17,13,.55),0 12px 22px -10px rgba(20,17,13,.45)!important}
+.lpd .v.lvP{background:rgba(58,59,64,.97);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.30),0 0 0 1px rgba(0,0,0,.6),0 12px 22px -8px rgba(0,0,0,.75)!important}
+.lyd .v.lvP{background:rgba(36,48,118,.97);box-shadow:inset 0 1.5px 0 rgba(214,226,255,.6),inset 0 0 0 1px rgba(214,226,255,.32),0 12px 22px -8px rgba(0,0,0,.7)!important}
+.lpl .v.lvS,.lyl .v.lvS{background:#fff;box-shadow:inset 0 0 0 1px rgba(20,17,13,.55),0 3px 6px -1px rgba(20,17,13,.35)!important}
+.lpd .v.lvS{background:rgba(72,73,79,.98);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.3),0 4px 8px -2px rgba(0,0,0,.8)!important}
+.lyd .v.lvS{background:rgba(52,66,146,.98);box-shadow:inset 0 1.5px 0 rgba(214,226,255,.65),inset 0 0 0 1px rgba(214,226,255,.35),0 4px 8px -2px rgba(0,0,0,.75)!important}
+/* chevron discs: a see-through base, hairline rim, thinner glyph */
+.lpl .v.chev,.lyl .v.chev{background:rgba(255,255,255,.30)!important;box-shadow:inset 0 0 0 1px rgba(20,17,13,.30)!important}
+.lpd .v.chev,.lyd .v.chev{background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)!important}
+.lpl .v.lvP::before,.lpl .v.lvS::before{display:none}
+.lpd .lvP .well.deep{background:rgba(0,0,0,.55);box-shadow:inset 0 6px 9px -2px rgba(0,0,0,.8),inset 0 1.5px 0 rgba(0,0,0,.7),inset 0 -2px 0 rgba(255,255,255,.6),0 1.5px 0 rgba(255,255,255,.22)}
+.lyd .v.lvS{--acc:#BFD5FF}
+.v.chev::before{display:none}.chev .ico,.thin .ico{stroke-width:1.4}
 .rule{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--ink2) 20%,var(--ink2) 80%,transparent);opacity:.35}
 /* the controls: track = the well, knob = the V8 control (disc) */
 .trk{position:absolute;box-sizing:border-box}
@@ -378,7 +392,7 @@ function navbar(look,depth=-1){const dk=isDark(look),play=look[0]=='y';const W=3
  <div class="v disc" style="position:absolute;left:${10+cx-ds/2}px;top:${12+cy-ds/2}px;width:${ds}px;height:${ds}px;background:${grp};color:${dk?'#10131A':'#fff'}">${ico('info',24)}</div>`}
 function subrow(look){return `<div class="v glass abs" style="left:10px;right:10px;top:12px;height:176px;border-radius:24px 24px 18px 18px">
  <div class="abs" style="left:14px;right:14px;top:10px;height:22px;border-top:2.5px solid var(--acc);border-radius:22px 22px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"></div>
- <div class="v disc abs" style="right:20px;top:0;width:26px;height:26px;background:rgba(127,127,127,.12)">${ico('down',15)}</div>
+ <div class="v disc chev abs" style="right:20px;top:0;width:26px;height:26px">${ico('down',15)}</div>
  <div class="abs flex" style="left:18px;top:24px;gap:22px">${[['img','Gallery'],['split','Then & now'],['cube','3D'],['pano','360°']].map((a,i)=>`<div class="col" style="align-items:center;gap:3px"><div class="v disc ${i==0?'':''}" style="width:38px;height:38px;${i==0?'box-shadow:0 0 0 2.5px var(--acc)!important':''}">${ico(a[0],18)}</div><div class="lbl" style="${i==0?'color:var(--acc)':''}" data-m="sub key">${a[1]}</div></div>`).join('')}</div>
  <div class="well abs" style="left:12px;right:12px;top:96px;height:66px;border-radius:18px">
   <div class="abs" style="left:24px;right:24px;top:22px;height:2px;background:var(--ink2);opacity:.35"></div>
@@ -412,12 +426,12 @@ function parts(look){const dk=isDark(look),play=look[0]=='y';const n=(i,x,y)=>`<
 function getVar(look,v){const map={pl:{'--fBar':'rgba(251,250,247,.94)','--fDisc':'rgba(251,250,247,.92)'},yl:{'--fBar':'rgba(251,250,247,.94)','--fDisc':'rgba(251,250,247,.92)'},pd:{'--fBar':'rgba(26,27,30,.94)','--fDisc':'rgba(30,31,35,.92)'},yd:{'--fBar':'rgba(17,26,72,.94)','--fDisc':'rgba(17,26,72,.92)'}};return map[look][v]}
 
 /* ---------- sheets ---------- */
-/* ---------- V12b · b3 the nav bar as Unity draws it today (NavBarShapeRule: a fluid bell rising around the chosen disc), V8 style only ---------- */
+/* ---------- V12c · the nav bar: the −1 cradle under the chosen disc (NB-101 stands, AT-250), V8 style ---------- */
 I.grid="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z";I.crown="M3 8l4 4 5-7 5 7 4-4-2 11H5z";I.heart="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z";I.sort="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4";
 const CAT='#D97706';/* the Ribeira Palace: category royal_government (Unity DefaultCategoryStyles) */
-function navToday(look,ch=0){const dk=isDark(look),play=look[0]=='y';const W=370,top=34,H=66,ds=54,Rb=31;const cx=89+54*ch,cyc=top+3;
+function navToday(look,ch=0){const dk=isDark(look),play=look[0]=='y';const W=370,top=34,H=66,ds=54,Rb=31;const cx=89+54*ch,cyc=top+6;
  const s50=Math.sin(50*Math.PI/180),c50=Math.cos(50*Math.PI/180);const Pl=[cx-Rb*s50,cyc-Rb*c50],Pr=[cx+Rb*s50,cyc-Rb*c50];const sh=30;
- const tp=`M30 ${top} H${cx-Rb-sh} C${cx-Rb-sh+18} ${top} ${Pl[0]-11*c50} ${Pl[1]+11*s50} ${Pl[0]} ${Pl[1]} A${Rb} ${Rb} 0 0 1 ${Pr[0]} ${Pr[1]} C${Pr[0]+11*c50} ${Pr[1]+11*s50} ${cx+Rb+sh-18} ${top} ${cx+Rb+sh} ${top} H${W-30}`;
+ const RC=34;const tp=`M30 ${top} H${cx-RC} A${RC} ${RC} 0 0 0 ${cx+RC} ${top} H${W-30}`;/* V12c: the −1 cradle (NB-101, AT-250) */
  const d=`${tp} A30 30 0 0 1 ${W} ${top+30} V${top+H-30} A30 30 0 0 1 ${W-30} ${top+H} H30 A30 30 0 0 1 0 ${top+H-30} V${top+30} A30 30 0 0 1 30 ${top}Z`;
  const face=getVar(look,'--fBar');const stroke=play?(dk?'rgba(255,248,236,.88)':'#1B1446'):dk?'rgba(255,255,255,.28)':'url(#rt'+look+')';
  const items=[['info','About'],['book','Stories'],['img','Media'],['star','Games'],['pin','Visit']];const grp=ROLE[look][ch];
@@ -439,7 +453,7 @@ function ontap(look){const dk=isDark(look);const ln=dk?'#F4EFE6':'#1B1446';const
  const smalls=pap.map(([c,n],i)=>{const x=272+[0,16,20,8][i],y=166+i*56;const icoC=i==0?'#1A1206':dk?'#fff':'#14110D';
   return `<path d="M${x+20} ${y+42} C ${x+6} ${y+70}, ${bx+BW/2+30} ${by+BH+20}, ${bx+BW/2+4} ${by+BH+34}" fill="none" stroke="${ln}" stroke-width="1.3" opacity=".8"/>`+
   `<g transform="translate(${x} ${y})"><path d="${balloonPath(40,46)}" fill="${c}" stroke="${ln}" stroke-width="1.8"/>${i==0?`<path d="${balloonPath(40,46)}" fill="none" stroke="#FFD98A" stroke-width="4" opacity=".55" filter="url(#glow${look})"/>`:''}<path d="M10 12 q5 -6 12 -6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></g>`}).join('');
- const labels=pap.map(([c,n],i)=>{const x=272+[0,16,20,8][i],y=166+i*56;return `<div class="abs" style="left:${x+8}px;top:${y+9}px;color:${i==0?'#1A1206':dk?'#fff':'#14110D'}">${i==0?spark('#1A1206',22):ico(ic[i],22)}</div><div class="abs" style="left:${x+38}px;top:${y+26}px;transform:rotate(-8deg);background:${dk?'#F4EFE6':'#1F1D1A'};color:${dk?'#14110D':'#F6F1E8'};font:700 11px/1 Atk;padding:5px 9px;border-radius:3px" data-m="ribbon">${n}</div>`}).join('');
+ const labels=pap.map(([c,n],i)=>{const x=272+[0,16,20,8][i],y=166+i*56;return `<div class="abs" style="left:${x+8}px;top:${y+9}px;color:${i==0?'#1A1206':dk?'#fff':'#14110D'}">${i==0?spark('#1A1206',22):ico(ic[i],22)}</div><div class="abs" style="left:${x+38}px;top:${y+26}px;transform:rotate(-8deg);background:${dk?'#111A48':'#FBF6EC'};color:${dk?'#FFF8EC':'#14110D'};box-shadow:0 0 0 1.6px ${ln},0 2px 4px rgba(0,0,0,.3);font:700 11px/1 Atk;padding:5px 9px;border-radius:3px" data-m="ribbon">${n}</div>`}).join('');
  return home(look)+`
  <svg class="abs" style="left:0;top:0;overflow:visible;pointer-events:none" width="390" height="720"><defs><filter id="glow${look}"><feGaussianBlur stdDeviation="2.5"/></filter>
   <radialGradient id="gl${look}" cx=".34" cy=".26" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>
@@ -468,19 +482,19 @@ function media(look,lvl){const dk=isDark(look),play=look[0]=='y';const acc='var(
 <div class="v bar abs flex" style="left:10px;right:10px;top:10px;height:60px;border-radius:30px;padding:0 8px;gap:10px">${D(44)}${ico('x',20)}</div><div class="t-title" style="flex:1;font-size:20px" data-m="page title">The Ribeira Palace</div>${D(44)}${ico('map',20)}</div>${D(44)}${ico('down',20)}</div></div>
 <div class="v glass abs" style="left:6px;right:6px;top:80px;bottom:-30px;border-radius:24px">
  <div class="eyebrow abs" style="left:18px;top:14px" data-m="eyebrow">— Media</div>
- <div class="v nested abs" style="left:8px;right:8px;top:40px;height:${H}px;border-radius:22px">
+ <div class="v lvP abs" data-n="lift" data-x="0.56,0.64" style="left:8px;right:8px;top:40px;height:${H}px;border-radius:22px">
   ${seg(look,['Grid','Timeline'],0,10,10,186)}
-  <div class="v nested abs flex" style="right:10px;top:10px;height:44px;border-radius:22px;padding:0 14px;gap:8px;box-shadow:0 0 0 2.5px var(--acc),0 0 0 6px rgba(127,150,220,.28)!important;color:var(--acc)"><span style="font-weight:700;font-size:16px;color:var(--acc)" data-m="field">All · 12</span>${ico('up',18)}</div>
+  <div class="v nested abs flex thin" style="right:10px;top:10px;height:44px;border-radius:22px;padding:0 14px;gap:8px;box-shadow:0 0 0 2.5px var(--acc),0 0 0 6px rgba(127,150,220,.28)!important;color:var(--acc)"><span style="font-weight:700;font-size:16px;color:var(--acc)" data-m="field">All · 12</span>${ico('up',18)}</div>
   <div class="abs" style="left:12px;right:12px;top:64px;height:22px;border-top:2.5px solid var(--acc);border-radius:22px 22px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"></div>
   <div class="abs flex" style="left:10px;right:0;top:74px;gap:8px;-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)">${kinds.map((k,i)=>`<div class="col" style="align-items:center;gap:3px;width:${i==4?72:i==3?74:50}px;flex:none"><div class="v disc" style="width:40px;height:40px;${i==0?'box-shadow:0 0 0 2.5px var(--acc)!important;color:var(--acc)':''}">${ico(k[0],18)}</div><div class="lbl" style="font-size:12px;${i==0?'color:var(--acc)':'font-weight:400'}" ${i==5?'':'data-m="sub key"'}>${k[1]}</div>${i==0?`<i style="display:block;width:22px;height:2.5px;border-radius:2px;background:var(--acc);margin-top:1px"></i>`:''}</div>`).join('')}</div>
   <div class="well deep abs" data-n="well" data-x="0.86,0.96" style="left:10px;right:10px;top:146px;height:${lvl==2?196:96}px;border-radius:20px">
    <div class="abs flex" style="left:8px;right:8px;top:8px;gap:3px">${eras.map((e,i)=>`<div class="v nested" style="flex:${i==1?1.35:1};height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:700 10.5px/1 Atk;letter-spacing:.06em" data-m="era">${e}</div>`).join('')}</div>
    ${line(56)}${pt(7,'1128')}${pt(28,'1700')}${pt(50,'1755',{cta:1,big:1,y:42,ch:lvl==2,open:lvl==2})}${pt(72,'1800')}${pt(93,'Today')}
-   ${lvl==2?`<div class="v nested abs" style="left:8px;right:8px;top:110px;height:76px;border-radius:16px">
-     <div class="v disc abs" style="right:70px;top:-16px;width:32px;height:32px">${ico('up',16)}</div>
+   ${lvl==2?`<div class="v lvS abs" data-n="lift" data-x="0.2,0.5" style="left:8px;right:8px;top:110px;height:76px;border-radius:16px">
+     <div class="v disc chev abs" style="right:70px;top:-16px;width:32px;height:32px">${ico('up',16)}</div>
      <div class="eyebrow abs" style="left:14px;top:8px;font-size:11px" data-m="eyebrow">1 November 1755 · 4</div>
      ${line(38)}${pt(8,'9:40',{y:28})}${pt(36,'10:00',{y:24,big:1,ch:1})}${pt(64,'11:00',{y:28})}${pt(92,'2 Nov',{y:28})}</div>`:''}</div>
-  <div class="abs flex" style="left:10px;right:10px;top:${lvl==2?352:252}px;justify-content:space-between"><div class="v nested chip" style="height:36px;border-radius:18px;gap:6px">${ico('sort',16)}<span style="font-weight:700;font-size:14px" data-m="button">Story order</span></div><div class="flex" style="gap:10px"><span style="font-size:14px;color:var(--ink2)" data-m="row line">12 shown</span>${D(36)}${ico('up',17)}</div></div></div>
+  <div class="abs flex" style="left:10px;right:10px;top:${lvl==2?352:252}px;justify-content:space-between"><div class="v nested chip" style="height:36px;border-radius:18px;gap:6px">${ico('sort',16)}<span style="font-weight:700;font-size:14px" data-m="button">Story order</span></div><div class="flex" style="gap:10px"><span style="font-size:14px;color:var(--ink2)" data-m="row line">12 shown</span><div class="v disc chev" style="width:36px;height:36px;flex:none">${ico('up',17)}</div></div></div>
  </div>
  <div class="abs" style="left:14px;right:14px;top:${40+H+14}px;height:200px;border-radius:16px;background:url(${PIC}) center/cover;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)"></div>
 </div>
@@ -512,15 +526,15 @@ R.push(sheet('v12_downloads','4 · A placa das Transferências · A RECOMENDADO'
 R.push(sheet('v12_cards_opts','4 · Opções dos cartões · Premium claro (em cima) e Playful escuro (em baixo)','B = cartão sólido levantado (sem ver o papel por baixo): mais peso, igual ao botão. C = cartão fosco sobre manchas pastel suaves (ref.): bonito no claro, mas é decoração que nenhuma outra página tem.',
  [['','A · interior V8 RECOMENDADO'],['cB','B · sólido levantado'],['cC','C · fosco sobre pastel']].map(([c,n])=>({cap:n,html:['pl','yd'].map(l=>crop(ph(l,choose(l),'paper '+c,730),140,250)).join('<div style="height:6px"></div>')}))));
 /* 5 bars */
-R.push(sheet('v12_bars','5 · Barra de navegação = a forma de hoje no Unity + só o estilo novo · V12b · uma versão','AT-249: a forma que o Unity desenha hoje (NavBarShapeRule: a barra sobe num sino suave à volta do disco escolhido; substitui o berço −1 do V12, NB-101), com o estilo V8: aro graduado ao longo do sino, linha de luz, sombra, vidro .94 (nível do painel), transparência; Playful = linha à mão + brilhos. Em cima a barra do cartão (Guide · About · Stories · Media · Games · Visit), em baixo a barra do Home (Explore · Guide · You). Rótulos ≥ 7:1 (NB-99).',
+R.push(sheet('v12_bars','5 · Barra de navegação · o berço −1 por baixo do disco escolhido + o estilo V8 · V12c · uma versão','AT-250 «mantém a afundar»: a barra afunda por baixo do disco escolhido (deformação −1, NB-101; o sino do V12b sai) e deixa um anel de ar; o estilo V8: aro graduado ao longo do berço, linha de luz, sombra, vidro .94, transparência; Playful = linha à mão + brilhos. Em cima a barra do cartão, em baixo a barra do Home. Rótulos ≥ 7:1 (NB-99).',
  ALL.map(l=>({cap:LOOK[l]+' · A RECOMENDADO',html:crop(ph(l,navToday(l,0),'',130),0,130)+'<div style="height:6px"></div>'+crop(ph(l,home(l)),580,140)}))));
 /* 6 parts */
 R.push(sheet('v12_parts','6 · As 7 peças sem página de demonstração · 4 looks (aspeto já decidido, sem opções)','1 Balão completo na cor da categoria (AT-249: o balão aceita cor; aqui royal_government #D97706; OT-107/116) · 2 Indicador de borda (brilho dourado + seta para o lugar fora do ecrã; DC-178/272) · 3 Ícone animado (bola no filme, 3 fotogramas; MD-137) · 4 Open row (a última linha da pré-visualização que abre a página; AT-48) · 5 Arco da demonstração (tracejado sobre a peça 3D + anel; AT-170) · 6 Moldura de mostrar (4 cantos dourados; DC-173) · 7 Mini (a folha pequena do Guia: «Showing you», ‹ dobra, ⌃ abre; MD-531/532). O dourado só no Guia e nas direções (AT-217).',
  ALL.map(l=>({cap:LOOK[l],html:ph(l,parts(l),'',620)}))));
 /* V12b 4 On tap + 5 Media */
-R.push(sheet('v12_ontap','4b · On tap do Palácio da Ribeira · Playful claro e escuro · o balão na cor da categoria · V12b','AT-249: um POI real (Ribeira Palace, categoria royal_government = #D97706 nos dados). O balão principal na cor da categoria com o volume V8 (brilho, aro à mão, reflexo), sobretítulo com o ícone da categoria (OT-97), o nome sobre o pincel (OT-130), a linha em S até ao marcador selecionado na mesma cor (OT-120/128); os pequenos nas cores de papel (Guia = CTA dourado aceso com ✦, Sobre céu, Média rosa, Guardar menta; OT-22/12) com as fitas. Nota ΔE: o âmbar da categoria fica a ΔE ≈ 27 do dourado do CTA (q1).',
+R.push(sheet('v12_ontap','4b · On tap do Palácio da Ribeira · Playful claro e escuro · o balão na cor da categoria · V12b','AT-249: um POI real (Ribeira Palace, categoria royal_government = #D97706 nos dados). O balão principal na cor da categoria com o volume V8 (brilho, aro à mão, reflexo), sobretítulo com o ícone da categoria (OT-97), o nome sobre o pincel (OT-130), a linha em S até ao marcador selecionado na mesma cor (OT-120/128); os pequenos nas cores de papel (Guia = CTA dourado aceso com ✦, Sobre céu, Média rosa, Guardar menta; OT-22/12) com as fitas — V12c (AT-250): as fitas seguem o modo, claras no claro e escuras no escuro, com o aro na cor da linha. Nota ΔE: o âmbar da categoria fica a ΔE ≈ 27 do dourado do CTA (q1).',
  ['yl','yd'].map(l=>({cap:LOOK[l]+' · RECOMENDADO',html:ph(l,ontap(l))}))));
-R.push(sheet('v12_media','5b · A sub-linha (D) no painel da Media · filtros abertos · os 2 níveis da linha do tempo · V12b','AT-249: o painel de filtros aberto (MD-481: um só painel com a linha de cima; Field-botão «All · 12» aberto, MD-168/184): o trilho dos tipos = a sub-linha D (compacta, linha de acento em arco, o escolhido com aro e traço; AT-225), o bloco When = o poço fundo da folha 1 com as eras (teclas levantadas, MD-185) e os pontos; o 1755 = ponto CTA dourado com ⌄ (MD-147). Em cima nível 1 (1755 fechado); em baixo nível 2 (1755 aberto: a 2.ª linha «1 November 1755», o ⌃ num disco na aresta de cima, MD-167). Barra do cartão = a forma de hoje (folha 5).',
+R.push(sheet('v12_media','5b · Painel de filtros da Media · a hierarquia painel › linha do tempo 1 › sub-linha 2 · V12c','AT-250: profundidade, luz e sombra por look para a hierarquia se ler, sobretudo nos escuros: o painel levantado (face mais clara que a página nos escuros, linha de luz, aro, sombra); a linha do tempo 1 = o poço fundo (chão escuro, lábio de luz); a sub-linha 2 = uma placa levantada dentro do poço (face mais clara, linha de luz em cima, sombra curta). Cada aresta ≥ 3:1 contra o pai (medido). Os chevrons: base mais transparente, aro fino, traço mais leve (1,4). Em cima nível 1 (1755 fechado), em baixo nível 2 (1755 aberto). Barra do cartão = o berço −1 (folha 5).',
  ALL.map(l=>({cap:LOOK[l]+' · RECOMENDADO',html:ph(l,media(l,1),'tall',844)+'<div style=\"height:8px\"></div>'+ph(l,media(l,2),'tall',844)}))));
 /* motion */
 R.push(sheet('v12_motion','7 · Movimento · Premium claro','Alerta A: entra a crescer a partir da pesquisa («Grow» no Premium, «Bounce» no Playful, 300 ms); a luz de estado acende e fica mais suave ao fim de 1,5 s. Reduzir movimento = aparece já no sítio, sem luz a respirar. Barra do item: ao tocar, o disco afunda no poço (sem sombra, 2 pt mais fundo).',

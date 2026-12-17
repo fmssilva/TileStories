@@ -31,3 +31,14 @@ Images opened by me: `md-22-filters-open`, `m10_f_d2`, `u_cl/kit/Nav`, `st1/onta
 | 6 | Dark slider track ≥ 3:1 measured | ✓ b2 |
 | 7 | V12 prints kept as `*_v12.jpg` for before/after | ✓ |
 GO, q1-q4 as recommended.
+
+## V12c gate (plan §9, 17 Dec)
+Images: all already opened by me this day (v12_bars of V12 = cradle, at1_navbar_folha_19, v12_ontap, v12_media, md-22-filters-open).
+| # | Check | Result |
+|---|---|---|
+| 1 | AT-250's 3 revisions, one version each, before kept as `*_v12b.jpg` | ✓ c1-c3 |
+| 2 | Cradle −1 back (NB-101); Unity has the −1 branch in NavBarShapeRule (value change) | ✓ q1 |
+| 3 | Ribbon labels follow the mode (light in light, dark in dark) | ✓ c2 |
+| 4 | Filter hierarchy measured per level ≥ 3:1 vs its parent, faces flat (AT-233); numbers reported if a level can't reach it | ✓ c3, q3 |
+| 5 | One lighter chevron recipe for the whole family | ✓ q2 |
+GO, q1-q3 as recommended.
