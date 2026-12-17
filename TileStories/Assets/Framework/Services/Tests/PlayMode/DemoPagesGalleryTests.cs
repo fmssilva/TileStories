@@ -306,7 +306,7 @@ namespace TileStories.Tests
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c4", "opt");
             var plan = ComponentGalleryC4Study.Plan();
-            Assert.AreEqual(4 * 2, plan.Count, "precondition: f37 today and a-c on the item and settings pages");
+            Assert.AreEqual(5 * 2, plan.Count, "precondition: f37 today and a-d on the item and settings pages");
             var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
                 ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
             Assert.IsNotNull(write, "precondition: the theme sheet's writer");

@@ -1,5 +1,6 @@
-// U-CL C4 phase 2 (AT-224), dev only: f37 Premium light's level-2 panel wearing the Playful-light B inner panel's volume and shine.
-// Today = the picked B (lit edge, the shadow-side glow); A the shine line, B the shine and sheen, C the lit ring; Premium light only.
+// U-CL C4 phase 2 (AT-224), dev only: f37 Premium light's level-2 card and buttons given volume by their edges alone, the faces flat.
+// Today = the picked B; A a lit top and left edge with an outer contour, B A with a darker lower edge, C A with a short drop under,
+// D B and C on the card and the same edges on the buttons and discs; Premium light only.
 using System.Collections.Generic;
 using static TileStories.DevTools.ComponentGalleryStudy;
 
@@ -9,9 +10,11 @@ namespace TileStories.DevTools
     {
         public const string Family = "f37";
         public static readonly string[] Pages = { "item", "settings" };
-        private const string Volume = "--ts-nested-volume", Drop = "--ts-nested-drop";
-        private const string Shine = "inset 0 3px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.18)";
-        private const string ShadowSide = "0 1px 1px rgba(20,17,13,.10), 0 4px 8px -3px rgba(20,17,13,.24)";
+        private const string Volume = "--ts-nested-volume", Drop = "--ts-nested-drop", Control = "--ts-control-volume", ControlDrop = "--ts-control-drop";
+        private const string Lit = "inset 0 1.5px 0 rgba(255,255,255,1), inset 1.5px 0 0 rgba(255,255,255,.8)";
+        private const string Bevel = ", inset 0 -2px 0 rgba(20,17,13,.18), inset -1.5px 0 0 rgba(20,17,13,.10)";
+        private const string Contour = "0 0 0 1px rgba(20,17,13,.24)";
+        private const string RaisedDrop = Contour + ", 0 3px 4px -1px rgba(20,17,13,.30)";
 
         private static Variant V(string key, string name, params (string token, string value)[] cells)
         {
@@ -23,11 +26,10 @@ namespace TileStories.DevTools
         public static readonly List<Variant> Variants = new()
         {
             V("t", "Today: B as picked (lit edge, a glow on the shadow side only)"),
-            V("a", "A: the shine line (Playful light B's 3 px top light on the inner panel)", (Volume, Shine), (Drop, ShadowSide)),
-            V("b", "B: shine and sheen (A + a soft light falling from the top, a faint shade at the foot)",
-                (Volume, Shine + ", inset 0 18px 18px -12px rgba(255,255,255,.7), inset 0 -10px 14px -10px rgba(20,17,13,.10)"), (Drop, ShadowSide)),
-            V("c", "C: the lit ring (A + Playful light B's white ring round the inner panel)",
-                (Volume, Shine), (Drop, "0 0 0 2px rgba(255,255,255,.95), 0 0 10px 2px rgba(255,255,255,.55), " + ShadowSide)),
+            V("a", "A: a crisp lit top and left edge, an outer contour; the face flat", (Volume, Lit), (Drop, Contour)),
+            V("b", "B: A + a darker lower and right edge (the bevel)", (Volume, Lit + Bevel), (Drop, Contour)),
+            V("c", "C: A + a short raised drop under the body", (Volume, Lit), (Drop, RaisedDrop)),
+            V("d", "D: B and C on the card and the same edges on the buttons and discs", (Volume, Lit + Bevel), (Drop, RaisedDrop), (Control, Lit + Bevel), (ControlDrop, RaisedDrop)),
         };
 
         public static List<(Variant variant, string page, string ground)> Plan()

@@ -58,6 +58,19 @@ namespace TileStories.Tests
 
         private const float TwoLightTicksS = 0.07f;
 
+        private static IEnumerator Until(TsLight light, System.Func<bool> done, float maxS = 1f, int minFrames = 30)
+        {
+            float end = Time.realtimeSinceStartup + maxS;
+            int frames = 0;
+            do
+            {
+                yield return null;
+                light.Tick();
+                frames++;
+            }
+            while (!done() && (Time.realtimeSinceStartup < end || frames < minFrames));
+        }
+
         private IEnumerator Open(SheetStopRule.Stop stop = SheetStopRule.Stop.Half)
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -144,8 +157,10 @@ namespace TileStories.Tests
         {
             yield return Open();
             var live = Panels.OnCard.LiveLayer;
+            var light = Panels.OnCard.Light;
+            Assert.IsTrue(light != null && light.LiveLayers.Contains(live), "precondition: the card panel's light steps its Live layer");
             Panels.Pinned = GuideMood.Think;
-            yield return Frames(4);
+            yield return Until(light, () => live.Mood == GuideMood.Think && live.Look.Comets == 2);
             Assert.AreEqual(2, live.Look.Comets, "thinking: two comets");
             Assert.AreEqual(LiveStateRule.ThinkPeriodS, live.Look.PeriodS, 0.001f, "a turn in 2.4 s");
             float h0 = live.Head;
@@ -154,10 +169,10 @@ namespace TileStories.Tests
             Assert.IsTrue(Panels.OnCard.Halo.Thin, "the CTA ring thin under the comet");
             Panels.Pinned = GuideMood.Speak;
             Panels.PinnedLevel = 1f;
-            yield return Frames(4);
+            yield return Until(light, () => Mathf.Abs(Panels.OnCard.Halo.Strength - LiveStateRule.SpeakGlowMax) < 0.01f);
             Assert.AreEqual(LiveStateRule.SpeakGlowMax, Panels.OnCard.Halo.Strength, 0.01f, "speaking loud: the glow at its strongest");
             TsLight.Reduced = () => true;
-            yield return Frames(4);
+            yield return Until(light, () => live.Look.Comets == 0 && live.Rim.resolvedStyle.display == DisplayStyle.None);
             Assert.AreEqual(0, live.Look.Comets, "no comet");
             Assert.AreEqual(DisplayStyle.None, live.Rim.resolvedStyle.display, "the comet layer hidden");
             Assert.IsFalse(Panels.OnCard.Halo.Thin, "the whole CTA ring");
@@ -168,14 +183,14 @@ namespace TileStories.Tests
             TsLight.Reduced = () => false;
             TsLight.Saving = () => true;
             Panels.Pinned = GuideMood.Rest;
-            yield return Frames(4);
-            Assert.AreEqual(0, live.Look.Comets, "saving at rest: no comet");
+            yield return Until(light, () => live.Mood == GuideMood.Rest && live.Look.Comets == 0);
+            Assert.AreEqual(0, live.Look.Comets, "saving at rest: no comet (" + live.Mood + ": " + live.Look + ")");
             Panels.Pinned = GuideMood.Listen;
-            yield return Frames(4);
+            yield return Until(light, () => live.Mood == GuideMood.Listen && live.Look.Comets == 1);
             Assert.AreEqual(1, live.Look.Comets, "saving while listening: the comet");
             TsLight.Saving = () => false;
             ThemeController.SetPartOption(KitOptions.LiveLight.Name, LiveStateRule.LightOff);
-            yield return Frames(4);
+            yield return Until(light, () => live.Lights.resolvedStyle.display == DisplayStyle.None && live.Rim.resolvedStyle.display == DisplayStyle.None);
             Assert.AreEqual(DisplayStyle.None, live.Lights.resolvedStyle.display, "Off: no lights");
             Assert.AreEqual(DisplayStyle.None, live.Rim.resolvedStyle.display, "Off: no comet");
             Panels.OnCard.Live = false;
