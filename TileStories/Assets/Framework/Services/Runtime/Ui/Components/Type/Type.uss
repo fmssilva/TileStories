@@ -37,6 +37,8 @@
 .ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
 /* words straight on a picture (U-CL A5): the on-scrim ink with the text halo (the clear nav bar's, Nav.uss) */
 .ts-type.ts-type--on-picture { color: var(--ts-on-scrim); text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo); -unity-text-outline-width: var(--ts-text-halo-close-width); -unity-text-outline-color: var(--ts-text-halo); }
+/* the eyebrow on a picture is too small for a halo (4.5:1 on the worst wall pixel, U-CL SWEEP): it sits on the picture tag's plate (TsBadge tag glass) */
+.ts-type.ts-type--eyebrow.ts-type--on-picture { align-self: flex-start; padding: var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-chrome-glass-hero); text-shadow: none; -unity-text-outline-width: 0; }
 
 /* the look's eyebrow: the theme's caps (--ts-eyebrow-caps: Premium caps, Playful sentence case), Premium tracked */
 .ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }

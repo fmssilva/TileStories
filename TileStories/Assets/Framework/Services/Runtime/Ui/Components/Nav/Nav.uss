@@ -94,6 +94,8 @@
 .ts-navbar__body { position: absolute; left: 0; right: 0; }
 .ts-navbar__body > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
+.ts-style-balloons .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
+.ts-glass-vol .ts-navbar--fill-solid > .ts-navbar__body > .ts-volume, .ts-style-balloons .ts-navbar--fill-solid > .ts-navbar__body > .ts-volume { display: flex; --vol: "solid"; }
 .ts-over-world .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "world"; }
 .ts-navbar--over-hero > .ts-navbar__body, .ts-navbar__body--off { display: none; }
 .ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
@@ -149,6 +151,7 @@
 .ts-style-balloons .ts-navbar__hi-face { background-color: var(--ts-clear); }
 .ts-navbar__hi-face > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "solid"; }
+.ts-style-balloons .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-frame {
     display: flex;
     --hand: "circle";

@@ -144,8 +144,8 @@
     border-radius: var(--ts-commands-all-radius);
     background-color: var(--ts-commands-all-face);
 }
-.ts-commands__floor--item > .ts-volume { display: flex; --vol: "commands-item"; }
-.ts-commands__floor--all > .ts-volume { display: flex; --vol: "commands-all"; }
+.ts-commands__floor--item > .ts-volume { display: flex; --vol: "glass"; }
+.ts-commands__floor--all > .ts-volume { display: flex; --vol: "glass"; }
 .ts-commands__item { height: var(--ts-media-row); flex-direction: row; align-items: center; padding: 0 var(--ts-space-3); }
 .ts-commands__rule {
     padding-top: var(--ts-line-width);
