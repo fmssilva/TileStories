@@ -42,7 +42,7 @@ namespace TileStories.Services
                 foreach (var l in Layers(theme, "--ts-" + _kind + "-volume")) (l.Inset ? inset : outer).Add(l);
                 foreach (var l in Layers(theme, "--ts-" + _kind + "-drop")) (l.Inset ? inset : outer).Add(l);
             }
-            string key = string.Join("|", inset.ConvertAll(l => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour}")) + "#" + string.Join("|", outer.ConvertAll(l => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour}"));
+            string key = string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key));
             if (key == _key) return;
             _key = key;
             _inset = inset;
@@ -50,6 +50,8 @@ namespace TileStories.Services
             BuildCount++;
             MarkDirtyRepaint();
         }
+
+        private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Bottom}";
 
         private static List<ShadowLayer> Layers(ThemeResolver theme, string token) =>
             theme.TryShadow(token, out var shadow) ? ThemeShadowText.Layers(shadow) : new List<ShadowLayer>();

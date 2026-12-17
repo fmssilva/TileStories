@@ -1,6 +1,5 @@
-// The Lab's shadow and fade-stop text <-> the theme's typed values (U-CL K9b, D-26, C2-27): Parse reads "inset 0 1px 0 rgba(255,255,255,.9),
-// 0 3px 6px rgba(20,17,13,.22)" into layers, Write gives the same text back byte for byte (the import and the Lab parity read the text;
-// the asset and every reader hold the layers). Layers gives the ones Unity draws: a literal colour, seen (alpha > 0), two lengths at least.
+// The Lab's shadow and fade-stop text <-> the theme's typed values (U-CL K9b, D-26): "inset 0 1px 0 rgba(255,255,255,.9), 0 3px 6px #000" into layers and back
+// byte for byte; Layers gives the ones Unity draws (a literal or graded "linear-gradient(top, bottom)" colour, seen, two lengths at least).
 // Stop lists ("0.002 0.055, 0.143 0.149") are a fade's (share, alpha) pairs, not shadows.
 using System.Collections.Generic;
 using System.Globalization;
@@ -23,12 +22,11 @@ namespace TileStories.Services
                 var layer = new ThemeShadowLayer { colour = default, spreadRole = "", colourRole = "", colourText = "" };
                 var lengths = new List<float>();
                 var words = Split(part, ' ').ToList();
-                // - the colour is the last word when it is one (a literal, var() or color-mix()); a var() before it is a length's role
                 if (words.Count > 0 && IsColour(words[words.Count - 1]))
                 {
                     layer.colourText = words[words.Count - 1];
                     words.RemoveAt(words.Count - 1);
-                    if (VolumeRule.TryColour(layer.colourText, out var c)) layer.colour = c;
+                    if (VolumeRule.TryColour(layer.colourText, out var c) || VolumeRule.TryGradient(layer.colourText, out c, out _)) layer.colour = c;
                     layer.colourRole = RoleOf(layer.colourText);
                 }
                 foreach (string w in words)
@@ -63,20 +61,22 @@ namespace TileStories.Services
             }));
         }
 
-        // The layers Unity draws (VolumeRule's), in order: a literal colour that shows, two lengths at least
         public static List<ShadowLayer> Layers(ThemeShadow shadow)
         {
             var drawn = new List<ShadowLayer>();
             if (shadow.layers == null) return drawn;
             foreach (var l in shadow.layers)
             {
-                if (l.lengths < 2 || !string.IsNullOrEmpty(l.spreadRole) || !VolumeRule.TryColour(l.colourText ?? "", out _) || !(l.colour.a > 0f)) continue;
-                drawn.Add(new ShadowLayer { Inset = l.inset, X = l.x, Y = l.y, Blur = l.blur, Spread = l.spread, Colour = l.colour });
+                if (l.lengths < 2 || !string.IsNullOrEmpty(l.spreadRole)) continue;
+                string text = l.colourText ?? "";
+                bool graded = VolumeRule.TryGradient(text, out var top, out var bottom);
+                if (!graded && !VolumeRule.TryColour(text, out _)) continue;
+                if (!(l.colour.a > 0f) && !(graded && bottom.a > 0f)) continue;
+                drawn.Add(new ShadowLayer { Inset = l.inset, X = l.x, Y = l.y, Blur = l.blur, Spread = l.spread, Colour = graded ? top : l.colour, Bottom = bottom, Graded = graded });
             }
             return drawn;
         }
 
-        // A stop list: every comma part two plain numbers
         public static bool IsStops(string text)
         {
             var parts = Split((text ?? "").Trim(), ',').ToList();
@@ -106,15 +106,13 @@ namespace TileStories.Services
         private static string Length(float v) => v == 0f ? "0" : ThemeAssetTable.Number(v) + "px";
 
         private static bool IsColour(string w) =>
-            w.StartsWith("#") || w.StartsWith("rgb") || w == "transparent" || w.StartsWith("var(") || w.StartsWith("color-mix(");
+            w.StartsWith("#") || w.StartsWith("rgb") || w == "transparent" || w.StartsWith("var(") || w.StartsWith("color-mix(") || w.StartsWith("linear-gradient(");
 
-        // var(--x) -> --x; anything else -> ""
         private static string RoleOf(string w) => w.StartsWith("var(") && w.EndsWith(")") && w.IndexOf(')') == w.Length - 1 ? w.Substring(4, w.Length - 5) : "";
 
         private static bool TryLength(string w, out float v) =>
             float.TryParse(w.EndsWith("px") ? w.Substring(0, w.Length - 2) : w, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
 
-        // Parts at depth 0 (a comma or a space inside rgba(...) or color-mix(...) never splits)
         private static IEnumerable<string> Split(string s, char by)
         {
             int depth = 0, from = 0;

@@ -314,6 +314,9 @@
 /* Premium's control relief (AT-223): a grey glow round the outline, fading toward the top (--ts-control-drop; light only, no inner shadow) */
 .ts-glass-vol .ts-btn > .ts-volume, .ts-glass-vol .ts-ibtn > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "control"; }
 .ts-glass-vol .ts-btn--text > .ts-volume, .ts-glass-vol .ts-btn--soft > .ts-volume, .ts-glass-vol .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume { display: none; }
+/* Playful's buttons and discs read the same «control» volume over their hand line (AT-234); Playful's theme sets none until a pick */
+.ts-style-balloons .ts-btn > .ts-volume, .ts-style-balloons .ts-ibtn > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "control"; }
+.ts-style-balloons .ts-btn--text > .ts-volume, .ts-style-balloons .ts-btn--soft > .ts-volume, .ts-style-balloons .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume { display: none; }
 /* over a picture: Premium's glass volume; in a head (a bar's slot, D-7): the raised volume, the bar's over-media face, the glass sheen */
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-ibtn--in-head > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }

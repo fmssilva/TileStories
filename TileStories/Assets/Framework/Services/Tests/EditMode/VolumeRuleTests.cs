@@ -77,6 +77,28 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AGradedContour_RunsFromItsTopColourDownToItsBottomColour_InsideAndOut()
+        {
+            var rim = VolumeRule.Parse("inset 0 0 0 1.5px linear-gradient(#FFFFFF, rgba(255,255,255,.30))");
+            Assert.AreEqual(1, rim.Count, "a graded colour is one drawn layer");
+            Assert.IsTrue(rim[0].Graded);
+            Assert.AreEqual(1f, rim[0].Colour.a, 1e-4f);
+            Assert.AreEqual(0.3f, rim[0].Bottom.a, 1e-4f);
+            var bands = VolumeRule.Bands(rim[0], Face);
+            Assert.AreEqual(1f, bands.OrderBy(q => q.Y0).First().Top.a, 0.02f, "lit at the top");
+            Assert.AreEqual(0.3f, bands.OrderBy(q => q.Y1).Last().Bottom.a, 0.02f, "its bottom colour at the foot");
+            var mid = bands.Where(q => q.Y0 >= 49f && q.Y1 <= 51f).ToList();
+            Assert.Greater(mid.Count, 0, "precondition: rows at mid-height");
+            Assert.AreEqual(0.65f, mid[0].Top.a, 0.02f, "half way down, half way between");
+            var thread = VolumeRule.Bands(VolumeRule.Parse("0 0 0 1.5px linear-gradient(rgba(20,17,13,.16), rgba(20,17,13,.52))")[0], Face);
+            Assert.Less(thread.Where(q => q.Y1 <= 1f).Max(q => q.Top.a), 0.18f, "the thread light over the top");
+            Assert.Greater(thread.Where(q => q.Y0 >= 99f).Max(q => q.Bottom.a), 0.5f, "and dark under the foot");
+            Assert.AreEqual(0, VolumeRule.Parse("inset 0 0 0 1px linear-gradient(transparent, rgba(0,0,0,0))").Count, "a graded layer clear at both ends paints nothing");
+            var seen = VolumeRule.OverGround(rim[0], new Color(28 / 255f, 28 / 255f, 28 / 255f));
+            Assert.AreNotEqual(rim[0].Bottom.a, seen.Bottom.a, "both ends are set for Unity's linear blend");
+        }
+
+        [Test]
         public void ARoundedFace_NarrowsAtItsCorners()
         {
             Assert.IsTrue(Face.Span(0.5f, out float a0, out float a1));

@@ -83,6 +83,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, ThemeShadowText.Layers(s).Count, "a role colour and a clear one are not drawn (as VolumeRule.Parse)");
             Assert.AreEqual(0, ThemeShadowText.Parse("none").layers.Count);
             Assert.AreEqual("none", ThemeShadowText.Write(ThemeShadowText.Parse("none")));
+            const string graded = "inset 0 0 0 1.5px linear-gradient(#FFFFFF, rgba(255,255,255,.30)), 0 0 0 1px rgba(20,17,13,.30)";
+            Assert.AreEqual(graded, ThemeShadowText.Write(ThemeShadowText.Parse(graded)), "a graded colour comes back byte for byte");
+            var g = ThemeShadowText.Layers(ThemeShadowText.Parse(graded));
+            Assert.AreEqual((2, true, false), (g.Count, g[0].Graded, g[1].Graded));
+            Assert.AreEqual(0.3f, g[0].Bottom.a, 1e-4f);
             Assert.IsTrue(ThemeShadowText.IsStops("0.002 0.055, 0.998 0.835"));
             Assert.IsFalse(ThemeShadowText.IsStops("0 0 0 0 transparent"));
         }

@@ -7,11 +7,12 @@ using TileStories.LookKit;
 namespace TileStories.Services
 {
     // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
+    // A graded layer (colour "linear-gradient(top, bottom)", AT-234) runs from its top colour to its bottom colour down the face: the lit-top, dark-bottom contour.
     public struct ShadowLayer
     {
-        public bool Inset;
+        public bool Inset, Graded;
         public float X, Y, Blur, Spread;
-        public Color Colour;
+        public Color Colour, Bottom;
     }
 
     public readonly struct RRect
@@ -59,7 +60,6 @@ namespace TileStories.Services
     {
         public const float Step = 1f;
 
-        // The Lab's text, drawn (ThemeShadowText; an unreadable list draws nothing)
         public static List<ShadowLayer> Parse(string list)
         {
             try { return ThemeShadowText.Layers(ThemeShadowText.Parse(list)); }
@@ -68,14 +68,22 @@ namespace TileStories.Services
 
         public static ShadowLayer OverGround(ShadowLayer s, Color ground)
         {
-            float a = s.Colour.a, lc = Lum(s.Colour), lg = Lum(ground);
-            if (Mathf.Abs(lc - lg) < 1e-4f) return s;
-            float lt = Lum(Color.Lerp(ground, s.Colour, a));
-            var c = s.Colour;
-            c.a = Mathf.Clamp01((lt - lg) / (lc - lg));
-            s.Colour = c;
+            s.Colour = Seen(s.Colour, ground);
+            if (s.Graded) s.Bottom = Seen(s.Bottom, ground);
             return s;
         }
+
+        private static Color Seen(Color c, Color ground)
+        {
+            float lc = Lum(c), lg = Lum(ground);
+            if (Mathf.Abs(lc - lg) < 1e-4f) return c;
+            float lt = Lum(Color.Lerp(ground, c, c.a));
+            c.a = Mathf.Clamp01((lt - lg) / (lc - lg));
+            return c;
+        }
+
+        public static Color At(ShadowLayer s, RRect face, float y) =>
+            s.Graded && face.H > 0f ? Color.Lerp(s.Colour, s.Bottom, Mathf.Clamp01((y - face.Y) / face.H)) : s.Colour;
 
         private static float Lum(Color c) => ToneRule.Luminance(c);
 
@@ -92,7 +100,7 @@ namespace TileStories.Services
             if (s.Blur <= 0f)
             {
                 var hole = s.Spread != 0f ? face.Grow(-s.Spread) : face.Grow(0f, s.X, s.Y);
-                Rows(face, hole, face.Y, face.Y + face.H, s.Colour, s.Colour, quads, 0.5f);
+                Rows(face, hole, face.Y, face.Y + face.H, s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
                 return;
             }
             float centre = Mathf.Abs(s.Y) + s.Spread, half = s.Blur / 2f, from = Mathf.Max(0f, centre - half), to = centre + half;
@@ -102,7 +110,8 @@ namespace TileStories.Services
             {
                 float d = top ? y - face.Y : face.Y + face.H - y;
                 float k = Mathf.Clamp01((to - d) / Mathf.Max(0.01f, to - from));
-                return new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a * k);
+                var c = At(s, face, y);
+                return new Color(c.r, c.g, c.b, c.a * k);
             });
         }
 
@@ -110,7 +119,7 @@ namespace TileStories.Services
         {
             if (s.Blur <= 0f)
             {
-                Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), s.Colour, s.Colour, quads, 0.5f);
+                Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
                 return;
             }
             int rings = Mathf.Clamp(Mathf.RoundToInt(s.Blur / 2f), 4, 12);
@@ -119,9 +128,13 @@ namespace TileStories.Services
                 float e = s.Spread + s.Blur / 2f - (i + 0.5f) * s.Blur / rings;
                 var shape = face.Grow(e, s.X, s.Y);
                 var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a / rings);
-                Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, 2f);
+                Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, 2f, s.Graded ? y => Ring(At(s, face, y), rings) : null);
             }
         }
+
+        private static Func<float, Color> Graded(ShadowLayer s, RRect face) => s.Graded ? y => At(s, face, y) : null;
+
+        private static Color Ring(Color c, int rings) => new(c.r, c.g, c.b, c.a / rings);
 
         private static void Rows(RRect shape, RRect hole, float yFrom, float yTo, Color top, Color bottom, List<VolumeQuad> quads, float step, Func<float, Color> at = null)
         {
@@ -141,6 +154,22 @@ namespace TileStories.Services
 
         private static VolumeQuad Quad(float x0, float x1, float y0, float y1, Color top, Color bottom) =>
             new() { X0 = x0, X1 = x1, Y0 = y0, Y1 = y1, Top = top, Bottom = bottom };
+
+        public static bool TryGradient(string text, out Color top, out Color bottom)
+        {
+            top = bottom = Color.clear;
+            const string Head = "linear-gradient(";
+            if (text == null || !text.StartsWith(Head) || !text.EndsWith(")")) return false;
+            string inner = text.Substring(Head.Length, text.Length - Head.Length - 1);
+            int depth = 0, cut = -1;
+            for (int i = 0; i < inner.Length && cut < 0; i++)
+            {
+                if (inner[i] == '(') depth++;
+                else if (inner[i] == ')') depth--;
+                else if (inner[i] == ',' && depth == 0) cut = i;
+            }
+            return cut > 0 && TryColour(inner.Substring(0, cut).Trim(), out top) && TryColour(inner.Substring(cut + 1).Trim(), out bottom);
+        }
 
         public static bool TryColour(string text, out Color c)
         {
