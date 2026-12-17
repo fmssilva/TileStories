@@ -586,7 +586,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Panel_TheStage_LetsTheWallThrough_AndTheTitlePlate_IsFirmerThanGlassInPlayful()
+        public IEnumerator Panel_TheStage_LetsTheWallThrough_AndTheTitlePlate_IsThePanelLevel()
         {
             var panels = new List<(Look l, TsPanel stage, TsPanel plate, TsPanel glass)>();
             foreach (var l in _looks)
@@ -607,16 +607,14 @@ namespace TileStories.Tests
                 if (l.Style == "premium")
                 {
                     AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
-                    AssertColour(Token(l, "--ts-glass-stage"), plate.resolvedStyle.backgroundColor, $"{l}: the plate reads the stage glass (pixel-equal)");
+                    AssertColour(Token(l, "--ts-glass-panel"), plate.resolvedStyle.backgroundColor, $"{l}: the plate = the panel level (AT-222)");
                 }
                 else
                 {
                     Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
                     AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
                     Assert.IsTrue(plate.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color face), $"{l}: the plate's hand face");
-                    AssertColour(Token(l, "--ts-glass-plate"), face, $"{l}: the plate's hand face is its own glass");
-                    if (l.Mode == "light") Assert.Greater(Token(l, "--ts-glass-plate").a, Token(l, "--ts-glass-panel").a, $"{l}: AT-211, the title plate firmer than the clear glass");
-                    else Assert.AreEqual(0.82f, Token(l, "--ts-glass-plate").a, 0.005f, $"{l}: AT-213, the dark title plate firms like light (~82 %)");
+                    AssertColour(Token(l, "--ts-glass-panel"), face, $"{l}: the plate's hand face = the panel level (AT-222)");
                 }
                 Assert.AreEqual(0.30f, Token(l, "--ts-glass-stage").a, 0.005f, $"{l}: MD-252, the stage at 30 %");
                 Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");

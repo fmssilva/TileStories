@@ -113,7 +113,9 @@
 .ts-style-balloons .ts-btn > .ts-ring, .ts-style-balloons .ts-ibtn__disc > .ts-ring { display: none; }
 .ts-style-balloons .ts-btn > .ts-btn__words, .ts-style-balloons .ts-btn > .ts-icon { color: var(--ts-ink); }
 .ts-style-balloons .ts-btn--main > .ts-frame { --hand-face: var(--ts-accent); }
-.ts-style-balloons .ts-btn--main > .ts-frame, .ts-style-balloons .ts-btn--cta > .ts-frame, .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; }
+.ts-style-balloons .ts-btn--main > .ts-frame, .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; }
+/* the CTA's one line (AT-96, AT-221): its own width and ink, thinner and softer than bold in the dark */
+.ts-style-balloons .ts-btn--cta > .ts-frame, .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc > .ts-frame { --hand-weight: "cta"; --hand-ink: var(--ts-cta-line); }
 .ts-style-balloons .ts-btn--main > .ts-btn__words, .ts-style-balloons .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-button-glass); }
 .ts-style-balloons .ts-btn--outline > .ts-frame, .ts-style-balloons .ts-btn--outline-bold > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
@@ -223,6 +225,10 @@
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+/* the kit option «button-shine» (AT-223, off by default): Playful light's coloured buttons and discs wear the bar disc's top-left shine */
+.ts-opt-button-shine-on.ts-style-balloons.ts-mode-light .ts-btn--main > .ts-frame, .ts-opt-button-shine-on.ts-style-balloons.ts-mode-light .ts-btn--positive > .ts-frame,
+.ts-opt-button-shine-on.ts-style-balloons.ts-mode-light .ts-btn--strong > .ts-frame, .ts-opt-button-shine-on.ts-style-balloons.ts-mode-light .ts-ibtn--main > .ts-ibtn__disc > .ts-frame,
+.ts-opt-button-shine-on.ts-style-balloons.ts-mode-light .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-shine: "corner"; --hand-shine-col: var(--ts-shine-disc); }
 .ts-style-balloons .ts-ibtn--strong > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: var(--ts-cta-scale-disc) var(--ts-cta-scale-disc); }
 .ts-ibtn--checked > .ts-ibtn__disc { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); background-color: var(--ts-sheet-open); }
@@ -305,6 +311,9 @@
    button, here at their owner in the theme's import order (Surfaces, Messages, Talk, Fields, Nav, Balloon, Page), each at the weight
    it had there. A part sets the option (Context, Face, Tone, TsChevron.Wear); its own sheet keeps only the button's place. ===== */
 
+/* Premium's control relief (AT-223): a grey glow round the outline, fading toward the top (--ts-control-drop; light only, no inner shadow) */
+.ts-glass-vol .ts-btn > .ts-volume, .ts-glass-vol .ts-ibtn > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "control"; }
+.ts-glass-vol .ts-btn--text > .ts-volume, .ts-glass-vol .ts-btn--soft > .ts-volume, .ts-glass-vol .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume { display: none; }
 /* over a picture: Premium's glass volume; in a head (a bar's slot, D-7): the raised volume, the bar's over-media face, the glass sheen */
 .ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-ibtn--in-head > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "raised"; }

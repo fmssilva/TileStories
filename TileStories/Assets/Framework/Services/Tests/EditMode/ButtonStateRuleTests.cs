@@ -97,7 +97,7 @@ namespace TileStories.Editor.Tests
             var fl = GlowRule.Of(Look("balloons", "light"));
             Assert.AreEqual((true, 1f, 5f, 0.70f, 11f, 0.38f, 1f), (fl.Rim, fl.RimA, fl.Drop1, fl.Drop1A, fl.Drop2, fl.Drop2A, fl.Burst), "Playful light: white rim, 5 px 70 %, 11 px 38 %");
             var fd = GlowRule.Of(Look("balloons", "dark"));
-            Assert.AreEqual((true, 0.45f, 4f, 0.46f, 9f, 0.20f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark: cream rim 45 %, 4 px 46 %, 9 px 20 %");
+            Assert.AreEqual((true, 0.30f, 4f, 0.46f, 9f, 0.20f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark: cream rim 30 % (AT-221), 4 px 46 %, 9 px 20 %");
             Assert.IsFalse(pl.Rim || pd.Rim, "Premium lights a ring, no rim");
             Assert.Less(pd.HaloA, pl.HaloA, "Premium dark: a softer halo (never a lighthouse)");
             Assert.Less(fd.Drop1A + fd.Drop2A, fl.Drop1A + fl.Drop2A, "Playful dark: softer drop glows (never a lighthouse)");

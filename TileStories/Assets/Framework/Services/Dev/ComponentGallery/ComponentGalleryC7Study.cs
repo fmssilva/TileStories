@@ -1,6 +1,6 @@
 // U-CL C7 phase 1 (AT-209, M19), dev only: f35 the Timeline view's period header in four looks, over its grid of squares, 1755 lit (CTA).
 // A = the plainest (a phone gallery's month: the date bold, the name, the count); B + a hairline rule after the words; C the date in a
-// raised key at rest (the era key); D the header on a tinted band. Every option wears C5's dark accents (f30 b, f31 b), study cells only.
+// raised key at rest (the era key); D the header on a tinted band. Dark accents: the theme's (C5 p2).
 using System.Collections.Generic;
 using System.Linq;
 using static TileStories.DevTools.ComponentGalleryStudy;
@@ -16,12 +16,6 @@ namespace TileStories.DevTools
         public static readonly string[] Pages = { "timeline" };
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);
-
-        private static IEnumerable<Cell> Base()
-        {
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f30" && v.Key == "b").Cells) yield return c;
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f31" && v.Key == "b").Cells) yield return c;
-        }
 
         private static IEnumerable<Cell> All(string token, string value) => Per(token, value, value, value, value);
 
@@ -44,7 +38,6 @@ namespace TileStories.DevTools
         private static Variant V(string key, string name, IEnumerable<Cell> cells)
         {
             var v = new Variant { Family = Family, Key = key, Name = name, Page = "", Looks = AllLooks };
-            v.Cells.AddRange(Base());
             v.Cells.AddRange(cells);
             return v;
         }

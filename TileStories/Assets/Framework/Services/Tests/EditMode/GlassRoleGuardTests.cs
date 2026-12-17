@@ -60,8 +60,10 @@ namespace TileStories.Tests
                 Assert.IsTrue(playful.Success, "Playful " + mode);
                 StringAssert.Contains("--ts-glass-stage: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the stage glass too (30 % in both styles)");
                 StringAssert.DoesNotContain("--ts-glass-media:", playful.Groups[1].Value, "Playful: media is its solid face, no own glass");
-                StringAssert.Contains("--ts-glass-plate: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the title plate's own, firmer glass (AT-211/213)");
-                StringAssert.DoesNotContain("--ts-glass-plate:", rule.Groups[1].Value, "Premium " + mode + ": the plate reads its stage glass (pixel-equal)");
+                StringAssert.DoesNotContain("--ts-glass-plate:", playful.Groups[1].Value, "Playful " + mode + ": no own plate glass (AT-222)");
+                StringAssert.DoesNotContain("--ts-glass-plate:", rule.Groups[1].Value, "Premium " + mode + ": no own plate glass (AT-222)");
+                var modeRule = Regex.Match(css, @"\.ts-mode-" + mode + @" \{([^}]*)\}");
+                StringAssert.Contains("--ts-glass-plate: var(--ts-glass-panel)", modeRule.Groups[1].Value, mode + ": the title plate = the panel level in every look (AT-222)");
             }
         }
     }

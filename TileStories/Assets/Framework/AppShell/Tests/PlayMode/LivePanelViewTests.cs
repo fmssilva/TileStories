@@ -53,7 +53,10 @@ namespace TileStories.Tests
         private static IEnumerator Frames(int n = 3)
         {
             for (int i = 0; i < n; i++) yield return null;
+            yield return new WaitForSecondsRealtime(TwoLightTicksS);
         }
+
+        private const float TwoLightTicksS = 0.07f;
 
         private IEnumerator Open(SheetStopRule.Stop stop = SheetStopRule.Stop.Half)
         {
@@ -70,7 +73,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
         }
 
-        // The card's panel in view (scrolled to it when the hero pushes it down)
         private IEnumerator PanelInView()
         {
             var view = Sheet.Stack.Scroll.contentViewport.worldBound;
@@ -96,7 +98,6 @@ namespace TileStories.Tests
         private static TsLight.LiveLayer LiveOf(VisualElement surface) =>
             surface is TsPanel p ? p.LiveLayer : surface is TsBubble b ? b.LiveLayer : null;
 
-        // The Live layers sit behind the words: after the surface's own frame and halo, before its first content child
         private static void AssertLayers(VisualElement surface, string where)
         {
             var live = LiveOf(surface);
@@ -110,7 +111,6 @@ namespace TileStories.Tests
             Assert.AreEqual(PickingMode.Ignore, live.Lights.pickingMode, where + ": the light never takes a tap");
         }
 
-        // ---- behaviour ----
 
         [UnityTest]
         public IEnumerator TheCardsPanel_TheChat_TheMini_AndTheOffer_AreLive()
@@ -121,7 +121,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Panels.OnCard.LiveLayer.Look.Comets, "one comet at rest");
             yield return Chat();
             AssertLayers(Panels.Floating, "the chat");
-            // - the guide shows something: the chat folds into the guide's Mini, still Live, the comet stopped on the thing's side
             Assert.IsTrue(Card.ShowBlock(Painting, Text, CardShowMark.Mark.Block(), "The palace had its own opera house."), "the show runs");
             yield return CardTestInput.UntilStill(Sheet);
             yield return Frames(6);
@@ -132,7 +131,6 @@ namespace TileStories.Tests
             float side = GuidePanelHost.Side(Panels.Floating, Card.ShowMark.On) ?? -1f;
             float expected = Main.AzuOnCard?.LookShare ?? side;
             Assert.AreEqual(expected, mini.Head, 0.001f, "on the shown thing's side (DC-219)");
-            // - the offer: one turn of the comet, then still
             yield return EndMini();
             var bubble = OpenOffer();
             yield return Frames(4);
@@ -158,7 +156,6 @@ namespace TileStories.Tests
             Panels.PinnedLevel = 1f;
             yield return Frames(4);
             Assert.AreEqual(LiveStateRule.SpeakGlowMax, Panels.OnCard.Halo.Strength, 0.01f, "speaking loud: the glow at its strongest");
-            // - Reduce Motion: today's CTA panel (the whole ring), the lights standing
             TsLight.Reduced = () => true;
             yield return Frames(4);
             Assert.AreEqual(0, live.Look.Comets, "no comet");
@@ -169,7 +166,6 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(0.2f);
             Assert.AreEqual(still, live.Head, "nothing moves");
             TsLight.Reduced = () => false;
-            // - saving: a comet only while active
             TsLight.Saving = () => true;
             Panels.Pinned = GuideMood.Rest;
             yield return Frames(4);
@@ -178,12 +174,10 @@ namespace TileStories.Tests
             yield return Frames(4);
             Assert.AreEqual(1, live.Look.Comets, "saving while listening: the comet");
             TsLight.Saving = () => false;
-            // - the app's pick: Off = the CTA light only
             ThemeController.SetPartOption(KitOptions.LiveLight.Name, LiveStateRule.LightOff);
             yield return Frames(4);
             Assert.AreEqual(DisplayStyle.None, live.Lights.resolvedStyle.display, "Off: no lights");
             Assert.AreEqual(DisplayStyle.None, live.Rim.resolvedStyle.display, "Off: no comet");
-            // - Live off: no layer left behind
             Panels.OnCard.Live = false;
             Assert.IsFalse(Panels.OnCard.hierarchy.Children().Any(c => c.ClassListContains(TsLight.LightsClass) || c.ClassListContains(TsLight.RimClass)),
                 "no Live layer left");
@@ -208,7 +202,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.Flex, vol.resolvedStyle.display, e.name + ": drawn");
                 Assert.AreEqual(0f, e.resolvedStyle.borderTopColor.a, 0.01f, e.name + ": no hairline");
             }
-            // - LY2-36: nothing between them and the panel clips (no overflow clip on the way up); a chip that does not fit stands aside
             foreach (var chip in chips)
                 for (var p = chip.parent; p != null && p != panel; p = p.parent)
                     Assert.IsFalse(Clips(p), chip.name + ": " + p.name + " clips it");
@@ -216,8 +209,6 @@ namespace TileStories.Tests
                 Assert.LessOrEqual(chip.worldBound.xMax, panel.Chips.worldBound.xMax + 0.5f, "a shown chip is whole");
         }
 
-        // LY2-34 R, DC-285, DC-288: the messages lie flat in both styles (a filled face, no outline, no hand line); DC-290: the head's link
-        // line in the gold
         [UnityTest]
         public IEnumerator TheMessages_LieFlat_InBothStyles_TheHeadsLinkInGold()
         {
@@ -286,7 +277,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Panels.Floating.Head.resolvedStyle.filter.Any(), "no blur left");
         }
 
-        // Does it clip its children (UI Toolkit keeps overflow off IResolvedStyle; its own ShouldClip, internal)
         private static bool Clips(VisualElement e)
         {
             var should = typeof(VisualElement).GetMethod("ShouldClip", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -294,7 +284,6 @@ namespace TileStories.Tests
             return (bool)should.Invoke(e, null);
         }
 
-        // The show cleared and the Mini ended (the panel opened again ends it, GuideShowRule), then the panel closed: the offer's moment
         private IEnumerator EndMini()
         {
             Card.ShowMark.Clear();
@@ -306,7 +295,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Panels.ShowsMini, "precondition: the Mini ended");
         }
 
-        // The offer as the card makes it (CardAskOfferView.Open, the guide's slot held open for the print)
         private TsBubble OpenOffer()
         {
             var open = typeof(CardAskOfferView).GetMethod("Open", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -315,7 +303,6 @@ namespace TileStories.Tests
             return Panels.Offer.Bubble;
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
 
         private static string Look(string style, string mode)
         {
@@ -338,8 +325,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // LY2 screens 3 (the card's panel at rest), 4 (the chat speaking), 5 (the veil), 6/11 (the Mini panel), the guide's Mini showing
-        // and the offer, per look; the panel and the chat also in phone landscape and tablet portrait
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_LivePanels([Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {
@@ -357,7 +342,6 @@ namespace TileStories.Tests
                     yield return Print("3_panel" + tag);
                     if (f.name == "tablet")
                     {
-                        // - the fun fact's heading on the card's glass (the Architect's 2.2:1 on Premium tablet)
                         var fun = Sheet.Stack.Scroll.Q(className: "card-fun");
                         if (fun != null && fun.resolvedStyle.display == DisplayStyle.Flex)
                         {
@@ -384,7 +368,6 @@ namespace TileStories.Tests
                         yield return Print("5_veil" + tag);
                         rec.Pose(RecorderMode.Idle, 0f, null);
                         yield return Frames(2);
-                        // - the guide shows: its Mini, the comet stopped on the thing's side
                         Card.ShowBlock(Painting, Text, CardShowMark.Mark.Block(), "The palace had its own opera house, opened in March 1755.");
                         yield return CardTestInput.UntilStill(Sheet);
                         yield return Frames(8);
@@ -402,7 +385,6 @@ namespace TileStories.Tests
                     foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
-                    // - LY2 screen 11: the main screen's panel (no card)
                     Router.Open(GuideActions.Panel);
                     yield return CardTestInput.EffectsDone();
                     yield return Frames(8);
@@ -413,7 +395,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The states strip, Premium light: thinking (2 comets), Reduce Motion, Live light Still and Off
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_States()
         {

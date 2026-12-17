@@ -163,7 +163,7 @@
 }
 .ts-style-balloons .ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-face: var(--ts-accent); }
 /* CTA + Selected (AT-92, AT-96): one bold line, the gold light outside it (TsHalo); no second ring */
-.ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-weight: "bold"; }
+.ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-weight: "cta"; --hand-ink: var(--ts-cta-line); }
 
 .ts-style-balloons .ts-navbar__frame {
     display: flex;

@@ -54,6 +54,7 @@ namespace TileStories.DevTools
             {
                 [KitOptions.Chevron.Name] = Opt("chevron", TsChevron.Looks[0]),
                 [KitOptions.TitleWeight.Name] = Opt("title", TsTopBar.TitleWeights[0]),
+                [KitOptions.ButtonShine.Name] = Opt("shine", KitOptions.ButtonShine.Default),
             };
         }
 
@@ -361,6 +362,30 @@ namespace TileStories.DevTools
         }
 
         public static Variant Today() => new() { Family = "t", Key = "t", Name = "Today", Page = "", Looks = AllLooks };
+
+        public static string GroundOf(string page) => page == "settings" || page == "states" ? "plain" : "camera";
+
+        internal static void Layer(UnityEngine.UIElements.VisualElement target, string cls, bool over)
+        {
+            var volume = new TsVolume { name = cls };
+            volume.RemoveFromClassList(TsVolume.Block);
+            volume.AddToClassList(cls);
+            var host = target.parent;
+            var box = new UnityEngine.UIElements.VisualElement { name = cls + "-box", pickingMode = UnityEngine.UIElements.PickingMode.Ignore };
+            box.style.position = UnityEngine.UIElements.Position.Absolute;
+            box.Add(volume);
+            host.Insert(over ? host.IndexOf(target) + 1 : host.IndexOf(target), box);
+            target.RegisterCallback<UnityEngine.UIElements.GeometryChangedEvent>(e =>
+            {
+                var r = e.newRect;
+                box.style.left = r.x;
+                box.style.top = r.y;
+                box.style.width = r.width;
+                box.style.height = r.height;
+                float radius = target.resolvedStyle.borderTopLeftRadius > 0.5f ? target.resolvedStyle.borderTopLeftRadius : r.height * 0.5f;
+                box.style.borderTopLeftRadius = box.style.borderTopRightRadius = box.style.borderBottomLeftRadius = box.style.borderBottomRightRadius = radius;
+            });
+        }
 
         public static readonly string[] BolderFamilies = { "f2", "f7", "f8", "f9" };
         public static readonly string[] StrongestKeys = { "f2e", "f6d", "f7e", "f8e", "f9e" };

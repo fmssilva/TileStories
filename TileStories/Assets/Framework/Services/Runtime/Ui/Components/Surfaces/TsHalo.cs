@@ -5,7 +5,7 @@ namespace TileStories.Services
 {
     // The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows +
     // sparks (AT-25/43, the OT5 board); strengths are GlowRule's per look. Owners: buttons, icon buttons, the nav bar's lit item; never a
-    // tap. BandWidth: one crisp band for the blur (AT-100). U-CL C5: halo colour --ts-cta-halo, gold rim --ts-cta-rim-gold.
+    // tap. BandWidth: one crisp band for the blur (AT-100). Halo colour --ts-cta-halo (U-CL C5).
     [UxmlElement]
     public partial class TsHalo : VisualElement
     {
@@ -15,7 +15,7 @@ namespace TileStories.Services
         private static float RimPx => KitTheme.Number("--ts-halo-rim");
         private static float SparkEdgeAlpha => KitTheme.Number("--ts-halo-spark-edge-alpha");
 
-        public const string HaloToken = "--ts-cta-halo", RimGoldToken = "--ts-cta-rim-gold";
+        public const string HaloToken = "--ts-cta-halo";
 
         private string _shape = Disc;
 
@@ -67,7 +67,6 @@ namespace TileStories.Services
             Dark = ThemeController.IsDark(this);
             Look = GlowRule.Of(theme);
             _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
-            if (theme.TryNumber(RimGoldToken, out float rimGold) && rimGold > 0f) _rim = Gold;
             _edge = theme.TryColour("--ts-outline", out var outline) ? outline : Gold;
             return true;
         }

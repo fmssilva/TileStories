@@ -1,6 +1,6 @@
 // U-CL C8 phase 1 (AT-219, A16), dev only: f33 the Sub-row in four looks. A = r11 as is with the later lines (DC-94 light ⌄ on the line;
 // OT-77; AT-217 no gold line); B-D refine only the line's arc and fade and the relief (the row against its sub-sub-row). The same light ⌄
-// in every option (dev 17 Dec); the dark looks' line ink = C5's recommendations (f30 b ivory, f31 b P1 lilac), in study cells only.
+// in every option (dev 17 Dec); Premium dark's line ink = the ivory accent (C5 p2), in study cells only.
 using System.Collections.Generic;
 using System.Linq;
 using static TileStories.DevTools.ComponentGalleryStudy;
@@ -19,10 +19,7 @@ namespace TileStories.DevTools
 
         private static IEnumerable<Cell> Base()
         {
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f30" && v.Key == "b").Cells) yield return c;
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f31" && v.Key == "b").Cells) yield return c;
             yield return C(Glass, Dark, Line, "#EFE6D6");
-            yield return C(Balloons, Dark, Line, "#C3A6FF");
         }
 
         private static IEnumerable<Cell> All(string token, string value)
@@ -81,7 +78,7 @@ namespace TileStories.DevTools
         {
             var plan = new List<(Variant, string, string)>();
             foreach (var v in Variants)
-                foreach (string page in Pages) plan.Add((v, page, ComponentGalleryC5Study.GroundOf(page)));
+                foreach (string page in Pages) plan.Add((v, page, GroundOf(page)));
             return plan;
         }
     }

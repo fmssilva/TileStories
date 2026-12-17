@@ -12,13 +12,7 @@ namespace TileStories.Tests
 {
     // The App tab's button states on real parts in the four looks: the icon button, the Button, the Sub-row and the main bar's lit ✦.
     // AT-25 / AT-32 / AT-43 (the OT5 board, design_review/ot5/st__*.jpg; the gallery's States page): built under the four look roots
-    // (ThemeController.ApplyLook) on a real runtime panel drawing into a texture, read back from resolvedStyle, the hand frame's spec
-    // and TsHalo's last paint:
-    //   - CTA: the gold halo inside the face, painted with GlowRule's values for the look (dark: far less light), the face a touch bigger;
-    //   - Selected: the strong face -- Premium (hues off) the accent, Playful (hues on) its role's strong tone, never the Normal tone;
-    //   - CTA + Selected: both; Normal and Selected carry no halo;
-    //   - the bar's lit ✦: lit = the CTA (the normal face, the halo), chosen too = the strong accent face, still lit;
-    //   - the Sub-row's open button is the Selected state.
+    // (ThemeController.ApplyLook) on a real runtime panel, read back; Premium Selected = the accent, Playful its role's strong tone in the look.
     [Category("Services")]
     public class ButtonStatesSceneTests
     {
@@ -64,7 +58,6 @@ namespace TileStories.Tests
             foreach (var (style, mode) in Looks) _looks.Add(Build(document.rootVisualElement, style, mode));
             for (int f = 0; f < MaxFrames && !Ready(); f++) yield return null;
             Assert.IsTrue(Ready(), $"the four looks never laid out within {MaxFrames} frames -- SETUP (panel) is wrong");
-            // - the bars choose and light once laid out; the halos paint on the next frames
             for (int f = 0; f < 8; f++) yield return null;
         }
 
@@ -111,7 +104,6 @@ namespace TileStories.Tests
             return l;
         }
 
-        // The main bar (Explore · ✦ · You), `chosen` chosen and `lit` lit, as the main screen draws it
         private static TsNavBar MainBar(int chosen, int lit)
         {
             var bar = new TsNavBar();
@@ -132,6 +124,14 @@ namespace TileStories.Tests
             Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryColour(token, out var c), $"precondition: {token} resolves");
             theme.TryColour(token, out var colour);
             return colour;
+        }
+
+        private static Color StrongIn(VisualElement under, float hue)
+        {
+            float sat = 0f, lig = 0f;
+            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryNumber("--ts-state-strong-saturation", out sat)
+                && theme.TryNumber("--ts-state-strong-lightness", out lig), "precondition: the look's strong tone resolves");
+            return ButtonStateRule.Hsl(hue, sat, lig);
         }
 
         private static float Distance(Color a, Color b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
@@ -183,9 +183,9 @@ namespace TileStories.Tests
                 if (l.Playful)
                 {
                     float hue = ButtonStateRule.HueOf("media", Token(l.Root, "--ts-role-media-lip")).Value;
-                    Near(ButtonStateRule.StrongOf(hue), selected, $"{l}: Media's strong tone (AT-32)");
+                    Near(StrongIn(l.Root, hue), selected, $"{l}: Media's strong tone in its look (AT-32, AT-227: dimmer in the dark)");
                     Near(Token(l.Root, "--ts-role-media"), normal, $"{l}: Normal: Media's own role tone");
-                    Near(ButtonStateRule.StrongOf(ButtonStateRule.HueOf("guide", Token(l.Root, "--ts-role-guide-lip")).Value), FaceOf(l, l.Guide), $"{l}: the Button's strong Guide tone");
+                    Near(StrongIn(l.Root, ButtonStateRule.HueOf("guide", Token(l.Root, "--ts-role-guide-lip")).Value), FaceOf(l, l.Guide), $"{l}: the Button's strong Guide tone");
                 }
                 else
                 {
@@ -225,8 +225,6 @@ namespace TileStories.Tests
             }
         }
 
-        // AT-96 (U-AT3a4, over UAR1 #10a's thick ink ring): Playful's CTA + Selected is ONE bold drawn line with the gold glow outside it
-        // (the icon button, the bar's chosen ✦) -- no offset second ring in any state; Premium draws no frame
         [Test]
         public void PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing()
         {
@@ -243,7 +241,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The States page of each look, whole (its 390 x 900 panel), for the design review: TestEvidence/ArScreen/states_<style>_<mode>.png
         [UnityTest]
         public IEnumerator Prints_TheStatesPage_InTheFourLooks()
         {

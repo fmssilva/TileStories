@@ -1,6 +1,6 @@
 // U-CL C4 phase 1 (AT-203/207/210..217), dev only: f28 the panels in four looks. A = the decided mockups + the later decided lines (AT-203 0.94,
 // AT-139 title plate, AT-211/213, AT-217); B the lit edge (ST-42/43/53/55), C the lift (AT-141, MD-484/166), D density + neutral glow (AT-139/141).
-// Every option wears C5's recommended controls (f30 b, f31 b with MD-252's stage, f32 B/D); a nested (level-2) panel gets its edge and lift as layers.
+// The controls and dark accents are the theme's (C5 p2); a nested (level-2) panel gets its edge and lift as layers.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -17,21 +17,8 @@ namespace TileStories.DevTools
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);
 
-        private static IEnumerable<Cell> C5Picks()
-        {
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f30" && v.Key == "b").Cells) yield return c;
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f31" && v.Key == "b").Cells) yield return c;
-            var raised = ComponentGalleryC5Study.Variants.First(v => v.Family == "f32" && v.Key == "b").Cells;
-            var glow = ComponentGalleryC5Study.Variants.First(v => v.Family == "f32" && v.Key == "d").Cells;
-            foreach (var c in raised) if (c.Style == Glass && c.Mode == Day) yield return c;
-            foreach (var c in glow) if (c.Mode == Night) yield return c;
-            yield return C(Balloons, Night, "--ts-glass-stage", "#342848@0.3");
-            yield return C(Balloons, Night, "--ts-glass-plate", "#342848@0.82");
-        }
-
         private static IEnumerable<Cell> Base()
         {
-            foreach (var c in C5Picks()) yield return c;
             yield return C(Glass, Night, "--ts-glass-panel", "#1A1B1E@0.94");
             yield return C(Glass, Day, "--ts-glass-plate", "#FBFAF7@0.82");
             yield return C(Glass, Night, "--ts-glass-plate", "#1A1B1E@0.82");
@@ -51,8 +38,6 @@ namespace TileStories.DevTools
             v.Cells.AddRange(Base());
             v.Cells.AddRange(cells);
             v.Options["c4"] = Look;
-            v.Options["c5"] = ComponentGalleryC5Study.Look;
-            v.Options["dress"] = "drop sheen";
             return v;
         }
 
@@ -104,7 +89,7 @@ namespace TileStories.DevTools
         {
             var plan = new List<(Variant, string, string)>();
             foreach (var v in Variants)
-                foreach (string page in Pages) plan.Add((v, page, ComponentGalleryC5Study.GroundOf(page)));
+                foreach (string page in Pages) plan.Add((v, page, GroundOf(page)));
             return plan;
         }
 
@@ -116,8 +101,8 @@ namespace TileStories.DevTools
             root.Query<TsPanel>().ForEach(p => { if (p.Nested && p.parent != null) found.Add(p); });
             foreach (var panel in found)
             {
-                ComponentGalleryC5Study.Layer(panel, Level2Drop, false);
-                ComponentGalleryC5Study.Layer(panel, Level2Edge, true);
+                Layer(panel, Level2Drop, false);
+                Layer(panel, Level2Edge, true);
             }
         }
     }

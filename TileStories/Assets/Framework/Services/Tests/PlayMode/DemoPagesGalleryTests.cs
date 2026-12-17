@@ -232,7 +232,7 @@ namespace TileStories.Tests
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c8", "opt");
             var plan = ComponentGalleryC8Study.Plan();
-            plan.AddRange(ComponentGalleryC8Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryC5Study.GroundOf(p))));
+            plan.AddRange(ComponentGalleryC8Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryStudy.GroundOf(p))));
             Assert.AreEqual(5 * 3, plan.Count, "precondition: f33 a-d + today on the Sub-row, gallery and settings pages");
             var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
                 ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
@@ -263,7 +263,7 @@ namespace TileStories.Tests
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c6", "opt");
             var plan = ComponentGalleryC6Study.Plan();
-            plan.AddRange(ComponentGalleryC6Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryC5Study.GroundOf(p))));
+            plan.AddRange(ComponentGalleryC6Study.Pages.Select(p => (ComponentGalleryStudy.Today(), p, ComponentGalleryStudy.GroundOf(p))));
             Assert.AreEqual(5 * 2, plan.Count, "precondition: f34 a-d + today on the item and Command rows pages");
             var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
                 ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
@@ -333,17 +333,61 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_C5Options([Values("f29", "f30", "f31", "f32")] string family)
+        public IEnumerator Prints_C5Demo([Values("before", "after")] string run)
         {
-            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c5", "opt");
-            var plan = ComponentGalleryC5Study.Plan(family);
-            Assert.Greater(plan.Count, 0, "precondition: the family's options and pages");
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c5", "p2_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoWorld, ComponentGalleryHarness.Page.States };
+            string written = "";
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C5Drift()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string root = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c5", "p2_drift");
+            int copied = 0;
+            try
+            {
+                foreach (var (name, reduce) in new[] { ("move_t0", false), ("move_t3", false), ("reduce_t0", true), ("reduce_t3", true) })
+                {
+                    TsLight.Reduced = () => reduce;
+                    if (name.EndsWith("t3")) yield return new WaitForSecondsRealtime(3f);
+                    string to = System.IO.Path.Combine(root, name);
+                    System.IO.Directory.CreateDirectory(to);
+                    string written = "";
+                    yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
+                    foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+                        copied++;
+                    }
+                }
+            }
+            finally
+            {
+                TsLight.ResetStaticState();
+            }
+            Assert.AreEqual(4 * ComponentGalleryHarness.Looks.Length, copied, "the Guide page in the four looks, twice moving and twice under Reduce Motion");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C5Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c5", "p2_opt");
+            var plan = ComponentGalleryC5Study.Plan();
+            Assert.AreEqual(4 * 3, plan.Count, "precondition: f36 a-d on the item, states and guide pages");
             var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
                 ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
             Assert.IsNotNull(write, "precondition: the theme sheet's writer");
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             for (int f = 0; f < 3; f++) yield return null;
-            Debug.Log("[U-CL C5] options " + family + ": " + _harness.Study.Done);
+            Debug.Log("[U-CL C5] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
     }

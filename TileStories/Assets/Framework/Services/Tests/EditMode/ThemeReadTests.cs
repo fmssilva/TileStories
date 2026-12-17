@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
     {
         public static readonly string[] PartReads = GlowRule.Tokens
             .Concat(new[] { ChosenBlurRule.Alpha, ChosenBlurRule.Size, ChosenBlurRule.Down })
-            .Concat(new[] { TsHalo.HaloToken, TsHalo.RimGoldToken })
+            .Concat(new[] { TsHalo.HaloToken, TsRoughFrame.WeightToken("cta"), TsRoughFrame.CtaLineToken })
             .Concat(new[] { TsComet.WidthToken, "--ts-focus-gap", "--ts-focus-width", "--ts-radius-xl", SubRowArc.WidthToken, SubRowArc.FadeToken })
             .Concat(ThemeTableImport.K9bTokens)
             .Concat(ThemeTableImport.A5Tokens)
@@ -44,7 +44,7 @@ namespace TileStories.Editor.Tests
             ["glass/light"] = new[] { 2f, 1f, 0.42f, 12f, 2f, 0.72f, 0.24f, 1f, 0f, 0f, 0f, 0f, 0f, 0f },
             ["glass/dark"] = new[] { 1.5f, 0.78f, 0.22f, 10f, 0f, 0.40f, 0.12f, 0.55f, 0f, 0f, 0f, 0f, 0f, 0f },
             ["balloons/light"] = new[] { 2f, 1f, 0.40f, 11f, 1f, 0.66f, 0.22f, 1f, 1f, 1f, 5f, 0.70f, 11f, 0.38f },
-            ["balloons/dark"] = new[] { 1.5f, 0.75f, 0.20f, 9f, 0f, 0.38f, 0.10f, 0.65f, 1f, 0.45f, 4f, 0.46f, 9f, 0.20f },
+            ["balloons/dark"] = new[] { 1.5f, 0.75f, 0.20f, 9f, 0f, 0.38f, 0.10f, 0.65f, 1f, 0.30f, 4f, 0.46f, 9f, 0.20f },
         };
 
         [Test]

@@ -19,7 +19,6 @@ namespace TileStories.Services
             Default = fallback ?? values[0];
         }
 
-        // `value` if it is one of the option's values (or a number, for a number option), else the default
         public string Valid(string value)
         {
             if (string.IsNullOrEmpty(value)) return Default;
@@ -28,18 +27,14 @@ namespace TileStories.Services
             return Default;
         }
 
-        // The value `el` sits under (its root's; the app's outside a marked root)
         public string Of(VisualElement el) => Valid(ThemeController.PartOption(el, Name));
 
-        // The app's value (what a host keys its drawing on, a part not yet built)
         public string App => Valid(ThemeController.PartOption(Name));
 
-        // A number option's value as a number
         public static float Number(string value) => float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
         public static string Text(float value) => value.ToString("R", CultureInfo.InvariantCulture);
     }
 
-    // The kit parts' look options, one table (AppDesignHost: app/design.json components -> ThemeController.SetPartOptions)
     public static class KitOptions
     {
         public static readonly KitOption Notice = new("notice", TsNotice.Looks);
@@ -54,11 +49,11 @@ namespace TileStories.Services
         public static readonly KitOption TitleWeight = new("title-weight", TsTopBar.TitleWeights);
         public static readonly KitOption LiveLight = new("live-light", LiveStateRule.Lights);
         public static readonly KitOption Aurora = new("aurora", new[] { "on", "off" });
+        public static readonly KitOption ButtonShine = new("button-shine", new[] { "off", "on" });
 
         public static readonly IReadOnlyList<KitOption> All =
-            new[] { Notice, SubRowLines, SubRowWell, SubRowPeriod, SubRowEdge, NavHighlight, NavHiLook, NavDepth, Chevron, TitleWeight, LiveLight, Aurora };
+            new[] { Notice, SubRowLines, SubRowWell, SubRowPeriod, SubRowEdge, NavHighlight, NavHiLook, NavDepth, Chevron, TitleWeight, LiveLight, Aurora, ButtonShine };
 
-        // Only the valid values, by name (what the roots carry: an unknown value drops to the part's default)
         public static Dictionary<string, string> Valid(IEnumerable<KeyValuePair<string, string>> options)
         {
             var o = new Dictionary<string, string>();

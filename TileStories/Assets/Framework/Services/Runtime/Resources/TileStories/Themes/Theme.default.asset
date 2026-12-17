@@ -2126,35 +2126,40 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period header row''s side padding (a band plate''s inset); 0 until C7''s pick'
+      note: 'U-CL C7 (AT-209, M19): the period header row''s side padding (a band
+        plate''s inset); 0 until C7''s pick'
     - name: --ts-period-pad-y
       value:
         value: 0
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period header row''s top and foot padding; 0 until C7''s pick'
+      note: 'U-CL C7 (AT-209, M19): the period header row''s top and foot padding;
+        0 until C7''s pick'
     - name: --ts-period-radius
       value:
         value: 0
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period header row''s corner radius (a band plate); 0 until C7''s pick'
+      note: 'U-CL C7 (AT-209, M19): the period header row''s corner radius (a band
+        plate); 0 until C7''s pick'
     - name: --ts-period-key-pad
       value:
         value: 12
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period''s date key, its side padding (the lit pill round the date)'
+      note: 'U-CL C7 (AT-209, M19): the period''s date key, its side padding (the
+        lit pill round the date)'
     - name: --ts-period-key-shift
       value:
         value: -12
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the date key''s left shift, so the date''s words sit on the grid''s left edge at rest'
+      note: 'U-CL C7 (AT-209, M19): the date key''s left shift, so the date''s words
+        sit on the grid''s left edge at rest'
     - name: --ts-period-key-height
       value:
         value: 36
@@ -2168,7 +2173,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its width; 0 until C7''s pick'
+      note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its
+        width; 0 until C7''s pick'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -5238,10 +5244,10 @@ MonoBehaviour:
         note: 
       - name: --ts-glass-plate
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-stage
+        role: --ts-glass-panel
         state: 3
-        note: 'U-CL C4 (AT-123/211): the title plate over a picture; Premium reads
-          the stage glass it wore until C4 (pixel-equal), Playful sets its own'
+        note: 'AT-222 (U-CL C5 p2): the title plate = the panel glass level in every
+          look (one ladder, no own alpha)'
       - name: --ts-subrow-line
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-accent
@@ -5283,32 +5289,43 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate); clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate);
+          clear until C7''s pick'
       - name: --ts-period-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until
+          C7''s pick'
       - name: --ts-period-rule
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its ink; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words,
+          its ink; clear until C7''s pick'
       - name: --ts-period-key-face
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear
+          until C7''s pick'
       - name: --ts-period-key-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear
+          until C7''s pick'
       - name: --ts-period-lit-face
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s gold ring (AT-217)'
+        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s
+          gold ring (AT-217)'
+      - name: --ts-cta-line
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-outline
+        state: 0
+        note: 'AT-221 (U-CL C5 p2): the CTA''s line ink'
       lengths:
       - name: --ts-rim-band
         value:
@@ -5325,6 +5342,14 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
+      - name: --ts-hand-cta
+        value:
+          value: 3.4
+          unit: 0
+        role: 
+        state: 0
+        note: 'AT-221 (U-CL C5 p2): the CTA''s one hand line width (TsRoughFrame
+          weight cta); = bold where no style sets it'
       numbers:
       - name: --ts-rim-sweep-arc
         value: 62
@@ -5656,16 +5681,17 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-accent
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-orange-400
+        value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 1}
+        role: 
         state: 0
-        note: 'Accent: the heritage option of the accent knob (light cobalt, dark
-          gold)'
+        note: 'AT-221/227 (U-CL C5 p2): the dark looks'' accent = the first accent
+          option''s (heritage) ivory'
       - name: --ts-accent-text
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-pal-glass-orange-400
+        value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 1}
+        role: 
         state: 0
-        note: 
+        note: 'AT-221/227 (U-CL C5 p2): the dark looks'' accent = the first accent
+          option''s (heritage) ivory'
       - name: --ts-accent-shine
         value: {r: 1, g: 0.94509804, b: 0.78431374, a: 1}
         role: 
@@ -6941,10 +6967,10 @@ MonoBehaviour:
         note: 
       - name: --ts-glass-plate
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-stage
+        role: --ts-glass-panel
         state: 3
-        note: 'U-CL C4 (AT-123/211): the title plate over a picture; Premium reads
-          the stage glass it wore until C4 (pixel-equal), Playful sets its own'
+        note: 'AT-222 (U-CL C5 p2): the title plate = the panel glass level in every
+          look (one ladder, no own alpha)'
       - name: --ts-subrow-line
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-accent
@@ -6986,32 +7012,43 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate); clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate);
+          clear until C7''s pick'
       - name: --ts-period-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until
+          C7''s pick'
       - name: --ts-period-rule
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its ink; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words,
+          its ink; clear until C7''s pick'
       - name: --ts-period-key-face
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear
+          until C7''s pick'
       - name: --ts-period-key-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear until C7''s pick'
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear
+          until C7''s pick'
       - name: --ts-period-lit-face
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s gold ring (AT-217)'
+        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s
+          gold ring (AT-217)'
+      - name: --ts-cta-line
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-outline
+        state: 0
+        note: 'AT-221 (U-CL C5 p2): the CTA''s line ink'
       lengths:
       - name: --ts-rim-band
         value:
@@ -7028,6 +7065,14 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
+      - name: --ts-hand-cta
+        value:
+          value: 3.4
+          unit: 0
+        role: 
+        state: 0
+        note: 'AT-221 (U-CL C5 p2): the CTA''s one hand line width (TsRoughFrame
+          weight cta); = bold where no style sets it'
       numbers:
       - name: --ts-rim-sweep-arc
         value: 40
@@ -7039,6 +7084,16 @@ MonoBehaviour:
         value: 24
         role: 
         state: 1
+        note: 
+      - name: --ts-state-strong-lightness
+        value: 0.44
+        role: 
+        state: 0
+        note: 
+      - name: --ts-state-strong-saturation
+        value: 0.72
+        role: 
+        state: 0
         note: 
       durations: []
       easings: []
@@ -7249,13 +7304,13 @@ MonoBehaviour:
       tokens:
         colours:
         - name: --ts-accent
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 1}
           role: 
           state: 0
           note: 'Accent: the heritage option of the accent knob (light cobalt, dark
             gold)'
         - name: --ts-accent-text
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 1}
           role: 
           state: 0
           note: 
@@ -7679,16 +7734,16 @@ MonoBehaviour:
       tokens:
         colours:
         - name: --ts-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-orange-400
-          state: 0
-          note: 'Accent: the heritage option of the accent knob (light cobalt, dark
-            gold)'
-        - name: --ts-accent-text
-          value: {r: 1, g: 0.76862746, b: 0.41960785, a: 1}
+          value: {r: 0.5764706, g: 0.70980394, b: 0.93333334, a: 1}
           role: 
           state: 0
-          note: 
+          note: 'AT-217/221 (U-CL C5 p2): Playful dark''s Selected and accent: a
+            soft sky on the navy, never gold, less bright'
+        - name: --ts-accent-text
+          value: {r: 0.6627451, g: 0.77254903, b: 0.95686275, a: 1}
+          role: 
+          state: 0
+          note: 'AT-217/221 (U-CL C5 p2): the accent''s words on the navy'
         - name: --ts-on-accent
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800
@@ -10723,12 +10778,6 @@ MonoBehaviour:
         role: 
         state: 0
         note: 'U-CL C2 phase 2 (AT-214): Premium keeps its title face'
-      - name: --ts-cta-rim-gold
-        value: 0
-        role: 
-        state: 0
-        note: 'U-CL C5 (AT-217): 1 = Playful''s CTA rim in the wall''s gold (0: white/cream
-          rim)'
       durations: []
       easings:
       - name: --ts-ease-emphasis
@@ -11324,6 +11373,79 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-control-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colourRole: 
+              colourText: rgba(20,17,13,.22)
+          role: 
+          state: 0
+          note: 'AT-223 (U-CL C5 p2): Premium light controls'' relief: a grey glow
+            on the outline fading toward the top, no blob, no inner shadow'
+        - name: --ts-knob-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colourRole: 
+              colourText: rgba(20,17,13,.22)
+          role: 
+          state: 0
+          note: 'AT-223: the switch and slider knobs wear the controls'' relief'
         fadeStops: []
         gradients: []
     - key: dark
@@ -11472,7 +11594,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         - name: --ts-topbar-line
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.75}
+          value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 0.6}
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium dark B: the horizon line at the
@@ -11488,6 +11610,32 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
+        - name: --ts-result-fill
+          value: {r: 0.8862745, g: 0.84705883, b: 0.7764706, a: 0.12}
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the chosen tint in Premium dark''s ivory accent'
+        - name: --ts-accent-shine
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-light-1
+          value: {r: 0.043137256, g: 0.039215688, b: 0.03529412, a: 0.7}
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): Premium dark guide panel = black + gold tones;
+            the black'
+        - name: --ts-live-light-2
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-221: the gold'
+        - name: --ts-live-light-3
+          value: {r: 0.72156864, g: 0.5019608, b: 0.17254902, a: 0.22}
+          role: 
+          state: 0
+          note: 'AT-221: the amber between'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12405,12 +12553,6 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C2 phase 2 (AT-214): Playful titles wear the title-medium weight
           (less bold)'
-      - name: --ts-cta-rim-gold
-        value: 0
-        role: 
-        state: 0
-        note: 'U-CL C5 (AT-217): 1 = Playful''s CTA rim in the wall''s gold (0: white/cream
-          rim)'
       durations: []
       easings: []
       fontStyles: []
@@ -12855,12 +12997,6 @@ MonoBehaviour:
           state: 3
           note: 'MD-252/385: the 3D and 360 stage, 30 % in both styles (the wall
             seen through); U-CL C4 gave the title plate its own token'
-        - name: --ts-glass-plate
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.82}
-          role: 
-          state: 3
-          note: 'AT-211/213 (U-CL C4): the title plate over the picture, firmer than
-            the clear glass (~82 %)'
         - name: --ts-topbar-over-media
           value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
           role: 
@@ -12936,6 +13072,20 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-hand-cta
+          value:
+            value: 2.6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-221: Playful light CTA line, a step under bold 3'
+        - name: --ts-halo-rim
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the CTA''s outer rim thinner'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -13527,12 +13677,6 @@ MonoBehaviour:
           state: 3
           note: 'MD-252/385: the 3D and 360 stage, 30 % in both styles (the wall
             seen through); U-CL C4 gave the title plate its own token'
-        - name: --ts-glass-plate
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.82}
-          role: 
-          state: 3
-          note: 'AT-213 (U-CL C4): the dark title plate firms like light (~82 %,
-            AT-139)'
         - name: --ts-topbar-over-media
           value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.93}
           role: 
@@ -13585,6 +13729,37 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
+        - name: --ts-result-fill
+          value: {r: 0.5764706, g: 0.70980394, b: 0.93333334, a: 0.16}
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the chosen tint in Playful dark''s sky accent'
+        - name: --ts-accent-shine
+          value: {r: 0.8862745, g: 0.9254902, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the accent''s shine (no gold)'
+        - name: --ts-live-light-1
+          value: {r: 0.039215688, g: 0.078431375, b: 0.2509804, a: 0.85}
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the guide panel''s deep navy (top left), the
+            gradient''s start'
+        - name: --ts-live-light-2
+          value: {r: 0.9411765, g: 0.69803923, b: 0.28235295, a: 0.8}
+          role: 
+          state: 0
+          note: 'AT-221: the warm gold the gradient runs to (bottom right)'
+        - name: --ts-live-light-3
+          value: {r: 0.78431374, g: 0.5411765, b: 0.23529412, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-221: the honey between them'
+        - name: --ts-cta-line
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.62}
+          role: 
+          state: 0
+          note: 'AT-221: Playful dark CTA line, cream less white'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13609,6 +13784,20 @@ MonoBehaviour:
           state: 0
           note: 'AT-212 (U-CL C1, Arq 16 Dec, provisional): Playful dark strokes
             one lighter step'
+        - name: --ts-hand-cta
+          value:
+            value: 2.4
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-221: Playful dark CTA line, thinner than bold 2.6'
+        - name: --ts-halo-rim
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-221 (U-CL C5 p2): the CTA''s outer rim thinner'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -13659,7 +13848,7 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
             0); was GlowRule''s C# table'
         - name: --ts-glow-rim-a
-          value: 0.45
+          value: 0.3
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s

@@ -76,7 +76,6 @@ namespace TileStories.DevTools
             ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
             var built = ComponentGalleryPages.Build(page, backdrop, Study);
-            if (ComponentGalleryC5Study.On(Study)) ComponentGalleryC5Study.Dress(built, Study);
             if (ComponentGalleryC4Study.On(Study)) ComponentGalleryC4Study.Dress(built, Study);
             col.Add(built);
             return col;

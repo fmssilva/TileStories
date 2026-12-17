@@ -186,7 +186,7 @@ namespace TileStories.Services
             var spec = new HandSpec
             {
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
-                Lw = Px(theme, Clean(_c.Weight) == "bold" ? "--ts-hand-bold" : "--ts-hand-normal"), Breaks = _c.HasBreaks ? _c.Breaks : 0,
+                Lw = Px(theme, WeightToken(_c.Weight)), Breaks = _c.HasBreaks ? _c.Breaks : 0,
                 Amp = Mathf.Min(wobble, (kind == HandShapeKind.Line ? w : Mathf.Min(w, h)) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
                 Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
@@ -233,6 +233,10 @@ namespace TileStories.Services
         }
 
         private static string Clean(string v) => (v ?? "").Trim().Trim('"');
+
+        public const string CtaLineToken = "--ts-cta-line";
+
+        public static string WeightToken(string weight) => Clean(weight) switch { "bold" => "--ts-hand-bold", "cta" => "--ts-hand-cta", _ => "--ts-hand-normal" };
 
         private static float Px(ThemeResolver theme, string v)
         {

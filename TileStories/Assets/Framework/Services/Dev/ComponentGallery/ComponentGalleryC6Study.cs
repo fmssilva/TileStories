@@ -1,6 +1,6 @@
 // U-CL C6 phase 1 (AT-208/207, MD-475/476), dev only: f34 the item's Command rows in four looks, how row 1 and row 2 part.
 // A = the decided mockups (md-12/04/05/06: an engraved rule, row 2 on a denser glass); B two tones, C row 2 a raised bar, D row 1 a sunk
-// well. Every option wears C5's recommended dark accents (f30 b ivory, f31 b P1), in study cells only.
+// well. The dark accents are the theme's (C5 p2).
 using System.Collections.Generic;
 using System.Linq;
 using static TileStories.DevTools.ComponentGalleryStudy;
@@ -19,12 +19,6 @@ namespace TileStories.DevTools
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);
 
-        private static IEnumerable<Cell> Base()
-        {
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f30" && v.Key == "b").Cells) yield return c;
-            foreach (var c in ComponentGalleryC5Study.Variants.First(v => v.Family == "f31" && v.Key == "b").Cells) yield return c;
-        }
-
         private static IEnumerable<Cell> All(string token, string value) => Per(token, value, value, value, value);
 
         private static IEnumerable<Cell> Per(string token, string pl, string pd, string yl, string yd)
@@ -38,7 +32,6 @@ namespace TileStories.DevTools
         private static Variant V(string key, string name, IEnumerable<Cell> cells)
         {
             var v = new Variant { Family = Family, Key = key, Name = name, Page = "", Looks = AllLooks };
-            v.Cells.AddRange(Base());
             v.Cells.AddRange(cells);
             return v;
         }
@@ -79,7 +72,7 @@ namespace TileStories.DevTools
         {
             var plan = new List<(Variant, string, string)>();
             foreach (var v in Variants)
-                foreach (string page in Pages) plan.Add((v, page, ComponentGalleryC5Study.GroundOf(page)));
+                foreach (string page in Pages) plan.Add((v, page, GroundOf(page)));
             return plan;
         }
     }

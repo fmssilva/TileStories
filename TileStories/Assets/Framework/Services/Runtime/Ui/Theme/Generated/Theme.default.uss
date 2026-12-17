@@ -1050,6 +1050,7 @@
     --ts-on-accent: var(--ts-pal-glass-grey-50);
     /* Accent: the heritage option of the accent knob (light cobalt, dark gold) */
     --ts-accent: var(--ts-pal-glass-blue-650);
+    /* AT-221/227 (U-CL C5 p2): the dark looks' accent = the first accent option's (heritage) ivory */
     --ts-accent-text: var(--ts-pal-glass-blue-650);
     /* The Open Row shine (R14.8): the brightest colour a light sweeping across the words gives them; >= 7:1 on every surface
        like any text (D1) */
@@ -1387,9 +1388,8 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
-    /* U-CL C4 (AT-123/211): the title plate over a picture; Premium reads the stage glass it wore until C4 (pixel-equal),
-       Playful sets its own */
-    --ts-glass-plate: var(--ts-glass-stage);
+    /* AT-222 (U-CL C5 p2): the title plate = the panel glass level in every look (one ladder, no own alpha) */
+    --ts-glass-plate: var(--ts-glass-panel);
     /* U-CL C8 (AT-219, OT-127, AT-217): the Sub-row's one top line, its own ink; the accent until the dark looks' non-gold
        pick (C5) */
     --ts-subrow-line: var(--ts-accent);
@@ -1416,10 +1416,14 @@
     --ts-period-key-edge: var(--ts-clear);
     /* U-CL C7 (AT-209, M19): the lit period's date key face under the CTA's gold ring (AT-217) */
     --ts-period-lit-face: var(--ts-sheet-open);
+    /* AT-221 (U-CL C5 p2): the CTA's line ink */
+    --ts-cta-line: var(--ts-outline);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
     --ts-live-comet-width: 2px;
+    /* AT-221 (U-CL C5 p2): the CTA's one hand line width (TsRoughFrame weight cta); = bold where no style sets it */
+    --ts-hand-cta: 3.4px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
     --ts-rim-sweep-arc: 62;
     --ts-app-glass-blur: 28;
@@ -1864,8 +1868,6 @@
     --ts-avatar-ripple-near-alpha: 0.22;
     --ts-avatar-ripple-far-alpha: 0.1;
     --ts-avatar-paused-face: 0.6;
-    --ts-state-strong-saturation: 0.9;
-    --ts-state-strong-lightness: 0.52;
     --ts-state-light-saturation: 0.85;
     --ts-state-light-lightness: 0.86;
     --ts-state-ink-on-strong-above: 0.42;
@@ -1990,8 +1992,8 @@
     --ts-ink-2: rgb(217, 209, 195);
     --ts-ink-3: rgb(194, 185, 168);
     --ts-on-accent: rgb(26, 18, 6);
-    --ts-accent: var(--ts-pal-glass-orange-400);
-    --ts-accent-text: var(--ts-pal-glass-orange-400);
+    --ts-accent: rgb(226, 216, 198);
+    --ts-accent-text: rgb(226, 216, 198);
     --ts-accent-shine: rgb(255, 241, 200);
     --ts-accent-2: rgb(180, 120, 40);
     --ts-accent-ring: var(--ts-accent);
@@ -2235,7 +2237,7 @@
     --ts-glass-media: var(--ts-app-glass);
     --ts-glass-stage: var(--ts-app-glass);
     --ts-glass-tab: var(--ts-app-glass);
-    --ts-glass-plate: var(--ts-glass-stage);
+    --ts-glass-plate: var(--ts-glass-panel);
     --ts-subrow-line: var(--ts-accent);
     --ts-glass-narrow: var(--ts-glass-panel);
     --ts-commands-item-face: var(--ts-clear);
@@ -2248,10 +2250,14 @@
     --ts-period-key-face: var(--ts-clear);
     --ts-period-key-edge: var(--ts-clear);
     --ts-period-lit-face: var(--ts-sheet-open);
+    --ts-cta-line: var(--ts-outline);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 2px;
+    --ts-hand-cta: 3.4px;
     --ts-rim-sweep-arc: 40;
     --ts-app-glass-blur: 24;
+    --ts-state-strong-lightness: 0.44;
+    --ts-state-strong-saturation: 0.72;
 }
 
 .ts-app.ts-theme-default {
@@ -2316,7 +2322,6 @@
     --ts-topbar-alpha: 0.94;
     --ts-eyebrow-caps: 1;
     --ts-topbar-title-medium: 0;
-    --ts-cta-rim-gold: 0;
     --ts-ease-emphasis: ease-out-circ;
     --ts-ease-wobble: ease-out-circ;
     --ts-ease-land: ease-out-circ;
@@ -2393,9 +2398,14 @@
     --ts-glass-stage: rgba(26, 27, 30, 0.3);
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
-    --ts-topbar-line: rgba(242, 181, 68, 0.75);
+    --ts-topbar-line: rgba(226, 216, 198, 0.6);
     --ts-world-edge: rgba(255, 248, 236, 0.5);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-result-fill: rgba(226, 216, 198, 0.12);
+    --ts-accent-shine: rgb(255, 255, 255);
+    --ts-live-light-1: rgba(11, 10, 9, 0.7);
+    --ts-live-light-2: rgba(242, 181, 68, 0.42);
+    --ts-live-light-3: rgba(184, 128, 44, 0.22);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2454,7 +2464,6 @@
     --ts-navbar-cradle-gap: 7;
     --ts-chevron-stroke-bold: 3.2;
     --ts-topbar-title-medium: 1;
-    --ts-cta-rim-gold: 0;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
@@ -2538,7 +2547,6 @@
     --ts-guide-label: rgb(114, 76, 22);
     --ts-gold-ink: rgb(160, 120, 69);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
-    --ts-glass-plate: rgba(255, 248, 236, 0.82);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(255, 248, 236, 0.7);
@@ -2551,6 +2559,8 @@
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 3px;
+    --ts-hand-cta: 2.6px;
+    --ts-halo-rim: 1px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -2653,7 +2663,6 @@
     --ts-guide-label: var(--ts-wall-mark);
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-glass-stage: rgba(38, 46, 107, 0.3);
-    --ts-glass-plate: rgba(38, 46, 107, 0.82);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
     --ts-glass-panel: rgba(38, 46, 107, 0.92);
@@ -2663,9 +2672,17 @@
     --ts-c3-ring: rgb(255, 248, 236);
     --ts-world-edge: rgb(6, 10, 34);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-result-fill: rgba(147, 181, 238, 0.16);
+    --ts-accent-shine: rgb(226, 236, 255);
+    --ts-live-light-1: rgba(10, 20, 64, 0.85);
+    --ts-live-light-2: rgba(240, 178, 72, 0.8);
+    --ts-live-light-3: rgba(200, 138, 60, 0.42);
+    --ts-cta-line: rgba(255, 248, 236, 0.62);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 2.6px;
+    --ts-hand-cta: 2.4px;
+    --ts-halo-rim: 1px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 9;
@@ -2675,7 +2692,7 @@
     --ts-glow-burst: 0.65;
     --ts-icon-stroke-scale: 0.6;
     --ts-glow-rim: 1;
-    --ts-glow-rim-a: 0.45;
+    --ts-glow-rim-a: 0.3;
     --ts-glow-drop-1: 4;
     --ts-glow-drop-1-a: 0.46;
     --ts-glow-drop-2: 9;
@@ -2703,8 +2720,8 @@
 }
 
 .ts-app.ts-theme-default.ts-accent-heritage.ts-mode-dark {
-    --ts-accent: rgb(242, 181, 68);
-    --ts-accent-text: rgb(242, 181, 68);
+    --ts-accent: rgb(226, 216, 198);
+    --ts-accent-text: rgb(226, 216, 198);
     --ts-on-accent: rgb(26, 18, 6);
 }
 
@@ -2764,8 +2781,8 @@
 }
 
 .ts-app.ts-theme-default.ts-accent-marigold.ts-mode-dark {
-    --ts-accent: var(--ts-pal-balloons-orange-400);
-    --ts-accent-text: rgb(255, 196, 107);
+    --ts-accent: rgb(147, 181, 238);
+    --ts-accent-text: rgb(169, 197, 244);
     --ts-on-accent: var(--ts-pal-balloons-blue-800);
 }
 
