@@ -351,12 +351,13 @@
 .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-icon, .ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
 .ts-ibtn--face-seal > .ts-ibtn__label, .ts-ibtn--face-round > .ts-ibtn__label { margin-top: var(--ts-line-width); }
 /* the ⌄ of a Sub-row (TsChevron.Wear row-close): always light (DC-82/89/94, MD-336, dev 17 Dec): the small thin glass disc (its face
-   the Secondary form's, a hairline edge in the line's ink as d06), the second ink, the row's own alpha (Nav.uss); on the scroll's roller the cream ink,
+   the Secondary form's, a hairline edge in the line's ink at the row's alpha as d06: TsChevron, USS has no color-mix), the ink, whole (the disc's face is the light part); on the scroll's roller the cream ink,
    no edge (OT-104) */
 .ts-chevron--row-close .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); }
-.ts-chevron.ts-chevron--row-close .ts-ibtn__disc { border-width: var(--ts-line-width); border-color: var(--ts-subrow-line); }
+.ts-chevron--row-close { --chevron-edge: var(--ts-subrow-line); --chevron-edge-alpha: var(--ts-subrow-close-alpha); }
+.ts-chevron.ts-chevron--row-close .ts-ibtn__disc { border-width: var(--ts-line-width); }
 .ts-chevron.ts-chevron--row-close.ts-chevron--on-paper .ts-ibtn__disc { border-width: 0; }
-.ts-chevron--row-close .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
+.ts-chevron--row-close .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink); }
 .ts-ibtn.ts-ibtn--face-seal { background-color: var(--ts-clear); }
 .ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc { width: var(--ts-scroll-kind-disc-w); height: var(--ts-scroll-kind-disc-h); border-top-left-radius: var(--ts-scroll-kind-disc-radius); border-top-right-radius: var(--ts-scroll-kind-disc-radius); border-bottom-left-radius: var(--ts-scroll-kind-disc-radius); border-bottom-right-radius: var(--ts-scroll-kind-disc-radius); border-width: var(--ts-scroll-kind-disc-edge); border-color: var(--ts-scroll-ink-edge); background-color: var(--ts-role-media); }
 .ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame { display: none; }

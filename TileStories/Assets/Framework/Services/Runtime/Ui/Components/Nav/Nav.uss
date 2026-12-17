@@ -39,7 +39,7 @@
    right (OT-66). Scroll: the parchment roll (ScrollPaper), the kinds down it, the chevron on the top roller's right end (OT-76). */
 .ts-subrow--alone > .ts-subrow__main { display: none; }
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
+.ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
@@ -61,7 +61,7 @@
     position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-row-radius); top: 0; height: var(--ts-subrow-row-edge);
     background-color: var(--ts-subrow-line);
 }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: var(--ts-subrow-close-alpha); }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); }
 .ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow__arc { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 /* the top line (SubRowArc, AT-219): Premium's alone row draws it on every edge (straight between the corners on the rule edge, to the

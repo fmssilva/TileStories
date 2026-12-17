@@ -408,7 +408,7 @@ namespace TileStories.Editor.Tests
             },
             ["G-K"] = new()
             {
-                ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (2, "A5 design pass: the kit's one colour write (a face and an ink), each client named in its header"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (6, "A5 design pass: the kit's one colour write (a face, an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header"),
             },
             ["G-T"] = new()
             {

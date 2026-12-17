@@ -20,12 +20,16 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<Color> FaceToken = new("--chevron-face");
         private static readonly CustomStyleProperty<float> SecondaryAlphaToken = new("--chevron-secondary-alpha");
         private static readonly CustomStyleProperty<float> BreathToken = new("--chevron-breath");
+        private static readonly CustomStyleProperty<Color> EdgeToken = new("--chevron-edge");
+        private static readonly CustomStyleProperty<float> EdgeAlphaToken = new("--chevron-edge-alpha");
 
         private string _form = Primary;
         private string _direction = Down;
         private Color _face;
         private float _secondaryAlpha;
         private float _breath;
+        private Color? _edge;
+        private float _edgeAlpha;
         private IVisualElementScheduledItem _breathing;
 
         public TsChevron() : this(Down) { }
@@ -45,6 +49,8 @@ namespace TileStories.Services
                 _face = e.customStyle.TryGetValue(FaceToken, out var c) ? c : default;
                 if (e.customStyle.TryGetValue(SecondaryAlphaToken, out float a)) _secondaryAlpha = Mathf.Clamp01(a);
                 _breath = e.customStyle.TryGetValue(BreathToken, out float b) ? b : 0f;
+                _edge = e.customStyle.TryGetValue(EdgeToken, out var edge) ? edge : null;
+                if (e.customStyle.TryGetValue(EdgeAlphaToken, out float ea)) _edgeAlpha = Mathf.Clamp01(ea);
                 Show();
             });
             RegisterCallback<AttachToPanelEvent>(_ => Show());
@@ -99,6 +105,9 @@ namespace TileStories.Services
                 var face = _face;
                 face.a *= _secondaryAlpha;
                 KitPaint.Face(Disc, _form == Secondary ? face : KitPaint.Sheet);
+                var edge = _edge ?? default;
+                edge.a *= _edgeAlpha;
+                KitPaint.Edge(Disc, _edge.HasValue ? edge : KitPaint.Sheet);
             }
             bool breathe = _form == Alert && _breath > 0f && panel != null && !TsParts.LoopsStill(this);
             if (breathe && _breathing == null)
