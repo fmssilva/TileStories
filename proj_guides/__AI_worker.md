@@ -122,6 +122,12 @@ TEST PLAN: <tier; fixtures by name; reader tests>. Stop when: <condition>. Out: 
 Model: <model + effort>. Report extras: <numbers | none>.
 ```
 
+### `U-TR · tests · test-suite review (the EditMode half over its cap)`
+Goal: the Feature tier's EditMode half (TileStories.Editor.Tests + LivingRoom.Editor.Tests) back under 10 min (now 11.6-12.2 min, 4511 tests) with every guarantee kept; rank fixtures by time from the latest TestResults (`scratchpad/TestResults_editmode_final.xml`), cheapest proof per slow fixture, one owner per check, flakes listed. Also: the transient StyleVariableResolver exception in study Prints runs (find the cause; fix if small, else name the owner). Replaces: nothing (tests only; no runtime or look change).
+Packet: none (the `test-suite-review` skill). Decisions: none. Look reference: none. Editor nodes: none.
+TEST PLAN: before/after times of the whole EditMode half (watcher method); every removed or merged test named with the test that now keeps its guarantee; the known VoicePackImporter red stays (Panorama). Stop when: the half ≤ 10 min measured twice, report. Out: runtime code, the Theme, any look; Panorama content.
+Model: Opus. Report extras: fixture time table before | after, guarantee map, comments_check = 0. Starts on the Architect's «Unity free».
+
 ### `U-CL C1 · App tab · Playful line + glass, light and dark (component round 1; study then propagate)`
 Goal: the Playful outline becomes a hand-drawn painter's stroke (irregular, varying width, clean, minimal) and Playful gets glass, in light and dark; Playful dark less bold. 5-6 good line options + 3-4 glass + bold, on whole demo pages; dev picks; then propagate to every user. Replaces: the smooth even hand line (AT-64/137) for Playful.
 Packet: `plans/U-CL/C1_playful_line.md`. Decisions: AT-64/67/113/137/197/203/206; every ID ticked. Look reference: none yet (the options are the study); today = a separate reference sheet, never an option. Editor nodes: none.
