@@ -45,3 +45,25 @@ Abri cada imagem do plano ao lado das linhas de decisão (`decisions/app-tab.md`
 - Notas para o build: (1) contagem de camadas ≤ 4 (ST-56) mostrada nas folhas; (2) o relatório repete a checklist com `[x]/[!]` e o print de cada ID; (3) o estudo f38 é reescrito a partir deste plano, nunca a partir dos valores da ordem anulada.
 
 **Veredicto: aprovado → GO.**
+
+---
+# v2 · checklist do Arquiteto para o plano v2 (V8 final no Unity, AT-240)
+Abri `v8_final_DECIDED.jpg`, a imagem 2× `v8_final_render2x.jpg`, o zoom dos cantos `v8_corner_zoom.jpg` e o Unity hoje, ao lado das linhas AT-233..240.
+
+| ID / imagem | O que diz | No plano | |
+|---|---|---|---|
+| `v8_final_DECIDED.jpg` | a maqueta final decidida | referência + imagem 2× para comparar ao píxel | ✅ |
+| AT-240 | tokens primeiro → página demo igual → folha maqueta \| Unity | ordem do código (1)-(4) | ✅ |
+| AT-239 Premium claro | brilho ao longo da borda, **sem estrelas pontuais** | tabela de valores | ⚠ a maqueta ainda tem um risco e uma estrela muito ténues no Premium claro. Decido pelas tuas palavras («não quero isso»): reflexos a **0** no Premium claro; a linha de diferença explica-o com a AT-239 |
+| AT-239 Premium escuro | B, vidro 0,74 | tabela | ✅ |
+| AT-239 / AT-237 Playful claro | A+ com as cores do Premium claro e os brilhos sobre a linha à mão | tabela | ⚠ o worker queria manter a paleta do Playful claro; decido pela maqueta (AT-237, mais recente, confirmada pela AT-240): **as cores da maqueta** (face creme, botão principal azul) |
+| AT-239 Playful escuro | 0,78, mais brilho | tabela | ✅ |
+| AT-238 | valores e contrastes | tabela + verificações | ✅ |
+| AT-236 | reflexos e traços de brilho; token | `TsGlint` + `--ts-glint-*` (peça nova do kit, regra 8: não existe hoje) | ✅ |
+| AT-233 / AT-234 | face plana; volume da borda | contorno + verificação «face ≤ 2 %» | ✅ |
+| AT-210 / AT-206 | linha à mão é o contorno | linha Playful | ✅ |
+| AT-217 | dourado só no CTA | linha CTA | ✅ |
+| ST-56 | ≤ 4 camadas | contagem nas folhas | ✅ |
+| Barras do mundo (q3) | não estão na maqueta | levam o vidro do seu look, brilho neutro | ✅ aceite |
+
+**Veredicto: aprovado → GO,** com as decisões q1 (reflexos 0 no Premium claro) e q2 (cores da maqueta no Playful claro).
