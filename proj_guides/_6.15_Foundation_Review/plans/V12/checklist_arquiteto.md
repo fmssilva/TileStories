@@ -18,3 +18,16 @@ Add at GO:
 - Alerts: make the exploration varied as the developer asked: at least 5 forms on the Home (A rec + e.g. banner under the search, toast, centred panel, status-ring CTA-like, inline chip), each with the same 6 states shown at least once.
 - Add the SWEEP «off» pieces that have no look yet: the «Through time» pill (A13) and the AR head badge (A2), in the controls sheet.
 GO, q1-q6 as recommended.
+
+## V12b gate (plan §8, 17 Dec)
+Images opened by me: `md-22-filters-open`, `m10_f_d2`, `u_cl/kit/Nav`, `st1/ontap_media_playful_dark` (+ the V12/sweep ones earlier).
+| # | Check | Result |
+|---|---|---|
+| 1 | AT-249's 5 revisions each a sheet, one version, 4 looks (On tap: Playful ×2) | ✓ b1-b5 |
+| 2 | Nav bar «as it is» = today's bump (NavBarShapeRule), only V8 style; NB-101 cradle recorded as replaced | ✓ q2 |
+| 3 | Balloon keeps the category colour (Ribeira = amber #D97706); ΔE vs CTA gold noted, ✦ keeps the CTA apart | ✓ q1 |
+| 4 | Media filters open at 2 timeline levels (md-22 decided frame), sub row D in the kind rail, MD-481/167 kept | ✓ q3 |
+| 5 | Item well flush (buttons' tops at the face), row height kept | ✓ q4 |
+| 6 | Dark slider track ≥ 3:1 measured | ✓ b2 |
+| 7 | V12 prints kept as `*_v12.jpg` for before/after | ✓ |
+GO, q1-q4 as recommended.

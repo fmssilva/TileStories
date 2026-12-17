@@ -124,3 +124,35 @@ Each sheet: **A RECOMENDADO first, 4 looks** (Premium light · Premium dark · P
 
 ## 7. Out
 Unity, Lab src, the Guide panel (V11), commits. Outputs only under `design_review/at1/v12/` (page `v12_mock.html`, sheets `v12_*.jpg`). One browser (another worker runs one).
+
+## 8. V12b · revisions after AT-249 (17 Dec) — plan update
+
+**Decided, untouched:** alerts A, controls A, the 7 parts (AT-249). **Base:** the V12 page `at1/v12/v12_mock.html` (one page; the V12 sheets that V12b replaces are re-captured under the same names, the old prints kept as `*_v12.jpg` so the developer sees before | after). **Search (this round):** `decisions/app-tab.md` AT-225/226/243..249; `media.md` MD-127/147/150/167/168/184/185/480/481/637/641 (filter panel + the 2 timeline levels); `ontap.md` OT-01/12/13/19/22/24/97/120..122/128/130/131/133/134; `navbar.md` NB-06/18/20/99/101; Unity `NavBarShapeRule.cs` (today = a fluid **bell bump** rising around the chosen disc: the V12 «C +1» shape, not the −1 cradle); Unity data `places/painting.json` category `royal_government` = **#D97706** (`DefaultCategoryStyles.cs`), the Ribeira Palace's colour.
+
+| # | Change (AT-249 words) | Decided / today image | What the sheet shows (one version, rec, 4 looks unless said) | Owner (Unity) | IDs |
+|---|---|---|---|---|---|
+| b1 | Item sunk well **deeper**, raised buttons' tops **level with the panel face** | `v12_item` (V12 A), `c6_options_premium_light` D | `v12_item.jpg` again: well depth = disc height (≈ 44 + 6 pt), so the disc tops sit flush with the panel face; inner shadow top edge firmer, light lip below; a side-cut detail (section line) beside one look to prove «flush». No options. | TsVolume kind `well` (depth token) | AT-226, AT-249, AT-233/234 |
+| b2 | Segmented Premium ‖ Playful = **the same sunk well**; text-size slider track **visible in the dark looks** | `v12_controls` A, `sweep_settings_after`, `kit/Controls` | `v12_controls.jpg` again: segmented = the b1 well, chosen thumb raised flush; slider track = the same well, thin, with a light lower lip in the dark looks; **track ≥ 3:1 against the panel** measured on the final pixels (non-text). | `Controls.uss` hooks → well kind | ST-22/54, AT-112/133, AT-249 |
+| b3 | Nav bar = **today's bar shape**, only the new style (V8 volume, glass, transparency, glints); no options | `sweep_media_after` (card bar), `sweep_world_after` (Home bar), `kit/Nav` | `v12_bars.jpg` again: the card bar (Guide · About · Stories · Media · Games · Visit) with today's bell bump around the chosen disc + the Home bar (Explore · Guide · You), each in V8 (rim along the bell, light line, drop, glass face .94, Playful glints on the hand line); labels ≥ 7:1 as in V12. `v12_bars_opts` deleted. Sub row moves to b5. | `NavBarShapeRule` path + TsVolume rim along it | NB-06/18/20/99, AT-84/89/243, AT-249 |
+| b4 | Balloon **keeps its category colour**; On tap in **Playful light + dark** for a real POI (Ribeira Palace) | `sweep_world_after` world_ontap (Yl, Yd), `st1/ontap_media_playful_dark`, `v12_parts` #1 | `v12_ontap.jpg` (new): the Ribeira Palace On tap, Playful light + dark, on the wall: main balloon in the category colour (#D97706) with its eyebrow «Lisbon · c. 1500 to 1755», name + brush highlight, line (S wave) to the marker, the small balloons in paper colours (Guide sun with ✦ CTA, About sky, Media pink, Save mint), ribbon labels; + `v12_parts` #1 redrawn with a category colour. | `FullBalloonView` colour = category | OT-01/12/13/19/22/24/97/120..122/128/130, AT-217, AT-249 |
+| b5 | Sub row **in the Media panel**, filter button open, **both timeline levels** | `md-22-filters-open`, `m10_f_d2`, `at1_subrow_maqueta_r11`, `c8_subrow_settings` D | `v12_media.jpg` (new): the Media page (Ribeira Palace) with the filter Field open (MD-168/184/481: one panel incl. line 1); the kind rail = the sub row D (compact, accent line, ⌄ in a see-through disc); the When block = the b1 well with eras + period points; **level 1** (1755 closed, ⌄) and **level 2** (1755 open: «1 November 1755 · 4», 9:40 · 10:00 · 11:00 · 2 Nov) side by side, 4 looks × 2 levels. | `SubRowView` skin + `FilterBar` (Media) | AT-225/219, MD-127/147/150/167/168/184/185/480/481, AT-249 |
+
+![today card bar](../../../_4.2_TileStories_Lab/design_review/at1/u_cl/sweep_media_after.jpg)
+![today nav kit](../../../_4.2_TileStories_Lab/design_review/at1/u_cl/kit/Nav.jpg)
+![today On tap](../../../_4.2_TileStories_Lab/design_review/at1/u_cl/sweep_world_after.jpg)
+![On tap Playful dark](../../../_4.2_TileStories_Lab/design_review/st1/ontap_media_playful_dark.jpg)
+![filters open, 2 levels](../../../domains/media/screens/md-22-filters-open.jpg)
+![filters titled sections](../../../_4.2_TileStories_Lab/design_review/md2_media/m10_f_d2.jpg)
+![V12 item (b1 base)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_item.jpg)
+![V12 controls (b2 base)](../../../_4.2_TileStories_Lab/design_review/at1/v12/v12_controls.jpg)
+![settings today](../../../_4.2_TileStories_Lab/design_review/at1/u_cl/sweep_settings_after.jpg)
+
+**Contrast:** text as V12 (titles/bar labels ≥ 7:1, rest ≥ 4.5:1) + non-text: slider track and well edge ≥ 3:1 vs the panel (dark looks), balloon words on #D97706 ≥ 4.5:1. **Motion:** none new (V12 motion stands).
+
+**V12b questions (recommendation taken unless the GO says otherwise)**
+- b-q1 **Balloon in #D97706 sits close to the CTA gold** (AT-217: gold only Guide/CTA). → **Rec:** keep the category colour (the developer's words; it is data, not UI gold); the Guide small balloon keeps the lit ✦ so the CTA still reads apart; words on the balloon in dark ink (≥ 4.5:1 measured); a 1-line note if ΔE to the CTA gold < 20.
+- b-q2 **Today's shape = the bell bump** (Unity `NavBarShapeRule`), which supersedes the NB-101 cradle −1 drawn in V12 A. → **Rec:** draw the bump (the developer: «usa a barra mais como está»); NB-101 marked replaced by AT-249 in the report.
+- b-q3 **«Sub row style» in the Media panel** — MD-481 says the open filter panel is one panel with no beak/blue line; sub row D has an accent line in arc. → **Rec:** the kind rail wears D (compact keys, accent arc under the chosen), no beak; the When 2nd line keeps MD-167 (⌃ disc on its top edge).
+- b-q4 **Well depth flush** may crowd row 1 on small phones. → **Rec:** depth = disc height + 4 pt, row height unchanged (the well eats into the panel's padding, not the content).
+
+**V12b GO (Architect, 17 Dec): q1-q4 as recommended. Built:** `v12_item`, `v12_controls`, `v12_bars`, `v12_parts` (re-captured; V12 prints kept as `*_v12.jpg`), new `v12_ontap`, `v12_media`, `v12_contrast` (+ non-text ≥ 3:1 rows). The V12 option sheets that V12b replaces (`item_opts`, `controls_opts`, `bars_opts`) left the page; their V12 prints stay as history. Category amber `#D97706` vs CTA gold `#F2B544`: ΔE76 ≈ 27 (≥ 20, no conflict note needed beyond the line on the sheet).
