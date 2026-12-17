@@ -55,3 +55,20 @@ GO, q1-q3 as recommended.
 | 7 | Bar label 7:1: draw with the token; a failing label = one token value reported | ✓ q1 |
 Add at GO: read the tokens from git HEAD (`git show HEAD:<path>`), not the working tree — the U-CL GUIDE worker is editing the Theme now; then apply the decided V10 A face values (AT-244/245: .92/.96/.88/.92 light, .94/.94/.90/.92 dark, the gold text ink) as the one named override layer, since they are decided but not yet in HEAD.
 GO, q1-q3 as recommended.
+
+## V12d plan gate (AT-252, AT-253) · Architect, 17 Dec
+
+Images opened: v12_final_bars, v12_final_item, v12_final_media, v12_final_ontap, v12_item (V12b b1 pick), u_cl/kit/Nav, kit/DemoTimeline, kit/DemoItem.
+
+| # | Developer's words / decision | In the plan? | Proof I will check on the sheets |
+|---|---|---|---|
+| 1 | Nav bar «materiais de painéis normais de cada estilo» (AT-252) | yes, d1: `--ts-navbar-glass` = `--ts-glass-panel`, glass volume/drop pair | bar crop beside a panel crop, same face/rim; −1 cradle shape unchanged; labels ≥ 7:1 |
+| 2 | Stray tick near «Visit», Playful dark | yes, d1b | zoom before/after, cause named |
+| 3 | Period keys «mais sólidos e com mais relevo» | yes, d2: face `--ts-glass-over`, edge = control rim, `--vol: control` | keys read raised over the sunk well in all 4 looks; edge ≥ 3:1; words ≥ 4.5:1 |
+| 4 | Chevron «icon mais bold» | yes, d3: `--ts-chevron-stroke-bold` | visibly bolder than V12c; base stays see-through; ⌃ under 1755 |
+| 5 | Item bar: buttons lost volume; deep well, relief, «tudo à face» | yes, d4: cause found (gradient rim dropped by the box-shadow mapping) | looks like the V12b pick (v12_item.jpg) or better; side cut disc top = face ±1 px |
+| 6 | The set as one: hierarchy, depth, relief, volume, glints, glass | yes, d5: depth ladder per look | ladder strip; every sheet beside its kit print + diff list |
+| 7 | Playful dark choice colour = sky #93B5EE (AT-253) | yes, d6 (TK_AT253 re-value of `--ts-accent`, `--ts-on-accent`) | every Playful dark chosen state sky (Grid, ▶, 1755, bar disc); on-accent navy contrast |
+| 8 | Source rule AT-251 (global tokens, no new recipes) | yes: only named re-values of existing tokens | §10/§11 proof table complete per change |
+
+Questions: d-q1 (bar more opaque) yes; d-q2 `--ts-glass-over` yes; d-q3 rim fix everywhere yes; d-q4 Save + Let's go follow `--ts-accent` (sky in Playful dark), gold stays CTA + Guide only, yes.
