@@ -127,6 +127,8 @@
 .cg-demo__content > .cg-demo__grow { flex-grow: 1; flex-shrink: 1; margin-bottom: 0; }
 .cg-demo__row { flex-direction: row; align-items: center; justify-content: space-between; flex-grow: 1; flex-shrink: 1; min-width: 0; }
 .cg-demo__row > .ts-seg { margin-right: var(--ts-space-3); }
+.cg-demo__line { flex-grow: 0; margin: var(--ts-space-2) var(--ts-space-4); }
+.cg-demo__periods { margin: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4); }
 /* U-CL C3 phase 1 (ComponentGalleryC3Study): the world page's search row, top discs and zoom column as the main AR screen lays them; the options' glow, sheen and ring */
 .cg-demo__world-row { flex-direction: row; align-items: center; margin: var(--ts-space-3) var(--ts-space-3) 0 var(--ts-space-3); }
 .cg-demo__world-row > .search-bar { flex-grow: 1; flex-shrink: 1; width: auto; min-width: 0; }

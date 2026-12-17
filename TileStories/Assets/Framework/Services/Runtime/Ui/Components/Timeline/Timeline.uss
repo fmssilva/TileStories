@@ -207,3 +207,90 @@
     padding-left: var(--ts-space-3);
     padding-right: var(--ts-space-3);
 }
+
+/* ---- periods (AT-209, M19, U-CL C7): the gallery grid by the developer's periods, a header over each period's tiles ---- */
+
+.ts-timeline--periods {
+    flex-direction: column;
+}
+
+.ts-timeline__now--off {
+    display: none;
+}
+
+.ts-timeline__period {
+    margin-top: var(--ts-space-5);
+}
+
+.ts-timeline__period--first {
+    margin-top: 0;
+}
+
+.ts-timeline__period > .ts-media-grid {
+    margin-top: var(--ts-space-3);
+}
+
+/* the period's header (TsPeriodHead): its plate, its rule and its date key at rest the theme's --ts-period-*; lit = the CTA: the key's lit
+   face and the gold light round it (TsHalo, ButtonStates) */
+.ts-period {
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--ts-touch-target);
+    margin: 0;
+    padding: var(--ts-period-pad-y) var(--ts-period-pad-x);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-period-edge);
+    border-radius: var(--ts-period-radius);
+    background-color: var(--ts-period-face);
+}
+
+.ts-period__key {
+    flex-shrink: 0;
+    justify-content: center;
+    height: var(--ts-period-key-height);
+    margin: 0 var(--ts-space-2) 0 var(--ts-period-key-shift);
+    padding: 0 var(--ts-period-key-pad);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-period-key-edge);
+    border-radius: var(--ts-pill-radius);
+    background-color: var(--ts-period-key-face);
+}
+
+.ts-period__date {
+    color: var(--ts-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.ts-period__name {
+    flex-shrink: 1;
+    color: var(--ts-ink);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.ts-period__count {
+    flex-shrink: 0;
+    color: var(--ts-ink-2);
+    margin: 0 0 0 var(--ts-space-1);
+    padding: 0;
+}
+
+.ts-period__rule {
+    flex-grow: 1;
+    height: var(--ts-period-rule-width);
+    margin-left: var(--ts-space-3);
+    background-color: var(--ts-period-rule);
+}
+
+.ts-period--cta > .ts-period__key {
+    border-color: var(--ts-clear);
+    background-color: var(--ts-period-lit-face);
+}
+
+/* Playful draws no straight outline (the hand painter's, U-CL C1): the plate's and the key's edges stay clear, their faces carry them */
+.ts-style-balloons .ts-period,
+.ts-style-balloons .ts-period__key {
+    border-color: var(--ts-clear);
+}

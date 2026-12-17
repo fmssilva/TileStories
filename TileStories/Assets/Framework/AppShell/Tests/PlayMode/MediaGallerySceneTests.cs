@@ -773,34 +773,6 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_M19Study([Values("A", "B", "C")] string option)
-        {
-            using (new CardTestInput.FixedGameViewSize(390, 844))
-            {
-                ThemeController.SetTheme("premium");
-                ThemeController.SetMode("light");
-                yield return WithTheMockupKinds(6);
-                yield return OpenGallery();
-                yield return Tap(Page.Views.Items[1]);
-                yield return CardTestInput.Settle(0.6f);
-                var lanes = Page.Timeline.Lanes.ToList();
-                yield return Tap(Page.Views.Items[0]);
-                Page.SetColumns(4);
-                yield return CardTestInput.Settle(0.6f);
-                var study = new MediaPeriodGridStudy(Page);
-                study.Show(lanes, 4, "quake", (MediaPeriodGridStudy.Option)System.Enum.Parse(typeof(MediaPeriodGridStudy.Option), option));
-                yield return CardTestInput.Settle(0.6f);
-                Debug.Log("[U-MD4c] M19 " + option + ": lanes " + string.Join(", ", lanes.Select(l => l.Label + " " + l.Name + " " + l.Items.Count)));
-                yield return Print("m19_" + option + "_top", "U-MD4c");
-                study.ScrollTo("quake");
-                yield return CardTestInput.Settle(0.6f);
-                yield return Print("m19_" + option + "_1755", "U-MD4c");
-                Media.State.Columns = 0;
-                Media.State.ColumnsPinned = false;
-            }
-        }
-
-        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Round4c([Values("pl", "pd", "yl", "yd")] string look)
         {
             const string folder = "U-MD4c";

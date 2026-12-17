@@ -6,7 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // GalleryTileRule (MD-131, MD-282, MD-678): audio = one wide row at 1-3 columns, a square at 4+ and in the Strip; the first tile is
     // big at 2 columns; the first video that starts a row with two squares after it stands tall, the two stacked beside it (md-01; one
-    // tall video, then pairs, the author's order kept); every other tile a square; the rows from the shapes; a lane tile at md-11's 6:5.
+    // tall video, then pairs, the author's order kept); every other tile a square; the rows from the shapes; the dock's tiles at 6:5; a period's tiles all squares.
     [Category("Media")]
     public class GalleryTileRuleTests
     {
@@ -32,7 +32,6 @@ namespace TileStories.Editor.Tests
         private static string Of(params string[] kinds) =>
             string.Join(",", GalleryTileRule.Shapes(kinds, 2, GridLayout.Grid).ConvertAll(x => x.ToString()[0].ToString()));
 
-        // MD-678: the first video starting a row with two squares after it stands tall (S square, B big, T tall, W wide)
         [Test]
         public void Shapes_TheFirstVideoStartingARow_WithTwoSquaresAfter_StandsTall_Once()
         {
@@ -59,8 +58,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("0,1,2,3|4", string.Join("|", four.ConvertAll(r => string.Join(",", r))));
         }
 
-        // md-02: in the dock the chips keep their marks (audio a square too); at 3 columns the big tile is 2 x 2 with two tiles stacked
-        // beside it; the dock's tiles at 6:5; on the screen 3 columns stay squares
         [Test]
         public void InTheDock_AtThreeColumns_TheBigTileIsTwoByTwo_WithTwoBeside_MarksOnly()
         {
@@ -80,10 +77,13 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void LaneHeight_IsMd11sSixToFive_LowerThanTheSquare()
+        public void APeriodsTiles_AreAllSquares_InRowsOfThePagesColumns()
         {
-            Assert.AreEqual(73f, GalleryTileRule.LaneHeight(87f), 0.5f, "md-11: 87 x 73");
-            Assert.Less(GalleryTileRule.LaneHeight(100f), GalleryTileRule.Height(TileShape.Square, 100f, 3));
+            var shapes = GalleryTileRule.Squares(7);
+            Assert.AreEqual(7, shapes.Count);
+            Assert.IsTrue(shapes.TrueForAll(s => s == TileShape.Square), "AT-209: a phone gallery's month, squares only");
+            Assert.AreEqual("0,1,2,3|4,5,6", string.Join("|", GalleryTileRule.Rows(shapes, 4).ConvertAll(r => string.Join(",", r))));
+            Assert.AreEqual(0, GalleryTileRule.Squares(0).Count);
         }
     }
 }

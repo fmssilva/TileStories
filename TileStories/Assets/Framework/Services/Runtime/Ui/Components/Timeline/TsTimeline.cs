@@ -1,3 +1,6 @@
+// The Timeline (MD-06, 21, 600; AT-209): one element, three looks: Media's lanes (md-11), the gallery grid by periods (U-CL C7), the
+// Stories block's dated events. Use(scroll) hands the client's one ScrollView: a visitor's scroll that brings another lane or period to
+// the line raises NowPicked; ScrollToLane glides there (Reduce Motion jumps) and never raises it.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,23 +8,13 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Timeline (MD-06): one element for Media's lanes and the Stories block's dated events.
-    // The Timeline (MD-06, 21, 337, 339, 600; App tab 1.2.4 Components): one element, two looks, never the wall's time (its clients read it).
-    //   - lanes (Media, md-11): a rail at the left with one ring per lane; a closed lane = one pill row "<label> <name . N>"; the now lane
-    //     = the open card (the accent ring, the same title line, its Content: the client's tiles), its ring filled. The dashed now line
-    //     and its tag (NowLine) sit at a fixed height of the client's scroll viewport (--ts-timeline-now-at); the lane under it is the now
-    //     lane (TimelineNowRule). Use(scroll) hands the one ScrollView: a visitor's scroll raises Scrolled and, when the lane under the
-    //     line changes, NowPicked (the anchor keeps that lane where it was while the lanes above close); ScrollToLane glides there
-    //     (--timeline-glide-ms, the theme's --ts-timeline-glide-ms; Reduce Motion = a jump) and never raises NowPicked. A tap on a closed lane = a visitor's pick.
-    //   - events (the Stories block): a dot on one line per event, its date, title and the client's Body; vertical down the card,
-    //     horizontal side by side in Track (a swipe strip, its events' widths the client's); the rail runs to the next dot, none after the last.
     [UxmlElement]
     public partial class TsTimeline : VisualElement
     {
         public const string Block = "ts-timeline";
-        public const string Lanes = "lanes", Events = "events";
+        public const string Lanes = "lanes", Events = "events", Periods = "periods";
         public const string Vertical = "vertical", Horizontal = "horizontal";
-        public static readonly string[] Looks = { Lanes, Events };
+        public static readonly string[] Looks = { Lanes, Events, Periods };
         public static readonly string[] Directions = { Vertical, Horizontal };
         private static readonly CustomStyleProperty<float> GlideToken = new("--timeline-glide-ms");
         private static readonly CustomStyleProperty<float> DashToken = new("--timeline-dash-step");
@@ -32,6 +25,8 @@ namespace TileStories.Services
         {
             public VisualElement Box, Ring, Card, Head, Content;
             public TsText Label, Name;
+            public TsPeriodHead Period;
+            public TsMediaGrid Grid;
             public bool IsNow;
         }
 
@@ -51,22 +46,17 @@ namespace TileStories.Services
         private ScrollView _scroll;
         private float _glideMs, _dash, _gap, _dashWidth;
         private EffectHandle _glide;
-        // The glide's curve (the Lab's ease-out-cubic, EffectCurveRule's)
         private const string GlideEase = "ease-out-cubic";
+        private const float LineSlack = 1f;
         private bool _driving;
         private int _anchorLane = -1;
         private float _anchorAt;
         private int _pending = -1;
         private bool _pendingAnimate;
-        // The lane the timeline brought under the line (ScrollToLane), held there while the glide's own layout settles (ReachFrames after
-        // the last drive: the now line placed by its client, the page or dock laid out again) (U-CL A5 defect 2: the line had landed on its words)
         private int _held = -1;
-        // A glide waits this many frames at most for the room under the last lane to be laid out (the scroll would clamp short of the lane
-        // and its clamp would read as a visitor's scroll, picking the lane above: U-CL A5 defect 2); then it goes as far as it can
         private const int ReachFrames = 10;
         private int _reachTries, _drivenFrame;
 
-        // A visitor's scroll (the scroll's y) and a visitor's new now lane (its index)
         public event Action<float> Scrolled;
         public event Action<int> NowPicked;
 
@@ -135,15 +125,12 @@ namespace TileStories.Services
             }
         }
 
-        // The client's Reduce Motion (ORed with the root's motion: TsParts.MotionOf, C2-13)
         public bool ReduceMotion { get; set; }
         public VisualElement Rail { get; }
-        // The room above the first lane a ScrollToLane needs when the lane sits under the line at the scroll's top
         public VisualElement Lead { get; }
-        // The events' swipe strip (the horizontal look)
         public ScrollView Track { get; }
-        // The dashed now line and its tag: the client lays it over its scroll viewport
         public VisualElement NowLine { get; }
+        public Func<float> TopRoom { get; set; }
         public TsBadge NowTag { get; }
         public IReadOnlyList<Lane> LaneList => _lanes;
         public IReadOnlyList<Event> EventList => _events;
@@ -153,6 +140,7 @@ namespace TileStories.Services
         {
             bool lanes = _look == Lanes;
             if (lanes) { Insert(0, Lead); Insert(0, Rail); } else { Rail.RemoveFromHierarchy(); Lead.RemoveFromHierarchy(); }
+            NowLine.EnableInClassList(Block + "__now--off", _look == Periods);
             if (!lanes && _direction == Horizontal) Add(Track); else Track.RemoveFromHierarchy();
             var host = EventHost;
             foreach (var e in _events) host.Add(e.Box);
@@ -160,10 +148,9 @@ namespace TileStories.Services
 
         private VisualElement EventHost => _direction == Horizontal ? Track.contentContainer : this;
 
-        // ---- lanes ----
-
         public Lane AddLane(string label, string name)
         {
+            if (_look == Periods) return AddPeriod(label, name, "");
             var lane = new Lane
             {
                 Box = new VisualElement { name = "lane" }, Ring = new VisualElement { pickingMode = PickingMode.Ignore },
@@ -196,6 +183,25 @@ namespace TileStories.Services
             return lane;
         }
 
+        public Lane AddPeriod(string date, string name, string count)
+        {
+            int index = _lanes.Count;
+            var lane = new Lane { Box = new VisualElement { name = "period" }, Period = new TsPeriodHead(date, name, count) { name = "period-head" }, Grid = new TsMediaGrid { name = "period-grid" } };
+            lane.Card = lane.Head = lane.Period;
+            lane.Label = lane.Period.Date;
+            lane.Name = lane.Period.Name;
+            lane.Content = lane.Grid;
+            lane.Box.AddToClassList(Block + "__period");
+            lane.Box.EnableInClassList(Block + "__period--first", index == 0);
+            lane.Period.clicked += () => Choose(index);
+            lane.Box.Add(lane.Period);
+            lane.Box.Add(lane.Grid);
+            _lanes.Add(lane);
+            Add(lane.Box);
+            SetNow(Now);
+            return lane;
+        }
+
         public void ClearLanes()
         {
             StopGlide();
@@ -208,7 +214,6 @@ namespace TileStories.Services
             Lead.style.height = StyleKeyword.Null;
         }
 
-        // Open lane `index` (only the now lane opens, TimelineNowRule.Collapsed); -1 = none
         public void SetNow(int index)
         {
             Now = index >= 0 && index < _lanes.Count ? index : -1;
@@ -216,12 +221,16 @@ namespace TileStories.Services
             {
                 bool now = !TimelineNowRule.Collapsed(i, Now);
                 _lanes[i].IsNow = now;
+                if (_lanes[i].Period != null)
+                {
+                    _lanes[i].Period.Cta = now;
+                    continue;
+                }
                 _lanes[i].Box.EnableInClassList(Block + "__lane--now", now);
                 _lanes[i].Content.style.display = now ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }
 
-        // The scroll the lanes live in (the client's one ScrollView); null lets it go
         public void Use(ScrollView scroll)
         {
             if (_scroll != null) _scroll.verticalScroller.valueChanged -= OnScroll;
@@ -229,10 +238,9 @@ namespace TileStories.Services
             if (_scroll != null) _scroll.verticalScroller.valueChanged += OnScroll;
         }
 
-        // The lane under the now line at the scroll's y (TimelineNowRule over the lanes' boxes in the scroll's content)
         public int LaneUnderLine()
         {
-            if (_scroll == null || _lanes.Count == 0 || float.IsNaN(NowLine.worldBound.height)) return -1;
+            if (_scroll == null || _lanes.Count == 0 || _look != Periods && float.IsNaN(NowLine.worldBound.height)) return -1;
             var tops = new List<float>();
             var heights = new List<float>();
             foreach (var lane in _lanes)
@@ -240,10 +248,9 @@ namespace TileStories.Services
                 tops.Add(TopOf(lane));
                 heights.Add(lane.Box.worldBound.height);
             }
-            return TimelineNowRule.NowLane(tops, heights, _scroll.scrollOffset.y, LineY());
+            return TimelineNowRule.NowLane(tops, heights, _scroll.scrollOffset.y, LineY() + (_look == Periods ? LineSlack : 0f));
         }
 
-        // Bring lane `index` under the now line: a glide, or a jump with Reduce Motion (or animate false); no NowPicked
         public void ScrollToLane(int index, bool animate)
         {
             if (index < 0 || index >= _lanes.Count) return;
@@ -263,10 +270,10 @@ namespace TileStories.Services
             }
             _pending = -1;
             _held = index;
-            float target = TopOf(_lanes[index]) + _lanes[index].Box.resolvedStyle.paddingTop * 0.5f - LineY();
+            float target = Target(index);
             if (target < 0f)
             {
-                Lead.style.height = Lead.resolvedStyle.height - target;
+                if (_look == Lanes) Lead.style.height = Lead.resolvedStyle.height - target;
                 target = 0f;
             }
             if (target > _scroll.verticalScroller.highValue + 0.5f && _reachTries++ < ReachFrames)
@@ -279,13 +286,24 @@ namespace TileStories.Services
             if (!animate || ReduceMotion || TsParts.MotionOf(this).Reduce || _glideMs <= 0f || Mathf.Abs(target - from) < 0.5f)
             {
                 Drive(target);
+                if (_look == Periods) Keep(index, ReachFrames);
                 return;
             }
-            // - the effects' driver plays it (U-CL K10, C2-12: one player, one clock): a rest pose, the scroll written each tick
             StopGlide();
             _glide = UiEffects.Driver.Play(_scroll, EffectSlot.Motion, _glideMs / 1000.0, 0, _ => EffectPose.Rest,
-                extra: t => Drive(Mathf.Lerp(from, target, (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => { _glide = null; Settle(); });
+                extra: t => Drive(Mathf.Lerp(from, Mathf.Max(0f, Target(index)), (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => { _glide = null; Settle(); if (_look == Periods) Keep(index, ReachFrames); });
         }
+
+        private void Keep(int index, int ticks) => schedule.Execute(() =>
+        {
+            if (_held != index || _glide != null || _scroll == null) return;
+            float target = Mathf.Max(0f, Target(index));
+            if (Mathf.Abs(target - _scroll.scrollOffset.y) > 0.5f) Drive(target);
+            if (ticks > 1) Keep(index, ticks - 1);
+        });
+
+        private float Target(int index) => _look == Periods ? TopOf(_lanes[index]) - LineY()
+            : TopOf(_lanes[index]) + _lanes[index].Box.resolvedStyle.paddingTop * 0.5f - LineY();
 
         public bool Gliding => _glide != null;
 
@@ -307,8 +325,6 @@ namespace TileStories.Services
         private void OnScroll(float y)
         {
             if (_driving) return;
-            // - a jump to the scroll's end just after a glide is the page's layout clamping it (its room laid out again), not a visitor:
-            //   the held lane goes back under the line (U-CL A5 defect 2)
             var bar = _scroll.verticalScroller;
             if (_held >= 0 && Time.frameCount - _drivenFrame <= ReachFrames && (y <= bar.lowValue + 0.5f || y >= bar.highValue - 0.5f))
             {
@@ -324,7 +340,13 @@ namespace TileStories.Services
             Pick(lane);
         }
 
-        // A visitor's new now lane: it opens where it is (the anchor holds it while the lanes above close), then NowPicked
+        public void Choose(int lane)
+        {
+            bool picked = lane != Now;
+            ScrollToLane(lane, true);
+            if (picked) NowPicked?.Invoke(lane);
+        }
+
         private void Pick(int lane)
         {
             if (_scroll != null)
@@ -336,11 +358,11 @@ namespace TileStories.Services
             NowPicked?.Invoke(lane);
         }
 
-        // After the lanes' sizes change: the anchored lane back where it was, the room under the last lane so it can reach the line
         private void Settle()
         {
-            if (_scroll == null || _look != Lanes || _lanes.Count == 0 || !LaidOut(_lanes[0])) return;
-            float tail = Mathf.Max(0f, _scroll.contentViewport.layout.height - LineY());
+            if (_scroll == null || _look == Events || _lanes.Count == 0 || !LaidOut(_lanes[0])) return;
+            float tail = _look == Periods ? Mathf.Max(0f, _scroll.contentViewport.layout.height - LineY() - _lanes[_lanes.Count - 1].Box.layout.height)
+                : Mathf.Max(0f, _scroll.contentViewport.layout.height - LineY());
             if (Mathf.Abs(resolvedStyle.paddingBottom - tail) > 0.5f) style.paddingBottom = tail;
             Rail.style.top = Lead.layout.height;
             Rail.style.bottom = tail;
@@ -349,10 +371,9 @@ namespace TileStories.Services
                 Glide(_pending, _pendingAnimate);
                 return;
             }
-            // - the held lane, only while the glide's own layout settles (a later layout, e.g. the filters opening, keeps the page still)
             if (_held >= 0 && _held < _lanes.Count && _anchorLane < 0)
             {
-                if (Time.frameCount - _drivenFrame <= ReachFrames)
+                if (_look == Periods || Time.frameCount - _drivenFrame <= ReachFrames)
                 {
                     if (_glide == null) Glide(_held, false);
                     return;
@@ -365,13 +386,14 @@ namespace TileStories.Services
             Drive(TopOf(_lanes[lane]) - _anchorAt);
         }
 
-        private bool LaidOut(Lane lane) => NowLine.panel != null && !float.IsNaN(NowLine.worldBound.height) && NowLine.worldBound.height > 0f
+        private bool LaidOut(Lane lane) => (_look == Periods || NowLine.panel != null && !float.IsNaN(NowLine.worldBound.height) && NowLine.worldBound.height > 0f)
             && lane.Box.layout.height > 0f && _scroll.contentViewport.layout.height > 0f && lane.Box.resolvedStyle.display == DisplayStyle.Flex
             && resolvedStyle.display == DisplayStyle.Flex;
 
         private float TopOf(Lane lane) => lane.Box.worldBound.y - _scroll.contentContainer.worldBound.y;
 
-        private float LineY() => NowLine.panel == null ? 0f : NowLine.worldBound.center.y - _scroll.contentViewport.worldBound.y;
+        private float LineY() => _look == Periods ? Mathf.Max(0f, TopRoom?.Invoke() ?? 0f)
+            : NowLine.panel == null ? 0f : NowLine.worldBound.center.y - _scroll.contentViewport.worldBound.y;
 
         private void PaintDash(MeshGenerationContext mgc)
         {
@@ -392,8 +414,6 @@ namespace TileStories.Services
                 p.Stroke();
             }
         }
-
-        // ---- events ----
 
         public Event AddEvent(string date, string title, bool isNow)
         {
@@ -431,7 +451,6 @@ namespace TileStories.Services
             Track.scrollOffset = Vector2.zero;
         }
 
-        // An event's rail runs down to the next dot, or across on the horizontal track
         private void ShowRail(Event e) { if (e.Rail is TsDivider rail) rail.Down = _direction != Horizontal; }
 
         private static Event NewEvent()

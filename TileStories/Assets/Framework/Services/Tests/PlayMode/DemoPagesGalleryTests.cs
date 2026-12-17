@@ -1,4 +1,4 @@
-// The demo pages open in the four looks; the world page carries its world bars, no page top bar.
+// The demo pages open in the four looks; the world page carries its world bars, no page top bar; the timeline page its lit period on top.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -52,6 +52,7 @@ namespace TileStories.Tests
             (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub", "demo-slider", "demo-subrow" }, "demo-subrow"),
             (ComponentGalleryHarness.Page.DemoSubRow, new[] { "demo-when-subrow", "demo-media-subrow", "demo-navbar" }, "demo-media-subrow"),
             (ComponentGalleryHarness.Page.DemoCommands, new[] { "demo-audio", "demo-commands-audio", "demo-commands-model", "demo-commands-pano", "demo-commands-full" }, "demo-commands-full"),
+            (ComponentGalleryHarness.Page.DemoTimeline, new[] { "demo-line", "demo-field", "demo-navbar" }, "demo-navbar"),
         };
 
         [UnityTest]
@@ -83,7 +84,14 @@ namespace TileStories.Tests
                         Assert.LessOrEqual(screen.Dock.worldBound.yMax, screen.PageFoot.worldBound.yMin + 0.5f, where + ": the dock ends at the foot's top");
                         Assert.Greater(screen.Dock.Surface.worldBound.height, 0f, where + ": the dock drawn");
                     }
-                    else Assert.IsTrue(screen.PageBody.Contains(col.Q(parts[0])), where + ": " + parts[0] + " in the page's body");
+                    else if (page != ComponentGalleryHarness.Page.DemoTimeline) Assert.IsTrue(screen.PageBody.Contains(col.Q(parts[0])), where + ": " + parts[0] + " in the page's body");
+                    if (page == ComponentGalleryHarness.Page.DemoTimeline)
+                    {
+                        var periods = col.Q<TsTimeline>("demo-periods");
+                        Assert.IsTrue(screen.PageBody.Contains(periods), where + ": the periods in the page's body (laid out: TimelinePage_ at a phone's size)");
+                        Assert.AreEqual(TsTimeline.Periods, periods.Look, where + ": the kit's periods look");
+                        Assert.IsTrue(periods.LaneList[3].Period.Cta, where + ": 1755 lit (the CTA)");
+                    }
                     foreach (string part in parts)
                     {
                         var e = col.Q(part);
@@ -93,6 +101,25 @@ namespace TileStories.Tests
                 }
             }
         }
+        [UnityTest]
+        public IEnumerator TimelinePage_TheLitPeriodsHeaderAtTheTop_UnderThePagesHead()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+                _harness.Show(ComponentGalleryHarness.Page.DemoTimeline, 0);
+                for (int f = 0; f < 30; f++) yield return null;
+                var screen = root.Q<TsScreen>();
+                var periods = root.Q<TsTimeline>("demo-periods");
+                float top = Mathf.Max(screen.PageBody.contentViewport.worldBound.y, screen.PageHead.worldBound.yMax);
+                Debug.Log("[U-CL C7] demo: top " + top + " 1755 " + periods.LaneList[3].Period.worldBound + " offset " + screen.PageBody.scrollOffset.y);
+                Assert.Greater(screen.PageBody.contentViewport.worldBound.height, 200f, "precondition: a phone-sized page");
+                Assert.AreEqual(3, periods.Now);
+                Assert.AreEqual(top, periods.LaneList[3].Period.worldBound.y, 2f, "1755's header at the top, under the page's head");
+                Assert.Less(periods.LaneList[2].Period.worldBound.yMax, top, "the period before it scrolled away");
+            }
+        }
+
         [UnityTest]
         public IEnumerator WorldPage_OpensInEveryLook_WithItsWorldBarsAndNoPageTopBar()
         {
@@ -213,6 +240,21 @@ namespace TileStories.Tests
             yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
             for (int f = 0; f < 3; f++) yield return null;
             Debug.Log("[U-CL C8] options: " + _harness.Study.Done);
+            Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C7Options()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c7", "opt");
+            var plan = ComponentGalleryC7Study.Plan();
+            Assert.AreEqual(4, plan.Count, "precondition: f35 a-d on the timeline page");
+            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
+                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
+            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
+            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
+            for (int f = 0; f < 3; f++) yield return null;
+            Debug.Log("[U-CL C7] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
         }
 

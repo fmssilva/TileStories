@@ -248,3 +248,13 @@
     border-color: var(--ts-on-accent);
 }
 .ts-thumb--ground { background-color: var(--ts-surface-2); }
+
+/* the media grid (TsMediaGrid, U-CL C7): rows of tiles 8 pt apart, a tall or big tile's column of two beside it, holes keeping a short
+   row's widths; BigSpan: the big tile two columns wide (the dock at 3 columns, md-02) */
+.ts-media-grid__row { flex-direction: row; margin-bottom: var(--ts-space-2); }
+.ts-media-grid__column { flex-grow: 1; flex-basis: 0; margin-left: var(--ts-space-2); }
+.ts-media-grid__column > .ts-media-tile { flex-grow: 0; flex-basis: auto; }
+.ts-media-grid__row > .ts-media-grid__tile--next, .ts-media-grid__hole { margin-left: var(--ts-space-2); }
+.ts-media-grid__column > .ts-media-grid__tile--next { margin-top: var(--ts-space-2); }
+.ts-media-grid__hole { flex-grow: 1; flex-basis: 0; }
+.ts-media-grid--big-span > .ts-media-grid__row > .ts-media-tile--big { flex-grow: 2; flex-basis: var(--ts-space-2); }

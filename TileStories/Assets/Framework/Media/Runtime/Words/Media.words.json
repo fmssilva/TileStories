@@ -627,10 +627,10 @@
       "lab": []
     },
     {
-      "key": "md_tl_now",
+      "key": "md_tl_count",
       "owner": "md:gallery",
-      "where": "The Timeline's now line tag: now and the now lane's date ({0} the date, md-11).",
-      "cells": [{"key": "en", "value": "now · {0}"}, {"key": "pt", "value": "agora · {0}"}],
+      "where": "A period's header in the Timeline view: how many of the gallery's items it holds ({0}, AT-209).",
+      "cells": [{"key": "en", "value": "· {0}"}, {"key": "pt", "value": "· {0}"}],
       "lab": []
     }
   ]

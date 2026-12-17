@@ -459,6 +459,7 @@ namespace TileStories.DevTools
             "states" => ComponentGalleryHarness.Page.States,
             "subrow" => ComponentGalleryHarness.Page.DemoSubRow,
             "commands" => ComponentGalleryHarness.Page.DemoCommands,
+            "timeline" => ComponentGalleryHarness.Page.DemoTimeline,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

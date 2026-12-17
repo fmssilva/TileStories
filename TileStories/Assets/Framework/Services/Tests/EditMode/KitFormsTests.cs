@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills, the command rows.
+    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills, the command rows, the media grid, the period head.
     // (U-CL K6) A part puts a form on a control and the owner sheet paints it (KIT-12, C1-4); one role list
     // (C1-1); the chevron's glyph (KIT-36); the divider; the pill's round ends (AT-169).
     [Category("Services")]
@@ -135,6 +135,39 @@ namespace TileStories.Editor.Tests
             }
             rows.Form = "nope";
             Assert.AreEqual(TsCommandRows.Floors, rows.Form, "an unknown form: the floors");
+        }
+
+        [Test]
+        public void TheMediaGrid_RowsColumnsAndHoles_TheNextTileSpaced_AndThePeriodHeadsKeyLitAsTheCta()
+        {
+            var grid = new TsMediaGrid { Dense = true };
+            var row = grid.AddRow();
+            var a = new TsMediaTile();
+            var b = new TsMediaTile();
+            grid.Place(row, a);
+            var column = grid.AddColumn(row);
+            grid.Place(column, b);
+            var c = new TsMediaTile();
+            grid.Place(column, c);
+            grid.AddHole(row);
+            Assert.AreEqual(3, row.childCount, "a tile, the column, a hole");
+            Assert.AreEqual(2, column.childCount, "the column of two");
+            Assert.IsTrue(row.ClassListContains(TsMediaGrid.RowClass) && column.ClassListContains(TsMediaGrid.ColumnClass) && row[2].ClassListContains(TsMediaGrid.HoleClass));
+            Assert.IsFalse(a.ClassListContains(TsMediaGrid.NextClass), "a row's first tile: no gap before it");
+            Assert.IsFalse(b.ClassListContains(TsMediaGrid.NextClass), "a column's first tile");
+            Assert.IsTrue(c.ClassListContains(TsMediaGrid.NextClass), "the column's second: the gap above it");
+            Assert.IsTrue(grid.ClassListContains(TsMediaGrid.Block + "--dense"));
+            TsMediaGrid.Release(c);
+            Assert.IsFalse(c.ClassListContains(TsMediaGrid.NextClass), "a released tile comes back clean");
+
+            var head = new TsPeriodHead("1755", "The earthquake", "\u00b7 4");
+            Assert.AreEqual(new VisualElement[] { head.Key, head.Name, head.Count, head.Rule }, head.Children().ToArray(), "the date key, the name, the count, the rule");
+            Assert.AreSame(head.Key, head.Date.parent);
+            Assert.IsTrue(new VisualElement[] { head.Key, head.Date, head.Name, head.Count, head.Rule }.All(p => p.pickingMode == PickingMode.Ignore), "the head takes the tap");
+            Assert.IsFalse(head.ClassListContains(TsPeriodHead.Block + "--cta"));
+            head.Cta = true;
+            Assert.IsTrue(head.ClassListContains(TsPeriodHead.Block + "--cta"), "lit: the CTA (AT-217)");
+            Assert.IsNotNull(head.Key.Q<TsHalo>(), "the CTA's gold light round the date key");
         }
 
         [TestCase(24f, 40f, 20f)]

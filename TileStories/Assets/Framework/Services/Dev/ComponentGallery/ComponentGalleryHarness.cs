@@ -10,12 +10,12 @@ namespace TileStories.DevTools
 {
     // The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
     // Phase A, no AR: the four looks side by side or one full screen; Capture renders each format into a texture (no Game
-    // view, no focus) and writes PNGs under TestEvidence/DesignSystem, a scrolling page whole. Dev only, never a build.
+    // view, no focus) and writes PNGs under TestEvidence/DesignSystem, a scrolling page whole (a cg-fixed page at its screen). Dev only.
     [ExecuteAlways]
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoWorld, DemoSubRow, DemoCommands }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoWorld, DemoSubRow, DemoCommands, DemoTimeline }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -24,6 +24,7 @@ namespace TileStories.DevTools
             { ("phone", 390, 844), ("phone_land", 844, 390), ("tablet", 820, 1180), ("tablet_land", 1180, 820), ("pilot_tablet", 800, 1280) };
 
         public const float PrintScale = 2f;
+        public const string FixedClass = "cg-fixed";
 
         [SerializeField] private Page page = Page.Kit;
         [Tooltip("-1: the four looks side by side; 0-3: one look (Premium light, Premium dark, Playful light, Playful dark) full screen")]
@@ -151,7 +152,7 @@ namespace TileStories.DevTools
         private static float WholeHeight(VisualElement root)
         {
             var scroll = root.Q<ScrollView>();
-            if (scroll == null) return root.layout.height;
+            if (scroll == null || root.Q(className: FixedClass) != null) return root.layout.height;
             float hidden = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
             return root.layout.height + Mathf.Max(0f, hidden);
         }

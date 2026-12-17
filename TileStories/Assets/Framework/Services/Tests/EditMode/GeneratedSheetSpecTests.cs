@@ -16,7 +16,8 @@ namespace TileStories.Editor.Tests
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
         private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-glass-plate", "--ts-subrow-line", "--ts-glass-narrow",
-            "--ts-commands-item-face", "--ts-commands-all-face", "--ts-commands-rule", "--ts-commands-rule-lit" };
+            "--ts-commands-item-face", "--ts-commands-all-face", "--ts-commands-rule", "--ts-commands-rule-lit",
+            "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face" };
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()

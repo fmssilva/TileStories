@@ -5,9 +5,9 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // TsTimeline's parts: the lanes look and the events look (MD-06, md-11).
-    // TsTimeline's parts (MD-06, 21; md-11): only the now lane opens (a closed lane = its one title line, its content hidden), the lanes
-    // look carries the rail and the now line, the events look draws a rail to the next dot only, horizontal events sit in the Track.
+    // TsTimeline's parts (MD-06, 21; md-11; AT-209): only the now lane opens, the lanes look carries the rail and the now line; the periods
+    // look keeps every section open, a TsPeriodHead over a TsMediaGrid, the now one lit (CTA), no now line; the events look draws a rail to
+    // the next dot only, horizontal events sit in the Track.
     [Category("Services")]
     public class TsTimelineTests
     {
@@ -37,12 +37,42 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(2, lane.Head.childCount, "one title line: the date and the name with its count");
             }
             Assert.IsTrue(t.LaneList[0].Box.ClassListContains(TsTimeline.Block + "__lane--first"));
-            // - md-11 (AT-162): the date in the display face at the label's size (body, bold): the label role + the theme's display list
             var date = t.LaneList[0].Label;
             Assert.AreEqual("label", date.Role, "the date at the label's size (md-11: 16 pt bold)");
             Assert.IsTrue(date.ClassListContains(TsTimeline.Block + "__label"));
             CollectionAssert.Contains(ThemeController.Load(ThemeController.DefaultThemeKey).Type.displaySelectors, "." + TsTimeline.Block + "__label",
                 "the date in the display face (the theme's display selectors)");
+        }
+
+        [Test]
+        public void ThePeriodsLook_EverySectionOpen_AHeaderOverAGrid_TheNowOneLit_NoNowLine()
+        {
+            var t = new TsTimeline(TsTimeline.Periods);
+            int picked = -1;
+            t.NowPicked += i => picked = i;
+            foreach (string date in new[] { "c. 1500", "c. 1700", "1755" })
+                t.AddPeriod(date, "name", "\u00b7 2").Grid.Add(new TsMediaTile());
+            t.SetNow(1);
+            Assert.IsTrue(t.NowLine.ClassListContains(TsTimeline.Block + "__now--off"), "no now line");
+            Assert.IsNull(t.Rail.parent, "no rail");
+            for (int i = 0; i < 3; i++)
+            {
+                var period = t.LaneList[i];
+                Assert.IsInstanceOf<TsPeriodHead>(period.Head, "the kit's period header");
+                Assert.AreSame(period.Period, period.Box[0], "the header first");
+                Assert.AreSame(period.Grid, period.Box[1], "the kit's grid under it");
+                Assert.AreSame(period.Grid, period.Content);
+                Assert.AreNotEqual(DisplayStyle.None, period.Content.style.display.value, "period " + i + ": every section shows its tiles");
+                Assert.AreEqual(i == 1, period.Period.Cta, "period " + i + ": only the now one lit");
+                Assert.AreEqual(i == 1, period.Period.ClassListContains(TsPeriodHead.Block + "--cta"), "period " + i + ": the CTA class");
+                Assert.AreEqual(i == 0, period.Box.ClassListContains(TsTimeline.Block + "__period--first"));
+            }
+            Assert.AreEqual("1755", t.LaneList[2].Period.Words);
+            Assert.AreEqual("\u00b7 2", t.LaneList[2].Period.Count.Words);
+            t.Choose(2);
+            Assert.AreEqual(2, picked, "choosing a period picks it");
+            Assert.AreEqual(2, t.Now);
+            Assert.IsTrue(t.LaneList[2].Period.Cta && !t.LaneList[1].Period.Cta, "the light moves to it");
         }
 
         [Test]

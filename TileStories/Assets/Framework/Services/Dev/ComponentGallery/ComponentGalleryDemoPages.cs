@@ -1,4 +1,4 @@
-// U-AT5 demo pages: real screens from kit parts (gallery, item, guide, settings, commands), over the camera or plain.
+// U-AT5 demo pages: real screens from kit parts (gallery, item, guide, settings, commands, timeline), over the camera or plain.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -37,6 +37,25 @@ namespace TileStories.DevTools
             screen.Dock = dock;
             screen.DockAboveFoot = true;
             dock.Open("demo");
+            screen.PageFoot.Add(NavBar(2, -1, study));
+            return stage;
+        }
+
+        public static VisualElement TimelinePage(Texture2D backdrop, ComponentGalleryStudy.State study = null)
+        {
+            var (stage, screen) = Stage(backdrop, "demo-timeline", study);
+            stage.AddToClassList(ComponentGalleryHarness.FixedClass);
+            screen.PageHead.Add(TopBar("The Ribeira Palace", false, true, study));
+            var seg = new TsSegmented(new[] { "Grid", "Timeline" }, 1, "auto") { Size = "compact" };
+            var field = new TsField("button") { name = "demo-field", Lead = "All" + Dot + "20", Size = "compact" };
+            var line = El(Block + "__row " + Block + "__line", seg, field);
+            line.name = "demo-line";
+            screen.PageHead.Add(line);
+            var timeline = ComponentGalleryTimeline.Periods("demo-periods", backdrop, 4);
+            timeline.AddToClassList(Block + "__periods");
+            screen.PageBody.Add(timeline);
+            timeline.Use(screen.PageBody);
+            timeline.ScrollToLane(3, false);
             screen.PageFoot.Add(NavBar(2, -1, study));
             return stage;
         }

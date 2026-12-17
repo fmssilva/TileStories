@@ -2120,6 +2120,55 @@ MonoBehaviour:
       state: 0
       note: 'U-CL C6 (AT-208): the room above and below the rule between the command
         rows; 0 until C6''s pick'
+    - name: --ts-period-pad-x
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period header row''s side padding (a band plate''s inset); 0 until C7''s pick'
+    - name: --ts-period-pad-y
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period header row''s top and foot padding; 0 until C7''s pick'
+    - name: --ts-period-radius
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period header row''s corner radius (a band plate); 0 until C7''s pick'
+    - name: --ts-period-key-pad
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period''s date key, its side padding (the lit pill round the date)'
+    - name: --ts-period-key-shift
+      value:
+        value: -12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the date key''s left shift, so the date''s words sit on the grid''s left edge at rest'
+    - name: --ts-period-key-height
+      value:
+        value: 36
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period''s date key, its height (the lit pill)'
+    - name: --ts-period-rule-width
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its width; 0 until C7''s pick'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -5230,6 +5279,36 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C6 (AT-208, MD-476): the rule''s lit line under it (an engraved
           rule); clear until C6''s pick'
+      - name: --ts-period-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate); clear until C7''s pick'
+      - name: --ts-period-edge
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until C7''s pick'
+      - name: --ts-period-rule
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its ink; clear until C7''s pick'
+      - name: --ts-period-key-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear until C7''s pick'
+      - name: --ts-period-key-edge
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear until C7''s pick'
+      - name: --ts-period-lit-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s gold ring (AT-217)'
       lengths:
       - name: --ts-rim-band
         value:
@@ -6903,6 +6982,36 @@ MonoBehaviour:
         state: 0
         note: 'U-CL C6 (AT-208, MD-476): the rule''s lit line under it (an engraved
           rule); clear until C6''s pick'
+      - name: --ts-period-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header row''s face (a band plate); clear until C7''s pick'
+      - name: --ts-period-edge
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header row''s edge; clear until C7''s pick'
+      - name: --ts-period-rule
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its ink; clear until C7''s pick'
+      - name: --ts-period-key-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear until C7''s pick'
+      - name: --ts-period-key-edge
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-clear
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its edge; clear until C7''s pick'
+      - name: --ts-period-lit-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 0
+        note: 'U-CL C7 (AT-209, M19): the lit period''s date key face under the CTA''s gold ring (AT-217)'
       lengths:
       - name: --ts-rim-band
         value:

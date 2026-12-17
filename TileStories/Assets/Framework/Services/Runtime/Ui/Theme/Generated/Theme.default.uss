@@ -551,6 +551,20 @@
     --ts-commands-rule-lit-width: 0px;
     /* U-CL C6 (AT-208): the room above and below the rule between the command rows; 0 until C6's pick */
     --ts-commands-gap: 0px;
+    /* U-CL C7 (AT-209, M19): the period header row's side padding (a band plate's inset); 0 until C7's pick */
+    --ts-period-pad-x: 0px;
+    /* U-CL C7 (AT-209, M19): the period header row's top and foot padding; 0 until C7's pick */
+    --ts-period-pad-y: 0px;
+    /* U-CL C7 (AT-209, M19): the period header row's corner radius (a band plate); 0 until C7's pick */
+    --ts-period-radius: 0px;
+    /* U-CL C7 (AT-209, M19): the period's date key, its side padding (the lit pill round the date) */
+    --ts-period-key-pad: 12px;
+    /* U-CL C7 (AT-209, M19): the date key's left shift, so the date's words sit on the grid's left edge at rest */
+    --ts-period-key-shift: -12px;
+    /* U-CL C7 (AT-209, M19): the period's date key, its height (the lit pill) */
+    --ts-period-key-height: 36px;
+    /* U-CL C7 (AT-209, M19): the period header's rule after its words, its width; 0 until C7's pick */
+    --ts-period-rule-width: 0px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1390,6 +1404,18 @@
     --ts-commands-rule: var(--ts-hair);
     /* U-CL C6 (AT-208, MD-476): the rule's lit line under it (an engraved rule); clear until C6's pick */
     --ts-commands-rule-lit: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the period header row's face (a band plate); clear until C7's pick */
+    --ts-period-face: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the period header row's edge; clear until C7's pick */
+    --ts-period-edge: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the period header's rule after its words, its ink; clear until C7's pick */
+    --ts-period-rule: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the period's date key at rest, its face; clear until C7's pick */
+    --ts-period-key-face: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the period's date key at rest, its edge; clear until C7's pick */
+    --ts-period-key-edge: var(--ts-clear);
+    /* U-CL C7 (AT-209, M19): the lit period's date key face under the CTA's gold ring (AT-217) */
+    --ts-period-lit-face: var(--ts-sheet-open);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -1698,6 +1724,13 @@
     --ts-commands-all-radius: 0px;
     --ts-commands-rule-lit-width: 0px;
     --ts-commands-gap: 0px;
+    --ts-period-pad-x: 0px;
+    --ts-period-pad-y: 0px;
+    --ts-period-radius: 0px;
+    --ts-period-key-pad: 12px;
+    --ts-period-key-shift: -12px;
+    --ts-period-key-height: 36px;
+    --ts-period-rule-width: 0px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -2209,6 +2242,12 @@
     --ts-commands-all-face: var(--ts-clear);
     --ts-commands-rule: var(--ts-hair);
     --ts-commands-rule-lit: var(--ts-clear);
+    --ts-period-face: var(--ts-clear);
+    --ts-period-edge: var(--ts-clear);
+    --ts-period-rule: var(--ts-clear);
+    --ts-period-key-face: var(--ts-clear);
+    --ts-period-key-edge: var(--ts-clear);
+    --ts-period-lit-face: var(--ts-sheet-open);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 2px;
     --ts-rim-sweep-arc: 40;

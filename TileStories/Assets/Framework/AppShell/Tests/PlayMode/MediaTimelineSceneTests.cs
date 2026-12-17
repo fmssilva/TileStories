@@ -1,3 +1,6 @@
+// The gallery's Timeline view on the REAL LivingRoom painting (AT-209, M19): one grid by the set's Years periods, the clock's period lit
+// at the top; a period chosen in the filter panel or by its header glides to the top, lit; a real drag across a period writes the
+// wall's clock (Visitor), never followed back; the time control scrolls the view; a running sweep stops on the drag; Explicit prints.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -15,16 +18,11 @@ using TileStories.WallTime;
 
 namespace TileStories.Tests
 {
-    // The gallery's Timeline view on the real painting: lanes, the clock both ways, prints.
-    // The gallery's Timeline view on the REAL LivingRoom painting (U-MD5b, md-11): the lanes are the set's Years stops, the clock's lane
-    // under the now line; a real finger drag that crosses a lane writes the wall's clock (Visitor) and is never followed back; a move of
-    // the clock by another (the time control) scrolls the view; a running sweep stops on the drag. The Explicit prints feed the md-11
-    // sheets (TestEvidence/U-MD5b/after, x2).
     [Category("AppShell")]
     [Category("Media")]
     public class MediaTimelineSceneTests : SearchSceneFixture
     {
-        private const string Folder = "U-MD5b/after", Place = "painting";
+        private const string Folder = "U-CL/C7", Place = "painting";
         private MediaService Media => MediaService.Of(Session);
         private MediaGalleryPage Page => MediaGalleryMount.Current?.Page;
         private MediaTimelineView View => Page?.Timeline;
@@ -65,7 +63,6 @@ namespace TileStories.Tests
 
         private int StopOf(string id) => Clock.Rule.YearsAxis.stops.FindIndex(s => s.id == id);
 
-        // The painting's card at Full, the bar's Media tapped for real, then the Segmented's Timeline tapped for real
         private IEnumerator OpenTimeline(string clockAt = null)
         {
             yield return OpenCard();
@@ -86,34 +83,80 @@ namespace TileStories.Tests
 
         private int WallLane() => TimelineClockRule.LaneAt(Clock.ValueOf(Clock.Rule.YearsId), View.LaneStops);
 
-        // A finger drag on the lanes by `dy` panel units (+ = down: earlier lanes come under the line)
         private IEnumerator DragLanes(float dy)
         {
-            var at = View.Timeline.LaneList[View.Timeline.Now].Card.worldBound.center;
+            var at = Page.Scroll.contentViewport.worldBound.center;
             yield return CardTestInput.TouchDrag(Page.Root.panel, at, new Vector2(0f, dy), 16);
             yield return CardTestInput.Settle(0.8f);
         }
 
+        private float TopGap(int lane) => View.Timeline.LaneList[lane].Period.worldBound.y
+            - (Page.Scroll.contentViewport.worldBound.y + (View.Timeline.TopRoom?.Invoke() ?? 0f));
+
+        private void AssertLitAtTop(int lane, string what)
+        {
+            Assert.AreEqual(lane, View.Timeline.Now, what + ": the chosen period");
+            Assert.AreEqual(lane, View.Timeline.LaneUnderLine(), what + ": ...the period at the top");
+            Assert.AreEqual(0f, TopGap(lane), 2f, what + ": its header at the top, under the pinned bar");
+            Assert.IsTrue(View.Timeline.LaneList[lane].Period.Cta, what + ": its header lit (CTA, AT-217)");
+            Assert.IsTrue(View.Timeline.LaneList[lane].Period.ClassListContains(TsPeriodHead.Block + "--cta"), what + ": the CTA look");
+            Assert.AreEqual(1, View.Timeline.LaneList.Count(l => l.Period.Cta), what + ": one period lit");
+        }
+
         [UnityTest]
-        public IEnumerator TheLanes_AreTheSetsYearsStops_TheClocksLaneUnderTheLine()
+        public IEnumerator ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop()
         {
             yield return OpenTimeline("c1700");
-            Debug.Log("[U-MD5b] lanes: " + string.Join(" | ", View.Lanes.Select(l => l.StopId + " " + l.Label + " " + l.Name + " \u00b7 " + l.Items.Count
-                + " (" + string.Join(", ", l.Items.Select(r => r.id)) + ")")));
+            Debug.Log("[U-CL C7] periods: " + string.Join(" | ", View.Lanes.Select(l => l.StopId + " " + l.Label + " " + l.Name + " \u00b7 " + l.Items.Count)));
             CollectionAssert.AreEqual(View.Lanes.Select(l => l.StopId).ToList(), PeriodBarRule.Points(Media.Set, Clock.Rule, AppWords.Audience, "").Select(s => s.id).ToList(),
-                "the lanes are the period bar's points, one stop list");
-            int c1700 = View.Lanes.ToList().FindIndex(l => l.StopId == "c1700");
-            Assert.AreEqual(c1700, View.Timeline.Now, "the clock's lane is open");
-            Assert.AreEqual(c1700, View.Timeline.LaneUnderLine(), "...under the now line");
-            var open = View.Timeline.LaneList[c1700];
-            Assert.AreEqual(View.Lanes[c1700].Items.Count, open.Content.Query<VisualElement>(className: MediaTileView.Block).ToList().Count, "its records as the gallery's tiles");
-            Assert.IsTrue(View.Timeline.LaneList.Where((l, i) => i != c1700).All(l => l.Content.childCount == 0 && l.Content.resolvedStyle.display == DisplayStyle.None),
-                "every other lane is its line");
-            StringAssert.EndsWith(View.Lanes[c1700].Label, View.Timeline.NowTag.Words, "the tag names the now lane");
+                "the periods are the period bar's points, one stop list");
+            for (int i = 0; i < View.Lanes.Count; i++)
+            {
+                var period = View.Timeline.LaneList[i];
+                Assert.AreEqual(View.Lanes[i].Items.Count, period.Grid.Query<VisualElement>(className: MediaTileView.Block).ToList().Count, View.Lanes[i].StopId + ": its records as tiles");
+                Assert.AreEqual(DisplayStyle.Flex, period.Grid.resolvedStyle.display, View.Lanes[i].StopId + ": every period's grid shows");
+                Assert.AreEqual(View.Lanes[i].Label, period.Period.Words, "the header names the period's date");
+            }
+            Assert.IsNull(View.Timeline.NowLine.panel, "no now line in the periods look");
+            AssertLitAtTop(View.Lanes.ToList().FindIndex(l => l.StopId == "c1700"), "the wall's period on open");
             Assert.AreEqual(0, View.Writes, "opening never writes the clock");
         }
 
-        // U-MD4c (M18, MD-701): the Timeline keeps the grid's one bar, bare (no plate); the filter panel wraps it only while open
+        [UnityTest]
+        public IEnumerator ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt()
+        {
+            yield return OpenTimeline("c1700");
+            int lane = View.Lanes.ToList().FindIndex(l => l.StopId == "today");
+            Assume.That(lane, Is.GreaterThan(View.Timeline.Now), "precondition: a later period");
+            float before = TopGap(lane);
+            Assert.Greater(before, 40f, "precondition: its header below the top");
+            yield return Tap(Page.Field);
+            Assert.IsTrue(Page.FiltersOpen, "the filter panel open");
+            int dot = Page.Filters.Points.ToList().FindIndex(s => s.id == "today");
+            Assert.GreaterOrEqual(dot, 0, "the panel's period row has it");
+            yield return Tap(Page.Filters.Rows.PeriodDots[dot]);
+            yield return CardTestInput.Settle(1f);
+            Debug.Log("[U-CL C7] filter tap today: gap " + before + " -> " + TopGap(lane) + ", now " + View.Timeline.Now + ", years " + Clock.ValueOf(Clock.Rule.YearsId));
+            Assert.IsFalse(Page.FiltersOpen, "the panel closes on the choice");
+            AssertLitAtTop(lane, "chosen in the filters");
+            Assert.IsNull(Media.State.Filter?.Period, "the Timeline view never filters by the period");
+            Assert.AreEqual(View.LaneStops[lane], View.LaneStops[WallLane()], "the wall's clock at the period");
+        }
+
+        [UnityTest]
+        public IEnumerator ARealTap_OnAPeriodsHeader_ScrollsItToTheTop_AndWritesTheClock()
+        {
+            yield return OpenTimeline("c1700");
+            int lane = View.Timeline.Now + 1;
+            Assume.That(lane, Is.LessThan(View.Lanes.Count), "precondition: a next period");
+            yield return Tap(View.Timeline.LaneList[lane].Period);
+            yield return CardTestInput.Settle(1f);
+            AssertLitAtTop(lane, "its header tapped");
+            Assert.AreEqual(View.LaneStops[lane], View.LaneStops[WallLane()], "the wall's clock at the period");
+            Assert.AreEqual(TimeMover.Visitor, Clock.By);
+            Assert.AreEqual(0, View.Followed, "its own write never followed back");
+        }
+
         [UnityTest]
         public IEnumerator TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen()
         {
@@ -128,26 +171,27 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.6f);
             Assert.IsTrue(Page.TimelineShown, "the Timeline view");
             Assert.AreSame(line, Page.Line, "the same bar instance");
-            Assert.AreSame(Page.Top, Page.Line.parent, "the Timeline's bar is bare, as the grid's (MD-701)");
+            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Page.Pinned, "the Timeline's bar is bare, as the grid's (MD-701): in place or pinned as the page scrolls");
             Assert.IsNull(Page.Panel.parent, "no plate round it");
             Assert.AreEqual(1, Page.Root.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count, "one bar in the page");
             yield return Tap(Page.Field);
             Assert.AreSame(Page.Panel, Page.Line.parent, "the filters open: the panel's head (MD-481)");
             yield return Tap(Page.Field);
-            Assert.AreSame(Page.Top, Page.Line.parent, "closed again: bare");
+            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Page.Pinned, "closed again: bare");
         }
 
         [UnityTest]
-        public IEnumerator ARealDrag_AcrossALane_WritesTheClock_AndIsNeverFollowedBack()
+        public IEnumerator ARealDrag_AcrossAPeriod_WritesTheClock_AndIsNeverFollowedBack()
         {
             yield return OpenTimeline("c1700");
             int was = View.Timeline.Now;
             double before = Clock.ValueOf(Clock.Rule.YearsId);
-            yield return DragLanes(-View.Timeline.LaneList[was].Box.worldBound.height * 1.1f);
+            yield return DragLanes(-View.Timeline.LaneList[was].Box.worldBound.height - 24f);
             int now = View.Timeline.Now;
-            Assert.AreNotEqual(was, now, "the drag put another lane under the line");
+            Assert.AreNotEqual(was, now, "the drag put another period at the top");
             Assert.AreEqual(now, View.Timeline.LaneUnderLine());
-            Assert.AreEqual(View.LaneStops[now], WallLane() >= 0 ? View.LaneStops[WallLane()] : -1, "the wall's clock is the lane's stop");
+            Assert.IsTrue(View.Timeline.LaneList[now].Period.Cta, "the period at the top lit");
+            Assert.AreEqual(View.LaneStops[now], WallLane() >= 0 ? View.LaneStops[WallLane()] : -1, "the wall's clock is the period's stop");
             Assert.AreNotEqual(before, Clock.ValueOf(Clock.Rule.YearsId));
             Assert.AreEqual(TimeMover.Visitor, Clock.By);
             Assert.GreaterOrEqual(View.Writes, 1, "the view wrote it");
@@ -159,11 +203,10 @@ namespace TileStories.Tests
         {
             yield return OpenTimeline("c1700");
             int quake = View.Lanes.ToList().FindIndex(l => l.StopId == "quake");
-            Assume.That(quake, Is.GreaterThanOrEqualTo(0), "precondition: a 1755 lane");
+            Assume.That(quake, Is.GreaterThanOrEqualTo(0), "precondition: a 1755 period");
             Clock.SetTime(Clock.Rule.YearsId, StopOf("quake"), TimeMover.Visitor);
             yield return CardTestInput.Settle(1f);
-            Assert.AreEqual(quake, View.Timeline.Now, "the view follows the clock");
-            Assert.AreEqual(quake, View.Timeline.LaneUnderLine(), "...its lane under the line");
+            AssertLitAtTop(quake, "the clock moved");
             Assert.AreEqual(1, View.Followed);
             Assert.AreEqual(0, View.Writes, "no write back");
         }
@@ -177,7 +220,7 @@ namespace TileStories.Tests
             Assume.That(Sweeper.Running, "precondition: a sweep runs");
             yield return DragLanes(View.Timeline.LaneList[View.Timeline.Now].Box.worldBound.height * 1.5f);
             Assert.IsFalse(Sweeper.Running, "the drag stopped the sweep");
-            Assert.AreEqual(View.LaneStops[View.Timeline.Now], View.LaneStops[WallLane()], "the wall's clock is the lane under the line");
+            Assert.AreEqual(View.LaneStops[View.Timeline.Now], View.LaneStops[WallLane()], "the wall's clock is the period at the top");
         }
 
         private IEnumerator Print(string id)
@@ -189,7 +232,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // md-11 in the four looks at c. 1700 (md11_<look>); Premium light also scrolled to 1755 (walk 2) and further (the sticky row, walk 6)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Timeline([Values("pl", "pd", "yl", "yd")] string look)
         {
@@ -200,15 +242,14 @@ namespace TileStories.Tests
                 yield return OpenTimeline("c1700");
                 yield return CardTestInput.Settle(0.6f);
                 yield return Print("md11_" + look);
-                Debug.Log("[U-MD5b] md-11 " + look + ": line " + View.Timeline.NowLine.worldBound + " now " + View.Timeline.Now + " lanes "
-                    + string.Join(" ", View.Timeline.LaneList.Select(l => l.Card.worldBound.ToString())));
-                if (look != "pl") yield break;
-                yield return DragLanes(-View.Timeline.LaneList[View.Timeline.Now].Box.worldBound.height * 1.1f);
-                Debug.Log("[U-MD5b] walk 2: years " + Clock.ValueOf(Clock.Rule.YearsId) + " lane " + View.Lanes[View.Timeline.Now].StopId + " writes " + View.Writes);
-                yield return Print("md11_scrolled_pl");
-                yield return DragLanes(-View.Timeline.LaneList[View.Timeline.Now].Box.worldBound.height * 2.2f);
-                Debug.Log("[U-MD5b] walk 6: bar " + Page.Bar + " pinned " + Page.Pinned.worldBound + " line " + Page.Line.worldBound);
-                yield return Print("md11_sticky_pl");
+                Debug.Log("[U-CL C7] timeline " + look + ": now " + View.Timeline.Now + " gap " + TopGap(View.Timeline.Now) + " heads "
+                    + string.Join(" ", View.Timeline.LaneList.Select(l => l.Period.worldBound.ToString())));
+                yield return Tap(Page.Field);
+                int dot = Page.Filters.Points.ToList().FindIndex(s => s.id == "quake");
+                if (dot >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[dot]);
+                yield return CardTestInput.Settle(1f);
+                yield return Print("md11_1755_" + look);
+                Debug.Log("[U-CL C7] 1755 " + look + ": now " + View.Timeline.Now + " gap " + TopGap(View.Timeline.Now) + " bar " + Page.Bar + " pinned " + Page.Pinned.worldBound);
             }
         }
     }

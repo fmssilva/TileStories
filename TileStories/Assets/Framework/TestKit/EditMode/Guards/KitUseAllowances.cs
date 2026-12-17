@@ -202,6 +202,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs"] = new()
             {
                 ["ReachFrames"] = "behaviour: the frames a glide waits for the scroll's room to be laid out (U-CL A5)",
+                ["LineSlack"] = "behaviour: the pixel a period's header may sit off the top and still be the one on top (U-CL C7)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = new()
             {
