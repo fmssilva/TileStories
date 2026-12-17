@@ -102,7 +102,7 @@ namespace TileStories.DevTools
                 new[] { ("", "", false), ("", "", false), ("onWall", "On the wall", true), ("expand", "Step in", false) },
                 new TsIconButton("turnPhone", "glass", "m") { Label = "Turn with the phone" })));
             var full = Commands("demo-commands-full", TsCommandRows.One, Slots4, new TsIconButton("eye", "glass", "m") { Label = "See through" });
-            full.AddToClassList(Block + "__full-row");
+            screen.PageFoot.AddToClassList(Block + "__foot-wide");
             screen.PageFoot.Add(full);
             return stage;
         }
