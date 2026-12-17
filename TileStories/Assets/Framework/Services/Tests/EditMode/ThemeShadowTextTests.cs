@@ -50,11 +50,11 @@ namespace TileStories.Editor.Tests
         public void TheAsset_WrittenToTheLabsText_AndImportedAgain_GivesEveryFrozenRowUnchanged()
         {
             var shipped = AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath);
-            var expected = FrozenRows().Where(r => r.name != "--ts-chosen-blur").Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
-            Assert.AreEqual(44, expected.Count, "precondition: 46 rows less the two chosen-blur texts");
+            var expected = FrozenRows().Where(r => r.name != "--ts-chosen-blur" && !ThemeTableImport.AheadAt(r.place, r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
+            Assert.AreEqual(44, FrozenRows().Count(r => r.name != "--ts-chosen-blur"), "precondition: 46 rows less the two chosen-blur texts");
             var frozen = new HashSet<string>(FrozenRows().Select(r => r.name));
-            bool Later(string name) => !frozen.Contains(name) && ThemeTableImport.UnityAhead.Contains(name);
-            var now = AssetRows(shipped).Where(r => !Later(r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
+            bool Later(string place, string name) => (!frozen.Contains(name) && ThemeTableImport.UnityAhead.Contains(name)) || ThemeTableImport.AheadAt(place, name);
+            var now = AssetRows(shipped).Where(r => !Later(r.place, r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
             CollectionAssert.AreEqual(expected, now, "the shipped asset written as the Lab's text");
 
             var copy = UnityEngine.Object.Instantiate(shipped);
@@ -65,7 +65,7 @@ namespace TileStories.Editor.Tests
                         if (set != null && place == (add.mode == "" ? "shared" : "mode:" + add.mode))
                         { set.colours.RemoveAll(t => t.name == add.token); set.lengths.RemoveAll(t => t.name == add.token); }
                 ThemeTableImport.Apply(copy, copy.ToTable());
-                var again = AssetRows(copy).Where(r => !Later(r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
+                var again = AssetRows(copy).Where(r => !Later(r.place, r.name)).Select(r => r.place + " " + r.name + " = " + r.text).OrderBy(r => r).ToList();
                 CollectionAssert.AreEqual(expected, again, "imported again from that text");
             }
             finally { UnityEngine.Object.DestroyImmediate(copy); }

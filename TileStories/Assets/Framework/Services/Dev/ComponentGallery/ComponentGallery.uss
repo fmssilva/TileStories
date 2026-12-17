@@ -138,9 +138,6 @@
 .cg-demo__world-zoom > * { margin-bottom: var(--ts-space-2); }
 .cg-c3-glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c3glow"; }
 .cg-c3-sheen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c3sheen"; }
-/* U-CL C4 phase 1 (ComponentGalleryC4Study): a nested (level-2) panel's lift behind it and its edge over it */
-.cg-c4-l2drop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c4l2drop"; }
-.cg-c4-l2edge { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c4l2edge"; }
 .ts-style-balloons .cg-c3--sticker .cg-c3-world .ts-rough-frame { --hand-ring: var(--ts-c3-ring); }
 .cg-demo__grow { flex-grow: 1; }
 .cg-demo__panel { padding: var(--ts-space-3); }

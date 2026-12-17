@@ -9,9 +9,6 @@ namespace TileStories.Guide
     // The guide's strip at the card's foot while the guide speaks and the card is on the screen (Half, Full).
     // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-glass-panel) with one caption line -- the sentence being
     // said, the word being said lit by the App tab's read-along (the host's reading target) -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
-    // progress; a tap pauses, WP-124) · the voice wave · pause (the same as the capsule) · Up, always there (WP-131: the guide's options).
-    // The Mini's "Controls while the guide talks" (guide.json > tour.mini_ctl) drives it too: Stop joins before Up with "pausestop"; "line"
-    // keeps the caption, the wave and Up, and a tap on the line pauses. Passive: the host's Tick reads the tour host; no tour state here.
     public sealed class GuideCardStrip : TsPanel
     {
         public new const string Block = "guide-strip";
@@ -27,6 +24,7 @@ namespace TileStories.Guide
 
         public GuideCardStrip(Func<GuideTourHost> host, Func<TourSettings> settings) : base("glass")
         {
+            Size = "s";
             _host = host;
             _settings = settings;
             name = Block;
@@ -42,13 +40,10 @@ namespace TileStories.Guide
             Up.AddToClassList(Block + "__up");
         }
 
-        // The visitor's Captions (Settings > The guide); on until the Settings page has the switch
         public Func<bool> CaptionsOn { get; set; } = () => true;
 
-        // Up: open the guide's options (GuideOptionsSheet, WP-125)
         public event Action UpTapped;
 
-        // Stop (the "pausestop" controls): true = ask first ("Stop the visit?"), false = stop at once
         public event Action<bool> StopTapped;
 
         public Label Caption => _caption;
@@ -60,7 +55,6 @@ namespace TileStories.Guide
         public TsIconButton Stop { get; private set; }
         public TsIconButton Up { get; }
 
-        // Follow the tour: the controls the setting asks for, the sentence with its word, the ring, paused or speaking
         public void Tick()
         {
             var runner = _host()?.Runner;
@@ -69,7 +63,6 @@ namespace TileStories.Guide
             if (controls != _controls) Rebuild(controls);
             bool paused = runner.Phase == TourPhase.Paused;
             var words = _host().Caption?.Words.ToList();
-            // - the sentence in plain words; the word being said lights through the App tab's read-along (TsReadAlong), never a tag
             string line = CaptionsOn() ? GuideMiniRule.Sentence(words, runner.Word >= 0 ? runner.Word : 0) : "";
             _caption.text = line;
             _caption.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
@@ -96,7 +89,6 @@ namespace TileStories.Guide
             Capsule = null;
             Pause = Stop = null;
             bool line = controls == MiniRule.ControlsLine;
-            // - Tap on the line: the caption is the pause (no buttons but Up)
             _caption.RemoveManipulator(_lineTap);
             _caption.pickingMode = line ? PickingMode.Position : PickingMode.Ignore;
             if (line) _caption.AddManipulator(_lineTap);
@@ -111,7 +103,6 @@ namespace TileStories.Guide
             _row.Add(Wave);
             if (!line)
             {
-                // - WP-124: the pause and a tap on the capsule are the same
                 Pause = TsTransport.Key("pause", TogglePause, name: PauseName);
                 Pause.AddToClassList(Block + "__pause");
                 _row.Add(Pause);

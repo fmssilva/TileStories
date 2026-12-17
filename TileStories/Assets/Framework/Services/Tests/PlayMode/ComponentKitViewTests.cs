@@ -622,6 +622,36 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator Panel_ALevel2Panel_WearsItsOwnLitEdge_AndPlayfulsGlassItsLitRing()
+        {
+            var panels = new List<(Look l, TsPanel outer, TsPanel inner)>();
+            foreach (var l in _looks)
+            {
+                var outer = new TsPanel("glass");
+                var inner = new TsPanel("raised") { Nested = true };
+                inner.Add(new Label("Lights on at dusk"));
+                outer.Add(inner);
+                l.Root.Add(outer);
+                panels.Add((l, outer, inner));
+            }
+            for (int f = 0; f < 6; f++) yield return null;
+            foreach (var (l, outer, inner) in panels)
+            {
+                var volume = inner.Children().OfType<TsVolume>().First();
+                Assert.AreEqual(DisplayStyle.Flex, volume.resolvedStyle.display, $"{l}: the level-2 panel shows its relief (AT-203/224)");
+                Assert.AreEqual("nested", volume.Kind, $"{l}: ...its own kind, not the well's");
+                Assert.Greater(volume.LayerCount, 0, $"{l}: ...drawn from --ts-nested-volume/-drop");
+                if (l.Style == "playful")
+                {
+                    var hand = Hand(inner);
+                    Assert.IsNotNull(hand, $"{l}: the level-2 panel's line is hand-drawn (AT-206/224)");
+                    AssertColour(Token(l, "--ts-nested-line"), HandShapeRule.Ink(hand), $"{l}: ...in its own ink");
+                    Assert.Greater(outer.Children().OfType<TsVolume>().First().LayerCount, 0, $"{l}: the glass panel's lit ring (--ts-glass-drop, AT-224 B)");
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator FieldButton_PlayfulChosen_LineAndWordsInOneInk()
         {
             var fields = new List<(Look l, TsField f)>();

@@ -2352,6 +2352,7 @@
     --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-world-edge: rgba(255, 255, 255, 0.95);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-app-glass-edge: rgba(20, 17, 13, 0.3);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2391,7 +2392,7 @@
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
-    --ts-glass-panel: rgba(26, 27, 30, 0.78);
+    --ts-glass-panel: rgba(26, 27, 30, 0.94);
     --ts-glass-sheet: rgba(26, 27, 30, 0.9);
     --ts-glass-stack: rgb(26, 27, 30);
     --ts-glass-media: rgba(26, 27, 30, 0.48);
@@ -2406,6 +2407,7 @@
     --ts-live-light-1: rgba(11, 10, 9, 0.7);
     --ts-live-light-2: rgba(242, 181, 68, 0.42);
     --ts-live-light-3: rgba(184, 128, 44, 0.22);
+    --ts-app-glass-edge: rgba(255, 255, 255, 0.24);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2556,6 +2558,7 @@
     --ts-c3-ring: rgb(255, 255, 255);
     --ts-world-edge: rgb(27, 20, 70);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-nested-line: rgba(27, 20, 70, 0.35);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 3px;
@@ -2678,6 +2681,7 @@
     --ts-live-light-2: rgba(240, 178, 72, 0.8);
     --ts-live-light-3: rgba(200, 138, 60, 0.42);
     --ts-cta-line: rgba(255, 248, 236, 0.62);
+    --ts-nested-line: rgba(214, 226, 255, 0.45);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-bold: 2.6px;

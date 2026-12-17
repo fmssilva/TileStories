@@ -288,11 +288,25 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C4Demo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c4", "p2_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Media };
+            string written = "";
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_C4Options()
         {
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c4", "opt");
             var plan = ComponentGalleryC4Study.Plan();
-            Assert.AreEqual(4 * 4, plan.Count, "precondition: f28 a-d on the guide, item, gallery and settings pages");
+            Assert.AreEqual(4 * 2, plan.Count, "precondition: f37 today and a-c on the item and settings pages");
             var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
                 ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
             Assert.IsNotNull(write, "precondition: the theme sheet's writer");

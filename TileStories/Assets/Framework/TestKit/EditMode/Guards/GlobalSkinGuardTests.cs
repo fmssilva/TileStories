@@ -55,8 +55,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel"] = "A3: the ask panel's extra-large radius = TsPanel Size l (padding 3, radius xl)",
-            ["paint Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss :: .guide-strip"] = "A3: the strip's extra-large radius = TsPanel Size l",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };

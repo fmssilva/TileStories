@@ -10941,6 +10941,11 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
+        - name: --ts-app-glass-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11058,44 +11063,44 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: rgba(255,255,255,.9)
+              colourText: rgba(255,255,255,1)
             - inset: 1
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.45}
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
               colourRole: 
-              colourText: rgba(255,255,255,.45)
+              colourText: rgba(255,255,255,.85)
             - inset: 1
               x: 0
-              y: 18
+              y: 20
               blur: 20
               spread: -14
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colour: {r: 1, g: 1, b: 1, a: 0.55}
               colourRole: 
-              colourText: rgba(255,255,255,.26)
+              colourText: rgba(255,255,255,.55)
             - inset: 1
               x: 0
-              y: -16
-              blur: 20
+              y: -14
+              blur: 18
               spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
               colourRole: 
-              colourText: rgba(20,17,13,.2)
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 3
           note: 
@@ -11147,7 +11152,7 @@ MonoBehaviour:
               spreadRole: 
               colour: {r: 1, g: 1, b: 1, a: 1}
               colourRole: 
-              colourText: '#FFFFFF'
+              colourText: rgba(255,255,255,1)
             - inset: 1
               x: 0
               y: 0
@@ -11155,29 +11160,9 @@ MonoBehaviour:
               spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 1}
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
               colourRole: 
-              colourText: '#FFFFFF'
-            - inset: 1
-              x: 0
-              y: -26
-              blur: 28
-              spread: -16
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
-            - inset: 1
-              x: 0
-              y: -1
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
+              colourText: rgba(255,255,255,.85)
           role: 
           state: 3
           note: 
@@ -11446,6 +11431,58 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-223: the switch and slider knobs wear the controls'' relief'
+        - name: --ts-nested-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: rgba(255,255,255,1)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
+              colourRole: 
+              colourText: rgba(20,17,13,.22)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 1
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+            - inset: 0
+              x: 0
+              y: 4
+              blur: 8
+              spread: -3
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.24}
+              colourRole: 
+              colourText: rgba(20,17,13,.24)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     - key: dark
@@ -11558,7 +11595,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glass-panel
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.78}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.94}
           role: 
           state: 3
           note: U-GL1 Premium dark panels on the same logic as light
@@ -11636,6 +11673,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-221: the amber between'
+        - name: --ts-app-glass-edge
+          value: {r: 1, g: 1, b: 1, a: 0.24}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11753,44 +11795,44 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 1}
+              colour: {r: 1, g: 1, b: 1, a: 0.9}
               colourRole: 
-              colourText: rgba(255,255,255,1)
+              colourText: rgba(255,255,255,.9)
             - inset: 1
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.34}
+              colour: {r: 1, g: 1, b: 1, a: 0.32}
               colourRole: 
-              colourText: rgba(255,255,255,.34)
+              colourText: rgba(255,255,255,.32)
             - inset: 1
               x: 0
               y: 18
-              blur: 20
+              blur: 18
               spread: -14
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colour: {r: 1, g: 1, b: 1, a: 0.14}
               colourRole: 
-              colourText: rgba(255,255,255,.26)
+              colourText: rgba(255,255,255,.14)
             - inset: 1
               x: 0
-              y: -16
-              blur: 20
+              y: -14
+              blur: 18
               spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.62}
+              colour: {r: 0, g: 0, b: 0, a: 0.45}
               colourRole: 
-              colourText: rgba(0,0,0,.62)
+              colourText: rgba(0,0,0,.45)
           role: 
           state: 3
           note: 
@@ -11835,34 +11877,24 @@ MonoBehaviour:
             layers:
             - inset: 1
               x: 0
-              y: 1
+              y: 2
               blur: 0
               spread: 0
               lengths: 3
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.5}
+              colour: {r: 1, g: 1, b: 1, a: 0.7}
               colourRole: 
-              colourText: rgba(255,255,255,.5)
+              colourText: rgba(255,255,255,.7)
             - inset: 1
               x: 0
               y: 0
               blur: 0
-              spread: 1
+              spread: 1.5
               lengths: 4
               spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.13}
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
               colourRole: 
-              colourText: rgba(255,255,255,.13)
-            - inset: 1
-              x: 0
-              y: 18
-              blur: 20
-              spread: -14
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.08}
-              colourRole: 
-              colourText: rgba(255,255,255,.08)
+              colourText: rgba(255,255,255,.26)
           role: 
           state: 3
           note: 
@@ -12084,6 +12116,32 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-nested-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.22}
+              colourRole: 
+              colourText: rgba(255,255,255,.22)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     effects:
@@ -13048,6 +13106,11 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
+        - name: --ts-nested-line
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.35}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13239,6 +13302,48 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-glass-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 10
+              spread: 3
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 3
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     - key: dark
@@ -13760,6 +13865,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-221: Playful dark CTA line, cream less white'
+        - name: --ts-nested-line
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.45}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13959,6 +14069,58 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
+        - name: --ts-glass-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.5}
+              colourRole: 
+              colourText: rgba(214,226,255,.5)
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 12
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.24}
+              colourRole: 
+              colourText: rgba(214,226,255,.24)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-nested-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 3
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+            - inset: 1
+              x: 0
+              y: 18
+              blur: 18
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.2}
+              colourRole: 
+              colourText: rgba(214,226,255,.2)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     effects:

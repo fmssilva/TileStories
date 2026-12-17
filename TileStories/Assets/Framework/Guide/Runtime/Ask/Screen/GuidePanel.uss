@@ -1,12 +1,5 @@
 /* The guide's panel (GuidePanelView; DC-19, DC-41, DC-67; dc3 r02 / r03 / r10). App tab tokens only: a TsPanel solid and lit (Panel CTA) or
    ink, the Avatar button, chips, the field raised; one head everywhere, the body's lines at the panel's one gap. */
-.guide-panel {
-    padding: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-xl);
-    border-top-right-radius: var(--ts-radius-xl);
-    border-bottom-left-radius: var(--ts-radius-xl);
-    border-bottom-right-radius: var(--ts-radius-xl);
-}
 .guide-panel > * { flex-shrink: 0; }
 .guide-panel__head { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-3); }
 .guide-panel__head-words { flex-grow: 1; flex-shrink: 1; margin-left: var(--ts-space-3); }
