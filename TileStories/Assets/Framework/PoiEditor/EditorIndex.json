@@ -104,10 +104,12 @@
   "APPU-B2",
   "U-MD1b",
   "U-MD2a",
-  "U-MD3a"
+  "U-MD3a",
+  "U-CL-U1"
  ],
  "indexParts": [
   "ap:look",
+  "ap:surf",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -1893,23 +1895,6 @@
          }
         },
         {
-         "id": "app.design-system.looks.panel-glass",
-         "name": "Panel glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassPanel",
-         "part": "ap:look",
-         "help": "How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1.",
-         "block": "M2.1",
-         "mark": "new (round U-AT1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
          "id": "app.design-system.looks.sheet-glass",
          "name": "Sheet glass",
          "kind": "row",
@@ -2171,6 +2156,234 @@
          "reads": [
           "app.design-system.tokens"
          ]
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.surfaces",
+       "number": "1.2.2",
+       "name": "Surfaces",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "level 1: the three depths (raised, flat, sunk), the steps n1-n3 and the two tones (CTA, inverse); every element and component picks these",
+       "help": "Each face is a depth, a tone and a step (a face inside another rises a step). Its values live in the theme per style and mode (--ts-surf-*); an edit here restyles every surface at once, the demo screen too.",
+       "block": "U-CL-U1",
+       "shown": "built",
+       "unity": "TsSurface (depth, tone, step) + TsVolume; theme --ts-surf-* (SurfaceRule)",
+       "test": "SurfaceEditorNodeTests",
+       "parts": [
+        {
+         "id": "ap:surf",
+         "name": "Surfaces",
+         "status": "decided",
+         "block": "U-CL-U1",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.surfaces.raised-n1",
+         "name": "Raised, step 1",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "The face of a raised surface on the wall (panels, bars, the navigation bar): its alpha over the blurred wall, one cell per Theme and Mode.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.raised-n2",
+         "name": "Raised, step 2",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "A raised face on a step-1 face (a group inside a panel): its alpha. No blur of its own; it sits on the glass.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.raised-n3",
+         "name": "Raised, step 3",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "A raised face inside a sunk well or on a step-2 face (period keys, the day panel, points): its alpha.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.raised-light",
+         "name": "Light disc",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "The light disc (round buttons inside a panel): its alpha.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.flat",
+         "name": "Flat",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "A flat face (no relief, no shadow): its alpha.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.sunk",
+         "name": "Sunk",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "The floor of a sunk well (segmented control, timeline): its alpha; its inner shadow, edge, ring and lips come with it.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.tone-cta",
+         "name": "CTA tone",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "The frost over the Guide's lights on a CTA surface: its alpha. The lights stay under it.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.tone-inverse",
+         "name": "Inverse tone",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "The near-solid plate of a notice: its alpha. Text on it keeps 4.5:1.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.blur",
+         "name": "Glass blur (px)",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "How far the wall behind a step-1 face is blurred, in points. Every step-1 face and the navigation bar use it.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 40,
+          "step": 0.5
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.saturation",
+         "name": "Glass saturation",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "How much colour the blurred wall keeps behind the glass (1 = as it is).",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 1,
+          "max": 2,
+          "step": 0.05
+         }
+        },
+        {
+         "id": "app.design-system.looks.panel-glass",
+         "name": "Panel glass (old panels)",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassPanel",
+         "part": "ap:surf",
+         "help": "How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. Moved to 1.2.2 (U-CL KIT-U1): the old panels' face until they wear the level-1 surfaces (U6); the level-1 panels use Raised, step 1.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.demo-screen",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "block": "U-CL-U1",
+         "mark": "new (round U-CL KIT-U1)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "sun",
+           "name": "Wall in the sun"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
         }
        ]
       },
@@ -19300,6 +19513,7 @@
   }
  ],
  "moved": [
+  {"what": "Panel glass", "from": "1.2.1", "to": "1.2.2", "id": "app.design-system.looks.panel-glass", "proposal": "U-CL KIT-U1 (D4)"},
   {
    "what": "The wall's parts",
    "from": "3.1",
@@ -20534,8 +20748,7 @@
  "retiredNumbers": [
   "0.9",
   "1.3.5",
-  "2.6",
-  "1.2.2"
+  "2.6"
  ],
  "keysWithoutRow": [
   {

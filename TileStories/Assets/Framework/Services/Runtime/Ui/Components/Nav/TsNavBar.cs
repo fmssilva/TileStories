@@ -328,7 +328,7 @@ namespace TileStories.Services
             var look = Shown;
             bool overImage = OverImage, playful = Playful;
             string fillToken = look.Fill == FillSolid ? "--ts-bar"
-                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : "--ts-glass-panel")
+                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : SurfaceRule.N1Face)
                 : !OverHero ? "--ts-bar" : look.AtBottom ? null : "--ts-scrim-hero";
             string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null
                 : look.Fill == FillGlass && OverWorld ? "--ts-world-edge" : "--ts-hair";

@@ -5,7 +5,7 @@ Só números: que aspeto têm e onde se usam está em `_app-tab.md`. Tirado por 
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
 | `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede) | `rgba(244,240,232,.66)` | `rgba(18,19,22,.72)` | `rgba(244,240,232,.66)` | `rgba(6,10,36,.84)` |
-| `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2 | `rgba(255,255,255,.82)` | `rgba(84,85,93,.86)` | `rgba(255,255,255,.82)` | `rgba(44,56,134,.88)` |
+| `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2 | `rgba(255,255,255,.88)` | `rgba(84,85,93,.86)` | `rgba(255,255,255,.88)` | `rgba(44,56,134,.88)` |
 | `--ts-surf-raised-n3-face` | 1 | face elevada, nível 3 (dentro do afundado) | `rgba(255,255,255,.92)` | `rgba(84,85,92,.86)` | `rgba(255,255,255,.92)` | `rgba(40,52,128,.88)` |
 | `--ts-surf-raised-light-face` | 1 | disco leve | `rgba(255,255,255,.42)` | `rgba(255,255,255,.12)` | `rgba(255,255,255,.42)` | `rgba(214,226,255,.14)` |
 | `--ts-surf-flat-face` | 1 | plano | `rgba(251,250,247,.35)` | `rgba(26,27,30,.40)` | `rgba(251,250,247,.35)` | `rgba(17,26,72,.40)` |

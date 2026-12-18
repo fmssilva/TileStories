@@ -9,6 +9,19 @@ namespace TileStories.Editor.Tests
     {
         public static readonly Dictionary<string, Dictionary<string, string>> KeptNumbers = new()
         {
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsVolume.cs"] = new()
+            {
+                ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass/GlassBlurRule.cs"] = new()
+            {
+                ["TexelSigma"] = "cost: the Gaussian's reach in texels left after the halvings (no look value; the blur is --ts-surf-blur; U-CL KIT-U1)",
+                ["MostHalvings"] = "cost: the most halvings before the Gaussian (no look value; U-CL KIT-U1)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass/TsGlassSource.cs"] = new()
+            {
+                ["CopyPass"] = "code: the glass shader's pass indexes (copy, halve, blur, face; no look value; U-CL KIT-U1)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowEdgeRule.cs"] = new()
             {
                 ["StepsPerQuarter"] = "geometry: how finely the Sub-row line's turn is cut to carry its fade (no look value; U-CL C8)",

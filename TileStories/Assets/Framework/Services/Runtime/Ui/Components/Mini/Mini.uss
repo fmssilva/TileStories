@@ -34,7 +34,7 @@
 .ts-mini__end { flex-shrink: 0; margin: 0; }
 .ts-mini__foot { padding: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); }
 .ts-mini__pic { justify-content: flex-end; align-items: flex-start; }
-.ts-mini__mark { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-glass-panel); color: var(--ts-ink); }
+.ts-mini__mark { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-surf-raised-n1-face); color: var(--ts-ink); }
 .ts-mini__caption {
     color: var(--ts-ink);
     white-space: normal;

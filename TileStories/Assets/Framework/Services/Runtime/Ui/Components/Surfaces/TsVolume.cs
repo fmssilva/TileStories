@@ -1,4 +1,5 @@
-// Premium's volume child: VolumeRule's layers of the theme's --ts-<kind>-volume and --ts-<kind>-drop shadows, painted past its parent's box;
+// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face,
+// gradient and sunk layers), painted past its parent's box, each alpha set for Unity's linear blend against what lies under it.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,10 +13,38 @@ namespace TileStories.Services
         public const string Chosen = "chosen";
 
         private static readonly CustomStyleProperty<string> KindProperty = new("--vol");
+        private static readonly CustomStyleProperty<Color> FaceProperty = new("--surf-face");
+        private static readonly Color Untinted = Color.white;
 
         private string _kind = "";
         private List<ShadowLayer> _inset = new(), _outer = new();
         private string _key;
+        private SurfaceLook? _surface;
+        private TsGlassSource _source;
+        private Color _face = Color.clear;
+        private float _gradient, _reach;
+        private bool _top;
+        private Color _topColour = Color.clear;
+        private float _topMask;
+        private List<Vector2> _topStops = new();
+
+        public bool TopBand
+        {
+            get => _top;
+            set { _top = value; _key = null; Refresh(); }
+        }
+
+        public SurfaceLook? Surface
+        {
+            get => _surface;
+            set { _surface = value; _key = null; Refresh(); }
+        }
+
+        public Color FaceColour => _face;
+
+        public Color Composite { get; private set; }
+
+        public bool PaintsGlass => _surface is { Glass: true } && _source != null && _source.BlurredFor(SurfaceRule.Blur) != null;
 
         public int BuildCount { get; private set; }
         public int LayerCount => _inset.Count + _outer.Count;
@@ -27,11 +56,37 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(e => { e.customStyle.TryGetValue(KindProperty, out string k); _kind = (k ?? "").Trim().Trim('"'); Refresh(); Glint()?.MarkDirtyRepaint(); });
-            RegisterCallback<AttachToPanelEvent>(_ => { parent?.RegisterCallback<GeometryChangedEvent>(Moved); GiveGlint(); Refresh(); });
-            RegisterCallback<DetachFromPanelEvent>(_ => parent?.UnregisterCallback<GeometryChangedEvent>(Moved));
+            RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                parent?.RegisterCallback<GeometryChangedEvent>(Moved);
+                parent?.RegisterCallback<CustomStyleResolvedEvent>(FaceResolved);
+                GiveGlint();
+                Watch(TsGlassSource.Under(this));
+                Refresh();
+            });
+            RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                parent?.UnregisterCallback<GeometryChangedEvent>(Moved);
+                parent?.UnregisterCallback<CustomStyleResolvedEvent>(FaceResolved);
+                Watch(null);
+            });
         }
 
         private void Moved(GeometryChangedEvent e) => MarkDirtyRepaint();
+
+        private void FaceResolved(CustomStyleResolvedEvent e)
+        {
+            _face = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : Color.clear;
+            Refresh();
+            MarkDirtyRepaint();
+        }
+
+        private void Watch(TsGlassSource source)
+        {
+            if (_source != null) _source.Blurred -= MarkDirtyRepaint;
+            _source = source;
+            if (_source != null) _source.Blurred += MarkDirtyRepaint;
+        }
 
         public TsGlint Glint()
         {
@@ -60,18 +115,68 @@ namespace TileStories.Services
         {
             var inset = new List<ShadowLayer>();
             var outer = new List<ShadowLayer>();
-            if (_kind != "" && ThemeController.TryResolverFor(this, out var theme))
+            _gradient = _reach = _topMask = 0f;
+            _topColour = Color.clear;
+            _topStops = new List<Vector2>();
+            if (ThemeController.TryResolverFor(this, out var theme))
             {
-                foreach (var l in Layers(theme, "--ts-" + _kind + "-volume")) (l.Inset ? inset : outer).Add(l);
-                foreach (var l in Layers(theme, "--ts-" + _kind + "-drop")) (l.Inset ? inset : outer).Add(l);
+                var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow } : _kind != "" ? new[] { "--ts-" + _kind + "-volume", "--ts-" + _kind + "-drop" } : new string[0];
+                foreach (string token in tokens)
+                    foreach (var l in Layers(theme, token)) (l.Inset ? inset : outer).Add(l);
+                if (_surface is { } look) Paint(theme, look, inset, outer);
+                if (_top) Top(theme);
             }
-            string key = string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key));
+            string key = string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topColour + _topMask + string.Join(",", _topStops);
             if (key == _key) return;
             _key = key;
             _inset = inset;
             _outer = outer;
             BuildCount++;
             MarkDirtyRepaint();
+        }
+
+        private void Paint(ThemeResolver theme, SurfaceLook look, List<ShadowLayer> inset, List<ShadowLayer> outer)
+        {
+            if (look.Gradient && theme.TryNumber(SurfaceRule.Gradient, out _gradient)) theme.TryNumber(SurfaceRule.GradientReach, out _reach);
+            if (!look.Sunk) return;
+            if (theme.TryPixels(SurfaceRule.SunkShadowY, out float y) && theme.TryPixels(SurfaceRule.SunkShadowBlur, out float blur)
+                && theme.TryPixels(SurfaceRule.SunkShadowSpread, out float spread) && theme.TryColour(SurfaceRule.SunkShadow, out var shade))
+                inset.Add(new ShadowLayer { Inset = true, Y = y, Blur = blur, Spread = spread, Colour = shade });
+            if (theme.TryPixels(SurfaceRule.SunkEdgeWidth, out float edge) && theme.TryColour(SurfaceRule.SunkEdge, out var edgeColour))
+                inset.Add(new ShadowLayer { Inset = true, Y = edge, Colour = edgeColour });
+            if (theme.TryPixels(SurfaceRule.SunkRingWidth, out float ring) && theme.TryColour(SurfaceRule.SunkRing, out var ringColour))
+                inset.Add(new ShadowLayer { Inset = true, Spread = ring, Colour = ringColour });
+            if (theme.TryPixels(SurfaceRule.SunkLipWidth, out float lip) && theme.TryColour(SurfaceRule.SunkLip, out var lipColour))
+                inset.Add(new ShadowLayer { Inset = true, Y = -lip, Colour = lipColour });
+            if (theme.TryPixels(SurfaceRule.SunkLipOutWidth, out float lipOut) && theme.TryColour(SurfaceRule.SunkLipOut, out var lipOutColour))
+                outer.Add(new ShadowLayer { Y = lipOut, Colour = lipOutColour });
+        }
+
+        private void Top(ThemeResolver theme)
+        {
+            theme.TryColour(SurfaceRule.PageTop, out _topColour);
+            theme.TryNumber(SurfaceRule.TopBlurMask, out _topMask);
+            if (theme.TryStops(SurfaceRule.TopFade, out var stops) && stops.stops != null) _topStops = stops.stops;
+        }
+
+        private float Mask(float t) => t <= _topMask ? 1f : Mathf.Clamp01(1f - (t - _topMask) / Mathf.Max(0.001f, 1f - _topMask));
+
+        private float Stop(float t)
+        {
+            if (_topStops.Count == 0) return 0f;
+            if (t <= _topStops[0].x) return _topStops[0].y;
+            for (int i = 1; i < _topStops.Count; i++)
+                if (t <= _topStops[i].x)
+                    return Mathf.Lerp(_topStops[i - 1].y, _topStops[i].y, (t - _topStops[i - 1].x) / Mathf.Max(0.001f, _topStops[i].x - _topStops[i - 1].x));
+            return _topStops[_topStops.Count - 1].y;
+        }
+
+        private void DrawTop(MeshGenerationContext mgc, RRect face)
+        {
+            float Share(float y) => Mathf.Clamp01((y - face.Y) / face.H);
+            var blurred = _source?.BlurredFor(SurfaceRule.TopBlur);
+            if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
+            Emit(mgc, VolumeRule.Fill(face, y => new Color(_topColour.r, _topColour.g, _topColour.b, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
         }
 
         private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";
@@ -88,42 +193,93 @@ namespace TileStories.Services
             return new RRect(x, y, w, h, b.borderTopLeftRadius, b.borderTopRightRadius, b.borderBottomRightRadius, b.borderBottomLeftRadius);
         }
 
+        private Color? Ground()
+        {
+            for (var e = parent?.parent; e != null; e = e.parent)
+                foreach (var child in e.hierarchy.Children())
+                    if (child is TsVolume v && v._surface != null && v.Composite.a > 0f) return v.Composite;
+            return null;
+        }
+
         private Color Under()
         {
+            if (_surface != null && _source?.GroundAt(worldBound) is { } wall) return wall;
             for (var e = parent?.parent; e != null; e = e.parent)
                 if (e.resolvedStyle.backgroundColor.a > 0.5f) return e.resolvedStyle.backgroundColor;
             return parent.resolvedStyle.backgroundColor;
         }
 
+        private static Color White(float alpha)
+        {
+            var white = Untinted;
+            white.a = alpha;
+            return white;
+        }
+
         private void Draw(MeshGenerationContext mgc)
         {
-            if (LayerCount == 0) return;
             var face = Face();
             if (face.W < 1f || face.H < 1f) return;
             Color under = Under(), own = parent.resolvedStyle.backgroundColor, faceGround = Color.Lerp(under, own, own.a);
             bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
-            var quads = new List<VolumeQuad>();
-            for (int i = _outer.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_outer[i], under) : _outer[i], face));
-            for (int i = _inset.Count - 1; i >= 0; i--) quads.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_inset[i], faceGround) : _inset[i], face));
+            var ground = Ground() ?? new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
+            var outer = new List<VolumeQuad>();
+            for (int i = _outer.Count - 1; i >= 0; i--)
+                outer.AddRange(_surface != null && linear ? VolumeRule.Bands(_outer[i], face, ground) : VolumeRule.Bands(linear ? VolumeRule.OverGround(_outer[i], under) : _outer[i], face));
+            Emit(mgc, outer, null);
+            if (_top) DrawTop(mgc, face);
+            if (PaintsGlass)
+            {
+                Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.Blur, _surface.Value.Lit ? Color.clear : _face));
+                faceGround = Composite = Color.Lerp(new Color(under.r, under.g, under.b, 1f), new Color(_face.r, _face.g, _face.b, 1f), _face.a);
+            }
+            else if (_surface != null && _face.a > 0f)
+            {
+                var seen = VolumeRule.Seen(_face, ground);
+                Emit(mgc, VolumeRule.Fill(face, _ => seen), null);
+                faceGround = Composite = Color.Lerp(ground, new Color(_face.r, _face.g, _face.b, 1f), _face.a);
+            }
+            if (_gradient > 0f && _reach > 0f)
+            {
+                var lit = new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
+                Emit(mgc, VolumeRule.Fill(face, y => VolumeRule.Seen(White(_gradient * Mathf.Clamp01(1f - (y - face.Y) / (_reach * face.H))), lit)), null);
+            }
+            var inset = new List<VolumeQuad>();
+            for (int i = _inset.Count - 1; i >= 0; i--) inset.AddRange(VolumeRule.Bands(linear ? VolumeRule.OverGround(_inset[i], faceGround) : _inset[i], face));
+            Emit(mgc, inset, null);
+        }
+
+        private void Emit(MeshGenerationContext mgc, List<VolumeQuad> quads, Texture texture)
+        {
             if (quads.Count == 0) return;
-            var mesh = mgc.Allocate(quads.Count * 4, quads.Count * 6);
+            var mesh = texture != null ? mgc.Allocate(quads.Count * 4, quads.Count * 6, texture) : mgc.Allocate(quads.Count * 4, quads.Count * 6);
             var verts = new Vertex[quads.Count * 4];
             var idx = new ushort[quads.Count * 6];
+            var source = texture != null ? _source.worldBound : default;
             for (int i = 0; i < quads.Count; i++)
             {
                 var q = quads[i];
                 Color32 t = q.Top, bt = q.Bottom;
                 int v = i * 4;
-                verts[v] = new Vertex { position = new Vector3(q.X0, q.Y0, Vertex.nearZ), tint = t };
-                verts[v + 1] = new Vertex { position = new Vector3(q.X1, q.Y0, Vertex.nearZ), tint = t };
-                verts[v + 2] = new Vertex { position = new Vector3(q.X1b, q.Y1, Vertex.nearZ), tint = bt };
-                verts[v + 3] = new Vertex { position = new Vector3(q.X0b, q.Y1, Vertex.nearZ), tint = bt };
+                verts[v] = Corner(q.X0, q.Y0, t, source);
+                verts[v + 1] = Corner(q.X1, q.Y0, t, source);
+                verts[v + 2] = Corner(q.X1b, q.Y1, bt, source);
+                verts[v + 3] = Corner(q.X0b, q.Y1, bt, source);
                 int k = i * 6;
                 idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 1); idx[k + 2] = (ushort)(v + 2);
                 idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 2); idx[k + 5] = (ushort)(v + 3);
             }
             mesh.SetAllVertices(verts);
             mesh.SetAllIndices(idx);
+        }
+
+        private Vertex Corner(float x, float y, Color32 tint, Rect source)
+        {
+            var vertex = new Vertex { position = new Vector3(x, y, Vertex.nearZ), tint = tint };
+            if (source.width <= 0f || source.height <= 0f) return vertex;
+            var world = this.LocalToWorld(new Vector2(x, y));
+            vertex.uv = new Vector2((world.x - source.xMin) / source.width, 1f - (world.y - source.yMin) / source.height);
+            return vertex;
         }
     }
 }

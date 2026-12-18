@@ -38,7 +38,7 @@
 }
 
 .ts-btn--tonal { background-color: var(--ts-tonal); }
-.ts-btn--glass { background-color: var(--ts-button-glass); border-width: var(--ts-line-width); border-color: var(--ts-button-glass-edge); }
+.ts-btn--glass { background-color: var(--ts-surf-raised-n2-face); border-width: var(--ts-line-width); border-color: var(--ts-button-glass-edge); }
 .ts-btn--outline { background-color: var(--ts-surface-2); border-width: var(--ts-line-width); border-color: var(--ts-line); }
 .ts-btn--outline-bold { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
 .ts-btn--text { min-width: 0; padding: 0 var(--ts-space-2); background-color: var(--ts-clear); }
@@ -47,7 +47,7 @@
 .ts-btn--tonal > .ts-btn__words, .ts-btn--glass > .ts-btn__words, .ts-btn--outline > .ts-btn__words, .ts-btn--outline-bold > .ts-btn__words,
 .ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon, .ts-btn--outline-bold > .ts-icon { color: var(--ts-ink); }
 .ts-btn--text > .ts-btn__words, .ts-btn--text > .ts-icon { color: var(--ts-accent-text); }
-.ts-btn--cta { background-color: var(--ts-button-glass); }
+.ts-btn--cta { background-color: var(--ts-surf-raised-n2-face); }
 .ts-btn--cta > .ts-btn__words, .ts-btn--cta > .ts-icon { color: var(--ts-ink); }
 .ts-app .ts-btn.ts-btn--cta > .ts-icon { color: var(--ts-cta-star); }
 
@@ -82,9 +82,9 @@
 .ts-style-balloons .ts-btn--main > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--main > .ts-frame, .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-btn--cta > .ts-frame, .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc > .ts-frame { --hand-weight: "cta"; --hand-ink: var(--ts-cta-line); --hand-ink-swap: "off"; }
-.ts-style-balloons .ts-btn--cta > .ts-frame { --hand-face: var(--ts-button-glass); }
+.ts-style-balloons .ts-btn--cta > .ts-frame { --hand-face: var(--ts-surf-raised-n2-face); }
 .ts-style-balloons .ts-btn--main > .ts-btn__words, .ts-style-balloons .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-button-glass); }
+.ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-surf-raised-n2-face); }
 .ts-style-balloons .ts-btn--outline > .ts-frame, .ts-style-balloons .ts-btn--outline-bold > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn--positive > .ts-frame { --hand-face: var(--ts-positive); }
 .ts-style-balloons .ts-btn--positive > .ts-btn__words, .ts-style-balloons .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
@@ -130,7 +130,7 @@
     border-bottom-right-radius: var(--ts-radius-round);
     border-width: var(--ts-line-width);
     border-color: var(--ts-button-glass-edge);
-    background-color: var(--ts-button-glass);
+    background-color: var(--ts-surf-raised-n2-face);
     transition-property: scale, translate, background-color;
     transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration);
 }
@@ -155,7 +155,7 @@
 .ts-style-balloons .ts-ibtn__disc > .ts-frame {
     display: flex;
     --hand: "circle";
-    --hand-face: var(--ts-button-glass);
+    --hand-face: var(--ts-surf-raised-n2-face);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
@@ -165,7 +165,7 @@
 .ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-style-balloons .ts-ibtn--plain > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
-.ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
+.ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); }
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
@@ -206,7 +206,7 @@
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
     border-bottom-right-radius: 50%;
-    background-color: var(--ts-button-glass);
+    background-color: var(--ts-surf-raised-n2-face);
     transition-property: scale;
     transition-duration: var(--ts-duration-fast);
 }

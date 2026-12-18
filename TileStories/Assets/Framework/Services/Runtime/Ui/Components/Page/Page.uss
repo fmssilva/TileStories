@@ -123,8 +123,8 @@
 }
 .ts-commands__all { height: var(--ts-media-row); flex-direction: row; align-items: center; justify-content: space-around; padding: 0 var(--ts-space-2); }
 .ts-commands__slot, .ts-commands__gap { flex-grow: 1; flex-basis: 0; align-items: center; }
-.ts-commands--banded { background-color: var(--ts-glass-panel); }
-.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-glass-panel); }
+.ts-commands--banded { background-color: var(--ts-surf-raised-n1-face); }
+.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-surf-raised-n1-face); }
 .ts-commands.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
 .ts-commands--one > .ts-commands__floor > .ts-volume { display: none; }
 .ts-commands--one > .ts-commands__floor--item { flex-grow: 0; flex-shrink: 0; }
@@ -140,10 +140,10 @@
 .ts-chevron {
     align-items: center;
     justify-content: center;
-    --chevron-face: var(--ts-glass-bar);
+    --chevron-face: var(--ts-surf-raised-n1-face);
     --chevron-secondary-alpha: var(--ts-chevron-secondary-alpha);
 }
-.ts-chevron.ts-chevron--on-tab { --chevron-face: var(--ts-button-glass); --chevron-secondary-alpha: var(--ts-chevron-tab-alpha); }
+.ts-chevron.ts-chevron--on-tab { --chevron-face: var(--ts-surf-raised-n2-face); --chevron-secondary-alpha: var(--ts-chevron-tab-alpha); }
 
 .ts-pointmarker {
     width: var(--ts-touch-target);
@@ -218,7 +218,7 @@
 .ts-screen__foot { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
 .ts-scroll--centre .unity-scroll-view__content-container { justify-content: center; }
 
-.ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-button-glass); }
+.ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-surf-raised-n2-face); }
 .ts-illustration__grid { width: var(--ts-illustration-grid); flex-direction: row; flex-wrap: wrap; }
 .ts-illustration__tile, .ts-illustration__hole { width: var(--ts-illustration-tile); height: var(--ts-illustration-tile); margin: var(--ts-illustration-gap) 0 0 var(--ts-illustration-gap); }
 .ts-illustration__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }

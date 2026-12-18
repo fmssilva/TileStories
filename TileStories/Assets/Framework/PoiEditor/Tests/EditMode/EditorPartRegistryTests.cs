@@ -17,7 +17,6 @@ namespace TileStories.Editor.Tests
     // The POI Editor's part registry against its index (EditorIndex.json; `_6.1_Editor_Index/README.md` "How Unity reads it" step 5,
     // the Unity twin of the Lab's tree.js placement checks): every part Unity holds or builds now has a drawer, every drawer names a
     // part, every row's `to` names a node. Each check is also shown failing on a case made to fail, so it cannot pass empty.
-    // Then the shell's measurement (`_6.0` section 7): ms per repaint of the Places tab with a synthetic wall of 300 places.
     [Category("PoiEditor")]
     public class EditorPartRegistryTests
     {
@@ -38,7 +37,7 @@ namespace TileStories.Editor.Tests
         {
             var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
             CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
-            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b", "M4", "M5a", "M5a2", "M13", "APPU-B2", "U-MD1b", "U-MD2a", "U-MD3a" }, Index.BuiltBlocks);
+            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b", "M4", "M5a", "M5a2", "M13", "APPU-B2", "U-MD1b", "U-MD2a", "U-MD3a", "U-CL-U1" }, Index.BuiltBlocks);
             var row = Index.AllNodes().Single(n => n.Id == "app.policy").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
             Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
                 "kind, cell, default and field; a nested row takes its parent's part");
@@ -109,8 +108,6 @@ namespace TileStories.Editor.Tests
 
         private static MethodInfo Planted(string name) => typeof(EditorPartRegistryTests).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
 
-        // A list drawer counts its own items: a fitting count method is read, one that does not fit the drawer's form is reported,
-        // and the POIs list's count is the legacy window's own method
         [Test]
         public void AListDrawersCount_IsItsOwnMethod_AndAWrongCountSignatureIsReported()
         {
@@ -126,7 +123,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(typeof(POIEditorToolWindow), EditorPartRegistry.Counters["places:pois"].DeclaringType);
         }
 
-        // Every quoted string of a source (comments blanked) that equals one of the ids, outside an [EditorPart(...)] attribute
         public static List<string> PartIdsOutsideAttributes(IEnumerable<(string Path, string Source)> sources, ICollection<string> ids)
         {
             var comment = new System.Text.RegularExpressions.Regex(@"//[^\n]*|/\*.*?\*/", System.Text.RegularExpressions.RegexOptions.Singleline);
@@ -138,7 +134,6 @@ namespace TileStories.Editor.Tests
             return found;
         }
 
-        // The shell names no part: a part's id lives on its drawer's attribute, never in a switch or a table of the shell
         [Test]
         public void TheShell_HoldsNoPartIdOutsideAnEditorPartAttribute()
         {
@@ -169,7 +164,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("PlantedWrongSignature (part planted:wrong): a drawer is `static void Draw(EditorPartContext)`", problems[0]);
             StringAssert.Contains("part planted:static has two drawers", problems[1]);
 
-            // - the three planted methods above sit in the test assembly: the registry never reads them
             CollectionAssert.IsEmpty(EditorPartRegistry.Drawers.Keys.Where(id => id.StartsWith("planted:")));
             Assert.IsTrue(EditorPartRegistry.IsStaticDrawer(EditorPartRegistry.Drawers["wall:time"]), "the wall's time is drawn by a static drawer");
             Assert.AreEqual("WallTimeEditorPart", EditorPartRegistry.Drawers["wall:time"].DeclaringType.Name);
@@ -196,10 +190,6 @@ namespace TileStories.Editor.Tests
                 "a node id, a row id and a moved node's old id resolve; an unknown id, a number (ED-13: nodes by id only), or an old id whose new one is gone, does not");
         }
 
-        // The repaint cost the shell's form is decided on (redteam: a budget of about 16 ms, inferred): the Places tab of a wall with 300
-        // places (the LivingRoom's 26 copied with new ids, cards and all), every POI collapsed as the tab opens, and the Marker Config
-        // tab beside it. Reported in the log and TestEvidence/editor/shell_300_places.txt; the form is the Architect's decision.
-        // A measurement (`40` §3): runs only while TestEvidence/editor/MEASURING exists.
         [UnityTest]
         public IEnumerator TheShell_300Places_MsPerRepaint()
         {
@@ -215,7 +205,7 @@ namespace TileStories.Editor.Tests
                     foreach (string tab in new[] { "places", "global" })
                     {
                         host.SetWindowField("_selectedTab", tab);
-                        for (int i = 0; i < 5; i++) host.PaintNow();     // warm: styles, the index, the delegates
+                        for (int i = 0; i < 5; i++) host.PaintNow();
                         const int Paints = 40;
                         var clock = Stopwatch.StartNew();
                         for (int i = 0; i < Paints; i++) host.PaintNow();
@@ -234,7 +224,6 @@ namespace TileStories.Editor.Tests
             File.WriteAllText(path, report + "\n");
         }
 
-        // The LivingRoom's places copied up to `count`, each copy with its own id and name
         private static WallConfigData WallOf(int count)
         {
             var config = TestWall.Load();

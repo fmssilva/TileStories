@@ -14,7 +14,7 @@
     border-top-right-radius: var(--ts-chip-radius);
     border-bottom-left-radius: var(--ts-chip-radius);
     border-bottom-right-radius: var(--ts-chip-radius);
-    background-color: var(--ts-glass-nested);
+    background-color: var(--ts-surf-raised-n2-face);
     transition-property: background-color, translate, scale;
     transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
 }
@@ -43,7 +43,7 @@
 .ts-style-balloons .ts-chip > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-glass-nested);
+    --hand-face: var(--ts-surf-raised-n2-face);
     --hand-ink: var(--ts-nested-line);
     --hand-weight: "nested";
     --hand-lip: "--ts-lip-s";
@@ -60,7 +60,7 @@
 .ts-style-balloons .ts-chip--suggestion { background-color: var(--ts-field-raised); }
 .ts-style-balloons .ts-chip--suggestion > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; --hand-shine: "none"; --hand-volume: "off"; }
 .ts-style-balloons .ts-chip--suggestion > .ts-volume { display: flex; --vol: "raised"; }
-.ts-surface.ts-live .ts-chip.ts-chip--suggestion { background-color: var(--ts-glass-nested); }
+.ts-surface.ts-live .ts-chip.ts-chip--suggestion { background-color: var(--ts-surf-raised-n2-face); }
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-volume { --vol: "nested"; }
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-chip__words, .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-icon { color: var(--ts-ink); }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }

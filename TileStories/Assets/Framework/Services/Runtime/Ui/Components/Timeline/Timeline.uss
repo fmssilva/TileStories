@@ -260,7 +260,7 @@
     border-color: var(--ts-clear);
 }
 
-.ts-period-key { border-width: var(--ts-line-width); border-color: var(--ts-period-key-edge); background-color: var(--ts-period-key-face); }
+.ts-period-key { border-width: var(--ts-line-width); border-color: var(--ts-period-key-edge); background-color: var(--ts-surf-raised-n3-face); }
 .ts-style-glass .ts-period-key > .ts-volume, .ts-style-balloons .ts-period-key > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-balloons .ts-period-key { border-width: 0; }
 .ts-style-balloons .ts-period-key > .ts-frame { display: flex; --hand: "box"; --hand-r: "--ts-radius-s"; --hand-weight: "nested"; --hand-ink-swap: "off"; --hand-face: var(--ts-clear); --hand-ink: var(--ts-nested-line); --hand-lip: "0"; --hand-shine: "none"; }

@@ -217,6 +217,38 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(typeof(TileStories.Services.TsTopBar), typeof(TileStories.Services.TsPanel).GetProperty("Head")?.PropertyType, "TsPanel.Head is a TsTopBar");
         }
 
+        [Test, Category("Core")]
+        public void TheLevel1FacePainters_AndTheDemo_HoldNoFaceLiteral()
+        {
+            Assert.IsTrue(KitUseGuardSpec.FaceOwners.All(File.Exists), "precondition: every face painter is read");
+            var hits = KitUseGuardSpec.FaceOwners.SelectMany(p => KitUseGuardSpec.FaceLiterals(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(hits, "a face colour, alpha or blur is a --ts-surf-* token (valores.md), never a literal:\n" + string.Join("\n", hits));
+        }
+
+        [TestCase("var c = new Color(0.96f, 0.94f, 0.91f, 0.66f);")]
+        [TestCase("private const float FaceAlpha = 0.66f;")]
+        [TestCase("private static readonly float BlurPx = 22f;")]
+        [TestCase("box.style.backgroundColor = new Color(1f, 1f, 1f, .8f);")]
+        [TestCase("box.style.opacity = 0.9f;")]
+        [TestCase("const string Face = \"rgba(244,240,232,.66)\";")]
+        public void APlantedFaceLiteral_TurnsItRed(string line)
+        {
+            string path = KitUseGuardSpec.FaceOwners[2];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.FaceLiterals(path, text).Count + 1, KitUseGuardSpec.FaceLiterals(path, text + "\n" + line + "\n").Count, line);
+        }
+
+        [TestCase("var c = Color.clear;")]
+        [TestCase("private const string Face = SurfaceRule.N1Face;")]
+        [TestCase("box.style.left = 12f;")]
+        [TestCase("box.style.backgroundColor = face;")]
+        public void ATokenRead_LeavesItGreen(string line)
+        {
+            string path = KitUseGuardSpec.FaceOwners[6];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.FaceLiterals(path, text).Count, KitUseGuardSpec.FaceLiterals(path, text + "\n" + line + "\n").Count, line);
+        }
+
         [Test]
         public void DevToolsAndDevGalleries_AreExempt()
         {

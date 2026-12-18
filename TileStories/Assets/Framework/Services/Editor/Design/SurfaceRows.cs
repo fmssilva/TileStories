@@ -1,0 +1,171 @@
+// App > 1.2.2 Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face (depth x step, the two tones) plus the n1 glass's blur and
+// saturation, one cell per Theme x Mode like the glass rows; an edit writes the theme asset and its one sheet, so the demo screen follows.
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using TileStories.DevTools;
+using TileStories.Services;
+
+namespace TileStories.Editor
+{
+    public static class SurfaceRows
+    {
+        public const string Node = "app.design-system.surfaces", Part = "ap:surf", Prefix = Node + ".";
+        public const string DemoRow = Prefix + "demo-screen", GalleryScene = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity";
+
+        public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
+        {
+            ["normal"] = ComponentGalleryHarness.Page.DemoLevel1,
+            ["sun"] = ComponentGalleryHarness.Page.DemoLevel1Sun,
+            ["interior"] = ComponentGalleryHarness.Page.DemoLevel1Dark,
+        };
+
+        public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
+        {
+            [Prefix + "raised-n1"] = SurfaceRule.N1Face,
+            [Prefix + "raised-n2"] = SurfaceRule.N2Face,
+            [Prefix + "raised-n3"] = SurfaceRule.N3Face,
+            [Prefix + "raised-light"] = SurfaceRule.LightFace,
+            [Prefix + "flat"] = SurfaceRule.FlatFace,
+            [Prefix + "sunk"] = SurfaceRule.SunkFace,
+            [Prefix + "tone-cta"] = SurfaceRule.CtaFrost,
+            [Prefix + "tone-inverse"] = SurfaceRule.Inverse,
+            [Prefix + "blur"] = SurfaceRule.Blur,
+            [Prefix + "saturation"] = SurfaceRule.Saturate,
+        };
+
+        internal static ThemeAsset AssetForTest;
+        internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
+        private static string _wall = "";
+        private static ThemeAsset Asset => AssetForTest != null ? AssetForTest : ThemeController.Load(ThemeController.DefaultThemeKey);
+        private static readonly Dictionary<string, (string Theme, string Mode)> LayoutCell = new();
+        private static bool _regenerate;
+
+        public static float? Own(ThemeAsset asset, string style, string mode, string token)
+        {
+            var set = SurfaceTokenImport.SetOf(asset, style, mode);
+            if (set == null) return null;
+            int c = set.colours.FindIndex(t => t.name == token);
+            if (c >= 0) return set.colours[c].value.a;
+            int l = set.lengths.FindIndex(t => t.name == token);
+            if (l >= 0) return set.lengths[l].value.value;
+            int n = set.numbers.FindIndex(t => t.name == token);
+            return n >= 0 ? set.numbers[n].value : null;
+        }
+
+        public static bool Set(ThemeAsset asset, string style, string mode, string token, float value)
+        {
+            var set = SurfaceTokenImport.SetOf(asset, style, mode);
+            if (set == null) return false;
+            value = Mathf.Round(value * 100f) / 100f;
+            int c = set.colours.FindIndex(t => t.name == token);
+            if (c >= 0)
+            {
+                var t = set.colours[c];
+                t.value.a = Mathf.Clamp01(value);
+                set.colours[c] = t;
+                return true;
+            }
+            int l = set.lengths.FindIndex(t => t.name == token);
+            if (l >= 0)
+            {
+                var t = set.lengths[l];
+                t.value.value = value;
+                set.lengths[l] = t;
+                return true;
+            }
+            int n = set.numbers.FindIndex(t => t.name == token);
+            if (n < 0) return false;
+            var num = set.numbers[n];
+            num.value = value;
+            set.numbers[n] = num;
+            return true;
+        }
+
+        [EditorRow(DemoRow)]
+        private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            string picked = EditorRowDrawers.Choice(row, _wall, row.Options);
+            if (GUILayout.Button("Open the demo screen", EditorStyles.miniButton)) picked = _wall != "" ? _wall : row.Default ?? "normal";
+            if (picked == null || !DemoOf.TryGetValue(picked, out var page)) return;
+            _wall = picked;
+            if (OpenForTest != null)
+            {
+                OpenForTest(page);
+                return;
+            }
+            EditorApplication.delayCall += () => Open(page);
+        }
+
+        private static void Open(ComponentGalleryHarness.Page page)
+        {
+            var harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
+            if (harness == null && !EditorApplication.isPlaying && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(GalleryScene);
+                harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
+            }
+            if (harness == null) return;
+            harness.Show(page, -1);
+            EditorApplication.ExecuteMenuItem("Window/General/Game");
+        }
+
+        [EditorRow(Prefix + "raised-n1")]
+        [EditorRow(Prefix + "raised-n2")]
+        [EditorRow(Prefix + "raised-n3")]
+        [EditorRow(Prefix + "raised-light")]
+        [EditorRow(Prefix + "flat")]
+        [EditorRow(Prefix + "sunk")]
+        [EditorRow(Prefix + "tone-cta")]
+        [EditorRow(Prefix + "tone-inverse")]
+        [EditorRow(Prefix + "blur")]
+        [EditorRow(Prefix + "saturation")]
+        private static void Draw(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var asset = Asset;
+            if (asset == null)
+            {
+                EditorRowDrawers.Passive(row, "no theme asset");
+                return;
+            }
+            var table = asset.ToTable();
+            string theme = ctx.Scope.Theme != "" ? ctx.Scope.Theme : table.Themes.FirstOrDefault() ?? "";
+            string mode = ctx.Scope.Mode != "" ? ctx.Scope.Mode : asset.DefaultMode;
+            if (Event.current.type == EventType.Layout) LayoutCell[row.Id] = (theme, mode);
+            else if (LayoutCell.TryGetValue(row.Id, out var cell)) (theme, mode) = cell;
+            string style = table.StyleOf(theme);
+            string token = TokenOf[row.Id];
+            var now = Own(asset, style, mode, token);
+            if (now == null)
+            {
+                EditorRowDrawers.Passive(row, "not set in " + EditorRowDrawers.NameOf(style));
+                EditorGUILayout.LabelField(" ", " ", EditorStyles.miniLabel);
+                return;
+            }
+            var picked = EditorRowDrawers.Number(row, now.Value, false);
+            string other = asset.ModeKeys.FirstOrDefault(m => m != mode);
+            var otherValue = other != null ? Own(asset, style, other, token) : null;
+            EditorGUILayout.LabelField(" ", otherValue == null ? " " : EditorRowDrawers.NameOf(theme) + " - " + EditorRowDrawers.NameOf(other) + ": "
+                + otherValue.Value.ToString("0.##", CultureInfo.InvariantCulture), EditorStyles.miniLabel);
+            if (picked == null) return;
+            Undo.RecordObject(asset, "Surfaces: " + row.Name);
+            if (!Set(asset, style, mode, token, (float)picked.Value)) return;
+            asset.ForgetResolvers();
+            if (!AssetDatabase.Contains(asset)) return;
+            EditorUtility.SetDirty(asset);
+            if (_regenerate) return;
+            _regenerate = true;
+            EditorApplication.delayCall += () =>
+            {
+                _regenerate = false;
+                var shipped = Asset;
+                if (shipped == null) return;
+                AssetDatabase.SaveAssetIfDirty(shipped);
+                ThemeUssGenerator.Write(shipped);
+            };
+        }
+    }
+}

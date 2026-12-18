@@ -1,4 +1,5 @@
-// The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures (each blob's radial stops in the theme's
+// The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures, each blob's radial stops from the theme,
+// under its frost (the CTA tone's --ts-surf-tone-cta-frost).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,7 +14,6 @@ namespace TileStories.Services
         private readonly VisualElement _field = new() { name = "live-ground-field", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _frost = new() { name = "live-ground-frost", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _blobs = new();
-        // Each blob picture is baked once per look and kept: the blur is a CPU pass, too slow for every card open (K3, AT-261)
         private static readonly Dictionary<string, Texture2D> Baked = new();
         private string _painted = "";
 
@@ -41,7 +41,7 @@ namespace TileStories.Services
             var blobs = LiveGroundRule.BlobsOf(form);
             var colours = new List<Color[]>();
             float seen = theme.TryNumber(LiveGroundRule.SeenToken, out float k) ? k : 0f;
-            bool light = !theme.TryColour("--ts-glass-panel", out var face) || face.r * 0.2126f + face.g * 0.7152f + face.b * 0.0722f > 0.5f;
+            bool light = !theme.TryColour(SurfaceRule.N1Face, out var face) || face.r * 0.2126f + face.g * 0.7152f + face.b * 0.0722f > 0.5f;
             var key = new System.Text.StringBuilder(form + "|" + seen + "|" + light);
             foreach (var b in blobs)
             {

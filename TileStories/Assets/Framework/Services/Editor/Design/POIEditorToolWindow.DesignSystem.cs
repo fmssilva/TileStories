@@ -9,14 +9,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's hand parts: 1.2.2 Tokens, 1.3.1 Actions (with the panel each opens) and 1.4 cues.
-    // App > 1.2.2 Tokens, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:tok, ap:acts, ap:uicues): the Services
-    // domain's hand drawers, views over their owners. 1.2.1, 1.2.3, 1.2.4 and 1.2.5 are drawn from the index's rows (DesignRows holds
-    // their own rows). Editable rows write the wall's app/design.json (its record, AppShellRegistrations.Design) inside the window's
-    // mutation scope, so each edit is one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). Tokens, presets and actions are read from their one owner (the
-    // theme asset's table, EnterExitPresetRule, AppActions) and shown read only: the author changes the look through the knobs
-    // (E_config Q5). Until the scope bar (0.2) is built in Unity, a knob's edit lands in the start look's cell and fills the empty
-    // cells for everyone (the cell model's default).
+    // The design system's hand parts: 1.2.1 Tokens, 1.3.1 Actions (with the panel each opens) and 1.4 cues.
     public partial class POIEditorToolWindow
     {
         [SerializeField] private bool _showTokens, _showCues, _showActions;
@@ -27,7 +20,6 @@ namespace TileStories.Editor
         private static ThemeTable DesignTable => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
         private AppDesignSettings Design => Documents.Record(AppShellRegistrations.Design);
 
-        // "cobalt" -> "Cobalt"
         private static string Title(string key) =>
             string.IsNullOrEmpty(key) ? "" : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(key.Replace('_', ' ').Replace('-', ' '));
 
@@ -39,12 +31,10 @@ namespace TileStories.Editor
             return open;
         }
 
-        // ---- 1.2.2 Tokens (DEV, read only) ----
 
         [EditorPart("ap:tok")]
         private void DrawTokensPart() => _showTokens = DrawFramedFoldout(ref _showTokens, DrawTokensSection, "Tokens (DEV)", FoldoutDefaultColor);
 
-        // A token's family as the index lists them (1.2.2's rows)
         internal static string TokenFamily(TokenDef t)
         {
             string n = t.Name;
@@ -81,7 +71,6 @@ namespace TileStories.Editor
             var all = table.Shared.All.Concat(table.Modes.SelectMany(m => m.Tokens.All)).Where(t => !t.LabOnly)
                 .GroupBy(t => t.Name).Select(g => g.First()).ToList();
             float labelWidth = EditorGUIUtility.labelWidth;
-            // - a token's name is long: its own wider column, the four looks in a header over the values
             EditorGUIUtility.labelWidth = TokenNameWidth;
             try
             {
@@ -114,7 +103,6 @@ namespace TileStories.Editor
             float level = UiCueRule.LevelOf(settings.haptics_strength);
             foreach (string id in UiCueRule.Ids)
             {
-                // - a cue the saved list lacks reads its default, greyed; the first edit adds it (one Undo), opening writes nothing (MD-384)
                 var own = settings.cues.FirstOrDefault(c => c.id == id);
                 bool isDefault = own == null;
                 var cue = own ?? UiCue.Defaults().First(c => c.id == id);
@@ -131,7 +119,6 @@ namespace TileStories.Editor
                     cue.hap = DrawPopupField("Haptic", cue.hap, haps.Select(h => h.Key).ToArray(), haps.Select(h => h.Name).ToArray(),
                         "The vibration it plays: " + UiCueRule.PatternLine(UiCueRule.KindOf(cue.hap), level) + " at this strength.");
                     cue.snd = DrawPopupField("Sound", cue.snd, sounds, sounds.Select(Title).ToArray(), "A short UI sound (a draft file until the final sounds).");
-                    // - under the value column, with the row it demonstrates
                     using (new EditorGUILayout.HorizontalScope())
                     {
                         GUILayout.Space(EditorGUIUtility.labelWidth);
@@ -144,7 +131,6 @@ namespace TileStories.Editor
             }
         }
 
-        // The cue's demo: in Play Mode through the app's own service; in Edit Mode its clip through the Editor's preview player
         private static void TryCue(UiCue cue)
         {
             if (Application.isPlaying)
@@ -159,7 +145,6 @@ namespace TileStories.Editor
             play?.Invoke(null, new object[] { clip, 0, false });
         }
 
-        // ---- 1.3.1 Actions (a view) ----
 
         [EditorPart("ap:acts")]
         private void DrawActionsPart() => _showActions = DrawFramedFoldout(ref _showActions, () =>
@@ -175,7 +160,6 @@ namespace TileStories.Editor
             foreach (string problem in registry.Problems()) EditorGUILayout.HelpBox(problem, MessageType.Warning);
         }, "Actions", FoldoutDefaultColor);
 
-        // The panel an action opens, by its name ("x (missing)" when no feature registers it)
         internal static string OpensName(OverlayRegistry overlays, string key) => overlays.Find(key)?.Name ?? key + " (missing)";
     }
 }

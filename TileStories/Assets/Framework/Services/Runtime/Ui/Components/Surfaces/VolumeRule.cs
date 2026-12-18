@@ -72,7 +72,7 @@ namespace TileStories.Services
             return s;
         }
 
-        private static Color Seen(Color c, Color ground)
+        public static Color Seen(Color c, Color ground)
         {
             float lc = Lum(c), lg = Lum(ground);
             if (Mathf.Abs(lc - lg) < 1e-4f) return c;
@@ -91,11 +91,18 @@ namespace TileStories.Services
 
         private static float Lum(Color c) => ToneRule.Luminance(c);
 
-        public static List<VolumeQuad> Bands(ShadowLayer s, RRect face)
+        public static List<VolumeQuad> Bands(ShadowLayer s, RRect face, Color? ground = null)
         {
             var quads = new List<VolumeQuad>();
             if (s.Inset) InsetBands(s, face, quads);
-            else OuterBands(s, face, quads);
+            else OuterBands(s, face, quads, ground);
+            return quads;
+        }
+
+        public static List<VolumeQuad> Fill(RRect face, Func<float, Color> at)
+        {
+            var quads = new List<VolumeQuad>();
+            Rows(face, default, face.Y, face.Y + face.H, Color.clear, Color.clear, quads, Step, at);
             return quads;
         }
 
@@ -127,11 +134,17 @@ namespace TileStories.Services
             });
         }
 
-        private static void OuterBands(ShadowLayer s, RRect face, List<VolumeQuad> quads)
+        private static void OuterBands(ShadowLayer s, RRect face, List<VolumeQuad> quads, Color? ground)
         {
             if (s.Blur <= 0f)
             {
-                Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
+                var flat = ground is { } g && !s.Graded ? Seen(s.Colour, g) : s.Colour;
+                Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), flat, flat, quads, 0.5f, Graded(s, face));
+                return;
+            }
+            if (ground is { } under && !s.Graded)
+            {
+                GaussianBands(s, face, quads, under);
                 return;
             }
             int rings = Mathf.Clamp(Mathf.RoundToInt(s.Blur / 1.5f), 4, 14);
@@ -142,6 +155,30 @@ namespace TileStories.Services
                 var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a / rings);
                 Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, Step, s.Graded ? y => Ring(At(s, face, y), rings) : null);
             }
+        }
+
+        private static void GaussianBands(ShadowLayer s, RRect face, List<VolumeQuad> quads, Color under)
+        {
+            float sigma = s.Blur / 2f, below = 0f;
+            int rings = Mathf.Clamp(Mathf.RoundToInt(2f * s.Blur / 1.5f), 6, 28);
+            for (int i = 0; i < rings; i++)
+            {
+                float e = s.Spread + s.Blur - (i + 0.5f) * 2f * s.Blur / rings;
+                float share = 1f - Cdf((e - s.Spread - s.Blur / rings) / sigma);
+                float seen = Seen(new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a * share), under).a;
+                float alpha = below >= 1f ? 0f : 1f - (1f - seen) / (1f - below);
+                below = Mathf.Max(below, seen);
+                var shape = face.Grow(e, s.X, s.Y);
+                var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, Mathf.Clamp01(alpha));
+                Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, Step);
+            }
+        }
+
+        private static float Cdf(float z)
+        {
+            float t = 1f / (1f + 0.2316419f * Mathf.Abs(z));
+            float tail = 0.3989423f * Mathf.Exp(-z * z / 2f) * t * (0.3193815f + t * (-0.3565638f + t * (1.781478f + t * (-1.821256f + t * 1.330274f))));
+            return z >= 0f ? 1f - tail : tail;
         }
 
         private static Func<float, Color> Graded(ShadowLayer s, RRect face) => s.Graded ? y => At(s, face, y) : null;

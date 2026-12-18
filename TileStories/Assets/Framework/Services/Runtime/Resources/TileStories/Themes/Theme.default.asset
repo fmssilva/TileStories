@@ -266,7 +266,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-CL KIT-AUDIT (AT-261): the top bar''s title in both styles, the mock''s item title 19 (v12 t-title; its page title 20)'
+      note: 'U-CL KIT-AUDIT (AT-261): the top bar''s title in both styles, the mock''s
+        item title 19 (v12 t-title; its page title 20)'
     - name: --ts-size-hero
       value:
         value: 40
@@ -11597,6 +11598,71 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-raised-n1-face
+          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.66}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-face
+          value: {r: 1, g: 1, b: 1, a: 0.88}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-face
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-light-face
+          value: {r: 1, g: 1, b: 1, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-flat-face
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.35}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.15}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out
+          value: {r: 1, g: 1, b: 1, a: 0.7}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-inverse
+          value: {r: 0.12156863, g: 0.11372549, b: 0.101960786, a: 0.94}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-cta-frost
+          value: {r: 0.99215686, g: 0.98039216, b: 0.9529412, a: 0.86}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11621,6 +11687,76 @@ MonoBehaviour:
           state: 0
           note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its drop
             (AT-62; was --ts-chosen-blur''s text)'
+        - name: --ts-surf-blur
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur
+          value:
+            value: 14
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-y
+          value:
+            value: 9
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-blur
+          value:
+            value: 12
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-spread
+          value:
+            value: -3
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring-width
+          value:
+            value: 0.75
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-width
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-fade-height
+          value:
+            value: 132
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -11748,6 +11884,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-gradient
+          value: 0.3
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-gradient-reach
+          value: 0.7
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-saturate
+          value: 1.5
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur-mask
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -12313,7 +12469,120 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        fadeStops: []
+        - name: --ts-surf-raised-relief
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+            - inset: 1
+              x: 0
+              y: -1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n1-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 26
+              spread: -12
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+              colourRole: 
+              colourText: rgba(20,17,13,.42)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.12}
+              colourRole: 
+              colourText: rgba(20,17,13,.12)
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 18
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colourRole: 
+              colourText: rgba(20,17,13,.36)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.12}
+              colourRole: 
+              colourText: rgba(20,17,13,.12)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        fadeStops:
+        - name: --ts-surf-top-fade
+          value:
+            stops:
+            - {x: 0, y: 0.9}
+            - {x: 0.42, y: 0.7}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         gradients: []
     - key: dark
       tokens:
@@ -12578,6 +12847,71 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-raised-n1-face
+          value: {r: 0.07058824, g: 0.07450981, b: 0.08627451, a: 0.72}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-face
+          value: {r: 0.32941177, g: 0.33333334, b: 0.3647059, a: 0.86}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-face
+          value: {r: 0.32941177, g: 0.33333334, b: 0.36078432, a: 0.86}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-light-face
+          value: {r: 1, g: 1, b: 1, a: 0.12}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-flat-face
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-face
+          value: {r: 0, g: 0, b: 0, a: 0.52}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow
+          value: {r: 0, g: 0, b: 0, a: 0.95}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge
+          value: {r: 0, g: 0, b: 0, a: 0.95}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring
+          value: {r: 0, g: 0, b: 0, a: 0.5}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip
+          value: {r: 1, g: 1, b: 1, a: 0.36}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out
+          value: {r: 1, g: 1, b: 1, a: 0.18}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-inverse
+          value: {r: 0.95686275, g: 0.9372549, b: 0.9019608, a: 0.96}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-cta-frost
+          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.7}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12602,6 +12936,76 @@ MonoBehaviour:
           state: 0
           note: 'U-CL K9b (AT-193, C1-12): the chosen disc''s soft blur, its drop
             (AT-62; was --ts-chosen-blur''s text)'
+        - name: --ts-surf-blur
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur
+          value:
+            value: 14
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-y
+          value:
+            value: 9
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-blur
+          value:
+            value: 12
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-spread
+          value:
+            value: -3
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring-width
+          value:
+            value: 0.75
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-width
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-fade-height
+          value:
+            value: 132
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -12736,6 +13140,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-gradient
+          value: 0.06
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-gradient-reach
+          value: 0.7
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-saturate
+          value: 1.3
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur-mask
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -13321,7 +13745,110 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        fadeStops: []
+        - name: --ts-surf-raised-relief
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(255,255,255,.26)
+            - inset: 1
+              x: 0
+              y: -1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.35}
+              colourRole: 
+              colourText: rgba(0,0,0,.35)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n1-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.45}
+              colourRole: 
+              colourText: rgba(0,0,0,.45)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 26
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 4
+              blur: 8
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.75}
+              colourRole: 
+              colourText: rgba(0,0,0,.75)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        fadeStops:
+        - name: --ts-surf-top-fade
+          value:
+            stops:
+            - {x: 0, y: 0.9}
+            - {x: 0.42, y: 0.7}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         gradients: []
     effects:
     - role: enter_content
@@ -14312,6 +14839,71 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-raised-n1-face
+          value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.66}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-face
+          value: {r: 1, g: 1, b: 1, a: 0.88}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-face
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-light-face
+          value: {r: 1, g: 1, b: 1, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-flat-face
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.35}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.15}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out
+          value: {r: 1, g: 1, b: 1, a: 0.7}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-inverse
+          value: {r: 0.101960786, g: 0.12156863, b: 0.3019608, a: 0.94}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-cta-frost
+          value: {r: 0.99215686, g: 0.98039216, b: 0.9529412, a: 0.86}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -14357,6 +14949,76 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-221 (U-CL C5 p2): the CTA''s outer rim thinner'
+        - name: --ts-surf-blur
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur
+          value:
+            value: 14
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-y
+          value:
+            value: 9
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-blur
+          value:
+            value: 12
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-spread
+          value:
+            value: -3
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring-width
+          value:
+            value: 0.75
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-width
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-fade-height
+          value:
+            value: 132
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -14521,6 +15183,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-gradient
+          value: 0.3
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-gradient-reach
+          value: 0.7
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-saturate
+          value: 1.5
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur-mask
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -14961,7 +15643,120 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        fadeStops: []
+        - name: --ts-surf-raised-relief
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+            - inset: 1
+              x: 0
+              y: -1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n1-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 0
+              x: 0
+              y: 14
+              blur: 26
+              spread: -12
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
+              colourRole: 
+              colourText: rgba(20,17,13,.42)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.12}
+              colourRole: 
+              colourText: rgba(20,17,13,.12)
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 18
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.36}
+              colourRole: 
+              colourText: rgba(20,17,13,.36)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.12}
+              colourRole: 
+              colourText: rgba(20,17,13,.12)
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        fadeStops:
+        - name: --ts-surf-top-fade
+          value:
+            stops:
+            - {x: 0, y: 0.9}
+            - {x: 0.42, y: 0.7}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         gradients: []
     - key: dark
       tokens:
@@ -15572,6 +16367,71 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-raised-n1-face
+          value: {r: 0.023529412, g: 0.039215688, b: 0.14117648, a: 0.84}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-face
+          value: {r: 0.17254902, g: 0.21960784, b: 0.5254902, a: 0.88}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-face
+          value: {r: 0.15686275, g: 0.20392157, b: 0.5019608, a: 0.88}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-light-face
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.14}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-flat-face
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-face
+          value: {r: 0.007843138, g: 0.019607844, b: 0.101960786, a: 0.6}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow
+          value: {r: 0, g: 0, b: 0, a: 0.85}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge
+          value: {r: 0, g: 0, b: 0, a: 0.85}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring
+          value: {r: 0, g: 0, b: 0, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.45}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.22}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-inverse
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.96}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-tone-cta-frost
+          value: {r: 0.039215688, g: 0.078431375, b: 0.2509804, a: 0.7}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -15617,6 +16477,76 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-221 (U-CL C5 p2): the CTA''s outer rim thinner'
+        - name: --ts-surf-blur
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur
+          value:
+            value: 14
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-y
+          value:
+            value: 9
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-blur
+          value:
+            value: 12
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-shadow-spread
+          value:
+            value: -3
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-edge-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-ring-width
+          value:
+            value: 0.75
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-width
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-sunk-lip-out-width
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-fade-height
+          value:
+            value: 132
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -15807,6 +16737,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-surf-gradient
+          value: 0.07
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-gradient-reach
+          value: 0.7
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-saturate
+          value: 1.3
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-blur-mask
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -16182,7 +17132,90 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        fadeStops: []
+        - name: --ts-surf-raised-relief
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.4}
+              colourRole: 
+              colourText: rgba(214,226,255,.40)
+            - inset: 1
+              x: 0
+              y: -1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.35}
+              colourRole: 
+              colourText: rgba(0,0,0,.35)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n1-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 14
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.55}
+              colourRole: 
+              colourText: rgba(0,0,0,.55)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n2-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-raised-n3-shadow
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 4
+              blur: 8
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.75}
+              colourRole: 
+              colourText: rgba(0,0,0,.75)
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        fadeStops:
+        - name: --ts-surf-top-fade
+          value:
+            stops:
+            - {x: 0, y: 0.9}
+            - {x: 0.42, y: 0.7}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         gradients: []
     effects:
     - role: enter_content

@@ -1,4 +1,5 @@
-// TsSurface: the App tab's one surface kind set (glass, solid, ink, well, stage, card, nested; bar, sheet, stack for the bars, the pinned ground and the stacked plates), worn by panels and cards; Size is the radius; // Wear adds Playful's hand frame and Premium's volume child; Strip is a flat ruled strip; Off paints nothing (a host of a part's own face).
+// TsSurface: the App tab's surfaces. Level 1 (AT-263/265): Wear(depth, tone, step), the step taken from the surface it sits in; its face,
+// relief, shadow and glass from SurfaceRule. The old kinds (glass ... stack) stay for the clients until U6, reading the level-1 tokens.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -14,6 +15,76 @@ namespace TileStories.Services
         public const string OverContentClass = "ts-over-content";
         public const string OverWorldClass = "ts-over-world";
         public const string StripClass = Block + "--strip", StripTopClass = Block + "--strip-top", RuleClass = Block + "__rule";
+
+        public const string Level = "ts-surf";
+        public static readonly string[] LevelSizes = { "s", "m", "l", "round" };
+        private static readonly string[] DepthNames = { "raised", "flat", "sunk" };
+        private static readonly string[] ToneNames = { "normal", "cta", "inverse", "chosen" };
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, SurfacePick> Picks = new();
+        private static readonly string[] StepNames = { "auto", "n1", "n2", "n3", "light" };
+
+        public static void Wear(VisualElement el, SurfaceDepth depth, SurfaceTone tone = SurfaceTone.Normal, SurfaceStep step = SurfaceStep.Auto, string size = "m")
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            el.AddToClassList(Level);
+            TsParts.Modifier(el, Level, DepthNames, DepthNames[(int)depth]);
+            TsParts.Modifier(el, Level, ToneNames, tone == SurfaceTone.Normal ? "" : ToneNames[(int)tone]);
+            TsParts.Option(el, Level, "size", LevelSizes, Array.IndexOf(LevelSizes, size) >= 0 ? size : "m");
+            Picks.AddOrUpdate(el, new SurfacePick(depth, tone, step));
+            if (!el.hierarchy.Children().OfType<TsVolume>().Any()) Behind(el, new TsVolume { name = "volume" });
+            var lights = el.hierarchy.Children().OfType<TsLiveGround>().FirstOrDefault();
+            if (tone == SurfaceTone.Cta && lights == null) el.hierarchy.Insert(1, new TsLiveGround { name = "lights" });
+            else if (tone != SurfaceTone.Cta) lights?.RemoveFromHierarchy();
+            el.UnregisterCallback<AttachToPanelEvent>(Settle);
+            el.RegisterCallback<AttachToPanelEvent>(Settle);
+            if (el.panel != null) Settle(el);
+        }
+
+        public const string TopClass = Level + "-top";
+
+        public static void Top(VisualElement el)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            el.AddToClassList(TopClass);
+            el.pickingMode = PickingMode.Ignore;
+            var volume = el.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            if (volume == null) Behind(el, volume = new TsVolume { name = "volume" });
+            volume.TopBand = true;
+        }
+
+        public static SurfaceStep StepOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) ? p.Settled : SurfaceStep.Auto;
+
+        public static SurfaceLook? LookOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) && p.Settled != SurfaceStep.Auto ? SurfaceRule.Of(p.Depth, p.Tone, p.Settled) : null;
+
+        private static void Settle(AttachToPanelEvent e) => Settle((VisualElement)e.currentTarget);
+
+        private static void Settle(VisualElement el)
+        {
+            if (!Picks.TryGetValue(el, out var pick)) return;
+            pick.Settled = pick.Step != SurfaceStep.Auto ? pick.Step : StepIn(el);
+            TsParts.Modifier(el, Level, StepNames, StepNames[(int)pick.Settled]);
+            var look = SurfaceRule.Of(pick.Depth, pick.Tone, pick.Settled);
+            foreach (var v in el.hierarchy.Children().OfType<TsVolume>()) v.Surface = look;
+            foreach (var child in el.Query<VisualElement>(className: Level).ToList())
+                if (child != el && Picks.TryGetValue(child, out var c) && c.Step == SurfaceStep.Auto) Settle(child);
+        }
+
+        private static SurfaceStep StepIn(VisualElement el)
+        {
+            for (var e = el.parent; e != null; e = e.parent)
+                if (Picks.TryGetValue(e, out var p) && p.Settled != SurfaceStep.Auto) return SurfaceRule.StepOn(p.Depth, p.Settled);
+            return SurfaceRule.StepOn(null, SurfaceStep.Auto);
+        }
+
+        private sealed class SurfacePick
+        {
+            public readonly SurfaceDepth Depth;
+            public readonly SurfaceTone Tone;
+            public readonly SurfaceStep Step;
+            public SurfaceStep Settled = SurfaceStep.Auto;
+
+            public SurfacePick(SurfaceDepth depth, SurfaceTone tone, SurfaceStep step) { Depth = depth; Tone = tone; Step = step; }
+        }
 
         public static void Wear(VisualElement el, string kind, string size = "m", bool hand = true)
         {
@@ -41,7 +112,6 @@ namespace TileStories.Services
 
         public static void OpenTop(VisualElement el, bool on) => el.EnableInClassList(OpenTopClass, on);
 
-        // The raised panel's edge round a surface (a raised well); Playful draws its edges by hand, so the rim is Premium's
         public static void Rim(VisualElement el, bool on) => el.EnableInClassList(RimClass, on);
 
         public static void Strip(VisualElement el, bool lineTop)

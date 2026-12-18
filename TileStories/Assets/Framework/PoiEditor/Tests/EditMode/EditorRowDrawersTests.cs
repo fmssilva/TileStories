@@ -121,7 +121,7 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", formats.Value);
             var gold = drawn.Single(x => x.Id == "app.design-system.looks.gold-ink");
             Assert.AreEqual(("passive", "Gold ink"), (gold.Family, gold.Label), "Gold ink is a read-only line: the theme's --ts-gold-ink per look");
-            CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys, drawn.Where(d => d.Family == "number").Select(d => d.Id),
+            CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys.Where(k => k != GlassRows.PanelRow), drawn.Where(d => d.Family == "number").Select(d => d.Id),
                 "1.2.1's only sliders are the glass rows");
 
             var perf = _drawn.Where(d => Node("app.policy").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();

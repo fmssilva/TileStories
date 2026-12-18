@@ -14,7 +14,7 @@ namespace TileStories.DevTools
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
-            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b }
+            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Sun, DemoLevel1Dark }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -74,7 +74,8 @@ namespace TileStories.DevTools
             Study.UseOptions(style);
             ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            var built = ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
+            var built = ComponentGalleryLevels.Shows(page) ? ComponentGalleryLevels.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
+                : ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
                 : ComponentGalleryV12Page.Shows(page) ? ComponentGalleryV12Page.Build(page, backdrop, Array.IndexOf(Looks, (style, mode)))
                 : ComponentGalleryPages.Build(page, backdrop, Study);
             col.Add(built);

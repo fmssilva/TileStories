@@ -126,9 +126,6 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { themeToken }, Twice("Find", redeclared, theme));
         }
 
-        // AT-261 (U-CL KIT-AUDIT): one token per role. A retired face, edge or volume name (ThemeTableImport.Retired) appears nowhere --
-        // not in the theme (asset, sheet), the kit, a client domain's USS or C#, nor a --vol kind whose tokens are retired.
-        // The one list itself (ThemeTableImport.cs), this guard's planted cases and the Lab's export are the only places that name them.
         private static readonly Regex VolKind = new(@"--vol\s*:\s*([a-z0-9-]+)");
         private static readonly string[] RetiredListFiles = { "ThemeTableImport.cs", "ThemeTokenGuardTests.cs" };
 
@@ -167,6 +164,36 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { "Wall/X.cs: --ts-glass-read" }, RetiredUses("Wall/X.cs", "Colour(\"--ts-glass-read\")"), "a client C#");
             CollectionAssert.AreEqual(new[] { "Kit/X.uss: --vol world" }, RetiredUses("Kit/X.uss", ".x { --vol: world; }"), "a retired volume kind");
             CollectionAssert.IsEmpty(RetiredUses("Kit/X.uss", ".x { color: var(--ts-glass-over-ink); --vol: glass; }"), "a kept companion and a kept kind");
+        }
+
+        private static readonly string[] RetiredInTheKit =
+        {
+            "--ts-glass-panel", "--ts-navbar-glass", "--ts-glass-bar", "--ts-glass-narrow", "--ts-glass-nested", "--ts-chip-face", "--ts-button-glass",
+            "--ts-period-key-face", "--ts-subrow-key-face", "--ts-well-face", "--ts-commands-item-face", "--ts-stack-well-face", "--ts-track-floor",
+            "--ts-chevron-light-face", "--ts-chevron-light-alpha", "--ts-live-frost",
+        };
+
+        public static List<string> KitRetiredUses(string file, string text) =>
+            RetiredInTheKit.Where(n => Regex.IsMatch(text, Regex.Escape(n) + "(?![a-z0-9-])")).Select(n => file + ": " + n).ToList();
+
+        [Test]
+        public void NoOldFaceName_InTheKit()
+        {
+            string kit = FrameworkPaths.ServicesRoot + "/Runtime/Ui/Components";
+            var files = new[] { "*.uss", "*.cs", "*.uxml" }.SelectMany(p => Directory.GetFiles(kit, p, SearchOption.AllDirectories)).Select(p => p.Replace('\\', '/')).ToList();
+            Assert.Greater(files.Count, 50, "precondition: the kit is read");
+            Assert.IsTrue(files.Any(f => f.EndsWith("Surfaces.uss")) && files.Any(f => f.EndsWith("TsNavBar.cs")), "precondition: its sheets and C# are read");
+            var hits = files.SelectMany(f => KitRetiredUses(f, File.ReadAllText(f))).ToList();
+            Assert.IsEmpty(hits, "an old face name in the kit (valores.md: old name -> new name; use --ts-surf-*):\n" + string.Join("\n", hits));
+        }
+
+        [Test]
+        public void AnOldFaceName_PlantedInTheKit_TurnsTheGuardRed()
+        {
+            CollectionAssert.AreEqual(new[] { "Kit/X.uss: --ts-glass-panel" }, KitRetiredUses("Kit/X.uss", ".x { background-color: var(--ts-glass-panel); }"), "a kit sheet");
+            CollectionAssert.AreEqual(new[] { "Kit/X.cs: --ts-well-face" }, KitRetiredUses("Kit/X.cs", "Colour(\"--ts-well-face\")"), "kit C#");
+            CollectionAssert.IsEmpty(KitRetiredUses("Kit/X.uss", ".x { background-color: var(--ts-surf-raised-n1-face); color: var(--ts-glass-panel-ink); }"),
+                "a level-1 name and a longer companion");
         }
 
         private static readonly Regex FontProperty = new(@"-unity-font(-definition)?\s*:");

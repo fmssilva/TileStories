@@ -10,7 +10,7 @@
 }
 .ts-mat-frame {
     padding: var(--ts-line-width);
-    background-color: var(--ts-glass-panel);
+    background-color: var(--ts-surf-raised-n1-face);
     border-width: var(--ts-line-width);
     border-color: var(--ts-glass-over-edge);
     border-top-left-radius: var(--ts-radius-l);

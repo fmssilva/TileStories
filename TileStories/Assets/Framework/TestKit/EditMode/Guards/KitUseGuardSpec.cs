@@ -94,6 +94,25 @@ namespace TileStories.Editor.Tests
             }
         }
 
+        public static readonly string[] FaceOwners =
+        {
+            Kit + "Surfaces/SurfaceRule.cs", Kit + "Surfaces/TsSurface.cs", Kit + "Surfaces/TsVolume.cs", Kit + "Surfaces/Glass/TsGlassSource.cs",
+            Kit + "Surfaces/Glass/GlassBlurRule.cs", Kit + "Surfaces/Light/TsLiveGround.cs", "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs",
+        };
+        private static readonly Regex CssColour = new(@"""[^""]*(?:rgba?\(|#[0-9a-fA-F]{3,8}\b)[^""]*""");
+        private static readonly Regex NumberedColour = new(@"\bnew\s+Color(?:32)?\s*\(\s*-?(?:\d|\.\d)");
+        private static readonly Regex FaceNumber = new(@"\b(?:const|static\s+readonly)\s+[^;={}]*?\b\w*(?:[Aa]lpha|[Oo]pacity|[Bb]lur|[Ss]aturat|[Ff]ace|[Tt]int|[Cc]olou?r)\w*\s*=\s*[^;]*?(?<![\w.])(?:\d|\.\d)");
+        private static readonly Regex StyleFace = new(@"\.style\.(?:backgroundColor|opacity|unityBackgroundImageTintColor)\s*=(?!=)\s*(?:-?\d|\.\d|Color\.(?!clear\b))");
+
+        public static List<string> FaceLiterals(string path, string text)
+        {
+            string code = LiteralGuardSpec.StripComments(text ?? "", true);
+            string bare = StringLiteral.Replace(code, "\"\"");
+            var hits = CssColour.Matches(code).Cast<Match>().Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(FaceNumber.Matches(bare).Cast<Match>())
+                .Concat(StyleFace.Matches(bare).Cast<Match>());
+            return hits.Select(m => (path ?? "") + ": " + m.Value.Trim()).ToList();
+        }
+
         public static int IconPictureLines(string path, string text)
         {
             string p = (path ?? "").Replace('\\', '/');
