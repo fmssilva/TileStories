@@ -81,7 +81,12 @@ namespace TileStories.Services
         {
             if (_items.Count == 0) return;
             _chosen = index < 0 ? -1 : Math.Min(_items.Count - 1, index);
-            for (int i = 0; i < _items.Count; i++) _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
+            // - V12d (AT-255): the chosen segment's words bold, the others regular (none chosen: all bold, a neutral toggle's words)
+            for (int i = 0; i < _items.Count; i++)
+            {
+                _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
+                if (_items[i].Q<Label>("words") is TsText words) words.Weight = i == _chosen || _chosen < 0 ? "bold" : "regular";
+            }
         }
 
         public void SetCount(int index, int count)

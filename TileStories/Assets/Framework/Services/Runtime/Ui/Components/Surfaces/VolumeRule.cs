@@ -106,6 +106,18 @@ namespace TileStories.Services
         {
             if (s.Blur <= 0f)
             {
+                // - #10 (morning list, AT-255): an offset lip (inset 0 -2px 0, the lit lower lip) graded over its inner edge as the browser's
+                //   antialiased edge -- two crescents half a point either side of the offset, each at half the colour (a 1 pt soft edge),
+                //   never one hard band
+                if (s.Spread == 0f && s.Y <= -1f)
+                {
+                    float sy = Mathf.Sign(s.Y) * 0.5f;
+                    // - each crescent's alpha b with 1 - (1 - b)^2 = a: where both lie the lip is the list's own colour
+                    var lip = Split(s.Colour);
+                    foreach (float dy in new[] { -sy, sy })
+                        Rows(face, face.Grow(0f, s.X, s.Y + dy), face.Y, face.Y + face.H, lip, lip, quads, 0.5f, s.Graded ? y => Split(At(s, face, y)) : null);
+                    return;
+                }
                 var hole = s.Spread != 0f ? face.Grow(-s.Spread) : face.Grow(0f, s.X, s.Y);
                 Rows(face, hole, face.Y, face.Y + face.H, s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
                 return;
@@ -143,6 +155,8 @@ namespace TileStories.Services
         private static Func<float, Color> Graded(ShadowLayer s, RRect face) => s.Graded ? y => At(s, face, y) : null;
 
         private static Color Ring(Color c, int rings) => new(c.r, c.g, c.b, c.a / rings);
+
+        private static Color Split(Color c) => new(c.r, c.g, c.b, 1f - Mathf.Sqrt(Mathf.Clamp01(1f - c.a)));
 
         private static void Rows(RRect shape, RRect hole, float yFrom, float yTo, Color top, Color bottom, List<VolumeQuad> quads, float step, Func<float, Color> at = null)
         {

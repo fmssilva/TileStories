@@ -48,6 +48,7 @@ namespace TileStories.Services
         public SubRowView()
         {
             AddToClassList(Block);
+            AddToClassList(Block + "--panel");
             Tab = Part("tab");
             Tab.Add(TsParts.Frame());
             Paper = new ScrollPaper();
@@ -94,7 +95,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); ShowFaces(); } }
 
-        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); ShowKinds(); } }
+        // - V12d (AT-255): the sub-row on its own (not a panel's head) wears --panel, the mock's raised panel metrics (Nav.uss)
+        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); EnableInClassList(Block + "--panel", !value); ShowKinds(); } }
 
         public bool Shown { get => _shown; set { _shown = value; Show(); } }
 

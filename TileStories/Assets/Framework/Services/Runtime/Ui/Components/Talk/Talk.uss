@@ -221,6 +221,8 @@
 /* V12d (AT-255): the option a nested card (TsSurface nested), its sign in a raised glass disc, a grid option's words from the left;
    chosen = the accent ring */
 .ts-choice .ts-choice__opt.ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-accent); }
+/* V12d (AT-255): the chosen card is its accent ring alone (the mock: 0 0 0 2.5px accent, no rim, no drop) -- no volume over the ring, no glint */
+.ts-style-glass .ts-choice .ts-choice__opt.ts-choice__opt--on > .ts-glint, .ts-style-glass .ts-choice .ts-choice__opt.ts-choice__opt--on > .ts-volume { display: none; }
 .ts-choice__icon {
     width: var(--ts-choice-disc);
     height: var(--ts-choice-disc);

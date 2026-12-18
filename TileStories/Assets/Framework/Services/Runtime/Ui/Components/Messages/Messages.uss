@@ -399,3 +399,38 @@
 .ts-countdown--still > .ts-countdown__ring { display: none; }
 .ts-style-balloons .ts-countdown { border-width: var(--ts-outline-width); border-color: var(--ts-outline); }
 .ts-countdown__ring .ts-progress__ring { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
+
+/* V12d (AT-255): the status-disc notice is the mock's plate -- its relief (--vol "notice"), the larger corners, the 34 pt disc, the close
+   mark at the row's end, the actions beside the words or under them (Below: the text action left, the others right), the 36 pt
+   buttons (the main one the plate's inverse) and the status light line on the plate's lower edge with its glow. Playful: the same
+   plate, no hand line (the mock) */
+.ts-message__close { flex-shrink: 0; align-self: center; width: var(--ts-notice-close); height: var(--ts-notice-close); min-width: var(--ts-notice-close); min-height: var(--ts-notice-close); margin-left: var(--ts-notice-gap); }
+.ts-message__close--none { display: none; }
+.ts-message__close > .ts-ibtn__disc { width: var(--ts-notice-close); height: var(--ts-notice-close); }
+.ts-message__close > .ts-ibtn__disc > .ts-icon { width: var(--ts-notice-close-glyph); height: var(--ts-notice-close-glyph); color: var(--ts-system-ink-2); }
+.ts-message--toast > .ts-message__close > .ts-ibtn__disc > .ts-icon { color: var(--ts-ink-2); }
+.ts-message__light { display: none; position: absolute; left: var(--ts-notice-light-inset); right: var(--ts-notice-light-inset); bottom: var(--ts-notice-light-offset); height: var(--ts-notice-light-width); border-top-left-radius: var(--ts-notice-light-width); border-top-right-radius: var(--ts-notice-light-width); border-bottom-left-radius: var(--ts-notice-light-width); border-bottom-right-radius: var(--ts-notice-light-width); background-color: var(--ts-notice-light-info); }
+.ts-message__light > .ts-volume { display: flex; --vol: "notice-light-info"; }
+.ts-message--warn > .ts-message__light { background-color: var(--ts-notice-light-warn); }
+.ts-message--warn > .ts-message__light > .ts-volume { --vol: "notice-light-warn"; }
+.ts-message--ok > .ts-message__light { background-color: var(--ts-notice-light-ok); }
+.ts-message--ok > .ts-message__light > .ts-volume { --vol: "notice-light-ok"; }
+.ts-message--system.ts-message--notice-disc > .ts-message__light { display: flex; }
+.ts-message--system.ts-message--notice-disc { padding: var(--ts-notice-pad-y) var(--ts-notice-pad-x); border-top-left-radius: var(--ts-notice-radius); border-top-right-radius: var(--ts-notice-radius); border-bottom-left-radius: var(--ts-notice-radius); border-bottom-right-radius: var(--ts-notice-radius); }
+.ts-message--system.ts-message--notice-disc > .ts-message__icon { width: var(--ts-notice-disc); height: var(--ts-notice-disc); margin-right: var(--ts-notice-gap); }
+.ts-message--system.ts-message--notice-disc > .ts-message__status { margin-right: var(--ts-notice-gap); }
+.ts-message--system.ts-message--notice-disc > .ts-message__acts { margin-left: var(--ts-notice-gap); }
+.ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-message__act { min-height: var(--ts-notice-button); height: var(--ts-notice-button); }
+.ts-message--system.ts-message--notice-disc.ts-message--below { flex-wrap: wrap; padding: var(--ts-notice-below-pad-y) var(--ts-notice-pad-x) var(--ts-notice-below-pad-y) var(--ts-notice-below-pad-x); }
+.ts-message--below > .ts-message__text { flex-basis: 0; }
+.ts-message--system.ts-message--notice-disc.ts-message--below > .ts-message__acts { width: 100%; margin-left: 0; margin-top: var(--ts-notice-acts-gap); padding-left: var(--ts-notice-acts-inset); justify-content: flex-end; }
+.ts-message--below > .ts-message__acts > .ts-message__act { margin-left: var(--ts-notice-acts-between); }
+.ts-message--below > .ts-message__acts > .ts-btn--text { margin-left: 0; margin-right: auto; }
+.ts-glass-vol .ts-message--system.ts-message--notice-disc > .ts-volume { display: flex; --vol: "notice"; }
+.ts-style-balloons .ts-message--system.ts-message--notice-disc { background-color: var(--ts-system-bg); }
+.ts-style-balloons .ts-message--system.ts-message--notice-disc > .ts-frame { --hand: "none"; }
+.ts-style-balloons .ts-message--system.ts-message--notice-disc > .ts-volume { display: flex; --vol: "notice"; }
+.ts-message--system.ts-message--notice-disc > .ts-message__text > .ts-message__sub { margin-top: 0; }
+.ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--text { padding-left: 0; padding-right: 0; }
+.ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn > .ts-volume { display: none; }
+.ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--main, .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--outline, .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--positive { padding-left: var(--ts-notice-button-pad); padding-right: var(--ts-notice-button-pad); }

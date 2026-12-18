@@ -51,8 +51,10 @@ namespace TileStories.DevTools
             phone.Add(At(Head("The royal procession", "Video" + Dot + "0:55", true), 10f, 10f, 370f, float.NaN));
             var panel = new TsPanel("glass") { name = "v12-item-panel" };
             Place(panel, 10f, 80f, 370f, 420f);
-            var picture = new TsMediaFrame(Picture("paco_before_1755") ?? wall) { name = "v12-item-picture" };
-            picture.style.height = 220f;
+            // - the picture at the panel's head, its played line on its foot (TsMediaFrame Bleed, Progress: AT-255)
+            var picture = new TsMediaFrame(Picture("paco_before_1755") ?? wall) { name = "v12-item-picture", Bleed = true, Progress = 0.22f };
+            Place(picture, 0f, 0f, 370f, 220f);
+            picture.Frame.style.height = 220f;
             panel.Add(picture);
             var commands = new TsCommandRows { name = "v12-commands", Form = TsCommandRows.Floors };
             commands.Item.Add(TsTransport.Key("back10", null, "m", "v12-back10"));
@@ -62,7 +64,7 @@ namespace TileStories.DevTools
             commands.Item.Add(new TsIconButton("cc", "glass", "m") { name = "v12-captions" });
             foreach (var (glyph, cta) in new[] { ("film", false), ("wand", false), ("map", true), ("expand", false) })
                 commands.AddSlot(new TsIconButton(glyph, "glass", "m") { Cta = cta, name = "v12-slot-" + glyph });
-            commands.style.marginTop = 20f;
+            Place(commands, 0f, 240f, 370f, float.NaN);
             panel.Add(commands);
             phone.Add(panel);
             var text = new TsPanel("glass") { name = "v12-item-text" };
@@ -72,15 +74,25 @@ namespace TileStories.DevTools
             text.Add(new TsText("1662" + Dot + "A print", "eyebrow") { name = "v12-desc-eyebrow" });
             text.Add(new TsText("The royal procession crosses the square", "title") { name = "v12-desc-title" });
             text.Add(new TsText("The painter stood where the square opens today: the procession crosses it on its way to the chapel.", "body") { name = "v12-desc-body" });
+            var grab = new TsGrabber { name = "v12-desc-grabber" };
+            Place(grab, 161f, 0f, float.NaN, float.NaN);
+            text.Add(grab);
             var down = new TsChevron(TsChevron.Down, TsChevron.Primary) { name = "v12-desc-chevron" };
             Place(down, 316f, 16f, float.NaN, float.NaN);
             text.Add(down);
             phone.Add(text);
             var thumbs = new List<TsItemBar.Thumb>();
-            foreach (string p in new[] { "paco_before_1755", "paco_gallery_1", "paco_gallery_2", "lebas_1757_patriarchal_square" })
+            // - the mock's twelve items (the bar shows the ones that fit and counts them all)
+            for (int n = 0; n < 12; n++)
+            {
+                string p = new[] { "paco_before_1755", "paco_gallery_1", "paco_gallery_2", "lebas_1757_patriarchal_square" }[n % 4];
                 thumbs.Add(new TsItemBar.Thumb(Picture(p) ?? wall, ""));
+            }
             var bar = new TsItemBar { name = "v12-itembar" };
             bar.Show(thumbs, 0);
+            // - the demo's data as the mock's: Azu's face on the Guide disc
+            var azu = Picture("mascot/thumbs/azu");
+            if (azu != null) bar.Guide.Face.style.backgroundImage = azu;
             Place(bar, 10f, 756f, 370f, float.NaN);
             phone.Add(bar);
             return phone;
@@ -99,9 +111,12 @@ namespace TileStories.DevTools
         {
             var phone = World("v12-alerts", 720f, wall);
             var (title, line, status, icon, actions) = AlertsByLook[Mathf.Clamp(look, 0, 3)];
-            var notice = new TsNotice(title, "system", status) { name = "v12-alert", Sub = line, Icon = icon };
+            // - the mock's four: the actions beside the words when one link, under them when a button (link left, buttons right); every
+            //   one with the close mark (AT-255)
+            var notice = new TsNotice(title, "system", status) { name = "v12-alert", Sub = line, Icon = icon, Closed = () => { } };
             foreach (string a in actions)
-                if (a != "close") notice.AddAction(a, () => { }, a == "Download" || a == "Try again" ? "main" : "text");
+                if (a != "close") notice.AddAction(a, () => { }, a == "Download" ? "main" : a == "Try again" ? "positive" : a == "Use the wall photo" ? "outline" : "text");
+            notice.Below = System.Array.Exists(actions, a => a == "Download" || a == "Try again");
             Place(notice, 14f, 74f, 362f, float.NaN);
             phone.Add(notice);
             return phone;
@@ -142,7 +157,8 @@ namespace TileStories.DevTools
         private static VisualElement Cards()
         {
             var phone = Paper("v12-cards", 730f);
-            var progress = new TsBadge("1 of 4", "soft") { name = "v12-cards-steps" };
+            // - the mock's steps pill: four round dots and the count on a glass pill (TsDots Round, Pill, CountText; AT-255)
+            var progress = new TsDots(4, 0, "round") { name = "v12-cards-steps", Pill = true, CountText = "1 of 4" };
             Place(progress, 16f, 22f, float.NaN, float.NaN);
             phone.Add(progress);
             var lang = new TsSegmented(new[] { "EN", "PT" }, 0, "auto") { name = "v12-seg-language" };
@@ -182,7 +198,17 @@ namespace TileStories.DevTools
             {
                 var plate = new TsPanel("glass") { name = "v12-downloads-" + i };
                 Place(plate, 14f, 48f + 172f * i, 362f, 158f);
-                plate.Add(new TsText("Downloads", "title") { name = "v12-downloads-title-" + i });
+                // - the mock's head: the download glyph and the head's title step (the Top bar's, AT-255)
+                var head = new VisualElement { name = "v12-downloads-head-" + i };
+                head.style.flexDirection = FlexDirection.Row;
+                head.style.alignItems = Align.Center;
+                var glyph = new TsIcon("download") { name = "v12-downloads-glyph-" + i };
+                glyph.style.marginRight = 8f;
+                head.Add(glyph);
+                var title = new TsText("Downloads", "heading") { name = "v12-downloads-title-" + i, Weight = "role" };
+                title.AddToClassList("ts-el--display");
+                head.Add(title);
+                plate.Add(head);
                 var row = new TsListRow("The visit" + Dot + "50 MB", i == 0 ? "Not on your phone yet" : "Downloading… 40 %") { name = "v12-downloads-row-" + i };
                 if (i == 0) row.Trailing = new TsButton("Download", "glass", "s") { name = "v12-download" };
                 plate.Add(row);
@@ -343,7 +369,7 @@ namespace TileStories.DevTools
             // - the head stands on its glass band, as the mock's pill bar (TsTopBar.Surface wraps the bar in its TsPanelBar)
             var box = new VisualElement { name = "v12-head-host" };
             box.Add(bar);
-            bar.Surface = TsPanelBar.Glass;
+            bar.Surface = TsPanelBar.Floating;
             return box;
         }
 
@@ -398,8 +424,9 @@ namespace TileStories.DevTools
         {
             if (Pictures.TryGetValue(name, out var t) && t != null) return t;
             string file = Path.Combine(Application.dataPath, "..", "..", "proj_guides", "_4.2_TileStories_Lab", "lab_src", "assets", name + ".jpg");
+            if (!File.Exists(file)) file = Path.ChangeExtension(file, ".png");
             if (!File.Exists(file)) return null;
-            t = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = "v12-" + name };
+            t = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "v12-" + name };
             t.LoadImage(File.ReadAllBytes(file));
             Pictures[name] = t;
             return t;

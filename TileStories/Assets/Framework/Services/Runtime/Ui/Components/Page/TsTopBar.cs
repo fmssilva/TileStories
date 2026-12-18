@@ -71,7 +71,7 @@ namespace TileStories.Services
             BackChevron = Chevron("ts-topbar-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
             Back = BackChevron.Button;
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
-            Where = new TsIconButton("onWall", "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
+            Where = new TsIconButton("map", "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.Context = TsIconButton.InHead;
             DownChevron = Chevron("ts-topbar-down", TsChevron.Down, onDown);

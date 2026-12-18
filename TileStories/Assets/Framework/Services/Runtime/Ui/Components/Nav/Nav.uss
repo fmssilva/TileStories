@@ -37,7 +37,6 @@
 /* Alone: only the second row (the client's own buttons open it, OT-49). Kinds: the compact size, icon over word, one line (OT-57/64).
    Row: the raised level, one step above its panel, rounded at every corner, its long line on top (OT-71/77); the chevron soft, top
    right (OT-66). Scroll: the parchment roll (ScrollPaper), the kinds down it, the chevron on the top roller's right end (OT-76). */
-.ts-subrow--alone > .ts-subrow__main { display: none; }
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
@@ -50,33 +49,33 @@
 .ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }
 /* the kinds' and the ⌄'s faces are the kit's (TsIconButton.Face tab/seal/round, TsChevron.Wear; Buttons.uss): here only their place */
 .ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-subrow-kind-gap) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-subrow-kind-side) var(--ts-space-1) var(--ts-subrow-kind-side); }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row {
+.ts-subrow--layout-row > .ts-subrow__row {
     padding: 0 0 var(--ts-space-2) var(--ts-space-2);
     border-top-left-radius: var(--ts-subrow-row-radius); border-top-right-radius: var(--ts-subrow-row-radius); border-bottom-left-radius: var(--ts-subrow-row-radius); border-bottom-right-radius: var(--ts-subrow-row-radius);
     background-color: var(--ts-glass-bar);
     padding-top: var(--ts-subrow-row-edge);
 }
 /* its long line on top runs to the row's end; the chevron sits on it there, closing it (OT-104, OT-113); the kinds run to the row's edge (OT-117) */
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule {
+.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule {
     position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-row-radius); top: 0; height: var(--ts-subrow-row-edge);
     background-color: var(--ts-subrow-line);
 }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); }
-.ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
+.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); }
+.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow__arc { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 /* the top line (SubRowArc, AT-219): Premium's alone row draws it on every edge (straight between the corners on the rule edge, to the
    tips on an arc edge); Playful keeps its hand rule on the rule edge, the arc on an arc edge; the Head has none (md-22) */
-.ts-style-glass .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: flex; }
-.ts-style-glass .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule,
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__rule,
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__rule { display: none; }
+.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
+.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
+.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: flex; }
+.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule,
+.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__rule,
+.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__rule { display: none; }
 /* the relief (A16: the row's level read from the sub-sub-row's): its own volume kind, --ts-subrow-volume / --ts-subrow-drop */
-.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-volume { display: flex; --vol: "subrow"; }
-.ts-style-glass .ts-subrow--head.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--head.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--head.ts-subrow--alone.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: none; }
+.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-volume { display: flex; --vol: "subrow"; }
+.ts-style-glass .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
+.ts-subrow--head.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
+.ts-subrow--head.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: none; }
 .ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
 .ts-subrow--layout-scroll > .ts-subrow__row { width: var(--ts-scroll-width); padding: var(--ts-scroll-pad-top) var(--ts-space-3) var(--ts-scroll-pad-bottom) var(--ts-space-3); align-items: center; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__paper { display: flex; }
@@ -311,3 +310,12 @@
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
 .ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; }
 .ts-style-balloons .ts-over-content { --ts-navbar-glass: var(--ts-glass-firm); }
+
+/* V12d (AT-255): the sub-row alone as the mock's raised panel -- the kinds' 38 pt discs 22 pt apart from 18 pt in, their tops 24 pt
+   down; the chevron in the panel's corner (its top on the panel's top, 20 pt in); the period well 12 pt in from the panel's sides */
+.ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row { padding-left: var(--ts-subrow-v12-inset); padding-right: var(--ts-subrow-v12-inset); }
+.ts-subrow--panel.ts-subrow--layout-row .ts-subrow__subs { padding-left: var(--ts-subrow-v12-subs-in); }
+.ts-subrow--panel.ts-subrow--layout-row .ts-subrow__kind { min-width: var(--ts-subrow-v12-disc); margin: 0 var(--ts-subrow-v12-gap) 0 0; padding: var(--ts-subrow-v12-kind-top) 0 var(--ts-space-1) 0; }
+.ts-subrow--panel.ts-subrow--layout-row .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-v12-disc); height: var(--ts-subrow-v12-disc); }
+.ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-v12-close-top); right: var(--ts-subrow-v12-close-in); }
+.ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__periods { margin: var(--ts-subrow-v12-well-gap) 0 var(--ts-subrow-v12-well-foot) 0; padding-top: var(--ts-subrow-v12-well-pad); padding-bottom: var(--ts-subrow-v12-well-pad); }

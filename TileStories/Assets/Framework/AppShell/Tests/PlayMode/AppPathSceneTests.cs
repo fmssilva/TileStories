@@ -179,9 +179,9 @@ namespace TileStories.Tests
             Assert.IsFalse(Head.Path.IsTarget, "no path: the line takes no press");
             Assert.AreEqual(DisplayStyle.None, Head.Title.resolvedStyle.display, "Half: the hero says the name, no title in the head");
             Assert.AreEqual(DisplayStyle.Flex, Head.Where.resolvedStyle.display, "ONE other-place disc (MD-284)");
-            // - AT-124 (M12, «On the wall» = CTA) supersedes AT-70 / AT-107 for the on-the-wall state: that glyph lights its disc by default
-            Assert.AreEqual("onWall", Head.Where.Icon, "on the screen the disc offers the wall");
-            Assert.IsTrue(Head.Where.Cta, "AT-124: the on-the-wall disc lit (CTA) by default (ButtonStateRule.LitByDefault)");
+            // - V12d (AT-255, Q-V12-1, Architect) supersedes AT-124 here: the disc that offers the wall is the plain map disc, no glow
+            Assert.AreEqual("map", Head.Where.Icon, "on the screen the disc offers the wall (V12d, Q-V12-1: the plain map disc)");
+            Assert.IsFalse(Head.Where.Cta, "V12d (Q-V12-1): the map disc unlit, no glow (was AT-124's lit On-the-wall disc)");
             Assert.AreEqual(DisplayStyle.Flex, Head.Down.resolvedStyle.display, "⌄ kept on the root");
             Assert.AreEqual(DisplayStyle.None, Head.Back.resolvedStyle.display, "no ‹ on the root");
             var close = Sheet.CloseButton;

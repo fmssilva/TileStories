@@ -138,7 +138,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(view.Root, view.HeadRow.parent, "on the screen the row stands in the page, under the head");
             Assert.AreEqual(view.Root.IndexOf(view.SheetHead) + 1, view.Root.IndexOf(view.HeadRow), "flush under the head");
             Assert.AreEqual(TsPanelBar.Opaque, view.SheetHead.Surface);
-            Assert.AreEqual("onWall", view.Bar.Where.Icon);
+            Assert.AreEqual("map", view.Bar.Where.Icon, "V12d (AT-255, Q-V12-1): the head offers the wall with the plain map disc");
             view.SetPlace(PagePlace.World);
             Assert.AreEqual(view.Dock.FilterRow, view.HeadRow.parent, "in the world the row is the dock's head");
             Assert.AreEqual(view.Root, view.Dock.parent);

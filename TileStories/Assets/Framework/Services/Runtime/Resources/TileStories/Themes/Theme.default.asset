@@ -211,6 +211,11 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-media-progress-track
+      value: {r: 1, g: 1, b: 1, a: 0.45}
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
     lengths:
     - name: --ts-line-width
       value:
@@ -2297,6 +2302,321 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-radius
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-pad-y
+      value:
+        value: 9
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-pad-x
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-below-pad-y
+      value:
+        value: 11
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-below-pad-x
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-disc
+      value:
+        value: 34
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-gap
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-acts-gap
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-acts-inset
+      value:
+        value: 46
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-acts-between
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-close
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-close-glyph
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-button
+      value:
+        value: 36
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-light-offset
+      value:
+        value: -1
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-head-bar-radius
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-head-bar-inset-x
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-head-bar-inset-y
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-media-bleed-under
+      value:
+        value: -30
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-media-progress-inset
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-media-progress-foot
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-media-progress-height
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture'
+    - name: --ts-commands-item-height
+      value:
+        value: 62
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-item-pad
+      value:
+        value: 5
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-key
+      value:
+        value: 52
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-key-main
+      value:
+        value: 56
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-key-glyph
+      value:
+        value: 21
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-key-main-glyph
+      value:
+        value: 23
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-key-gap
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-rule-above
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-all-pad
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-all-height
+      value:
+        value: 96
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-slot
+      value:
+        value: 50
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-slot-cta
+      value:
+        value: 54
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-commands-slot-glyph
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d item command floors'
+    - name: --ts-subrow-v12-inset
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-subs-in
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-disc
+      value:
+        value: 38
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-gap
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-kind-top
+      value:
+        value: 13
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-close-in
+      value:
+        value: 9
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-well-gap
+      value:
+        value: 7
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-well-foot
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-close-top
+      value:
+        value: -11
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-subrow-v12-well-pad
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d sub-row panel'
+    - name: --ts-notice-button-pad
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -3642,6 +3962,54 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-notice-light-info-drop
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 10
+          spread: 2
+          lengths: 4
+          spreadRole: 
+          colour: {r: 0.49803922, g: 0.6509804, b: 0.93333334, a: 1}
+          colourRole: 
+          colourText: rgb(127,166,238)
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-light-warn-drop
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 10
+          spread: 2
+          lengths: 4
+          spreadRole: 
+          colour: {r: 0.9411765, g: 0.5372549, b: 0.2901961, a: 1}
+          colourRole: 
+          colourText: rgb(240,137,74)
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-notice-light-ok-drop
+      value:
+        layers:
+        - inset: 0
+          x: 0
+          y: 0
+          blur: 10
+          spread: 2
+          lengths: 4
+          spreadRole: 
+          colour: {r: 0.37254903, g: 0.79607844, b: 0.49411765, a: 1}
+          colourRole: 
+          colourText: rgb(95,203,126)
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
     fadeStops: []
     gradients:
     - name: --ts-fade-card
@@ -11306,6 +11674,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-main-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-ink
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-notice-main-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-bg
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11623,21 +12001,10 @@ MonoBehaviour:
             (the On tap panel), inset only, no gloss over the picture
         - name: --ts-topbar-glow-drop
           value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 16
-              spread: 3
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.4}
-              colourRole: 
-              colourText: rgba(242,181,68,.40)
+            layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Premium light A: the soft glow under the
-            veil (provisional) (TsVolume kind topbar-glow on each head disc)'
+          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
         - name: --ts-world-volume
           value:
             layers:
@@ -12534,6 +12901,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-main-face
+          value: {r: 0.12156863, g: 0.11372549, b: 0.101960786, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-notice-main-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-bg
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12893,8 +13270,7 @@ MonoBehaviour:
             layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Premium dark B wears a line, no glow (TsVolume
-            kind topbar-glow on each head disc)'
+          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
         - name: --ts-world-volume
           value:
             layers:
@@ -14554,6 +14930,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-main-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-ink
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-notice-main-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-bg
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -14770,21 +15156,10 @@ MonoBehaviour:
         shadows:
         - name: --ts-topbar-glow-drop
           value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 16
-              spread: 3
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 0.69411767, b: 0.2901961, a: 0.55}
-              colourRole: 
-              colourText: rgba(255,177,74,.55)
+            layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Playful light A: the soft glow under the
-            veil (TsVolume kind topbar-glow on each head disc)'
+          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
         - name: --ts-world-volume
           value:
             layers:
@@ -16070,6 +16445,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-main-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-ink
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-notice-main-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-system-bg
+          state: 0
+          note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -16312,8 +16697,7 @@ MonoBehaviour:
             layers: []
           role: 
           state: 0
-          note: 'U-CL C2 phase 2 (AT-214): Playful dark B wears a hand line, no glow
-            (TsVolume kind topbar-glow on each head disc)'
+          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
         - name: --ts-world-volume
           value:
             layers:

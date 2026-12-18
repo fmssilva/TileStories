@@ -182,6 +182,15 @@
     --hand-shine: "none";
 }
 
+/* V12d (AT-255): the floating head -- the glass pill round the Top bar's row (its inset, its corners, the glass relief; Playful's pill frame) */
+.ts-panelbar--floating { background-color: var(--ts-glass-panel); border-top-left-radius: var(--ts-head-bar-radius); border-top-right-radius: var(--ts-head-bar-radius); border-bottom-left-radius: var(--ts-head-bar-radius); border-bottom-right-radius: var(--ts-head-bar-radius); }
+.ts-panelbar--floating > .ts-panelbar__fade { display: none; }
+.ts-panelbar--floating > .ts-topbar { padding-left: 0; padding-right: 0; }
+.ts-panelbar--row.ts-panelbar--floating.ts-panelbar--top, .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--floating { padding: var(--ts-head-bar-inset-y) var(--ts-head-bar-inset-x); }
+.ts-glass-vol .ts-panelbar--floating > .ts-volume, .ts-style-balloons .ts-panelbar--floating > .ts-volume { display: flex; --vol: "glass"; }
+.ts-style-balloons .ts-panelbar--floating { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-panelbar--floating > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-glass-panel); --hand-lip: "0"; --hand-volume: "off"; }
+
 /* ----- Veil (TsVeil; DC-155, AT-103): the mode's glass over what lies under a piece, filling its parent; scrim: the dim ----- */
 .ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-veil-glass); }
 .ts-veil--scrim { background-color: var(--ts-scrim); }

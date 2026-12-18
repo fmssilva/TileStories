@@ -14,7 +14,7 @@ LOOKS = [('pl', 'premium_light', 0, 'Premium light'), ('pd', 'premium_dark', 1, 
          ('yl', 'playful_light', 2, 'Playful light'), ('yd', 'playful_dark', 3, 'Playful dark')]
 # (label, mock key, mock class, nth, Unity page, Unity name or 'part:<class>', nth)
 ELEMENTS = [
-    ('head bar', 'controls_0', 'v bar abs flex', 0, 'DemoV12Controls', 'v12-head', 0),
+    ('head bar', 'controls_0', 'v bar abs flex', 0, 'DemoV12Controls', 'v12-head-band', 0),
     ('settings panel', 'controls_0', 'v glass abs', 0, 'DemoV12Controls', 'v12-settings', 0),
     ('switch knob on', 'controls_0', 'v disc knob', 0, 'DemoV12Controls', 'part:ts-switch__knob', 0),
     ('slider knob', 'controls_0', 'v disc knob', 2, 'DemoV12Controls', 'part:ts-slider__knob', 0),
@@ -25,7 +25,7 @@ ELEMENTS = [
     ('Through time', 'alerts_0', 'v bar abs flex', 1, 'DemoV12Alerts', 'v12-alerts-through-time', 0),
     ('main bar', 'alerts_0', 'v bar abs flex', 3, 'DemoV12Alerts', 'part:ts-navbar__body', 0),
     ('main bar Guide disc', 'alerts_0', 'v disc ctaA', 0, 'DemoV12Alerts', 'part:ts-navbar__hi-face', 0),
-    ('choice card', 'cards_0', 'v nested', 0, 'DemoV12Cards', 'v12-choice-look', 0),
+    ('choice card', 'cards_0', 'v nested', 0, 'DemoV12Cards', 'part:ts-surface--nested', 0),
     ('item panel', 'item_0', 'v glass abs', 0, 'DemoV12Item', 'v12-item-panel', 0),
     ('item text panel', 'item_0', 'v glass abs', 1, 'DemoV12Item', 'v12-item-text', 0),
 ]

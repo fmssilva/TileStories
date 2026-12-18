@@ -26,6 +26,9 @@ namespace TileStories.Services
         private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "sub", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _acts = new() { name = "actions", pickingMode = PickingMode.Ignore };
+        private readonly TsIconButton _close;
+        private readonly VisualElement _light = new() { name = "light", pickingMode = PickingMode.Ignore };
+        private Action _closed;
         private string _kind = "system", _status = "info", _look = "";
         private Clickable _tap;
 
@@ -49,6 +52,15 @@ namespace TileStories.Services
             Add(_text);
             _acts.AddToClassList(Block + "__acts");
             Add(_acts);
+            // - V12d (AT-255): the close mark at the row's end and the status light line on the plate's lower edge (its glow a TsVolume of
+            //   --ts-notice-light-<status>-drop)
+            _close = new TsIconButton("close", "plain", "s", () => _closed?.Invoke()) { name = "close" };
+            _close.AddToClassList(Block + "__close");
+            Add(_close);
+            _light.AddToClassList(Block + "__light");
+            _light.Add(new TsVolume { name = "volume" });
+            Add(_light);
+            Closed = null;
             Words = words;
             Kind = kind;
             Status = status;
@@ -95,6 +107,33 @@ namespace TileStories.Services
 
         // The actions a full row under the words (an offer)
         [UxmlAttribute] public bool Stack { get => ClassListContains(Block + "--stack"); set => EnableInClassList(Block + "--stack", value); }
+
+        // The actions under the words (V12d, AT-255: the text action left, the others right; the close mark stays beside the words)
+        [UxmlAttribute]
+        public bool Below
+        {
+            get => ClassListContains(Block + "--below");
+            set
+            {
+                EnableInClassList(Block + "--below", value);
+                _acts.RemoveFromHierarchy();
+                if (value) Insert(IndexOf(_light), _acts);
+                else Insert(IndexOf(_close), _acts);
+            }
+        }
+
+        // The close mark (V12d, AT-255): shown when set; null: no close mark
+        public Action Closed
+        {
+            set
+            {
+                _closed = value;
+                _close.EnableInClassList(Block + "__close--none", value == null);
+            }
+        }
+
+        // The close mark (a plain icon button)
+        public TsIconButton CloseButton => _close;
 
         // Its own look ("" = the app's: the part option KitOptions.Notice, app/design.json components.notice)
         [UxmlAttribute]

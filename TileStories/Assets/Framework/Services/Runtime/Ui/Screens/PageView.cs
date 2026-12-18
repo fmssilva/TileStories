@@ -138,7 +138,7 @@ namespace TileStories.Services
             Place = place;
             bool world = place == PagePlace.World;
             Root.EnableInClassList(WorldClass, world);
-            Bar.Where.Icon = world ? "toScreen" : "onWall";
+            Bar.Where.Icon = world ? "toScreen" : "map";
             HeadRow.RemoveFromHierarchy();
             Page.RemoveFromHierarchy();
             Dock.RemoveFromHierarchy();

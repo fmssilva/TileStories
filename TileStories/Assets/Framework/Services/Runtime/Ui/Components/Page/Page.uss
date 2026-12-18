@@ -306,3 +306,21 @@
 .ts-style-balloons .ts-topbar__line-hand { --hand: "line"; --hand-ink: var(--ts-topbar-line); }
 .ts-topbar__glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "topbar-glow"; }
 .ts-topbar__band-in { position: absolute; left: 0; top: 0; right: 0; }
+
+/* V12d (AT-255): the item page's command floors as the mock -- row 1 the deep well (62 pt, 5 pt in), its keys 52 pt and the main key
+   56 pt with 14 pt either side, the clock centred in what is left; the rule 20 pt under the well, 24 pt in; row 2's slots 50 pt (the
+   lit one 54 pt) spread edge to edge 24 pt in */
+.ts-commands--floors .ts-commands__item { height: var(--ts-commands-item-height); padding: 0 var(--ts-commands-item-pad); }
+.ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-key); height: var(--ts-commands-key); }
+.ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-key-glyph); height: var(--ts-commands-key-glyph); }
+.ts-commands--floors .ts-commands__item > .ts-transport__key--main > .ts-ibtn__disc { width: var(--ts-commands-key-main); height: var(--ts-commands-key-main); }
+.ts-commands--floors .ts-commands__item > .ts-transport__key--main > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-key-main-glyph); height: var(--ts-commands-key-main-glyph); }
+.ts-commands--floors .ts-commands__item > .ts-transport__key--main { margin: 0 var(--ts-commands-key-gap); }
+.ts-commands--floors .ts-commands__item > .ts-type { flex-grow: 1; -unity-text-align: middle-center; }
+.ts-commands--floors > .ts-commands__rule { margin: var(--ts-commands-rule-above) var(--ts-commands-all-pad) 0 var(--ts-commands-all-pad); }
+.ts-commands--floors .ts-commands__all { height: var(--ts-commands-all-height); justify-content: space-between; padding: 0 var(--ts-commands-all-pad); }
+.ts-commands--floors .ts-commands__all > .ts-commands__slot, .ts-commands--floors .ts-commands__all > .ts-commands__gap { flex-grow: 0; flex-basis: auto; }
+.ts-commands--floors .ts-commands__all > .ts-commands__gap { width: var(--ts-commands-slot); }
+.ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-slot); height: var(--ts-commands-slot); }
+.ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-slot-glyph); height: var(--ts-commands-slot-glyph); }
+.ts-commands--floors .ts-commands__all > .ts-ibtn--cta > .ts-ibtn__disc { width: var(--ts-commands-slot-cta); height: var(--ts-commands-slot-cta); }

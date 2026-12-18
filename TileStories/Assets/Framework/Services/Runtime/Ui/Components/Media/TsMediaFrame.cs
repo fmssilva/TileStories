@@ -20,6 +20,7 @@ namespace TileStories.Services
 
         private readonly VisualElement _frame = new() { name = "frame" };
         private readonly TsMaskedImage _picture = new() { name = "picture" };
+        private TsProgress _progress;
         private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "caption", pickingMode = PickingMode.Ignore };
         private TsBadge _tag;
         private TsIconButton _control;
@@ -56,6 +57,37 @@ namespace TileStories.Services
 
         // Flush (AT-172): the frame fills its own box, square-cornered (a page's picture placed by its client: md-09, md-12, md-23)
         [UxmlAttribute] public bool Flush { get => ClassListContains(Block + "--flush"); set => EnableInClassList(Block + "--flush", value); }
+
+        // Bleed (V12d, AT-255): the picture at the head of its panel -- its top corners the panel's (--ts-radius-l), its foot square (the
+        // picture runs on under the frame's lower edge), the frame's own corners none
+        [UxmlAttribute]
+        public bool Bleed
+        {
+            get => ClassListContains(Block + "--bleed");
+            set
+            {
+                EnableInClassList(Block + "--bleed", value);
+                _picture.RadiusToken = value ? "--ts-radius-l" : "--ts-radius-m";
+                _picture.Motif = _shape == "arch" ? "arch" : "soft";
+            }
+        }
+
+        // The played share on the picture's foot (V12d, AT-255: a thin line over the picture, 0-1; NaN none)
+        public float Progress
+        {
+            get => _progress != null && _progress.parent != null ? _progress.Value : float.NaN;
+            set
+            {
+                if (float.IsNaN(value)) { _progress?.RemoveFromHierarchy(); return; }
+                if (_progress == null)
+                {
+                    _progress = new TsProgress("bar", value) { name = "progress" };
+                    _progress.AddToClassList(Block + "__progress");
+                }
+                if (_progress.parent == null) _frame.Add(_progress);
+                _progress.Value = value;
+            }
+        }
 
         // Its fill (AT-172; MD-42): the picture again, blurred and cropped to cover, for the client to lay behind the frame where the
         // picture does not reach (a picture flatter than 2:1 or taller than its stage); made on first use

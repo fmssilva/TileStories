@@ -1,72 +1,79 @@
 {
-  "item": {
-    "all": [
-      "!head band: TsPanelBar's glass band has square corners; the mock's head is a 30 pt pill bar -- open",
-      "!head: the kit's Where disc is the gold On-the-wall glyph (TsTopBar, AT-120); the mock's is a plain map disc -- Q-V12-1",
-      "!picture: inset in a frame, no progress line; the mock's runs to the panel's edges with its line (TsMediaFrame) -- open",
-      "!row 1 transport: the 10 s keys carry their '10'; the mock's are plain turn arrows (TsTransport.Key) -- open",
-      "!text panel: no grabber; title one type step larger than the mock's -- open",
-      "!item bar: Azu's avatar and '1 of 12' are the demo's data (avatar picture not set) -- demo, open"
-    ]
-  },
-  "alerts": {
-    "all": [
-      "!notice: no close X glyph, the actions sit beside the words (the mock: under them, link left, button right), no light line under the plate (--ts-notice-light-* tokens are in, TsNotice has no part for it yet) -- open",
-      "!search row: the Find overlay adds a mic disc and a filter disc; the V12d mock shows the filter as a bare glyph and no mic (the V11 mock has both) -- Q-V12-2"
-    ]
-  },
-  "controls": {
-    "all": [
-      "!head band: TsPanelBar's glass band has square corners; the mock's head is a 30 pt pill bar -- open",
-      "!AR status row: the demo's list row, not the mock's disc + badge + eyebrow + close (A2/A13 parts) -- open",
-      "!segmented: the unchosen words bold (TsSegmented sets bold on every segment); the mock's unchosen are regular -- open"
-    ]
-  },
-  "cards": {
-    "all": [
-      "!steps pill: the mock's dots + '1 of 4' pill; Unity shows the words only -- open",
-      "!Guide me: Azu's avatar in the mock, the spark glyph in Unity -- demo, open"
-    ]
-  },
-  "downloads": {
-    "all": [
-      "!head: the mock's download glyph + 19 pt title; Unity's title one step larger, no glyph -- open"
-    ]
-  },
-  "cardbar": {
-    "all": [
-      "!Guide item: the mock's Azu avatar disc; Unity's spark disc (the card bar's Guide face) -- open"
-    ]
-  },
-  "subrow": {
-    "all": [
-      "!the sub-row: the mock's keys and period line sit in one raised panel with a ruled head; Unity's keys float over the wall above a separate period panel (SubRowView) -- open"
-    ]
-  },
-  "ontap": {
-    "all": [
-      "!the tapped place's balloon: the mock's big place balloon (its words inside, the thumbnail, the pin under it); Unity's FullBalloonView is the kind balloon with a tape -- open",
-      "!the four kinds' balloons and tapes: placed and tied, sizes and tape tilt not yet the mock's -- open"
-    ]
-  },
-  "parts": {
-    "all": [
-      "!only the balloon of the 7 parts is composed (edge indicator, animated icon, open row, demo arc, show frame, Mini to come) -- open"
-    ]
-  },
-  "media1": {
-    "all": [
-      "!not yet compared part by part in this cycle -- open"
-    ]
-  },
-  "media2": {
-    "all": [
-      "!not yet compared part by part in this cycle -- open"
-    ]
-  },
-  "homebar": {
-    "all": [
-      "main bar labels bold, Explore the three-line menu, Guide disc the glass disc face (morning list U5, 6, 9)"
-    ]
-  }
+ "item": {
+  "all": [
+   "head: the floating glass pill (TsPanelBar Floating, 370x60 r30, discs 44 at 8 in) -- ok",
+   "head: Where = the plain map disc, no glow -- Q-V12-1 (Architect) ok",
+   "picture: at the panel's head, top corners the panel's, its played line 12 in / 8 up (TsMediaFrame Bleed, Progress) -- ok",
+   "row 1: the 62 pt well, keys 52 / main 56, plain turn arrows, clock centred (TsCommandRows Floors, UiIcons back10/fwd10) -- ok",
+   "row 2: rule 20 under the well, slots 50 / lit 54 spread 24 in -- ok",
+   "!text panel title and head title one type step larger than the mock (title 24 vs 22, heading 20 vs 19: the head title cuts with an ellipsis) -- Q-V12-4",
+   "!item bar: 90 pt tall vs the mock's 76, the count body 16 regular vs 14 bold, Azu's face is the demo's picture (the app dresses it) -- Q-V12-13",
+   "panels' corners r20 (--ts-radius-l) vs the mock's 24: AT-241 size, unchanged -- AT-241"
+  ]
+ },
+ "alerts": {
+  "all": [
+   "notice: the V12d plate (r18, notice relief), 34 pt status disc, close mark, actions under the words (link left, buttons right) or beside them, 36 pt buttons, the status light line on the lower edge with its glow (TsNotice Closed, Below; --ts-notice-*) -- ok",
+   "!the light line: a solid status colour with its 10/2 glow; the mock's line is a gradient with a white core and a 26 pt pool under it -- Q-V12-11",
+   "!search row: the Find overlay keeps the mic and filter discs (V11) -- Q-V12-2 (Architect)",
+   "offline glyph in the app's NetworkNoticeView -- Q-V12-3 (Architect): U-CL PROPAGATE"
+  ]
+ },
+ "controls": {
+  "all": [
+   "head: the floating glass pill -- ok",
+   "segmented: chosen words bold, the others regular (TsSegmented.Choose) -- ok",
+   "!AR status row: the demo's list row, not the mock's disc + badge + eyebrow + close -- Q-V12-7",
+   "!rows 3-8 pt off the mock (segmented 4 up, Sound row 7 down, nested panel foot), the slider's floor tapers at its right end -- Q-V12-14"
+  ]
+ },
+ "cards": {
+  "all": [
+   "chosen card: the accent ring alone on all four sides (Premium: no volume/glint over it) -- ok",
+   "!steps pill: TsDots round + pill + count, 138x49 vs the mock's 110x32 chip -- Q-V12-12",
+   "!Guide me: Azu's face in the mock, the spark disc in the kit demo (the app's face) -- Q-V12-5"
+  ]
+ },
+ "downloads": {
+  "all": [
+   "head: the download glyph + the head's title step (heading 20, display face) -- ok (19 vs 20: Q-V12-4)"
+  ]
+ },
+ "cardbar": {
+  "all": [
+   "!Guide item: the mock's Azu disc; the kit's spark disc (NavBarView dresses the app's face) -- Q-V12-5"
+  ]
+ },
+ "subrow": {
+  "all": [
+   "the sub-row on its own is the raised panel (SubRowView --panel): 38 pt kinds 24 down, chevron in the corner, the period well 12 in -- ok",
+   "!kinds sit 2-15 pt right of the mock (Unity's labels wider), the kinds' glyphs (compare/3D/360) not the mock's, the ruled head is the panel's top edge (the mock's runs 10 pt inside), the period dots spread edge to edge (the mock's sit inside the line) -- Q-V12-6"
+  ]
+ },
+ "ontap": {
+  "all": [
+   "!the tapped place's big balloon (words inside, thumbnail, pin) not built: FullBalloonView is the kind balloon with a tape -- Q-V12-8"
+  ]
+ },
+ "parts": {
+  "all": [
+   "!only the balloon of the 7 parts is composed (edge indicator, animated icon, open row, demo arc, show frame, Mini to come) -- Q-V12-9"
+  ]
+ },
+ "media1": {
+  "all": [
+   "!not compared part by part this cycle (the head is the floating pill now) -- Q-V12-10"
+  ]
+ },
+ "media2": {
+  "all": [
+   "!not compared part by part this cycle -- Q-V12-10"
+  ]
+ },
+ "homebar": {
+  "all": [
+   "main bar labels bold, Explore the three-line menu, Guide disc the glass disc face (morning list U5, 6, 9) -- ok",
+   "!Playful light main bar top edge 2.9:1 at the cradle (mock 9.2) -- U4"
+  ]
+ }
 }

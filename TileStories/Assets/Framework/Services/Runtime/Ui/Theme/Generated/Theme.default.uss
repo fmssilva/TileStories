@@ -115,6 +115,8 @@
     --ts-notice-light-warn: rgb(240, 137, 74);
     /* AT-255 (U-CL V12): the V12d final mock */
     --ts-notice-light-ok: rgb(95, 203, 126);
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-media-progress-track: rgba(255, 255, 255, 0.45);
     --ts-line-width: 1px;
     /* Type */
     --ts-size-body: 16px;
@@ -594,6 +596,96 @@
     --ts-track-floor-height: 10px;
     /* AT-255 (U-CL V12): the V12d final mock */
     --ts-choice-disc: 40px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-radius: 18px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-pad-y: 9px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-pad-x: 12px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-below-pad-y: 11px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-below-pad-x: 14px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-disc: 34px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-gap: 12px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-acts-gap: 10px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-acts-inset: 46px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-acts-between: 8px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-close: 30px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-close-glyph: 16px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-button: 36px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-light-offset: -1px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-head-bar-radius: 30px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-head-bar-inset-x: 8px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-head-bar-inset-y: 6px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-media-bleed-under: -30px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-media-progress-inset: 12px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-media-progress-foot: 8px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d head pill and item picture */
+    --ts-media-progress-height: 4px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-item-height: 62px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-item-pad: 5px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-key: 52px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-key-main: 56px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-key-glyph: 21px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-key-main-glyph: 23px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-key-gap: 14px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-rule-above: 20px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-all-pad: 24px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-all-height: 96px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-slot: 50px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-slot-cta: 54px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d item command floors */
+    --ts-commands-slot-glyph: 22px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-inset: 12px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-subs-in: 3px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-disc: 38px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-gap: 22px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-kind-top: 13px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-close-in: 9px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-well-gap: 7px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-well-foot: 6px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-close-top: -11px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d sub-row panel */
+    --ts-subrow-v12-well-pad: 2px;
+    /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
+    --ts-notice-button-pad: 12px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1511,6 +1603,7 @@
     --ts-notice-light-info: rgb(127, 166, 238);
     --ts-notice-light-warn: rgb(240, 137, 74);
     --ts-notice-light-ok: rgb(95, 203, 126);
+    --ts-media-progress-track: rgba(255, 255, 255, 0.45);
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
@@ -1797,6 +1890,51 @@
     --ts-seg-height: 44px;
     --ts-track-floor-height: 10px;
     --ts-choice-disc: 40px;
+    --ts-notice-radius: 18px;
+    --ts-notice-pad-y: 9px;
+    --ts-notice-pad-x: 12px;
+    --ts-notice-below-pad-y: 11px;
+    --ts-notice-below-pad-x: 14px;
+    --ts-notice-disc: 34px;
+    --ts-notice-gap: 12px;
+    --ts-notice-acts-gap: 10px;
+    --ts-notice-acts-inset: 46px;
+    --ts-notice-acts-between: 8px;
+    --ts-notice-close: 30px;
+    --ts-notice-close-glyph: 16px;
+    --ts-notice-button: 36px;
+    --ts-notice-light-offset: -1px;
+    --ts-head-bar-radius: 30px;
+    --ts-head-bar-inset-x: 8px;
+    --ts-head-bar-inset-y: 6px;
+    --ts-media-bleed-under: -30px;
+    --ts-media-progress-inset: 12px;
+    --ts-media-progress-foot: 8px;
+    --ts-media-progress-height: 4px;
+    --ts-commands-item-height: 62px;
+    --ts-commands-item-pad: 5px;
+    --ts-commands-key: 52px;
+    --ts-commands-key-main: 56px;
+    --ts-commands-key-glyph: 21px;
+    --ts-commands-key-main-glyph: 23px;
+    --ts-commands-key-gap: 14px;
+    --ts-commands-rule-above: 20px;
+    --ts-commands-all-pad: 24px;
+    --ts-commands-all-height: 96px;
+    --ts-commands-slot: 50px;
+    --ts-commands-slot-cta: 54px;
+    --ts-commands-slot-glyph: 22px;
+    --ts-subrow-v12-inset: 12px;
+    --ts-subrow-v12-subs-in: 3px;
+    --ts-subrow-v12-disc: 38px;
+    --ts-subrow-v12-gap: 22px;
+    --ts-subrow-v12-kind-top: 13px;
+    --ts-subrow-v12-close-in: 9px;
+    --ts-subrow-v12-well-gap: 7px;
+    --ts-subrow-v12-well-foot: 6px;
+    --ts-subrow-v12-close-top: -11px;
+    --ts-subrow-v12-well-pad: 2px;
+    --ts-notice-button-pad: 12px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -2450,6 +2588,8 @@
     --ts-system-bg: rgb(31, 29, 26);
     --ts-period-rule: rgba(20, 17, 13, 0.2);
     --ts-track-face: rgba(20, 17, 13, 0.055);
+    --ts-notice-main-face: var(--ts-system-ink);
+    --ts-notice-main-ink: var(--ts-system-bg);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2535,6 +2675,8 @@
     --ts-stack-well-face: rgba(0, 0, 0, 0.55);
     --ts-period-rule: rgba(255, 255, 255, 0.18);
     --ts-track-face: rgba(0, 0, 0, 0.3);
+    --ts-notice-main-face: rgb(31, 29, 26);
+    --ts-notice-main-ink: var(--ts-system-bg);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2716,6 +2858,8 @@
     --ts-balloon-tape-ink: rgb(20, 17, 13);
     --ts-period-rule: rgba(27, 20, 70, 0.25);
     --ts-track-face: rgba(20, 17, 13, 0.055);
+    --ts-notice-main-face: var(--ts-system-ink);
+    --ts-notice-main-ink: var(--ts-system-bg);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -2880,6 +3024,8 @@
     --ts-balloon-tape-ink: rgb(255, 248, 236);
     --ts-period-rule: rgba(214, 226, 255, 0.32);
     --ts-track-face: rgba(4, 8, 34, 0.4);
+    --ts-notice-main-face: var(--ts-system-ink);
+    --ts-notice-main-ink: var(--ts-system-bg);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;

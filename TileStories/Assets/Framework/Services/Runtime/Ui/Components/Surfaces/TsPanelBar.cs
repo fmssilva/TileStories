@@ -14,9 +14,11 @@ namespace TileStories.Services
     {
         public const string Block = "ts-panelbar";
         public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media", Page = "page", Auto = "auto";
+        // - V12d (AT-255): the head as a floating glass pill (its own relief, inset round its row), apart from the page-wide band
+        public const string Floating = "floating";
         public const string Top = "top", Bottom = "bottom";
         public const string SlotClass = TsIconButton.Block + "--in-" + TsIconButton.InHead;
-        public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto };
+        public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto, Floating };
         private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
         public static readonly string[] Sides = { Top, Bottom };
         private static readonly CustomStyleProperty<Color> FadeColour = new("--ts-panelbar-fade");
@@ -45,6 +47,7 @@ namespace TileStories.Services
         private TsPanelBar(string surface, string side)
         {
             AddToClassList(Block);
+            TsParts.Volume(this);
             Add(TsParts.Frame());
             _fade.AddToClassList(Block + "__fade");
             _fade.AddManipulator(_painter);

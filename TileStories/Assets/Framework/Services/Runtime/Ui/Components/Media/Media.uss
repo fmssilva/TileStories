@@ -258,3 +258,12 @@
 .ts-media-grid__column > .ts-media-grid__tile--next { margin-top: var(--ts-space-2); }
 .ts-media-grid__hole { flex-grow: 1; flex-basis: 0; }
 .ts-media-grid--big-span > .ts-media-grid__row > .ts-media-tile--big { flex-grow: 2; flex-basis: var(--ts-space-2); }
+
+/* V12d (AT-255): Bleed -- the picture at the head of its panel, the frame's corners none, the picture on under the frame's foot (its
+   lower corners out of sight); the played line over the picture's foot (its track the on-picture wash, its fill the accent) */
+.ts-media--bleed > .ts-media__frame { background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-media--bleed > .ts-media__frame > .ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: var(--ts-media-bleed-under); }
+.ts-media__progress { position: absolute; left: var(--ts-media-progress-inset); right: var(--ts-media-progress-inset); bottom: var(--ts-media-progress-foot); width: auto; }
+.ts-media__progress > .ts-progress__track { height: var(--ts-media-progress-height); background-color: var(--ts-media-progress-track); border-top-left-radius: var(--ts-media-progress-height); border-top-right-radius: var(--ts-media-progress-height); border-bottom-left-radius: var(--ts-media-progress-height); border-bottom-right-radius: var(--ts-media-progress-height); }
+.ts-media--bleed > .ts-media__frame, .ts-style-balloons .ts-media--bleed > .ts-media__frame { overflow: hidden; }
+.ts-style-balloons .ts-media--bleed > .ts-media__frame > .ts-frame { --hand: "none"; }

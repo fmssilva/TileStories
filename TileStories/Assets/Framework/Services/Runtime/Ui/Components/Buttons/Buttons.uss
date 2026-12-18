@@ -347,6 +347,15 @@
 
 /* Tone: system = a system notice's text action in the plate's ink; danger = a destructive tool's glyph */
 .ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
+/* V12d (AT-255): a system notice's main button the plate's inverse, its outline the plate's quiet ink */
+.ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); border-color: var(--ts-notice-main-face); }
+.ts-btn--tone-system.ts-btn--main > .ts-btn__words { color: var(--ts-notice-main-ink); }
+.ts-btn--tone-system.ts-btn--outline { border-color: var(--ts-system-ink-2); background-color: var(--ts-clear); }
+.ts-btn--tone-system.ts-btn--outline > .ts-btn__words { color: var(--ts-system-ink); }
+.ts-style-balloons .ts-btn--tone-system.ts-btn--main > .ts-frame { --hand-face: var(--ts-notice-main-face); }
+.ts-style-balloons .ts-btn--tone-system.ts-btn--main > .ts-btn__words { color: var(--ts-notice-main-ink); }
+.ts-style-balloons .ts-btn--tone-system.ts-btn--outline > .ts-frame { --hand-ink: var(--ts-system-ink-2); }
+.ts-style-balloons .ts-btn--tone-system.ts-btn--outline > .ts-btn__words { color: var(--ts-system-ink); }
 .ts-ibtn--tone-danger > .ts-ibtn__disc > .ts-icon { color: var(--ts-danger); }
 
 /* in a field (TsField's tools): Playful's ring-only hand circle in the main line, at rest too (AT-257, V11 «v disc» defined all round); on = the bold line;
