@@ -1,7 +1,0 @@
-# U-CL-KIT-U1 progress
-- 23:53 · fix pass done: comments 0 stray; n2 light .88 (L .975, pair n2:n1 light 1.23/1.20 - n1 sets the ceiling); Panel glass + Demo screen on 1.2.2; faced RTs freed next frame. EditMode 273/274 (1 measurement skip), PlayMode 2/2, round_check 10 done 0 open · next: Architect commit · sheet TestEvidence/rounds/U-CL-KIT-U1/normal.jpg
-- 00:40 · build done: 270/270 EditMode set + 2/2 PlayMode green; round_check 8 ok, 3 open (2 proof names, legacy comments); contrast 7 low (sun wall + n2:n1 light), mockup low in the same places · next: Architect · sheet TestEvidence/rounds/U-CL-KIT-U1/normal.jpg
-- 00:05 · Architect points 1-3 fixed (chosen tone, inverse plate, CTA lights under frost; wall-ground compensation); point 4 = group colour, U3 question · next: guards, node 1.2.2, final prints · sheet TileStories/TestEvidence/rounds/U-CL-KIT-U1/normal.jpg
-- 23:08 · first mockup|Unity sheets in 4 looks x 3 walls (run 3); 26 contrast pairs low in light looks (linear blend), fix = volume-painted faces, rerun now · next: contrast 0 low, guards, Editor 1.2.2 · sheet TileStories/TestEvidence/rounds/U-CL-KIT-U1/normal.jpg
-- 22:51 · go received; build started (step 1 SurfaceRule, step 2 theme import) · next: first 4-look sheet · sheet: none yet
-- 22:46 · plan sheet done (D1-D4, S1-S8/R1-R3, ID checklist) · next: wait for the go · sheet proj_guides/_6.15_Foundation_Review/plans/U-CL-KIT-U1/plan.md
