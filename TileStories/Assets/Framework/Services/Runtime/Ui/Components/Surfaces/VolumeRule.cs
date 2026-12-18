@@ -127,13 +127,14 @@ namespace TileStories.Services
                 Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
                 return;
             }
-            int rings = Mathf.Clamp(Mathf.RoundToInt(s.Blur / 2f), 4, 12);
+            // - G-A: rings about 1.5 pt apart and rows of 1 pt, so a disc's soft glow shows no steps at 2x (was 2 pt rows, up to 12 rings)
+            int rings = Mathf.Clamp(Mathf.RoundToInt(s.Blur / 1.5f), 4, 14);
             for (int i = 0; i < rings; i++)
             {
                 float e = s.Spread + s.Blur / 2f - (i + 0.5f) * s.Blur / rings;
                 var shape = face.Grow(e, s.X, s.Y);
                 var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a / rings);
-                Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, 2f, s.Graded ? y => Ring(At(s, face, y), rings) : null);
+                Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, Step, s.Graded ? y => Ring(At(s, face, y), rings) : null);
             }
         }
 

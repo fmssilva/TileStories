@@ -72,6 +72,9 @@ namespace TileStories.Services
         [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; } }
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
+        // The icon sits in its own small disc at the pill's start (the V11 chat's «Show me on the wall», G-A)
+        [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set => EnableInClassList(Block + "--icon-disc", value); }
+
         // The icon before the words (a UiIcons key), "" for none
         [UxmlAttribute]
         public string Icon

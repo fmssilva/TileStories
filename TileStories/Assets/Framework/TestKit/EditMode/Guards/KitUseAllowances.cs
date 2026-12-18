@@ -180,6 +180,8 @@ namespace TileStories.Editor.Tests
             {
                 ["Bands"] = "shape: the soft glow's raster steps",
                 ["n"] = "shape: the ring's tessellation steps",
+                ["LiveBands"] = "shape: the Live glow's raster steps (G-A: fine enough to show no ring seams)",
+                ["RayFrom"] = "shape: the V11 mock's three CTA rays (its 22 pt box at the disc's top right, M4 18 L8 8 / M11 19 L17 11 / M3 11 L4 3)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = new()
             {

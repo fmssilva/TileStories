@@ -68,7 +68,7 @@ namespace TileStories.Services
             ["pin"] = "<path d=\"M12 21s-6.5-6.4-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.6\"/>",
             ["star"] = "<path d=\"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z\"/>",
             ["chat"] = "<path d=\"M4 5h16v10H9l-5 4z\"/>",
-            ["ar"] = "<path d=\"M2 6V2h4M18 2h4v4M22 18v4h-4M6 22H2v-4\"/><path d=\"M12 5.2l6 3.45v6.9L12 19l-6-3.45v-6.9z\"/><path d=\"M6 8.65L12 12.1l6-3.45M12 12.1V19\"/>",
+            ["ar"] = "<path d=\"M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3\"/><path d=\"M12 7l5 3v5l-5 3-5-3v-5z\"/>",  // the V11 mock's viewfinder (G-A 22; kept on re-export)
             ["model3d"] = "<path d=\"M12 6l5.7 3.3v6.6L12 19.2l-5.7-3.3V9.3z\"/><path d=\"M6.3 9.3l5.7 3.3 5.7-3.3M12 12.6v6.6\"/><path d=\"M12 6V1.8M10.2 3.6L12 1.8l1.8 1.8M6.3 15.9l-4.1 2.4M4.45 18.7l-2.25-.4.78-2.15M17.7 15.9l4.1 2.4M19.55 18.7l2.25-.4-.78-2.15\"/>",
             ["home"] = "<path d=\"M4 11l8-7 8 7v9H4z\"/><path d=\"M10 20v-5h4v5\"/>",
             ["clock"] = "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
@@ -85,6 +85,8 @@ namespace TileStories.Services
             ["ticket"] = "<path d=\"M3.5 8.5V6h17v2.5a2.5 2.5 0 0 0 0 5V16h-17v-2.5a2.5 2.5 0 0 0 0-5z\"/><path d=\"M14 6v10\" stroke-dasharray=\"2 2\"/>",
             ["access"] = "<circle cx=\"12\" cy=\"4.5\" r=\"1.8\"/><path d=\"M5 8.5l7 1.5 7-1.5M12 10v4l-3 7M12 14l3 7\"/>",
             ["landmark"] = "<path d=\"M3 21h18M5 18h14M6 18V10M10 18V10M14 18V10M18 18V10M4 10h16L12 4z\"/>",
+            // the V11 mock's single 4-point star, filled (the CTA glyph and the comet head, G-A 7/24; kept on re-export)
+            ["spark"] = "<path d=\"M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z\"/>",
             ["sparkle"] = "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>",
             ["heart"] = "<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/>",
             ["flag"] = "<path d=\"M5 21V4M5 4h12l-2 4 2 4H5\"/>",
@@ -152,7 +154,7 @@ namespace TileStories.Services
 
         // The drawings filled, never stroked: Trash (the recorder's delete) and Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
         // of the Lab's set, keep it when re-exporting)
-        private static readonly HashSet<string> Solid = new HashSet<string> { "send", "trash", "quote" };
+        private static readonly HashSet<string> Solid = new HashSet<string> { "send", "trash", "quote", "spark" };
 
         public static bool IsSolid(string key) => key != null && Solid.Contains(key);
 

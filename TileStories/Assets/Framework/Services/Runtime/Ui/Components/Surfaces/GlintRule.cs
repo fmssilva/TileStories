@@ -64,7 +64,7 @@ namespace TileStories.Services
                 Corner(shape, new Vector2(w - (r * 0.29f - 4f) - 6f, r * 0.29f - 6f + 6f), spec, spec.Points, 0f);
                 if (h > 200f) Streak(shape, new Vector2(w - (r + 30f) - 20f, spec.LowOnTop ? 0f : h), 40f, spec, 0.55f);
             }
-            if (spec.Stroke.a > 0f && form != GlintForm.Button && w >= (form == GlintForm.Disc ? 44f : 38f))
+            if (spec.Stroke.a > 0f && form != GlintForm.Button && w >= 44f)
             {
                 bool disc = form == GlintForm.Disc;
                 shape.Strokes.Add(new GlintStroke

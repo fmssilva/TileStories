@@ -3651,6 +3651,13 @@
       "lab": []
     },
     {
+      "key": "ask_settings",
+      "owner": "s7ask",
+      "where": "The name of the gear disc in the guide's chat head, beside Down (its tooltip and accessible name; V11 chat, G-A).",
+      "cells": [{"key": "en", "value": "Guide settings"}, {"key": "pt", "value": "Definições do guia"}],
+      "lab": []
+    },
+    {
       "key": "ask_cta_line",
       "owner": "n:guideon",
       "where": "The guide panel's head line: a tap and the guide shows the place ({place}) (DC-40, DC-67).",

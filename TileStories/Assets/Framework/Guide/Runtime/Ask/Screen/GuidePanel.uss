@@ -46,3 +46,11 @@
 .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }
 .ts-bubble.ask-offer .ts-bubble__who { color: var(--ts-ink); }
 .ts-bubble.ask-offer .ts-bubble__acts { flex-direction: column; align-items: flex-start; }
+
+/* The chat's grab handle (V11 mock, G-A): centred at the panel's top edge, over the head; the head clears it */
+.guide-panel__grab { position: absolute; top: 0; left: 50%; translate: -50% 0; }
+.guide-panel--grab > .guide-panel__head { margin-top: var(--ts-space-2); }
+/* The card's panel: the V11 mock's 16 pt inset all round (the size-l panel's 12 is the floating chat's) */
+.guide-panel.guide-panel--card { padding: var(--ts-space-4); }
+/* The card's head (V11 card): the Azu disc at the head's top, the words beside it; «Try asking» 8 pt under the head */
+.guide-panel--card > .guide-panel__head { align-items: flex-start; margin-bottom: var(--ts-space-2); }

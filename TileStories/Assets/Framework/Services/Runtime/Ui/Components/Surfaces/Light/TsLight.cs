@@ -210,6 +210,14 @@ namespace TileStories.Services
             {
                 layer.Material.SetVector(SweepId, Linear(element, layer.Token));
                 layer.Material.SetFloat(ArcId, Arc(element));
+                // - the Live comet: its layer stands --ts-live-comet-reach outside the surface, the shader's Arc carries that reach
+                //   (RimSweep: the comet reads no arc), so the head's glow fades out past the edge instead of stopping at it (G-A)
+                if (element.ClassListContains(RimClass))
+                {
+                    float reach = Reach(element);
+                    layer.Material.SetFloat(ArcId, reach);
+                    element.style.left = element.style.top = element.style.right = element.style.bottom = -reach;
+                }
                 // - a mode switch changes the band too (wider on light metal), and a move into a slot of the same size raises no
                 //   geometry change: the band is set here, from the theme, every time the sweep is painted
                 Resize(layer);
@@ -228,11 +236,12 @@ namespace TileStories.Services
         // The Live lights' three colours per mode (DC-152; V9 A / V11: gold, a touch of blue, warm), the ground's «lights» form (LiveGroundRule)
         public const string LiveLight1 = "--ts-live-light-1", LiveLight2 = "--ts-live-light-2", LiveLight3 = "--ts-live-light-3";
         // The comet: the wall's gold, its head as wide as the look says (Premium 2, Playful 3)
-        public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width";
+        public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width", CometReachToken = "--ts-live-comet-reach";
         public const string LiveClass = "ts-live", LightsClass = "ts-live__lights", RimClass = "ts-live__rim", StarClass = "ts-live__star";
         // The comet is born at the Avatar button, top left of every guide panel (DC4 strip), as a share of the turn from the top
         public static float BirthShare => KitTheme.Number("--ts-light-birth-share");
         private static float StarSize => KitTheme.Number("--ts-light-star");
+        public const string StarInkToken = "--ts-live-star";
 
         // Saving (Calm or a Low phone, DC-154) and Reduce Motion as the app holds them now; a test may pin them
         public static Func<bool> Reduced { get; set; } = ReducedNow;
@@ -287,7 +296,8 @@ namespace TileStories.Services
             live.Lights = new TsLiveGround { name = "live-ground" };
             live.Lights.AddToClassList(LightsClass);
             live.Rim = LayerElement(RimClass);
-            live.Star = new TsIcon("sparkles") { name = "live-star", pickingMode = PickingMode.Ignore };
+            // - the V11 mock's comet head: one filled gold 4-point star (G-A 7)
+            live.Star = new TsIcon("spark") { name = "live-star", pickingMode = PickingMode.Ignore, Filled = true, Ink = StarInkToken };
             live.Star.AddToClassList(StarClass);
             live.Star.style.position = Position.Absolute;
             live.Star.style.width = live.Star.style.height = StarSize;
@@ -454,6 +464,10 @@ namespace TileStories.Services
             theme.Missing(CometWidthToken);
             return 0f;
         }
+
+        // How far the comet's glow reaches past the surface's edge (0 when the theme holds none)
+        private static float Reach(VisualElement e) =>
+            ThemeController.TryResolverFor(e, out var theme) && theme.TryPixels(CometReachToken, out float r) ? Mathf.Max(0f, r) : 0f;
 
         private static float Wrap(float share) => share - Mathf.Floor(share);
 

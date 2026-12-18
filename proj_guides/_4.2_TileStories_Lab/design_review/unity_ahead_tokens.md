@@ -120,3 +120,21 @@ Tokens a Unity round decided before the Lab. Source: `ThemeTableImport.UnityAhea
 | `--ts-live-comet-width` | AT-247 the comet 3 px in every look | base light, dark `3px` |
 | `--ts-talk-guide` | AT-247 the guide's flat message face (TsBubble Flat) | light `rgba(238,231,218,.94)`; dark `rgba(46,44,41,.92)`; Playful dark `rgba(34,46,104,.96)` |
 | `--ts-live-seen` (number) | AT-247 the seen-alpha curve for the Live ground (TsLiveGround: 1-(1-a)^k on a light face, a^k on a dark one; matches the mock's sRGB blend in Unity's linear blend) | light `1.52`; base dark and Premium dark `1.86`; Playful dark `1.2` |
+| `--ts-chip-height` / `--ts-chip-pad-x` / `--ts-size-chip` | NIGHT-18DEC G-A (AT-245/247): the V11 mock's chips, 36 tall, 14 sides, 14 type | card `36px` / `14px`; shared and Playful `14px` |
+| `--ts-size-lead` / `--ts-size-button` / `--ts-size-field` | G-A: the Guide line (15.5 bold), the button label and the field text of the V11 mock | shared `15.5px` / `16px` / `16px` (text-step knob) |
+| `--ts-link-line` | G-A: the Guide line's thin gold underline | shared `rgba(242,181,68,.6)` |
+| `--ts-light-star` / `--ts-live-star` | G-A: the comet head = the mock's filled 4-point gold star, 24 | shared `24px`; light `#E3A12F`, dark `#FFE7AE` |
+| `--ts-halo-spark-width` / `--ts-halo-spark-edge-alpha` | G-A: the mock's 3 small CTA rays, 2.6 wide, no edge stroke | shared `2.6px` / `0` |
+| `--ts-avatar-m` | G-A: the chat head's avatar 54 | shared `54px` |
+| `--ts-button-pad` | G-A: the CTA's sides 22 | shared `22px` |
+| `--ts-dot-ok` / `--ts-dot-ring` | G-A: the AR status dot `#2E9E4F` with a white ring | shared `#2E9E4F` / `#FFFFFF` |
+| `--ts-icon-stroke-scale` (Playful light) / `--ts-glint-stroke` (Playful light) / `--ts-cta-line` (Playful dark) | G-A: outline icons, the corner arc on panels, the mock's hand ink | Playful light `.6`; `rgba(255,255,255,.9)`; `rgba(255,248,236,.88)` |
+| `--ts-chip-disc` / `--ts-chip-disc-pad` / `--ts-chip-disc-inset` / `--ts-chip-disc-face` | G-A: a chip's icon in its own disc (the V11 chat's «Show me on the wall»: 28 disc, icon 16, 6 start) | card `28px` / `6px` / `6px`; shared `rgba(127,127,127,.14)` |
+| `--ts-cta-star` / `--ts-guide-star` | G-A: the gold 4-point star on «Start the tour» and on the card bar's Guide disc | `--ts-cta-star` light `#9E772F`, dark `#F2B544`; `--ts-guide-star` Premium light `#B27C16`, else `#F2B544` |
+| `--ts-avatar-l` | G-A: the Guide card's and the CTA's Azu disc 58 (V11 mock) | shared `58px` |
+| `--ts-outline` (Playful dark) | G-A: Playful dark's hand line in the V11 mock's ink | `rgba(255,248,236,.88)` |
+| `--ts-nested-drop` (Premium light) | G-A: the V11 mock's soft drop under nested parts (its generic `--drop`), no hard lower lip | `0 0 0 .75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)` |
+| `--ts-glass-bar` (Playful) | G-A: the V11 mock's bar face (fBar, c3) for the search bar | Playful light `rgba(251,250,247,.88)` |
+| `--ts-chip-radius` | G-A: the V11 chip a pill at its 36 pt (radius 18) | card `18px` |
+| `--ts-live-comet-reach` | G-A: the comet's glow reaches past the Live surface's edge (V11 `.cometG`: inset -7, blur 5) | shared `10px` |
+| `--ts-button-glass` (dark looks) | G-A: the lit CTA face at the V11 mock's mean on its face (Unity's linear blend lets more ground through) | Premium dark `rgba(26,27,30,.96)`; Playful dark `rgba(17,26,72,.95)` |

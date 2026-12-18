@@ -10,7 +10,7 @@
     height: var(--ts-chip-height);
     min-width: var(--ts-touch-target);
     margin: 0;
-    padding: 0 var(--ts-space-3);
+    padding: 0 var(--ts-chip-pad-x);
     border-width: var(--ts-line-width);
     border-color: var(--ts-control-edge);
     border-top-left-radius: var(--ts-chip-radius);
@@ -24,6 +24,13 @@
 .ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
 .ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
 .ts-chip__check { display: none; }
+/* the icon in its disc (V11 chat «Show me on the wall», G-A): a 28 pt grey disc at the pill's start, the icon 16 inside */
+.ts-chip--icon-disc { padding-left: var(--ts-chip-disc-inset); }
+.ts-chip.ts-chip--icon-disc > .ts-icon {
+    width: var(--ts-chip-disc); height: var(--ts-chip-disc); padding: var(--ts-chip-disc-pad);
+    border-top-left-radius: var(--ts-chip-disc); border-top-right-radius: var(--ts-chip-disc); border-bottom-left-radius: var(--ts-chip-disc); border-bottom-right-radius: var(--ts-chip-disc);
+    background-color: var(--ts-chip-disc-face);
+}
 .ts-chip__dot { margin-right: var(--ts-space-2); }
 .ts-chip__value { color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
 
@@ -54,6 +61,8 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-chip > .ts-ring { display: none; }
+/* an unchosen filter chip keeps its edge at 3:1 or more against any ground (G-A, WCAG 1.4.11; AT-258 (3) holds the suggestion's .60 line only) */
+.ts-style-balloons .ts-chip--filter > .ts-frame { --hand-ink: var(--ts-outline); }
 /* its relief all round (AT-257, V11 «v nested chip»: the rim, the lower lip and the drop): the nested volume over the hand face */
 .ts-style-balloons .ts-chip > .ts-volume { display: flex; --vol: "nested"; }
 .ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-weight: "normal"; }
@@ -69,7 +78,7 @@
 /* On a Live surface (the guide's panels) a suggestion wears the nested face and relief, its words in ink (V11 «v nested», AT-247) */
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion { background-color: var(--ts-glass-nested); }
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-volume { --vol: "nested"; }
-.ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-chip__words { color: var(--ts-ink); }
+.ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-chip__words, .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-icon { color: var(--ts-ink); }
 .ts-style-balloons .ts-chip--over-media > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); --hand-lip: "0"; }
 .ts-style-balloons .ts-chip--over-media > .ts-chip__words, .ts-style-balloons .ts-chip--over-media > .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-style-balloons .ts-chip--over-media:active, .ts-style-balloons .ts-chip--over-media.ts--pressed { translate: 0 0; }

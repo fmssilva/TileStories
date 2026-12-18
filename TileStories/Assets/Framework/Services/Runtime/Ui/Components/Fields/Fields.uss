@@ -34,7 +34,7 @@
     border-width: 0;
     background-color: var(--ts-clear);
     color: var(--ts-ink);
-    font-size: var(--ts-size-body);
+    font-size: var(--ts-size-field);
     -unity-text-align: middle-left;
 }
 .ts-field__input .unity-text-element--placeholder, .ts-field__input .unity-base-text-field__input--placeholder { color: var(--ts-ink-2); }
@@ -86,7 +86,8 @@
 .ts-motion-reduced .ts-field--button:active, .ts-motion-reduced .ts-field--button.ts--pressed { scale: 1 1; }
 
 /* Lines (DC-90): up to three, the words from the top, the tools and the glass at the foot */
-.ts-field--multiline { align-items: flex-end; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+/* G-A (V11 ask bar 48): the input already holds the 48 pt target and its own 12 pt line room; the box adds none */
+.ts-field--multiline { align-items: flex-end; padding-top: 0; padding-bottom: 0; }
 .ts-field--multiline > .ts-field__glass { align-self: flex-start; margin-top: var(--ts-space-3); }
 .ts-field--multiline .ts-field__input > .unity-text-field__input, .ts-field--multiline .ts-field__input .unity-base-text-field__input {
     -unity-text-align: upper-left;

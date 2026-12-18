@@ -28,8 +28,8 @@ PROBES = {
              ("Guide panel ground, under the ask bar", "v11-guide", (0.30, 0.935, 0.70, 0.975)), ("ask bar face", "guide-panel-ask", (0.55, 0.2, 0.75, 0.8)),
              ("card bar face", "v11-cardbar", (0.30, 0.08, 0.36, 0.25))],
     "chat": [("chat ground, under the thread", "v11-chat-guide", (0.82, 0.30, 0.95, 0.42)), ("chat ground, lower left", "v11-chat-guide", (0.02, 0.90, 0.10, 0.98)),
-             ("search bar face", "v11-search-row", (0.35, 0.2, 0.45, 0.8)), ("main bar face", "v11-mainbar", (0.30, 0.6, 0.40, 0.85))],
-    "cta": [("lit button face", "v11-cta-button", (0.55, 0.3, 0.75, 0.7)), ("card bar face", "v11-cta-cardbar", (0.55, 0.1, 0.65, 0.3))],
+             ("search bar face", "v11-search-row", (0.025, 0.3, 0.045, 0.7)), ("main bar face", "v11-mainbar", (0.30, 0.6, 0.40, 0.85))],
+    "cta": [("lit button face", "v11-cta-button", (0.06, 0.35, 0.11, 0.65)), ("card bar face", "v11-cta-cardbar", (0.55, 0.1, 0.65, 0.3))],
 }
 try:
     F = ImageFont.truetype("arial.ttf", 24); FS = ImageFont.truetype("arial.ttf", 20); FB = ImageFont.truetype("arialbd.ttf", 30)
@@ -82,14 +82,17 @@ def sheet(frame, look, suffix="", mock_key=None):
                 lines.append(("diff", "%s missing in Unity" % n)); continue
             ub = b[n]["box"]
             d = max(abs(mb[j] - ub[j]) for j in range(4))
-            lines.append(("ok" if d <= 4 else "diff", "%s box mock %s | Unity %s (max %.0f pt)" % (n, "/".join("%.0f" % v for v in mb), "/".join("%.0f" % v for v in ub), d)))
+            # - NIGHT-18DEC G-A: a part is within 2 pt of the mock, or its line names the decision that sets it (notes "why")
+            why = NOTES.get(frame, {}).get("why", {}).get(n, "") if d > 2 else ""
+            lines.append(("ok" if d <= 2 else "diff", "%s box mock %s | Unity %s (max %.0f pt)%s" % (n, "/".join("%.0f" % v for v in mb), "/".join("%.0f" % v for v in ub), d, (" -- " + why) if why else "")))
     for name, n, f in PROBES[frame]:
         if b.get(n) is None:
             continue
         mi = [k for k in MAP[frame][n]]
         mm, um = mean(m, union(boxes, mi), f), mean(u, b[n]["box"], f)
         dm = np.abs(mm - um).mean()
-        lines.append(("ok" if dm <= 8 else "diff", "%s: mean mock rgb(%s) | Unity rgb(%s): |d| %.1f /255" % (name, ",".join("%.0f" % v for v in mm), ",".join("%.0f" % v for v in um), dm)))
+        why = NOTES.get(frame, {}).get("why", {}).get(name, "") if dm > 6 else ""
+        lines.append(("ok" if dm <= 6 else "diff", "%s: mean mock rgb(%s) | Unity rgb(%s): |d| %.1f /255%s" % (name, ",".join("%.0f" % v for v in mm), ",".join("%.0f" % v for v in um), dm, (" -- " + why) if why else "")))
     if not suffix:
         for n in MAP[frame]:
             e = b.get(n)

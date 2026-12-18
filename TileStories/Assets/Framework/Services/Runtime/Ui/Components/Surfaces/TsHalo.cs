@@ -95,7 +95,8 @@ namespace TileStories.Services
                 Glow(p, r, 0f, g.Drop2 * 2f, Mathf.Min(1f, g.Drop2A * _strength));
                 Glow(p, r, 0f, g.Drop1 * 2f, Mathf.Min(1f, g.Drop1A * _strength));
                 Band(p, r, 0f, RimPx, WithAlpha(_rim, g.RimA));
-                if (_sparks) DrawSparks(p, r);
+                // - the rays on a disc alone (V11 mock: never on a glass button, AT-257 G-A 27)
+                if (_sparks && _shape == Disc) DrawSparks(p, r);
             }
             else
             {
@@ -112,9 +113,18 @@ namespace TileStories.Services
         private void PaintLive(Painter2D p, Rect r)
         {
             if (!ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(LiveGlowToken, out var glow) || !theme.TryNumber(LiveGlowBlurToken, out float blur)) return;
-            Glow(p, r, 0f, blur, Mathf.Min(1f, glow.a * _strength), glow);
+            // - the mock's «0 0 blur -2px» shadow: half strength at the edge, a smooth Gaussian fall over the blur, in fine bands (no ring seams, G-A 5)
+            float a0 = Mathf.Min(1f, glow.a * _strength);
+            for (int i = 0; i < LiveBands; i++)
+            {
+                float t0 = (float)i / LiveBands, t1 = (float)(i + 1) / LiveBands, d = (t0 + t1) * 0.5f * blur;
+                float fall = Mathf.Exp(-0.5f * Mathf.Pow((d + 2f) / (blur * 0.5f), 2f));
+                Band(p, r, blur * t0, blur * t1, WithAlpha(glow, a0 * fall));
+            }
             Paints++;
         }
+
+        private const int LiveBands = 24;
 
         private void Glow(Painter2D p, Rect r, float from, float blur, float alpha) => Glow(p, r, from, blur, alpha, HaloColour);
 
@@ -207,24 +217,28 @@ namespace TileStories.Services
             p.ClosePath();
         }
 
+        // The V11 mock's three short rays (its 22 pt box at the disc's upper right, 12 pt out and 14 pt up): one size on every disc, so they
+        // never reach far over a neighbour (G-A 9/13/18); the dark edge only where its alpha is set
+        private static readonly Vector2[] RayFrom = { new(-6f, 4f), new(1f, 5f), new(-7f, -3f) }, RayTo = { new(-2f, -6f), new(7f, -3f), new(-6f, -11f) };
+
         private void DrawSparks(Painter2D p, Rect r)
         {
-            var o = new Vector2(r.xMax - r.width * 0.06f, r.yMin - r.height * 0.06f);
-            float k = Mathf.Clamp(r.width / 46f, 0.6f, 1.4f);
-            Vector2[] from = { new(-1f, -2f), new(4f, 3f), new(-6f, 1f) };
-            Vector2[] to = { new(-1f, -10f), new(11f, -1f), new(-10f, -5f) };
+            var o = new Vector2(r.xMax, r.yMin);
             var edge = WithAlpha(_edge, SparkEdgeAlpha);
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < RayFrom.Length; i++)
             {
                 p.BeginPath();
-                p.MoveTo(o + from[i] * k);
-                p.LineTo(o + to[i] * k);
+                p.MoveTo(o + RayFrom[i]);
+                p.LineTo(o + RayTo[i]);
                 p.lineCap = LineCap.Round;
-                p.strokeColor = edge;
-                p.lineWidth = KitTheme.Number("--ts-halo-spark-edge-width") * k;
-                p.Stroke();
+                if (edge.a > 0f)
+                {
+                    p.strokeColor = edge;
+                    p.lineWidth = KitTheme.Number("--ts-halo-spark-edge-width");
+                    p.Stroke();
+                }
                 p.strokeColor = WithAlpha(Gold, 1f);
-                p.lineWidth = KitTheme.Number("--ts-halo-spark-width") * k;
+                p.lineWidth = KitTheme.Number("--ts-halo-spark-width");
                 p.Stroke();
             }
         }

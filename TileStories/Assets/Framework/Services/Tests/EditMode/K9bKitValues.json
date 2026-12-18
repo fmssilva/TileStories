@@ -308,7 +308,7 @@
  {
   "type": "TileStories.Services.TsHalo",
   "member": "SparkEdgeAlpha",
-  "value": "0.55",
+  "value": "0",
   "token": "--ts-halo-spark-edge-alpha"
  },
  {
@@ -368,7 +368,7 @@
  {
   "type": "TileStories.Services.TsLight",
   "member": "StarSize",
-  "value": "12",
+  "value": "24",
   "token": "--ts-light-star"
  },
  {

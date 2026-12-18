@@ -52,7 +52,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(26f * 0.7f, EdgeIndicatorView.PlateR, "EdgeIndicatorView.PlateR");
             Assert.AreEqual((0.46f, 0.34f), (ReadAlongBandRule.Light.HeadAlpha, ReadAlongBandRule.Light.TailAlpha), "read-along light");
             Assert.AreEqual((0.28f, 0.34f), (ReadAlongBandRule.Dark.HeadAlpha, ReadAlongBandRule.Dark.TailAlpha), "read-along dark");
-            Assert.AreEqual((44f, 52f, 64f), (AvatarBadgeRule.Px(AvatarBadgeRule.S), AvatarBadgeRule.Px(AvatarBadgeRule.M), AvatarBadgeRule.Px(AvatarBadgeRule.L)), "avatar sizes");
+            Assert.AreEqual((44f, 54f, 58f), (AvatarBadgeRule.Px(AvatarBadgeRule.S), AvatarBadgeRule.Px(AvatarBadgeRule.M), AvatarBadgeRule.Px(AvatarBadgeRule.L)), "avatar sizes");
             var hues = new Dictionary<string, float> { ["guide"] = 43f, ["story"] = 206f, ["media"] = 338f, ["save"] = 142f, ["play"] = 270f, ["saved"] = 352f };
             foreach (var kv in hues) Assert.AreEqual(kv.Value, ButtonStateRule.RoleHue(kv.Key).Value, "role hue " + kv.Key);
             float[] rest = { 0.45f, 0.7f, 0.9f, 0.6f, 1f, 0.75f, 0.55f, 0.85f, 0.5f };
@@ -66,7 +66,7 @@ namespace TileStories.Editor.Tests
             var inline = new Dictionary<string, float>
             {
                 ["--ts-demo-hand-trail-width"] = 6f, ["--ts-demo-hand-ripple-line"] = 2f, ["--ts-demo-hand-pill-line"] = 2.2f,
-                ["--ts-halo-spark-edge-width"] = 4.6f, ["--ts-halo-spark-width"] = 3f, ["--ts-hand-dash-on"] = 5f, ["--ts-hand-dash-off"] = 4f,
+                ["--ts-halo-spark-edge-width"] = 4.6f, ["--ts-halo-spark-width"] = 2.6f, ["--ts-hand-dash-on"] = 5f, ["--ts-hand-dash-off"] = 4f,
                 ["--ts-scroll-roller-line"] = 1f, ["--ts-scroll-knob-line"] = 0.8f, ["--ts-navbar-hair-width"] = 1f,
                 ["--ts-tile-ground-alpha"] = 0.16f, ["--ts-tile-corner-alpha"] = 0.55f, ["--ts-tile-petal-alpha"] = 1f, ["--ts-fade-strip"] = 28f,
             };

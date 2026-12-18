@@ -452,7 +452,7 @@ namespace TileStories.Services
                 double r = s.Shape == HandShapeKind.Pill ? Math.Min(w, hh) / 2 : Math.Max(8, Math.Min(s.R > 0 ? s.R : 8, Math.Min(w / 2, hh / 2)));
                 double ins = s.Lw * 1.4 + r * 0.34, cx = r, cy = y0 + r, rr = Math.Max(3, r - ins), a2 = (186 + R() * 10) * Math.PI / 180, a3 = 270 * Math.PI / 180;
                 double run = Math.Min(w * 0.22, 60) * (0.5 + 0.5 * R());
-                if (s.ShineCorner) run = Math.Min(run, rr * 0.5);
+                if (s.ShineCorner) { run = Math.Min(run, rr * 0.5); wm = Math.Max(1.6, s.Lw * 0.6); }  // the corner arc a thin line as on discs (V11 mock, G-A 28)
                 for (int j = 0; j <= 10; j++) { double b = a2 + (a3 - a2) * j / 10; pts.Add(new[] { cx + rr * Math.Cos(b), cy + rr * Math.Sin(b) }); }
                 for (int k = 1; k <= 6; k++) pts.Add(new[] { cx + run * k / 6, cy - rr + Math.Sin(k / 6.0 * Math.PI) * R() * 1.2 });
             }

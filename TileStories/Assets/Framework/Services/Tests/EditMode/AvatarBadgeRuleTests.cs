@@ -22,16 +22,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Sizes_S44M52L64_TheTargetNeverUnder44()
+        public void Sizes_S44M54L58_TheTargetNeverUnder44()
         {
-            CollectionAssert.AreEqual(new[] { 44f, 52f, 64f }, new[] { AvatarBadgeRule.Px("s"), AvatarBadgeRule.Px("m"), AvatarBadgeRule.Px("l") });
+            CollectionAssert.AreEqual(new[] { 44f, 54f, 58f }, new[] { AvatarBadgeRule.Px("s"), AvatarBadgeRule.Px("m"), AvatarBadgeRule.Px("l") });
             foreach (string s in AvatarBadgeRule.Sizes)
             {
                 Assert.GreaterOrEqual(AvatarBadgeRule.Target(s), 44f, s + ": a touch target of at least 44");
                 Assert.GreaterOrEqual(AvatarBadgeRule.Badge(s), AvatarBadgeRule.BadgeMin, s + ": the badge stays readable");
                 Assert.Less(AvatarBadgeRule.Badge(s), AvatarBadgeRule.Px(s) / 2f, s + ": the badge stays under half the face");
             }
-            Assert.AreEqual(52f, AvatarBadgeRule.Px("unknown"), "an unknown size falls back to M");
+            Assert.AreEqual(54f, AvatarBadgeRule.Px("unknown"), "an unknown size falls back to M");
         }
 
         [Test]

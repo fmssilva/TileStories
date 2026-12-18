@@ -211,6 +211,8 @@
 .ts-style-balloons .ts-bubble--flat.ts-bubble--solid > .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
 .ts-bubble--flat.ts-bubble--mine, .ts-style-balloons .ts-bubble--flat.ts-bubble--solid.ts-bubble--mine { background-color: var(--ts-accent); }
 .ts-bubble--flat.ts-bubble--note, .ts-style-balloons .ts-bubble--flat.ts-bubble--note { background-color: var(--ts-glass-nested); }
+/* the flat chat's «✦ Azu»: the guide's gold ink, word and star (V11 mock .who = --goldInk, G-A 15) */
+.ts-bubble--flat .ts-bubble__who, .ts-bubble--flat .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }
 .ts-bubble--note .ts-bubble__sign { display: none; }
 .ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }

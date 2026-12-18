@@ -32,6 +32,10 @@ namespace TileStories.Guide
         public float Level;
         public float? ShowAt;
         public bool Paused;
+        // The chat's head tools and its foot (V11 mock, G-A): the gear disc beside Down, the grab handle at the top; an ask's icon in its disc
+        public bool Gear;
+        public bool Grab;
+        public Dictionary<string, string> AskIcons = new Dictionary<string, string>();
     }
 
     public sealed class GuidePanelView : TsPanel
@@ -43,7 +47,7 @@ namespace TileStories.Guide
         public const string AvatarName = "guide-panel-avatar", LineName = "guide-panel-line", SubName = "guide-panel-sub", CloseName = "guide-panel-close";
         public const string ContextName = "guide-panel-context", TryName = "guide-panel-try", ChipsName = "guide-panel-chips", AskName = "guide-panel-ask";
 
-        private readonly TsText _line = new("", "label") { name = LineName, enableRichText = true };
+        private readonly TsText _line = new("", "lead") { name = LineName, enableRichText = true };
         private readonly TsText _sub = new("", "caption") { name = SubName };
         private readonly VisualElement _context = new() { name = ContextName };
         private readonly TsText _contextEyebrow = new("", "eyebrow") { Caps = true }, _contextWords = new("", "label");
@@ -88,6 +92,13 @@ namespace TileStories.Guide
             Add(Head);
             if (place != GuidePanelPlace.Card)
             {
+                Grabber = new TsGrabber(() => Closed?.Invoke()) { name = GrabName };
+                Grabber.AddToClassList(Block + "__grab");
+                Grabber.pickingMode = PickingMode.Position;
+                Add(Grabber);
+                Gear = new TsIconButton("gear", "glass", "s", () => GearTapped?.Invoke()) { name = GearName, tooltip = AppWords.Get("ask_settings") };
+                Gear.AddToClassList(Block + "__close");
+                Head.Add(Gear);
                 Close = new TsIconButton("down", "glass", "s", () => Closed?.Invoke()) { name = CloseName, tooltip = AppWords.Get("dock_small") };
                 Close.AddToClassList(Block + "__close");
                 Head.Add(Close);
@@ -118,11 +129,15 @@ namespace TileStories.Guide
                 name = AskName, PlaceholderShort = AppWords.Get("ask_bar_ph_short"), Lines = FieldLinesRule.UpTo, Lift = "raised",
             };
             AskBar.AddToClassList(Block + "__ask");
+            // - the card's ask bar speaks the short words (V11 card «Ask me anything»); the chat's the long ones where they fit (DC-104)
+            if (place == GuidePanelPlace.Card) AskBar.Placeholder = AppWords.Get("ask_bar_ph_short");
             AskBar.AddAskTools(words => { if (!string.IsNullOrWhiteSpace(words)) Asked?.Invoke(words); });
             _askRow.AddToClassList(Block + "__ask-row");
             _askRow.Add(AskBar);
             Add(_askRow);
             RegisterCallback<GeometryChangedEvent>(_ => FitLow());
+            // - the underline's ink is the theme's: a panel shown before it was attached draws it again once it is (G-A)
+            RegisterCallback<AttachToPanelEvent>(_ => { if (_last != null) Show(_last); });
             Recorder = new TsVoiceRecorder { name = "guide-panel-recorder" };
             MascotProfile.Dress(Recorder.Avatar.Face);
             AskBar.MicPressed += e => Recorder.Begin(e);
@@ -136,6 +151,9 @@ namespace TileStories.Guide
         public Label Line => _line;
         public Label Sub => _sub;
         public TsIconButton Close { get; }
+        public TsIconButton Gear { get; }
+        public TsGrabber Grabber { get; }
+        public const string GearName = "guide-panel-gear", GrabName = "guide-panel-grab";
         public TsIconButton Up { get; }
         public VisualElement Thread => _thread;
         public Label Showing => _showing;
@@ -156,6 +174,7 @@ namespace TileStories.Guide
         public event Action VoiceSent;
         public event Action<string> RowTapped;
         public event Action UpTapped;
+        public event Action GearTapped;
 
         public bool FocusAsk()
         {
@@ -167,6 +186,7 @@ namespace TileStories.Guide
         public void Show(GuidePanelState s)
         {
             s ??= new GuidePanelState();
+            _last = s;
             Live = s.Lit;
             SetMood(s.Mood, s.Level, s.ShowAt);
             if (LiveLayer != null) LiveLayer.Paused = s.Paused;
@@ -176,7 +196,7 @@ namespace TileStories.Guide
             Avatar.Progress = s.Progress;
             Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(avatar));
             var line = AskContextRule.Line(s.Context);
-            string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, answering, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()),
+            string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, answering, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()), string.Join("^", (s.AskIcons ?? new Dictionary<string, string>()).Select(a => a.Key + a.Value)), s.Gear, s.Grab,
                 string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"),
                 s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, LinkInk());
             if (sig == _drawn) return;
@@ -185,6 +205,9 @@ namespace TileStories.Guide
             Cta = s.Lit;
             EnableInClassList(CollapsedClass, s.Collapsed);
             if (Close != null) Show(Close, !s.Collapsed);
+            if (Gear != null) Show(Gear, s.Gear && !s.Collapsed);
+            if (Grabber != null) Show(Grabber, s.Grab && !s.Collapsed);
+            EnableInClassList(Block + "--grab", Grabber != null && s.Grab && !s.Collapsed);
             if (Up != null) Show(Up, s.Collapsed);
             _showing.Words = AppWords.Get("ask_showing");
             Show(_showing, s.Collapsed);
@@ -214,6 +237,7 @@ namespace TileStories.Guide
             {
                 string words = q;
                 var chip = new TsChip(words, "suggestion", false, () => PutInField(words));
+                if (s.AskIcons != null && s.AskIcons.TryGetValue(q, out string icon)) { chip.Icon = icon; chip.IconDisc = true; }
                 chip.AddToClassList(Block + "__chip");
                 if (_chips.childCount == 0) chip.AddToClassList(Block + "__chip--first");
                 chip.RegisterCallback<GeometryChangedEvent>(_ => FitChips());
@@ -235,8 +259,10 @@ namespace TileStories.Guide
         public static bool Answering(GuidePanelState s) =>
             !s.Collapsed && s.Thread != null && s.Thread.Count > 0 && (s.Mood == GuideMood.Speak || s.Mood == GuideMood.Think);
 
-        public const string LinkToken = "--ts-gold-ink";
-        public const float LinkShare = 0.45f;
+        // The Guide line's underline: the theme's thin gold line (V11 mock rgba(242,181,68,.6)); read once the panel is on a themed root
+        public const string LinkToken = "--ts-link-line";
+        public const float LinkShare = 1f;
+        private GuidePanelState _last;
 
         private string LinkInk()
         {
@@ -345,10 +371,13 @@ namespace TileStories.Guide
             if (_thread.resolvedStyle.display == DisplayStyle.Flex) threadH += _thread.resolvedStyle.marginBottom;
             float room = worldBound.yMax - top - TopGap;
             if (!float.IsNaN(cap) && cap > 0f) room = Math.Min(room, cap);
-            int step = Collapsed ? 0 : LowStepFor(room, PanelNatural(tryH, contextH, headH, threadH), threadH, tryH, contextH, headH);
-            if (step == LowStep) return;
+            float natural = PanelNatural(tryH, contextH, headH, threadH);
+            int step = Collapsed ? 0 : LowStepFor(room, natural, threadH, tryH, contextH, headH, true);
+            // - LY2-17: the conversation shrinks from its top first (down to its minimum), every row kept; then the rows go step by step
+            bool tight = !Collapsed && natural > room;
+            if (step == LowStep && tight == ClassListContains(LowClass)) return;
             LowStep = step;
-            EnableInClassList(LowClass, step > 0);
+            EnableInClassList(LowClass, step > 0 || tight);
             Fold();
             foreach (var e in new[] { _try, _chips, _context, Head }) Show(e, Wanted(e));
             if (step >= 3)
@@ -361,7 +390,7 @@ namespace TileStories.Guide
                 Head.Insert(0, Avatar);
                 if (Close != null) Head.Insert(Head.IndexOf(_headWords) + 1, Close);
             }
-            style.maxHeight = step > 0 ? room : !float.IsNaN(cap) && cap > 0f ? cap : StyleKeyword.Null;
+            style.maxHeight = step > 0 || tight ? room : !float.IsNaN(cap) && cap > 0f ? cap : StyleKeyword.Null;
         }
 
         public void FitCard()
@@ -385,11 +414,12 @@ namespace TileStories.Guide
             return shown + tryH + contextH + headH + threadH;
         }
 
-        public static int LowStepFor(float room, float natural, float thread, float tryH, float contextH, float lastH)
+        public static int LowStepFor(float room, float natural, float thread, float tryH, float contextH, float lastH, bool threadFolds = false)
         {
             if (natural <= room) return 0;
             float need = Math.Min(ThreadMin, thread);
             float others = natural - thread;
+            if (threadFolds && thread > 0f && room - others >= need) return 0;
             float[] gone = { tryH, tryH + contextH, tryH + contextH + lastH };
             for (int s = 0; s < gone.Length; s++)
                 if (room - (others - gone[s]) >= need) return s + 1;

@@ -41,7 +41,8 @@ namespace TileStories.DevTools
             plate.Add(new TsText("Royal Government" + Dot + "Lost", "caption"));
             phone.Add(plate);
             var panel = new GuidePanelView(GuidePanelPlace.Card) { name = "v11-guide" };
-            Place(panel, 16f, 326f, Width - 32f, float.NaN);
+            // - the mock's fixed 236 pt card panel (its foot inset ~28 under the ask bar)
+            Place(panel, 16f, 326f, Width - 32f, 236f);
             phone.Add(panel);
             panel.Show(new GuidePanelState
             {
@@ -56,7 +57,8 @@ namespace TileStories.DevTools
             chips.Add(new TsChip("Everything", "filter", true));
             chips.Add(new TsChip("Architecture"));
             chips.Add(new TsChip("Daily life"));
-            Place(chips, 16f, 596f, Width - 32f, float.NaN);
+            // - the chips at the mock's 596 pt: the row's own top room (--ts-space-2) above them
+            Place(chips, 16f, 596f - ChipRowRoom, Width - 32f, float.NaN);
             phone.Add(chips);
             var bar = CardBar("v11-cardbar", Groups);
             Place(bar, 0f, 648f - BarHeadroom, Width - 32f, float.NaN);
@@ -79,7 +81,7 @@ namespace TileStories.DevTools
             search.Field.style.flexGrow = 1f;
             foreach (string icon in new[] { "gear", "ar" })
             {
-                var top = new TsIconButton(icon, "glass", "m") { name = "v11-" + icon };
+                var top = new TsIconButton(icon, "glass", "m") { name = "v11-" + icon, Status = icon == "ar" ? "ok" : "" };
                 top.style.marginLeft = 8f;
                 row.Add(top);
             }
@@ -94,9 +96,10 @@ namespace TileStories.DevTools
             phone.Add(panel);
             panel.Show(new GuidePanelState
             {
-                PlaceName = "the Ribeira Palace", Mood = ChatMood, ThreadVersion = 1,
+                PlaceName = "the Ribeira Palace", Mood = ChatMood, ThreadVersion = 1, Gear = true, Grab = true,
+                AskIcons = new Dictionary<string, string> { { "Show me on the wall", "eye" } },
                 Context = new AskContext { Screen = AskContextRule.ScreenCard, Section = AskContextRule.MediaSection, SectionName = "The wall", BlockTitle = "3 places in view" },
-                Asks = new List<string> { "What happened in 1755?" },
+                Asks = new List<string> { "Show me on the wall", "What happened in 1755?" },
                 Thread = new List<GuideThread.Line>
                 {
                     new GuideThread.Line(GuideThread.Kind.Guide, "…and the whole front was painted in blue and white tiles.", null),
@@ -119,7 +122,7 @@ namespace TileStories.DevTools
             MascotProfile.Dress(avatar.Face);
             Place(avatar, 22f, 42f, float.NaN, float.NaN);
             phone.Add(avatar);
-            var button = new TsButton("Start the tour", "glass") { name = "v11-cta-button", Icon = "sparkles", Cta = true };
+            var button = new TsButton("Start the tour", "glass") { name = "v11-cta-button", Icon = "spark", Cta = true };
             Place(button, 120f, 48f, float.NaN, float.NaN);
             phone.Add(button);
             var cardBar = CardBar("v11-cta-cardbar", new[] { Groups[0] });
@@ -138,7 +141,7 @@ namespace TileStories.DevTools
         // The card's bar: the Guide ✦ lit first, then the sections in their family inks (the client's own items, DemoGuide)
         private static VisualElement CardBar(string name, (string words, string icon, string family)[] groups)
         {
-            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "sparkles", SelectedIcon = "sparkles", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
             foreach (var (words, icon, family) in groups)
             {
                 string token = "--ts-family-" + family;
@@ -157,7 +160,7 @@ namespace TileStories.DevTools
         private static VisualElement MainBar(string name, bool you, bool chosen)
         {
             var items = new List<TsNavBar.ItemLook>();
-            var entries = you ? new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") } : new[] { ("Explore", "list"), ("", "sparkles") };
+            var entries = you ? new[] { ("Explore", "list"), ("", "spark"), ("You", "user") } : new[] { ("Explore", "list"), ("", "spark") };
             foreach (var (words, icon) in entries)
                 items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, "--ts-accent"),
                     ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") });
@@ -199,6 +202,8 @@ namespace TileStories.DevTools
 
         // A floating bar's box: its raised disc's room above the body (28 pt); the bar sets its own side inset (16 pt) as margins
         private const float BarHeadroom = 28f;
+        // A chip row's own room above its chips (Chips.uss: the scroll content's --ts-space-2)
+        private const float ChipRowRoom = 8f;
 
         private static void Place(VisualElement e, float x, float y, float w, float h)
         {

@@ -188,11 +188,8 @@ namespace TileStories.Tests
             l.Choice.AddOption("Expert", "Dates and sources", "expert");
             l.Choice.AddOption("Fun", "Short stories", "people");
             l.Choice.Select(0);
-            l.SubRow = new SubRowView();
-            l.SubRow.AddButton("Guide", "sparkles", "guide");
-            l.SubRow.AddButton("Media", "image", "media");
-            l.SubRow.AddSub("Gallery");
-            l.SubRow.Open = 1;
+            l.SubRow = new SubRowView { Shown = true };
+            l.SubRow.AddKind("Gallery", "image");
             l.Mark = new TsMark("The marked line", "title");
             l.Pointer = new TsPointer("Pra\u00e7a", "120 m", () => l.Taps++) { Kind = 0 };
             l.Recon = new TsRecon("Reconstruction", "AI", () => l.Taps++);
@@ -314,8 +311,6 @@ namespace TileStories.Tests
             ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
             ("badge", l.Correct, HandShapeKind.Pill, "--ts-correct-fill"),
             ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
-            ("sub-row tab", l.SubRow.Tab, HandShapeKind.Pill, "--ts-accent"),
-            ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-accent"),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
             ("pointer", l.Pointer, HandShapeKind.Pill, "--ts-role-story"),
             ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-bar"),
@@ -339,56 +334,6 @@ namespace TileStories.Tests
                     Assert.AreEqual(shape, spec.Shape, $"{l}: the {what}'s shape");
                     Assert.Greater(spec.W, 0d, $"{l}: the {what}'s frame has its part's width");
                     AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), spec.Face, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)})");
-                }
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator SubRow_ARealTap_OpensSwitchesAndClosesItsSecondRow_TheLinesFollowThePick()
-        {
-            foreach (var l in _looks)
-            {
-                foreach (var other in _looks) other.Root.style.display = other == l ? DisplayStyle.Flex : DisplayStyle.None;
-                yield return null;
-                var row = l.SubRow;
-                int told = -2;
-                row.OpenChanged += i => told = i;
-                Assert.AreEqual(1, row.Open, $"{l}: precondition: Media open");
-                Assert.AreEqual(DisplayStyle.Flex, row.SecondRow.resolvedStyle.display, $"{l}: precondition: its second row shows");
-                Assert.Less(row.Cells[1].worldBound.y, row.Cells[0].worldBound.y, $"{l}: the open button rides above the rest");
-                yield return CardTestInput.Tap(row.panel, row.Buttons[0].worldBound.center);
-                yield return null;
-                Assert.AreEqual(0, told, $"{l}: a tap on Guide while Media is open opens Guide (the others stay tappable)");
-                Assert.AreSame(row.Cells[0], row.Tab.parent, $"{l}: the short line moves under the open button");
-                Assert.IsTrue(row.Buttons[0].Selected && row.Buttons[0].ClassListContains("ts-btn--strong") && !row.Buttons[1].Selected, $"{l}: one open button");
-                Assert.AreEqual(Visibility.Visible, row.Tab.resolvedStyle.visibility, $"{l}: Lines Both: the short line shows");
-                Assert.Greater(row.Tab.layout.width, 0f, $"{l}: the short line spans its button");
-                Assert.Greater(row.Rule.layout.width, row.Tab.layout.width, $"{l}: the long line runs across the row, wider than the short one");
-                Assert.AreEqual(row.Tab.layout.height, row.Rule.layout.height, 0.01f, $"{l}: the short and the long line one thickness");
-                if (Hand(row.Rule) is { } rs && Hand(row.Tab) is { } ts)
-                {
-                    AssertColour(ts.Face, rs.Face, $"{l}: the short and the long line one colour");
-                    Assert.AreEqual(ts.Lw, rs.Lw, 1e-6, $"{l}: one stroke width");
-                }
-                else AssertColour(row.Tab.resolvedStyle.backgroundColor, row.Rule.resolvedStyle.backgroundColor, $"{l}: the short and the long line one colour");
-                yield return CardTestInput.Tap(row.panel, row.Buttons[0].worldBound.center);
-                yield return null;
-                Assert.AreEqual(-1, told, $"{l}: a tap on the open button closes it");
-                Assert.AreEqual(DisplayStyle.None, row.SecondRow.resolvedStyle.display, $"{l}: closed: no second row");
-                Assert.IsNull(row.Tab.parent, $"{l}: closed: no short line");
-                try
-                {
-                    ThemeController.ApplyLook(l.Root, l.Style, l.Mode, partOptions: new Dictionary<string, string> { [KitOptions.SubRowLines.Name] = "long" });
-                    row.Lines = "";
-                    row.Open = 1;
-                    yield return null;
-                    Assert.AreEqual(Visibility.Hidden, row.Tab.resolvedStyle.visibility, $"{l}: the app's pick Long only hides the short line");
-                    Assert.Greater(row.Rule.layout.width, 0f, $"{l}: Long only keeps the long line");
-                }
-                finally
-                {
-                    ThemeController.ApplyLook(l.Root, l.Style, l.Mode);
-                    row.Lines = "";
                 }
             }
         }
@@ -581,7 +526,7 @@ namespace TileStories.Tests
             }
             for (int f = 0; f < 4; f++) yield return null;
             foreach (var (l, i) in icons)
-                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" && l.Mode == "dark" ? 0.6f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke");
+                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" ? 0.6f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke (Playful light too since G-A: the V11 mock's outline glyphs)");
             Assert.AreEqual(1.8f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "AT-212: Playful dark's glyphs one lighter step, at 1.8");
         }
 
@@ -771,8 +716,8 @@ namespace TileStories.Tests
                 {
                     AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
                     AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
-                    Assert.Greater(HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.99f, $"{l}: AT-112 the track wears the hand line (md-02 yl)");
-                    Assert.Greater(HandShapeRule.Ink(Hand(on)).a, 0.99f, $"{l}: AT-112 the chosen pill wears the hand line");
+                    Assert.AreEqual(Token(l, "--ts-outline").a, HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: AT-112 the track wears the hand line (md-02 yl) in the look's outline ink (Playful dark .88, G-A)");
+                    Assert.AreEqual(Token(l, "--ts-outline").a, HandShapeRule.Ink(Hand(on)).a, 0.01f, $"{l}: AT-112 the chosen pill wears the hand line in the look's outline ink");
                 }
                 else
                     Assert.AreNotEqual(Ground(on), Ground(l.SegPlain.Items[1]), $"{l}: the chosen segment lays its own ground");

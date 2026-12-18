@@ -13,7 +13,11 @@
 .ts-type--body { font-size: var(--ts-size-body); }
 .ts-type--open { font-size: var(--ts-size-body-open); }
 .ts-type--label { font-size: var(--ts-size-body); -unity-font-style: bold; }
+/* lead: a panel's one bold opening line (the Guide line, V11 mock 15.5 bold; G-A) */
+.ts-type--lead { font-size: var(--ts-size-lead); -unity-font-style: bold; }
 .ts-type--chip { font-size: var(--ts-size-chip); }
+/* a button's label speaks at the button size (V11 mock 16 bold; G-A) */
+.ts-btn > .ts-type--label { font-size: var(--ts-size-button); }
 .ts-type--caption { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
 .ts-type--small { font-size: var(--ts-size-eyebrow); }
 /* tab: the bars' kind words (Navigation bar, Sub-row kinds), the theme's fixed bar size: it does not follow the text step */

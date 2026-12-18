@@ -55,6 +55,9 @@
 /* CTA (DC-72): the tonal face, always lit by the gold light (TsButton's State) */
 .ts-btn--cta { background-color: var(--ts-tonal); }
 .ts-btn--cta > .ts-btn__words, .ts-btn--cta > .ts-icon { color: var(--ts-ink); }
+/* G-A (V11 mock): a glass CTA keeps the glass face in Premium (the tonal face above is the plain CTA's); its glyph is the gold star */
+.ts-style-glass .ts-btn--glass.ts-btn--cta { background-color: var(--ts-button-glass); }
+.ts-app .ts-btn.ts-btn--cta > .ts-icon { color: var(--ts-cta-star); }
 
 .ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
 .ts-btn--l { height: var(--ts-button-height-l); padding: 0 var(--ts-space-6); }
@@ -325,12 +328,14 @@
    and checked discs keep their own */
 .ts-style-glass .ts-over-world .ts-ibtn > .ts-ibtn__disc { border-color: var(--ts-world-edge); }
 .ts-style-glass .ts-over-world .ts-ibtn--main > .ts-ibtn__disc, .ts-style-glass .ts-over-world .ts-ibtn--strong > .ts-ibtn__disc, .ts-style-glass .ts-over-world .ts-ibtn--plain > .ts-ibtn__disc { border-color: var(--ts-clear); }
-.ts-style-glass .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc { border-color: var(--ts-button-glass-edge); }
+.ts-style-glass .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc { border-color: var(--ts-world-edge); }
 .ts-style-glass .ts-over-world .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
 .ts-style-glass .ts-over-world .ts-ibtn--checked > .ts-ibtn__disc { border-color: var(--ts-accent); }
 .ts-over-world .ts-ibtn > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "world"; }
 .ts-over-world .ts-ibtn--solid > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--main > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--strong > .ts-ibtn__disc > .ts-volume,
-.ts-over-world .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc > .ts-volume { display: none; }
+.ts-over-world .ts-ibtn--plain > .ts-ibtn__disc > .ts-volume, .ts-over-world .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-style-balloons .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc > .ts-volume { display: none; }
+/* G-A (V11 mock): Premium's field tools over the world are raised discs with a rim, the control relief */
+.ts-glass-vol .ts-over-world .ts-ibtn--in-field > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "control"; }
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-topbar-over-media); border-color: var(--ts-clear); }
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-style-balloons .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); }

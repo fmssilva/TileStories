@@ -66,7 +66,7 @@ namespace TileStories.Services
             bool round = Mathf.Abs(w - h) < 1f && r >= h / 2f - 1f;
             switch (volume.Kind)
             {
-                case "glass": case "world": case "solid": case "nested": return round ? GlintForm.Disc : GlintForm.Panel;
+                case "glass": case "world": case "solid": case "nested": case "live": return round ? GlintForm.Disc : GlintForm.Panel;
                 case "control": case "raised": return round ? GlintForm.Disc : GlintForm.Button;
                 default: return GlintForm.None;
             }
@@ -76,7 +76,12 @@ namespace TileStories.Services
         {
             var host = parent;
             if (host == null) return new GlintShape();
-            return GlintRule.Place(Form(), host.layout.width, host.layout.height, host.resolvedStyle.borderTopLeftRadius, _spec);
+            var shape = GlintRule.Place(Form(), host.layout.width, host.layout.height, host.resolvedStyle.borderTopLeftRadius, _spec);
+            // - the corner arc on plates, panels, bars and plain discs only, never on a nested part (chips, the ask bar) where it meets the
+            //   first letter (V11 mock: !nested, G-A 8)
+            foreach (var child in host.hierarchy.Children())
+                if (child is TsVolume v && v.Kind == "nested") shape.Strokes.Clear();
+            return shape;
         }
 
         private void Draw(MeshGenerationContext mgc)

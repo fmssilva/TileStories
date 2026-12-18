@@ -42,7 +42,7 @@ namespace TileStories.Services
             hierarchy.Add(_tail);
             _in.AddToClassList(Block + "__in");
             _sign.AddToClassList(Block + "__sign");
-            _sign.Add(new TsIcon("sparkles"));
+            _sign.Add(new TsIcon("spark"));  // the guide's signature star: one filled 4-point star (V11 mock, G-A 15)
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
             _picture.AddToClassList(Block + "__picture");

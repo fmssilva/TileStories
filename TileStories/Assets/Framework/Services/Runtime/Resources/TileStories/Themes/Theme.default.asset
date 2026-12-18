@@ -186,6 +186,16 @@ MonoBehaviour:
       role: --ts-hair
       state: 0
       note: U-CL A5 (was MediaPageTokens.uss --md-part-fade)
+    - name: --ts-link-line
+      value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.6}
+      role: 
+      state: 0
+      note: 
+    - name: --ts-chip-disc-face
+      value: {r: 0.49803922, g: 0.49803922, b: 0.49803922, a: 0.14}
+      role: 
+      state: 0
+      note: 
     lengths:
     - name: --ts-line-width
       value:
@@ -393,7 +403,7 @@ MonoBehaviour:
       note: 
     - name: --ts-size-chip
       value:
-        value: 15
+        value: 14
         unit: 0
       role: 
       state: 1
@@ -914,7 +924,7 @@ MonoBehaviour:
         in --ts-accent-ring, no blur, no drop'
     - name: --ts-button-pad
       value:
-        value: 20
+        value: 22
         unit: 0
       role: 
       state: 0
@@ -1617,14 +1627,14 @@ MonoBehaviour:
       note: 'U-CL K9b (AT-198): was TsHalo''s spark edge line width'
     - name: --ts-halo-spark-width
       value:
-        value: 3
+        value: 2.6
         unit: 0
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsHalo''s spark line width'
     - name: --ts-light-star
       value:
-        value: 12
+        value: 24
         unit: 0
       role: 
       state: 0
@@ -1855,14 +1865,14 @@ MonoBehaviour:
       note: 'U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px''s size s'
     - name: --ts-avatar-m
       value:
-        value: 52
+        value: 54
         unit: 0
       role: 
       state: 0
       note: 'U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px''s size m'
     - name: --ts-avatar-l
       value:
-        value: 64
+        value: 58
         unit: 0
       role: 
       state: 0
@@ -2182,6 +2192,34 @@ MonoBehaviour:
       state: 0
       note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its
         width; 0 until C7''s pick'
+    - name: --ts-size-lead
+      value:
+        value: 15.5
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-size-button
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-size-field
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-live-comet-reach
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -2640,7 +2678,7 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9b (AT-198): was ShowFrameRule''s BarBreathLow'
     - name: --ts-halo-spark-edge-alpha
-      value: 0.55
+      value: 0
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsHalo''s SparkEdgeAlpha'
@@ -3548,7 +3586,7 @@ MonoBehaviour:
       note: 
     - name: --ts-chip-radius
       value:
-        value: 16
+        value: 18
         unit: 0
       role: 
       state: 0
@@ -3569,7 +3607,7 @@ MonoBehaviour:
       note: 
     - name: --ts-chip-height
       value:
-        value: 32
+        value: 36
         unit: 0
       role: 
       state: 0
@@ -3791,6 +3829,34 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 3
+      note: 
+    - name: --ts-chip-pad-x
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-chip-disc
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-chip-disc-pad
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-chip-disc-inset
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
       note: 
     numbers:
     - name: --ts-navbar-height
@@ -4560,11 +4626,6 @@ MonoBehaviour:
         role: 
         state: 1
         note: 
-      - name: --ts-dot-ok
-        value: {r: 0.11764706, g: 0.5568628, b: 0.24313726, a: 1}
-        role: 
-        state: 2
-        note: 
       - name: --ts-dot-look
         value: {r: 0.84705883, g: 0.41568628, b: 0, a: 1}
         role: 
@@ -4582,11 +4643,6 @@ MonoBehaviour:
         note: 
       - name: --ts-dot-off
         value: {r: 0.45882353, g: 0.45882353, b: 0.45882353, a: 1}
-        role: 
-        state: 2
-        note: 
-      - name: --ts-dot-ring
-        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 1}
         role: 
         state: 2
         note: 
@@ -5357,6 +5413,31 @@ MonoBehaviour:
         value: {r: 0.93333334, g: 0.90588236, b: 0.85490197, a: 0.94}
         role: 
         state: 0
+        note: 
+      - name: --ts-live-star
+        value: {r: 0.8901961, g: 0.6313726, b: 0.18431373, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-cta-star
+        value: {r: 0.61960787, g: 0.46666667, b: 0.18431373, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-guide-star
+        value: {r: 0.69803923, g: 0.4862745, b: 0.08627451, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-dot-ok
+        value: {r: 0.18039216, g: 0.61960787, b: 0.30980393, a: 1}
+        role: 
+        state: 2
+        note: 
+      - name: --ts-dot-ring
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 2
         note: 
       lengths:
       - name: --ts-rim-band
@@ -6302,11 +6383,6 @@ MonoBehaviour:
         role: 
         state: 1
         note: 
-      - name: --ts-dot-ok
-        value: {r: 0.11764706, g: 0.5568628, b: 0.24313726, a: 1}
-        role: 
-        state: 2
-        note: 
       - name: --ts-dot-look
         value: {r: 0.84705883, g: 0.41568628, b: 0, a: 1}
         role: 
@@ -6324,11 +6400,6 @@ MonoBehaviour:
         note: 
       - name: --ts-dot-off
         value: {r: 0.45882353, g: 0.45882353, b: 0.45882353, a: 1}
-        role: 
-        state: 2
-        note: 
-      - name: --ts-dot-ring
-        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 1}
         role: 
         state: 2
         note: 
@@ -7100,6 +7171,31 @@ MonoBehaviour:
         value: {r: 0.18039216, g: 0.17254902, b: 0.16078432, a: 0.92}
         role: 
         state: 0
+        note: 
+      - name: --ts-live-star
+        value: {r: 1, g: 0.90588236, b: 0.68235296, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-cta-star
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-guide-star
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-dot-ok
+        value: {r: 0.18039216, g: 0.61960787, b: 0.30980393, a: 1}
+        role: 
+        state: 2
+        note: 
+      - name: --ts-dot-ring
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 2
         note: 
       lengths:
       - name: --ts-rim-band
@@ -11528,14 +11624,24 @@ MonoBehaviour:
               colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 6
-              blur: 12
-              spread: -8
+              y: 10
+              blur: 20
+              spread: -10
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
               colourRole: 
-              colourText: rgba(20,17,13,.30)
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
           role: 
           state: 0
           note: 
@@ -11858,7 +11964,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.925}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.96}
           role: 
           state: 0
           note: 
@@ -12819,7 +12925,7 @@ MonoBehaviour:
         note: 
       - name: --ts-size-chip
         value:
-          value: 16
+          value: 14
           unit: 0
         role: 
         state: 0
@@ -13504,7 +13610,17 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-glint-stroke
-          value: {r: 0, g: 0, b: 0, a: 0}
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-guide-star
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glass-bar
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.88}
           role: 
           state: 0
           note: 
@@ -13709,6 +13825,11 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-line-width
           value: 4
+          role: 
+          state: 0
+          note: 
+        - name: --ts-icon-stroke-scale
+          value: 0.6
           role: 
           state: 0
           note: 
@@ -14162,8 +14283,8 @@ MonoBehaviour:
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-outline
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.88}
+          role: 
           state: 3
           note: 
         - name: --ts-shadow-hard
@@ -14541,7 +14662,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-221: the honey between them'
         - name: --ts-cta-line
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.62}
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.88}
           role: 
           state: 0
           note: 'AT-221: Playful dark CTA line, cream less white'
@@ -14551,7 +14672,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.93}
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.95}
           role: 
           state: 0
           note: 

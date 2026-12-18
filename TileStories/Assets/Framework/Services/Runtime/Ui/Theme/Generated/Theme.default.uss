@@ -109,6 +109,8 @@
     --ts-media-part-6: var(--ts-family-community);
     /* U-CL A5 (was MediaPageTokens.uss --md-part-fade) */
     --ts-media-part-fade: var(--ts-hair);
+    --ts-link-line: rgba(242, 181, 68, 0.6);
+    --ts-chip-disc-face: rgba(127, 127, 127, 0.14);
     --ts-line-width: 1px;
     /* Type */
     --ts-size-body: 16px;
@@ -144,7 +146,7 @@
     --ts-size-panel-title: 26px;
     --ts-tap-picture: 120px;
     --ts-icon-button-main: var(--ts-icon-button-m);
-    --ts-size-chip: 15px;
+    --ts-size-chip: 14px;
     --ts-size-eyebrow: 13px;
     --ts-size-title-large: 32px;
     --ts-outline-width: 0px;
@@ -221,7 +223,7 @@
     /* AT-100 the open Field button's halo (md-22): a crisp band this wide in --ts-accent-ring, no blur, no drop */
     --ts-field-open-halo: 4px;
     /* AT-106 the M pill's sides (md-17: See the palace's N + Back on one 390 pt row) */
-    --ts-button-pad: 20px;
+    --ts-button-pad: 22px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
     --ts-topbar-fade: 22px;
     /* AT-65 (AT2 rec., Arq 14 dez): the App tab's top bar */
@@ -408,9 +410,9 @@
     /* U-CL K9b (AT-198): was TsHalo's spark edge line width */
     --ts-halo-spark-edge-width: 4.6px;
     /* U-CL K9b (AT-198): was TsHalo's spark line width */
-    --ts-halo-spark-width: 3px;
+    --ts-halo-spark-width: 2.6px;
     /* U-CL K9b (AT-198): was TsLight's StarSize */
-    --ts-light-star: 12px;
+    --ts-light-star: 24px;
     /* U-CL K9b (AT-198): was TsRoughFrame's TallPill */
     --ts-hand-tall-pill: 72px;
     /* U-CL K9b (AT-198): was TsRoughFrame's dash on */
@@ -476,9 +478,9 @@
     /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size s */
     --ts-avatar-s: 44px;
     /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size m */
-    --ts-avatar-m: 52px;
+    --ts-avatar-m: 54px;
     /* U-CL K9b (AT-198, C1-6): was AvatarBadgeRule.Px's size l */
-    --ts-avatar-l: 64px;
+    --ts-avatar-l: 58px;
     /* U-CL K9b (AT-198): was ScrollPaper's RollerH */
     --ts-scroll-roller-h: 17px;
     /* U-CL K9b (AT-198): was ScrollPaper's KnobRoom */
@@ -566,6 +568,10 @@
     --ts-period-key-height: 36px;
     /* U-CL C7 (AT-209, M19): the period header's rule after its words, its width; 0 until C7's pick */
     --ts-period-rule-width: 0px;
+    --ts-size-lead: 15.5px;
+    --ts-size-button: 16px;
+    --ts-size-field: 16px;
+    --ts-live-comet-reach: 10px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -723,7 +729,7 @@
     /* U-CL K9b (AT-198): was ShowFrameRule's BarBreathLow */
     --ts-show-bar-breath-low: 0.78;
     /* U-CL K9b (AT-198): was TsHalo's SparkEdgeAlpha */
-    --ts-halo-spark-edge-alpha: 0.55;
+    --ts-halo-spark-edge-alpha: 0;
     /* U-CL K9b (AT-198): was TsHalo's ThinShare */
     --ts-halo-thin-share: 0.5;
     /* U-CL K9b (AT-198): was LiveStateRule's SpeakWidthMax */
@@ -1211,12 +1217,10 @@
     --ts-family-navigation-sweep: var(--ts-pal-glass-grey-50);
     --ts-app-glass: rgba(251, 250, 247, 0.78);
     --ts-app-glass-edge: rgba(20, 17, 13, 0.12);
-    --ts-dot-ok: rgb(30, 142, 62);
     --ts-dot-look: rgb(216, 106, 0);
     --ts-dot-lost: rgb(217, 48, 37);
     --ts-dot-error: rgb(122, 28, 28);
     --ts-dot-off: rgb(117, 117, 117);
-    --ts-dot-ring: rgb(251, 250, 247);
     --ts-glass-over: rgba(251, 250, 247, 0.55);
     --ts-glass-over-ink: var(--ts-pal-glass-stone-950);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.6);
@@ -1424,6 +1428,11 @@
     --ts-live-frost: rgba(253, 250, 243, 0.51);
     --ts-live-glow: rgba(242, 181, 68, 0.4);
     --ts-talk-guide: rgba(238, 231, 218, 0.94);
+    --ts-live-star: rgb(227, 161, 47);
+    --ts-cta-star: rgb(158, 119, 47);
+    --ts-guide-star: rgb(178, 124, 22);
+    --ts-dot-ok: rgb(46, 158, 79);
+    --ts-dot-ring: rgb(255, 255, 255);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -1470,6 +1479,8 @@
     --ts-media-part-5: var(--ts-family-visit);
     --ts-media-part-6: var(--ts-family-community);
     --ts-media-part-fade: var(--ts-hair);
+    --ts-link-line: rgba(242, 181, 68, 0.6);
+    --ts-chip-disc-face: rgba(127, 127, 127, 0.14);
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
@@ -1499,7 +1510,7 @@
     --ts-size-panel-title: 26px;
     --ts-tap-picture: 120px;
     --ts-icon-button-main: var(--ts-icon-button-m);
-    --ts-size-chip: 15px;
+    --ts-size-chip: 14px;
     --ts-size-eyebrow: 13px;
     --ts-size-title-large: 32px;
     --ts-outline-width: 0px;
@@ -1570,7 +1581,7 @@
     --ts-wow-height: 150px;
     --ts-subrow-dot-chosen: 30px;
     --ts-field-open-halo: 4px;
-    --ts-button-pad: 20px;
+    --ts-button-pad: 22px;
     --ts-topbar-fade: 22px;
     --ts-topbar-under: 6px;
     --ts-hand-normal: 2.1px;
@@ -1664,8 +1675,8 @@
     --ts-demo-hand-pill-line: 2.2px;
     --ts-halo-rim: 1.5px;
     --ts-halo-spark-edge-width: 4.6px;
-    --ts-halo-spark-width: 3px;
-    --ts-light-star: 12px;
+    --ts-halo-spark-width: 2.6px;
+    --ts-light-star: 24px;
     --ts-hand-tall-pill: 72px;
     --ts-hand-dash-on: 5px;
     --ts-hand-dash-off: 4px;
@@ -1698,8 +1709,8 @@
     --ts-edge-plate-rim: 1.5px;
     --ts-edge-chevron-room-gap: 12px;
     --ts-avatar-s: 44px;
-    --ts-avatar-m: 52px;
-    --ts-avatar-l: 64px;
+    --ts-avatar-m: 54px;
+    --ts-avatar-l: 58px;
     --ts-scroll-roller-h: 17px;
     --ts-scroll-knob-room: 12px;
     --ts-scroll-roller-line: 1px;
@@ -1743,6 +1754,10 @@
     --ts-period-key-shift: -12px;
     --ts-period-key-height: 36px;
     --ts-period-rule-width: 0px;
+    --ts-size-lead: 15.5px;
+    --ts-size-button: 16px;
+    --ts-size-field: 16px;
+    --ts-live-comet-reach: 10px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1828,7 +1843,7 @@
     --ts-demo-hand-edge-share: 1.3;
     --ts-show-frame-corner-share: 0.28;
     --ts-show-bar-breath-low: 0.78;
-    --ts-halo-spark-edge-alpha: 0.55;
+    --ts-halo-spark-edge-alpha: 0;
     --ts-halo-thin-share: 0.5;
     --ts-live-speak-width-max: 2;
     --ts-live-speak-glow-min: 0.7;
@@ -2115,12 +2130,10 @@
     --ts-family-navigation-sweep: rgba(200, 215, 120, 0.4509804);
     --ts-app-glass: rgba(26, 27, 30, 0.92);
     --ts-app-glass-edge: rgba(255, 255, 255, 0.14);
-    --ts-dot-ok: rgb(30, 142, 62);
     --ts-dot-look: rgb(216, 106, 0);
     --ts-dot-lost: rgb(217, 48, 37);
     --ts-dot-error: rgb(122, 28, 28);
     --ts-dot-off: rgb(117, 117, 117);
-    --ts-dot-ring: rgb(251, 250, 247);
     --ts-glass-over: rgba(26, 27, 30, 0.646);
     --ts-glass-over-ink: var(--ts-pal-glass-stone-50-b);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.16);
@@ -2264,6 +2277,11 @@
     --ts-live-frost: rgba(12, 11, 10, 0.875);
     --ts-live-glow: rgba(242, 181, 68, 0.3);
     --ts-talk-guide: rgba(46, 44, 41, 0.92);
+    --ts-live-star: rgb(255, 231, 174);
+    --ts-cta-star: rgb(242, 181, 68);
+    --ts-guide-star: rgb(242, 181, 68);
+    --ts-dot-ok: rgb(46, 158, 79);
+    --ts-dot-ring: rgb(255, 255, 255);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 3px;
     --ts-hand-cta: 3.4px;
@@ -2277,10 +2295,10 @@
 .ts-app.ts-theme-default {
     --ts-pill-radius: 24px;
     --ts-system-edge: 4px;
-    --ts-chip-radius: 16px;
+    --ts-chip-radius: 18px;
     --ts-icon-stroke: 2px;
     --ts-chrome-disc: 36px;
-    --ts-chip-height: 32px;
+    --ts-chip-height: 36px;
     --ts-pill-min-width: 96px;
     --ts-chosen-border: 2px;
     --ts-focus-width: var(--ts-chosen-border);
@@ -2316,6 +2334,10 @@
     --ts-navbar-gap: 8px;
     --ts-hero-eyebrow-size: 13px;
     --ts-open-eyebrow: 13px;
+    --ts-chip-pad-x: 14px;
+    --ts-chip-disc: 28px;
+    --ts-chip-disc-pad: 6px;
+    --ts-chip-disc-inset: 6px;
     --ts-navbar-height: 64;
     --ts-navbar-disc-raised: 48;
     /* AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own) */
@@ -2437,7 +2459,7 @@
     --ts-live-light-2: rgb(214, 150, 60);
     --ts-live-light-3: rgba(140, 90, 30, 0.9);
     --ts-app-glass-edge: rgba(0, 0, 0, 0);
-    --ts-button-glass: rgba(30, 31, 35, 0.925);
+    --ts-button-glass: rgba(26, 27, 30, 0.96);
     --ts-glass-nested: rgba(12, 11, 10, 0.965);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(0, 0, 0, 0);
@@ -2487,7 +2509,7 @@
     --ts-size-dropcap: 51px;
     --ts-size-quote: 23.5px;
     --ts-size-display: 30px;
-    --ts-size-chip: 16px;
+    --ts-size-chip: 14px;
     --ts-size-eyebrow: 14px;
     --ts-size-title-large: 34px;
     --ts-size-stat: 36px;
@@ -2610,7 +2632,9 @@
     --ts-glass-nested: rgba(255, 254, 251, 0.96);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(27, 20, 70, 0.55);
-    --ts-glint-stroke: rgba(0, 0, 0, 0);
+    --ts-glint-stroke: rgba(255, 255, 255, 0.9);
+    --ts-guide-star: rgb(242, 181, 68);
+    --ts-glass-bar: rgba(251, 250, 247, 0.88);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -2646,6 +2670,7 @@
     --ts-glint-buttons: 1;
     --ts-glint-low-top: 1;
     --ts-glint-line-width: 4;
+    --ts-icon-stroke-scale: 0.6;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -2672,7 +2697,7 @@
     --ts-glass-over-shadow: var(--ts-pal-balloons-slate-900);
     --ts-glass-over-on: var(--ts-pal-balloons-blue-800);
     --ts-tonal: rgba(38, 46, 107, 0.9);
-    --ts-outline: var(--ts-pal-balloons-stone-50-e);
+    --ts-outline: rgba(255, 248, 236, 0.88);
     --ts-shadow-hard: var(--ts-pal-balloons-slate-900);
     --ts-action-button: rgba(38, 46, 107, 0.9);
     --ts-tag: var(--ts-pal-balloons-blue-700);
@@ -2743,9 +2768,9 @@
     --ts-live-light-1: rgba(10, 20, 64, 0.85);
     --ts-live-light-2: rgba(240, 178, 72, 0.8);
     --ts-live-light-3: rgba(200, 138, 60, 0.42);
-    --ts-cta-line: rgba(255, 248, 236, 0.62);
+    --ts-cta-line: rgba(255, 248, 236, 0.88);
     --ts-nested-line: rgba(214, 226, 255, 0.7);
-    --ts-button-glass: rgba(17, 26, 72, 0.93);
+    --ts-button-glass: rgba(17, 26, 72, 0.95);
     --ts-glass-nested: rgba(10, 16, 50, 0.955);
     --ts-glint: rgb(226, 236, 255);
     --ts-glint-halo: rgba(226, 236, 255, 0.6);
@@ -3186,12 +3211,15 @@
     --ts-size-quote: 19.8px;
     --ts-size-display: 25.2px;
     --ts-size-panel-title: 23.4px;
-    --ts-size-chip: 13.5px;
+    --ts-size-chip: 13px;
     --ts-size-eyebrow: 13px;
     --ts-size-title-large: 28.8px;
     --ts-size-display-xl: 57.6px;
     --ts-size-stat: 30.6px;
     --ts-size-ornament: 57.6px;
+    --ts-size-lead: 14px;
+    --ts-size-button: 14.4px;
+    --ts-size-field: 14.4px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-s {
@@ -3206,7 +3234,7 @@
     --ts-size-dropcap: 45.9px;
     --ts-size-quote: 21.2px;
     --ts-size-display: 27px;
-    --ts-size-chip: 14.4px;
+    --ts-size-chip: 13px;
     --ts-size-eyebrow: 13px;
     --ts-size-title-large: 30.6px;
     --ts-size-stat: 32.4px;
@@ -3228,12 +3256,15 @@
     --ts-size-quote: 24.8px;
     --ts-size-display: 31.5px;
     --ts-size-panel-title: 29.3px;
-    --ts-size-chip: 16.2px;
+    --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 14px;
     --ts-size-title-large: 36px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
     --ts-size-ornament: 72px;
+    --ts-size-lead: 16.7px;
+    --ts-size-button: 17.3px;
+    --ts-size-field: 17.3px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-s {
@@ -3248,7 +3279,7 @@
     --ts-size-dropcap: 57.4px;
     --ts-size-quote: 26.4px;
     --ts-size-display: 33.8px;
-    --ts-size-chip: 17.3px;
+    --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 15.1px;
     --ts-size-title-large: 38.3px;
     --ts-size-stat: 40.5px;
@@ -3270,12 +3301,15 @@
     --ts-size-quote: 24.8px;
     --ts-size-display: 31.5px;
     --ts-size-panel-title: 29.3px;
-    --ts-size-chip: 16.2px;
+    --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 14px;
     --ts-size-title-large: 36px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
     --ts-size-ornament: 72px;
+    --ts-size-lead: 16.7px;
+    --ts-size-button: 17.3px;
+    --ts-size-field: 17.3px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-s {
@@ -3290,7 +3324,7 @@
     --ts-size-dropcap: 57.4px;
     --ts-size-quote: 26.4px;
     --ts-size-display: 33.8px;
-    --ts-size-chip: 17.3px;
+    --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 15.1px;
     --ts-size-title-large: 38.3px;
     --ts-size-stat: 40.5px;
@@ -3316,12 +3350,15 @@
     --ts-size-quote: 27.5px;
     --ts-size-display: 35px;
     --ts-size-panel-title: 32.5px;
-    --ts-size-chip: 18px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
     --ts-size-title-large: 40px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
     --ts-size-ornament: 80px;
+    --ts-size-lead: 18.6px;
+    --ts-size-button: 19.2px;
+    --ts-size-field: 19.2px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-m {
@@ -3336,7 +3373,7 @@
     --ts-size-dropcap: 63.8px;
     --ts-size-quote: 29.4px;
     --ts-size-display: 37.5px;
-    --ts-size-chip: 19.2px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 16.8px;
     --ts-size-title-large: 42.5px;
     --ts-size-stat: 45px;
@@ -3358,12 +3395,15 @@
     --ts-size-quote: 27.5px;
     --ts-size-display: 35px;
     --ts-size-panel-title: 32.5px;
-    --ts-size-chip: 18px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
     --ts-size-title-large: 40px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
     --ts-size-ornament: 80px;
+    --ts-size-lead: 18.6px;
+    --ts-size-button: 19.2px;
+    --ts-size-field: 19.2px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-m {
@@ -3378,7 +3418,7 @@
     --ts-size-dropcap: 63.8px;
     --ts-size-quote: 29.4px;
     --ts-size-display: 37.5px;
-    --ts-size-chip: 19.2px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 16.8px;
     --ts-size-title-large: 42.5px;
     --ts-size-stat: 45px;
@@ -3401,12 +3441,15 @@
     --ts-size-quote: 26.4px;
     --ts-size-display: 33.6px;
     --ts-size-panel-title: 31.2px;
-    --ts-size-chip: 18px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
     --ts-size-title-large: 38.4px;
     --ts-size-display-xl: 76.8px;
     --ts-size-stat: 40.8px;
     --ts-size-ornament: 76.8px;
+    --ts-size-lead: 18.6px;
+    --ts-size-button: 19.2px;
+    --ts-size-field: 19.2px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-l {
@@ -3421,7 +3464,7 @@
     --ts-size-dropcap: 61.2px;
     --ts-size-quote: 28.2px;
     --ts-size-display: 36px;
-    --ts-size-chip: 19.2px;
+    --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 16.8px;
     --ts-size-title-large: 40.8px;
     --ts-size-stat: 43.2px;
@@ -3443,12 +3486,15 @@
     --ts-size-quote: 33px;
     --ts-size-display: 42px;
     --ts-size-panel-title: 39px;
-    --ts-size-chip: 21.6px;
+    --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 18.7px;
     --ts-size-title-large: 48px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
     --ts-size-ornament: 96px;
+    --ts-size-lead: 22.3px;
+    --ts-size-button: 23px;
+    --ts-size-field: 23px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-l {
@@ -3463,7 +3509,7 @@
     --ts-size-dropcap: 76.5px;
     --ts-size-quote: 35.3px;
     --ts-size-display: 45px;
-    --ts-size-chip: 23px;
+    --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 20.2px;
     --ts-size-title-large: 51px;
     --ts-size-stat: 54px;
@@ -3485,12 +3531,15 @@
     --ts-size-quote: 33px;
     --ts-size-display: 42px;
     --ts-size-panel-title: 39px;
-    --ts-size-chip: 21.6px;
+    --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 18.7px;
     --ts-size-title-large: 48px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
     --ts-size-ornament: 96px;
+    --ts-size-lead: 22.3px;
+    --ts-size-button: 23px;
+    --ts-size-field: 23px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-l {
@@ -3505,7 +3554,7 @@
     --ts-size-dropcap: 76.5px;
     --ts-size-quote: 35.3px;
     --ts-size-display: 45px;
-    --ts-size-chip: 23px;
+    --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 20.2px;
     --ts-size-title-large: 51px;
     --ts-size-stat: 54px;
@@ -3528,12 +3577,15 @@
     --ts-size-quote: 29.9px;
     --ts-size-display: 38.1px;
     --ts-size-panel-title: 35.4px;
-    --ts-size-chip: 20.4px;
+    --ts-size-chip: 19px;
     --ts-size-eyebrow: 17.7px;
     --ts-size-title-large: 43.5px;
     --ts-size-display-xl: 87px;
     --ts-size-stat: 46.2px;
     --ts-size-ornament: 87px;
+    --ts-size-lead: 21.1px;
+    --ts-size-button: 21.8px;
+    --ts-size-field: 21.8px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-xl {
@@ -3548,7 +3600,7 @@
     --ts-size-dropcap: 69.4px;
     --ts-size-quote: 32px;
     --ts-size-display: 40.8px;
-    --ts-size-chip: 21.8px;
+    --ts-size-chip: 19px;
     --ts-size-eyebrow: 19px;
     --ts-size-title-large: 46.2px;
     --ts-size-stat: 49px;
@@ -3570,12 +3622,15 @@
     --ts-size-quote: 37.4px;
     --ts-size-display: 47.6px;
     --ts-size-panel-title: 44.2px;
-    --ts-size-chip: 24.5px;
+    --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 21.2px;
     --ts-size-title-large: 54.4px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;
     --ts-size-ornament: 108.8px;
+    --ts-size-lead: 25.3px;
+    --ts-size-button: 26.1px;
+    --ts-size-field: 26.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-xl {
@@ -3590,7 +3645,7 @@
     --ts-size-dropcap: 86.7px;
     --ts-size-quote: 40px;
     --ts-size-display: 51px;
-    --ts-size-chip: 26.1px;
+    --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 22.8px;
     --ts-size-title-large: 57.8px;
     --ts-size-stat: 61.2px;
@@ -3612,12 +3667,15 @@
     --ts-size-quote: 37.4px;
     --ts-size-display: 47.6px;
     --ts-size-panel-title: 44.2px;
-    --ts-size-chip: 24.5px;
+    --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 21.2px;
     --ts-size-title-large: 54.4px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;
     --ts-size-ornament: 108.8px;
+    --ts-size-lead: 25.3px;
+    --ts-size-button: 26.1px;
+    --ts-size-field: 26.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-xl {
@@ -3632,7 +3690,7 @@
     --ts-size-dropcap: 86.7px;
     --ts-size-quote: 40px;
     --ts-size-display: 51px;
-    --ts-size-chip: 26.1px;
+    --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 22.8px;
     --ts-size-title-large: 57.8px;
     --ts-size-stat: 61.2px;

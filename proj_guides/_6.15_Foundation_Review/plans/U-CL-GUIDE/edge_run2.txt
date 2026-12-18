@@ -1,0 +1,26 @@
+yl | card ask bar | mock T 1.9 B 3.1 L 1.7 R 1.4 | Unity T 1.7 B 4.1 L 2.3 R 2.2
+yl | card ask mic disc | mock T 9.5 B 3.3 L 16.7 R 13.4 | Unity T 16.7 B 6.0 L 16.6 R 16.7
+yl | suggestion chip | mock T 2.0 B 2.7 L 2.3 R 1.8 | Unity T 1.2 B 2.9 L 2.6 R 2.3
+yl | filter chip, chosen | mock T 5.7 B 7.6 L 3.7 R 4.9 | Unity T 10.6 B 7.9 L 8.2 R 6.6
+yl | filter chip | mock T 3.6 B 2.6 L 4.0 R 4.8 | Unity T 5.5 B 8.2 L 9.1 R 8.6
+yl | search bar | mock T 12.7 B 10.0 L 13.2 R 12.8 | Unity T 13.2 B 11.6 L 13.4 R 13.2
+yl | search mic disc | mock T 17.0 B 5.8 L 5.8 R 9.0 | Unity T 14.9 B 10.9 L 15.5 R 15.3
+yl | search filter disc | mock T 9.2 B 5.0 L 13.8 R 10.1 | Unity T 16.3 B 15.4 L 15.3 R 15.8
+yl | gear disc | mock T 4.8 B 5.3 L 12.3 R 6.7 | Unity T 10.6 B 11.4 L 13.4 R 4.5
+yl | AR disc | mock T 5.7 B 9.4 L 5.5 R 3.9 | Unity T 4.7 B 4.8 L 4.5 R 9.2
+yl | chat ask bar | mock T 2.2 B 3.5 L 2.0 R 2.0 | Unity T 2.3 B 4.2 L 2.2 R 2.2
+yl | chat ask mic disc | mock T 15.4 B 6.1 L 4.9 R 7.1 | Unity T 15.7 B 13.7 L 15.6 R 15.6
+yl | main bar | mock T 5.7 B 7.8 L 5.3 R 4.3 | Unity T 4.2 B 6.8 L 4.9 R 3.9
+yd | card ask bar | mock T 10.5 B 3.0 L 2.7 R 2.8 | Unity T 10.7 B 6.0 L 7.7 R 3.8
+yd | card ask mic disc | mock T 4.7 B 4.4 L 14.2 R 7.2 | Unity T 10.9 B 5.0 L 13.0 R 12.9
+yd | suggestion chip | mock T 11.0 B 3.5 L 3.6 R 5.1 | Unity T 10.5 B 8.2 L 8.1 R 8.0
+yd | filter chip, chosen | mock T 4.6 B 10.5 L 7.3 R 8.7 | Unity T 9.4 B 6.7 L 6.9 R 6.0
+yd | filter chip | mock T 4.9 B 5.8 L 6.3 R 3.5 | Unity T 4.0 B 4.7 L 6.3 R 6.7
+yd | search bar | mock T 9.9 B 7.3 L 10.1 R 10.1 | Unity T 4.0 B 8.7 L 10.5 R 9.9
+yd | search mic disc | mock T 14.8 B 10.5 L 7.4 R 8.2 | Unity T 3.5 B 3.6 L 10.2 R 10.5
+yd | search filter disc | mock T 13.4 B 5.5 L 12.3 R 9.4 | Unity T 9.8 B 11.0 L 10.6 R 9.8
+yd | gear disc | mock T 6.3 B 7.8 L 9.7 R 5.9 | Unity T 6.4 B 6.8 L 8.0 R 4.4
+yd | AR disc | mock T 5.1 B 8.8 L 3.4 R 3.8 | Unity T 5.1 B 7.0 L 4.2 R 8.0
+yd | chat ask bar | mock T 6.8 B 3.2 L 3.5 R 3.0 | Unity T 8.5 B 5.7 L 6.1 R 5.0
+yd | chat ask mic disc | mock T 6.0 B 11.8 L 6.0 R 5.9 | Unity T 13.2 B 12.8 L 12.2 R 12.7
+yd | main bar | mock T 3.9 B 6.9 L 5.0 R 3.6 | Unity T 2.9 B 5.5 L 4.5 R 3.6

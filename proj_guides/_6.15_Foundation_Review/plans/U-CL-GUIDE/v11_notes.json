@@ -4,28 +4,50 @@
    "comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)",
    "«See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare",
    "mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)",
-   "sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)",
    "!card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88",
    "!the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)",
    "Playful: the glints are option A (AT-258: no points, one soft band along the top edge); every chip, the ask bar and a field's tool discs wear the hand line all round and the chips the nested relief on the mock's solid nested face (AT-257/258)",
-   "ground probes (lines 11-12) sit where the content differs (Unity's panel 226-230 pt tall vs 236, the ask bar 58 vs 48): pixel samples on the same bare ground at t = 0 agree within 1-9 /255 (plans/U-CL-GUIDE/sheets_run*.txt)",
-   "plate: the kit's «title» step in the plate's own 12 | 16 inset (AT-247); V11's 84 pt is its least height, and it grows to hold its three lines where the look's type steps run taller than the mock's (eyebrow 13 / line 14 vs 11 / 13; Playful's own steps)"
-  ]
+   "plate: the kit's «title» step in the plate's own 12 | 16 inset (AT-247); V11's 84 pt is its least height, and it grows to hold its three lines where the look's type steps run taller than the mock's (eyebrow 13 / line 14 vs 11 / 13; Playful's own steps)",
+   "sizes (G-A): Avatar L 58, the ask bar 48 + its 1 pt line, chips 36 tall at 14 sides and 14 type, the Guide line 15.5 bold: the V11 mock's",
+   "the Guide line's underline: thin gold --ts-link-line rgba(242,181,68,.6), drawn once the panel is on its themed root (G-A)"
+  ],
+  "why": {
+   "v11-plate": "AT-258 (4): the plate grows to hold its three lines (each look's type steps)",
+   "guide-panel-line": "Q-GA1 (Architect, 18 Dec): UI Toolkit has no line-height; two lines at 15.5 draw 42 pt vs the mock's 1.25 (39); words, size, weight and wrap match",
+   "guide-panel-try": "AT-210 (U-CL C1): Playful's own eyebrow step (19 pt line vs 16)",
+   "guide-panel-chips": "LY2-36: the row's box spans the panel with 4 pt foot room for the raised shadow; its chips are 36 tall at the mock's y within 1 pt",
+   "v11-chips": "LY2-36 (TsChipRow): the row's box spans the card with 8 pt top and foot room; its chips stand at the mock's 596, 36 tall",
+   "Guide panel ground, lower right": "AT-247 Live ground: the moving light stands where the comet is at t = 3 s (BirthShare 0.875, TsLight); same-ground samples at t = 0 agree within 1-9 /255",
+   "Guide panel ground, under the ask bar": "AT-247 Live ground: the moving light stands where the comet is at t = 3 s (BirthShare 0.875, TsLight); same-ground samples at t = 0 agree within 1-9 /255",
+   "card bar face": "V12 (the bars' faces and controls, out of this round, F5)"
+  }
  },
  "chat": {
   "all": [
    "comet head: the birth point line (as on the card sheet)",
-   "client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight",
    "!main bar face = --ts-navbar-glass, the bar's own face (V12 bar face, out of this round): lighter than V11's navy; the cradle notch instead of V11's raised disc over a flat bar (V12 nav cradle)",
-   "ground probe line 8 sits where Unity's thread shows the visitor's bubble (the client's thread fold), not bare ground",
-   "the thread's fold: a message the fold would cut is not drawn (empty space under the context); V11 fades it with a CSS mask, which UI Toolkit has no form of over the moving Live ground"
-  ]
+   "the thread's fold: a message the fold would cut is not drawn (empty space under the context); V11 fades it with a CSS mask, which UI Toolkit has no form of over the moving Live ground",
+   "client features -> U-CL PROPAGATE (AT-259): the read-along highlight (owner: the Guide's thread, GuidePanelView / TsReadAlong) and the wall's place label «The Domed church» (owner: the Wall domain's place label); every kit part the mock shows is on the page: grab handle, gear disc, suggestion row with the eye in its disc, the AR status dot, the long placeholder",
+   "the suggestion row: «What happened in 1755?» stands aside when it does not fit whole (LY2-36); the mock fades it at the edge"
+  ],
+  "why": {
+   "guide-panel-line": "DC-19/41/67: one head on every Guide panel (the lead 15.5 bold); the mock's chat head is 17",
+   "guide-panel-context": "LY2-23: «You're looking at» is words alone, no box: the block spans the row; its words start at the mock's 28/424 within 3 pt",
+   "guide-panel-ask": "AT-54 + the kit's 48 pt field target (--ts-touch-target): the mock's 44 pt bar is under the field's target; its foot at the mock's 756",
+   "chat ground, under the thread": "LY2-17: the thread folds from its top, a bubble the fold would cut is not drawn (UI Toolkit has no mask over the moving Live ground); the mock fades it",
+   "main bar face": "V12 (the bars' faces and controls, out of this round, F5)"
+  }
  },
  "cta": {
   "all": [
    "the mock's caption labels are not drawn in Unity (the mock's annotations)",
    "!the bars' body faces: --ts-navbar-glass (V12); the main bar's cradle notch (V12 nav cradle) where V11 draws a flat bar under the raised disc",
    "mascot picture (q7)"
-  ]
+  ],
+  "why": {
+   "v11-avatar": "AT-25: the lit disc a bit bigger (--ts-cta-scale-disc 1.08: 58 -> 63)",
+   "v11-cta-button": "AT-25: the lit button a bit bigger and lifted (--ts-cta-scale 1.06 on 175 x 49); the words 4 pt wider in the theme's face",
+   "card bar face": "V12 (the bars' faces and controls, out of this round, F5)"
+  }
  }
 }
