@@ -4,7 +4,7 @@ Brief for one worker round (Opus). Read it whole first. Then read:
 - `U-MD1.md` (the parent packet; this brief wins where they differ);
 - `_ledger.md`;
 - `U-MD1a_go.md` (the record as built);
-- `decisions/media.md`, the whole file (live and superseded lines; MD-360/361 = as built).
+- `proj_guides/domains/media/arquivo/decisions.md`, the whole file (live and superseded lines; MD-360/361 = as built).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows`, `unity-test-run`, `unity-playmode-fixture`, `visual-check`, `round-close`.
 

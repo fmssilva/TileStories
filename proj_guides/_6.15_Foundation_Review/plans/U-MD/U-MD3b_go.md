@@ -8,7 +8,7 @@ Read it whole first. Then read:
 - `U-MD3.md` (the packet, with its updates of 12 and 13 Dec: binding where they differ; this brief is binding over all, and MD-599 takes three of its parts to U-MD10);
 - `U-MD3a_go.md` (built f775e94: `SheetStopRule` in Services + `SnapFree`, `DockHeightRule`, `DockHeadRule`, `PagePlaceRule`, `CardDockRule`, dock data, 4.3 row);
 - `U-MD6b_go.md` (`PageView`, `TsPanelBar`, `TsItemBar`, as built);
-- `_ledger.md`; `decisions/media.md`: the lines below and MD-597..606 (MD-L3); `detail-card.md` DC-300..327 (the card as it is today: hero follows the stop DC-324/325, DC-326, DC-327).
+- `_ledger.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-597..606 (MD-L3); `detail-card.md` DC-300..327 (the card as it is today: hero follows the stop DC-324/325, DC-326, DC-327).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

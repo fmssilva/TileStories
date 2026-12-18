@@ -4,7 +4,7 @@ Brief for one worker round (**Opus**: it reshapes `MediaService`'s stack around 
 Read it whole first. Then read:
 - `U-MD6.md` (the packet, with «Update 12 Dec» and «Update 12 Dec (5)»: binding where they differ);
 - `_ledger.md`;
-- `decisions/media.md`: the lines below, the line «Dev 12 dez (noite)» (top of the file) and MD-520..530 (this round's);
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below, the line «Dev 12 dez (noite)» (top of the file) and MD-520..530 (this round's);
 - `U-MD16a_go.md` («Nearest», `MediaShowTargets`) and `U-MD8a_go.md` (`ModelTourRule.HasTour`, read here).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows` (two kit rows), `visual-check` (Editor rows only), `unity-playmode-fixture` (the rows' real-click tests), `unity-test-run`, `round-close`.

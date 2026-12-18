@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `U-MD8.md` (the packet, with its 12 Dec updates: binding where they differ; this brief is binding over both);
 - `U-MD8a_go.md` (built e0f3bf9: `MediaViewRule`, `PartsOverlayRule`, `ModelTourRule`, `PanoramaGroupRule`, `PanoramaPlanRule.Cone`, the converters);
 - `U-MD6b_go.md` (the item page you build on);
-- `_ledger.md`; `decisions/media.md`: the lines below and MD-569..576.
+- `_ledger.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-569..576.
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

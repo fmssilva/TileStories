@@ -4,7 +4,7 @@ Brief for one worker round (**Sonnet**: pure rules on data and services that exi
 Read it whole first. Then read:
 - `U-MD4.md` (the packet, with its «Update 12 Dec» and «Update 12 Dec (3)» sections: binding where they differ);
 - `_ledger.md`;
-- `decisions/media.md`: the lines below and MD-446..452 (this round's).
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-446..452 (this round's).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows` (two rows), `visual-check` (Editor rows only), `unity-playmode-fixture` (the rows' real-click test), `unity-test-run`, `round-close`.
 

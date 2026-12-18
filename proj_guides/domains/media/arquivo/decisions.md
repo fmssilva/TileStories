@@ -1,3 +1,5 @@
+Arquivo: o que está em vigor é o `_media.md`. Decisão nova = muda o doc + uma linha aqui, só com o ID seguinte e o porquê.
+
 # Média de um lugar (MD)
 Comentários lidos até 2026-12-12T05:58:42Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
 Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.

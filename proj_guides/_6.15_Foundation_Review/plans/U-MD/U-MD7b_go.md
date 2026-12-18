@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `U-MD7.md` (the packet, with its 12 and 13 Dec updates: binding where they differ; this brief is binding over both);
 - `U-MD7a_go.md` (built 6250fb1: `MediaPlayback`, the moved players, `SegmentBarRule`, `AudioPictureRule`, `AnimationViewRule`);
 - `U-MD6b_go.md` (the page you build on: `PageView`, `TsItemBar`, `MediaItemPage`, `MediaItemPanel`);
-- `_ledger.md`; `decisions/media.md`: the lines below and MD-569..576.
+- `_ledger.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-569..576.
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

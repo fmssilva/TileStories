@@ -1,0 +1,81 @@
+# Nav bar e caminho · v1
+Estado: maqueta
+As duas barras de baixo (principal e do cartão) e o caminho no topo das páginas.
+
+**Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
+
+**Perguntas tuas:** §1 (que secções estão na barra; contraste das palavras), §2 (altura do ✦).
+
+## 1. Barra do cartão
+![agora](screens/barra-cartao.jpg)
+
+- **Fica:** a escolhida sobe num disco cheio da cor da secção e a barra afunda por baixo (NB-101, AT-250). O Guia tem a cara do Azu explorador, com a luz do CTA, e não deforma a barra. Compacta: 56 px de altura, disco 50, ícones 20, Azu 38, palavra a 2 px do ícone; corpo de vidro (AT-267).
+- **Comporta-se:** abre neutra, sem nada escolhido. Tocar salta para a secção. A Média abre a Sub-row por trás da barra. Todas as palavras têm a cor da secção; a escolhida vai a negrito.
+- **Cores:** Guide dourado · About verde-azulado · Stories sépia · Media azul · Animate magenta · Games vermelho-coral · Visit verde (AT-66).
+- **Peças:** `TsNavBar`, `TsAvatarButton` e `SubRowView` da tab App. A mesma peça serve as duas barras.
+- **Código:** `4_Components/Nav/TsNavBar`, `NavBarShapeRule`
+- **Editor:** 4.2 Sections · 1.2.5 › Navegação
+- **Dados:** secções do cartão (máx. 6 na barra)
+- **Prova:** print ao lado deste nos 4 looks; `CardFlowSceneTests`, `TsFieldNavBarTests`
+
+![looks](screens/barra-cartao-looks.jpg)
+
+### Notas
+> PERGUNTA: há duas listas. O print tem Guide · About · Stories · Media · Games · Visit. A MD-228 diz Guide · About · Media · Animate · Stories · Games, com o Visit no fim do About, e ficou à espera do teu OK. Recomendo a segunda, se o Animate for uma das novidades que queres mostrar nos testes; nesse caso o print tem de ser refeito. Ver também a Média, §18.
+
+> PERGUNTA: a NB-99 pede 7:1 nas palavras da barra. Com o vidro novo, nos dois looks claros, medi cerca de 4 a 5,5:1 nos prints (estimativa; o pior é na parede escura). Recomendo baixar o mínimo para 4,5:1 e escurecer só as cores que não chegam lá: 7:1 obrigava a barra a ser quase opaca.
+
+## 2. Barra principal
+![agora](screens/barra-principal.jpg)
+
+- **Fica:** Explore · ✦ Guide · You. O ✦ é maior, a dourado, e não deforma a barra (NB-18/55/56). O corpo é a superfície n1 da tab App §1. Print da V12: as medidas e o vidro são os do §1.
+- **Comporta-se:** neutra ao abrir. Com a conversa aberta, o ✦ passa a CTA + Selecionado. «Through time» e o zoom ficam por cima, nos cantos.
+- **Peças:** `TsNavBar`, `TsIconButton` da tab App.
+- **Código:** `4_Components/Nav/TsNavBar`
+- **Editor:** 1.2.5 › Navegação · 1.3.4 Main AR screen
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks; `MainScreenSceneTests`
+
+![looks](screens/barra-principal-looks.jpg)
+
+### Notas
+> PERGUNTA: no Unity o ✦ sobe cerca de 29 pt acima da barra; na maqueta, cerca de 8 pt. Recomendo seguir a maqueta: 29 pt empurra o painel do Guia e o Mini para cima.
+
+## 3. Caminho na cabeça da página
+![agora](screens/caminho.jpg)
+
+- **Fica:** título e, por baixo, «Home › lugar › … › anterior». A página atual nunca aparece no caminho (NB-79/80). Print com a pele antiga: vale a estrutura, o aspeto é o da tab App §4.
+- **Comporta-se:** só aparece a partir do 3.º nível (NB-95). ✕ esvazia o caminho e volta à base. ‹ volta uma página; premir longo abre a lista (NB-85/90). Tocar num nome salta para lá.
+- **Peças:** `TsTopBar` da tab App, `PathLineView`.
+- **Código:** `Services/Runtime/Ui/Path/`, `AppShell` (`RouterRule`, `AppRouter`)
+- **Editor:** 1.2.6 › The path (só leitura)
+- **Dados:** só em memória, nunca gravado
+- **Prova:** print ao lado deste; `AppPathSceneTests`
+
+### Notas
+
+## 4. Caminho no cartão a meio ecrã
+![agora](screens/caminho-meio.jpg)
+
+- **Fica:** sem título na barra, porque já está na imagem; o caminho vai numa cápsula de vidro (NB-97/98). Print com a pele antiga: vale a estrutura.
+- **Comporta-se:** a subir para ecrã inteiro, passa a ser a cabeça do §3. Na raiz mostra ⌄ em vez de ‹.
+- **Peças:** `TsTopBar`, `PathLineView`.
+- **Código:** `Services/Runtime/Ui/Path/`
+- **Editor:** 1.2.6 › The path (só leitura)
+- **Dados:** nada novo
+- **Prova:** print ao lado deste; `AppPathSceneTests`, `CardTopFormatsSceneTests`
+
+### Notas
+
+## 5. Lista do caminho
+![agora](screens/caminho-lista.jpg)
+
+- **Fica:** «O teu caminho · N páginas»; em cima onde estás, por baixo as anteriores com miniatura (NB-92/93). Print com a pele antiga: vale a estrutura.
+- **Comporta-se:** desce da cabeça da página. Uma linha = uma página; separadores, Full, pontos e Animate são estados, não linhas. Máximo 20, com a raiz fixa.
+- **Peças:** `TsSheet`, `TsListRow`, `PathListView`.
+- **Código:** `Services/Runtime/Ui/Path/`
+- **Editor:** nenhum
+- **Dados:** só em memória
+- **Prova:** print ao lado deste; `AppPathSceneTests`
+
+### Notas

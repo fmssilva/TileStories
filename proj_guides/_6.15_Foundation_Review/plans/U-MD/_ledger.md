@@ -1,5 +1,5 @@
 # U-MD ledger · Média lead (live; re-read after a compaction)
-Law: `decisions/media.md` (MD-01..687; next free MD-688; DC next free DC-368). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
+Law: `proj_guides/domains/media/arquivo/decisions.md` (MD-01..687; next free MD-688; DC next free DC-368). Plan: `../U-MD_media_plano.md` (order, trace). Packets: `U-MD*.md` (each ends with «Update 12 Dec · Média lead»). Lead never writes Unity code; the Architect approves, launches, reports.
 
 ## Status per block (14 Dec, MD-L6)
 | Block | Status | Brief / next | Model |

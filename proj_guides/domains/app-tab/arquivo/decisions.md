@@ -1,3 +1,5 @@
+Arquivo: o que está em vigor é o `_app-tab.md`. Decisão nova = muda o doc + uma linha aqui, só com o ID seguinte e o porquê.
+
 # Tab App (estrutura, componentes, efeitos, modelos) (AT)
 Comentários lidos até 2026-12-07T16:29:23Z (página OT, slug 5c11a017).
 Limites: árvore 1.x, componentes, efeitos, modelos de página. Barra de navegação → navbar.md; Sub-row → ontap.md.

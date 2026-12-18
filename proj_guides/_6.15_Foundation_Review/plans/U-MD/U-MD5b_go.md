@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `U-MD5.md` (the packet, with «Update 12 Dec», «Update 13 Dec» and «Update 14 Dec · MD-L3»: binding where they differ; this brief is binding over all);
 - `U-MD5a_go.md` (the engine this skin draws: `TimelineLanesRule`, `TimelineNowRule`, `TimelineClockRule`, built eed7b66);
 - `U-MD4b_go.md` (part 1 as built in 8833ed2 + p1b: `MediaGalleryPage` with `Views` Grid ‖ Timeline and the Soon state, `MediaGalleryMount` in the card's `PageSlot`, the collapse of p1b; «Part 2 after 8833ed2» for the dock);
-- `_ledger.md`; `domains/media/_todo.md` (the U-MD2b block: «Test data …» and «U-MD5b (from U-MD5a eed7b66) …»); `decisions/media.md`: the lines below, MD-576, MD-600, MD-606 and the line «Arq 14 dez» (line 35); `time.md` TI-06..11 (the eras port, fea7f31).
+- `_ledger.md`; `domains/media/_todo.md` (the U-MD2b block: «Test data …» and «U-MD5b (from U-MD5a eed7b66) …»); `proj_guides/domains/media/arquivo/decisions.md`: the lines below, MD-576, MD-600, MD-606 and the line «Arq 14 dez» (line 35); `time.md` TI-06..11 (the eras port, fea7f31).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

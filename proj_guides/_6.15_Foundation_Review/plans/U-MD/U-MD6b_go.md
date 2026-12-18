@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `U-MD6.md` (the packet, with its 12 and 13 Dec updates: binding where they differ; this brief is binding over both);
 - `U-MD3.md` «Unity today» (the 3b pieces this block takes: `PageView`, `TsItemBar`; MD-570);
 - `_ledger.md`;
-- `decisions/media.md`: the lines below and MD-569..576 (this round's);
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-569..576 (this round's);
 - `U-MD6a_go.md` (built de608b7: `MediaItemState`, `KindCommandsRule`, `CommonSlotsRule`, `PointTapRule`, `SeeThroughRule`, `FullViewRule`, `ItemFrameRule`, `InviteBlocksRule`, `MediaAddressRule`);
 - `../U-AP1/` go-plans (built 00070d0, 3492475, 2d30a49: the path line and list, `AppMediaHost`, `MediaPathLink`).
 

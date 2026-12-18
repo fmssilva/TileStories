@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `_README.md` §1-§5;
 - `U-MD3.md` (the parent packet; this brief wins where they differ; the rest of it is U-MD3b, MD-398);
 - `_ledger.md` («Carry-overs»);
-- `decisions/media.md` (the lines below + MD-398..402).
+- `proj_guides/domains/media/arquivo/decisions.md` (the lines below + MD-398..402).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows`, `unity-test-run`, `unity-playmode-fixture`, `visual-check` (one Editor row), `round-close`.
 

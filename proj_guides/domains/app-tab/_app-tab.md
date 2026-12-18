@@ -1,0 +1,263 @@
+# App tab · v1
+Estado: maqueta
+A linguagem visual e as peças partilhadas por toda a app. Os outros domínios apontam para aqui e não redesenham nada. Os prints são a referência do aspeto; os números estão em `valores.md`.
+
+**Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
+
+**Dois tipos de print.** Os §1 a §7 e o §13 têm o aspeto final. Os §8 a §12 e os §14 a §16 vêm da V11/V12: valem pela forma e pelo conteúdo; a face, o contorno e a linha à mão são os do §1 e §2.
+
+**Pergunta tua:** §7 (botões dos avisos com duas ações).
+
+## Regras de todos os ecrãs
+- **Cinco níveis:** 1 superfícies · 2 linhas e luz · 3 elementos · 4 componentes · 5 páginas. Só os níveis 1 e 2 têm valores de aspeto; os outros escolhem (AT-272).
+- **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217).
+- **Acento** (o que está escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-céu `#93B5EE` no Playful escuro (AT-253).
+- **Cores dos grupos** (About, Media, Stories…) têm uma só casa, no tema; iguais na barra, no balão e nos botões (AT-269).
+- **Playful** tem o mesmo vidro e relevo do Premium, com linha à mão a pincel fino em todos os elementos (AT-275). Playful escuro é azul-marinho, nunca roxo.
+- **Azu** é sempre o explorador 3D, também onde um print mostra o azulejo antigo (AT-262).
+- **Texto** a 4,5:1 ou mais nas três paredes: normal, sol e interior escuro (AT-264).
+- **Uma peça por função.** Variante sem uso sai (AT-261).
+- Código das peças: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos níveis (AT-270); os números aqui já são os novos.
+
+## 1. Superfícies
+![agora](screens/superficies.jpg)
+
+- **Fica:** três profundidades: elevado, plano, afundado. Vidro a sério: desfoque de 22 px e face a 66 % nos claros (AT-263). O relevo e a sombra são da profundidade (AT-265).
+- **Comporta-se:** uma face dentro de outra sobe um passo: n1 sobre a parede, n2 sobre n1, n3 dentro de um afundado. Há mais dois tons: CTA (Guia) e invertido (aviso).
+- **Peças:** `TsSurface` (profundidade · tom · passo), `TsVolume`.
+- **Código:** `1_Surfaces/`
+- **Editor:** 1.2.2 Superfícies
+- **Dados:** tema, nomes `--ts-surf-*`
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `SurfaceRuleTests` (a criar), `ThemeTokenGuard`
+
+![looks](screens/superficies-looks.jpg)
+
+### Notas
+
+## 2. Linhas e luz
+![agora](screens/linhas.jpg)
+
+- **Fica:** contorno com luz em cima e sombra em baixo, em todos os looks (AT-274); linha de luz que esvanece nos cantos. No Playful, pincel fino, suave e irregular, com pontas afiladas.
+- **Comporta-se:** normal 1,5 px · fino 1 px · escolhido 2,5 px · CTA 2 px. O halo só existe no CTA e no estado do aviso.
+- **Peças:** `TsRoughFrame`, `HandPenRule`, `TsGlint`, `TsHalo`.
+- **Código:** `2_Lines/`
+- **Editor:** 1.2.3 Linhas e luz
+- **Dados:** tema, nomes `--ts-line-*`, `--ts-hand-*`, `--ts-glint-*`, `--ts-halo-*`
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `HandPenRuleTests`, `GlintRuleTests`
+
+![looks](screens/linhas-looks.jpg)
+
+![pincel a 2x](screens/pincel.jpg)
+
+### Notas
+
+## 3. Elementos
+![agora](screens/elementos.jpg)
+
+- **Fica:** discos, botões, fichas, campo, segmentado, teclas e pontos. Escolhido num disco = anel e ícone no acento; num botão ou ponto = face cheia do acento.
+- **Comporta-se:** o disco leve é um estado, sem contorno e com ícone mais grosso (AT-266). O chevron tem a cor da linha de onde abre: acento, ou dourado com disco transparente (AT-277).
+- **Peças:** `TsIconButton`, `TsButton`, `TsChip`, `TsField`, `TsSegmented`, `TsPeriodKey`, `TsAvatarButton`.
+- **Código:** `3_Elements/`
+- **Editor:** 1.2.4 Elementos
+- **Dados:** escolhas, nunca valores
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `ButtonStateRuleTests` (a criar)
+
+![looks](screens/elementos-looks.jpg)
+
+### Notas
+
+## 4. Barra de topo
+![agora](screens/barra-topo.jpg)
+
+- **Fica:** toda a largura do ecrã, sem cápsula: o degradê do topo da página, de 90 % a 0 em 132 px, com desfoque que também esvanece (AT-273).
+- **Comporta-se:** ✕ à esquerda, título, até 3 botões à direita; botões e título assentam no degradê. O caminho por baixo do título é do doc da Nav bar, §3.
+- **Peças:** `TsTopBar`, `TsFade`, `TsIconButton`.
+- **Código:** `4_Components/Page/`
+- **Editor:** 1.2.5 Componentes · 1.2.2 › Barra de topo
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `TopBarPrintsTests`
+
+![looks](screens/barra-topo-looks.jpg)
+
+### Notas
+
+## 5. Comandos em dois andares
+![agora](screens/comandos.jpg)
+
+- **Fica:** em cima os comandos próprios do item, num afundado; em baixo os comuns. Sem linha a dividir; 132 px de altura ao todo (AT-276).
+- **Comporta-se:** sem palavras por baixo dos ícones, por omissão (AT-226). O que não se aplica esconde-se.
+- **Peças:** `TsCommandRows`, `TsIconButton`, `TsTransport`.
+- **Código:** `4_Components/Page/`
+- **Editor:** 1.2.5 Componentes
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `CommandRowsLayoutTests` (a criar)
+
+![looks](screens/comandos-looks.jpg)
+
+### Notas
+
+## 6. Sub-row
+![agora](screens/sub-row.jpg)
+
+- **Fica:** linha em cima na cor do acento, que esvanece nas pontas; chevron num disco leve, da mesma cor; períodos num afundado.
+- **Comporta-se:** um período com mais datas abre uma segunda linha, com o chevron por baixo da tecla escolhida (AT-255).
+- **Peças:** `SubRowView`, `TsTimeline`, `TsIconButton`.
+- **Código:** `4_Components/Nav/`, `4_Components/Timeline/`
+- **Editor:** 1.2.5 Componentes
+- **Dados:** períodos do domínio Tempo
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `TimelineGalleryTests`
+
+![looks](screens/sub-row-looks.jpg)
+
+### Notas
+
+## 7. Avisos do sistema
+![agora](screens/alertas.jpg)
+
+- **Fica:** placa sólida no tom contrário ao modo; a cor do estado só no disco e no halo de baixo (AT-268). Nunca dourado.
+- **Comporta-se:** entra por baixo da pesquisa. Só fechar, uma ação ou duas ações.
+- **Peças:** `TsNotice`, `TsStatusDot`.
+- **Código:** `4_Components/`
+- **Editor:** 1.2.5 Componentes
+- **Dados:** textos dos avisos da app
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `SystemNoticeDockSceneTests`
+
+![looks](screens/alertas-looks.jpg)
+
+### Notas
+> PERGUNTA: o aviso final só mostra um «OK». Na V12, com duas ações, «Try again» era verde e «Download» preto. Recomendo a mesma face neutra nos dois, para a cor ficar só no estado.
+
+## 8. Controlos
+![agora](screens/controlos.jpg)
+
+- **Fica:** segmentado e deslizador dentro de um poço afundado; trilho do deslizador sempre visível; interruptor com o acento quando ligado (AT-249). Print da V12.
+- **Comporta-se:** no segmentado, a escolha é uma peça levantada no Premium e a face do acento com ✓ no Playful. Palavra que não cabe passa a lista de linhas.
+- **Peças:** `TsSegmented`, `TsSwitch`, `TsSlider`, `TsButton`, `TsChip`, `TsListRow`.
+- **Código:** `3_Elements/`
+- **Editor:** 1.2.4 Elementos
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks; `KitV12GalleryTests`, `ButtonStatesSceneTests`
+
+![looks](screens/controlos-looks.jpg)
+
+### Notas
+
+## 9. CTA e Guia aceso
+![agora](screens/cta.jpg)
+
+- **Fica:** print da V11, com o Azu antigo. Premium = aro dourado com brilho quente e curto. Playful = linha à mão forte com brilho dourado e os três riscos, sem aro (AT-247).
+- **Comporta-se:** CTA + Selecionado = face do acento com a luz do CTA. O texto a dourado no claro usa a tinta `#7A5A1E`, para se ler.
+- **Peças:** `TsAvatarButton`, `TsButton`, `TsHalo`, `TsNavBar`.
+- **Código:** `3_Elements/`, `2_Lines/`
+- **Editor:** 1.2.3 · 1.2.4
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks; `ButtonStatesSceneTests`, `GuideV11GalleryTests`
+
+![looks](screens/cta-looks.jpg)
+
+### Notas
+
+## 10. Painel do Guia
+![agora](screens/guia.jpg)
+
+- **Fica:** print da V11, com o Azu antigo. Chão em nuvem suave, branco para dourado, a mexer devagar; sem grão, sem fitas, sem linhas; um cometa corre no bordo (AT-245/247).
+- **Comporta-se:** em repouso mostra o convite, «TRY ASKING», perguntas e o campo. Com Reduzir movimento, a nuvem e o cometa param.
+- **Peças:** `TsSurface` no tom CTA, `TsLight`, `TsComet`, `TsAvatarButton`, `TsField`.
+- **Código:** `1_Surfaces/Light/`, `Ui/Effects/Comet/`
+- **Editor:** 1.2.5 › Painel do Guia
+- **Dados:** perguntas do lugar
+- **Prova:** print ao lado deste nos 4 looks; `LivePanelViewTests`, `GuideV11GalleryTests`
+
+![looks](screens/guia-looks.jpg)
+
+### Notas
+
+## 11. Conversa com o Guia
+![agora](screens/conversa.jpg)
+
+- **Fica:** print da V11, com o Azu antigo. Mensagens lisas, sem contorno: a do visitante no acento, a do Azu um tom ao lado; a frase a ser lida acesa a dourado (DC-288, AT-247).
+- **Comporta-se:** a cabeça diz «Answering you…» com pausa; uma pergunta já feita não volta como sugestão (DC-313).
+- **Peças:** `TsBubble`, `TsReadAlong`, `TsChip`, `TsField`.
+- **Código:** `4_Components/Talk/`, `3_Elements/Type/`
+- **Editor:** 1.2.5 · 7.1
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks; `GuideV11GalleryTests`
+
+![looks](screens/conversa-looks.jpg)
+
+### Notas
+
+## 12. Cartões de escolha
+![agora](screens/escolhas.jpg)
+
+- **Fica:** print da V12, com o Azu antigo. Cartão escolhido = contorno no acento e ✓ no canto; o resto fica neutro. Um só botão cheio, em baixo.
+- **Comporta-se:** tocar escolhe sem sair do ecrã; «Let's go» avança.
+- **Peças:** `TsChoice`, `TsSegmented`, `TsButton`, `TsDots`.
+- **Código:** `4_Components/Talk/`
+- **Editor:** 1.2.5
+- **Dados:** `VisitorProfile`
+- **Prova:** print ao lado deste nos 4 looks; `KitV12GalleryTests`
+
+![looks](screens/escolhas-looks.jpg)
+
+### Notas
+
+## 13. Mini do Guia
+![agora](screens/mini.jpg)
+
+- **Fica:** vidro no tom CTA, com contorno dourado; cara do Azu, o que está a mostrar e um botão.
+- **Comporta-se:** ⌃ abre a conversa. O que o Mini diz e quando aparece é do domínio Guia.
+- **Peças:** `TsMini`, `TsAvatarButton`.
+- **Código:** `4_Components/Mini/`
+- **Editor:** 1.2.5 Componentes
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `MiniSceneTests`
+
+![looks](screens/mini-looks.jpg)
+
+### Notas
+
+## 14. Transferências
+![agora](screens/transferencias.jpg)
+
+- **Fica:** print da V12. Uma placa com nome, tamanho, estado e uma ação; progresso dentro de um poço.
+- **Comporta-se:** a mesma placa muda de estado: por transferir, à espera de Wi-Fi, a transferir, em pausa, pronta.
+- **Peças:** `TsSurface`, `TsProgress`, `TsButton`.
+- **Código:** `3_Elements/Messages/`
+- **Editor:** 1.2.4 · 1.2.5
+- **Dados:** pacote da visita
+- **Prova:** print ao lado deste nos 4 looks; `PackPanelSceneTests`
+
+![looks](screens/transferencias-looks.jpg)
+
+### Notas
+
+## 15. Balão do On tap (Playful)
+![agora](screens/balao.jpg)
+
+- **Fica:** print da V12; as cores dos quatro botões passam às dos grupos (AT-269). O balão guarda a cor da categoria; nome numa fita; fitas dos botões claras no claro e escuras no escuro; tudo com linha à mão (AT-250/251).
+- **Comporta-se:** só o aspeto é decidido aqui. Que botões aparecem, e por que ordem, é do domínio On tap.
+- **Peças:** `FullBalloonView`, `TsPointer`.
+- **Código:** `4_Components/Balloon/`
+- **Editor:** 1.2.5 › Balão
+- **Dados:** cor da categoria do lugar
+- **Prova:** print ao lado deste nos 2 looks Playful; `FullBalloonSceneTests`
+
+![looks](screens/balao-looks.jpg)
+
+### Notas
+
+## 16. Peças pequenas
+![agora](screens/pecas.jpg)
+
+- **Fica:** print da V12, com o Azu antigo. 1 balão pequeno · 2 seta de bordo para um lugar fora do ecrã · 3 ícones Animate · 4 texto que abre («Read the whole story») · 5 arco da mão que ensina o gesto · 6 moldura de «é aqui» · 7 Mini do Guia (o atual é o §13).
+- **Comporta-se:** a seta de bordo é dourada porque indica caminho. A moldura é dourada quando é o Guia a mostrar; quando é o visitante que toca, usa a cor do ponto (MD-667).
+- **Peças:** `EdgeIndicatorView`, `TsAnimatedIcon`, `TsOpenRow`, `TsDemoArc`, `TsShowFrame`, `TsMini`.
+- **Código:** `4_Components/`, `3_Elements/Icons/`
+- **Editor:** 1.2.5 Componentes
+- **Dados:** nada novo
+- **Prova:** print ao lado deste nos 4 looks; `KitV12GalleryTests`, `ShowFrameSceneTests`
+
+![looks](screens/pecas-looks.jpg)
+
+### Notas

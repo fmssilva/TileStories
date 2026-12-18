@@ -1,9 +1,9 @@
 # U-MD4c · The gallery, fixes from the developer's p1b review: kinds order, the whole Best of opens the gallery, quieter demo rings, one filter panel · S · fix (one round)
-Brief for one worker round (**Opus**). Written 14 Dec (Média lead, MD-L7) from the developer's review of the U-MD4b p1b sheets: MD-683..686 (`decisions/media.md`, 6b30519). All four are screen fixes to what part 1 built in the card. None touches the dock, so this is its own short block and stays out of U-MD4b part 2.
+Brief for one worker round (**Opus**). Written 14 Dec (Média lead, MD-L7) from the developer's review of the U-MD4b p1b sheets: MD-683..686 (`proj_guides/domains/media/arquivo/decisions.md`, 6b30519). All four are screen fixes to what part 1 built in the card. None touches the dock, so this is its own short block and stays out of U-MD4b part 2.
 
 Read it whole first. Then read:
 - `U-MD4b_go.md`, part 1 as built (8833ed2 + p1b) and «Part 2 after 8833ed2»;
-- `decisions/media.md` MD-676..687 and `app-tab.md` AT-61/62;
+- `proj_guides/domains/media/arquivo/decisions.md` MD-676..687 and `app-tab.md` AT-61/62;
 - the p1b sheets and diff list (`scratchpad/u_md4b/sheets/diff_list_gallery.md`; ask the Architect for the path if it has moved).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `unity-playmode-fixture`, `unity-test-run`, `round-close`.

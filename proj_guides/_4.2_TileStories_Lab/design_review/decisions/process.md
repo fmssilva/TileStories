@@ -38,6 +38,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] PR-33 · Valores globais aprovados: P3.3b (12), P3.4 (12), P3.4b (12), P3.4b2/b3 (7, G38 anel segue a forma, G39 sombra sobre média no escuro); P3.2 registo de componentes «as built» · decidido (página) · global_styles 1-4, p32_approvals (18-19 nov); DEC:43 · —
 - [ ] PR-34 · Dev 06 dez: pausa no design dos domínios até a tab App estar feita e validada (Playful à mão em TODOS os elementos, claro e escuro). Continuam os motores (Unity do tema, estrutura do world container); os builds V2b e V7g esperam. · Dev ✅ · DEC:207 · —
 - [ ] PR-35 · Processo: briefs Unity levam a página de decisão do Lab; sequenciar melhor, lançar só quando a base está decidida («bem feito à primeira»), menos tokens. · decidido (página) · DEC:425 · —
+- [x] PR-36 · O workspace inteiro só se lê ao planear um domínio novo, e só o Arquiteto; o histórico de decisões, só o líder do domínio; o worker recebe as decisões em vigor e os prints das maquetas decididas, um por ecrã (página ou peça nova sem print = não arranca) · Dev ✅ 18 dez · `__AI_worker.md` §1 · —
+- [x] PR-37 · Rondas S (um dono, padrão existente) constroem logo; M e L esperam o OK do plano · Dev ✅ 18 dez · `__AI_worker.md` §2 · —
+- [x] PR-38 · O aspeto fecha-se por domínio (`Estado: pronto` no doc, com o OK dele), nunca para a app toda; comentário novo a um domínio fechado = uma nota no doc, feita na ronda seguinte desse domínio · Dev ✅ 18 dez · `__AI_Architect.md` §5 · —
+- [x] PR-39 · Notas de aprendizagem só a pedido · Dev ✅ 18 dez · skill `round-close` · —
+- [x] PR-40 · Um doc v1 por domínio, `domains/<d>/_<d>.md`: só o que é agora, um print por ecrã, notas dele no próprio doc; decisões antigas em `arquivo/` · Dev ✅ 18 dez · `.clinerules/00` §6 · —
 
 ## Rejeitado / substituído
 - [ ] PR-80 · Níveis «Lab a 100 %» / «80 %» / «pronto quando decidido» vs tabela 100/90/80/70/60/30 (Eficiência) · ❌ perdeu; ganha a tabela · Contradições entre páginas; DEC:326 · —

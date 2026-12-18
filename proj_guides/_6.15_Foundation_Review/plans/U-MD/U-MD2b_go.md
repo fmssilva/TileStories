@@ -11,7 +11,7 @@ What U-MD6b, U-MD7b and U-MD2a already built is **not** redone (MD-608):
 Read it whole first. Then read:
 - `U-MD2.md` (the packet, with its 12 and 13 Dec updates: binding where they differ; this brief is binding over all);
 - `U-MD2a_go.md` (built a081fda: the engine you skin);
-- `_ledger.md`; `domains/media/_todo.md` (the 14 Dec questions); `decisions/media.md`: the lines below and MD-597..608 (MD-L3).
+- `_ledger.md`; `domains/media/_todo.md` (the 14 Dec questions); `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-597..608 (MD-L3).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

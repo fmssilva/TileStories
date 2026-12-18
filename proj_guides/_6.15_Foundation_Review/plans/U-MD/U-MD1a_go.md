@@ -1,5 +1,5 @@
 # U-MD1a · Media data: assembly, record, sets, app + wall files, registrations · M · engine (no skin, no rules, no service)
-Brief for one worker round. Read whole, then `_README.md` §1-§5, `U-MD1.md` (the parent packet; this brief wins where they differ), `_ledger.md`, `decisions/media.md` whole (live + superseded lines), the U-MD1 handoff (`scratchpad/umd1_handoff.md`, its «Update 12 Dec» is binding). Worker rules: `__AI_worker.md`; skills `round-close`, `unity-test-run` (STEP 1). No Editor rows here, so no `editor-rows` and no visual walk; no PlayMode.
+Brief for one worker round. Read whole, then `_README.md` §1-§5, `U-MD1.md` (the parent packet; this brief wins where they differ), `_ledger.md`, `proj_guides/domains/media/arquivo/decisions.md` whole (live + superseded lines), the U-MD1 handoff (`scratchpad/umd1_handoff.md`, its «Update 12 Dec» is binding). Worker rules: `__AI_worker.md`; skills `round-close`, `unity-test-run` (STEP 1). No Editor rows here, so no `editor-rows` and no visual walk; no PlayMode.
 
 ## Goal
 Media becomes a domain with its own assembly and its whole data shape, as a framework (a palace, a square, a viewpoint, a statue, a bridge, a factory: MD-330). Nothing a visitor sees changes; no rule, source, service or Editor row yet (U-MD1b).
@@ -105,7 +105,7 @@ Media becomes a domain with its own assembly and its whole data shape, as a fram
 - `AppShell/Runtime/AppDocumentFamilies.cs`: `TileStories.Media.MediaRegistrations.Register(families);`.
 - References to `TileStories.Media` in: `AppShell/Runtime/TileStories.AppShell.asmdef`, `Card/Runtime/TileStories.Card.asmdef`, `Guide/Runtime/TileStories.Guide.asmdef`, `PoiEditor/Editor/TileStories.Editor.asmdef`, `TestKit/EditMode/TileStories.Editor.Tests.asmdef`, `TestKit/PlayMode/TileStories.Tests.asmdef`, `DevTools/TileStories.DevTools.asmdef` (DomainShapeTests' consumer list).
 - `TestKit/EditMode/AssemblyLevelTests.cs`: `["TileStories.Media"] = 7` (+ the assembly list near line ~126 if it names them).
-- `DOMAINS.md`: row `| Media | Framework/Media | 7 | scaffold | U-MD | media | design_review/md2_media.html; decisions/media.md; _6.15_Foundation_Review/plans/U-MD_media_plano.md | - | - | src/core/media.js; src/media/* | - |` (check the Sheet column with the Architect; `-` if none).
+- `DOMAINS.md`: row `| Media | Framework/Media | 7 | scaffold | U-MD | media | design_review/md2_media.html; proj_guides/domains/media/arquivo/decisions.md; _6.15_Foundation_Review/plans/U-MD_media_plano.md | - | - | src/core/media.js; src/media/* | - |` (check the Sheet column with the Architect; `-` if none).
 - `tools/notes.tsv`: rows for `…/Framework/Media`, `Media/Runtime`, `Media/Runtime/Data`, `Media/Tests/EditMode`, `Media/Runtime/TileStories.Media.asmdef` (ASCII, one line each).
 - `Wall/Runtime/WallData/WallRegistrations.cs`: only the comment on `Media` (schema owner = Media; the record's parts live in Media/Runtime/Data). No code change.
 

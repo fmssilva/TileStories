@@ -11,7 +11,7 @@ Read it whole first. Then read:
 - `U-MD3b_go.md` (the dock: `TsSheet` head states, `ControlRow`, progress edge, built c6a4bc7);
 - `U-MD2b_go.md` (Segmented compact with counts MD-630, Field-button, `TsAnimatedIcon`, MD-629: the Checked form left out);
 - `U-MD4b_go.md` (part 1 as built in 8833ed2 + p1b; «Part 2 after 8833ed2»): `MediaGalleryPage`, `MediaGalleryMount`, `PageSlot`, `GalleryTileRule`, `MediaTileView`;
-- `_ledger.md`; `domains/media/_todo.md` (U-MD8b block: «Animate family colour»); `decisions/media.md`: the lines below, MD-575, MD-606..608, MD-621..630 and the line «Arq 14 dez» (line 35); `navbar.md` NB-99 (bar labels in the section colour, ≥ 7:1).
+- `_ledger.md`; `domains/media/_todo.md` (U-MD8b block: «Animate family colour»); `proj_guides/domains/media/arquivo/decisions.md`: the lines below, MD-575, MD-606..608, MD-621..630 and the line «Arq 14 dez» (line 35); `navbar.md` NB-99 (bar labels in the section colour, ≥ 7:1).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

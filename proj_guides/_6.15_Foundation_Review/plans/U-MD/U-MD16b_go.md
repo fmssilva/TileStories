@@ -3,7 +3,7 @@ Brief for one worker round (**Sonnet**: pattern work on rules and drawers that e
 
 Read it whole first. Then read:
 - `_ledger.md` («Carry-overs», U-MD16a lines);
-- `decisions/media.md` MD-403..416, MD-423..436 and this brief's MD-437..445;
+- `proj_guides/domains/media/arquivo/decisions.md` MD-403..416, MD-423..436 and this brief's MD-437..445;
 - `U-MD16a_go.md` («What exists», «Data examples»): the engine you now draw.
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows`, `visual-check`, `unity-playmode-fixture` (real-click tests on the window), `unity-test-run`, `round-close`.

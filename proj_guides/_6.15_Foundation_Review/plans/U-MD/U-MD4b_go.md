@@ -10,7 +10,7 @@ Read it whole first. Then read:
 - `U-MD12_go.md` (it runs before this: `MediaOrigin.Kind`, `MediaEntryRule`, the Best of block and its «Explore all N ›» on the lightbox, MD-597);
 - `U-MD5b_go.md` step 1 (the draft dated records this round's periods need: their one home);
 - `_ledger.md`; `domains/media/_todo.md` (block «U-MD2b (a6d7ec5) open md-22 points»); `domains/media/_media.md` §1 (md-01, md-02, md-10, md-22, md-28) and §3 flows 1-2;
-- `decisions/media.md` (`proj_guides/_4.2_TileStories_Lab/design_review/decisions/media.md`): the lines below, MD-446..452, MD-480..483, MD-565, MD-597, MD-598, MD-636..641, **MD-642..671** (MD-Q answers + MD21; read MD-649, 650, 654, 659, 660, 667, 669, 670, 671 in full) and the line «Arq 14 dez» (line 35); `detail-card.md` DC-82 (the Sub-row's design) and DC-200 (the camera frame = one general piece, `TsShowFrame`).
+- `proj_guides/domains/media/arquivo/decisions.md` (`proj_guides/domains/media/arquivo/decisions.md`): the lines below, MD-446..452, MD-480..483, MD-565, MD-597, MD-598, MD-636..641, **MD-642..671** (MD-Q answers + MD21; read MD-649, 650, 654, 659, 660, 667, 669, 670, 671 in full) and the line «Arq 14 dez» (line 35); `detail-card.md` DC-82 (the Sub-row's design) and DC-200 (the camera frame = one general piece, `TsShowFrame`).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows` (three rows), `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

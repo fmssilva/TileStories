@@ -4,7 +4,7 @@ Brief for one worker round (**Opus**). Written 14 Dec by the Média lead after t
 Read it whole first. Then read:
 - `U-MD6b_go.md` (the item page as built), `U-MD12_go.md` part 3 (what U-MD12c did on md-04/md-06/md-17);
 - U-MD12c's sheets: `md-04.jpg`, `md-06.jpg`, `md-17.jpg` in the Architect's scratchpad `u_md12c_sheets/` (ask for the path if moved);
-- `decisions/media.md`: the lines below and MD-674..676.
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-674..676.
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

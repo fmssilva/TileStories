@@ -1,5 +1,5 @@
 # U-MD packets · Media of a place · shared part
-Read this first, then your block's packet, end to end. Master plan (order, gates, trace): `../U-MD_media_plano.md`. Law: `proj_guides/_4.2_TileStories_Lab/design_review/decisions/media.md` (MD-01..280 + MD-300+; the verbatim lines are copied into each packet; latest wins). Design: `design_review/md2_media.html` › «Doc final» (sections a-j) + rounds R13 → R1 below it; prints `design_review/md2_media/`, `design_review/md4_media_kit/`. Also read `decisions/detail-card.md` (DC built, U-DC4..22) for every piece the packet reuses.
+Read this first, then your block's packet, end to end. Master plan (order, gates, trace): `../U-MD_media_plano.md`. Law: `proj_guides/domains/media/arquivo/decisions.md` (MD-01..280 + MD-300+; the verbatim lines are copied into each packet; latest wins). Design: `design_review/md2_media.html` › «Doc final» (sections a-j) + rounds R13 → R1 below it; prints `design_review/md2_media/`, `design_review/md4_media_kit/`. Also read `decisions/detail-card.md` (DC built, U-DC4..22) for every piece the packet reuses.
 
 ## 1. Standing rules (every packet)
 - Worker packet `proj_guides/__AI_worker.md` §0-§7; skills `round-close`, `unity-test-run`, `unity-playmode-fixture`, `visual-check`; + `editor-rows` when the packet has Editor rows. `python tools/ctx.py <Domain> --focus <folder>` at STEP 1.

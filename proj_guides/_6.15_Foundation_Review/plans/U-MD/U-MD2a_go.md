@@ -5,7 +5,7 @@ Read it whole first. Then read:
 - `_README.md` §1-§2;
 - `U-MD2.md` (the parent packet; this brief wins where they differ; its skin half is U-MD2b);
 - `_ledger.md`;
-- `decisions/media.md` (the lines below + MD-381..386).
+- `proj_guides/domains/media/arquivo/decisions.md` (the lines below + MD-381..386).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows`, `unity-test-run`, `visual-check` (Editor rows only), `round-close`.
 

@@ -3,7 +3,7 @@ Brief for one worker round (**Sonnet** is enough: three pure rules over built da
 
 Read it whole first. Then read:
 - `U-MD9.md` (the packet, with «Update 12 Dec» and «Update 13 Dec»: binding where they differ; this brief is binding over both);
-- `_ledger.md`; `decisions/media.md`: the lines below and MD-575/575 (this round's split and order).
+- `_ledger.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-575/575 (this round's split and order).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `editor-rows` (two kit rows), `visual-check` (Editor rows only), `unity-playmode-fixture` (the rows' real-click tests), `unity-test-run`, `round-close`.
 

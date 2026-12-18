@@ -14,7 +14,7 @@ Read it whole first. Then read:
 - `U-MD12.md` (the packet, with «Update 12 Dec» and «Update 13 Dec»: binding where they differ; this brief is binding over all);
 - `U-MD6b_go.md` and `U-MD7b_go.md` (the item page and the time pieces you open and reuse);
 - `U-MD8b_go.md` (the preview owner now in `Media/Runtime/Preview`);
-- `_ledger.md`; `domains/media/_todo.md`; `decisions/media.md`: the lines below and MD-597..606 (MD-L3); `navbar.md` NB-60..100 (the path owns ‹ and ✕); `detail-card.md` DC-300..327 (the card as built, DC-327 = media on the text column).
+- `_ledger.md`; `domains/media/_todo.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-597..606 (MD-L3); `navbar.md` NB-60..100 (the path owns ‹ and ✕); `detail-card.md` DC-300..327 (the card as built, DC-327 = media on the text column).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `visual-check` (§1: sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 
@@ -257,7 +257,7 @@ Brief for one worker round (**Opus**): §9 «U-MD12c» in `__AI_worker.md`. What
   - About blocks in the item panel (`PoiCardHost.DrawBlocks` → `MediaItemPanel.About`, MD-579); md-06 at rest = caption + point 1's chip; md-04 = heading 20, credit at the foot while the transcript shows (MD-631); the Short name row (`places.a-poi.identity.short-name`, MD-672).
 - **Check first:** until U-MD4b mounts `MediaGalleryPage`, a gallery level has no page (`MediaPageMount` shuts on a gallery level). Print what a tap on «Explore all 12 ›» shows today. If it shows nothing, or a blank layer, say so first in the report (a visible dead tap on the card); do not build a stand-in page (U-MD4b's).
 
-Read: this file's parts 1-2; `U-MD12.md`; `U-MD4b_go.md` (it extends `MediaTileView` next: keep the tile's API open for grid sizes); `decisions/media.md` lines MD-141, 142, 156, 319, 346, 352, 353, 452, 489, 579, 588, 591, 597, 602, 605, 631, 659, 660, 669, 670, 671, 672, 673; `detail-card.md` DC-305 (overline), DC-327 (media on the text column).
+Read: this file's parts 1-2; `U-MD12.md`; `U-MD4b_go.md` (it extends `MediaTileView` next: keep the tile's API open for grid sizes); `proj_guides/domains/media/arquivo/decisions.md` lines MD-141, 142, 156, 319, 346, 352, 353, 452, 489, 579, 588, 591, 597, 602, 605, 631, 659, 660, 669, 670, 671, 672, 673; `detail-card.md` DC-305 (overline), DC-327 (media on the text column).
 
 Skills at STEP 1: `visual-check` (§1 sheet + diff list), `editor-rows`, `unity-playmode-fixture`, `unity-test-run`, `round-close`.
 

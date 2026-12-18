@@ -1,3 +1,5 @@
+Arquivo: o que está em vigor é o `_navbar.md`. Decisão nova = muda o doc + uma linha aqui, só com o ID seguinte e o porquê.
+
 # Barra de navegação (NB) — uma só barra (principal e do cartão), componente da tab App 1.2.4
 Limites: estados da barra (escolhido, destacado), forma, etiquetas, o ✦ na barra. O que o ✦ abre (painel do guia, Azu) → `ar-screen.md`. Secções do cartão → `card.md`. Mini no lugar da barra → `wall-panel.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c.

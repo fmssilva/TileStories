@@ -4,7 +4,7 @@ Brief for one worker round (**Opus**: it moves ~900 lines of the card's audio an
 Read it whole first. Then read:
 - `U-MD7.md` (the packet, with «Update 12 Dec»: binding where they differ; this brief is binding over both);
 - `_ledger.md`;
-- `decisions/media.md`: the lines below, MD-555..560 (this round's);
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below, MD-555..560 (this round's);
 - `U-MD6a_go.md` (`MediaService.Play/Release`, `IMediaPlayer`, the voice: built de608b7).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `editor-rows` (two kit rows), `visual-check` (Editor rows only), `unity-playmode-fixture` (the rows' real-click tests), `unity-test-run`, `round-close`.

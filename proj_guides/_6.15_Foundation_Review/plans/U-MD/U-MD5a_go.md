@@ -3,7 +3,7 @@ Brief for one worker round (**Sonnet** is enough: three pure rules over built da
 
 Read it whole first. Then read:
 - `U-MD5.md` (the packet, with «Update 12 Dec» and «Update 13 Dec»: binding where they differ; this brief is binding over all three);
-- `_ledger.md`; `decisions/media.md`: the lines below, MD-576 (order) and MD-597..606 (MD-L3).
+- `_ledger.md`; `proj_guides/domains/media/arquivo/decisions.md`: the lines below, MD-576 (order) and MD-597..606 (MD-L3).
 
 Worker rules: `__AI_worker.md`. Skills at STEP 1: `unity-test-run`, `round-close`. No `visual-check`: no pixels this round (engine only, MD-600).
 

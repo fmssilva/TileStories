@@ -4,7 +4,7 @@ Brief for one worker round (**Sonnet**: pure rules on record fields that exist s
 Read it whole first. Then read:
 - `U-MD8.md` (the packet, with «Update 12 Dec» and «Update 12 Dec (4)»: binding where they differ);
 - `_ledger.md`;
-- `decisions/media.md`: the lines below and MD-466..474 (this round's).
+- `proj_guides/domains/media/arquivo/decisions.md`: the lines below and MD-466..474 (this round's).
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `editor-rows`, `visual-check` (Editor rows only), `unity-playmode-fixture` (the rows' real-click tests), `unity-test-run`, `round-close`.
 

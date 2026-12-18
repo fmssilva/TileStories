@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Side-by-side sheets: mockup | Unity, one per screen, plus an empty diff-list table (markdown).
 
-Run: python tools/sheet.py <screens.json> [--unity-dir DIR] [--out DIR] [--only id,id]
+Run: python tools/sheet.py <screens.json | domains/<d>/_<d>.md> [--unity-dir DIR] [--out DIR] [--only id,id]
   screens.json  design_review/<d>/screens/screens.json (paths are repo-root relative; see its "_about").
   --unity-dir   folder with fresh Unity prints named <screen id>.png|jpg; wins over the json "unity" path.
   --out         output folder (default: ./sheets_out; use a scratch folder, never commit it).
@@ -11,6 +11,7 @@ Needs Pillow (pip install pillow).
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -83,6 +84,19 @@ def diff_md(sc):
             "| 1 |  |  |  |  |  |\n\n")
 
 
+def source(path):
+    text = path.read_text(encoding="utf-8")
+    if path.suffix != ".md":
+        return json.loads(text)
+    screens = []
+    for part in re.split(r"(?m)^## (?=\d+\. )", text)[1:]:
+        m = re.search(r"!\[agora\]\(([^)]+)\)", part)
+        if m:
+            p = (path.parent / m.group(1)).resolve()
+            screens.append({"id": p.stem, "name": part.split("\n", 1)[0], "mockup": str(p)})
+    return {"domain": path.stem.strip("_"), "screens": screens}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("screens_json")
@@ -90,7 +104,7 @@ def main():
     ap.add_argument("--out", default="sheets_out")
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    data = json.loads(Path(a.screens_json).read_text(encoding="utf-8"))
+    data = source(Path(a.screens_json))
     only = {x for x in a.only.split(",") if x}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

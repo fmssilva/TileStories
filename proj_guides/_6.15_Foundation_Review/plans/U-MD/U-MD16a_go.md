@@ -4,7 +4,7 @@ Brief for one worker round (**Opus**: it reshapes who resolves `m:` and `d:` acr
 Read it whole first. Then read:
 - `_README.md` §1-§5 (the traced address);
 - `_ledger.md` («Carry-overs», MD17);
-- `decisions/media.md` (MD-403..416 + MD-423..429);
+- `proj_guides/domains/media/arquivo/decisions.md` (MD-403..416 + MD-423..429);
 - the MD17 study (`md2_media.html`, the MD17 section, published 39b2b17): read its data and code parts; its looks are U-MD2b/6/7/8.
 
 Worker rules: `__AI_worker.md`. Skills, at STEP 1: `unity-test-run`, `unity-playmode-fixture` (the RegionDrawer real-click test), `round-close`. **No Editor row** is added, so there is no visual walk; the RegionDrawer gets a real-click test instead.
