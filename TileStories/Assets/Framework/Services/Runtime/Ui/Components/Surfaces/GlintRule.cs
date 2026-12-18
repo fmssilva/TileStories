@@ -10,7 +10,7 @@ namespace TileStories.Services
 
     public struct GlintSpec
     {
-        public float Line, LineInset, LineY, Points, Streak, Star, HaloSize;
+        public float Line, LineInset, LineY, LineWidth, Points, Streak, Star, HaloSize;
         public bool Buttons, LowOnTop;
         public Color Glint, Halo, Stroke;
     }
@@ -24,7 +24,8 @@ namespace TileStories.Services
 
     public struct GlintLine
     {
-        public float X0, X1, Y, Alpha;
+        // Width: 1 = the crisp lit line; more = a soft band that far tall, brightest at its middle (AT-254: the light spread, not a point)
+        public float X0, X1, Y, Alpha, Width;
     }
 
     public struct GlintStroke
@@ -52,7 +53,7 @@ namespace TileStories.Services
             var shape = new GlintShape();
             if (form == GlintForm.None || w < 1f || h < 1f) return shape;
             if (form != GlintForm.Disc && spec.Line > 0f)
-                shape.Lines.Add(new GlintLine { X0 = w * spec.LineInset, X1 = w * (1f - spec.LineInset), Y = spec.LineY, Alpha = spec.Line });
+                shape.Lines.Add(new GlintLine { X0 = w * spec.LineInset, X1 = w * (1f - spec.LineInset), Y = spec.LineY, Alpha = spec.Line, Width = Mathf.Max(1f, spec.LineWidth) });
             bool points = spec.Points > 0f && (form != GlintForm.Button || spec.Buttons);
             if (points && form == GlintForm.Disc && w >= 30f)
                 Corner(shape, new Vector2(w * 0.12f + 6f, h * 0.12f + 6f), spec, spec.Points * (w > 40f ? 1f : 0.75f), -90f);

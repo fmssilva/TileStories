@@ -83,7 +83,7 @@ namespace TileStories.Editor.Tests
             foreach (string mode in new[] { "light", "dark" })
             {
                 Assert.AreEqual(0.3f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-stage").Value, 0.001f, "MD-252 stage " + mode);
-                Assert.AreEqual(mode == "light" ? 0.70f : 0.92f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-panel").Value, 0.001f, "AT-211 panel " + mode);
+                Assert.AreEqual(mode == "light" ? 0.895f : 0.985f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-panel").Value, 0.001f, "AT-247 (V11) panel " + mode);
             }
             Assert.IsTrue(GlassRows.Set(_copy, "balloons", "light", "--ts-glass-panel", 0.66f), "Playful's own panel glass takes an edit");
             Assert.AreEqual(0.66f, GlassRows.Own(_copy, "balloons", "light", "--ts-glass-panel").Value, 1e-4f);

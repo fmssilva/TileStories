@@ -228,6 +228,7 @@
     --ts-topbar-under: 6px;
     /* AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line's two weights */
     --ts-hand-normal: 2.1px;
+    --ts-hand-nested: 1.4px;
     /* AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line's two weights */
     --ts-hand-bold: 3.4px;
     /* U-CL K9a (AT-186): the time bar's touch band (TsProgress time, MD-343); was MediaTokens.uss' own */
@@ -897,6 +898,8 @@
     --ts-media-plan-cone-alpha: 0.3;
     /* U-CL A5 (was MediaPageTokens.uss --md-model-aspect) */
     --ts-media-model-aspect: 1.3333;
+    --ts-live-ground: 0;
+    --ts-live-glow-blur: 24;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1351,11 +1354,11 @@
     /* U-AT2 (AT-51) the minimap dot's dark edge, the search sheet's last literal colour (SearchUI.uss): the same in every look */
     --ts-minimap-dot-edge: rgba(0, 0, 0, 0.6);
     /* DC-152: the Live lights, gold */
-    --ts-live-light-1: rgba(242, 181, 68, 0.8);
+    --ts-live-light-1: rgba(242, 181, 68, 0.95);
     /* DC-152: the Live lights, a touch of the accent */
-    --ts-live-light-2: rgba(233, 138, 90, 0.12);
+    --ts-live-light-2: rgba(125, 160, 220, 0.7);
     /* DC-152: the Live lights, cream */
-    --ts-live-light-3: rgba(255, 231, 184, 0.6);
+    --ts-live-light-3: rgba(236, 160, 60, 0.8);
     /* DC-155: the living veil, frosted light glass */
     --ts-veil-glass: rgba(251, 248, 242, 0.72);
     /* LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own) */
@@ -1418,15 +1421,19 @@
     --ts-period-lit-face: var(--ts-sheet-open);
     /* AT-221 (U-CL C5 p2): the CTA's line ink */
     --ts-cta-line: var(--ts-outline);
+    --ts-live-frost: rgba(253, 250, 243, 0.51);
+    --ts-live-glow: rgba(242, 181, 68, 0.4);
+    --ts-talk-guide: rgba(238, 231, 218, 0.94);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
-    --ts-live-comet-width: 2px;
+    --ts-live-comet-width: 3px;
     /* AT-221 (U-CL C5 p2): the CTA's one hand line width (TsRoughFrame weight cta); = bold where no style sets it */
     --ts-hand-cta: 3.4px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
     --ts-rim-sweep-arc: 62;
     --ts-app-glass-blur: 28;
+    --ts-live-seen: 1.52;
 }
 
 .ts-app.ts-theme-default.ts-mode-dark {
@@ -1567,6 +1574,7 @@
     --ts-topbar-fade: 22px;
     --ts-topbar-under: 6px;
     --ts-hand-normal: 2.1px;
+    --ts-hand-nested: 1.4px;
     --ts-hand-bold: 3.4px;
     --ts-scrub-band: 32px;
     --ts-scrub-clear: 12px;
@@ -1906,6 +1914,8 @@
     --ts-media-pano-aspect: 1.4286;
     --ts-media-plan-cone-alpha: 0.3;
     --ts-media-model-aspect: 1.3333;
+    --ts-live-ground: 0;
+    --ts-live-glow-blur: 24;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -2251,13 +2261,17 @@
     --ts-period-key-edge: var(--ts-clear);
     --ts-period-lit-face: var(--ts-sheet-open);
     --ts-cta-line: var(--ts-outline);
+    --ts-live-frost: rgba(12, 11, 10, 0.875);
+    --ts-live-glow: rgba(242, 181, 68, 0.3);
+    --ts-talk-guide: rgba(46, 44, 41, 0.92);
     --ts-rim-band: 1px;
-    --ts-live-comet-width: 2px;
+    --ts-live-comet-width: 3px;
     --ts-hand-cta: 3.4px;
     --ts-rim-sweep-arc: 40;
     --ts-app-glass-blur: 24;
     --ts-state-strong-lightness: 0.44;
     --ts-state-strong-saturation: 0.72;
+    --ts-live-seen: 1.86;
 }
 
 .ts-app.ts-theme-default {
@@ -2329,7 +2343,7 @@
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
     --ts-glass-tint: rgb(251, 250, 247);
-    --ts-app-glass: rgba(251, 250, 247, 0.535);
+    --ts-app-glass: rgba(251, 250, 247, 0.845);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
     --ts-tag: var(--ts-glass-over);
@@ -2339,9 +2353,9 @@
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
     --ts-guide-label: rgb(115, 81, 1);
-    --ts-gold-ink: rgb(158, 119, 47);
+    --ts-gold-ink: rgb(122, 90, 30);
     --ts-field-raised: rgb(253, 252, 250);
-    --ts-glass-panel: rgba(251, 250, 247, 0.645);
+    --ts-glass-panel: rgba(251, 250, 247, 0.895);
     --ts-glass-sheet: rgba(251, 250, 247, 0.84);
     --ts-glass-stack: rgba(251, 250, 247, 0.96);
     --ts-navbar-cta-ink: rgb(178, 124, 22);
@@ -2353,18 +2367,18 @@
     --ts-world-edge: rgba(255, 255, 255, 0.95);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-app-glass-edge: rgba(0, 0, 0, 0);
-    --ts-button-glass: rgba(251, 250, 247, 0.785);
-    --ts-glass-nested: rgba(250, 248, 244, 0.89);
+    --ts-button-glass: rgba(251, 250, 247, 0.92);
+    --ts-glass-nested: rgba(255, 254, 251, 0.96);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(20, 17, 13, 0.3);
     --ts-glint-stroke: rgba(0, 0, 0, 0);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
-    --ts-glow-ring-a: 1;
+    --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
-    --ts-glow-halo-blur: 12;
-    --ts-glow-halo-spread: 2;
+    --ts-glow-halo-blur: 14;
+    --ts-glow-halo-spread: 1;
     --ts-glow-edge-peak: 0.72;
     --ts-glow-edge-mid: 0.24;
     --ts-glow-burst: 1;
@@ -2375,22 +2389,23 @@
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 0;
     --ts-glow-drop-2-a: 0;
-    --ts-glint-line: 1;
-    --ts-glint-line-inset: 0.07;
-    --ts-glint-line-y: 3.5;
+    --ts-glint-line: 0.55;
+    --ts-glint-line-inset: 0.06;
+    --ts-glint-line-y: 2.5;
     --ts-glint-points: 0;
     --ts-glint-streak: 3;
     --ts-glint-star: 12;
     --ts-glint-halo-size: 0.8;
     --ts-glint-buttons: 0;
     --ts-glint-low-top: 0;
+    --ts-glint-line-width: 4;
     --ts-chosen-blur-alpha: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-glass-tint: rgb(26, 27, 30);
     --ts-chosen-face: rgb(72, 72, 78);
-    --ts-app-glass: rgba(26, 27, 30, 0.88);
+    --ts-app-glass: rgba(26, 27, 30, 0.975);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
     --ts-tag: var(--ts-glass-over);
@@ -2406,7 +2421,7 @@
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
-    --ts-glass-panel: rgba(26, 27, 30, 0.92);
+    --ts-glass-panel: rgba(26, 27, 30, 0.985);
     --ts-glass-sheet: rgba(26, 27, 30, 0.9);
     --ts-glass-stack: rgb(26, 27, 30);
     --ts-glass-media: rgba(26, 27, 30, 0.48);
@@ -2418,21 +2433,23 @@
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
     --ts-result-fill: rgba(226, 216, 198, 0.12);
     --ts-accent-shine: rgb(255, 255, 255);
-    --ts-live-light-1: rgba(11, 10, 9, 0.7);
-    --ts-live-light-2: rgba(242, 181, 68, 0.42);
-    --ts-live-light-3: rgba(184, 128, 44, 0.22);
+    --ts-live-light-1: rgb(242, 181, 68);
+    --ts-live-light-2: rgb(214, 150, 60);
+    --ts-live-light-3: rgba(140, 90, 30, 0.9);
     --ts-app-glass-edge: rgba(0, 0, 0, 0);
-    --ts-button-glass: rgba(30, 31, 35, 0.805);
-    --ts-glass-nested: rgba(12, 11, 10, 0.915);
+    --ts-button-glass: rgba(30, 31, 35, 0.925);
+    --ts-glass-nested: rgba(12, 11, 10, 0.965);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(0, 0, 0, 0);
     --ts-glint-stroke: rgba(0, 0, 0, 0);
+    --ts-live-frost: rgba(12, 11, 10, 0.875);
+    --ts-live-glow: rgba(242, 181, 68, 0.3);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
-    --ts-glow-ring-a: 0.78;
-    --ts-glow-halo-a: 0.22;
-    --ts-glow-halo-blur: 10;
+    --ts-glow-ring-a: 0;
+    --ts-glow-halo-a: 0.3;
+    --ts-glow-halo-blur: 14;
     --ts-glow-halo-spread: 0;
     --ts-glow-edge-peak: 0.4;
     --ts-glow-edge-mid: 0.12;
@@ -2444,15 +2461,17 @@
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 0;
     --ts-glow-drop-2-a: 0;
-    --ts-glint-line: 0;
-    --ts-glint-line-inset: 0;
-    --ts-glint-line-y: 0;
+    --ts-glint-line: 0.3;
+    --ts-glint-line-inset: 0.06;
+    --ts-glint-line-y: 2.5;
     --ts-glint-points: 0;
     --ts-glint-streak: 3;
     --ts-glint-star: 12;
     --ts-glint-halo-size: 0;
     --ts-glint-buttons: 0;
     --ts-glint-low-top: 0;
+    --ts-live-seen: 1.86;
+    --ts-glint-line-width: 4;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2512,7 +2531,7 @@
     --ts-panel: rgba(255, 248, 236, 0.7);
     --ts-ink: rgb(20, 17, 13);
     --ts-ink-2: rgb(61, 54, 45);
-    --ts-app-glass: rgba(251, 250, 247, 0.535);
+    --ts-app-glass: rgba(251, 250, 247, 0.845);
     --ts-app-glass-edge: var(--ts-pal-balloons-blue-800);
     --ts-dot-ring: var(--ts-pal-balloons-stone-50-e);
     --ts-glass-over: rgba(255, 248, 236, 0.7);
@@ -2566,7 +2585,7 @@
     --ts-danger: rgb(179, 38, 30);
     --ts-on-danger: rgb(255, 255, 255);
     --ts-shine-disc: rgba(255, 255, 255, 0.52);
-    --ts-chip-face: rgb(242, 233, 225);
+    --ts-chip-face: rgba(255, 254, 251, 0.96);
     --ts-ink-3: rgb(79, 71, 60);
     --ts-line: rgb(103, 101, 138);
     --ts-veil: rgba(27, 20, 70, 0.98);
@@ -2575,25 +2594,26 @@
     --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
     --ts-path-ink: var(--ts-pal-glass-blue-650);
     --ts-guide-label: rgb(114, 76, 22);
-    --ts-gold-ink: rgb(160, 120, 69);
+    --ts-gold-ink: rgb(122, 90, 30);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
-    --ts-glass-panel: rgba(251, 250, 247, 0.645);
+    --ts-glass-panel: rgba(251, 250, 247, 0.895);
     --ts-glass-firm: rgba(255, 248, 236, 0.92);
     --ts-top-fade: var(--ts-pal-balloons-stone-50);
     --ts-topbar-line: rgba(0, 0, 0, 0);
     --ts-c3-ring: rgb(255, 255, 255);
     --ts-world-edge: rgb(27, 20, 70);
     --ts-cta-halo: var(--ts-pal-glass-orange-400);
-    --ts-nested-line: rgba(27, 20, 70, 0.35);
-    --ts-button-glass: rgba(251, 250, 247, 0.785);
-    --ts-glass-nested: rgba(250, 248, 244, 0.89);
+    --ts-nested-line: rgba(27, 20, 70, 0.6);
+    --ts-button-glass: rgba(251, 250, 247, 0.92);
+    --ts-glass-nested: rgba(255, 254, 251, 0.96);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(27, 20, 70, 0.55);
     --ts-glint-stroke: rgba(0, 0, 0, 0);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
+    --ts-hand-nested: 1.3px;
     --ts-hand-bold: 3px;
     --ts-hand-cta: 2.6px;
     --ts-halo-rim: 1px;
@@ -2605,26 +2625,27 @@
     --ts-glow-edge-mid: 0.22;
     --ts-glow-burst: 1;
     --ts-glow-rim: 1;
-    --ts-glow-rim-a: 1;
+    --ts-glow-rim-a: 0;
     --ts-glow-drop-1: 5;
-    --ts-glow-drop-1-a: 0.7;
-    --ts-glow-drop-2: 11;
-    --ts-glow-drop-2-a: 0.38;
+    --ts-glow-drop-1-a: 0;
+    --ts-glow-drop-2: 7;
+    --ts-glow-drop-2-a: 0.42;
     --ts-hand-lo: 0.5;
     --ts-hand-hi: 1.5;
     --ts-hand-swell: 1.4;
     --ts-hand-corner-thin: 0.65;
     --ts-hand-seam: 8;
     --ts-hand-amp: 1.3;
-    --ts-glint-line: 1;
-    --ts-glint-line-inset: 0.14;
-    --ts-glint-line-y: 3.5;
-    --ts-glint-points: 1.7;
+    --ts-glint-line: 0.7;
+    --ts-glint-line-inset: 0.08;
+    --ts-glint-line-y: 2.5;
+    --ts-glint-points: 0;
     --ts-glint-streak: 4;
     --ts-glint-star: 15;
     --ts-glint-halo-size: 1;
     --ts-glint-buttons: 1;
     --ts-glint-low-top: 1;
+    --ts-glint-line-width: 4;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -2636,7 +2657,7 @@
     --ts-panel: rgba(38, 46, 107, 0.92);
     --ts-ink: var(--ts-pal-balloons-stone-50-e);
     --ts-ink-2: var(--ts-pal-balloons-slate-100);
-    --ts-app-glass: rgba(38, 46, 107, 0.895);
+    --ts-app-glass: rgba(17, 26, 72, 0.975);
     --ts-chrome-glass: var(--ts-pal-balloons-blue-700-c);
     --ts-chrome-band: var(--ts-pal-balloons-blue-700-c);
     --ts-navbar-glass: rgba(38, 46, 107, 0.9);
@@ -2697,7 +2718,7 @@
     --ts-danger: rgb(242, 134, 126);
     --ts-on-danger: rgb(43, 10, 7);
     --ts-shine-disc: rgba(255, 255, 255, 0.55);
-    --ts-chip-face: rgba(38, 46, 107, 0.9);
+    --ts-chip-face: rgba(24, 32, 80, 0.94);
     --ts-ink-3: rgb(201, 197, 230);
     --ts-line: rgb(143, 141, 184);
     --ts-veil: rgba(14, 18, 54, 0.98);
@@ -2705,32 +2726,45 @@
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: var(--ts-wall-mark);
+    --ts-guide-label: rgb(246, 199, 102);
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-glass-stage: rgba(38, 46, 107, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
-    --ts-glass-panel: rgba(38, 46, 107, 0.915);
+    --ts-glass-panel: rgba(17, 26, 72, 0.985);
     --ts-glass-firm: rgba(38, 46, 107, 0.92);
     --ts-top-fade: rgb(16, 23, 58);
     --ts-topbar-line: rgba(255, 248, 236, 0.8);
     --ts-c3-ring: rgb(255, 248, 236);
     --ts-world-edge: rgb(6, 10, 34);
-    --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-cta-halo: rgb(240, 178, 72);
     --ts-result-fill: rgba(147, 181, 238, 0.16);
     --ts-accent-shine: rgb(226, 236, 255);
     --ts-live-light-1: rgba(10, 20, 64, 0.85);
     --ts-live-light-2: rgba(240, 178, 72, 0.8);
     --ts-live-light-3: rgba(200, 138, 60, 0.42);
     --ts-cta-line: rgba(255, 248, 236, 0.62);
-    --ts-nested-line: rgba(214, 226, 255, 0.45);
-    --ts-button-glass: rgba(38, 46, 107, 0.85);
-    --ts-glass-nested: rgba(24, 32, 80, 0.885);
+    --ts-nested-line: rgba(214, 226, 255, 0.7);
+    --ts-button-glass: rgba(17, 26, 72, 0.93);
+    --ts-glass-nested: rgba(10, 16, 50, 0.955);
     --ts-glint: rgb(226, 236, 255);
     --ts-glint-halo: rgba(226, 236, 255, 0.6);
     --ts-glint-stroke: rgba(214, 226, 255, 0.85);
+    --ts-live-frost: rgba(10, 18, 60, 0.65);
+    --ts-live-cloud-1a: rgb(250, 196, 96);
+    --ts-live-cloud-1b: rgba(226, 156, 64, 0.85);
+    --ts-live-cloud-1c: rgba(160, 104, 58, 0.35);
+    --ts-live-cloud-2a: rgba(232, 164, 70, 0.95);
+    --ts-live-cloud-2b: rgba(170, 110, 60, 0.5);
+    --ts-live-cloud-3a: rgba(6, 12, 46, 0.95);
+    --ts-live-cloud-3b: rgba(10, 20, 64, 0.6);
+    --ts-live-cloud-4: rgba(28, 56, 160, 0.85);
+    --ts-live-cloud-5: rgba(255, 214, 140, 0.8);
+    --ts-live-glow: rgba(240, 178, 72, 0.3);
+    --ts-talk-guide: rgba(34, 46, 104, 0.96);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
+    --ts-hand-nested: 1.3px;
     --ts-hand-bold: 2.6px;
     --ts-hand-cta: 2.4px;
     --ts-halo-rim: 1px;
@@ -2743,11 +2777,11 @@
     --ts-glow-burst: 0.65;
     --ts-icon-stroke-scale: 0.6;
     --ts-glow-rim: 1;
-    --ts-glow-rim-a: 0.3;
+    --ts-glow-rim-a: 0;
     --ts-glow-drop-1: 4;
-    --ts-glow-drop-1-a: 0.46;
-    --ts-glow-drop-2: 9;
-    --ts-glow-drop-2-a: 0.2;
+    --ts-glow-drop-1-a: 0;
+    --ts-glow-drop-2: 7;
+    --ts-glow-drop-2-a: 0.32;
     --ts-hand-lo: 0.5;
     --ts-hand-hi: 1.5;
     --ts-hand-swell: 1.4;
@@ -2756,15 +2790,18 @@
     --ts-hand-amp: 1.3;
     --ts-hand-ink-share: 0.88;
     --ts-chevron-stroke-bold: 2.4;
-    --ts-glint-line: 0;
-    --ts-glint-line-inset: 0;
-    --ts-glint-line-y: 0;
-    --ts-glint-points: 1.3;
+    --ts-glint-line: 0.4;
+    --ts-glint-line-inset: 0.08;
+    --ts-glint-line-y: 2.5;
+    --ts-glint-points: 0;
     --ts-glint-streak: 3;
     --ts-glint-star: 12;
     --ts-glint-halo-size: 2;
     --ts-glint-buttons: 1;
     --ts-glint-low-top: 0;
+    --ts-live-ground: 1;
+    --ts-live-seen: 1.2;
+    --ts-glint-line-width: 4;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

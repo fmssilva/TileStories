@@ -118,7 +118,8 @@ namespace TileStories.Tests
             var kids = surface.hierarchy.Children().ToList();
             int lights = kids.IndexOf(live.Lights), rim = kids.IndexOf(live.Rim);
             Assert.GreaterOrEqual(lights, 0, where + ": the lights are its own child");
-            Assert.AreEqual(lights + 1, rim, where + ": the comet right after the lights");
+            // - AT-247 (V11): the ground goes first, under the surface's own decor; the comet over that decor
+            Assert.Less(lights, rim, where + ": the comet over the ground");
             var firstWords = kids.FindIndex(k => k is TextElement || k.Q<TextElement>() != null && !(k is TsHalo) && k != live.Star);
             Assert.Less(rim, firstWords, where + ": behind the content");
             Assert.AreEqual(PickingMode.Ignore, live.Lights.pickingMode, where + ": the light never takes a tap");
@@ -165,6 +166,8 @@ namespace TileStories.Tests
             Assert.AreEqual(LiveStateRule.ThinkPeriodS, live.Look.PeriodS, 0.001f, "a turn in 2.4 s");
             float h0 = live.Head;
             yield return new WaitForSecondsRealtime(0.3f);
+            // - one tick after the wait (as Until): a long frame behind an unfocused Editor can end the wait before the light's own tick
+            light.Tick();
             Assert.AreNotEqual(h0, live.Head, "the head runs");
             Assert.IsTrue(Panels.OnCard.Halo.Thin, "the CTA ring thin under the comet");
             Panels.Pinned = GuideMood.Speak;
@@ -213,7 +216,7 @@ namespace TileStories.Tests
             {
                 var vol = e.Q<TsVolume>();
                 Assert.IsNotNull(vol, e.name + ": a volume part");
-                Assert.AreEqual("raised", vol.Kind, e.name + ": the raised volume (LY2-34)");
+                Assert.AreEqual("nested", vol.Kind, e.name + ": the nested volume on a Live panel (LY2-34, AT-247 V11 nested faces)");
                 Assert.AreEqual(DisplayStyle.Flex, vol.resolvedStyle.display, e.name + ": drawn");
                 Assert.AreEqual(0f, e.resolvedStyle.borderTopColor.a, 0.01f, e.name + ": no hairline");
             }

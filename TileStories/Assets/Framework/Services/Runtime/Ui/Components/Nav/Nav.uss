@@ -151,6 +151,8 @@
 .ts-style-balloons .ts-navbar__hi-face { background-color: var(--ts-clear); }
 .ts-navbar__hi-face > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "solid"; }
+/* V11 (AT-247): the lit CTA item takes the CTA's gold graded rim (TsVolume kind "cta") */
+.ts-glass-vol .ts-navbar__hi--cta > .ts-navbar__hi-face > .ts-volume { --vol: "cta"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-frame {
     display: flex;

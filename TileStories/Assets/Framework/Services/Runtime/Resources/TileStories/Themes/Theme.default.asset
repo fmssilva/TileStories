@@ -941,6 +941,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-64 (AT2 rec. A, Arq 14 dez): the Playful hand line''s two weights'
+    - name: --ts-hand-nested
+      value:
+        value: 1.4
+        unit: 0
+      role: 
+      state: 0
+      note: 
     - name: --ts-hand-bold
       value:
         value: 3.4
@@ -3081,6 +3088,16 @@ MonoBehaviour:
       role: 
       state: 0
       note: U-CL A5 (was MediaPageTokens.uss --md-model-aspect)
+    - name: --ts-live-ground
+      value: 0
+      role: 
+      state: 0
+      note: 
+    - name: --ts-live-glow-blur
+      value: 24
+      role: 
+      state: 0
+      note: 
     durations:
     - name: --ts-duration
       value: 0.22
@@ -5129,17 +5146,17 @@ MonoBehaviour:
         note: 'U-AT2 (AT-51) the minimap dot''s dark edge, the search sheet''s last
           literal colour (SearchUI.uss): the same in every look'
       - name: --ts-live-light-1
-        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.8}
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.95}
         role: 
         state: 3
         note: 'DC-152: the Live lights, gold'
       - name: --ts-live-light-2
-        value: {r: 0.9137255, g: 0.5411765, b: 0.3529412, a: 0.12}
+        value: {r: 0.49019608, g: 0.627451, b: 0.8627451, a: 0.7}
         role: 
         state: 3
         note: 'DC-152: the Live lights, a touch of the accent'
       - name: --ts-live-light-3
-        value: {r: 1, g: 0.90588236, b: 0.72156864, a: 0.6}
+        value: {r: 0.9254902, g: 0.627451, b: 0.23529412, a: 0.8}
         role: 
         state: 3
         note: 'DC-152: the Live lights, cream'
@@ -5326,6 +5343,21 @@ MonoBehaviour:
         role: --ts-outline
         state: 0
         note: 'AT-221 (U-CL C5 p2): the CTA''s line ink'
+      - name: --ts-live-frost
+        value: {r: 0.99215686, g: 0.98039216, b: 0.9529412, a: 0.51}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-live-glow
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.4}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-talk-guide
+        value: {r: 0.93333334, g: 0.90588236, b: 0.85490197, a: 0.94}
+        role: 
+        state: 0
+        note: 
       lengths:
       - name: --ts-rim-band
         value:
@@ -5337,7 +5369,7 @@ MonoBehaviour:
           wider in light so the light reads)'
       - name: --ts-live-comet-width
         value:
-          value: 2
+          value: 3
           unit: 0
         role: 
         state: 3
@@ -5361,6 +5393,11 @@ MonoBehaviour:
         value: 28
         role: 
         state: 1
+        note: 
+      - name: --ts-live-seen
+        value: 1.52
+        role: 
+        state: 0
         note: 
       durations: []
       easings: []
@@ -7049,6 +7086,21 @@ MonoBehaviour:
         role: --ts-outline
         state: 0
         note: 'AT-221 (U-CL C5 p2): the CTA''s line ink'
+      - name: --ts-live-frost
+        value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.875}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-live-glow
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.3}
+        role: 
+        state: 0
+        note: 
+      - name: --ts-talk-guide
+        value: {r: 0.18039216, g: 0.17254902, b: 0.16078432, a: 0.92}
+        role: 
+        state: 0
+        note: 
       lengths:
       - name: --ts-rim-band
         value:
@@ -7060,7 +7112,7 @@ MonoBehaviour:
           wider in light so the light reads)'
       - name: --ts-live-comet-width
         value:
-          value: 2
+          value: 3
           unit: 0
         role: 
         state: 3
@@ -7092,6 +7144,11 @@ MonoBehaviour:
         note: 
       - name: --ts-state-strong-saturation
         value: 0.72
+        role: 
+        state: 0
+        note: 
+      - name: --ts-live-seen
+        value: 1.86
         role: 
         state: 0
         note: 
@@ -10810,7 +10867,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-app-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.535}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
           role: 
           state: 3
           note: 
@@ -10872,7 +10929,7 @@ MonoBehaviour:
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
             the wall's gold"
         - name: --ts-gold-ink
-          value: {r: 0.61960787, g: 0.46666667, b: 0.18431373, a: 1}
+          value: {r: 0.47843137, g: 0.3529412, b: 0.11764706, a: 1}
           role: 
           state: 3
           note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
@@ -10883,7 +10940,7 @@ MonoBehaviour:
           state: 3
           note: 'DC-100 a: the ask bar raised off the light lit panel, near white'
         - name: --ts-glass-panel
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.645}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.895}
           role: 
           state: 3
           note: ST-82 Premium light panels a touch see-through, shows a little less
@@ -10947,12 +11004,12 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.785}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
           role: 
           state: 0
           note: 
         - name: --ts-glass-nested
-          value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.89}
+          value: {r: 1, g: 0.99607843, b: 0.9843137, a: 0.96}
           role: 
           state: 0
           note: 
@@ -10997,7 +11054,7 @@ MonoBehaviour:
             (AT-62; was --ts-chosen-blur''s text)'
         numbers:
         - name: --ts-glow-ring-a
-          value: 1
+          value: 0
           role: 
           state: 3
           note: 
@@ -11007,12 +11064,12 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glow-halo-blur
-          value: 12
+          value: 14
           role: 
           state: 3
           note: 
         - name: --ts-glow-halo-spread
-          value: 2
+          value: 1
           role: 
           state: 3
           note: 
@@ -11073,17 +11130,17 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
             was GlowRule''s C# table'
         - name: --ts-glint-line
-          value: 1
+          value: 0.55
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-inset
-          value: 0.07
+          value: 0.06
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-y
-          value: 3.5
+          value: 2.5
           role: 
           state: 0
           note: 
@@ -11114,6 +11171,11 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-low-top
           value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-width
+          value: 4
           role: 
           state: 0
           note: 
@@ -11494,6 +11556,112 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-live-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.95686275, b: 0.8235294, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,244,210,1), rgba(233,178,74,.95)
+                38%, rgba(150,100,24,.70))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+              colourRole: 
+              colourText: rgba(20,17,13,.16)
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.94509804, b: 0.78431374, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1)
+                45%, rgba(184,128,44,1))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     - key: dark
@@ -11510,7 +11678,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-app-glass
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.88}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.975}
           role: 
           state: 3
           note: 
@@ -11606,7 +11774,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glass-panel
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.92}
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.985}
           role: 
           state: 3
           note: U-GL1 Premium dark panels on the same logic as light
@@ -11669,18 +11837,18 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-live-light-1
-          value: {r: 0.043137256, g: 0.039215688, b: 0.03529412, a: 0.7}
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
           role: 
           state: 0
           note: 'AT-221 (U-CL C5 p2): Premium dark guide panel = black + gold tones;
             the black'
         - name: --ts-live-light-2
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.42}
+          value: {r: 0.8392157, g: 0.5882353, b: 0.23529412, a: 1}
           role: 
           state: 0
           note: 'AT-221: the gold'
         - name: --ts-live-light-3
-          value: {r: 0.72156864, g: 0.5019608, b: 0.17254902, a: 0.22}
+          value: {r: 0.54901963, g: 0.3529412, b: 0.11764706, a: 0.9}
           role: 
           state: 0
           note: 'AT-221: the amber between'
@@ -11690,12 +11858,12 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.805}
+          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.925}
           role: 
           state: 0
           note: 
         - name: --ts-glass-nested
-          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.915}
+          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.965}
           role: 
           state: 0
           note: 
@@ -11711,6 +11879,16 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-stroke
           value: {r: 0, g: 0, b: 0, a: 0}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-frost
+          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.875}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-glow
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.3}
           role: 
           state: 0
           note: 
@@ -11740,17 +11918,17 @@ MonoBehaviour:
             (AT-62; was --ts-chosen-blur''s text)'
         numbers:
         - name: --ts-glow-ring-a
-          value: 0.78
+          value: 0
           role: 
           state: 3
           note: 
         - name: --ts-glow-halo-a
-          value: 0.22
+          value: 0.3
           role: 
           state: 3
           note: 
         - name: --ts-glow-halo-blur
-          value: 10
+          value: 14
           role: 
           state: 3
           note: 
@@ -11816,17 +11994,17 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
             was GlowRule''s C# table'
         - name: --ts-glint-line
-          value: 0
+          value: 0.3
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-inset
-          value: 0
+          value: 0.06
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-y
-          value: 0
+          value: 2.5
           role: 
           state: 0
           note: 
@@ -11857,6 +12035,16 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-low-top
           value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-seen
+          value: 1.86
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-width
+          value: 4
           role: 
           state: 0
           note: 
@@ -12228,6 +12416,101 @@ MonoBehaviour:
               colour: {r: 0, g: 0, b: 0, a: 0.6}
               colourRole: 
               colourText: rgba(0,0,0,.6)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 0.90588236, b: 0.68235296, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,231,174,.85)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.3}
+              colourRole: 
+              colourText: rgba(242,181,68,.30)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 0.94509804, b: 0.78431374, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1)
+                45%, rgba(184,128,44,1))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
           role: 
           state: 0
           note: 
@@ -12802,7 +13085,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-app-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.535}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -13077,7 +13360,7 @@ MonoBehaviour:
             chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
             keeps --ts-shine'
         - name: --ts-chip-face
-          value: {r: 0.9490196, g: 0.9137255, b: 0.88235295, a: 1}
+          value: {r: 1, g: 0.99607843, b: 0.9843137, a: 0.96}
           role: 
           state: 3
           note: 'AT-115 (U-AT4): Playful''s chip face with no hand line (AT-67),
@@ -13133,7 +13416,7 @@ MonoBehaviour:
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
             the wall's gold"
         - name: --ts-gold-ink
-          value: {r: 0.627451, g: 0.47058824, b: 0.27058825, a: 1}
+          value: {r: 0.47843137, g: 0.3529412, b: 0.11764706, a: 1}
           role: 
           state: 3
           note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
@@ -13155,7 +13438,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         - name: --ts-glass-panel
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.645}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.895}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -13196,17 +13479,17 @@ MonoBehaviour:
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
         - name: --ts-nested-line
-          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.35}
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.6}
           role: 
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.785}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
           role: 
           state: 0
           note: 
         - name: --ts-glass-nested
-          value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.89}
+          value: {r: 1, g: 0.99607843, b: 0.9843137, a: 0.96}
           role: 
           state: 0
           note: 
@@ -13241,6 +13524,13 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-hand-nested
+          value:
+            value: 1.3
+            unit: 0
+          role: 
+          state: 0
+          note: 
         - name: --ts-hand-bold
           value:
             value: 3
@@ -13307,7 +13597,7 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
             0); was GlowRule''s C# table'
         - name: --ts-glow-rim-a
-          value: 1
+          value: 0
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
@@ -13319,19 +13609,19 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
             px; was GlowRule''s C# table'
         - name: --ts-glow-drop-1-a
-          value: 0.7
+          value: 0
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
             was GlowRule''s C# table'
         - name: --ts-glow-drop-2
-          value: 11
+          value: 7
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
             px; was GlowRule''s C# table'
         - name: --ts-glow-drop-2-a
-          value: 0.38
+          value: 0.42
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
@@ -13373,22 +13663,22 @@ MonoBehaviour:
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
         - name: --ts-glint-line
-          value: 1
+          value: 0.7
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-inset
-          value: 0.14
+          value: 0.08
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-y
-          value: 3.5
+          value: 2.5
           role: 
           state: 0
           note: 
         - name: --ts-glint-points
-          value: 1.7
+          value: 0
           role: 
           state: 0
           note: 
@@ -13414,6 +13704,11 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-low-top
           value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-width
+          value: 4
           role: 
           state: 0
           note: 
@@ -13654,6 +13949,81 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-live-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 2.5
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
+                38%, rgba(20,17,13,.40))
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-volume
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 10
+              blur: 20
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colourRole: 
+              colourText: rgba(20,17,13,.38)
+            - inset: 0
+              x: 0
+              y: 2
+              blur: 4
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+          role: 
+          state: 0
+          note: 
         fadeStops: []
         gradients: []
     - key: dark
@@ -13705,7 +14075,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-app-glass
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.895}
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.975}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -14025,7 +14395,7 @@ MonoBehaviour:
             chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
             keeps --ts-shine'
         - name: --ts-chip-face
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.9}
+          value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 0.94}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -14075,8 +14445,8 @@ MonoBehaviour:
             light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
             the accent''s text tone'
         - name: --ts-guide-label
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-wall-mark
+          value: {r: 0.9647059, g: 0.78039217, b: 0.4, a: 1}
+          role: 
           state: 3
           note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
@@ -14103,7 +14473,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-65 (AT2 rec., Arq 14 dez): the App tab''s top bar'
         - name: --ts-glass-panel
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.915}
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.985}
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
@@ -14139,8 +14509,8 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-cta-halo
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
-          role: --ts-pal-glass-orange-400
+          value: {r: 0.9411765, g: 0.69803923, b: 0.28235295, a: 1}
+          role: 
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
@@ -14176,17 +14546,17 @@ MonoBehaviour:
           state: 0
           note: 'AT-221: Playful dark CTA line, cream less white'
         - name: --ts-nested-line
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.45}
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.7}
           role: 
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.85}
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.93}
           role: 
           state: 0
           note: 
         - name: --ts-glass-nested
-          value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 0.885}
+          value: {r: 0.039215688, g: 0.0627451, b: 0.19607843, a: 0.955}
           role: 
           state: 0
           note: 
@@ -14202,6 +14572,66 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-stroke
           value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-frost
+          value: {r: 0.039215688, g: 0.07058824, b: 0.23529412, a: 0.65}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-1a
+          value: {r: 0.98039216, g: 0.76862746, b: 0.3764706, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-1b
+          value: {r: 0.8862745, g: 0.6117647, b: 0.2509804, a: 0.85}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-1c
+          value: {r: 0.627451, g: 0.40784314, b: 0.22745098, a: 0.35}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-2a
+          value: {r: 0.9098039, g: 0.6431373, b: 0.27450982, a: 0.95}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-2b
+          value: {r: 0.6666667, g: 0.43137255, b: 0.23529412, a: 0.5}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-3a
+          value: {r: 0.023529412, g: 0.047058824, b: 0.18039216, a: 0.95}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-3b
+          value: {r: 0.039215688, g: 0.078431375, b: 0.2509804, a: 0.6}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-4
+          value: {r: 0.10980392, g: 0.21960784, b: 0.627451, a: 0.85}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-cloud-5
+          value: {r: 1, g: 0.8392157, b: 0.54901963, a: 0.8}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-glow
+          value: {r: 0.9411765, g: 0.69803923, b: 0.28235295, a: 0.3}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-talk-guide
+          value: {r: 0.13333334, g: 0.18039216, b: 0.40784314, a: 0.96}
           role: 
           state: 0
           note: 
@@ -14221,6 +14651,13 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-hand-nested
+          value:
+            value: 1.3
+            unit: 0
+          role: 
+          state: 0
+          note: 
         - name: --ts-hand-bold
           value:
             value: 2.6
@@ -14293,7 +14730,7 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim (1 = drawn; Premium
             0); was GlowRule''s C# table'
         - name: --ts-glow-rim-a
-          value: 0.3
+          value: 0
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow rim alpha; was GlowRule''s
@@ -14305,19 +14742,19 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow radius,
             px; was GlowRule''s C# table'
         - name: --ts-glow-drop-1-a
-          value: 0.46
+          value: 0
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow first drop glow alpha;
             was GlowRule''s C# table'
         - name: --ts-glow-drop-2
-          value: 9
+          value: 7
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
             px; was GlowRule''s C# table'
         - name: --ts-glow-drop-2-a
-          value: 0.2
+          value: 0.32
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
@@ -14371,22 +14808,22 @@ MonoBehaviour:
           note: 'AT-212 (U-CL C1, Arq 16 Dec, provisional): Playful dark strokes
             one lighter step'
         - name: --ts-glint-line
-          value: 0
+          value: 0.4
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-inset
-          value: 0
+          value: 0.08
           role: 
           state: 0
           note: 
         - name: --ts-glint-line-y
-          value: 0
+          value: 2.5
           role: 
           state: 0
           note: 
         - name: --ts-glint-points
-          value: 1.3
+          value: 0
           role: 
           state: 0
           note: 
@@ -14412,6 +14849,21 @@ MonoBehaviour:
           note: 
         - name: --ts-glint-low-top
           value: 0
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-ground
+          value: 1
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-seen
+          value: 1.2
+          role: 
+          state: 0
+          note: 
+        - name: --ts-glint-line-width
+          value: 4
           role: 
           state: 0
           note: 
@@ -14582,6 +15034,60 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-nested-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(214,226,255,.85)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-live-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 6
+              blur: 12
+              spread: -4
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-volume
+          value:
+            layers: []
+          role: 
+          state: 0
+          note: 
+        - name: --ts-cta-drop
           value:
             layers:
             - inset: 0

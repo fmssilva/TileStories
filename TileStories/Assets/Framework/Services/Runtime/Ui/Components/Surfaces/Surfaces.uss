@@ -62,6 +62,8 @@
 .ts-panel--size-s { padding: var(--ts-space-2) var(--ts-space-3); }
 .ts-panel--size-l { padding: var(--ts-space-3); }
 .ts-panel--raised { padding: var(--ts-space-3); }
+/* The title plate (V11, AT-247): a compact 12 | 16 inset, its three lines (eyebrow, title, line) inside its 84 pt */
+.ts-panel.ts-surface--plate { padding: var(--ts-space-3) var(--ts-space-4); }
 /* the panel's head (DC-56, DC-69; the Top bar in a panel): 48 pt high at 0 from the top and --ts-space-2 from the sides, in every panel;
    the content under it */
 .ts-panel--head { padding-top: var(--ts-touch-target); }
@@ -87,6 +89,17 @@
 .ts-style-balloons .ts-volume { display: none; }
 /* the level-2 panel's own relief in every look (AT-224 B): --ts-nested-volume (its lit edge) and --ts-nested-drop (Premium light: the shadow side) */
 .ts-style-glass .ts-panel--nested > .ts-volume, .ts-style-balloons .ts-panel--nested > .ts-volume { display: flex; --vol: "nested"; }
+
+/* A Live surface (the Guide AI's panels, AT-247 = V11): its ground (TsLiveGround, first child) carries the glass face, the drifting
+   lights or cloud over it and the frost; the surface's decor draws over the ground: its rim and glow = the «live» volume
+   (Premium: the V8 rim in gold; Playful: the hand line, a glow only) */
+.ts-style-glass .ts-surface.ts-live, .ts-style-balloons .ts-surface.ts-live { background-color: var(--ts-clear); border-color: var(--ts-clear); }
+.ts-style-glass .ts-surface.ts-live > .ts-volume, .ts-style-balloons .ts-surface.ts-live > .ts-volume { display: flex; --vol: "live"; }
+.ts-style-balloons .ts-surface.ts-live > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-live-ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-glass-panel); }
+.ts-live-ground__frost { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-live-frost); }
+/* On a Live surface the raised parts (the ask bar, the suggestion chips, the note) wear the nested face (V11: all «v nested», AT-247):
+   each in its own sheet (Fields.uss, Chips.uss, Talk.uss) */
 
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
 .ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

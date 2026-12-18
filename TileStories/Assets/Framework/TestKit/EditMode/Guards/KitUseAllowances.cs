@@ -151,6 +151,17 @@ namespace TileStories.Editor.Tests
             {
                 ["ClockFps"] = "behaviour: the light's clock rate (frames, not a look)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveGroundRule.cs"] = new()
+            {
+                ["Lights"] = "behaviour: the ground's two forms' ids (Lights 0, Cloud 1; --ts-live-ground picks one)",
+                ["Round"] = "shape: a blob's round corners (every radius half its side)",
+                ["LightBlobs"] = "shape + motion: the V11 ground's lights, their boxes and drift keyframes from the approved mockup (AT-247); the colours are tokens",
+                ["CloudBlobs"] = "shape + motion: the V11 ground's cloud (Playful dark), its boxes and drift keyframes from the approved mockup (AT-247); the colours are tokens",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLiveGround.cs"] = new()
+            {
+                ["Res"] = "behaviour: the blobs' bake resolution (pixels per point), not a look",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = new()
             {
                 ["TickMs"] = "behaviour: the light's tick (33 ms, the clock)",

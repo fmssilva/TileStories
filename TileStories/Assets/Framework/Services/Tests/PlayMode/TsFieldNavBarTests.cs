@@ -121,7 +121,15 @@ namespace TileStories.Tests
                 Assert.IsTrue(l.Search.Box.worldBound.Contains(l.Filters.worldBound.center) && l.Search.Box.worldBound.Contains(l.Mic.worldBound.center),
                     $"{l}: the mic and Filters sit inside the field");
                 Assert.IsTrue(l.Filters.ClassListContains("ts-ibtn--in-field"), $"{l}: a field tool wears the field context");
-                if (playful) Assert.IsNull(Hand(l.Filters), $"{l}: Playful: a field tool has no disc at rest");
+                // - AT-257: at rest the tool is defined all round, a hand circle in the main line on a clear face (V11 «v disc»)
+                double restLw = 0;
+                if (playful)
+                {
+                    var rest = Hand(l.Filters);
+                    Assert.AreEqual(HandShapeKind.Circle, rest?.Shape, $"{l}: Playful: a field tool at rest is a hand-drawn circle");
+                    Assert.AreEqual(0f, rest.Face.a, 0.01f, $"{l}: Playful: the circle's face clear, the tool's glyph on the field");
+                    restLw = rest.Lw;
+                }
                 else Assert.Greater(l.Filters.Q(className: "ts-ibtn__disc").resolvedStyle.backgroundColor.a, 0f, $"{l}: Premium: the tool keeps its glass disc");
 
                 string told = null;
@@ -139,6 +147,7 @@ namespace TileStories.Tests
                 l.Filters.Selected = true;
                 for (int f = 0; f < 3; f++) yield return null;
                 if (playful) Assert.AreEqual(HandShapeKind.Circle, Hand(l.Filters)?.Shape, $"{l}: Playful: a filter on rings the tool by hand");
+                if (playful) Assert.Greater(Hand(l.Filters).Lw, restLw, $"{l}: Playful: on = the bold line, heavier than at rest");
                 l.Filters.Selected = false;
 
                 var input = l.Text.Input.Q(className: TextField.inputUssClassName) ?? l.Text.Input;
@@ -152,7 +161,8 @@ namespace TileStories.Tests
                     // - the ring's transition runs on the clock (--ts-duration, ~210 ms), not on frames: an unthrottled frame can be under 1 ms
                     var clock = System.Diagnostics.Stopwatch.StartNew();
                     while (l.Text.Box.resolvedStyle.borderTopColor != ring && clock.ElapsedMilliseconds < 2000) yield return null;
-                    Assert.AreEqual(ring, l.Text.Box.resolvedStyle.borderTopColor, $"{l}: Premium: focus is the accent ring, once its transition ends");
+                    // - Color's == (the wait's own test, Unity's float tolerance), not Equals: the transition can land a rounding step off the token
+                    Assert.IsTrue(l.Text.Box.resolvedStyle.borderTopColor == ring, $"{l}: Premium: focus is the accent ring, once its transition ends ({l.Text.Box.resolvedStyle.borderTopColor} vs {ring})");
                 }
                 l.Text.Input.Blur();
 

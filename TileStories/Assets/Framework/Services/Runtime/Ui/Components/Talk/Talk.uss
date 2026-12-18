@@ -202,6 +202,15 @@
 .ts-style-balloons .ts-bubble--solid.ts-bubble--mine > .ts-bubble__rough { --hand-face: var(--ts-accent); }
 .ts-bubble--note { align-self: center; flex-direction: row; align-items: center; background-color: var(--ts-field-raised); border-color: var(--ts-field-raised); }
 .ts-bubble--note > .ts-bubble__in { padding: var(--ts-space-1) var(--ts-space-3); }
+/* Flat (a conversation's message, LY2-34 R, DC-285, AT-247 = V11): a filled face, no outline, lip, tail or hand line in both styles;
+   the guide's words on --ts-talk-guide, the visitor's on the accent (Mine), a note on the nested face (V11 «v nested») */
+.ts-bubble--flat { background-color: var(--ts-talk-guide); border-color: var(--ts-clear); border-width: 0; }
+.ts-bubble--flat > .ts-bubble__tail { display: none; }
+.ts-style-balloons .ts-bubble--flat.ts-bubble--solid { background-color: var(--ts-talk-guide); }
+.ts-style-balloons .ts-bubble--flat > .ts-bubble__rough { display: none; }
+.ts-style-balloons .ts-bubble--flat.ts-bubble--solid > .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
+.ts-bubble--flat.ts-bubble--mine, .ts-style-balloons .ts-bubble--flat.ts-bubble--solid.ts-bubble--mine { background-color: var(--ts-accent); }
+.ts-bubble--flat.ts-bubble--note, .ts-style-balloons .ts-bubble--flat.ts-bubble--note { background-color: var(--ts-glass-nested); }
 .ts-bubble--note .ts-bubble__sign { display: none; }
 .ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }

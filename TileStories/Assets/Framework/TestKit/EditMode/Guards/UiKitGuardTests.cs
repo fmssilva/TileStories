@@ -29,6 +29,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = 2,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLiveGround.cs"] = 1, // the baked blob texel (its tokens' colour at the seen alpha), AT-247
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,

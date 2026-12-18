@@ -34,7 +34,7 @@ namespace TileStories.Services
         private readonly VisualElement _badge = new() { name = "badge", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new() { name = "badge-icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _star = new() { name = "out-star", pickingMode = PickingMode.Ignore, Key = AvatarBadgeRule.OutIcon, Filled = true };
-        private readonly TsHalo _halo = new() { Sparks = false };
+        private readonly TsHalo _halo = new();
         private readonly IVisualElementScheduledItem _spin;
         private string _size = AvatarBadgeRule.M;
         private AvatarState _state = AvatarState.Cta;
@@ -61,6 +61,10 @@ namespace TileStories.Services
             _disc.Add(Face);
             _disc.Add(_star);
             Add(_disc);
+            // - the kit's disc volume over the face (V8 rim, drop; lit: the CTA's gold rim, AT-247), its glint with it
+            Add(new TsVolume { name = "volume" });
+            // - Playful's drawn circle round the disc (V11, AT-247: the Avatar wears the hand line every Playful disc wears); none in Premium
+            Add(TsParts.Frame());
             _badge.Add(_icon);
             Add(_badge);
             _spin = schedule.Execute(() => { _turn = (_turn + FrameMs / 1000f / ThinkTurnS) % 1f; _ring.MarkDirtyRepaint(); }).Every(FrameMs);

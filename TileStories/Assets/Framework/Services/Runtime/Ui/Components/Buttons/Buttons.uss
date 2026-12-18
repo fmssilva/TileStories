@@ -268,7 +268,7 @@
     border-top-right-radius: 50%;
     border-bottom-left-radius: 50%;
     border-bottom-right-radius: 50%;
-    background-color: var(--ts-tonal);
+    background-color: var(--ts-button-glass);
     transition-property: scale;
     transition-duration: var(--ts-duration-fast);
 }
@@ -342,8 +342,10 @@
 .ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
 .ts-ibtn--tone-danger > .ts-ibtn__disc > .ts-icon { color: var(--ts-danger); }
 
-/* in a field (TsField's tools): Playful's ring-only hand circle when pressed, focused or on; the ask tools' Send the main disc (DC-93) */
-.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+/* in a field (TsField's tools): Playful's ring-only hand circle in the main line, at rest too (AT-257, V11 «v disc» defined all round); on = the bold line;
+   the ask tools' Send the main disc (DC-93) */
+.ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand-weight: "bold"; }
 .ts-style-balloons .ts-ibtn--in-field:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc > .ts-frame,
 .ts-style-balloons .ts-ibtn--in-field.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame,
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc > .ts-frame { --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
@@ -414,3 +416,14 @@
 .ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
 .ts-style-balloons .ts-chevron--look-bold-light.ts-chevron--primary .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-chevron-light-face); }
 .ts-style-balloons .ts-btn--glass, .ts-style-balloons .ts-btn--outline, .ts-style-balloons .ts-btn--outline-bold { border-width: 0; }
+
+/* The CTA (AT-247 = V11 v11_cta): Premium = the V8 rim in graded gold (--ts-cta-volume) + the warm glow (TsHalo, no ring); Playful = no rim,
+   the bold hand line + the glow. The Avatar button wears the kit's disc volume (V8) round its face, lit = the CTA's */
+.ts-app .ts-avbtn { border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; }
+.ts-app .ts-avbtn > .ts-volume { display: flex; --vol: "control"; }
+.ts-app .ts-avbtn.ts-avbtn--cta > .ts-volume,
+.ts-app .ts-btn.ts-btn--cta > .ts-volume,
+.ts-app .ts-ibtn.ts-ibtn--cta > .ts-ibtn__disc > .ts-volume { display: flex; --vol: "cta"; }
+/* the Avatar's drawn circle (Playful, V11): the disc's hand line over the face, no face or lip of its own; none in Premium */
+.ts-avbtn > .ts-frame { display: none; }
+.ts-style-balloons .ts-avbtn > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; --hand-wobble: "--ts-wobble-round"; }

@@ -5,7 +5,8 @@ namespace TileStories.Services
 {
     // The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows +
     // sparks (AT-25/43, the OT5 board); strengths are GlowRule's per look. Owners: buttons, icon buttons, the nav bar's lit item; never a
-    // tap. BandWidth: one crisp band for the blur (AT-100). Halo colour --ts-cta-halo (U-CL C5).
+    // tap. BandWidth: one crisp band for the blur (AT-100). Halo colour --ts-cta-halo (U-CL C5). On a Live surface (the Guide's panels): the
+    // gold glow alone, --ts-live-glow / --ts-live-glow-blur (AT-247).
     [UxmlElement]
     public partial class TsHalo : VisualElement
     {
@@ -76,6 +77,13 @@ namespace TileStories.Services
             var r = contentRect;
             if (r.width <= 1f || r.height <= 1f || !Resolve()) return;
             var p = mgc.painter2D;
+            // - a Live surface (the Guide's panels, AT-247 = V11): its own gold glow alone, no ring (the rim is its «live» volume); the
+            //   guide's voice still swells it (Strength)
+            if (parent != null && parent.ClassListContains(TsLight.LiveClass))
+            {
+                PaintLive(p, r);
+                return;
+            }
             if (_soft)
             {
                 PaintSoft(p, r);
@@ -96,6 +104,15 @@ namespace TileStories.Services
                 if (g.HaloSpread > 0f) Band(p, r, 0f, g.HaloSpread, WithAlpha(HaloColour, g.HaloA * thin));
                 Band(p, r, 0f, g.RingW * thin, WithAlpha(Gold, g.RingA * thin));
             }
+            Paints++;
+        }
+
+        public const string LiveGlowToken = "--ts-live-glow", LiveGlowBlurToken = "--ts-live-glow-blur";
+
+        private void PaintLive(Painter2D p, Rect r)
+        {
+            if (!ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(LiveGlowToken, out var glow) || !theme.TryNumber(LiveGlowBlurToken, out float blur)) return;
+            Glow(p, r, 0f, blur, Mathf.Min(1f, glow.a * _strength), glow);
             Paints++;
         }
 

@@ -463,6 +463,8 @@ namespace TileStories.DevTools
             "subrow" => ComponentGalleryHarness.Page.DemoSubRow,
             "commands" => ComponentGalleryHarness.Page.DemoCommands,
             "timeline" => ComponentGalleryHarness.Page.DemoTimeline,
+            "v11card" => ComponentGalleryHarness.Page.DemoV11Card,
+            "v11chat" => ComponentGalleryHarness.Page.DemoV11Chat,
             _ => ComponentGalleryHarness.Page.DemoSettings,
         };
 

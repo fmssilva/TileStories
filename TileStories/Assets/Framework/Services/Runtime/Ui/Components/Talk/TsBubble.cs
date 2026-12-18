@@ -109,6 +109,9 @@ namespace TileStories.Services
 
         // Floating on its own over the page (the beat card): more room between its parts
         [UxmlAttribute] public bool Floating { get => ClassListContains(Block + "--form-floating"); set => EnableInClassList(Block + "--form-floating", value); }
+        // Flat (a conversation's message, LY2-34 R, DC-285, AT-247 = V11): a filled face with no outline, lip, tail or hand line in both styles;
+        // the guide's words on --ts-talk-guide, the visitor's (Mine) on the accent
+        [UxmlAttribute] public bool Flat { get => ClassListContains(Block + "--flat"); set => EnableInClassList(Block + "--flat", value); }
         // The Secret line's psst bubble
         [UxmlAttribute] public bool Secret { get => ClassListContains(Block + "--secret"); set { EnableInClassList(Block + "--secret", value); ShowWords(); } }
 

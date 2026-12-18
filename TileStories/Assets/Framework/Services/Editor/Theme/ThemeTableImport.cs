@@ -246,8 +246,11 @@ namespace TileStories.Editor
             "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
         };
 
+        // AT-245/247 (U-CL GUIDE): the V11 tokens every look shares (the Live ground's form, the Live glow's blur); per-look ones are UnityAheadAt
+        private static readonly string[] V11Shared = { "--ts-live-ground", "--ts-live-glow-blur", "--ts-hand-nested" };
+
         public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-glow-drop", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium", "--ts-c3-ring", "--ts-world-edge", "--ts-world-volume", "--ts-world-drop", "--ts-cta-halo", "--ts-cta-line", "--ts-hand-cta", "--ts-control-drop", "--ts-knob-drop", "--ts-glass-plate", "--ts-subrow-line", "--ts-subrow-arc-sweep", "--ts-glass-narrow", "--ts-commands-item-face", "--ts-commands-all-face", "--ts-commands-rule", "--ts-commands-rule-lit", "--ts-commands-item-inset", "--ts-commands-all-inset", "--ts-commands-item-radius", "--ts-commands-all-radius", "--ts-commands-rule-lit-width", "--ts-commands-gap", "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face", "--ts-period-pad-x", "--ts-period-pad-y", "--ts-period-radius", "--ts-period-key-pad", "--ts-period-key-shift", "--ts-period-key-height", "--ts-period-rule-width", "--ts-nested-volume", "--ts-nested-drop", "--ts-nested-line" }
-            .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).ToHashSet();
+            .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).Concat(V11Shared).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {
@@ -309,8 +312,10 @@ namespace TileStories.Editor
             "--ts-world-volume", "--ts-world-drop", "--ts-nested-volume", "--ts-nested-drop", "--ts-glass-panel", "--ts-glass-nested", "--ts-app-glass", "--ts-button-glass",
             "--ts-glint", "--ts-glint-halo", "--ts-glint-stroke", "--ts-glint-buttons", "--ts-glint-halo-size", "--ts-glint-line", "--ts-glint-line-inset", "--ts-glint-line-y",
             "--ts-glint-low-top", "--ts-glint-points", "--ts-glint-star", "--ts-glint-streak" };
+        private const string V11 = "AT-245/247 (U-CL GUIDE): the decided V11 Guide panel and CTA, its faces, Live ground, frost, rims and glows in the four looks";
         private static readonly string[] Pen = { "--ts-hand-amp", "--ts-hand-corner-thin", "--ts-hand-hi", "--ts-hand-ink-share", "--ts-hand-lo", "--ts-hand-seam", "--ts-hand-swell" };
 
+        private static readonly string[] AT258Glint = { "--ts-glint-points", "--ts-glint-line", "--ts-glint-line-width", "--ts-glint-line-inset", "--ts-glint-line-y" };
         public static readonly (string place, string[] tokens, string reason)[] UnityAheadAt =
         {
             ("style:balloons/mode:light", Pen, C1Pen),
@@ -332,7 +337,18 @@ namespace TileStories.Editor
             ("style:balloons/mode:dark", V8Glass, V8),
             ("style:balloons/mode:light", new[] { "--ts-bg", "--ts-ink", "--ts-ink-2", "--ts-ink-3", "--ts-tonal" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
             ("knob:accent/marigold/mode:light", new[] { "--ts-accent", "--ts-accent-text", "--ts-on-accent" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
+            ("style:glass/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-gold-ink" }, V11),
+            ("style:balloons/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-gold-ink" }, V11),
+            ("style:glass/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-frost", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-live-seen" }, V11),
+            ("style:balloons/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-frost", "--ts-live-ground", "--ts-live-cloud-1a", "--ts-live-cloud-1b", "--ts-live-cloud-1c", "--ts-live-cloud-2a", "--ts-live-cloud-2b", "--ts-live-cloud-3a", "--ts-live-cloud-3b", "--ts-live-cloud-4", "--ts-live-cloud-5", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-cta-halo", "--ts-guide-label", "--ts-talk-guide", "--ts-live-seen" }, V11),
+            ("mode:light", new[] { "--ts-live-frost", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-glow", "--ts-live-comet-width", "--ts-talk-guide", "--ts-live-seen" }, V11),
+            ("mode:dark", new[] { "--ts-live-frost", "--ts-live-glow", "--ts-live-comet-width", "--ts-talk-guide", "--ts-live-seen" }, V11),
+            ("style:glass/mode:light", AT258Glint, AT258), ("style:glass/mode:dark", AT258Glint, AT258),
+            ("style:balloons/mode:light", AT258Glint, AT258), ("style:balloons/mode:dark", AT258Glint, AT258),
+            ("style:balloons/mode:light", new[] { "--ts-chip-face" }, AT258Chip), ("style:balloons/mode:dark", new[] { "--ts-chip-face" }, AT258Chip),
         };
+        private const string AT258 = "AT-254/258 (U-CL GUIDE): glints option A, no points, one soft band of light along the top edge, in the four looks";
+        private const string AT258Chip = "AT-257/258 (U-CL GUIDE): Playful chips on the V11 mock's solid nested face";
 
         public static bool AheadAt(string place, string token) => UnityAheadAt.Any(a => (a.place == place || (a.place.IndexOf('/') < 0 && place.EndsWith("/" + a.place)))
             && Array.IndexOf(a.tokens, token) >= 0);

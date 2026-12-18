@@ -49,10 +49,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__hint > .ts-icon"] = "A9: the fun box's hint icon takes a kit icon size",
             ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-icon"] = "A10: Explore all = TsOpenRow (AT-48)",
             ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__wow-disc > .ts-icon"] = "A10: the wow disc's icon takes a kit disc",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble--azu.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--mine"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--note"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
-            ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-style-balloons .guide-panel__bubble.ts-bubble--solid"] = "A3 (G6): the Playful bubbles become TsBubble kinds",
             ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
             ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
@@ -69,7 +65,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (3, "A8"),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (4, "A7 (AT-58)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (7, "A6"),
-            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (6, "A3 (G6)"),
             ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (1, "A2"),
         };
 

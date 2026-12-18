@@ -47,7 +47,7 @@ namespace TileStories.Guide
         private readonly TsText _sub = new("", "caption") { name = SubName };
         private readonly VisualElement _context = new() { name = ContextName };
         private readonly TsText _contextEyebrow = new("", "eyebrow") { Caps = true }, _contextWords = new("", "label");
-        private readonly TsText _try = new("", "eyebrow") { name = TryName, Caps = true };
+        private readonly TsText _try = new("", "eyebrow") { name = TryName, Caps = true, Gold = true };
         private readonly VisualElement _chips = new() { name = ChipsName };
         private readonly VisualElement _rows = new() { name = "guide-panel-rows" };
         private readonly VisualElement _thread = new() { name = ThreadName };
@@ -103,6 +103,7 @@ namespace TileStories.Guide
             _context.Add(_contextWords);
             Add(_context);
             _thread.AddToClassList(Block + "__thread");
+            _thread.RegisterCallback<GeometryChangedEvent>(_ => Fold());
             Add(_thread);
             _try.AddToClassList(Block + "__eyebrow");
             Add(_try);
@@ -257,15 +258,26 @@ namespace TileStories.Guide
                 var bubble = l.Kind == GuideThread.Kind.Showed
                     ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
                     : new TsBubble(l.Words, "none", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
+                bubble.Flat = true;
                 bubble.AddToClassList(Block + "__bubble");
                 if (l.Kind == GuideThread.Kind.Guide)
                 {
                     LastGuideBubble = bubble.WordsText;
                     bubble.AddToClassList(Block + "__bubble--azu");
                 }
+                bubble.RegisterCallback<GeometryChangedEvent>(_ => Fold());
                 _thread.Add(bubble);
             }
             Show(_thread, _thread.childCount > 0);
+        }
+
+        // The fold (AT-247, V11): a low panel's conversation shrinks from its top (the newest lines stay); a message the fold would cut
+        // is not drawn, empty space under the context as the mockup's fade leaves it -- never half a message
+        private void Fold()
+        {
+            bool low = ClassListContains(LowClass);
+            foreach (var b in _thread.Children())
+                b.style.visibility = low && !float.IsNaN(b.layout.yMin) && b.layout.yMin < -0.5f ? Visibility.Hidden : StyleKeyword.Null;
         }
 
         private int _most = AskOptions.MostQuestions;
@@ -337,6 +349,7 @@ namespace TileStories.Guide
             if (step == LowStep) return;
             LowStep = step;
             EnableInClassList(LowClass, step > 0);
+            Fold();
             foreach (var e in new[] { _try, _chips, _context, Head }) Show(e, Wanted(e));
             if (step >= 3)
             {

@@ -1,0 +1,31 @@
+{
+ "card": {
+  "all": [
+   "comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)",
+   "«See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare",
+   "mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)",
+   "sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)",
+   "!card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88",
+   "!the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)",
+   "Playful: the glints are option A (AT-258: no points, one soft band along the top edge); every chip, the ask bar and a field's tool discs wear the hand line all round and the chips the nested relief on the mock's solid nested face (AT-257/258)",
+   "ground probes (lines 11-12) sit where the content differs (Unity's panel 226-230 pt tall vs 236, the ask bar 58 vs 48): pixel samples on the same bare ground at t = 0 agree within 1-9 /255 (plans/U-CL-GUIDE/sheets_run*.txt)",
+   "plate: the kit's «title» step in the plate's own 12 | 16 inset (AT-247); V11's 84 pt is its least height, and it grows to hold its three lines where the look's type steps run taller than the mock's (eyebrow 13 / line 14 vs 11 / 13; Playful's own steps)"
+  ]
+ },
+ "chat": {
+  "all": [
+   "comet head: the birth point line (as on the card sheet)",
+   "client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight",
+   "!main bar face = --ts-navbar-glass, the bar's own face (V12 bar face, out of this round): lighter than V11's navy; the cradle notch instead of V11's raised disc over a flat bar (V12 nav cradle)",
+   "ground probe line 8 sits where Unity's thread shows the visitor's bubble (the client's thread fold), not bare ground",
+   "the thread's fold: a message the fold would cut is not drawn (empty space under the context); V11 fades it with a CSS mask, which UI Toolkit has no form of over the moving Live ground"
+  ]
+ },
+ "cta": {
+  "all": [
+   "the mock's caption labels are not drawn in Unity (the mock's annotations)",
+   "!the bars' body faces: --ts-navbar-glass (V12); the main bar's cradle notch (V12 nav cradle) where V11 draws a flat bar under the raised disc",
+   "mascot picture (q7)"
+  ]
+ }
+}

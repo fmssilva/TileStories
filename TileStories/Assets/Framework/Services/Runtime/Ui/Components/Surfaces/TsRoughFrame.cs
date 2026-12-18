@@ -236,7 +236,7 @@ namespace TileStories.Services
 
         public const string CtaLineToken = "--ts-cta-line";
 
-        public static string WeightToken(string weight) => Clean(weight) switch { "bold" => "--ts-hand-bold", "cta" => "--ts-hand-cta", _ => "--ts-hand-normal" };
+        public static string WeightToken(string weight) => Clean(weight) switch { "bold" => "--ts-hand-bold", "cta" => "--ts-hand-cta", "nested" => "--ts-hand-nested", _ => "--ts-hand-normal" };
 
         private static float Px(ThemeResolver theme, string v)
         {

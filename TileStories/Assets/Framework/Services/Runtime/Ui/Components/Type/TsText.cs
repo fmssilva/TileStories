@@ -41,6 +41,9 @@ namespace TileStories.Services
         public TsText() : this("", "body") { }
 
         [UxmlAttribute] public bool Caps { get => ClassListContains(CapsClass); set => EnableInClassList(CapsClass, value); }
+        // Gold (AT-247 = V11): the words in the look's gold ink (--ts-gold-ink, 7:1 in the light looks), the Guide's own labels
+        public const string GoldClass = Block + "--gold";
+        [UxmlAttribute] public bool Gold { get => ClassListContains(GoldClass); set => EnableInClassList(GoldClass, value); }
 
         public TsText(string words, string role = "body")
         {

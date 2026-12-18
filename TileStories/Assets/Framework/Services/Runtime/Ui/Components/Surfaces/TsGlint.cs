@@ -35,6 +35,7 @@ namespace TileStories.Services
                 spec.Line = Number(theme, "--ts-glint-line");
                 spec.LineInset = Number(theme, "--ts-glint-line-inset");
                 spec.LineY = Number(theme, "--ts-glint-line-y");
+                spec.LineWidth = Number(theme, "--ts-glint-line-width");
                 spec.Points = Number(theme, "--ts-glint-points");
                 spec.Streak = Number(theme, "--ts-glint-streak");
                 spec.Star = Number(theme, "--ts-glint-star");
@@ -92,25 +93,33 @@ namespace TileStories.Services
             foreach (var stroke in shape.Strokes) Stroke(mgc, stroke, origin);
         }
 
+        // The lit line: faded in and out along its length; 1 pt = crisp, wider = a soft band round the line's middle (0 at its edges)
         private void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o)
         {
             float[] at = { 0f, 0.3f, 0.7f, 1f };
-            var verts = new Vertex[8];
-            var idx = new ushort[18];
+            bool soft = line.Width > 1f;
+            float mid = line.Y + 0.5f;
+            float[] ys = soft ? new[] { mid - line.Width / 2f, mid, mid + line.Width / 2f } : new[] { line.Y, line.Y + 1f };
+            int rows = ys.Length;
+            var verts = new Vertex[4 * rows];
+            var idx = new ushort[18 * (rows - 1)];
             for (int i = 0; i < 4; i++)
             {
                 float x = o.x + Mathf.Lerp(line.X0, line.X1, at[i]);
-                var c = _spec.Glint;
-                c.a *= i == 0 || i == 3 ? 0f : line.Alpha;
-                verts[i * 2] = new Vertex { position = new Vector3(x, o.y + line.Y, Vertex.nearZ), tint = c };
-                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, o.y + line.Y + 1f, Vertex.nearZ), tint = c };
+                for (int r = 0; r < rows; r++)
+                {
+                    var c = _spec.Glint;
+                    c.a *= i == 0 || i == 3 || soft && r != 1 ? 0f : line.Alpha;
+                    verts[i * rows + r] = new Vertex { position = new Vector3(x, o.y + Mathf.Max(0f, ys[r]), Vertex.nearZ), tint = c };
+                }
             }
             for (int s = 0; s < 3; s++)
-            {
-                int v = s * 2, k = s * 6;
-                idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 2); idx[k + 2] = (ushort)(v + 3);
-                idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 3); idx[k + 5] = (ushort)(v + 1);
-            }
+                for (int r = 0; r < rows - 1; r++)
+                {
+                    int v = s * rows + r, k = (s * (rows - 1) + r) * 6;
+                    idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + rows); idx[k + 2] = (ushort)(v + rows + 1);
+                    idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + rows + 1); idx[k + 5] = (ushort)(v + 1);
+                }
             var mesh = mgc.Allocate(verts.Length, idx.Length);
             mesh.SetAllVertices(verts);
             mesh.SetAllIndices(idx);

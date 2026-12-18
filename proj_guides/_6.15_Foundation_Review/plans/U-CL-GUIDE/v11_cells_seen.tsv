@@ -1,0 +1,88 @@
+# place	kind	token	value   (V11 = AT-245/247; face alphas = the seen-equal alpha for Unity's linear blend, seen_alpha_v11.py)
+style:glass/mode:light	C	--ts-glass-panel	rgba(251,250,247,.895)
+style:glass/mode:light	C	--ts-glass-nested	rgba(255,254,251,.96)
+style:glass/mode:light	C	--ts-button-glass	rgba(251,250,247,.92)
+style:glass/mode:light	C	--ts-app-glass	rgba(251,250,247,.845)
+style:balloons/mode:light	C	--ts-glass-panel	rgba(251,250,247,.895)
+style:balloons/mode:light	C	--ts-glass-nested	rgba(255,254,251,.96)
+style:balloons/mode:light	C	--ts-button-glass	rgba(251,250,247,.92)
+style:balloons/mode:light	C	--ts-app-glass	rgba(251,250,247,.845)
+style:glass/mode:dark	C	--ts-glass-panel	rgba(26,27,30,.985)
+style:glass/mode:dark	C	--ts-glass-nested	rgba(12,11,10,.965)
+style:glass/mode:dark	C	--ts-button-glass	rgba(30,31,35,.925)
+style:glass/mode:dark	C	--ts-app-glass	rgba(26,27,30,.975)
+style:balloons/mode:dark	C	--ts-glass-panel	rgba(17,26,72,.985)
+style:balloons/mode:dark	C	--ts-glass-nested	rgba(10,16,50,.955)
+style:balloons/mode:dark	C	--ts-button-glass	rgba(17,26,72,.93)
+style:balloons/mode:dark	C	--ts-app-glass	rgba(17,26,72,.975)
+mode:light	C	--ts-live-frost	rgba(253,250,243,.51)
+style:glass/mode:dark	C	--ts-live-frost	rgba(12,11,10,.875)
+style:balloons/mode:dark	C	--ts-live-frost	rgba(10,18,60,.65)
+mode:dark	C	--ts-live-frost	rgba(12,11,10,.875)
+mode:light	C	--ts-live-light-1	rgba(242,181,68,.95)
+mode:light	C	--ts-live-light-2	rgba(125,160,220,.70)
+mode:light	C	--ts-live-light-3	rgba(236,160,60,.80)
+style:glass/mode:dark	C	--ts-live-light-1	rgba(242,181,68,1)
+style:glass/mode:dark	C	--ts-live-light-2	rgba(214,150,60,1)
+style:glass/mode:dark	C	--ts-live-light-3	rgba(140,90,30,.9)
+shared	N	--ts-live-ground	0
+style:balloons/mode:dark	N	--ts-live-ground	1
+style:balloons/mode:dark	C	--ts-live-cloud-1a	rgba(250,196,96,1)
+style:balloons/mode:dark	C	--ts-live-cloud-1b	rgba(226,156,64,.85)
+style:balloons/mode:dark	C	--ts-live-cloud-1c	rgba(160,104,58,.35)
+style:balloons/mode:dark	C	--ts-live-cloud-2a	rgba(232,164,70,.95)
+style:balloons/mode:dark	C	--ts-live-cloud-2b	rgba(170,110,60,.5)
+style:balloons/mode:dark	C	--ts-live-cloud-3a	rgba(6,12,46,.95)
+style:balloons/mode:dark	C	--ts-live-cloud-3b	rgba(10,20,64,.6)
+style:balloons/mode:dark	C	--ts-live-cloud-4	rgba(28,56,160,.85)
+style:balloons/mode:dark	C	--ts-live-cloud-5	rgba(255,214,140,.8)
+mode:light	C	--ts-live-glow	rgba(242,181,68,.40)
+mode:dark	C	--ts-live-glow	rgba(242,181,68,.30)
+style:glass/mode:dark	C	--ts-live-glow	rgba(242,181,68,.30)
+style:balloons/mode:dark	C	--ts-live-glow	rgba(240,178,72,.30)
+shared	N	--ts-live-glow-blur	24
+style:glass/mode:light	S	--ts-live-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,244,210,1), rgba(233,178,74,.95) 38%, rgba(150,100,24,.70))
+style:glass/mode:light	S	--ts-live-drop	0 0 0 0.75px rgba(20,17,13,.16), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+style:glass/mode:dark	S	--ts-live-volume	inset 0 2px 0 rgba(255,231,174,.85), inset 0 0 0 1.5px rgba(242,181,68,.30)
+style:glass/mode:dark	S	--ts-live-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65)
+style:balloons/mode:light	S	--ts-live-volume	inset 0 0 0 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+style:balloons/mode:light	S	--ts-live-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+style:balloons/mode:dark	S	--ts-live-volume	inset 0 2px 0 rgba(214,226,255,.85)
+style:balloons/mode:dark	S	--ts-live-drop	0 6px 12px -4px rgba(0,0,0,.5)
+style:glass/mode:light	S	--ts-cta-volume	inset 0 0 0 2px linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1) 45%, rgba(184,128,44,1))
+style:glass/mode:light	S	--ts-cta-drop	0 0 0 0.75px rgba(20,17,13,.20), 0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+style:glass/mode:dark	S	--ts-cta-volume	inset 0 0 0 1.5px linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1) 45%, rgba(184,128,44,1))
+style:glass/mode:dark	S	--ts-cta-drop	0 0 0 1px rgba(0,0,0,.5), 0 12px 24px -10px rgba(0,0,0,.65)
+style:balloons/mode:light	S	--ts-cta-volume	none
+style:balloons/mode:light	S	--ts-cta-drop	0 10px 20px -10px rgba(20,17,13,.38), 0 2px 4px -1px rgba(20,17,13,.14)
+style:balloons/mode:dark	S	--ts-cta-volume	none
+style:balloons/mode:dark	S	--ts-cta-drop	0 6px 12px -4px rgba(0,0,0,.5)
+style:glass/mode:light	N	--ts-glow-ring-a	0
+style:glass/mode:light	N	--ts-glow-halo-a	0.42
+style:glass/mode:light	N	--ts-glow-halo-blur	14
+style:glass/mode:light	N	--ts-glow-halo-spread	1
+style:glass/mode:dark	N	--ts-glow-ring-a	0
+style:glass/mode:dark	N	--ts-glow-halo-a	0.30
+style:glass/mode:dark	N	--ts-glow-halo-blur	14
+style:glass/mode:dark	N	--ts-glow-halo-spread	0
+style:balloons/mode:light	N	--ts-glow-rim-a	0
+style:balloons/mode:light	N	--ts-glow-drop-1-a	0
+style:balloons/mode:light	N	--ts-glow-drop-2	7
+style:balloons/mode:light	N	--ts-glow-drop-2-a	0.42
+style:balloons/mode:dark	N	--ts-glow-rim-a	0
+style:balloons/mode:dark	N	--ts-glow-drop-1-a	0
+style:balloons/mode:dark	N	--ts-glow-drop-2	7
+style:balloons/mode:dark	N	--ts-glow-drop-2-a	0.32
+style:balloons/mode:dark	C	--ts-cta-halo	rgba(240,178,72,1)
+style:glass/mode:light	C	--ts-gold-ink	rgba(122,90,30,1)
+style:balloons/mode:light	C	--ts-gold-ink	rgba(122,90,30,1)
+style:balloons/mode:dark	C	--ts-guide-label	rgba(246,199,102,1)
+mode:light	L	--ts-live-comet-width	3
+mode:dark	L	--ts-live-comet-width	3
+mode:light	C	--ts-talk-guide	rgba(238,231,218,.94)
+mode:dark	C	--ts-talk-guide	rgba(46,44,41,.92)
+style:balloons/mode:dark	C	--ts-talk-guide	rgba(34,46,104,.96)
+mode:light	N	--ts-live-seen	1.52
+mode:dark	N	--ts-live-seen	1.86
+style:glass/mode:dark	N	--ts-live-seen	1.86
+style:balloons/mode:dark	N	--ts-live-seen	1.2

@@ -32,8 +32,6 @@ namespace TileStories.Services
         public static readonly int SizeId = Shader.PropertyToID("_Size");
         public static readonly int HueId = Shader.PropertyToID("_Hue");
         public static readonly int Hue2Id = Shader.PropertyToID("_Hue2");
-        // The glass's third light (alpha 0 = off: the third light is light 1 at 0.7, the card's look)
-        public static readonly int Hue3Id = Shader.PropertyToID("_Hue3");
         public static readonly int SweepId = Shader.PropertyToID("_Sweep");
         public static readonly int ArcId = Shader.PropertyToID("_Arc");
         public static readonly int ClockId = Shader.PropertyToID("_Clock");
@@ -201,6 +199,7 @@ namespace TileStories.Services
         private void PaintColours()
         {
             foreach (var layer in _layers) PaintColours(layer);
+            foreach (var live in _live) (live.Lights as TsLiveGround)?.Paint();
         }
 
         // The layer's colours in the theme its element sits under now (nothing found = transparent: it paints nothing)
@@ -226,7 +225,7 @@ namespace TileStories.Services
 
         // ---- Live (DC-150..155): the guide's panels declare it; one layer pair per surface ----
 
-        // The Live lights' three colours per mode (DC-152: gold, a touch of the accent, cream; dark = the aurora's blue with the gold)
+        // The Live lights' three colours per mode (DC-152; V9 A / V11: gold, a touch of blue, warm), the ground's «lights» form (LiveGroundRule)
         public const string LiveLight1 = "--ts-live-light-1", LiveLight2 = "--ts-live-light-2", LiveLight3 = "--ts-live-light-3";
         // The comet: the wall's gold, its head as wide as the look says (Premium 2, Playful 3)
         public const string CometToken = "--ts-wall-mark", CometWidthToken = "--ts-live-comet-width";
@@ -284,17 +283,19 @@ namespace TileStories.Services
                 if (existing.Surface == surface) return existing;
             var live = new LiveLayer { Owner = this, Surface = surface, Shape = shape, Born = Clock() };
             surface.AddToClassList(LiveClass);
-            live.Lights = LayerElement(LightsClass);
+            // - the ground (AT-247, V11): LiveGroundRule's soft blobs under the frost, its own layer (the card's section glass keeps SectionGlass)
+            live.Lights = new TsLiveGround { name = "live-ground" };
+            live.Lights.AddToClassList(LightsClass);
             live.Rim = LayerElement(RimClass);
             live.Star = new TsIcon("sparkles") { name = "live-star", pickingMode = PickingMode.Ignore };
             live.Star.AddToClassList(StarClass);
             live.Star.style.position = Position.Absolute;
             live.Star.style.width = live.Star.style.height = StarSize;
+            // the ground carries the face and goes first: the surface's own decor (Playful's hand line, Premium's rim) draws over it, as the mockup
+            surface.hierarchy.Insert(0, live.Lights);
             int at = DecorEnd(surface);
-            surface.hierarchy.Insert(at, live.Lights);
-            surface.hierarchy.Insert(at + 1, live.Rim);
-            surface.hierarchy.Insert(at + 2, live.Star);
-            Glass(live.Lights, LiveLight1, LiveLight2, 0.31f * (_live.Count + 1));
+            surface.hierarchy.Insert(at, live.Rim);
+            surface.hierarchy.Insert(at + 1, live.Star);
             Sweep(live.Rim, CometToken, null);
             var rim = Find(live.Rim);
             rim.Material.SetFloat(TailId, CometRule.TailShare);
@@ -384,12 +385,8 @@ namespace TileStories.Services
             // - the app's «Live light» pick (1.2.10) and «Aurora» (the lights; off = the comet only): the part options
             bool lights = look.Lights && KitOptions.Aurora.Of(live.Surface) == "on";
             live.Lights.style.display = lights ? DisplayStyle.Flex : DisplayStyle.None;
-            var glass = Find(live.Lights);
-            if (glass != null)
-            {
-                glass.Material.SetFloat(AnimateId, look.LightsMove ? 1f : 0f);
-                glass.Material.SetVector(Hue3Id, Linear(live.Lights, LiveLight3));
-            }
+            // - the ground drifts in the light's one time; still (Reduce Motion, Still) = the cycle's first frame
+            if (lights && live.Lights is TsLiveGround ground) ground.Pose(look.LightsMove ? Clock() : 0f);
             var rim = Find(live.Rim);
             bool comet = look.Comets > 0 && rim != null;
             live.Rim.style.display = comet ? DisplayStyle.Flex : DisplayStyle.None;

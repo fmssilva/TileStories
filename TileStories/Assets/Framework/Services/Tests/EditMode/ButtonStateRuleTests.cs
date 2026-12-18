@@ -91,13 +91,14 @@ namespace TileStories.Editor.Tests
         public void TheGlowTable_TheDecidedTokensPerLookAndMode_DarkFarLessLight()
         {
             var pl = GlowRule.Of(Look("glass", "light"));
-            Assert.AreEqual((2f, 1f, 0.42f, 12f, 2f, 0.72f, 0.24f, 1f), (pl.RingW, pl.RingA, pl.HaloA, pl.HaloBlur, pl.HaloSpread, pl.EdgePeak, pl.EdgeMid, pl.Burst), "Premium light");
+            // - AT-247 (V11): the CTA light = its gold rim (TsVolume kind cta) + a short warm glow (0 0 14px 1px); no white ring
+            Assert.AreEqual((2f, 0f, 0.42f, 14f, 1f, 0.72f, 0.24f, 1f), (pl.RingW, pl.RingA, pl.HaloA, pl.HaloBlur, pl.HaloSpread, pl.EdgePeak, pl.EdgeMid, pl.Burst), "Premium light (AT-247)");
             var pd = GlowRule.Of(Look("glass", "dark"));
-            Assert.AreEqual((1.5f, 0.78f, 0.22f, 10f, 0f, 0.40f, 0.12f, 0.55f), (pd.RingW, pd.RingA, pd.HaloA, pd.HaloBlur, pd.HaloSpread, pd.EdgePeak, pd.EdgeMid, pd.Burst), "Premium dark");
+            Assert.AreEqual((1.5f, 0f, 0.30f, 14f, 0f, 0.40f, 0.12f, 0.55f), (pd.RingW, pd.RingA, pd.HaloA, pd.HaloBlur, pd.HaloSpread, pd.EdgePeak, pd.EdgeMid, pd.Burst), "Premium dark (AT-247)");
             var fl = GlowRule.Of(Look("balloons", "light"));
-            Assert.AreEqual((true, 1f, 5f, 0.70f, 11f, 0.38f, 1f), (fl.Rim, fl.RimA, fl.Drop1, fl.Drop1A, fl.Drop2, fl.Drop2A, fl.Burst), "Playful light: white rim, 5 px 70 %, 11 px 38 %");
+            Assert.AreEqual((true, 0f, 5f, 0f, 7f, 0.42f, 1f), (fl.Rim, fl.RimA, fl.Drop1, fl.Drop1A, fl.Drop2, fl.Drop2A, fl.Burst), "Playful light (AT-247): no white rim, one 7 px glow at 42 %");
             var fd = GlowRule.Of(Look("balloons", "dark"));
-            Assert.AreEqual((true, 0.30f, 4f, 0.46f, 9f, 0.20f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark: cream rim 30 % (AT-221), 4 px 46 %, 9 px 20 %");
+            Assert.AreEqual((true, 0f, 4f, 0f, 7f, 0.32f, 0.65f), (fd.Rim, fd.RimA, fd.Drop1, fd.Drop1A, fd.Drop2, fd.Drop2A, fd.Burst), "Playful dark (AT-247): no rim, one 7 px glow at 32 %");
             Assert.IsFalse(pl.Rim || pd.Rim, "Premium lights a ring, no rim");
             Assert.Less(pd.HaloA, pl.HaloA, "Premium dark: a softer halo (never a lighthouse)");
             Assert.Less(fd.Drop1A + fd.Drop2A, fl.Drop1A + fl.Drop2A, "Playful dark: softer drop glows (never a lighthouse)");

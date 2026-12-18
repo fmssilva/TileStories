@@ -1,0 +1,232 @@
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_card_pl.jpg
+   1 [ok] v11-plate box mock 16/228/358/84 | Unity 16/228/358/84 (max 0 pt)
+   2 [diff] v11-guide box mock 16/326/358/236 | Unity 16/326/358/226 (max 10 pt)
+   3 [diff] guide-panel-avatar box mock 32/342/58/58 | Unity 29/340/64/64 (max 6 pt)
+   4 [ok] guide-panel-line box mock 102/342/256/39 | Unity 105/339/256/42 (max 3 pt)
+   5 [diff] guide-panel-try box mock 32/414/326/16 | Unity 29/416/332/17 (max 6 pt)
+   6 [diff] guide-panel-chips box mock 32/438/314/36 | Unity 29/437/332/36 (max 18 pt)
+   7 [diff] guide-panel-ask box mock 32/486/326/48 | Unity 29/481/332/58 (max 10 pt)
+   8 [diff] v11-chips box mock 16/596/319/36 | Unity 16/596/358/56 (max 39 pt)
+   9 [diff] v11-cardbar box mock 16/648/358/62 | Unity 16/646/390/64 (max 32 pt)
+  10 [ok] plate face: mean mock rgb(250,247,243) | Unity rgb(249,246,242): |d| 0.9 /255
+  11 [diff] Guide panel ground, lower right: mean mock rgb(223,224,223) | Unity rgb(235,234,231): |d| 9.9 /255
+  12 [ok] Guide panel ground, under the ask bar: mean mock rgb(235,228,216) | Unity rgb(226,220,213): |d| 6.7 /255
+  13 [ok] ask bar face: mean mock rgb(254,253,250) | Unity rgb(253,252,250): |d| 0.6 /255
+  14 [diff] card bar face: mean mock rgb(236,239,238) | Unity rgb(229,230,230): |d| 8.1 /255
+  15 [note] layers v11-plate: volume glass, 4 shadow layers
+  16 [note] layers v11-guide: volume live, 4 shadow layers
+  17 [note] layers guide-panel-avatar: volume cta, 4 shadow layers
+  18 [note] Live v11-guide: comet head at 0.208 of the turn
+  19 [note] comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)
+  20 [note] «See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare
+  21 [note] mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)
+  22 [note] sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)
+  23 [diff] card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88
+  24 [diff] the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)
+  25 [diff] Playful: the suggestion chips and ask bar wear the V8 glints (white star sparkles) the V11 mock does not draw; and the card panel fits one chip (FitChips) where V11 shows two
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_card_pd.jpg
+   1 [ok] v11-plate box mock 16/228/358/84 | Unity 16/228/358/84 (max 0 pt)
+   2 [diff] v11-guide box mock 16/326/358/236 | Unity 16/326/358/226 (max 10 pt)
+   3 [diff] guide-panel-avatar box mock 32/342/58/58 | Unity 29/340/64/64 (max 6 pt)
+   4 [ok] guide-panel-line box mock 102/342/256/39 | Unity 105/339/256/42 (max 3 pt)
+   5 [diff] guide-panel-try box mock 32/414/326/16 | Unity 29/416/332/17 (max 6 pt)
+   6 [diff] guide-panel-chips box mock 32/438/314/36 | Unity 29/437/332/36 (max 18 pt)
+   7 [diff] guide-panel-ask box mock 32/486/326/48 | Unity 29/481/332/58 (max 10 pt)
+   8 [diff] v11-chips box mock 16/596/319/36 | Unity 16/596/358/56 (max 39 pt)
+   9 [diff] v11-cardbar box mock 16/648/358/62 | Unity 16/646/390/64 (max 32 pt)
+  10 [ok] plate face: mean mock rgb(38,38,40) | Unity rgb(42,40,40): |d| 2.0 /255
+  11 [ok] Guide panel ground, lower right: mean mock rgb(32,26,20) | Unity rgb(28,25,22): |d| 2.5 /255
+  12 [ok] Guide panel ground, under the ask bar: mean mock rgb(57,43,22) | Unity rgb(64,46,23): |d| 3.5 /255
+  13 [ok] ask bar face: mean mock rgb(15,13,10) | Unity rgb(19,15,11): |d| 2.2 /255
+  14 [diff] card bar face: mean mock rgb(36,39,44) | Unity rgb(77,83,95): |d| 45.1 /255
+  15 [note] layers v11-plate: volume glass, 4 shadow layers
+  16 [note] layers v11-guide: volume live, 4 shadow layers
+  17 [note] layers guide-panel-avatar: volume cta, 3 shadow layers
+  18 [note] Live v11-guide: comet head at 0.208 of the turn
+  19 [note] comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)
+  20 [note] «See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare
+  21 [note] mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)
+  22 [note] sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)
+  23 [diff] card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88
+  24 [diff] the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)
+  25 [diff] Playful: the suggestion chips and ask bar wear the V8 glints (white star sparkles) the V11 mock does not draw; and the card panel fits one chip (FitChips) where V11 shows two
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_card_yl.jpg
+   1 [ok] v11-plate box mock 16/228/358/84 | Unity 16/228/358/84 (max 0 pt)
+   2 [diff] v11-guide box mock 16/326/358/236 | Unity 16/326/358/230 (max 6 pt)
+   3 [diff] guide-panel-avatar box mock 32/342/58/58 | Unity 28/341/64/64 (max 6 pt)
+   4 [diff] guide-panel-line box mock 102/342/256/39 | Unity 104/338/258/45 (max 6 pt)
+   5 [diff] guide-panel-try box mock 32/414/326/16 | Unity 28/419/334/19 (max 8 pt)
+   6 [diff] guide-panel-chips box mock 32/438/314/36 | Unity 28/442/334/36 (max 20 pt)
+   7 [diff] guide-panel-ask box mock 32/486/326/48 | Unity 28/486/334/58 (max 10 pt)
+   8 [diff] v11-chips box mock 16/596/319/36 | Unity 16/596/358/56 (max 39 pt)
+   9 [diff] v11-cardbar box mock 16/648/358/62 | Unity 16/646/390/64 (max 32 pt)
+  10 [ok] plate face: mean mock rgb(250,247,243) | Unity rgb(249,246,242): |d| 1.3 /255
+  11 [diff] Guide panel ground, lower right: mean mock rgb(221,221,222) | Unity rgb(235,234,232): |d| 12.9 /255
+  12 [diff] Guide panel ground, under the ask bar: mean mock rgb(235,228,216) | Unity rgb(220,214,209): |d| 12.3 /255
+  13 [ok] ask bar face: mean mock rgb(254,253,250) | Unity rgb(253,252,250): |d| 0.6 /255
+  14 [diff] card bar face: mean mock rgb(236,239,238) | Unity rgb(229,225,220): |d| 13.2 /255
+  15 [note] layers v11-plate: volume glass, 3 shadow layers
+  16 [note] layers v11-guide: volume live, 3 shadow layers
+  17 [note] layers guide-panel-avatar: volume cta, 2 shadow layers
+  18 [note] Live v11-guide: comet head at 0.208 of the turn
+  19 [note] comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)
+  20 [note] «See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare
+  21 [note] mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)
+  22 [note] sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)
+  23 [diff] card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88
+  24 [diff] the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)
+  25 [diff] Playful: the suggestion chips and ask bar wear the V8 glints (white star sparkles) the V11 mock does not draw; and the card panel fits one chip (FitChips) where V11 shows two
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_card_yd.jpgC:\Users\franc\Desktop\TileStories\proj_guides\_6.15_Foundation_Review\plans\U-CL-GUIDE\v11_sheets.py:64: RuntimeWarning: Mean of empty slice
+  return a[y0:y1, x0:x1].reshape(-1, 3).mean(0)
+C:\Users\franc\AppData\Roaming\Python\Python313\site-packages\numpy\_core\_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+
+   1 [ok] v11-plate box mock 16/228/358/84 | Unity 16/228/358/84 (max 0 pt)
+   2 [diff] v11-guide box mock 16/326/358/236 | Unity 16/326/358/230 (max 6 pt)
+   3 [diff] guide-panel-avatar box mock 32/342/58/58 | Unity 28/341/64/64 (max 6 pt)
+   4 [diff] guide-panel-line box mock 102/342/256/39 | Unity 104/338/258/45 (max 6 pt)
+   5 [diff] guide-panel-try box mock 32/414/326/16 | Unity 28/419/334/19 (max 8 pt)
+   6 [diff] guide-panel-chips box mock 32/438/314/36 | Unity 28/442/334/36 (max 20 pt)
+   7 [diff] guide-panel-ask box mock 32/486/326/48 | Unity 28/486/334/58 (max 10 pt)
+   8 [diff] v11-chips box mock 16/596/319/36 | Unity 16/596/358/56 (max 39 pt)
+   9 [diff] v11-cardbar box mock 16/648/358/62 | Unity 16/646/390/64 (max 32 pt)
+  10 [ok] plate face: mean mock rgb(30,37,80) | Unity rgb(38,40,77): |d| 4.6 /255
+  11 [diff] Guide panel ground, lower right: mean mock rgb(64,55,61) | Unity rgb(39,33,55): |d| 17.8 /255
+  12 [ok] Guide panel ground, under the ask bar: mean mock rgb(67,55,66) | Unity rgb(66,47,57): |d| 6.2 /255
+  13 [ok] ask bar face: mean mock rgb(13,18,51) | Unity rgb(21,20,50): |d| 4.0 /255
+  14 [diff] card bar face: mean mock rgb(28,38,82) | Unity rgb(59,67,116): |d| 30.9 /255
+  15 [note] layers v11-plate: volume glass, 2 shadow layers
+  16 [note] layers v11-guide: volume live, 2 shadow layers
+  17 [note] layers guide-panel-avatar: volume cta, 1 shadow layers
+  18 [note] Live v11-guide: comet head at 0.208 of the turn
+  19 [note] comet head: Unity starts each turn at the decided birth point (BirthShare 0.875, TsLight) so at t = 3 s it stands at 0.208 (upper right); the mock's turn starts at -120 deg (top at t = 3 s): one explained line, same speed (9 s a turn)
+  20 [note] «See it as» on the dark tag plate (AT-243 c, accepted AT-248); the V11 mock draws it bare
+  21 [note] mascot picture: Unity's MascotProfile face (the captain Azu) vs the mock's tile Azu (q7, the profile's picture)
+  22 [note] sizes (AT-241, out of this round): Avatar L 64 pt (mock 58), ask bar 58 pt (mock 48), filter chips 56 pt row (mock 36)
+  23 [diff] card bar body face = --ts-navbar-glass, the bar's own face (V12 bar face .94, out of this round, F5): lighter and more see-through than V11's .88
+  24 [diff] the chosen filter chip «Everything»: the kit's chip-on look (result fill + accent ring) vs V11's filled accent; the chip owner (V12 controls)
+  25 [diff] Playful: the suggestion chips and ask bar wear the V8 glints (white star sparkles) the V11 mock does not draw; and the card panel fits one chip (FitChips) where V11 shows two
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_chat_pl.jpg
+   1 [ok] v11-search-row box mock 16/54/360/48 | Unity 16/54/358/48 (max 2 pt)
+   2 [ok] v11-chat-guide box mock 12/338/366/430 | Unity 12/338/366/430 (max 0 pt)
+   3 [diff] guide-panel-avatar box mock 26/358/54/54 | Unity 25/351/52/52 (max 7 pt)
+   4 [diff] guide-panel-line box mock 92/365/170/20 | Unity 89/355/220/21 (max 50 pt)
+   5 [diff] guide-panel-context box mock 28/424/180/38 | Unity 25/415/340/42 (max 160 pt)
+   6 [diff] guide-panel-ask box mock 26/712/338/44 | Unity 25/697/340/58 (max 15 pt)
+   7 [diff] v11-mainbar box mock 40/774/310/62 | Unity 40/746/0/0 (max 310 pt)
+   8 [diff] chat ground, under the thread: mean mock rgb(184,192,213) | Unity rgb(218,221,229): |d| 26.4 /255
+   9 [ok] chat ground, lower left: mean mock rgb(235,234,230) | Unity rgb(240,238,234): |d| 4.5 /255
+  10 [ok] search bar face: mean mock rgb(236,234,229) | Unity rgb(237,235,231): |d| 1.4 /255
+  11 [diff] main bar face: mean mock rgb(233,235,234) | Unity rgb(nan,nan,nan): |d| nan /255
+  12 [note] layers v11-chat-guide: volume live, 4 shadow layers
+  13 [note] layers guide-panel-avatar: volume cta, 4 shadow layers
+  14 [note] Live v11-chat-guide: comet head at 0.875 of the turn
+  15 [note] comet head: the birth point line (as on the card sheet)
+  16 [note] client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight
+  17 [diff] main bar: the world bar's own height (42 pt body, V11 62) and face (--ts-navbar-glass, V12)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_chat_pd.jpg
+   1 [ok] v11-search-row box mock 16/54/360/48 | Unity 16/54/358/48 (max 2 pt)
+   2 [ok] v11-chat-guide box mock 12/338/366/430 | Unity 12/338/366/430 (max 0 pt)
+   3 [diff] guide-panel-avatar box mock 26/358/54/54 | Unity 25/351/52/52 (max 7 pt)
+   4 [diff] guide-panel-line box mock 92/365/170/20 | Unity 89/355/220/21 (max 50 pt)
+   5 [diff] guide-panel-context box mock 28/424/180/38 | Unity 25/415/340/42 (max 160 pt)
+   6 [diff] guide-panel-ask box mock 26/712/338/44 | Unity 25/697/340/58 (max 15 pt)
+   7 [diff] v11-mainbar box mock 40/774/310/62 | Unity 40/746/0/0 (max 310 pt)
+   8 [diff] chat ground, under the thread: mean mock rgb(85,78,68) | Unity rgb(65,52,37): |d| 25.9 /255
+   9 [ok] chat ground, lower left: mean mock rgb(24,23,23) | Unity rgb(18,17,17): |d| 5.9 /255
+  10 [ok] search bar face: mean mock rgb(55,54,55) | Unity rgb(52,51,52): |d| 3.1 /255
+  11 [diff] main bar face: mean mock rgb(34,36,40) | Unity rgb(nan,nan,nan): |d| nan /255
+  12 [note] layers v11-chat-guide: volume live, 4 shadow layers
+  13 [note] layers guide-panel-avatar: volume cta, 3 shadow layers
+  14 [note] Live v11-chat-guide: comet head at 0.875 of the turn
+  15 [note] comet head: the birth point line (as on the card sheet)
+  16 [note] client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight
+  17 [diff] main bar: the world bar's own height (42 pt body, V11 62) and face (--ts-navbar-glass, V12)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_chat_yl.jpg
+   1 [ok] v11-search-row box mock 16/54/360/48 | Unity 16/54/358/48 (max 2 pt)
+   2 [ok] v11-chat-guide box mock 12/338/366/430 | Unity 12/338/366/430 (max 0 pt)
+   3 [diff] guide-panel-avatar box mock 26/358/54/54 | Unity 24/350/52/52 (max 8 pt)
+   4 [diff] guide-panel-line box mock 92/365/170/20 | Unity 88/353/222/23 (max 52 pt)
+   5 [diff] guide-panel-context box mock 28/424/180/38 | Unity 24/414/342/46 (max 162 pt)
+   6 [diff] guide-panel-ask box mock 26/712/338/44 | Unity 24/698/342/58 (max 14 pt)
+   7 [diff] v11-mainbar box mock 40/774/310/62 | Unity 40/746/0/0 (max 310 pt)
+   8 [diff] chat ground, under the thread: mean mock rgb(184,192,213) | Unity rgb(197,202,219): |d| 9.9 /255
+   9 [ok] chat ground, lower left: mean mock rgb(233,232,230) | Unity rgb(237,236,233): |d| 3.8 /255
+  10 [ok] search bar face: mean mock rgb(236,234,229) | Unity rgb(233,230,226): |d| 2.7 /255
+  11 [diff] main bar face: mean mock rgb(233,235,234) | Unity rgb(nan,nan,nan): |d| nan /255
+  12 [note] layers v11-chat-guide: volume live, 3 shadow layers
+  13 [note] layers guide-panel-avatar: volume cta, 2 shadow layers
+  14 [note] Live v11-chat-guide: comet head at 0.875 of the turn
+  15 [note] comet head: the birth point line (as on the card sheet)
+  16 [note] client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight
+  17 [diff] main bar: the world bar's own height (42 pt body, V11 62) and face (--ts-navbar-glass, V12)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_chat_yd.jpg
+   1 [ok] v11-search-row box mock 16/54/360/48 | Unity 16/54/358/48 (max 2 pt)
+   2 [ok] v11-chat-guide box mock 12/338/366/430 | Unity 12/338/366/430 (max 0 pt)
+   3 [diff] guide-panel-avatar box mock 26/358/54/54 | Unity 24/350/52/52 (max 8 pt)
+   4 [diff] guide-panel-line box mock 92/365/170/20 | Unity 88/353/222/23 (max 52 pt)
+   5 [diff] guide-panel-context box mock 28/424/180/38 | Unity 24/414/342/46 (max 162 pt)
+   6 [diff] guide-panel-ask box mock 26/712/338/44 | Unity 24/698/342/58 (max 14 pt)
+   7 [diff] v11-mainbar box mock 40/774/310/62 | Unity 40/746/0/0 (max 310 pt)
+   8 [diff] chat ground, under the thread: mean mock rgb(79,89,122) | Unity rgb(103,99,110): |d| 15.2 /255
+   9 [ok] chat ground, lower left: mean mock rgb(40,40,64) | Unity rgb(43,34,57): |d| 5.3 /255
+  10 [ok] search bar face: mean mock rgb(48,53,91) | Unity rgb(54,55,87): |d| 3.8 /255
+  11 [diff] main bar face: mean mock rgb(26,35,78) | Unity rgb(nan,nan,nan): |d| nan /255
+  12 [note] layers v11-chat-guide: volume live, 2 shadow layers
+  13 [note] layers guide-panel-avatar: volume cta, 1 shadow layers
+  14 [note] Live v11-chat-guide: comet head at 0.875 of the turn
+  15 [note] comet head: the birth point line (as on the card sheet)
+  16 [note] client content, not the kit (step 3, held): the head's gear disc, the «Show me on the wall» pill, the place label «The Domed church» on the wall, the read-along highlight
+  17 [diff] main bar: the world bar's own height (42 pt body, V11 62) and face (--ts-navbar-glass, V12)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_cta_pl.jpg
+   1 [diff] v11-avatar box mock 22/42/58/58 | Unity 22/42/64/64 (max 6 pt)
+   2 [diff] v11-cta-button box mock 120/48/171/48 | Unity 115/44/180/51 (max 9 pt)
+   3 [diff] v11-cta-cardbar box mock 16/194/160/62 | Unity 16/192/192/64 (max 32 pt)
+   4 [diff] v11-cta-mainbar box mock 200/194/174/62 | Unity 200/166/0/0 (max 174 pt)
+   5 [ok] lit button face: mean mock rgb(189,191,191) | Unity rgb(194,189,179): |d| 6.1 /255
+   6 [ok] card bar face: mean mock rgb(210,223,223) | Unity rgb(224,226,227): |d| 7.4 /255
+   7 [note] layers v11-avatar: volume cta, 4 shadow layers
+   8 [note] layers v11-cta-button: volume cta, 4 shadow layers
+   9 [note] the mock's caption labels are not drawn in Unity (the mock's annotations)
+  10 [diff] the bars' body faces: --ts-navbar-glass (V12); the main bar's world height 42 pt (V11 62)
+  11 [note] mascot picture (q7)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_cta_pd.jpg
+   1 [diff] v11-avatar box mock 22/42/58/58 | Unity 22/42/64/64 (max 6 pt)
+   2 [diff] v11-cta-button box mock 120/48/171/48 | Unity 115/44/180/51 (max 9 pt)
+   3 [diff] v11-cta-cardbar box mock 16/194/160/62 | Unity 16/192/192/64 (max 32 pt)
+   4 [diff] v11-cta-mainbar box mock 200/194/174/62 | Unity 200/166/0/0 (max 174 pt)
+   5 [diff] lit button face: mean mock rgb(78,80,82) | Unity rgb(98,93,88): |d| 12.9 /255
+   6 [diff] card bar face: mean mock rgb(41,55,59) | Unity rgb(58,69,84): |d| 18.6 /255
+   7 [note] layers v11-avatar: volume cta, 3 shadow layers
+   8 [note] layers v11-cta-button: volume cta, 3 shadow layers
+   9 [note] the mock's caption labels are not drawn in Unity (the mock's annotations)
+  10 [diff] the bars' body faces: --ts-navbar-glass (V12); the main bar's world height 42 pt (V11 62)
+  11 [note] mascot picture (q7)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_cta_yl.jpg
+   1 [diff] v11-avatar box mock 22/42/58/58 | Unity 22/42/64/64 (max 6 pt)
+   2 [diff] v11-cta-button box mock 120/48/171/48 | Unity 113/43/188/52 (max 17 pt)
+   3 [diff] v11-cta-cardbar box mock 16/194/160/62 | Unity 16/192/192/64 (max 32 pt)
+   4 [diff] v11-cta-mainbar box mock 200/194/174/62 | Unity 200/166/0/0 (max 174 pt)
+   5 [ok] lit button face: mean mock rgb(189,191,191) | Unity rgb(199,198,196): |d| 7.3 /255
+   6 [ok] card bar face: mean mock rgb(210,223,223) | Unity rgb(224,221,215): |d| 7.8 /255
+   7 [note] layers v11-avatar: volume cta, 2 shadow layers
+   8 [note] layers v11-cta-button: volume cta, 2 shadow layers
+   9 [note] the mock's caption labels are not drawn in Unity (the mock's annotations)
+  10 [diff] the bars' body faces: --ts-navbar-glass (V12); the main bar's world height 42 pt (V11 62)
+  11 [note] mascot picture (q7)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_cta_yd.jpg
+   1 [diff] v11-avatar box mock 22/42/58/58 | Unity 22/42/64/64 (max 6 pt)
+   2 [diff] v11-cta-button box mock 120/48/171/48 | Unity 113/43/188/52 (max 17 pt)
+   3 [diff] v11-cta-cardbar box mock 16/194/160/62 | Unity 16/192/192/64 (max 32 pt)
+   4 [diff] v11-cta-mainbar box mock 200/194/174/62 | Unity 200/166/0/0 (max 174 pt)
+   5 [ok] lit button face: mean mock rgb(74,81,114) | Unity rgb(76,85,115): |d| 2.2 /255
+   6 [diff] card bar face: mean mock rgb(34,54,93) | Unity rgb(49,60,113): |d| 13.7 /255
+   7 [note] layers v11-avatar: volume cta, 1 shadow layers
+   8 [note] layers v11-cta-button: volume cta, 1 shadow layers
+   9 [note] the mock's caption labels are not drawn in Unity (the mock's annotations)
+  10 [diff] the bars' body faces: --ts-navbar-glass (V12); the main bar's world height 42 pt (V11 62)
+  11 [note] mascot picture (q7)
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_motion_pl.jpg
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_motion_pd.jpg
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_motion_yl.jpg
+C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl\v11_unity_motion_yd.jpg

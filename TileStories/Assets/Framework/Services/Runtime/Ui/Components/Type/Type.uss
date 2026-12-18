@@ -44,6 +44,8 @@
 .ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }
 .ts-style-glass .ts-type--eyebrow { letter-spacing: var(--ts-open-eyebrow-tracking); }
 .ts-style-balloons .ts-type--eyebrow { letter-spacing: 0; }
+/* Gold (AT-247 = V11): the Guide's own labels in the look's gold ink */
+.ts-type.ts-type--gold { color: var(--ts-gold-ink); }
 /* caps and tracked in every look (TsText.Caps, AT-49): a label that is always the eyebrow's Premium form */
 .ts-type.ts-type--caps { --type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 
