@@ -1,0 +1,889 @@
+row	phone	look	mock_key	mock_text	mock_rect	kit_type	part	variant	unity_page	unity_type	unity_name	unity_nth	unity_rect	iou	dy
+item0-000	item/0	pl	bar	The royal processionVideo · 0:	10,10,370,60	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Item	TsPanelBar	v12-head-band	0	10,10,370,60	0.97	1
+item0-001	item/0	pl	disc		18,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	0	20,18,44,44	0.87	1
+item0-002	item/0	pl	ico		30,30,20,20	TsIcon			DemoV12Item	TsIcon		0	33,31,18,18	0.73	1
+item0-003	item/0	pl	item title	The royal procession	72,22,192,22	TsText		ts-type--ellipsis ts-type--align- ts-type--weight-role ts-type--heading	DemoV12Item	TsText	ts-topbar-title	0	74,19,194,24	0.76	1
+item0-004	item/0	pl	item sub	Video · 0:55	72,43,192,15	TsText		ts-type--flush ts-type--caption	DemoV12Item	TsText	ts-topbar-subtitle	0	74,42,194,18	0.78	1
+item0-005	item/0	pl	disc		274,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	1	278,18,44,44	0.80	1
+item0-006	item/0	pl	ico		286,30,20,20	TsIcon			DemoV12Item	TsIcon		1	291,31,18,18	0.59	1
+item0-007	item/0	pl	disc		328,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	2	326,18,44,44	0.87	1
+item0-008	item/0	pl	ico		340,30,20,20	TsIcon			DemoV12Item	TsIcon		2	339,31,18,18	0.73	1
+item0-009	item/0	pl	glass	0:12 / 0:55	10,80,370,420	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	v12-item-panel	0	10,80,370,420	1.00	1
+item0-010	item/0	pl	big.deep.hl.well	0:12 / 0:55	22,320,346,62	TsCommandRows	item		DemoV12Item	VisualElement	item	0	23,321,346,62	0.99	1
+item0-011	item/0	pl	disc		27,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	3	28,326,52,52	0.96	1
+item0-012	item/0	pl	ico		42,340,21,21	TsIcon			DemoV12Item	TsIcon		3	44,342,21,21	0.91	1
+item0-013	item/0	pl	disc.sel		93,323,56,56	TsIconButton	hit		DemoV12Item	VisualElement	hit	4	94,324,56,56	0.97	1
+item0-014	item/0	pl	ico		110,340,23,23	TsIcon			DemoV12Item	TsIcon		4	110,340,23,23	0.94	1
+item0-015	item/0	pl	disc		164,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	5	164,326,52,52	0.98	1
+item0-016	item/0	pl	ico		179,340,21,21	TsIcon			DemoV12Item	TsIcon		5	180,342,21,21	0.95	1
+item0-017	item/0	pl	time	0:12 / 0:55	230,342,67,17	TsText		ts-type--flush ts-type--chip ts-type--weight-bold	DemoV12Item	TsText	v12-time	0	216,343,96,18	0.64	1
+item0-018	item/0	pl	disc		311,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	6	312,326,52,52	0.96	1
+item0-019	item/0	pl	ico		326,340,21,21	TsIcon			DemoV12Item	TsIcon		6	328,342,21,21	0.91	1
+item0-020	item/0	pl	disc		34,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	7	35,427,50,50	0.92	1
+item0-021	item/0	pl	ico		48,439,22,22	TsIcon			DemoV12Item	TsIcon		7	49,441,22,22	0.84	1
+item0-022	item/0	pl	disc		123,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	8	124,427,50,50	0.92	1
+item0-023	item/0	pl	ico		137,439,22,22	TsIcon			DemoV12Item	TsIcon		8	138,441,22,22	0.82	1
+item0-024	item/0	pl	ctaA.disc		213,423,54,54	TsIconButton	hit		DemoV12Item	VisualElement	hit	9	214,425,54,54	0.94	1
+item0-025	item/0	pl	ico		228,438,23,23	TsIcon			DemoV12Item	TsIcon		9	228,437,24,24	0.79	1
+item0-026	item/0	pl	disc		306,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	10	307,427,50,50	0.92	1
+item0-027	item/0	pl	ico		320,439,22,22	TsIcon			DemoV12Item	TsIcon		10	321,441,22,22	0.84	1
+item0-028	item/0	pl	glass	1662 · A print The royal proce	10,512,370,200	TsTextPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsTextPanel	v12-item-text	0	10,512,370,200	0.99	1
+item0-029	item/0	pl	disc		326,528,40,40	TsIconButton	hit		DemoV12Item	VisualElement	hit	11	317,529,48,48	0.67	1
+item0-030	item/0	pl	ico		336,538,19,19	TsIcon			DemoV12Item	TsIcon		11	332,544,18,18	0.40	1
+item0-031	item/0	pl	desc eyebrow	1662 · A print	28,534,334,16	TsTextPanel	eyebrow		DemoV12Item	TsText	textpanel-eyebrow	0	29,535,332,17	0.94	1
+item0-032	item/0	pl	desc title	The royal procession crosses t	28,554,334,51	TsTextPanel	title		DemoV12Item	TsText	textpanel-title	0	29,556,332,54	0.89	1
+item0-033	item/0	pl	desc body	The painter stood where the sq	28,613,334,42	TsTextPanel	body		DemoV12Item	TsText	textpanel-body	0	29,618,332,62	0.55	1
+item0-034	item/0	pl	bar	1 of 12	10,756,370,76	TsPanel		ts-panel--bar ts-surface--bar ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	frame	0	10,756,370,46	0.58	1
+item0-035	item/0	pl	ctaA.disc		20,767,54,54	TsAvatarButton	face		DemoV12Item	VisualElement	face	0	21,760,44,58	0.67	1
+item0-036	item/0	pl	n of N	1 of 12	319,785,51,18	TsItemBar	count		DemoV12Item	TsText	count	0	324,768,46,21	0.30	1
+item0-037	item/0	yl	hand		10,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	0	18,16,48,48	0.60	8
+item0-038	item/0	yl	cg		25,25,17,12	TsIcon			DemoV12Item	TsIcon		0	33,31,18,18	0.30	8
+item0-039	item/0	yl	hand		266,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	1	276,16,48,48	0.60	8
+item0-040	item/0	yl	cg		281,25,17,12	UNMATCHED			DemoV12Item	TsIcon		1	291,31,18,18	0.19	8
+item0-041	item/0	yl	hand		320,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	2	324,16,48,48	0.60	8
+item0-042	item/0	yl	cg		335,25,17,12	TsIcon			DemoV12Item	TsIcon		2	339,31,18,18	0.42	8
+item0-043	item/0	yl	hand		2,2,386,76	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Item	TsPanelBar	v12-head-band	0	10,10,370,60	0.76	8
+item0-044	item/0	yl	cg		17,15,24,17	UNMATCHED			DemoV12Item	VisualElement	disc	0	20,18,44,44	0.17	8
+item0-045	item/0	yl	hand		19,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	3	27,325,52,52	0.58	8
+item0-046	item/0	yl	cg		36,333,20,14	TsIcon			DemoV12Item	TsIcon		3	42,340,21,21	0.34	8
+item0-047	item/0	yl	hand		156,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	5	163,325,52,52	0.58	8
+item0-048	item/0	yl	cg		172,333,20,14	TsIcon			DemoV12Item	TsIcon		5	178,340,21,21	0.35	8
+item0-049	item/0	yl	hand		303,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	6	311,325,52,52	0.58	8
+item0-050	item/0	yl	cg		320,333,20,14	TsIcon			DemoV12Item	TsIcon		6	326,340,21,21	0.34	8
+item0-051	item/0	yl	hand		14,312,362,78	TsCommandRows	item		DemoV12Item	VisualElement	item	0	22,320,346,62	0.76	8
+item0-052	item/0	yl	hand		26,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	7	34,426,50,50	0.57	8
+item0-053	item/0	yl	cg		42,432,19,13	TsIcon			DemoV12Item	TsIcon		7	48,440,22,22	0.32	8
+item0-054	item/0	yl	hand		115,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	8	124,426,50,50	0.57	8
+item0-055	item/0	yl	cg		132,432,19,13	TsIcon			DemoV12Item	TsIcon		8	138,440,22,22	0.31	8
+item0-056	item/0	yl	hand		205,415,70,70	TsIconButton	disc		DemoV12Item	VisualElement	disc	9	210,418,60,60	0.62	8
+item0-057	item/0	yl	cg		257,409,22,22	UNMATCHED			DemoV12Item	VisualElement	disc	9	210,418,60,60	0.07	8
+item0-058	item/0	yl	hand		298,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	10	306,426,50,50	0.57	8
+item0-059	item/0	yl	cg		314,432,19,13	TsIcon			DemoV12Item	TsIcon		10	320,440,22,22	0.32	8
+item0-060	item/0	yl	hand		2,72,386,436	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	v12-item-panel	0	10,80,370,420	0.92	8
+item0-061	item/0	yl	cg		16,84,24,17	UNMATCHED			DemoV12Item	VisualElement	frame	0	10,80,370,220	0.00	8
+item0-062	item/0	yl	hand		318,520,56,56	TsIconButton	hit		DemoV12Item	VisualElement	hit	11	318,528,48,48	0.73	8
+item0-063	item/0	yl	hand		2,504,386,216	TsTextPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsTextPanel	v12-item-text	0	10,512,370,200	0.89	8
+item0-064	item/0	yl	cg		16,516,24,17	UNMATCHED			DemoV12Item	TsText	textpanel-eyebrow	0	28,534,334,18	0.01	8
+item0-065	item/0	yl	hand		12,759,70,70	TsAvatarButton	ring		DemoV12Item	VisualElement	ring	0	-5,731,94,94	0.42	8
+item0-066	item/0	yl	cg		64,753,22,22	UNMATCHED			DemoV12Item	TsPressable	thumb-0	0	76,756,44,44	0.10	8
+item0-067	item/0	yl	hand		2,748,386,92	TsPanel		ts-panel--bar ts-surface--bar ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	frame	0	10,756,370,44	0.46	8
+item0-068	item/0	yl	cg		16,761,24,17	UNMATCHED			DemoV12Item	VisualElement	disc	12	20,756,44,44	0.17	8
+item1-000	item/1	pl	bar	The royal processionVideo · 0:	10,10,370,60	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Item	TsPanelBar	v12-head-band	0	10,10,370,60	0.97	1
+item1-001	item/1	pl	disc		18,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	0	20,18,44,44	0.87	1
+item1-002	item/1	pl	ico		30,30,20,20	TsIcon			DemoV12Item	TsIcon		0	33,31,18,18	0.73	1
+item1-003	item/1	pl	item title	The royal procession	72,22,192,22	TsText		ts-type--ellipsis ts-type--align- ts-type--weight-role ts-type--heading	DemoV12Item	TsText	ts-topbar-title	0	74,19,194,24	0.76	1
+item1-004	item/1	pl	item sub	Video · 0:55	72,43,192,15	TsText		ts-type--flush ts-type--caption	DemoV12Item	TsText	ts-topbar-subtitle	0	74,42,194,18	0.78	1
+item1-005	item/1	pl	disc		274,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	1	278,18,44,44	0.80	1
+item1-006	item/1	pl	ico		286,30,20,20	TsIcon			DemoV12Item	TsIcon		1	291,31,18,18	0.59	1
+item1-007	item/1	pl	disc		328,18,44,44	TsIconButton	disc		DemoV12Item	VisualElement	disc	2	326,18,44,44	0.87	1
+item1-008	item/1	pl	ico		340,30,20,20	TsIcon			DemoV12Item	TsIcon		2	339,31,18,18	0.73	1
+item1-009	item/1	pl	glass	0:12 / 0:55	10,80,370,420	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	v12-item-panel	0	10,80,370,420	1.00	1
+item1-010	item/1	pl	big.deep.hl.well	0:12 / 0:55	22,320,346,62	TsCommandRows	item		DemoV12Item	VisualElement	item	0	23,321,346,62	0.99	1
+item1-011	item/1	pl	disc		27,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	3	28,326,52,52	0.96	1
+item1-012	item/1	pl	ico		42,340,21,21	TsIcon			DemoV12Item	TsIcon		3	44,342,21,21	0.91	1
+item1-013	item/1	pl	disc.sel		93,323,56,56	TsIconButton	hit		DemoV12Item	VisualElement	hit	4	94,324,56,56	0.97	1
+item1-014	item/1	pl	ico		110,340,23,23	TsIcon			DemoV12Item	TsIcon		4	110,340,23,23	0.94	1
+item1-015	item/1	pl	disc		164,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	5	164,326,52,52	0.98	1
+item1-016	item/1	pl	ico		179,340,21,21	TsIcon			DemoV12Item	TsIcon		5	180,342,21,21	0.95	1
+item1-017	item/1	pl	time	0:12 / 0:55	230,342,67,17	TsText		ts-type--flush ts-type--chip ts-type--weight-bold	DemoV12Item	TsText	v12-time	0	216,343,96,18	0.64	1
+item1-018	item/1	pl	disc		311,325,52,52	TsIconButton	hit		DemoV12Item	VisualElement	hit	6	312,326,52,52	0.96	1
+item1-019	item/1	pl	ico		326,340,21,21	TsIcon			DemoV12Item	TsIcon		6	328,342,21,21	0.91	1
+item1-020	item/1	pl	disc		34,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	7	35,427,50,50	0.92	1
+item1-021	item/1	pl	ico		48,439,22,22	TsIcon			DemoV12Item	TsIcon		7	49,441,22,22	0.84	1
+item1-022	item/1	pl	disc		123,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	8	124,427,50,50	0.92	1
+item1-023	item/1	pl	ico		137,439,22,22	TsIcon			DemoV12Item	TsIcon		8	138,441,22,22	0.82	1
+item1-024	item/1	pl	ctaA.disc		213,423,54,54	TsIconButton	hit		DemoV12Item	VisualElement	hit	9	214,425,54,54	0.94	1
+item1-025	item/1	pl	ico		228,438,23,23	TsIcon			DemoV12Item	TsIcon		9	228,437,24,24	0.79	1
+item1-026	item/1	pl	disc		306,425,50,50	TsIconButton	hit		DemoV12Item	VisualElement	hit	10	307,427,50,50	0.92	1
+item1-027	item/1	pl	ico		320,439,22,22	TsIcon			DemoV12Item	TsIcon		10	321,441,22,22	0.84	1
+item1-028	item/1	pl	glass	1662 · A print The royal proce	10,512,370,200	TsTextPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsTextPanel	v12-item-text	0	10,512,370,200	0.99	1
+item1-029	item/1	pl	disc		326,528,40,40	TsIconButton	hit		DemoV12Item	VisualElement	hit	11	317,529,48,48	0.67	1
+item1-030	item/1	pl	ico		336,538,19,19	TsIcon			DemoV12Item	TsIcon		11	332,544,18,18	0.40	1
+item1-031	item/1	pl	desc eyebrow	1662 · A print	28,534,334,16	TsTextPanel	eyebrow		DemoV12Item	TsText	textpanel-eyebrow	0	29,535,332,17	0.94	1
+item1-032	item/1	pl	desc title	The royal procession crosses t	28,554,334,51	TsTextPanel	title		DemoV12Item	TsText	textpanel-title	0	29,556,332,54	0.89	1
+item1-033	item/1	pl	desc body	The painter stood where the sq	28,613,334,42	TsTextPanel	body		DemoV12Item	TsText	textpanel-body	0	29,618,332,62	0.55	1
+item1-034	item/1	pl	bar	1 of 12	10,756,370,76	TsPanel		ts-panel--bar ts-surface--bar ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	frame	0	10,756,370,46	0.58	1
+item1-035	item/1	pl	ctaA.disc		20,767,54,54	TsAvatarButton	face		DemoV12Item	VisualElement	face	0	21,760,44,58	0.67	1
+item1-036	item/1	pl	n of N	1 of 12	319,785,51,18	TsItemBar	count		DemoV12Item	TsText	count	0	324,768,46,21	0.30	1
+item1-037	item/1	yl	hand		10,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	0	18,16,48,48	0.60	8
+item1-038	item/1	yl	cg		25,25,17,12	TsIcon			DemoV12Item	TsIcon		0	33,31,18,18	0.30	8
+item1-039	item/1	yl	hand		266,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	1	276,16,48,48	0.60	8
+item1-040	item/1	yl	cg		281,25,17,12	UNMATCHED			DemoV12Item	TsIcon		1	291,31,18,18	0.19	8
+item1-041	item/1	yl	hand		320,10,60,60	TsIconButton	hit		DemoV12Item	VisualElement	hit	2	324,16,48,48	0.60	8
+item1-042	item/1	yl	cg		335,25,17,12	TsIcon			DemoV12Item	TsIcon		2	339,31,18,18	0.42	8
+item1-043	item/1	yl	hand		2,2,386,76	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Item	TsPanelBar	v12-head-band	0	10,10,370,60	0.76	8
+item1-044	item/1	yl	cg		17,15,24,17	UNMATCHED			DemoV12Item	VisualElement	disc	0	20,18,44,44	0.17	8
+item1-045	item/1	yl	hand		19,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	3	27,325,52,52	0.58	8
+item1-046	item/1	yl	cg		36,333,20,14	TsIcon			DemoV12Item	TsIcon		3	42,340,21,21	0.34	8
+item1-047	item/1	yl	hand		156,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	5	163,325,52,52	0.58	8
+item1-048	item/1	yl	cg		172,333,20,14	TsIcon			DemoV12Item	TsIcon		5	178,340,21,21	0.35	8
+item1-049	item/1	yl	hand		303,317,68,68	TsIconButton	hit		DemoV12Item	VisualElement	hit	6	311,325,52,52	0.58	8
+item1-050	item/1	yl	cg		320,333,20,14	TsIcon			DemoV12Item	TsIcon		6	326,340,21,21	0.34	8
+item1-051	item/1	yl	hand		14,312,362,78	TsCommandRows	item		DemoV12Item	VisualElement	item	0	22,320,346,62	0.76	8
+item1-052	item/1	yl	hand		26,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	7	34,426,50,50	0.57	8
+item1-053	item/1	yl	cg		42,432,19,13	TsIcon			DemoV12Item	TsIcon		7	48,440,22,22	0.32	8
+item1-054	item/1	yl	hand		115,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	8	124,426,50,50	0.57	8
+item1-055	item/1	yl	cg		132,432,19,13	TsIcon			DemoV12Item	TsIcon		8	138,440,22,22	0.31	8
+item1-056	item/1	yl	hand		205,415,70,70	TsIconButton	disc		DemoV12Item	VisualElement	disc	9	210,418,60,60	0.62	8
+item1-057	item/1	yl	cg		257,409,22,22	UNMATCHED			DemoV12Item	VisualElement	disc	9	210,418,60,60	0.07	8
+item1-058	item/1	yl	hand		298,417,66,66	TsIconButton	hit		DemoV12Item	VisualElement	hit	10	306,426,50,50	0.57	8
+item1-059	item/1	yl	cg		314,432,19,13	TsIcon			DemoV12Item	TsIcon		10	320,440,22,22	0.32	8
+item1-060	item/1	yl	hand		2,72,386,436	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	v12-item-panel	0	10,80,370,420	0.92	8
+item1-061	item/1	yl	cg		16,84,24,17	UNMATCHED			DemoV12Item	VisualElement	frame	0	10,80,370,220	0.00	8
+item1-062	item/1	yl	hand		318,520,56,56	TsIconButton	hit		DemoV12Item	VisualElement	hit	11	318,528,48,48	0.73	8
+item1-063	item/1	yl	hand		2,504,386,216	TsTextPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Item	TsTextPanel	v12-item-text	0	10,512,370,200	0.89	8
+item1-064	item/1	yl	cg		16,516,24,17	UNMATCHED			DemoV12Item	TsText	textpanel-eyebrow	0	28,534,334,18	0.01	8
+item1-065	item/1	yl	hand		12,759,70,70	TsAvatarButton	ring		DemoV12Item	VisualElement	ring	0	-5,731,94,94	0.42	8
+item1-066	item/1	yl	cg		64,753,22,22	UNMATCHED			DemoV12Item	TsPressable	thumb-0	0	76,756,44,44	0.10	8
+item1-067	item/1	yl	hand		2,748,386,92	TsPanel		ts-panel--bar ts-surface--bar ts-surface--size-m ts-surface--hand	DemoV12Item	TsPanel	frame	0	10,756,370,44	0.46	8
+item1-068	item/1	yl	cg		16,761,24,17	UNMATCHED			DemoV12Item	VisualElement	disc	12	20,756,44,44	0.17	8
+alerts0-000	alerts/0	pl	bar	Search or ask	14,14,256,48	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12Alerts	VisualElement	box	0	14,13,250,50	0.94	-1
+alerts0-001	alerts/0	pl	ico		28,28,19,19	TsField	glass		DemoV12Alerts	TsIcon	glass	0	31,29,18,18	0.69	-1
+alerts0-002	alerts/0	pl	search	Search or ask	57,28,180,20	TsField	input		DemoV12Alerts	TextField	search-field	0	57,14,110,48	0.33	-1
+alerts0-003	alerts/0	pl	ico		237,28,19,19	TsIcon			DemoV12Alerts	TsIcon		1	230,29,18,18	0.39	-1
+alerts0-004	alerts/0	pl	disc		280,16,44,44	TsIconButton	disc		DemoV12Alerts	VisualElement	disc	2	274,16,44,44	0.73	-1
+alerts0-005	alerts/0	pl	ico		292,28,20,20	TsIcon			DemoV12Alerts	TsIcon		2	287,29,18,18	0.48	-1
+alerts0-006	alerts/0	pl	disc		332,16,44,44	TsIconButton	disc		DemoV12Alerts	VisualElement	disc	3	330,16,44,44	0.87	-1
+alerts0-007	alerts/0	pl	ico		344,28,20,20	TsIcon			DemoV12Alerts	TsIcon		3	343,29,18,18	0.73	-1
+alerts0-008	alerts/0	pl	bar	Through time	14,592,137,40	TsButton		ts-btn--glass ts-btn--s	DemoV12Alerts	TsButton	v12-alerts-through-time	0	14,592,148,40	0.88	-1
+alerts0-009	alerts/0	pl	ico		24,603,18,18	TsButton	icon		DemoV12Alerts	TsIcon		4	31,603,18,18	0.41	-1
+alerts0-010	alerts/0	pl	through time	Through time	49,603,88,18	TsButton	words		DemoV12Alerts	TsText	words	0	57,603,88,18	0.73	-1
+alerts0-011	alerts/0	pl	bar	2×	318,592,58,40	TsButton		ts-btn--glass ts-btn--s	DemoV12Alerts	TsButton	v12-alerts-zoom	0	300,592,76,40	0.74	-1
+alerts0-012	alerts/0	pl	ico		330,604,16,16	UNMATCHED			DemoV12Alerts	TsIcon		5	317,603,18,18	0.18	-1
+alerts0-013	alerts/0	pl	bar	Explore Guide You	40,648,310,62	TsNavBar	row		DemoV12Alerts	VisualElement	nav-bar-row	0	40,646,310,64	0.97	-1
+alerts0-014	alerts/0	pl	ico		83,660,22,22	TsNavBar	icon		DemoV12Alerts	TsIcon		6	88,658,22,22	0.63	-1
+alerts0-015	alerts/0	pl	bar label	Explore	74,684,41,15	TsNavBar	label		DemoV12Alerts	TsText		0	78,684,41,15	0.72	-1
+alerts0-016	alerts/0	pl	ctaA.disc		178,630,52,52	TsHalo			DemoV12Alerts	TsHalo	halo	0	168,628,54,54	0.68	-1
+alerts0-017	alerts/0	pl	bar Guide	Guide	189,683,32,15	TsNavBar	label		DemoV12Alerts	TsText		1	179,684,32,15	0.47	-1
+alerts0-018	alerts/0	pl	ico		294,660,22,22	UNMATCHED			DemoV12Alerts	TsIcon		8	280,658,22,22	0.23	-1
+alerts0-019	alerts/0	pl	bar label	You	295,684,20,15	UNMATCHED			DemoV12Alerts	TsText		2	281,684,21,15	0.19	-1
+alerts0-020	alerts/0	pl	anim.plate.s-warn	You're offlineThe wall still w	14,74,362,73	TsNotice		ts-message--system ts-message--warn ts-message--notice-disc ts-message--icon	DemoV12Alerts	TsNotice	v12-alert	0	14,74,362,70	0.97	-1
+alerts0-021	alerts/0	pl	sglow		43,137,304,26	TsNotice	sub		DemoV12Alerts	TsText	sub	0	72,102,218,34	0.30	-1
+alerts0-022	alerts/0	pl	sdisc		26,93,34,34	TsNotice	icon		DemoV12Alerts	VisualElement	icon	0	26,92,34,34	0.99	-1
+alerts0-023	alerts/0	pl	ico		34,101,18,18	TsIcon			DemoV12Alerts	TsIcon	glyph	0	34,100,18,18	0.97	-1
+alerts0-024	alerts/0	pl	alert title	You're offline	72,84,218,19	TsNotice	words		DemoV12Alerts	TsText	words	2	72,83,218,18	0.99	-1
+alerts0-025	alerts/0	pl	alert line	The wall still works. New pict	72,103,218,34	TsNotice	sub		DemoV12Alerts	TsText	sub	0	72,102,218,34	0.99	-1
+alerts0-026	alerts/0	pl	alert action	OK	302,101,20,18	TsButton	words		DemoV12Alerts	TsText	words	3	302,100,20,18	0.96	-1
+alerts0-027	alerts/0	pl	px		334,95,30,30	TsIconButton	disc		DemoV12Alerts	VisualElement	disc	5	334,94,30,30	0.98	-1
+alerts0-028	alerts/0	pl	ico		341,102,16,16	TsIcon			DemoV12Alerts	TsIcon		10	341,102,16,16	0.97	-1
+alerts0-029	alerts/0	pd	anim.plate.s-info	Take the visit with you?50 MB 	14,74,362,123	TsNotice		ts-message--system ts-message--info ts-message--notice-disc ts-message--icon ts-	DemoV12Alerts	TsNotice	v12-alert	0	14,74,362,120	0.92	-6
+alerts0-030	alerts/0	pd	alert button	Download	272,149,92,36	TsButton		ts-btn--main ts-btn--s ts-btn--tone-system	DemoV12Alerts	TsButton		1	275,142,89,36	0.96	-6
+alerts0-031	alerts/0	yl	hand		6,6,272,64	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12Alerts	VisualElement	box	0	14,14,250,48	0.69	8
+alerts0-032	alerts/0	yl	cg		20,18,24,17	TsField	glass		DemoV12Alerts	TsIcon	glass	0	30,29,18,18	0.37	8
+alerts0-033	alerts/0	yl	hand		272,8,60,60	TsIconButton	hit		DemoV12Alerts	VisualElement	hit	2	272,14,48,48	0.60	8
+alerts0-034	alerts/0	yl	cg		287,23,17,12	TsIcon			DemoV12Alerts	TsIcon		2	287,29,18,18	0.60	8
+alerts0-035	alerts/0	yl	hand		324,8,60,60	TsIconButton	hit		DemoV12Alerts	VisualElement	hit	3	328,14,48,48	0.60	8
+alerts0-036	alerts/0	yl	cg		339,23,17,12	TsIcon			DemoV12Alerts	TsIcon		3	343,29,18,18	0.42	8
+alerts0-037	alerts/0	yl	hand		6,584,153,56	TsButton		ts-btn--glass ts-btn--s	DemoV12Alerts	TsButton	v12-alerts-through-time	0	14,592,152,40	0.65	8
+alerts0-038	alerts/0	yl	cg		20,596,24,17	TsButton	icon		DemoV12Alerts	TsIcon		4	30,603,18,18	0.47	8
+alerts0-039	alerts/0	yl	hand		310,584,75,56	TsButton		ts-btn--glass ts-btn--s	DemoV12Alerts	TsButton	v12-alerts-zoom	0	301,592,75,40	0.59	8
+alerts0-040	alerts/0	yl	cg		324,596,24,17	TsButton	icon		DemoV12Alerts	TsIcon		5	317,603,18,18	0.36	8
+alerts0-041	alerts/0	yl	hand		170,622,68,68	TsIconButton	hit		DemoV12Alerts	VisualElement	hit	4	167,628,56,56	0.57	8
+alerts0-042	alerts/0	yl	cg		220,616,22,22	UNMATCHED			DemoV12Alerts	VisualElement	nav-bar-surface	0	40,620,310,90	0.02	8
+alerts0-043	alerts/0	yl	hand		32,640,326,78	TsNavBar	row		DemoV12Alerts	VisualElement	nav-bar-row	0	40,646,310,64	0.74	8
+alerts0-044	alerts/0	yl	cg		47,654,24,17	UNMATCHED			DemoV12Alerts	TsPressable	nav-bar-item-0	0	50,646,96,64	0.06	8
+alerts0-045	alerts/0	yd	anim.plate.s-ok	Back onlineand what waited was	14,74,362,56	TsNotice		ts-message--system ts-message--ok ts-message--notice-disc ts-message--icon	DemoV12Alerts	TsNotice	v12-alert	0	14,74,362,55	0.99	0
+controls0-000	controls/0	pl	bar	Settings	10,10,370,60	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Controls	TsPanelBar	v12-head-band	0	10,10,370,60	1.00	0
+controls0-001	controls/0	pl	disc		18,18,44,44	TsIconButton	disc		DemoV12Controls	VisualElement	disc	0	20,18,44,44	0.91	0
+controls0-002	controls/0	pl	ico		30,30,20,20	TsIcon			DemoV12Controls	TsIcon		0	33,31,18,18	0.73	0
+controls0-003	controls/0	pl	page title	Settings	72,28,246,25	TsText		ts-type--ellipsis ts-type--align- ts-type--weight-role ts-type--heading	DemoV12Controls	TsText	ts-topbar-title	0	74,28,242,24	0.92	0
+controls0-004	controls/0	pl	disc		328,18,44,44	TsIconButton	disc		DemoV12Controls	VisualElement	disc	1	326,18,44,44	0.91	0
+controls0-005	controls/0	pl	ico		340,30,20,20	TsIcon			DemoV12Controls	TsIcon		1	339,31,18,18	0.73	0
+controls0-006	controls/0	pl	glass	Look PremiumPlayful Reduce mot	10,80,370,430	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-settings	0	10,80,370,430	1.00	0
+controls0-007	controls/0	pl	eyebrow	Look	28,96,36,16	UNMATCHED			DemoV12Controls	TsText		0	27,97,336,17	0.09	0
+controls0-008	controls/0	pl	deep.sg.trk.well	PremiumPlayful	24,118,342,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Controls	TsSegmented	v12-seg-look	0	27,114,336,44	0.82	0
+controls0-009	controls/0	pl	seg chosen	Premium	27,121,166,38	TsSegmented	item	ts-seg__item--on	DemoV12Controls	TsPressable	segment-0	0	30,117,165,38	0.79	0
+controls0-010	controls/0	pl	seg	Playful	196,121,166,38	TsSegmented	item		DemoV12Controls	TsPressable	segment-1	0	195,117,165,38	0.79	0
+controls0-011	controls/0	pl	ico		28,186,20,20	TsListRow	icon		DemoV12Controls	TsIcon		2	27,182,24,24	0.64	0
+controls0-012	controls/0	pl	row	Reduce motion	60,178,165,20	TsListRow	words		DemoV12Controls	TsText	words	2	63,172,236,21	0.42	0
+controls0-013	controls/0	pl	row line	Calm fades instead of moves	60,198,165,17	TsListRow	line		DemoV12Controls	TsText		1	63,197,236,18	0.62	0
+controls0-014	controls/0	pl	sw.trk.well		298,182,54,32	TsSwitch			DemoV12Controls	TsSwitch	v12-switch-on	0	311,178,52,32	0.50	0
+controls0-015	controls/0	pl	fill		300,184,50,28	TsSwitch			DemoV12Controls	TsSwitch	v12-switch-on	0	311,178,52,32	0.48	0
+controls0-016	controls/0	pl	disc.knob		323,185,26,26	TsSwitch			DemoV12Controls	TsSwitch	v12-switch-on	0	311,178,52,32	0.37	0
+controls0-017	controls/0	pl	ico		28,240,20,20	TsListRow	icon		DemoV12Controls	TsIcon		3	27,246,24,24	0.42	0
+controls0-018	controls/0	pl	row	Sound	60,240,44,20	UNMATCHED			DemoV12Controls	TsText	words	3	63,247,236,21	0.10	0
+controls0-019	controls/0	pl	sw.trk.well		298,234,54,32	TsSwitch			DemoV12Controls	TsSwitch	v12-switch-off	0	311,242,52,32	0.42	0
+controls0-020	controls/0	pl	disc.knob		301,237,26,26	UNMATCHED			DemoV12Controls	VisualElement	knob	1	314,246,24,24	0.22	0
+controls0-021	controls/0	pl	nested	Text size46 % LanguageEnglish	22,286,346,150	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-settings-sub	0	27,286,336,168	0.87	0
+controls0-022	controls/0	pl	row	Text size	36,300,63,20	TsSlider	label		DemoV12Controls	TsText	label	0	43,302,68,16	0.63	0
+controls0-023	controls/0	pl	value	46 %	316,300,38,20	TsSlider	value		DemoV12Controls	TsText	value	0	311,302,36,16	0.61	0
+controls0-024	controls/0	pl	deep.sl.trk.well		36,338,318,10	TsSlider	head		DemoV12Controls	VisualElement	head	0	43,302,304,16	0.30	0
+controls0-025	controls/0	pl	fill		38,340,146,6	TsSlider	label		DemoV12Controls	TsText	label	0	43,302,68,16	0.30	0
+controls0-026	controls/0	pl	disc.knob		168,328,28,28	TsSlider	knob		DemoV12Controls	VisualElement	knob	2	170,328,28,28	0.88	0
+controls0-027	controls/0	pl	ico		36,391,20,20	TsListRow	icon		DemoV12Controls	TsIcon		4	43,390,24,24	0.36	0
+controls0-028	controls/0	pl	row	Language	68,382,240,20	TsListRow	words		DemoV12Controls	TsText	words	4	79,380,208,21	0.72	0
+controls0-029	controls/0	pl	row line	English	68,402,240,17	TsListRow	line		DemoV12Controls	TsText		2	79,405,208,18	0.61	0
+controls0-030	controls/0	pl	disc		320,382,38,38	TsIconButton	disc		DemoV12Controls	VisualElement	disc	2	305,384,36,36	0.38	0
+controls0-031	controls/0	pl	ico		330,392,18,18	UNMATCHED			DemoV12Controls	VisualElement	disc	2	305,384,36,36	0.14	0
+controls0-032	controls/0	pl	button	Save	24,452,59,40	TsButton		ts-btn--main ts-btn--s	DemoV12Controls	TsButton	v12-save	0	27,454,64,40	0.76	0
+controls0-033	controls/0	pl	chip.nested	Map	93,452,77,40	TsButton		ts-btn--glass ts-btn--s	DemoV12Controls	TsButton	v12-map	0	91,454,88,40	0.79	0
+controls0-034	controls/0	pl	ico		107,464,16,16	TsButton	icon		DemoV12Controls	TsIcon		6	108,465,18,18	0.64	0
+controls0-035	controls/0	pl	button	Map	129,463,27,18	TsButton	words		DemoV12Controls	TsText	words	6	134,465,28,18	0.53	0
+controls0-036	controls/0	pl	glass	AR statusThe wall is found	10,528,370,84	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-ar	0	10,528,370,84	1.00	0
+controls0-037	controls/0	pl	disc		24,542,44,44	TsIconButton	hit		DemoV12Controls	VisualElement	hit	3	27,546,48,48	0.63	0
+controls0-038	controls/0	pl	ico		36,554,20,20	TsIcon			DemoV12Controls	TsIcon		7	42,561,18,18	0.34	0
+controls0-039	controls/0	pl	eyebrow	AR status	80,547,236,14	TsStatusRow	eyebrow		DemoV12Controls	TsText	statusrow-eyebrow	0	87,552,228,14	0.43	0
+controls0-040	controls/0	pl	row	The wall is found	80,561,236,20	TsStatusRow	words		DemoV12Controls	VisualElement	statusrow-words	0	87,552,228,35	0.56	0
+controls0-041	controls/0	pl	disc		328,545,38,38	TsIconButton	hit		DemoV12Controls	VisualElement	hit	4	315,546,48,48	0.53	0
+controls0-042	controls/0	pl	ico		338,556,17,17	TsIcon			DemoV12Controls	TsIcon		8	330,561,18,18	0.30	0
+controls0-043	controls/0	pl	bar	Through time	14,636,137,40	TsButton		ts-btn--glass ts-btn--s	DemoV12Controls	TsButton	v12-through-time	0	14,636,148,40	0.92	0
+controls0-044	controls/0	pl	ico		24,647,18,18	TsButton	icon		DemoV12Controls	TsIcon		9	31,647,18,18	0.44	0
+controls0-045	controls/0	pl	through time	Through time	49,647,88,18	TsButton	words		DemoV12Controls	TsText	words	7	57,647,88,18	0.81	0
+controls0-046	controls/0	yl	hand		10,10,60,60	TsIconButton	hit		DemoV12Controls	VisualElement	hit	0	18,16,48,48	0.64	6
+controls0-047	controls/0	yl	cg		25,25,17,12	TsIcon			DemoV12Controls	TsIcon		0	33,31,18,18	0.30	6
+controls0-048	controls/0	yl	hand		320,10,60,60	TsIconButton	hit		DemoV12Controls	VisualElement	hit	1	324,16,48,48	0.64	6
+controls0-049	controls/0	yl	cg		335,25,17,12	TsIcon			DemoV12Controls	TsIcon		1	339,31,18,18	0.40	6
+controls0-050	controls/0	yl	hand		2,2,386,76	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Controls	TsPanelBar	v12-head-band	0	10,10,370,60	0.76	6
+controls0-051	controls/0	yl	cg		17,15,24,17	UNMATCHED			DemoV12Controls	VisualElement	disc	0	20,18,44,44	0.17	6
+controls0-052	controls/0	yl	deep.hl.sg.trk.well	PremiumPlayful	24,118,342,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Controls	TsSegmented	v12-seg-look	0	26,114,338,44	0.64	6
+controls0-053	controls/0	yl	hand		16,110,358,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Controls	TsSegmented	v12-seg-look	0	26,114,338,44	0.65	6
+controls0-054	controls/0	yl	hand		312,374,54,54	TsIconButton	hit		DemoV12Controls	VisualElement	hit	2	300,379,48,48	0.48	6
+controls0-055	controls/0	yl	hand		14,278,362,166	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-settings-sub	0	26,286,338,169	0.89	6
+controls0-056	controls/0	yl	hand		16,444,75,56	TsButton		ts-btn--main ts-btn--s	DemoV12Controls	TsButton	v12-save	0	26,456,66,40	0.61	6
+controls0-057	controls/0	yl	hand		85,444,93,56	TsButton		ts-btn--glass ts-btn--s	DemoV12Controls	TsButton	v12-map	0	92,456,88,40	0.65	6
+controls0-058	controls/0	yl	hand		2,72,386,446	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-settings	0	10,80,370,430	0.92	6
+controls0-059	controls/0	yl	cg		16,84,24,17	UNMATCHED			DemoV12Controls	TsText		0	26,96,338,18	0.02	6
+controls0-060	controls/0	yl	hand		16,534,60,60	TsIconButton	hit		DemoV12Controls	VisualElement	hit	3	26,546,48,48	0.64	6
+controls0-061	controls/0	yl	cg		31,549,17,12	UNMATCHED			DemoV12Controls	VisualElement	disc	3	28,548,44,44	0.10	6
+controls0-062	controls/0	yl	hand		320,537,54,54	TsIconButton	hit		DemoV12Controls	VisualElement	hit	4	316,546,48,48	0.68	6
+controls0-063	controls/0	yl	hand		2,520,386,100	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Controls	TsPanel	v12-ar	0	10,528,370,84	0.81	6
+controls0-064	controls/0	yl	cg		16,532,24,17	UNMATCHED			DemoV12Controls	VisualElement	hit	3	26,546,48,48	0.05	6
+controls0-065	controls/0	yl	hand		6,628,153,56	TsButton		ts-btn--glass ts-btn--s	DemoV12Controls	TsButton	v12-through-time	0	14,636,152,40	0.65	6
+controls0-066	controls/0	yl	cg		20,640,24,17	TsButton	icon		DemoV12Controls	TsIcon		9	30,647,18,18	0.43	6
+cards0-000	cards/0	pl	dots	● ○ ○ ○ 1 of 4	16,22,110,32	TsDots		ts-dots--round ts-dots--pill ts-surface--glass ts-surface--size-s ts-surface--ha	DemoV12Cards	TsDots	v12-cards-steps	0	16,22,140,50	0.50	0
+cards0-001	cards/0	pl	deep.sg.trk.well	ENPT	278,16,96,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-language	0	278,16,96,44	1.00	0
+cards0-002	cards/0	pl	seg chosen	EN	281,19,44,38	TsSegmented	item	ts-seg__item--on	DemoV12Cards	TsPressable	segment-0	0	281,19,45,38	0.97	0
+cards0-003	cards/0	pl	seg	PT	328,19,44,38	TsSegmented	item		DemoV12Cards	TsPressable	segment-1	0	326,19,45,38	0.97	0
+cards0-004	cards/0	pl	eyebrow	Welcome to the Grande Panorama	20,74,256,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		0	20,74,256,17	0.94	0
+cards0-005	cards/0	pl	title	Make it yours	20,94,180,34	TsText		ts-type--flush ts-type--display	DemoV12Cards	TsText	v12-cards-title	0	20,94,180,35	0.97	0
+cards0-006	cards/0	pl	eyebrow	Pick a look	20,150,86,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		1	20,150,86,17	0.94	0
+cards0-007	cards/0	pl	nested	PremiumCalm and elegant	16,172,173,128	TsChoice	opt	ts-choice__opt--on	DemoV12Cards	TsPressable		0	16,172,172,120	0.93	0
+cards0-008	cards/0	pl	disc		30,186,40,40	TsIconButton	disc		DemoV12Cards	VisualElement	disc	0	34,186,40,40	0.82	0
+cards0-009	cards/0	pl	ico		40,196,20,20	TsIcon			DemoV12Cards	TsIcon		0	45,197,18,18	0.59	0
+cards0-010	cards/0	pl	card title	Premium	30,238,145,21	TsChoice	text		DemoV12Cards	VisualElement		5	34,234,109,44	0.42	0
+cards0-011	cards/0	pl	card line	Calm and elegant	30,259,145,17	TsChoice	sub		DemoV12Cards	TsText		3	34,259,109,18	0.70	0
+cards0-012	cards/0	pl	disc		153,182,26,26	TsChoice	mark		DemoV12Cards	VisualElement		6	154,182,24,24	0.85	0
+cards0-013	cards/0	pl	ico		158,188,15,15	TsIcon			DemoV12Cards	TsIcon		1	160,188,12,12	0.64	0
+cards0-014	cards/0	pl	nested	PlayfulHand-drawn and fun	201,172,173,128	TsChoice	opt		DemoV12Cards	TsPressable		1	202,172,172,120	0.93	0
+cards0-015	cards/0	pl	disc		215,186,40,40	TsIconButton	hit		DemoV12Cards	VisualElement	hit	1	216,182,44,44	0.79	0
+cards0-016	cards/0	pl	ico		225,196,20,20	TsIcon			DemoV12Cards	TsIcon		2	229,195,18,18	0.60	0
+cards0-017	cards/0	pl	card title	Playful	215,238,145,21	TsChoice	text		DemoV12Cards	VisualElement		7	218,232,126,48	0.41	0
+cards0-018	cards/0	pl	card line	Hand-drawn and fun	215,259,145,17	TsChoice	sub		DemoV12Cards	TsText		5	218,257,126,18	0.77	0
+cards0-019	cards/0	pl	eyebrow	Light or dark	20,318,104,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		6	20,318,104,17	0.94	0
+cards0-020	cards/0	pl	deep.sg.trk.well	LightDark	16,340,358,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-mode	0	16,340,358,44	1.00	0
+cards0-021	cards/0	pl	seg chosen	Light	19,343,174,38	TsSegmented	item	ts-seg__item--on	DemoV12Cards	TsPressable	segment-0	1	19,343,176,38	0.99	0
+cards0-022	cards/0	pl	seg	Dark	196,343,174,38	TsSegmented	item		DemoV12Cards	TsPressable	segment-1	1	195,343,176,38	0.99	0
+cards0-023	cards/0	pl	eyebrow	Text size	20,398,69,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		7	20,398,68,17	0.93	0
+cards0-024	cards/0	pl	deep.sg.trk.well	SMLXL	16,420,358,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-size	0	16,420,358,44	1.00	0
+cards0-025	cards/0	pl	seg	S	19,423,86,38	TsSegmented	item		DemoV12Cards	TsPressable	segment-0	2	19,423,88,38	0.97	0
+cards0-026	cards/0	pl	seg chosen	M	108,423,86,38	TsSegmented	item	ts-seg__item--on	DemoV12Cards	TsPressable	segment-1	2	107,423,88,38	0.97	0
+cards0-027	cards/0	pl	seg	L	196,423,86,38	TsSegmented	item		DemoV12Cards	TsPressable	segment-2	0	195,423,88,38	0.97	0
+cards0-028	cards/0	pl	seg	XL	285,423,86,38	TsSegmented	item		DemoV12Cards	TsPressable	segment-3	0	283,423,88,38	0.97	0
+cards0-029	cards/0	pl	eyebrow	Shall I guide you?	20,480,139,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		8	20,480,137,17	0.93	0
+cards0-030	cards/0	pl	nested	Guide meA tour of the wall, ab	16,502,358,72	TsChoice	opt	ts-choice__opt--on	DemoV12Cards	TsPressable		2	16,502,358,72	1.00	0
+cards0-031	cards/0	pl	ctaA.disc		30,516,44,44	TsAvatarButton	disc		DemoV12Cards	VisualElement	disc	2	34,516,44,44	0.83	0
+cards0-032	cards/0	pl	card title	Guide me	86,519,236,21	TsChoice	words		DemoV12Cards	TsText		9	90,516,242,21	0.75	0
+cards0-033	cards/0	pl	card line	A tour of the wall, about 1 mi	86,540,236,17	TsChoice	sub		DemoV12Cards	TsText		10	90,542,242,18	0.73	0
+cards0-034	cards/0	pl	disc		334,525,26,26	TsChoice	mark		DemoV12Cards	VisualElement		10	332,526,24,24	0.73	0
+cards0-035	cards/0	pl	ico		340,530,15,15	TsIcon			DemoV12Cards	TsIcon		4	338,532,12,12	0.52	0
+cards0-036	cards/0	pl	nested	On my ownThe wall is yours. Ta	16,586,358,72	TsChoice	opt		DemoV12Cards	TsPressable		3	16,582,358,86	0.84	0
+cards0-037	cards/0	pl	disc		30,600,44,44	TsIconButton	hit		DemoV12Cards	VisualElement	hit	2	30,603,44,44	0.87	0
+cards0-038	cards/0	pl	ico		42,612,20,20	TsIcon			DemoV12Cards	TsIcon		5	43,616,18,18	0.66	0
+cards0-039	cards/0	pl	card title	On my own	86,602,274,21	TsChoice	words		DemoV12Cards	TsText		11	84,594,250,21	0.39	0
+cards0-040	cards/0	pl	card line	The wall is yours. Tap ✦ for h	86,624,274,18	TsChoice	sub		DemoV12Cards	TsText		12	84,619,250,36	0.47	0
+cards0-041	cards/0	pl	button	Let's go	16,672,358,44	TsButton		ts-btn--main ts-btn--m	DemoV12Cards	TsButton	v12-go	0	16,672,358,44	1.00	0
+cards0-042	cards/0	yl	hand		8,14,126,48	TsDots		ts-dots--round ts-dots--pill ts-surface--glass ts-surface--size-s ts-surface--ha	DemoV12Cards	TsDots	v12-cards-steps	0	16,22,140,50	0.57	0
+cards0-043	cards/0	yl	deep.hl.sg.trk.well	ENPT	278,16,96,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-language	0	278,16,96,44	1.00	0
+cards0-044	cards/0	yl	hand		270,8,112,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-language	0	278,16,96,44	0.63	0
+cards0-045	cards/0	yl	hand		22,178,56,56	TsIconButton	hit		DemoV12Cards	VisualElement	hit	0	30,182,44,44	0.62	0
+cards0-046	cards/0	yl	hand		8,164,189,144	TsChoice	opt	ts-choice__opt--on	DemoV12Cards	TsPressable		0	16,172,172,120	0.76	0
+cards0-047	cards/0	yl	hand		207,178,56,56	TsIconButton	hit		DemoV12Cards	VisualElement	hit	1	217,183,44,44	0.62	0
+cards0-048	cards/0	yl	hand		193,164,189,144	TsChoice	opt		DemoV12Cards	TsPressable		1	202,172,172,120	0.76	0
+cards0-049	cards/0	yl	deep.hl.sg.trk.well	LightDark	16,340,358,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-mode	0	16,340,358,44	1.00	0
+cards0-050	cards/0	yl	hand		8,332,374,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-mode	0	16,340,358,44	0.70	0
+cards0-051	cards/0	yl	deep.hl.sg.trk.well	SMLXL	16,420,358,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-size	0	16,420,358,44	1.00	0
+cards0-052	cards/0	yl	hand		8,412,374,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Cards	TsSegmented	v12-seg-size	0	16,420,358,44	0.70	0
+cards0-053	cards/0	yl	hand		22,508,60,60	TsAvatarButton	face		DemoV12Cards	VisualElement	face	0	32,518,44,58	0.55	0
+cards0-054	cards/0	yl	cg		64,502,22,22	UNMATCHED			DemoV12Cards	VisualElement	ring	0	7,490,94,94	0.05	0
+cards0-055	cards/0	yl	hand		8,494,374,88	TsChoice	opt	ts-choice__opt--on	DemoV12Cards	TsPressable		2	16,502,358,70	0.77	0
+cards0-056	cards/0	yl	hand		22,592,60,60	TsIconButton	hit		DemoV12Cards	VisualElement	hit	2	31,604,44,44	0.54	0
+cards0-057	cards/0	yl	cg		37,607,17,12	UNMATCHED			DemoV12Cards	VisualElement	disc	3	33,606,40,40	0.12	0
+cards0-058	cards/0	yl	hand		8,578,374,88	TsChoice	opt		DemoV12Cards	TsPressable		3	16,580,358,92	0.87	0
+cards0-059	cards/0	yl	hand		8,664,374,60	TsButton		ts-btn--main ts-btn--m	DemoV12Cards	TsButton	v12-go	0	16,672,358,44	0.70	0
+cards1-000	cards/1	pl	eyebrow	Settings › Your visit	20,22,159,16	TsText		ts-type--flush ts-type--eyebrow	DemoV12Cards	TsText		13	20,752,157,17	0.73	728
+cards1-001	cards/1	pl	glass	Downloads The visit · 50 MBNot	14,48,362,158	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Cards	TsPanel	v12-downloads-0	0	14,778,362,158	0.97	728
+cards1-002	cards/1	pl	ico		30,66,19,19	TsIcon			DemoV12Cards	TsIcon	v12-downloads-glyph-0	0	31,795,18,18	0.90	728
+cards1-003	cards/1	pl	card title	Downloads	57,64,102,24	TsText		ts-type--flush ts-type--heading ts-type--weight-role	DemoV12Cards	TsText	v12-downloads-title-0	0	57,795,102,18	0.75	728
+cards1-004	cards/1	pl	row	The visit · 50 MB	30,100,228,20	TsListRow	words		DemoV12Cards	TsText	words	9	31,827,217,21	0.91	728
+cards1-005	cards/1	pl	row line	Not on your phone yet	30,120,228,17	TsListRow	line		DemoV12Cards	TsText		14	31,852,217,18	0.56	728
+cards1-006	cards/1	pl	button	Download	268,100,92,36	TsButton		ts-btn--glass ts-btn--s	DemoV12Cards	TsButton	v12-download	0	260,828,99,40	0.82	728
+cards1-007	cards/1	pl	row line	Every picture, 3D and sound, s	30,162,330,34	TsText		ts-type--flush ts-type--small	DemoV12Cards	TsText		15	31,885,328,34	0.74	728
+cards1-008	cards/1	pl	glass	Downloads The visit · 50 MBDow	14,220,362,158	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Cards	TsPanel	v12-downloads-1	0	14,950,362,158	0.97	728
+cards1-009	cards/1	pl	ico		30,238,19,19	TsIcon			DemoV12Cards	TsIcon	v12-downloads-glyph-1	0	31,965,18,18	0.77	728
+cards1-010	cards/1	pl	card title	Downloads	57,236,102,24	TsText		ts-type--flush ts-type--heading ts-type--weight-role	DemoV12Cards	TsText	v12-downloads-title-1	0	57,967,102,14	0.60	728
+cards1-011	cards/1	pl	row	The visit · 50 MB	30,272,330,20	TsListRow	words		DemoV12Cards	TsText	words	11	31,995,328,21	0.64	728
+cards1-012	cards/1	pl	row line	Downloading… 40 %	30,292,330,17	TsListRow	line		DemoV12Cards	TsText		16	31,1020,328,18	0.91	728
+cards1-013	cards/1	pl	trk.well		30,316,330,10	UNMATCHED			DemoV12Cards	VisualElement	track	0	31,1052,328,6	0.14	728
+cards1-014	cards/1	pl	fill		32,318,132,6	TsProgress	fill		DemoV12Cards	VisualElement	fill	0	31,1052,131,6	0.30	728
+cards1-015	cards/1	pl	row line	Every picture, 3D and sound, s	30,334,330,34	TsText		ts-type--flush ts-type--small	DemoV12Cards	TsText		17	31,1057,328,34	0.74	728
+cards1-016	cards/1	yl	hand		260,92,108,52	TsButton		ts-btn--glass ts-btn--s	DemoV12Cards	TsButton	v12-download	0	258,827,102,40	0.58	740
+cards1-017	cards/1	yl	hand		6,40,378,174	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Cards	TsPanel	v12-downloads-0	0	14,778,362,158	0.85	740
+cards1-018	cards/1	yl	cg		20,52,24,17	TsIcon			DemoV12Cards	TsIcon	v12-downloads-glyph-0	0	30,794,18,18	0.39	740
+cards1-019	cards/1	yl	hand		6,212,378,174	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Cards	TsPanel	v12-downloads-1	0	14,950,362,158	0.85	740
+cards1-020	cards/1	yl	cg		20,224,24,17	TsIcon			DemoV12Cards	TsIcon	v12-downloads-glyph-1	0	30,964,18,18	0.47	740
+bars0-000	bars/0	pl	nb		10,12,370,104	TsNavBar	surface		DemoV12CardBar	VisualElement	nav-bar-surface	0	10,20,370,90	0.80	-10
+bars0-001	bars/0	pl	ctaA.disc		26,52,40,40	TsNavBar	face		DemoV12CardBar	VisualElement	face	0	29,38,40,40	0.71	-10
+bars0-002	bars/0	pl	bar Guide	Guide	30,94,32,15	TsNavBar	label		DemoV12CardBar	TsText		0	33,86,32,15	0.65	-10
+bars0-003	bars/0	pl	bar label	About	83,94,32,15	TsNavBar	label		DemoV12CardBar	TsText		1	92,84,32,15	0.57	-10
+bars0-004	bars/0	pl	ico		142,61,21,21	UNMATCHED			DemoV12CardBar	TsIcon		1	155,58,22,22	0.15	-10
+bars0-005	bars/0	pl	bar label	Stories	135,94,35,15	TsNavBar	label		DemoV12CardBar	TsText		2	146,84,38,15	0.49	-10
+bars0-006	bars/0	pl	ico		196,61,21,21	UNMATCHED			DemoV12CardBar	TsPressable	nav-bar-item-3	0	195,46,58,64	0.12	-10
+bars0-007	bars/0	pl	bar label	Media	191,94,31,15	TsNavBar	label		DemoV12CardBar	TsText		3	208,84,33,15	0.31	-10
+bars0-008	bars/0	pl	ico		250,61,21,21	UNMATCHED			DemoV12CardBar	TsPressable	nav-bar-item-4	0	254,46,58,64	0.10	-10
+bars0-009	bars/0	pl	bar label	Games	243,94,35,15	UNMATCHED			DemoV12CardBar	TsText		4	264,84,38,15	0.25	-10
+bars0-010	bars/0	pl	ico		304,61,21,21	UNMATCHED			DemoV12CardBar	TsPressable	nav-bar-item-5	0	312,46,58,64	0.08	-10
+bars0-011	bars/0	pl	bar label	Visit	304,94,22,15	UNMATCHED			DemoV12CardBar	TsPressable	nav-bar-item-5	0	312,46,58,64	0.06	-10
+bars0-012	bars/0	pl	nbblur		72,22,54,54	TsIconButton	hit		DemoV12CardBar	VisualElement	hit	0	84,24,48,48	0.52	-10
+bars0-013	bars/0	pl	disc		72,19,54,54	TsIconButton	hit		DemoV12CardBar	VisualElement	hit	0	84,24,48,48	0.47	-10
+bars0-014	bars/0	pl	ico		87,34,24,24	UNMATCHED			DemoV12CardBar	VisualElement	hit	0	84,24,48,48	0.25	-10
+bars0-015	bars/0	yl	hand		18,44,56,56	TsNavBar	item	ts-navbar__item--face	DemoV12CardBar	TsPressable	nav-bar-item-0	0	20,46,58,64	0.78	8
+bars0-016	bars/0	yl	cg		56,38,22,22	UNMATCHED			DemoV12CardBar	VisualElement	face	0	29,38,40,40	0.16	8
+bars0-017	bars/0	yl	hand		64,11,70,70	TsIconButton	hit		DemoV12CardBar	VisualElement	hit	0	84,24,48,48	0.47	8
+bars0-018	bars/0	yl	cg		81,27,20,14	UNMATCHED			DemoV12CardBar	VisualElement	hit	0	84,24,48,48	0.11	8
+bars1-000	bars/1	pl	bar	Search or ask	14,14,256,48	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12HomeBar	VisualElement	box	0	14,13,250,50	0.94	0
+bars1-001	bars/1	pl	ico		28,28,19,19	TsField	glass		DemoV12HomeBar	TsIcon	glass	0	31,29,18,18	0.73	0
+bars1-002	bars/1	pl	search	Search or ask	57,28,180,20	TsField	input		DemoV12HomeBar	TextField	search-field	0	57,14,110,48	0.33	0
+bars1-003	bars/1	pl	ico		237,28,19,19	TsIcon			DemoV12HomeBar	TsIcon		1	230,29,18,18	0.41	0
+bars1-004	bars/1	pl	disc		280,16,44,44	TsIconButton	disc		DemoV12HomeBar	VisualElement	disc	2	274,16,44,44	0.76	0
+bars1-005	bars/1	pl	ico		292,28,20,20	TsIcon			DemoV12HomeBar	TsIcon		2	287,29,18,18	0.48	0
+bars1-006	bars/1	pl	disc		332,16,44,44	TsIconButton	disc		DemoV12HomeBar	VisualElement	disc	3	330,16,44,44	0.91	0
+bars1-007	bars/1	pl	ico		344,28,20,20	TsIcon			DemoV12HomeBar	TsIcon		3	343,29,18,18	0.73	0
+bars1-008	bars/1	pl	bar	Through time	14,592,137,40	TsButton		ts-btn--glass ts-btn--s	DemoV12HomeBar	TsButton	v12-homebar-frame-through-time	0	14,592,148,40	0.92	0
+bars1-009	bars/1	pl	ico		24,603,18,18	TsButton	icon		DemoV12HomeBar	TsIcon		4	31,603,18,18	0.44	0
+bars1-010	bars/1	pl	through time	Through time	49,603,88,18	TsButton	words		DemoV12HomeBar	TsText	words	0	57,603,88,18	0.81	0
+bars1-011	bars/1	pl	bar	2×	318,592,58,40	TsButton		ts-btn--glass ts-btn--s	DemoV12HomeBar	TsButton	v12-homebar-frame-zoom	0	300,592,76,40	0.77	0
+bars1-012	bars/1	pl	ico		330,604,16,16	UNMATCHED			DemoV12HomeBar	TsIcon		5	317,603,18,18	0.18	0
+bars1-013	bars/1	pl	bar	Explore Guide You	40,648,310,62	TsNavBar	row		DemoV12HomeBar	VisualElement	nav-bar-row	0	40,646,310,64	0.97	0
+bars1-014	bars/1	pl	ico		83,660,22,22	TsNavBar	icon		DemoV12HomeBar	TsIcon		6	88,658,22,22	0.58	0
+bars1-015	bars/1	pl	bar label	Explore	74,684,41,15	TsNavBar	label		DemoV12HomeBar	TsText		0	78,684,41,15	0.81	0
+bars1-016	bars/1	pl	ctaA.disc		178,630,52,52	TsHalo			DemoV12HomeBar	TsHalo	halo	0	168,628,54,54	0.68	0
+bars1-017	bars/1	pl	bar Guide	Guide	189,683,32,15	TsNavBar	label		DemoV12HomeBar	TsText		1	179,684,32,15	0.52	0
+bars1-018	bars/1	pl	ico		294,660,22,22	UNMATCHED			DemoV12HomeBar	TsIcon		8	280,658,22,22	0.21	0
+bars1-019	bars/1	pl	bar label	You	295,684,20,15	UNMATCHED			DemoV12HomeBar	TsText		2	281,684,21,15	0.20	0
+bars1-020	bars/1	yl	hand		6,6,272,64	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12HomeBar	VisualElement	box	0	14,14,250,48	0.69	8
+bars1-021	bars/1	yl	cg		20,18,24,17	TsField	glass		DemoV12HomeBar	TsIcon	glass	0	30,29,18,18	0.37	8
+bars1-022	bars/1	yl	hand		272,8,60,60	TsIconButton	hit		DemoV12HomeBar	VisualElement	hit	2	272,14,48,48	0.60	8
+bars1-023	bars/1	yl	cg		287,23,17,12	TsIcon			DemoV12HomeBar	TsIcon		2	287,29,18,18	0.60	8
+bars1-024	bars/1	yl	hand		324,8,60,60	TsIconButton	hit		DemoV12HomeBar	VisualElement	hit	3	328,14,48,48	0.60	8
+bars1-025	bars/1	yl	cg		339,23,17,12	TsIcon			DemoV12HomeBar	TsIcon		3	343,29,18,18	0.42	8
+bars1-026	bars/1	yl	hand		6,584,153,56	TsButton		ts-btn--glass ts-btn--s	DemoV12HomeBar	TsButton	v12-homebar-frame-through-time	0	14,592,152,40	0.65	8
+bars1-027	bars/1	yl	cg		20,596,24,17	TsButton	icon		DemoV12HomeBar	TsIcon		4	30,603,18,18	0.47	8
+bars1-028	bars/1	yl	hand		310,584,75,56	TsButton		ts-btn--glass ts-btn--s	DemoV12HomeBar	TsButton	v12-homebar-frame-zoom	0	301,592,75,40	0.59	8
+bars1-029	bars/1	yl	cg		324,596,24,17	TsButton	icon		DemoV12HomeBar	TsIcon		5	317,603,18,18	0.36	8
+bars1-030	bars/1	yl	hand		170,622,68,68	TsIconButton	hit		DemoV12HomeBar	VisualElement	hit	4	167,628,56,56	0.57	8
+bars1-031	bars/1	yl	cg		220,616,22,22	UNMATCHED			DemoV12HomeBar	VisualElement	nav-bar-surface	0	40,620,310,90	0.02	8
+bars1-032	bars/1	yl	hand		32,640,326,78	TsNavBar	row		DemoV12HomeBar	VisualElement	nav-bar-row	0	40,646,310,64	0.74	8
+bars1-033	bars/1	yl	cg		47,654,24,17	UNMATCHED			DemoV12HomeBar	TsPressable	nav-bar-item-0	0	50,646,96,64	0.06	8
+bars2-000	bars/2	pl	glass	GalleryThen & now3D360° 112817	10,12,370,176	TsSurface		ts-surface--bar ts-surface--size-l ts-surface--hand	DemoV12SubRow	VisualElement	row	0	10,12,370,174	0.98	1
+bars2-001	bars/2	pl	chev.disc		334,12,26,26	TsIconButton	disc		DemoV12SubRow	VisualElement	disc	4	333,13,26,26	0.93	1
+bars2-002	bars/2	pl	ico		340,18,15,15	TsIcon			DemoV12SubRow	TsIcon		4	338,18,16,16	0.83	1
+bars2-003	bars/2	pl	disc		28,36,38,38	TsIconButton	disc		DemoV12SubRow	VisualElement	disc	0	30,37,38,38	0.94	1
+bars2-004	bars/2	pl	ico		38,46,18,18	TsIcon			DemoV12SubRow	TsIcon		0	40,47,18,18	0.87	1
+bars2-005	bars/2	pl	sub key	Gallery	28,77,39,15	TsIconButton	label		DemoV12SubRow	TsText		0	28,79,39,15	0.86	1
+bars2-006	bars/2	pl	disc		101,36,38,38	TsIconButton	disc		DemoV12SubRow	VisualElement	disc	1	109,37,38,38	0.66	1
+bars2-007	bars/2	pl	ico		111,46,18,18	TsIcon			DemoV12SubRow	TsIcon		1	119,47,18,18	0.40	1
+bars2-008	bars/2	pl	sub key	Then & now	89,77,64,15	TsIconButton	label		DemoV12SubRow	TsText		1	95,79,64,15	0.72	1
+bars2-009	bars/2	pl	disc		174,36,38,38	TsIconButton	disc		DemoV12SubRow	VisualElement	disc	2	185,37,38,38	0.55	1
+bars2-010	bars/2	pl	ico		184,46,18,18	UNMATCHED			DemoV12SubRow	TsIcon		2	195,47,18,18	0.25	1
+bars2-011	bars/2	pl	sub key	3D	186,77,15,15	TsIconButton	label		DemoV12SubRow	TsText		2	196,79,15,15	0.30	1
+bars2-012	bars/2	pl	disc		234,36,38,38	TsIconButton	disc		DemoV12SubRow	VisualElement	disc	3	245,37,38,38	0.55	1
+bars2-013	bars/2	pl	ico		244,46,18,18	UNMATCHED			DemoV12SubRow	TsIcon		3	255,47,18,18	0.25	1
+bars2-014	bars/2	pl	sub key	360°	240,77,26,15	TsIconButton	label		DemoV12SubRow	TsText		3	250,79,26,15	0.40	1
+bars2-015	bars/2	pl	well	11281755Today	22,108,346,66	TsSurface		ts-surface--well ts-surface--size-m	DemoV12SubRow	VisualElement	periods	0	23,107,344,64	0.91	1
+bars2-016	bars/2	pl	disc		99,122,18,18	UNMATCHED			DemoV12SubRow	TsDivider	track-line	0	61,130,268,4	0.05	1
+bars2-017	bars/2	pl	disc.sel		181,117,28,28	TsHalo			DemoV12SubRow	TsHalo	halo	0	180,117,30,30	0.87	1
+bars2-018	bars/2	pl	disc		324,122,18,18	TsStatusDot		ts-status-dot--stop	DemoV12SubRow	TsStatusDot	dot	2	318,121,22,22	0.55	1
+bars2-019	bars/2	pl	period	1128	38,150,24,16	TsText		ts-type--caption ts-type--weight-role	DemoV12SubRow	TsText		4	47,151,28,18	0.35	1
+bars2-020	bars/2	pl	period	1755	181,150,26,16	TsText		ts-type--caption ts-type--weight-bold	DemoV12SubRow	TsText		5	180,151,31,18	0.73	1
+bars2-021	bars/2	pl	period	Today	321,150,31,16	TsText		ts-type--caption ts-type--weight-role	DemoV12SubRow	TsText		6	310,151,38,18	0.56	1
+bars2-022	bars/2	yl	hand		326,4,42,42	TsIconButton	hit		DemoV12SubRow	VisualElement	hit	4	323,1,48,48	0.77	0
+bars2-023	bars/2	yl	hand		20,28,54,54	TsIconButton	hit		DemoV12SubRow	VisualElement	hit	0	25,23,45,76	0.62	0
+bars2-024	bars/2	yl	hand		93,28,54,54	TsIconButton	hit		DemoV12SubRow	VisualElement	hit	1	92,23,70,76	0.55	0
+bars2-025	bars/2	yl	hand		166,28,54,54	TsIconButton	hit		DemoV12SubRow	VisualElement	hit	2	181,23,44,76	0.51	0
+bars2-026	bars/2	yl	hand		226,28,54,54	TsIconButton	hit		DemoV12SubRow	VisualElement	hit	3	241,23,44,76	0.51	0
+bars2-027	bars/2	yl	hand		2,4,386,192	TsSurface		ts-surface--bar ts-surface--size-l ts-surface--hand	DemoV12SubRow	VisualElement	row	0	10,12,370,174	0.87	0
+bars2-028	bars/2	yl	cg		16,16,24,17	UNMATCHED			DemoV12SubRow	VisualElement	hit	0	25,23,45,76	0.04	0
+ontap0-000	ontap/0	yl	bar	Search or ask	14,14,256,48	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12OnTap	VisualElement	box	0	14,14,250,48	0.98	0
+ontap0-001	ontap/0	yl	ico		28,28,19,19	TsField	glass		DemoV12OnTap	TsIcon	glass	0	30,29,18,18	0.81	0
+ontap0-002	ontap/0	yl	search	Search or ask	57,28,180,20	TsField	input		DemoV12OnTap	TextField	search-field	0	56,14,112,48	0.33	0
+ontap0-003	ontap/0	yl	ico		237,28,19,19	TsIcon			DemoV12OnTap	TsIcon		1	231,29,18,18	0.46	0
+ontap0-004	ontap/0	yl	hand		6,6,272,64	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV12OnTap	VisualElement	box	0	14,14,250,48	0.69	0
+ontap0-005	ontap/0	yl	cg		20,18,24,17	UNMATCHED			DemoV12OnTap	TsIcon	glass	0	30,29,18,18	0.13	0
+ontap0-006	ontap/0	yl	disc		280,16,44,44	TsIconButton	disc		DemoV12OnTap	VisualElement	disc	2	274,16,44,44	0.76	0
+ontap0-007	ontap/0	yl	ico		292,28,20,20	TsIcon			DemoV12OnTap	TsIcon		2	287,29,18,18	0.48	0
+ontap0-008	ontap/0	yl	hand		272,8,60,60	TsIconButton	hit		DemoV12OnTap	VisualElement	hit	2	272,14,48,48	0.64	0
+ontap0-009	ontap/0	yl	cg		287,23,17,12	TsIcon			DemoV12OnTap	TsIcon		2	287,29,18,18	0.30	0
+ontap0-010	ontap/0	yl	disc		332,16,44,44	TsIconButton	disc		DemoV12OnTap	VisualElement	disc	3	330,16,44,44	0.91	0
+ontap0-011	ontap/0	yl	ico		344,28,20,20	TsIcon			DemoV12OnTap	TsIcon		3	343,29,18,18	0.73	0
+ontap0-012	ontap/0	yl	hand		324,8,60,60	TsIconButton	hit		DemoV12OnTap	VisualElement	hit	3	328,14,48,48	0.64	0
+ontap0-013	ontap/0	yl	cg		339,23,17,12	UNMATCHED			DemoV12OnTap	TsIcon		3	343,29,18,18	0.15	0
+ontap0-014	ontap/0	yl	bar	Through time	14,592,137,40	TsButton		ts-btn--glass ts-btn--s	DemoV12OnTap	TsButton	v12-ontap-through-time	0	14,592,152,40	0.90	0
+ontap0-015	ontap/0	yl	ico		24,603,18,18	TsButton	icon		DemoV12OnTap	TsIcon		4	30,603,18,18	0.50	0
+ontap0-016	ontap/0	yl	through time	Through time	49,603,88,18	TsButton	words		DemoV12OnTap	TsText	words	0	56,602,94,20	0.72	0
+ontap0-017	ontap/0	yl	hand		6,584,153,56	TsButton		ts-btn--glass ts-btn--s	DemoV12OnTap	TsButton	v12-ontap-through-time	0	14,592,152,40	0.65	0
+ontap0-018	ontap/0	yl	cg		20,596,24,17	UNMATCHED			DemoV12OnTap	TsIcon		4	30,603,18,18	0.23	0
+ontap0-019	ontap/0	yl	bar	2×	318,592,58,40	TsButton		ts-btn--glass ts-btn--s	DemoV12OnTap	TsButton	v12-ontap-zoom	0	301,592,75,40	0.78	0
+ontap0-020	ontap/0	yl	ico		330,604,16,16	UNMATCHED			DemoV12OnTap	TsIcon		5	317,603,18,18	0.18	0
+ontap0-021	ontap/0	yl	hand		310,584,75,56	TsButton		ts-btn--glass ts-btn--s	DemoV12OnTap	TsButton	v12-ontap-zoom	0	301,592,75,40	0.59	0
+ontap0-022	ontap/0	yl	cg		324,596,24,17	UNMATCHED			DemoV12OnTap	TsIcon		5	317,603,18,18	0.18	0
+ontap0-023	ontap/0	yl	bar	Explore Guide You	40,648,310,62	TsNavBar	row		DemoV12OnTap	VisualElement	nav-bar-row	0	40,646,310,64	0.97	0
+ontap0-024	ontap/0	yl	ico		83,660,22,22	TsNavBar	icon		DemoV12OnTap	TsIcon		6	88,658,22,22	0.58	0
+ontap0-025	ontap/0	yl	bar label	Explore	74,684,41,15	TsNavBar	label		DemoV12OnTap	TsText		0	78,684,41,15	0.81	0
+ontap0-026	ontap/0	yl	ctaA.disc		178,630,52,52	TsHalo			DemoV12OnTap	TsHalo	halo	0	168,628,54,54	0.68	0
+ontap0-027	ontap/0	yl	hand		170,622,68,68	TsIconButton	hit		DemoV12OnTap	VisualElement	hit	4	167,628,56,56	0.61	0
+ontap0-028	ontap/0	yl	cg		220,616,22,22	UNMATCHED			DemoV12OnTap	VisualElement	v12-ontap-tools	0	14,592,362,40	0.02	0
+ontap0-029	ontap/0	yl	bar Guide	Guide	189,683,32,15	TsNavBar	label		DemoV12OnTap	TsText		1	179,684,32,15	0.52	0
+ontap0-030	ontap/0	yl	ico		294,660,22,22	UNMATCHED			DemoV12OnTap	TsIcon		8	280,658,22,22	0.21	0
+ontap0-031	ontap/0	yl	bar label	You	295,684,20,15	UNMATCHED			DemoV12OnTap	TsText		2	281,684,21,15	0.20	0
+ontap0-032	ontap/0	yl	hand		32,640,326,78	TsNavBar	row		DemoV12OnTap	VisualElement	nav-bar-row	0	40,646,310,64	0.78	0
+ontap0-033	ontap/0	yl	cg		47,654,24,17	UNMATCHED			DemoV12OnTap	TsPressable	nav-bar-item-0	0	50,646,96,64	0.06	0
+ontap0-034	ontap/0	yl	balloon eyebrow	LISBON	70,196,176,13	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-line	4	0,0,390,720	0.01	0
+ontap0-035	ontap/0	yl	ico		128,196,13,13	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-line	4	0,0,390,720	0.00	0
+ontap0-036	ontap/0	yl	balloon eyebrow	C. 1500 TO 1755	70,211,176,13	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-line	4	0,0,390,720	0.01	0
+ontap0-037	ontap/0	yl	title	RibeiraPalace	123,232,69,46	UNMATCHED			DemoV12OnTap	VisualElement	hit	5	134,263,48,54	0.14	0
+ontap0-038	ontap/0	yl	disc		100,476,40,40	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-line	4	0,0,390,720	0.01	0
+ontap0-039	ontap/0	yl	ico		110,486,20,20	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-line	4	0,0,390,720	0.00	0
+ontap0-040	ontap/0	yl	ribbon	Guide	309,189,51,28	UNMATCHED			DemoV12OnTap	VisualElement	hit	6	257,202,70,72	0.04	0
+ontap0-041	ontap/0	yl	hand		300,180,69,46	UNMATCHED			DemoV12OnTap	VisualElement	hit	6	257,202,70,72	0.08	0
+ontap0-042	ontap/0	yl	ico		296,231,22,22	UNMATCHED			DemoV12OnTap	TsIcon		11	278,218,34,34	0.24	0
+ontap0-043	ontap/0	yl	ribbon	About	325,245,51,28	TsText		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	1	330,232,44,24	0.30	0
+ontap0-044	ontap/0	yl	hand		316,236,70,46	?		ts-full-balloon__tape	DemoV12OnTap	VisualElement	full-balloon-tape	1	324,232,57,22	0.33	0
+ontap0-045	ontap/0	yl	ico		300,287,22,22	UNMATCHED			DemoV12OnTap	TsIcon		12	278,272,34,34	0.16	0
+ontap0-046	ontap/0	yl	ribbon	Media	329,301,52,28	TsText		ts-type--caption ts-type--weight-bold	DemoV12OnTap	TsText	full-balloon-words	2	330,286,44,24	0.30	0
+ontap0-047	ontap/0	yl	hand		320,292,70,46	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-tape	2	324,286,58,23	0.29	0
+ontap0-048	ontap/0	yl	ico		288,343,22,22	UNMATCHED			DemoV12OnTap	TsIcon		13	278,326,34,34	0.30	0
+ontap0-049	ontap/0	yl	ribbon	Save	317,357,45,27	UNMATCHED			DemoV12OnTap	TsText	full-balloon-words	3	330,340,46,24	0.11	0
+ontap0-050	ontap/0	yl	hand		308,348,63,45	UNMATCHED			DemoV12OnTap	VisualElement	full-balloon-tape	3	324,340,59,23	0.21	0
+media0-000	media/0	pl	bar	The Ribeira Palace	10,10,370,60	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Media1	TsPanelBar	v12-head-band	0	10,10,370,60	0.94	-2
+media0-001	media/0	pl	disc		18,18,44,44	TsIconButton	hit		DemoV12Media1	VisualElement	hit	0	18,16,48,48	0.84	-2
+media0-002	media/0	pl	ico		30,30,20,20	TsIcon			DemoV12Media1	TsIcon		0	33,31,18,18	0.66	-2
+media0-003	media/0	pl	page title	The Ribeira Palace	72,28,192,25	TsText		ts-type--ellipsis ts-type--align- ts-type--weight-role ts-type--heading	DemoV12Media1	TsText	ts-topbar-title	0	74,28,194,24	0.81	-2
+media0-004	media/0	pl	disc		274,18,44,44	TsIconButton	hit		DemoV12Media1	VisualElement	hit	1	276,16,48,48	0.77	-2
+media0-005	media/0	pl	ico		286,30,20,20	TsIcon			DemoV12Media1	TsIcon		1	291,31,18,18	0.54	-2
+media0-006	media/0	pl	disc		328,18,44,44	TsIconButton	hit		DemoV12Media1	VisualElement	hit	2	324,16,48,48	0.84	-2
+media0-007	media/0	pl	ico		340,30,20,20	TsIcon			DemoV12Media1	TsIcon		2	339,31,18,18	0.66	-2
+media0-008	media/0	pl	glass	— Media GridTimeline All · 12 	6,80,378,764	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Media1	TsPanel	v12-media-page	0	6,80,378,794	0.96	-2
+media0-009	media/0	pl	eyebrow	— Media	24,94,59,16	UNMATCHED			DemoV12Media1	TsText		0	23,97,344,17	0.11	-2
+media0-010	media/0	pl	lvP	GridTimeline All · 12 All3D360	14,120,362,296	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Media1	TsPanel	v12-media-filter	0	23,114,344,314	0.90	-2
+media0-011	media/0	pl	deep.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media1	TsSegmented	v12-seg-view	0	39,130,186,44	0.78	-2
+media0-012	media/0	pl	seg chosen	Grid	27,133,88,38	TsSegmented	item	ts-seg__item--on	DemoV12Media1	TsPressable	segment-0	0	42,133,90,38	0.64	-2
+media0-013	media/0	pl	seg	Timeline	118,133,88,38	TsSegmented	item		DemoV12Media1	TsPressable	segment-1	0	132,133,90,38	0.66	-2
+media0-014	media/0	pl	nested.thin	All · 12	260,130,106,44	TsButton		ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-all	0	271,130,80,40	0.69	-2
+media0-015	media/0	pl	field	All · 12	274,142,52,21	TsButton	words		DemoV12Media1	TsText	words	2	288,141,46,18	0.57	-2
+media0-016	media/0	pl	ico		334,143,18,18	UNMATCHED			DemoV12Media1	TsButton	v12-media-all	0	271,130,80,40	0.10	-2
+media0-017	media/0	pl	disc		29,194,40,40	TsIconButton	hit		DemoV12Media1	VisualElement	hit	3	37,182,44,61	0.43	-2
+media0-018	media/0	pl	ico		40,205,18,18	UNMATCHED			DemoV12Media1	VisualElement	disc	3	39,182,40,40	0.20	-2
+media0-019	media/0	pl	sub key	All	41,237,16,16	UNMATCHED			DemoV12Media1	TsText		1	50,226,16,15	0.09	-2
+media0-020	media/0	pl	disc		87,197,40,40	TsIconButton	hit		DemoV12Media1	VisualElement	hit	4	95,182,44,61	0.43	-2
+media0-021	media/0	pl	ico		98,208,18,18	UNMATCHED			DemoV12Media1	VisualElement	disc	4	97,182,40,40	0.17	-2
+media0-022	media/0	pl	sub key	3D	100,240,15,16	UNMATCHED			DemoV12Media1	TsText		2	109,226,14,15	0.03	-2
+media0-023	media/0	pl	disc		145,197,40,40	TsIconButton	hit		DemoV12Media1	VisualElement	hit	5	153,182,44,61	0.43	-2
+media0-024	media/0	pl	ico		156,208,18,18	UNMATCHED			DemoV12Media1	VisualElement	disc	5	155,182,40,40	0.17	-2
+media0-025	media/0	pl	sub key	360°	152,240,26,16	UNMATCHED			DemoV12Media1	TsText		3	162,226,25,15	0.06	-2
+media0-026	media/0	pl	disc		215,197,40,40	TsIconButton	hit		DemoV12Media1	VisualElement	hit	6	213,182,63,61	0.42	-2
+media0-027	media/0	pl	ico		226,208,18,18	UNMATCHED			DemoV12Media1	VisualElement	disc	6	224,182,40,40	0.17	-2
+media0-028	media/0	pl	sub key	Animations	205,240,59,16	TsIconButton	label		DemoV12Media1	TsText		4	215,226,57,15	0.30	-2
+media0-029	media/0	pl	disc		296,197,40,40	TsIconButton	hit		DemoV12Media1	VisualElement	hit	7	294,182,67,61	0.39	-2
+media0-030	media/0	pl	ico		307,208,18,18	UNMATCHED			DemoV12Media1	VisualElement	disc	7	308,182,40,40	0.17	-2
+media0-031	media/0	pl	sub key	Then & now	284,240,63,16	TsIconButton	label		DemoV12Media1	TsText		5	296,226,61,15	0.30	-2
+media0-032	media/0	pl	disc		365,197,25,40	UNMATCHED			DemoV12Media1	VisualElement	subs	0	39,166,372,77	0.03	-2
+media0-033	media/0	pl	ico		376,208,14,18	UNMATCHED			DemoV12Media1	VisualElement	subs	0	39,166,372,77	0.01	-2
+media0-034	media/0	pl	lbl	Photos	367,240,23,16	UNMATCHED			DemoV12Media1	VisualElement	subs	0	39,166,372,77	0.00	-2
+media0-035	media/0	pl	deep.hl.well	MEDIEVALTHE PALACEPOMBALINEMOD	24,266,342,96	TsSurface		ts-surface--well ts-surface--size-m	DemoV12Media1	VisualElement	periods	0	39,251,312,112	0.79	-2
+media0-036	media/0	pl	era	MEDIEVAL	32,273,72,28	TsPeriodKey			DemoV12Media1	TsPressable	period-key-0	0	47,263,68,28	0.41	-2
+media0-037	media/0	pl	era	THE PALACE	108,273,97,28	TsPeriodKey			DemoV12Media1	TsPressable	period-key-1	0	120,263,78,28	0.47	-2
+media0-038	media/0	pl	era	POMBALINE	210,273,72,28	TsPeriodKey			DemoV12Media1	TsPressable	period-key-2	0	202,263,77,28	0.50	-2
+media0-039	media/0	pl	era	MODERN	286,273,72,28	TsPeriodKey			DemoV12Media1	TsPressable	period-key-3	0	283,263,60,28	0.45	-2
+media0-040	media/0	pl	period	1128	18,338,60,17	UNMATCHED			DemoV12Media1	TsText		10	62,333,28,18	0.18	-2
+media0-041	media/0	pl	period	1700	90,338,60,17	TsText		ts-type--caption ts-type--weight-role	DemoV12Media1	TsText		11	120,333,31,18	0.40	-2
+media0-042	media/0	pl	period	1755 ⌄	165,340,60,17	TsText		ts-type--caption ts-type--weight-bold	DemoV12Media1	TsText		12	180,333,31,18	0.36	-2
+media0-043	media/0	pl	period	1800	240,338,60,17	TsText		ts-type--caption ts-type--weight-role	DemoV12Media1	TsText		13	238,333,32,18	0.41	-2
+media0-044	media/0	pl	period	Today	312,338,60,17	UNMATCHED			DemoV12Media1	TsText		14	294,333,38,18	0.22	-2
+media0-045	media/0	pl	chip.nested	Story order	24,372,123,36	TsButton		ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-order	0	39,368,134,40	0.66	-2
+media0-046	media/0	pl	ico		38,382,16,16	UNMATCHED			DemoV12Media1	TsButton	v12-media-order	0	39,368,134,40	0.04	-2
+media0-047	media/0	pl	button	Story order	60,381,73,18	TsButton	words		DemoV12Media1	TsText	words	3	82,378,74,18	0.52	-2
+media0-048	media/0	pl	row line	12 shown	264,381,56,18	TsText		ts-type--flush ts-type--body	DemoV12Media1	TsText	v12-media-shown	0	238,377,65,21	0.42	-2
+media0-049	media/0	pl	chev.disc		330,372,36,36	UNMATCHED			DemoV12Media1	VisualElement	hit	8	303,364,48,48	0.27	-2
+media0-050	media/0	pl	ico		340,382,17,17	UNMATCHED			DemoV12Media1	VisualElement	hit	8	303,364,48,48	0.08	-2
+media0-051	media/0	pl	nb		10,744,370,100	TsNavBar	surface		DemoV12Media1	VisualElement	nav-bar-surface	0	10,744,370,90	0.90	-2
+media0-052	media/0	pl	ctaA.disc		26,784,40,40	TsNavBar	item	ts-navbar__item--face	DemoV12Media1	TsPressable	nav-bar-item-0	0	20,770,58,64	0.43	-2
+media0-053	media/0	pl	bar Guide	Guide	30,826,32,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-0	0	20,770,58,64	0.09	-2
+media0-054	media/0	pl	ico		88,793,21,21	UNMATCHED			DemoV12Media1	TsIcon		10	96,782,22,22	0.21	-2
+media0-055	media/0	pl	bar label	About	84,826,30,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-1	0	78,770,58,64	0.08	-2
+media0-056	media/0	pl	ico		142,793,21,21	UNMATCHED			DemoV12Media1	TsIcon		11	155,782,22,22	0.13	-2
+media0-057	media/0	pl	bar label	Stories	135,826,35,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-2	0	136,770,58,64	0.09	-2
+media0-058	media/0	pl	bar label	Media	190,826,33,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-3	0	195,770,58,64	0.08	-2
+media0-059	media/0	pl	ico		250,793,21,21	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-4	0	254,770,58,64	0.10	-2
+media0-060	media/0	pl	bar label	Games	243,826,35,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-4	0	254,770,58,64	0.07	-2
+media0-061	media/0	pl	ico		304,793,21,21	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-5	0	312,770,58,64	0.08	-2
+media0-062	media/0	pl	bar label	Visit	304,826,22,15	UNMATCHED			DemoV12Media1	TsPressable	nav-bar-item-5	0	312,770,58,64	0.04	-2
+media0-063	media/0	pl	nbblur		180,754,54,54	TsIconButton	hit		DemoV12Media1	VisualElement	hit	9	200,748,48,48	0.39	-2
+media0-064	media/0	pl	disc		180,751,54,54	TsIconButton	hit		DemoV12Media1	VisualElement	hit	9	200,748,48,48	0.43	-2
+media0-065	media/0	pl	ico		195,766,24,24	UNMATCHED			DemoV12Media1	VisualElement	hit	9	200,748,48,48	0.18	-2
+media0-066	media/0	yl	hand		10,10,60,60	TsIconButton	hit		DemoV12Media1	VisualElement	hit	0	18,16,48,48	0.64	0
+media0-067	media/0	yl	cg		25,25,17,12	UNMATCHED			DemoV12Media1	TsIcon		0	33,31,18,18	0.10	0
+media0-068	media/0	yl	hand		266,10,60,60	TsIconButton	hit		DemoV12Media1	VisualElement	hit	1	276,16,48,48	0.64	0
+media0-069	media/0	yl	cg		281,25,17,12	UNMATCHED			DemoV12Media1	VisualElement	disc	1	278,18,44,44	0.10	0
+media0-070	media/0	yl	hand		320,10,60,60	TsIconButton	hit		DemoV12Media1	VisualElement	hit	2	324,16,48,48	0.64	0
+media0-071	media/0	yl	cg		335,25,17,12	UNMATCHED			DemoV12Media1	TsIcon		2	339,31,18,18	0.15	0
+media0-072	media/0	yl	hand		2,2,386,76	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Media1	TsPanelBar	v12-head-band	0	10,10,370,60	0.76	0
+media0-073	media/0	yl	cg		17,15,24,17	UNMATCHED			DemoV12Media1	VisualElement	hit	0	18,16,48,48	0.15	0
+media0-074	media/0	yl	deep.hl.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media1	TsSegmented	v12-seg-view	0	38,130,186,44	0.84	0
+media0-075	media/0	yl	hand		16,122,202,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media1	TsSegmented	v12-seg-view	0	38,130,186,44	0.64	0
+media0-076	media/0	yl	hand		252,122,122,60	TsButton		ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-all	0	271,130,81,40	0.44	0
+media0-077	media/0	yl	hand		21,186,56,56	TsIconButton	hit		DemoV12Media1	VisualElement	hit	3	36,182,44,61	0.65	0
+media0-078	media/0	yl	hand		79,189,56,56	TsIconButton	hit		DemoV12Media1	VisualElement	hit	4	94,182,44,61	0.62	0
+media0-079	media/0	yl	hand		137,189,56,56	TsIconButton	hit		DemoV12Media1	VisualElement	hit	5	152,182,44,61	0.62	0
+media0-080	media/0	yl	hand		207,189,56,56	TsIconButton	hit		DemoV12Media1	VisualElement	hit	6	212,182,63,61	0.66	0
+media0-081	media/0	yl	hand		288,189,56,56	TsIconButton	hit		DemoV12Media1	VisualElement	hit	7	293,182,67,61	0.62	0
+media0-082	media/0	yl	hand		357,189,33,56	UNMATCHED			DemoV12Media1	VisualElement	subs	0	38,166,372,77	0.06	0
+media0-083	media/0	yl	hand		24,265,88,44	TsPeriodKey			DemoV12Media1	TsPressable	period-key-0	0	46,264,69,28	0.43	0
+media0-084	media/0	yl	hand		100,265,113,44	TsPeriodKey			DemoV12Media1	TsPressable	period-key-1	0	119,264,79,28	0.41	0
+media0-085	media/0	yl	hand		202,265,88,44	TsPeriodKey			DemoV12Media1	TsPressable	period-key-2	0	202,264,78,28	0.51	0
+media0-086	media/0	yl	hand		278,265,88,44	TsPeriodKey			DemoV12Media1	TsPressable	period-key-3	0	284,264,60,28	0.40	0
+media0-087	media/0	yl	hand		16,258,358,112	TsSurface		ts-surface--well ts-surface--size-m	DemoV12Media1	VisualElement	periods	0	38,252,314,114	0.80	0
+media0-088	media/0	yl	hand		16,364,139,52	TsButton		ts-btn--glass ts-btn--s	DemoV12Media1	TsButton	v12-media-order	0	38,370,137,40	0.58	0
+media0-089	media/0	yl	hand		322,364,52,52	TsIconButton	hit		DemoV12Media1	VisualElement	hit	8	304,366,48,48	0.40	0
+media0-090	media/0	yl	hand		6,112,378,312	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Media1	TsPanel	v12-media-filter	0	22,114,346,315	0.89	0
+media0-091	media/0	yl	cg		20,124,24,17	UNMATCHED			DemoV12Media1	TsSegmented	v12-seg-view	0	38,130,186,44	0.01	0
+media0-092	media/0	yl	hand		0,72,390,772	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Media1	TsPanel	v12-media-page	0	6,80,378,794	0.92	0
+media0-093	media/0	yl	cg		12,84,24,17	UNMATCHED			DemoV12Media1	TsText		0	22,96,346,18	0.01	0
+media0-094	media/0	yl	hand		18,776,56,56	TsNavBar	item	ts-navbar__item--face	DemoV12Media1	TsPressable	nav-bar-item-0	0	20,770,58,64	0.78	0
+media0-095	media/0	yl	cg		56,770,22,22	UNMATCHED			DemoV12Media1	VisualElement	face	0	29,762,40,40	0.16	0
+media0-096	media/0	yl	hand		172,743,70,70	TsIconButton	hit		DemoV12Media1	VisualElement	hit	9	200,748,48,48	0.38	0
+media0-097	media/0	yl	cg		189,759,20,14	UNMATCHED			DemoV12Media1	VisualElement	hit	9	200,748,48,48	0.05	0
+media1-000	media/1	pl	bar	The Ribeira Palace	10,10,370,60	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Media2	TsPanelBar	v12-head-band	0	10,10,370,60	0.94	-2
+media1-001	media/1	pl	disc		18,18,44,44	TsIconButton	hit		DemoV12Media2	VisualElement	hit	0	18,16,48,48	0.84	-2
+media1-002	media/1	pl	ico		30,30,20,20	TsIcon			DemoV12Media2	TsIcon		0	33,31,18,18	0.66	-2
+media1-003	media/1	pl	page title	The Ribeira Palace	72,28,192,25	TsText		ts-type--ellipsis ts-type--align- ts-type--weight-role ts-type--heading	DemoV12Media2	TsText	ts-topbar-title	0	74,28,194,24	0.81	-2
+media1-004	media/1	pl	disc		274,18,44,44	TsIconButton	hit		DemoV12Media2	VisualElement	hit	1	276,16,48,48	0.77	-2
+media1-005	media/1	pl	ico		286,30,20,20	TsIcon			DemoV12Media2	TsIcon		1	291,31,18,18	0.54	-2
+media1-006	media/1	pl	disc		328,18,44,44	TsIconButton	hit		DemoV12Media2	VisualElement	hit	2	324,16,48,48	0.84	-2
+media1-007	media/1	pl	ico		340,30,20,20	TsIcon			DemoV12Media2	TsIcon		2	339,31,18,18	0.66	-2
+media1-008	media/1	pl	glass	— Media GridTimeline All · 12 	6,80,378,764	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Media2	TsPanel	v12-media-page	0	6,80,378,794	0.96	-2
+media1-009	media/1	pl	eyebrow	— Media	24,94,59,16	UNMATCHED			DemoV12Media2	TsText		0	23,97,344,17	0.11	-2
+media1-010	media/1	pl	lvP	GridTimeline All · 12 All3D360	14,120,362,404	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Media2	TsPanel	v12-media-filter	0	23,114,344,425	0.91	-2
+media1-011	media/1	pl	deep.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media2	TsSegmented	v12-seg-view	0	39,130,186,44	0.78	-2
+media1-012	media/1	pl	seg chosen	Grid	27,133,88,38	TsSegmented	item	ts-seg__item--on	DemoV12Media2	TsPressable	segment-0	0	42,133,90,38	0.64	-2
+media1-013	media/1	pl	seg	Timeline	118,133,88,38	TsSegmented	item		DemoV12Media2	TsPressable	segment-1	0	132,133,90,38	0.66	-2
+media1-014	media/1	pl	nested.thin	All · 12	260,130,106,44	TsButton		ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-all	0	271,130,80,40	0.69	-2
+media1-015	media/1	pl	field	All · 12	274,142,52,21	TsButton	words		DemoV12Media2	TsText	words	2	288,141,46,18	0.57	-2
+media1-016	media/1	pl	ico		334,143,18,18	UNMATCHED			DemoV12Media2	TsButton	v12-media-all	0	271,130,80,40	0.10	-2
+media1-017	media/1	pl	disc		29,194,40,40	TsIconButton	hit		DemoV12Media2	VisualElement	hit	3	37,182,44,61	0.43	-2
+media1-018	media/1	pl	ico		40,205,18,18	UNMATCHED			DemoV12Media2	VisualElement	disc	3	39,182,40,40	0.20	-2
+media1-019	media/1	pl	sub key	All	41,237,16,16	UNMATCHED			DemoV12Media2	TsText		1	50,226,16,15	0.09	-2
+media1-020	media/1	pl	disc		87,197,40,40	TsIconButton	hit		DemoV12Media2	VisualElement	hit	4	95,182,44,61	0.43	-2
+media1-021	media/1	pl	ico		98,208,18,18	UNMATCHED			DemoV12Media2	VisualElement	disc	4	97,182,40,40	0.17	-2
+media1-022	media/1	pl	sub key	3D	100,240,15,16	UNMATCHED			DemoV12Media2	TsText		2	109,226,14,15	0.03	-2
+media1-023	media/1	pl	disc		145,197,40,40	TsIconButton	hit		DemoV12Media2	VisualElement	hit	5	153,182,44,61	0.43	-2
+media1-024	media/1	pl	ico		156,208,18,18	UNMATCHED			DemoV12Media2	VisualElement	disc	5	155,182,40,40	0.17	-2
+media1-025	media/1	pl	sub key	360°	152,240,26,16	UNMATCHED			DemoV12Media2	TsText		3	162,226,25,15	0.06	-2
+media1-026	media/1	pl	disc		215,197,40,40	TsIconButton	hit		DemoV12Media2	VisualElement	hit	6	213,182,63,61	0.42	-2
+media1-027	media/1	pl	ico		226,208,18,18	UNMATCHED			DemoV12Media2	VisualElement	disc	6	224,182,40,40	0.17	-2
+media1-028	media/1	pl	sub key	Animations	205,240,59,16	TsIconButton	label		DemoV12Media2	TsText		4	215,226,57,15	0.30	-2
+media1-029	media/1	pl	disc		296,197,40,40	TsIconButton	hit		DemoV12Media2	VisualElement	hit	7	294,182,67,61	0.39	-2
+media1-030	media/1	pl	ico		307,208,18,18	UNMATCHED			DemoV12Media2	VisualElement	disc	7	308,182,40,40	0.17	-2
+media1-031	media/1	pl	sub key	Then & now	284,240,63,16	TsIconButton	label		DemoV12Media2	TsText		5	296,226,61,15	0.30	-2
+media1-032	media/1	pl	disc		365,197,25,40	UNMATCHED			DemoV12Media2	VisualElement	subs	0	39,166,372,77	0.03	-2
+media1-033	media/1	pl	ico		376,208,14,18	UNMATCHED			DemoV12Media2	VisualElement	subs	0	39,166,372,77	0.01	-2
+media1-034	media/1	pl	lbl	Photos	367,240,23,16	UNMATCHED			DemoV12Media2	VisualElement	subs	0	39,166,372,77	0.00	-2
+media1-035	media/1	pl	deep.hl.well	MEDIEVALTHE PALACEPOMBALINEMOD	24,266,342,196	TsSurface		ts-surface--well ts-surface--size-m	DemoV12Media2	VisualElement	periods	0	39,251,312,224	0.81	-2
+media1-036	media/1	pl	era	MEDIEVAL	32,273,72,28	TsPeriodKey			DemoV12Media2	TsPressable	period-key-0	0	47,263,68,28	0.41	-2
+media1-037	media/1	pl	era	THE PALACE	108,273,97,28	TsPeriodKey			DemoV12Media2	TsPressable	period-key-1	0	120,263,78,28	0.47	-2
+media1-038	media/1	pl	era	POMBALINE	210,273,72,28	TsPeriodKey			DemoV12Media2	TsPressable	period-key-2	0	202,263,77,28	0.50	-2
+media1-039	media/1	pl	era	MODERN	286,273,72,28	TsPeriodKey			DemoV12Media2	TsPressable	period-key-3	0	283,263,60,28	0.45	-2
+media1-040	media/1	pl	period	1128	18,338,60,17	UNMATCHED			DemoV12Media2	TsText		10	62,333,28,18	0.18	-2
+media1-041	media/1	pl	period	1700	90,338,60,17	TsText		ts-type--caption ts-type--weight-role	DemoV12Media2	TsText		11	120,333,31,18	0.40	-2
+media1-042	media/1	pl	period	1755 ⌃	165,340,60,17	?		ts-subrow__stop-line	DemoV12Media2	VisualElement	stop-line	2	170,333,49,18	0.52	-2
+media1-043	media/1	pl	period	1800	240,338,60,17	TsText		ts-type--caption ts-type--weight-role	DemoV12Media2	TsText		13	238,333,32,18	0.41	-2
+media1-044	media/1	pl	period	Today	312,338,60,17	UNMATCHED			DemoV12Media2	TsText		14	294,333,38,18	0.22	-2
+media1-045	media/1	pl	lvS	1 November 1755 · 4 9:4010:001	32,376,326,76	TsSurface		ts-surface--nested ts-surface--size-m	DemoV12Media2	VisualElement	inner	0	47,370,296,92	0.76	-2
+media1-046	media/1	pl	chev.disc		179,360,32,32	TsIconButton	disc		DemoV12Media2	VisualElement	disc	8	180,356,32,32	0.81	-2
+media1-047	media/1	pl	ico		187,368,16,16	TsIcon			DemoV12Media2	TsIcon		9	187,362,18,18	0.67	-2
+media1-048	media/1	pl	eyebrow	1 November 1755 · 4	46,384,129,14	TsText		ts-type--flush ts-type--key ts-type--caps ts-type--weight-bold	DemoV12Media2	TsText	inner-title	0	60,380,270,14	0.31	-2
+media1-049	media/1	pl	period	9:40	28,430,60,17	UNMATCHED			DemoV12Media2	TsPressable		0	60,402,60,52	0.13	-2
+media1-050	media/1	pl	period	10:00	119,432,60,17	TsText		ts-type--caption ts-type--weight-bold	DemoV12Media2	TsText		16	141,436,38,18	0.34	-2
+media1-051	media/1	pl	period	11:00	211,430,60,17	UNMATCHED			DemoV12Media2	TsPressable		2	200,402,60,52	0.25	-2
+media1-052	media/1	pl	period	2 Nov	302,430,60,17	UNMATCHED			DemoV12Media2	TsPressable		3	270,402,60,52	0.13	-2
+media1-053	media/1	pl	chip.nested	Story order	24,472,123,36	TsButton		ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-order	0	39,479,134,40	0.42	-2
+media1-054	media/1	pl	ico		38,482,16,16	UNMATCHED			DemoV12Media2	TsButton	v12-media-order	0	39,479,134,40	0.04	-2
+media1-055	media/1	pl	button	Story order	60,481,73,18	TsButton	words		DemoV12Media2	TsText	words	3	82,490,74,18	0.30	-2
+media1-056	media/1	pl	row line	12 shown	264,481,56,18	UNMATCHED			DemoV12Media2	TsText	v12-media-shown	0	238,488,65,21	0.16	-2
+media1-057	media/1	pl	chev.disc		330,472,36,36	UNMATCHED			DemoV12Media2	VisualElement	hit	9	303,475,48,48	0.22	-2
+media1-058	media/1	pl	ico		340,482,17,17	UNMATCHED			DemoV12Media2	VisualElement	hit	9	303,475,48,48	0.08	-2
+media1-059	media/1	pl	nb		10,744,370,100	TsNavBar	surface		DemoV12Media2	VisualElement	nav-bar-surface	0	10,744,370,90	0.90	-2
+media1-060	media/1	pl	ctaA.disc		26,784,40,40	TsNavBar	item	ts-navbar__item--face	DemoV12Media2	TsPressable	nav-bar-item-0	0	20,770,58,64	0.43	-2
+media1-061	media/1	pl	bar Guide	Guide	30,826,32,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-0	0	20,770,58,64	0.09	-2
+media1-062	media/1	pl	ico		88,793,21,21	UNMATCHED			DemoV12Media2	TsIcon		12	96,782,22,22	0.21	-2
+media1-063	media/1	pl	bar label	About	84,826,30,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-1	0	78,770,58,64	0.08	-2
+media1-064	media/1	pl	ico		142,793,21,21	UNMATCHED			DemoV12Media2	TsIcon		13	155,782,22,22	0.13	-2
+media1-065	media/1	pl	bar label	Stories	135,826,35,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-2	0	136,770,58,64	0.09	-2
+media1-066	media/1	pl	bar label	Media	190,826,33,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-3	0	195,770,58,64	0.08	-2
+media1-067	media/1	pl	ico		250,793,21,21	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-4	0	254,770,58,64	0.10	-2
+media1-068	media/1	pl	bar label	Games	243,826,35,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-4	0	254,770,58,64	0.07	-2
+media1-069	media/1	pl	ico		304,793,21,21	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-5	0	312,770,58,64	0.08	-2
+media1-070	media/1	pl	bar label	Visit	304,826,22,15	UNMATCHED			DemoV12Media2	TsPressable	nav-bar-item-5	0	312,770,58,64	0.04	-2
+media1-071	media/1	pl	nbblur		180,754,54,54	TsIconButton	hit		DemoV12Media2	VisualElement	hit	10	200,748,48,48	0.39	-2
+media1-072	media/1	pl	disc		180,751,54,54	TsIconButton	hit		DemoV12Media2	VisualElement	hit	10	200,748,48,48	0.43	-2
+media1-073	media/1	pl	ico		195,766,24,24	UNMATCHED			DemoV12Media2	VisualElement	hit	10	200,748,48,48	0.18	-2
+media1-074	media/1	yl	hand		10,10,60,60	TsIconButton	hit		DemoV12Media2	VisualElement	hit	0	18,16,48,48	0.64	0
+media1-075	media/1	yl	cg		25,25,17,12	UNMATCHED			DemoV12Media2	TsIcon		0	33,31,18,18	0.10	0
+media1-076	media/1	yl	hand		266,10,60,60	TsIconButton	hit		DemoV12Media2	VisualElement	hit	1	276,16,48,48	0.64	0
+media1-077	media/1	yl	cg		281,25,17,12	UNMATCHED			DemoV12Media2	VisualElement	disc	1	278,18,44,44	0.10	0
+media1-078	media/1	yl	hand		320,10,60,60	TsIconButton	hit		DemoV12Media2	VisualElement	hit	2	324,16,48,48	0.64	0
+media1-079	media/1	yl	cg		335,25,17,12	UNMATCHED			DemoV12Media2	TsIcon		2	339,31,18,18	0.15	0
+media1-080	media/1	yl	hand		2,2,386,76	TsPanelBar		ts-panelbar--floating ts-panelbar--top ts-panelbar--row	DemoV12Media2	TsPanelBar	v12-head-band	0	10,10,370,60	0.76	0
+media1-081	media/1	yl	cg		17,15,24,17	UNMATCHED			DemoV12Media2	VisualElement	hit	0	18,16,48,48	0.15	0
+media1-082	media/1	yl	deep.hl.sg.trk.well	GridTimeline	24,130,186,44	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media2	TsSegmented	v12-seg-view	0	38,130,186,44	0.84	0
+media1-083	media/1	yl	hand		16,122,202,60	TsSegmented		ts-seg--selected-auto ts-seg--regular	DemoV12Media2	TsSegmented	v12-seg-view	0	38,130,186,44	0.64	0
+media1-084	media/1	yl	hand		252,122,122,60	TsButton		ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-all	0	271,130,81,40	0.44	0
+media1-085	media/1	yl	hand		21,186,56,56	TsIconButton	hit		DemoV12Media2	VisualElement	hit	3	36,182,44,61	0.65	0
+media1-086	media/1	yl	hand		79,189,56,56	TsIconButton	hit		DemoV12Media2	VisualElement	hit	4	94,182,44,61	0.62	0
+media1-087	media/1	yl	hand		137,189,56,56	TsIconButton	hit		DemoV12Media2	VisualElement	hit	5	152,182,44,61	0.62	0
+media1-088	media/1	yl	hand		207,189,56,56	TsIconButton	hit		DemoV12Media2	VisualElement	hit	6	212,182,63,61	0.66	0
+media1-089	media/1	yl	hand		288,189,56,56	TsIconButton	hit		DemoV12Media2	VisualElement	hit	7	293,182,67,61	0.62	0
+media1-090	media/1	yl	hand		357,189,33,56	UNMATCHED			DemoV12Media2	VisualElement	subs	0	38,166,372,77	0.06	0
+media1-091	media/1	yl	hand		24,265,88,44	TsPeriodKey			DemoV12Media2	TsPressable	period-key-0	0	46,264,69,28	0.43	0
+media1-092	media/1	yl	hand		100,265,113,44	TsPeriodKey			DemoV12Media2	TsPressable	period-key-1	0	119,264,79,28	0.41	0
+media1-093	media/1	yl	hand		202,265,88,44	TsPeriodKey			DemoV12Media2	TsPressable	period-key-2	0	202,264,78,28	0.51	0
+media1-094	media/1	yl	hand		278,265,88,44	TsPeriodKey			DemoV12Media2	TsPressable	period-key-3	0	284,264,60,28	0.40	0
+media1-095	media/1	yl	hand		171,352,48,48	TsIconButton	hit		DemoV12Media2	VisualElement	hit	8	172,350,48,48	0.87	0
+media1-096	media/1	yl	hand		24,368,342,92	TsSurface		ts-surface--nested ts-surface--size-m	DemoV12Media2	VisualElement	inner	0	46,372,298,94	0.78	0
+media1-097	media/1	yl	cg		38,380,24,17	UNMATCHED			DemoV12Media2	VisualElement	inner	0	46,372,298,94	0.01	0
+media1-098	media/1	yl	hand		16,258,358,212	TsSurface		ts-surface--well ts-surface--size-m	DemoV12Media2	VisualElement	periods	0	38,252,314,227	0.83	0
+media1-099	media/1	yl	hand		16,464,139,52	TsButton		ts-btn--glass ts-btn--s	DemoV12Media2	TsButton	v12-media-order	0	38,482,137,40	0.45	0
+media1-100	media/1	yl	hand		322,464,52,52	UNMATCHED			DemoV12Media2	VisualElement	hit	9	304,478,48,48	0.29	0
+media1-101	media/1	yl	hand		6,112,378,420	TsPanel		ts-panel--nested ts-surface--nested ts-surface--size-m ts-surface--hand	DemoV12Media2	TsPanel	v12-media-filter	0	22,114,346,428	0.89	0
+media1-102	media/1	yl	cg		20,124,24,17	UNMATCHED			DemoV12Media2	TsSegmented	v12-seg-view	0	38,130,186,44	0.01	0
+media1-103	media/1	yl	hand		0,72,390,772	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV12Media2	TsPanel	v12-media-page	0	6,80,378,794	0.92	0
+media1-104	media/1	yl	cg		12,84,24,17	UNMATCHED			DemoV12Media2	TsText		0	22,96,346,18	0.01	0
+media1-105	media/1	yl	hand		18,776,56,56	TsNavBar	item	ts-navbar__item--face	DemoV12Media2	TsPressable	nav-bar-item-0	0	20,770,58,64	0.78	0
+media1-106	media/1	yl	cg		56,770,22,22	UNMATCHED			DemoV12Media2	VisualElement	face	0	29,762,40,40	0.16	0
+media1-107	media/1	yl	hand		172,743,70,70	TsIconButton	hit		DemoV12Media2	VisualElement	hit	10	200,748,48,48	0.38	0
+media1-108	media/1	yl	cg		189,759,20,14	UNMATCHED			DemoV12Media2	VisualElement	hit	10	200,748,48,48	0.05	0
+parts0-000	parts/0	pl	ico		58,56,36,36	TsIcon			DemoV12Parts	TsIcon		0	67,53,26,26	0.50	-8
+parts0-001	parts/0	pl	numb	1	16,8,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-002	parts/0	pl	disc		338,82,36,36	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-003	parts/0	pl	ico		346,90,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-004	parts/0	pl	part	The Domed church	188,84,142,32	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.02	-8
+parts0-005	parts/0	pl	numb	2	350,30,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-006	parts/0	pl	disc		150,150,44,44	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-007	parts/0	pl	ico		160,160,24,24	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-008	parts/0	pl	disc		204,150,44,44	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-009	parts/0	pl	ico		214,160,24,24	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-010	parts/0	pl	disc		258,150,44,44	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-011	parts/0	pl	ico		268,160,24,24	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-012	parts/0	pl	numb	3	140,140,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-013	parts/0	pl	nested	The royal library held about 7	14,226,362,104	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.16	-8
+parts0-014	parts/0	pl	part	The royal library held about 7	28,238,334,39	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.05	-8
+parts0-015	parts/0	pl	part	Read the whole story	28,293,148,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-016	parts/0	pl	disc		332,286,34,34	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-017	parts/0	pl	ico		340,294,17,17	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-018	parts/0	pl	numb	4	8,220,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-019	parts/0	pl	disc		146,442,40,40	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-020	parts/0	pl	numb	5	8,346,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-021	parts/0	pl	numb	6	206,340,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-022	parts/0	pl	glass	Showing youThe tall tower on t	10,520,370,88	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.13	-8
+parts0-023	parts/0	pl	ctaA.disc		22,536,56,56	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-024	parts/0	pl	mini eyebrow	Showing you	90,537,170,16	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-025	parts/0	pl	part	The tall tower on the right wa	90,553,170,38	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.03	-8
+parts0-026	parts/0	pl	disc		272,544,40,40	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-027	parts/0	pl	ico		283,555,18,18	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-028	parts/0	pl	disc		324,542,44,44	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-8
+parts0-029	parts/0	pl	ico		336,554,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-030	parts/0	pl	numb	7	6,512,20,20	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-8
+parts0-031	parts/0	yl	hand		180,76,158,48	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.03	-76
+parts0-032	parts/0	yl	hand		142,142,60,60	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-033	parts/0	yl	cg		157,157,17,12	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+parts0-034	parts/0	yl	hand		196,142,60,60	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-035	parts/0	yl	cg		211,157,17,12	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+parts0-036	parts/0	yl	hand		250,142,60,60	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-037	parts/0	yl	cg		265,157,17,12	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+parts0-038	parts/0	yl	hand		324,278,50,50	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-039	parts/0	yl	hand		6,218,378,120	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.19	-76
+parts0-040	parts/0	yl	hand		138,434,56,56	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-041	parts/0	yl	hand		14,528,72,72	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.02	-76
+parts0-042	parts/0	yl	cg		68,522,22,22	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+parts0-043	parts/0	yl	hand		264,536,56,56	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-044	parts/0	yl	hand		316,534,60,60	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.01	-76
+parts0-045	parts/0	yl	cg		331,549,17,12	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+parts0-046	parts/0	yl	hand		2,512,386,104	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.17	-76
+parts0-047	parts/0	yl	cg		16,524,24,17	UNMATCHED			DemoV12Parts	VisualElement	full-balloon-line	0	0,0,390,620	0.00	-76
+card0-000	card/0	pl	glass	Lisbon · c. 1500 to 1755 The R	16,228,358,84	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV11Card	TsPanel	v11-plate	0	16,228,358,97	0.87	0
+card0-001	card/0	pl	plate eyebrow	Lisbon · c. 1500 to 1755	32,240,326,14	TsText		ts-type--flush ts-type--eyebrow	DemoV11Card	TsText		0	33,245,324,17	0.41	0
+card0-002	card/0	pl	plate title	The Ribeira Palace	32,257,326,28	TsText		ts-type--flush ts-type--title	DemoV11Card	TsText		1	33,262,324,28	0.69	0
+card0-003	card/0	pl	plate line	Royal Government · Lost	32,286,326,17	TsText		ts-type--flush ts-type--caption	DemoV11Card	TsText		2	33,290,324,18	0.65	0
+card0-004	card/0	pl	glass.live	▶ Tap and I'll show you the Ri	16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-005	card/0	pl	lclip		16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-006	card/0	pl	lights		16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-007	card/0	pl	frost		16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-008	card/0	pl	cometG		9,319,372,250	?		ts-live__rim	DemoV11Card	VisualElement		1	7,317,376,254	0.97	0
+card0-009	card/0	pl	comet		16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-010	card/0	pl	comet		16,326,358,236	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Card	GuidePanelView	v11-guide	0	16,326,358,236	1.00	0
+card0-011	card/0	pl	in	▶ Tap and I'll show you the Ri	32,342,326,192	TsLiveGround	frost		DemoV11Card	VisualElement	live-ground-frost	0	17,327,356,234	0.75	0
+card0-012	card/0	pl	ctaA.disc	▶	32,342,58,58	TsAvatarButton	disc		DemoV11Card	VisualElement	disc	0	33,343,58,58	0.93	0
+card0-013	card/0	pl	disc	▶	71,381,22,22	TsAvatarButton	badge		DemoV11Card	VisualElement	badge	0	70,380,26,26	0.74	0
+card0-014	card/0	pl	panel lead	Tap and I'll show you the Ribe	102,342,256,39	TsText		ts-type--flush ts-type--lead	DemoV11Card	TsText	guide-panel-line	0	103,343,254,40	0.90	0
+card0-015	card/0	pl	panel line	3 min · Azu, your guide	102,384,256,16	TsText		ts-type--flush ts-type--caption	DemoV11Card	TsText	guide-panel-sub	0	103,388,254,18	0.56	0
+card0-016	card/0	pl	Try asking	Try asking	32,414,326,16	TsText		ts-type--flush ts-type--eyebrow ts-type--caps ts-type--gold	DemoV11Card	TsText	guide-panel-try	0	33,414,324,17	0.94	0
+card0-017	card/0	pl	chip	What happened in 1755?	32,438,180,36	TsChip	hit		DemoV11Card	VisualElement	hit	0	34,432,180,42	0.84	0
+card0-018	card/0	pl	chip.nested	Who lived here?	220,438,126,36	TsChip	hit		DemoV11Card	VisualElement	hit	1	224,432,127,42	0.79	0
+card0-019	card/0	pl	nested	Ask me anything	32,486,326,48	TsField		ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools	DemoV11Card	VisualElement	box	0	33,483,324,50	0.92	0
+card0-020	card/0	pl	ico		46,500,19,19	TsField	glass		DemoV11Card	TsIcon	glass	0	50,496,18,18	0.42	0
+card0-021	card/0	pl	ask bar	Ask me anything	75,500,239,20	TsField	input		DemoV11Card	TextField	input	0	76,484,232,48	0.41	0
+card0-022	card/0	pl	disc		314,491,38,38	TsIconButton	disc		DemoV11Card	VisualElement	disc	1	314,490,36,36	0.85	0
+card0-023	card/0	pl	ico		324,501,18,18	TsIcon			DemoV11Card	TsIcon		0	323,499,18,18	0.72	0
+card0-024	card/0	pl	chip.sel	Everything	16,596,120,36	TsChip		ts-chip--filter ts-chip--on	DemoV11Card	TsChip		2	16,596,124,36	0.97	0
+card0-025	card/0	pl	ico		30,606,16,16	TsChip	check		DemoV11Card	TsIcon	check	0	30,605,18,18	0.79	0
+card0-026	card/0	pl	chip.nested	Architecture	144,596,103,36	TsChip		ts-chip--filter	DemoV11Card	TsChip		3	148,596,106,36	0.90	0
+card0-027	card/0	pl	chip.nested	Daily life	255,596,81,36	TsChip		ts-chip--filter	DemoV11Card	TsChip		4	262,596,84,36	0.82	0
+card0-028	card/0	pl	bar	Guide AboutStoriesMediaGamesVi	16,648,358,62	TsNavBar	row		DemoV11Card	VisualElement	nav-bar-row	0	10,646,358,64	0.94	0
+card0-029	card/0	pl	ctaA.disc		32,632,52,52	TsIconButton	hit		DemoV11Card	VisualElement	hit	6	20,628,56,56	0.66	0
+card0-030	card/0	pl	Guide label	Guide	42,686,32,15	TsNavBar	label		DemoV11Card	TsText		3	32,684,32,15	0.42	0
+card0-031	card/0	pl	ico		111,660,20,20	UNMATCHED			DemoV11Card	TsPressable	nav-bar-item-1	0	76,646,56,64	0.11	0
+card0-032	card/0	pl	lbl	About	105,682,32,15	TsNavBar	label		DemoV11Card	TsText		4	88,684,32,15	0.30	0
+card0-033	card/0	pl	ico		168,660,20,20	UNMATCHED			DemoV11Card	TsPressable	nav-bar-item-2	0	132,646,56,64	0.11	0
+card0-034	card/0	pl	lbl	Stories	159,682,38,15	TsNavBar	label		DemoV11Card	TsText		5	142,684,38,15	0.35	0
+card0-035	card/0	pl	ico		225,660,20,20	UNMATCHED			DemoV11Card	TsPressable	nav-bar-item-3	0	189,646,56,64	0.11	0
+card0-036	card/0	pl	lbl	Media	219,682,33,15	UNMATCHED			DemoV11Card	TsText		6	200,684,33,15	0.26	0
+card0-037	card/0	pl	ico		282,660,20,20	UNMATCHED			DemoV11Card	TsPressable	nav-bar-item-4	0	246,646,56,64	0.11	0
+card0-038	card/0	pl	lbl	Games	274,682,37,15	TsNavBar	label		DemoV11Card	TsText		7	255,684,38,15	0.31	0
+card0-039	card/0	pl	ico		335,660,20,20	UNMATCHED			DemoV11Card	TsIcon		6	319,658,22,22	0.15	0
+card0-040	card/0	pl	lbl	Visit	333,682,24,15	UNMATCHED			DemoV11Card	TsText		8	318,684,24,15	0.22	0
+card0-041	card/0	yl	hand		8,220,374,100	TsPanel		ts-panel--glass ts-surface--glass ts-surface--size-m ts-surface--hand	DemoV11Card	TsPanel	v11-plate	0	16,228,358,102	0.78	-2
+card0-042	card/0	yl	cg		22,232,24,17	UNMATCHED			DemoV11Card	TsPanel	v11-plate	0	16,228,358,102	0.01	-2
+card0-043	card/0	yl	comet.handC		8,318,374,252	?		ts-live__rim	DemoV11Card	VisualElement		1	6,316,378,256	0.97	-2
+card0-044	card/0	yl	comet.handC		8,318,374,252	?		ts-live__rim	DemoV11Card	VisualElement		1	6,316,378,256	0.97	-2
+card0-045	card/0	yl	hand		24,334,74,74	TsAvatarButton	disc		DemoV11Card	VisualElement	disc	0	32,342,58,58	0.61	-2
+card0-046	card/0	yl	cg		80,328,22,22	UNMATCHED			DemoV11Card	VisualElement	ring	0	7,317,108,108	0.04	-2
+card0-047	card/0	yl	hand		24,430,196,52	TsChip	hit		DemoV11Card	VisualElement	hit	0	33,434,180,42	0.74	-2
+card0-048	card/0	yl	hand		212,430,142,52	TsChip	hit		DemoV11Card	VisualElement	hit	1	224,434,127,42	0.72	-2
+card0-049	card/0	yl	hand		306,483,54,54	TsIconButton	hit		DemoV11Card	VisualElement	hit	2	309,486,48,48	0.79	-2
+card0-050	card/0	yl	hand		24,478,342,64	TsField		ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools	DemoV11Card	VisualElement	box	0	32,485,326,50	0.74	-2
+card0-051	card/0	yl	hand		8,318,374,252	?		ts-live__rim	DemoV11Card	VisualElement		1	6,316,378,256	0.97	-2
+card0-052	card/0	yl	cstar		362,523,24,24	UNMATCHED			DemoV11Card	VisualElement		1	6,316,378,256	0.01	-2
+card0-053	card/0	yl	cg		22,330,24,17	UNMATCHED			DemoV11Card	VisualElement	ring	0	7,317,108,108	0.03	-2
+card0-054	card/0	yl	hand		8,588,136,52	TsChip	hit		DemoV11Card	VisualElement	hit	3	16,592,124,44	0.77	-2
+card0-055	card/0	yl	hand		136,588,119,52	TsChip	hit		DemoV11Card	VisualElement	hit	4	149,593,104,42	0.70	-2
+card0-056	card/0	yl	hand		247,588,97,52	TsChip	hit		DemoV11Card	VisualElement	hit	5	262,593,82,42	0.68	-2
+card0-057	card/0	yl	hand		24,624,68,68	TsIconButton	hit		DemoV11Card	VisualElement	hit	6	20,628,56,56	0.61	-2
+card0-058	card/0	yl	cg		74,618,22,22	UNMATCHED			DemoV11Card	TsText	words	2	56,605,70,18	0.11	-2
+card0-059	card/0	yl	hand		8,640,374,78	TsNavBar	row		DemoV11Card	VisualElement	nav-bar-row	0	10,646,358,64	0.79	-2
+card0-060	card/0	yl	cg		23,654,24,17	UNMATCHED			DemoV11Card	TsIcon		7	38,646,20,20	0.16	-2
+card0-061	card/0	yd	cloud		16,326,358,236	TsLiveGround	frost		DemoV11Card	VisualElement	live-ground-frost	0	16,326,358,236	1.00	0
+chat0-000	chat/0	pl	bar	Search or ask	16,54,252,48	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV11Chat	VisualElement	box	0	16,53,246,50	0.94	0
+chat0-001	chat/0	pl	ico		30,68,20,20	TsField	glass		DemoV11Chat	TsIcon	glass	0	33,69,18,18	0.73	0
+chat0-002	chat/0	pl	disc		186,60,36,36	TsIconButton	disc		DemoV11Chat	VisualElement	disc	0	171,60,36,36	0.41	0
+chat0-003	chat/0	pl	ico		196,70,17,17	UNMATCHED			DemoV11Chat	VisualElement	disc	0	171,60,36,36	0.14	0
+chat0-004	chat/0	pl	disc		226,60,36,36	TsIconButton	disc		DemoV11Chat	VisualElement	disc	1	219,60,36,36	0.67	0
+chat0-005	chat/0	pl	ico		236,70,17,17	TsIcon			DemoV11Chat	TsIcon		1	228,69,18,18	0.41	0
+chat0-006	chat/0	pl	disc		280,56,44,44	TsIconButton	disc		DemoV11Chat	VisualElement	disc	2	272,56,44,44	0.69	0
+chat0-007	chat/0	pl	ico		292,68,20,20	TsIcon			DemoV11Chat	TsIcon		2	285,69,18,18	0.38	0
+chat0-008	chat/0	pl	disc		332,56,44,44	TsIconButton	disc		DemoV11Chat	VisualElement	disc	3	328,56,44,44	0.83	0
+chat0-009	chat/0	pl	ico		344,68,20,20	TsIcon			DemoV11Chat	TsIcon		3	341,69,18,18	0.59	0
+chat0-010	chat/0	pl	ardot		365,55,12,12	TsStatusDot		ts-status-dot--status ts-status-dot--corner ts-status-dot--ok ts-status-dot--bea	DemoV11Chat	TsStatusDot	dot	0	358,50,20,20	0.38	0
+chat0-011	chat/0	pl	glass	The Domed church	196,214,170,34	UNMATCHED			DemoV11Chat	VisualElement	hit	9	167,746,56,56	0.00	0
+chat0-012	chat/0	pl	t-title	The Domed church	208,221,146,20	UNMATCHED			DemoV11Chat	VisualElement	hit	9	167,746,56,56	0.00	0
+chat0-013	chat/0	pl	glass.live	❚❚ Answering you…Azu, your gui	12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-014	chat/0	pl	lclip		12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-015	chat/0	pl	lights		12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-016	chat/0	pl	frost		12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-017	chat/0	pl	cometG		5,331,380,444	?		ts-live__rim	DemoV11Chat	VisualElement		1	3,329,384,448	0.98	0
+chat0-018	chat/0	pl	comet		12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-019	chat/0	pl	comet		12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-020	chat/0	pl	in	❚❚ Answering you…Azu, your gui	12,338,366,430	TsPanel		ts-panel--size-l ts-panel--live ts-panel--cta ts-panel--solid	DemoV11Chat	GuidePanelView	v11-chat-guide	0	12,338,366,430	1.00	0
+chat0-021	chat/0	pl	ctaA.disc	❚❚	26,358,54,54	TsAvatarButton	disc		DemoV11Chat	VisualElement	disc	4	25,359,54,54	0.93	0
+chat0-022	chat/0	pl	disc	❚❚	61,393,22,22	TsAvatarButton	badge		DemoV11Chat	VisualElement	badge	0	59,393,24,24	0.84	0
+chat0-023	chat/0	pl	head	Answering you…	92,365,170,20	TsText		ts-type--flush ts-type--lead	DemoV11Chat	TsText	guide-panel-line	0	91,364,162,20	0.89	0
+chat0-024	chat/0	pl	head line	Azu, your guide	92,389,170,16	TsText		ts-type--flush ts-type--caption	DemoV11Chat	TsText	guide-panel-sub	0	91,389,162,18	0.79	0
+chat0-025	chat/0	pl	disc		274,365,40,40	TsIconButton	disc		DemoV11Chat	VisualElement	disc	5	267,365,36,36	0.56	0
+chat0-026	chat/0	pl	ico		284,376,19,19	TsIcon			DemoV11Chat	TsIcon		4	276,374,18,18	0.30	0
+chat0-027	chat/0	pl	disc		326,365,40,40	TsIconButton	disc		DemoV11Chat	VisualElement	disc	6	323,365,36,36	0.70	0
+chat0-028	chat/0	pl	ico		336,376,19,19	TsIcon			DemoV11Chat	TsIcon		5	332,374,18,18	0.48	0
+chat0-029	chat/0	pl	looking eyebrow	You're looking at	28,424,180,16	TsText		ts-type--flush ts-type--eyebrow ts-type--caps	DemoV11Chat	TsText		0	25,425,340,17	0.45	0
+chat0-030	chat/0	pl	looking line	The wall · 3 places in view	28,443,180,19	TsText		ts-type--flush ts-type--label	DemoV11Chat	TsText		1	25,446,340,21	0.37	0
+chat0-031	chat/0	pl	thread	…and the whole front was paint	26,478,338,182	TsBubble	in		DemoV11Chat	VisualElement	in	2	25,530,288,108	0.50	0
+chat0-032	chat/0	pl	azu.bub	…and the whole front was paint	26,478,284,12	TsBubble	sign		DemoV11Chat	VisualElement	sign	1	41,542,256,17	0.30	0
+chat0-033	chat/0	pl	visitor bubble	Where was the palace?	185,504,179,40	TsBubble		ts-bubble--solid ts-surface--card ts-surface--size-m ts-bubble--tail-none ts-bub	DemoV11Chat	TsBubble		1	170,472,194,45	0.30	0
+chat0-034	chat/0	pl	ans.azu.bub	AzuRight on the river, where t	26,558,284,102	TsBubble	in		DemoV11Chat	VisualElement	in	2	25,530,288,108	0.60	0
+chat0-035	chat/0	pl	Azu label	Azu	40,568,256,18	TsBubble	sign		DemoV11Chat	VisualElement	sign	1	41,542,256,17	0.30	0
+chat0-036	chat/0	pl	Azu answer	Right on the river, where the 	40,589,248,61	TsBubble	text		DemoV11Chat	TsText	words	2	41,562,256,62	0.40	0
+chat0-037	chat/0	pl	read-along	The tall tower on the right	40,609,248,40	TsBubble	text		DemoV11Chat	TsText	words	2	41,562,256,62	0.30	0
+chat0-038	chat/0	pl	acts	Show me on the wall What happe	26,668,352,38	TsChip	hit		DemoV11Chat	VisualElement	hit	6	26,654,184,42	0.32	0
+chat0-039	chat/0	pl	chip.nested	Show me on the wall	26,668,183,38	TsChip	hit		DemoV11Chat	VisualElement	hit	6	26,654,184,42	0.54	0
+chat0-040	chat/0	pl	disc		32,673,28,28	TsIcon			DemoV11Chat	TsIcon		8	32,661,28,28	0.40	0
+chat0-041	chat/0	pl	ico		38,679,16,16	UNMATCHED			DemoV11Chat	TsIcon		8	32,661,28,28	0.18	0
+chat0-042	chat/0	pl	pill	Show me on the wall	68,678,127,18	TsChip	words		DemoV11Chat	TsText	words	3	68,666,128,18	0.30	0
+chat0-043	chat/0	pl	suggestion	What happened in 1755?	217,668,173,38	TsChip	hit		DemoV11Chat	VisualElement	hit	7	220,654,180,42	0.51	0
+chat0-044	chat/0	pl	nested	…or ask me anything and we'll 	26,712,338,44	TsField		ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools	DemoV11Chat	VisualElement	box	1	25,705,340,50	0.84	0
+chat0-045	chat/0	pl	ico		40,725,18,18	TsField	glass		DemoV11Chat	TsIcon	glass	1	42,718,18,18	0.37	0
+chat0-046	chat/0	pl	ask bar	…or ask me anything and we'll 	68,724,257,19	TsField	input		DemoV11Chat	TextField	input	0	68,706,248,48	0.39	0
+chat0-047	chat/0	pl	disc		325,717,34,34	TsIconButton	disc		DemoV11Chat	VisualElement	disc	7	322,712,36,36	0.72	0
+chat0-048	chat/0	pl	ico		334,726,17,17	TsIcon			DemoV11Chat	TsIcon		9	331,721,18,18	0.52	0
+chat0-049	chat/0	pl	bar	Explore You	40,774,310,62	TsNavBar	row		DemoV11Chat	VisualElement	nav-bar-row	0	34,772,322,64	0.93	0
+chat0-050	chat/0	pl	ico		83,786,22,22	TsNavBar	icon		DemoV11Chat	TsIcon		10	84,784,22,22	0.82	0
+chat0-051	chat/0	pl	lbl	Explore	74,810,41,15	TsNavBar	label		DemoV11Chat	TsText		2	74,810,41,15	0.99	0
+chat0-052	chat/0	pl	ctaA.disc.sel		174,763,60,60	TsNavBar	item	ts-navbar__item--chosen	DemoV11Chat	TsPressable	nav-bar-item-1	0	144,772,101,64	0.44	0
+chat0-053	chat/0	pl	ico		294,786,22,22	TsNavBar	icon		DemoV11Chat	TsIcon		12	284,784,22,22	0.35	0
+chat0-054	chat/0	pl	lbl	You	295,810,20,15	TsNavBar	label		DemoV11Chat	TsText		3	285,810,21,15	0.36	0
+chat0-055	chat/0	yl	hand		178,52,52,52	TsIconButton	hit		DemoV11Chat	VisualElement	hit	0	166,54,48,48	0.53	2
+chat0-056	chat/0	yl	hand		218,52,52,52	TsIconButton	hit		DemoV11Chat	VisualElement	hit	1	214,54,48,48	0.73	2
+chat0-057	chat/0	yl	hand		8,46,268,64	TsField		ts-field--search ts-field--regular ts-field--chrome ts-field--material-glass ts-field--tools	DemoV11Chat	VisualElement	box	0	16,54,246,48	0.69	2
+chat0-058	chat/0	yl	cg		22,58,24,17	UNMATCHED			DemoV11Chat	TsIcon	glass	0	32,69,18,18	0.18	2
+chat0-059	chat/0	yl	hand		272,48,60,60	TsIconButton	hit		DemoV11Chat	VisualElement	hit	2	270,54,48,48	0.60	2
+chat0-060	chat/0	yl	cg		287,63,17,12	TsIcon			DemoV11Chat	TsIcon		2	285,69,18,18	0.30	2
+chat0-061	chat/0	yl	hand		324,48,60,60	TsIconButton	hit		DemoV11Chat	VisualElement	hit	3	326,54,48,48	0.64	2
+chat0-062	chat/0	yl	cg		339,63,17,12	TsIcon			DemoV11Chat	TsIcon		3	341,69,18,18	0.30	2
+chat0-063	chat/0	yl	hand		188,206,174,50	UNMATCHED			DemoV11Chat	VisualElement	live-blob-2	0	22,250,356,286	0.01	2
+chat0-064	chat/0	yl	cg		202,218,24,17	UNMATCHED			DemoV11Chat	VisualElement	hit	9	167,746,56,56	0.00	2
+chat0-065	chat/0	yl	comet.handC		4,330,382,446	?		ts-live__rim	DemoV11Chat	VisualElement		1	2,328,386,450	0.98	2
+chat0-066	chat/0	yl	comet.handC		4,330,382,446	?		ts-live__rim	DemoV11Chat	VisualElement		1	2,328,386,450	0.98	2
+chat0-067	chat/0	yl	hand		18,350,70,70	TsAvatarButton	disc		DemoV11Chat	VisualElement	disc	4	24,358,54,54	0.60	2
+chat0-068	chat/0	yl	cg		70,344,22,22	UNMATCHED			DemoV11Chat	VisualElement	ring	0	-1,333,104,104	0.04	2
+chat0-069	chat/0	yl	hand		266,357,56,56	TsIconButton	hit		DemoV11Chat	VisualElement	hit	4	262,358,48,48	0.61	2
+chat0-070	chat/0	yl	hand		318,357,56,56	TsIconButton	hit		DemoV11Chat	VisualElement	hit	5	318,358,48,48	0.71	2
+chat0-071	chat/0	yl	hand		18,660,199,54	TsChip	hit		DemoV11Chat	VisualElement	hit	6	25,655,184,42	0.54	2
+chat0-072	chat/0	yl	hand		209,660,181,54	TsChip	hit		DemoV11Chat	VisualElement	hit	7	219,655,180,42	0.53	2
+chat0-073	chat/0	yl	hand		317,709,50,50	TsIconButton	hit		DemoV11Chat	VisualElement	hit	8	317,707,48,48	0.78	2
+chat0-074	chat/0	yl	hand		18,704,354,60	TsField		ts-field--search ts-field--content ts-field--regular ts-field--multiline ts-field--lift-raised ts-field--tools	DemoV11Chat	VisualElement	box	1	24,706,342,50	0.81	2
+chat0-075	chat/0	yl	hand		4,330,382,446	?		ts-live__rim	DemoV11Chat	VisualElement		1	2,328,386,450	0.98	2
+chat0-076	chat/0	yl	cstar		366,634,24,24	UNMATCHED			DemoV11Chat	VisualElement	hit	7	219,655,180,42	0.02	2
+chat0-077	chat/0	yl	cg		18,343,24,17	UNMATCHED			DemoV11Chat	VisualElement	ring	0	-1,333,104,104	0.04	2
+chat0-078	chat/0	yl	hand		166,755,76,76	TsNavBar	item	ts-navbar__item--chosen	DemoV11Chat	TsPressable	nav-bar-item-1	0	144,772,101,64	0.61	2
+chat0-079	chat/0	yl	cg		224,749,22,22	UNMATCHED			DemoV11Chat	VisualElement	nav-bar-surface	0	34,746,322,90	0.02	2
+chat0-080	chat/0	yl	hand		32,766,326,78	TsNavBar	row		DemoV11Chat	VisualElement	nav-bar-row	0	34,772,322,64	0.81	2
+chat0-081	chat/0	yl	cg		47,780,24,17	UNMATCHED			DemoV11Chat	TsPressable	nav-bar-item-0	0	44,772,100,64	0.06	2
+chat0-082	chat/0	yd	cloud		12,338,366,430	TsLiveGround	frost		DemoV11Chat	VisualElement	live-ground-frost	0	12,338,366,430	1.00	0
+cta0-000	cta/0	pl	ctaA.disc	▶	22,42,58,58	TsAvatarButton	disc		DemoV11Cta	VisualElement	disc	0	22,42,58,58	0.93	-2
+cta0-001	cta/0	pl	disc	▶	61,81,22,22	TsAvatarButton	badge		DemoV11Cta	VisualElement	badge	0	58,78,26,26	0.74	-2
+cta0-002	cta/0	pl	CTA button	Start the tour	120,48,171,48	TsHalo			DemoV11Cta	TsHalo	halo	1	116,44,182,49	0.90	-2
+cta0-003	cta/0	pl	bar	Guide About	16,194,160,62	TsNavBar	row		DemoV11Cta	VisualElement	nav-bar-row	0	10,192,160,64	0.90	-2
+cta0-004	cta/0	pl	ctaA.disc		27,178,52,52	TsHalo			DemoV11Cta	TsHalo	halo	2	28,174,54,54	0.89	-2
+cta0-005	cta/0	pl	Guide label	Guide	37,232,32,15	TsNavBar	label		DemoV11Cta	TsText		0	39,230,32,15	0.88	-2
+cta0-006	cta/0	pl	ico		102,206,20,20	UNMATCHED			DemoV11Cta	TsIcon		2	114,204,22,22	0.22	-2
+cta0-007	cta/0	pl	lbl	About	96,228,32,15	TsNavBar	label		DemoV11Cta	TsText		1	109,230,32,15	0.31	-2
+cta0-008	cta/0	pl	bar	Explore	200,194,174,62	TsNavBar	row		DemoV11Cta	VisualElement	nav-bar-row	1	194,192,186,64	0.91	-2
+cta0-009	cta/0	pl	ico		227,206,22,22	TsNavBar	icon		DemoV11Cta	TsIcon		4	234,204,22,22	0.51	-2
+cta0-010	cta/0	pl	lbl	Explore	218,230,41,15	TsNavBar	label		DemoV11Cta	TsText		2	225,230,41,15	0.56	-2
+cta0-011	cta/0	pl	ctaA.disc.sel		296,183,60,60	TsIconButton	hit		DemoV11Cta	VisualElement	hit	1	300,166,56,56	0.52	-2
+cta0-012	cta/0	yl	hand		14,34,74,74	TsAvatarButton	face		DemoV11Cta	VisualElement	face	0	22,46,58,76	0.63	4
+cta0-013	cta/0	yl	cg		70,28,22,22	UNMATCHED			DemoV11Cta	VisualElement	ring	0	-3,17,108,108	0.04	4
+cta0-014	cta/0	yl	hand		112,40,187,64	TsHalo			DemoV11Cta	TsHalo	halo	1	113,43,185,52	0.78	4
+cta0-015	cta/0	yl	hand		19,170,68,68	TsIconButton	hit		DemoV11Cta	VisualElement	hit	0	27,174,56,56	0.68	4
+cta0-016	cta/0	yl	cg		69,164,22,22	UNMATCHED			DemoV11Cta	VisualElement	hit	0	27,174,56,56	0.07	4
+cta0-017	cta/0	yl	hand		8,186,176,78	TsNavBar	row		DemoV11Cta	VisualElement	nav-bar-row	0	10,192,160,64	0.75	4
+cta0-018	cta/0	yl	cg		23,200,24,17	UNMATCHED			DemoV11Cta	TsHalo	halo	2	28,174,54,54	0.10	4
+cta0-019	cta/0	yl	hand		288,175,76,76	TsNavBar	item	ts-navbar__item--chosen	DemoV11Cta	TsPressable	nav-bar-item-1	1	287,192,83,64	0.76	4
+cta0-020	cta/0	yl	cg		346,169,22,22	UNMATCHED			DemoV11Cta	VisualElement	hit	1	300,166,56,56	0.07	4
+cta0-021	cta/0	yl	hand		192,186,190,78	TsNavBar	row		DemoV11Cta	VisualElement	nav-bar-row	1	194,192,186,64	0.80	4
+cta0-022	cta/0	yl	cg		207,200,24,17	UNMATCHED			DemoV11Cta	TsPressable	nav-bar-item-0	1	204,192,83,64	0.08	4

@@ -189,6 +189,7 @@ namespace TileStories.Services
         {
             _track = new VisualElement { name = "track", pickingMode = PickingMode.Ignore };
             _track.AddToClassList(Block + "__track");
+            TsSurface.Wear(_track, "well", "s", false);
             _fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };
             _fill.AddToClassList(Block + "__fill");
             _track.Add(_fill);

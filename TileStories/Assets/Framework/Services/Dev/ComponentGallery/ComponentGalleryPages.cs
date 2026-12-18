@@ -420,7 +420,6 @@ namespace TileStories.DevTools
             var thumbs = new List<TsItemBar.Thumb>();
             for (int i = 0; i < count; i++) thumbs.Add(new TsItemBar.Thumb(backdrop, marks[i % marks.Length]));
             var bar = new TsItemBar();
-            bar.UseLook(new TsNavBar.Look { Fill = TsNavBar.FillGlass });
             bar.Show(thumbs, current);
             var shot = Picture(backdrop, "cg-shot cg-shot--foot cg-itembar");
             shot.Add(bar);

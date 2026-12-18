@@ -32,16 +32,9 @@
     justify-content: center;
 }
 
-.ts-show-frame__close-disc {
-    background-color: var(--ts-frame-close);
-    align-items: center;
-    justify-content: center;
-}
-
 .ts-show-frame__close-disc > .ts-icon {
     width: var(--ts-space-4);
     height: var(--ts-space-4);
-    color: var(--ts-on-scrim);
 }
 
 .ts-demo-ring {

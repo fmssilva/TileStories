@@ -1,4 +1,4 @@
-// TsSurface: the App tab's one surface kind set (glass, solid, ink, well, stage, card, nested), worn by panels and cards; Size is the radius; // Wear adds Playful's hand frame and Premium's volume child; Strip is a flat ruled strip; Off paints nothing (a host of a part's own face).
+// TsSurface: the App tab's one surface kind set (glass, solid, ink, well, stage, card, nested; bar, sheet, stack for the bars, the pinned ground and the stacked plates), worn by panels and cards; Size is the radius; // Wear adds Playful's hand frame and Premium's volume child; Strip is a flat ruled strip; Off paints nothing (a host of a part's own face).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -8,9 +8,9 @@ namespace TileStories.Services
     public static class TsSurface
     {
         public const string Block = "ts-surface";
-        public static readonly string[] Kinds = { "glass", "solid", "ink", "well", "stage", "card", "nested" };
+        public static readonly string[] Kinds = { "glass", "solid", "ink", "well", "stage", "card", "nested", "bar", "sheet", "stack" };
         public static readonly string[] Sizes = { "s", "m", "l" };
-        public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top";
+        public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top", RimClass = Block + "--rim";
         public const string OverContentClass = "ts-over-content";
         public const string OverWorldClass = "ts-over-world";
         public const string StripClass = Block + "--strip", StripTopClass = Block + "--strip-top", RuleClass = Block + "__rule";
@@ -40,6 +40,9 @@ namespace TileStories.Services
         }
 
         public static void OpenTop(VisualElement el, bool on) => el.EnableInClassList(OpenTopClass, on);
+
+        // The raised panel's edge round a surface (a raised well); Playful draws its edges by hand, so the rim is Premium's
+        public static void Rim(VisualElement el, bool on) => el.EnableInClassList(RimClass, on);
 
         public static void Strip(VisualElement el, bool lineTop)
         {

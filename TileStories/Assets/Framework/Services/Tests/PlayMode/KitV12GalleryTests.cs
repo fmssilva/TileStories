@@ -81,7 +81,8 @@ namespace TileStories.Tests
                                     seen.Add(kv.Key);
                                 }
                             var host = v.parent;
-                            if (host != null && (host.ClassListContains("ts-switch__knob") || host.ClassListContains("ts-slider__knob") || host.ClassListContains("ts-choice__icon")))
+                            bool choiceDisc = host != null && (host.ClassListContains("ts-choice__icon") && !(host is TsAvatarButton) || host.ClassListContains("ts-ibtn__disc") && host.parent != null && host.parent.ClassListContains("ts-choice__icon"));
+                            if (host != null && (host.ClassListContains("ts-switch__knob") || host.ClassListContains("ts-slider__knob") || choiceDisc))
                             {
                                 Assert.AreEqual("control", v.Kind, look + " " + page + ": a knob or choice disc is a glass control");
                                 seen.Add("control");

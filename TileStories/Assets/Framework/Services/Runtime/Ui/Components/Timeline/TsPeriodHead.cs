@@ -13,7 +13,7 @@ namespace TileStories.Services
 
         public TsPeriodHead(string date, string name, string count, Action clicked = null) : base(Block, clicked)
         {
-            Key = Part(new VisualElement(), "key");
+            Key = TsPeriodKey.Wear(Part(new VisualElement(), "key"));
             Date = Part(new TsText(date, "heading") { Weight = "bold" }, "date");
             Key.Add(Date);
             Add(Key);

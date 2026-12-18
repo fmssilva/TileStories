@@ -1,0 +1,45 @@
+type	parts	example_rows
+FullBalloonView	3	ontap0-043,ontap0-044,ontap0-046
+GuidePanelView	37	card0-004,card0-005,card0-006,card0-007,card0-009,card0-010
+SubRowView	57	bars2-000,bars2-015,bars2-016,bars2-025,bars2-026,bars2-027
+TsAvatarButton	17	card0-012,card0-013,card0-045,cards0-031,cards0-053,chat0-021
+TsBadge	3	(parts0-004, chat0-011 place tag (not built)),chat0-011,parts0-004
+TsBubble	9	chat0-022,chat0-024,chat0-031,chat0-032,chat0-033,chat0-034
+TsButton	67	alerts0-008,alerts0-009,alerts0-010,alerts0-011,alerts0-012,alerts0-026
+TsChevron	38	bars2-001,bars2-002,bars2-022,controls0-004,controls0-005,controls0-030
+TsChip	20	card0-017,card0-018,card0-024,card0-025,card0-026,card0-027
+TsChipRow	8	(chat0-038 the suggestion strip (V11 chat demo cell uses TsChipRow)),card0-054,card0-055,card0-056,card0-058,chat0-038
+TsChoice	28	cards0-007,cards0-010,cards0-011,cards0-012,cards0-013,cards0-014
+TsComet	6	card0-008,card0-043,card0-044,chat0-017,chat0-065,chat0-066
+TsCommandRows	8	item0-010,item0-017,item0-051,item0-056,item1-010,item1-017
+TsDots	2	cards0-000,cards0-042
+TsField	27	alerts0-000,alerts0-001,alerts0-002,alerts0-031,alerts0-032,bars1-000
+TsGlint	38	bars2-000,bars2-027,bars2-028,cards1-001,cards1-017,media0-008
+TsHalo	12	alerts0-016,bars1-016,bars2-017,cta0-002,cta0-004,cta0-014
+TsIcon	157	alerts0-003,alerts0-005,alerts0-007,alerts0-023,alerts0-028,alerts0-034
+TsIconButton	296	alerts0-003,alerts0-004,alerts0-005,alerts0-006,alerts0-007,alerts0-016
+TsItemBar	2	item0-036,item1-036
+TsListRow	11	cards1-004,cards1-005,cards1-011,cards1-012,controls0-011,controls0-012
+TsLiveGround	3	card0-011,card0-061,chat0-082
+TsMediaFrame	3	(item0/1 thumbs (TsMediaFrame.Thumb, static)),item0-034,item1-034
+TsNavBar	99	alerts0-013,alerts0-014,alerts0-015,alerts0-017,alerts0-018,alerts0-019
+TsNotice	8	alerts0-020,alerts0-021,alerts0-022,alerts0-023,alerts0-024,alerts0-025
+TsPanel	92	card0-000,card0-001,card0-002,card0-003,card0-004,card0-005
+TsPanelBar	10	controls0-000,controls0-050,item0-000,item0-043,item1-000,item1-043
+TsPeriodKey	20	(bars2 / media era keys (SubRowView keys wear it)),bars2-019,bars2-020,bars2-021,media0-036,media0-037
+TsPressable	34	cards1-001,cards1-017,media0-008,media0-009,media0-010,media0-019
+TsProgress	1	cards1-014
+TsReadAlong	2	(chat0-037 read-along (drawn inside the TsBubble words)),chat0-037
+TsRoughFrame	22	(the Playful hand line on every yl/yd final phone (the rect list records few frames)),alerts0-013,bars0-000,bars2-027,bars2-028,card0-051
+TsSegmented	34	cards0-001,cards0-002,cards0-003,cards0-020,cards0-021,cards0-022
+TsShowFrame	2	(parts0-019 corner marks (not built)),parts0-019
+TsSlider	5	controls0-022,controls0-023,controls0-024,controls0-025,controls0-026
+TsStatusDot	13	bars2-017,bars2-018,chat0-010,media0-008,media0-009,media0-082
+TsStatusRow	2	controls0-039,controls0-040
+TsSurface	19	bars2-000,bars2-015,bars2-016,bars2-027,bars2-028,media0-035
+TsSwitch	5	controls0-014,controls0-015,controls0-016,controls0-019,controls0-020
+TsText	106	bars2-000,bars2-019,bars2-020,bars2-021,bars2-027,bars2-028
+TsTextPanel	12	item0-028,item0-031,item0-032,item0-033,item0-063,item0-064
+TsTopBar	7	controls0-003,item0-003,item0-004,item1-003,item1-004,media0-003
+TsVolume	36	bars2-000,bars2-027,bars2-028,media0-008,media0-009,media0-010
+VisualElement	37	bars2-000,bars2-027,bars2-028,chat0-049,chat0-080,chat0-081

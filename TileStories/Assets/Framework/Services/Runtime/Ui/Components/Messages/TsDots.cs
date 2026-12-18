@@ -13,6 +13,7 @@ namespace TileStories.Services
         private int _count, _at;
         private string _shape = "steps";
         private bool _upto;
+        private readonly System.Collections.Generic.List<VisualElement> _dots = new();
         private readonly TsText _words = new("", "caption") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore };
 
         public TsDots() : this(3, 0) { }
@@ -39,7 +40,17 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Upto { get => _upto; set { _upto = value; Set(_count, _at); } }
 
-        [UxmlAttribute] public bool Pill { get => ClassListContains(Block + "--pill"); set => EnableInClassList(Block + "--pill", value); }
+        [UxmlAttribute]
+        public bool Pill
+        {
+            get => ClassListContains(Block + "--pill");
+            set
+            {
+                EnableInClassList(Block + "--pill", value);
+                TsSurface.Wear(this, "glass", "s", value);
+                TsSurface.Off(this, !value);
+            }
+        }
 
         [UxmlAttribute] public bool OnScrim { get => ClassListContains(Block + "--on-scrim"); set => EnableInClassList(Block + "--on-scrim", value); }
 
@@ -51,12 +62,15 @@ namespace TileStories.Services
         {
             _count = count < 0 ? 0 : count;
             _at = at;
-            Clear();
+            foreach (var old in _dots) old.RemoveFromHierarchy();
+            _dots.Clear();
+            _words.RemoveFromHierarchy();
             for (int i = 0; i < _count; i++)
             {
                 var dot = new VisualElement { pickingMode = PickingMode.Ignore };
                 dot.AddToClassList(Block + "__dot");
                 dot.EnableInClassList(Block + "__dot--now", Lit(i));
+                _dots.Add(dot);
                 Add(dot);
             }
             Add(_words);

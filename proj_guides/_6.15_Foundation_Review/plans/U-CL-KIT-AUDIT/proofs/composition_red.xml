@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Failed(Child)" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 12:29:34Z" end-time="2026-12-18 12:29:35Z" duration="1.424651">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4555" result="Failed" site="Child" start-time="2026-12-18 12:29:34Z" end-time="2026-12-18 12:29:35Z" duration="1.424651" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4509" result="Failed" site="Child" start-time="2026-12-18 12:29:34Z" end-time="2026-12-18 12:29:35Z" duration="1.030258" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46940" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="6201" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4509" result="Failed" site="Child" start-time="2026-12-18 12:29:34Z" end-time="2026-12-18 12:29:35Z" duration="0.989156" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="6203" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="3741" result="Failed" site="Child" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.902217" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="6204" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="3741" result="Failed" site="Child" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.782990" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="4726" name="KitCompositionTests" fullname="TileStories.Editor.Tests.KitCompositionTests" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.719474" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="4730" name="TheChoice_IconDiscIsAnIconButton_OrTheGuidesAvatar" fullname="TileStories.Editor.Tests.KitCompositionTests.TheChoice_IconDiscIsAnIconButton_OrTheGuidesAvatar" methodname="TheChoice_IconDiscIsAnIconButton_OrTheGuidesAvatar" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="17861909" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.204887" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the icon disc is a kit icon button
+  Expected: instance of <TileStories.Services.TsIconButton>
+  But was:  <UnityEngine.UIElements.VisualElement>
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheChoice_IconDiscIsAnIconButton_OrTheGuidesAvatar () [0x00026] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:57
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4734" name="TheDots_PillIsAGlassSurface" fullname="TileStories.Editor.Tests.KitCompositionTests.TheDots_PillIsAGlassSurface" methodname="TheDots_PillIsAGlassSurface" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="1291909722" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.177496" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the pill wears the glass surface
+  Expected string length 5 but was 0. Strings differ at index 0.
+  Expected: "glass"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheDots_PillIsAGlassSurface () [0x00014] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:98
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4729" name="TheItemBar_FrameIsAPanel_ThumbsAreMediaThumbs_MarkIsABadge" fullname="TileStories.Editor.Tests.KitCompositionTests.TheItemBar_FrameIsAPanel_ThumbsAreMediaThumbs_MarkIsABadge" methodname="TheItemBar_FrameIsAPanel_ThumbsAreMediaThumbs_MarkIsABadge" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="1077198111" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.021220" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the frame is a kit panel
+  Expected: instance of <TileStories.Services.TsPanel>
+  But was:  <TileStories.Services.TsNavBar>
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheItemBar_FrameIsAPanel_ThumbsAreMediaThumbs_MarkIsABadge () [0x00006] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:42
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4727" name="TheNavBar_ChosenDiscAndLitDisc_AreIconButtons" fullname="TileStories.Editor.Tests.KitCompositionTests.TheNavBar_ChosenDiscAndLitDisc_AreIconButtons" methodname="TheNavBar_ChosenDiscAndLitDisc_AreIconButtons" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="110881970" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.000708" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the chosen disc is a kit icon button
+  Expected: instance of <TileStories.Services.TsIconButton>
+  But was:  <UnityEngine.UIElements.VisualElement>
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheNavBar_ChosenDiscAndLitDisc_AreIconButtons () [0x00006] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:17
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4735" name="TheProgressTrack_IsAWell" fullname="TileStories.Editor.Tests.KitCompositionTests.TheProgressTrack_IsAWell" methodname="TheProgressTrack_IsAWell" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="927503281" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.000917" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the track is the sunk well
+  Expected string length 4 but was 0. Strings differ at index 0.
+  Expected: "well"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheProgressTrack_IsAWell () [0x00011] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:108
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4731" name="TheShowFrame_CloseIsAnIconButton" fullname="TileStories.Editor.Tests.KitCompositionTests.TheShowFrame_CloseIsAnIconButton" methodname="TheShowFrame_CloseIsAnIconButton" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="196854637" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.000849" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the close is a kit icon button
+  Expected: instance of <TileStories.Services.TsIconButton>
+  But was:  <TileStories.Services.TsPressable>
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheShowFrame_CloseIsAnIconButton () [0x00006] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:67
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4733" name="TheSubRow_PlatesAreSurfaces_AndItsKeysAreThePeriodHeadsKey" fullname="TileStories.Editor.Tests.KitCompositionTests.TheSubRow_PlatesAreSurfaces_AndItsKeysAreThePeriodHeadsKey" methodname="TheSubRow_PlatesAreSurfaces_AndItsKeysAreThePeriodHeadsKey" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="652810142" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.005729" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the row plate
+  Expected string length 3 but was 0. Strings differ at index 0.
+  Expected: "bar"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheSubRow_PlatesAreSurfaces_AndItsKeysAreThePeriodHeadsKey () [0x00006] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:84
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4728" name="TheTopBar_CapsuleAndPinnedGround_AreSurfaceKinds_NoOwnGlow" fullname="TileStories.Editor.Tests.KitCompositionTests.TheTopBar_CapsuleAndPinnedGround_AreSurfaceKinds_NoOwnGlow" methodname="TheTopBar_CapsuleAndPinnedGround_AreSurfaceKinds_NoOwnGlow" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="1361394579" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.006426" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the bar wears a kit surface
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheTopBar_CapsuleAndPinnedGround_AreSurfaceKinds_NoOwnGlow () [0x0000b] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:29
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4732" name="TheVoiceRecorder_PlatesAreSurfaces_GlowIsAHalo" fullname="TileStories.Editor.Tests.KitCompositionTests.TheVoiceRecorder_PlatesAreSurfaces_GlowIsAHalo" methodname="TheVoiceRecorder_PlatesAreSurfaces_GlowIsAHalo" classname="TileStories.Editor.Tests.KitCompositionTests" runstate="Runnable" seed="248330569" result="Failed" start-time="2026-12-18 12:29:35Z" end-time="2026-12-18 12:29:35Z" duration="0.184335" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  plate: the stack surface
+  Expected string length 5 but was 0. Strings differ at index 0.
+  Expected: "stack"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Editor.Tests.KitCompositionTests.TheVoiceRecorder_PlatesAreSurfaces_GlowIsAHalo () [0x00030] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\KitCompositionTests.cs:76
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

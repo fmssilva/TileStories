@@ -53,8 +53,8 @@ namespace TileStories.Services
             _row.Add(Paper);
             Arc = new SubRowArc();
             _row.Add(Arc);
-            TsParts.Volume(_row);
             _row.Insert(0, TsParts.Frame());
+            TsSurface.Wear(_row, "bar", "l");
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
             Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
@@ -67,7 +67,7 @@ namespace TileStories.Services
             Slide.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             _subs.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             Slide.horizontalScroller.valueChanged += _ => Measure();
-            TsParts.Volume(_periods);
+            TsSurface.Wear(_periods, "well", "m", false);
             _periods.Add(_keys);
             _dots.Add(Track());
             _periods.Add(_dots);
@@ -93,7 +93,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); ShowFaces(); } }
 
-        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); EnableInClassList(Block + "--panel", !value); ShowKinds(); } }
+        [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); EnableInClassList(Block + "--panel", !value); ShowKinds(); ShowFaces(); } }
 
         public bool Shown { get => _shown; set { _shown = value; Show(); } }
 
@@ -114,7 +114,7 @@ namespace TileStories.Services
         {
             var key = new TsPressable(Block + "__key", clicked) { name = "period-key-" + _periodKeys.Count };
             key.Add(TsParts.Frame());
-            TsParts.Volume(key);
+            TsPeriodKey.Wear(key);
             var label = new TsText(words, "key") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__key-words");
             key.Add(label);
@@ -137,7 +137,7 @@ namespace TileStories.Services
         public VisualElement AddInner(string title, Action closed = null)
         {
             var inner = Part("inner");
-            TsParts.Volume(inner);
+            TsSurface.Wear(inner, "nested", "m", false);
             inner.Add(Part("inner-rule"));
             var head = new TsText(title, "key") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true, Weight = "bold" };
             head.AddToClassList(Block + "__inner-title");
@@ -262,12 +262,14 @@ namespace TileStories.Services
         {
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
+            TsSurface.Rim(_periods, ShownWellLook == "raised");
             ShowFaces();
         }
 
         private void ShowFaces()
         {
             if (Chevron == null) return;
+            TsSurface.Off(_row, _layout != "row" || ClassListContains(Block + "--head"));
             bool scroll = _layout == "scroll";
             string face = scroll ? "seal" : "round";
             foreach (var kind in _kinds) kind.Face = face;

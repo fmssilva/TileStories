@@ -16,7 +16,7 @@ namespace TileStories.Services
         private const float CancelTargets = 2f, LockTargets = 1.5f;
 
         private readonly TsVeil _veil = new() { name = "veil", pickingMode = PickingMode.Ignore };
-        private readonly VisualElement _glow = Part("glow");
+        private readonly TsHalo _glow = new() { name = "glow" };
         private readonly VisualElement _head = Part("head");
         private readonly TsText _title = new("", "heading") { UnityBox = true, name = "title", Align = "center" };
         private readonly TsText _hint = new("", "label") { UnityBox = true, name = "hint", Align = "center" };
@@ -63,15 +63,12 @@ namespace TileStories.Services
             _pillIcon.AddToClassList(Block + "__pill-icon");
             _pillWords.AddToClassList(Block + "__pill-words");
             _pillDot.AddToClassList(Block + "__dot");
-            _plate.Add(TsParts.Frame());
-            TsParts.Volume(_plate);
-            _pill.Add(TsParts.Frame());
-            TsParts.Volume(_pill);
-            _lock.Add(TsParts.Frame());
+            TsSurface.Wear(_plate, "stack", "l");
+            TsSurface.Wear(_pill, "stack", "l");
+            TsSurface.Wear(_lock, "stack", "l");
             _lock.Add(new TsIcon("lock"));
             _lock.Add(TsChevron.Glyph(TsChevron.Up));
-            _glow.pickingMode = PickingMode.Ignore;
-            _glow.generateVisualContent += PaintGlow;
+            _glow.AddToClassList(Block + "__glow");
             _head.Add(_glow);
             _head.Add(Avatar);
             Avatar.RegisterCallback<GeometryChangedEvent>(_ => PlaceGlow());
@@ -212,49 +209,28 @@ namespace TileStories.Services
         }
 
         public static float BlurPx => KitTheme.Number("--ts-recorder-blur");
-        private static float GlowSize => KitTheme.Number("--ts-recorder-glow-size");
         private static float GlowQuiet => KitTheme.Number("--ts-recorder-glow-quiet");
         private static float GlowLoud => KitTheme.Number("--ts-recorder-glow-loud");
-        private static float GlowBand => KitTheme.Number("--ts-recorder-glow-band");
-        private const int GlowBands = 10;
         public static Func<bool> Saving { get; set; } = SavingNow;
 
         private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
 
         public static void ResetStaticState() => Saving = SavingNow;
 
-        public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.MarkDirtyRepaint(); } }
+        public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.Strength = Mathf.Lerp(GlowQuiet, GlowLoud, _glowLevel); } }
         private float _glowLevel;
-        public VisualElement Glow => _glow;
+        public TsHalo Glow => _glow;
         public bool Blurred { get; private set; }
 
         private void PlaceGlow()
         {
             var a = Avatar.layout;
             if (float.IsNaN(a.width) || a.width <= 0f) return;
-            float size = a.width * GlowSize;
             _glow.style.position = Position.Absolute;
-            _glow.style.width = _glow.style.height = size;
-            _glow.style.left = a.center.x - size * 0.5f;
-            _glow.style.top = a.center.y - size * 0.5f;
-        }
-
-        private void PaintGlow(MeshGenerationContext mgc)
-        {
-            var r = _glow.contentRect;
-            if (r.width <= 1f || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-wall-mark", out var gold)) return;
-            float strength = Mathf.Lerp(GlowQuiet, GlowLoud, _glowLevel);
-            var p = mgc.painter2D;
-            for (int i = 0; i < GlowBands; i++)
-            {
-                float t = 1f - (float)i / GlowBands;
-                var c = gold;
-                c.a = strength * GlowBand;
-                p.fillColor = c;
-                p.BeginPath();
-                p.Arc(r.center, r.width * 0.5f * t, 0f, 360f);
-                p.Fill();
-            }
+            _glow.style.width = a.width;
+            _glow.style.height = a.height;
+            _glow.style.left = a.x;
+            _glow.style.top = a.y;
         }
 
         private void BlurUnder(bool on)

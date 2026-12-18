@@ -97,6 +97,7 @@ namespace TileStories.Services
         }
 
         public TsIcon Glyph => _icon;
+        public VisualElement DiscFace => _disc;
         public TsAnimatedIcon Animated => _icon as TsAnimatedIcon;
 
         public void Animate(string glyph)
@@ -113,6 +114,8 @@ namespace TileStories.Services
         private string _status = "";
 
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
+        public bool Fixed { get => ClassListContains(Block + "--fixed"); set => EnableInClassList(Block + "--fixed", value); }
+        public bool Hosted { get => ClassListContains(Block + "--hosted"); set => EnableInClassList(Block + "--hosted", value); }
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
         private string _haloShape = TsHalo.Disc;
         protected override void ShowState()

@@ -312,6 +312,9 @@ namespace TileStories.Services
             bool form = _form == Row || _form == Pinned;
             bool words = _titleShown && TitleIn && (form || !_overMedia), row = _overMedia && words && form;
             EnableInClassList(CapsuleClass, row);
+            bool pinned = _form == Pinned && !row;
+            TsSurface.Wear(this, pinned ? "sheet" : "bar", "l", row);
+            TsSurface.Off(this, !row && !pinned);
             Title.Role = row ? "open" : "heading";
             Title.Align = "";
             Title.Weight = _themeMedium ? "regular" : row ? "bold" : "role";

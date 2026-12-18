@@ -70,6 +70,7 @@ namespace TileStories.Services
         public VisualElement Face { get; }
         public VisualElement Disc => _disc;
         public VisualElement Badge => _badge;
+        public bool BadgeShown { get => !ClassListContains(Block + "--no-badge"); set => EnableInClassList(Block + "--no-badge", !value); }
         public TsIcon BadgeIcon => _icon;
         public TsIcon Star => _star;
         public TsHalo Halo => _halo;

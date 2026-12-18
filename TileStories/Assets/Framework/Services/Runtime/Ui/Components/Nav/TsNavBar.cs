@@ -124,24 +124,16 @@ namespace TileStories.Services
             Blur = new TsHalo { Soft = true, name = "chosen-blur" };
             DiscBlur.Add(Blur);
             Add(DiscBlur);
-            Disc = Part("disc", PickingMode.Position);
-            DiscFrame = TsParts.Frame();
-            Disc.Add(DiscFrame);
-            Disc.AddManipulator(new Clickable(() => Tapped?.Invoke(ChosenIndex)));
-            DiscIcon = new TsIcon();
-            DiscIcon.AddToClassList(Block + "__disc-icon");
-            Disc.Add(DiscIcon);
+            Disc = KitDisc("disc", "solid", () => Tapped?.Invoke(ChosenIndex));
+            DiscFrame = Disc.DiscFace.Q<TsRoughFrame>();
+            DiscIcon = Disc.Glyph;
             Add(Disc);
-            Hi = Part("hi", PickingMode.Position);
-            Hi.AddManipulator(new Clickable(() => Tapped?.Invoke(HighlightIndex)));
-            HiFace = Part("hi-face", PickingMode.Ignore);
-            HiFace.Add(TsParts.Frame());
-            HiFace.Add(new TsVolume { name = "volume" });
-            HiIcon = new TsIcon();
-            HiIcon.AddToClassList(Block + "__disc-icon");
-            HiFace.Add(HiIcon);
-            Hi.Add(HiFace);
+            Hi = KitDisc("hi", "glass", () => Tapped?.Invoke(HighlightIndex));
+            HiFace = Hi.DiscFace;
+            HiFace.AddToClassList(Block + "__hi-face");
+            HiIcon = Hi.Glyph;
             Add(Hi);
+            Hi.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Paint; ThemeController.ModeChanged += Paint; });
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Paint; ThemeController.ModeChanged += Paint; Refresh(); if (_sliding) RunSlide(); });
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Paint);
             RegisterCallback<CustomStyleResolvedEvent>(_ => Refresh());
@@ -157,12 +149,12 @@ namespace TileStories.Services
         public VisualElement Row { get; }
         public VisualElement Pill { get; }
         public VisualElement Underline { get; }
-        public VisualElement Disc { get; }
+        public TsIconButton Disc { get; }
         public TsRoughFrame DiscFrame { get; }
         public VisualElement DiscBlur { get; }
         public TsHalo Blur { get; }
         public VisualElement DiscIcon { get; }
-        public VisualElement Hi { get; }
+        public TsIconButton Hi { get; }
         public VisualElement HiFace { get; }
         public VisualElement HiIcon { get; }
         public int HighlightIndex { get; private set; } = -1;
@@ -366,7 +358,8 @@ namespace TileStories.Services
             Blur.SoftColour = chosenColour;
             Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
             KitPaint.Ink(DiscIcon, discInk);
-            ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
+            Hi.Cta = HighlightIndex >= 0;
+            Hi.Strong = HighlightChosen;
             Color gold = Colour("--ts-navbar-cta-ink");
             if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
             var hiLook = HighlightIndex >= 0 && HighlightIndex < _looks.Count ? _looks[HighlightIndex] : default;
@@ -590,6 +583,14 @@ namespace TileStories.Services
             for (var e = (VisualElement)this; e != null; e = e.parent)
                 if (e.customStyle.TryGetValue(token, out float value)) return value;
             return 0f;
+        }
+
+        private TsIconButton KitDisc(string part, string kind, Action tapped)
+        {
+            var disc = new TsIconButton("", kind, "m", tapped) { name = "nav-bar-" + part, Fixed = true, Hosted = part == "disc" };
+            disc.AddToClassList(Block + "__" + part);
+            disc.Glyph.AddToClassList(Block + "__disc-icon");
+            return disc;
         }
 
         private VisualElement Part(string part, PickingMode picking)

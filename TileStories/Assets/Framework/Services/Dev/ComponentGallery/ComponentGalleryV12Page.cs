@@ -170,7 +170,7 @@ namespace TileStories.DevTools
             phone.Add(At(new TsSegmented(new[] { "S", "M", "L", "XL" }, 1, "auto") { name = "v12-seg-size" }, 16f, 420f, 358f, float.NaN));
             phone.Add(At(new TsText("Shall I guide you?", "eyebrow"), 20f, 480f, float.NaN, float.NaN));
             var guide = new TsChoice("list") { name = "v12-choice-guide" };
-            guide.AddOption("Guide me", "A tour of the wall, about 1 min", "spark");
+            guide.AddOption("Guide me", "A tour of the wall, about 1 min", "spark", Picture("mascot/thumbs/azu"));
             guide.AddOption("On my own", "The wall is yours. Tap ✦ for help anytime.", "pin");
             guide.Select(0);
             Place(guide, 16f, 502f, 358f, float.NaN);

@@ -102,8 +102,8 @@
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-glass-panel);
 }
+.ts-style-balloons .ts-dots--pill > .ts-frame { --hand: "pill"; }
 
 .ts-status-dot {
     flex-shrink: 0;
@@ -223,7 +223,6 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-progress-track);
 }
 .ts-progress__fill {
     position: absolute;

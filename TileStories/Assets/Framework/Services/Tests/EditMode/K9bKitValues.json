@@ -493,12 +493,6 @@
  },
  {
   "type": "TileStories.Services.TsVoiceRecorder",
-  "member": "GlowSize",
-  "value": "3.4",
-  "token": "--ts-recorder-glow-size"
- },
- {
-  "type": "TileStories.Services.TsVoiceRecorder",
   "member": "GlowQuiet",
   "value": "0.6",
   "token": "--ts-recorder-glow-quiet"
@@ -508,12 +502,6 @@
   "member": "GlowLoud",
   "value": "1",
   "token": "--ts-recorder-glow-loud"
- },
- {
-  "type": "TileStories.Services.TsVoiceRecorder",
-  "member": "GlowBand",
-  "value": "0.09",
-  "token": "--ts-recorder-glow-band"
  },
  {
   "type": "TileStories.Services.TsAvatarButton",

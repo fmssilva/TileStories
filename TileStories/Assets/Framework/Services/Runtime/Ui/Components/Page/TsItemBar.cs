@@ -1,4 +1,4 @@
-// The Item bar: the Guide, the list's thumbs, the open one ringed, "n of N".
+// The Item bar: a bar panel holding the Guide, the list's thumbs (media thumbs, a badge mark), the open one ringed, "n of N".
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,12 +40,12 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            Bar = new TsNavBar { name = "frame" };
-            UseLook(new TsNavBar.Look { Fill = TsNavBar.FillGlass });
+            Bar = new TsPanel("bar") { name = "frame", pickingMode = PickingMode.Ignore };
+            Bar.AddToClassList(Block + "__frame");
             Add(Bar);
             Content = new VisualElement { name = "content", pickingMode = PickingMode.Position };
             Content.AddToClassList(Block + "__content");
-            Bar.Row.Add(Content);
+            Bar.Add(Content);
             Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = "guide", State = AvatarState.Cta };
             Guide.AddToClassList(Block + "__guide");
             Content.Add(Guide);
@@ -70,7 +70,7 @@ namespace TileStories.Services
         public event Action<int> Stepped;
         public event Action<int> Chosen;
 
-        public TsNavBar Bar { get; }
+        public TsPanel Bar { get; }
         public VisualElement Content { get; }
         public TsAvatarButton Guide { get; }
         public VisualElement Strip { get; }
@@ -78,13 +78,6 @@ namespace TileStories.Services
         public int Current => _current;
         public int Total => _thumbs.Count;
         public ItemBarRule.Bar Shown { get; private set; }
-
-        public void UseLook(TsNavBar.Look look)
-        {
-            var frame = look ?? new TsNavBar.Look();
-            frame.Indicator = TsNavBar.IndicatorNone;
-            Bar.Show(frame, null);
-        }
 
         public void Show(IReadOnlyList<Thumb> thumbs, int current)
         {
@@ -129,6 +122,7 @@ namespace TileStories.Services
             thumb.EnableInClassList(Block + "__thumb--current", index == _current);
             var pic = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
             pic.AddToClassList(Block + "__picture");
+            TsMediaFrame.Thumb(pic);
             if (_thumbs[index].Picture != null) pic.style.backgroundImage = _thumbs[index].Picture;
             thumb.Add(pic);
             if (_thumbs[index].Icon != "")
@@ -140,7 +134,7 @@ namespace TileStories.Services
             }
             else if (_thumbs[index].Mark != "")
             {
-                var mark = new TsText(_thumbs[index].Mark, "small") { UnityBox = true, name = "mark", pickingMode = PickingMode.Ignore, Weight = "bold" };
+                var mark = new TsBadge(_thumbs[index].Mark, "tag") { name = "mark", pickingMode = PickingMode.Ignore };
                 mark.AddToClassList(Block + "__mark");
                 thumb.Add(mark);
             }

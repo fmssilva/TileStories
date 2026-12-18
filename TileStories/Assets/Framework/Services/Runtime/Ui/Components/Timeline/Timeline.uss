@@ -227,10 +227,7 @@
     height: var(--ts-period-key-height);
     margin: 0 var(--ts-space-2) 0 var(--ts-period-key-shift);
     padding: 0 var(--ts-period-key-pad);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-period-key-edge);
     border-radius: var(--ts-pill-radius);
-    background-color: var(--ts-period-key-face);
 }
 
 .ts-period__date {
@@ -259,7 +256,11 @@
     background-color: var(--ts-period-lit-face);
 }
 
-.ts-style-balloons .ts-period,
-.ts-style-balloons .ts-period__key {
+.ts-style-balloons .ts-period {
     border-color: var(--ts-clear);
 }
+
+.ts-period-key { border-width: var(--ts-line-width); border-color: var(--ts-period-key-edge); background-color: var(--ts-period-key-face); }
+.ts-style-glass .ts-period-key > .ts-volume, .ts-style-balloons .ts-period-key > .ts-volume { display: flex; --vol: "control"; }
+.ts-style-balloons .ts-period-key { border-width: 0; background-color: var(--ts-clear); }
+.ts-style-balloons .ts-period-key > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-period-key-face); --hand-ink: var(--ts-period-key-edge); --hand-lip: "0"; --hand-shine: "none"; }

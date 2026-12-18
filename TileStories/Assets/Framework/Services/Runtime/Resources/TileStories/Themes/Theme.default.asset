@@ -5835,17 +5835,17 @@ MonoBehaviour:
         state: 3
         note: 'DC-174: the show frame''s soft close, dark glass 42 %'
       - name: --ts-read-head
-        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.58}
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.735}
         role: 
         state: 3
-        note: 'DC-175: the read-along head, the wall''s gold; 58 % blended linear
-          reads as the mockup''s 46 %'
+        note: 'DC-175, AT-261: the read-along head, the wall''s gold; 73.5 % blended
+          linear reads as the V11/V12 mockup''s 58 % on the Guide bubble'
       - name: --ts-read-tail
-        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.44}
+        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.6}
         role: 
         state: 3
-        note: 'DC-175: the read-along tail at its strongest; 44 % blended linear
-          reads as the mockup''s 34 %'
+        note: 'DC-175, AT-261: the read-along tail at its strongest; 60 % blended
+          linear reads as the V11/V12 mockup''s 44 % on the Guide bubble'
       - name: --ts-role-saved
         value: {r: 1, g: 1, b: 1, a: 0.94}
         role: 

@@ -12,7 +12,7 @@ namespace TileStories.Services
         public const string GoldToken = "--ts-wall-mark", UnderToken = "--ts-frame-under", ScanToken = "--ts-on-scrim", ScanRoundToken = "--ts-radius-m";
         public const string ShowLook = "show", ScanLook = "scan";
 
-        private readonly TsPressable _close = new(Block + "__close") { name = CloseName };
+        private readonly TsIconButton _close = new("close", "glass", "s") { name = CloseName, OverMedia = true };
         private Rect _rect;
         private Vector2[] _quad;
         private bool _has;
@@ -26,13 +26,12 @@ namespace TileStories.Services
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Paint;
-            var disc = new VisualElement { pickingMode = PickingMode.Ignore };
+            _close.AddToClassList(Block + "__close");
+            var disc = _close.DiscFace;
             disc.AddToClassList(Block + "__close-disc");
             disc.style.width = disc.style.height = ShowFrameRule.CloseDrawn;
             disc.style.borderTopLeftRadius = disc.style.borderTopRightRadius = disc.style.borderBottomLeftRadius = disc.style.borderBottomRightRadius = ShowFrameRule.CloseDrawn * 0.5f;
             CloseDisc = disc;
-            disc.Add(new TsIcon("close"));
-            _close.Add(disc);
             _close.clicked += () => Closed?.Invoke();
             _close.style.display = DisplayStyle.None;
             Add(_close);

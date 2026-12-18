@@ -1527,10 +1527,12 @@
     --ts-frame-under: rgba(20, 17, 13, 0.6);
     /* DC-174: the show frame's soft close, dark glass 42 % */
     --ts-frame-close: rgba(20, 17, 13, 0.42);
-    /* DC-175: the read-along head, the wall's gold; 58 % blended linear reads as the mockup's 46 % */
-    --ts-read-head: rgba(242, 181, 68, 0.58);
-    /* DC-175: the read-along tail at its strongest; 44 % blended linear reads as the mockup's 34 % */
-    --ts-read-tail: rgba(242, 181, 68, 0.44);
+    /* DC-175, AT-261: the read-along head, the wall's gold; 73.5 % blended linear reads as the V11/V12 mockup's 58 % on the
+       Guide bubble */
+    --ts-read-head: rgba(242, 181, 68, 0.735);
+    /* DC-175, AT-261: the read-along tail at its strongest; 60 % blended linear reads as the V11/V12 mockup's 44 % on the
+       Guide bubble */
+    --ts-read-tail: rgba(242, 181, 68, 0.6);
     /* OT-131 (Unity ahead): Saved, a saved place's red (the heart's ink on the glass; Playful the paper itself), ink >= 4.5:1
        on its face */
     --ts-role-saved: rgba(255, 255, 255, 0.94);

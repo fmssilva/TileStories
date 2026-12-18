@@ -1,0 +1,11 @@
+mock_map rows: 888 | on-screen types: 44 | verdicts: sem maquete 39, ≠ corrigir 34, ✓ igual 18, 🔴 decisão: 11, não construído 1
+sections: 103 | code elements: 1684 | mock elements: 214
+code elements without a section: 0
+mock elements without a section: 0
+sections lacking 2 images: 0
+sections lacking a verdict: 0
+mock_map rows without kit type or owner: 0
+map types without a section: 0
+on-screen types labelled «sem maquete»: 0
+✓ igual without a comparison: 0
+🔴 sections lacking options or a recommendation: 0

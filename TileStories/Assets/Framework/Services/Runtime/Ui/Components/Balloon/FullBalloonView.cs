@@ -163,7 +163,10 @@ namespace TileStories.Services
             var spec = Face.Q<TsRoughFrame>("frame")?.Spec;
             Color face = spec != null && spec.Face.a > 0.05f ? spec.Face : default;
             if (face.a <= 0.05f && theme != null) theme.TryColour("--ts-mat-balloon", out face);
-            string role = TapeRole ?? (Balloon as TsIconButton)?.Role ?? "";
+            Color sheet = default;
+            bool paper = ThemeController.IsPlayful(this) && theme != null && theme.TryColour(PaperToken, out sheet);
+            if (paper) face = sheet;
+            string role = paper ? "" : TapeRole ?? (Balloon as TsIconButton)?.Role ?? "";
             Color ink = _halo;
             if (theme != null && !(role != "" && theme.TryColour("--ts-role-" + role + "-ink", out ink))) theme.TryColour("--ts-ink", out ink);
             face.a = 1f;
@@ -174,6 +177,8 @@ namespace TileStories.Services
             foreach (string r in InkRoles) _words.EnableInClassList(Block + "__words--role-" + r, r == wears);
             _words.EnableInClassList(Block + "__words--ink", wears == "");
         }
+
+        public const string PaperToken = "--ts-sheet-open";
 
         private static readonly string[] InkRoles = { "story", "guide", "save", "media", "play", "saved", "destructive" };
 

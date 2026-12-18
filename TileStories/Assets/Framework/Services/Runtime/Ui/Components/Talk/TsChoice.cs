@@ -1,6 +1,7 @@
 // The Choice: a list or grid of options, the picked one marked.
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -27,18 +28,28 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(Layouts, value) >= 0 ? value : "list"; TsParts.Modifier(this, Block, Layouts, _layout); } }
 
-        public Button AddOption(string words, string line = "", string icon = "")
+        public Button AddOption(string words, string line = "", string icon = "") => AddOption(words, line, icon, null);
+
+        public Button AddOption(string words, string line, string icon, Texture2D face)
         {
             int index = _options.Count;
             var opt = new TsPressable(Block + "__opt", () => Select(index, true));
             TsParts.AddFrameAndRing(opt);
             TsSurface.Wear(opt, "nested", "m");
-            if (icon != "")
+            if (icon != "" || face != null)
             {
-                var disc = new VisualElement { pickingMode = PickingMode.Ignore };
+                VisualElement disc;
+                if (face != null)
+                {
+                    var avatar = new TsAvatarButton(AvatarBadgeRule.S) { BadgeShown = false };
+                    avatar.Face.style.backgroundImage = face;
+                    disc = avatar;
+                }
+                else disc = new TsIconButton(icon, "glass", "m");
+                disc.name = "icon";
                 disc.AddToClassList(Block + "__icon");
-                disc.Add(new TsVolume { name = "volume" });
-                disc.Add(new TsIcon(icon));
+                disc.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
+                disc.focusable = false;
                 opt.Add(disc);
             }
             var text = new VisualElement { pickingMode = PickingMode.Ignore };

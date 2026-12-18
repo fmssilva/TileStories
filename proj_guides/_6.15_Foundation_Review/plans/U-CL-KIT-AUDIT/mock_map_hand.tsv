@@ -1,0 +1,79 @@
+row	kit_type	owner	status	note
+ontap0-028	FullBalloonView	FullBalloonView	not built	the big balloon's inner glow (AT-250 open balloon); the OnTap world draws pin balloons, not the open balloon
+ontap0-034	TsText	FullBalloonView	not built	the open balloon's eyebrow/title (AT-250); not built by the OnTap world
+ontap0-036	TsText	FullBalloonView	not built	the open balloon's eyebrow/title (AT-250); not built by the OnTap world
+ontap0-037	TsText	FullBalloonView	not built	the open balloon's eyebrow/title (AT-250); not built by the OnTap world
+ontap0-035	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-038	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-039	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-042	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-045	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-048	TsIconButton	FullBalloonView	not built	the open balloon's category discs (AT-250); not built
+ontap0-040	FullBalloonView	FullBalloonView	not built	the ribbon (tape) of a small balloon in the open-balloon cluster; Unity tapes are drawn only on the pin balloons
+ontap0-049	FullBalloonView	FullBalloonView	not built	the ribbon (tape) of a small balloon in the open-balloon cluster; Unity tapes are drawn only on the pin balloons
+ontap0-041	FullBalloonView	FullBalloonView	not built	the small balloons' strings (hand line) to the open balloon; not built
+ontap0-047	FullBalloonView	FullBalloonView	not built	the small balloons' strings (hand line) to the open balloon; not built
+ontap0-050	FullBalloonView	FullBalloonView	not built	the small balloons' strings (hand line) to the open balloon; not built
+media0-032	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+media0-033	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+media0-034	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+media1-032	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+media1-033	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+media1-034	TsIconButton	SubRowView	not built	the sub-row's 6th kind disc «Photos», cut at the right edge in the mock; the demo row holds 5 kinds
+parts0-001	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-005	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-012	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-018	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-020	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-021	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-030	(sheet number)	(sheet number)	annotation	the mock sheet's legend number, not an app part
+parts0-002	TsIconButton	FullBalloonView	not built	part 1: the open balloon's disc; DemoV12Parts builds only a pin balloon
+parts0-003	TsIconButton	FullBalloonView	not built	part 1: the open balloon's disc; DemoV12Parts builds only a pin balloon
+parts0-004	TsBadge	TsBadge	not built	part 2: the place tag «The Domed church» with its arrow (glass tag); not built on DemoV12Parts
+parts0-006	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-007	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-008	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-009	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-010	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-011	TsIconButton	TsIconButton	not built	part 3: the three media discs; not built on DemoV12Parts
+parts0-013	TsPanel	TsTextPanel	not built	part 3/4: the nested About plate; not built on DemoV12Parts
+parts0-014	TsTextPanel	TsTextPanel	not built	part 4: the story panel; not built on DemoV12Parts
+parts0-015	TsButton	TsTextPanel	not built	part 4: «Read the whole story»; not built on DemoV12Parts
+parts0-016	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-017	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-026	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-027	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-028	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-029	TsIconButton	TsIconButton	not built	a disc of the parts sheet; not built on DemoV12Parts
+parts0-019	TsShowFrame	TsShowFrame	not built	part 5/6: the picture's dashed path / corner marks; not built on DemoV12Parts
+parts0-022	GuidePanelView	GuidePanelView	not built	part 7: the «Showing you» mini guide panel; not built on DemoV12Parts
+parts0-023	TsAvatarButton	GuidePanelView	not built	part 7: the Guide's CTA disc; not built on DemoV12Parts
+parts0-024	TsText	GuidePanelView	not built	part 7: the mini panel's eyebrow/line; not built on DemoV12Parts
+parts0-025	TsText	GuidePanelView	not built	part 7: the mini panel's eyebrow/line; not built on DemoV12Parts
+chat0-011	TsBadge	TsBadge	not built	the glass place tag «The Domed church» over the wall; the V11 chat page builds no tag
+chat0-012	TsBadge	TsBadge	not built	the glass place tag «The Domed church» over the wall; the V11 chat page builds no tag
+card0-008	TsComet	TsComet		the comet's glow (live light round the Guide panel)
+chat0-017	TsComet	TsComet		the comet's glow (live light round the Guide panel)
+bars2-000		SubRowView		
+bars2-015		SubRowView		
+bars2-016		SubRowView		
+media0-020		SubRowView		
+media0-021		SubRowView		
+media0-023		SubRowView		
+media0-024		SubRowView		
+media1-020		SubRowView		
+media1-021		SubRowView		
+media1-023		SubRowView		
+media1-024		SubRowView		
+card0-011		GuidePanelView		
+card0-013		GuidePanelView		
+card0-014		GuidePanelView		
+card0-015		GuidePanelView		
+card0-016		GuidePanelView		
+card0-017		GuidePanelView		
+card0-018		GuidePanelView		
+chat0-023		GuidePanelView		
+chat0-029		GuidePanelView		
+chat0-030		GuidePanelView		
+chat0-038		GuidePanelView		
+chat0-039		GuidePanelView		
