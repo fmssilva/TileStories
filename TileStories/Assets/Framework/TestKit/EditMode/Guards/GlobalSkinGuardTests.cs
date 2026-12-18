@@ -165,6 +165,97 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(stale, "fixed: take these lines off the allow-list:\n" + string.Join("\n", stale));
         }
 
+        // U-CL PROPAGATE (AT-260, Q2): a domain sheet holds layout only; every look property (colour, face, edge, radius, opacity, type,
+        // volume, hand line, a colour-valued custom property) is a kit part's or a global token's, even when its value is a var(--ts-*).
+        // Per-file ratchet: it only goes down; what stays is named by design (DomainLookLines).
+        private static readonly Regex LookProp = new(@"^(color|background-color|background-image|-unity-background-image-tint-color|border(-(top|right|bottom|left))?(-(left|right))?-(color|width|radius)|opacity|font-size|-unity-font|-unity-font-definition|-unity-font-style|letter-spacing|-unity-text-outline(-color|-width)?|text-shadow|--vol|--hand-[a-z0-9-]+)$");
+        private static readonly Regex ColourValue = new(@"#[0-9a-fA-F]{3,8}\b|rgba?\(");
+
+        public static int LookLines(string text)
+        {
+            int n = 0;
+            foreach (string rule in Comment.Replace(text, "").Split('}'))
+            {
+                int open = rule.IndexOf('{');
+                if (open < 0) continue;
+                foreach (string d in rule.Substring(open + 1).Split(';'))
+                {
+                    int colon = d.IndexOf(':');
+                    if (colon < 0) continue;
+                    string prop = d.Substring(0, colon).Trim(), value = d.Substring(colon + 1).Trim();
+                    if (LookProp.IsMatch(prop) || (prop.StartsWith("--") && ColourValue.IsMatch(value))) n++;
+                }
+            }
+            return n;
+        }
+
+        // A client page's sheet: a domain sheet, or a page of the Services UI outside the kit (Path, Packs); never the Editor or dev tools.
+        public static bool ClientSheet(string p) =>
+            (DomainSheet(p) || (p.Contains("/Services/Runtime/Ui/") && !p.Contains("/Components/") && !p.Contains("/Theme/")))
+            && !p.Contains("/Editor/") && !p.Contains("/DevTools/") && !p.Contains("/Dev/");
+
+        private static readonly Dictionary<string, (int count, string why)> DomainLookLines = new()
+        {
+            ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss"] = (11, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (23, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (34, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss"] = (59, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/AppShell/Runtime/Router/AppScreens.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/About/About.uss"] = (119, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss"] = (24, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Community/Community.uss"] = (6, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss"] = (21, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Media/Media.uss"] = (180, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss"] = (16, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Play/Play.uss"] = (90, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss"] = (66, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss"] = (50, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (105, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (131, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (33, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (85, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (21, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Media/Runtime/Page/MediaGallery.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (23, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (5, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (24, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (19, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss"] = (8, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (37, "U-CL PROPAGATE: swapped for kit parts"),
+        };
+
+        [Test, Category("Core")]
+        public void NoDomainSheet_CarriesALookProperty_BeyondItsAllowance()
+        {
+            var counts = new Dictionary<string, int>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if (!ClientSheet(p)) continue;
+                    int n = LookLines(File.ReadAllText(p));
+                    if (n > 0) counts[p] = n;
+                }
+            Assert.IsTrue(counts.Count > 0 || DomainLookLines.Count == 0, "precondition: the domain sheets were read");
+            var over = counts.Where(c => c.Value > (DomainLookLines.TryGetValue(c.Key, out var a) ? a.count : 0)).Select(c => "[\"" + c.Key + "\"] = (" + c.Value + ", \"\"),").ToList();
+            var lower = DomainLookLines.Where(a => (counts.TryGetValue(a.Key, out int n) ? n : 0) < a.Value.count)
+                .Select(a => a.Key + ": " + a.Value.count + " -> " + (counts.TryGetValue(a.Key, out int n) ? n : 0)).ToList();
+            Assert.IsEmpty(over, "a domain sheet carries look properties (wear the kit part / a global token instead):\n" + string.Join("\n", over));
+            Assert.IsEmpty(lower, "fewer look lines than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        [Test]
+        public void LookLines_CountsATokenColourAndAPlantedLiteral_NotLayout()
+        {
+            Assert.AreEqual(0, LookLines(".x { margin-top: 4px; flex-grow: 1; width: 20px; --ts-gap: 8px; }"), "layout and size tokens stay green");
+            Assert.AreEqual(3, LookLines(".x { color: var(--ts-ink); background-color: #FF0000; --x-face: rgba(0,0,0,.2); }"), "a token colour, a planted literal and a colour token count");
+        }
+
         [Test, Category("Core")]
         public void NoDomainSheet_SwitchesOnTheLook_BeyondItsAllowance()
         {

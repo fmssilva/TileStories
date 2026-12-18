@@ -1,7 +1,4 @@
-/* The Mini: the card's small sheet and the guide's controls (TsMini). Tokens only, so every look wears it.
-   The Mini (the Lab's mini-player.css): a glass panel at the foot in the action bar's place; row 1 X, photo and name, the face's controls;
-   row 2 the caption while the guide speaks; the picture box of the step above it. */
-
+/* The Mini: the card's small sheet and the guide's controls (TsMini). */
 .ts-mini {
     align-self: stretch;
     flex-direction: column;
@@ -35,9 +32,7 @@
 .ts-mini__sub { color: var(--ts-ink-2); padding: 0; margin: 0; }
 .ts-mini__controls { flex-direction: row; flex-shrink: 0; align-items: center; }
 .ts-mini__end { flex-shrink: 0; margin: 0; }
-/* row 1's foot: a face's line under the row (a Media item's time bar, its chapter marks) */
 .ts-mini__foot { padding: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); }
-/* the cover's kind mark (a Media item: headphones for an audio, play for a video) on the picture's corner */
 .ts-mini__pic { justify-content: flex-end; align-items: flex-start; }
 .ts-mini__mark { width: var(--ts-icon-size); height: var(--ts-icon-size); margin: var(--ts-space-1); border-radius: var(--ts-radius-round); background-color: var(--ts-glass-panel); color: var(--ts-ink); }
 .ts-mini__caption {
@@ -60,8 +55,6 @@
 .ts-mini__pop-eyebrow { color: var(--ts-ink-2); padding: 0; margin: 0; }
 .ts-mini__pop-title { color: var(--ts-ink); padding: 0; margin: 0; }
 
-/* Mini only (the camera clear, WP-110): the guide's media as a small panel above the Mini at the right (about 56 % of its width, --ts-space-2
-   above), the picture first and its title under it; the Azu stays clear at the left. The card's flow sets the class (MainScreenHost) */
 .ts-mini--pop-media .ts-mini__pop {
     left: auto;
     right: 0;
@@ -84,5 +77,4 @@
 }
 .ts-mini--pop-media .ts-mini__pop-title { white-space: normal; }
 
-/* The transport row (TsTransport, AT-173): its keys spread across one line (the guide's options sheet) */
 .ts-transport { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--ts-space-2); }

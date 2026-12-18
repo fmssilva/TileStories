@@ -1,5 +1,4 @@
-// The glass glints child (AT-236/238): GlintRule's lines, streaks, stars and shine strokes for its host's volume kind, in front of
-// Playful's hand line and behind the content; every value is a --ts-glint-* token of the look (0 or clear = off). TsVolume adds it.
+// The glass glints child (AT-236/238): GlintRule's lines, streaks, stars and shine strokes for its host's volume kind, in front of // Playful's hand line and behind the content; every value is a --ts-glint-* token of the look (0 or clear = off).
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -78,8 +77,6 @@ namespace TileStories.Services
             var host = parent;
             if (host == null) return new GlintShape();
             var shape = GlintRule.Place(Form(), host.layout.width, host.layout.height, host.resolvedStyle.borderTopLeftRadius, _spec);
-            // - the corner arc on plates, panels, bars and plain discs only, never on a nested part (chips, the ask bar) where it meets the
-            //   first letter (V11 mock: !nested, G-A 8)
             foreach (var child in host.hierarchy.Children())
                 if (child is TsVolume v && v.Kind == "nested") shape.Strokes.Clear();
             return shape;
@@ -99,7 +96,6 @@ namespace TileStories.Services
             foreach (var stroke in shape.Strokes) Stroke(mgc, stroke, origin);
         }
 
-        // The lit line: faded in and out along its length; 1 pt = crisp, wider = a soft band round the line's middle (0 at its edges)
         private void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o)
         {
             float[] at = { 0f, 0.3f, 0.7f, 1f };

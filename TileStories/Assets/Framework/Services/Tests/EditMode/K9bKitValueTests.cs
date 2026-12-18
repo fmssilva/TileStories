@@ -22,7 +22,7 @@ namespace TileStories.Editor.Tests
         public void EveryMovedMember_GivesItsHeadLiteral_ByteForByte()
         {
             var rows = Regex.Matches(File.ReadAllText(Frozen), @"""type"": ""([^""]+)"",\s*""member"": ""([^""]+)"",\s*""value"": ""([^""]+)""");
-            Assert.Greater(rows.Count, 140, "precondition: the frozen members were read");
+            Assert.Greater(rows.Count, 130, "precondition: the frozen members were read (AT-261: the deleted parts' members dropped)");
             var bad = new List<string>();
             foreach (Match row in rows)
             {

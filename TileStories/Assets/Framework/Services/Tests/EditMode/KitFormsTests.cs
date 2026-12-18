@@ -86,9 +86,6 @@ namespace TileStories.Editor.Tests
         {
             Assert.AreSame(ButtonStateRule.Roles, TsButton.Roles, "the button's roles are the rule's");
             CollectionAssert.AreEquivalent(ButtonStateRule.Roles, ButtonStateRule.RoleHueToken.Keys, "a hue per role, no other");
-            CollectionAssert.IsSubsetOf(TsPointer.KindRoles, ButtonStateRule.Roles, "the pointer's kinds are roles");
-            var p = new TsPointer("Here") { Kind = 2 };
-            Assert.IsTrue(p.ClassListContains("ts-pointer--role-" + ButtonStateRule.Guide), "kind 2 wears the guide's tint");
         }
 
         [Test]
@@ -134,6 +131,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheCommandRows_Row1_IsBuiltFromTheKitsWellSurface()
+        {
+            var rows = new TsCommandRows();
+            Assert.AreEqual("well", TsSurface.KindOf(rows.ItemFloor), "row 1 = the kit's well surface (AT-261: a bigger part built from the base parts, mock .well.deep)");
+            Assert.AreEqual(1, rows.ItemFloor.Children().OfType<TsVolume>().Count(), "the surface's one relief");
+            Assert.AreEqual("", TsSurface.KindOf(rows.AllFloor), "row 2's discs sit on the panel's glass, no surface of their own");
+        }
+
+        [Test]
         public void TheMediaGrid_RowsColumnsAndHoles_TheNextTileSpaced_AndThePeriodHeadsKeyLitAsTheCta()
         {
             var grid = new TsMediaGrid { Dense = true };
@@ -157,9 +163,9 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(c.ClassListContains(TsMediaGrid.NextClass), "a released tile comes back clean");
 
             var head = new TsPeriodHead("1755", "The earthquake", "\u00b7 4");
-            Assert.AreEqual(new VisualElement[] { head.Key, head.Name, head.Count, head.Rule }, head.Children().ToArray(), "the date key, the name, the count, the rule");
+            Assert.AreEqual(new VisualElement[] { head.Key, head.Name, head.Count }, head.Children().ToArray(), "the date key, the name, the count");
             Assert.AreSame(head.Key, head.Date.parent);
-            Assert.IsTrue(new VisualElement[] { head.Key, head.Date, head.Name, head.Count, head.Rule }.All(p => p.pickingMode == PickingMode.Ignore), "the head takes the tap");
+            Assert.IsTrue(new VisualElement[] { head.Key, head.Date, head.Name, head.Count }.All(p => p.pickingMode == PickingMode.Ignore), "the head takes the tap");
             Assert.IsFalse(head.ClassListContains(TsPeriodHead.Block + "--cta"));
             head.Cta = true;
             Assert.IsTrue(head.ClassListContains(TsPeriodHead.Block + "--cta"), "lit: the CTA (AT-217)");

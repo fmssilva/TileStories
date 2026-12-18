@@ -1,6 +1,4 @@
-// The Timeline (MD-06, 21, 600; AT-209): one element, three looks: Media's lanes (md-11), the gallery grid by periods (U-CL C7), the
-// Stories block's dated events. Use(scroll) hands the client's one ScrollView: a visitor's scroll that brings another lane or period to
-// the line raises NowPicked; ScrollToLane glides there (Reduce Motion jumps) and never raises it.
+// The Timeline (MD-06, 21, 600; AT-209): one element, three looks: Media's lanes (md-11), the gallery grid by periods (U-CL C7), the // Stories block's dated events.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

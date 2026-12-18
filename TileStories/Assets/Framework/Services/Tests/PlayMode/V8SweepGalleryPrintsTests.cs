@@ -1,5 +1,5 @@
-// U-CL SWEEP gallery prints: Settings, the V8 frame, every kit page, the on-picture eyebrow.
-// Settings = DemoSettings + Downloads (AT-202) with their census; kit pages for the kit index (TestEvidence/U-CL/sweep/kit/); DemoGuide's
+// U-CL SWEEP gallery prints: Settings, every kit page, the on-picture eyebrow.
+// Settings = DemoV12Controls + Downloads (AT-202) with their census; kit pages for the kit index (TestEvidence/U-CL/sweep/kit/); DemoV11Card's
 // "See it as" shot as is, ink clear and hidden, for its contrast on the worst wall pixel (.../label/).
 using System.Collections;
 using System.IO;
@@ -48,13 +48,12 @@ namespace TileStories.Tests
 
         private static readonly (ComponentGalleryHarness.Page Page, string Name)[] Pages =
         {
-            (ComponentGalleryHarness.Page.DemoSettings, "settings_demo"),
+            (ComponentGalleryHarness.Page.DemoV12Controls, "settings_demo"),
             (ComponentGalleryHarness.Page.Downloads, "settings_downloads"),
-            (ComponentGalleryHarness.Page.DemoV8, "v8_demo"),
         };
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Sweep_SettingsAndV8([Values("before", "after")] string run)
+        public IEnumerator Sweep_Settings([Values("before", "after")] string run)
         {
             string folder = "U-CL/sweep/" + run;
             var root = _harness.GetComponent<UIDocument>().rootVisualElement;
@@ -83,10 +82,10 @@ namespace TileStories.Tests
             using (new CardTestInput.FixedGameViewSize(390, 844))
                 for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
                 {
-                    _harness.Show(ComponentGalleryHarness.Page.DemoGuide, look);
+                    _harness.Show(ComponentGalleryHarness.Page.DemoV11Card, look);
                     for (int f = 0; f < 12; f++) yield return null;
                     var label = root.Query<TextElement>().Where(t => string.Equals(t.text, "See it as", System.StringComparison.OrdinalIgnoreCase) && t.ClassListContains("ts-type--on-picture")).First();
-                    Assert.IsNotNull(label, "DemoGuide shows the on-picture eyebrow \"See it as\"");
+                    Assert.IsNotNull(label, "DemoV11Card shows the on-picture eyebrow \"See it as\"");
                     string tag = ComponentGalleryHarness.Looks[look].style + "_" + ComponentGalleryHarness.Looks[look].mode;
                     var b = label.worldBound;
                     File.WriteAllText(TestEvidence.PathFor(folder, tag + ".txt"), string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} {1} {2} {3}", b.x, b.y, b.width, b.height));

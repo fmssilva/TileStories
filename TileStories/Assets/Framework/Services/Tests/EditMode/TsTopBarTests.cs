@@ -4,9 +4,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Top bar's slots and forms: lead, trail, subtitle, its five forms and Low.
+    // The Top bar's slots and forms: lead, trail, subtitle, its four forms.
     // U-CL K2a: a client's lead in the close's place, at most 3 trail parts (AT-140), a subtitle in place of the path, the two title forms.
-    // U-CL K2b: in a panel (the sheet's and the panel's head: heading over its line, ✕ or ⌄ at the end), Low and Pinned.
+    // U-CL K2b: in a panel (the sheet's and the panel's head: heading over its line, ✕ or ⌄ at the end) and Pinned.
     [Category("Services")]
     public class TsTopBarTests
     {
@@ -83,21 +83,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Ribeira Palace", large.Words);
             Assert.Greater(bar.IndexOf(large), bar.IndexOf(bar.Bar), "under the row");
             Assert.AreEqual("display", large.Role);
-
-            bar.Form = TsTopBar.Compact;
-            Assert.AreEqual(DisplayStyle.Flex, bar.Title.style.display.value, "compact: in the row");
-            Assert.IsFalse(bar.Title.ClassListContains("ts-el--display"), "compact: the body face");
-            Assert.AreEqual(DisplayStyle.None, large.style.display.value);
         }
 
         [Test]
-        public void OverAPicture_CompactAndLargeShowNoTitle_TheRowFormFloatsAsTheCapsule()
+        public void OverAPicture_LargeShowsNoTitle_TheRowFormFloatsAsTheCapsule()
         {
             var bar = Bar();
             bar.SetTitle("The royal procession");
             bar.OverMedia = true;
             Assert.IsTrue(bar.ClassListContains(TsTopBar.CapsuleClass), "row: the capsule (AT-111)");
-            foreach (string form in new[] { TsTopBar.Compact, TsTopBar.Large })
+            foreach (string form in new[] { TsTopBar.Large })
             {
                 bar.Form = form;
                 Assert.IsFalse(bar.ClassListContains(TsTopBar.CapsuleClass), form + ": no capsule");
@@ -145,43 +140,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void InAPanel_TheLeadBeforeTheHeading_MinimiseAndCloseSetLater()
+        public void InAPanel_TheLeadBeforeTheHeading_CloseSetLater()
         {
             var bar = new TsTopBar(null, null, null) { Form = TsTopBar.InPanel };
             Assert.AreEqual(DisplayStyle.None, bar.Close.style.display.value, "no ✕ until its action");
-            Assert.AreEqual(DisplayStyle.None, bar.Minimise.style.display.value, "no ⌄ until its action");
             var avatar = new VisualElement { name = "avatar" };
             bar.Lead(avatar);
             Assert.Less(bar.Bar.IndexOf(avatar), bar.Bar.IndexOf(bar.Head), "the avatar before the heading");
             bar.SetClose(() => { });
-            bar.SetMinimise(() => { });
             Assert.AreEqual(DisplayStyle.Flex, bar.Close.style.display.value, "✕ beside a lead in a panel");
-            Assert.AreEqual(DisplayStyle.Flex, bar.Minimise.style.display.value);
-            Assert.Greater(bar.Bar.IndexOf(bar.Minimise), bar.Bar.IndexOf(bar.Head), "⌄ at the end");
-            bar.SetMinimise(null);
-            Assert.AreEqual(DisplayStyle.None, bar.Minimise.style.display.value);
-        }
-
-        [Test]
-        public void Low_HandsTheLeadAndTheEndToAnotherRowsSides_NullBringsThemBack()
-        {
-            var bar = new TsTopBar(() => { }, null, null) { Form = TsTopBar.InPanel };
-            var avatar = new VisualElement { name = "avatar" };
-            bar.Lead(avatar);
-            var ask = new VisualElement { name = "ask" };
-            var row = new VisualElement();
-            row.Add(ask);
-            bar.Low(row);
-            Assert.IsTrue(bar.ClassListContains(TsTopBar.LowClass), "the bar gives way");
-            Assert.AreEqual(row, avatar.parent);
-            Assert.AreEqual(0, row.IndexOf(avatar), "the lead at the row's start");
-            Assert.AreEqual(row.childCount - 1, row.IndexOf(bar.Close), "✕ at the row's end");
-            Assert.Less(row.IndexOf(ask), row.IndexOf(bar.Close));
-            bar.Low(null);
-            Assert.IsFalse(bar.ClassListContains(TsTopBar.LowClass));
-            Assert.AreEqual(1, row.childCount, "the row holds its own again");
-            Assert.Less(bar.Bar.IndexOf(avatar), bar.Bar.IndexOf(bar.Head), "the lead back before the heading");
-            Assert.AreEqual(bar.Bar.childCount - 1, bar.Bar.IndexOf(bar.Close), "✕ back at the end");
         }
 
         [Test]

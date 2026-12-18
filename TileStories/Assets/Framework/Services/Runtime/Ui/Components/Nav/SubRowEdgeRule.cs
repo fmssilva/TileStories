@@ -1,11 +1,9 @@
+// The Sub-row's top line as pure geometry (DC-60/82, OT-77/127, A16, AT-219): one line on the row's top edge.
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The Sub-row's top line as pure geometry (DC-60/82, OT-77/127, A16, AT-219): one line on the row's top edge. Straight (the rule
-    // edge, sweep 0) it runs between the two corner radii with round ends; on an arc edge it runs to the corners and turns down each one
-    // by the sweep (90 = to the tips of the side), its ink fading along the turn by the fade share (0 = whole, 1 = clear at the end).
     public static class SubRowEdgeRule
     {
         public readonly struct Turn

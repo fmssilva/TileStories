@@ -101,23 +101,6 @@ namespace TileStories.Tests
             }
         }
 
-        // AT-254: the glints' option prints (today, A recommended, B) on the V11 card and chat pages in every look, laid in memory and
-        // restored (ComponentGalleryStudy.Run): TestEvidence/U-CL/guide/glint/<family><key>_<page>_<look>_camera.png
-        [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_GlintOptions()
-        {
-            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "guide", "glint");
-            var plan = ComponentGalleryGlintStudy.Plan();
-            Assert.AreEqual(3 * 2, plan.Count, "precondition: today, A, B on the card and chat pages");
-            var write = System.AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("TileStories.Editor.ThemeUssGenerator")).FirstOrDefault(t => t != null)
-                ?.GetMethod("Write", new[] { typeof(ThemeAsset) });
-            Assert.IsNotNull(write, "precondition: the theme sheet's writer");
-            yield return ComponentGalleryStudy.Run(_harness, ThemeController.Load(ThemeController.DefaultThemeKey), plan, a => (string)write.Invoke(null, new object[] { a }), to);
-            for (int f = 0; f < 3; f++) yield return null;
-            Debug.Log("[U-CL GUIDE] glint options: " + _harness.Study.Done);
-            Assert.AreEqual(plan.Count * 4, _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its 4 looks");
-        }
-
         // The frames for the sheets: TestEvidence/U-CL/guide/v11/<run>/ (+ bounds.txt: each named part's box in the frame)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_V11([Values("before", "after")] string run)
@@ -125,7 +108,7 @@ namespace TileStories.Tests
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "guide", "v11", run);
             System.IO.Directory.CreateDirectory(to);
-            Assert.IsNotNull(ComponentGalleryV8Page.Wall(), "precondition: the V8 page's wall photo");
+            Assert.IsNotNull(ComponentGalleryV12Page.Wall(), "precondition: the V8 mock's wall photo");
             var pages = new[] { ComponentGalleryHarness.Page.DemoV11Card, ComponentGalleryHarness.Page.DemoV11Chat, ComponentGalleryHarness.Page.DemoV11Cta };
             string written = "";
             yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });

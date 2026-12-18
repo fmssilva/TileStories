@@ -326,11 +326,9 @@ namespace TileStories.Tests
             Assert.AreEqual(MotionLevel.Follow, ThemeController.Motion, "precondition: the run follows the look's motion");
             var tiles = new TsTiles();
             var spinner = new TsSpinner();
-            var skeleton = new TsSkeleton();
             var layer = Host.EntryLayer;
             layer.Add(tiles);
             layer.Add(spinner);
-            layer.Add(skeleton);
             var (level, cut) = (ThemeController.Motion, ThemeController.ReduceCut);
             try
             {
@@ -338,9 +336,9 @@ namespace TileStories.Tests
                 Assert.AreEqual(TsTiles.Count, each.Count, "five tiles");
                 var low = new bool[TsTiles.Count];
                 var full = new bool[TsTiles.Count];
-                bool turned = false, breathed = false;
+                bool turned = false;
                 float until = Time.realtimeSinceStartup + WaitSeconds;
-                while (Time.realtimeSinceStartup < until && !(low.All(x => x) && full.All(x => x) && turned && breathed))
+                while (Time.realtimeSinceStartup < until && !(low.All(x => x) && full.All(x => x) && turned))
                 {
                     for (int i = 0; i < each.Count; i++)
                     {
@@ -348,25 +346,23 @@ namespace TileStories.Tests
                         else full[i] = true;
                     }
                     turned |= spinner.ClassListContains(TsSpinner.TurnClass);
-                    breathed |= skeleton.ClassListContains(TsSkeleton.LowClass);
                     yield return null;
                 }
-                Assert.IsTrue(tiles.Moving && spinner.Turning && skeleton.Breathing, "the three loaders move");
+                Assert.IsTrue(tiles.Moving && spinner.Turning, "the loaders move");
                 Assert.IsTrue(low.All(x => x) && full.All(x => x), "every tile was low and full in turn");
                 Assert.IsTrue(turned, "the spinner turns");
-                Assert.IsTrue(breathed, "the skeleton breathes");
                 Assert.Greater(each[0].worldBound.width, 0f, "precondition: the tiles are laid out");
 
                 foreach (var still in new[] { MotionLevel.Reduced, MotionLevel.Calm })
                 {
                     ThemeController.SetMotion(still, false);
                     for (int i = 0; i < 4; i++) yield return null;
-                    Assert.IsFalse(tiles.Moving || spinner.Turning || skeleton.Breathing, still + ": the loaders stand still");
+                    Assert.IsFalse(tiles.Moving || spinner.Turning, still + ": the loaders stand still");
                     Assert.IsFalse(each.Any(t => t.ClassListContains(TsTiles.LowClass)), still + ": every tile full");
-                    Assert.IsFalse(spinner.ClassListContains(TsSpinner.TurnClass) || skeleton.ClassListContains(TsSkeleton.LowClass), still + ": no loader mid-move");
+                    Assert.IsFalse(spinner.ClassListContains(TsSpinner.TurnClass), still + ": no loader mid-move");
                     ThemeController.SetMotion(MotionLevel.Follow, false);
                     for (int i = 0; i < 4; i++) yield return null;
-                    Assert.IsTrue(tiles.Moving && spinner.Turning && skeleton.Breathing, "back under the look's motion they move again");
+                    Assert.IsTrue(tiles.Moving && spinner.Turning, "back under the look's motion they move again");
                 }
             }
             finally
@@ -374,7 +370,6 @@ namespace TileStories.Tests
                 ThemeController.SetMotion(level, cut);
                 tiles.RemoveFromHierarchy();
                 spinner.RemoveFromHierarchy();
-                skeleton.RemoveFromHierarchy();
             }
         }
     }

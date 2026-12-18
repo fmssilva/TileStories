@@ -122,7 +122,7 @@ namespace TileStories.Card
             {
                 bool on = voted && (stars ? vote.Value <= Voted : vote.Value == Voted);
                 // - a thumb: the kit's Selected face; a star: filled (the shape says it, not only the colour)
-                vote.Button.Selected = on && !stars;
+                vote.Button.Strong = on && !stars;
                 vote.Glyph.Filled = on;
             }
             Thanks.style.display = voted ? DisplayStyle.Flex : DisplayStyle.None;

@@ -94,10 +94,6 @@ namespace TileStories.Editor.Tests
             {
                 ["DepthDefault"] = "behaviour: the depth's \"not set\" sentinel",
             },
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsPointer.cs"] = new()
-            {
-                ["Kinds"] = "shape: the pointer's kind count",
-            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/DemoHandRule.cs"] = new()
             {
                 ["Width"] = "shape: the hand's drawn box and its tip (the finger path's own units)",
@@ -232,10 +228,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = new()
             {
                 ["DotInk"] = "shape: the ● glyph's ink share of its font size (the wall dot drawn at --ts-space-3, U-CL A5)",
-            },
-            ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsSkeleton.cs"] = new()
-            {
-                ["DefaultRows"] = "behaviour: a skeleton's default row count",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsTiles.cs"] = new()
             {

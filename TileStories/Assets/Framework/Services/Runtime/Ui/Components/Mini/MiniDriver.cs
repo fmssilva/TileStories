@@ -1,9 +1,8 @@
+// Picks the Mini's face each tick (MiniRule.Face: the guide's while it speaks, else the card's), binds it, releases the one before and
 using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // Picks the Mini's face each tick (MiniRule.Face: the guide's while it speaks, else the card's), binds it, releases the one before and
-    // shows or hides the shell. A host that owns the faces adds them; the first face of a kind that wants the Mini wins in list order.
     public sealed class MiniDriver
     {
         private readonly List<IMiniFace> _faces = new();
@@ -50,7 +49,6 @@ namespace TileStories.Services
             Current = to;
             Mini.style.display = to != null ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             to?.Bind(Mini);
-            // - E5: the Mini grows out of the screen's foot where the card went down (the style's panel-enter role; Reduce Motion: a fade)
             if (appears && Mini.panel != null) UiEffects.Enter(Mini, EffectRoles.EnterPanel, pivot: new UnityEngine.Vector2(0.5f, 1f));
             Changed?.Invoke();
         }

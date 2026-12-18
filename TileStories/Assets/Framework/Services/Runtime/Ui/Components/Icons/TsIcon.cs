@@ -1,17 +1,10 @@
+// One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122).
-    // One UI icon: the Lab's line icon drawn with Painter2D on the 24-unit grid, in the element's colour at --ts-icon-stroke (Playful's
-    // heavier line comes with its tokens), crisp at any size. Components.uss sizes it; the stroke is the part's own --icon-stroke when a
-    // sheet gives the icon one (a plain number: the bar's 1.8, U-AT3a4), else the look's --ts-icon-stroke read from the look it sits under
-    // (ThemeController.TryResolverFor: a px token cannot be read from customStyle as a number). The app's one icon (AT-177): Ink paints
-    // it in a theme colour token (a family's), Filled fills its closed shapes (odd-even: a ring keeps its hole), and Sprite shows an
-    // author's picture instead of a drawing (a wall category's art only, D-10 / AT-179; sized and tinted by its place's sheet, so it drops
-    // the kit's icon size).
     [UxmlElement]
     public partial class TsIcon : VisualElement
     {
@@ -19,7 +12,6 @@ namespace TileStories.Services
         public const string SpriteClass = "ts-icon--sprite";
         public const string StrokeToken = "--ts-icon-stroke";
         public const string StrokeScaleToken = "--ts-icon-stroke-scale";
-        // A part's own stroke for its icons (a plain number, set on the icon by its owner's sheet: the nav bar's --ts-navbar-stroke)
         public static readonly CustomStyleProperty<float> LocalStroke = new("--icon-stroke");
 
         private string _key = "";
@@ -28,11 +20,9 @@ namespace TileStories.Services
         private string _ink;
         private Sprite _sprite;
 
-        // The stroke it draws with now (the part's own or the look's)
         public float Stroke => _stroke;
         private bool _filled;
 
-        // Which drawing (a UiIcons key); "" draws nothing
         [UxmlAttribute]
         public string Key
         {
@@ -45,7 +35,6 @@ namespace TileStories.Services
             }
         }
 
-        // Filled in its colour as well as stroked (the main icon button's glyph, a star or a thumb once chosen)
         [UxmlAttribute]
         public bool Filled
         {
@@ -53,14 +42,12 @@ namespace TileStories.Services
             set { if (_filled == value) return; _filled = value; MarkDirtyRepaint(); }
         }
 
-        // Its colour from a theme colour token (a family's --ts-family-*); null: its sheet's colour
         public string Ink
         {
             get => _ink;
             set { _ink = string.IsNullOrEmpty(value) ? null : value; ReadInk(); }
         }
 
-        // An author's picture in place of the drawing (a wall category's art); null: the drawing
         public Sprite Sprite
         {
             get => _sprite;
@@ -82,8 +69,6 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             Key = key;
             generateVisualContent += Draw;
-            // - the look's classes changed (a style, a mode), or it joined a look: read the stroke again (a plain icon has no custom style of
-            //   its own, so the attach and the mode's change read it too)
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadStroke());
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= ReadLook; ThemeController.ModeChanged += ReadLook; ReadLook(); });
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= ReadLook);
@@ -107,7 +92,6 @@ namespace TileStories.Services
             KitPaint.Ink(this, _ink != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(_ink, out Color colour) ? colour : KitPaint.Sheet);
         }
 
-        // Stroke (and fill) the drawing, scaled from its 24-unit box into the content box, centred
         private void Draw(MeshGenerationContext mgc)
         {
             var r = contentRect;

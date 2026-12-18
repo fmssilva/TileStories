@@ -30,23 +30,19 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(2, compared, "precondition: Glass light and dark were compared");
         }
 
-        // MD-312: the button tab's glass is the over glass, derived beside it, in every mode and under Bright light
+        // AT-261 (U-CL KIT-AUDIT): no derived glass -- the tab and the over glass are the disc face (--ts-button-glass), in every look
         [Test]
-        public void TheTabGlass_IsTheOverGlass_InEveryMode_AndInBrightLight()
+        public void NoDerivedGlass_TheDiscFaceIsTheStylesOwn_InEveryMode_AndInBrightLight()
         {
-            Assert.AreEqual("--ts-glass-tab", GlassRule.Tab);
             var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath);
-            var table = asset.ToTable();
             foreach (string mode in new[] { "light", "dark" })
-            {
-                var r = ThemeTableRule.Resolve(table, mode, new System.Collections.Generic.Dictionary<string, string> { ["style"] = "glass" });
-                Assert.AreEqual(r[GlassRule.Over], r[GlassRule.Tab], "Premium " + mode + " (the table)");
-                var g = GlassRule.At(table, "glass", mode);
-                Assert.IsTrue(asset.ResolverFor(mode, new[] { "style-glass" }).TryColour(GlassRule.Tab, out var plain));
-                Assert.IsTrue(asset.ResolverFor(mode, new[] { "style-glass", "sun-bright" }).TryColour(GlassRule.Tab, out var bright));
-                Assert.AreEqual(ThemeAsset.ColourOf(g.Css), plain, "Premium " + mode);
-                Assert.AreEqual(ThemeAsset.ColourOf(g.Bright), bright, "Premium " + mode + " under Bright light");
-            }
+                foreach (var picks in new[] { new[] { "style-glass" }, new[] { "style-glass", "sun-bright" }, new[] { "style-balloons" } })
+                {
+                    var r = asset.ResolverFor(mode, picks);
+                    foreach (var name in ThemeTableImport.Retired)
+                        Assert.IsFalse(r.TryColour(name, out _), mode + " " + string.Join("+", picks) + ": the retired " + name);
+                    Assert.IsTrue(r.TryColour("--ts-button-glass", out _), mode + " " + string.Join("+", picks) + ": the disc face");
+                }
         }
 
         [Test]

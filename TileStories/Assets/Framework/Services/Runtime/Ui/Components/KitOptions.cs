@@ -1,11 +1,10 @@
+// One look option of a kit part (U-CL K10, KIT-32/C1-10): its name, its values (the first the default; null = a number), read
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // One look option of a kit part (U-CL K10, KIT-32/C1-10): its name, its values (the first the default; null = a number), read
-    // through the one theme-option mechanism -- the app's pick a root class (ThemeController.PartOption), never a part's own static
     public sealed class KitOption
     {
         public readonly string Name;
@@ -43,14 +42,11 @@ namespace TileStories.Services
         public static readonly KitOption NavHighlight = new("nav-highlight", TsNavBar.HighlightValues);
         public static readonly KitOption NavHiLook = new("nav-hilook", TsNavBar.HiLooks);
         public static readonly KitOption NavDepth = new("nav-depth", null, KitOption.Text(TsNavBar.DepthDefault));
-        public static readonly KitOption Chevron = new("chevron", TsChevron.Looks);
-        public static readonly KitOption TitleWeight = new("title-weight", TsTopBar.TitleWeights);
         public static readonly KitOption LiveLight = new("live-light", LiveStateRule.Lights);
         public static readonly KitOption Aurora = new("aurora", new[] { "on", "off" });
-        public static readonly KitOption ButtonShine = new("button-shine", new[] { "off", "on" });
 
         public static readonly IReadOnlyList<KitOption> All =
-            new[] { Notice, SubRowWell, SubRowPeriod, NavHighlight, NavHiLook, NavDepth, Chevron, TitleWeight, LiveLight, Aurora, ButtonShine };
+            new[] { Notice, SubRowWell, SubRowPeriod, NavHighlight, NavHiLook, NavDepth, LiveLight, Aurora };
 
         public static Dictionary<string, string> Valid(IEnumerable<KeyValuePair<string, string>> options)
         {

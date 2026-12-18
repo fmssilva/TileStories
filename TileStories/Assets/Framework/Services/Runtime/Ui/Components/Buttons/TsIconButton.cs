@@ -1,12 +1,10 @@
+// The Icon button: a glass, solid or main disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Icon button: a glass, solid or main disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
-    // The Icon button (the Lab's components/buttons.js "iconButton"): a disc in a 48 pt target, glass or solid, S 36 / M 44 / L 52, the
-    // main action's accent disc, plain (the glyph with no disc ground), over a picture; an optional label under it; an animated glyph
     [UxmlElement]
     public partial class TsIconButton : TsPressable
     {
@@ -112,7 +110,6 @@ namespace TileStories.Services
         public string Status { get => _dot.Status; set { _status = value ?? ""; ShowState(); } }
         public TsStatusDot Dot => _dot;
 
-        public bool Open { get => Strong; set => Strong = value; }
         private string _status = "";
 
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }

@@ -7,16 +7,16 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // U-GL1: one glass per role. A surface's see-through lives only in the App tab's glass roles (--ts-glass-bar, -panel, -sheet, -read),
-    // set per style x mode in Theme.default.asset; no component picks the raw glass (--ts-app-glass, --ts-glass-over) or its own alpha, so
+    // U-GL1: one glass per role. A surface's see-through lives only in the App tab's glass roles (--ts-glass-bar, -panel, -nested, -sheet),
+    // set per style x mode in Theme.default.asset; no component picks a retired face (ThemeTableImport.Retired) or its own alpha, so
     // one App tab change reaches every bar, panel and sheet.
     [Category("Services")]
     public class GlassRoleGuardTests
     {
-        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read",
-            "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab",
-            "--ts-glass-plate", "--ts-glass-narrow" };
-        private static readonly string[] RawGlass = { "--ts-app-glass", "--ts-glass-over" };
+        // AT-261 (U-CL KIT-AUDIT): one face per role -- bar, panel, nested, disc (--ts-button-glass), sheet/stack, media, stage
+        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-glass-sheet",
+            "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage" };
+        private static IEnumerable<string> RawGlass => TileStories.Editor.ThemeTableImport.Retired;
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Fill = new(@"(background-color|--hand-face)\s*:\s*([^;}]+)");
@@ -48,6 +48,7 @@ namespace TileStories.Tests
         {
             string css = string.Concat(Directory.GetFiles(FrameworkPaths.ThemeGenerated, "*.uss").Select(File.ReadAllText));
             foreach (var r in Roles) StringAssert.Contains(r + ":", css, r);
+            foreach (var r in RawGlass) StringAssert.DoesNotContain(r + ":", css, "AT-261: the retired " + r);
             foreach (var mode in new[] { "light", "dark" })
             {
                 var rule = Regex.Match(css, @"\.ts-style-glass\.ts-mode-" + mode + @" \{([^}]*)\}");
@@ -60,10 +61,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(playful.Success, "Playful " + mode);
                 StringAssert.Contains("--ts-glass-stage: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the stage glass too (30 % in both styles)");
                 StringAssert.DoesNotContain("--ts-glass-media:", playful.Groups[1].Value, "Playful: media is its solid face, no own glass");
-                StringAssert.DoesNotContain("--ts-glass-plate:", playful.Groups[1].Value, "Playful " + mode + ": no own plate glass (AT-222)");
-                StringAssert.DoesNotContain("--ts-glass-plate:", rule.Groups[1].Value, "Premium " + mode + ": no own plate glass (AT-222)");
-                var modeRule = Regex.Match(css, @"\.ts-mode-" + mode + @" \{([^}]*)\}");
-                StringAssert.Contains("--ts-glass-plate: var(--ts-glass-panel)", modeRule.Groups[1].Value, mode + ": the title plate = the panel level in every look (AT-222)");
+                StringAssert.Contains("--ts-glass-bar: rgba(", playful.Groups[1].Value, "Playful " + mode + ": its own bar face (AT-261)");
             }
         }
     }

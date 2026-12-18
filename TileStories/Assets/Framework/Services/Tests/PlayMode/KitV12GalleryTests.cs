@@ -187,7 +187,7 @@ namespace TileStories.Tests
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "v12", run);
             System.IO.Directory.CreateDirectory(to);
-            Assert.IsNotNull(ComponentGalleryV8Page.Wall(), "precondition: the V8 page's wall photo");
+            Assert.IsNotNull(ComponentGalleryV12Page.Wall(), "precondition: the V8 mock's wall photo");
             string written = "";
             yield return _harness.Capture(Frames, w => written = w, null, new[] { "phone" });
             foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))

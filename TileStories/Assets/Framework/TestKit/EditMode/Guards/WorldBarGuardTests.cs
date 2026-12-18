@@ -20,10 +20,10 @@ namespace TileStories.Editor.Tests
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
         private static readonly Regex Bar = new(@"^(search-(top|row|trailing|panel|bar)|view-modes|poi-card__nav-(top|bottom)|nav-bar__[a-z-]+|ts-zoom-control(__[a-z-]+)?|ts-time-entry|ts-time__chip|main-chrome__(bar|foot|top-button)|world-bar)(--[a-z0-9-]+)?$");
-        private static readonly Regex WorldGlass = new(@"--ts-(navbar-glass|glass-bar|chrome-glass-hero|glass-over)\b(?!-)");
+        private static readonly Regex WorldGlass = new(@"--ts-(glass-bar|chrome-glass-hero|button-glass)\b(?!-)");
         private static readonly Regex StyleFill = new(@"(Playful|IsPlayful\([^)]*\))\s*\?\s*TsNavBar\.Fill\w+");
         private static readonly Regex FrameFace = new(@"\bFrame\.FaceOverride\s*=");
-        private static readonly Regex GlassRead = new("\"--ts-(navbar-glass|glass-bar|chrome-glass-hero|glass-over)\"");
+        private static readonly Regex GlassRead = new("\"--ts-(glass-bar|chrome-glass-hero|button-glass)\"");
         private static readonly Regex Zero = new(@"^0(px)?$");
         private static readonly Regex Width = new(@"^border(-(top|bottom|left|right))?-width$");
         private static readonly Regex Radius = new(@"^border(-(top|bottom)-(left|right))?-radius$");
@@ -108,7 +108,7 @@ namespace TileStories.Editor.Tests
         [TestCase(".search-row { background-color: var(--ts-glass-sheet); }")]
         [TestCase(".search-top { border-bottom-width: var(--ts-line-width); }")]
         [TestCase(".ts-zoom-control__strip { border-top-left-radius: var(--ts-radius-l); }")]
-        [TestCase(".search-ui .x { --hand-face: var(--ts-navbar-glass); }")]
+        [TestCase(".search-ui .x { --hand-face: var(--ts-button-glass); }")]
         public void APlantedBarInASheet_TurnsTheGuardRed(string line)
         {
             const string path = "Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss";
@@ -119,7 +119,7 @@ namespace TileStories.Editor.Tests
         [TestCase("var look = new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass };")]
         [TestCase("string fill = ThemeController.IsPlayful(root) ? TsNavBar.FillClear : TsNavBar.FillGlass;")]
         [TestCase("Drawing.Frame.FaceOverride = face;")]
-        [TestCase("theme.TryColour(\"--ts-navbar-glass\", out var face);")]
+        [TestCase("theme.TryColour(\"--ts-glass-bar\", out var face);")]
         public void APlantedBarInCode_TurnsTheGuardRed(string line)
         {
             const string path = "Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs";
@@ -135,7 +135,7 @@ namespace TileStories.Editor.Tests
                 ".poi-card__nav-top--hidden { opacity: 0; }\n.poi-card__nav-top--bar { background-color: var(--ts-clear); border-width: 0; border-radius: 0; }\n" +
                 ".md-x__card { background-color: var(--ts-surface); }\n.search-x { color: var(--ts-glass-over-ink); }"), "placement, a hidden or clear host, a non-bar part, an over-ink");
             Assert.IsEmpty(CodeFindings("Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs",
-                "string fillToken = look.Fill == FillGlass ? \"--ts-navbar-glass\" : \"--ts-bar\";\nFrame.FaceOverride = face;"), "the kit owns the nav bar's fill");
+                "string fillToken = look.Fill == FillGlass ? \"--ts-glass-bar\" : \"--ts-bar\";\nFrame.FaceOverride = face;"), "the kit owns the nav bar's fill");
             Assert.IsEmpty(CodeFindings("Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs",
                 "// bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass\nvar look = new TsNavBar.Look { Fill = NavBarRule.Fill(bar) };"), "a comment and a data-picked fill");
         }

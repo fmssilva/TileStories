@@ -1,26 +1,18 @@
+// The App tab's «Demo hand» (1.2.4, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39,
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The App tab's «Demo hand» (1.2.4, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39,
-    // white with a dark edge and a soft shadow, at most 72 %), its short trail, the grey ring a press leaves, the scroll's pill (a soft
-    // grey pill with a chevron that bobs the way the page moves) and, over a veil, the label of a path's skipped middle. It never takes a
-    // tap (pickingMode Ignore). Numbers and geometry: DemoHandRule; who moves it: GuideShowDirector. Colours: --ts-on-scrim (the hand),
-    // --ts-chrome-glass-hero (its edge, the ring's line, the veil), --ts-chrome-line-hero (the trail, the ring's fill, the pill),
-    // --ts-glass-shadow (the shadow); looks: Show/Show.uss.
     public sealed class TsDemoHand : VisualElement
     {
         public const string LayerClass = "ts-demo-hand", VeilClass = "ts-demo-hand__veil", LabelClass = "ts-demo-hand__label";
         public const string LayerName = "ts-demo-hand";
 
-        // The finger: the kit's one drawing of it, UiIcons hand (the Lab's GD_FINGER on the 24-unit grid: x 0.44 + 3.2, y 0.44 + 0.56;
-        // its tip at 9.36, 2.32), at DemoHandRule.Width for the Lab's 40 units
         private static readonly System.Collections.Generic.List<IconOp> Finger = IconPathRule.Parse(UiIcons.Of("hand"));
         private const float FingerScale = DemoHandRule.Width / (40f * 0.44f);
         private static readonly Vector2 FingerTip = new(9.36f, 2.32f);
 
-        // What is painted now (panel points)
         public bool HandShown { get; private set; }
         public Vector2 Tip { get; private set; }
         public float Turn { get; private set; }
@@ -28,7 +20,6 @@ namespace TileStories.Services
         public float HandOpacity { get; private set; }
         public bool RippleShown => _rippleAt >= 0f;
         public bool PillShown { get; private set; }
-        // The path's line on the kit's caption plate (TsBadge caption, U-CL K5); PathLabel = its words
         public TsBadge Label { get; }
         public TsText PathLabel => Label.Text;
         public TsVeil Veil { get; }
@@ -40,7 +31,6 @@ namespace TileStories.Services
         private Rect _pillIn;
         private bool _pillDown;
         private float _pillT;
-        // - the look's tokens (ReadColours: once the layer is styled)
         private Color _hand, _edge, _line, _shadow;
         private float _veilShare = DemoHandRule.VeilShare, _trailShare = DemoHandRule.TrailShare, _rippleEdge = DemoHandRule.RippleEdgeShare, _edgeShare = DemoHandRule.EdgeShare;
 
@@ -62,8 +52,6 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadColours());
         }
 
-        // The layer over the screen `anyOnScreen` sits on: on top of the panel's root (over the card, its bar and the guide's Mini),
-        // marked with the app's look so its tokens resolve; one layer per screen, made the first time and brought to the front
         public static TsDemoHand On(VisualElement anyOnScreen)
         {
             var root = anyOnScreen?.panel?.visualTree;
@@ -79,8 +67,6 @@ namespace TileStories.Services
             return hand;
         }
 
-        // The visitor's tap on `target`, as a finger fires it: a pointer down and up on its centre, so its own handler (a Button, a
-        // Clickable) runs exactly as for the visitor -- never a shortcut past the app's own motion. False: not on a screen now
         public static bool Press(VisualElement target)
         {
             if (target?.panel == null) return false;
@@ -93,8 +79,6 @@ namespace TileStories.Services
             return true;
         }
 
-        // Where a finger taps `target`: the centre of the part of it the screen shows (a picture half out of its carousel, a block under
-        // the stack's edge: clipped by every scroll view it sits in and by the screen)
         public static Vector2 TapPoint(VisualElement target)
         {
             var r = target.worldBound;
@@ -106,7 +90,6 @@ namespace TileStories.Services
         private static Rect Clip(Rect a, Rect b) =>
             Rect.MinMaxRect(Mathf.Max(a.xMin, b.xMin), Mathf.Max(a.yMin, b.yMin), Mathf.Min(a.xMax, b.xMax), Mathf.Min(a.yMax, b.yMax));
 
-        // A point of the panel in this layer's space
         public Vector2 Here(Vector2 panelPoint) => this.WorldToLocal(panelPoint);
 
         public void PutHand(Vector2 tip, float turn, float scale, float opacity)
@@ -124,7 +107,6 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        // The trail behind the hand: from where it was TrailS ago to where it is (opacity by its length)
         public void Trail(Vector2 from, Vector2 to)
         {
             _trailFrom = from; _trailTo = to;
@@ -140,7 +122,6 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        // The pill near the foot (`down`) or the top of `area` (the view that scrolls), bobbing the way it moves
         public void ShowPill(Rect area, bool down)
         {
             PillShown = true;
@@ -155,20 +136,16 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        // The pill's box now (layer space)
         public Rect PillBox
         {
             get
             {
                 float bob = DemoHandRule.PillOffset(_pillT) * (_pillDown ? 1f : -1f);
-                // - clear of the card's foot (its bar, the guide's Mini) and its head
                 float y = _pillIn.yMin + _pillIn.height * (_pillDown ? DemoHandRule.PillLow : DemoHandRule.PillHigh) - DemoHandRule.PillHeight / 2f;
                 return new Rect(_pillIn.center.x - DemoHandRule.PillWidth / 2f, y + bob, DemoHandRule.PillWidth, DemoHandRule.PillHeight);
             }
         }
 
-        // The veil and the path's label over it (opacity 0-1; the veil at most 0.5); `veil` false: the label alone (a gesture taught,
-        // «Drag me home»: the screen stays clear)
         public void Fade(string label, float opacity, bool veil = true)
         {
             PathLabel.text = label ?? "";
@@ -177,7 +154,6 @@ namespace TileStories.Services
             Veil.style.display = opacity > 0f && veil ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // Everything off
         public void Off()
         {
             HideHand();
@@ -186,7 +162,6 @@ namespace TileStories.Services
             Fade("", 0f);
         }
 
-        // The ring's and the pill's time (s, unscaled)
         public void Tick(float now)
         {
             if (_rippleAt >= 0f)

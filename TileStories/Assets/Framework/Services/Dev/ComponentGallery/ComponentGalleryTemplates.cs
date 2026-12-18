@@ -1,6 +1,5 @@
-// U-CL K4 page templates (1.2.8, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head,
-// scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
-// Words are placeholders; the camera's stand-in is the wall's picture full-bleed under the page.
+// U-CL K4 page templates (1.2.8, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head, // scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -9,6 +8,7 @@ namespace TileStories.DevTools
 {
     public static class ComponentGalleryTemplates
     {
+        public const string Block = "cg-demo";
         private const string Dot = ComponentGalleryMediaControls.Dot;
 
         public static VisualElement Sheet(Texture2D backdrop)
@@ -36,8 +36,7 @@ namespace TileStories.DevTools
             col.Add(new TsListRow("Built", "From c. 1500"));
             col.Add(new TsListRow("Lost", "1 November 1755"));
             body.Add(col);
-            screen.PageFoot.Add(ComponentGalleryDemoPages.NavBar(0, -1, study));
-            if (ComponentGalleryC3Study.On(study)) ComponentGalleryC3Study.Dress(screen, study);
+            screen.PageFoot.Add(NavBar(0, -1, study));
             return screen;
         }
 
@@ -102,12 +101,39 @@ namespace TileStories.DevTools
         private static VisualElement Stage(Texture2D backdrop, string name)
         {
             var stage = new VisualElement { name = name };
-            stage.AddToClassList(ComponentGalleryDemoPages.Block);
+            stage.AddToClassList(Block);
             var pic = new VisualElement();
             pic.AddToClassList("cg-pic");
             if (backdrop != null) pic.style.backgroundImage = backdrop;
             stage.Add(pic);
             return stage;
+        }
+
+        private static readonly (string words, string icon, string family)[] Groups =
+            { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
+
+        internal static VisualElement NavBar(int chosen, int lit, ComponentGalleryStudy.State study = null)
+        {
+            var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "sparkles", SelectedIcon = "sparkles", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+            foreach (var (words, icon, family) in Groups)
+            {
+                string token = "--ts-family-" + family;
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = token, ChosenToken = token, DiscInkToken = NavBarLookRule.InkOn(token) });
+            }
+            string look = study != null ? study.Opt("navbar", "today") : "today";
+            var bar = new TsNavBar { name = "demo-navbar" };
+            bar.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                bool glass = look != "today" || !bar.Playful;
+                bar.Show(new TsNavBar.Look { Fill = glass ? TsNavBar.FillGlass : TsNavBar.FillSolid, Indicator = TsNavBar.IndicatorRaised }, items);
+                bar.Highlight(lit);
+            });
+            bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen + (chosen >= 0 ? 1 : 0) && chosen >= 0) bar.Choose(chosen + 1); });
+            var nav = new VisualElement();
+            nav.AddToClassList("cg-navbar");
+            nav.AddToClassList(Block + "__nav");
+            nav.Add(bar);
+            return nav;
         }
     }
 }

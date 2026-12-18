@@ -551,7 +551,7 @@ namespace TileStories.Tests
                     Assert.IsTrue(Bar.Drawing.OverImage, "over the hero: white on dark glass");
                     AreSame(Theme(Bar.Root, "--ts-chrome-glass-hero"), Bar.Drawing.PaintedFill, "the dark glass over the hero");
                     yield return PastTheHero();
-                    AreSame(Theme(Bar.Root, "--ts-navbar-glass"), Bar.Drawing.PaintedFill, "the bar's glass after it");
+                    AreSame(Theme(Bar.Root, "--ts-glass-panel"), Bar.Drawing.PaintedFill, "the bar's glass after it");
                     break;
                 case "fill=clear":
                     Assert.IsFalse(Bar.Drawing.PaintedShadow);

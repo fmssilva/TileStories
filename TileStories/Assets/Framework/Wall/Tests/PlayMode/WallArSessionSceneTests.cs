@@ -128,7 +128,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(hint, "lost: the hint comes out of the AR button");
             Assert.AreEqual(AppWords.Get("main_hint"), hint.Words);
             Assert.AreEqual(AppWords.Get("main_hint_line"), hint.Sub);
-            Assert.IsTrue(pop.Button.Open, "the AR button shows open while its notice is out");
+            Assert.IsTrue(pop.Button.Strong, "the AR button shows open while its notice is out");
             Assert.LessOrEqual(Mathf.Abs(pop.View.Root.worldBound.xMax - pop.Button.worldBound.xMax), 1f, "it hangs from the AR button's trailing edge");
             Assert.GreaterOrEqual(pop.View.Root.worldBound.yMin, pop.Button.worldBound.yMax, "under the button");
             Assert.Contains(ArPopHost.Id, AppUnprompted.Host.State.Notices, "told to the slot as a system notice");

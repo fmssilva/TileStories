@@ -1,3 +1,4 @@
+// The Item bar: the Guide, the list's thumbs, the open one ringed, "n of N".
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,12 +6,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Item bar: the Guide, the list's thumbs, the open one ringed, "n of N".
-    // The App tab's Item bar (1.2.4, MD-247/272): on the Navigation bar's frame with no items (glass, as wide as its holder: md-09), in
-    // the card bar's place and height; the
-    // Guide's Avatar button first (slot "bar"), then the thumbs that fit, kept round the open item (ItemBarRule), then the count of the list
-    // the page opened with (filtered: "2 of 5"). A thumb's kind mark is its words ("0:55", "3D") or an icon (then and now: compare). A
-    // swipe steps to the next item, a thumb tap opens its item (GestureMap's item_bar row).
     [UxmlElement]
     public partial class TsItemBar : VisualElement
     {
@@ -130,7 +125,6 @@ namespace TileStories.Services
         private VisualElement MakeThumb(int index)
         {
             var thumb = new TsPressable(Block + "__thumb", () => { if (GestureMap.Action(Surface, "tap") == "open_item") Open(index); }) { name = "thumb-" + index, text = "" };
-            // - the thumb's press holds the finger (its click), so a swipe that starts on it is followed here too
             thumb.RegisterCallback<PointerUpEvent>(e => Release(e.position.x));
             thumb.EnableInClassList(Block + "__thumb--current", index == _current);
             var pic = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };

@@ -1,3 +1,4 @@
+// The Top bar (AT-65/136/204/214): one 48 pt row -- the lead (close or a client's part), the title over the path or a subtitle, up to 3 trail
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,20 +7,15 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The Top bar (AT-65/136/204/214): one 48 pt row -- the lead (close or a client's part), the title over the path or a subtitle, up to 3 trail
-    // parts, the other place's disc, back or down; forms Row, Compact, Large, In a panel, Pinned. It owns its surface (Surface: the Panel bar it
-    // stands on, or BandIn behind a bar laid beside other parts), the foot line (look B), the discs' glow (look A) and the title's weight.
     public sealed class TsTopBar : VisualElement
     {
         public const string RootClass = "ts-topbar";
         private const string DisplayClass = "ts-el--display";
-        public const string TitleOption = "title";
-        public static readonly string[] TitleWeights = { "bold", "medium" };
 
-        public const string Row = "row", Compact = "compact", Large = "large", InPanel = "in-panel", Pinned = "pinned";
-        public static readonly string[] Forms = { Row, Compact, Large, InPanel, Pinned };
-        public const string LowClass = RootClass + "--low", PinnedInClass = RootClass + "--pinned-in";
-        public const string LineClass = RootClass + "__line", HandLineClass = RootClass + "__line-hand", GlowClass = RootClass + "__glow", BandInClass = RootClass + "__band-in";
+        public const string Row = "row", Large = "large", InPanel = "in-panel", Pinned = "pinned";
+        public static readonly string[] Forms = { Row, Large, InPanel, Pinned };
+        public const string PinnedInClass = RootClass + "--pinned-in";
+        public const string LineClass = RootClass + "__line", HandLineClass = RootClass + "__line-hand", BandInClass = RootClass + "__band-in";
         private static readonly CustomStyleProperty<Color> LineInk = new("--topbar-line");
         private static readonly CustomStyleProperty<float> TitleMedium = new("--topbar-title-medium");
         private static readonly string[] Lined = { TsPanelBar.Gradient, TsPanelBar.Page, TsPanelBar.Opaque };
@@ -28,7 +24,6 @@ namespace TileStories.Services
         public TsIconButton Where { get; }
         public TsIconButton Back { get; }
         public TsIconButton Down { get; }
-        public TsIconButton Minimise { get; }
         public TsChevron BackChevron { get; }
         public TsChevron DownChevron { get; }
         public VisualElement Head { get; }
@@ -46,9 +41,8 @@ namespace TileStories.Services
         private readonly FadePainter _linePainter = new(new FadeOptions(null, true));
         private Color _lineInk;
         private bool _themeMedium;
-        private readonly List<(VisualElement part, int at)> _lowered = new();
         private string _form = Row;
-        private Action _onClose, _onMinimise;
+        private Action _onClose;
         private VisualElement _held;
 
         public string TitleText => _form == InPanel ? _heading.Words : Title.resolvedStyle.display == DisplayStyle.None ? "" : Title.text;
@@ -58,8 +52,6 @@ namespace TileStories.Services
         {
             name = "ts-topbar";
             AddToClassList(RootClass);
-            ShowTitleWeight();
-            RegisterCallback<AttachToPanelEvent>(_ => ShowTitleWeight());
             Add(TsParts.Frame());
             Bar = new VisualElement { name = "ts-topbar-row" };
             Bar.AddToClassList(RootClass + "__row");
@@ -76,8 +68,6 @@ namespace TileStories.Services
             Where.Context = TsIconButton.InHead;
             DownChevron = Chevron("ts-topbar-down", TsChevron.Down, onDown);
             Down = DownChevron.Button;
-            Minimise = Slot("down", "s", () => _onMinimise?.Invoke());
-            Minimise.name = "ts-topbar-minimise";
 
             Head = new VisualElement { name = "ts-topbar-head" };
             Head.AddToClassList(RootClass + "__head");
@@ -96,7 +86,6 @@ namespace TileStories.Services
             Bar.Add(Where);
             Bar.Add(BackChevron);
             Bar.Add(DownChevron);
-            Bar.Add(Minimise);
             _heading.AddToClassList(RootClass + "__heading");
             _large.AddToClassList(RootClass + "__large");
             Add(_large);
@@ -112,7 +101,7 @@ namespace TileStories.Services
             _hasClose = onClose != null;
             Close.style.display = _hasClose ? DisplayStyle.Flex : DisplayStyle.None;
             Where.style.display = onWhere == null ? DisplayStyle.None : DisplayStyle.Flex;
-            Down.style.display = DownChevron.style.display = Minimise.style.display = DisplayStyle.None;
+            Down.style.display = DownChevron.style.display = DisplayStyle.None;
             ShowForm();
         }
 
@@ -195,25 +184,6 @@ namespace TileStories.Services
             _linePainter.Options = new FadeOptions(straight ? TopBarRule.Line(_lineInk, w) : null, true);
         }
 
-        private void Glow()
-        {
-            bool on = _form != InPanel;
-            foreach (var b in Buttons())
-            {
-                var disc = b.Q(className: TsIconButton.Block + "__disc");
-                if (disc == null) continue;
-                var glow = disc.Q<TsVolume>(className: GlowClass);
-                if (on && glow == null)
-                {
-                    glow = new TsVolume { name = "ts-topbar-glow" };
-                    glow.RemoveFromClassList(TsVolume.Block);
-                    glow.AddToClassList(GlowClass);
-                    disc.Insert(0, glow);
-                }
-                else if (!on) glow?.RemoveFromHierarchy();
-            }
-        }
-
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
 
         public const string OverMediaClass = RootClass + "--over-media", CapsuleClass = RootClass + "--capsule", HeadPathOnlyClass = RootClass + "__head--path-only";
@@ -276,29 +246,6 @@ namespace TileStories.Services
             Close.style.display = _hasClose && (LeadPart == null || _form == InPanel) ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        public void SetMinimise(Action clicked)
-        {
-            _onMinimise = clicked;
-            Minimise.style.display = clicked == null ? DisplayStyle.None : DisplayStyle.Flex;
-        }
-
-        public VisualElement LowRow { get; private set; }
-
-        public void Low(VisualElement row)
-        {
-            foreach (var (part, at) in _lowered) Bar.Insert(Math.Min(at, Bar.childCount), part);
-            _lowered.Clear();
-            LowRow = row;
-            EnableInClassList(LowClass, row != null);
-            if (row == null) return;
-            int head = Bar.IndexOf(Head), lead = 0;
-            var parts = new List<VisualElement>(Bar.Children());
-            for (int i = 0; i < parts.Count; i++)
-                if (i != head && !_trail.Contains(parts[i])) _lowered.Add((parts[i], i));
-            foreach (var (part, at) in _lowered)
-                if (at < head) row.Insert(lead++, part); else row.Add(part);
-        }
-
         public bool PinnedIn { get => ClassListContains(PinnedInClass); set => EnableInClassList(PinnedInClass, value); }
 
         public void Hold(VisualElement row)
@@ -349,7 +296,6 @@ namespace TileStories.Services
         private void ShowForm()
         {
             TsParts.Modifier(this, RootClass, Forms, _form);
-            Title.EnableInClassList(DisplayClass, _form != Compact);
             bool panel = _form == InPanel;
             if (panel && _heading.parent != Head) Head.Insert(0, _heading);
             if (!panel) _heading.RemoveFromHierarchy();
@@ -357,7 +303,6 @@ namespace TileStories.Services
             if (panel) { Bar.Add(Close); SetEnd(false, false); } else if (Bar.IndexOf(Close) != 0) Bar.Insert(0, Close);
             Close.style.display = _hasClose && (LeadPart == null || panel) ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var b in Buttons()) b.Context = panel ? "chrome" : TsIconButton.InHead;
-            Glow();
             ShowCapsule();
             ShowLine();
         }
@@ -367,10 +312,10 @@ namespace TileStories.Services
             bool form = _form == Row || _form == Pinned;
             bool words = _titleShown && TitleIn && (form || !_overMedia), row = _overMedia && words && form;
             EnableInClassList(CapsuleClass, row);
-            Title.Role = _form == Compact ? "label" : row ? "open" : "heading";
-            Title.Align = _form == Compact ? "center" : "";
-            Title.Weight = _form != Compact && (ClassListContains(RootClass + "--" + TitleOption + "-medium") || _themeMedium) ? "regular" : row ? "bold" : "role";
-            Title.style.display = _titleShown && (form || (_form == Compact && !_overMedia)) ? DisplayStyle.Flex : DisplayStyle.None;
+            Title.Role = row ? "open" : "heading";
+            Title.Align = "";
+            Title.Weight = _themeMedium ? "regular" : row ? "bold" : "role";
+            Title.style.display = _titleShown && form ? DisplayStyle.Flex : DisplayStyle.None;
             _large.style.display = _form == Large && !_overMedia ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var b in Buttons()) b.OverMedia = _overMedia && !row;
             Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
@@ -386,7 +331,6 @@ namespace TileStories.Services
             yield return Back;
             yield return Down;
             yield return Where;
-            yield return Minimise;
             if (LeadPart is TsIconButton lead) yield return lead;
             foreach (var t in _trail) if (t is TsIconButton b) yield return b;
         }
@@ -423,7 +367,5 @@ namespace TileStories.Services
             chevron.Button.Context = TsIconButton.InHead;
             return chevron;
         }
-
-        private void ShowTitleWeight() => TsParts.Option(this, RootClass, TitleOption, TitleWeights, KitOptions.TitleWeight.Of(this));
     }
 }

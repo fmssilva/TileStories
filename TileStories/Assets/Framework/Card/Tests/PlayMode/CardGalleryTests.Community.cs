@@ -46,8 +46,8 @@ namespace TileStories.Tests
             Assert.AreEqual("thumbs", raised.Variant);
             Assert.AreEqual("up", raised.Value);
             Assert.AreEqual(FeedbackRule.ThumbUp, _harness.State.Vote(entry, CardGalleryDefinitions.QuizBlockKey), "remembered");
-            Assert.IsTrue(feedback.Votes[0].Button.Selected, "the thumb given wears the kit's Selected face");
-            Assert.IsFalse(feedback.Votes[1].Button.Selected, "the other stays Normal");
+            Assert.IsTrue(feedback.Votes[0].Button.Strong, "the thumb given wears the kit's Selected face");
+            Assert.IsFalse(feedback.Votes[1].Button.Strong, "the other stays Normal");
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual("Thank you for your feedback", feedback.Thanks.text);
             yield return Render("Card_feedback_thumbs_voted");
@@ -60,7 +60,7 @@ namespace TileStories.Tests
             // - closed and opened again: shown as given, and no new event
             yield return ShowBlock(entry, v => feedback = (FeedbackBlockView)v);
             Assert.AreEqual(FeedbackRule.ThumbUp, feedback.Voted, "remembered across a rebind");
-            Assert.IsTrue(feedback.Votes[0].Button.Selected);
+            Assert.IsTrue(feedback.Votes[0].Button.Strong);
             Assert.IsTrue(CardTestInput.IsShown(feedback.Thanks, feedback.Root));
             Assert.AreEqual(1, events.Raised.Count, "showing a remembered vote reports nothing");
 

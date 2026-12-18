@@ -1,10 +1,4 @@
-/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner, skeleton).
-   Type and states (the Lab's components/type.css): TsText's roles on the size tokens (each follows the text step), the display roles'
-   face from the generated sheet (the theme's display selectors), and the tiles loader. Unity limits: no text-transform (TsText
-   upper-cases a caps eyebrow), no em letter-spacing (the Display XL tracking -0.02em is not drawn). The display roles draw their face's
-   own weight (SemiBold cuts): a bold style would synthesize a heavier Fredoka, which has no bold cut. */
-
-/* flush: every text but the kit's words that keep a Unity Label's own box (TsText.UnityBox: its margins, padding, one line, the parent's ink) */
+/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner). */
 .ts-type--flush { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
@@ -13,52 +7,36 @@
 .ts-type--body { font-size: var(--ts-size-body); }
 .ts-type--open { font-size: var(--ts-size-body-open); }
 .ts-type--label { font-size: var(--ts-size-body); -unity-font-style: bold; }
-/* lead: a panel's one bold opening line (the Guide line, V11 mock 15.5 bold; G-A) */
 .ts-type--lead { font-size: var(--ts-size-lead); -unity-font-style: bold; }
 .ts-type--chip { font-size: var(--ts-size-chip); }
-/* a button's label speaks at the button size (V11 mock 16 bold; G-A) */
 .ts-btn > .ts-type--label { font-size: var(--ts-size-button); }
 .ts-type--caption { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
 .ts-type--small { font-size: var(--ts-size-eyebrow); }
-/* tab: the bars' kind words (Navigation bar, Sub-row kinds), the theme's fixed bar size: it does not follow the text step */
 .ts-type--tab { font-size: var(--ts-navbar-label); }
-/* key: a small key's capitals (the When well's era keys and its inner line's title; V12d, AT-252(2), G-A D15): the theme's fixed key size */
 .ts-type--key { font-size: var(--ts-size-key); }
 .ts-type--eyebrow { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
 .ts-type--stat { font-size: var(--ts-size-stat); }
 .ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }
 
-/* the options (AT-146): two classes, so they win over the role and over a part's own text class */
 .ts-type.ts-type--weight-bold { -unity-font-style: bold; }
 .ts-type.ts-type--weight-regular { -unity-font-style: normal; }
 .ts-type.ts-type--italic { -unity-font-style: italic; }
 .ts-type.ts-type--italic.ts-type--weight-bold { -unity-font-style: bold-and-italic; }
 .ts-type.ts-type--ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* a section's overline (U-CL A5, D-14; md-01 / md-25): a short accent rule, then the words in the accent's ink and bold; its height is the
-   words' line, never less than the rule (the old row's floor: the rule drawn on the text's mesh adds no box of its own) */
 .ts-type.ts-type--lead-rule { padding-left: var(--ts-space-6); min-height: var(--ts-chosen-border); color: var(--ts-accent-text); -unity-font-style: bold; }
 .ts-type.ts-type--align-start { -unity-text-align: middle-left; }
 .ts-type.ts-type--align-center { -unity-text-align: middle-center; }
 .ts-type.ts-type--align-end { -unity-text-align: middle-right; }
 .ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
-/* words straight on a picture (U-CL A5): the on-scrim ink with the text halo (the clear nav bar's, Nav.uss) */
 .ts-type.ts-type--on-picture { color: var(--ts-on-scrim); text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo); -unity-text-outline-width: var(--ts-text-halo-close-width); -unity-text-outline-color: var(--ts-text-halo); }
-/* the eyebrow on a picture is too small for a halo (4.5:1 on the worst wall pixel, U-CL SWEEP): it sits on the picture tag's plate (TsBadge tag glass) */
 .ts-type.ts-type--eyebrow.ts-type--on-picture { align-self: flex-start; padding: var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-chrome-glass-hero); text-shadow: none; -unity-text-outline-width: 0; }
 
-/* the look's eyebrow: the theme's caps (--ts-eyebrow-caps: Premium caps, Playful sentence case), Premium tracked */
 .ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }
 .ts-style-glass .ts-type--eyebrow { letter-spacing: var(--ts-open-eyebrow-tracking); }
 .ts-style-balloons .ts-type--eyebrow { letter-spacing: 0; }
-/* Gold (AT-247 = V11): the Guide's own labels in the look's gold ink */
 .ts-type.ts-type--gold { color: var(--ts-gold-ink); }
-/* caps and tracked in every look (TsText.Caps, AT-49): a label that is always the eyebrow's Premium form */
 .ts-type.ts-type--caps { --type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 
-/* the tiles loader: five azulejo tiles (the accent's two corner quarters and its centre dot on its wash), each swinging between
-   its low form and its full form (TsTiles flips ts-tiles__tile--low per tile, in turn). Premium breathes; Playful hops. Each loader
-   declares the part contract --loader-beat: an element with a custom property is told when its style resolves (a look or a motion
-   class changed; without it the loaders keep moving under Reduce Motion, U-CL K9a proof). Its beat itself is read from the theme. */
 .ts-tiles { flex-direction: row; --loader-beat: var(--ts-duration-slower); }
 .ts-tiles__tile {
     width: var(--ts-space-5);
@@ -84,14 +62,11 @@
     border-bottom-right-radius: var(--ts-radius-round);
     background-color: var(--ts-accent);
 }
-/* a quarter disc on two opposite corners (its centre on the corner), the dot in the middle: shares of the tile's side */
 .ts-tiles__corner { width: 74%; height: 74%; }
 .ts-tiles__corner--a { left: -37%; top: -37%; }
 .ts-tiles__corner--b { right: -37%; bottom: -37%; }
 .ts-tiles__dot { left: 38%; top: 38%; width: 24%; height: 24%; }
 .ts-tiles__tile--low { opacity: var(--ts-alpha-faint); }
-/* Playful: outlined rounded squares (28 % of the side: its own radii would make a disc and lose the corners), a little tilted,
-   hopping: the low form sits a step down, the row keeps that room at its foot */
 .ts-style-balloons .ts-tiles { padding-bottom: var(--ts-space-2); }
 .ts-style-balloons .ts-tiles__tile {
     border-top-left-radius: 28%;
@@ -106,7 +81,6 @@
 .ts-style-balloons .ts-tiles__tile--even { rotate: var(--ts-tilt-tile-even); }
 .ts-style-balloons .ts-tiles__tile--low { translate: 0 var(--ts-space-2); }
 
-/* the spinner: a round track, its top quarter the accent, turning (TsSpinner restarts the turn each beat) */
 .ts-spinner {
     --loader-beat: var(--ts-duration-slower);
     flex-shrink: 0;
@@ -122,40 +96,9 @@
 }
 .ts-spinner--turn { rotate: 360deg; transition-property: rotate; transition-duration: var(--ts-duration-slower); transition-timing-function: linear; }
 
-/* the skeleton: a picture and two lines per row, breathing (TsSkeleton flips ts-skeleton--low) */
-.ts-skeleton { flex-direction: column; width: 100%; --loader-beat: var(--ts-duration-slower); }
-.ts-skeleton__row { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-3); }
-.ts-skeleton__pic, .ts-skeleton__line {
-    background-color: var(--ts-hair);
-    transition-property: opacity;
-    transition-duration: var(--ts-duration-slower);
-    transition-timing-function: var(--ts-ease);
-}
-.ts-skeleton__pic {
-    flex-shrink: 0;
-    width: var(--ts-chrome-disc);
-    height: var(--ts-chrome-disc);
-    margin-right: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-}
-.ts-skeleton__lines { flex-grow: 1; flex-direction: column; }
-.ts-skeleton__line {
-    height: var(--ts-space-3);
-    border-top-left-radius: var(--ts-radius-s);
-    border-top-right-radius: var(--ts-radius-s);
-    border-bottom-left-radius: var(--ts-radius-s);
-    border-bottom-right-radius: var(--ts-radius-s);
-}
-.ts-skeleton__line--short { width: 60%; margin-top: var(--ts-space-2); }
-.ts-skeleton--low .ts-skeleton__pic, .ts-skeleton--low .ts-skeleton__line { opacity: var(--ts-alpha-faint); }
-
 .ts-mark { align-self: flex-start; }
 .ts-style-balloons .ts-mark { padding: var(--ts-space-1) var(--ts-space-2); }
 .ts-style-balloons .ts-mark > .ts-frame { display: flex; --hand: "brush"; --hand-face: var(--ts-role-guide); --hand-lip: "0"; }
 .ts-style-balloons .ts-mark > .ts-mark__words { color: var(--ts-role-guide-ink); }
 
-/* the read-along's layer (TsReadAlong): a sibling just behind the text, on the text's own box (set from the text's layout) */
 .ts-read-along { position: absolute; }

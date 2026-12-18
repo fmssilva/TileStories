@@ -1,3 +1,4 @@
+// The Sub-row: the second row a client's open button shows (OT-44/49), its kinds (AddKind) at the compact size (OT-57/64).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,9 +7,6 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The Sub-row: the second row a client's open button shows (OT-44/49), its kinds (AddKind) at the compact size (OT-57/64).
-    // The App tab's Sub-row (1.2.4; DC-82/94, OT-71/77, AT-219/225): the raised row on its top line that runs round the corners and fades
-    // (SubRowArc), lifted by its relief (--ts-subrow-volume/-drop) over the sunk well of its sub-sub-row; the light ⌄ on the line closes it.
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -56,7 +54,6 @@ namespace TileStories.Services
             Arc = new SubRowArc();
             _row.Add(Arc);
             TsParts.Volume(_row);
-            // - V12d (AT-251, AT-257; G-A D5): Playful draws the panel and its When well in its hand line (Nav.uss)
             _row.Insert(0, TsParts.Frame());
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
@@ -86,7 +83,6 @@ namespace TileStories.Services
             Show();
         }
 
-        // the short line a client puts under its open button (On tap's Media, OT-45/127), the long line's ink and width
         public VisualElement Tab { get; }
         public SubRowArc Arc { get; }
         public VisualElement SecondRow => _row;
@@ -97,7 +93,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); ShowFaces(); } }
 
-        // - V12d (AT-255): the sub-row on its own (not a panel's head) wears --panel, the mock's raised panel metrics (Nav.uss)
         [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); EnableInClassList(Block + "--panel", !value); ShowKinds(); } }
 
         public bool Shown { get => _shown; set { _shown = value; Show(); } }
@@ -119,9 +114,7 @@ namespace TileStories.Services
         {
             var key = new TsPressable(Block + "__key", clicked) { name = "period-key-" + _periodKeys.Count };
             key.Add(TsParts.Frame());
-            // - V12d (AT-252(2), G-A D15): the era key a solid raised key in the well, its relief a TsVolume (Nav.uss)
             TsParts.Volume(key);
-            // - V12d (AT-252(2), G-A D15): the era key's words the key role, the mock's small capitals
             var label = new TsText(words, "key") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__key-words");
             key.Add(label);
@@ -146,7 +139,6 @@ namespace TileStories.Services
             var inner = Part("inner");
             TsParts.Volume(inner);
             inner.Add(Part("inner-rule"));
-            // - V12d (G-A D17): the inner line's title the key role, clear of the chevron under the moment
             var head = new TsText(title, "key") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true, Weight = "bold" };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
@@ -156,7 +148,6 @@ namespace TileStories.Services
             up.AddToClassList(Block + "__inner-close");
             up.Wear(TsChevron.OnTab, true);
             inner.Add(up);
-            // - AT-251 (G-A D17): the up chevron sits exactly under the chosen moment's dot, centred on the inner line's top edge
             inner.RegisterCallback<GeometryChangedEvent>(_ => PlaceUp(inner, up));
             _periods.Add(inner);
             EnableInClassList(Block + "--periods", true);
@@ -311,7 +302,6 @@ namespace TileStories.Services
             for (int i = 0; i < _kinds.Count; i++)
             {
                 _kinds[i].Strong = i == _chosenKind;
-                // - V12d (AT-255, G-A D14): every sub-row's kind words the bars' kind size (tab), the mock's 12 pt
                 _kinds[i].LabelRole = "tab";
                 _kinds[i].LabelWeight = Head ? "regular" : "bold";
             }

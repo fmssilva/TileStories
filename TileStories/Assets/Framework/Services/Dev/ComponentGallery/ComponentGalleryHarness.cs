@@ -1,3 +1,4 @@
+// The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,15 +9,12 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
-    // Phase A, no AR: the four looks side by side or one full screen; Capture renders each format into a texture (no Game
-    // view, no focus) and writes PNGs under TestEvidence/DesignSystem, a scrolling page whole (a cg-fixed page at its screen). Dev only.
     [ExecuteAlways]
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense, Nav, Fields, States, Avatar, Recorder, Read, HelloRead, PageBars, PageMarks, MediaControls, Sheet, Globals, Timeline, DemoGallery, DemoItem, DemoGuide, DemoSettings, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoWorld, DemoSubRow, DemoCommands, DemoTimeline, DemoV8, DemoV11Card, DemoV11Chat, DemoV11Cta,
-            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12Downloads, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
+            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -76,7 +74,7 @@ namespace TileStories.DevTools
             Study.UseOptions(style);
             ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            var built = page == Page.DemoV8 ? ComponentGalleryV8Page.Build(backdrop) : ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
+            var built = ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
                 : ComponentGalleryV12Page.Shows(page) ? ComponentGalleryV12Page.Build(page, backdrop, Array.IndexOf(Looks, (style, mode)))
                 : ComponentGalleryPages.Build(page, backdrop, Study);
             col.Add(built);
@@ -132,6 +130,7 @@ namespace TileStories.DevTools
                             tall.Release();
                             Destroy(tall);
                         }
+                        if (WriteRects) File.WriteAllText(Path.ChangeExtension(file, ".json"), Rects(doc.rootVisualElement, (float)rt.width / Mathf.Max(1f, doc.rootVisualElement.layout.width)));
                         written.Append(Path.GetFileName(file)).Append(' ');
                     }
                     doc.panelSettings = shared;
@@ -148,6 +147,31 @@ namespace TileStories.DevTools
                 Build();
             }
             done?.Invoke(written.ToString());
+        }
+
+        public bool WriteRects;
+
+        private static string Rects(VisualElement root, float scale)
+        {
+            var sb = new System.Text.StringBuilder("[");
+            bool first = true;
+            var origin = root.worldBound.position;
+            root.Query<VisualElement>().ForEach(e =>
+            {
+                if (e.resolvedStyle.display == DisplayStyle.None || e.worldBound.width < 2f || e.worldBound.height < 2f) return;
+                string type = e.GetType().Name;
+                string classes = string.Join(" ", e.GetClasses());
+                if (!type.StartsWith("Ts") && classes.IndexOf("ts-", StringComparison.Ordinal) < 0) return;
+                var r = e.worldBound;
+                if (!first) sb.Append(',');
+                first = false;
+                sb.Append("{\"type\":\"").Append(type).Append("\",\"classes\":\"").Append(classes.Replace("\"", "")).Append("\",\"name\":\"").Append((e.name ?? "").Replace("\"", ""))
+                    .Append("\",\"x\":").Append(((r.x - origin.x) * scale).ToString("F0", System.Globalization.CultureInfo.InvariantCulture))
+                    .Append(",\"y\":").Append(((r.y - origin.y) * scale).ToString("F0", System.Globalization.CultureInfo.InvariantCulture))
+                    .Append(",\"w\":").Append((r.width * scale).ToString("F0", System.Globalization.CultureInfo.InvariantCulture))
+                    .Append(",\"h\":").Append((r.height * scale).ToString("F0", System.Globalization.CultureInfo.InvariantCulture)).Append('}');
+            });
+            return sb.Append(']').ToString();
         }
 
         private static float WholeHeight(VisualElement root)

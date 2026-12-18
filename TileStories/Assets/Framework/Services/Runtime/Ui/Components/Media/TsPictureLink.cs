@@ -1,13 +1,10 @@
+// The Picture link: a link to a media item inside words, its picture in front.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Picture link: a link to a media item inside words, its picture in front.
-    // The App tab's Picture link (md-09, md-16; MD-582, ahead of the Lab): a capsule on the field's edge -- the target's picture in a round
-    // left end, its kind tag in small caps (or an icon), the target's name in the link colour and a › at its end. One default form; a tap
-    // opens the target (the client's). Media.uss.
     [UxmlElement]
     public partial class TsPictureLink : Button
     {

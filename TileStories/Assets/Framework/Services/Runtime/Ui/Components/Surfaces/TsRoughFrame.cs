@@ -1,3 +1,4 @@
+// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box.
     [UxmlElement]
     public partial class TsRoughFrame : VisualElement
     {

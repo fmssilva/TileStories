@@ -1,6 +1,6 @@
+// The Navigation bar's look rules, pure: what each item shows, the chosen disc, its colours and Playful's lift.
 namespace TileStories.Services
 {
-    // The Navigation bar's look rules, pure: what each item shows, the chosen disc, its colours and Playful's lift.
     public static class NavBarLookRule
     {
         public const string LabelsIconAndText = "icon_and_text";
@@ -27,7 +27,6 @@ namespace TileStories.Services
 
         public const string GuideLabel = "--ts-guide-label";
 
-        // The main bar's chosen (AT-94): its own token, Playful light the AT2 print's navy where the accent is marigold; InkOn reads its -ink
         public const string MainChosen = "--ts-navbar-main-chosen";
 
         public static string LabelToken(bool chosen, bool lit, string iconToken, string chosenToken, string chosenWordsToken) =>

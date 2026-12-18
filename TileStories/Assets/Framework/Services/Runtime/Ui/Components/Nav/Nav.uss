@@ -1,5 +1,4 @@
 /* Nav (the Lab's components/nav.css): the Sub-row; Playful lines by the hand generator. */
-
 .ts-subrow { width: 100%; }
 .ts-subrow__main { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
 .ts-subrow__cell { flex-direction: column; align-items: stretch; margin: var(--ts-space-1) var(--ts-space-2) var(--ts-space-2) 0; }
@@ -16,7 +15,6 @@
 .ts-subrow--lines-long .ts-subrow__tab { visibility: hidden; }
 .ts-subrow__row { display: none; flex-direction: column; }
 .ts-subrow--open > .ts-subrow__row { display: flex; }
-/* OT-45/127: the long line = the short one, the same colour and thickness (both --ts-chosen-border, the line's own ink --ts-subrow-line) */
 .ts-subrow__rule {
     height: var(--ts-chosen-border);
     margin-bottom: var(--ts-space-2);
@@ -34,20 +32,15 @@
 .ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-subrow-line); --hand-lip: "0"; --hand-shine: "none"; }
 
-/* Alone: only the second row (the client's own buttons open it, OT-49). Kinds: the compact size, icon over word, one line (OT-57/64).
-   Row: the raised level, one step above its panel, rounded at every corner, its long line on top (OT-71/77); the chevron soft, top
-   right (OT-66). Scroll: the parchment roll (ScrollPaper), the kinds down it, the chevron on the top roller's right end (OT-76). */
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
-/* OT-47: a row longer than its line slides; the mist at its far edge until the last kind shows (SubRowView.Measure) */
 .ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration-fade); }
 .ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
 .ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
 .ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }
-/* the kinds' and the ⌄'s faces are the kit's (TsIconButton.Face tab/seal/round, TsChevron.Wear; Buttons.uss): here only their place */
 .ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-subrow-kind-gap) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-subrow-kind-side) var(--ts-space-1) var(--ts-subrow-kind-side); }
 .ts-subrow--layout-row > .ts-subrow__row {
     padding: 0 0 var(--ts-space-2) var(--ts-space-2);
@@ -55,7 +48,6 @@
     background-color: var(--ts-glass-bar);
     padding-top: var(--ts-subrow-row-edge);
 }
-/* its long line on top runs to the row's end; the chevron sits on it there, closing it (OT-104, OT-113); the kinds run to the row's edge (OT-117) */
 .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule {
     position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-row-radius); top: 0; height: var(--ts-subrow-row-edge);
     background-color: var(--ts-subrow-line);
@@ -63,33 +55,20 @@
 .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); }
 .ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow__arc { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-/* the top line (SubRowArc, AT-219): Premium's alone row draws it on every edge (straight between the corners on the rule edge, to the
-   tips on an arc edge); Playful keeps its hand rule on the rule edge, the arc on an arc edge; the Head has none (md-22) */
-.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: flex; }
-.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule,
-.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__rule,
-.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__rule { display: none; }
-/* the relief (A16: the row's level read from the sub-sub-row's): its own volume kind, --ts-subrow-volume / --ts-subrow-drop */
-.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-volume { display: flex; --vol: "subrow"; }
-.ts-style-glass .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--head.ts-subrow--layout-row.ts-subrow--edge-arc > .ts-subrow__row > .ts-subrow__arc,
-.ts-subrow--head.ts-subrow--layout-row.ts-subrow--edge-arc-relief > .ts-subrow__row > .ts-subrow__arc { display: none; }
+.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc { display: flex; }
+.ts-style-glass .ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule { display: none; }
+.ts-style-glass .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__arc { display: none; }
 .ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
 .ts-subrow--layout-scroll > .ts-subrow__row { width: var(--ts-scroll-width); padding: var(--ts-scroll-pad-top) var(--ts-space-3) var(--ts-scroll-pad-bottom) var(--ts-space-3); align-items: center; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__paper { display: flex; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__rule { display: none; }
 .ts-subrow--layout-scroll .ts-subrow__subs { flex-direction: column; align-items: center; }
 .ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: var(--ts-scroll-kind-pad-top) 0 var(--ts-scroll-kind-pad-bottom) 0; min-height: var(--ts-scroll-kind-height); }
-/* on the top roller's right end, a dark disc under a cream chevron (OT-104, the OT7 sub_playful prints) */
 .ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-scroll-close-lift); opacity: 1; }
 
-/* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
 .ts-navbar { overflow: visible; }
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-navbar__frame { right: 0; left: 0; }
-/* NB-57: Premium glass's volume on the bar's body (the Lab's .ts-glass-vol .ts-mat-glass: --ts-glass-volume, --ts-glass-drop) */
 .ts-navbar__body { position: absolute; left: 0; right: 0; }
 .ts-navbar__body > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
@@ -112,15 +91,12 @@
 }
 .ts-navbar__item:hover, .ts-navbar__item:active { background-color: var(--ts-clear); }
 .ts-navbar__icon { width: var(--ts-navbar-icon); height: var(--ts-navbar-icon); }
-/* the bar's icon line (AT-87, U-AT3a4): on the kit icon itself, every glyph of the bar (a card bar's family icon too) at the bar's stroke */
 .ts-navbar__icon.ts-icon, .ts-navbar__icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke); }
 .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon.ts-icon, .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon .ts-icon, .ts-navbar--bold .ts-navbar__disc-icon.ts-icon, .ts-navbar--bold .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke-bold); }
-/* the bar labels bold (V12d, AT-255) */
 .ts-navbar__label { white-space: nowrap; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .ts-navbar--labels-text .ts-navbar__label { margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
 .ts-navbar--top .ts-navbar__label { margin: 0 0 var(--ts-space-1) 0; }
-/* the words' halo over a picture: only a bar with the halo option (TsNavBar.Halo; the card's bar) */
 .ts-navbar--halo.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
     text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo);
     -unity-text-outline-width: var(--ts-text-halo-close-width);
@@ -141,42 +117,35 @@
     border-radius: var(--ts-tab-underline);
 }
 
-/* the lit item's growth, the theme's (TsNavBar reads it on the bar: a part with a custom property is told when its look changes) */
 .ts-navbar { --navbar-hi-grow: var(--ts-navbar-hi-grow); }
 .ts-navbar__hi { position: absolute; display: none; }
-/* the lit item (AT-25, OT-78): the CTA's normal face lit gold (TsHalo); chosen too, the strong accent face (ButtonStates) */
 .ts-navbar__hi-face { align-items: center; justify-content: center; background-color: var(--ts-sheet-open); }
 .ts-navbar__hi--strong > .ts-navbar__hi-face { background-color: var(--ts-accent); }
 .ts-style-balloons .ts-navbar__hi-face { background-color: var(--ts-clear); }
 .ts-navbar__hi-face > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "solid"; }
-/* V11 (AT-247): the lit CTA item takes the CTA's gold graded rim (TsVolume kind "cta") */
 .ts-glass-vol .ts-navbar__hi--cta > .ts-navbar__hi-face > .ts-volume { --vol: "cta"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-frame {
     display: flex;
     --hand: "circle";
-    /* V12d (AT-255, morning list 9): the lit item's disc wears the glass disc face (--fDisc), never the balloon colour */
     --hand-face: var(--ts-button-glass);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
-    /* AT-93: a round disc stays round (low wobble), its line inside ~1.5 pt past the box (the print's size) */
     --hand-wobble: "--ts-wobble-round";
     --hand-outer: "1.5";
 }
 .ts-style-balloons .ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-face: var(--ts-accent); }
-/* CTA + Selected (AT-92, AT-96): one bold line, the gold light outside it (TsHalo); no second ring */
 .ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-weight: "cta"; --hand-ink: var(--ts-cta-line); }
 
 .ts-style-balloons .ts-navbar__frame {
     display: flex;
-    /* the shine stays in the bar's corner, never over the first item (navbar _todo) */
     --hand-shine: "corner";
     --hand: "box";
     --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-navbar-glass);
+    --hand-face: var(--ts-glass-panel);
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
@@ -191,70 +160,13 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-weight: "bold";
-    /* AT-84, AT-90: the balloon keeps the bar's line ink (no contrast swap) and the AT2 print's shine, at the disc's own alpha (AT-93) */
     --hand-ink-swap: "off";
     --hand-shine: "corner";
     --hand-shine-col: var(--ts-shine-disc);
-    /* AT-93: round (low wobble), the line inside ~1.5 pt past the 36 pt box: ~39 pt across as the print */
     --hand-wobble: "--ts-wobble-round";
     --hand-outer: "1.5";
 }
 
-/* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */
-.ts-pointer {
-    flex-shrink: 0;
-    min-height: var(--ts-touch-target);
-    min-width: var(--ts-touch-target);
-    margin: 0;
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-app-glass-edge);
-    background-color: var(--ts-glass-bar);
-    transition-property: scale, translate;
-    transition-duration: var(--ts-duration-fast);
-}
-.ts-pointer__name { color: var(--ts-ink); padding: 0; margin: 0 0 0 var(--ts-space-1); white-space: nowrap; }
-.ts-pointer__far { color: var(--ts-ink-2); padding: 0; margin: 0 0 0 var(--ts-space-2); white-space: nowrap; }
-.ts-pointer__far--none { display: none; }
-/* its dot (a TsStatusDot family) at the chip's 12 pt */
-.ts-pointer__dot { width: var(--ts-space-3); height: var(--ts-space-3); }
-.ts-pointer__arrow { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
-.ts-pointer--look-dot, .ts-pointer--look-arrow { justify-content: center; padding: 0; }
-.ts-pointer--look-chip > .ts-pointer__dot { margin-left: var(--ts-space-1); }
-.ts-pointer--target { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.ts-pointer:active, .ts-pointer.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); }
-.ts-motion-reduced .ts-pointer:active, .ts-motion-reduced .ts-pointer.ts--pressed { scale: 1 1; }
-
-.ts-style-balloons .ts-pointer { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-pointer > .ts-ring { display: none; }
-.ts-style-balloons .ts-pointer > .ts-frame {
-    display: flex;
-    --hand: "pill";
-    --hand-face: var(--ts-glass-bar);
-    --hand-lip: "--ts-lip-s";
-    --hand-lip-col: var(--ts-shadow-hard);
-}
-.ts-style-balloons .ts-pointer--look-dot > .ts-frame, .ts-style-balloons .ts-pointer--look-arrow > .ts-frame { display: none; }
-.ts-style-balloons .ts-pointer--look-dot, .ts-style-balloons .ts-pointer--look-arrow { background-color: var(--ts-glass-bar); border-color: var(--ts-app-glass-edge); }
-.ts-style-balloons .ts-pointer--target > .ts-frame { --hand-ring: var(--ts-accent-ring); }
-.ts-style-balloons .ts-pointer--target { border-width: var(--ts-line-width); }
-.ts-style-balloons .ts-pointer.ts--key-focus > .ts-frame, .ts-style-balloons .ts-pointer.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
-.ts-style-balloons .ts-pointer:active > .ts-frame, .ts-style-balloons .ts-pointer.ts--pressed > .ts-frame { --hand-lip: "0"; }
-.ts-style-balloons .ts-pointer:active, .ts-style-balloons .ts-pointer.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
-.ts-style-balloons .ts-pointer__dot { display: none; }
-.ts-touch-catdot.ts-style-balloons .ts-pointer__dot { display: flex; }
-.ts-style-balloons .ts-pointer--role-story > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
-.ts-style-balloons .ts-pointer--role-save > .ts-frame { --hand-face: var(--ts-role-save); --hand-lip-col: var(--ts-role-save-lip); }
-.ts-style-balloons .ts-pointer--role-guide > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }
-.ts-style-balloons .ts-pointer--role-media > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
-.ts-style-balloons .ts-pointer--role-play > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
-.ts-style-balloons .ts-pointer--role-story > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-story > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-story > .ts-pointer__arrow { color: var(--ts-role-story-ink); }
-.ts-style-balloons .ts-pointer--role-save > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-save > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-save > .ts-pointer__arrow { color: var(--ts-role-save-ink); }
-.ts-style-balloons .ts-pointer--role-guide > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-guide > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-guide > .ts-pointer__arrow { color: var(--ts-role-guide-ink); }
-.ts-style-balloons .ts-pointer--role-media > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-media > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-media > .ts-pointer__arrow { color: var(--ts-role-media-ink); }
-.ts-style-balloons .ts-pointer--role-play > .ts-pointer__name, .ts-style-balloons .ts-pointer--role-play > .ts-pointer__far, .ts-style-balloons .ts-pointer--role-play > .ts-pointer__arrow { color: var(--ts-role-play-ink); }
-/* U-MD2b (MD-148, 166, 167, 185, 336, 392, 483): the well = the When block (raised = the App tab's raised card: the sheet's face, the
-   raised volume; sunk; glow), the period keys (2 pt apart: the kinds' gap; 22 pt dots: the kinds' disc height), the inner line (its up
-   centred on its top line) */
 .ts-subrow__periods { display: none; flex-direction: column; margin: 0 var(--ts-space-2) 0 0; padding: var(--ts-space-3) var(--ts-space-2); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .ts-subrow--well-raised .ts-subrow__periods { background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-glass-over-edge); }
 .ts-subrow--well-raised .ts-subrow__periods > .ts-volume, .ts-subrow--well-raised .ts-subrow__inner > .ts-volume { display: flex; --vol: "well"; }
@@ -272,9 +184,7 @@
 .ts-subrow--period-raised .ts-subrow__key--on, .ts-subrow--period-outline .ts-subrow__key--on { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
 .ts-subrow--period-glow_underline .ts-subrow__key--on { border-bottom-color: var(--ts-accent); background-color: var(--ts-chosen-face); }
 .ts-subrow__dots { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
-/* the track: a box the dot cells' height, its line through their centres (MD-680: every dot in a cell the chosen's size) */
 .ts-subrow__track { position: absolute; left: var(--ts-space-4); right: var(--ts-space-4); top: 0; height: var(--ts-subrow-dot-chosen); justify-content: center; }
-/* (its line: a TsDivider track) */
 .ts-subrow__dot-cell { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); align-items: center; justify-content: center; }
 .ts-subrow__stop { align-items: center; margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
 .ts-subrow__stop-line { flex-direction: row; align-items: center; margin-top: var(--ts-space-1); }
@@ -282,7 +192,6 @@
 .ts-subrow__stop--on > .ts-subrow__stop-line > .ts-subrow__stop-words { color: var(--ts-accent-text); }
 .ts-subrow__inner { margin-top: var(--ts-space-3); padding: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); background-color: var(--ts-surface); }
 .ts-subrow__inner-rule { position: absolute; left: var(--ts-radius-l); right: var(--ts-radius-l); top: 0; height: var(--ts-chosen-border); background-color: var(--ts-subrow-line); }
-/* the inner line's stops in one row on its track, as the period dots (md-22; U-CL C8: the kit's, not each user's) */
 .ts-subrow__inner-body { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
 .ts-subrow__inner-title { margin: 0; padding: 0; color: var(--ts-accent-text); }
 .ts-subrow__inner > .ts-type.ts-subrow__inner-title { white-space: nowrap; }
@@ -291,28 +200,19 @@
 .ts-subrow__inner > .ts-chevron { position: absolute; right: var(--ts-space-3); top: 0; translate: 0 -50%; }
 .ts-style-balloons .ts-subrow__key { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { background-color: var(--ts-surface); border-color: var(--ts-outline); }
-/* the era keys' layouts (UseKeyLayout; MD-120/134, the gallery's Periods look): header = each key over its own points, its share of
-   the row (SpanKey, md-22); tabs = plain tabs with a line after each */
 .ts-subrow--keys-header .ts-subrow__keys, .ts-subrow--keys-tabs .ts-subrow__keys { justify-content: flex-start; }
 .ts-subrow--keys-header .ts-subrow__key, .ts-subrow--keys-tabs .ts-subrow__key { flex-shrink: 1; flex-basis: 0; justify-content: center; }
-/* header keys (md-22): each at least its words (a word is never cut, U-CL A5 defect 5), its points' share of the rest, a small gap between */
 .ts-subrow--keys-header .ts-subrow__key { flex-shrink: 0; flex-basis: auto; margin-right: var(--ts-space-1); }
 .ts-subrow--keys-tabs .ts-subrow__key { margin: 0; border-width: 0; border-right-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; background-color: var(--ts-clear); }
-/* the chosen kind in the row is its accent ring only, no chosen tick (r11, ot7; U-CL C8); in a panel's head it keeps the tick (md-22) */
 .ts-subrow--layout-row .ts-subrow__kind .ts-status-dot--chosen { display: none; }
 .ts-subrow--head .ts-subrow__kind .ts-status-dot--chosen { display: flex; }
-/* Head (md-22, MD-481): the open filters' panel head: no long line nor chevron, no glass of its own (the panel's); kinds = round discs
-   over their words: plain, the chosen ringed in accent with its check (the disc's dot), the CTA lit gold at its own size */
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row { padding: 0; background-color: var(--ts-clear); }
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule, .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { display: none; }
 .ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-subrow-head-halo-room); }
 .ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); }
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
 .ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; }
-.ts-style-balloons .ts-over-content { --ts-navbar-glass: var(--ts-glass-firm); }
 
-/* V12d (AT-255): the sub-row alone as the mock's raised panel -- the kinds' 38 pt discs 22 pt apart from 18 pt in, their tops 24 pt
-   down; the chevron in the panel's corner (its top on the panel's top, 20 pt in); the period well 12 pt in from the panel's sides */
 .ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row { padding-left: var(--ts-subrow-v12-inset); padding-right: var(--ts-subrow-v12-inset); }
 .ts-subrow--panel.ts-subrow--layout-row .ts-subrow__subs { padding-left: var(--ts-subrow-v12-subs-in); }
 .ts-subrow--panel.ts-subrow--layout-row .ts-subrow__kind { min-width: var(--ts-subrow-v12-disc); margin: 0 var(--ts-subrow-v12-gap) 0 0; padding: var(--ts-subrow-v12-kind-top) 0 var(--ts-space-1) 0; }
@@ -320,46 +220,32 @@
 .ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-v12-close-top); right: var(--ts-subrow-v12-close-in); }
 .ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__periods { margin: var(--ts-subrow-v12-well-gap) 0 var(--ts-subrow-v12-well-foot) 0; padding-top: var(--ts-subrow-v12-well-pad); padding-bottom: var(--ts-subrow-v12-well-pad); }
 
-/* ----- V12d When well (AT-252(2), AT-251, AT-255; G-A D10/D15/D17): the well a deep well in every look (the segmented track's face and
-   relief), its era keys solid raised keys across it (the glass face, the key's edge line, the glass relief; their row the well's width),
-   the inner line a nested plate (the nested face and relief, no accent rule), its words the eyebrow ink; the up chevron under the moment
-   (SubRowView.PlaceUp) ----- */
 .ts-style-glass .ts-subrow--well-raised .ts-subrow__periods, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__periods { background-color: var(--ts-well-face); border-width: 0; }
 .ts-style-glass .ts-subrow__keys, .ts-style-balloons .ts-subrow__keys { justify-content: flex-start; margin-left: var(--ts-era-key-gap-back); }
-/* a key's height (a raised key, not a strip: its own rule) */
 .ts-style-glass .ts-subrow--period-raised .ts-subrow__key, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { height: var(--ts-era-key-height); }
-.ts-style-glass .ts-subrow--period-raised .ts-subrow__key, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { flex-grow: 1; flex-shrink: 1; flex-basis: auto; justify-content: center; padding: 0 var(--ts-space-1); margin: 0 0 0 var(--ts-era-key-gap); background-color: var(--ts-glass-panel); border-width: var(--ts-line-width); border-color: var(--ts-era-key-edge); }
-.ts-style-glass .ts-subrow--period-raised .ts-subrow__key > .ts-volume, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key > .ts-volume { display: flex; --vol: "glass"; }
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { flex-grow: 1; flex-shrink: 1; flex-basis: auto; justify-content: center; padding: 0 var(--ts-space-1); margin: 0 0 0 var(--ts-era-key-gap); background-color: var(--ts-period-key-face); border-width: var(--ts-line-width); border-color: var(--ts-period-key-edge); }
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key > .ts-volume, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-glass .ts-subrow--period-raised .ts-subrow__key-words, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key-words { white-space: nowrap; }
-.ts-style-glass .ts-subrow--well-raised .ts-subrow__inner, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__inner { background-color: var(--ts-glass-nested); border-width: var(--ts-line-width); border-color: var(--ts-era-key-edge); }
+.ts-style-glass .ts-subrow--well-raised .ts-subrow__inner, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__inner { background-color: var(--ts-glass-nested); border-width: var(--ts-line-width); border-color: var(--ts-period-key-edge); }
 .ts-style-glass .ts-subrow--well-raised .ts-subrow__inner > .ts-volume, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__inner > .ts-volume { --vol: "nested"; }
 .ts-style-glass .ts-subrow__inner-rule, .ts-style-balloons .ts-subrow__inner-rule { display: none; }
 .ts-style-glass .ts-subrow__inner-title, .ts-style-balloons .ts-subrow__inner-title { color: var(--ts-ink-2); }
 
-/* ----- V12d face item (AT-255, G-A D56): the card bar's Guide is the guide's face on a glass disc in its gold ring, in its glyph's place ----- */
 .ts-navbar__face { display: none; flex-shrink: 0; width: var(--ts-navbar-face); height: var(--ts-navbar-face); margin-top: var(--ts-navbar-face-lift); margin-bottom: var(--ts-space-1); border-width: var(--ts-chosen-border); border-color: var(--ts-cta-line); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; background-color: var(--ts-glass-panel); -unity-background-scale-mode: scale-and-crop; }
 .ts-navbar__item--face > .ts-navbar__face { display: flex; }
-/* Premium: the face's ring the guide's gold (the V12d card bar's Guide disc, G-A D56) */
 .ts-style-glass .ts-navbar__face { border-color: var(--ts-guide-star); }
 
-/* ----- V12d Playful sub-row (AT-251, AT-257; G-A D5): the panel in the hand line, its face on the frame; the When well the sunk
-   well face with no hand line (the mock's) ----- */
 .ts-subrow__row > .ts-frame { display: none; }
 .ts-style-balloons .ts-subrow--panel > .ts-subrow__row { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow--panel > .ts-subrow__row > .ts-frame { display: flex; --hand: "box"; --hand-r: "--ts-subrow-row-radius"; --hand-face: var(--ts-glass-bar); --hand-lip: "0"; --hand-volume: "off"; }
 
-/* the chosen round kind in Playful: its white face in the bold hand ring (the mock's), not the accent fill */
 .ts-style-balloons .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-glass-panel); --hand-weight: "bold"; }
 .ts-style-balloons .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
 .ts-style-glass .ts-subrow__inner, .ts-style-balloons .ts-subrow__inner { margin-top: var(--ts-subrow-inner-gap); }
-/* V12d filter panel kinds (AT-255, G-A D14/D17): 40 pt discs 18 pt apart, no check badge (the chosen told by its ring and words); the inner
-   line's up chevron the mock's 32 pt disc */
 .ts-style-glass .ts-subrow--head .ts-subrow__kind, .ts-style-balloons .ts-subrow--head .ts-subrow__kind { min-width: var(--ts-subrow-head-disc); margin: 0 var(--ts-subrow-head-gap) 0 0; padding-left: 0; padding-right: 0; }
 .ts-style-glass .ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc, .ts-style-balloons .ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-head-disc); height: var(--ts-subrow-head-disc); }
 .ts-style-glass .ts-subrow--head .ts-subrow__kind #dot, .ts-style-balloons .ts-subrow--head .ts-subrow__kind #dot { display: none; }
 .ts-style-glass .ts-subrow__inner-close .ts-ibtn__disc, .ts-style-balloons .ts-subrow__inner-close .ts-ibtn__disc { width: var(--ts-subrow-inner-up); height: var(--ts-subrow-inner-up); }
-/* V12d (AT-255, G-A D9/D17): each stop a 60 pt cell centred on its dot, the dots evenly spread (the mock's), the moment's chevron clear of the inner title */
 .ts-style-glass .ts-subrow__stop, .ts-style-balloons .ts-subrow__stop { width: var(--ts-subrow-stop-cell); }
 .ts-style-glass .ts-subrow__track, .ts-style-balloons .ts-subrow__track { left: var(--ts-subrow-stop-half); right: var(--ts-subrow-stop-half); }
-/* V12d (AT-255, G-A D12): the chosen round kind is its accent ring alone (the mock's 2.5 pt ring, no relief over it) */
 .ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-volume, .ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-glint { display: none; }

@@ -195,7 +195,7 @@ namespace TileStories.Wall
                 }).ExecuteLater(16);
             }
             var m = Button(OnTapRule.MediaSlotKey);
-            if (m != null) m.Open = open;
+            if (m != null) m.Strong = open;
             if (!Balloon)
             {
                 Kinds.Tab.RemoveFromHierarchy();
@@ -441,7 +441,7 @@ namespace TileStories.Wall
             (_rampAt, _rampH) = (y0, h);
             theme.TryColour("--ts-ink", out var ink);
             theme.TryColour("--ts-ink-2", out var ink2);
-            theme.TryColour("--ts-glass-read", out var ground);
+            theme.TryColour("--ts-glass-panel", out var ground);
             bool dark = ThemeController.IsDark(this);
             const float K = 2.5f, R = FaceRadius;
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * K)), H = Mathf.Max(8, Mathf.RoundToInt(h * K));

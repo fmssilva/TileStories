@@ -1,10 +1,4 @@
 /* The page's App tab parts (Services/Runtime/Ui/Components/Page): the Top bar (TsTopBar). */
-
-/* The ONE head (AP1b/AP1c, NB-90, MD-95, AT-65/136): one 48 pt row -- the lead (✕ or a client's part) · the page's name over the app's
-   path or a subtitle (Path.uss) · up to 3 trail parts · the other place's disc · ‹ or ⌄; the buttons are the App tab's glass Icon buttons
-   (TsIconButton, a 36 pt disc in a 48 pt target); no line under it (the mockup's head stands on the page's own colour). Large: the title
-   in the display role under the row; Compact: the title centred in the row, the body face; In a panel: the heading over its line, ✕ or
-   ⌄ at the end; Pinned: over a scroll, on the sheet's paper. */
 .ts-topbar {
     flex-shrink: 0;
     padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
@@ -25,7 +19,6 @@
     flex-shrink: 0;
 }
 
-/* the title over the path: the column between the buttons, the row's height, each on ONE line */
 .ts-topbar__head {
     flex-grow: 1;
     flex-shrink: 1;
@@ -46,18 +39,13 @@
 .ts-topbar__title--out { opacity: 0; }
 .ts-topbar__subtitle { margin: 0; padding: 0; }
 .ts-topbar__large { padding: 0; margin: 0; }
-/* Large: room under the subtitle for the foot line (AT-214 look B) */
 .ts-topbar--large { padding-bottom: var(--ts-space-2); }
 .ts-topbar__head--path-only > .ts-topbar__title { position: absolute; }
-/* In a panel (a sheet's or a panel's head): no inset of its own (the panel's), the heading over its line, both wrapping */
 .ts-topbar--in-panel { padding: 0; }
 .ts-topbar--in-panel > .ts-topbar__row { height: auto; }
 .ts-topbar--in-panel .ts-topbar__head { margin: 0; }
 .ts-topbar--in-panel .ts-topbar__lead { margin-right: var(--ts-space-2); }
 .ts-topbar--in-panel .ts-topbar__subtitle { white-space: normal; margin: var(--ts-space-1) 0 0 0; }
-/* Low (a short screen): the bar gives way, its lead and end stand in another row */
-.ts-topbar--low { display: none; }
-/* Pinned (MEDIA-34/41): flush at the top of a scroll's host on the sheet's paper, out above it, rising in over --ts-duration-fade */
 .ts-topbar--pinned {
     position: absolute;
     left: 0;
@@ -91,13 +79,9 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 
-/* ----- Item bar (MD-247/272): the Guide, the thumbs (the open one ringed, a kind mark at its foot), "n of N" on the bar's frame ----- */
-/* the Item bar's frame (md-09): as wide as its holder (no floating inset or gap: the page's column gives the sides and the foot), on the
-   panels' glass; its thumb step and swipe, the theme's, read by TsItemBar on the part */
 .ts-itembar {
     --ts-navbar-inset: var(--ts-itembar-inset);
     --ts-navbar-float-gap: var(--ts-itembar-float-gap);
-    --ts-navbar-glass: var(--ts-glass-panel);
     --itembar-thumb-step: var(--ts-itembar-thumb-step);
     --itembar-swipe: var(--ts-itembar-swipe);
 }
@@ -131,21 +115,16 @@
 }
 .ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; color: var(--ts-ink); white-space: nowrap; }
 
-/* ----- Command rows (AT-208, MD-475/476, U-CL C6): row 1 the item's commands, the rule, row 2 the slots every item has ----- */
-/* each floor's face, inset, radius and relief (volume kinds commands-item / commands-all), the rule's ink and its lit line, the theme's */
 .ts-commands { flex-shrink: 0; }
-.ts-commands__floor--item {
+.ts-commands > .ts-commands__floor--item {
     margin: 0 var(--ts-commands-item-inset);
     border-radius: var(--ts-commands-item-radius);
-    background-color: var(--ts-commands-item-face);
 }
 .ts-commands__floor--all {
     margin: 0 var(--ts-commands-all-inset) var(--ts-commands-all-inset) var(--ts-commands-all-inset);
     border-radius: var(--ts-commands-all-radius);
-    background-color: var(--ts-commands-all-face);
+    background-color: var(--ts-clear);
 }
-/* AT-249/255 (V12d): row 1 sits in the deep well (--ts-well-*), row 2's discs straight on the panel's glass (no floor of its own) */
-.ts-commands__floor--item > .ts-volume { display: flex; --vol: "well"; }
 .ts-commands__floor--all > .ts-volume { display: none; }
 .ts-commands__item { height: var(--ts-media-row); flex-direction: row; align-items: center; padding: 0 var(--ts-space-3); }
 .ts-commands__rule {
@@ -157,13 +136,12 @@
 }
 .ts-commands__all { height: var(--ts-media-row); flex-direction: row; align-items: center; justify-content: space-around; padding: 0 var(--ts-space-2); }
 .ts-commands__slot, .ts-commands__gap { flex-grow: 1; flex-basis: 0; align-items: center; }
-.ts-commands--banded { background-color: var(--ts-glass-narrow); }
-.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-glass-narrow); }
-.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
+.ts-commands--banded { background-color: var(--ts-glass-panel); }
+.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-glass-panel); }
+.ts-commands.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
 .ts-commands--one > .ts-commands__floor > .ts-volume { display: none; }
 .ts-commands--one > .ts-commands__floor--item { flex-grow: 0; flex-shrink: 0; }
 .ts-commands--one > .ts-commands__floor--all { flex-grow: 1; }
-/* md-23: one row, each slot its own words' width, the free room between them, the discs a step smaller */
 .ts-commands--one .ts-commands__item { padding: 0 var(--ts-space-2); }
 .ts-commands--one > .ts-commands__rule { width: var(--ts-line-width); height: auto; padding-top: 0; margin: var(--ts-space-3) 0; border-bottom-width: 0; }
 .ts-commands--one .ts-commands__all { justify-content: space-between; padding: 0; }
@@ -172,20 +150,14 @@
 .ts-commands--one .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
 .ts-commands--one .ts-ibtn__label { margin-left: 0; margin-right: 0; white-space: nowrap; }
 
-/* ----- Chevron (MD-483): Primary = the glass Icon button; Secondary = its face at 40 % (TsChevron), no edge, no shadow; Alert = the CTA ----- */
-/* its face, the Secondary's alpha and the Alert's breath, the theme's, read by TsChevron on the part */
 .ts-chevron {
     align-items: center;
     justify-content: center;
-    --chevron-face: var(--ts-chevron-face);
+    --chevron-face: var(--ts-glass-bar);
     --chevron-secondary-alpha: var(--ts-chevron-secondary-alpha);
-    --chevron-breath: var(--ts-chevron-breath);
 }
-.ts-chevron--look-bold-light { --chevron-face: var(--ts-chevron-light-face); --chevron-secondary-alpha: var(--ts-chevron-light-alpha); }
-/* on the inner panel's tab (TsChevron.OnTab): the tab's glass, whole; its disc's faces are Buttons.uss' */
-.ts-chevron.ts-chevron--on-tab { --chevron-face: var(--ts-glass-tab); --chevron-secondary-alpha: var(--ts-chevron-tab-alpha); }
+.ts-chevron.ts-chevron--on-tab { --chevron-face: var(--ts-button-glass); --chevron-secondary-alpha: var(--ts-chevron-tab-alpha); }
 
-/* ----- Point marker (MD-405): the numbered disc in the accent with its white ring, the link badge, the chosen ring, in a 44 pt target ----- */
 .ts-pointmarker {
     width: var(--ts-touch-target);
     height: var(--ts-touch-target);
@@ -229,13 +201,11 @@
     height: var(--ts-point-marker);
 }
 .ts-pointmarker--chosen .ts-pointmarker__chosen { display: flex; }
-/* the path form (MD-405): a 360 point to another view of its group = a glass pill, the view's name then the arrow, no disc */
 .ts-pointmarker--path { width: auto; }
 .ts-pointmarker--path > .ts-pointmarker__disc, .ts-pointmarker--path > .ts-pointmarker__chosen { display: none; }
 .ts-pointmarker__path { flex-direction: row-reverse; margin: 0; }
 .ts-pointmarker__path > .ts-icon { margin-right: 0; margin-left: var(--ts-space-2); }
 
-/* ----- States > Empty, Coming soon (MD-489): the illustration's slot, the gold pill, the title, one line, the ways on ----- */
 .ts-empty { align-self: stretch; align-items: stretch; }
 .ts-empty__illustration { align-self: center; }
 .ts-empty__pill { margin-bottom: var(--ts-space-3); }
@@ -244,43 +214,31 @@
 .ts-empty__actions { flex-direction: row; flex-wrap: wrap; }
 .ts-empty__actions > * { margin-right: var(--ts-space-3); }
 
-/* a kind mark drawn as an icon (then and now: compare), on the same chip */
 .ts-itembar__mark--icon { width: var(--ts-icon-size); height: var(--ts-icon-size); padding: 0; color: var(--ts-ink); }
 
-/* ----- Sheet page (1.2.8, MD-226, 257, 264, 337): the head on the Panel bar Opaque, the one row flush under it, the content; in the world
-   the head on top and the row and content in the dock (TsSheet) ----- */
 .ts-pageview__row { flex-shrink: 0; flex-direction: row; align-items: center; justify-content: space-between; height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); background-color: var(--ts-panel); }
 .ts-pageview__page { flex-grow: 1; }
 .ts-pageview--sheet > .ts-pageview__page { padding: 0 var(--ts-space-4); background-color: var(--ts-panel); }
 .ts-sheet__row-layer > .ts-pageview__row { flex-grow: 1; flex-shrink: 1; min-width: 0; height: auto; padding: 0; background-color: var(--ts-clear); }
 
-/* ----- Page frame (TsScreen, U-CL K4, KIT-40, AT-13/14): one full-bleed screen; each grounded form paints its ONE ground token
-   (--ts-page-ground, D-6: today's value per form, so no page changes colour) -- page = the app's ground, paper = the first pages' paper;
-   sheet and over paint none (their head, dock or client brings it). The safe area pads the parts, never the backdrop ----- */
 .ts-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-screen--page { --ts-page-ground: var(--ts-bg); overflow: hidden; background-color: var(--ts-page-ground); }
 .ts-screen--paper { --ts-page-ground: var(--ts-sheet-open); overflow: hidden; background-color: var(--ts-page-ground); }
 .ts-screen__safe { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
 .ts-screen__head, .ts-screen__foot { flex-shrink: 0; }
 .ts-screen__body { flex-grow: 1; flex-shrink: 1; min-height: 0; }
-/* the body's and the foot's gutters: the page column's (today's Explore column, --ts-space-4) */
 .ts-screen__body .unity-scroll-view__content-container { padding-left: var(--ts-space-4); padding-right: var(--ts-space-4); }
 .ts-screen__foot { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
-/* the page scroller (TsScroll): Centre keeps short content in the middle of the view */
 .ts-scroll--centre .unity-scroll-view__content-container { justify-content: center; }
 
-/* ----- The empty state's illustration (TsIllustration, AT-175; md-17): the azulejo grid on its glass plate, the hole in the wall's
-   gold, the missing tile flying in from the top right and landed in the hole ----- */
-.ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-glass-tab); }
+.ts-illustration { padding: var(--ts-space-2); border-radius: var(--ts-radius-m); background-color: var(--ts-button-glass); }
 .ts-illustration__grid { width: var(--ts-illustration-grid); flex-direction: row; flex-wrap: wrap; }
 .ts-illustration__tile, .ts-illustration__hole { width: var(--ts-illustration-tile); height: var(--ts-illustration-tile); margin: var(--ts-illustration-gap) 0 0 var(--ts-illustration-gap); }
 .ts-illustration__tile { background-color: var(--ts-surface); color: var(--ts-accent-text); border-radius: var(--ts-radius-s); }
 .ts-illustration__hole { border-width: var(--ts-line-width); border-color: var(--ts-wall-mark); border-radius: var(--ts-radius-s); }
 .ts-illustration__flying { position: absolute; left: var(--ts-illustration-hole-at); top: var(--ts-illustration-hole-at); transition-property: translate, rotate; transition-duration: var(--ts-duration-blink); }
-/* flying in from the top right, and landed in the hole */
 .ts-illustration__flying { translate: var(--ts-illustration-fly-x) var(--ts-illustration-fly-y); rotate: var(--ts-illustration-fly-turn); }
 .ts-illustration__flying--landed { translate: 0 0; rotate: 0deg; }
-/* effect (AT-184; md-04, MD-102): the audio's disc (its picture, else the theme's material) in three accent rings, fading outward */
 .ts-illustration--effect { padding: 0; border-radius: 0; background-color: var(--ts-clear); width: var(--ts-illustration-ring-3); height: var(--ts-illustration-ring-3); align-items: center; justify-content: center; }
 .ts-illustration__ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-color: var(--ts-accent); border-radius: var(--ts-radius-round); }
 .ts-illustration__ring--1 { width: var(--ts-illustration-ring-1); height: var(--ts-illustration-ring-1); border-width: var(--ts-illustration-ring-1-line); opacity: var(--ts-illustration-ring-1-alpha); }
@@ -288,7 +246,6 @@
 .ts-illustration__ring--3 { width: var(--ts-illustration-ring-3); height: var(--ts-illustration-ring-3); border-width: var(--ts-illustration-ring-line); opacity: var(--ts-illustration-ring-3-alpha); }
 .ts-illustration__disc { width: var(--ts-illustration-disc); height: var(--ts-illustration-disc); border-radius: var(--ts-radius-round); border-width: var(--ts-illustration-ring-1-line); border-color: var(--ts-on-accent); background-size: cover; background-color: var(--ts-surface); }
 .ts-illustration__disc--material { background-color: var(--ts-accent); }
-/* camera-off (AT-184): the refused camera's pictogram on a rounded disc of the page's ground */
 .ts-illustration--camera-off {
     align-items: center; justify-content: center; padding: var(--ts-space-3);
     background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-line); color: var(--ts-ink);
@@ -298,18 +255,12 @@
 .ts-style-balloons .ts-illustration--camera-off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
 .ts-illustration--camera-off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); }
 
-/* ----- The Top bar's own surface marks (AT-214): the foot line (look B: Premium a straight line, TsTopBar paints it across; Playful the
-   open hand line) at the row's foot on its band, and the discs' glow (look A, the theme's --ts-topbar-glow-drop) ----- */
 .ts-topbar__line { position: absolute; left: 0; right: 0; height: var(--ts-topbar-line-width); }
 .ts-style-balloons .ts-topbar__line { height: var(--ts-space-2); }
 .ts-topbar__line-hand { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-style-balloons .ts-topbar__line-hand { --hand: "line"; --hand-ink: var(--ts-topbar-line); }
-.ts-topbar__glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "topbar-glow"; }
 .ts-topbar__band-in { position: absolute; left: 0; top: 0; right: 0; }
 
-/* V12d (AT-255): the item page's command floors as the mock -- row 1 the deep well (62 pt, 5 pt in), its keys 52 pt and the main key
-   56 pt with 14 pt either side, the clock centred in what is left; the rule 20 pt under the well, 24 pt in; row 2's slots 50 pt (the
-   lit one 54 pt) spread edge to edge 24 pt in */
 .ts-commands--floors .ts-commands__item { height: var(--ts-commands-item-height); padding: 0 var(--ts-commands-item-pad); }
 .ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-key); height: var(--ts-commands-key); }
 .ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-key-glyph); height: var(--ts-commands-key-glyph); }

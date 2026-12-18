@@ -1,6 +1,4 @@
-// TsSurface: the App tab's one surface kind set (glass, solid, ink, raised, stage, plate, card), worn by panels and cards; Size is the radius;
-// Wear adds Playful's hand frame and Premium's volume child; Strip is a flat ruled strip; Off paints nothing (a host of a part's own face).
-// OverContentClass: a page over its own content, Playful's glass firm (AT-213); OverWorldClass: a host of the bars over the world (AT-216/217).
+// TsSurface: the App tab's one surface kind set (glass, solid, ink, well, stage, card, nested), worn by panels and cards; Size is the radius; // Wear adds Playful's hand frame and Premium's volume child; Strip is a flat ruled strip; Off paints nothing (a host of a part's own face).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -10,7 +8,7 @@ namespace TileStories.Services
     public static class TsSurface
     {
         public const string Block = "ts-surface";
-        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage", "plate", "card", "nested" };
+        public static readonly string[] Kinds = { "glass", "solid", "ink", "well", "stage", "card", "nested" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top";
         public const string OverContentClass = "ts-over-content";

@@ -1,19 +1,15 @@
+// The Sub-row's Scroll layout's paper: a parchment sheet between two wooden rollers, drawn for any height.
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Sub-row's Scroll layout's paper: a parchment sheet between two wooden rollers, drawn for any height.
-    // OT-76 (the OT4 board's O.parch): the rollers RollerH high and fixed, KnobRoom wider each side for their turned knobs; the sheet between
-    // them with torn long edges (a seeded jag every 5 px), its shaded rims and the rollers' shadows on it; colours the board's wood and
-    // paper (a drawn object's own, like a photo: the same in light and dark). Fills its parent; never takes a tap.
     public sealed class ScrollPaper : VisualElement
     {
         public const string Block = "ts-subrow__paper";
         public static float RollerH => KitTheme.Number("--ts-scroll-roller-h");
         public static float KnobRoom => KitTheme.Number("--ts-scroll-knob-room");
 
-        // The drawn object's colours: the --ts-scroll-* tokens (the same in every look and mode), read at each paint
         private readonly struct Inks
         {
             public readonly Color WoodLight, WoodMid, WoodDeep, WoodEdge, Knob, Handle, PaperRim, PaperMid, PaperSide, PaperEdge, ShadowTop, ShadowBottom, Sheen, Clear;
@@ -61,7 +57,6 @@ namespace TileStories.Services
             var p = mgc.painter2D;
             p.lineJoin = LineJoin.Round;
 
-            // - the sheet: torn long edges, a paper ramp across (rim, side, middle) laid as three insets
             int seed = 7;
             float top = rh - 5, bot = h - rh + 5;
             var left = new System.Collections.Generic.List<Vector2>();
@@ -88,14 +83,12 @@ namespace TileStories.Services
             Sheet(0, ink.PaperRim, true);
             Sheet(w * 0.06f, ink.PaperSide, false);
             Sheet(w * 0.18f, ink.PaperMid, false);
-            // - the rollers' shadows on the sheet
             Rect(p, kx + 4, rh - 3, w - 8, 7, ink.ShadowTop);
             Rect(p, kx + 4, h - rh - 4, w - 8, 7, ink.ShadowBottom);
             Roller(p, ink, 0, kx, w, rh);
             Roller(p, ink, h - rh, kx, w, rh);
         }
 
-        // A wooden roller at y0: the turned rod (light top, deep foot), its shine, the handles and knobs at both ends
         private static void Roller(Painter2D p, in Inks ink, float y0, float kx, float w, float rh)
         {
             foreach (var (x, s) in new[] { (kx - 5f, -1f), (kx + w + 5f, 1f) })

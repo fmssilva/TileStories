@@ -1,12 +1,10 @@
+// The button states' rules, pure: the hierarchy, the role hue and its strong Selected tone; the on-the-wall glyph lit by default (AT-124).
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The button states' rules, pure: the hierarchy, the role hue and its strong Selected tone; the on-the-wall glyph lit by default (AT-124).
-    // The App tab's button states (AT-25, AT-32; the OT5 board, design_review/ot5/src/inject4.js, inject6.js): CTA + Selected > Selected >
-    // CTA > Normal. The strong tone is the look's --ts-state-strong-* (a dark look dimmer, AT-221), read on the element by ButtonStates.
     public static class ButtonStateRule
     {
         public static float StrongSaturation => KitTheme.Number("--ts-state-strong-saturation");

@@ -86,7 +86,7 @@ namespace TileStories.Editor.Tests
                 ".md-page__kinds > .ts-seg { margin-right: var(--ts-space-3); }\n.md-page__kinds--time { justify-content: space-between; }\n" +
                 ".md-page__base { border-width: 0; background-color: var(--ts-clear); }\n/* .md-page__commands { background-color: var(--ts-glass-panel); } */"),
                 "placement, hiding, a row's own layout, a clear host, a comment");
-            Assert.IsEmpty(SheetFindings(Owner, ".ts-commands--banded { background-color: var(--ts-glass-narrow); }"), "the kit owns the rows' paint");
+            Assert.IsEmpty(SheetFindings(Owner, ".ts-commands--banded { background-color: var(--ts-glass-panel); }"), "the kit owns the rows' paint");
         }
     }
 }

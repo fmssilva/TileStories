@@ -1,3 +1,4 @@
+// Progress as a bar, segments or a media time bar, with its two clocks.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,26 +6,12 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Progress as a bar, segments, a ring or a media time bar, with its count in words or its two clocks.
-    // Progress (the Lab's components/messages.js "progress"): a bar (a share), segments (n of m: read, the current one, the rest), or a
-    // ring (F23, progress only: a track and an arc round an icon). The count in words ("2 of 4", F28) beside segments and the ring
-    // (The count in words: On); Clocks: the time gone and the length either side of the bar (a guide's tour, GUIDE-10). One height per
-    // shape (U-CL D-22): the bar --ts-progress-height, thin, segments and the ring's line --ts-segment-height; one track colour,
-    // --ts-progress-track. Listening: the thin line lit whole while the app listens (FIND-8). The ring's track is its own round border;
-    // its arc is drawn by StrokeArc (the kit's one arc painter: the avatar's ring draws with it too) in its text colour (the accent) at
-    // the border's width, from the top, clockwise. TsDots draws the dots form. Time (App > 1.2.4 Segment bar; MD-343, 477, 561; K8,
-    // AT-183): a video's, audio's or animation's time bar -- one span per piece the caller lays out (x and width in points, each filled
-    // as far as it played), the rest thin (--ts-segment-height) and the current span the bar's height (--ts-progress-height, D-22), the
-    // numbered names under them while they fit (else only the marks), the touched span's name for a moment, a 32 pt touch band round the
-    // line (--ts-scrub-band) and >= 12 pt clear under it (--ts-scrub-clear). It knows no chapters or clock: the caller maps its rule to
-    // spans and a touch's x to a time.
     [UxmlElement]
     public partial class TsProgress : VisualElement
     {
         public const string Block = "ts-progress";
-        public static readonly string[] Shapes = { "bar", "segments", "ring", "time" };
+        public static readonly string[] Shapes = { "bar", "segments", "time" };
 
-        // One time span as drawn: its place on the bar in points, current, how far it played (0..1), its caption ("" none)
         public readonly struct Span
         {
             public readonly float X;
@@ -43,8 +30,7 @@ namespace TileStories.Services
             }
         }
 
-        private readonly TsText _count = new("", "caption") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, Weight = "bold" };
-        private VisualElement _track, _fill, _segs, _ring;
+        private VisualElement _track, _fill, _segs;
         private TsText _start, _end;
         private string _shape = "bar";
         private float _value;
@@ -57,22 +43,18 @@ namespace TileStories.Services
 
         public TsProgress() : this("bar", 0.5f) { }
 
-        // A bar or a ring at `value` (0-1)
-        public TsProgress(string shape, float value, string icon = "sparkles")
+        public TsProgress(string shape, float value)
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             _shape = Array.IndexOf(Shapes, shape) >= 0 ? shape : "bar";
             TsParts.Modifier(this, Block, Shapes, _shape);
             if (_shape == "time") { BuildTime(); return; }
-            if (_shape == "ring") BuildRing(icon); else BuildBar();
-            _count.AddToClassList(Block + "__count");
-            Add(_count);
+            BuildBar();
             Value = value;
         }
 
-        // Segments: `n` of `m` (the n-th the current one)
-        public TsProgress(int n, int m, string countWords = null)
+        public TsProgress(int n, int m)
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
@@ -81,9 +63,7 @@ namespace TileStories.Services
             _segs = new VisualElement { name = "segments", pickingMode = PickingMode.Ignore };
             _segs.AddToClassList(Block + "__segs");
             Add(_segs);
-            _count.AddToClassList(Block + "__count");
-            Add(_count);
-            Steps(n, m, countWords);
+            Steps(n, m);
         }
 
         public string Shape => _shape;
@@ -92,7 +72,6 @@ namespace TileStories.Services
         public bool Thin { get => ClassListContains(Block + "--thin"); set => EnableInClassList(Block + "--thin", value); }
         public float Value { get => _value; set { _value = Mathf.Clamp01(value); Show(); } }
 
-        // The app listens (a voice search): the thin line lit whole, no share (FIND-8)
         [UxmlAttribute]
         public bool Listening
         {
@@ -102,10 +81,6 @@ namespace TileStories.Services
         public int Current => _n;
         public int Total => _m;
 
-        // The count in words beside it ("2 of 4"); empty hides it
-        public string CountWords { get => _count.text; set { _count.text = value ?? ""; _count.EnableInClassList(Block + "__count--none", string.IsNullOrEmpty(value)); } }
-
-        // The two clocks either side of the bar (the time gone, the length); both null hides them
         public void Clocks(string start, string end)
         {
             if (_track == null) return;
@@ -127,9 +102,7 @@ namespace TileStories.Services
             _end.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // Time: a touch or a drag at x points along the bar (the caller seeks there)
         public event Action<float> Touched;
-        // Time: the bar's width changed (the caller lays its spans out again)
         public event Action<float> Resized;
 
         public VisualElement Band => _band;
@@ -140,10 +113,8 @@ namespace TileStories.Services
         public float Width => _band == null || float.IsNaN(_band.contentRect.width) ? 0f : _band.contentRect.width;
         public bool NamesShown => _names != null && _names.style.display != DisplayStyle.None && _captions.Count > 0;
 
-        // Time, marks only (the Mini's foot): no names row and a thinner band
         [UxmlAttribute] public bool Marks { get => ClassListContains(Block + "--marks"); set => EnableInClassList(Block + "--marks", value); }
 
-        // Time: draw `spans`; `names`: their captions show under them (the caller asked SegmentBarRule.NamesFit)
         public void Show(IReadOnlyList<Span> spans, bool names)
         {
             if (_band == null) return;
@@ -175,7 +146,6 @@ namespace TileStories.Services
             _names.style.display = names && !Marks ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // Time: the touched span's name over the bar at x ("" hides it): the names that do not fit show one at a time (MD-343)
         public void ShowTouched(string name, float x)
         {
             if (_touched == null) return;
@@ -184,7 +154,6 @@ namespace TileStories.Services
             _touched.style.display = string.IsNullOrEmpty(name) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        // Time: the knob at x points (the time now); below 0 hides it
         public void ShowKnob(float x)
         {
             if (_knob == null) return;
@@ -192,7 +161,6 @@ namespace TileStories.Services
             _knob.style.left = Mathf.Max(0f, x);
         }
 
-        // Time: the width of `caption` in points as the names row draws it (for SegmentBarRule.NamesFit)
         public float Measure(string caption)
         {
             var probe = _captions.Count > 0 ? _captions[0] : _touched.Text;
@@ -202,8 +170,7 @@ namespace TileStories.Services
         public TsText StartClock => _start;
         public TsText EndClock => _end;
 
-        // Set the segments to `n` of `m`
-        public void Steps(int n, int m, string countWords = null)
+        public void Steps(int n, int m)
         {
             _m = Math.Max(1, m);
             _n = Math.Max(0, Math.Min(_m, n));
@@ -216,7 +183,6 @@ namespace TileStories.Services
                 seg.EnableInClassList(Block + "__seg--on", i == _n - 1);
                 _segs.Add(seg);
             }
-            CountWords = countWords;
         }
 
         private void BuildBar()
@@ -291,34 +257,11 @@ namespace TileStories.Services
             if (_band.HasPointerCapture(e.pointerId)) _band.ReleasePointer(e.pointerId);
         }
 
-        private void BuildRing(string icon)
-        {
-            _ring = new VisualElement { name = "ring", pickingMode = PickingMode.Ignore };
-            _ring.AddToClassList(Block + "__ring");
-            _ring.generateVisualContent += DrawArc;
-            _ring.Add(new TsIcon(icon));
-            Add(_ring);
-        }
-
         private void Show()
         {
             if (_fill != null) _fill.style.width = Length.Percent(_value * 100f);
-            _ring?.MarkDirtyRepaint();
         }
 
-        // The arc on the track's midline: from the top, clockwise, the share done, round caps
-        private void DrawArc(MeshGenerationContext mgc)
-        {
-            var r = _ring.contentRect;
-            float line = _ring.resolvedStyle.borderTopWidth;
-            if (_value <= 0f || line <= 0f || r.width <= 0f) return;
-            // - the content box sits inside the border: the midline is half a border out from it
-            float radius = Mathf.Min(r.width, r.height) * 0.5f + line * 0.5f;
-            StrokeArc(mgc.painter2D, r.center, radius, line, _ring.resolvedStyle.color, -90f, -90f + 360f * _value);
-        }
-
-        // The kit's one arc painter: a round-capped arc of `width` in `colour` on the circle (`centre`, `radius`), from `from` to `to`
-        // degrees (0 = right, clockwise)
         public static void StrokeArc(Painter2D p, Vector2 centre, float radius, float width, Color colour, float from, float to)
         {
             p.lineCap = LineCap.Round;

@@ -5,19 +5,11 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The empty state's illustration (AT-175; md-17, MD-489, V1), for TsEmptyState's slot: a 3 x 3 grid of azulejos on a glass plate,
-    // its middle tile missing (the wall's gold outline) and the missing tile flying in from the top right -- it lands for its flight
-    // (--ts-duration-blink) every LoopS and lifts away again; Reduce motion: it stays where it waits. Each tile is drawn (quarter
-    // circles at its corners, a dot in its middle, in the accent) so it reads in every look. Its host ticks it (Tick). Page.uss.
-    // Kinds (K8, AT-184): azulejo (the above); effect -- an audio's disc (Cover: its picture, else the theme's material) in three rings
-    // (md-04, MD-102), the rings its host scales with the voice (Rings); camera-off -- the camera-off pictogram on a rounded disc of
-    // the page's ground (the refused camera page).
     public sealed class TsIllustration : VisualElement
     {
         public const string Block = "ts-illustration";
         public static readonly string[] Kinds = { "azulejo", "effect", "camera-off" };
         public static float LoopS => KitTheme.Number("--ts-duration-illustration-loop");
-        // The tile's drawing: its line, its corner arcs' radius and its dot's radius, shares of its width
         public static float Line => KitTheme.Number("--ts-illustration-line-share");
         public static float Corner => KitTheme.Number("--ts-illustration-corner-share");
         public static float Dot => KitTheme.Number("--ts-illustration-dot-share");
@@ -27,7 +19,6 @@ namespace TileStories.Services
         public VisualElement Flying { get; }
         public bool Landed { get; private set; }
         public string Kind { get; }
-        // Effect: the disc and the rings, the innermost first
         public VisualElement Disc { get; }
         public List<VisualElement> Rings { get; } = new();
 
@@ -44,7 +35,6 @@ namespace TileStories.Services
             TsParts.Modifier(this, Block, Kinds, Kind);
             if (Kind == "effect")
             {
-                // - three rings (md-04), the outermost added first
                 for (int i = 3; i >= 1; i--)
                 {
                     var ring = new VisualElement { name = "ring-" + i, pickingMode = PickingMode.Ignore };
@@ -83,7 +73,6 @@ namespace TileStories.Services
             Add(Flying);
         }
 
-        // Effect: the disc's picture (null: the theme's material)
         public void Cover(Texture2D picture)
         {
             if (Disc == null) return;
@@ -91,7 +80,6 @@ namespace TileStories.Services
             Disc.EnableInClassList(Block + "__disc--material", picture == null);
         }
 
-        // The loop's clock (seconds since the last call); Reduce motion: still
         public void Tick(float seconds)
         {
             if (Flying == null) return;

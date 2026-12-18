@@ -1,31 +1,21 @@
+// The Open Row: a preview's last line that opens a page.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Open Row: a preview's last line that opens a page.
-    // One whole touch target (AT-48, D-23: the kit's).
-    // (_3.3 R14.8, R17.5, built in the card as OpenRowView, moved to the kit in U-CL K6.) Its emphasis is the host's pick: plain; nudge --
-    // the chevron steps towards the page; shine -- the nudge plus a light crossing the words, a per-glyph tint sweep
-    // (TextElement.PostProcessTextVertices) from the words' colour to --ts-accent-shine, both >= 7:1 (ThemeContrastTests), so the brightest
-    // frame still reads (D1). Reduce Motion: plain (OpenRowMotionRule). Time is Clock's (a test sets it); it ticks only while the row is on a
-    // panel and moving. Host-agnostic: whoever owns the row decides what a tap opens. Lists.uss draws it.
     public sealed class TsOpenRow : VisualElement
     {
         public const string Block = "ts-open-row";
         public const string Plain = OpenRowMotionRule.Plain, Nudge = OpenRowMotionRule.Nudge, Shine = OpenRowMotionRule.Shine;
         public static readonly string[] Emphases = OpenRowMotionRule.Emphases;
-        // The shine's colour: the row's own token, the theme's --ts-accent-shine (Lists.uss)
         private static readonly CustomStyleProperty<Color> ShineProperty = new("--ts-open-row-shine");
 
         public TsText Words { get; }
         public TsChevron Chevron { get; }
-        // The emphasis drawn now (plain / nudge / shine)
         public string Emphasis { get; private set; } = Plain;
-        // The time the motion reads, in seconds (the row's own clock unless a test hands one)
         public Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
-        // The tint each glyph took on the last repaint (what a test reads to find the brightest frame)
         public Color32[] LastGlyphTints { get; private set; } = Array.Empty<Color32>();
 
         private readonly IVisualElementScheduledItem _tick;
@@ -53,7 +43,6 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => _tick.Pause());
         }
 
-        // Show `words` ("Read the story · 4 min") with `emphasis`, still under `reduceMotion`
         public void Show(string words, string emphasis, bool reduceMotion)
         {
             Words.text = words ?? "";
@@ -62,7 +51,6 @@ namespace TileStories.Services
             Tick();
         }
 
-        // One frame of the motion at Clock's time (also what a test calls after moving the clock)
         public void Tick()
         {
             float time = Clock();
@@ -78,7 +66,6 @@ namespace TileStories.Services
             else _tick.Pause();
         }
 
-        // Every glyph's tint: the words' colour, lit towards the shine colour under the band (shine only; plain / nudge keep the words' own)
         private void Sweep(TextElement.GlyphsEnumerable glyphs)
         {
             if (LastGlyphTints.Length != glyphs.Count) LastGlyphTints = new Color32[glyphs.Count];
@@ -108,7 +95,6 @@ namespace TileStories.Services
                     for (int v = 0; v < vertices.Length; v++) x += vertices[v].position.x;
                     float share = (x / vertices.Length - minX) / (maxX - minX);
                     float amount = OpenRowMotionRule.ShineAmount(share, centre);
-                    // - from the words' own resolved colour: the shine colour is a theme token, never typed here
                     tint = Color.Lerp(Words.resolvedStyle.color, _shine, amount);
                     for (int v = 0; v < vertices.Length; v++)
                     {

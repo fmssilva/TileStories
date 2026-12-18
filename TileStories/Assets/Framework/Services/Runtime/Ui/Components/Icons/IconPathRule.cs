@@ -1,3 +1,4 @@
+// One drawing step of an icon in its 24-unit box: move, line, cubic curve or close (every SVG form reduced to these four)
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -5,7 +6,6 @@ using System.Text.RegularExpressions;
 
 namespace TileStories.Services
 {
-    // One drawing step of an icon in its 24-unit box: move, line, cubic curve or close (every SVG form reduced to these four)
     public readonly struct IconOp
     {
         public enum Kind { Move, Line, Cubic, Close }
@@ -19,10 +19,6 @@ namespace TileStories.Services
         }
     }
 
-    // The UI icons' SVG drawing read into moves, lines and cubic curves, pure.
-    // The UI icons' drawing, pure (the Lab's components/registry.js UI_ICONS and uiIconPath): an icon's SVG elements (path, circle,
-    // rect) read into absolute moves, lines and cubic curves, so a view strokes them with Painter2D at the --ts-icon-stroke width and
-    // its colour -- crisp at any size, one set for every look. Arcs and circles become cubic curves (one per quarter turn at most).
     public static class IconPathRule
     {
         private static readonly Regex Element = new Regex("<(path|circle|rect)\\s([^>]*)/?>");
@@ -30,7 +26,6 @@ namespace TileStories.Services
         private static readonly Regex Token = new Regex("[A-Za-z]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?");
         private const float Kappa = 0.5522848f;
 
-        // Every step of an icon's markup ("<circle cx=... /><path d=... />")
         public static List<IconOp> Parse(string svg)
         {
             var ops = new List<IconOp>();
@@ -49,7 +44,6 @@ namespace TileStories.Services
             return ops;
         }
 
-        // One SVG path's data
         public static void Path(string d, List<IconOp> ops)
         {
             var t = new List<string>();
@@ -60,7 +54,6 @@ namespace TileStories.Services
             bool lastCubic = false;
             float N() => float.Parse(t[i++], CultureInfo.InvariantCulture);
             bool Num() => i < t.Count && !char.IsLetter(t[i][0]);
-            // - an arc's flags may run into the next number ("a2 2 0 012 2": flags 0 and 1, then 2): one digit each
             float Flag()
             {
                 string s = t[i];
@@ -119,7 +112,6 @@ namespace TileStories.Services
             }
         }
 
-        // An ellipse as four quarter curves, starting at its right
         public static void Ellipse(float cx, float cy, float rx, float ry, List<IconOp> ops)
         {
             float kx = rx * Kappa, ky = ry * Kappa;
@@ -131,7 +123,6 @@ namespace TileStories.Services
             ops.Add(new IconOp(IconOp.Kind.Close));
         }
 
-        // A rectangle, its corners rounded by r
         public static void Rect(float x, float y, float w, float h, float r, List<IconOp> ops)
         {
             r = Math.Min(r, Math.Min(w, h) / 2);
@@ -148,7 +139,6 @@ namespace TileStories.Services
             ops.Add(new IconOp(IconOp.Kind.Close));
         }
 
-        // SVG's endpoint arc as cubic curves (the W3C's centre conversion, then at most a quarter turn per curve)
         public static void Arc(float x0, float y0, float rx, float ry, float rotDeg, bool large, bool sweep, float x, float y, List<IconOp> ops)
         {
             if (rx == 0 || ry == 0 || (x0 == x && y0 == y)) { ops.Add(new IconOp(IconOp.Kind.Line, x, y)); return; }

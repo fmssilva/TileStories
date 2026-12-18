@@ -1,14 +1,6 @@
-/* The Timeline (TsTimeline): Media's lanes on a rail and the Stories block's dated events.
-   TsTimeline (MD-06, md-11). Lanes: the rail and rings in a column at the left; a closed lane a row on its card surface (TsSurface);
-   the now lane open ringed in the accent's ring colour, its ring filled; the dashed now line and its tag on the accent.
-   Events (the Stories block's look, moved from Card's Stories.uss): a marker (dot + rail to the next dot) and a body (date, title, the
-   client's text); horizontal turns the marker into a row and lays the events side by side in the swipe track. */
-
-/* the glide to a lane (ms; Reduce Motion jumps) and the now line's dash, its gap and its width (pt): the theme's, read by TsTimeline on its parts */
+/* The Timeline (TsTimeline): Media's lanes on a rail and the Stories block's dated events. */
 .ts-timeline { --timeline-glide-ms: var(--ts-timeline-glide-ms); }
 .ts-timeline__now-dash { --timeline-dash-step: var(--ts-timeline-dash-step); --timeline-dash-gap-step: var(--ts-timeline-dash-gap-step); --timeline-dash-width: var(--ts-timeline-dash-width); }
-
-/* ---- lanes ---- */
 
 .ts-timeline--lanes {
     flex-direction: column;
@@ -35,7 +27,6 @@
     padding-top: 0;
 }
 
-/* the now lane: room above it for the now line and its tag */
 .ts-timeline__lane--now {
     padding-top: var(--ts-space-5);
 }
@@ -101,7 +92,6 @@
     padding: 0 var(--ts-space-1);
 }
 
-/* the now line: over the client's scroll viewport, the dash under the tag */
 .ts-timeline__now {
     position: absolute;
     left: var(--ts-space-1);
@@ -126,8 +116,6 @@
     margin: 0 0 0 var(--ts-timeline-marker);
 }
 
-/* ---- events ---- */
-
 .ts-timeline__event {
     flex-direction: row;
 }
@@ -144,7 +132,6 @@
     flex-shrink: 0;
 }
 
-/* (the rails: TsDivider rail, down; across on the horizontal track) */
 .ts-timeline__event-rail {
     flex-grow: 1;
     min-height: var(--ts-space-3);
@@ -171,14 +158,10 @@
     padding: 0;
 }
 
-/* (the Now point: TsStatusDot event, On: a larger hollow ring; its word the headline of that point) */
-
 .ts-timeline__track-content {
     flex-direction: row;
 }
 
-/* the cell token is the NARROWEST an event may be; the client stretches the events so a whole number of them fills the strip, and this
-   width is what shows until the strip has a size */
 .ts-timeline--horizontal .ts-timeline__event {
     flex-direction: column;
     width: var(--ts-timeline-cell);
@@ -186,7 +169,6 @@
     flex-shrink: 0;
 }
 
-/* the Now ring's height, children centred: every dot (the larger Now ring too) on one line */
 .ts-timeline--horizontal .ts-timeline__event-marker {
     flex-direction: row;
     width: auto;
@@ -202,13 +184,10 @@
     margin: 0 0 0 var(--ts-space-1);
 }
 
-/* the words keep air on both sides: the track runs to the frame's edge and its rail and dots with it, never the words */
 .ts-timeline--horizontal .ts-timeline__event-body {
     padding-left: var(--ts-space-3);
     padding-right: var(--ts-space-3);
 }
-
-/* ---- periods (AT-209, M19, U-CL C7): the gallery grid by the developer's periods, a header over each period's tiles ---- */
 
 .ts-timeline--periods {
     flex-direction: column;
@@ -230,8 +209,6 @@
     margin-top: var(--ts-space-3);
 }
 
-/* the period's header (TsPeriodHead): its plate, its rule and its date key at rest the theme's --ts-period-*; lit = the CTA: the key's lit
-   face and the gold light round it (TsHalo, ButtonStates) */
 .ts-period {
     flex-direction: row;
     align-items: center;
@@ -277,19 +254,11 @@
     padding: 0;
 }
 
-.ts-period__rule {
-    flex-grow: 1;
-    height: var(--ts-period-rule-width);
-    margin-left: var(--ts-space-3);
-    background-color: var(--ts-period-rule);
-}
-
 .ts-period--cta > .ts-period__key {
     border-color: var(--ts-clear);
     background-color: var(--ts-period-lit-face);
 }
 
-/* Playful draws no straight outline (the hand painter's, U-CL C1): the plate's and the key's edges stay clear, their faces carry them */
 .ts-style-balloons .ts-period,
 .ts-style-balloons .ts-period__key {
     border-color: var(--ts-clear);

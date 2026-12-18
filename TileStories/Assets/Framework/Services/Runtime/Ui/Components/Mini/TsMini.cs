@@ -1,14 +1,10 @@
+// The Mini: the card's small sheet at the screen's foot, the guide's controls with it.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Mini: the card's small sheet at the screen's foot, the guide's controls with it.
-    // The Mini (the Lab's card/mini-player.js, App > 1.2.4 Mini player): a glass panel in the action bar's place. Row 1: X, the photo and
-    // name (a tap opens the card on the screen), the face's controls (the guide's capsule and -10 s; the card's audio play), the trailing
-    // button (put on the wall / back: hidden until the card can stand on the wall). Row 2: the caption, only while the guide speaks. Above:
-    // the picture box of the step being told (a tap opens the card at its block). It draws what a face writes in it and owns no state.
     public class TsMini : TsPanel
     {
         public new const string Block = "ts-mini";
@@ -79,7 +75,6 @@ namespace TileStories.Services
         public TsIconButton CloseButton => _close;
         public Button OpenButton => _open;
         public VisualElement Controls => _controls;
-        // Row 1's foot: a face's line under the row (a Media item's time bar with its chapter marks, MD-389); empty = hidden
         public VisualElement Foot => _foot;
         public TsIconButton EndButton => _end;
         public Button PopButton => _pop;
@@ -90,10 +85,8 @@ namespace TileStories.Services
         public bool PopShown => _pop.style.display == DisplayStyle.Flex;
         public bool CaptionShown => _caption.style.display == DisplayStyle.Flex;
         public bool Up { get => ClassListContains(Block + "--above"); set => EnableInClassList(Block + "--above", value); }
-        // The picture box as the guide's small media panel above the Mini at the right (Mini only, the camera clear: WP-110), else the chip
         public bool PopAsMedia { get => ClassListContains(Block + "--pop-media"); set => EnableInClassList(Block + "--pop-media", value); }
 
-        // Row 1's name and its quiet line under it ("" none); the photo (null: none)
         public void Name(string title, string sub, Texture2D photo)
         {
             _title.text = title ?? "";
@@ -109,7 +102,6 @@ namespace TileStories.Services
             _caption.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        // The trailing button: an icon, its words for a screen reader, its tap; null icon hides it
         public void End(string icon, string tooltip, Action tapped)
         {
             _end.style.display = string.IsNullOrEmpty(icon) ? DisplayStyle.None : DisplayStyle.Flex;
@@ -118,7 +110,6 @@ namespace TileStories.Services
             _endTapped = tapped;
         }
 
-        // The step's picture box above the Mini (null hides it)
         public void Pop(Texture2D picture, string eyebrow, string title)
         {
             _pop.style.display = picture == null && string.IsNullOrEmpty(title) ? DisplayStyle.None : DisplayStyle.Flex;
@@ -127,10 +118,8 @@ namespace TileStories.Services
             _popTitle.text = title ?? "";
         }
 
-        // Show or hide row 1's foot (what is in it is the face's)
         public void ShowFoot(bool on) => _foot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
 
-        // Nothing drawn: no caption, no picture box, no controls, no foot, no trailing button
         public void Clear()
         {
             _foot.Clear();

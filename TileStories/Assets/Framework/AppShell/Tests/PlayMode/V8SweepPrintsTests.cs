@@ -81,11 +81,11 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(0.5f);
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor(_folder, page + _suffix + ".png"), tex.EncodeToPNG()); }
+            string png = TestEvidence.PathFor(_folder, page + _suffix + ".png");
+            try { File.WriteAllBytes(png, tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
-            var boxes = SurfaceCensus.Take(SurfaceCensus.Documents(), new Rect(0, 0, 390, 844));
-            Assert.Greater(boxes.Count, 0, page + ": the census saw the page");
-            SurfaceCensus.Write(TestEvidence.PathFor(_folder, page + _suffix + ".tsv"), page, _suffix.TrimStart('_'), boxes);
+            Assert.Greater(SurfaceCensus.Take(SurfaceCensus.Documents(), new Rect(0, 0, 390, 844)).Count, 0, page + ": the census saw the page");
+            SurfaceCensus.Evidence(png);
         }
 
         private static IEnumerator Tap(VisualElement e)

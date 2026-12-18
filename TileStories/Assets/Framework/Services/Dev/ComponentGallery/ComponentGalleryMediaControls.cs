@@ -1,3 +1,4 @@
+// The ComponentGallery's Media controls page: U-MD2b's App tab pieces with demo data.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,11 +6,6 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Media controls page: U-MD2b's App tab pieces with demo data.
-    // The md-10 head row (Segmented compact + the Field button) and the Field button's states; the md-22 open filters (the open Field
-    // over an alone Sub-row: kinds, period keys and dots, the inner line); the Sub-row's well and period looks; the animated icons and
-    // their frames, the to-screen / on-the-wall pair; the Countdown pill mid-count and its still form; the Celebration's two looks and
-    // the still one at half time on a frozen driver. Dev only (the gallery is the client until U-MD4b).
     public static class ComponentGalleryMediaControls
     {
         public const string Dot = " \u00b7 ";
@@ -30,7 +26,6 @@ namespace TileStories.DevTools
             page.Add(Section("Sub-row: the well's looks", Line(Well("raised"), Well("sunk"), Well("glow"))));
             page.Add(Section("Sub-row: the period keys' looks", Keys("raised"), Keys("glow_underline"), Keys("outline")));
             page.Add(Section("Animated icons (MD-341, 626) and the to-screen pair (MD-625)", Icons()));
-            page.Add(Section("Countdown pill (MD-241)", Line(Cell("At 3 of 8 s", Pill("pill-running", false)), Cell("Reduce Motion: the number", Pill("pill-still", true)))));
             page.Add(Section("Celebration (MD-144, 624): gold seal, confetti pop, still", Celebrations()));
             return page;
         }
@@ -42,7 +37,6 @@ namespace TileStories.DevTools
             return El("cg-md-head", seg, field);
         }
 
-        // A head row shown alone: on the kit's glass panel, as the dock's row stands on its glass (KIT-30: no plate of the gallery's own)
         private static TsPanel Plate(VisualElement row)
         {
             var plate = new TsPanel("glass");
@@ -122,20 +116,6 @@ namespace TileStories.DevTools
                 for (int i = 0; i < AnimatedIconRule.Animate.Frames; i++) frames.Add(new TsIcon(glyph + "_" + i));
             var pair = Line(Cell("To the screen", new TsIcon("toScreen") { name = "to-screen" }), Cell("On the wall", new TsIcon("onWall")));
             return El("", moving, frames, pair);
-        }
-
-        private static VisualElement Pill(string name, bool still)
-        {
-            var host = El(still ? "ts-motion-reduced" : "");
-            var pill = new TsCountdownPill(8f) { name = name };
-            host.Add(pill);
-            int reads = 0;
-            pill.Clock = () => reads++ == 0 ? 0 : 3;
-            pill.RegisterCallback<AttachToPanelEvent>(_ =>
-            {
-                pill.Start();
-            });
-            return host;
         }
 
         private static VisualElement Celebrations()

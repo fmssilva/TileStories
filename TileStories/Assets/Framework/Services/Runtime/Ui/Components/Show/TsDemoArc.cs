@@ -4,13 +4,9 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Demo hand's turn arc (MD-156, AT-170): while a TsDemoRing turns a 3D, a dashed third of a circle round its holder's middle, in
-    // --ts-on-scrim (its own --ts-demo-arc-ink: an inherited variable is not in a part's custom style); its line, dash and gap the
-    // plain numbers on the arc (--demo-arc-*: the theme's --ts-demo-arc-*, Show.uss). It covers its holder; Show(opacity) fades it.
     public sealed class TsDemoArc : VisualElement
     {
         public const string Block = "ts-demo-arc";
-        // The arc's geometry: its centre (share of the holder's width, height), its span (degrees, clockwise from the right)
         public const float CentreX = 0.5f, CentreY = 0.62f, From = 205f, To = 335f;
 
         private static readonly CustomStyleProperty<Color> Colour = new("--ts-demo-arc-ink");

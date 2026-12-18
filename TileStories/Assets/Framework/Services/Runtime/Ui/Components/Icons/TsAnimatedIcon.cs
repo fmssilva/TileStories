@@ -1,11 +1,9 @@
+// An animated UI icon: its frames played once on show, resting on the still glyph.
 using TileStories.LookKit;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // An animated UI icon: its frames played once on show, resting on the still glyph.
-    // The frames are UiIcons.Frames <key>_0..5, timed by AnimatedIconRule (MD-137, 341, 626); a frame clock (KitTicker) plays them when
-    // the icon reaches a panel and again on Play. Reduce Motion or Calm above it: the rest frame at once.
     [UxmlElement]
     public partial class TsAnimatedIcon : TsIcon
     {

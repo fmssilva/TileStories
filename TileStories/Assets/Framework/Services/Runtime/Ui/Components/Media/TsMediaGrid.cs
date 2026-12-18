@@ -1,6 +1,4 @@
 // The media grid (U-CL C7): rows of TsMediaTile, a tall or big tile's column of two beside it, holes that keep a short row's widths.
-// The gaps and the big tile's two-column span (BigSpan: the dock at 3 columns, md-02) are Media.uss's; which tile goes where is the
-// client's (Media's GalleryTileRule). Dense: the marks-only density (4+ columns).
 using UnityEngine.UIElements;
 
 namespace TileStories.Services

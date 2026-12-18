@@ -1,7 +1,4 @@
-/* Chips (the Lab's components/chips.css): TsChip and its row. Premium: a tinted pill, its edge a hairline border (the Lab's inset
-   ring), on = the result tint and an accent border, its check showing; Playful: the hand-drawn frame (chip-up, chip-on-up per mode),
-   a press shows the flat frame and sinks the chip by the outline's width. */
-
+/* Chips (the Lab's components/chips.css): TsChip and its row. */
 .ts-chip {
     flex-direction: row;
     align-items: center;
@@ -24,7 +21,6 @@
 .ts-chip__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
 .ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
 .ts-chip__check { display: none; }
-/* the icon in its disc (V11 chat «Show me on the wall», G-A): a 28 pt grey disc at the pill's start, the icon 16 inside */
 .ts-chip--icon-disc { padding-left: var(--ts-chip-disc-inset); }
 .ts-chip.ts-chip--icon-disc > .ts-icon {
     width: var(--ts-chip-disc); height: var(--ts-chip-disc); padding: var(--ts-chip-disc-pad);
@@ -34,57 +30,42 @@
 .ts-chip__dot { margin-right: var(--ts-space-2); }
 .ts-chip__value { color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
 
-.ts-chip--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.ts-chip--on > .ts-chip__check { display: flex; margin-right: var(--ts-space-2); color: var(--ts-ink); }
-/* A suggestion is raised (LY2-34, LY2-36): the Field's raised form in both styles -- a face lighter than its panel, a light on top, the
-   elevation's shadow, no line -- the same plane as the raised ask bar beside it; the messages stay flat */
+.ts-chip--on { background-color: var(--ts-accent); border-width: 0; }
+.ts-chip--on > .ts-chip__check { display: flex; margin-right: var(--ts-space-2); color: var(--ts-on-accent); }
 .ts-chip--suggestion { background-color: var(--ts-field-raised); border-color: var(--ts-clear); }
 .ts-chip--suggestion > .ts-volume { display: flex; --vol: "raised"; }
-/* Premium's control relief (AT-223) on a plain chip; the suggestion keeps its raised form */
 .ts-glass-vol .ts-chip > .ts-volume { display: flex; --vol: "control"; }
 .ts-glass-vol .ts-chip--suggestion > .ts-volume { --vol: "raised"; }
 .ts-chip--suggestion > .ts-chip__words, .ts-chip--suggestion > .ts-icon { color: var(--ts-accent-text); }
 .ts-chip--suggestion:active, .ts-chip--suggestion.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); }
-.ts-chip--over-media { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
-.ts-chip--over-media > .ts-chip__words, .ts-chip--over-media > .ts-icon { color: var(--ts-on-scrim); }
 
-/* Playful: the hand generator's pill carries the fill (TsRoughFrame) and a thin nested line all round (AT-257, the V11 mock's «v nested chip»: replaces AT-67's no-line chip);
-   the chosen chip the main line (V11 «v sel chip»); the chip's own ground and border clear, its box unchanged */
 .ts-style-balloons .ts-chip { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-chip > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-chip-face);
+    --hand-face: var(--ts-glass-nested);
     --hand-ink: var(--ts-nested-line);
     --hand-weight: "nested";
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-chip > .ts-ring { display: none; }
-/* an unchosen filter chip keeps its edge at 3:1 or more against any ground (G-A, WCAG 1.4.11; AT-258 (3) holds the suggestion's .60 line only) */
 .ts-style-balloons .ts-chip--filter > .ts-frame { --hand-ink: var(--ts-outline); }
-/* its relief all round (AT-257, V11 «v nested chip»: the rim, the lower lip and the drop): the nested volume over the hand face */
 .ts-style-balloons .ts-chip > .ts-volume { display: flex; --vol: "nested"; }
-.ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-weight: "normal"; }
-.ts-style-balloons .ts-chip--on > .ts-chip__words, .ts-style-balloons .ts-chip--on > .ts-chip__check { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-weight: "normal"; --hand-ink-swap: "off"; }
+.ts-chip--on > .ts-chip__words { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-chip:disabled > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-chip.ts--key-focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-chip:active > .ts-frame, .ts-style-balloons .ts-chip.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-chip:active, .ts-style-balloons .ts-chip.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
 .ts-style-balloons .ts-chip--suggestion { background-color: var(--ts-field-raised); }
-/* the suggestion: its face and relief its own (field-raised + the raised volume), the hand frame only its nested line (AT-257) */
 .ts-style-balloons .ts-chip--suggestion > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; --hand-shine: "none"; --hand-volume: "off"; }
 .ts-style-balloons .ts-chip--suggestion > .ts-volume { display: flex; --vol: "raised"; }
-/* On a Live surface (the guide's panels) a suggestion wears the nested face and relief, its words in ink (V11 «v nested», AT-247) */
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion { background-color: var(--ts-glass-nested); }
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-volume { --vol: "nested"; }
 .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-chip__words, .ts-surface.ts-live .ts-chip.ts-chip--suggestion > .ts-icon { color: var(--ts-ink); }
-.ts-style-balloons .ts-chip--over-media > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); --hand-lip: "0"; }
-.ts-style-balloons .ts-chip--over-media > .ts-chip__words, .ts-style-balloons .ts-chip--over-media > .ts-icon { color: var(--ts-glass-over-ink); }
-.ts-style-balloons .ts-chip--over-media:active, .ts-style-balloons .ts-chip--over-media.ts--pressed { translate: 0 0; }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }
 
-/* the row (TsChipRow): one scrolling line that fades at its far edge only while it overflows, room at its end; or wrapped */
 .ts-chiprow { --ts-chiprow-fade: var(--ts-bg); flex-shrink: 0; }
 .ts-chiprow__scroll .unity-scroll-view__content-container { flex-direction: row; padding: var(--ts-space-2) 0; }
 .ts-chiprow--over .ts-chiprow__scroll .unity-scroll-view__content-container { padding-right: var(--ts-space-6); }
@@ -97,9 +78,5 @@
 .ts-chiprow--end > .ts-chiprow__fade { opacity: 0; }
 .ts-chiprow--fade-off > .ts-chiprow__fade { display: none; }
 
-/* The finger target's strip (TsChip.FitHit sets its reach): clear, over the pill's own box, taller when the pill is short */
 .ts-chip__hit { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ts-clear); }
 
-/* over a picture: Premium's glass volume (U-CL K6: from Surfaces.uss, at its owner) */
-.ts-glass-vol .ts-chip--over-media > .ts-volume { display: flex; --vol: "glass"; }
-.ts-style-balloons .ts-chip--on { border-width: 0; }

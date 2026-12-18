@@ -1,14 +1,13 @@
+// The Demo hand's drag form (MD-156): a 40 pt glass ring; path DemoHandRule.Drag, looks Show.uss.
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Demo hand's drag form (MD-156): a 40 pt glass ring; path DemoHandRule.Drag, looks Show.uss.
     public sealed class TsDemoRing : VisualElement
     {
         public const string Block = "ts-demo-ring";
 
-        // Its centre in its parent (points) and its opacity (0-1 of the drawn ring), as put last
         public Vector2 Centre { get; private set; }
         public float Opacity { get; private set; }
 

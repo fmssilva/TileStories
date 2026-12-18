@@ -1,13 +1,10 @@
+// The ComponentGallery's Sheet page: the dock, the sheet's Fit and Side, the Sheet page form, demo data.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Sheet page: the dock, the sheet's Fit and Side, the Sheet page form, demo data.
-    // The dock (U-MD3b; md-10 R13): the thin head with the filters (Media, Animate with list rows and their end discs, MD-393), the page's
-    // controls with the 3 pt progress edge, no row, Peek 3 cm and a free height; the Sheet page (PageView) on the screen (the row flush
-    // under the head) and in the world (the dock at the foot). Each stage is 8 cm tall, so Half is 4 cm. Dev only.
     public static class ComponentGallerySheet
     {
         public const float StageCm = 8f, FreeCm = 3.6f;
@@ -53,7 +50,6 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // A stage 8 cm tall over the picture with the classic sheet (its title, two rows) in the form `set` gives it
         private static VisualElement Classic(Texture2D backdrop, string name, System.Action<TsSheet> set)
         {
             var stage = Stage(backdrop, name + "-stage");
@@ -65,7 +61,6 @@ namespace TileStories.DevTools
             return stage;
         }
 
-        // A stage 8 cm tall over the picture with a dock opened at `cm` (0: its floor, Peek 3 cm)
         private static VisualElement Dock(Texture2D backdrop, string name, DockHead head, float cm, System.Action<TsSheet> fill)
         {
             var stage = Stage(backdrop, name + "-stage");

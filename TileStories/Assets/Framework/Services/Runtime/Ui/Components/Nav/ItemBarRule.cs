@@ -1,8 +1,6 @@
+// The item bar's arithmetic, pure: the thumbs shown, the current one, "n of N".
 namespace TileStories.Services
 {
-    // The item bar's arithmetic, pure: the thumbs shown, the current one, "n of N".
-    // The bar counts the list the page opened with (filtered: "2 of 5"); the thumbs that fit are a window kept round the current item
-    // (centred, pressed against either end); a step is clamped at both ends, never wraps.
     public static class ItemBarRule
     {
         public readonly struct Bar

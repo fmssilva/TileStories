@@ -1,12 +1,9 @@
+// The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows +
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows +
-    // sparks (AT-25/43, the OT5 board); strengths are GlowRule's per look. Owners: buttons, icon buttons, the nav bar's lit item; never a
-    // tap. BandWidth: one crisp band for the blur (AT-100). Halo colour --ts-cta-halo (U-CL C5). On a Live surface (the Guide's panels): the
-    // gold glow alone, --ts-live-glow / --ts-live-glow-blur (AT-247).
     [UxmlElement]
     public partial class TsHalo : VisualElement
     {
@@ -77,8 +74,6 @@ namespace TileStories.Services
             var r = contentRect;
             if (r.width <= 1f || r.height <= 1f || !Resolve()) return;
             var p = mgc.painter2D;
-            // - a Live surface (the Guide's panels, AT-247 = V11): its own gold glow alone, no ring (the rim is its «live» volume); the
-            //   guide's voice still swells it (Strength)
             if (parent != null && parent.ClassListContains(TsLight.LiveClass))
             {
                 PaintLive(p, r);
@@ -95,7 +90,6 @@ namespace TileStories.Services
                 Glow(p, r, 0f, g.Drop2 * 2f, Mathf.Min(1f, g.Drop2A * _strength));
                 Glow(p, r, 0f, g.Drop1 * 2f, Mathf.Min(1f, g.Drop1A * _strength));
                 Band(p, r, 0f, RimPx, WithAlpha(_rim, g.RimA));
-                // - the rays on a disc alone (V11 mock: never on a glass button, AT-257 G-A 27)
                 if (_sparks && _shape == Disc) DrawSparks(p, r);
             }
             else
@@ -113,7 +107,6 @@ namespace TileStories.Services
         private void PaintLive(Painter2D p, Rect r)
         {
             if (!ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(LiveGlowToken, out var glow) || !theme.TryNumber(LiveGlowBlurToken, out float blur)) return;
-            // - the mock's «0 0 blur -2px» shadow: half strength at the edge, a smooth Gaussian fall over the blur, in fine bands (no ring seams, G-A 5)
             float a0 = Mathf.Min(1f, glow.a * _strength);
             for (int i = 0; i < LiveBands; i++)
             {
@@ -217,8 +210,6 @@ namespace TileStories.Services
             p.ClosePath();
         }
 
-        // The V11 mock's three short rays (its 22 pt box at the disc's upper right, 12 pt out and 14 pt up): one size on every disc, so they
-        // never reach far over a neighbour (G-A 9/13/18); the dark edge only where its alpha is set
         private static readonly Vector2[] RayFrom = { new(-6f, 4f), new(1f, 5f), new(-7f, -3f) }, RayTo = { new(-2f, -6f), new(7f, -3f), new(-6f, -11f) };
 
         private void DrawSparks(Painter2D p, Rect r)

@@ -1,3 +1,4 @@
+// The page scroller: vertical (or a sideways strip), no bars, its content at least the page's height; it fades what it cuts.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,14 +6,6 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The page scroller: vertical (or a sideways strip), no bars, its content at least the page's height; it fades what it cuts.
-    // The App tab's page scroller (U-CL K4): a ScrollView with its bars hidden (a finger scrolls it). FillPage: the content is
-    // at least as tall as the view, so its words can sit centred while they fit and scroll when they do not (off on a panel as tall as
-    // its content: the floor would only ever grow it). Centre: the content sits in the middle of the view (Page.uss).
-    // Mask fade (U-CL A5, MEDIA-42; FadeEdgeRule Mask: over glass or the camera, where a painted band would show): the items of one
-    // container fade where the view cuts them. Cut (MaskCut): an item the view's end cuts fades over its own length (a grid row under a
-    // dock's foot); Edges (MaskEdges): along the scroll axis each item fades at the edges that hide more content, over the theme's
-    // --ts-fade-strip (a sideways strip). The kit writes the alphas and gives each item its own back when it leaves.
     [UxmlElement]
     public partial class TsScroll : ScrollView
     {
@@ -43,7 +36,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Centre { get => ClassListContains(CentreClass); set => EnableInClassList(CentreClass, value); }
 
-        // Fade `items`' children where the view cuts them (`mask` Off gives every item its own alpha back)
         public void MaskFade(VisualElement items, Mask mask)
         {
             if (_items != null && _items != items) _items.UnregisterCallback<GeometryChangedEvent>(Refade);
@@ -57,7 +49,6 @@ namespace TileStories.Services
 
         private void Refade(GeometryChangedEvent e) => Fade();
 
-        // Each item's alpha now (an item no longer in the container, or every item when the fade is off, gets its own back)
         public void Fade()
         {
             var kids = new List<VisualElement>();

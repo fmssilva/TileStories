@@ -1,3 +1,4 @@
+// Lays the Lab's theme table (LabExport/theme.json) into the ThemeAsset: every token, knob option, cut set, style and material, Lab-only
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,9 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // Lays the Lab's theme table (LabExport/theme.json) into the ThemeAsset: every token, knob option, cut set, style and material, Lab-only
-    // tokens out, the asset's notes kept, Unity's named exceptions kept (UnityKeeps / UnityAdds / UnityPicks, the Unity-ahead token lists:
-    // design_review/unity_ahead_tokens.md). One Undo step; menu TileStories > Theme > Import the Lab's theme; ThemeParityTests shows what is left.
     public static class ThemeTableImport
     {
         public const string AssetPath = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";
@@ -175,8 +173,7 @@ namespace TileStories.Editor
             "--ts-itembar-thumb-radius", "--ts-itembar-gap", "--ts-itembar-ring", "--ts-itembar-ring-gap", "--ts-point-marker",
             "--ts-point-marker-radius", "--ts-point-marker-ring", "--ts-point-marker-badge", "--ts-point-marker-badge-radius",
             "--ts-point-marker-badge-icon", "--ts-point-marker-badge-shift", "--ts-itembar-thumb-step", "--ts-itembar-swipe",
-            "--ts-chevron-secondary-alpha", "--ts-chevron-breath", "--ts-chevron-stroke-bold", "--ts-chevron-light-alpha", "--ts-chevron-face",
-            "--ts-chevron-light-face", "--ts-dock-grab-zone", "--ts-dock-head-gap", "--ts-dock-grabber-height", "--ts-dock-progress",
+            "--ts-chevron-secondary-alpha", "--ts-chevron-breath", "--ts-chevron-stroke-bold", "--ts-chevron-light-alpha", "--ts-chevron-light-face", "--ts-dock-grab-zone", "--ts-dock-head-gap", "--ts-dock-grabber-height", "--ts-dock-progress",
             "--ts-timeline-now", "--ts-timeline-cell", "--ts-timeline-rail", "--ts-timeline-marker", "--ts-timeline-ring-top",
             "--ts-timeline-rail-left", "--ts-timeline-tag", "--ts-timeline-now-at", "--ts-timeline-glide-ms", "--ts-timeline-dash-step",
             "--ts-timeline-dash-gap-step", "--ts-timeline-dash-width", "--ts-demo-arc-line", "--ts-demo-arc-dash", "--ts-demo-arc-gap",
@@ -216,16 +213,16 @@ namespace TileStories.Editor
             "--ts-fade-strip", "--ts-halo-rim", "--ts-halo-spark-edge-alpha", "--ts-halo-spark-edge-width", "--ts-halo-spark-width", "--ts-halo-thin-share",
             "--ts-hand-dash-off", "--ts-hand-dash-on", "--ts-hand-tail-half-share", "--ts-hand-tall-pill", "--ts-illustration-corner-share",
             "--ts-illustration-dot-share", "--ts-illustration-line-share", "--ts-light-birth-share", "--ts-light-star", "--ts-live-speak-glow-max",
-            "--ts-live-speak-glow-min", "--ts-live-speak-width-max", "--ts-media-arch-rise-frame", "--ts-navbar-edge-step", "--ts-navbar-hair-width",
-            "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-path-fade-width", "--ts-pointer-even-tilt", "--ts-pointer-odd-tilt", "--ts-readalong-fade-ms",
+            "--ts-live-speak-glow-min", "--ts-live-speak-width-max", "--ts-navbar-edge-step", "--ts-navbar-hair-width",
+            "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-path-fade-width", "--ts-readalong-fade-ms",
             "--ts-readalong-glide-share", "--ts-readalong-head-dark", "--ts-readalong-head-light", "--ts-readalong-newline-share", "--ts-readalong-pad-x",
             "--ts-readalong-pad-y", "--ts-readalong-sentence-share", "--ts-readalong-sliver", "--ts-readalong-tail", "--ts-readalong-underline",
             "--ts-recorder-blur", "--ts-recorder-glow-band", "--ts-recorder-glow-loud", "--ts-recorder-glow-quiet", "--ts-recorder-glow-size",
             "--ts-role-hue-guide", "--ts-role-hue-media", "--ts-role-hue-play", "--ts-role-hue-save", "--ts-role-hue-saved", "--ts-role-hue-story",
             "--ts-scroll-knob-line", "--ts-scroll-knob-room", "--ts-scroll-roller-h", "--ts-scroll-roller-line", "--ts-show-bar-breath-low", "--ts-show-bar-gap",
             "--ts-show-bar-inset", "--ts-show-bar-width", "--ts-show-frame-close", "--ts-show-frame-corner-max", "--ts-show-frame-corner-min",
-            "--ts-show-frame-corner-share", "--ts-show-frame-point", "--ts-show-frame-stroke", "--ts-show-frame-under", "--ts-stamp-large-thumbs",
-            "--ts-stamp-small-thumbs", "--ts-state-ink-on-strong-above", "--ts-state-light-lightness", "--ts-state-light-saturation",
+            "--ts-show-frame-corner-share", "--ts-show-frame-point", "--ts-show-frame-stroke", "--ts-show-frame-under",
+            "--ts-state-ink-on-strong-above", "--ts-state-light-lightness", "--ts-state-light-saturation",
             "--ts-state-strong-lightness", "--ts-state-strong-saturation", "--ts-subrow-cut-floor", "--ts-subrow-mist", "--ts-subrow-mist-peak",
             "--ts-tile-corner-alpha", "--ts-tile-ground-alpha", "--ts-tile-petal-alpha", "--ts-topbar-fade-knee",
             "--ts-topbar-fade-knee-alpha", "--ts-wave-bar-share", "--ts-wave-pace-1", "--ts-wave-pace-2", "--ts-wave-pace-3", "--ts-wave-pace-4",
@@ -246,24 +243,45 @@ namespace TileStories.Editor
             "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
         };
 
-        // AT-245/247 (U-CL GUIDE): the V11 tokens every look shares (the Live ground's form, the Live glow's blur); per-look ones are UnityAheadAt
         private static readonly string[] V11Shared = { "--ts-live-ground", "--ts-live-glow-blur", "--ts-hand-nested" };
-        // NIGHT-18DEC G-A (U-CL GUIDE): the V11 mock's chip, lead, button and field type, chip box, comet star, CTA rays, avatar and status dot
         private static readonly string[] GAShared = { "--ts-chip-height", "--ts-chip-pad-x", "--ts-size-chip", "--ts-size-lead", "--ts-size-button", "--ts-size-field",
             "--ts-light-star", "--ts-live-star", "--ts-halo-spark-width", "--ts-halo-spark-edge-alpha", "--ts-avatar-m", "--ts-button-pad", "--ts-link-line", "--ts-dot-ok", "--ts-dot-ring",
             "--ts-chip-disc", "--ts-chip-disc-pad", "--ts-chip-disc-inset", "--ts-chip-disc-face", "--ts-cta-star", "--ts-guide-star", "--ts-avatar-l", "--ts-chip-radius", "--ts-live-comet-reach" };
 
-        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-chip-face", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-glow-drop", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium", "--ts-c3-ring", "--ts-world-edge", "--ts-world-volume", "--ts-world-drop", "--ts-cta-halo", "--ts-cta-line", "--ts-hand-cta", "--ts-control-drop", "--ts-knob-drop", "--ts-glass-plate", "--ts-subrow-line", "--ts-subrow-arc-sweep", "--ts-glass-narrow", "--ts-commands-item-face", "--ts-commands-all-face", "--ts-commands-rule", "--ts-commands-rule-lit", "--ts-commands-item-inset", "--ts-commands-all-inset", "--ts-commands-item-radius", "--ts-commands-all-radius", "--ts-commands-rule-lit-width", "--ts-commands-gap", "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face", "--ts-period-pad-x", "--ts-period-pad-y", "--ts-period-radius", "--ts-period-key-pad", "--ts-period-key-shift", "--ts-period-key-height", "--ts-period-rule-width", "--ts-nested-volume", "--ts-nested-drop", "--ts-nested-line",
-            // AT-255 (U-CL V12): the V12d final mock's new rows
-            "--ts-well-face", "--ts-track-floor", "--ts-track-floor-volume", "--ts-track-floor-drop", "--ts-subrow-key-face", "--ts-subrow-key-edge", "--ts-stack-1-face", "--ts-stack-1-volume", "--ts-stack-1-drop", "--ts-stack-2-face", "--ts-stack-2-volume", "--ts-stack-2-drop", "--ts-stack-2-accent", "--ts-stack-well-face", "--ts-stack-well-volume", "--ts-stack-well-drop", "--ts-chevron-light-edge", "--ts-notice-light-info", "--ts-notice-light-warn", "--ts-notice-light-ok", "--ts-notice-light-width", "--ts-notice-light-inset", "--ts-notice-light-glow", "--ts-notice-light-spread", "--ts-notice-light-pool", "--ts-notice-light-pool-alpha", "--ts-notice-volume", "--ts-notice-drop", "--ts-balloon-tape-face", "--ts-balloon-tape-ink", "--ts-track-face", "--ts-track-volume", "--ts-track-drop", "--ts-control-inset", "--ts-seg-height", "--ts-track-floor-height", "--ts-choice-disc", "--ts-notice-radius", "--ts-notice-pad-y", "--ts-notice-pad-x", "--ts-notice-below-pad-y", "--ts-notice-below-pad-x", "--ts-notice-disc", "--ts-notice-gap", "--ts-notice-acts-gap", "--ts-notice-acts-inset", "--ts-notice-acts-between", "--ts-notice-close", "--ts-notice-close-glyph", "--ts-notice-button", "--ts-notice-light-offset", "--ts-notice-button-pad", "--ts-notice-light-info-drop", "--ts-notice-light-warn-drop", "--ts-notice-light-ok-drop", "--ts-notice-main-face", "--ts-notice-main-ink", "--ts-head-bar-radius", "--ts-head-bar-inset-x", "--ts-head-bar-inset-y", "--ts-media-bleed-under", "--ts-media-progress-inset", "--ts-media-progress-foot", "--ts-media-progress-height", "--ts-media-progress-track", "--ts-commands-item-height", "--ts-commands-item-pad", "--ts-commands-key", "--ts-commands-key-main", "--ts-commands-key-glyph", "--ts-commands-key-main-glyph", "--ts-commands-key-gap", "--ts-commands-rule-above", "--ts-commands-all-pad", "--ts-commands-all-height", "--ts-commands-slot", "--ts-commands-slot-cta", "--ts-commands-slot-glyph", "--ts-subrow-v12-inset", "--ts-subrow-v12-subs-in", "--ts-subrow-v12-disc", "--ts-subrow-v12-gap", "--ts-subrow-v12-kind-top", "--ts-subrow-v12-close-in", "--ts-subrow-v12-well-gap", "--ts-subrow-v12-well-foot", "--ts-subrow-v12-close-top", "--ts-subrow-v12-well-pad", "--ts-seg-pad-x", "--ts-seg-check", "--ts-seg-check-gap", "--ts-era-key-gap", "--ts-era-key-gap-back", "--ts-era-key-height", "--ts-era-key-edge", "--ts-textpanel-pad-top", "--ts-textpanel-pad-x", "--ts-textpanel-chevron-top", "--ts-textpanel-chevron-in", "--ts-textpanel-clear", "--ts-textpanel-title-gap", "--ts-textpanel-body-gap", "--ts-navbar-face", "--ts-navbar-face-lift", "--ts-size-key", "--ts-subrow-inner-gap", "--ts-subrow-head-disc", "--ts-subrow-head-gap", "--ts-subrow-inner-up", "--ts-statusrow-pad", "--ts-statusrow-gap", "--ts-subrow-stop-cell", "--ts-subrow-stop-half", "--ts-balloon-tag-gap", "--ts-balloon-tag-tilt", "--ts-balloon-tag-drop",
-            // AT-255 (U-CL V12 cycle 3, Q-V12-4 + D55): the V12d mock's type steps and bar label, ahead of the Lab's 24/20/13
-            "--ts-size-title", "--ts-size-heading", "--ts-navbar-label" }
+        public static readonly IReadOnlyCollection<string> UnityAhead = new[] { "--ts-backdrop-veil-figure", "--ts-backdrop-veil-figure-land", "--ts-backdrop-veil-words", "--ts-backdrop-veil-words-land", "--ts-start-ramp", "--ts-start-ramp-body", "--ts-navbar-cta-ink", "--ts-gold-ink", "--ts-veil", "--ts-field-raised", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-role-saved", "--ts-role-saved-lip", "--ts-role-saved-ink", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage", "--ts-duration-page-open", "--ts-frame-under", "--ts-frame-close", "--ts-read-head", "--ts-read-tail", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-comet-width", "--ts-veil-glass", "--ts-raised-volume", "--ts-raised-drop", "--ts-family-animate", "--ts-family-animate-ink", "--ts-family-animate-text", "--ts-family-animate-light", "--ts-family-animate-light-2", "--ts-family-animate-sweep", "--ts-family-animate-glass", "--ts-topbar-alpha", "--ts-topbar-fade", "--ts-topbar-under", "--ts-topbar-veil", "--ts-topbar-over-media", "--ts-topbar-sheen", "--ts-hand-normal", "--ts-hand-bold", "--ts-guide-label", "--ts-path-ink", "--ts-navbar-main-chosen", "--ts-navbar-main-chosen-ink", "--ts-shine-disc", "--ts-wobble-round", "--ts-picture-volume", "--ts-well-volume", "--ts-well-drop", "--ts-tilt", "--ts-tilt-picture", "--ts-tilt-badge", "--ts-ink-3", "--ts-line", "--ts-accent-shine", "--ts-chrome-glass-hero", "--ts-icon-stroke-scale", "--ts-press-opacity", "--ts-gone-dot", "--ts-demo-ring", "--ts-demo-veil", "--ts-demo-trail", "--ts-demo-ripple-edge", "--ts-demo-edge", "--ts-subrow-arc-fade", "--ts-button-glass", "--ts-button-glass-edge", "--ts-dot-wall", "--ts-dot-wall-s", "--ts-dot-wall-ring", "--ts-dot-event", "--ts-navbar-pill-inset", "--ts-top-fade", "--ts-topbar-gradient-ramp", "--ts-topbar-line", "--ts-topbar-line-width", "--ts-topbar-title-medium", "--ts-cta-halo", "--ts-cta-line", "--ts-hand-cta", "--ts-control-drop", "--ts-subrow-line", "--ts-subrow-arc-sweep", "--ts-commands-rule", "--ts-commands-rule-lit", "--ts-commands-item-inset", "--ts-commands-all-inset", "--ts-commands-item-radius", "--ts-commands-all-radius", "--ts-commands-rule-lit-width", "--ts-commands-gap", "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face", "--ts-period-pad-x", "--ts-period-pad-y", "--ts-period-radius", "--ts-period-key-pad", "--ts-period-key-shift", "--ts-period-key-height", "--ts-period-rule-width", "--ts-nested-volume", "--ts-nested-drop", "--ts-nested-line",
+            "--ts-well-face", "--ts-track-floor", "--ts-track-floor-volume", "--ts-track-floor-drop", "--ts-chevron-light-edge", "--ts-notice-light-info", "--ts-notice-light-warn", "--ts-notice-light-ok", "--ts-notice-light-width", "--ts-notice-light-inset", "--ts-notice-light-glow", "--ts-notice-light-spread", "--ts-notice-light-pool", "--ts-notice-light-pool-alpha", "--ts-notice-volume", "--ts-notice-drop", "--ts-balloon-tape-face", "--ts-balloon-tape-ink", "--ts-track-face", "--ts-track-volume", "--ts-track-drop", "--ts-control-inset", "--ts-seg-height", "--ts-track-floor-height", "--ts-choice-disc", "--ts-notice-radius", "--ts-notice-pad-y", "--ts-notice-pad-x", "--ts-notice-below-pad-y", "--ts-notice-below-pad-x", "--ts-notice-disc", "--ts-notice-gap", "--ts-notice-acts-gap", "--ts-notice-acts-inset", "--ts-notice-acts-between", "--ts-notice-close", "--ts-notice-close-glyph", "--ts-notice-button", "--ts-notice-light-offset", "--ts-notice-button-pad", "--ts-notice-light-info-drop", "--ts-notice-light-warn-drop", "--ts-notice-light-ok-drop", "--ts-notice-main-face", "--ts-notice-main-ink", "--ts-head-bar-radius", "--ts-head-bar-inset-x", "--ts-head-bar-inset-y", "--ts-media-bleed-under", "--ts-media-progress-inset", "--ts-media-progress-foot", "--ts-media-progress-height", "--ts-media-progress-track", "--ts-commands-item-height", "--ts-commands-item-pad", "--ts-commands-key", "--ts-commands-key-main", "--ts-commands-key-glyph", "--ts-commands-key-main-glyph", "--ts-commands-key-gap", "--ts-commands-rule-above", "--ts-commands-all-pad", "--ts-commands-all-height", "--ts-commands-slot", "--ts-commands-slot-cta", "--ts-commands-slot-glyph", "--ts-subrow-v12-inset", "--ts-subrow-v12-subs-in", "--ts-subrow-v12-disc", "--ts-subrow-v12-gap", "--ts-subrow-v12-kind-top", "--ts-subrow-v12-close-in", "--ts-subrow-v12-well-gap", "--ts-subrow-v12-well-foot", "--ts-subrow-v12-close-top", "--ts-subrow-v12-well-pad", "--ts-seg-pad-x", "--ts-seg-check", "--ts-seg-check-gap", "--ts-era-key-gap", "--ts-era-key-gap-back", "--ts-era-key-height", "--ts-textpanel-pad-top", "--ts-textpanel-pad-x", "--ts-textpanel-chevron-top", "--ts-textpanel-chevron-in", "--ts-textpanel-clear", "--ts-textpanel-title-gap", "--ts-textpanel-body-gap", "--ts-navbar-face", "--ts-navbar-face-lift", "--ts-size-key", "--ts-subrow-inner-gap", "--ts-subrow-head-disc", "--ts-subrow-head-gap", "--ts-subrow-inner-up", "--ts-statusrow-pad", "--ts-statusrow-gap", "--ts-subrow-stop-cell", "--ts-subrow-stop-half", "--ts-balloon-tag-gap", "--ts-balloon-tag-tilt", "--ts-balloon-tag-drop",
+            "--ts-size-title", "--ts-size-heading", "--ts-navbar-label",
+            "--ts-tag", "--ts-wall-label", "--ts-bar", "--ts-world-edge" }
             .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).Concat(V11Shared).Concat(GAShared).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {
             ["balloons"] = ("fredoka_medium", "AT-122 Playful titles one step lighter (Fredoka Medium 500, not SemiBold 600): the dev found its bolds too heavy (c-openrow, M14)"),
         };
+
+        public static readonly IReadOnlyCollection<string> Retired = new[]
+        {
+            "--ts-glass-narrow", "--ts-glass-plate", "--ts-navbar-glass", "--ts-app-glass", "--ts-chevron-face", "--ts-glass-tab", "--ts-glass-over",
+            "--ts-glass-read", "--ts-chrome-glass", "--ts-glass-firm", "--ts-subrow-key-face", "--ts-subrow-key-edge", "--ts-era-key-edge",
+            "--ts-commands-item-face", "--ts-commands-all-face", "--ts-chip-face", "--ts-chrome-band", "--ts-topbar-glow-drop", "--ts-knob-drop",
+            "--ts-world-volume", "--ts-world-drop", "--ts-stack-1-face", "--ts-stack-1-volume", "--ts-stack-1-drop",
+            "--ts-stack-2-face", "--ts-stack-2-volume", "--ts-stack-2-drop", "--ts-stack-2-accent", "--ts-stack-well-face", "--ts-stack-well-volume",
+            "--ts-stack-well-drop", "--ts-commands-item-volume", "--ts-commands-item-drop", "--ts-commands-all-volume", "--ts-commands-all-drop",
+            "--ts-c3-ring", "--ts-pointer-odd-tilt", "--ts-pointer-even-tilt", "--ts-stamp-small-thumbs", "--ts-stamp-large-thumbs", "--ts-chevron-breath",
+            "--ts-media-arch-rise-frame",
+        }.ToHashSet();
+
+        private static void DropRetired(IEnumerable<(string place, ThemeTokenSet set)> sets)
+        {
+            foreach (var (_, s) in sets)
+            {
+                if (s == null) continue;
+                s.colours.RemoveAll(t => Retired.Contains(t.name)); s.lengths.RemoveAll(t => Retired.Contains(t.name));
+                s.numbers.RemoveAll(t => Retired.Contains(t.name)); s.tints.RemoveAll(t => Retired.Contains(t.name));
+                s.shadows.RemoveAll(t => Retired.Contains(t.name)); s.fadeStops.RemoveAll(t => Retired.Contains(t.name));
+                s.gradients.RemoveAll(t => Retired.Contains(t.name));
+            }
+        }
 
         public static IEnumerable<(string place, ThemeTokenSet set)> SetsOf(ThemeTokenSet shared, ThemeTokenSet card, IEnumerable<ThemeMode> modes,
             IEnumerable<ThemeKnobOption> knobs, IEnumerable<ThemeStyle> styles)
@@ -317,23 +335,20 @@ namespace TileStories.Editor
         private static readonly string[] C4Edge = { "--ts-glass-volume", "--ts-solid-volume", "--ts-app-glass-edge" };
         private const string V8 = "AT-238/240 (U-CL VOL): the decided V8 glass, its rim, drop, faces and glints in the four looks";
         private static readonly string[] V8Glass = { "--ts-glass-volume", "--ts-glass-drop", "--ts-solid-volume", "--ts-solid-drop", "--ts-control-volume", "--ts-control-drop",
-            "--ts-world-volume", "--ts-world-drop", "--ts-nested-volume", "--ts-nested-drop", "--ts-glass-panel", "--ts-glass-nested", "--ts-app-glass", "--ts-button-glass",
+            "--ts-nested-volume", "--ts-nested-drop", "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass",
             "--ts-glint", "--ts-glint-halo", "--ts-glint-stroke", "--ts-glint-buttons", "--ts-glint-halo-size", "--ts-glint-line", "--ts-glint-line-inset", "--ts-glint-line-y",
             "--ts-glint-low-top", "--ts-glint-points", "--ts-glint-star", "--ts-glint-streak" };
         private const string V11 = "AT-245/247 (U-CL GUIDE): the decided V11 Guide panel and CTA, its faces, Live ground, frost, rims and glows in the four looks";
         private static readonly string[] Pen = { "--ts-hand-amp", "--ts-hand-corner-thin", "--ts-hand-hi", "--ts-hand-ink-share", "--ts-hand-lo", "--ts-hand-seam", "--ts-hand-swell" };
 
         private static readonly string[] AT258Glint = { "--ts-glint-points", "--ts-glint-line", "--ts-glint-line-width", "--ts-glint-line-inset", "--ts-glint-line-y" };
-        // AT-255 (U-CL V12): what the V12d final mock re-values per look -- the bar body = the panel, the well, the notice plate, the period rule
-        private static readonly string[] V12 = { "--ts-navbar-glass", "--ts-well-volume", "--ts-well-drop", "--ts-system-bg", "--ts-system-info", "--ts-system-warn", "--ts-system-ok", "--ts-period-rule" };
+        private static readonly string[] V12 = { "--ts-well-volume", "--ts-well-drop", "--ts-system-bg", "--ts-system-info", "--ts-system-warn", "--ts-system-ok", "--ts-period-rule" };
         public static readonly (string place, string[] tokens, string reason)[] UnityAheadAt =
         {
             ("style:balloons/mode:light", Pen, C1Pen),
             ("style:balloons/mode:dark", Pen, C1Pen),
-            ("style:balloons/mode:light", new[] { "--ts-glass-firm", "--ts-navbar-glass", "--ts-panel", "--ts-app-glass", "--ts-glass-over", "--ts-glass-read",
-                "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a" }, C1Glass),
-            ("style:balloons/mode:dark", new[] { "--ts-glass-firm", "--ts-navbar-glass", "--ts-panel", "--ts-app-glass", "--ts-glass-over", "--ts-glass-read",
-                "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a", "--ts-tonal", "--ts-action-button", "--ts-chip-face" }, C1Glass),
+            ("style:balloons/mode:light", new[] { "--ts-panel", "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a" }, C1Glass),
+            ("style:balloons/mode:dark", new[] { "--ts-panel", "--ts-glass-stage", "--ts-glass-panel", "--ts-glow-halo-a", "--ts-tonal", "--ts-action-button" }, C1Glass),
             ("style:balloons/mode:dark", new[] { "--ts-icon-stroke-scale", "--ts-chevron-stroke-bold" }, "AT-212 (U-CL C1): Playful dark's strokes one lighter step"),
             ("mode:dark", new[] { "--ts-accent", "--ts-accent-text", "--ts-accent-ring", "--ts-result-fill", "--ts-wall-string", "--ts-wall-route" },
                 "AT-221/227 (U-CL C5 p2): the dark looks' non-gold accent, Premium ivory, Playful sky"),
@@ -347,24 +362,23 @@ namespace TileStories.Editor
             ("style:balloons/mode:dark", V8Glass, V8),
             ("style:balloons/mode:light", new[] { "--ts-bg", "--ts-ink", "--ts-ink-2", "--ts-ink-3", "--ts-tonal" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
             ("knob:accent/marigold/mode:light", new[] { "--ts-accent", "--ts-accent-text", "--ts-on-accent" }, "AT-237/240 (U-CL VOL): Playful light takes the V8 mockup's colours"),
-            ("style:glass/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-gold-ink" }, V11),
-            ("style:balloons/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-gold-ink" }, V11),
-            ("style:glass/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-frost", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-live-seen" }, V11),
-            ("style:balloons/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-app-glass", "--ts-live-frost", "--ts-live-ground", "--ts-live-cloud-1a", "--ts-live-cloud-1b", "--ts-live-cloud-1c", "--ts-live-cloud-2a", "--ts-live-cloud-2b", "--ts-live-cloud-3a", "--ts-live-cloud-3b", "--ts-live-cloud-4", "--ts-live-cloud-5", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-cta-halo", "--ts-guide-label", "--ts-talk-guide", "--ts-live-seen" }, V11),
+            ("style:glass/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-gold-ink" }, V11),
+            ("style:balloons/mode:light", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-gold-ink" }, V11),
+            ("style:glass/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-live-frost", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-ring-a", "--ts-glow-halo-a", "--ts-glow-halo-blur", "--ts-glow-halo-spread", "--ts-live-seen" }, V11),
+            ("style:balloons/mode:dark", new[] { "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-live-frost", "--ts-live-ground", "--ts-live-cloud-1a", "--ts-live-cloud-1b", "--ts-live-cloud-1c", "--ts-live-cloud-2a", "--ts-live-cloud-2b", "--ts-live-cloud-3a", "--ts-live-cloud-3b", "--ts-live-cloud-4", "--ts-live-cloud-5", "--ts-live-glow", "--ts-live-volume", "--ts-live-drop", "--ts-cta-volume", "--ts-cta-drop", "--ts-glow-rim-a", "--ts-glow-drop-1-a", "--ts-glow-drop-2", "--ts-glow-drop-2-a", "--ts-cta-halo", "--ts-guide-label", "--ts-talk-guide", "--ts-live-seen" }, V11),
             ("mode:light", new[] { "--ts-live-frost", "--ts-live-light-1", "--ts-live-light-2", "--ts-live-light-3", "--ts-live-glow", "--ts-live-comet-width", "--ts-talk-guide", "--ts-live-seen" }, V11),
             ("mode:dark", new[] { "--ts-live-frost", "--ts-live-glow", "--ts-live-comet-width", "--ts-talk-guide", "--ts-live-seen" }, V11),
             ("style:glass/mode:light", AT258Glint, AT258), ("style:glass/mode:dark", AT258Glint, AT258),
             ("style:balloons/mode:light", AT258Glint, AT258), ("style:balloons/mode:dark", AT258Glint, AT258),
-            ("style:balloons/mode:light", new[] { "--ts-chip-face" }, AT258Chip), ("style:balloons/mode:dark", new[] { "--ts-chip-face" }, AT258Chip),
             ("style:balloons/mode:dark", new[] { "--ts-outline" }, "NIGHT-18DEC G-A (U-CL GUIDE): Playful dark's hand line = the V11 mock's ivory at .88"),
             ("style:glass/mode:light", V12, AT255), ("style:glass/mode:dark", V12, AT255),
             ("style:balloons/mode:light", V12, AT255), ("style:balloons/mode:dark", V12, AT255),
             ("knob:accent/marigold/mode:dark", new[] { "--ts-on-accent" }, "AT-253/255 (U-CL V12): Playful dark's ink on the sky accent = the V12d mock's navy"),
             ("mode:light", new[] { "--ts-chevron-light-face", "--ts-chevron-light-alpha" }, AT255), ("mode:dark", new[] { "--ts-chevron-light-face", "--ts-chevron-light-alpha" }, AT255),
+            ("style:balloons/mode:dark", new[] { "--ts-accent", "--ts-on-accent" }, "AT-253/261 (U-CL KIT-AUDIT): Playful dark's Selected = the V12d sky #93B5EE, its ink the navy #10173A"),
         };
         private const string AT255 = "AT-255 (U-CL V12): the V12d final mock (at1/v12/v12_mock.html?final=1)";
         private const string AT258 = "AT-254/258 (U-CL GUIDE): glints option A, no points, one soft band of light along the top edge, in the four looks";
-        private const string AT258Chip = "AT-257/258 (U-CL GUIDE): Playful chips on the V11 mock's solid nested face";
 
         public static bool AheadAt(string place, string token) => UnityAheadAt.Any(a => (a.place == place || (a.place.IndexOf('/') < 0 && place.EndsWith("/" + a.place)))
             && Array.IndexOf(a.tokens, token) >= 0);
@@ -372,7 +386,6 @@ namespace TileStories.Editor
         public static bool AheadIn(string selector, string token) => UnityAheadAt.Any(a => Array.IndexOf(a.tokens, token) >= 0
             && PlaceClasses(a.place).All(selector.Contains));
 
-        // A place's sheet classes: "style:balloons/mode:light" -> .ts-style-balloons, .ts-mode-light; "knob:accent/marigold/mode:light" -> .ts-accent-marigold, .ts-mode-light
         private static IEnumerable<string> PlaceClasses(string place)
         {
             var parts = place.Split('/');
@@ -494,6 +507,7 @@ namespace TileStories.Editor
                 options = m.Options.Select(o => new ThemeMaterialOption { key = o.Key, name = o.Name, values = o.Values.ToList(), value = o.Value }).ToList(),
             }).ToList();
             KeepAhead(ahead, SetsOf(shared, card, modes, knobs, styles));
+            DropRetired(SetsOf(shared, card, modes, knobs, styles));
             Undo.RecordObject(asset, "Import the Lab's theme");
             asset.ReplaceValues(shared, card, modes, knobs, styles, themes, materials,
                 table.HandLines.Select(h => new ThemeHandLine { key = h.key, lo = h.lo, hi = h.hi, breaks = h.breaks }).ToList());

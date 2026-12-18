@@ -1,3 +1,4 @@
+// The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight).
     [UxmlElement]
     public partial class TsNavBar : VisualElement
     {
@@ -61,8 +61,6 @@ namespace TileStories.Services
             public string ChosenToken;
             public string ChosenWordsToken;
             public string DiscInkToken;
-            // V12d (AT-255, G-A D56): an item that is a face (the card bar's Guide: the guide's picture on a glass disc in its gold
-            // ring) in place of its glyph
             public Texture2D Face;
         }
 
@@ -267,7 +265,6 @@ namespace TileStories.Services
                 bool chosen = i == index;
                 item.Button.EnableInClassList(ChosenClass, chosen);
                 item.Label.Role = Shown.Labels == NavBarLookRule.LabelsText ? "caption" : "tab";
-                // - every label bold, the chosen one told by its ink (V12d, AT-255: morning list U5)
                 item.Label.Weight = "bold";
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
@@ -340,7 +337,7 @@ namespace TileStories.Services
             var look = Shown;
             bool overImage = OverImage, playful = Playful;
             string fillToken = look.Fill == FillSolid ? "--ts-bar"
-                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : "--ts-navbar-glass")
+                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : "--ts-glass-panel")
                 : !OverHero ? "--ts-bar" : look.AtBottom ? null : "--ts-scrim-hero";
             string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null
                 : look.Fill == FillGlass && OverWorld ? "--ts-world-edge" : "--ts-hair";

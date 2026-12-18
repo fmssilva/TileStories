@@ -4,14 +4,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The kit's one status dot (U-CL K5; Messages.uss paints it). Kind status (the AR button's, ArStatusRule): colour, shape, mark
-    // and motion say the state (ok, look, limited, gone, error, off; chosen, a Sub-row kind md-22: the accent with its check).
-    // Kind wall: the wall's gold mark in the light ring (a media tile's corner, md-02/md-28); Size s on the dense grid, xs inline
-    // in words without the ring (the dock's count line). Kind family: a story family's dot (Tone = the family: a part's chip).
-    // Kind notice: a notice's dot (Tone = info, warn or ok). Corner: on its holder's top trailing corner (a disc, a badge).
-    // Kind stop (AT-174; the Sub-row's period and zoom stops, md-22): the hollow stop on a track; On: the chosen, the accent with its
-    // soft halo; Moment: the wall's gold ring round it. Kind event (AT-174; TsTimeline's points, md-11): the accent dot; On: the Now
-    // point, a larger hollow ring.
     [UxmlElement]
     public partial class TsStatusDot : VisualElement
     {
@@ -20,7 +12,7 @@ namespace TileStories.Services
         public const string BeatToken = "--ts-duration-pulse";
         public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
-        public static readonly string[] Sizes = { "m", "s", "xs" };
+        public static readonly string[] Sizes = { "m", "s" };
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
         public static readonly string[] NoticeTones = { "info", "warn", "ok" };
 
@@ -67,7 +59,6 @@ namespace TileStories.Services
             }
         }
 
-        // The family (kind family) or the notice's status (kind notice): its colour
         [UxmlAttribute]
         public string Tone
         {
@@ -82,17 +73,13 @@ namespace TileStories.Services
             }
         }
 
-        // m: its kind's size; s: the wall's dot on a dense grid; xs: the wall's dot inline in words, no ring
         [UxmlAttribute]
         public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size == "m" ? "" : _size); } }
 
-        // Kinds stop and event: the chosen stop, the Now point
         [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set => EnableInClassList(Block + "--on", value); }
 
-        // Kind stop: the wall's gold ring round it (a moment's stop)
         [UxmlAttribute] public bool Moment { get => ClassListContains(Block + "--moment"); set => EnableInClassList(Block + "--moment", value); }
 
-        // On its holder's top trailing corner (an icon button's disc, the AR panel's badge)
         [UxmlAttribute] public bool Corner { get => ClassListContains(Block + "--corner"); set => EnableInClassList(Block + "--corner", value); }
 
         [UxmlAttribute]

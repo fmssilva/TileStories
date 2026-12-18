@@ -1,13 +1,9 @@
+// Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short
-    // bar per step, the current one long on the accent, the rest on the track (the first pages' progress over Hello and Choose); Round =
-    // round dots (--ts-dot-size), the current one on the accent (a picture carousel, a gallery's density). Upto: every dot up to the
-    // current one lit (the pinch's columns, MD-133). Pill: the dots on a glass pill (the pinch, md-02). OnScrim: over a picture, the
-    // scrim's ink (an audio carousel, md-16). The count in words beside them.
     [UxmlElement]
     public partial class TsDots : VisualElement
     {
@@ -41,21 +37,16 @@ namespace TileStories.Services
             set { _shape = Array.IndexOf(Shapes, value) >= 0 ? value : "steps"; TsParts.Modifier(this, Block, Shapes, _shape); }
         }
 
-        // Every dot up to the current one lit (a count shown as dots: the pinch's columns)
         [UxmlAttribute] public bool Upto { get => _upto; set { _upto = value; Set(_count, _at); } }
 
-        // On a glass pill (the pinch's dots over the grid)
         [UxmlAttribute] public bool Pill { get => ClassListContains(Block + "--pill"); set => EnableInClassList(Block + "--pill", value); }
 
-        // Over a picture: the scrim's ink, the other dots faint
         [UxmlAttribute] public bool OnScrim { get => ClassListContains(Block + "--on-scrim"); set => EnableInClassList(Block + "--on-scrim", value); }
 
         public string CountText { get => _words.text; set { _words.text = value ?? ""; _words.style.display = string.IsNullOrEmpty(_words.text) ? DisplayStyle.None : DisplayStyle.Flex; } }
 
-        // Whether the dot at `i` is lit now
         public bool Lit(int i) => _upto ? i <= _at : i == _at;
 
-        // `count` dots, the one at `at` the current one
         public void Set(int count, int at)
         {
             _count = count < 0 ? 0 : count;

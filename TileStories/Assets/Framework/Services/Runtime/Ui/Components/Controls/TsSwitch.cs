@@ -1,10 +1,8 @@
+// The Switch: Unity's Toggle drawn as a track and a knob.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Switch: Unity's Toggle drawn as a track and a knob.
-    // The Switch (the Lab's components/controls.js "switch"): Unity's Toggle drawn as a track and a knob on the theme's tokens, on = the
-    // accent track with the knob at its end (a check in it under the Switch's check option). Controls.uss draws it.
     [UxmlElement]
     public partial class TsSwitch : Toggle
     {
@@ -19,7 +17,6 @@ namespace TileStories.Services
             knob.AddToClassList(Block + "__knob");
             var track = this.Q(className: checkmarkUssClassName)?.parent ?? this;
             track.Insert(0, TsParts.Frame());
-            // - the track's and the knob's relief (AT-132): TsVolume of --ts-track-* / --ts-knob-*, nothing drawn while the theme has none
             var trackVolume = new TsVolume { name = "track-volume" };
             trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
             track.Insert(1, trackVolume);

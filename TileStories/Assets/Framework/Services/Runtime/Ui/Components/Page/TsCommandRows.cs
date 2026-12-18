@@ -1,11 +1,9 @@
+// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's, a rule, row 2 the ones every item has.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's, a rule, row 2 the ones every item has.
-    // Forms: floors (under the piece, on its plate's glass), banded (the floors on the narrow glass of a stage plate, MD-252, AT-123/207),
-    // one (Full, MD-286: row 1 | row 2 in one narrow glass row). Each floor's face, inset, radius and relief, and the rule's inks, the theme's.
     [UxmlElement]
     public partial class TsCommandRows : VisualElement
     {
@@ -53,7 +51,7 @@ namespace TileStories.Services
             var floor = new VisualElement { name = name + "-floor" };
             floor.AddToClassList(Block + "__floor");
             floor.AddToClassList(Block + "__floor--" + name);
-            TsParts.Volume(floor);
+            if (name == "item") TsSurface.Wear(floor, "well", "m", false); else TsParts.Volume(floor);
             var row = new VisualElement { name = name };
             row.AddToClassList(Block + "__" + name);
             floor.Add(row);

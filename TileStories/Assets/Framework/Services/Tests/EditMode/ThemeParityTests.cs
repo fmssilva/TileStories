@@ -78,7 +78,7 @@ namespace TileStories.Editor.Tests
                 string text = look.Picks.TryGetValue("text", out var t) ? t : TextStepRule.Medium;
                 var mine = ThemeTableRule.Resolve(table, look.Mode, look.Picks, text);
                 var held = ThemeTableRule.Resolve(lab, look.Mode, look.Picks, text);
-                var ahead = new HashSet<string>(look.Values.Select(kv => kv.Key).Where(n => UnityAhead.Contains(n) || AheadHere(look, n)));
+                var ahead = new HashSet<string>(look.Values.Select(kv => kv.Key).Where(n => UnityAhead.Contains(n) || AheadHere(look, n) || ThemeTableImport.Retired.Contains(n))); // AT-261: retired names are not Unity's
                 foreach (var kv in look.Values)
                 {
                     string name = kv.Key, want = kv.Value;
@@ -89,7 +89,7 @@ namespace TileStories.Editor.Tests
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
             }
-            Assert.Greater(matched, 6 * 400, "precondition: six looks of 400+ tokens each were compared");
+            Assert.Greater(matched, 6 * 380, "precondition: six looks of 380+ tokens each were compared (AT-261: the retired names gone)");
             Assert.Less(labOnly, 6 * 15, "precondition: only the Lab-only values are left out");
             TestContext.WriteLine("[Parity] " + matched + " values match, " + differ.Count + " differ, " + kept + " Unity keeps, " + labOnly + " Lab-only (6 looks)");
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
@@ -141,7 +141,7 @@ namespace TileStories.Editor.Tests
         public void TheSheet_TheAssetWritesTheLabsRules()
         {
             List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t).Where(r => !r.Selector.Contains(GeneratedSheetSpec.FormatClassPrefix))
-                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss && !UnityAhead.Contains(d.Name) && !ThemeTableImport.AheadIn(r.Selector, d.Name)).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
+                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss && !UnityAhead.Contains(d.Name) && !ThemeTableImport.AheadIn(r.Selector, d.Name) && !ThemeTableImport.Retired.Contains(d.Name)).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
                 .Where(r => r.Item2.Count > 0).ToList();
             var want = Uss(LabWithoutLabOnly(unityNamed: true));
             var got = Uss(Theme().ToTable());

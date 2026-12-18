@@ -1,17 +1,10 @@
+// The App tab's «Show frame» (1.2.4; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The App tab's «Show frame» (1.2.4; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold
-    // (--ts-wall-mark) over a 1 pt dark line on each side (--ts-frame-under: reads on light and dark pictures), round caps; each corner
-    // 28 % of the shorter side (12-26 pt), 44 pt on a point (ShowFrameRule). It fills its parent (the picture's frame, a model, a wall
-    // target) and draws on a rect (SetRect, the parent's own space) or a quad (SetQuad, a target seen in perspective, U-DC11). The soft ✕
-    // (a 32 pt dark-glass disc, --ts-frame-close, in a 44 pt target at the parent's top right) shows when the client says (ShowClose:
-    // ShowFrameRule.CloseAfterS into a zoom); a tap raises Closed. It never takes a tap but its ✕. Clients hand a target, and may say its
-    // Tint (MD-671: the point's colour when the visitor taps; gold when the Guide shows) and its Look: «scan» (AT-50, AR-20: the camera's
-    // finding frame, light corners on the scrim, --ts-on-scrim, rounded, no dark line; its client sets how faint).
     [UxmlElement]
     public partial class TsShowFrame : VisualElement
     {
@@ -23,7 +16,6 @@ namespace TileStories.Services
         private Rect _rect;
         private Vector2[] _quad;
         private bool _has;
-        // - the look's (Colours, once styled)
         private Color _gold, _under, _scan;
         private Color? _tint;
         private string _look = ShowLook;
@@ -36,7 +28,6 @@ namespace TileStories.Services
             generateVisualContent += Paint;
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.AddToClassList(Block + "__close-disc");
-            // - DC-174/196: the disc is ShowFrameRule.CloseDrawn (32 pt) in every density (a space token shrinks with Compact)
             disc.style.width = disc.style.height = ShowFrameRule.CloseDrawn;
             disc.style.borderTopLeftRadius = disc.style.borderTopRightRadius = disc.style.borderBottomLeftRadius = disc.style.borderBottomRightRadius = ShowFrameRule.CloseDrawn * 0.5f;
             CloseDisc = disc;
@@ -50,15 +41,12 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Colours);
         }
 
-        // The ✕ tapped
         public event Action Closed;
 
         public Button CloseButton => _close;
         public VisualElement CloseDisc { get; }
         public bool CloseShown => _close.style.display == DisplayStyle.Flex;
-        // The rect drawn (the parent's space; a quad's bounds); null: nothing
         public Rect? Target => _has ? _rect : (Rect?)null;
-        // The corner's length now and the colours drawn (read by the tests); Ink: the tint, else the look's
         public float Corner => _has ? ShowFrameRule.CornerLength(_rect.width, _rect.height) : 0f;
         public Color Gold => _gold;
         public Color Under => _under;
@@ -74,7 +62,6 @@ namespace TileStories.Services
             set { _look = value == ScanLook ? ScanLook : ShowLook; EnableInClassList(Block + "--scan", _look == ScanLook); MarkDirtyRepaint(); }
         }
 
-        // Corners on `rect` (the parent's own space)
         public void SetRect(Rect rect)
         {
             _quad = null;
@@ -83,7 +70,6 @@ namespace TileStories.Services
             MarkDirtyRepaint();
         }
 
-        // Corners on a quad (top-left, top-right, bottom-right, bottom-left; the parent's space): a target seen in perspective
         public void SetQuad(Vector2[] quad)
         {
             if (quad == null || quad.Length != 4) { Clear(); return; }
@@ -99,7 +85,6 @@ namespace TileStories.Services
 
         public void ShowClose(bool shown) => _close.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
 
-        // Nothing drawn, no ✕
         public void Clear()
         {
             _has = false;
@@ -128,7 +113,6 @@ namespace TileStories.Services
             var painter = mgc.painter2D;
             painter.lineCap = LineCap.Round;
             painter.lineJoin = LineJoin.Round;
-            // - the dark line first (1 pt each side of the gold), then the gold over it; the scan's corners round, with no dark line
             float round = HasUnder ? 0f : Mathf.Min(_round, len);
             if (HasUnder) Corners(painter, p, len, ShowFrameRule.Stroke + 2f * ShowFrameRule.Under, _under, 0f);
             Corners(painter, p, len, ShowFrameRule.Stroke, Ink, round);
@@ -150,7 +134,6 @@ namespace TileStories.Services
             }
         }
 
-        // `len` along the side from `a` toward `b` (at most half the side)
         private static Vector2 Toward(Vector2 a, Vector2 b, float len)
         {
             var d = b - a;

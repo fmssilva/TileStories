@@ -6,25 +6,16 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The App tab's Voice recorder (1.2.4; DC-78, DC-84, DC-92, DC-99; dc3 d04, h01-h03): it fills the panel its client puts it in. A
-    // touch on the client's mic hands the finger over (Begin): the veil darkens the panel ("Listening..."), the guide's Avatar button
-    // listens (the client dresses its face). Tapped: the plate records (dot, time, wave; delete, pause, send); paused it plays the take
-    // back (play, wave, time; delete, record more, send). Held: the pill under the finger (slide left to cancel, up to the lock; lifting
-    // sends). VoiceRecorderRule decides every step; the capture (IVoiceCapture) only takes sound; the take goes out by Sent. Recording is
-    // the CTA gold (the pause, mic and lock lit by TsHalo; the dot and wave in --ts-gold-ink); red only on delete and "Let go to cancel".
     [UxmlElement]
     public partial class TsVoiceRecorder : VisualElement
     {
         public const string Block = "ts-vrec";
-        // The wave: one bar per a fifth of a finger target (36 on a phone; as many as fit on a tablet, never fatter), the levels taken a
-        // second, and the cancel and lock lines in finger targets
         public const int WaveBarsMin = TsVoiceWave.Bars;
         private const float WavePitchTargets = 0.2f;
         private const long TickMs = 80;
         private const float CancelTargets = 2f, LockTargets = 1.5f;
 
         private readonly TsVeil _veil = new() { name = "veil", pickingMode = PickingMode.Ignore };
-        // DC-155: the gold light breathing behind the guide's button with the voice
         private readonly VisualElement _glow = Part("glow");
         private readonly VisualElement _head = Part("head");
         private readonly TsText _title = new("", "heading") { UnityBox = true, name = "title", Align = "center" };
@@ -115,11 +106,9 @@ namespace TileStories.Services
             Show();
         }
 
-        // The client's clock (seconds) and sound source; the tests set both
         public Func<float> Clock { get; set; }
         public IVoiceCapture Capture { get => _capture ??= new PatternVoiceCapture(TsVoiceWave.Level, () => Clock()); set => _capture = value; }
 
-        // The guide's Avatar button on the veil: the client dresses its face
         public TsAvatarButton Avatar { get; }
         public RecorderMode Mode => _step.Mode;
         public RecorderOutcome Outcome => _step.Outcome;
@@ -145,7 +134,6 @@ namespace TileStories.Services
         public event Action<VoiceTake> Sent;
         public event Action Cancelled;
 
-        // The finger that touched the client's mic: the take starts now, this recorder follows the finger until it lifts
         public void Begin(IPointerEvent e)
         {
             if (_step.Mode != RecorderMode.Idle) return;
@@ -156,7 +144,6 @@ namespace TileStories.Services
             this.CapturePointer(_pointer);
         }
 
-        // Stands the recorder in `mode` with `seconds` recorded and the take's `levels` (a gallery print, an Editor demo): no sound, no cue
         public void Pose(RecorderMode mode, float seconds, IReadOnlyList<float> levels, float played = 1f)
         {
             float now = Clock();
@@ -224,11 +211,7 @@ namespace TileStories.Services
             Show();
         }
 
-        // ---- the living veil (DC-155): the mode's glass over the panel's blurred body, the gold light behind the button ----
-
-        // The panel under the veil blurs this much while it shows (none while saving: the glass alone, DC-154)
         public static float BlurPx => KitTheme.Number("--ts-recorder-blur");
-        // The light's size as times the button's, and its strength at silence and at the loudest
         private static float GlowSize => KitTheme.Number("--ts-recorder-glow-size");
         private static float GlowQuiet => KitTheme.Number("--ts-recorder-glow-quiet");
         private static float GlowLoud => KitTheme.Number("--ts-recorder-glow-loud");
@@ -238,14 +221,11 @@ namespace TileStories.Services
 
         private static bool SavingNow() => LiveStateRule.Saving(UiMotion.MotionNow(), AppDevice.Tier);
 
-        // Back to a fresh domain (StaticState.ResetAll): the app's own reading of Saving
         public static void ResetStaticState() => Saving = SavingNow;
 
-        // The voice now 0..1 (the take's level while recording): the light behind the button follows it
         public float GlowLevel { get => _glowLevel; set { _glowLevel = Mathf.Clamp01(value); _glow.MarkDirtyRepaint(); } }
         private float _glowLevel;
         public VisualElement Glow => _glow;
-        // Whether the panel under the veil is blurred now (the tests read it)
         public bool Blurred { get; private set; }
 
         private void PlaceGlow()
@@ -259,7 +239,6 @@ namespace TileStories.Services
             _glow.style.top = a.center.y - size * 0.5f;
         }
 
-        // Soft gold discs, densest at the centre (a radial light: UI Toolkit has no radial gradient)
         private void PaintGlow(MeshGenerationContext mgc)
         {
             var r = _glow.contentRect;
@@ -278,7 +257,6 @@ namespace TileStories.Services
             }
         }
 
-        // Blur the panel's body under the veil (its siblings: this recorder is the panel's last child), or put it back
         private void BlurUnder(bool on)
         {
             on = on && !Saving();
@@ -291,7 +269,6 @@ namespace TileStories.Services
                 if (sibling != this && !Decor(sibling)) sibling.style.filter = on ? list : new StyleList<FilterFunction>(StyleKeyword.Null);
         }
 
-        // The panel's own edge, light and frame stay crisp (only its words and pieces blur)
         private static bool Decor(VisualElement e) =>
             e is TsRoughFrame || e is TsHalo || e is TsVolume || e.ClassListContains("ts-frame") || e.ClassListContains(TsLight.LightsClass) || e.ClassListContains(TsLight.RimClass)
             || e.ClassListContains(TsLight.StarClass);
@@ -344,7 +321,6 @@ namespace TileStories.Services
             _held.Cta = !cancel;
         }
 
-        // The bars the wave draws now: as many as its width holds at the pitch
         public int WaveCount
         {
             get
@@ -354,7 +330,6 @@ namespace TileStories.Services
             }
         }
 
-        // A finger target in this recorder's points (the theme's --ts-touch-target)
         private float Target() =>
             ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels("--ts-touch-target", out float px) ? px : AvatarBadgeRule.TargetFloor;
 
@@ -372,7 +347,6 @@ namespace TileStories.Services
             return e;
         }
 
-        // The recording's dot: the kit's mark, kind record (U-CL K10, C2-21 c)
         private static TsStatusDot Dot()
         {
             var dot = new TsStatusDot("record") { name = "dot" };

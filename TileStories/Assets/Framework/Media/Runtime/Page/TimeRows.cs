@@ -93,7 +93,7 @@ namespace TileStories.Media
             if (!(button is TsButton pill)) return;
             pill.Form = ButtonStateRule.FormChecked;
             pill.Kind = on ? "outline" : "glass";
-            pill.Selected = on;
+            pill.Strong = on;
         }
     }
 }

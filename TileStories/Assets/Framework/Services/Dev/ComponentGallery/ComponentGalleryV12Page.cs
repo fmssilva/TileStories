@@ -1,6 +1,4 @@
-// U-CL V12 (AT-255), dev only: the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit
-// parts only over the V8 page's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at
-// the mock's place; every look value the theme's. One frame per V12d phone; the alerts frame shows the look's own alert (the mock's).
+// U-CL V12 (AT-255), dev only: the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit // parts only over the V8 mock's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at // the mock's place; every look va
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -17,23 +15,34 @@ namespace TileStories.DevTools
 
         public static readonly Dictionary<Page, float> Heights = new()
         {
-            { Page.DemoV12Item, 844f }, { Page.DemoV12Alerts, 720f }, { Page.DemoV12Controls, 720f }, { Page.DemoV12Cards, 730f },
-            { Page.DemoV12Downloads, 390f }, { Page.DemoV12CardBar, 130f }, { Page.DemoV12HomeBar, 720f }, { Page.DemoV12SubRow, 200f },
+            { Page.DemoV12Item, 844f }, { Page.DemoV12Alerts, 720f }, { Page.DemoV12Controls, 720f }, { Page.DemoV12Cards, 1120f },
+            { Page.DemoV12CardBar, 130f }, { Page.DemoV12HomeBar, 720f }, { Page.DemoV12SubRow, 200f },
             { Page.DemoV12Media1, 844f }, { Page.DemoV12Media2, 844f }, { Page.DemoV12OnTap, 720f }, { Page.DemoV12Parts, 620f },
         };
 
         public static bool Shows(Page page) => Heights.ContainsKey(page);
 
+        private static Texture2D _wall;
+
+        public static Texture2D Wall()
+        {
+            if (_wall != null) return _wall;
+            string file = Path.Combine(Application.dataPath, "..", "..", "proj_guides", "design_examples", "glass_panels", "v8_mock", "wall.jpg");
+            if (!File.Exists(file)) return null;
+            _wall = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = "v8-wall" };
+            _wall.LoadImage(File.ReadAllBytes(file));
+            return _wall;
+        }
+
         public static VisualElement Build(Page page, Texture2D fallback, int look)
         {
-            var wall = ComponentGalleryV8Page.Wall() ?? fallback;
+            var wall = Wall() ?? fallback;
             return page switch
             {
                 Page.DemoV12Item => Item(wall),
                 Page.DemoV12Alerts => Alerts(wall, look),
                 Page.DemoV12Controls => Controls(wall),
                 Page.DemoV12Cards => Cards(look),
-                Page.DemoV12Downloads => Downloads(),
                 Page.DemoV12CardBar => CardBarFrame(wall),
                 Page.DemoV12HomeBar => HomeBarFrame(wall),
                 Page.DemoV12SubRow => SubRowFrame(wall),
@@ -44,14 +53,12 @@ namespace TileStories.DevTools
             };
         }
 
-        // ---------------------------------------------------------------- 1 · the item page (C1)
         private static VisualElement Item(Texture2D wall)
         {
             var phone = Phone("v12-item", 844f, wall, 0.30f, 0.22f);
             phone.Add(At(Head("The royal procession", "Video" + Dot + "0:55", true), 10f, 10f, 370f, float.NaN));
             var panel = new TsPanel("glass") { name = "v12-item-panel" };
             Place(panel, 10f, 80f, 370f, 420f);
-            // - the picture at the panel's head, its played line on its foot (TsMediaFrame Bleed, Progress: AT-255)
             var picture = new TsMediaFrame(Picture("paco_before_1755") ?? wall) { name = "v12-item-picture", Bleed = true, Progress = 0.22f };
             Place(picture, 0f, 0f, 370f, 220f);
             picture.Frame.style.height = 220f;
@@ -72,7 +79,6 @@ namespace TileStories.DevTools
             Place(text, 10f, 512f, 370f, 200f);
             phone.Add(text);
             var thumbs = new List<TsItemBar.Thumb>();
-            // - the mock's twelve items (the bar shows the ones that fit and counts them all)
             for (int n = 0; n < 12; n++)
             {
                 string p = new[] { "paco_before_1755", "paco_gallery_1", "paco_gallery_2", "lebas_1757_patriarchal_square" }[n % 4];
@@ -80,7 +86,6 @@ namespace TileStories.DevTools
             }
             var bar = new TsItemBar { name = "v12-itembar" };
             bar.Show(thumbs, 0);
-            // - the demo's data as the mock's: Azu's face on the Guide disc
             var azu = Picture("mascot/thumbs/azu");
             if (azu != null) bar.Guide.Face.style.backgroundImage = azu;
             Place(bar, 10f, 756f, 370f, float.NaN);
@@ -88,7 +93,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 2 · the alerts (C2): each look its own (the mock's four)
         private static readonly (string title, string line, string status, string icon, string[] actions)[] AlertsByLook =
         {
             ("You're offline", "The wall still works. New pictures wait for a network.", "warn", "offline", new[] { "OK", "close" }),
@@ -99,11 +103,8 @@ namespace TileStories.DevTools
 
         private static VisualElement Alerts(Texture2D wall, int look)
         {
-            // - the mock's «Lost the wall» look shows the AR disc's lost status (G-A D34)
             var phone = World("v12-alerts", 720f, wall, look == 2 ? "gone" : "ok");
             var (title, line, status, icon, actions) = AlertsByLook[Mathf.Clamp(look, 0, 3)];
-            // - the mock's four: the actions beside the words when one link, under them when a button (link left, buttons right); every
-            //   one with the close mark (AT-255)
             var notice = new TsNotice(title, "system", status) { name = "v12-alert", Sub = line, Icon = icon, Closed = () => { } };
             foreach (string a in actions)
                 if (a != "close") notice.AddAction(a, () => { }, a == "Download" ? "main" : a == "Try again" ? "positive" : a == "Use the wall photo" ? "outline" : "text");
@@ -113,7 +114,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 3 · the controls (C3)
         private static VisualElement Controls(Texture2D wall)
         {
             var phone = Phone("v12-controls", 720f, wall, 0.36f, 0.40f);
@@ -124,7 +124,7 @@ namespace TileStories.DevTools
             panel.Add(new TsSegmented(new[] { "Premium", "Playful" }, 0, "auto") { name = "v12-seg-look" });
             panel.Add(new TsListRow("Reduce motion", "Calm fades instead of moves", "motion") { Trailing = new TsSwitch(true) { name = "v12-switch-on" }, name = "v12-row-motion" });
             panel.Add(new TsListRow("Sound", "", "sound") { Trailing = new TsSwitch(false) { name = "v12-switch-off" }, name = "v12-row-sound" });
-            var sub = new TsPanel("raised") { Nested = true, name = "v12-settings-sub" };
+            var sub = new TsPanel("nested") { name = "v12-settings-sub" };
             sub.Add(new TsSlider("Text size", 0.46f) { name = "v12-slider" });
             sub.Add(new TsListRow("Language", "English", "chat") { Trailing = new TsChevron(TsChevron.Right, TsChevron.Secondary), name = "v12-row-language" });
             panel.Add(sub);
@@ -136,7 +136,6 @@ namespace TileStories.DevTools
             phone.Add(panel);
             var ar = new TsPanel("glass") { name = "v12-ar" };
             Place(ar, 10f, 528f, 370f, 84f);
-            // - the AR status: the kit's status row (the AR disc with its found badge, the eyebrow, the title, the close disc; G-A D42)
             var arRow = new TsStatusRow("ar", "ok", "AR status", "The wall is found", () => { }) { name = "v12-ar-row" };
             arRow.style.flexGrow = 1f;
             ar.Add(arRow);
@@ -147,11 +146,9 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 4 · choice cards + Downloads (C4)
         private static VisualElement Cards(int look)
         {
-            var phone = Paper("v12-cards", 730f);
-            // - the mock's steps pill: four round dots and the count on a glass pill (TsDots Round, Pill, CountText; AT-255)
+            var phone = Paper("v12-cards", 1120f);
             var progress = new TsDots(4, 0, "round") { name = "v12-cards-steps", Pill = true, CountText = "1 of 4" };
             Place(progress, 16f, 22f, float.NaN, float.NaN);
             phone.Add(progress);
@@ -181,18 +178,17 @@ namespace TileStories.DevTools
             var go = new TsButton("Let's go", "main") { name = "v12-go" };
             Place(go, 16f, 672f, 358f, 44f);
             phone.Add(go);
+            Downloads(phone, 730f);
             return phone;
         }
 
-        private static VisualElement Downloads()
+        private static void Downloads(VisualElement phone, float top)
         {
-            var phone = Paper("v12-downloads", 390f);
-            phone.Add(At(new TsText("Settings › Your visit", "eyebrow"), 20f, 22f, float.NaN, float.NaN));
+            phone.Add(At(new TsText("Settings › Your visit", "eyebrow"), 20f, top + 22f, float.NaN, float.NaN));
             for (int i = 0; i < 2; i++)
             {
                 var plate = new TsPanel("glass") { name = "v12-downloads-" + i };
-                Place(plate, 14f, 48f + 172f * i, 362f, 158f);
-                // - the mock's head: the download glyph and the head's title step (the Top bar's, AT-255)
+                Place(plate, 14f, top + 48f + 172f * i, 362f, 158f);
                 var head = new VisualElement { name = "v12-downloads-head-" + i };
                 head.style.flexDirection = FlexDirection.Row;
                 head.style.alignItems = Align.Center;
@@ -210,15 +206,12 @@ namespace TileStories.DevTools
                 plate.Add(new TsText("Every picture, 3D and sound, so the visit works without a network.", "small"));
                 phone.Add(plate);
             }
-            return phone;
         }
 
-        // ---------------------------------------------------------------- 5 · the bars (C5)
         private static VisualElement CardBarFrame(Texture2D wall)
         {
             var phone = Phone("v12-cardbar-frame", 130f, wall, 0.36f, 0.40f);
             var bar = CardBar("v12-cardbar", 1);
-            // - the floating bar across the frame, its own side inset (--ts-navbar-inset) the mock's 10 pt
             Place(bar, 0f, 20f - BarHeadroom + 28f, float.NaN, float.NaN);
             bar.style.right = 0f;
             phone.Add(bar);
@@ -227,7 +220,6 @@ namespace TileStories.DevTools
 
         private static VisualElement HomeBarFrame(Texture2D wall) => World("v12-homebar-frame", 720f, wall);
 
-        // ---------------------------------------------------------------- 6 · the sub row D (C6)
         private static VisualElement SubRowFrame(Texture2D wall)
         {
             var phone = Phone("v12-subrow-frame", 200f, wall, 0.36f, 0.40f);
@@ -242,7 +234,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 7 · the Media filter panel, two levels (C7)
         private static VisualElement Media(Texture2D wall, bool open)
         {
             var phone = Phone(open ? "v12-media2" : "v12-media1", 844f, wall, 0.30f, 0.22f);
@@ -250,11 +241,10 @@ namespace TileStories.DevTools
             var page = new TsPanel("glass") { name = "v12-media-page" };
             Place(page, 6f, 80f, 378f, 794f);
             page.Add(new TsText("— Media", "eyebrow"));
-            var filter = new TsPanel("stack-1") { name = "v12-media-filter" };
+            var filter = new TsPanel("nested") { name = "v12-media-filter" };
             var head = new VisualElement { name = "v12-media-filter-head" };
             head.style.flexDirection = FlexDirection.Row;
             head.style.justifyContent = Justify.SpaceBetween;
-            // - the mock's view switch: two 88.5 pt keys in their 3 pt well (186 pt)
             var view = new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { name = "v12-seg-view" };
             view.style.width = 186f;
             head.Add(view);
@@ -295,10 +285,8 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 8 · On tap, Playful (C8)
         private static VisualElement OnTap(Texture2D wall)
         {
-            // the world frame, the tapped place's balloon and its four kinds' balloons on tapes, tied at its knot (the mock's ontap_0)
             var phone = World("v12-ontap", 720f, wall);
             var main = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-balloon" }) { Tape = "Ribeira Palace", name = "v12-balloon-view" };
             phone.Add(main);
@@ -315,7 +303,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- 9 · the 7 parts (C9)
         private static VisualElement Parts(Texture2D wall)
         {
             var phone = Phone("v12-parts", 620f, wall, 0.36f, 0.40f);
@@ -325,8 +312,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // ---------------------------------------------------------------- shared frame parts
-        // The world frame: the search row (search bar, gear, AR with its status), Azu, Through time + 2x, the Home bar
         private static VisualElement World(string name, float height, Texture2D wall, string arStatus = "ok")
         {
             var phone = Phone(name, height, wall, 0.36f, 0.40f);
@@ -353,22 +338,18 @@ namespace TileStories.DevTools
             tools.Add(new TsButton("2×", "glass", "s") { Icon = "expand", name = name + "-zoom" });
             phone.Add(tools);
             var bar = MainBar(name + "-mainbar");
-            // - the mock's Home bar 40..350 (its host 30..360 less the bar's own 10 pt inset)
             Place(bar, 30f, 648f - BarHeadroom, 330f, float.NaN);
             phone.Add(bar);
             return phone;
         }
 
-        // The item and page head: ✕, the title (and its line), the map disc and the back chevron, on one pill bar
         private static VisualElement Head(string title, string sub, bool map, bool down = false)
         {
             var bar = new TsTopBar(() => { }, () => { }, () => { }, map ? () => { } : null, down ? () => { } : null) { name = "v12-head" };
             bar.SetTitle(title);
-            // - the mock's item head ends on the back chevron, the Media page head on the collapse chevron (G-A D23)
             bar.SetEnd(!down, down);
             bar.SetDiscs("m");
             if (sub != "") bar.Subtitle = sub;
-            // - the head stands on its glass band, as the mock's pill bar (TsTopBar.Surface wraps the bar in its TsPanelBar)
             var box = new VisualElement { name = "v12-head-host" };
             box.Add(bar);
             bar.Surface = TsPanelBar.Floating;
@@ -378,10 +359,8 @@ namespace TileStories.DevTools
         private static readonly (string words, string icon, string family)[] Groups =
             { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
-        // The card's bar: Guide (Azu) first, then the sections in their family inks; `chosen` raised in its group colour
         private static VisualElement CardBar(string name, int chosen)
         {
-            // - the Guide item the guide's face (the demo's data: Azu's picture, Q-V12-5) on the kit's face disc (G-A D56)
             var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent"), Face = Picture("mascot/thumbs/azu") } };
             foreach (var (words, icon, family) in Groups)
             {
@@ -397,7 +376,6 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The Home bar over the world: Explore, ✦ Guide (lit), You
         private static VisualElement MainBar(string name)
         {
             var items = new List<TsNavBar.ItemLook>();
@@ -417,12 +395,10 @@ namespace TileStories.DevTools
             return host;
         }
 
-        // A floating bar's box: its raised disc's room above the body (28 pt)
         private const float BarHeadroom = 28f;
 
         private static readonly Dictionary<string, Texture2D> Pictures = new();
 
-        // A picture the mock shows (the Lab's assets), loaded once; null when the Lab is not beside the project
         public static Texture2D Picture(string name)
         {
             if (Pictures.TryGetValue(name, out var t) && t != null) return t;
@@ -448,7 +424,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // The mock's paper phone: the page ground (--ts-bg), no wall
         private static VisualElement Paper(string name, float height)
         {
             var phone = new TsScreen("page") { name = name, pickingMode = PickingMode.Ignore };

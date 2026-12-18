@@ -1,3 +1,4 @@
+// Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,8 +7,6 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
-    // A graded layer (colour "linear-gradient(top, [mid N%,] bottom)", AT-234/238) runs from its top colour to its bottom colour down the face: the lit-top, dark-bottom contour.
     public struct ShadowLayer
     {
         public bool Inset, Graded;
@@ -50,8 +49,6 @@ namespace TileStories.Services
         }
     }
 
-    // One row of a layer: a trapezoid from X0..X1 at its top (Y0) to X0b..X1b at its foot (Y1), so a curve's edge runs straight between
-    // rows instead of in steps (morning list 10: no jagged curves)
     public struct VolumeQuad
     {
         public float X0, X1, X0b, X1b, Y0, Y1;
@@ -106,13 +103,9 @@ namespace TileStories.Services
         {
             if (s.Blur <= 0f)
             {
-                // - #10 (morning list, AT-255): an offset lip (inset 0 -2px 0, the lit lower lip) graded over its inner edge as the browser's
-                //   antialiased edge -- two crescents half a point either side of the offset, each at half the colour (a 1 pt soft edge),
-                //   never one hard band
                 if (s.Spread == 0f && s.Y <= -1f)
                 {
                     float sy = Mathf.Sign(s.Y) * 0.5f;
-                    // - each crescent's alpha b with 1 - (1 - b)^2 = a: where both lie the lip is the list's own colour
                     var lip = Split(s.Colour);
                     foreach (float dy in new[] { -sy, sy })
                         Rows(face, face.Grow(0f, s.X, s.Y + dy), face.Y, face.Y + face.H, lip, lip, quads, 0.5f, s.Graded ? y => Split(At(s, face, y)) : null);
@@ -141,7 +134,6 @@ namespace TileStories.Services
                 Rows(face.Grow(s.Spread, s.X, s.Y), face, face.Y - s.Spread + Mathf.Min(0f, s.Y), face.Y + face.H + s.Spread + Mathf.Max(0f, s.Y), s.Colour, s.Colour, quads, 0.5f, Graded(s, face));
                 return;
             }
-            // - G-A: rings about 1.5 pt apart and rows of 1 pt, so a disc's soft glow shows no steps at 2x (was 2 pt rows, up to 12 rings)
             int rings = Mathf.Clamp(Mathf.RoundToInt(s.Blur / 1.5f), 4, 14);
             for (int i = 0; i < rings; i++)
             {
@@ -165,7 +157,6 @@ namespace TileStories.Services
                 float y1 = Mathf.Min(y + step, yTo), mid = (y + y1) / 2f;
                 if (!shape.Span(mid, out float a0, out float a1)) continue;
                 Color c0 = at != null ? at(y) : top, c1 = at != null ? at(y1) : bottom;
-                // - the edges at the row's top and foot (the mid's where the shape has no span there)
                 if (!shape.Span(y, out float t0, out float t1)) { t0 = a0; t1 = a1; }
                 if (!shape.Span(y1, out float b0, out float b1)) { b0 = a0; b1 = a1; }
                 if (hole.Span(mid, out float h0, out float h1))
@@ -174,7 +165,6 @@ namespace TileStories.Services
                     if (!hole.Span(y1, out float hb0, out float hb1)) { hb0 = h0; hb1 = h1; }
                     if (h0 > a0)
                     {
-                        // - never past the hole's edge: where the shape starts inside it, the piece closes to a point on that edge
                         float it = Mathf.Min(ht0, t1), ib = Mathf.Min(hb0, b1);
                         quads.Add(Quad(Mathf.Min(t0, it), it, Mathf.Min(b0, ib), ib, y, y1, c0, c1));
                     }

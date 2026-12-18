@@ -15,16 +15,22 @@ namespace TileStories.Editor.Tests
         private static ThemeTable Table => LabThemeJson.Load().Table;
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
-        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-glass-tab", "--ts-glass-plate", "--ts-subrow-line", "--ts-glass-narrow",
-            "--ts-commands-item-face", "--ts-commands-all-face", "--ts-commands-rule", "--ts-commands-rule-lit",
+        private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-subrow-line",
+            "--ts-commands-rule", "--ts-commands-rule-lit",
             "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face" };
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()
         {
             var mine = Rules().Where(r => !r.Selector.Contains(GeneratedSheetSpec.ReduceCutClass)).ToList();
-            var lab = LabThemeJson.Load().Sheet.Where(r => !r.Key.Contains(GeneratedSheetSpec.FormatClassPrefix)).ToList();
+            // - AT-261: the Lab's derived glass rules (only retired names) Unity no longer writes
+            var lab = LabThemeJson.Load().Sheet.Where(r => !r.Key.Contains(GeneratedSheetSpec.FormatClassPrefix)
+                && !(r.Value.Count > 0 && r.Value.All(d => ThemeTableImport.Retired.Contains(d.Substring(0, d.IndexOf(':')))))).ToList();
             Assert.Greater(lab.Count, 60, "precondition: the Lab's sheet");
+            // - AT-261: ...and the rule written for those retired names alone (with Unity's ahead values)
+            var labKeys = new HashSet<string>(lab.Select(r => r.Key));
+            mine = mine.Where(r => labKeys.Contains(r.Selector) || !r.Declarations.Where(d => d.InUss).All(d => ThemeTableImport.Retired.Contains(d.Name)
+                || UnityAhead.Contains(d.Name) || ThemeTableImport.UnityAhead.Contains(d.Name) || GeneratedSheetSpec.UnityOnlyDeclarations.Contains(d.Name))).ToList();
             CollectionAssert.AreEqual(lab.Select(r => r.Key), mine.Select(r => r.Selector), "the palettes, modes, card and font, the styles and knobs, the glass, text steps");
             for (int i = 0; i < lab.Count; i++)
             {
@@ -102,16 +108,13 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheGlass_EachGlassStyleAndMode_ItsDerivedDensity_ThenBrightLightsFloor()
+        public void TheGlass_NoDerivedGlassRule_TheFacesAreTheStylesOwnTokens()
         {
+            // AT-261 (U-CL KIT-AUDIT): the derived over/read/tab glass is retired; every face is a token of the style's own mode set
             const string root = ".ts-app.ts-theme-default";
             var rules = Rules();
-            var light = rules.Last(r => r.Selector == root + ".ts-style-glass.ts-mode-light").Declarations.Where(d => d.Name == GlassRule.Over).ToList();
-            Assert.AreEqual("rgba(251, 250, 247, 0.916)", light.Last().Uss, "Glass light: 82 % linear");
-            var bright = rules.First(r => r.Selector == root + ".ts-style-glass.ts-mode-light.ts-sun-bright").Declarations;
-            CollectionAssert.AreEqual(new[] { GlassRule.Over, GlassRule.Read, GlassRule.Tab }, bright.Select(d => d.Name));
-            Assert.AreEqual("rgba(251, 250, 247, 0.984)", bright[0].Uss, "bright light: 96 % at least");
-            Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-balloons.ts-mode-") && r.Selector.EndsWith(".ts-sun-bright")), "Balloons draws no derived glass");
+            Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-") && r.Selector.EndsWith(".ts-sun-bright")
+                && r.Declarations.Any(d => ThemeTableImport.Retired.Contains(d.Name))), "no derived glass under Bright light");
             Assert.AreEqual(root, rules[0].Selector, "the palettes first, on the root");
             Assert.IsTrue(rules[0].Declarations.All(d => d.Name.StartsWith("--ts-pal-")), "every style's palette, whatever the style shown");
         }

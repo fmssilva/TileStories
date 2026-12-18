@@ -1,5 +1,4 @@
-// The Sub-row's one top line (SubRowEdgeRule): straight between the corners on the rule edge, run to the tips, round the corners and
-// fade along the arc on an arc edge (AT-126, A16, AT-219). Its ink is the line's own token (--ts-subrow-line, OT-127, AT-217).
+// The Sub-row's one top line (SubRowEdgeRule): straight between the corners on the rule edge, run to the tips, round the corners and // fade along the arc on an arc edge (AT-126, A16, AT-219).
 using UnityEngine;
 using UnityEngine.UIElements;
 

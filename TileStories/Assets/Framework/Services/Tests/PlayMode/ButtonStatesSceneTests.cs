@@ -86,7 +86,7 @@ namespace TileStories.Tests
                 row.Add(l.Media[k]);
             }
             root.Add(row);
-            l.Guide = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Selected = true };
+            l.Guide = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Strong = true };
             l.GuideCta = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Cta = true };
             root.Add(l.Guide);
             root.Add(l.GuideCta);

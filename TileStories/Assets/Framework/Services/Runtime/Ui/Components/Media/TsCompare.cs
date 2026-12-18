@@ -5,11 +5,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The compare frame (md-07; MD-110, 581; AT-171): the now picture fills the frame, the then picture lies over it -- Slide: cut at the
-    // handle (then left of it, now right), the handle's white line and its glass compare disc in the middle; Fade: whole, its opacity the
-    // position. A press anywhere moves the handle there and a drag follows the finger (pointer capture: the page does not scroll). Each
-    // picture's tag at its top corner (the Badge's tag, glass). ThenNowRule decides every number. Now and Then are holders: a texture
-    // (SetPictures) or the client's own picture part inside them; the then picture keeps the frame's width, cut, never squeezed.
     [UxmlElement]
     public partial class TsCompare : VisualElement
     {
@@ -28,7 +23,6 @@ namespace TileStories.Services
 
         public event Action<float> Moved;
 
-        // Framed: the media height on the medium radius over the picture ground (a block's frame); else its client sizes it, square-cornered
         [UxmlAttribute] public bool Framed { get => ClassListContains(Block + "--framed"); set => EnableInClassList(Block + "--framed", value); }
 
         public TsCompare()
@@ -58,14 +52,12 @@ namespace TileStories.Services
             Show();
         }
 
-        // Each holder's picture (null: the holder's own content, or the ground)
         public void SetPictures(Texture2D then, Texture2D now)
         {
             Then.style.backgroundImage = then != null ? new StyleBackground(then) : new StyleBackground(StyleKeyword.None);
             Now.style.backgroundImage = now != null ? new StyleBackground(now) : new StyleBackground(StyleKeyword.None);
         }
 
-        // The tags' words (empty: none)
         public void SetTags(string then, string now)
         {
             Words(ThenTag, then);

@@ -4,9 +4,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The transport (AT-173; md-03, md-04, the guide's strip, Mini and options): its keys -- back 10, forward 10, previous, next, play,
-    // pause, stop -- one look each: play and pause the main disc (L), the others glass at the row's size (s: the guide's dock and
-    // Mini; m: an item's time row, md-03). Row: the keys spread across one line (the options sheet). Mini.uss.
     public static class TsTransport
     {
         public const string Block = "ts-transport";

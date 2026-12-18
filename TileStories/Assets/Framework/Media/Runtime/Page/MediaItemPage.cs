@@ -225,7 +225,7 @@ namespace TileStories.Media
         {
             if (on && Model.Stop >= 0) Model.Tour(-1);
             Model.UseParts(on);
-            if (PartsKey != null) PartsKey.Selected = on;
+            if (PartsKey != null) PartsKey.Strong = on;
             if (!on) ShowPart(null);
             ShowPartsList();
         }
@@ -248,7 +248,7 @@ namespace TileStories.Media
 
         private void ShowStop(int index)
         {
-            if (TourKey != null) TourKey.Selected = index >= 0;
+            if (TourKey != null) TourKey.Strong = index >= 0;
             Panel.ShowStop(index, Model.Stops.Count, index >= 0 ? Model.Stops[index].Text : "");
             if (index >= 0) { Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
         }

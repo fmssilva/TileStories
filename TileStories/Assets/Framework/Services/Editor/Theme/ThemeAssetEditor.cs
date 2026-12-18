@@ -1,3 +1,4 @@
+// The theme asset's Inspector (_3.3 R12.1): the framework default, read only, then whether the generated stylesheet still matches it
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -5,9 +6,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The theme asset's Inspector (_3.3 R12.1): the framework default, read only, then whether the generated stylesheet still matches it
-    // and the one button that rewrites it (ThemeUssGenerator). The values come only from the Lab (TileStories > Theme > Import the Lab's
-    // theme); an author's change is a cell in the app's app/design.json (POI Editor, App > 1.1 / 1.2), never an edit of this asset.
     [CustomEditor(typeof(ThemeAsset))]
     public sealed class ThemeAssetEditor : UnityEditor.Editor
     {

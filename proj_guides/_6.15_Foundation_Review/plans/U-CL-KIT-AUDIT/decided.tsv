@@ -1,0 +1,54 @@
+# token	looks	class	why (the decision that makes Unity's value the decided one)
+--ts-glass-panel	*	=s	seen alpha of the mock .92/.94 (seen_alpha_v11.py, AT-244/252)
+--ts-glass-nested	pd,yd	=s	seen alpha of the mock .94 (seen_alpha_v11.py, AT-244)
+--ts-glass-bar	pl,pd,yl	=s	seen alpha of the V10A bar .88/.90 (TK .535 is the pre-V10A value; AT-244)
+--ts-glass-bar	yd	=s	AT-244 deeper navy 17,26,72, seen alpha of .90
+--ts-glass-media	yl,yd	=s	= the bar face (AT-261 one face per role; AT-244)
+--ts-button-glass	pl,pd,yl	=d	V10A disc face .92 (AT-244; TK .785/.805 pre-V10A)
+--ts-button-glass	yd	=s	AT-244 deeper navy 17,26,72, seen .93 of the V12D disc .92
+--ts-period-key-face	yd	=s	V12D disc face .92, seen .93 (Q5)
+--ts-bar	yd	=d	AT-244 deeper navy 17,26,72 (TK 38,48,112 pre-AT-244)
+--ts-button-pad	*	size	AT-260 sizes not targets
+--ts-chip-height	*	size	AT-260 sizes not targets
+--ts-chip-radius	*	size	AT-260 sizes not targets
+--ts-navbar-inset	*	size	AT-260 sizes not targets
+--ts-navbar-label	*	size	AT-260 sizes not targets (Q-V12-4)
+--ts-size-chip	*	size	AT-260 sizes not targets
+--ts-chevron-light-alpha	*	=d	AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)
+--ts-chevron-light-face	*	=d	AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)
+--ts-glint-*	*	=d	AT-254/258 glints option A (Unity option sheet v11_glint_options)
+--ts-glow-*	*	=d	AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37
+--ts-halo-spark-*	*	=d	NIGHT-18DEC G-A row 127 (spark 2.6, no edge)
+--ts-cta-halo	yd	=d	AT-247 V11 CTA halo (UnityAheadAt V11)
+--ts-cta-line	yd	=d	NIGHT-18DEC G-A row 131 (.88)
+--ts-live-light-*	*	=d	AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)
+--ts-live-comet-width	pd	=d	Q8: the V11 mock --crw 1.5px in Premium dark
+--ts-well-drop	*	=d	AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)
+--ts-well-volume	*	=d	AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)
+--ts-nested-line	yl	=d	AT-258.3 nested hand line .60
+--ts-outline	yd	=d	NIGHT-18DEC G-A: the V11 page's --hand .88
+--ts-accent-ring	yd	=d	AT-253: Playful dark Selected = sky, its ring follows (role of --ts-accent)
+--ts-media-plan-line	yd	=d	AT-253: role of --ts-accent (sky)
+--ts-navbar-main-chosen	yd	=d	AT-253: role of --ts-accent (sky)
+--ts-navbar-main-chosen-ink	yd	=d	AT-253: role of --ts-on-accent (navy #10173A)
+--ts-shadow-ring	yd	=d	AT-253: role of --ts-accent (sky)
+--ts-subrow-line	yd	=d	AT-253: role of --ts-accent (sky)
+--ts-wall-route-ink	yd	=d	AT-253: role of --ts-on-accent (navy)
+--ts-app-glass	*	retired	AT-261 → --ts-glass-bar
+--ts-chevron-face	*	retired	AT-261 → --ts-glass-bar
+--ts-glass-tab	*	retired	AT-261 → --ts-button-glass
+--ts-glass-over	*	retired	AT-261 → --ts-button-glass
+--ts-chrome-glass	*	retired	AT-261 → --ts-button-glass
+--ts-glass-read	*	retired	AT-261 → --ts-glass-panel
+--ts-glass-firm	*	retired	AT-261 → --ts-glass-panel
+--ts-chrome-band	*	retired	AT-261 → --ts-glass-panel
+--ts-glass-narrow	*	retired	AT-261 → --ts-glass-panel
+--ts-glass-plate	*	retired	AT-261 → --ts-glass-panel
+--ts-navbar-glass	*	retired	AT-261 → --ts-glass-panel
+--ts-chip-face	*	retired	AT-261 → --ts-glass-nested (AT-258.2)
+--ts-commands-item-face	*	retired	AT-261 → --ts-well-face
+--ts-commands-all-face	*	retired	AT-261 → --ts-clear
+--ts-topbar-glow-drop	*	retired	AT-261 dead kind (mock head discs carry no glow)
+--ts-knob-drop	*	retired	AT-261 dead kind
+--ts-world-volume	*	retired	AT-261 dead kind
+--ts-world-drop	*	retired	AT-261 dead kind

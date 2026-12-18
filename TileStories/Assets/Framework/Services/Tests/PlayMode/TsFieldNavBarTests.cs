@@ -81,7 +81,7 @@ namespace TileStories.Tests
             l.Search = new TsField("search", "Search or ask") { Context = "chrome", Value = "Paco" };
             l.Mic = l.Search.AddTool("mic", "Speak");
             l.Filters = l.Search.AddTool("sliders", "Filters", () => _filtersTapped++);
-            l.Text = new TsField("text", "Your name") { LabelWords = "Name on the postcard" };
+            l.Text = new TsField("text", "Your name");
             l.Bar = new TsNavBar();
             l.Bar.Show(new TsNavBar.Look(), new[]
             {

@@ -1,8 +1,4 @@
-/* Media: the Media frame and the masked picture, on the theme's tokens.
-   Media (the Lab's components/media.css and shapes.js): TsMediaFrame -- the letterbox ground, the picture (TsMaskedImage) on the medium
-   radius or the arch, the dark mode's dim, its tag, its one control, its caption -- and TsMaskedImage's tokens: the look's motif (the
-   root's ts-motif-<option>), the arch's rise, the radius, the scrim and the dim. Playful's frame: the sticker outline on its lip. */
-
+/* Media: the Media frame and the masked picture, on the theme's tokens. */
 .ts-masked {
     --masked-motif: 0;
     --ts-masked-rise: var(--ts-arch-rise);
@@ -26,19 +22,9 @@
     border-bottom-right-radius: var(--ts-radius-m);
     background-color: var(--ts-video-letterbox);
 }
-.ts-media--shape-arch > .ts-media__frame { border-top-left-radius: 0; border-top-right-radius: 0; background-color: var(--ts-clear); }
 .ts-media--flush > .ts-media__frame { height: 100%; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-/* the fill (MD-42): the picture again, blurred, covering the stage behind the frame */
 .ts-media__fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; filter: blur(var(--ts-media-fill-blur)); }
 .ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --ts-masked-dim: var(--ts-picture-dim); }
-.ts-media--dim-off .ts-media__picture { --ts-masked-dim: var(--ts-clear); }
-.ts-media__tag { position: absolute; left: var(--ts-space-3); top: var(--ts-space-3); }
-.ts-media__ctl { position: absolute; }
-.ts-media__ctl--play { left: 50%; top: 50%; translate: -50% -50%; }
-.ts-media__ctl--expand { right: var(--ts-space-1); bottom: var(--ts-space-1); }
-.ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; color: var(--ts-ink-2); white-space: normal; }
-.ts-media__caption--none { display: none; }
-/* Playful: the generator's sticker outline over the picture, on its lip */
 .ts-style-balloons .ts-media__frame { overflow: visible; }
 .ts-style-balloons .ts-media__frame > .ts-frame {
     display: flex;
@@ -50,9 +36,7 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-shine: "none";
 }
-.ts-style-balloons .ts-media--shape-arch > .ts-media__frame > .ts-frame { display: none; }
 
-/* ----- Picture link (MD-582): a capsule on the field's edge, the target's picture in its round left end, its kind tag, its name, › ----- */
 .ts-plink {
     flex-direction: row;
     align-items: center;
@@ -74,7 +58,6 @@
 .ts-plink__words { margin: 0 var(--ts-space-1) 0 var(--ts-space-2); padding: 0; color: var(--ts-accent-text); }
 .ts-plink__next { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); }
 
-/* ----- The media tile (TsMediaTile, AT-170; MD-141, 156, 353): its picture, moving frames, tag and kind chip; the Gallery form's parts ----- */
 .ts-media-tile {
     flex-grow: 1;
     flex-basis: 0;
@@ -83,12 +66,10 @@
     background-color: var(--ts-surface-2);
 }
 
-/* Size s: the medium radius (the card's tiles, md-25) */
 .ts-media-tile--s {
     border-radius: var(--ts-radius-m);
 }
 
-/* a 3D or 360 tile stands on the light beige stage in every look (MD-679), over any ground its client gives it */
 .ts-media-tile.ts-media-tile--stage {
     background-color: var(--ts-media-stage);
 }
@@ -106,7 +87,6 @@
     background-size: cover;
 }
 
-/* the moving frames (a loop, a 3D or 360 rendered at the tile's size) over the picture */
 .ts-media-tile__live {
     position: absolute;
     left: 0;
@@ -128,8 +108,6 @@
     bottom: var(--ts-space-2);
 }
 
-/* the gallery's tile (md-01, U-MD4b): the chip at the top, the video's Play disc in the middle, the big tile's Full disc in its corner,
-   the gold dot of a record with a place on the wall (part 2), the audio's wide row (cover, kind line, title, the accent Play) */
 .ts-media-tile--gallery > .ts-media-tile__chip {
     top: var(--ts-space-2);
     bottom: auto;
@@ -153,7 +131,6 @@
     bottom: var(--ts-space-2);
 }
 
-/* the gold dot (md-02, md-28; TsStatusDot wall, size s on the dense grid): placed at the tile's top right */
 .ts-media-tile__wall-dot {
     position: absolute;
     right: var(--ts-space-1);
@@ -183,7 +160,6 @@
     margin-left: var(--ts-space-3);
 }
 
-/* an audio with no cover: no slot, its words from the row's own padding (U-CL A5 defect 4) */
 .ts-media-tile--wide.ts-media-tile--no-picture > .ts-media-tile__picture {
     display: none;
 }
@@ -202,15 +178,11 @@
     padding: 0;
 }
 
-/* (the wide row's title on one line under its kind line, md-01, MD-282: TsText Ellipsis) */
-
 .ts-media-tile__wide-play {
     flex-shrink: 0;
     margin-left: var(--ts-space-2);
 }
 
-/* ----- The compare frame (TsCompare, AT-171; md-07, MD-110, 581): the now picture under, the then picture cut at the handle (its white
-   line and the glass compare disc), the glass tags at the top corners ----- */
 .ts-compare { overflow: hidden; }
 .ts-compare--framed { height: var(--ts-media-height); border-radius: var(--ts-radius-m); background-color: var(--ts-surface-2); }
 .ts-compare__picture { position: absolute; left: 0; top: 0; bottom: 0; right: 0; background-size: cover; }
@@ -222,9 +194,6 @@
 .ts-compare__tag--then { left: var(--ts-space-3); }
 .ts-compare__tag--now { right: var(--ts-space-3); }
 
-/* ----- The thumb (TsMediaFrame.Thumb, AT-172; KIT-29): every small picture (a list row's, a tile's, the Mini's and its pop's, a
-   bubble's, the item panel's) -- cropped to fill, on the medium radius (s: the small; round: the disc thumb in its light outline), on
-   the picture ground; the part gives its size ----- */
 .ts-thumb {
     flex-shrink: 0;
     -unity-background-scale-mode: scale-and-crop;
@@ -249,8 +218,6 @@
 }
 .ts-thumb--ground { background-color: var(--ts-surface-2); }
 
-/* the media grid (TsMediaGrid, U-CL C7): rows of tiles 8 pt apart, a tall or big tile's column of two beside it, holes keeping a short
-   row's widths; BigSpan: the big tile two columns wide (the dock at 3 columns, md-02) */
 .ts-media-grid__row { flex-direction: row; margin-bottom: var(--ts-space-2); }
 .ts-media-grid__column { flex-grow: 1; flex-basis: 0; margin-left: var(--ts-space-2); }
 .ts-media-grid__column > .ts-media-tile { flex-grow: 0; flex-basis: auto; }
@@ -259,8 +226,6 @@
 .ts-media-grid__hole { flex-grow: 1; flex-basis: 0; }
 .ts-media-grid--big-span > .ts-media-grid__row > .ts-media-tile--big { flex-grow: 2; flex-basis: var(--ts-space-2); }
 
-/* V12d (AT-255): Bleed -- the picture at the head of its panel, the frame's corners none, the picture on under the frame's foot (its
-   lower corners out of sight); the played line over the picture's foot (its track the on-picture wash, its fill the accent) */
 .ts-media--bleed > .ts-media__frame { background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-media--bleed > .ts-media__frame > .ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: var(--ts-media-bleed-under); }
 .ts-media__progress { position: absolute; left: var(--ts-media-progress-inset); right: var(--ts-media-progress-inset); bottom: var(--ts-media-progress-foot); width: auto; }

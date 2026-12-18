@@ -138,7 +138,7 @@ namespace TileStories.AppShell
         {
             if (Button == null) return;
             Button.Status = Dot;
-            Button.Open = _open && !_leaving;
+            Button.Strong = _open && !_leaving;
             Button.tooltip = AppWords.Get("ar_btn") + " · " + AppWords.Get("ar_st_" + Dot);
         }
 

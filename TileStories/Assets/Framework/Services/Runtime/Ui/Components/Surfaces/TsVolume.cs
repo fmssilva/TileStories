@@ -1,11 +1,10 @@
+// Premium's volume child: VolumeRule's layers of the theme's --ts-<kind>-volume and --ts-<kind>-drop shadows, painted past its parent's box;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Premium's volume child: VolumeRule's layers of the theme's --ts-<kind>-volume and --ts-<kind>-drop shadows, painted past its parent's box;
-    // on attach it gives its parent one TsGlint, placed in front of the parent's hand line (or of itself) and behind the content.
     [UxmlElement]
     public partial class TsVolume : VisualElement
     {

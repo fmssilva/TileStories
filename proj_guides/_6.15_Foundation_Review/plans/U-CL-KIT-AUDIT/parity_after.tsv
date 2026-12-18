@@ -1,0 +1,2160 @@
+token	look	state	unity	mock
+--ts-accent	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-accent-2	pl	equal	rgb(201, 162, 39)	rgb(201, 162, 39)
+--ts-accent-ring	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-accent-shine	pl	equal	rgb(34, 70, 170)	rgb(34, 70, 170)
+--ts-accent-text	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-action-button	pl	equal	rgba(255, 255, 255, 0.94)	rgba(255, 255, 255, 0.94)
+--ts-app-glass	pl	retired AT-261 → --ts-glass-bar		rgba(251, 250, 247, 0.535)
+--ts-app-glass-blur	pl	equal	0	0
+--ts-app-glass-edge	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-avatar-badge-face-voice	pl	equal	0.06	0.06
+--ts-avatar-badge-out-ink	pl	equal	0.45	0.45
+--ts-avatar-badge-think-arc	pl	equal	0.22	0.22
+--ts-avatar-icon-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-avatar-paused-face	pl	equal	0.6	0.6
+--ts-avatar-track-alpha	pl	equal	0.14	0.14
+--ts-avatar-voice-halo	pl	equal	7px	7px
+--ts-backdrop-far-scale	pl	equal	1.08	1.08
+--ts-balloon-band-stroke	pl	equal	1.6px	1.6px
+--ts-balloon-bead	pl	equal	48px	48px
+--ts-balloon-caption	pl	equal	260px	260px
+--ts-balloon-halo	pl	equal	2px	2px
+--ts-balloon-panel	pl	equal	60%	60%
+--ts-balloon-string	pl	equal	2px	2px
+--ts-balloon-tag-drop	pl	no-mock	6	
+--ts-balloon-tag-gap	pl	no-mock	10	
+--ts-balloon-tag-tilt	pl	no-mock	-6	
+--ts-balloon-tail-deep	pl	equal	0.28	0.28
+--ts-balloon-tail-stroke	pl	equal	1.4px	1.4px
+--ts-balloon-tape-along	pl	equal	16px	16px
+--ts-balloon-tape-h	pl	equal	17px	17px
+--ts-balloon-tape-min-w	pl	equal	34px	34px
+--ts-balloon-tape-pad	pl	equal	14px	14px
+--ts-balloon-tape-tail	pl	equal	6px	6px
+--ts-balloon-tape-tilt-share	pl	equal	0.35	0.35
+--ts-balloon-tape-wave	pl	equal	1.6	1.6
+--ts-bar	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-bar-height	pl	equal	44px	44px
+--ts-button-glass	pl	=d V10A disc face .92 (AT-244; TK .785/.805 pre-V10A)	rgba(251, 250, 247, 0.92)	rgba(251, 250, 247, 0.785)
+--ts-button-glass-edge	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-button-height-l	pl	equal	56px	56px
+--ts-button-height-s	pl	equal	40px	40px
+--ts-button-pad	pl	size AT-260 sizes not targets	22px	20px
+--ts-chevron-breath	pl	equal	1.6	1.6
+--ts-chevron-face	pl	retired AT-261 → --ts-glass-bar		rgba(251, 250, 247, 0.535)
+--ts-chevron-light-alpha	pl	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	0.3	0.75
+--ts-chevron-light-edge	pl	no-mock	rgba(20, 17, 13, 0.3)	
+--ts-chevron-light-face	pl	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	rgb(255, 255, 255)	rgba(251, 250, 247, 0.736)
+--ts-chevron-secondary-alpha	pl	equal	0.4	0.4
+--ts-chevron-stroke-bold	pl	equal	2.6	2.6
+--ts-chevron-tab-alpha	pl	equal	1	1
+--ts-chip-disc	pl	no-mock	28px	
+--ts-chip-disc-face	pl	no-mock	rgba(127, 127, 127, 0.14)	
+--ts-chip-disc-inset	pl	no-mock	6px	
+--ts-chip-disc-pad	pl	no-mock	6px	
+--ts-chip-height	pl	size AT-260 sizes not targets	36px	32px
+--ts-chip-pad-x	pl	no-mock	14px	
+--ts-chip-radius	pl	size AT-260 sizes not targets	18px	16px
+--ts-chosen-face	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-chosen-volume	pl	equal	0px 0px 0px 0px transparent	0px 0px 0px 0px transparent
+--ts-chrome-band	pl	retired AT-261 → --ts-glass-panel		rgba(250, 248, 244, 0.94)
+--ts-chrome-disc	pl	equal	36px	36px
+--ts-chrome-glass	pl	retired AT-261 → --ts-button-glass		rgba(251, 250, 247, 0.736)
+--ts-chrome-glass-hero	pl	equal	rgba(10, 8, 6, 0.92)	rgba(10, 8, 6, 0.92)
+--ts-chrome-line-hero	pl	equal	rgba(255, 255, 255, 0.32)	rgba(255, 255, 255, 0.32)
+--ts-comet-glow-alpha	pl	equal	0.3	0.3
+--ts-comet-glow-width	pl	equal	3px	3px
+--ts-commands-all-face	pl	retired AT-261 → --ts-clear		rgba(0, 0, 0, 0)
+--ts-commands-item-face	pl	retired AT-261 → --ts-well-face		rgba(0, 0, 0, 0)
+--ts-commands-slot-cta	pl	no-mock	54px	
+--ts-compare-line	pl	equal	2px	2px
+--ts-contact-shadow	pl	equal	0.28	0.28
+--ts-control-drop	pl	equal	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-control-edge	pl	equal	rgb(111, 102, 90)	rgb(111, 102, 90)
+--ts-control-inset	pl	no-mock	3px	
+--ts-control-volume	pl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-cta-drop	pl	no-mock	0px 0px 0px 0.75px rgba(20,17,13,.20), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	
+--ts-cta-halo	pl	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-cta-lift	pl	equal	-6%	-6%
+--ts-cta-line	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-cta-scale	pl	equal	1.06	1.06
+--ts-cta-scale-disc	pl	equal	1.08	1.08
+--ts-cta-star	pl	no-mock	rgb(158, 119, 47)	
+--ts-cta-volume	pl	no-mock	inset 0px 0px 0px 2px linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1) 45%, rgba(184,128,44,1))	
+--ts-demo-arc-line	pl	equal	3	3
+--ts-demo-edge	pl	equal	1.3	1.3
+--ts-demo-hand-edge-share	pl	equal	1.3	1.3
+--ts-demo-hand-lift	pl	equal	12px	12px
+--ts-demo-hand-opacity	pl	equal	0.72	0.72
+--ts-demo-hand-pill-bob	pl	equal	4px	4px
+--ts-demo-hand-pill-h	pl	equal	26px	26px
+--ts-demo-hand-pill-high	pl	equal	0.2	0.2
+--ts-demo-hand-pill-line	pl	equal	2.2px	2.2px
+--ts-demo-hand-pill-low	pl	equal	0.74	0.74
+--ts-demo-hand-pill-w	pl	equal	46px	46px
+--ts-demo-hand-press-scale	pl	equal	0.86	0.86
+--ts-demo-hand-ring	pl	equal	40px	40px
+--ts-demo-hand-ring-opacity	pl	equal	0.55	0.55
+--ts-demo-hand-ripple	pl	equal	44px	44px
+--ts-demo-hand-ripple-edge-share	pl	equal	0.6	0.6
+--ts-demo-hand-ripple-from	pl	equal	0.35	0.35
+--ts-demo-hand-ripple-line	pl	equal	2px	2px
+--ts-demo-hand-scroll-base-ms	pl	equal	450	450
+--ts-demo-hand-scroll-max-ms	pl	equal	1200	1200
+--ts-demo-hand-scroll-min-ms	pl	equal	500	500
+--ts-demo-hand-scroll-ms-per-pt	pl	equal	0.75	0.75
+--ts-demo-hand-trail-share	pl	equal	0.8	0.8
+--ts-demo-hand-trail-width	pl	equal	6px	6px
+--ts-demo-hand-veil-share	pl	equal	0.5	0.5
+--ts-demo-ripple-edge	pl	equal	0.6	0.6
+--ts-duration-avatar-think-turn	pl	equal	1.4s	1.4s
+--ts-duration-blink	pl	equal	1.2s	1.2s
+--ts-duration-demo-hand-between	pl	equal	0.25s	0.25s
+--ts-duration-demo-hand-drag	pl	equal	3s	3s
+--ts-duration-demo-hand-glide	pl	equal	0.62s	0.62s
+--ts-duration-demo-hand-lift	pl	equal	0.26s	0.26s
+--ts-duration-demo-hand-off	pl	equal	0.2s	0.2s
+--ts-duration-demo-hand-pill-bob	pl	equal	0.5s	0.5s
+--ts-duration-demo-hand-press	pl	equal	0.12s	0.12s
+--ts-duration-demo-hand-ripple	pl	equal	0.36s	0.36s
+--ts-duration-demo-hand-trail	pl	equal	0.09s	0.09s
+--ts-duration-demo-hand-up	pl	equal	0.14s	0.14s
+--ts-duration-demo-hand-wait	pl	equal	0.06s	0.06s
+--ts-duration-live-lights	pl	equal	24s	24s
+--ts-duration-live-rest	pl	equal	9s	9s
+--ts-duration-live-think	pl	equal	2.4s	2.4s
+--ts-duration-navbar-slide	pl	equal	0.5s	0.5s
+--ts-duration-show-bar-breath	pl	equal	1.8s	1.8s
+--ts-duration-show-bar-breath-after	pl	equal	0.5s	0.5s
+--ts-duration-show-bar-fade	pl	equal	0.36s	0.36s
+--ts-ease-wobble	pl	equal	ease-out-circ	ease-out-circ
+--ts-edge-chevron	pl	equal	26px	26px
+--ts-edge-chevron-inset	pl	equal	6px	6px
+--ts-edge-chevron-room-gap	pl	equal	12px	12px
+--ts-edge-glow-along	pl	equal	180px	180px
+--ts-edge-glow-depth	pl	equal	26px	26px
+--ts-edge-mid-depth	pl	equal	8px	8px
+--ts-edge-plate-rim	pl	equal	1.5px	1.5px
+--ts-edge-plate-share	pl	equal	0.7	0.7
+--ts-edge-small-gap	pl	equal	8px	8px
+--ts-edge-small-h	pl	equal	64px	64px
+--ts-edge-small-pad	pl	equal	6px	6px
+--ts-edge-small-photo	pl	equal	52px	52px
+--ts-edge-small-w	pl	equal	210px	210px
+--ts-elevation-1	pl	equal	rgba(20, 17, 13, 0.2)	rgba(20, 17, 13, 0.2)
+--ts-elevation-2	pl	equal	rgba(20, 17, 13, 0.32)	rgba(20, 17, 13, 0.32)
+--ts-elevation-3	pl	equal	rgba(20, 17, 13, 0.4)	rgba(20, 17, 13, 0.4)
+--ts-family-about-glass	pl	equal	rgba(191, 230, 240, 0.55)	rgba(191, 230, 240, 0.55)
+--ts-family-about-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-animate-glass	pl	equal	rgba(229, 206, 214, 0.55)	rgba(229, 206, 214, 0.55)
+--ts-family-animate-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-ar-glass	pl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-ar-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-community-glass	pl	equal	rgba(239, 208, 197, 0.55)	rgba(239, 208, 197, 0.55)
+--ts-family-community-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-guides-glass	pl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-guides-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-media-glass	pl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-media-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-meta-glass	pl	equal	rgba(223, 218, 208, 0.55)	rgba(223, 218, 208, 0.55)
+--ts-family-meta-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-navigation-glass	pl	equal	rgba(221, 222, 194, 0.55)	rgba(221, 222, 194, 0.55)
+--ts-family-navigation-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-play-glass	pl	equal	rgba(239, 208, 197, 0.55)	rgba(239, 208, 197, 0.55)
+--ts-family-play-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-stories-glass	pl	equal	rgba(234, 208, 198, 0.55)	rgba(234, 208, 198, 0.55)
+--ts-family-stories-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-visit-glass	pl	equal	rgba(201, 219, 208, 0.55)	rgba(201, 219, 208, 0.55)
+--ts-family-visit-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-field-open-halo	pl	equal	4px	4px
+--ts-field-raised	pl	equal	rgb(253, 252, 250)	rgb(253, 252, 250)
+--ts-font-body-halo	pl	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"
+--ts-font-display-halo	pl	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset"")"
+--ts-fullballoon-foot	pl	equal	8px	8px
+--ts-fullballoon-h	pl	equal	54px	54px
+--ts-fullballoon-icon	pl	equal	24px	24px
+--ts-fullballoon-w	pl	equal	44px	44px
+--ts-glass-bar	pl	=s seen alpha of the V10A bar .88/.90 (TK .535 is the pre-V10A value; AT-244)	rgba(251, 250, 247, 0.845)	rgba(251, 250, 247, 0.535)
+--ts-glass-cloud-size	pl	equal	256px	256px
+--ts-glass-drift-k	pl	equal	72	72
+--ts-glass-drop	pl	equal	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-glass-edge	pl	equal	rgba(255, 255, 255, 0.75)	rgba(255, 255, 255, 0.75)
+--ts-glass-ground	pl	equal	rgba(244, 240, 232, 0.62)	rgba(244, 240, 232, 0.62)
+--ts-glass-hi	pl	equal	rgba(255, 255, 255, 0.9)	rgba(255, 255, 255, 0.9)
+--ts-glass-media	pl	equal	rgba(251, 250, 247, 0.4)	rgba(251, 250, 247, 0.4)
+--ts-glass-narrow	pl	retired AT-261 → --ts-glass-panel		rgba(251, 250, 247, 0.645)
+--ts-glass-nested	pl	equal	rgba(255, 254, 251, 0.96)	rgba(255,254,251,.96)
+--ts-glass-opacity	pl	equal	0.5	0.5
+--ts-glass-over	pl	retired AT-261 → --ts-button-glass		rgba(251,250,247,.92)
+--ts-glass-over-edge	pl	equal	rgba(255, 255, 255, 0.6)	rgba(255, 255, 255, 0.6)
+--ts-glass-over-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-glass-over-on	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-glass-over-shadow	pl	equal	rgba(20, 17, 13, 0.22)	rgba(20, 17, 13, 0.22)
+--ts-glass-panel	pl	=s seen alpha of the mock .92/.94 (seen_alpha_v11.py, AT-244/252)	rgba(251, 250, 247, 0.895)	rgba(251,250,247,.92)
+--ts-glass-plate	pl	retired AT-261 → --ts-glass-panel		rgba(251, 250, 247, 0.645)
+--ts-glass-read	pl	retired AT-261 → --ts-glass-panel		rgba(251, 250, 247, 0.736)
+--ts-glass-shadow	pl	equal	rgba(20, 17, 13, 0.16)	rgba(20, 17, 13, 0.16)
+--ts-glass-sheet	pl	equal	rgba(251, 250, 247, 0.84)	rgba(251, 250, 247, 0.84)
+--ts-glass-stack	pl	equal	rgba(251, 250, 247, 0.96)	rgba(251, 250, 247, 0.96)
+--ts-glass-stage	pl	equal	rgba(251, 250, 247, 0.3)	rgba(251, 250, 247, 0.3)
+--ts-glass-tab	pl	retired AT-261 → --ts-button-glass		rgba(251, 250, 247, 0.736)
+--ts-glass-tint	pl	equal	rgb(251, 250, 247)	rgb(251, 250, 247)
+--ts-glass-volume	pl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-glint	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-glint-buttons	pl	equal	0	0
+--ts-glint-halo	pl	equal	rgba(20, 17, 13, 0.3)	rgba(20, 17, 13, 0.3)
+--ts-glint-halo-size	pl	equal	0.8	0.8
+--ts-glint-line	pl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.55	1
+--ts-glint-line-inset	pl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.06	0.07
+--ts-glint-line-width	pl	no-mock	4	
+--ts-glint-line-y	pl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	2.5	3.5
+--ts-glint-low-top	pl	equal	0	0
+--ts-glint-points	pl	equal	0	0
+--ts-glint-star	pl	equal	12	12
+--ts-glint-streak	pl	equal	3	3
+--ts-glint-stroke	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-glow-burst	pl	equal	1	1
+--ts-glow-drop-1	pl	equal	0	0
+--ts-glow-drop-1-a	pl	equal	0	0
+--ts-glow-drop-2	pl	equal	0	0
+--ts-glow-drop-2-a	pl	equal	0	0
+--ts-glow-edge-mid	pl	equal	0.24	0.24
+--ts-glow-edge-peak	pl	equal	0.72	0.72
+--ts-glow-halo-a	pl	equal	0.42	0.42
+--ts-glow-halo-blur	pl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	14	12
+--ts-glow-halo-spread	pl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	1	2
+--ts-glow-rim	pl	equal	0	0
+--ts-glow-rim-a	pl	equal	0	0
+--ts-glow-ring-a	pl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	1
+--ts-glow-ring-w	pl	equal	2px	2px
+--ts-gold-ink	pl	equal	rgb(122, 90, 30)	#7A5A1E
+--ts-halo-rim	pl	equal	1.5px	1.5px
+--ts-halo-spark-edge-alpha	pl	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	0	0.55
+--ts-halo-spark-edge-width	pl	equal	4.6px	4.6px
+--ts-halo-spark-width	pl	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	2.6px	3px
+--ts-halo-thin-share	pl	equal	0.5	0.5
+--ts-hand-bold	pl	equal	3.4px	3.4px
+--ts-hand-cta	pl	equal	3.4px	3.4px
+--ts-hand-dash-off	pl	equal	4px	4px
+--ts-hand-dash-on	pl	equal	5px	5px
+--ts-hand-nested	pl	no-mock	1.4px	
+--ts-hand-normal	pl	equal	2.1px	2.1px
+--ts-hand-tail-half-share	pl	equal	0.8	0.8
+--ts-hand-tall-pill	pl	equal	72px	72px
+--ts-handle-height	pl	equal	20px	20px
+--ts-head-bar-inset-x	pl	no-mock	8px	
+--ts-head-bar-inset-y	pl	no-mock	6px	
+--ts-head-bar-radius	pl	no-mock	30px	
+--ts-hero-glow	pl	equal	rgba(10, 8, 6, 0.72)	rgba(10, 8, 6, 0.72)
+--ts-icon-button-l	pl	equal	52px	52px
+--ts-icon-button-m	pl	equal	44px	44px
+--ts-icon-button-main	pl	equal	44px	44px
+--ts-illustration-line-share	pl	equal	0.06	0.06
+--ts-illustration-ring-1-line	pl	equal	4px	4px
+--ts-illustration-ring-line	pl	equal	2px	2px
+--ts-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-ink-2	pl	equal	rgb(61, 54, 45)	rgb(61, 54, 45)
+--ts-ink-3	pl	equal	rgb(79, 71, 60)	rgb(79, 71, 60)
+--ts-knob-drop	pl	retired AT-261 dead kind		0px 0px 0px 0.5px rgba(20,17,13,.10), 0px 1px 2px 0px rgba(20,17,13,.20), 0px 3px 6px -2px rgba(20,17,13,.22)
+--ts-label-shadow	pl	equal	rgba(20, 17, 13, 0.28)	rgba(20, 17, 13, 0.28)
+--ts-line	pl	equal	rgb(111, 102, 90)	rgb(111, 102, 90)
+--ts-line-width	pl	equal	1px	1px
+--ts-link-line	pl	no-mock	rgba(242, 181, 68, 0.6)	
+--ts-lip-l	pl	equal	0px	0px
+--ts-lip-m	pl	equal	0px	0px
+--ts-lip-s	pl	equal	0px	0px
+--ts-live-comet-reach	pl	no-mock	10px	
+--ts-live-comet-width	pl	equal	2px	2px
+--ts-live-drop	pl	no-mock	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	
+--ts-live-frost	pl	no-mock	rgba(253, 250, 243, 0.51)	
+--ts-live-glow	pl	no-mock	rgba(242, 181, 68, 0.4)	
+--ts-live-glow-blur	pl	no-mock	24	
+--ts-live-ground	pl	no-mock	0	
+--ts-live-light-1	pl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(242, 181, 68, 0.95)	rgba(242, 181, 68, 0.8)
+--ts-live-light-2	pl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(125, 160, 220, 0.7)	rgba(233, 138, 90, 0.12)
+--ts-live-light-3	pl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(236, 160, 60, 0.8)	rgba(255, 231, 184, 0.6)
+--ts-live-seen	pl	no-mock	1.52	
+--ts-live-speak-glow-max	pl	equal	1.6	1.6
+--ts-live-speak-glow-min	pl	equal	0.7	0.7
+--ts-live-speak-width-max	pl	equal	2	2
+--ts-live-star	pl	no-mock	rgb(227, 161, 47)	
+--ts-live-volume	pl	no-mock	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,244,210,1), rgba(233,178,74,.95) 38%, rgba(150,100,24,.70))	
+--ts-locate-chip	pl	equal	rgba(255, 255, 255, 0.96)	rgba(255, 255, 255, 0.96)
+--ts-locate-chip-ink	pl	equal	rgb(18, 59, 50)	rgb(18, 59, 50)
+--ts-locate-cyan-rim	pl	equal	rgb(7, 106, 148)	rgb(7, 106, 148)
+--ts-locate-disc-edge	pl	equal	rgb(231, 236, 233)	rgb(231, 236, 233)
+--ts-locate-glass	pl	equal	rgba(255, 255, 255, 0.78)	rgba(255, 255, 255, 0.78)
+--ts-locate-glass-line	pl	equal	rgba(255, 255, 255, 0.95)	rgba(255, 255, 255, 0.95)
+--ts-locate-green-rim	pl	equal	rgb(40, 110, 28)	rgb(40, 110, 28)
+--ts-locate-halo	pl	equal	rgba(0, 0, 0, 0.8)	rgba(0, 0, 0, 0.8)
+--ts-locate-shadow	pl	equal	rgba(0, 0, 0, 0.28)	rgba(0, 0, 0, 0.28)
+--ts-locate-teal-rim	pl	equal	rgb(8, 108, 86)	rgb(8, 108, 86)
+--ts-map-glow	pl	equal	rgb(255, 181, 71)	rgb(255, 181, 71)
+--ts-map-ink	pl	equal	rgb(255, 251, 240)	rgb(255, 251, 240)
+--ts-mat-balloon	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-mat-balloon-2	pl	equal	rgb(237, 228, 211)	rgb(237, 228, 211)
+--ts-mat-balloon-lip	pl	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-mat-brass	pl	equal	rgb(241, 220, 156)	rgb(241, 220, 156)
+--ts-mat-brass-2	pl	equal	rgb(138, 100, 32)	rgb(138, 100, 32)
+--ts-mat-brass-gold	pl	equal	rgba(150, 112, 46, 0.55)	rgba(150, 112, 46, 0.55)
+--ts-mat-paper	pl	equal	rgb(255, 253, 243)	rgb(255, 253, 243)
+--ts-mat-paper-eye	pl	equal	rgb(168, 67, 26)	rgb(168, 67, 26)
+--ts-mat-paper-frame	pl	equal	rgb(255, 253, 243)	rgb(255, 253, 243)
+--ts-mat-paper-ink	pl	equal	rgb(27, 42, 107)	rgb(27, 42, 107)
+--ts-mat-paper-ink-2	pl	equal	rgb(46, 59, 120)	rgb(46, 59, 120)
+--ts-mat-paper-tape	pl	equal	rgba(246, 220, 140, 0.78)	rgba(246, 220, 140, 0.78)
+--ts-mat-wood	pl	equal	rgb(238, 211, 166)	rgb(238, 211, 166)
+--ts-mat-wood-2	pl	equal	rgb(221, 182, 128)	rgb(221, 182, 128)
+--ts-mat-wood-edge	pl	equal	rgb(90, 53, 25)	rgb(90, 53, 25)
+--ts-mat-wood-eye	pl	equal	rgb(110, 51, 13)	rgb(110, 51, 13)
+--ts-mat-wood-ink	pl	equal	rgb(59, 35, 15)	rgb(59, 35, 15)
+--ts-mat-wood-ink-2	pl	equal	rgb(78, 49, 24)	rgb(78, 49, 24)
+--ts-media-bar-lift	pl	equal	-16px	-16px
+--ts-media-full-bar-at	pl	equal	172px	172px
+--ts-media-plan-line	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-media-progress-track	pl	no-mock	rgba(255, 255, 255, 0.45)	
+--ts-media-stage	pl	equal	rgb(226, 218, 205)	rgb(226, 218, 205)
+--ts-media-stage-tallest	pl	equal	360	360
+--ts-minimap-dot-edge	pl	equal	rgba(0, 0, 0, 0.6)	rgba(0, 0, 0, 0.6)
+--ts-navbar-bump-half	pl	equal	50	50
+--ts-navbar-cradle-gap	pl	equal	4	4
+--ts-navbar-cta-ink	pl	equal	rgb(178, 124, 22)	rgb(178, 124, 22)
+--ts-navbar-disc-filled	pl	equal	32	32
+--ts-navbar-disc-icon-filled	pl	equal	18px	18px
+--ts-navbar-disc-icon-raised	pl	equal	20px	20px
+--ts-navbar-disc-raised	pl	equal	48	48
+--ts-navbar-disc-stroke	pl	equal	2	2
+--ts-navbar-edge-step	pl	equal	2px	2px
+--ts-navbar-face	pl	no-mock	40px	
+--ts-navbar-face-lift	pl	no-mock	-18px	
+--ts-navbar-float-gap	pl	equal	20	20
+--ts-navbar-gap	pl	equal	8px	8px
+--ts-navbar-glass	pl	retired AT-261 → --ts-glass-panel		rgba(251,250,247,.92)
+--ts-navbar-hair-width	pl	equal	1px	1px
+--ts-navbar-height	pl	equal	64	64
+--ts-navbar-height-compact	pl	equal	52	52
+--ts-navbar-hi-grow	pl	equal	8	8
+--ts-navbar-hi-over	pl	equal	0.333333343	0.333333343
+--ts-navbar-icon	pl	equal	22px	22px
+--ts-navbar-inset	pl	size AT-260 sizes not targets	10	16
+--ts-navbar-label	pl	size AT-260 sizes not targets (Q-V12-4)	11.5px	13px
+--ts-navbar-main-chosen	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-navbar-main-chosen-ink	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-navbar-pad	pl	equal	10px	10px
+--ts-navbar-pill-inset	pl	equal	3	3
+--ts-navbar-raised-radius	pl	equal	18	18
+--ts-navbar-room	pl	equal	26	26
+--ts-navbar-stroke	pl	equal	1.8	1.8
+--ts-navbar-stroke-bold	pl	equal	2.6	2.6
+--ts-navbar-wash	pl	equal	0.12	0.12
+--ts-navbar-wash-over	pl	equal	0.2	0.2
+--ts-nested-drop	pl	equal	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 6px 12px -8px rgba(20,17,13,.30)	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 6px 12px -8px rgba(20,17,13,.30)
+--ts-nested-volume	pl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-notice-button	pl	no-mock	36px	
+--ts-notice-button-pad	pl	no-mock	12px	
+--ts-notice-drop	pl	no-mock	0px 12px 24px -10px rgba(0,0,0,.6)	
+--ts-notice-light-glow	pl	no-mock	10px	
+--ts-notice-light-info-drop	pl	no-mock	0px 0px 10px 2px rgb(127,166,238)	
+--ts-notice-light-ok-drop	pl	no-mock	0px 0px 10px 2px rgb(95,203,126)	
+--ts-notice-light-warn-drop	pl	no-mock	0px 0px 10px 2px rgb(240,137,74)	
+--ts-notice-main-face	pl	no-mock	rgb(246, 241, 232)	
+--ts-notice-main-ink	pl	no-mock	rgb(31, 29, 26)	
+--ts-notice-volume	pl	no-mock	0px 0px 0px 1px rgba(0,0,0,.5), inset 0px 1.5px 0px 0px rgba(255,255,255,.55), inset 0px 0px 0px 1.25px rgba(255,255,255,.18)	
+--ts-on-accent	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-media-fill-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-on-scrim	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-scrim-2	pl	equal	rgb(241, 233, 218)	rgb(241, 233, 218)
+--ts-on-scrim-3	pl	equal	rgb(189, 182, 170)	rgb(189, 182, 170)
+--ts-on-scrim-ground	pl	equal	rgba(255, 255, 255, 0.06)	rgba(255, 255, 255, 0.06)
+--ts-ontap-balloon-w	pl	equal	232px	232px
+--ts-ontap-disc-rim	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-ontap-face	pl	equal	rgb(251, 248, 242)	rgb(251, 248, 242)
+--ts-ontap-halo	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-ontap-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-ontap-ink-2	pl	equal	rgb(61, 54, 45)	rgb(61, 54, 45)
+--ts-ontap-line	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-open-eyebrow-tracking	pl	equal	1.9px	1.9px
+--ts-outline	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-outline-on-media	pl	equal	rgba(255, 255, 255, 0.7)	rgba(255, 255, 255, 0.7)
+--ts-outline-width	pl	equal	0px	0px
+--ts-path-ink	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-period-edge	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-face	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-key-edge	pl	equal	rgba(20, 17, 13, 0.4)	rgba(20,17,13,.40)
+--ts-period-key-face	pl	equal	rgba(251, 250, 247, 0.92)	rgba(251,250,247,.92)
+--ts-period-key-height	pl	equal	36px	36px
+--ts-period-key-pad	pl	equal	12px	12px
+--ts-period-key-shift	pl	equal	-12px	-12px
+--ts-period-lit-face	pl	equal	rgb(248, 246, 242)	rgb(248, 246, 242)
+--ts-period-pad-x	pl	equal	0px	0px
+--ts-period-pad-y	pl	equal	0px	0px
+--ts-period-radius	pl	equal	0px	0px
+--ts-period-rule	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-rule-width	pl	equal	0px	0px
+--ts-picture-volume	pl	equal	inset 0px 2px 0px 0px rgba(255,255,255,.95), inset 0px 0px 0px 1px rgba(20,17,13,.38), inset 0px 0px 0px 2.5px rgba(255,255,255,.6), inset 0px -2px 0px 0px rgba(20,17,13,.30)	inset 0px 2px 0px 0px rgba(255,255,255,.95), inset 0px 0px 0px 1px rgba(20,17,13,.38), inset 0px 0px 0px 2.5px rgba(255,255,255,.6), inset 0px -2px 0px 0px rgba(20,17,13,.30)
+--ts-progress-time-knob	pl	equal	16px	16px
+--ts-progress-track	pl	equal	rgb(217, 210, 198)	rgb(217, 210, 198)
+--ts-raised-drop	pl	equal	0px 1px 2px 0px rgba(20,17,13,.16), 0px 3px 8px 0px rgba(20,17,13,.14)	0px 1px 2px 0px rgba(20,17,13,.16), 0px 3px 8px 0px rgba(20,17,13,.14)
+--ts-raised-volume	pl	equal	inset 0px 1px 0px 0px rgba(255,255,255,1)	inset 0px 1px 0px 0px rgba(255,255,255,1)
+--ts-readalong-sliver	pl	equal	6px	6px
+--ts-recorder-glow-band	pl	equal	0.09	0.09
+--ts-recorder-glow-loud	pl	equal	1	1
+--ts-recorder-glow-quiet	pl	equal	0.6	0.6
+--ts-recorder-glow-size	pl	equal	3.4	3.4
+--ts-rim-band	pl	equal	3px	3px
+--ts-rim-on-media	pl	equal	rgba(255, 255, 255, 0.24)	rgba(255, 255, 255, 0.24)
+--ts-rim-sweep-arc	pl	equal	62	62
+--ts-role-guide-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-guide-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-media-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-media-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-play-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-play-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-save-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-save-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-saved-ink	pl	equal	rgb(200, 16, 46)	rgb(200, 16, 46)
+--ts-role-saved-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-story-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-story-lip	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-scrim	pl	equal	rgba(0, 0, 0, 0.7)	rgba(0, 0, 0, 0.7)
+--ts-scrim-alpha	pl	equal	0.78	0.78
+--ts-scrim-hero	pl	equal	rgba(10, 8, 6, 0.94)	rgba(10, 8, 6, 0.94)
+--ts-scrim-start	pl	equal	40	40
+--ts-scrim-tint	pl	equal	rgb(10, 8, 6)	rgb(10, 8, 6)
+--ts-scroll-close-ink	pl	equal	rgba(255, 236, 200, 0.9)	rgba(255, 236, 200, 0.9)
+--ts-scroll-ink	pl	equal	rgb(62, 37, 12)	rgb(62, 37, 12)
+--ts-scroll-ink-edge	pl	equal	rgba(62, 37, 12, 0.55)	rgba(62, 37, 12, 0.55)
+--ts-scroll-kind-disc-edge	pl	equal	1.5px	1.5px
+--ts-scroll-knob-line	pl	equal	0.8px	0.8px
+--ts-scroll-knob-room	pl	equal	12px	12px
+--ts-scroll-paper-edge	pl	equal	rgb(154, 106, 46)	rgb(154, 106, 46)
+--ts-scroll-paper-rim	pl	equal	rgb(201, 154, 92)	rgb(201, 154, 92)
+--ts-scroll-roller-line	pl	equal	1px	1px
+--ts-scroll-shadow-bottom	pl	equal	rgba(90, 52, 20, 0.18)	rgba(90, 52, 20, 0.18)
+--ts-scroll-shadow-top	pl	equal	rgba(90, 52, 20, 0.22)	rgba(90, 52, 20, 0.22)
+--ts-scroll-wood-edge	pl	equal	rgb(74, 43, 16)	rgb(74, 43, 16)
+--ts-scroll-wood-handle	pl	equal	rgb(90, 52, 20)	rgb(90, 52, 20)
+--ts-scroll-wood-knob	pl	equal	rgb(138, 88, 40)	rgb(138, 88, 40)
+--ts-seg-check	pl	no-mock	12px	
+--ts-seg-check-gap	pl	no-mock	4px	
+--ts-seg-height	pl	no-mock	44px	
+--ts-seg-pad-x	pl	no-mock	4px	
+--ts-segment-height	pl	equal	4px	4px
+--ts-shadow-floating	pl	equal	0px 2px 8px 0px rgba(20, 17, 13, 0.2)	0px 2px 8px 0px rgba(20, 17, 13, 0.2)
+--ts-shadow-hard	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-shadow-overlay	pl	equal	0px 8px 32px 0px rgba(20, 17, 13, 0.4)	0px 8px 32px 0px rgba(20, 17, 13, 0.4)
+--ts-shadow-raised	pl	equal	0px 4px 16px 0px rgba(20, 17, 13, 0.32)	0px 4px 16px 0px rgba(20, 17, 13, 0.32)
+--ts-shadow-ring	pl	equal	0px 0px 0px 0px color-mix(in srgb,rgb(30, 58, 138) calc(30 * 1%),transparent)	0px 0px 0px 0px color-mix(in srgb,rgb(30, 58, 138) calc(30 * 1%),transparent)
+--ts-shadow-ring-on-scrim	pl	equal	0px 0px 0px 0px rgb(255, 255, 255)	0px 0px 0px 0px rgb(255, 255, 255)
+--ts-shadow-text	pl	equal	0px 1px 6px 0px rgba(0, 0, 0, 0.85)	0px 1px 6px 0px rgba(0, 0, 0, 0.85)
+--ts-sheet-open	pl	equal	rgb(248, 246, 242)	rgb(248, 246, 242)
+--ts-show-bar-breath-low	pl	equal	0.78	0.78
+--ts-show-bar-gap	pl	equal	10px	10px
+--ts-show-bar-inset	pl	equal	4px	4px
+--ts-show-bar-width	pl	equal	4px	4px
+--ts-size-button	pl	no-mock	16px	
+--ts-size-chip	pl	size AT-260 sizes not targets	14px	15px
+--ts-size-dropcap	pl	equal	48px	48px
+--ts-size-field	pl	no-mock	16px	
+--ts-solid-drop	pl	equal	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-solid-volume	pl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-state-ink-on-strong-above	pl	equal	0.42	0.42
+--ts-subrow-arc-fade	pl	equal	1	1
+--ts-subrow-arc-sweep	pl	equal	90	90
+--ts-subrow-close	pl	equal	26px	26px
+--ts-subrow-close-alpha	pl	equal	0.55	0.55
+--ts-subrow-close-icon	pl	equal	16px	16px
+--ts-subrow-close-lift	pl	equal	-21px	-21px
+--ts-subrow-cut-floor	pl	equal	0.15	0.15
+--ts-subrow-dot-chosen	pl	equal	30px	30px
+--ts-subrow-head-disc	pl	no-mock	40px	
+--ts-subrow-head-gap	pl	no-mock	18px	
+--ts-subrow-head-halo-pull	pl	equal	-8px	-8px
+--ts-subrow-head-halo-room	pl	equal	16px	16px
+--ts-subrow-inner-gap	pl	no-mock	19px	
+--ts-subrow-inner-up	pl	no-mock	32px	
+--ts-subrow-kind-disc-h	pl	equal	22px	22px
+--ts-subrow-kind-disc-w	pl	equal	24px	24px
+--ts-subrow-kind-gap	pl	equal	2px	2px
+--ts-subrow-kind-icon	pl	equal	20px	20px
+--ts-subrow-kind-label	pl	equal	13px	13px
+--ts-subrow-kind-pad-top	pl	equal	5px	5px
+--ts-subrow-kind-radius	pl	equal	16px	16px
+--ts-subrow-kind-side	pl	equal	6px	6px
+--ts-subrow-line	pl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-subrow-mist	pl	equal	32px	32px
+--ts-subrow-mist-peak	pl	equal	0.5	0.5
+--ts-subrow-row-edge	pl	equal	3px	3px
+--ts-subrow-row-radius	pl	equal	18px	18px
+--ts-subrow-stop-cell	pl	no-mock	60px	
+--ts-subrow-stop-half	pl	no-mock	30px	
+--ts-subrow-v12-close-in	pl	no-mock	9px	
+--ts-subrow-v12-close-top	pl	no-mock	-11px	
+--ts-subrow-v12-disc	pl	no-mock	38px	
+--ts-subrow-v12-gap	pl	no-mock	22px	
+--ts-subrow-v12-inset	pl	no-mock	12px	
+--ts-subrow-v12-kind-top	pl	no-mock	13px	
+--ts-subrow-v12-subs-in	pl	no-mock	3px	
+--ts-subrow-v12-well-foot	pl	no-mock	6px	
+--ts-subrow-v12-well-gap	pl	no-mock	7px	
+--ts-subrow-v12-well-pad	pl	no-mock	2px	
+--ts-surface	pl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-surface-2	pl	equal	rgb(244, 240, 232)	rgb(244, 240, 232)
+--ts-system-edge	pl	equal	4px	4px
+--ts-system-ink	pl	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-system-ink-2	pl	equal	rgb(217, 209, 195)	rgb(217, 209, 195)
+--ts-tape-stretch	pl	equal	1.4	1.4
+--ts-text-halo	pl	equal	rgba(0, 0, 0, 0.85)	rgba(0, 0, 0, 0.85)
+--ts-text-halo-blur	pl	equal	8px	8px
+--ts-text-halo-close-width	pl	equal	0.5px	0.5px
+--ts-text-halo-drop	pl	equal	1px	1px
+--ts-textpanel-chevron-in	pl	no-mock	14px	
+--ts-textpanel-chevron-top	pl	no-mock	16px	
+--ts-tilt-tape	pl	equal	-28deg	-28deg
+--ts-tint-focus-halo	pl	equal	0	0
+--ts-topbar-glow-drop	pl	retired AT-261 dead kind (mock head discs carry no glow)		0px 0px 16px 3px rgba(242,181,68,.40)
+--ts-topbar-line	pl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-topbar-line-width	pl	equal	2px	2px
+--ts-track-drop	pl	no-mock	0px 1px 0px 0px rgba(255,255,255,.75)	
+--ts-track-face	pl	no-mock	rgba(20, 17, 13, 0.055)	
+--ts-track-floor	pl	no-mock	rgba(20, 17, 13, 0.46)	
+--ts-track-floor-drop	pl	no-mock	0px 1px 0px 0px rgba(255,255,255,.9)	
+--ts-track-floor-height	pl	no-mock	10px	
+--ts-track-floor-volume	pl	no-mock	inset 0px 2px 2px 0px rgba(20,17,13,.35)	
+--ts-track-volume	pl	no-mock	inset 0px 1.5px 2px 0px rgba(20,17,13,.16), inset 0px 0px 0px 0.75px rgba(20,17,13,.10), inset 0px -1px 0px 0px rgba(255,255,255,.95)	
+--ts-veil-glass	pl	equal	rgba(251, 248, 242, 0.72)	rgba(251, 248, 242, 0.72)
+--ts-wall-label-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-wall-route-ink	pl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-wave-bar-share	pl	equal	0.42	0.42
+--ts-well-drop	pl	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	0px 1.5px 0px 0px rgba(255,255,255,.85)	0px 4px 16px 0px rgba(20,17,13,.32)
+--ts-well-face	pl	no-mock	rgba(20, 17, 13, 0.085)	
+--ts-well-volume	pl	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	inset 0px 6px 9px -2px rgba(20,17,13,.26), inset 0px 1.5px 0px 0px rgba(20,17,13,.20), inset 0px 0px 0px 0.75px rgba(20,17,13,.14), inset 0px -2px 0px 0px rgba(255,255,255,.95)	inset 0px 1px 0px 0px rgba(255,255,255,1)
+--ts-wobble	pl	equal	0	0
+--ts-world-drop	pl	retired AT-261 dead kind		0px 0px 0px 0.75px rgba(20,17,13,.16), 0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14), 0px 0px 10px 2px rgba(255,255,255,.75)
+--ts-world-edge	pl	equal	rgba(255, 255, 255, 0.95)	rgba(255, 255, 255, 0.95)
+--ts-world-volume	pl	retired AT-261 dead kind		inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-accent	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-accent-2	pd	equal	rgb(180, 120, 40)	rgb(180, 120, 40)
+--ts-accent-ring	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-accent-shine	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-accent-text	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-action-button	pd	equal	rgba(28, 26, 23, 0.94)	rgba(28, 26, 23, 0.94)
+--ts-app-glass	pd	retired AT-261 → --ts-glass-bar		rgba(26, 27, 30, 0.88)
+--ts-app-glass-blur	pd	equal	0	0
+--ts-app-glass-edge	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-avatar-badge-face-voice	pd	equal	0.06	0.06
+--ts-avatar-badge-out-ink	pd	equal	0.45	0.45
+--ts-avatar-badge-think-arc	pd	equal	0.22	0.22
+--ts-avatar-icon-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-avatar-paused-face	pd	equal	0.6	0.6
+--ts-avatar-track-alpha	pd	equal	0.14	0.14
+--ts-avatar-voice-halo	pd	equal	7px	7px
+--ts-backdrop-far-scale	pd	equal	1.08	1.08
+--ts-balloon-band-stroke	pd	equal	1.6px	1.6px
+--ts-balloon-bead	pd	equal	48px	48px
+--ts-balloon-caption	pd	equal	260px	260px
+--ts-balloon-halo	pd	equal	2px	2px
+--ts-balloon-panel	pd	equal	60%	60%
+--ts-balloon-string	pd	equal	2px	2px
+--ts-balloon-tag-drop	pd	no-mock	6	
+--ts-balloon-tag-gap	pd	no-mock	10	
+--ts-balloon-tag-tilt	pd	no-mock	-6	
+--ts-balloon-tail-deep	pd	equal	0.28	0.28
+--ts-balloon-tail-stroke	pd	equal	1.4px	1.4px
+--ts-balloon-tape-along	pd	equal	16px	16px
+--ts-balloon-tape-h	pd	equal	17px	17px
+--ts-balloon-tape-min-w	pd	equal	34px	34px
+--ts-balloon-tape-pad	pd	equal	14px	14px
+--ts-balloon-tape-tail	pd	equal	6px	6px
+--ts-balloon-tape-tilt-share	pd	equal	0.35	0.35
+--ts-balloon-tape-wave	pd	equal	1.6	1.6
+--ts-bar	pd	equal	rgb(28, 26, 23)	rgb(28, 26, 23)
+--ts-bar-height	pd	equal	44px	44px
+--ts-button-glass	pd	=d V10A disc face .92 (AT-244; TK .785/.805 pre-V10A)	rgba(30, 31, 35, 0.92)	rgba(30, 31, 35, 0.805)
+--ts-button-glass-edge	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-button-height-l	pd	equal	56px	56px
+--ts-button-height-s	pd	equal	40px	40px
+--ts-button-pad	pd	size AT-260 sizes not targets	22px	20px
+--ts-chevron-breath	pd	equal	1.6	1.6
+--ts-chevron-face	pd	retired AT-261 → --ts-glass-bar		rgba(26, 27, 30, 0.88)
+--ts-chevron-light-alpha	pd	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	0.07	0.75
+--ts-chevron-light-edge	pd	no-mock	rgba(255, 255, 255, 0.38)	
+--ts-chevron-light-face	pd	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	rgb(255, 255, 255)	rgba(26, 27, 30, 0.746)
+--ts-chevron-secondary-alpha	pd	equal	0.4	0.4
+--ts-chevron-stroke-bold	pd	equal	2.6	2.6
+--ts-chevron-tab-alpha	pd	equal	1	1
+--ts-chip-disc	pd	no-mock	28px	
+--ts-chip-disc-face	pd	no-mock	rgba(127, 127, 127, 0.14)	
+--ts-chip-disc-inset	pd	no-mock	6px	
+--ts-chip-disc-pad	pd	no-mock	6px	
+--ts-chip-height	pd	size AT-260 sizes not targets	36px	32px
+--ts-chip-pad-x	pd	no-mock	14px	
+--ts-chip-radius	pd	size AT-260 sizes not targets	18px	16px
+--ts-chosen-face	pd	equal	rgb(72, 72, 78)	rgb(72, 72, 78)
+--ts-chosen-volume	pd	equal	inset 0px 1px 0px 0px rgba(255,255,255,.5), inset 0px 0px 0px 1px rgba(255,255,255,.2), 0px 2px 6px 0px rgba(0,0,0,.5)	inset 0px 1px 0px 0px rgba(255,255,255,.5), inset 0px 0px 0px 1px rgba(255,255,255,.2), 0px 2px 6px 0px rgba(0,0,0,.5)
+--ts-chrome-band	pd	retired AT-261 → --ts-glass-panel		rgba(26, 27, 30, 0.99)
+--ts-chrome-disc	pd	equal	36px	36px
+--ts-chrome-glass	pd	retired AT-261 → --ts-button-glass		rgba(26, 27, 30, 0.746)
+--ts-chrome-glass-hero	pd	equal	rgba(10, 8, 6, 0.92)	rgba(10, 8, 6, 0.92)
+--ts-chrome-line-hero	pd	equal	rgba(255, 255, 255, 0.32)	rgba(255, 255, 255, 0.32)
+--ts-comet-glow-alpha	pd	equal	0.3	0.3
+--ts-comet-glow-width	pd	equal	3px	3px
+--ts-commands-all-face	pd	retired AT-261 → --ts-clear		rgba(0, 0, 0, 0)
+--ts-commands-item-face	pd	retired AT-261 → --ts-well-face		rgba(0, 0, 0, 0)
+--ts-commands-slot-cta	pd	no-mock	54px	
+--ts-compare-line	pd	equal	2px	2px
+--ts-contact-shadow	pd	equal	0.28	0.28
+--ts-control-drop	pd	equal	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)
+--ts-control-edge	pd	equal	rgb(154, 145, 129)	rgb(154, 145, 129)
+--ts-control-inset	pd	no-mock	3px	
+--ts-control-volume	pd	equal	inset 0px 2px 0px 0px rgba(255,255,255,.85), inset 0px 0px 0px 1.5px rgba(255,255,255,.24)	inset 0px 2px 0px 0px rgba(255,255,255,.85), inset 0px 0px 0px 1.5px rgba(255,255,255,.24)
+--ts-cta-drop	pd	no-mock	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)	
+--ts-cta-halo	pd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-cta-lift	pd	equal	-6%	-6%
+--ts-cta-line	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-cta-scale	pd	equal	1.06	1.06
+--ts-cta-scale-disc	pd	equal	1.08	1.08
+--ts-cta-star	pd	no-mock	rgb(242, 181, 68)	
+--ts-cta-volume	pd	no-mock	inset 0px 0px 0px 1.5px linear-gradient(rgba(255,241,200,1), rgba(242,181,68,1) 45%, rgba(184,128,44,1))	
+--ts-demo-arc-line	pd	equal	3	3
+--ts-demo-edge	pd	equal	1.3	1.3
+--ts-demo-hand-edge-share	pd	equal	1.3	1.3
+--ts-demo-hand-lift	pd	equal	12px	12px
+--ts-demo-hand-opacity	pd	equal	0.72	0.72
+--ts-demo-hand-pill-bob	pd	equal	4px	4px
+--ts-demo-hand-pill-h	pd	equal	26px	26px
+--ts-demo-hand-pill-high	pd	equal	0.2	0.2
+--ts-demo-hand-pill-line	pd	equal	2.2px	2.2px
+--ts-demo-hand-pill-low	pd	equal	0.74	0.74
+--ts-demo-hand-pill-w	pd	equal	46px	46px
+--ts-demo-hand-press-scale	pd	equal	0.86	0.86
+--ts-demo-hand-ring	pd	equal	40px	40px
+--ts-demo-hand-ring-opacity	pd	equal	0.55	0.55
+--ts-demo-hand-ripple	pd	equal	44px	44px
+--ts-demo-hand-ripple-edge-share	pd	equal	0.6	0.6
+--ts-demo-hand-ripple-from	pd	equal	0.35	0.35
+--ts-demo-hand-ripple-line	pd	equal	2px	2px
+--ts-demo-hand-scroll-base-ms	pd	equal	450	450
+--ts-demo-hand-scroll-max-ms	pd	equal	1200	1200
+--ts-demo-hand-scroll-min-ms	pd	equal	500	500
+--ts-demo-hand-scroll-ms-per-pt	pd	equal	0.75	0.75
+--ts-demo-hand-trail-share	pd	equal	0.8	0.8
+--ts-demo-hand-trail-width	pd	equal	6px	6px
+--ts-demo-hand-veil-share	pd	equal	0.5	0.5
+--ts-demo-ripple-edge	pd	equal	0.6	0.6
+--ts-duration-avatar-think-turn	pd	equal	1.4s	1.4s
+--ts-duration-blink	pd	equal	1.2s	1.2s
+--ts-duration-demo-hand-between	pd	equal	0.25s	0.25s
+--ts-duration-demo-hand-drag	pd	equal	3s	3s
+--ts-duration-demo-hand-glide	pd	equal	0.62s	0.62s
+--ts-duration-demo-hand-lift	pd	equal	0.26s	0.26s
+--ts-duration-demo-hand-off	pd	equal	0.2s	0.2s
+--ts-duration-demo-hand-pill-bob	pd	equal	0.5s	0.5s
+--ts-duration-demo-hand-press	pd	equal	0.12s	0.12s
+--ts-duration-demo-hand-ripple	pd	equal	0.36s	0.36s
+--ts-duration-demo-hand-trail	pd	equal	0.09s	0.09s
+--ts-duration-demo-hand-up	pd	equal	0.14s	0.14s
+--ts-duration-demo-hand-wait	pd	equal	0.06s	0.06s
+--ts-duration-live-lights	pd	equal	24s	24s
+--ts-duration-live-rest	pd	equal	9s	9s
+--ts-duration-live-think	pd	equal	2.4s	2.4s
+--ts-duration-navbar-slide	pd	equal	0.5s	0.5s
+--ts-duration-show-bar-breath	pd	equal	1.8s	1.8s
+--ts-duration-show-bar-breath-after	pd	equal	0.5s	0.5s
+--ts-duration-show-bar-fade	pd	equal	0.36s	0.36s
+--ts-ease-wobble	pd	equal	ease-out-circ	ease-out-circ
+--ts-edge-chevron	pd	equal	26px	26px
+--ts-edge-chevron-inset	pd	equal	6px	6px
+--ts-edge-chevron-room-gap	pd	equal	12px	12px
+--ts-edge-glow-along	pd	equal	180px	180px
+--ts-edge-glow-depth	pd	equal	26px	26px
+--ts-edge-mid-depth	pd	equal	8px	8px
+--ts-edge-plate-rim	pd	equal	1.5px	1.5px
+--ts-edge-plate-share	pd	equal	0.7	0.7
+--ts-edge-small-gap	pd	equal	8px	8px
+--ts-edge-small-h	pd	equal	64px	64px
+--ts-edge-small-pad	pd	equal	6px	6px
+--ts-edge-small-photo	pd	equal	52px	52px
+--ts-edge-small-w	pd	equal	210px	210px
+--ts-elevation-1	pd	equal	rgba(0, 0, 0, 0.45)	rgba(0, 0, 0, 0.45)
+--ts-elevation-2	pd	equal	rgba(0, 0, 0, 0.55)	rgba(0, 0, 0, 0.55)
+--ts-elevation-3	pd	equal	rgba(0, 0, 0, 0.6)	rgba(0, 0, 0, 0.6)
+--ts-family-about-glass	pd	equal	rgba(14, 47, 48, 0.7)	rgba(14, 47, 48, 0.7)
+--ts-family-about-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-animate-glass	pd	equal	rgba(43, 29, 39, 0.7)	rgba(43, 29, 39, 0.7)
+--ts-family-animate-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-ar-glass	pd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-ar-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-community-glass	pd	equal	rgba(53, 28, 29, 0.7)	rgba(53, 28, 29, 0.7)
+--ts-family-community-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-guides-glass	pd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-guides-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-media-glass	pd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-media-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-meta-glass	pd	equal	rgba(40, 38, 33, 0.7)	rgba(40, 38, 33, 0.7)
+--ts-family-meta-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-navigation-glass	pd	equal	rgba(38, 41, 21, 0.7)	rgba(38, 41, 21, 0.7)
+--ts-family-navigation-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-play-glass	pd	equal	rgba(53, 28, 29, 0.7)	rgba(53, 28, 29, 0.7)
+--ts-family-play-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-stories-glass	pd	equal	rgba(46, 31, 12, 0.7)	rgba(46, 31, 12, 0.7)
+--ts-family-stories-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-visit-glass	pd	equal	rgba(24, 39, 25, 0.7)	rgba(24, 39, 25, 0.7)
+--ts-family-visit-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-field-open-halo	pd	equal	4px	4px
+--ts-field-raised	pd	equal	rgb(50, 47, 42)	rgb(50, 47, 42)
+--ts-font-body-halo	pd	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"
+--ts-font-display-halo	pd	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset"")"
+--ts-fullballoon-foot	pd	equal	8px	8px
+--ts-fullballoon-h	pd	equal	54px	54px
+--ts-fullballoon-icon	pd	equal	24px	24px
+--ts-fullballoon-w	pd	equal	44px	44px
+--ts-glass-bar	pd	=s seen alpha of the V10A bar .88/.90 (TK .535 is the pre-V10A value; AT-244)	rgba(26, 27, 30, 0.975)	rgba(26, 27, 30, 0.88)
+--ts-glass-cloud-size	pd	equal	256px	256px
+--ts-glass-drift-k	pd	equal	72	72
+--ts-glass-drop	pd	equal	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)
+--ts-glass-edge	pd	equal	rgba(255, 255, 255, 0.14)	rgba(255, 255, 255, 0.14)
+--ts-glass-ground	pd	equal	rgba(16, 15, 13, 0.8)	rgba(16, 15, 13, 0.8)
+--ts-glass-hi	pd	equal	rgba(255, 255, 255, 0.18)	rgba(255, 255, 255, 0.18)
+--ts-glass-media	pd	equal	rgba(26, 27, 30, 0.48)	rgba(26, 27, 30, 0.48)
+--ts-glass-narrow	pd	retired AT-261 → --ts-glass-panel		rgba(26, 27, 30, 0.92)
+--ts-glass-nested	pd	=s seen alpha of the mock .94 (seen_alpha_v11.py, AT-244)	rgba(12, 11, 10, 0.965)	rgba(12,11,10,.94)
+--ts-glass-opacity	pd	equal	0.92	0.92
+--ts-glass-over	pd	retired AT-261 → --ts-button-glass		rgba(30,31,35,.92)
+--ts-glass-over-edge	pd	equal	rgba(255, 255, 255, 0.16)	rgba(255, 255, 255, 0.16)
+--ts-glass-over-ink	pd	equal	rgb(252, 250, 245)	rgb(252, 250, 245)
+--ts-glass-over-on	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-glass-over-shadow	pd	equal	rgba(0, 0, 0, 0.45)	rgba(0, 0, 0, 0.45)
+--ts-glass-panel	pd	=s seen alpha of the mock .92/.94 (seen_alpha_v11.py, AT-244/252)	rgba(26, 27, 30, 0.985)	rgba(26,27,30,.94)
+--ts-glass-plate	pd	retired AT-261 → --ts-glass-panel		rgba(26, 27, 30, 0.92)
+--ts-glass-read	pd	retired AT-261 → --ts-glass-panel		rgba(26, 27, 30, 0.746)
+--ts-glass-shadow	pd	equal	rgba(0, 0, 0, 0.35)	rgba(0, 0, 0, 0.35)
+--ts-glass-sheet	pd	equal	rgba(26, 27, 30, 0.9)	rgba(26, 27, 30, 0.9)
+--ts-glass-stack	pd	equal	rgb(26, 27, 30)	rgb(26, 27, 30)
+--ts-glass-stage	pd	equal	rgba(26, 27, 30, 0.3)	rgba(26, 27, 30, 0.3)
+--ts-glass-tab	pd	retired AT-261 → --ts-button-glass		rgba(26, 27, 30, 0.746)
+--ts-glass-tint	pd	equal	rgb(26, 27, 30)	rgb(26, 27, 30)
+--ts-glass-volume	pd	equal	inset 0px 2px 0px 0px rgba(255,255,255,.85), inset 0px 0px 0px 1.5px rgba(255,255,255,.24)	inset 0px 2px 0px 0px rgba(255,255,255,.85), inset 0px 0px 0px 1.5px rgba(255,255,255,.24)
+--ts-glint	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-glint-buttons	pd	equal	0	0
+--ts-glint-halo	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-glint-halo-size	pd	equal	0	0
+--ts-glint-line	pd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.3	0
+--ts-glint-line-inset	pd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.06	0
+--ts-glint-line-width	pd	no-mock	4	
+--ts-glint-line-y	pd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	2.5	0
+--ts-glint-low-top	pd	equal	0	0
+--ts-glint-points	pd	equal	0	0
+--ts-glint-star	pd	equal	12	12
+--ts-glint-streak	pd	equal	3	3
+--ts-glint-stroke	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-glow-burst	pd	equal	0.55	0.55
+--ts-glow-drop-1	pd	equal	0	0
+--ts-glow-drop-1-a	pd	equal	0	0
+--ts-glow-drop-2	pd	equal	0	0
+--ts-glow-drop-2-a	pd	equal	0	0
+--ts-glow-edge-mid	pd	equal	0.12	0.12
+--ts-glow-edge-peak	pd	equal	0.4	0.4
+--ts-glow-halo-a	pd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.22
+--ts-glow-halo-blur	pd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	14	10
+--ts-glow-halo-spread	pd	equal	0	0
+--ts-glow-rim	pd	equal	0	0
+--ts-glow-rim-a	pd	equal	0	0
+--ts-glow-ring-a	pd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.78
+--ts-glow-ring-w	pd	equal	1.5px	1.5px
+--ts-gold-ink	pd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-halo-rim	pd	equal	1.5px	1.5px
+--ts-halo-spark-edge-alpha	pd	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	0	0.55
+--ts-halo-spark-edge-width	pd	equal	4.6px	4.6px
+--ts-halo-spark-width	pd	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	2.6px	3px
+--ts-halo-thin-share	pd	equal	0.5	0.5
+--ts-hand-bold	pd	equal	3.4px	3.4px
+--ts-hand-cta	pd	equal	3.4px	3.4px
+--ts-hand-dash-off	pd	equal	4px	4px
+--ts-hand-dash-on	pd	equal	5px	5px
+--ts-hand-nested	pd	no-mock	1.4px	
+--ts-hand-normal	pd	equal	2.1px	2.1px
+--ts-hand-tail-half-share	pd	equal	0.8	0.8
+--ts-hand-tall-pill	pd	equal	72px	72px
+--ts-handle-height	pd	equal	20px	20px
+--ts-head-bar-inset-x	pd	no-mock	8px	
+--ts-head-bar-inset-y	pd	no-mock	6px	
+--ts-head-bar-radius	pd	no-mock	30px	
+--ts-hero-glow	pd	equal	rgba(10, 8, 6, 0.72)	rgba(10, 8, 6, 0.72)
+--ts-icon-button-l	pd	equal	52px	52px
+--ts-icon-button-m	pd	equal	44px	44px
+--ts-icon-button-main	pd	equal	44px	44px
+--ts-illustration-line-share	pd	equal	0.06	0.06
+--ts-illustration-ring-1-line	pd	equal	4px	4px
+--ts-illustration-ring-line	pd	equal	2px	2px
+--ts-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-ink-2	pd	equal	rgb(217, 209, 195)	rgb(217, 209, 195)
+--ts-ink-3	pd	equal	rgb(194, 185, 168)	rgb(194, 185, 168)
+--ts-label-shadow	pd	equal	rgba(20, 17, 13, 0.28)	rgba(20, 17, 13, 0.28)
+--ts-line	pd	equal	rgb(154, 145, 129)	rgb(154, 145, 129)
+--ts-line-width	pd	equal	1px	1px
+--ts-link-line	pd	no-mock	rgba(242, 181, 68, 0.6)	
+--ts-lip-l	pd	equal	0px	0px
+--ts-lip-m	pd	equal	0px	0px
+--ts-lip-s	pd	equal	0px	0px
+--ts-live-comet-reach	pd	no-mock	10px	
+--ts-live-comet-width	pd	=d Q8: the V11 mock --crw 1.5px in Premium dark	1.5px	2px
+--ts-live-drop	pd	no-mock	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)	
+--ts-live-frost	pd	no-mock	rgba(12, 11, 10, 0.875)	
+--ts-live-glow	pd	no-mock	rgba(242, 181, 68, 0.3)	
+--ts-live-glow-blur	pd	no-mock	24	
+--ts-live-ground	pd	no-mock	0	
+--ts-live-light-1	pd	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgb(242, 181, 68)	rgba(11, 10, 9, 0.7)
+--ts-live-light-2	pd	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgb(214, 150, 60)	rgba(242, 181, 68, 0.42)
+--ts-live-light-3	pd	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(140, 90, 30, 0.9)	rgba(184, 128, 44, 0.22)
+--ts-live-seen	pd	no-mock	1.86	
+--ts-live-speak-glow-max	pd	equal	1.6	1.6
+--ts-live-speak-glow-min	pd	equal	0.7	0.7
+--ts-live-speak-width-max	pd	equal	2	2
+--ts-live-star	pd	no-mock	rgb(255, 231, 174)	
+--ts-live-volume	pd	no-mock	inset 0px 2px 0px 0px rgba(255,231,174,.85), inset 0px 0px 0px 1.5px rgba(242,181,68,.30)	
+--ts-locate-chip	pd	equal	rgba(255, 255, 255, 0.96)	rgba(255, 255, 255, 0.96)
+--ts-locate-chip-ink	pd	equal	rgb(18, 59, 50)	rgb(18, 59, 50)
+--ts-locate-cyan-rim	pd	equal	rgb(139, 228, 255)	rgb(139, 228, 255)
+--ts-locate-disc-edge	pd	equal	rgb(231, 236, 233)	rgb(231, 236, 233)
+--ts-locate-glass	pd	equal	rgba(255, 255, 255, 0.78)	rgba(255, 255, 255, 0.78)
+--ts-locate-glass-line	pd	equal	rgba(255, 255, 255, 0.95)	rgba(255, 255, 255, 0.95)
+--ts-locate-green-rim	pd	equal	rgb(184, 239, 122)	rgb(184, 239, 122)
+--ts-locate-halo	pd	equal	rgba(0, 0, 0, 0.8)	rgba(0, 0, 0, 0.8)
+--ts-locate-shadow	pd	equal	rgba(0, 0, 0, 0.5)	rgba(0, 0, 0, 0.5)
+--ts-locate-teal-rim	pd	equal	rgb(127, 227, 196)	rgb(127, 227, 196)
+--ts-map-glow	pd	equal	rgb(255, 181, 71)	rgb(255, 181, 71)
+--ts-map-ink	pd	equal	rgb(255, 251, 240)	rgb(255, 251, 240)
+--ts-mat-balloon	pd	equal	rgb(46, 42, 36)	rgb(46, 42, 36)
+--ts-mat-balloon-2	pd	equal	rgb(21, 19, 15)	rgb(21, 19, 15)
+--ts-mat-balloon-lip	pd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-mat-brass	pd	equal	rgb(231, 207, 138)	rgb(231, 207, 138)
+--ts-mat-brass-2	pd	equal	rgb(160, 122, 44)	rgb(160, 122, 44)
+--ts-mat-brass-gold	pd	equal	rgba(226, 194, 122, 0.45)	rgba(226, 194, 122, 0.45)
+--ts-mat-paper	pd	equal	rgb(38, 51, 45)	rgb(38, 51, 45)
+--ts-mat-paper-eye	pd	equal	rgb(246, 197, 82)	rgb(246, 197, 82)
+--ts-mat-paper-frame	pd	equal	rgb(107, 74, 42)	rgb(107, 74, 42)
+--ts-mat-paper-ink	pd	equal	rgb(246, 242, 230)	rgb(246, 242, 230)
+--ts-mat-paper-ink-2	pd	equal	rgb(227, 224, 211)	rgb(227, 224, 211)
+--ts-mat-paper-tape	pd	equal	rgba(246, 220, 140, 0.7)	rgba(246, 220, 140, 0.7)
+--ts-mat-wood	pd	equal	rgb(106, 63, 31)	rgb(106, 63, 31)
+--ts-mat-wood-2	pd	equal	rgb(83, 48, 26)	rgb(83, 48, 26)
+--ts-mat-wood-edge	pd	equal	rgb(42, 23, 10)	rgb(42, 23, 10)
+--ts-mat-wood-eye	pd	equal	rgb(246, 197, 82)	rgb(246, 197, 82)
+--ts-mat-wood-ink	pd	equal	rgb(255, 240, 214)	rgb(255, 240, 214)
+--ts-mat-wood-ink-2	pd	equal	rgb(241, 223, 195)	rgb(241, 223, 195)
+--ts-media-bar-lift	pd	equal	-16px	-16px
+--ts-media-full-bar-at	pd	equal	172px	172px
+--ts-media-plan-line	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-media-progress-track	pd	no-mock	rgba(255, 255, 255, 0.45)	
+--ts-media-stage	pd	equal	rgb(206, 198, 185)	rgb(206, 198, 185)
+--ts-media-stage-tallest	pd	equal	360	360
+--ts-minimap-dot-edge	pd	equal	rgba(0, 0, 0, 0.6)	rgba(0, 0, 0, 0.6)
+--ts-navbar-bump-half	pd	equal	50	50
+--ts-navbar-cradle-gap	pd	equal	4	4
+--ts-navbar-cta-ink	pd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-navbar-disc-filled	pd	equal	32	32
+--ts-navbar-disc-icon-filled	pd	equal	18px	18px
+--ts-navbar-disc-icon-raised	pd	equal	20px	20px
+--ts-navbar-disc-raised	pd	equal	48	48
+--ts-navbar-disc-stroke	pd	equal	2	2
+--ts-navbar-edge-step	pd	equal	2px	2px
+--ts-navbar-face	pd	no-mock	40px	
+--ts-navbar-face-lift	pd	no-mock	-18px	
+--ts-navbar-float-gap	pd	equal	20	20
+--ts-navbar-gap	pd	equal	8px	8px
+--ts-navbar-glass	pd	retired AT-261 → --ts-glass-panel		rgba(26,27,30,.94)
+--ts-navbar-hair-width	pd	equal	1px	1px
+--ts-navbar-height	pd	equal	64	64
+--ts-navbar-height-compact	pd	equal	52	52
+--ts-navbar-hi-grow	pd	equal	8	8
+--ts-navbar-hi-over	pd	equal	0.333333343	0.333333343
+--ts-navbar-icon	pd	equal	22px	22px
+--ts-navbar-inset	pd	size AT-260 sizes not targets	10	16
+--ts-navbar-label	pd	size AT-260 sizes not targets (Q-V12-4)	11.5px	13px
+--ts-navbar-main-chosen	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-navbar-main-chosen-ink	pd	equal	rgb(26, 18, 6)	rgb(26, 18, 6)
+--ts-navbar-pad	pd	equal	10px	10px
+--ts-navbar-pill-inset	pd	equal	3	3
+--ts-navbar-raised-radius	pd	equal	18	18
+--ts-navbar-room	pd	equal	26	26
+--ts-navbar-stroke	pd	equal	1.8	1.8
+--ts-navbar-stroke-bold	pd	equal	2.6	2.6
+--ts-navbar-wash	pd	equal	0.12	0.12
+--ts-navbar-wash-over	pd	equal	0.2	0.2
+--ts-nested-drop	pd	equal	0px 0px 0px 1px rgba(0,0,0,.5), 0px 10px 20px -10px rgba(0,0,0,.6)	0px 0px 0px 1px rgba(0,0,0,.5), 0px 10px 20px -10px rgba(0,0,0,.6)
+--ts-nested-volume	pd	equal	inset 0px 2px 0px 0px rgba(255,255,255,.7), inset 0px 0px 0px 1.5px rgba(255,255,255,.2)	inset 0px 2px 0px 0px rgba(255,255,255,.7), inset 0px 0px 0px 1.5px rgba(255,255,255,.2)
+--ts-notice-button	pd	no-mock	36px	
+--ts-notice-button-pad	pd	no-mock	12px	
+--ts-notice-drop	pd	no-mock	0px 12px 24px -10px rgba(0,0,0,.7)	
+--ts-notice-light-glow	pd	no-mock	10px	
+--ts-notice-light-info-drop	pd	no-mock	0px 0px 10px 2px rgb(127,166,238)	
+--ts-notice-light-ok-drop	pd	no-mock	0px 0px 10px 2px rgb(95,203,126)	
+--ts-notice-light-warn-drop	pd	no-mock	0px 0px 10px 2px rgb(240,137,74)	
+--ts-notice-main-face	pd	no-mock	rgb(31, 29, 26)	
+--ts-notice-main-ink	pd	no-mock	rgb(246, 241, 232)	
+--ts-notice-volume	pd	no-mock	0px 0px 0px 0.75px rgba(20,17,13,.30), inset 0px 2px 0px 0px rgba(255,255,255,1), inset 0px -2px 0px 0px rgba(20,17,13,.18)	
+--ts-on-accent	pd	equal	rgb(26, 18, 6)	rgb(26, 18, 6)
+--ts-on-media-fill-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-on-scrim	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-scrim-2	pd	equal	rgb(241, 233, 218)	rgb(241, 233, 218)
+--ts-on-scrim-3	pd	equal	rgb(189, 182, 170)	rgb(189, 182, 170)
+--ts-on-scrim-ground	pd	equal	rgba(255, 255, 255, 0.06)	rgba(255, 255, 255, 0.06)
+--ts-ontap-balloon-w	pd	equal	232px	232px
+--ts-ontap-disc-rim	pd	equal	rgba(255, 255, 255, 0.3)	rgba(255, 255, 255, 0.3)
+--ts-ontap-face	pd	equal	rgb(21, 19, 15)	rgb(21, 19, 15)
+--ts-ontap-halo	pd	equal	rgba(20, 17, 13, 0.8)	rgba(20, 17, 13, 0.8)
+--ts-ontap-ink	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-ontap-ink-2	pd	equal	rgb(221, 213, 199)	rgb(221, 213, 199)
+--ts-ontap-line	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-open-eyebrow-tracking	pd	equal	1.9px	1.9px
+--ts-outline	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-outline-on-media	pd	equal	rgba(255, 255, 255, 0.7)	rgba(255, 255, 255, 0.7)
+--ts-outline-width	pd	equal	0px	0px
+--ts-path-ink	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-period-edge	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-face	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-key-edge	pd	equal	rgba(255, 255, 255, 0.24)	rgba(255,255,255,.24)
+--ts-period-key-face	pd	equal	rgba(30, 31, 35, 0.92)	rgba(30,31,35,.92)
+--ts-period-key-height	pd	equal	36px	36px
+--ts-period-key-pad	pd	equal	12px	12px
+--ts-period-key-shift	pd	equal	-12px	-12px
+--ts-period-lit-face	pd	equal	rgb(28, 26, 23)	rgb(28, 26, 23)
+--ts-period-pad-x	pd	equal	0px	0px
+--ts-period-pad-y	pd	equal	0px	0px
+--ts-period-radius	pd	equal	0px	0px
+--ts-period-rule	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-rule-width	pd	equal	0px	0px
+--ts-picture-volume	pd	equal	inset 0px 1.5px 0px 0px rgba(255,255,255,.8), inset 0px 0px 0px 1px rgba(0,0,0,.55), inset 0px 0px 0px 2px rgba(255,255,255,.3), inset 0px -2px 0px 0px rgba(0,0,0,.5)	inset 0px 1.5px 0px 0px rgba(255,255,255,.8), inset 0px 0px 0px 1px rgba(0,0,0,.55), inset 0px 0px 0px 2px rgba(255,255,255,.3), inset 0px -2px 0px 0px rgba(0,0,0,.5)
+--ts-progress-time-knob	pd	equal	16px	16px
+--ts-progress-track	pd	equal	rgb(60, 58, 55)	rgb(60, 58, 55)
+--ts-raised-drop	pd	equal	0px 2px 4px 0px rgba(0,0,0,.45), 0px 6px 12px -2px rgba(0,0,0,.45)	0px 2px 4px 0px rgba(0,0,0,.45), 0px 6px 12px -2px rgba(0,0,0,.45)
+--ts-raised-volume	pd	equal	inset 0px 1px 0px 0px rgba(255,255,255,.32)	inset 0px 1px 0px 0px rgba(255,255,255,.32)
+--ts-readalong-sliver	pd	equal	6px	6px
+--ts-recorder-glow-band	pd	equal	0.09	0.09
+--ts-recorder-glow-loud	pd	equal	1	1
+--ts-recorder-glow-quiet	pd	equal	0.6	0.6
+--ts-recorder-glow-size	pd	equal	3.4	3.4
+--ts-rim-band	pd	equal	1px	1px
+--ts-rim-on-media	pd	equal	rgba(255, 255, 255, 0.24)	rgba(255, 255, 255, 0.24)
+--ts-rim-sweep-arc	pd	equal	40	40
+--ts-role-guide-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-guide-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-media-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-media-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-play-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-play-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-save-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-save-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-saved-ink	pd	equal	rgb(255, 107, 122)	rgb(255, 107, 122)
+--ts-role-saved-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-story-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-story-lip	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-scrim	pd	equal	rgba(0, 0, 0, 0.7)	rgba(0, 0, 0, 0.7)
+--ts-scrim-alpha	pd	equal	0.78	0.78
+--ts-scrim-hero	pd	equal	rgba(10, 8, 6, 0.94)	rgba(10, 8, 6, 0.94)
+--ts-scrim-start	pd	equal	40	40
+--ts-scrim-tint	pd	equal	rgb(10, 8, 6)	rgb(10, 8, 6)
+--ts-scroll-close-ink	pd	equal	rgba(255, 236, 200, 0.9)	rgba(255, 236, 200, 0.9)
+--ts-scroll-ink	pd	equal	rgb(62, 37, 12)	rgb(62, 37, 12)
+--ts-scroll-ink-edge	pd	equal	rgba(62, 37, 12, 0.55)	rgba(62, 37, 12, 0.55)
+--ts-scroll-kind-disc-edge	pd	equal	1.5px	1.5px
+--ts-scroll-knob-line	pd	equal	0.8px	0.8px
+--ts-scroll-knob-room	pd	equal	12px	12px
+--ts-scroll-paper-edge	pd	equal	rgb(154, 106, 46)	rgb(154, 106, 46)
+--ts-scroll-paper-rim	pd	equal	rgb(201, 154, 92)	rgb(201, 154, 92)
+--ts-scroll-roller-line	pd	equal	1px	1px
+--ts-scroll-shadow-bottom	pd	equal	rgba(90, 52, 20, 0.18)	rgba(90, 52, 20, 0.18)
+--ts-scroll-shadow-top	pd	equal	rgba(90, 52, 20, 0.22)	rgba(90, 52, 20, 0.22)
+--ts-scroll-wood-edge	pd	equal	rgb(74, 43, 16)	rgb(74, 43, 16)
+--ts-scroll-wood-handle	pd	equal	rgb(90, 52, 20)	rgb(90, 52, 20)
+--ts-scroll-wood-knob	pd	equal	rgb(138, 88, 40)	rgb(138, 88, 40)
+--ts-seg-check	pd	no-mock	12px	
+--ts-seg-check-gap	pd	no-mock	4px	
+--ts-seg-height	pd	no-mock	44px	
+--ts-seg-pad-x	pd	no-mock	4px	
+--ts-segment-height	pd	equal	4px	4px
+--ts-shadow-floating	pd	equal	0px 2px 8px 0px rgba(0, 0, 0, 0.45)	0px 2px 8px 0px rgba(0, 0, 0, 0.45)
+--ts-shadow-hard	pd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-shadow-overlay	pd	equal	0px 8px 32px 0px rgba(0, 0, 0, 0.6)	0px 8px 32px 0px rgba(0, 0, 0, 0.6)
+--ts-shadow-raised	pd	equal	0px 4px 16px 0px rgba(0, 0, 0, 0.55)	0px 4px 16px 0px rgba(0, 0, 0, 0.55)
+--ts-shadow-ring	pd	equal	0px 0px 0px 0px color-mix(in srgb,rgb(226, 216, 198) calc(30 * 1%),transparent)	0px 0px 0px 0px color-mix(in srgb,rgb(226, 216, 198) calc(30 * 1%),transparent)
+--ts-shadow-ring-on-scrim	pd	equal	0px 0px 0px 0px rgb(255, 255, 255)	0px 0px 0px 0px rgb(255, 255, 255)
+--ts-shadow-text	pd	equal	0px 1px 6px 0px rgba(0, 0, 0, 0.85)	0px 1px 6px 0px rgba(0, 0, 0, 0.85)
+--ts-sheet-open	pd	equal	rgb(28, 26, 23)	rgb(28, 26, 23)
+--ts-show-bar-breath-low	pd	equal	0.78	0.78
+--ts-show-bar-gap	pd	equal	10px	10px
+--ts-show-bar-inset	pd	equal	4px	4px
+--ts-show-bar-width	pd	equal	4px	4px
+--ts-size-button	pd	no-mock	16px	
+--ts-size-chip	pd	size AT-260 sizes not targets	14px	15px
+--ts-size-dropcap	pd	equal	48px	48px
+--ts-size-field	pd	no-mock	16px	
+--ts-solid-drop	pd	equal	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)	0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65)
+--ts-solid-volume	pd	equal	inset 0px 2px 0px 0px rgba(255,255,255,.5), inset 0px 0px 0px 1.5px rgba(255,255,255,.13)	inset 0px 2px 0px 0px rgba(255,255,255,.5), inset 0px 0px 0px 1.5px rgba(255,255,255,.13)
+--ts-state-ink-on-strong-above	pd	equal	0.42	0.42
+--ts-subrow-arc-fade	pd	equal	1	1
+--ts-subrow-arc-sweep	pd	equal	90	90
+--ts-subrow-close	pd	equal	26px	26px
+--ts-subrow-close-alpha	pd	equal	0.55	0.55
+--ts-subrow-close-icon	pd	equal	16px	16px
+--ts-subrow-close-lift	pd	equal	-21px	-21px
+--ts-subrow-cut-floor	pd	equal	0.15	0.15
+--ts-subrow-dot-chosen	pd	equal	30px	30px
+--ts-subrow-head-disc	pd	no-mock	40px	
+--ts-subrow-head-gap	pd	no-mock	18px	
+--ts-subrow-head-halo-pull	pd	equal	-8px	-8px
+--ts-subrow-head-halo-room	pd	equal	16px	16px
+--ts-subrow-inner-gap	pd	no-mock	19px	
+--ts-subrow-inner-up	pd	no-mock	32px	
+--ts-subrow-kind-disc-h	pd	equal	22px	22px
+--ts-subrow-kind-disc-w	pd	equal	24px	24px
+--ts-subrow-kind-gap	pd	equal	2px	2px
+--ts-subrow-kind-icon	pd	equal	20px	20px
+--ts-subrow-kind-label	pd	equal	13px	13px
+--ts-subrow-kind-pad-top	pd	equal	5px	5px
+--ts-subrow-kind-radius	pd	equal	16px	16px
+--ts-subrow-kind-side	pd	equal	6px	6px
+--ts-subrow-line	pd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-subrow-mist	pd	equal	32px	32px
+--ts-subrow-mist-peak	pd	equal	0.5	0.5
+--ts-subrow-row-edge	pd	equal	3px	3px
+--ts-subrow-row-radius	pd	equal	18px	18px
+--ts-subrow-stop-cell	pd	no-mock	60px	
+--ts-subrow-stop-half	pd	no-mock	30px	
+--ts-subrow-v12-close-in	pd	no-mock	9px	
+--ts-subrow-v12-close-top	pd	no-mock	-11px	
+--ts-subrow-v12-disc	pd	no-mock	38px	
+--ts-subrow-v12-gap	pd	no-mock	22px	
+--ts-subrow-v12-inset	pd	no-mock	12px	
+--ts-subrow-v12-kind-top	pd	no-mock	13px	
+--ts-subrow-v12-subs-in	pd	no-mock	3px	
+--ts-subrow-v12-well-foot	pd	no-mock	6px	
+--ts-subrow-v12-well-gap	pd	no-mock	7px	
+--ts-subrow-v12-well-pad	pd	no-mock	2px	
+--ts-surface	pd	equal	rgb(38, 35, 31)	rgb(38, 35, 31)
+--ts-surface-2	pd	equal	rgb(38, 35, 31)	rgb(38, 35, 31)
+--ts-system-edge	pd	equal	4px	4px
+--ts-system-ink	pd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-system-ink-2	pd	equal	rgb(61, 54, 45)	rgb(61, 54, 45)
+--ts-tape-stretch	pd	equal	1.4	1.4
+--ts-text-halo	pd	equal	rgba(0, 0, 0, 0.85)	rgba(0, 0, 0, 0.85)
+--ts-text-halo-blur	pd	equal	8px	8px
+--ts-text-halo-close-width	pd	equal	0.5px	0.5px
+--ts-text-halo-drop	pd	equal	1px	1px
+--ts-textpanel-chevron-in	pd	no-mock	14px	
+--ts-textpanel-chevron-top	pd	no-mock	16px	
+--ts-tilt-tape	pd	equal	-28deg	-28deg
+--ts-tint-focus-halo	pd	equal	0	0
+--ts-topbar-glow-drop	pd	retired AT-261 dead kind (mock head discs carry no glow)		none
+--ts-topbar-line	pd	equal	rgba(226, 216, 198, 0.6)	rgba(226, 216, 198, 0.6)
+--ts-topbar-line-width	pd	equal	2px	2px
+--ts-track-drop	pd	no-mock	0px 1px 0px 0px rgba(255,255,255,.10)	
+--ts-track-face	pd	no-mock	rgba(0, 0, 0, 0.3)	
+--ts-track-floor	pd	no-mock	rgba(255, 255, 255, 0.42)	
+--ts-track-floor-drop	pd	no-mock	0px 1px 0px 0px rgba(255,255,255,.22)	
+--ts-track-floor-height	pd	no-mock	10px	
+--ts-track-floor-volume	pd	no-mock	inset 0px 2px 2px 0px rgba(0,0,0,.65)	
+--ts-track-volume	pd	no-mock	inset 0px 1.5px 2px 0px rgba(0,0,0,.55), inset 0px 0px 0px 0.75px rgba(0,0,0,.45), inset 0px -1px 0px 0px rgba(255,255,255,.16)	
+--ts-veil-glass	pd	equal	rgba(28, 26, 23, 0.82)	rgba(28, 26, 23, 0.82)
+--ts-wall-label-ink	pd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-wall-route-ink	pd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-wave-bar-share	pd	equal	0.42	0.42
+--ts-well-drop	pd	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	0px 1.5px 0px 0px rgba(255,255,255,.18)	0px 6px 24px 0px rgba(0,0,0,.55)
+--ts-well-face	pd	no-mock	rgba(0, 0, 0, 0.4)	
+--ts-well-volume	pd	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	inset 0px 6px 9px -2px rgba(0,0,0,.75), inset 0px 1.5px 0px 0px rgba(0,0,0,.65), inset 0px -2px 0px 0px rgba(255,255,255,.42)	inset 0px 1px 0px 0px rgba(255,255,255,.32)
+--ts-wobble	pd	equal	0	0
+--ts-world-drop	pd	retired AT-261 dead kind		0px 0px 0px 1px rgba(0,0,0,.5), 0px 12px 24px -10px rgba(0,0,0,.65), 0px 0px 10px 2px rgba(255,248,236,.28)
+--ts-world-edge	pd	equal	rgba(255, 248, 236, 0.5)	rgba(255, 248, 236, 0.5)
+--ts-world-volume	pd	retired AT-261 dead kind		inset 0px 2px 0px 0px rgba(255,255,255,.85), inset 0px 0px 0px 1.5px rgba(255,255,255,.24)
+--ts-accent	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-accent-2	yl	equal	rgb(201, 162, 39)	rgb(201, 162, 39)
+--ts-accent-ring	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-accent-shine	yl	equal	rgb(251, 225, 160)	rgb(251, 225, 160)
+--ts-accent-text	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-action-button	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-app-glass	yl	retired AT-261 → --ts-glass-bar		rgba(251, 250, 247, 0.535)
+--ts-app-glass-blur	yl	equal	0	0
+--ts-app-glass-edge	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-avatar-badge-face-voice	yl	equal	0.06	0.06
+--ts-avatar-badge-out-ink	yl	equal	0.45	0.45
+--ts-avatar-badge-think-arc	yl	equal	0.22	0.22
+--ts-avatar-icon-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-avatar-paused-face	yl	equal	0.6	0.6
+--ts-avatar-track-alpha	yl	equal	0.14	0.14
+--ts-avatar-voice-halo	yl	equal	7px	7px
+--ts-backdrop-far-scale	yl	equal	1.08	1.08
+--ts-balloon-band-stroke	yl	equal	1.6px	1.6px
+--ts-balloon-bead	yl	equal	48px	48px
+--ts-balloon-caption	yl	equal	260px	260px
+--ts-balloon-halo	yl	equal	2px	2px
+--ts-balloon-panel	yl	equal	60%	60%
+--ts-balloon-string	yl	equal	2px	2px
+--ts-balloon-tag-drop	yl	no-mock	6	
+--ts-balloon-tag-gap	yl	no-mock	10	
+--ts-balloon-tag-tilt	yl	no-mock	-6	
+--ts-balloon-tail-deep	yl	equal	0.28	0.28
+--ts-balloon-tail-stroke	yl	equal	1.4px	1.4px
+--ts-balloon-tape-along	yl	equal	16px	16px
+--ts-balloon-tape-face	yl	no-mock	rgb(251, 246, 236)	
+--ts-balloon-tape-h	yl	equal	17px	17px
+--ts-balloon-tape-ink	yl	no-mock	rgb(20, 17, 13)	
+--ts-balloon-tape-min-w	yl	equal	34px	34px
+--ts-balloon-tape-pad	yl	equal	14px	14px
+--ts-balloon-tape-tail	yl	equal	6px	6px
+--ts-balloon-tape-tilt-share	yl	equal	0.35	0.35
+--ts-balloon-tape-wave	yl	equal	1.6	1.6
+--ts-bar	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-bar-height	yl	equal	44px	44px
+--ts-button-glass	yl	=d V10A disc face .92 (AT-244; TK .785/.805 pre-V10A)	rgba(251, 250, 247, 0.92)	rgba(251, 250, 247, 0.785)
+--ts-button-glass-edge	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-button-height-l	yl	equal	56px	56px
+--ts-button-height-s	yl	equal	40px	40px
+--ts-button-pad	yl	size AT-260 sizes not targets	22px	20px
+--ts-chevron-breath	yl	equal	1.6	1.6
+--ts-chevron-face	yl	retired AT-261 → --ts-glass-bar		rgba(251, 250, 247, 0.535)
+--ts-chevron-light-alpha	yl	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	0.3	0.75
+--ts-chevron-light-edge	yl	no-mock	rgba(20, 17, 13, 0.3)	
+--ts-chevron-light-face	yl	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	rgb(255, 255, 255)	rgba(255, 248, 236, 0.7)
+--ts-chevron-secondary-alpha	yl	equal	0.4	0.4
+--ts-chevron-stroke-bold	yl	equal	3.2	3.2
+--ts-chevron-tab-alpha	yl	equal	1	1
+--ts-chip-disc	yl	no-mock	28px	
+--ts-chip-disc-face	yl	no-mock	rgba(127, 127, 127, 0.14)	
+--ts-chip-disc-inset	yl	no-mock	6px	
+--ts-chip-disc-pad	yl	no-mock	6px	
+--ts-chip-face	yl	retired AT-261 → --ts-glass-nested (AT-258.2)		rgb(242, 233, 225)
+--ts-chip-height	yl	size AT-260 sizes not targets	36px	32px
+--ts-chip-pad-x	yl	no-mock	14px	
+--ts-chip-radius	yl	size AT-260 sizes not targets	18px	16px
+--ts-chosen-face	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-chosen-volume	yl	equal	0px 0px 0px 0px transparent	0px 0px 0px 0px transparent
+--ts-chrome-band	yl	retired AT-261 → --ts-glass-panel		rgb(255, 248, 236)
+--ts-chrome-disc	yl	equal	36px	36px
+--ts-chrome-glass	yl	retired AT-261 → --ts-button-glass		rgb(255, 248, 236)
+--ts-chrome-glass-hero	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-chrome-line-hero	yl	equal	rgba(255, 255, 255, 0.32)	rgba(255, 255, 255, 0.32)
+--ts-comet-glow-alpha	yl	equal	0.3	0.3
+--ts-comet-glow-width	yl	equal	3px	3px
+--ts-commands-all-face	yl	retired AT-261 → --ts-clear		rgba(0, 0, 0, 0)
+--ts-commands-item-face	yl	retired AT-261 → --ts-well-face		rgba(0, 0, 0, 0)
+--ts-commands-slot-cta	yl	no-mock	54px	
+--ts-compare-line	yl	equal	2px	2px
+--ts-contact-shadow	yl	equal	0.28	0.28
+--ts-control-drop	yl	equal	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-control-edge	yl	equal	rgb(103, 101, 138)	rgb(103, 101, 138)
+--ts-control-inset	yl	no-mock	3px	
+--ts-control-volume	yl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-cta-drop	yl	no-mock	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	
+--ts-cta-halo	yl	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-cta-lift	yl	equal	-6%	-6%
+--ts-cta-line	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-cta-scale	yl	equal	1.08	1.08
+--ts-cta-scale-disc	yl	equal	1.1	1.1
+--ts-cta-star	yl	no-mock	rgb(158, 119, 47)	
+--ts-cta-volume	yl	no-mock	none	
+--ts-demo-arc-line	yl	equal	3	3
+--ts-demo-edge	yl	equal	1.3	1.3
+--ts-demo-hand-edge-share	yl	equal	1.3	1.3
+--ts-demo-hand-lift	yl	equal	12px	12px
+--ts-demo-hand-opacity	yl	equal	0.72	0.72
+--ts-demo-hand-pill-bob	yl	equal	4px	4px
+--ts-demo-hand-pill-h	yl	equal	26px	26px
+--ts-demo-hand-pill-high	yl	equal	0.2	0.2
+--ts-demo-hand-pill-line	yl	equal	2.2px	2.2px
+--ts-demo-hand-pill-low	yl	equal	0.74	0.74
+--ts-demo-hand-pill-w	yl	equal	46px	46px
+--ts-demo-hand-press-scale	yl	equal	0.86	0.86
+--ts-demo-hand-ring	yl	equal	40px	40px
+--ts-demo-hand-ring-opacity	yl	equal	0.55	0.55
+--ts-demo-hand-ripple	yl	equal	44px	44px
+--ts-demo-hand-ripple-edge-share	yl	equal	0.6	0.6
+--ts-demo-hand-ripple-from	yl	equal	0.35	0.35
+--ts-demo-hand-ripple-line	yl	equal	2px	2px
+--ts-demo-hand-scroll-base-ms	yl	equal	450	450
+--ts-demo-hand-scroll-max-ms	yl	equal	1200	1200
+--ts-demo-hand-scroll-min-ms	yl	equal	500	500
+--ts-demo-hand-scroll-ms-per-pt	yl	equal	0.75	0.75
+--ts-demo-hand-trail-share	yl	equal	0.8	0.8
+--ts-demo-hand-trail-width	yl	equal	6px	6px
+--ts-demo-hand-veil-share	yl	equal	0.5	0.5
+--ts-demo-ripple-edge	yl	equal	0.6	0.6
+--ts-duration-avatar-think-turn	yl	equal	1.4s	1.4s
+--ts-duration-blink	yl	equal	1.2s	1.2s
+--ts-duration-demo-hand-between	yl	equal	0.25s	0.25s
+--ts-duration-demo-hand-drag	yl	equal	3s	3s
+--ts-duration-demo-hand-glide	yl	equal	0.62s	0.62s
+--ts-duration-demo-hand-lift	yl	equal	0.26s	0.26s
+--ts-duration-demo-hand-off	yl	equal	0.2s	0.2s
+--ts-duration-demo-hand-pill-bob	yl	equal	0.5s	0.5s
+--ts-duration-demo-hand-press	yl	equal	0.12s	0.12s
+--ts-duration-demo-hand-ripple	yl	equal	0.36s	0.36s
+--ts-duration-demo-hand-trail	yl	equal	0.09s	0.09s
+--ts-duration-demo-hand-up	yl	equal	0.14s	0.14s
+--ts-duration-demo-hand-wait	yl	equal	0.06s	0.06s
+--ts-duration-live-lights	yl	equal	24s	24s
+--ts-duration-live-rest	yl	equal	9s	9s
+--ts-duration-live-think	yl	equal	2.4s	2.4s
+--ts-duration-navbar-slide	yl	equal	0.5s	0.5s
+--ts-duration-show-bar-breath	yl	equal	1.8s	1.8s
+--ts-duration-show-bar-breath-after	yl	equal	0.5s	0.5s
+--ts-duration-show-bar-fade	yl	equal	0.36s	0.36s
+--ts-ease-wobble	yl	equal	ease-out-elastic	ease-out-elastic
+--ts-edge-chevron	yl	equal	26px	26px
+--ts-edge-chevron-inset	yl	equal	6px	6px
+--ts-edge-chevron-room-gap	yl	equal	12px	12px
+--ts-edge-glow-along	yl	equal	180px	180px
+--ts-edge-glow-depth	yl	equal	26px	26px
+--ts-edge-mid-depth	yl	equal	8px	8px
+--ts-edge-plate-rim	yl	equal	1.5px	1.5px
+--ts-edge-plate-share	yl	equal	0.7	0.7
+--ts-edge-small-gap	yl	equal	8px	8px
+--ts-edge-small-h	yl	equal	64px	64px
+--ts-edge-small-pad	yl	equal	6px	6px
+--ts-edge-small-photo	yl	equal	52px	52px
+--ts-edge-small-w	yl	equal	210px	210px
+--ts-elevation-1	yl	equal	rgba(20, 17, 13, 0.2)	rgba(20, 17, 13, 0.2)
+--ts-elevation-2	yl	equal	rgba(20, 17, 13, 0.32)	rgba(20, 17, 13, 0.32)
+--ts-elevation-3	yl	equal	rgba(20, 17, 13, 0.4)	rgba(20, 17, 13, 0.4)
+--ts-family-about-glass	yl	equal	rgba(191, 230, 240, 0.55)	rgba(191, 230, 240, 0.55)
+--ts-family-about-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-animate-glass	yl	equal	rgba(229, 206, 214, 0.55)	rgba(229, 206, 214, 0.55)
+--ts-family-animate-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-ar-glass	yl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-ar-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-community-glass	yl	equal	rgba(239, 208, 197, 0.55)	rgba(239, 208, 197, 0.55)
+--ts-family-community-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-guides-glass	yl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-guides-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-media-glass	yl	equal	rgba(206, 215, 229, 0.55)	rgba(206, 215, 229, 0.55)
+--ts-family-media-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-meta-glass	yl	equal	rgba(223, 218, 208, 0.55)	rgba(223, 218, 208, 0.55)
+--ts-family-meta-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-navigation-glass	yl	equal	rgba(221, 222, 194, 0.55)	rgba(221, 222, 194, 0.55)
+--ts-family-navigation-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-play-glass	yl	equal	rgba(239, 208, 197, 0.55)	rgba(239, 208, 197, 0.55)
+--ts-family-play-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-stories-glass	yl	equal	rgba(234, 208, 198, 0.55)	rgba(234, 208, 198, 0.55)
+--ts-family-stories-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-family-visit-glass	yl	equal	rgba(201, 219, 208, 0.55)	rgba(201, 219, 208, 0.55)
+--ts-family-visit-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-field-open-halo	yl	equal	4px	4px
+--ts-field-raised	yl	equal	rgb(253, 252, 250)	rgb(253, 252, 250)
+--ts-font-body-halo	yl	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"
+--ts-font-display-halo	yl	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK Halo.asset"")"
+--ts-fullballoon-foot	yl	equal	8px	8px
+--ts-fullballoon-h	yl	equal	54px	54px
+--ts-fullballoon-icon	yl	equal	24px	24px
+--ts-fullballoon-w	yl	equal	44px	44px
+--ts-glass-bar	yl	=s seen alpha of the V10A bar .88/.90 (TK .535 is the pre-V10A value; AT-244)	rgba(251, 250, 247, 0.845)	rgba(251, 250, 247, 0.535)
+--ts-glass-drop	yl	equal	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-glass-edge	yl	equal	rgba(255, 255, 255, 0.75)	rgba(255, 255, 255, 0.75)
+--ts-glass-firm	yl	retired AT-261 → --ts-glass-panel		rgba(255, 248, 236, 0.92)
+--ts-glass-ground	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-glass-hi	yl	equal	rgba(255, 255, 255, 0.9)	rgba(255, 255, 255, 0.9)
+--ts-glass-media	yl	=s = the bar face (AT-261 one face per role; AT-244)	rgba(251, 250, 247, 0.845)	rgba(251, 250, 247, 0.535)
+--ts-glass-narrow	yl	retired AT-261 → --ts-glass-panel		rgba(251, 250, 247, 0.645)
+--ts-glass-nested	yl	equal	rgba(255, 254, 251, 0.96)	rgba(255,254,251,.96)
+--ts-glass-over	yl	retired AT-261 → --ts-button-glass		rgba(251,250,247,.92)
+--ts-glass-over-edge	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-glass-over-ink	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-glass-over-on	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-glass-over-shadow	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-glass-panel	yl	=s seen alpha of the mock .92/.94 (seen_alpha_v11.py, AT-244/252)	rgba(251, 250, 247, 0.895)	rgba(251,250,247,.92)
+--ts-glass-plate	yl	retired AT-261 → --ts-glass-panel		rgba(251, 250, 247, 0.645)
+--ts-glass-read	yl	retired AT-261 → --ts-glass-panel		rgba(255, 248, 236, 0.7)
+--ts-glass-shadow	yl	equal	rgba(20, 17, 13, 0.16)	rgba(20, 17, 13, 0.16)
+--ts-glass-sheet	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-glass-stack	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-glass-stage	yl	equal	rgba(255, 248, 236, 0.3)	rgba(255, 248, 236, 0.3)
+--ts-glass-tab	yl	retired AT-261 → --ts-button-glass		rgba(251, 250, 247, 0.535)
+--ts-glass-volume	yl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-glint	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-glint-buttons	yl	equal	1	1
+--ts-glint-halo	yl	equal	rgba(27, 20, 70, 0.55)	rgba(27, 20, 70, 0.55)
+--ts-glint-halo-size	yl	equal	1	1
+--ts-glint-line	yl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.7	1
+--ts-glint-line-inset	yl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.08	0.14
+--ts-glint-line-width	yl	no-mock	4	
+--ts-glint-line-y	yl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	2.5	3.5
+--ts-glint-low-top	yl	equal	1	1
+--ts-glint-points	yl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0	1.7
+--ts-glint-star	yl	equal	15	15
+--ts-glint-streak	yl	equal	4	4
+--ts-glint-stroke	yl	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	rgba(255, 255, 255, 0.9)	rgba(0, 0, 0, 0)
+--ts-glow-burst	yl	equal	1	1
+--ts-glow-drop-1	yl	equal	5	5
+--ts-glow-drop-1-a	yl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.7
+--ts-glow-drop-2	yl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	7	11
+--ts-glow-drop-2-a	yl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0.42	0.38
+--ts-glow-edge-mid	yl	equal	0.22	0.22
+--ts-glow-edge-peak	yl	equal	0.66	0.66
+--ts-glow-halo-a	yl	equal	0.4	0.4
+--ts-glow-halo-blur	yl	equal	11	11
+--ts-glow-halo-spread	yl	equal	1	1
+--ts-glow-rim	yl	equal	1	1
+--ts-glow-rim-a	yl	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	1
+--ts-glow-ring-a	yl	equal	1	1
+--ts-glow-ring-w	yl	equal	2px	2px
+--ts-gold-ink	yl	equal	rgb(122, 90, 30)	#7A5A1E
+--ts-halo-rim	yl	equal	1px	1px
+--ts-halo-spark-edge-alpha	yl	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	0	0.55
+--ts-halo-spark-edge-width	yl	equal	4.6px	4.6px
+--ts-halo-spark-width	yl	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	2.6px	3px
+--ts-halo-thin-share	yl	equal	0.5	0.5
+--ts-hand-amp	yl	equal	1.3	1.3
+--ts-hand-bold	yl	equal	3px	3px
+--ts-hand-corner-thin	yl	equal	0.65	0.65
+--ts-hand-cta	yl	equal	2.6px	2.6px
+--ts-hand-dash-off	yl	equal	4px	4px
+--ts-hand-dash-on	yl	equal	5px	5px
+--ts-hand-hi	yl	equal	1.5	1.5
+--ts-hand-lo	yl	equal	0.5	0.5
+--ts-hand-nested	yl	no-mock	1.3px	
+--ts-hand-normal	yl	equal	2px	2px
+--ts-hand-seam	yl	equal	8	8
+--ts-hand-swell	yl	equal	1.4	1.4
+--ts-hand-tail-half-share	yl	equal	0.8	0.8
+--ts-hand-tall-pill	yl	equal	72px	72px
+--ts-handle-height	yl	equal	20px	20px
+--ts-head-bar-inset-x	yl	no-mock	8px	
+--ts-head-bar-inset-y	yl	no-mock	6px	
+--ts-head-bar-radius	yl	no-mock	30px	
+--ts-hero-glow	yl	equal	rgba(10, 8, 6, 0.72)	rgba(10, 8, 6, 0.72)
+--ts-icon-button-l	yl	equal	52px	52px
+--ts-icon-button-m	yl	equal	44px	44px
+--ts-icon-button-main	yl	equal	56px	56px
+--ts-illustration-line-share	yl	equal	0.06	0.06
+--ts-illustration-ring-1-line	yl	equal	4px	4px
+--ts-illustration-ring-line	yl	equal	2px	2px
+--ts-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-ink-2	yl	equal	rgb(61, 54, 45)	rgb(61, 54, 45)
+--ts-ink-3	yl	equal	rgb(79, 71, 60)	rgb(79, 71, 60)
+--ts-label-shadow	yl	equal	rgba(20, 17, 13, 0.28)	rgba(20, 17, 13, 0.28)
+--ts-line	yl	equal	rgb(103, 101, 138)	rgb(103, 101, 138)
+--ts-line-width	yl	equal	1px	1px
+--ts-link-line	yl	no-mock	rgba(242, 181, 68, 0.6)	
+--ts-lip-l	yl	equal	6px	6px
+--ts-lip-m	yl	equal	4px	4px
+--ts-lip-s	yl	equal	3px	3px
+--ts-live-comet-reach	yl	no-mock	10px	
+--ts-live-comet-width	yl	equal	3px	3px
+--ts-live-drop	yl	no-mock	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	
+--ts-live-frost	yl	no-mock	rgba(253, 250, 243, 0.51)	
+--ts-live-glow	yl	no-mock	rgba(242, 181, 68, 0.4)	
+--ts-live-glow-blur	yl	no-mock	24	
+--ts-live-ground	yl	no-mock	0	
+--ts-live-light-1	yl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(242, 181, 68, 0.95)	rgba(242, 181, 68, 0.8)
+--ts-live-light-2	yl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(125, 160, 220, 0.7)	rgba(233, 138, 90, 0.12)
+--ts-live-light-3	yl	=d AT-245/247 V11 --L1..3 lights (UnityAheadAt V11)	rgba(236, 160, 60, 0.8)	rgba(255, 231, 184, 0.6)
+--ts-live-seen	yl	no-mock	1.52	
+--ts-live-speak-glow-max	yl	equal	1.6	1.6
+--ts-live-speak-glow-min	yl	equal	0.7	0.7
+--ts-live-speak-width-max	yl	equal	2	2
+--ts-live-star	yl	no-mock	rgb(227, 161, 47)	
+--ts-live-volume	yl	no-mock	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	
+--ts-locate-chip	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-locate-chip-ink	yl	equal	rgb(18, 59, 50)	rgb(18, 59, 50)
+--ts-locate-cyan-rim	yl	equal	rgb(7, 106, 148)	rgb(7, 106, 148)
+--ts-locate-disc-edge	yl	equal	rgb(231, 236, 233)	rgb(231, 236, 233)
+--ts-locate-glass	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-locate-glass-line	yl	equal	rgba(255, 255, 255, 0.95)	rgba(255, 255, 255, 0.95)
+--ts-locate-green-rim	yl	equal	rgb(40, 110, 28)	rgb(40, 110, 28)
+--ts-locate-halo	yl	equal	rgba(0, 0, 0, 0.8)	rgba(0, 0, 0, 0.8)
+--ts-locate-shadow	yl	equal	rgba(0, 0, 0, 0.28)	rgba(0, 0, 0, 0.28)
+--ts-locate-teal-rim	yl	equal	rgb(8, 108, 86)	rgb(8, 108, 86)
+--ts-map-glow	yl	equal	rgb(255, 181, 71)	rgb(255, 181, 71)
+--ts-map-ink	yl	equal	rgb(255, 251, 240)	rgb(255, 251, 240)
+--ts-mat-balloon	yl	equal	rgb(255, 248, 225)	rgb(255, 248, 225)
+--ts-mat-balloon-2	yl	equal	rgb(251, 225, 160)	rgb(251, 225, 160)
+--ts-mat-balloon-lip	yl	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-mat-brass	yl	equal	rgb(241, 220, 156)	rgb(241, 220, 156)
+--ts-mat-brass-2	yl	equal	rgb(138, 100, 32)	rgb(138, 100, 32)
+--ts-mat-brass-gold	yl	equal	rgba(27, 42, 107, 0.35)	rgba(27, 42, 107, 0.35)
+--ts-mat-paper	yl	equal	rgb(255, 253, 243)	rgb(255, 253, 243)
+--ts-mat-paper-eye	yl	equal	rgb(168, 67, 26)	rgb(168, 67, 26)
+--ts-mat-paper-frame	yl	equal	rgb(255, 253, 243)	rgb(255, 253, 243)
+--ts-mat-paper-ink	yl	equal	rgb(27, 42, 107)	rgb(27, 42, 107)
+--ts-mat-paper-ink-2	yl	equal	rgb(46, 59, 120)	rgb(46, 59, 120)
+--ts-mat-paper-tape	yl	equal	rgba(246, 220, 140, 0.78)	rgba(246, 220, 140, 0.78)
+--ts-mat-wood	yl	equal	rgb(238, 211, 166)	rgb(238, 211, 166)
+--ts-mat-wood-2	yl	equal	rgb(221, 182, 128)	rgb(221, 182, 128)
+--ts-mat-wood-edge	yl	equal	rgb(90, 53, 25)	rgb(90, 53, 25)
+--ts-mat-wood-eye	yl	equal	rgb(110, 51, 13)	rgb(110, 51, 13)
+--ts-mat-wood-ink	yl	equal	rgb(59, 35, 15)	rgb(59, 35, 15)
+--ts-mat-wood-ink-2	yl	equal	rgb(78, 49, 24)	rgb(78, 49, 24)
+--ts-media-bar-lift	yl	equal	-16px	-16px
+--ts-media-full-bar-at	yl	equal	172px	172px
+--ts-media-plan-line	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-media-progress-track	yl	no-mock	rgba(255, 255, 255, 0.45)	
+--ts-media-stage	yl	equal	rgb(226, 218, 205)	rgb(226, 218, 205)
+--ts-media-stage-tallest	yl	equal	360	360
+--ts-minimap-dot-edge	yl	equal	rgba(0, 0, 0, 0.6)	rgba(0, 0, 0, 0.6)
+--ts-navbar-bump-half	yl	equal	50	50
+--ts-navbar-cradle-gap	yl	equal	7	7
+--ts-navbar-disc-filled	yl	equal	32	32
+--ts-navbar-disc-icon-filled	yl	equal	18px	18px
+--ts-navbar-disc-icon-raised	yl	equal	20px	20px
+--ts-navbar-disc-raised	yl	equal	48	48
+--ts-navbar-disc-stroke	yl	equal	2	2
+--ts-navbar-edge-step	yl	equal	2px	2px
+--ts-navbar-face	yl	no-mock	40px	
+--ts-navbar-face-lift	yl	no-mock	-18px	
+--ts-navbar-float-gap	yl	equal	20	20
+--ts-navbar-gap	yl	equal	8px	8px
+--ts-navbar-glass	yl	retired AT-261 → --ts-glass-panel		rgba(251,250,247,.92)
+--ts-navbar-hair-width	yl	equal	1px	1px
+--ts-navbar-height	yl	equal	64	64
+--ts-navbar-height-compact	yl	equal	52	52
+--ts-navbar-hi-grow	yl	equal	8	8
+--ts-navbar-hi-over	yl	equal	0.333333343	0.333333343
+--ts-navbar-icon	yl	equal	22px	22px
+--ts-navbar-inset	yl	size AT-260 sizes not targets	10	16
+--ts-navbar-label	yl	size AT-260 sizes not targets (Q-V12-4)	11.5px	13px
+--ts-navbar-main-chosen	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-navbar-main-chosen-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-navbar-pad	yl	equal	10px	10px
+--ts-navbar-pill-inset	yl	equal	3	3
+--ts-navbar-raised-radius	yl	equal	18	18
+--ts-navbar-room	yl	equal	26	26
+--ts-navbar-stroke	yl	equal	1.8	1.8
+--ts-navbar-stroke-bold	yl	equal	2.6	2.6
+--ts-navbar-wash	yl	equal	0.12	0.12
+--ts-navbar-wash-over	yl	equal	0.2	0.2
+--ts-nested-drop	yl	equal	0px 6px 12px -8px rgba(20,17,13,.30)	0px 6px 12px -8px rgba(20,17,13,.30)
+--ts-nested-line	yl	=d AT-258.3 nested hand line .60	rgba(27, 20, 70, 0.6)	rgba(27, 20, 70, 0.35)
+--ts-nested-volume	yl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-notice-button	yl	no-mock	36px	
+--ts-notice-button-pad	yl	no-mock	12px	
+--ts-notice-drop	yl	no-mock	0px 12px 24px -10px rgba(0,0,0,.6)	
+--ts-notice-light-glow	yl	no-mock	10px	
+--ts-notice-light-info-drop	yl	no-mock	0px 0px 10px 2px rgb(127,166,238)	
+--ts-notice-light-ok-drop	yl	no-mock	0px 0px 10px 2px rgb(95,203,126)	
+--ts-notice-light-warn-drop	yl	no-mock	0px 0px 10px 2px rgb(240,137,74)	
+--ts-notice-main-face	yl	no-mock	rgb(255, 248, 236)	
+--ts-notice-main-ink	yl	no-mock	rgb(26, 31, 77)	
+--ts-notice-volume	yl	no-mock	0px 0px 0px 1px rgba(10,10,40,.5), inset 0px 1.5px 0px 0px rgba(214,226,255,.6), inset 0px 0px 0px 1.25px rgba(214,226,255,.2)	
+--ts-on-accent	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-media-fill-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-on-scrim	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-scrim-2	yl	equal	rgb(241, 233, 218)	rgb(241, 233, 218)
+--ts-on-scrim-3	yl	equal	rgb(189, 182, 170)	rgb(189, 182, 170)
+--ts-on-scrim-ground	yl	equal	rgba(255, 255, 255, 0.06)	rgba(255, 255, 255, 0.06)
+--ts-ontap-balloon-w	yl	equal	232px	232px
+--ts-ontap-disc-rim	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-ontap-face	yl	equal	rgb(255, 249, 238)	rgb(255, 249, 238)
+--ts-ontap-halo	yl	equal	rgb(255, 249, 238)	rgb(255, 249, 238)
+--ts-ontap-ink	yl	equal	rgb(27, 42, 107)	rgb(27, 42, 107)
+--ts-ontap-ink-2	yl	equal	rgb(46, 59, 120)	rgb(46, 59, 120)
+--ts-ontap-line	yl	equal	rgb(27, 42, 107)	rgb(27, 42, 107)
+--ts-open-eyebrow-tracking	yl	equal	1.9px	1.9px
+--ts-outline	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-outline-on-media	yl	equal	rgba(255, 255, 255, 0.7)	rgba(255, 255, 255, 0.7)
+--ts-outline-width	yl	equal	2.8px	2.8px
+--ts-path-ink	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-period-edge	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-face	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-key-edge	yl	equal	rgba(20, 17, 13, 0.4)	rgba(20,17,13,.40)
+--ts-period-key-face	yl	equal	rgba(251, 250, 247, 0.92)	rgba(251,250,247,.92)
+--ts-period-key-height	yl	equal	36px	36px
+--ts-period-key-pad	yl	equal	12px	12px
+--ts-period-key-shift	yl	equal	-12px	-12px
+--ts-period-lit-face	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-period-pad-x	yl	equal	0px	0px
+--ts-period-pad-y	yl	equal	0px	0px
+--ts-period-radius	yl	equal	0px	0px
+--ts-period-rule	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-rule-width	yl	equal	0px	0px
+--ts-progress-time-knob	yl	equal	16px	16px
+--ts-progress-track	yl	equal	rgb(217, 210, 198)	rgb(217, 210, 198)
+--ts-raised-drop	yl	equal	0px 1px 2px 0px rgba(20,17,13,.16), 0px 3px 8px 0px rgba(20,17,13,.14)	0px 1px 2px 0px rgba(20,17,13,.16), 0px 3px 8px 0px rgba(20,17,13,.14)
+--ts-raised-volume	yl	equal	inset 0px 1px 0px 0px rgba(255,255,255,1)	inset 0px 1px 0px 0px rgba(255,255,255,1)
+--ts-readalong-sliver	yl	equal	6px	6px
+--ts-recorder-glow-band	yl	equal	0.09	0.09
+--ts-recorder-glow-loud	yl	equal	1	1
+--ts-recorder-glow-quiet	yl	equal	0.6	0.6
+--ts-recorder-glow-size	yl	equal	3.4	3.4
+--ts-rim-band	yl	equal	3px	3px
+--ts-rim-on-media	yl	equal	rgba(255, 255, 255, 0.24)	rgba(255, 255, 255, 0.24)
+--ts-rim-sweep-arc	yl	equal	62	62
+--ts-role-guide-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-guide-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-media-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-media-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-play-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-play-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-save-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-save-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-saved-ink	yl	equal	rgb(200, 16, 46)	rgb(200, 16, 46)
+--ts-role-saved-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-story-ink	yl	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-role-story-lip	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-scrim	yl	equal	rgba(0, 0, 0, 0.7)	rgba(0, 0, 0, 0.7)
+--ts-scrim-alpha	yl	equal	0.78	0.78
+--ts-scrim-hero	yl	equal	rgba(10, 8, 6, 0.94)	rgba(10, 8, 6, 0.94)
+--ts-scrim-start	yl	equal	40	40
+--ts-scrim-tint	yl	equal	rgb(10, 8, 6)	rgb(10, 8, 6)
+--ts-scroll-close-ink	yl	equal	rgba(255, 236, 200, 0.9)	rgba(255, 236, 200, 0.9)
+--ts-scroll-ink	yl	equal	rgb(62, 37, 12)	rgb(62, 37, 12)
+--ts-scroll-ink-edge	yl	equal	rgba(62, 37, 12, 0.55)	rgba(62, 37, 12, 0.55)
+--ts-scroll-kind-disc-edge	yl	equal	1.5px	1.5px
+--ts-scroll-knob-line	yl	equal	0.8px	0.8px
+--ts-scroll-knob-room	yl	equal	12px	12px
+--ts-scroll-paper-edge	yl	equal	rgb(154, 106, 46)	rgb(154, 106, 46)
+--ts-scroll-paper-rim	yl	equal	rgb(201, 154, 92)	rgb(201, 154, 92)
+--ts-scroll-roller-line	yl	equal	1px	1px
+--ts-scroll-shadow-bottom	yl	equal	rgba(90, 52, 20, 0.18)	rgba(90, 52, 20, 0.18)
+--ts-scroll-shadow-top	yl	equal	rgba(90, 52, 20, 0.22)	rgba(90, 52, 20, 0.22)
+--ts-scroll-wood-edge	yl	equal	rgb(74, 43, 16)	rgb(74, 43, 16)
+--ts-scroll-wood-handle	yl	equal	rgb(90, 52, 20)	rgb(90, 52, 20)
+--ts-scroll-wood-knob	yl	equal	rgb(138, 88, 40)	rgb(138, 88, 40)
+--ts-seg-check	yl	no-mock	12px	
+--ts-seg-check-gap	yl	no-mock	4px	
+--ts-seg-height	yl	no-mock	44px	
+--ts-seg-pad-x	yl	no-mock	4px	
+--ts-segment-height	yl	equal	4px	4px
+--ts-shadow-floating	yl	equal	0px 2px 8px 0px rgba(20, 17, 13, 0.2)	0px 2px 8px 0px rgba(20, 17, 13, 0.2)
+--ts-shadow-hard	yl	equal	rgb(14, 36, 102)	rgb(14, 36, 102)
+--ts-shadow-overlay	yl	equal	0px 8px 32px 0px rgba(20, 17, 13, 0.4)	0px 8px 32px 0px rgba(20, 17, 13, 0.4)
+--ts-shadow-raised	yl	equal	0px 4px 16px 0px rgba(20, 17, 13, 0.32)	0px 4px 16px 0px rgba(20, 17, 13, 0.32)
+--ts-shadow-ring	yl	equal	0px 0px 0px 0px color-mix(in srgb,rgb(30, 58, 138) calc(30 * 1%),transparent)	0px 0px 0px 0px color-mix(in srgb,rgb(30, 58, 138) calc(30 * 1%),transparent)
+--ts-shadow-ring-on-scrim	yl	equal	0px 0px 0px 0px rgb(255, 255, 255)	0px 0px 0px 0px rgb(255, 255, 255)
+--ts-shadow-text	yl	equal	0px 1px 6px 0px rgba(0, 0, 0, 0.85)	0px 1px 6px 0px rgba(0, 0, 0, 0.85)
+--ts-sheet-open	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-show-bar-breath-low	yl	equal	0.78	0.78
+--ts-show-bar-gap	yl	equal	10px	10px
+--ts-show-bar-inset	yl	equal	4px	4px
+--ts-show-bar-width	yl	equal	4px	4px
+--ts-size-button	yl	no-mock	16px	
+--ts-size-chip	yl	size AT-260 sizes not targets	14px	16px
+--ts-size-dropcap	yl	equal	51px	51px
+--ts-size-field	yl	no-mock	16px	
+--ts-solid-drop	yl	equal	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)	0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14)
+--ts-solid-volume	yl	equal	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))	inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-state-ink-on-strong-above	yl	equal	0.42	0.42
+--ts-subrow-arc-fade	yl	equal	1	1
+--ts-subrow-arc-sweep	yl	equal	90	90
+--ts-subrow-close	yl	equal	26px	26px
+--ts-subrow-close-alpha	yl	equal	0.55	0.55
+--ts-subrow-close-icon	yl	equal	16px	16px
+--ts-subrow-close-lift	yl	equal	-21px	-21px
+--ts-subrow-cut-floor	yl	equal	0.15	0.15
+--ts-subrow-dot-chosen	yl	equal	30px	30px
+--ts-subrow-head-disc	yl	no-mock	40px	
+--ts-subrow-head-gap	yl	no-mock	18px	
+--ts-subrow-head-halo-pull	yl	equal	-8px	-8px
+--ts-subrow-head-halo-room	yl	equal	16px	16px
+--ts-subrow-inner-gap	yl	no-mock	19px	
+--ts-subrow-inner-up	yl	no-mock	32px	
+--ts-subrow-kind-disc-h	yl	equal	22px	22px
+--ts-subrow-kind-disc-w	yl	equal	24px	24px
+--ts-subrow-kind-gap	yl	equal	2px	2px
+--ts-subrow-kind-icon	yl	equal	20px	20px
+--ts-subrow-kind-label	yl	equal	13px	13px
+--ts-subrow-kind-pad-top	yl	equal	5px	5px
+--ts-subrow-kind-radius	yl	equal	16px	16px
+--ts-subrow-kind-side	yl	equal	6px	6px
+--ts-subrow-line	yl	equal	rgb(30, 58, 138)	rgb(30, 58, 138)
+--ts-subrow-mist	yl	equal	32px	32px
+--ts-subrow-mist-peak	yl	equal	0.5	0.5
+--ts-subrow-row-edge	yl	equal	3px	3px
+--ts-subrow-row-radius	yl	equal	18px	18px
+--ts-subrow-stop-cell	yl	no-mock	60px	
+--ts-subrow-stop-half	yl	no-mock	30px	
+--ts-subrow-v12-close-in	yl	no-mock	9px	
+--ts-subrow-v12-close-top	yl	no-mock	-11px	
+--ts-subrow-v12-disc	yl	no-mock	38px	
+--ts-subrow-v12-gap	yl	no-mock	22px	
+--ts-subrow-v12-inset	yl	no-mock	12px	
+--ts-subrow-v12-kind-top	yl	no-mock	13px	
+--ts-subrow-v12-subs-in	yl	no-mock	3px	
+--ts-subrow-v12-well-foot	yl	no-mock	6px	
+--ts-subrow-v12-well-gap	yl	no-mock	7px	
+--ts-subrow-v12-well-pad	yl	no-mock	2px	
+--ts-surface	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-surface-2	yl	equal	rgb(244, 240, 232)	rgb(244, 240, 232)
+--ts-system-edge	yl	equal	4px	4px
+--ts-system-ink	yl	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-system-ink-2	yl	equal	rgb(220, 214, 245)	rgb(220, 214, 245)
+--ts-tape-stretch	yl	equal	1.4	1.4
+--ts-text-halo	yl	equal	rgba(0, 0, 0, 0.85)	rgba(0, 0, 0, 0.85)
+--ts-text-halo-blur	yl	equal	8px	8px
+--ts-text-halo-close-width	yl	equal	0.5px	0.5px
+--ts-text-halo-drop	yl	equal	1px	1px
+--ts-textpanel-chevron-in	yl	no-mock	14px	
+--ts-textpanel-chevron-top	yl	no-mock	16px	
+--ts-tilt-tape	yl	equal	-28deg	-28deg
+--ts-tint-focus-halo	yl	equal	0	0
+--ts-topbar-glow-drop	yl	retired AT-261 dead kind (mock head discs carry no glow)		0px 0px 16px 3px rgba(255,177,74,.55)
+--ts-topbar-line	yl	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-topbar-line-width	yl	equal	2px	2px
+--ts-track-drop	yl	no-mock	0px 1px 0px 0px rgba(255,255,255,.75)	
+--ts-track-face	yl	no-mock	rgba(20, 17, 13, 0.055)	
+--ts-track-floor	yl	no-mock	rgba(20, 17, 13, 0.46)	
+--ts-track-floor-drop	yl	no-mock	0px 1px 0px 0px rgba(255,255,255,.9)	
+--ts-track-floor-height	yl	no-mock	10px	
+--ts-track-floor-volume	yl	no-mock	inset 0px 2px 2px 0px rgba(20,17,13,.35)	
+--ts-track-volume	yl	no-mock	inset 0px 1.5px 2px 0px rgba(20,17,13,.16), inset 0px 0px 0px 0.75px rgba(20,17,13,.10), inset 0px -1px 0px 0px rgba(255,255,255,.95)	
+--ts-veil-glass	yl	equal	rgba(251, 248, 242, 0.72)	rgba(251, 248, 242, 0.72)
+--ts-wall-label-ink	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-wall-route-ink	yl	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-wave-bar-share	yl	equal	0.42	0.42
+--ts-well-drop	yl	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	0px 1.5px 0px 0px rgba(255,255,255,.85)	0px 4px 16px 0px rgba(20,17,13,.32)
+--ts-well-face	yl	no-mock	rgba(20, 17, 13, 0.085)	
+--ts-well-volume	yl	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	inset 0px 6px 9px -2px rgba(20,17,13,.26), inset 0px 1.5px 0px 0px rgba(20,17,13,.20), inset 0px 0px 0px 0.75px rgba(20,17,13,.14), inset 0px -2px 0px 0px rgba(255,255,255,.95)	inset 0px 1px 0px 0px rgba(255,255,255,1)
+--ts-wobble	yl	equal	0	0
+--ts-wobble-round	yl	equal	0.6	0.6
+--ts-world-drop	yl	retired AT-261 dead kind		0px 10px 20px -10px rgba(20,17,13,.38), 0px 2px 4px -1px rgba(20,17,13,.14), 0px 0px 10px 2px rgba(255,248,236,.9)
+--ts-world-edge	yl	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-world-volume	yl	retired AT-261 dead kind		inset 0px 0px 0px 2.5px linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72) 38%, rgba(20,17,13,.40))
+--ts-accent	yd	equal	rgb(147, 181, 238)	#93B5EE
+--ts-accent-2	yd	equal	rgb(180, 120, 40)	rgb(180, 120, 40)
+--ts-accent-ring	yd	=d AT-253: Playful dark Selected = sky, its ring follows (role of --ts-accent)	rgb(147, 181, 238)	rgb(226, 216, 198)
+--ts-accent-shine	yd	equal	rgb(226, 236, 255)	rgb(226, 236, 255)
+--ts-accent-text	yd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-action-button	yd	equal	rgba(38, 46, 107, 0.9)	rgba(38, 46, 107, 0.9)
+--ts-app-glass	yd	retired AT-261 → --ts-glass-bar		rgba(38, 46, 107, 0.895)
+--ts-app-glass-blur	yd	equal	0	0
+--ts-app-glass-edge	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-avatar-badge-face-voice	yd	equal	0.06	0.06
+--ts-avatar-badge-out-ink	yd	equal	0.45	0.45
+--ts-avatar-badge-think-arc	yd	equal	0.22	0.22
+--ts-avatar-icon-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-avatar-paused-face	yd	equal	0.6	0.6
+--ts-avatar-track-alpha	yd	equal	0.14	0.14
+--ts-avatar-voice-halo	yd	equal	7px	7px
+--ts-backdrop-far-scale	yd	equal	1.08	1.08
+--ts-balloon-band-stroke	yd	equal	1.6px	1.6px
+--ts-balloon-bead	yd	equal	48px	48px
+--ts-balloon-caption	yd	equal	260px	260px
+--ts-balloon-halo	yd	equal	2px	2px
+--ts-balloon-panel	yd	equal	60%	60%
+--ts-balloon-string	yd	equal	2px	2px
+--ts-balloon-tag-drop	yd	no-mock	6	
+--ts-balloon-tag-gap	yd	no-mock	10	
+--ts-balloon-tag-tilt	yd	no-mock	-6	
+--ts-balloon-tail-deep	yd	equal	0.28	0.28
+--ts-balloon-tail-stroke	yd	equal	1.4px	1.4px
+--ts-balloon-tape-along	yd	equal	16px	16px
+--ts-balloon-tape-face	yd	no-mock	rgb(17, 26, 72)	
+--ts-balloon-tape-h	yd	equal	17px	17px
+--ts-balloon-tape-ink	yd	no-mock	rgb(255, 248, 236)	
+--ts-balloon-tape-min-w	yd	equal	34px	34px
+--ts-balloon-tape-pad	yd	equal	14px	14px
+--ts-balloon-tape-tail	yd	equal	6px	6px
+--ts-balloon-tape-tilt-share	yd	equal	0.35	0.35
+--ts-balloon-tape-wave	yd	equal	1.6	1.6
+--ts-bar	yd	=d AT-244 deeper navy 17,26,72 (TK 38,48,112 pre-AT-244)	rgb(17, 26, 72)	rgb(38, 48, 112)
+--ts-bar-height	yd	equal	44px	44px
+--ts-button-glass	yd	=s AT-244 deeper navy 17,26,72, seen .93 of the V12D disc .92	rgba(17, 26, 72, 0.93)	rgba(38, 46, 107, 0.85)
+--ts-button-glass-edge	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-button-height-l	yd	equal	56px	56px
+--ts-button-height-s	yd	equal	40px	40px
+--ts-button-pad	yd	size AT-260 sizes not targets	22px	20px
+--ts-chevron-breath	yd	equal	1.6	1.6
+--ts-chevron-face	yd	retired AT-261 → --ts-glass-bar		rgba(38, 46, 107, 0.895)
+--ts-chevron-light-alpha	yd	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	0.07	0.75
+--ts-chevron-light-edge	yd	no-mock	rgba(255, 255, 255, 0.38)	
+--ts-chevron-light-face	yd	=d AT-255 (V12d chevron light, UnityAheadAt mode:light/dark)	rgb(255, 255, 255)	rgba(38, 46, 107, 0.92)
+--ts-chevron-secondary-alpha	yd	equal	0.4	0.4
+--ts-chevron-stroke-bold	yd	equal	2.4	2.4
+--ts-chevron-tab-alpha	yd	equal	1	1
+--ts-chip-disc	yd	no-mock	28px	
+--ts-chip-disc-face	yd	no-mock	rgba(127, 127, 127, 0.14)	
+--ts-chip-disc-inset	yd	no-mock	6px	
+--ts-chip-disc-pad	yd	no-mock	6px	
+--ts-chip-face	yd	retired AT-261 → --ts-glass-nested (AT-258.2)		rgba(38, 46, 107, 0.9)
+--ts-chip-height	yd	size AT-260 sizes not targets	36px	32px
+--ts-chip-pad-x	yd	no-mock	14px	
+--ts-chip-radius	yd	size AT-260 sizes not targets	18px	16px
+--ts-chosen-face	yd	equal	rgb(38, 48, 112)	rgb(38, 48, 112)
+--ts-chosen-volume	yd	equal	0px 0px 0px 0px transparent	0px 0px 0px 0px transparent
+--ts-chrome-band	yd	retired AT-261 → --ts-glass-panel		rgb(38, 46, 107)
+--ts-chrome-disc	yd	equal	36px	36px
+--ts-chrome-glass	yd	retired AT-261 → --ts-button-glass		rgb(38, 46, 107)
+--ts-chrome-glass-hero	yd	equal	rgb(24, 32, 80)	rgb(24, 32, 80)
+--ts-chrome-line-hero	yd	equal	rgba(255, 255, 255, 0.32)	rgba(255, 255, 255, 0.32)
+--ts-comet-glow-alpha	yd	equal	0.3	0.3
+--ts-comet-glow-width	yd	equal	3px	3px
+--ts-commands-all-face	yd	retired AT-261 → --ts-clear		rgba(0, 0, 0, 0)
+--ts-commands-item-face	yd	retired AT-261 → --ts-well-face		rgba(0, 0, 0, 0)
+--ts-commands-slot-cta	yd	no-mock	54px	
+--ts-compare-line	yd	equal	2px	2px
+--ts-contact-shadow	yd	equal	0.28	0.28
+--ts-control-drop	yd	equal	0px 6px 12px -4px rgba(0,0,0,.5)	0px 6px 12px -4px rgba(0,0,0,.5)
+--ts-control-edge	yd	equal	rgb(143, 141, 184)	rgb(143, 141, 184)
+--ts-control-inset	yd	no-mock	3px	
+--ts-control-volume	yd	equal	inset 0px 2px 0px 0px rgba(214,226,255,.85)	inset 0px 2px 0px 0px rgba(214,226,255,.85)
+--ts-cta-drop	yd	no-mock	0px 6px 12px -4px rgba(0,0,0,.5)	
+--ts-cta-halo	yd	=d AT-247 V11 CTA halo (UnityAheadAt V11)	rgb(240, 178, 72)	rgb(242, 181, 68)
+--ts-cta-lift	yd	equal	-6%	-6%
+--ts-cta-line	yd	=d NIGHT-18DEC G-A row 131 (.88)	rgba(255, 248, 236, 0.88)	rgba(255, 248, 236, 0.62)
+--ts-cta-scale	yd	equal	1.08	1.08
+--ts-cta-scale-disc	yd	equal	1.1	1.1
+--ts-cta-star	yd	no-mock	rgb(242, 181, 68)	
+--ts-cta-volume	yd	no-mock	none	
+--ts-demo-arc-line	yd	equal	3	3
+--ts-demo-edge	yd	equal	1.3	1.3
+--ts-demo-hand-edge-share	yd	equal	1.3	1.3
+--ts-demo-hand-lift	yd	equal	12px	12px
+--ts-demo-hand-opacity	yd	equal	0.72	0.72
+--ts-demo-hand-pill-bob	yd	equal	4px	4px
+--ts-demo-hand-pill-h	yd	equal	26px	26px
+--ts-demo-hand-pill-high	yd	equal	0.2	0.2
+--ts-demo-hand-pill-line	yd	equal	2.2px	2.2px
+--ts-demo-hand-pill-low	yd	equal	0.74	0.74
+--ts-demo-hand-pill-w	yd	equal	46px	46px
+--ts-demo-hand-press-scale	yd	equal	0.86	0.86
+--ts-demo-hand-ring	yd	equal	40px	40px
+--ts-demo-hand-ring-opacity	yd	equal	0.55	0.55
+--ts-demo-hand-ripple	yd	equal	44px	44px
+--ts-demo-hand-ripple-edge-share	yd	equal	0.6	0.6
+--ts-demo-hand-ripple-from	yd	equal	0.35	0.35
+--ts-demo-hand-ripple-line	yd	equal	2px	2px
+--ts-demo-hand-scroll-base-ms	yd	equal	450	450
+--ts-demo-hand-scroll-max-ms	yd	equal	1200	1200
+--ts-demo-hand-scroll-min-ms	yd	equal	500	500
+--ts-demo-hand-scroll-ms-per-pt	yd	equal	0.75	0.75
+--ts-demo-hand-trail-share	yd	equal	0.8	0.8
+--ts-demo-hand-trail-width	yd	equal	6px	6px
+--ts-demo-hand-veil-share	yd	equal	0.5	0.5
+--ts-demo-ripple-edge	yd	equal	0.6	0.6
+--ts-duration-avatar-think-turn	yd	equal	1.4s	1.4s
+--ts-duration-blink	yd	equal	1.2s	1.2s
+--ts-duration-demo-hand-between	yd	equal	0.25s	0.25s
+--ts-duration-demo-hand-drag	yd	equal	3s	3s
+--ts-duration-demo-hand-glide	yd	equal	0.62s	0.62s
+--ts-duration-demo-hand-lift	yd	equal	0.26s	0.26s
+--ts-duration-demo-hand-off	yd	equal	0.2s	0.2s
+--ts-duration-demo-hand-pill-bob	yd	equal	0.5s	0.5s
+--ts-duration-demo-hand-press	yd	equal	0.12s	0.12s
+--ts-duration-demo-hand-ripple	yd	equal	0.36s	0.36s
+--ts-duration-demo-hand-trail	yd	equal	0.09s	0.09s
+--ts-duration-demo-hand-up	yd	equal	0.14s	0.14s
+--ts-duration-demo-hand-wait	yd	equal	0.06s	0.06s
+--ts-duration-live-lights	yd	equal	24s	24s
+--ts-duration-live-rest	yd	equal	9s	9s
+--ts-duration-live-think	yd	equal	2.4s	2.4s
+--ts-duration-navbar-slide	yd	equal	0.5s	0.5s
+--ts-duration-show-bar-breath	yd	equal	1.8s	1.8s
+--ts-duration-show-bar-breath-after	yd	equal	0.5s	0.5s
+--ts-duration-show-bar-fade	yd	equal	0.36s	0.36s
+--ts-ease-wobble	yd	equal	ease-out-elastic	ease-out-elastic
+--ts-edge-chevron	yd	equal	26px	26px
+--ts-edge-chevron-inset	yd	equal	6px	6px
+--ts-edge-chevron-room-gap	yd	equal	12px	12px
+--ts-edge-glow-along	yd	equal	180px	180px
+--ts-edge-glow-depth	yd	equal	26px	26px
+--ts-edge-mid-depth	yd	equal	8px	8px
+--ts-edge-plate-rim	yd	equal	1.5px	1.5px
+--ts-edge-plate-share	yd	equal	0.7	0.7
+--ts-edge-small-gap	yd	equal	8px	8px
+--ts-edge-small-h	yd	equal	64px	64px
+--ts-edge-small-pad	yd	equal	6px	6px
+--ts-edge-small-photo	yd	equal	52px	52px
+--ts-edge-small-w	yd	equal	210px	210px
+--ts-elevation-1	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-elevation-2	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-elevation-3	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-family-about-glass	yd	equal	rgba(14, 47, 48, 0.7)	rgba(14, 47, 48, 0.7)
+--ts-family-about-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-animate-glass	yd	equal	rgba(43, 29, 39, 0.7)	rgba(43, 29, 39, 0.7)
+--ts-family-animate-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-ar-glass	yd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-ar-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-community-glass	yd	equal	rgba(53, 28, 29, 0.7)	rgba(53, 28, 29, 0.7)
+--ts-family-community-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-guides-glass	yd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-guides-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-media-glass	yd	equal	rgba(27, 35, 50, 0.7)	rgba(27, 35, 50, 0.7)
+--ts-family-media-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-meta-glass	yd	equal	rgba(40, 38, 33, 0.7)	rgba(40, 38, 33, 0.7)
+--ts-family-meta-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-navigation-glass	yd	equal	rgba(38, 41, 21, 0.7)	rgba(38, 41, 21, 0.7)
+--ts-family-navigation-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-play-glass	yd	equal	rgba(53, 28, 29, 0.7)	rgba(53, 28, 29, 0.7)
+--ts-family-play-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-stories-glass	yd	equal	rgba(46, 31, 12, 0.7)	rgba(46, 31, 12, 0.7)
+--ts-family-stories-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-family-visit-glass	yd	equal	rgba(24, 39, 25, 0.7)	rgba(24, 39, 25, 0.7)
+--ts-family-visit-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-field-open-halo	yd	equal	4px	4px
+--ts-field-raised	yd	equal	rgb(48, 50, 84)	rgb(48, 50, 84)
+--ts-font-body-halo	yd	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset"")"
+--ts-font-display-halo	yd	equal	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK Halo.asset"")"	"url(""/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-Medium UITK Halo.asset"")"
+--ts-fullballoon-foot	yd	equal	8px	8px
+--ts-fullballoon-h	yd	equal	54px	54px
+--ts-fullballoon-icon	yd	equal	24px	24px
+--ts-fullballoon-w	yd	equal	44px	44px
+--ts-glass-bar	yd	=s AT-244 deeper navy 17,26,72, seen alpha of .90	rgba(17, 26, 72, 0.975)	rgba(38, 46, 107, 0.895)
+--ts-glass-drop	yd	equal	0px 6px 12px -4px rgba(0,0,0,.5)	0px 6px 12px -4px rgba(0,0,0,.5)
+--ts-glass-edge	yd	equal	rgba(255, 255, 255, 0.14)	rgba(255, 255, 255, 0.14)
+--ts-glass-firm	yd	retired AT-261 → --ts-glass-panel		rgba(38, 46, 107, 0.92)
+--ts-glass-ground	yd	equal	rgb(38, 46, 107)	rgb(38, 46, 107)
+--ts-glass-hi	yd	equal	rgba(255, 255, 255, 0.18)	rgba(255, 255, 255, 0.18)
+--ts-glass-media	yd	=s = the bar face (AT-261 one face per role; AT-244)	rgba(17, 26, 72, 0.975)	rgba(38, 46, 107, 0.895)
+--ts-glass-narrow	yd	retired AT-261 → --ts-glass-panel		rgba(38, 46, 107, 0.915)
+--ts-glass-nested	yd	=s seen alpha of the mock .94 (seen_alpha_v11.py, AT-244)	rgba(10, 16, 50, 0.955)	rgba(10,16,50,.94)
+--ts-glass-over	yd	retired AT-261 → --ts-button-glass		rgba(17,26,72,.92)
+--ts-glass-over-edge	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-glass-over-ink	yd	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-glass-over-on	yd	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-glass-over-shadow	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-glass-panel	yd	=s seen alpha of the mock .92/.94 (seen_alpha_v11.py, AT-244/252)	rgba(17, 26, 72, 0.985)	rgba(17,26,72,.94)
+--ts-glass-plate	yd	retired AT-261 → --ts-glass-panel		rgba(38, 46, 107, 0.915)
+--ts-glass-read	yd	retired AT-261 → --ts-glass-panel		rgba(38, 46, 107, 0.92)
+--ts-glass-shadow	yd	equal	rgba(0, 0, 0, 0.35)	rgba(0, 0, 0, 0.35)
+--ts-glass-sheet	yd	equal	rgb(24, 32, 80)	rgb(24, 32, 80)
+--ts-glass-stack	yd	equal	rgb(24, 32, 80)	rgb(24, 32, 80)
+--ts-glass-stage	yd	equal	rgba(38, 46, 107, 0.3)	rgba(38, 46, 107, 0.3)
+--ts-glass-tab	yd	retired AT-261 → --ts-button-glass		rgba(38, 46, 107, 0.895)
+--ts-glass-volume	yd	equal	inset 0px 2px 0px 0px rgba(214,226,255,.85)	inset 0px 2px 0px 0px rgba(214,226,255,.85)
+--ts-glint	yd	equal	rgb(226, 236, 255)	rgb(226, 236, 255)
+--ts-glint-buttons	yd	equal	1	1
+--ts-glint-halo	yd	equal	rgba(226, 236, 255, 0.6)	rgba(226, 236, 255, 0.6)
+--ts-glint-halo-size	yd	equal	2	2
+--ts-glint-line	yd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.4	0
+--ts-glint-line-inset	yd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0.08	0
+--ts-glint-line-width	yd	no-mock	4	
+--ts-glint-line-y	yd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	2.5	0
+--ts-glint-low-top	yd	equal	0	0
+--ts-glint-points	yd	=d AT-254/258 glints option A (Unity option sheet v11_glint_options)	0	1.3
+--ts-glint-star	yd	equal	12	12
+--ts-glint-streak	yd	equal	3	3
+--ts-glint-stroke	yd	equal	rgba(214, 226, 255, 0.85)	rgba(214, 226, 255, 0.85)
+--ts-glow-burst	yd	equal	0.65	0.65
+--ts-glow-drop-1	yd	equal	4	4
+--ts-glow-drop-1-a	yd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.46
+--ts-glow-drop-2	yd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	7	9
+--ts-glow-drop-2-a	yd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.2
+--ts-glow-edge-mid	yd	equal	0.1	0.1
+--ts-glow-edge-peak	yd	equal	0.38	0.38
+--ts-glow-halo-a	yd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.4
+--ts-glow-halo-blur	yd	equal	9	9
+--ts-glow-halo-spread	yd	equal	0	0
+--ts-glow-rim	yd	equal	1	1
+--ts-glow-rim-a	yd	=d AT-247/255 cycle 3: CTA halo off in dark, ring/rim per D28/D37	0	0.3
+--ts-glow-ring-a	yd	equal	0.75	0.75
+--ts-glow-ring-w	yd	equal	1.5px	1.5px
+--ts-gold-ink	yd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-halo-rim	yd	equal	1px	1px
+--ts-halo-spark-edge-alpha	yd	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	0	0.55
+--ts-halo-spark-edge-width	yd	equal	4.6px	4.6px
+--ts-halo-spark-width	yd	=d NIGHT-18DEC G-A row 127 (spark 2.6, no edge)	2.6px	3px
+--ts-halo-thin-share	yd	equal	0.5	0.5
+--ts-hand-amp	yd	equal	1.3	1.3
+--ts-hand-bold	yd	equal	2.6px	2.6px
+--ts-hand-corner-thin	yd	equal	0.65	0.65
+--ts-hand-cta	yd	equal	2.4px	2.4px
+--ts-hand-dash-off	yd	equal	4px	4px
+--ts-hand-dash-on	yd	equal	5px	5px
+--ts-hand-hi	yd	equal	1.5	1.5
+--ts-hand-ink-share	yd	equal	0.88	0.88
+--ts-hand-lo	yd	equal	0.5	0.5
+--ts-hand-nested	yd	no-mock	1.3px	
+--ts-hand-normal	yd	equal	2px	2px
+--ts-hand-seam	yd	equal	8	8
+--ts-hand-swell	yd	equal	1.4	1.4
+--ts-hand-tail-half-share	yd	equal	0.8	0.8
+--ts-hand-tall-pill	yd	equal	72px	72px
+--ts-handle-height	yd	equal	20px	20px
+--ts-head-bar-inset-x	yd	no-mock	8px	
+--ts-head-bar-inset-y	yd	no-mock	6px	
+--ts-head-bar-radius	yd	no-mock	30px	
+--ts-hero-glow	yd	equal	rgba(10, 8, 6, 0.72)	rgba(10, 8, 6, 0.72)
+--ts-icon-button-l	yd	equal	52px	52px
+--ts-icon-button-m	yd	equal	44px	44px
+--ts-icon-button-main	yd	equal	56px	56px
+--ts-illustration-line-share	yd	equal	0.06	0.06
+--ts-illustration-ring-1-line	yd	equal	4px	4px
+--ts-illustration-ring-line	yd	equal	2px	2px
+--ts-ink	yd	equal	rgb(255, 248, 236)	rgb(255, 248, 236)
+--ts-ink-2	yd	equal	rgb(220, 214, 245)	rgb(220, 214, 245)
+--ts-ink-3	yd	equal	rgb(201, 197, 230)	rgb(201, 197, 230)
+--ts-label-shadow	yd	equal	rgba(20, 17, 13, 0.28)	rgba(20, 17, 13, 0.28)
+--ts-line	yd	equal	rgb(143, 141, 184)	rgb(143, 141, 184)
+--ts-line-width	yd	equal	1px	1px
+--ts-link-line	yd	no-mock	rgba(242, 181, 68, 0.6)	
+--ts-lip-l	yd	equal	6px	6px
+--ts-lip-m	yd	equal	4px	4px
+--ts-lip-s	yd	equal	3px	3px
+--ts-live-cloud-1a	yd	no-mock	rgb(250, 196, 96)	
+--ts-live-cloud-1b	yd	no-mock	rgba(226, 156, 64, 0.85)	
+--ts-live-cloud-1c	yd	no-mock	rgba(160, 104, 58, 0.35)	
+--ts-live-cloud-2a	yd	no-mock	rgba(232, 164, 70, 0.95)	
+--ts-live-cloud-2b	yd	no-mock	rgba(170, 110, 60, 0.5)	
+--ts-live-cloud-3a	yd	no-mock	rgba(6, 12, 46, 0.95)	
+--ts-live-cloud-3b	yd	no-mock	rgba(10, 20, 64, 0.6)	
+--ts-live-cloud-4	yd	no-mock	rgba(28, 56, 160, 0.85)	
+--ts-live-cloud-5	yd	no-mock	rgba(255, 214, 140, 0.8)	
+--ts-live-comet-reach	yd	no-mock	10px	
+--ts-live-comet-width	yd	equal	3px	3px
+--ts-live-drop	yd	no-mock	0px 6px 12px -4px rgba(0,0,0,.5)	
+--ts-live-frost	yd	no-mock	rgba(10, 18, 60, 0.65)	
+--ts-live-glow	yd	no-mock	rgba(240, 178, 72, 0.3)	
+--ts-live-glow-blur	yd	no-mock	24	
+--ts-live-ground	yd	no-mock	1	
+--ts-live-light-1	yd	equal	rgba(10, 20, 64, 0.85)	rgba(10, 20, 64, 0.85)
+--ts-live-light-2	yd	equal	rgba(240, 178, 72, 0.8)	rgba(240, 178, 72, 0.8)
+--ts-live-light-3	yd	equal	rgba(200, 138, 60, 0.42)	rgba(200, 138, 60, 0.42)
+--ts-live-seen	yd	no-mock	1.2	
+--ts-live-speak-glow-max	yd	equal	1.6	1.6
+--ts-live-speak-glow-min	yd	equal	0.7	0.7
+--ts-live-speak-width-max	yd	equal	2	2
+--ts-live-star	yd	no-mock	rgb(255, 231, 174)	
+--ts-live-volume	yd	no-mock	inset 0px 2px 0px 0px rgba(214,226,255,.85)	
+--ts-locate-chip	yd	equal	rgba(255, 255, 255, 0.96)	rgba(255, 255, 255, 0.96)
+--ts-locate-chip-ink	yd	equal	rgb(18, 59, 50)	rgb(18, 59, 50)
+--ts-locate-cyan-rim	yd	equal	rgb(139, 228, 255)	rgb(139, 228, 255)
+--ts-locate-disc-edge	yd	equal	rgb(231, 236, 233)	rgb(231, 236, 233)
+--ts-locate-glass	yd	equal	rgba(255, 255, 255, 0.78)	rgba(255, 255, 255, 0.78)
+--ts-locate-glass-line	yd	equal	rgba(255, 255, 255, 0.95)	rgba(255, 255, 255, 0.95)
+--ts-locate-green-rim	yd	equal	rgb(184, 239, 122)	rgb(184, 239, 122)
+--ts-locate-halo	yd	equal	rgba(0, 0, 0, 0.8)	rgba(0, 0, 0, 0.8)
+--ts-locate-shadow	yd	equal	rgba(0, 0, 0, 0.5)	rgba(0, 0, 0, 0.5)
+--ts-locate-teal-rim	yd	equal	rgb(127, 227, 196)	rgb(127, 227, 196)
+--ts-map-glow	yd	equal	rgb(255, 181, 71)	rgb(255, 181, 71)
+--ts-map-ink	yd	equal	rgb(255, 251, 240)	rgb(255, 251, 240)
+--ts-mat-balloon	yd	equal	rgb(52, 68, 159)	rgb(52, 68, 159)
+--ts-mat-balloon-2	yd	equal	rgb(29, 39, 102)	rgb(29, 39, 102)
+--ts-mat-balloon-lip	yd	equal	rgb(242, 181, 68)	rgb(242, 181, 68)
+--ts-mat-brass	yd	equal	rgb(231, 207, 138)	rgb(231, 207, 138)
+--ts-mat-brass-2	yd	equal	rgb(160, 122, 44)	rgb(160, 122, 44)
+--ts-mat-brass-gold	yd	equal	rgba(246, 197, 82, 0.45)	rgba(246, 197, 82, 0.45)
+--ts-mat-paper	yd	equal	rgb(38, 51, 45)	rgb(38, 51, 45)
+--ts-mat-paper-eye	yd	equal	rgb(246, 197, 82)	rgb(246, 197, 82)
+--ts-mat-paper-frame	yd	equal	rgb(107, 74, 42)	rgb(107, 74, 42)
+--ts-mat-paper-ink	yd	equal	rgb(246, 242, 230)	rgb(246, 242, 230)
+--ts-mat-paper-ink-2	yd	equal	rgb(227, 224, 211)	rgb(227, 224, 211)
+--ts-mat-paper-tape	yd	equal	rgba(246, 220, 140, 0.7)	rgba(246, 220, 140, 0.7)
+--ts-mat-wood	yd	equal	rgb(106, 63, 31)	rgb(106, 63, 31)
+--ts-mat-wood-2	yd	equal	rgb(83, 48, 26)	rgb(83, 48, 26)
+--ts-mat-wood-edge	yd	equal	rgb(42, 23, 10)	rgb(42, 23, 10)
+--ts-mat-wood-eye	yd	equal	rgb(246, 197, 82)	rgb(246, 197, 82)
+--ts-mat-wood-ink	yd	equal	rgb(255, 240, 214)	rgb(255, 240, 214)
+--ts-mat-wood-ink-2	yd	equal	rgb(241, 223, 195)	rgb(241, 223, 195)
+--ts-media-bar-lift	yd	equal	-16px	-16px
+--ts-media-full-bar-at	yd	equal	172px	172px
+--ts-media-plan-line	yd	=d AT-253: role of --ts-accent (sky)	rgb(147, 181, 238)	rgb(226, 216, 198)
+--ts-media-progress-track	yd	no-mock	rgba(255, 255, 255, 0.45)	
+--ts-media-stage	yd	equal	rgb(206, 198, 185)	rgb(206, 198, 185)
+--ts-media-stage-tallest	yd	equal	360	360
+--ts-minimap-dot-edge	yd	equal	rgba(0, 0, 0, 0.6)	rgba(0, 0, 0, 0.6)
+--ts-navbar-bump-half	yd	equal	50	50
+--ts-navbar-cradle-gap	yd	equal	7	7
+--ts-navbar-disc-filled	yd	equal	32	32
+--ts-navbar-disc-icon-filled	yd	equal	18px	18px
+--ts-navbar-disc-icon-raised	yd	equal	20px	20px
+--ts-navbar-disc-raised	yd	equal	48	48
+--ts-navbar-disc-stroke	yd	equal	2	2
+--ts-navbar-edge-step	yd	equal	2px	2px
+--ts-navbar-face	yd	no-mock	40px	
+--ts-navbar-face-lift	yd	no-mock	-18px	
+--ts-navbar-float-gap	yd	equal	20	20
+--ts-navbar-gap	yd	equal	8px	8px
+--ts-navbar-glass	yd	retired AT-261 → --ts-glass-panel		rgba(17,26,72,.94)
+--ts-navbar-hair-width	yd	equal	1px	1px
+--ts-navbar-height	yd	equal	64	64
+--ts-navbar-height-compact	yd	equal	52	52
+--ts-navbar-hi-grow	yd	equal	8	8
+--ts-navbar-hi-over	yd	equal	0.333333343	0.333333343
+--ts-navbar-icon	yd	equal	22px	22px
+--ts-navbar-inset	yd	size AT-260 sizes not targets	10	16
+--ts-navbar-label	yd	size AT-260 sizes not targets (Q-V12-4)	11.5px	13px
+--ts-navbar-main-chosen	yd	=d AT-253: role of --ts-accent (sky)	rgb(147, 181, 238)	rgb(226, 216, 198)
+--ts-navbar-main-chosen-ink	yd	=d AT-253: role of --ts-on-accent (navy #10173A)	rgb(16, 23, 58)	rgb(26, 18, 6)
+--ts-navbar-pad	yd	equal	10px	10px
+--ts-navbar-pill-inset	yd	equal	3	3
+--ts-navbar-raised-radius	yd	equal	18	18
+--ts-navbar-room	yd	equal	26	26
+--ts-navbar-stroke	yd	equal	1.8	1.8
+--ts-navbar-stroke-bold	yd	equal	2.6	2.6
+--ts-navbar-wash	yd	equal	0.12	0.12
+--ts-navbar-wash-over	yd	equal	0.2	0.2
+--ts-nested-drop	yd	equal	0px 6px 12px -4px rgba(0,0,0,.5)	0px 6px 12px -4px rgba(0,0,0,.5)
+--ts-nested-line	yd	equal	rgba(214, 226, 255, 0.45)	rgba(214, 226, 255, 0.45)
+--ts-nested-volume	yd	equal	inset 0px 2px 0px 0px rgba(214,226,255,.85)	inset 0px 2px 0px 0px rgba(214,226,255,.85)
+--ts-notice-button	yd	no-mock	36px	
+--ts-notice-button-pad	yd	no-mock	12px	
+--ts-notice-drop	yd	no-mock	0px 12px 24px -10px rgba(0,0,0,.7)	
+--ts-notice-light-glow	yd	no-mock	10px	
+--ts-notice-light-info-drop	yd	no-mock	0px 0px 10px 2px rgb(127,166,238)	
+--ts-notice-light-ok-drop	yd	no-mock	0px 0px 10px 2px rgb(95,203,126)	
+--ts-notice-light-warn-drop	yd	no-mock	0px 0px 10px 2px rgb(240,137,74)	
+--ts-notice-main-face	yd	no-mock	rgb(27, 20, 70)	
+--ts-notice-main-ink	yd	no-mock	rgb(255, 248, 236)	
+--ts-notice-volume	yd	no-mock	0px 0px 0px 0.75px rgba(20,17,13,.30), inset 0px 2px 0px 0px rgba(255,255,255,1), inset 0px -2px 0px 0px rgba(16,23,58,.18)	
+--ts-on-accent	yd	equal	rgb(16, 23, 58)	#10173A
+--ts-on-media-fill-ink	yd	equal	rgb(20, 17, 13)	rgb(20, 17, 13)
+--ts-on-scrim	yd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-on-scrim-2	yd	equal	rgb(241, 233, 218)	rgb(241, 233, 218)
+--ts-on-scrim-3	yd	equal	rgb(189, 182, 170)	rgb(189, 182, 170)
+--ts-on-scrim-ground	yd	equal	rgba(255, 255, 255, 0.06)	rgba(255, 255, 255, 0.06)
+--ts-ontap-balloon-w	yd	equal	232px	232px
+--ts-ontap-disc-rim	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-ontap-face	yd	equal	rgb(29, 39, 102)	rgb(29, 39, 102)
+--ts-ontap-halo	yd	equal	rgb(7, 11, 43)	rgb(7, 11, 43)
+--ts-ontap-ink	yd	equal	rgb(255, 244, 220)	rgb(255, 244, 220)
+--ts-ontap-ink-2	yd	equal	rgb(228, 222, 245)	rgb(228, 222, 245)
+--ts-ontap-line	yd	equal	rgb(255, 227, 163)	rgb(255, 227, 163)
+--ts-open-eyebrow-tracking	yd	equal	1.9px	1.9px
+--ts-outline	yd	=d NIGHT-18DEC G-A: the V11 page's --hand .88	rgba(255, 248, 236, 0.88)	rgb(255, 248, 236)
+--ts-outline-on-media	yd	equal	rgba(255, 255, 255, 0.7)	rgba(255, 255, 255, 0.7)
+--ts-outline-width	yd	equal	2.8px	2.8px
+--ts-path-ink	yd	equal	rgb(226, 216, 198)	rgb(226, 216, 198)
+--ts-period-edge	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-face	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-key-edge	yd	equal	rgba(214, 226, 255, 0.85)	rgba(214,226,255,.85)
+--ts-period-key-face	yd	=s V12D disc face .92, seen .93 (Q5)	rgba(17, 26, 72, 0.93)	rgba(17,26,72,.92)
+--ts-period-key-height	yd	equal	36px	36px
+--ts-period-key-pad	yd	equal	12px	12px
+--ts-period-key-shift	yd	equal	-12px	-12px
+--ts-period-lit-face	yd	equal	rgb(24, 32, 80)	rgb(24, 32, 80)
+--ts-period-pad-x	yd	equal	0px	0px
+--ts-period-pad-y	yd	equal	0px	0px
+--ts-period-radius	yd	equal	0px	0px
+--ts-period-rule	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-period-rule-width	yd	equal	0px	0px
+--ts-progress-time-knob	yd	equal	16px	16px
+--ts-progress-track	yd	equal	rgb(60, 58, 55)	rgb(60, 58, 55)
+--ts-raised-drop	yd	equal	0px 2px 4px 0px rgba(0,0,0,.45), 0px 6px 12px -2px rgba(0,0,0,.45)	0px 2px 4px 0px rgba(0,0,0,.45), 0px 6px 12px -2px rgba(0,0,0,.45)
+--ts-raised-volume	yd	equal	inset 0px 1px 0px 0px rgba(255,255,255,.32)	inset 0px 1px 0px 0px rgba(255,255,255,.32)
+--ts-readalong-sliver	yd	equal	6px	6px
+--ts-recorder-glow-band	yd	equal	0.09	0.09
+--ts-recorder-glow-loud	yd	equal	1	1
+--ts-recorder-glow-quiet	yd	equal	0.6	0.6
+--ts-recorder-glow-size	yd	equal	3.4	3.4
+--ts-rim-band	yd	equal	1px	1px
+--ts-rim-on-media	yd	equal	rgba(255, 255, 255, 0.24)	rgba(255, 255, 255, 0.24)
+--ts-rim-sweep-arc	yd	equal	40	40
+--ts-role-guide-ink	yd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-guide-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-media-ink	yd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-media-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-play-ink	yd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-play-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-save-ink	yd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-save-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-saved-ink	yd	equal	rgb(255, 107, 122)	rgb(255, 107, 122)
+--ts-role-saved-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-role-story-ink	yd	equal	rgb(246, 241, 232)	rgb(246, 241, 232)
+--ts-role-story-lip	yd	equal	rgba(0, 0, 0, 0)	rgba(0, 0, 0, 0)
+--ts-scrim	yd	equal	rgba(0, 0, 0, 0.7)	rgba(0, 0, 0, 0.7)
+--ts-scrim-alpha	yd	equal	0.78	0.78
+--ts-scrim-hero	yd	equal	rgba(10, 8, 6, 0.94)	rgba(10, 8, 6, 0.94)
+--ts-scrim-start	yd	equal	40	40
+--ts-scrim-tint	yd	equal	rgb(10, 8, 6)	rgb(10, 8, 6)
+--ts-scroll-close-ink	yd	equal	rgba(255, 236, 200, 0.9)	rgba(255, 236, 200, 0.9)
+--ts-scroll-ink	yd	equal	rgb(62, 37, 12)	rgb(62, 37, 12)
+--ts-scroll-ink-edge	yd	equal	rgba(62, 37, 12, 0.55)	rgba(62, 37, 12, 0.55)
+--ts-scroll-kind-disc-edge	yd	equal	1.5px	1.5px
+--ts-scroll-knob-line	yd	equal	0.8px	0.8px
+--ts-scroll-knob-room	yd	equal	12px	12px
+--ts-scroll-paper-edge	yd	equal	rgb(154, 106, 46)	rgb(154, 106, 46)
+--ts-scroll-paper-rim	yd	equal	rgb(201, 154, 92)	rgb(201, 154, 92)
+--ts-scroll-roller-line	yd	equal	1px	1px
+--ts-scroll-shadow-bottom	yd	equal	rgba(90, 52, 20, 0.18)	rgba(90, 52, 20, 0.18)
+--ts-scroll-shadow-top	yd	equal	rgba(90, 52, 20, 0.22)	rgba(90, 52, 20, 0.22)
+--ts-scroll-wood-edge	yd	equal	rgb(74, 43, 16)	rgb(74, 43, 16)
+--ts-scroll-wood-handle	yd	equal	rgb(90, 52, 20)	rgb(90, 52, 20)
+--ts-scroll-wood-knob	yd	equal	rgb(138, 88, 40)	rgb(138, 88, 40)
+--ts-seg-check	yd	no-mock	12px	
+--ts-seg-check-gap	yd	no-mock	4px	
+--ts-seg-height	yd	no-mock	44px	
+--ts-seg-pad-x	yd	no-mock	4px	
+--ts-segment-height	yd	equal	4px	4px
+--ts-shadow-floating	yd	equal	0px 2px 8px 0px rgba(0, 0, 0, 0)	0px 2px 8px 0px rgba(0, 0, 0, 0)
+--ts-shadow-hard	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-shadow-overlay	yd	equal	0px 8px 32px 0px rgba(0, 0, 0, 0)	0px 8px 32px 0px rgba(0, 0, 0, 0)
+--ts-shadow-raised	yd	equal	0px 4px 16px 0px rgba(0, 0, 0, 0)	0px 4px 16px 0px rgba(0, 0, 0, 0)
+--ts-shadow-ring	yd	=d AT-253: role of --ts-accent (sky)	0px 0px 0px 0px color-mix(in srgb,rgb(147, 181, 238) calc(30 * 1%),transparent)	0px 0px 0px 0px color-mix(in srgb,rgb(226, 216, 198) calc(30 * 1%),transparent)
+--ts-shadow-ring-on-scrim	yd	equal	0px 0px 0px 0px rgb(255, 255, 255)	0px 0px 0px 0px rgb(255, 255, 255)
+--ts-shadow-text	yd	equal	0px 1px 6px 0px rgba(0, 0, 0, 0.85)	0px 1px 6px 0px rgba(0, 0, 0, 0.85)
+--ts-sheet-open	yd	equal	rgb(24, 32, 80)	rgb(24, 32, 80)
+--ts-show-bar-breath-low	yd	equal	0.78	0.78
+--ts-show-bar-gap	yd	equal	10px	10px
+--ts-show-bar-inset	yd	equal	4px	4px
+--ts-show-bar-width	yd	equal	4px	4px
+--ts-size-button	yd	no-mock	16px	
+--ts-size-chip	yd	size AT-260 sizes not targets	14px	16px
+--ts-size-dropcap	yd	equal	51px	51px
+--ts-size-field	yd	no-mock	16px	
+--ts-solid-drop	yd	equal	0px 6px 12px -4px rgba(0,0,0,.5)	0px 6px 12px -4px rgba(0,0,0,.5)
+--ts-solid-volume	yd	equal	inset 0px 2px 0px 0px rgba(214,226,255,.85)	inset 0px 2px 0px 0px rgba(214,226,255,.85)
+--ts-state-ink-on-strong-above	yd	equal	0.42	0.42
+--ts-subrow-arc-fade	yd	equal	1	1
+--ts-subrow-arc-sweep	yd	equal	90	90
+--ts-subrow-close	yd	equal	26px	26px
+--ts-subrow-close-alpha	yd	equal	0.55	0.55
+--ts-subrow-close-icon	yd	equal	16px	16px
+--ts-subrow-close-lift	yd	equal	-21px	-21px
+--ts-subrow-cut-floor	yd	equal	0.15	0.15
+--ts-subrow-dot-chosen	yd	equal	30px	30px
+--ts-subrow-head-disc	yd	no-mock	40px	
+--ts-subrow-head-gap	yd	no-mock	18px	
+--ts-subrow-head-halo-pull	yd	equal	-8px	-8px
+--ts-subrow-head-halo-room	yd	equal	16px	16px
+--ts-subrow-inner-gap	yd	no-mock	19px	
+--ts-subrow-inner-up	yd	no-mock	32px	
+--ts-subrow-kind-disc-h	yd	equal	22px	22px
+--ts-subrow-kind-disc-w	yd	equal	24px	24px
+--ts-subrow-kind-gap	yd	equal	2px	2px
+--ts-subrow-kind-icon	yd	equal	20px	20px
+--ts-subrow-kind-label	yd	equal	13px	13px
+--ts-subrow-kind-pad-top	yd	equal	5px	5px
+--ts-subrow-kind-radius	yd	equal	16px	16px
+--ts-subrow-kind-side	yd	equal	6px	6px
+--ts-subrow-line	yd	=d AT-253: role of --ts-accent (sky)	rgb(147, 181, 238)	rgb(226, 216, 198)
+--ts-subrow-mist	yd	equal	32px	32px
+--ts-subrow-mist-peak	yd	equal	0.5	0.5
+--ts-subrow-row-edge	yd	equal	3px	3px
+--ts-subrow-row-radius	yd	equal	18px	18px
+--ts-subrow-stop-cell	yd	no-mock	60px	
+--ts-subrow-stop-half	yd	no-mock	30px	
+--ts-subrow-v12-close-in	yd	no-mock	9px	
+--ts-subrow-v12-close-top	yd	no-mock	-11px	
+--ts-subrow-v12-disc	yd	no-mock	38px	
+--ts-subrow-v12-gap	yd	no-mock	22px	
+--ts-subrow-v12-inset	yd	no-mock	12px	
+--ts-subrow-v12-kind-top	yd	no-mock	13px	
+--ts-subrow-v12-subs-in	yd	no-mock	3px	
+--ts-subrow-v12-well-foot	yd	no-mock	6px	
+--ts-subrow-v12-well-gap	yd	no-mock	7px	
+--ts-subrow-v12-well-pad	yd	no-mock	2px	
+--ts-surface	yd	equal	rgb(38, 48, 112)	rgb(38, 48, 112)
+--ts-surface-2	yd	equal	rgb(38, 48, 112)	rgb(38, 48, 112)
+--ts-system-edge	yd	equal	4px	4px
+--ts-system-ink	yd	equal	rgb(27, 20, 70)	rgb(27, 20, 70)
+--ts-system-ink-2	yd	equal	rgb(59, 50, 114)	rgb(59, 50, 114)
+--ts-tape-stretch	yd	equal	1.4	1.4
+--ts-text-halo	yd	equal	rgba(0, 0, 0, 0.85)	rgba(0, 0, 0, 0.85)
+--ts-text-halo-blur	yd	equal	8px	8px
+--ts-text-halo-close-width	yd	equal	0.5px	0.5px
+--ts-text-halo-drop	yd	equal	1px	1px
+--ts-textpanel-chevron-in	yd	no-mock	14px	
+--ts-textpanel-chevron-top	yd	no-mock	16px	
+--ts-tilt-tape	yd	equal	-28deg	-28deg
+--ts-tint-focus-halo	yd	equal	0	0
+--ts-topbar-glow-drop	yd	retired AT-261 dead kind (mock head discs carry no glow)		none
+--ts-topbar-line	yd	equal	rgba(255, 248, 236, 0.8)	rgba(255, 248, 236, 0.8)
+--ts-topbar-line-width	yd	equal	2px	2px
+--ts-track-drop	yd	no-mock	0px 1px 0px 0px rgba(214,226,255,.14)	
+--ts-track-face	yd	no-mock	rgba(4, 8, 34, 0.4)	
+--ts-track-floor	yd	no-mock	rgba(196, 212, 255, 0.5)	
+--ts-track-floor-drop	yd	no-mock	0px 1px 0px 0px rgba(214,226,255,.26)	
+--ts-track-floor-height	yd	no-mock	10px	
+--ts-track-floor-volume	yd	no-mock	inset 0px 2px 2px 0px rgba(0,0,0,.60)	
+--ts-track-volume	yd	no-mock	inset 0px 1.5px 2px 0px rgba(0,0,0,.50), inset 0px 0px 0px 0.75px rgba(0,0,0,.35), inset 0px -1px 0px 0px rgba(214,226,255,.28)	
+--ts-veil-glass	yd	equal	rgba(28, 26, 23, 0.82)	rgba(28, 26, 23, 0.82)
+--ts-wall-label-ink	yd	equal	rgb(255, 255, 255)	rgb(255, 255, 255)
+--ts-wall-route-ink	yd	=d AT-253: role of --ts-on-accent (navy)	rgb(16, 23, 58)	rgb(26, 18, 6)
+--ts-wave-bar-share	yd	equal	0.42	0.42
+--ts-well-drop	yd	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	0px 1.5px 0px 0px rgba(214,226,255,.22)	0px 6px 24px 0px rgba(0,0,0,.55)
+--ts-well-face	yd	no-mock	rgba(4, 8, 34, 0.55)	
+--ts-well-volume	yd	=d AT-249/255 the V12 page's .well.deep recipe (TK value is the pre-V12 well)	inset 0px 6px 9px -2px rgba(0,0,0,.70), inset 0px 1.5px 0px 0px rgba(0,0,0,.55), inset 0px -2px 0px 0px rgba(214,226,255,.55)	inset 0px 1px 0px 0px rgba(255,255,255,.32)
+--ts-wobble	yd	equal	0	0
+--ts-wobble-round	yd	equal	0.6	0.6
+--ts-world-drop	yd	retired AT-261 dead kind		0px 6px 12px -4px rgba(0,0,0,.5), 0px 0px 10px 2px rgba(255,248,236,.4)
+--ts-world-edge	yd	equal	rgb(6, 10, 34)	rgb(6, 10, 34)
+--ts-world-volume	yd	retired AT-261 dead kind		inset 0px 2px 0px 0px rgba(214,226,255,.85)

@@ -1,12 +1,9 @@
+// A list row: a leading icon, words, a line and a trailing part.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // A list row: a leading icon, words, a line and a trailing part.
-    // A list row (the Lab's components/lists.js "row"): a leading icon (or a picture: Picture), its words and a line under them, and a trailing part the host
-    // gives (a switch, a value, a chevron); 56 pt (72 with a line), a divider under it. Settings and You are lists of these.
-    // States: pressed (a press, or ShowPressed), focus, chosen (the visitor's pick: the family's wash and its edge); Playful wears them as a hand box.
     [UxmlElement]
     public partial class TsListRow : VisualElement
     {
@@ -41,19 +38,15 @@ namespace TileStories.Services
         public event Action Tapped;
 
         [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
-        // Chosen on the plain face: the accent edge only, not the family's wash (a whole card of its own: the Path's page shown, MD-540)
         [UxmlAttribute] public bool ChosenPlain { get => ClassListContains(Block + "--chosen-plain"); set => EnableInClassList(Block + "--chosen-plain", value); }
         [UxmlAttribute] public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         [UxmlAttribute] public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
 
-        // Bare (U-CL A5): the row's parts on one line with no height, room, divider or press of its own (a dock head's words and its
-        // button, md-28); the host's row gives the room
         public const string BareClass = Block + "--bare";
         [UxmlAttribute] public bool Bare { get => ClassListContains(BareClass); set { EnableInClassList(BareClass, value); focusable = !value; } }
 
-        // A ● in the words wears the wall's gold (TsText.WallDot: «12 media · ● 6 on the wall», MD-640)
         [UxmlAttribute] public bool WallDot { get => _words.WallDot; set => _words.WallDot = value; }
 
         [UxmlAttribute]
@@ -81,7 +74,6 @@ namespace TileStories.Services
             }
         }
 
-        // A picture at the row's start (the path's list: each page's picture, MD-540), in place of the icon; null removes it
         public UnityEngine.Texture2D Picture
         {
             get => _picture?.style.backgroundImage.value.texture;
@@ -93,10 +85,8 @@ namespace TileStories.Services
             }
         }
 
-        // Expanded (MD-154): the row shows its About text under its line (a chevron in Trailing says it; the host flips it on a tap)
         [UxmlAttribute] public bool Expanded { get => ClassListContains(Block + "--expanded"); set { EnableInClassList(Block + "--expanded", value); ShowAbout(); } }
 
-        // The words an expanded row shows under its line ("" none)
         [UxmlAttribute]
         public string About
         {
@@ -110,7 +100,6 @@ namespace TileStories.Services
             }
         }
 
-        // How far the row's item has played, 0..1, a thin line under its words (MD-154: the playing row); below 0 removes it
         [UxmlAttribute]
         public float Progress
         {
@@ -137,7 +126,6 @@ namespace TileStories.Services
 
         public const string EndDiscClass = "ts-row__end--disc";
 
-        // The part at the row's end (a switch, a chip, a value); null removes it
         public VisualElement Trailing
         {
             get => _trailing;
@@ -148,7 +136,6 @@ namespace TileStories.Services
                 _trailing = value;
                 if (value == null) return;
                 value.AddToClassList(Block + "__end");
-                // - a disc at the end (MD-342, 393): 8 pt inside the row's content edge, one column with every row's and the dock head's
                 value.EnableInClassList(EndDiscClass, value is TsIconButton);
                 Add(value);
             }

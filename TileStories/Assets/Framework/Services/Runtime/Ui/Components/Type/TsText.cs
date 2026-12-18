@@ -1,3 +1,4 @@
+// A line of words in one type role, on its size token.
 using System;
 using System.Linq;
 using UnityEngine;
@@ -5,19 +6,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // A line of words in one type role, on its size token.
-    // A line of words in one type role (the Lab's components/type.js "type"): Display XL, Display, Title, Heading, Body, Open (the open
-    // reading size), Label, Chip, Caption, Small (the eyebrow's size, never in caps), Tab (the bars' fixed kind-word size), Eyebrow,
-    // Stat, Ornament. Type.uss gives each its size token, weight and ink; the display roles take the theme's display face through the
-    // generated sheet (the theme's display selectors); every size but Tab follows the text step. Options (AT-146): Weight (the role's, bold or regular), Italic, Ellipsis (one line, cut with an
-    // ellipsis), Align (start, center, end), On (scrim: the light ink over a dark plate; picture: that ink with the text halo, words
-    // straight on a picture, U-CL A5 defect 17). USS has no text-transform: an eyebrow in caps
-    // (Premium's eyebrow option, --type-caps: 1 on it) is upper-cased here. A display role shrinks until its longest word fits its
-    // column (DisplayFitRule, AT-118). Writing `text` writes the words. Strong marks a piece of words inside a line (rich text).
-    // LeadRule (U-CL A5, D-14): a short accent rule before the words, the words in the accent's ink and bold (a section's overline,
-    // «— MEDIA», md-01 / md-25). WallDot (U-CH M2): a ● in the words wears the wall's gold (--ts-wall-mark, the tiles' dot; TsField's too).
-    // A text is flush (no margin, no padding, wrapping); UnityBox keeps the box a Unity Label draws (its margins, padding, one line, the
-    // parent's ink): the kit's words that were a raw Label before K3a keep it, so their place is unchanged until their round decides.
     [UxmlElement]
     public partial class TsText : Label
     {
@@ -41,7 +29,6 @@ namespace TileStories.Services
         public TsText() : this("", "body") { }
 
         [UxmlAttribute] public bool Caps { get => ClassListContains(CapsClass); set => EnableInClassList(CapsClass, value); }
-        // Gold (AT-247 = V11): the words in the look's gold ink (--ts-gold-ink, 7:1 in the light looks), the Guide's own labels
         public const string GoldClass = Block + "--gold";
         [UxmlAttribute] public bool Gold { get => ClassListContains(GoldClass); set => EnableInClassList(GoldClass, value); }
 
@@ -61,7 +48,6 @@ namespace TileStories.Services
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 parent?.RegisterCallback<GeometryChangedEvent>(Moved);
-                // - the wall's gold is the look's: read once the text has its theme root, and again at each mode change
                 WatchDot();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
@@ -107,7 +93,6 @@ namespace TileStories.Services
             return "";
         }
 
-        // The words as written (the label shows them upper-cased when the look's eyebrow is caps)
         [UxmlAttribute]
         public string Words
         {
@@ -124,7 +109,6 @@ namespace TileStories.Services
 
         private string _weight = "role", _align = "", _on = "";
 
-        // The role's weight, or bold / regular over it
         [UxmlAttribute]
         public string Weight
         {
@@ -136,10 +120,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Italic { get => ClassListContains(Block + "--italic"); set => EnableInClassList(Block + "--italic", value); }
 
-        // One line, cut with an ellipsis where it does not fit
         [UxmlAttribute] public bool Ellipsis { get => ClassListContains(Block + "--ellipsis"); set => EnableInClassList(Block + "--ellipsis", value); }
 
-        // Where the words sit on their box's line: start, center or end (vertically centred); "" = the label's own
         [UxmlAttribute]
         public string Align
         {
@@ -147,7 +129,6 @@ namespace TileStories.Services
             set { _align = Array.IndexOf(Aligns, value) >= 0 ? value : ""; TsParts.Option(this, Block, "align", Aligns, _align); }
         }
 
-        // What the words lie on: "" (the page's inks) or scrim (the light ink over a dark plate)
         [UxmlAttribute]
         public string On
         {
@@ -155,9 +136,6 @@ namespace TileStories.Services
             set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); }
         }
 
-        // A short accent rule before the words, the words in the accent's ink and bold (a section's overline). The rule is drawn on the
-        // text's own mesh (a text element lays out with no child: a child would cost it its measured height), --ts-space-5 long and
-        // --ts-chosen-border thick, round-ended, in --ts-accent, centred on the words' height; the words start --ts-space-6 in (Type.uss)
         public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-chosen-border", RuleInkToken = "--ts-accent";
 
         [UxmlAttribute]
@@ -190,10 +168,8 @@ namespace TileStories.Services
             paint.Stroke();
         }
 
-        // A ● in the words wears the wall's gold (the place's spots on the wall)
         [UxmlAttribute] public bool WallDot { get => _wallDot; set { _wallDot = value; WatchDot(); Show(); } }
 
-        // Only a text with the dot listens to the mode (most texts never do)
         private void WatchDot()
         {
             ThemeController.ModeChanged -= ShowDot;
@@ -202,28 +178,21 @@ namespace TileStories.Services
             Show();
         }
 
-        // `words` (already escaped) with each ● in `hex` (RRGGBB); null hex: the words' own ink. The ● is drawn the wall dot's size
-        // (TsStatusDot's wall xs, --ts-space-3; U-CL A5 defect 1), whatever the words' size: the glyph's font size is that size over
-        // the glyph's ink share, lowered so its middle stays on the words' middle
         public static string DotMarkup(string words, string hex) =>
             hex == null || words == null ? words : words.Replace(WallDotGlyph.ToString(),
                 "<color=#" + hex + "><size=" + DotFontPixels().ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "px><voffset=-0.12em>"
                 + WallDotGlyph + "</voffset></size></color>");
 
-        // The ● glyph's ink is about this share of its font size (Atkinson Hyperlegible Next and Fredoka alike): shape, not look
         private const float DotInk = 0.54f;
 
         private static float DotFontPixels() => KitTheme.Number("--ts-space-3") / DotInk;
 
-        // Writing the label's text writes its words (so a caps look keeps them)
         public override string text
         {
             get => base.text;
             set { if (_words != (value ?? "")) Words = value; }
         }
 
-        // A piece of words in bold inside a line (rich text: the one place the kit writes marks). No underline mark: an underline is a
-        // link's (AT-161), and the word being said lights through TsReadAlong (DC-176)
         public static string Strong(string words) => "<b>" + words + "</b>";
 
         private void ShowDot()

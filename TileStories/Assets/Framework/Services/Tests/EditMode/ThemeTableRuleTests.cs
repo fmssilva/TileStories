@@ -38,6 +38,9 @@ namespace TileStories.Editor.Tests
                 "every knob but the style (the catalogue) and the sun state; no Glass, no Block cards (V7a)");
         }
 
+        // AT-261: the Lab derives these from its retired over-glass; Unity holds its own (ThemeTableImport.UnityAhead)
+        private static readonly string[] LabGlassDerived = { "--ts-tag", "--ts-wall-label" };
+
         [Test]
         public void EveryLook_EveryNameAndValue_AsTheLabResolvesIt()
         {
@@ -45,9 +48,11 @@ namespace TileStories.Editor.Tests
             foreach (var look in LabThemeJson.Load().Looks)
             {
                 var r = ThemeTableRule.Resolve(t, look.Mode, look.Picks, look.Picks["text"]);
-                var bad = look.Values.Where(w => r[w.Key] != w.Value).Select(w => w.Key + " " + r[w.Key] + " != " + w.Value).Take(5).ToList();
+                // - AT-261: the Lab's derived glass and the other retired names are not Unity's
+                var values = look.Values.Where(w => !ThemeTableImport.Retired.Contains(w.Key) && !LabGlassDerived.Contains(w.Key)).ToList();
+                var bad = values.Where(w => r[w.Key] != w.Value).Select(w => w.Key + " " + r[w.Key] + " != " + w.Value).Take(5).ToList();
                 Assert.IsEmpty(bad, look.Name);
-                CollectionAssert.AreEqual(look.Values.Select(w => w.Key), r.Names.Where(n => n != "--ts-glass-media" && n != "--ts-glass-stage" && n != GlassRule.Tab), look.Name + ": the Lab's order");
+                CollectionAssert.AreEqual(values.Select(w => w.Key), r.Names.Where(n => n != "--ts-glass-media" && n != "--ts-glass-stage" && !ThemeTableImport.Retired.Contains(n) && !LabGlassDerived.Contains(n)), look.Name + ": the Lab's order");
             }
         }
 
@@ -67,13 +72,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void APremiumLook_ThePalettesFirst_TheDerivedGlassOverTheCamera()
+        public void APremiumLook_ThePalettesFirst()
         {
             var r = ThemeTableRule.Resolve(Lab, "light", Picks(0));
             Assert.AreEqual("--ts-pal-glass-blue-650", r.Names[0], "every style's palette is laid first (a role names its own style's)");
-            Assert.AreEqual("#FBFAF7@0.916", r[GlassRule.Over], "Glass light: 82 % linear, written as the Lab's sRGB alpha");
-            Assert.AreEqual(r[GlassRule.Over], r[GlassRule.Read], "one density: the reading glass is the same");
-            Assert.AreEqual(r[GlassRule.Over], r[GlassRule.Tab], "...and so is the button tab's glass (MD-312)");
         }
 
         [Test]

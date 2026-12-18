@@ -1,7 +1,4 @@
-/* Controls: the Switch over Unity's Toggle, on the theme's tokens.
-   Controls (the Lab's components/controls.css): TsSwitch over Unity's Toggle -- the track on --ts-switch-width x --ts-switch-height,
-   its knob on --ts-switch-thumb, on = the accent track with the knob at its end. Unity's own checkmark is hidden. */
-
+/* Controls: the Switch over Unity's Toggle, on the theme's tokens. */
 .ts-switch { margin: 0; flex-direction: row; align-items: center; }
 .ts-switch > .unity-toggle__input {
     width: var(--ts-switch-width);
@@ -36,8 +33,6 @@
 }
 .ts-switch:checked > .unity-toggle__input { justify-content: flex-end; background-color: var(--ts-accent); }
 .ts-switch:checked .ts-switch__knob { background-color: var(--ts-on-accent); }
-/* Premium dark: the off knob light on the dark track, as light mode's white knob on its beige (U-CL A5 defect 20: the dark surface knob
-   on the dark hair track did not show) */
 .ts-style-glass.ts-mode-dark .ts-switch__knob { background-color: var(--ts-ink-3); }
 .ts-style-glass.ts-mode-dark .ts-switch:checked .ts-switch__knob { background-color: var(--ts-on-accent); }
 .ts-motion-reduced .ts-switch__knob { transition-duration: 0s; }
@@ -58,7 +53,6 @@
 .ts-style-balloons .ts-switch:checked .ts-switch__knob { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch__knob > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-surface); --hand-lip: "0"; }
 
-/* ----- Segmented: 2-5 segments in a 40 pt track; the chosen one bold on a raised thumb, or the accent with its check ----- */
 .ts-seg {
     flex-direction: row;
     min-height: var(--ts-button-height-s);
@@ -101,7 +95,6 @@
 .ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon, .ts-seg--selected-fill .ts-seg__item--on > .ts-seg__count, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__count,
 .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
 .ts-seg--selected-fill .ts-seg__item--on > .ts-icon, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { display: flex; }
-/* the list of rows (G22): one row a choice, the chosen one with its check */
 .ts-seg--list { flex-direction: column; padding: 0; background-color: var(--ts-clear); border-width: 0; }
 .ts-seg--list .ts-seg__item { justify-content: flex-start; min-height: var(--ts-touch-target); padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); background-color: var(--ts-clear); }
 .ts-seg--list .ts-seg__item > .ts-icon { display: flex; visibility: hidden; color: var(--ts-accent-text); }
@@ -111,11 +104,9 @@
 .ts-seg.ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
 .ts-seg--list .ts-seg__words, .ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-motion-reduced .ts-seg__item { transition-duration: var(--ts-duration-fade); transition-timing-function: linear; }
-/* Size compact (MD-186, 264, 480): one 40 pt pill row, the chosen thumb flush with the track (md-10 R13), each segment its words' width; never the list */
 .ts-seg--compact { flex-grow: 0; flex-shrink: 0; align-self: center; height: var(--ts-button-height-s); min-height: var(--ts-button-height-s); padding: 0; border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact > .ts-seg__item { flex-grow: 0; flex-basis: auto; padding: 0 var(--ts-space-3); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-seg--compact .ts-seg__words { white-space: nowrap; }
-/* Playful: the track and the chosen pill are the generator's faces, each with the normal hand line (AT-112, md-02); the chosen pill is the accent with its words on it (md-22 Grid ‖ Timeline), so it reads in every mode and over a picture */
 .ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg > .ts-frame {
     display: flex;
@@ -138,9 +129,6 @@
 .ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-icon { display: none; }
 
-/* ----- Relief of the controls (AT-132, AT-133; AT-255 V12d): every look the same wells and glass discs -- the segmented track in the deep
-   well (--ts-well-*, 44 pt pill, the chosen thumb 3 pt in), the switch in the shallow well (--ts-track-*), the slider on the track floor
-   (--ts-track-floor-*, 10 pt), the knobs glass discs (--ts-control-*); Playful keeps its hand line on the segmented track only ----- */
 .ts-style-glass .ts-switch .ts-switch__track-volume, .ts-style-balloons .ts-switch .ts-switch__track-volume { display: flex; --vol: "track"; }
 .ts-style-glass .ts-slider .ts-slider__track-volume, .ts-style-balloons .ts-slider .ts-slider__track-volume { display: flex; --vol: "track-floor"; }
 .ts-style-glass .ts-seg > .ts-seg__track-volume, .ts-style-balloons .ts-seg > .ts-seg__track-volume { display: flex; --vol: "well"; }
@@ -175,22 +163,18 @@
 .ts-style-balloons .ts-seg > .ts-frame { --hand: "pill"; --hand-face: var(--ts-well-face); --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-seg .ts-seg__item--on > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-seg > .ts-seg__item--on { background-color: var(--ts-accent); }
-/* the list of rows keeps its flat rows; size compact its 40 pt row with the thumb flush */
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand: "box"; }
 .ts-style-glass .ts-seg.ts-seg--compact, .ts-style-balloons .ts-seg.ts-seg--compact { min-height: var(--ts-button-height-s); padding: 0; }
 .ts-style-glass .ts-seg.ts-seg--list, .ts-style-balloons .ts-seg.ts-seg--list { min-height: 0; padding: 0; background-color: var(--ts-clear); }
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item { border-bottom-width: var(--ts-line-width); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item--on, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item--on { background-color: var(--ts-clear); }
 .ts-style-glass .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume, .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume { display: none; }
-/* V12d (AT-255, G-A D1/D2): the group never shrinks below its words (TsSegmented keeps each segment's least width); a short segment
-   holds the check and its word as the mock's (4 pt sides, the 12 pt check); the list keeps its full check */
 .ts-style-glass .ts-seg, .ts-style-balloons .ts-seg { flex-shrink: 0; }
 .ts-style-glass .ts-seg > .ts-seg__item, .ts-style-balloons .ts-seg > .ts-seg__item { padding-left: var(--ts-seg-pad-x); padding-right: var(--ts-seg-pad-x); }
 .ts-style-glass .ts-seg__item > .ts-icon, .ts-style-balloons .ts-seg__item > .ts-icon { width: var(--ts-seg-check); height: var(--ts-seg-check); margin-right: var(--ts-seg-check-gap); }
 .ts-style-glass .ts-seg.ts-seg--list .ts-seg__item > .ts-icon, .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item { padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); }
 
-/* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }
 .ts-slider__head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
 .ts-slider__label { color: var(--ts-ink); padding: 0; margin: 0; }
@@ -246,7 +230,6 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-slider.ts--key-focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
-/* V12d (AT-255): the track floor, 10 pt, its fill the accent 2 pt in; the knob a glass disc, Playful too */
 .ts-style-glass .ts-slider__track .unity-base-slider__tracker, .ts-style-balloons .ts-slider__track .unity-base-slider__tracker {
     height: var(--ts-track-floor-height);
     border-width: 0;
@@ -258,7 +241,6 @@
 }
 .ts-style-balloons .ts-slider__track .unity-base-slider__tracker > .ts-frame, .ts-style-balloons .ts-slider__knob > .ts-frame { display: none; }
 .ts-style-glass .ts-slider__knob, .ts-style-balloons .ts-slider__knob { border-width: 0; background-color: var(--ts-glass-panel); }
-/* the marks (F8): the answer's pin across the track, its words above it; the ends' words under the track */
 .ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
 .ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }
 .ts-slider__ends { flex-direction: row; justify-content: space-between; }

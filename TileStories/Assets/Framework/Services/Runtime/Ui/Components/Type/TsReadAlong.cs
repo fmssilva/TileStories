@@ -1,3 +1,4 @@
+// The App tab's read-along (1.2.4 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,26 +6,14 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The App tab's read-along (1.2.4 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for
-    // captions, panels, bubbles, blocks and pages. Clients only attach it to their text (On) and move the head (Follow, Finish).
-    //   - The words' boxes come from the text's own glyph quads (TextElement.PostProcessTextVertices; DC-234: spaces bring a quad too,
-    //     but a space a line break ate has none, so glyphs are grouped into words by walking the text's characters).
-    //   - ReadAlongBandRule turns the boxes + the head into bands; this paints them with Painter2D on a sibling layer behind the text
-    //     (same box, picking ignored), so the line is never laid out again: a continuous band per line (--ts-read-tail at its
-    //     strongest), the head word (--ts-read-head) with the Gold ink underline at its foot (--ts-gold-ink, DC-95/101).
-    //   - The head glides through the word (ReadAlongRule.Target/Head); Reduce Motion or Glide Off = word by word, the tail stays.
-    //     The line said: no head, the tail fades out (FadeMs). It repaints only while the head moves or the tail fades.
-    // The text is plain words (no rich-text tags): its words are its white-space runs, as the voice splits its line.
     public sealed class TsReadAlong
     {
         public const string LayerClass = "ts-read-along";
         public const string HeadToken = "--ts-read-head", TailToken = "--ts-read-tail", UnderlineToken = "--ts-gold-ink";
         public const string RadiusToken = "--ts-radius-s";
-        // The Lab's quad padding (highlight.css: 1px 4px) and its underline (inset 0 -2px 0): geometry of the mark, not a design value
         public static float PadX => KitTheme.Number("--ts-readalong-pad-x");
         public static float PadY => KitTheme.Number("--ts-readalong-pad-y");
         public static float Underline => KitTheme.Number("--ts-readalong-underline");
-        // After the line, the tail fades over this (the Lab's 700 ms)
         public static double FadeMs => KitTheme.Double("--ts-readalong-fade-ms");
         private const int TickMs = 16;
 
@@ -33,19 +22,13 @@ namespace TileStories.Services
         public ReadAlongBandRule.Mode Mode { get => _mode; set { _mode = value; Repaint(); } }
         public int Trail { get => _trail; set { _trail = value; Repaint(); } }
         public bool Glide { get; set; } = true;
-        // The clock the glide reads, in seconds (tests set it)
         public Func<double> Clock { get; set; } = () => Time.realtimeSinceStartupAsDouble;
-        // Reduce Motion steps word by word whatever Glide says
-        // (the root's motion: TsParts.MotionOf, C2-13); a test may pin it
         public Func<bool> Reduced { get; set; }
 
-        // The head in words (k + the share of word k said; < 0 nothing lit; >= the word count: the line said)
         public double Head => _head;
-        // The word followed now (-1 none)
         public int Word => _k;
         public IReadOnlyList<Rect> Words => _words;
         public IReadOnlyList<string> WordTexts => _wordTexts;
-        // What was painted last (the tests read it)
         public ReadAlongBandRule.Paint LastPaint { get; private set; } = new ReadAlongBandRule.Paint();
         public Color HeadColour => _headColour;
         public Color TailColour => _tailColour;
@@ -62,7 +45,6 @@ namespace TileStories.Services
         private int _k = -1;
         private bool _ended, _ticking;
         private string _glyphText = "";
-        // The glyph boxes the text handed at its last draw
         public int Glyphs => _glyphs.Count;
         private Color _headColour, _tailColour, _underColour;
         private float _radius = 6f;
@@ -71,7 +53,6 @@ namespace TileStories.Services
         {
             Text = text;
             Reduced = () => TsParts.MotionOf(Text).Reduce;
-            // - the layer carries its read-along: the text finds it there (On, Of), no table of texts kept
             Layer = new VisualElement { name = "ts-read-along", pickingMode = PickingMode.Ignore, userData = this };
             Layer.AddToClassList(LayerClass);
             Layer.style.position = Position.Absolute;
@@ -85,14 +66,11 @@ namespace TileStories.Services
             _tick.Pause();
             Seat();
             if (text.panel != null) OnAttach(null);
-            // - a text already drawn hands its glyphs only when it draws again
             text.MarkDirtyRepaint();
         }
 
-        // The read-along on `text` (the one already there, else a new one)
         public static TsReadAlong On(TextElement text) => text == null ? null : Of(text) ?? new TsReadAlong(text);
 
-        // The read-along `text` carries (its layer, just behind it), null when none
         public static TsReadAlong Of(TextElement text)
         {
             var parent = text?.hierarchy.parent;
@@ -101,7 +79,6 @@ namespace TileStories.Services
             return at > 0 && parent.hierarchy[at - 1].userData is TsReadAlong on && on.Text == text ? on : null;
         }
 
-        // The highlight style's name (the guide's speech.highlight) as a mode; anything else: Comet
         public static ReadAlongBandRule.Mode ModeOf(string name) => name switch
         {
             "sentence" => ReadAlongBandRule.Mode.Sentence,
@@ -110,8 +87,6 @@ namespace TileStories.Services
             _ => ReadAlongBandRule.Mode.Comet,
         };
 
-        // The voice says word `word` (this text's own index), about `wordMs` long: the head glides through it (Reduce Motion or Glide Off:
-        // on it at once). A word past the text's end: the line said
         public void Follow(int word, double wordMs)
         {
             _fadeFrom = -1;
@@ -124,13 +99,11 @@ namespace TileStories.Services
                 _k = word;
                 _wordAt = Clock();
                 _wordMs = Math.Max(ReadAlongRule.MinWordMs, wordMs);
-                // - never behind the word (a jump ahead lands on it); a seek back starts at it
                 if (_head < word || _head >= word + 1) _head = word;
             }
             Run();
         }
 
-        // Hold the head still at `head` (words; a print, a test): nothing glides or fades
         public void Pose(double head)
         {
             _fadeFrom = -1;
@@ -142,7 +115,6 @@ namespace TileStories.Services
             Repaint();
         }
 
-        // The line said: no head, the tail stays and fades out
         public void Finish()
         {
             int n = _wordTexts.Count;
@@ -153,7 +125,6 @@ namespace TileStories.Services
             Run();
         }
 
-        // Nothing lit
         public void Clear()
         {
             _k = -1;
@@ -165,7 +136,6 @@ namespace TileStories.Services
             Repaint();
         }
 
-        // Take the read-along off the text: the layer leaves, the text's own glyph hook comes back
         public void Detach()
         {
             _tick.Pause();
@@ -195,7 +165,6 @@ namespace TileStories.Services
             Step(dt);
         }
 
-        // One frame: the head toward its target, the fade after the line; the tick stops once nothing moves
         private void Step(double dtMs)
         {
             int n = _wordTexts.Count;
@@ -212,7 +181,6 @@ namespace TileStories.Services
                 double target = ReadAlongRule.Target(_k, since, _wordMs, false, Math.Max(n, _k + 1));
                 double was = _head;
                 _head = ReadAlongRule.Head(_head, target, _k, false, Math.Max(n, _k + 1), glide, dtMs);
-                // - still moving while the head nears its target or the head box still glides from the word before
                 moving = glide && (Math.Abs(target - _head) > 1e-3 || Math.Abs(_head - was) > 1e-4 || _head - _k < ReadAlongBandRule.GlideShare);
             }
             Repaint();
@@ -251,7 +219,6 @@ namespace TileStories.Services
             Repaint();
         }
 
-        // The layer sits just before the text in its parent: drawn behind it
         private void Seat()
         {
             var parent = Text.hierarchy.parent;
@@ -262,7 +229,6 @@ namespace TileStories.Services
             parent.hierarchy.Insert(parent.hierarchy.IndexOf(Text), Layer);
         }
 
-        // The layer takes the text's box and its transform (an entrance moving the text moves its light)
         private void Place()
         {
             var r = Text.layout;
@@ -289,7 +255,6 @@ namespace TileStories.Services
             Layer.MarkDirtyRepaint();
         }
 
-        // The text's glyphs, as laid out now: each glyph's box, then grouped into words by the text's characters
         private void Capture(TextElement.GlyphsEnumerable glyphs)
         {
             _previous?.Invoke(glyphs);
@@ -309,18 +274,14 @@ namespace TileStories.Services
             }
             _glyphText = Text.text ?? "";
             Group(Plain(Text), _glyphs, _words, _wordTexts);
-            // - called while the text draws: the layer repaints on the next frame (never during the render)
             Layer.schedule.Execute(Repaint);
         }
 
-        // The words a text draws: its text without the rich-text tags it does not draw (a block's <noparse> wrapper, a <b>)
         public static string Plain(TextElement text) => Plain(text?.text, text == null || text.enableRichText);
 
         public static string Plain(string text, bool richText) =>
             richText && !string.IsNullOrEmpty(text) ? System.Text.RegularExpressions.Regex.Replace(text, "</?[a-zA-Z][^<>]*>", "") : text ?? "";
 
-        // Words from glyph boxes (DC-234): each non-space character takes the next glyph; a space takes one only while glyphs are left over
-        // for spaces and the next glyph stays on the line (a space a line break ate has none); every box then spans its line's height
         public static void Group(string text, IReadOnlyList<Rect> glyphs, List<Rect> words, List<string> wordTexts)
         {
             words.Clear();
@@ -338,7 +299,6 @@ namespace TileStories.Services
                 if (char.IsWhiteSpace(c))
                 {
                     if (word.HasValue) { words.Add(word.Value); wordTexts.Add(text.Substring(start, i - start)); word = null; }
-                    // - a space with a glyph: more glyphs left than characters still to draw, and the glyph on the same line
                     if (g < glyphs.Count && glyphs.Count - g > nonSpace && (!hasLast || glyphs[g].yMin <= last.yMax + 1f)) g++;
                     continue;
                 }
@@ -353,7 +313,6 @@ namespace TileStories.Services
                 hasLast = true;
             }
             if (word.HasValue) { words.Add(word.Value); wordTexts.Add(text.Substring(start)); }
-            // - one height per line (a word of short letters lights as tall as its line)
             int[] line = ReadAlongBandRule.Lines(words);
             for (int a = 0; a < words.Count;)
             {
@@ -394,7 +353,6 @@ namespace TileStories.Services
             p.fillGradient = FillGradient.MakeLinearGradient(Flat(_headColour), box.min, box.max, AddressMode.Clamp);
             Rounded(p, box, _radius);
             p.Fill();
-            // - the underline: the Gold ink along the head box's foot, inside its round corners
             p.strokeColor = _underColour;
             p.lineWidth = Underline;
             p.lineCap = LineCap.Round;
@@ -405,7 +363,6 @@ namespace TileStories.Services
             p.Stroke();
         }
 
-        // A one-colour fill keeping the colour's alpha (Painter2D's two-colour gradient drops it)
         private static Gradient Flat(Color c)
         {
             var g = new Gradient();

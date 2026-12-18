@@ -1,13 +1,10 @@
+// The Choice: a list or grid of options, the picked one marked.
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Choice: a list or grid of options, the picked one marked.
-    // The Choice (the Lab's components/talk.js "choice"): a list or a grid of options, each its icon, words and a line under them, the
-    // picked one ringed in the accent with a check (Premium) or on the accent frame (Playful's chip-on-up). Picking calls Picked with its
-    // index; the host decides what it means (a style, an audience, an answer).
     [UxmlElement]
     public partial class TsChoice : VisualElement
     {
@@ -30,7 +27,6 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(Layouts, value) >= 0 ? value : "list"; TsParts.Modifier(this, Block, Layouts, _layout); } }
 
-        // Add one option: its words, a line under them ("" for none), an icon (a UiIcons key, "" for none)
         public Button AddOption(string words, string line = "", string icon = "")
         {
             int index = _options.Count;
@@ -66,10 +62,8 @@ namespace TileStories.Services
             return opt;
         }
 
-        // The picked option (-1 for none)
         public int Selected => _selected;
 
-        // Pick option `index` (-1 clears); `raise` tells the host
         public void Select(int index, bool raise = false)
         {
             _selected = index;

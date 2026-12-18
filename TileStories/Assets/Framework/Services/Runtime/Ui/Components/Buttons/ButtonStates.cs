@@ -1,11 +1,9 @@
+// Shows a button's state on its face: the state classes, the gold halo when lit, the strong role tone when selected.
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Shows a button's state on its face: the state classes, the gold halo when lit, the strong role tone when selected.
-    // The App tab's button states on a part (ButtonStateRule; AT-25, AT-32): one helper every button that can be lit or selected uses
-    // (TsButton, TsIconButton, the navigation bar's lit item); a role's strong tone in the element's look (Playful: the hand frame's face).
     public static class ButtonStates
     {
         public static void Show(VisualElement root, string block, VisualElement face, ButtonStateRule.State state, string role, string haloShape, params VisualElement[] inks)

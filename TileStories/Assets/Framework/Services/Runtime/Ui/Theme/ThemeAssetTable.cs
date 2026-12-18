@@ -1,3 +1,4 @@
+// The ThemeAsset read as the kit's ThemeTable, values written the Lab's way.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,14 +8,8 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The ThemeAsset read as the kit's ThemeTable, values written the Lab's way.
-    // The ThemeAsset as the kit's ThemeTable (decision: the asset stays the source; the table is a view of it): what the generator
-    // (GeneratedSheetSpec), the parity test (ThemeTableRule) and the cells (ThemeCellRule) read. Every value is written the Lab's way
-    // ("#RRGGBB@a", "16px", "0.22s", "ease-out-cubic", a role's token name), so the table compares with the Lab's own by text.
-    // The card-level metrics (the Lab's card set: pill and chip radii, the system edge...) are the asset's too, on the app root.
     public static class ThemeAssetTable
     {
-        // The asset as a table (built fresh each call: the Editor and tests read it, never a frame loop)
         public static ThemeTable ToTable(this ThemeAsset asset)
         {
             if (asset == null) throw new ArgumentNullException(nameof(asset));
@@ -58,7 +53,6 @@ namespace TileStories.Services
             return t;
         }
 
-        // One asset set into a table set, kind by kind (the TokenKind order; each kind keeps the asset's order)
         public static void Fill(TokenSet into, ThemeTokenSet from)
         {
             if (from == null) return;
@@ -74,12 +68,10 @@ namespace TileStories.Services
             Add(from.easings, TokenKind.Easings, EaseText);
             Add(from.tints, TokenKind.Tints, Number);
             Add(from.shadows, TokenKind.Shadows, ThemeShadowText.Write);
-            // - a fade's stops sit with the shadows in the Lab's table (its text kind; U-CL K9b)
             Add(from.fadeStops, TokenKind.Shadows, ThemeShadowText.WriteStops);
             Add(from.gradients, TokenKind.Gradients, s => s ?? "");
         }
 
-        // A colour the Lab's way: #RRGGBB, then @alpha when not opaque
         public static string ColourText(Color c)
         {
             string hex = "#" + Byte(c.r) + Byte(c.g) + Byte(c.b);
@@ -89,7 +81,6 @@ namespace TileStories.Services
         public static string LengthText(ThemeLength l) =>
             Number(l.value) + (l.unit == ThemeLengthUnit.Percent ? "%" : l.unit == ThemeLengthUnit.Em ? "em" : l.unit == ThemeLengthUnit.Deg ? "deg" : "px");
 
-        // EaseOutCubic -> ease-out-cubic (USS's own keyword, the Lab's name)
         public static string EaseText(EasingMode e)
         {
             string n = e.ToString();

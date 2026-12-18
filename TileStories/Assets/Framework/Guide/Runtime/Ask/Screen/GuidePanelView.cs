@@ -283,7 +283,7 @@ namespace TileStories.Guide
             {
                 var bubble = l.Kind == GuideThread.Kind.Showed
                     ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
-                    : new TsBubble(l.Words, "none", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
+                    : new TsBubble(l.Words, "none", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
                 bubble.Flat = true;
                 bubble.AddToClassList(Block + "__bubble");
                 if (l.Kind == GuideThread.Kind.Guide)

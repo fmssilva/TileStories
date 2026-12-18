@@ -1,14 +1,10 @@
+// The Full balloon's geometry, pure (AT-23/26/33; the OT2-OT5 boards' O.turn, O.knot, O.along, O.ribbon), in its parent's px (y down):
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The Full balloon's geometry, pure (AT-23/26/33; the OT2-OT5 boards' O.turn, O.knot, O.along, O.ribbon), in its parent's px (y down):
-    //   - the balloon turns so its foot meets its line: toward the line's other end, at most CapDeg either way;
-    //   - its knot (the tie) at the foot of the turned balloon, half its height below its centre;
-    //   - the tape tied round the line TapeAlong under the knot (measured along the line), tilted by a share of the balloon's turn;
-    //   - the tape's band: its words' width plus 14, at least 34 wide, 17 high, a soft wave on its long edges, folded tails at both ends.
     public static class FullBalloonRule
     {
         public const float CapDeg = 45f;
@@ -20,7 +16,6 @@ namespace TileStories.Services
         public static float TapeTail => KitTheme.Number("--ts-balloon-tape-tail");
         public static float TapeWave => KitTheme.Number("--ts-balloon-tape-wave");
 
-        // The turn (deg, clockwise) that brings the foot of a balloon centred at `centre` toward `toward`, at most `cap`
         public static float Turn(Vector2 centre, Vector2 toward, float cap = CapDeg)
         {
             float dx = toward.x - centre.x, dy = toward.y - centre.y;
@@ -29,14 +24,12 @@ namespace TileStories.Services
             return Mathf.Clamp(a, -cap, cap);
         }
 
-        // The knot of a balloon `height` high centred at `centre`, turned `deg`
         public static Vector2 Knot(Vector2 centre, float height, float deg)
         {
             float a = deg * Mathf.Deg2Rad, hh = height / 2f;
             return new Vector2(centre.x - Mathf.Sin(a) * hh, centre.y + Mathf.Cos(a) * hh);
         }
 
-        // The point `dist` along the line back from its last point (the knot); the line's first point when shorter
         public static Vector2 Along(IReadOnlyList<Vector2> pts, float dist)
         {
             if (pts == null || pts.Count == 0) return Vector2.zero;
@@ -54,12 +47,10 @@ namespace TileStories.Services
 
         public static float TapeWidth(float wordsWidth) => Mathf.Max(TapeMinW, wordsWidth + TapePad);
 
-        // The band (centred on 0,0, `w` wide): a soft wave along its top and bottom edges (each a pair of quadratic curves)
         public static List<Vector2> Band(float w, int perHalf = 8)
         {
             float x0 = -w / 2, x1 = w / 2, y0 = -TapeH / 2, y1 = TapeH / 2;
             var o = new List<Vector2>();
-            // - top, left to right: up a wave over the first half, the mirror over the second (SVG Q ... T)
             for (int i = 0; i <= perHalf * 2; i++)
             {
                 float t = (float)i / (perHalf * 2), x = Mathf.Lerp(x0, x1, t);
@@ -73,7 +64,6 @@ namespace TileStories.Services
             return o;
         }
 
-        // A folded tail at one end of a band `w` wide (side -1 left, +1 right): a notched swallowtail tucked under the band
         public static Vector2[] Tail(float w, int side)
         {
             float x = side * w / 2, y0 = -TapeH / 2, y1 = TapeH / 2, t = TapeTail, s = side;

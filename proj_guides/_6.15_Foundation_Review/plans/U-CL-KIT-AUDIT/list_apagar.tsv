@@ -1,0 +1,191 @@
+type:TsDialog	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+type:TsDialog/const:Block	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+type:TsDialog/variant:Stacked	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog--stacked	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog__actions	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog__body	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog__scrim	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-dialog__title	apagar — TsDialog family: 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only ComponentGalleryPages.cs:508 and ComponentKitViewTests), mock DOM v11/v12 has no dialog, no kept element n
+uss:ts-panel--nested	apagar — duplicate of surface kind «nested» (kept, used by TsChoice); TsPanel.Nested 0 clients, only 4 demo uses; mock nested face is drawn by the kind
+uss:ts-surface--plate	apagar — plate = panel (AT-222): Surfaces.uss:21 same face as glass-panel; 0 clients, only demo pages (ComponentGalleryDemoPages.cs:156, V11Page.cs:35) which re-point to glass; no mock draws a «plate»
+tok:--ts-c3-*	apagar — study/dead tokens: 0 uses in client or kit USS (only Dev C3 study / ThemeTableImport), no mock value, A.1 + C1.3 dead kind
+tok:--ts-stack-*	apagar — study/dead tokens: 0 uses in client or kit USS (only Dev C3 study / ThemeTableImport), no mock value, A.1 + C1.3 dead kind
+page:DemoGallery	apagar — pre-V12 demo page replaced by DemoV12Item / DemoV12Media / V12 bars (plan A.3); 0 clients (Dev page), no final mockup is drawn by it
+page:DemoItem	apagar — pre-V12 demo page replaced by DemoV12Item / DemoV12Media / V12 bars (plan A.3); 0 clients (Dev page), no final mockup is drawn by it
+page:DemoWorld	apagar — pre-V12 demo page replaced by DemoV12Item / DemoV12Media / V12 bars (plan A.3); 0 clients (Dev page), no final mockup is drawn by it
+page:DemoV8	apagar — pre-V12 demo page replaced by DemoV12Item / DemoV12Media / V12 bars (plan A.3); 0 clients (Dev page), no final mockup is drawn by it
+type:TsPressable/const:Tones	apagar — 0 clients: no Tone/"danger" set outside Services; only its two modifiers read it; mock grey
+type:TsPressable/variant:Tone	apagar — 0 clients: no `.Tone =` outside Services; mock grey
+uss:ts-btn--l	apagar — 0 clients (clients build TsButton only s/m), mock draws none; plan A.2 unused
+uss:ts-btn--over-media	apagar — 0 clients (TsButton OverMedia never set outside Services), mock grey; plan A.2 unused
+uss:ts-btn--role-guide	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--role-media	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--role-play	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--role-save	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--role-saved	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--role-story	apagar — 0 clients (TsButton has no Role variant used outside Services), mock grey; plan A.2 unused (TsButton roles x6)
+uss:ts-btn--tone-system	apagar — 0 clients (no Tone set outside Services), mock grey; plan A.2 unused
+uss:ts-buttons-bold	apagar — 0 clients; only wraps the unused `.ts-btn--role-*` rules (Buttons.uss:80-91, 137), no mock
+uss:ts-buttons-soft	apagar — 0 clients; only wraps the unused `.ts-btn--role-*` rules (Buttons.uss:80-91, 137), no mock
+uss:ts-chip--over-media	apagar — 0 clients (no TsChip OverMedia outside Services; TsIconButton/Bar OverMedia is a different part), no final mock draws it; plan A.2 unused
+uss:ts-ibtn--role-play	apagar — 0 clients (OnTapView.RoleOf maps only guide/story/save/media; saved via SavedRole), mock grey; plan A.2 unused
+uss:ts-ibtn--tone-danger	apagar — 0 clients (no Tone set outside Services), mock grey; plan A.2 unused
+uss:ts-opt-button-shine-on	apagar — 0 clients (grep Framework/Apps outside Services = 0), KitOptions ButtonShine study option the app never sets; plan A.1 study token; mock grey
+type:TsChevron/const:Alert	apagar — 0 clients (grep 0), mock chevrons have no alert form; plan A.2
+type:TsPanelBar/const:Floating	apagar — 0 clients (grep 0), mock has no floating panel bar (TsTopBar capsule covers it); plan A.2
+type:TsPeriodHead/part:Rule	apagar — mock has no rule under the period key (v12_final_media); --ts-period-rule-width = 0; 0 external clients
+type:TsPointer	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/const:Looks	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/const:KindRoles	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/const:TiltToken	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/variant:Far	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/variant:Look	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/variant:Right	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/variant:Kind	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsPointer/variant:Angle	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+type:TsTimeline/const:Lanes	apagar — 0 clients (Media uses Periods, card block Events; grep TsTimeline.Lanes = 0), mock draws no lanes; plan A.2 (constructor default must move to Periods)
+type:TsTopBar/const:Compact	apagar — 0 clients (grep Compact/Low/SetMinimise = 0), no mock top bar uses it; plan A.2
+type:TsTopBar/const:LowClass	apagar — 0 clients (grep Compact/Low/SetMinimise = 0), no mock top bar uses it; plan A.2
+type:TsTopBar/const:GlowClass	apagar — mock head discs carry no glow (v12_final_item); --ts-topbar-glow-drop retired in parity_after; 0 clients
+type:TsTopBar/part:Minimise	apagar — 0 clients (grep Compact/Low/SetMinimise = 0), no mock top bar uses it; plan A.2
+type:TsTopBar/part:LowRow	apagar — 0 clients (grep Compact/Low/SetMinimise = 0), no mock top bar uses it; plan A.2
+uss:ts-chevron--look-bold	apagar — 0 clients (grep look-bold = 0), no mock shows bold chevron looks; plan A.2
+uss:ts-chevron--look-bold-light	apagar — 0 clients (grep look-bold = 0), no mock shows bold chevron looks; plan A.2
+uss:ts-panelbar--floating	apagar — 0 clients (grep 0), mock has no floating panel bar (TsTopBar capsule covers it); plan A.2
+uss:ts-period__rule	apagar — mock has no rule under the period key (v12_final_media); --ts-period-rule-width = 0; 0 external clients
+uss:ts-pointer	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--look-arrow	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--look-chip	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--look-dot	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--role-guide	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--role-media	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--role-play	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--role-save	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--role-story	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer--target	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer__arrow	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer__dot	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer__far	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer__far--none	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-pointer__name	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; only KitUseAllowances), no mock DOM named pointer (v12/v11_mock.html), plan A.2 unused type
+uss:ts-subrow--edge-arc	apagar — 0 clients (grep edge-arc = 0), mock sub-row has no edge arc; plan A.2
+uss:ts-subrow--edge-arc-relief	apagar — 0 clients (grep edge-arc = 0), mock sub-row has no edge arc; plan A.2
+uss:ts-subrow__arc	apagar — 0 clients (grep edge-arc = 0), mock sub-row has no edge arc; plan A.2
+uss:ts-timeline--lanes	apagar — 0 clients (Media uses Periods, card block Events; grep TsTimeline.Lanes = 0), mock draws no lanes; plan A.2 (constructor default must move to Periods)
+uss:ts-topbar--low	apagar — 0 clients (grep Compact/Low/SetMinimise = 0), no mock top bar uses it; plan A.2
+uss:ts-topbar__glow	apagar — mock head discs carry no glow (v12_final_item); --ts-topbar-glow-drop retired in parity_after; 0 clients
+page:DemoSubRow	apagar — old pre-V12 demo page, 0 clients; screen kept by DemoV12Item / DemoV12SubRow / Timeline catalogue (plan A.3, C3, accepted in checklist)
+page:DemoCommands	apagar — old pre-V12 demo page, 0 clients; screen kept by DemoV12Item / DemoV12SubRow / Timeline catalogue (plan A.3, C3, accepted in checklist)
+page:DemoTimeline	apagar — old pre-V12 demo page, 0 clients; screen kept by DemoV12Item / DemoV12SubRow / Timeline catalogue (plan A.3, C3, accepted in checklist)
+type:TsDivider/const:Hair	apagar — Hair form: 0 clients (grep 0 outside Tests/KitFormsTests), plan A.2 unused variant; mock grey (the mock `.rule` is the period-rule, not a TsDivider)
+type:TsField/const:Forms	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+type:TsField/variant:Form	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+type:TsField/variant:LabelWords	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+type:TsList	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+type:TsList/const:Block	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+type:TsList/const:Dividers	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+type:TsList/variant:DividerStyle	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+type:TsProgress/variant:CountWords	apagar — ring/CountWords: 0 clients (grep outside Services: 0), plan A.2 «Round progress» = TsProgress.StrokeArc only; mock grey
+uss:ts-divider--hair	apagar — Hair form: 0 clients (grep 0 outside Tests/KitFormsTests), plan A.2 unused variant; mock grey (the mock `.rule` is the period-rule, not a TsDivider)
+uss:ts-field--form-outlined	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+uss:ts-field--form-plain	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+uss:ts-field__words	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+uss:ts-field__words-box	apagar — plain/outlined Form and LabelWords: 0 clients (grep 0 outside Services/Dev/Tests), plan A.2 unused variants; mock grey
+uss:ts-list	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+uss:ts-list--dividers-none	apagar — 0 clients, mock grey and mock DOM has no ts-list; only ComponentKitViewTests:197 builds it (grep Framework/Apps outside Services/Dev/Tests: 0)
+uss:ts-progress--ring	apagar — ring/CountWords: 0 clients (grep outside Services: 0), plan A.2 «Round progress» = TsProgress.StrokeArc only; mock grey
+uss:ts-progress__ring	apagar — ring/CountWords: 0 clients (grep outside Services: 0), plan A.2 «Round progress» = TsProgress.StrokeArc only; mock grey
+type:TsCountdownPill	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsCountdownPill/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsCountdownPill/enum:EndReason	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsCountdownPill/variant:Seconds	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsMediaFrame/const:Shapes	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsMediaFrame/const:Controls	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsMediaFrame/variant:Caption	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsMediaFrame/variant:Shape	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsMediaFrame/variant:Tag	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsMediaFrame/variant:Control	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+type:TsNotice/variant:Below	apagar — look tile / Below: 0 clients, option value the app never picks, mock draws none (plan A.2 row 136)
+type:TsRecon	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsRecon/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsRecon/const:Forms	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsRecon/variant:Ai	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsRecon/variant:Form	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsRecon/variant:Inert	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsSkeleton	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsSkeleton/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsSkeleton/const:LowClass	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp/const:Sizes	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp/variant:Collected	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp/variant:Size	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsStamp/variant:Picture	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsTile	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsTile/const:Block	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsTile/variant:Line	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+type:TsTile/part:Picture	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-badge--accent	apagar — 0 clients: no TsBadge in Framework/Apps uses form accent/soft/correct/dot; mock draws none (plan A.2 unused variants)
+uss:ts-badge--correct	apagar — 0 clients: no TsBadge in Framework/Apps uses form accent/soft/correct/dot; mock draws none (plan A.2 unused variants)
+uss:ts-badge--dot	apagar — 0 clients: no TsBadge in Framework/Apps uses form accent/soft/correct/dot; mock draws none (plan A.2 unused variants)
+uss:ts-badge--soft	apagar — 0 clients: no TsBadge in Framework/Apps uses form accent/soft/correct/dot; mock draws none (plan A.2 unused variants)
+uss:ts-badge__check	apagar — 0 clients: no TsBadge in Framework/Apps uses form accent/soft/correct/dot; mock draws none (plan A.2 unused variants)
+uss:ts-countdown	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-countdown--still	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-countdown__ring	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-countdown__words	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-media--dim-off	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media--shape-arch	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__caption	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__caption--none	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__ctl	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__ctl--expand	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__ctl--play	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-media__tag	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-message--below	apagar — 0 clients (no `Below =` outside TsNotice); v12_final_alerts draws none (plan row 136)
+uss:ts-message--notice-tile	apagar — look tile / Below: 0 clients, option value the app never picks, mock draws none (plan A.2 row 136)
+uss:ts-motif-arch	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-motif-cartouche	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-motif-scallop	apagar — 0 clients (grep Framework/Apps: only Flush/Thumb of TsMediaFrame are used); v12_final_item picture shows only the progress line, no caption/tag/control/arch
+uss:ts-recon	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon--compact	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon--icon	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon--inert	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon--kind-imagined	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon__ai	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon__ai--none	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-recon__w	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton--low	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton__line	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton__line--short	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton__lines	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton__pic	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-skeleton__row	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp--got	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp--l	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp--m	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp--s	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp--seal-frame	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp__glyph	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp__glyph--hidden	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-stamp__seal	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-status-dot--xs	apagar — 0 clients (TsText.WallDot replaces it); not drawn by mock (plan A.2 inline wall dot)
+uss:ts-tile	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-tile__line	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-tile__line--none	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-tile__name	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-tile__pic	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+uss:ts-tile__text	apagar — 0 clients (grep Framework/Apps outside Services/Dev/Tests = 0; plan A.2 unused type) and no V12/V11 mock DOM or print draws it
+tok:--ts-stamp-*	apagar — only reader is TsStamp.cs:19-20 (itself apagar); no mock
+type:TsBubble/variant:Surface	apagar — glass surface: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+type:TsBubble/variant:Secret	apagar — Secret psst bubble: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--form-floating	apagar — Floating form: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--glass	apagar — .ts-bubble--glass: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--secret	apagar — .ts-bubble--secret: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--tail-left	apagar — tail left: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--tail-right	apagar — tail right: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants
+uss:ts-bubble--tail-up	apagar — tail up: 0 clients (only ComponentGalleryPages.cs:320-336), mock draws only a flat/solid bubble, plan A.2 unused variants

@@ -11,7 +11,7 @@ using TileStories.Services;
 namespace TileStories.Tests
 {
     // The kit's later views and the three label families, resolved in four looks on a real runtime panel, read back from resolvedStyle.
-    // Views: segmented, slider, tile, stamp, sheet, top bar, dialog, bubble, badge, progress, media frame, chip row, masked image.
+    // Views: segmented, slider, sheet, bubble, progress, media frame, chip row, masked image.
     // Families (app chrome, wall content, system notices) differ in two of ground, face, shape; no notice is glass, serif or drawn.
     [Category("Services")]
     public class ComponentKitViewTests
@@ -32,29 +32,22 @@ namespace TileStories.Tests
             public TsSegmented Seg, SegList, SegPlain;
             public TsShowFrame Scan;
             public TsSlider Slider;
-            public TsProgress Bar, Ring, Segments;
+            public TsProgress Bar, Segments;
             public TsChipRow Over, Fits;
             public TsBubble BubbleDown;
-            public TsStamp StampS, StampL, StampSlot;
             public TsSheet Sheet;
-            public TsDialog Dialog;
-            public TsPanelBar Compact;
-            public TsBadge Correct;
-            public TsMediaFrame Media, MediaArch;
+            public TsMediaFrame Media;
             public TsMaskedImage LookMasked;
-            public TsChip Chrome;
+            public TsButton Chrome;
             public TsText ContentTitle;
             public VisualElement Content;
             public TsNotice System, Toast;
-            public TsPanel Solid, Glass, Ink, Raised;
+            public TsPanel Solid, Glass, Ink, Well;
             public TsButton Outline, OutlineBold, PillM;
-            public TsTile Tile;
             public TsSwitch SwitchOn, SwitchOff;
             public TsChoice Choice;
             public SubRowView SubRow;
             public TsMark Mark;
-            public TsPointer Pointer;
-            public TsRecon Recon;
             public TsListRow Row;
             public TsList List;
             public TsHills Hills;
@@ -109,7 +102,7 @@ namespace TileStories.Tests
             if (_texture != null) { _texture.Release(); Object.DestroyImmediate(_texture); }
         }
 
-        private bool Ready() => _looks.All(l => l.Slider.Track.layout.width > 0f && l.StampS.layout.height > 0f && l.Over.Scroll.contentContainer.layout.width > 0f);
+        private bool Ready() => _looks.All(l => l.Slider.Track.layout.width > 0f && l.Over.Scroll.contentContainer.layout.width > 0f);
 
         private Look Build(string style, string mode)
         {
@@ -125,39 +118,20 @@ namespace TileStories.Tests
             l.Scan = new TsShowFrame { Look = TsShowFrame.ScanLook };
             l.Slider = new TsSlider("Then", 0.25f);
             l.Bar = new TsProgress("bar", 0.4f);
-            l.Ring = new TsProgress("ring", 0.5f);
-            l.Segments = new TsProgress(2, 4, "2 of 4");
+            l.Segments = new TsProgress(2, 4);
             l.Over = new TsChipRow();
             foreach (string w in new[] { "Story", "Media", "Guides", "Play", "Visit", "History", "Family", "Art" }) l.Over.Add(new TsChip(w));
             l.Fits = new TsChipRow();
             l.Fits.Add(new TsChip("Story"));
             l.BubbleDown = new TsBubble("Tap a tile to hear its story.", "down");
-            l.StampS = new TsStamp(true, "church", null, "s");
-            l.StampL = new TsStamp(true, "church", null, "l");
-            l.StampSlot = new TsStamp(false, "church", null, "s");
             var sheetBox = new VisualElement();
             sheetBox.style.height = 400;
             l.Sheet = new TsSheet("Ribeira Palace", "Royal");
             sheetBox.Add(l.Sheet);
-            var dialogBox = new VisualElement();
-            dialogBox.style.height = 300;
-            l.Dialog = new TsDialog("Stop the tour?", "You can pick it up later.");
-            l.Dialog.Action("Stop", "text");
-            l.Dialog.Action("Keep going");
-            l.Dialog.Stacked = true;
-            dialogBox.Add(l.Dialog);
-            var compact = new TsTopBar(null, null, null) { Form = TsTopBar.Compact };
-            compact.SetTitle("Ribeira Palace");
-            compact.SetEnd(false, false);
-            compact.Lead(TsTopBar.Slot("close"));
-            compact.AddTrail(TsTopBar.Slot("sliders"));
-            l.Compact = new TsPanelBar(compact, TsPanelBar.Glass, TsPanelBar.Top);
-            l.Correct = new TsBadge("Right", "correct");
-            l.Media = new TsMediaFrame(null, "A caption");
-            l.MediaArch = new TsMediaFrame(null, "", "arch");
+            l.Media = new TsMediaFrame(null);
             l.LookMasked = new TsMaskedImage();
             l.LookMasked.style.height = 120;
-            l.Chrome = new TsChip("Search the wall", "suggestion") { Icon = "search", OverMedia = true };
+            l.Chrome = new TsButton("Search the wall", "glass") { Icon = "search" };
             var plate = new TsMaskedImage();
             plate.style.height = 120;
             l.ContentTitle = new TsText("The twin-tower church", "title");
@@ -168,20 +142,19 @@ namespace TileStories.Tests
             l.Toast = new TsNotice("Tap a tile to hear its story.", "toast");
             l.Solid = new TsPanel("solid");
             l.Solid.Add(new TsText("A solid panel", "heading"));
-            l.Raised = new TsPanel("raised");
+            l.Well = new TsPanel("well");
             l.Outline = new TsButton("1x", "outline", "s");
             l.OutlineBold = new TsButton("No, thanks", "outline-bold");
             l.PillM = new TsButton("Back", "glass") { Icon = "back" };
             l.Solid.Add(l.Outline);
             l.Solid.Add(l.OutlineBold);
             l.Solid.Add(l.PillM);
-            l.Raised.Add(new TsText("When", "label"));
-            l.Solid.Add(l.Raised);
+            l.Well.Add(new TsText("When", "label"));
+            l.Solid.Add(l.Well);
             l.Glass = new TsPanel("glass");
             l.Glass.Add(new TsText("Glass", "label"));
             l.Ink = new TsPanel("ink");
             l.Ink.Add(new TsText("Ink", "label"));
-            l.Tile = new TsTile("The twin-tower church", "2 min away", null);
             l.SwitchOn = new TsSwitch(true);
             l.SwitchOff = new TsSwitch(false);
             l.Choice = new TsChoice("list");
@@ -191,9 +164,6 @@ namespace TileStories.Tests
             l.SubRow = new SubRowView { Shown = true };
             l.SubRow.AddKind("Gallery", "image");
             l.Mark = new TsMark("The marked line", "title");
-            l.Pointer = new TsPointer("Pra\u00e7a", "120 m", () => l.Taps++) { Kind = 0 };
-            l.Recon = new TsRecon("Reconstruction", "AI", () => l.Taps++);
-            l.Recon.style.position = Position.Relative;
             l.List = new TsList();
             l.Row = new TsListRow("Language", "English", "chat");
             l.Row.Tapped += () => l.Taps++;
@@ -242,8 +212,8 @@ namespace TileStories.Tests
                 TsMaterial.Wear(piece, kind);
                 l.Mats[kind] = piece;
             }
-            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
-                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
+            foreach (var e in new VisualElement[] { l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Segments, l.Over, l.Fits, l.BubbleDown,
+                         sheetBox, l.Media, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
                          l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time })
             {
                 e.style.flexShrink = 0f;
@@ -296,20 +266,12 @@ namespace TileStories.Tests
             ("glass panel", l.Glass, HandShapeKind.Box, "--ts-glass-panel"),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
-            ("dialog", Part(l.Dialog, "ts-dialog"), HandShapeKind.Box, "--ts-glass-panel"),
-            ("top bar glass band", l.Compact, HandShapeKind.Box, ""),
-            ("tile", l.Tile, HandShapeKind.Box, "--ts-surface"),
-            ("stamp", l.StampL, HandShapeKind.Box, ""),
-            ("stamp seal", Part(l.StampL, "ts-stamp__seal"), HandShapeKind.Circle, "--ts-accent"),
             // - V12d (AT-255): the switch and the slider are the same wells and glass knobs in every look, no hand line (the mock's controls_0)
             ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, "--ts-glass-nested"),
             ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, "--ts-glass-nested"),
             ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
-            ("badge", l.Correct, HandShapeKind.Pill, "--ts-correct-fill"),
             ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
-            ("pointer", l.Pointer, HandShapeKind.Pill, "--ts-role-story"),
-            ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-bar"),
             ("list", l.List, HandShapeKind.Box, "--ts-panel"),
             ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
             ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
@@ -335,26 +297,17 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator PointerReconAndListRow_ARealTapEach_Fires_AndTheInertLabelDoesNot()
+        public IEnumerator ListRow_ARealTap_FiresOnce()
         {
             foreach (var l in _looks)
             {
                 foreach (var other in _looks) other.Root.style.display = other == l ? DisplayStyle.Flex : DisplayStyle.None;
                 yield return null;
                 yield return null;
-                foreach (var (what, part) in new (string, VisualElement)[] { ("pointer", l.Pointer), ("reconstruction label", l.Recon), ("list row", l.Row) })
-                {
-                    int before = l.Taps;
-                    yield return CardTestInput.Tap(part.panel, part.worldBound.center);
-                    yield return null;
-                    Assert.AreEqual(before + 1, l.Taps, $"{l}: a tap on the {what} fires it once");
-                }
-                l.Recon.Inert = true;
-                int was = l.Taps;
-                yield return CardTestInput.Tap(l.Recon.panel, l.Recon.worldBound.center);
+                int before = l.Taps;
+                yield return CardTestInput.Tap(l.Row.panel, l.Row.worldBound.center);
                 yield return null;
-                Assert.AreEqual(was, l.Taps, $"{l}: an inert label takes no tap");
-                l.Recon.Inert = false;
+                Assert.AreEqual(before + 1, l.Taps, $"{l}: a tap on the list row fires it once");
             }
         }
 
@@ -387,16 +340,10 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void Pointer_RestsTiltedInPlayfulOnly_AndTheHillsShowInPlayfulOnly()
+        public void TheHills_ShowInPlayfulOnly()
         {
             foreach (var l in _looks)
             {
-                float tilt = l.Pointer.style.rotate.value.angle.value;
-                Assert.IsTrue(ThemeController.TryResolverFor(l.Pointer, out var theme), $"{l}: a resolver");
-                theme.TryNumber(TsPointer.TiltToken, out float token);
-                Assert.AreEqual(token * -0.7f, tilt, 0.001f, $"{l}: the first pointer rests at the look's tilt, the odd way");
-                if (l.Style == "premium") Assert.AreEqual(0f, tilt, $"{l}: Premium keeps it straight");
-                else Assert.AreEqual(1.4f * -0.7f, tilt, 0.001f, $"{l}: AT-116 Playful keeps its tilt under the neat line");
                 Assert.AreEqual(l.Style == "playful" ? DisplayStyle.Flex : DisplayStyle.None, l.Hills.resolvedStyle.display, $"{l}: --ts-hills shows the hills in Playful only");
             }
         }
@@ -527,35 +474,25 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Panel_TheStage_LetsTheWallThrough_AndTheTitlePlate_IsThePanelLevel()
+        public IEnumerator Panel_TheStage_LetsTheWallThrough()
         {
-            var panels = new List<(Look l, TsPanel stage, TsPanel plate, TsPanel glass)>();
+            var panels = new List<(Look l, TsPanel stage)>();
             foreach (var l in _looks)
             {
                 var stage = new TsPanel("stage");
-                var plate = new TsPanel("plate");
-                var glass = new TsPanel("glass");
                 l.Root.Add(stage);
-                l.Root.Add(plate);
-                l.Root.Add(glass);
-                panels.Add((l, stage, plate, glass));
+                panels.Add((l, stage));
             }
             for (int f = 0; f < 4; f++) yield return null;
-            foreach (var (l, stage, plate, glass) in panels)
+            foreach (var (l, stage) in panels)
             {
                 Assert.AreEqual("stage", stage.Kind, $"{l}: the kind is known");
-                Assert.AreEqual("plate", plate.Kind, $"{l}: the plate kind is known");
                 if (l.Style == "premium")
-                {
                     AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
-                    AssertColour(Token(l, "--ts-glass-panel"), plate.resolvedStyle.backgroundColor, $"{l}: the plate = the panel level (AT-222)");
-                }
                 else
                 {
                     Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
                     AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
-                    Assert.IsTrue(plate.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color face), $"{l}: the plate's hand face");
-                    AssertColour(Token(l, "--ts-glass-panel"), face, $"{l}: the plate's hand face = the panel level (AT-222)");
                 }
                 Assert.AreEqual(0.30f, Token(l, "--ts-glass-stage").a, 0.005f, $"{l}: MD-252, the stage at 30 %");
                 Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
@@ -563,13 +500,13 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Panel_ALevel2Panel_WearsItsOwnLitEdge_AndPlayfulsGlassItsLitRing()
+        public IEnumerator Panel_ANestedPanel_WearsItsOwnRelief_AndPlayfulsGlassItsLitRing()
         {
             var panels = new List<(Look l, TsPanel outer, TsPanel inner)>();
             foreach (var l in _looks)
             {
                 var outer = new TsPanel("glass");
-                var inner = new TsPanel("raised") { Nested = true };
+                var inner = new TsPanel("nested");
                 inner.Add(new Label("Lights on at dusk"));
                 outer.Add(inner);
                 l.Root.Add(outer);
@@ -579,16 +516,11 @@ namespace TileStories.Tests
             foreach (var (l, outer, inner) in panels)
             {
                 var volume = inner.Children().OfType<TsVolume>().First();
-                Assert.AreEqual(DisplayStyle.Flex, volume.resolvedStyle.display, $"{l}: the level-2 panel shows its relief (AT-203/224)");
+                Assert.AreEqual(DisplayStyle.Flex, volume.resolvedStyle.display, $"{l}: the nested panel shows its relief (AT-203/224)");
                 Assert.AreEqual("nested", volume.Kind, $"{l}: ...its own kind, not the well's");
                 Assert.Greater(volume.LayerCount, 0, $"{l}: ...drawn from --ts-nested-volume/-drop");
                 if (l.Style == "playful")
-                {
-                    var hand = Hand(inner);
-                    Assert.IsNotNull(hand, $"{l}: the level-2 panel's line is hand-drawn (AT-206/224)");
-                    AssertColour(Token(l, "--ts-nested-line"), HandShapeRule.Ink(hand), $"{l}: ...in its own ink");
                     Assert.Greater(outer.Children().OfType<TsVolume>().First().LayerCount, 0, $"{l}: the glass panel's lit ring (--ts-glass-drop, AT-224 B)");
-                }
             }
         }
 
@@ -616,7 +548,7 @@ namespace TileStories.Tests
         public void ThePanelSprites_AreRetired_FromTheKit()
         {
             foreach (var l in _looks.Where(x => x.Style == "playful"))
-            foreach (var owner in new VisualElement[] { l.Solid, Part(l.Sheet, "ts-sheet"), Part(l.Dialog, "ts-dialog"), l.Tile })
+            foreach (var owner in new VisualElement[] { l.Solid, Part(l.Sheet, "ts-sheet") })
             {
                 var frame = owner.Children().OfType<TsRoughFrame>().First();
                 Assert.IsNull(frame.resolvedStyle.backgroundImage.texture, $"{l}: {owner.name}'s frame paints no 9-slice picture");
@@ -641,20 +573,20 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void ThePanelsRaisedKind_IsTheWell_ItsFaceAndEdge_RaisedInPremium_DrawnInPlayful()
+        public void ThePanelsWellKind_ItsFaceNoEdge_SunkInEveryLook()
         {
             foreach (var l in _looks)
             {
-                var volume = l.Raised.Children().OfType<TsVolume>().First();
+                var volume = l.Well.Children().OfType<TsVolume>().First();
                 if (l.Style == "playful")
                 {
-                    AssertColour(Token(l, "--ts-sheet-open"), Hand(l.Raised).Face, $"{l}: the well's drawn face (MD-166)");
-                    Assert.AreEqual(DisplayStyle.None, volume.resolvedStyle.display, $"{l}: no Premium volume in Playful");
+                    AssertColour(Token(l, "--ts-well-face"), Hand(l.Well).Face, $"{l}: the well's drawn face (AT-261)");
+                    Assert.AreEqual("well", volume.Kind, $"{l}: the sunk relief in Playful too (AT-249/255: row 1's deep well in every look)");
                     continue;
                 }
-                AssertColour(Token(l, "--ts-sheet-open"), l.Raised.resolvedStyle.backgroundColor, $"{l}: the well's face (MD-166)");
-                AssertColour(Token(l, "--ts-glass-over-edge"), l.Raised.resolvedStyle.borderTopColor, $"{l}: the well's edge (MD-166)");
-                Assert.AreEqual("well", volume.Kind, $"{l}: the raised well's own shadow (MD-686, AT-108: md-22's, not the fields' raised)");
+                AssertColour(Token(l, "--ts-well-face"), l.Well.resolvedStyle.backgroundColor, $"{l}: the well's face (AT-261: the kit's one well face)");
+                Assert.AreEqual(0f, l.Well.resolvedStyle.borderTopWidth, 0.01f, $"{l}: no line, its rim is the relief (AT-261)");
+                Assert.AreEqual("well", volume.Kind, $"{l}: the well's own shadow (MD-686, AT-108: md-22's, not the fields' raised)");
                 Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
             }
         }
@@ -749,7 +681,7 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void Progress_BarRingAndSegments_ShowHowFar()
+        public void Progress_BarAndSegments_ShowHowFar()
         {
             foreach (var l in _looks)
             {
@@ -757,9 +689,6 @@ namespace TileStories.Tests
                 var fill = l.Bar.Q("fill");
                 Assert.Greater(track.layout.width, 0f, "precondition: the bar is laid out");
                 Assert.AreEqual(0.4f * track.layout.width, fill.layout.width, LayoutTolerancePx, $"{l}: the bar's fill is its share of the track");
-                var ring = l.Ring.Q("ring");
-                Assert.AreEqual(Px(l, "--ts-segment-height"), ring.resolvedStyle.borderTopWidth, 0.01f, $"{l}: the ring's track is --ts-segment-height");
-                AssertColour(Token(l, "--ts-accent"), ring.resolvedStyle.color, $"{l}: the ring's arc draws in the accent");
                 var segs = l.Segments.Query(className: "ts-progress__seg").ToList();
                 Assert.AreEqual(4, segs.Count, $"{l}: one segment per step");
                 Assert.IsTrue(segs[0].ClassListContains("ts-progress__seg--read") && segs[1].ClassListContains("ts-progress__seg--on") && !segs[2].ClassListContains("ts-progress__seg--read"),
@@ -858,23 +787,6 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void Stamp_IsSquare_SizedInThumbs_TheSealOnlyWhenCollected()
-        {
-            foreach (var l in _looks)
-            {
-                float thumb = Px(l, "--ts-thumb-size");
-                Assert.AreEqual(thumb, l.StampS.layout.width, LayoutTolerancePx, $"{l}: s is one thumb wide");
-                Assert.AreEqual(2f * thumb, l.StampL.layout.width, LayoutTolerancePx, $"{l}: l is two thumbs wide");
-                Assert.AreEqual(l.StampL.layout.width, l.StampL.layout.height, LayoutTolerancePx, $"{l}: a stamp is square");
-                Assert.AreEqual(DisplayStyle.Flex, l.StampS.Q("seal").resolvedStyle.display, $"{l}: a collected stamp shows its seal");
-                Assert.AreEqual(DisplayStyle.None, l.StampSlot.Q("seal").resolvedStyle.display, $"{l}: a slot shows none");
-                var border = l.StampS.resolvedStyle.borderTopColor;
-                var frame = l.Style == "playful" ? Hand(l.StampS).Ink : new Color(border.r, border.g, border.b, 1f);
-                AssertColour(Token(l, "--ts-accent"), frame, $"{l}: a collected stamp's frame is the accent (Playful: its hand line)");
-            }
-        }
-
-        [Test]
         public void Sheet_HalfIsHalfItsHost_FullATargetShortOfTheTop_PeekHidesItsBody()
         {
             foreach (var l in _looks)
@@ -900,32 +812,13 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void DialogTopBarAndBadge_KeepTheirPromises()
-        {
-            foreach (var l in _looks)
-            {
-                var buttons = l.Dialog.Panel.Query<TsButton>().ToList();
-                Assert.AreEqual(2, buttons.Count, $"{l}: the dialog's two buttons");
-                Assert.IsTrue(buttons.All(b => b.Full), $"{l}: Stacked: full width");
-                Assert.LessOrEqual(l.Dialog.Panel.layout.width, Px(l, "--ts-drawer-max-width") + LayoutTolerancePx, $"{l}: the dialog keeps the drawer's max width");
-                var compactBar = l.Compact.Q<TsTopBar>();
-                Assert.AreEqual("Ribeira Palace", compactBar.TitleText, $"{l}: compact: the title in the bar");
-                Assert.AreEqual(compactBar.Bar, compactBar.Title.parent.parent, $"{l}: compact: the title in the row");
-                Assert.AreEqual(DisplayStyle.None, compactBar.Q("ts-topbar-large").resolvedStyle.display, $"{l}: compact: no large title");
-                AssertColour(Token(l, "--ts-chrome-band"), l.Compact.resolvedStyle.backgroundColor, $"{l}: the glass band");
-                Assert.AreEqual(DisplayStyle.Flex, l.Correct.Q("check").resolvedStyle.display, $"{l}: a correct badge carries its check (never colour alone)");
-            }
-        }
-
-        [Test]
         public void MediaFrameAndMaskedImage_TakeTheShapeTheDimAndTheLooksMotif()
         {
             foreach (var l in _looks)
             {
                 Assert.IsNotNull(l.Media.Image.Material, $"{l}: the picture paints with its own TsMaskedImage material");
-                Assert.AreNotSame(l.Media.Image.Material, l.MediaArch.Image.Material, $"{l}: one material copy per picture");
+                Assert.AreNotSame(l.Media.Image.Material, l.LookMasked.Material, $"{l}: one material copy per picture");
                 Assert.AreEqual(0f, l.Media.Image.Material.GetFloat("_Motif"), $"{l}: Rounded: the soft motif");
-                Assert.AreEqual(1f, l.MediaArch.Image.Material.GetFloat("_Motif"), $"{l}: Arch: the arch motif");
                 float dim = l.Media.Image.Material.GetVector("_Dim").w;
                 Assert.AreEqual(Token(l, "--ts-picture-dim").a, dim, 0.01f, $"{l}: the picture dim is --ts-picture-dim");
                 Assert.AreEqual(Px(l, "--ts-radius-m"), l.Media.Image.Material.GetVector("_Size").z, 0.01f, $"{l}: the frame's corners on the medium radius");

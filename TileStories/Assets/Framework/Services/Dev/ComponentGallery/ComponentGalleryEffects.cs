@@ -1,3 +1,4 @@
+// The ComponentGallery's Effects page: each motion role as a frame strip, played by UiEffects.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,27 +7,14 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Effects page: each motion role as a frame strip, played by UiEffects.
-    // One row per motion role (EffectRoles.Motion): its style's preset, then five frames at t = 0, 0.25, 0.5, 0.75, 1, each a stage
-    // with its own UiEffectDriver on a frozen clock (the player and the rules a screen will use; only the time is the gallery's).
-    // Enter, exit, press, attention play on a sample piece; the page role opens a page out of a preview; the carousel turns two slides;
-    // parallax moves a picture inside its frame by a share of a scroll swept from top to bottom. Then the sound and haptic roles by
-    // name. Provisional presets carry "(draft)". Dev only.
     public static class ComponentGalleryEffects
     {
-        // The frames' times (a share of each play's duration); the dense strip's eleven, on the four roles a visitor meets most
         public static readonly IReadOnlyList<double> Frames = new[] { 0, 0.25, 0.5, 0.75, 1 };
-        public static readonly IReadOnlyList<double> DenseFrames = new[] { 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1 };
-        public static readonly IReadOnlyList<string> DenseRoles = new[] { EffectRoles.Page, EffectRoles.Press, EffectRoles.EnterContent, EffectRoles.Exit };
 
         public const string StageClass = "cg-fx-stage";
         public const string SubjectClass = "cg-fx-subject";
 
-        // Every motion role at five frames, then the sound and haptic roles
         public static VisualElement Build(Texture2D backdrop) => Build(backdrop, EffectRoles.Motion, Frames, true);
-
-        // The dense strip: open from origin, press, enter and exit at eleven frames
-        public static VisualElement BuildDense(Texture2D backdrop) => Build(backdrop, DenseRoles, DenseFrames, false);
 
         private static VisualElement Build(Texture2D backdrop, IReadOnlyList<string> roles, IReadOnlyList<double> frames, bool withCues)
         {
@@ -45,7 +33,6 @@ namespace TileStories.DevTools
             {
                 if (EffectRoles.ChannelOf(role) == EffectChannel.Motion) continue;
                 var line = new TsText(RoleName(role), "caption");
-                // - its preset once the line knows its style (attached under the column's look)
                 line.RegisterCallback<AttachToPanelEvent>(_ => line.text = RoleName(role) + ": " + PresetName(line, role));
                 cues.Add(line);
             }
@@ -53,7 +40,6 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        // One role's row: its name and preset over five stages
         private static VisualElement Row(string role, IReadOnlyList<double> frames, Texture2D backdrop)
         {
             var row = new VisualElement();
@@ -64,12 +50,10 @@ namespace TileStories.DevTools
             strip.AddToClassList("cg-fx-strip");
             row.Add(strip);
             foreach (double t in frames) strip.Add(Stage(role, t, backdrop));
-            // - the preset's name once the row knows its style (it is attached under the column's look)
             row.RegisterCallback<AttachToPanelEvent>(_ => name.text = RoleName(role) + ": " + PresetName(row, role));
             return row;
         }
 
-        // One frame: a stage played at time t once it is laid out
         private static VisualElement Stage(string role, double t, Texture2D backdrop)
         {
             var stage = new VisualElement();
@@ -111,7 +95,6 @@ namespace TileStories.DevTools
             return stage;
         }
 
-        // Play the role on the stage's pieces through UiEffects with a driver frozen at time t of the play
         private static void PlayAt(string role, MotionFamily family, double t, VisualElement stage, VisualElement a, VisualElement b)
         {
             double now = 0;
@@ -131,7 +114,6 @@ namespace TileStories.DevTools
                         break;
                     case MotionFamily.Parallax:
                     {
-                        // - a scroll swept from the frame's top to its bottom: the picture lags it by the preset's share
                         var preset = UiEffects.Resolve(a, role).Motion;
                         double room = stage.layout.height / 2;
                         double sweep = (t - 0.5) * stage.layout.height * 2;
@@ -178,7 +160,6 @@ namespace TileStories.DevTools
             }
         }
 
-        // A role as the 1.2.9 rows name it
         public static string RoleName(string role)
         {
             switch (role)

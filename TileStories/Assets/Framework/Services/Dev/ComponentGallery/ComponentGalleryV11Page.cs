@@ -1,6 +1,4 @@
-// U-CL GUIDE (AT-247), dev only: the decided V11 Guide AI panel and CTA (design_review/at1/v11/v11_mock.html, its card, chat and CTA
-// frames) built from the real Guide panel and kit parts only over the V8 page's wall photo; every look value the theme's. The light's
-// clock is the page's: the mockup's prints stand at t = 3 s (Seconds), the motion strip moves it.
+// U-CL GUIDE (AT-247), dev only: the decided V11 Guide AI panel and CTA (design_review/at1/v11/v11_mock.html, its card, chat and CTA // frames) built from the real Guide panel and kit parts only over the V8 mock's wall photo; every look value the theme's.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,7 +14,6 @@ namespace TileStories.DevTools
         public const float CardHeight = 720f, ChatHeight = 844f, CtaHeight = 270f;
         private const string Dot = " · ";
 
-        // The light's time the frames stand at (the mockup's --t); Mood: the Guide's mood on both Live panels
         public static float Seconds = 3f;
         public static GuideMood CardMood = GuideMood.Rest, ChatMood = GuideMood.Speak;
 
@@ -24,16 +21,14 @@ namespace TileStories.DevTools
 
         public static VisualElement Build(Page page, Texture2D fallback)
         {
-            var wall = ComponentGalleryV8Page.Wall() ?? fallback;
+            var wall = ComponentGalleryV12Page.Wall() ?? fallback;
             return page == Page.DemoV11Chat ? Chat(wall) : page == Page.DemoV11Cta ? Cta(wall) : Card(wall);
         }
 
-        // The card frame: the place plate, the Guide panel lit (V9 A lights or the cloud), «See it as», the card bar with the lit Guide ✦
         private static VisualElement Card(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-card", CardHeight, wall, 0.36f, 0.40f);
-            var plate = new TsPanel("plate") { name = "v11-plate" };
-            // - V11's 84 pt at least; it grows to hold its three lines where the look's type steps run taller than the mock's (Playful)
+            var plate = new TsPanel("glass") { name = "v11-plate" };
             Place(plate, 16f, 228f, Width - 32f, float.NaN);
             plate.style.minHeight = 84f;
             plate.Add(new TsText("Lisbon" + Dot + "c. 1500 to 1755", "eyebrow"));
@@ -41,7 +36,6 @@ namespace TileStories.DevTools
             plate.Add(new TsText("Royal Government" + Dot + "Lost", "caption"));
             phone.Add(plate);
             var panel = new GuidePanelView(GuidePanelPlace.Card) { name = "v11-guide" };
-            // - the mock's fixed 236 pt card panel (its foot inset ~28 under the ask bar)
             Place(panel, 16f, 326f, Width - 32f, 236f);
             phone.Add(panel);
             panel.Show(new GuidePanelState
@@ -57,7 +51,6 @@ namespace TileStories.DevTools
             chips.Add(new TsChip("Everything", "filter", true));
             chips.Add(new TsChip("Architecture"));
             chips.Add(new TsChip("Daily life"));
-            // - the chips at the mock's 596 pt: the row's own top room (--ts-space-2) above them
             Place(chips, 16f, 596f - ChipRowRoom, Width - 32f, float.NaN);
             phone.Add(chips);
             var bar = CardBar("v11-cardbar", Groups);
@@ -67,7 +60,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // The chat over the wall: the search row, the Guide's floating panel answering, the main bar with ✦ lit and chosen
         private static VisualElement Chat(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-chat", ChatHeight, wall, 0.30f, 0.22f);
@@ -86,7 +78,6 @@ namespace TileStories.DevTools
                 row.Add(top);
             }
             var panel = new GuidePanelView(GuidePanelPlace.Floating) { name = "v11-chat-guide" };
-            // - the client's floating panel: its foot over the bar, as tall as its words up to its room (the mockup's 430 pt: the low steps fold it)
             panel.style.position = Position.Absolute;
             panel.style.left = 12f;
             panel.style.right = 12f;
@@ -114,7 +105,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // The CTA crops: the Azu disc, a lit text button, the card bar's lit ✦, the main bar's ✦ lit and chosen
         private static VisualElement Cta(Texture2D wall)
         {
             var (phone, clock) = Phone("v11-cta", CtaHeight, wall, 0.36f, 0.86f);
@@ -138,7 +128,6 @@ namespace TileStories.DevTools
         private static readonly (string words, string icon, string family)[] Groups =
             { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
-        // The card's bar: the Guide ✦ lit first, then the sections in their family inks (the client's own items, DemoGuide)
         private static VisualElement CardBar(string name, (string words, string icon, string family)[] groups)
         {
             var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
@@ -156,7 +145,6 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The main bar over the world: Explore, ✦ (lit; chosen = the Guide open), You
         private static VisualElement MainBar(string name, bool you, bool chosen)
         {
             var items = new List<TsNavBar.ItemLook>();
@@ -178,7 +166,6 @@ namespace TileStories.DevTools
             return host;
         }
 
-        // The page's clock: 0 while the Live panels are born, then the frame's time (the comet has turned Seconds since its birth)
         private sealed class Clock
         {
             public float Now;
@@ -200,9 +187,7 @@ namespace TileStories.DevTools
             return (phone, clock);
         }
 
-        // A floating bar's box: its raised disc's room above the body (28 pt); the bar sets its own side inset (16 pt) as margins
         private const float BarHeadroom = 28f;
-        // A chip row's own room above its chips (Chips.uss: the scroll content's --ts-space-2)
         private const float ChipRowRoom = 8f;
 
         private static void Place(VisualElement e, float x, float y, float w, float h)

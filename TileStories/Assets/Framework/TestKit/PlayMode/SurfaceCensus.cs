@@ -132,6 +132,31 @@ namespace TileStories.Tests
             }
         }
 
+        // U-CL PROPAGATE: beside a page print, its census (<print>.tsv) and its element tree (<print>.tree: type and name per visible
+        // element, painters skipped), so a before | after proves only kit swaps moved (AT-260 (1)).
+        public static void Evidence(string pngPath)
+        {
+            string stem = pngPath.Substring(0, pngPath.Length - 4), page = Path.GetFileName(stem);
+            Write(stem + ".tsv", page, "-", Take(Documents(), new Rect(0, 0, 390, 844)));
+            var sb = new StringBuilder();
+            foreach (var (root, doc) in Documents())
+            {
+                sb.Append("# ").Append(doc).Append('\n');
+                Tree(root, 0, sb);
+            }
+            File.WriteAllText(stem + ".tree", sb.ToString());
+        }
+
+        private static void Tree(VisualElement e, int depth, StringBuilder sb)
+        {
+            if (Painter(e) || e.resolvedStyle.display == DisplayStyle.None) return;
+            sb.Append(' ', depth * 2).Append(e.GetType().Name);
+            if (!string.IsNullOrEmpty(e.name)) sb.Append(' ').Append(e.name);
+            if (e is TextElement t && !string.IsNullOrEmpty(t.text)) sb.Append(" \"").Append(t.text.Length > 24 ? t.text.Substring(0, 24) : t.text).Append('"');
+            sb.Append('\n');
+            foreach (var k in e.hierarchy.Children()) Tree(k, depth + 1, sb);
+        }
+
         public static void Write(string path, string page, string look, List<Box> boxes)
         {
             var inv = CultureInfo.InvariantCulture;

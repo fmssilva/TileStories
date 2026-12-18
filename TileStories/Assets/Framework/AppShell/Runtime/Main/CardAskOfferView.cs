@@ -75,7 +75,7 @@ namespace TileStories.AppShell
             host.State.Done.Add(GuideAskOfferRule.Memory(section));
             _question = state.Asks[0];
             string lead = AppWords.Get(GuideAskOfferRule.LeadKey(section));
-            _bubble = new TsBubble(lead, "down", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { name = BubbleName };
+            _bubble = new TsBubble(lead, "down", AppWords.Get(CardStrings.Keys.MascotCalled)) { name = BubbleName };
             _bubble.AddToClassList(BubbleClass);
             // - DC-150, DC-153: the offer is Live: one turn of the comet on entry, then still
             _bubble.Live = true;
@@ -83,7 +83,7 @@ namespace TileStories.AppShell
             _bubble.style.position = Position.Absolute;
             _bubble.style.maxWidth = Length.Percent(80);
             _bubble.Add(new TsChip(_question, "suggestion", false, Taken) { name = ChipName });
-            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), "soft", "s", () => Close(UnpromptedOutcome.NotNow)) { name = NotNowName };
+            var notNow = new TsButton(AppWords.Get(GuideAskOfferRule.NotNowKey), "text", "s", () => Close(UnpromptedOutcome.NotNow)) { name = NotNowName };
             _bubble.Add(notNow);
             _bubble.style.visibility = Visibility.Hidden;
             sheet.Layer.Add(_bubble);

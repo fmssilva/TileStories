@@ -1,6 +1,4 @@
-// U-AT5 look study: named family variants as theme cells and kit options, laid in memory; a harness owns its State (U-CL K10, no
-// statics): the variant shown, its ground, the column style being built (its kit options over the app's) and the run's progress.
-// Phase 1b adds bolder D/E variants; f17-f22 are U-CL A5's option sheets (DemoPagesGalleryTests.Prints_A5Options).
+// U-AT5 look study: named family variants as theme cells and kit options, laid in memory; a harness owns its State (U-CL K10, no // statics): the variant shown, its ground, the column style being built (its kit options over the app's) and the run's progress.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -50,12 +48,7 @@ namespace TileStories.DevTools
 
             public void UseOptions(string look) => Style = look == "playful" ? Balloons : Glass;
 
-            public Dictionary<string, string> PartOptions() => new(ThemeController.PartOptions)
-            {
-                [KitOptions.Chevron.Name] = Opt("chevron", TsChevron.Looks[0]),
-                [KitOptions.TitleWeight.Name] = Opt("title", TsTopBar.TitleWeights[0]),
-                [KitOptions.ButtonShine.Name] = Opt("shine", KitOptions.ButtonShine.Default),
-            };
+            public Dictionary<string, string> PartOptions() => new(ThemeController.PartOptions);
         }
 
         private static Cell C(string style, string mode, string token, string value) => new(style, mode, token, value);
@@ -221,37 +214,33 @@ namespace TileStories.DevTools
                 C(Glass, Light, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1), inset 0 -2px 3px rgba(20,17,13,.10)"),
                 C(Glass, Light, "--ts-chosen-drop", "0 1px 2px rgba(20,17,13,.30), 0 6px 14px rgba(20,17,13,.28)"),
                 C(Glass, Light, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,1)"),
-                C(Glass, Light, "--ts-knob-drop", "0 1px 2px rgba(20,17,13,.35), 0 4px 10px rgba(20,17,13,.30)"),
                 C(Glass, Light, "--ts-track-volume", "inset 0 2px 4px rgba(20,17,13,.22), inset 0 -1px 0 rgba(255,255,255,.8)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.06"),
                 C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
                 C(Glass, Dark, "--ts-chosen-drop", "0 2px 4px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.6)"),
                 C(Glass, Dark, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
-                C(Glass, Dark, "--ts-knob-drop", "0 2px 4px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.6)"),
                 C(Glass, Dark, "--ts-track-volume", "inset 0 2px 5px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.10)"),
                 C(Balloons, Light, "--ts-track-volume", "inset 0 3px 0 rgba(14,36,102,.16), inset 0 3px 6px rgba(14,36,102,.28)"),
-                C(Balloons, Light, "--ts-knob-drop", "0 3px 0 rgba(14,36,102,.9), 0 6px 10px rgba(14,36,102,.25)"), C(Balloons, Light, "--ts-chosen-drop", "0 3px 0 rgba(14,36,102,.9), 0 6px 10px rgba(14,36,102,.25)"),
+                C(Balloons, Light, "--ts-chosen-drop", "0 3px 0 rgba(14,36,102,.9), 0 6px 10px rgba(14,36,102,.25)"),
                 C(Balloons, Dark, "--ts-track-volume", "inset 0 3px 0 rgba(0,0,0,.35), inset 0 3px 7px rgba(0,0,0,.6)"),
-                C(Balloons, Dark, "--ts-knob-drop", "0 3px 0 rgba(6,10,34,1), 0 6px 12px rgba(0,0,0,.5)"), C(Balloons, Dark, "--ts-chosen-drop", "0 3px 0 rgba(6,10,34,1), 0 6px 12px rgba(0,0,0,.5)"),
+                C(Balloons, Dark, "--ts-chosen-drop", "0 3px 0 rgba(6,10,34,1), 0 6px 12px rgba(0,0,0,.5)"),
             }),
             V("f7", "e", "Deep wells, no lines", "settings", AllLooks, "plain", new[]
             {
                 C(Glass, Light, "--ts-chosen-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 -3px 6px rgba(20,17,13,.12)"),
                 C(Glass, Light, "--ts-chosen-drop", "0 0 0 1px rgba(20,17,13,.08), 0 2px 3px rgba(20,17,13,.35), 0 10px 22px rgba(20,17,13,.35)"),
                 C(Glass, Light, "--ts-knob-volume", "inset 0 2px 0 rgba(255,255,255,1)"),
-                C(Glass, Light, "--ts-knob-drop", "0 2px 3px rgba(20,17,13,.40), 0 8px 18px rgba(20,17,13,.35)"),
                 C(Glass, Light, "--ts-track-volume", "inset 0 3px 6px rgba(20,17,13,.32), inset 0 -1px 0 rgba(255,255,255,1)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.0"),
                 C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.5)"),
                 C(Glass, Dark, "--ts-chosen-drop", "0 0 0 1px rgba(242,181,68,.45), 0 0 18px rgba(242,181,68,.35), 0 6px 14px rgba(0,0,0,.7)"),
                 C(Glass, Dark, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,.5)"),
-                C(Glass, Dark, "--ts-knob-drop", "0 0 14px rgba(242,181,68,.30), 0 4px 10px rgba(0,0,0,.7)"),
                 C(Glass, Dark, "--ts-track-volume", "inset 0 3px 7px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.14)"),
                 C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.0"),
                 C(Balloons, Light, "--ts-track-volume", "inset 0 4px 0 rgba(14,36,102,.22), inset 0 4px 8px rgba(14,36,102,.38)"),
-                C(Balloons, Light, "--ts-knob-drop", "0 4px 0 rgba(14,36,102,1), 0 9px 14px rgba(14,36,102,.32)"), C(Balloons, Light, "--ts-chosen-drop", "0 4px 0 rgba(14,36,102,1), 0 9px 14px rgba(14,36,102,.32)"),
+                C(Balloons, Light, "--ts-chosen-drop", "0 4px 0 rgba(14,36,102,1), 0 9px 14px rgba(14,36,102,.32)"),
                 C(Balloons, Dark, "--ts-track-volume", "inset 0 4px 0 rgba(0,0,0,.45), inset 0 4px 9px rgba(0,0,0,.75)"),
-                C(Balloons, Dark, "--ts-knob-drop", "0 4px 0 rgba(4,6,26,1), 0 9px 16px rgba(0,0,0,.6)"), C(Balloons, Dark, "--ts-chosen-drop", "0 4px 0 rgba(4,6,26,1), 0 9px 16px rgba(0,0,0,.6)"),
+                C(Balloons, Dark, "--ts-chosen-drop", "0 4px 0 rgba(4,6,26,1), 0 9px 16px rgba(0,0,0,.6)"),
             }),
 
             V("f8", "d", "Clear steps", "settings", DarkLooks, "plain", new[]
@@ -300,27 +289,8 @@ namespace TileStories.DevTools
             V("f11", "b", "Wider", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, ChosenBlurRule.Alpha, "0.55"), C(Glass, Light, ChosenBlurRule.Size, "6px"), C(Glass, Light, ChosenBlurRule.Down, "2px"), C(Glass, Dark, ChosenBlurRule.Alpha, "0.55"), C(Glass, Dark, ChosenBlurRule.Size, "6px"), C(Glass, Dark, ChosenBlurRule.Down, "2px") }),
             V("f11", "c", "Halo", "gallery", PremiumLooks, "camera", new[] { C(Glass, Light, ChosenBlurRule.Alpha, "0.40"), C(Glass, Light, ChosenBlurRule.Size, "10px"), C(Glass, Light, ChosenBlurRule.Down, "0px"), C(Glass, Dark, ChosenBlurRule.Alpha, "0.40"), C(Glass, Dark, ChosenBlurRule.Size, "10px"), C(Glass, Dark, ChosenBlurRule.Down, "0px") }),
 
-            V("f12", "a", "Today", "settings", AllLooks, "camera", None, ("subrow", "rule")),
-            V("f12", "b", "Line to the tips", "settings", AllLooks, "camera", None, ("subrow", "arc"), ("chevron", "bold-light")),
-            V("f12", "c", "Line to the tips + relief", "settings", AllLooks, "camera", None, ("subrow", "arc-relief"), ("chevron", "bold-light")),
-
-            V("f13", "a", "Today", "item", AllLooks, "camera", None, ("chevron", "plain")),
-            V("f13", "b", "Bolder", "item", AllLooks, "camera", None, ("chevron", "bold")),
-            V("f13", "c", "Bolder, light face", "item", AllLooks, "camera", None, ("chevron", "bold-light")),
-
-            V("f14", "d", "Capsule, title medium", "item", AllLooks, "camera", None, ("topbar", "capsule"), ("title@balloons", "medium")),
-
             V("f15", "a", "Today", "guide", AllLooks, "camera", None, ("navbar", "today")),
-            V("f15", "b", "Glass", "guide", AllLooks, "camera", new[]
-            {
-                C(Glass, Light, "--ts-navbar-glass", "#FAF8F4@0.62"), C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.74"),
-                C(Balloons, Light, "--ts-navbar-glass", "#FFF8EC@0.84"), C(Balloons, Dark, "--ts-navbar-glass", "#262E6B@0.84"),
-            }, ("navbar", "glass")),
-            V("f15", "c", "Clear glass", "guide", AllLooks, "camera", new[]
-            {
-                C(Glass, Light, "--ts-navbar-glass", "#FAF8F4@0.48"), C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.62"),
-                C(Balloons, Light, "--ts-navbar-glass", "#FFF8EC@0.70"), C(Balloons, Dark, "--ts-navbar-glass", "#262E6B@0.70"),
-            }, ("navbar", "glass")),
+            V("f15", "b", "Glass", "guide", AllLooks, "camera", None, ("navbar", "glass")),
 
             V("f16", "a", "No comet", "guide", PlayfulLooks, "camera", None, ("comet", "off")),
             V("f16", "b", "Comet on the hand line", "guide", PlayfulLooks, "camera", None, ("comet", "hand")),
@@ -329,9 +299,6 @@ namespace TileStories.DevTools
             V("f17", "b", "Frosted pill (0.72 light, 0.94 dark)", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-frost"), ("frost", "0.72 0.94")),
             V("f17", "c", "Always solid", "guide", PlayfulLooks, "camera", None, ("navbar", "clear-solid")),
 
-            V("f18", "a", "Half circle 0.5", "media", AllLooks, "plain", None),
-            V("f18", "b", "Flatter 0.32 (--ts-arch-rise)", "media", AllLooks, "plain", new[] { C("", "", "--ts-media-arch-rise-frame", "0.32") }),
-
             V("f19", "z", "No veil (reference)", "gallery", AllLooks, "plain", None),
             V("f19", "a", "Today: light 0.72, dark 0.82", "gallery", AllLooks, "plain", None, ("veil", "on")),
             V("f19", "b", "Dark 0.92, light 0.72", "gallery", AllLooks, "plain", new[] { C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
@@ -339,15 +306,12 @@ namespace TileStories.DevTools
             V("f20", "a", "Panel glass 0.88", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.88") }),
             V("f20", "b", "Panel glass 0.94", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.94") }),
             V("f20", "c", "Today 0.78", "item", new[] { 1 }, "camera", None),
-            V("f21", "a", "Nav glass 0.86", "guide", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.86") }),
-            V("f21", "b", "Nav glass 0.94", "guide", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-navbar-glass", "#1A1B1E@0.94") }),
-            V("f21", "c", "Today (--ts-glass-over, 0.65)", "guide", new[] { 1 }, "camera", None),
             V("f22", "a", "Chosen face opaque tint", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#DCDFE8@1"), C(Glass, Dark, "--ts-result-fill", "#302A22@1") }),
             V("f22", "b", "Chosen face tint 0.3", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#1E3A8A@0.3"), C(Glass, Dark, "--ts-result-fill", "#F2B544@0.24") }),
             V("f22", "c", "Today (0.14 / 0.10)", "guide", PremiumLooks, "camera", None),
         };
 
-        public static readonly string[] RecommendedKeys = { "f1b", "f2b", "f3b", "f4b", "f5b", "f6b", "f7b", "f8b", "f9b", "f10b", "f11b", "f12c", "f13c", "f14d", "f15b", "f16b" };
+        public static readonly string[] RecommendedKeys = { "f1b", "f2b", "f3b", "f4b", "f5b", "f6b", "f7b", "f8b", "f9b", "f10b", "f11b", "f15b", "f16b" };
 
         public static Variant Recommended()
         {
@@ -453,19 +417,19 @@ namespace TileStories.DevTools
 
         public static ComponentGalleryHarness.Page PageOf(string page) => page switch
         {
-            "gallery" => ComponentGalleryHarness.Page.DemoGallery,
-            "item" => ComponentGalleryHarness.Page.DemoItem,
-            "guide" => ComponentGalleryHarness.Page.DemoGuide,
+            "gallery" => ComponentGalleryHarness.Page.DemoV12Media1,
+            "item" => ComponentGalleryHarness.Page.DemoV12Item,
+            "guide" => ComponentGalleryHarness.Page.DemoV11Card,
             "media" => ComponentGalleryHarness.Page.Media,
             "full" => ComponentGalleryHarness.Page.TplFull,
-            "world" => ComponentGalleryHarness.Page.DemoWorld,
+            "world" => ComponentGalleryHarness.Page.DemoV12HomeBar,
             "states" => ComponentGalleryHarness.Page.States,
-            "subrow" => ComponentGalleryHarness.Page.DemoSubRow,
-            "commands" => ComponentGalleryHarness.Page.DemoCommands,
-            "timeline" => ComponentGalleryHarness.Page.DemoTimeline,
+            "subrow" => ComponentGalleryHarness.Page.DemoV12SubRow,
+            "commands" => ComponentGalleryHarness.Page.DemoV12Item,
+            "timeline" => ComponentGalleryHarness.Page.Timeline,
             "v11card" => ComponentGalleryHarness.Page.DemoV11Card,
             "v11chat" => ComponentGalleryHarness.Page.DemoV11Chat,
-            _ => ComponentGalleryHarness.Page.DemoSettings,
+            _ => ComponentGalleryHarness.Page.DemoV12Controls,
         };
 
         public static readonly string[] DemoPages = { "gallery", "item", "guide", "settings" };

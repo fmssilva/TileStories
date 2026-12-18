@@ -222,7 +222,7 @@ namespace TileStories.Tests
             yield return Press("media");
             yield return Frames(6);
             Assert.IsTrue(Host.View.MediaOpen, "Media opened its kinds");
-            Assert.IsTrue(Host.View.Button("media").Open, "Media shows Selected");
+            Assert.IsTrue(Host.View.Button("media").Strong, "Media shows Selected");
             Assert.AreEqual(Place, Host.OpenPoiId, "in the same On tap (OT-15)");
             // - the kinds past the row's line slide; the mist at its far edge says so (OT-47)
             var k = Host.View.Kinds;
@@ -238,7 +238,7 @@ namespace TileStories.Tests
             yield return Print("media_" + style);
             yield return FingerOn(Host.Panel.Document, Host.View.Kinds.Chevron);
             Assert.IsFalse(Host.View.MediaOpen, "the chevron closed them (OT-66)");
-            Assert.IsFalse(Host.View.Button("media").Open);
+            Assert.IsFalse(Host.View.Button("media").Strong);
             yield return Press("media");
             yield return Frames(6);
             var gallery = Host.View.Kinds.Kinds.FirstOrDefault(k => k.name.Contains("gallery") || k.Label == AppWords.Get("tap_gallery"));

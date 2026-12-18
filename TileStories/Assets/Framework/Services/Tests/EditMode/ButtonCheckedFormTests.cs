@@ -60,7 +60,7 @@ namespace TileStories.Editor.Tests
         public void AWordButton_Checked_PutsTheCheckBeforeItsWords_AndHidesItsOwnIcon()
         {
             var b = new TsButton("Parts - 4", "outline", "s") { Icon = "grid", Form = ButtonStateRule.FormChecked };
-            b.Selected = true;
+            b.Strong = true;
             Assert.IsTrue(b.ClassListContains("ts-btn--checked"), "MD-594: the chosen look");
             Assert.IsFalse(b.ClassListContains("ts-btn--strong"));
             var check = b.Q<TsIcon>("check");
@@ -68,7 +68,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(DisplayStyle.Flex, check.style.display.value);
             Assert.Less(b.IndexOf(check), b.IndexOf(b.Q<Label>("words")), "before the words");
             Assert.AreEqual(DisplayStyle.None, b.Q<TsIcon>(className: "ts-btn__icon").style.display.value, "one leading glyph");
-            b.Selected = false;
+            b.Strong = false;
             Assert.AreEqual(DisplayStyle.None, check.style.display.value);
             Assert.AreEqual(DisplayStyle.Flex, b.Q<TsIcon>(className: "ts-btn__icon").style.display.value);
         }

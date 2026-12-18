@@ -1,16 +1,13 @@
+// The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures (each blob's radial stops in the theme's
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures (each blob's radial stops in the theme's
-    // colours, clipped to its corners and blurred once, as the mockup's CSS filter), moved by the rule every tick, under the frost
-    // (--ts-live-frost). Fills its surface, clipped to the surface's corners; TsLight owns it (Live) and ticks it in the light's one time.
     public sealed class TsLiveGround : VisualElement
     {
         public const string Block = "ts-live-ground", BlobClass = Block + "__blob", FrostClass = Block + "__frost";
-        // Picture points per pt: the blobs are soft, half a point per pixel holds them
         private const float Res = 0.5f;
 
         private readonly VisualElement _field = new() { name = "live-ground-field", pickingMode = PickingMode.Ignore };
@@ -27,7 +24,6 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            // - laid over the whole surface, clipped to it: Surfaces.uss (.ts-live-ground)
             _field.style.position = Position.Absolute;
             Add(_field);
             _frost.AddToClassList(FrostClass);
@@ -37,7 +33,6 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => Free());
         }
 
-        // Bake the blobs again in the theme the ground sits under now (a mode or look switch; nothing found = no blobs)
         public void Paint()
         {
             if (!ThemeController.TryResolverFor(this, out var theme)) return;
@@ -86,7 +81,6 @@ namespace TileStories.Services
             _painted = "";
         }
 
-        // The field reaches the rule's outset past the surface; each blob's box (its blur's margin round it) in that field
         private void Place()
         {
             var r = layout;
@@ -108,7 +102,6 @@ namespace TileStories.Services
             }
         }
 
-        // The blobs where the cycle stands `seconds` in
         public void Pose(float seconds)
         {
             Seconds = seconds;
@@ -125,11 +118,8 @@ namespace TileStories.Services
             }
         }
 
-        // The blur's reach past the blob's box (3 sigma; CSS blur(r) = a gaussian of deviation r)
         private static float Margin(LiveGroundRule.Blob b) => 3f * b.Blur;
 
-        // One blob as a picture: its radial stops (premultiplied, as CSS), clipped to its corners, blurred, in straight alpha on the look's
-        // seen curve (LiveGroundRule.Seen)
         private static Texture2D Bake(LiveGroundRule.Blob b, Color[] colours, float seen, bool lightFace)
         {
             float m = Margin(b);
@@ -159,7 +149,6 @@ namespace TileStories.Services
             return tex;
         }
 
-        // Premultiplied colour at the radial share `r`: between the stops, then to clear at the edge (1)
         private static Vector4 StopAt(LiveGroundRule.Blob b, Color[] c, float r)
         {
             if (r >= 1f) return Vector4.zero;

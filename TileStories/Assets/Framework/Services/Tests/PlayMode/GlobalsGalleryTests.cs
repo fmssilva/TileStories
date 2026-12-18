@@ -1,4 +1,4 @@
-// The gallery's Globals page (U-AT3a): the top bar and the Playful hand line, printed per look.
+// The gallery's global sections (U-AT3a; on the Kit page since KIT-AUDIT Q3): the top bar and the Playful hand line, printed per look.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,7 +49,7 @@ namespace TileStories.Tests
         public IEnumerator Prints_GlobalsPage()
         {
             string written = null;
-            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.PageMarks,
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.PageMarks,
                 ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Avatar,
                 ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.Consent, ComponentGalleryHarness.Page.Assent }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3a] " + written);
@@ -59,7 +59,7 @@ namespace TileStories.Tests
         public IEnumerator Prints_Part2Pages()
         {
             string written = null;
-            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Controls,
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Controls,
                 ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.Recorder, ComponentGalleryHarness.Page.Overlays,
                 ComponentGalleryHarness.Page.Camera, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Fields }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT3b] " + written);
@@ -69,9 +69,9 @@ namespace TileStories.Tests
         public IEnumerator Prints_KitDiffPages()
         {
             string written = null;
-            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Lists,
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Lists,
                 ComponentGalleryHarness.Page.Fields, ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.MediaControls,
-                ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.DemoV12Controls, ComponentGalleryHarness.Page.Start, ComponentGalleryHarness.Page.PageMarks }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-AT4] " + written);
         }
 
@@ -79,9 +79,9 @@ namespace TileStories.Tests
         public IEnumerator Prints_HeadPages()
         {
             string written = null;
-            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.Sheet,
-                ComponentGalleryHarness.Page.Overlays, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoItem,
-                ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Sheet,
+                ComponentGalleryHarness.Page.Overlays, ComponentGalleryHarness.Page.DemoV12Media1, ComponentGalleryHarness.Page.DemoV12Item,
+                ComponentGalleryHarness.Page.DemoV11Card, ComponentGalleryHarness.Page.DemoV12Controls, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K2] " + written);
         }
 
@@ -103,7 +103,7 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.CameraOff, ComponentGalleryHarness.Page.Explore }, w => written = w, null,
                 new[] { "phone", "phone_land", "tablet", "tablet_land" });
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Sheet, ComponentGalleryHarness.Page.PageBars,
-                ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGallery }, w => written += w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.DemoV12Item, ComponentGalleryHarness.Page.DemoV12Media1 }, w => written += w, null, new[] { "phone" });
             Debug.Log("[U-CL K4] " + written);
         }
 
@@ -141,8 +141,8 @@ namespace TileStories.Tests
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Media, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Marks,
                 ComponentGalleryHarness.Page.Timeline, ComponentGalleryHarness.Page.Controls, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Lists,
                 ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.PageMarks,
-                ComponentGalleryHarness.Page.CameraOff, ComponentGalleryHarness.Page.Globals, ComponentGalleryHarness.Page.DemoGallery,
-                ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.CameraOff, ComponentGalleryHarness.Page.DemoV12Media1,
+                ComponentGalleryHarness.Page.DemoV12Item, ComponentGalleryHarness.Page.DemoV11Card }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K7] " + written);
         }
 
@@ -153,7 +153,7 @@ namespace TileStories.Tests
             yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.Kit, ComponentGalleryHarness.Page.MediaControls, ComponentGalleryHarness.Page.Marks,
                 ComponentGalleryHarness.Page.Nav, ComponentGalleryHarness.Page.Talk, ComponentGalleryHarness.Page.Lists, ComponentGalleryHarness.Page.CameraOff,
                 ComponentGalleryHarness.Page.Explore, ComponentGalleryHarness.Page.PageMarks, ComponentGalleryHarness.Page.States, ComponentGalleryHarness.Page.Controls,
-                ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.DemoGuide }, w => written = w, null, new[] { "phone" });
+                ComponentGalleryHarness.Page.Hello, ComponentGalleryHarness.Page.Choose, ComponentGalleryHarness.Page.DemoV11Card }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K8] " + written);
         }
 
@@ -328,28 +328,28 @@ namespace TileStories.Tests
     {
         public static readonly string[] Names =
         {
-            "--ts-chevron-breath", "--ts-chevron-face", "--ts-chevron-light-alpha", "--ts-chevron-light-face", "--ts-chevron-secondary-alpha", "--ts-chevron-stroke-bold",
+            "--ts-chevron-light-alpha", "--ts-chevron-light-face", "--ts-chevron-secondary-alpha", "--ts-chevron-stroke-bold",
             "--ts-compare-line", "--ts-demo-arc-dash", "--ts-demo-arc-gap", "--ts-demo-arc-line", "--ts-dock-grab-zone", "--ts-dock-grabber-height",
             "--ts-dock-head-gap", "--ts-dock-progress", "--ts-illustration-disc", "--ts-illustration-gap", "--ts-illustration-grid", "--ts-illustration-hole-at",
             "--ts-illustration-ring-1", "--ts-illustration-ring-1-line", "--ts-illustration-ring-2", "--ts-illustration-ring-3", "--ts-illustration-ring-line", "--ts-illustration-tile",
             "--ts-itembar-gap", "--ts-itembar-ring", "--ts-itembar-ring-gap", "--ts-itembar-swipe", "--ts-itembar-thumb", "--ts-itembar-thumb-radius",
             "--ts-itembar-thumb-step", "--ts-media-tile-wide-cover", "--ts-media-tile-wide-row", "--ts-navbar-bump-half", "--ts-navbar-cradle-gap", "--ts-navbar-disc-filled",
-            "--ts-navbar-disc-icon-filled", "--ts-navbar-disc-icon-raised", "--ts-navbar-disc-stroke", "--ts-navbar-float-gap", "--ts-navbar-glass", "--ts-navbar-height-compact",
+            "--ts-navbar-disc-icon-filled", "--ts-navbar-disc-icon-raised", "--ts-navbar-disc-stroke", "--ts-navbar-float-gap", "--ts-navbar-height-compact",
             "--ts-navbar-icon", "--ts-navbar-inset", "--ts-navbar-pad", "--ts-navbar-raised-radius", "--ts-navbar-room", "--ts-navbar-stroke",
             "--ts-navbar-stroke-bold", "--ts-point-marker", "--ts-point-marker-badge", "--ts-point-marker-badge-icon", "--ts-point-marker-badge-radius", "--ts-point-marker-badge-shift",
             "--ts-point-marker-radius", "--ts-point-marker-ring", "--ts-scroll-close-lift", "--ts-scrub-band", "--ts-scrub-clear", "--ts-segbar-knob",
             "--ts-segbar-mark", "--ts-segbar-names", "--ts-subrow-close-alpha", "--ts-subrow-close-lift", "--ts-subrow-head-halo-pull", "--ts-subrow-head-halo-room",
             "--ts-subrow-kind-gap", "--ts-subrow-kind-side", "--ts-timeline-cell", "--ts-timeline-dash-gap-step", "--ts-timeline-dash-step", "--ts-timeline-dash-width",
             "--ts-timeline-glide-ms", "--ts-timeline-marker", "--ts-timeline-now", "--ts-timeline-now-at", "--ts-timeline-rail", "--ts-timeline-rail-left",
-            "--ts-timeline-ring-top", "--ts-timeline-tag", "--ts-progress-time-names", "--ts-progress-time-knob", "--ts-progress-time-mark", "--ts-stamp-tilt",
-            "--stamp-tilt", "--ts-masked-motif", "--masked-motif", "--ts-type-caps", "--type-caps", "--ts-eyebrow-caps",
+            "--ts-timeline-ring-top", "--ts-timeline-tag", "--ts-progress-time-names", "--ts-progress-time-knob", "--ts-progress-time-mark",
+            "--ts-masked-motif", "--masked-motif", "--ts-type-caps", "--type-caps", "--ts-eyebrow-caps",
             "--ts-navbar-hi-grow", "--ts-panelbar-fade-from", "--ts-chevron-tab-alpha", "--ts-itembar-inset", "--ts-itembar-float-gap", "--ts-text-halo-blur",
             "--ts-text-halo-close-width", "--ts-text-halo-drop", "--ts-loader-beat", "--loader-beat", "--ts-avatar-icon-ink", "--ts-press-scale", "--ts-press-scale-avatar",
             "--ts-press-scale-soft", "--ts-press-scale-tile", "--ts-cta-scale", "--ts-cta-scale-disc", "--ts-cta-lift", "--ts-dot-beat-scale",
             "--ts-backdrop-far-scale", "--ts-tilt-celebrate", "--ts-tilt-frame", "--ts-tilt-tape", "--ts-tape-stretch", "--ts-tilt-hill",
             "--ts-tilt-tile-odd", "--ts-tilt-tile-even", "--ts-illustration-fly-x", "--ts-illustration-fly-y", "--ts-illustration-fly-turn", "--ts-illustration-ring-1-alpha",
             "--ts-illustration-ring-2-alpha", "--ts-illustration-ring-3-alpha", "--ts-media-fill-blur",
-            "--chevron-face", "--chevron-secondary-alpha", "--chevron-breath", "--itembar-thumb-step", "--itembar-swipe", "--timeline-glide-ms",
+            "--chevron-face", "--chevron-secondary-alpha", "--itembar-thumb-step", "--itembar-swipe", "--timeline-glide-ms",
             "--timeline-dash-step", "--timeline-dash-gap-step", "--timeline-dash-width", "--demo-arc-line", "--demo-arc-dash", "--demo-arc-gap",
             "--panelbar-fade-from", "--navbar-hi-grow",
         };
@@ -357,14 +357,14 @@ namespace TileStories.Tests
         public static readonly string[] Probes =
         {
             "ts-probe", "ts-navbar", "ts-style-balloons|ts-navbar", "ts-itembar",
-            "ts-chevron", "ts-chevron.ts-chevron--on-tab", "ts-chevron.ts-chevron--look-bold-light", "ts-style-balloons|ts-chevron",
-            "ts-timeline", "ts-timeline__now-dash", "ts-demo-arc", "ts-stamp",
-            "ts-stamp.ts-stamp--got", "ts-masked", "ts-motif-arch|ts-masked", "ts-motif-cartouche|ts-masked",
+            "ts-chevron", "ts-chevron.ts-chevron--on-tab", "ts-style-balloons|ts-chevron",
+            "ts-timeline", "ts-timeline__now-dash", "ts-demo-arc",
+            "ts-masked", "ts-motif-arch|ts-masked", "ts-motif-cartouche|ts-masked",
             "ts-type.ts-type--eyebrow", "ts-type.ts-type--caps", "ts-panelbar", "ts-tiles",
-            "ts-spinner", "ts-skeleton", "ts-avbtn__icon", "ts-btn.ts--pressed",
+            "ts-spinner", "ts-avbtn__icon", "ts-btn.ts--pressed",
             "ts-btn.ts-btn--cta", "ts-ibtn.ts--pressed|ts-ibtn__disc", "ts-ibtn.ts-ibtn--cta|ts-ibtn__disc", "ts-ibtn.ts-ibtn--face-round.ts-ibtn--cta|ts-ibtn__disc",
-            "ts-avbtn.ts--pressed|ts-avbtn__disc", "ts-chip.ts-chip--suggestion.ts--pressed", "ts-field.ts-field--button.ts--pressed", "ts-tile.ts--pressed",
-            "ts-recon.ts--pressed", "ts-pointer.ts--pressed", "ts-celebrate__stamp", "ts-status-dot.ts-status-dot--ok.ts-status-dot--beat",
+            "ts-avbtn.ts--pressed|ts-avbtn__disc", "ts-chip.ts-chip--suggestion.ts--pressed", "ts-field.ts-field--button.ts--pressed",
+            "ts-celebrate__stamp", "ts-status-dot.ts-status-dot--ok.ts-status-dot--beat",
             "ts-status-dot.ts-status-dot--look.ts-status-dot--beat", "ts-mat-frame", "ts-mat-tape", "ts-hill.ts-hill--back",
             "ts-backdrop__pic.ts-backdrop__pic--far", "ts-tiles__tile.ts-tiles__tile--odd", "ts-tiles__tile.ts-tiles__tile--even", "ts-illustration__ring.ts-illustration__ring--1",
             "ts-illustration__ring.ts-illustration__ring--2", "ts-illustration__ring.ts-illustration__ring--3", "ts-illustration__flying", "ts-ibtn--face-round|ts-ibtn__label",

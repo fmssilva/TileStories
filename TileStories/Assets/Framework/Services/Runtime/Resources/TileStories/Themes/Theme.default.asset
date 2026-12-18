@@ -118,18 +118,11 @@ MonoBehaviour:
       state: 0
       note: 'AT-127 the glass button''s edge: the app glass edge until the study''s
         pick'
-    - name: --ts-chevron-face
-      value: {r: 0, g: 0, b: 0, a: 0}
-      role: --ts-glass-bar
-      state: 0
-      note: 'U-CL K9a (AT-186): the chevron''s face (TsChevron, MD-483); was PageTokens.uss''
-        own'
     - name: --ts-chevron-light-face
       value: {r: 0, g: 0, b: 0, a: 0}
-      role: --ts-glass-over
+      role: --ts-button-glass
       state: 0
-      note: 'U-CL K9a (AT-186): the light bold chevron''s face; was PageTokens.uss''
-        own'
+      note: AT-261 (U-CL KIT-AUDIT)
     - name: --ts-avatar-icon-ink
       value: {r: 0, g: 0, b: 0, a: 0}
       role: --ts-pal-glass-stone-950
@@ -2205,12 +2198,11 @@ MonoBehaviour:
       note: 'U-CL C7 (AT-209, M19): the period''s date key, its height (the lit pill)'
     - name: --ts-period-rule-width
       value:
-        value: 1
+        value: 0
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words, its
-        width; 0 until C7''s pick'
+      note: AT-261 (U-CL KIT-AUDIT)
     - name: --ts-size-lead
       value:
         value: 15.5
@@ -3018,12 +3010,6 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the Secondary chevron''s face alpha (TsChevron, MD-483);
         was PageTokens.uss'' own'
-    - name: --ts-chevron-breath
-      value: 1.6
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the Alert chevron''s breath, s (TsChevron); was PageTokens.uss''
-        own'
     - name: --ts-chevron-stroke-bold
       value: 2.6
       role: 
@@ -3626,21 +3612,6 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K10 (KIT-20, AT-200): the same over a picture; was TsNavBar''s
         literal'
-    - name: --ts-pointer-odd-tilt
-      value: -0.7
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsPointer''s OddTilt'
-    - name: --ts-pointer-even-tilt
-      value: 0.6
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsPointer''s EvenTilt'
-    - name: --ts-media-arch-rise-frame
-      value: 0.5
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsMediaFrame''s ArchRise'
     - name: --ts-illustration-line-share
       value: 0.06
       role: 
@@ -3656,16 +3627,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsIllustration''s Dot'
-    - name: --ts-stamp-small-thumbs
-      value: 1
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsStamp''s SmallThumbs'
-    - name: --ts-stamp-large-thumbs
-      value: 2
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsStamp''s LargeThumbs'
     - name: --ts-tile-ground-alpha
       value: 0.16
       role: 
@@ -4611,20 +4572,6 @@ MonoBehaviour:
         state: 0
         note: 'The fade from the sheet top while the floating bars sit on the hero
           picture (tints top_shade.png): their white marks read on any picture'
-      - name: --ts-chrome-glass
-        value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.72}
-        role: 
-        state: 0
-        note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X and
-          settings on light glass (smoked in dark), the mark in the card''s ink'
-      - name: --ts-chrome-band
-        value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.94}
-        role: 
-        state: 0
-        note: 'The band behind the chrome row after the hero (_3.3 S4 third round,
-          v5: light glass, the title centred, a hairline at its foot): DENSE, so
-          no block text reads through it (no backdrop blur in UI Toolkit) and the
-          marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
       - name: --ts-top-fade
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-50-c
@@ -4632,14 +4579,6 @@ MonoBehaviour:
         note: 'The fade band behind the chrome row after the hero (_3.3 S4 third
           round, v6 Top Band = Fade): the sheet''s own colour, opaque (the ramp card_top_fade.png
           carries the alpha: solid through the row, then fading to nothing, no edge)'
-      - name: --ts-navbar-glass
-        value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.72}
-        role: 
-        state: 0
-        note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
-          v5''s light glass in light mode; in dark, smoked glass dense enough that
-          its light words keep 7:1 over a bright picture scrolling under it -- no
-          backdrop blur in UI Toolkit (PoiCardNavBarSceneTests, measured on the render)'
       - name: --ts-chrome-glass-hero
         value: {r: 0.039215688, g: 0.03137255, b: 0.023529412, a: 0.92}
         role: 
@@ -5261,11 +5200,6 @@ MonoBehaviour:
         role: --ts-pal-glass-grey-50
         state: 0
         note: 
-      - name: --ts-app-glass
-        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.78}
-        role: 
-        state: 1
-        note: 
       - name: --ts-app-glass-edge
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.12}
         role: 
@@ -5291,11 +5225,6 @@ MonoBehaviour:
         role: 
         state: 2
         note: 
-      - name: --ts-glass-over
-        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.55}
-        role: 
-        state: 3
-        note: 
       - name: --ts-glass-over-ink
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-950
@@ -5303,11 +5232,6 @@ MonoBehaviour:
         note: 
       - name: --ts-glass-over-edge
         value: {r: 1, g: 1, b: 1, a: 0.6}
-        role: 
-        state: 2
-        note: 
-      - name: --ts-glass-read
-        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.88}
         role: 
         state: 2
         note: 
@@ -5873,17 +5797,15 @@ MonoBehaviour:
         note: 'LY2-34: suggestions and the ask bar raised, near white (Premium keeps
           its own)'
       - name: --ts-glass-bar
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.78}
+        role: 
         state: 2
-        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row,
-          chrome discs, tags)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-panel
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 2
-        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs,
-          notices, world panels)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-sheet
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
@@ -5947,50 +5869,20 @@ MonoBehaviour:
         note: OT-110 the main balloon lip (Unity ahead)
       - name: --ts-glass-media
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 3
-        note: 
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-stage
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 3
-        note: 
-      - name: --ts-glass-tab
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
-        state: 3
-        note: 
-      - name: --ts-glass-plate
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-panel
-        state: 3
-        note: 'AT-222 (U-CL C5 p2): the title plate = the panel glass level in every
-          look (one ladder, no own alpha)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-subrow-line
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-accent
         state: 0
         note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
           own ink; the accent until the dark looks'' non-gold pick (C5)'
-      - name: --ts-glass-narrow
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-panel
-        state: 0
-        note: 'U-CL C6 (AT-207, MD-252, AT-123): the narrow bars'' glass (a stage
-          plate''s command band, Full''s one row), darker than tall panels; the panel
-          glass until C6''s pick'
-      - name: --ts-commands-item-face
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-well-face
-        state: 0
-        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
-          item''s commands); clear until C6''s pick'
-      - name: --ts-commands-all-face
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
-        state: 0
-        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 2 face (every
-          item''s commands); clear until C6''s pick'
       - name: --ts-commands-rule
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-hair
@@ -6019,14 +5911,12 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words,
-          its ink; clear until C7''s pick'
+        note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
       - name: --ts-period-key-face
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
+        role: --ts-button-glass
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear
-          until C7''s pick'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-period-key-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
@@ -6105,11 +5995,11 @@ MonoBehaviour:
           wider in light so the light reads)'
       - name: --ts-live-comet-width
         value:
-          value: 3
+          value: 2
           unit: 0
         role: 
         state: 3
-        note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-hand-cta
         value:
           value: 3.4
@@ -6382,20 +6272,6 @@ MonoBehaviour:
         state: 0
         note: 'The fade from the sheet top while the floating bars sit on the hero
           picture (tints top_shade.png): their white marks read on any picture'
-      - name: --ts-chrome-glass
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.72}
-        role: 
-        state: 0
-        note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X and
-          settings on light glass (smoked in dark), the mark in the card''s ink'
-      - name: --ts-chrome-band
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.99}
-        role: 
-        state: 0
-        note: 'The band behind the chrome row after the hero (_3.3 S4 third round,
-          v5: light glass, the title centred, a hairline at its foot): DENSE, so
-          no block text reads through it (no backdrop blur in UI Toolkit) and the
-          marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
       - name: --ts-top-fade
         value: {r: 0.0627451, g: 0.05882353, b: 0.050980393, a: 1}
         role: 
@@ -6403,14 +6279,6 @@ MonoBehaviour:
         note: 'The fade band behind the chrome row after the hero (_3.3 S4 third
           round, v6 Top Band = Fade): the sheet''s own colour, opaque (the ramp card_top_fade.png
           carries the alpha: solid through the row, then fading to nothing, no edge)'
-      - name: --ts-navbar-glass
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.98}
-        role: 
-        state: 0
-        note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
-          v5''s light glass in light mode; in dark, smoked glass dense enough that
-          its light words keep 7:1 over a bright picture scrolling under it -- no
-          backdrop blur in UI Toolkit (PoiCardNavBarSceneTests, measured on the render)'
       - name: --ts-chrome-glass-hero
         value: {r: 0.039215688, g: 0.03137255, b: 0.023529412, a: 0.92}
         role: 
@@ -7033,11 +6901,6 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
-      - name: --ts-app-glass
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.92}
-        role: 
-        state: 1
-        note: 
       - name: --ts-app-glass-edge
         value: {r: 1, g: 1, b: 1, a: 0.14}
         role: 
@@ -7063,11 +6926,6 @@ MonoBehaviour:
         role: 
         state: 2
         note: 
-      - name: --ts-glass-over
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.646}
-        role: 
-        state: 3
-        note: 
       - name: --ts-glass-over-ink
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-50-b
@@ -7075,11 +6933,6 @@ MonoBehaviour:
         note: 
       - name: --ts-glass-over-edge
         value: {r: 1, g: 1, b: 1, a: 0.16}
-        role: 
-        state: 3
-        note: 
-      - name: --ts-glass-read
-        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.79}
         role: 
         state: 3
         note: 
@@ -7646,17 +7499,15 @@ MonoBehaviour:
           than the dark panel (gold words >= 5:1 over the lights; Premium keeps its
           own)'
       - name: --ts-glass-bar
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.92}
+        role: 
         state: 2
-        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row,
-          chrome discs, tags)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-panel
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 2
-        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs,
-          notices, world panels)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-sheet
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
@@ -7720,50 +7571,20 @@ MonoBehaviour:
         note: OT-110 the main balloon lip (Unity ahead)
       - name: --ts-glass-media
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 3
-        note: 
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-glass-stage
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
+        role: --ts-glass-bar
         state: 3
-        note: 
-      - name: --ts-glass-tab
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-app-glass
-        state: 3
-        note: 
-      - name: --ts-glass-plate
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-panel
-        state: 3
-        note: 'AT-222 (U-CL C5 p2): the title plate = the panel glass level in every
-          look (one ladder, no own alpha)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-subrow-line
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-accent
         state: 0
         note: 'U-CL C8 (AT-219, OT-127, AT-217): the Sub-row''s one top line, its
           own ink; the accent until the dark looks'' non-gold pick (C5)'
-      - name: --ts-glass-narrow
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-glass-panel
-        state: 0
-        note: 'U-CL C6 (AT-207, MD-252, AT-123): the narrow bars'' glass (a stage
-          plate''s command band, Full''s one row), darker than tall panels; the panel
-          glass until C6''s pick'
-      - name: --ts-commands-item-face
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-well-face
-        state: 0
-        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
-          item''s commands); clear until C6''s pick'
-      - name: --ts-commands-all-face
-        value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
-        state: 0
-        note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 2 face (every
-          item''s commands); clear until C6''s pick'
       - name: --ts-commands-rule
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-hair
@@ -7792,14 +7613,12 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period header''s rule after its words,
-          its ink; clear until C7''s pick'
+        note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
       - name: --ts-period-key-face
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
+        role: --ts-button-glass
         state: 0
-        note: 'U-CL C7 (AT-209, M19): the period''s date key at rest, its face; clear
-          until C7''s pick'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-period-key-edge
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-clear
@@ -7878,11 +7697,11 @@ MonoBehaviour:
           wider in light so the light reads)'
       - name: --ts-live-comet-width
         value:
-          value: 3
+          value: 1.5
           unit: 0
         role: 
         state: 3
-        note: 'DC-151: the Live comet head, Premium 2 (Playful 3)'
+        note: AT-261 (U-CL KIT-AUDIT)
       - name: --ts-hand-cta
         value:
           value: 3.4
@@ -11161,23 +10980,6 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
-        - name: --ts-glass-over
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.8}
-          role: 
-          state: 0
-          note: 
-        - name: --ts-app-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.96}
-          role: 
-          state: 0
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.95}
-          role: 
-          state: 0
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
         - name: --ts-glass-ground
           value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 0.95}
           role: 
@@ -11192,24 +10994,29 @@ MonoBehaviour:
           note: 
         - name: --ts-glass-panel
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-sheet
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-stack
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-media
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.7}
           role: 
           state: 3
           note: 
+        - name: --ts-glass-bar
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.96}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
         lengths: []
         numbers: []
         durations: []
@@ -11222,23 +11029,6 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
-        - name: --ts-glass-over
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.87}
-          role: 
-          state: 0
-          note: 
-        - name: --ts-app-glass
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.97}
-          role: 
-          state: 0
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.95}
-          role: 
-          state: 0
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
         - name: --ts-glass-ground
           value: {r: 0.0627451, g: 0.05882353, b: 0.050980393, a: 0.95}
           role: 
@@ -11253,24 +11043,29 @@ MonoBehaviour:
           note: 
         - name: --ts-glass-panel
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-sheet
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-stack
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-media
           value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.7}
           role: 
           state: 3
           note: 
+        - name: --ts-glass-bar
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.97}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
         lengths: []
         numbers: []
         durations: []
@@ -11317,28 +11112,16 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
-        - name: --ts-glass-over
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
-          state: 0
-          note: 
-        - name: --ts-app-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
-          state: 0
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
-          state: 0
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
         - name: --ts-glass-media
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-glass-bar
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-balloons-stone-50-e
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
         lengths: []
         numbers: []
         durations: []
@@ -11351,28 +11134,16 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
-        - name: --ts-glass-over
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-c
-          state: 0
-          note: 
-        - name: --ts-app-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-c
-          state: 0
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-c
-          state: 0
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
         - name: --ts-glass-media
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-app-glass
+          role: --ts-glass-bar
           state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-glass-bar
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-balloons-blue-700-c
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
         lengths: []
         numbers: []
         durations: []
@@ -11637,37 +11408,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        - name: --ts-app-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
+        - name: --ts-tag
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.736}
           role: 
           state: 3
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
-          state: 3
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
-        - name: --ts-navbar-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-panel
-          state: 3
-          note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
-            v5''s light glass in light mode; in dark, smoked glass dense enough that
-            its light words keep 7:1 over a bright picture scrolling under it --
-            no backdrop blur in UI Toolkit (PoiCardNavBarSceneTests, measured on
-            the render)'
-        - name: --ts-tag
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
-          state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-wall-label
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.736}
+          role: 
           state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-positive
           value: {r: 0.12156863, g: 0.3764706, b: 0.21960784, a: 1}
           role: 
@@ -11758,11 +11508,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium light A wears no line'
-        - name: --ts-world-edge
-          value: {r: 1, g: 1, b: 1, a: 0.95}
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
           role: --ts-pal-glass-orange-400
@@ -11809,36 +11554,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-face
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-edge
-          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-face
-          value: {r: 1, g: 1, b: 1, a: 0.985}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-face
-          value: {r: 1, g: 1, b: 1, a: 1}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-accent
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-face
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-well-face
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-system-info
           value: {r: 0.56078434, g: 0.7137255, b: 0.9411765, a: 1}
           role: 
@@ -11860,10 +11575,10 @@ MonoBehaviour:
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-period-rule
-          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-clear
           state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
+          note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
         - name: --ts-track-face
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.055}
           role: 
@@ -11879,11 +11594,21 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
-        - name: --ts-era-key-edge
+        - name: --ts-glass-bar
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-period-key-edge
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
           role: 
           state: 0
-          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-world-edge
+          value: {r: 1, g: 1, b: 1, a: 0.95}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12199,75 +11924,6 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
-        - name: --ts-topbar-glow-drop
-          value:
-            layers: []
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
-        - name: --ts-world-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 2.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 1}
-              colourRole: 
-              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
-                38%, rgba(20,17,13,.40))
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
-        - name: --ts-world-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 0
-              spread: 0.75
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
-              colourRole: 
-              colourText: rgba(20,17,13,.16)
-            - inset: 0
-              x: 0
-              y: 10
-              blur: 20
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
-              colourRole: 
-              colourText: rgba(20,17,13,.38)
-            - inset: 0
-              x: 0
-              y: 2
-              blur: 4
-              spread: -1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 10
-              spread: 2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.75}
-              colourRole: 
-              colourText: rgba(255,255,255,.75)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-control-drop
           value:
             layers:
@@ -12337,27 +11993,17 @@ MonoBehaviour:
               colourText: rgba(20,17,13,.16)
             - inset: 0
               x: 0
-              y: 10
-              blur: 20
-              spread: -10
+              y: 6
+              blur: 12
+              spread: -8
               lengths: 4
               spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
               colourRole: 
-              colourText: rgba(20,17,13,.38)
-            - inset: 0
-              x: 0
-              y: 2
-              blur: 4
-              spread: -1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
+              colourText: rgba(20,17,13,.30)
           role: 
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-control-volume
           value:
             layers:
@@ -12575,132 +12221,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
-              colourRole: 
-              colourText: rgba(20,17,13,.55)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 12
-              blur: 22
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.45}
-              colourRole: 
-              colourText: rgba(20,17,13,.45)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
-              colourRole: 
-              colourText: rgba(20,17,13,.55)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 3
-              blur: 6
-              spread: -1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
-              colourRole: 
-              colourText: rgba(20,17,13,.35)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 6
-              blur: 9
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
-              colourRole: 
-              colourText: rgba(20,17,13,.26)
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-              colourRole: 
-              colourText: rgba(20,17,13,.20)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 0.75
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
-            - inset: 1
-              x: 0
-              y: -2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.95}
-              colourRole: 
-              colourText: rgba(255,255,255,.95)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(255,255,255,.85)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-notice-volume
           value:
             layers:
@@ -12820,37 +12340,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        - name: --ts-app-glass
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.975}
+        - name: --ts-tag
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.746}
           role: 
           state: 3
-          note: 
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
-          state: 3
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
-        - name: --ts-navbar-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-panel
-          state: 3
-          note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
-            v5''s light glass in light mode; in dark, smoked glass dense enough that
-            its light words keep 7:1 over a bright picture scrolling under it --
-            no backdrop blur in UI Toolkit (PoiCardNavBarSceneTests, measured on
-            the render)'
-        - name: --ts-tag
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
-          state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-wall-label
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.746}
+          role: 
           state: 3
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-over-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-glass-stone-25
@@ -12958,11 +12457,6 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Premium dark B: the horizon line at the
             bar''s foot'
-        - name: --ts-world-edge
-          value: {r: 1, g: 0.973, b: 0.925, a: 0.5}
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
           role: --ts-pal-glass-orange-400
@@ -13061,41 +12555,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-face
-          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-edge
-          value: {r: 1, g: 1, b: 1, a: 0.24}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-face
-          value: {r: 0.22745098, g: 0.23137255, b: 0.2509804, a: 0.97}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-face
-          value: {r: 0.28235295, g: 0.28627452, b: 0.30980393, a: 0.98}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-accent
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-face
-          value: {r: 0, g: 0, b: 0, a: 0.55}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-period-rule
-          value: {r: 1, g: 1, b: 1, a: 0.18}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-clear
           state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
+          note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
         - name: --ts-track-face
           value: {r: 0, g: 0, b: 0, a: 0.3}
           role: 
@@ -13111,11 +12575,21 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
-        - name: --ts-era-key-edge
+        - name: --ts-glass-bar
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.975}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-period-key-edge
           value: {r: 1, g: 1, b: 1, a: 0.24}
           role: 
           state: 0
-          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-world-edge
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.5}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13472,74 +12946,6 @@ MonoBehaviour:
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece
             (the On tap panel), inset only, no gloss over the picture
-        - name: --ts-topbar-glow-drop
-          value:
-            layers: []
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
-        - name: --ts-world-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(255,255,255,.85)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.24}
-              colourRole: 
-              colourText: rgba(255,255,255,.24)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
-        - name: --ts-world-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.5}
-              colourRole: 
-              colourText: rgba(0,0,0,.5)
-            - inset: 0
-              x: 0
-              y: 12
-              blur: 24
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.65}
-              colourRole: 
-              colourText: rgba(0,0,0,.65)
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 10
-              spread: 2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.28}
-              colourRole: 
-              colourText: rgba(255,248,236,.28)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-nested-volume
           value:
             layers:
@@ -13813,152 +13219,6 @@ MonoBehaviour:
             - inset: 0
               x: 0
               y: 1
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.22}
-              colourRole: 
-              colourText: rgba(255,255,255,.22)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.55}
-              colourRole: 
-              colourText: rgba(255,255,255,.55)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.3}
-              colourRole: 
-              colourText: rgba(255,255,255,.30)
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.6}
-              colourRole: 
-              colourText: rgba(0,0,0,.6)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 12
-              blur: 22
-              spread: -8
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.75}
-              colourRole: 
-              colourText: rgba(0,0,0,.75)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.6}
-              colourRole: 
-              colourText: rgba(255,255,255,.6)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.3}
-              colourRole: 
-              colourText: rgba(255,255,255,.3)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 4
-              blur: 8
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.8}
-              colourRole: 
-              colourText: rgba(0,0,0,.8)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 6
-              blur: 9
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.8}
-              colourRole: 
-              colourText: rgba(0,0,0,.8)
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.7}
-              colourRole: 
-              colourText: rgba(0,0,0,.7)
-            - inset: 1
-              x: 0
-              y: -2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.6}
-              colourRole: 
-              colourText: rgba(255,255,255,.6)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 1.5
               blur: 0
               spread: 0
               lengths: 3
@@ -14563,27 +13823,6 @@ MonoBehaviour:
           role: --ts-pal-balloons-stone-50-e
           state: 3
           note: 
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
-          state: 3
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
-        - name: --ts-chrome-band
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-stone-50-e
-          state: 3
-          note: 'The band behind the chrome row after the hero (_3.3 S4 third round,
-            v5: light glass, the title centred, a hairline at its foot): DENSE, so
-            no block text reads through it (no backdrop blur in UI Toolkit) and the
-            marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
-        - name: --ts-navbar-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-panel
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-ground
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-stone-50-e
@@ -14643,12 +13882,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-app-glass
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-app-glass-edge
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800
@@ -14659,23 +13892,11 @@ MonoBehaviour:
           role: --ts-pal-balloons-stone-50-e
           state: 2
           note: 
-        - name: --ts-glass-over
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.7}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-over-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800
           state: 2
           note: 
-        - name: --ts-glass-read
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.7}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-over-edge
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800
@@ -14918,12 +14139,6 @@ MonoBehaviour:
           note: 'AT-93 (U-AT3a4): a round balloon disc''s white shine (the bar''s
             chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
             keeps --ts-shine'
-        - name: --ts-chip-face
-          value: {r: 1, g: 0.99607843, b: 0.9843137, a: 0.96}
-          role: 
-          state: 3
-          note: 'AT-115 (U-AT4): Playful''s chip face with no hand line (AT-67),
-            measured on at2_contour_rec (light #F2E9E1)'
         - name: --ts-ink-3
           value: {r: 0.30980393, g: 0.2784314, b: 0.23529412, a: 1}
           role: 
@@ -15002,12 +14217,6 @@ MonoBehaviour:
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
-        - name: --ts-glass-firm
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
-            the firm face over page content and the title plate'
         - name: --ts-top-fade
           value: {r: 0.96862745, g: 0.9490196, b: 0.90588236, a: 1}
           role: --ts-pal-balloons-stone-50
@@ -15019,18 +14228,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful light A wears no line'
-        - name: --ts-c3-ring
-          value: {r: 1, g: 1, b: 1, a: 1}
-          role: 
-          state: 0
-          note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
-            colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
-            or drops it)'
-        - name: --ts-world-edge
-          value: {r: 0.106, g: 0.078, b: 0.275, a: 1}
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
           role: --ts-pal-glass-orange-400
@@ -15073,10 +14270,10 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-glass-bar
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.88}
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.845}
           role: 
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-well-face
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.085}
           role: 
@@ -15085,36 +14282,6 @@ MonoBehaviour:
         - name: --ts-track-floor
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.46}
           role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-face
-          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-edge
-          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-face
-          value: {r: 1, g: 1, b: 1, a: 0.985}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-face
-          value: {r: 1, g: 1, b: 1, a: 1}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-accent
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-face
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-well-face
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-balloon-tape-face
@@ -15128,10 +14295,10 @@ MonoBehaviour:
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-period-rule
-          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.25}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-clear
           state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
+          note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
         - name: --ts-track-face
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.055}
           role: 
@@ -15147,11 +14314,16 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
-        - name: --ts-era-key-edge
+        - name: --ts-period-key-edge
           value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
           role: 
           state: 0
-          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-world-edge
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 1}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -15366,65 +14538,6 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
-        - name: --ts-topbar-glow-drop
-          value:
-            layers: []
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
-        - name: --ts-world-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 2.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 1}
-              colourRole: 
-              colourText: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,.72)
-                38%, rgba(20,17,13,.40))
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
-        - name: --ts-world-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 10
-              blur: 20
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.38}
-              colourRole: 
-              colourText: rgba(20,17,13,.38)
-            - inset: 0
-              x: 0
-              y: 2
-              blur: 4
-              spread: -1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 10
-              spread: 2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.9}
-              colourRole: 
-              colourText: rgba(255,248,236,.9)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-glass-drop
           value:
             layers:
@@ -15756,132 +14869,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
-              colourRole: 
-              colourText: rgba(20,17,13,.55)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 12
-              blur: 22
-              spread: -10
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.45}
-              colourRole: 
-              colourText: rgba(20,17,13,.45)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
-              colourRole: 
-              colourText: rgba(20,17,13,.55)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 3
-              blur: 6
-              spread: -1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
-              colourRole: 
-              colourText: rgba(20,17,13,.35)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 6
-              blur: 9
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
-              colourRole: 
-              colourText: rgba(20,17,13,.26)
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-              colourRole: 
-              colourText: rgba(20,17,13,.20)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 0.75
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
-              colourRole: 
-              colourText: rgba(20,17,13,.14)
-            - inset: 1
-              x: 0
-              y: -2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.95}
-              colourRole: 
-              colourText: rgba(255,255,255,.95)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 1, g: 1, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(255,255,255,.85)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-notice-volume
           value:
             layers:
@@ -16007,11 +14994,10 @@ MonoBehaviour:
           state: 3
           note: Buttons, chips and wells on a block
         - name: --ts-bar
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 1}
+          role: 
           state: 3
-          note: 'The card''s chrome ground: the grabber row, the bar, the top strip,
-            the footer -- opaque, so their words never sit on the glass'
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-sheet-open
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-800-b
@@ -16020,11 +15006,10 @@ MonoBehaviour:
             the sheet''s own colour, solid paper -- nothing of the camera, the wall
             or its markers shows through it'
         - name: --ts-panel
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-glass-panel
           state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-stone-50-e
@@ -16036,33 +15021,6 @@ MonoBehaviour:
           role: --ts-pal-balloons-slate-100
           state: 0
           note: 
-        - name: --ts-app-glass
-          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.975}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
-        - name: --ts-chrome-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-c
-          state: 3
-          note: 'The chrome discs after the hero (_3.3 S4 third round, v5): the X
-            and settings on light glass (smoked in dark), the mark in the card''s
-            ink'
-        - name: --ts-chrome-band
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-700-c
-          state: 3
-          note: 'The band behind the chrome row after the hero (_3.3 S4 third round,
-            v5: light glass, the title centred, a hairline at its foot): DENSE, so
-            no block text reads through it (no backdrop blur in UI Toolkit) and the
-            marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
-        - name: --ts-navbar-glass
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-panel
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-ground
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-blue-700-c
@@ -16085,23 +15043,11 @@ MonoBehaviour:
           role: --ts-pal-balloons-stone-50-e
           state: 2
           note: 
-        - name: --ts-glass-over
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-over-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-stone-50-e
           state: 3
           note: 
-        - name: --ts-glass-read
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-glass-over-edge
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-pal-balloons-slate-900
@@ -16356,12 +15302,6 @@ MonoBehaviour:
           note: 'AT-93 (U-AT3a4): a round balloon disc''s white shine (the bar''s
             chosen disc); Playful light about 0.52 as the AT2 print, the bar''s corner
             keeps --ts-shine'
-        - name: --ts-chip-face
-          value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 0.94}
-          role: 
-          state: 3
-          note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
         - name: --ts-ink-3
           value: {r: 0.7882353, g: 0.77254903, b: 0.9019608, a: 1}
           role: 
@@ -16440,12 +15380,6 @@ MonoBehaviour:
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
-        - name: --ts-glass-firm
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-213 (U-CL C1, Arq 16 Dec, provisional): Playful glass by context,
-            the firm face over page content and the title plate'
         - name: --ts-top-fade
           value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
           role: 
@@ -16458,18 +15392,6 @@ MonoBehaviour:
           state: 0
           note: 'U-CL C2 phase 2 (AT-214): Playful dark B: the hand line at the bar''s
             foot (--hand: line)'
-        - name: --ts-c3-ring
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 1}
-          role: 
-          state: 0
-          note: 'U-CL C3 study f27 (Playful sticker world bar): the hand ring''s
-            colour, the study''s cell value as the theme''s default (C3 phase 2 keeps
-            or drops it)'
-        - name: --ts-world-edge
-          value: {r: 0.024, g: 0.039, b: 0.133, a: 1}
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-cta-halo
           value: {r: 0.9411765, g: 0.69803923, b: 0.28235295, a: 1}
           role: 
@@ -16508,15 +15430,15 @@ MonoBehaviour:
           state: 0
           note: 'AT-221: Playful dark CTA line, cream less white'
         - name: --ts-nested-line
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.7}
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.45}
           role: 
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-button-glass
-          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.95}
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.93}
           role: 
           state: 0
-          note: 
+          note: AT-261 (U-CL KIT-AUDIT)
         - name: --ts-glass-nested
           value: {r: 0.039215688, g: 0.0627451, b: 0.19607843, a: 0.955}
           role: 
@@ -16607,36 +15529,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-face
-          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.92}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-subrow-key-edge
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-face
-          value: {r: 0.14117648, g: 0.1882353, b: 0.4627451, a: 0.97}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-face
-          value: {r: 0.20392157, g: 0.25882354, b: 0.57254905, a: 0.98}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-accent
-          value: {r: 0.7490196, g: 0.8352941, b: 1, a: 1}
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-face
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-well-face
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-balloon-tape-face
           value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 1}
           role: 
@@ -16648,10 +15540,10 @@ MonoBehaviour:
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'
         - name: --ts-period-rule
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.32}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-clear
           state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
+          note: 'AT-261 (U-CL KIT-AUDIT): the V12d period row has no rule (Q5)'
         - name: --ts-track-face
           value: {r: 0.015686275, g: 0.03137255, b: 0.13333334, a: 0.4}
           role: 
@@ -16667,11 +15559,31 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
-        - name: --ts-era-key-edge
+        - name: --ts-glass-bar
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.975}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-accent
+          value: {r: 0.5764706, g: 0.70980394, b: 0.93333334, a: 1}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-on-accent
+          value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
+          role: 
+          state: 0
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-period-key-edge
           value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
           role: 
           state: 0
-          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
+          note: AT-261 (U-CL KIT-AUDIT)
+        - name: --ts-world-edge
+          value: {r: 0.023529412, g: 0.039215688, b: 0.13333334, a: 1}
+          role: 
+          state: 0
+          note: 
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -16912,54 +15824,6 @@ MonoBehaviour:
         fontStyles: []
         tints: []
         shadows:
-        - name: --ts-topbar-glow-drop
-          value:
-            layers: []
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12, Q-V12-1): the V12d head discs carry no glow'
-        - name: --ts-world-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
-              colourRole: 
-              colourText: rgba(214,226,255,.85)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
-        - name: --ts-world-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 6
-              blur: 12
-              spread: -4
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.5}
-              colourRole: 
-              colourText: rgba(0,0,0,.5)
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 10
-              spread: 2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 1, g: 0.972549, b: 0.9254902, a: 0.4}
-              colourRole: 
-              colourText: rgba(255,248,236,.4)
-          role: 
-          state: 0
-          note: 'U-CL C3 phase 2 (AT-216, AT-217): the bars over the world (TsSurface.OverWorldClass)'
         - name: --ts-glass-drop
           value:
             layers:
@@ -17223,142 +16087,6 @@ MonoBehaviour:
               colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.26}
               colourRole: 
               colourText: rgba(214,226,255,.26)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.6}
-              colourRole: 
-              colourText: rgba(214,226,255,.6)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.32}
-              colourRole: 
-              colourText: rgba(214,226,255,.32)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-1-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 12
-              blur: 22
-              spread: -8
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.7}
-              colourRole: 
-              colourText: rgba(0,0,0,.7)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.65}
-              colourRole: 
-              colourText: rgba(214,226,255,.65)
-            - inset: 1
-              x: 0
-              y: 0
-              blur: 0
-              spread: 1
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.35}
-              colourRole: 
-              colourText: rgba(214,226,255,.35)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-2-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 4
-              blur: 8
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.75}
-              colourRole: 
-              colourText: rgba(0,0,0,.75)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-volume
-          value:
-            layers:
-            - inset: 1
-              x: 0
-              y: 6
-              blur: 9
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.7}
-              colourRole: 
-              colourText: rgba(0,0,0,.70)
-            - inset: 1
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0, g: 0, b: 0, a: 0.55}
-              colourRole: 
-              colourText: rgba(0,0,0,.55)
-            - inset: 1
-              x: 0
-              y: -2
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.55}
-              colourRole: 
-              colourText: rgba(214,226,255,.55)
-          role: 
-          state: 0
-          note: 'AT-255 (U-CL V12): the V12d final mock'
-        - name: --ts-stack-well-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 1.5
-              blur: 0
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.22}
-              colourRole: 
-              colourText: rgba(214,226,255,.22)
           role: 
           state: 0
           note: 'AT-255 (U-CL V12): the V12d final mock'

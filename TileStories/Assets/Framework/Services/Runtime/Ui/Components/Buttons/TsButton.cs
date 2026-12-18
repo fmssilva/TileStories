@@ -1,18 +1,15 @@
+// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
-    // The Button (the Lab's components/buttons.js "button"): main, tonal, glass, outline, text, soft or positive (a yes that agrees: the consent's Yes); S 40 / M 48 / L 56; full width;
-    // over a picture; an action's role colour (story, guide, save, media, play; saved: a saved place's red, OT-131). Premium draws a pill on its tokens; Playful the lip
-    // under the face (Buttons.uss, its press sinking into the lip in --ts-duration-press). Its words never cut: a full-width one wraps.
     [UxmlElement]
     public partial class TsButton : TsPressable
     {
         public const string Block = "ts-btn";
-        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "outline-bold", "text", "soft", "positive", "cta" };
-        public static readonly string[] Sizes = { "s", "m", "l" };
+        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "outline-bold", "text", "positive", "cta" };
+        public static readonly string[] Sizes = { "s", "m" };
         public static readonly string[] Roles = ButtonStateRule.Roles;
 
         private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
@@ -45,17 +42,14 @@ namespace TileStories.Services
             {
                 _size = Pick(Sizes, value, "m");
                 TsParts.Modifier(this, Block, Sizes, _size);
-                _words.Role = _size == "s" ? "caption" : _size == "l" ? "open" : "label";
+                _words.Role = _size == "s" ? "caption" : "label";
                 _words.Weight = "bold";
             }
         }
 
-        // Selected (AT-25) = the strong face; the CTA kind is always lit (DC-72)
-        public bool Selected { get => Strong; set => Strong = value; }
         protected override bool Lit => base.Lit || _kind == "cta";
         private TsIcon _check;
 
-        // The icon before the words (a UiIcons key), "" for none
         [UxmlAttribute]
         public string Icon
         {
@@ -70,14 +64,12 @@ namespace TileStories.Services
                     _icon.AddToClassList(Block + "__icon");
                 }
                 _icon.Key = _iconKey;
-                // - once placed it stays before the words (a second insert at the words' index would move it after them)
                 if (_icon.parent != this) Insert(IndexOf(_words), _icon);
                 ShowCheck();
             }
         }
 
         [UxmlAttribute] public bool Full { get => ClassListContains(Block + "--full"); set => EnableInClassList(Block + "--full", value); }
-        [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
         protected override void ShowState()
         {

@@ -1,19 +1,12 @@
+// The Guide panel's Live ground (AT-242/245/247, V11 `design_review/at1/v11/v11_mock.html`), pure: the soft shapes that drift under
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The Guide panel's Live ground (AT-242/245/247, V11 `design_review/at1/v11/v11_mock.html`), pure: the soft shapes that drift under
-    // its frost, one 24 s cycle (--ts-duration-live-lights). Two forms, chosen per look by the theme number --ts-live-ground:
-    //   - Lights (0, V9 A): three soft round lights (gold, a touch of blue, warm) drifting on their own paths;
-    //   - Cloud (1, Playful dark, AT-245): five irregular soft lobes, navy -> warm gold, turning and stretching slowly; no lines, no flare.
-    // Each blob: its box in the ground (lights: pt from the ground's top-left, the ground 30 pt past the panel; cloud: shares of a ground 40
-    // pt past it), its corner radii (CSS border-radius shares, x then y), its radial stops (share of the radius -> one of its colour tokens,
-    // the last stop clear), its blur (pt) and its keyframes (share of the cycle -> translate, rotate, scale), eased in-out per segment as CSS.
     public static class LiveGroundRule
     {
         public const string GroundToken = "--ts-live-ground", FrostToken = "--ts-live-frost";
-        // The blobs' alpha curve for Unity's linear blend (the mockup blends in sRGB): k per look; 1 or none = as baked
         public const string SeenToken = "--ts-live-seen";
         public const int Lights = 0, Cloud = 1;
 
@@ -49,7 +42,6 @@ namespace TileStories.Services
             public Pose(float x, float y, float rotate, float scaleX, float scaleY) { X = x; Y = y; Rotate = rotate; ScaleX = scaleX; ScaleY = scaleY; }
         }
 
-        // How far the ground reaches past the panel on every side (pt)
         public static float Outset(int form) => form == Cloud ? 40f : 30f;
 
         private static readonly float[] Round = { .5f, .5f, .5f, .5f, .5f, .5f, .5f, .5f };
@@ -90,11 +82,9 @@ namespace TileStories.Services
 
         public static IReadOnlyList<Blob> BlobsOf(int form) => form == Cloud ? CloudBlobs : LightBlobs;
 
-        // The blob's box in a ground `groundW` x `groundH` (pt, the panel plus the outset on every side)
         public static Rect Box(Blob b, float groundW, float groundH) =>
             b.Shares ? new Rect(b.Left * groundW, b.Top * groundH, b.Width, b.Height) : new Rect(b.Left, b.Top, b.Width, b.Height);
 
-        // The blob's pose `seconds` into the cycle (the CSS animation with a negative delay: `seconds` into it), eased in-out per segment
         public static Pose At(Blob b, float seconds, float cycle)
         {
             float share = cycle > 0f ? seconds / cycle : 0f;
@@ -112,9 +102,6 @@ namespace TileStories.Services
             return new Pose(last.X, last.Y, last.Rotate, last.ScaleX, last.ScaleY);
         }
 
-        // CSS «ease-in-out» = cubic-bezier(.42, 0, .58, 1): progress at time share `x`
-        // A blob pixel's alpha that looks, blended in linear light over the face, like `a` blended in sRGB (the mockup's CSS): over a light
-        // face the soft edge must stand stronger (1 - (1 - a)^k), over a dark one weaker (a^k); fitted per look (plans/U-CL-GUIDE)
         public static float Seen(float a, float k, bool lightFace)
         {
             a = Mathf.Clamp01(a);
@@ -140,13 +127,11 @@ namespace TileStories.Services
             return 3f * m * m * t * p1 + 3f * m * t * t * p2 + t * t * t;
         }
 
-        // Whether (x, y) (pt from the blob box's top-left) lies inside its rounded box (CSS elliptical corner radii, shares of the box)
         public static bool Inside(Blob b, float x, float y)
         {
             float w = b.Width, h = b.Height;
             if (x < 0f || y < 0f || x > w || y > h) return false;
             var r = b.Radii;
-            // top-left, top-right, bottom-right, bottom-left: (rx, ry)
             float tlx = r[0] * w, trx = r[1] * w, brx = r[2] * w, blx = r[3] * w, tly = r[4] * h, try_ = r[5] * h, bry = r[6] * h, bly = r[7] * h;
             if (x < tlx && y < tly) return Ellipse(x - tlx, y - tly, tlx, tly);
             if (x > w - trx && y < try_) return Ellipse(x - (w - trx), y - try_, trx, try_);
@@ -157,7 +142,6 @@ namespace TileStories.Services
 
         private static bool Ellipse(float dx, float dy, float rx, float ry) => rx <= 0f || ry <= 0f || (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) <= 1f;
 
-        // The radial stop share at (x, y): CSS radial-gradient(closest-side) of an ellipse box = the ellipse through the box's sides
         public static float Radius(Blob b, float x, float y)
         {
             float dx = (x - b.Width * 0.5f) / (b.Width * 0.5f), dy = (y - b.Height * 0.5f) / (b.Height * 0.5f);

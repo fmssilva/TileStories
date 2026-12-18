@@ -1,6 +1,4 @@
-// The Lab's shadow and fade-stop text <-> the theme's typed values (U-CL K9b, D-26): "inset 0 1px 0 rgba(255,255,255,.9), 0 3px 6px #000" into layers and back
-// byte for byte; Layers gives the ones Unity draws (a literal or graded "linear-gradient(top, [mid N%,] bottom)" colour, seen, two lengths at least).
-// Stop lists ("0.002 0.055, 0.143 0.149") are a fade's (share, alpha) pairs, not shadows.
+// The Lab's shadow and fade-stop text <-> the theme's typed values (U-CL K9b, D-26): "inset 0 1px 0 rgba(255,255,255,.9), 0 3px 6px #000" into layers and back // byte for byte; Layers gives the ones Unity draws (a literal or graded "linear-gradient(top, [mid N%,] bottom)" colour, seen, two lengths at 
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;

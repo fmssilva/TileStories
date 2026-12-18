@@ -1,6 +1,4 @@
-/* The App tab's «Demo hand» layer (TsDemoHand, DC-218): the hand, its trail, the ring and the pill are painted; these are its two
-   boxes. The veil dims the screen while a long path's middle is skipped; the label names that middle («Media › Gallery»), centred. */
-
+/* The App tab's «Demo hand» layer (TsDemoHand, DC-218): the hand, its trail, the ring and the pill are painted; these are its two boxes. */
 .ts-demo-hand__veil {
     opacity: 0;
 }
@@ -13,8 +11,6 @@
     opacity: 0;
 }
 
-/* The App tab's «Show frame» (TsShowFrame, DC-173/174/196): the corners are painted; it fills its parent. The soft ✕: a 44 pt target at the
-   parent's top right holding a 32 pt disc of dark glass (--ts-frame-close) with the close icon in --ts-on-scrim. */
 .ts-show-frame {
     position: absolute;
     left: 0;
@@ -36,7 +32,6 @@
     justify-content: center;
 }
 
-/* its size and round corner are ShowFrameRule.CloseDrawn's (TsShowFrame: 32 pt in every density) */
 .ts-show-frame__close-disc {
     background-color: var(--ts-frame-close);
     align-items: center;
@@ -49,7 +44,6 @@
     color: var(--ts-on-scrim);
 }
 
-/* The Demo hand's drag form (TsDemoRing, MD-156): a ring of white glass with a dark rim; its place and opacity are DemoHandRule.Drag's */
 .ts-demo-ring {
     border-radius: 50%;
     border-width: var(--ts-chosen-border);
@@ -57,8 +51,6 @@
     background-color: var(--ts-on-scrim);
 }
 
-/* The Demo hand's turn arc (TsDemoArc, MD-156): it covers its holder (a 3D tile); its dashes are painted from the theme's --ts-demo-arc-*
-   (its line, dash and gap in pt, read by TsDemoArc on the part) */
 .ts-demo-arc {
     --ts-demo-arc-ink: var(--ts-on-scrim);
     --demo-arc-line: var(--ts-demo-arc-line);

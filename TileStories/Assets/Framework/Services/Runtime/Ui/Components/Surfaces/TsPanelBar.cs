@@ -1,3 +1,4 @@
+// The Panel bar (1.2.4, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
 using System;
 using System.Linq;
 using UnityEngine;
@@ -6,15 +7,11 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The Panel bar (1.2.4, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
-    // base bar): Gradient (FadePainter: top 90 % solid to the row's foot then clear, bottom clear -> 90 %), Opaque, Glass, Page and Over
-    // a picture (TopBarRule) or Auto (over a picture while one reaches under it); Foot = the row's foot of a bar laid beside it (the card).
     [UxmlElement]
     public partial class TsPanelBar : VisualElement
     {
         public const string Block = "ts-panelbar";
         public const string Gradient = "gradient", Opaque = "opaque", Glass = "glass", OverMedia = "over-media", Page = "page", Auto = "auto";
-        // - V12d (AT-255): the head as a floating glass pill (its own relief, inset round its row), apart from the page-wide band
         public const string Floating = "floating";
         public const string Top = "top", Bottom = "bottom";
         public const string SlotClass = TsIconButton.Block + "--in-" + TsIconButton.InHead;

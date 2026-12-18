@@ -1,6 +1,4 @@
-// The glass glints of the decided V8 page (AT-236/238/239) as pure geometry: the lit line inside the top edge, the streak on the top edge,
-// the corner star, the low streak of a tall panel, a disc's star at 10 o'clock and Playful's two hand-drawn shine strokes.
-// Positions and sizes are the page's (design_examples/glass_panels/v8_mock/mock.html, glints() and hands()); TsGlint paints them.
+// The glass glints of the decided V8 page (AT-236/238/239) as pure geometry: the lit line inside the top edge, the streak on the top edge, // the corner star, the low streak of a tall panel, a disc's star at 10 o'clock and Playful's two hand-drawn shine strokes.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,7 +22,6 @@ namespace TileStories.Services
 
     public struct GlintLine
     {
-        // Width: 1 = the crisp lit line; more = a soft band that far tall, brightest at its middle (AT-254: the light spread, not a point)
         public float X0, X1, Y, Alpha, Width;
     }
 

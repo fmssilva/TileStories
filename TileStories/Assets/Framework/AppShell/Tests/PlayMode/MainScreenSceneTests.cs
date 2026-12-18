@@ -157,13 +157,13 @@ namespace TileStories.Tests
             yield return Tap(ar);
             Assert.IsTrue(pop.Open && pop.Asked, "a tap opens the pop");
             Assert.IsNotNull(pop.View.Panel, "the AR status panel");
-            Assert.IsTrue(pop.Button.Open, "the button shows it is open");
+            Assert.IsTrue(pop.Button.Strong, "the button shows it is open");
             Assert.IsNotNull(PanelRow("ar_row_cam"), "the camera row");
             Assert.IsNotNull(PanelRow("ar_row_track"), "the tracking row");
             yield return Frames(30);
             yield return Tap(pop.View.Panel.Q<TsIconButton>("ar-close"));
             yield return Folded();
-            Assert.IsFalse(pop.Button.Open, "closed: the button plain again");
+            Assert.IsFalse(pop.Button.Strong, "closed: the button plain again");
 
             yield return Tap(ar);
             Assert.IsTrue(pop.Open);

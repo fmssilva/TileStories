@@ -1,3 +1,4 @@
+// The Segmented control: two to five exclusive segments, the chosen one marked.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,13 +6,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Segmented control: two to five exclusive segments, the chosen one marked.
-    // The Segmented control (the Lab's components/controls.js "segmented"): 2-5 segments in a 40 pt track, the chosen one bold on a
-    // raised thumb (Selected: Raised thumb, Premium's), on the accent with a check (Accent fill, Playful's own), or the look's own pick (auto: the thumb, the fill under Playful); a group whose words do
-    // not fit is drawn as a list of rows with the check (ts-seg--list, call 25 G22). Plain Buttons, not Unity's ToggleButtonGroup: its
-    // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame. Size compact
-    // (MD-186, 264, 480): one 40 pt pill row, each segment its words' width, never the list, no hand stroke in Playful. A segment may
-    // carry a count after its words (MD-265 "Wall 3"): lighter and smaller than the words (md-10 R13).
     [UxmlElement]
     public partial class TsSegmented : VisualElement
     {
@@ -24,7 +18,6 @@ namespace TileStories.Services
         private string _selected = "thumb";
         private string _size = "regular";
 
-        // Raised when the visitor picks a segment (its index)
         public event Action<int> Picked;
 
         public TsSegmented() : this(new[] { "One", "Two" }) { }
@@ -36,7 +29,6 @@ namespace TileStories.Services
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
             TsParts.Pill(this);
-            // - the track's relief (AT-132): TsVolume of --ts-track-*, nothing drawn while the theme has none
             var trackVolume = new TsVolume { name = "track-volume" };
             trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
             Add(trackVolume);
@@ -50,7 +42,6 @@ namespace TileStories.Services
         public int Chosen => _chosen;
         public IReadOnlyList<Button> Items => _items;
 
-        // How the chosen segment shows it: a raised thumb or the accent fill (a look's own pick)
         [UxmlAttribute]
         public string Selected
         {
@@ -74,15 +65,12 @@ namespace TileStories.Services
             }
         }
 
-        // Whether the group is drawn as a list of rows (a word did not fit its segment)
         public bool IsList => ClassListContains(Block + "--list");
 
-        // Mark segment `index` chosen (no event: the host's own set); a negative index = none chosen (NB-02: a neutral toggle)
         public void Choose(int index)
         {
             if (_items.Count == 0) return;
             _chosen = index < 0 ? -1 : Math.Min(_items.Count - 1, index);
-            // - V12d (AT-255): the chosen segment's words bold, the others regular (none chosen: all bold, a neutral toggle's words)
             for (int i = 0; i < _items.Count; i++)
             {
                 _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
@@ -120,10 +108,6 @@ namespace TileStories.Services
             SetCount(index, count);
         }
 
-        // A segment's words wrap only at a space; one word wider than its segment turns the group into a list of rows (measured on the
-        // panel only, 20 S1). V12d (AT-255, G-A D1/D2): every segment keeps at least its own width (its widest word, the check and the
-        // count when shown, its padding), so a group sized by its content (in a row, or placed with no width) never collapses below its
-        // words; only a group whose width is given by its host (a set width, or stretched in a column) turns into the list.
         private void Fit()
         {
             if (panel == null || IsList) return;
@@ -145,7 +129,6 @@ namespace TileStories.Services
             }
         }
 
-        // Each segment's least width: its widest word, the check and the count when shown, its padding
         private void KeepWords()
         {
             foreach (var item in _items)

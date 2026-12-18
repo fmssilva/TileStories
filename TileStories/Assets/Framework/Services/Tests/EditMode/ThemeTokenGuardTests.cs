@@ -29,13 +29,8 @@ namespace TileStories.Tests
         {
             ["Card --ts-navbar-height"] = "the card's Navigation bar's height (v5's) over the theme's",
             ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
-            ["kit --ts-navbar-glass"] = "the Item bar's frame (md-09) on the panels' glass: a var() of a theme token, so every mode still follows",
             ["kit --ts-navbar-inset"] = "the Item bar's frame (md-09): no floating inset, a var() of the theme's --ts-itembar-inset (U-CL K9a)",
-            ["kit --ts-panel"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
-            ["kit --ts-glass-panel"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
-            ["kit --ts-app-glass"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
-            ["kit --ts-glass-over"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
-            ["kit --ts-glass-read"] = "AT-213 (U-CL C1): Playful's glass over page content turns firm (.ts-over-content: a var() of --ts-glass-firm)",
+            ["kit --ts-panel"] = "AT-213/261: Playful's solid panel over page content wears the panel glass (.ts-over-content: a var() of --ts-glass-panel)",
             ["kit --ts-navbar-float-gap"] = "the Item bar's frame (md-09): no floating gap, a var() of the theme's --ts-itembar-float-gap (U-CL K9a)",
         };
 
@@ -129,6 +124,49 @@ namespace TileStories.Tests
             string themeToken = theme.First(t => t.StartsWith("--ts-"));
             var redeclared = texts.Concat(new[] { ".x { " + themeToken + ": 3px; }" }).ToArray();
             CollectionAssert.AreEqual(new[] { themeToken }, Twice("Find", redeclared, theme));
+        }
+
+        // AT-261 (U-CL KIT-AUDIT): one token per role. A retired face, edge or volume name (ThemeTableImport.Retired) appears nowhere --
+        // not in the theme (asset, sheet), the kit, a client domain's USS or C#, nor a --vol kind whose tokens are retired.
+        // The one list itself (ThemeTableImport.cs), this guard's planted cases and the Lab's export are the only places that name them.
+        private static readonly Regex VolKind = new(@"--vol\s*:\s*([a-z0-9-]+)");
+        private static readonly string[] RetiredListFiles = { "ThemeTableImport.cs", "ThemeTokenGuardTests.cs" };
+
+        private static IEnumerable<string> RetiredScanFiles() =>
+            new[] { FrameworkPaths.Framework, FrameworkPaths.Apps }.Where(Directory.Exists)
+                .SelectMany(root => new[] { "*.uss", "*.cs", "*.uxml", "*.asset" }.SelectMany(p => Directory.GetFiles(root, p, SearchOption.AllDirectories)))
+                .Select(p => p.Replace('\\', '/'))
+                .Where(p => !RetiredListFiles.Contains(Path.GetFileName(p)));
+
+        public static List<string> RetiredUses(string file, string text)
+        {
+            var hits = new List<string>();
+            foreach (var name in TileStories.Editor.ThemeTableImport.Retired)
+                if (Regex.IsMatch(text, Regex.Escape(name) + "(?![a-z0-9-])")) hits.Add(file + ": " + name);
+            foreach (Match m in VolKind.Matches(text))
+                if (TileStories.Editor.ThemeTableImport.Retired.Contains("--ts-" + m.Groups[1].Value + "-volume")) hits.Add(file + ": --vol " + m.Groups[1].Value);
+            return hits;
+        }
+
+        [Test]
+        public void NoRetiredTokenName_InTheThemeTheKitOrAnyClient()
+        {
+            var files = RetiredScanFiles().ToList();
+            Assert.Greater(files.Count(f => f.Contains("/Services/Runtime/Ui/Components/")), 50, "precondition: the kit is read");
+            Assert.IsTrue(files.Any(f => f.EndsWith("Theme.default.asset")) && files.Any(f => f.EndsWith("Theme.default.uss")), "precondition: the theme is read");
+            Assert.IsTrue(files.Any(f => f.Contains("/Wall/Runtime/") && f.EndsWith(".cs")) && files.Any(f => f.Contains("/Wall/Runtime/") && f.EndsWith(".uss")),
+                "precondition: a client domain's C# and USS are read");
+            var hits = files.SelectMany(f => RetiredUses(f, File.ReadAllText(f))).ToList();
+            Assert.IsEmpty(hits, "a retired name (AT-261: one token per role; use the kept one):\n" + string.Join("\n", hits));
+        }
+
+        [Test]
+        public void ARetiredName_PlantedInAClientOrTheKit_TurnsTheGuardRed()
+        {
+            CollectionAssert.AreEqual(new[] { "Wall/X.uss: --ts-glass-over" }, RetiredUses("Wall/X.uss", ".x { background-color: var(--ts-glass-over); }"), "a client USS");
+            CollectionAssert.AreEqual(new[] { "Wall/X.cs: --ts-glass-read" }, RetiredUses("Wall/X.cs", "Colour(\"--ts-glass-read\")"), "a client C#");
+            CollectionAssert.AreEqual(new[] { "Kit/X.uss: --vol world" }, RetiredUses("Kit/X.uss", ".x { --vol: world; }"), "a retired volume kind");
+            CollectionAssert.IsEmpty(RetiredUses("Kit/X.uss", ".x { color: var(--ts-glass-over-ink); --vol: glass; }"), "a kept companion and a kept kind");
         }
 
         private static readonly Regex FontProperty = new(@"-unity-font(-definition)?\s*:");

@@ -1,5 +1,4 @@
-// The chosen disc's soft blur (AT-62): its alpha, blur and drop, three typed theme tokens (U-CL K9b, C1-12; were one text token,
-// --ts-chosen-blur "0.45 3px 2px"). The shared set holds 0 (no blur: Playful); Premium's modes lay their own.
+// The chosen disc's soft blur (AT-62): its alpha, blur and drop, three typed theme tokens (U-CL K9b, C1-12; were one text token, // --ts-chosen-blur "0.45 3px 2px").
 namespace TileStories.Services
 {
     public static class ChosenBlurRule
@@ -13,7 +12,6 @@ namespace TileStories.Services
             public bool Draws => Alpha > 0f && Size > 0f;
         }
 
-        // The look's blur (none without a theme, or with a negative value); an alpha past 1 is 1
         public static Blur Of(ThemeResolver theme)
         {
             if (theme == null || !theme.TryNumber(Alpha, out float a) || !theme.TryPixels(Size, out float s) || !theme.TryPixels(Down, out float d)) return default;

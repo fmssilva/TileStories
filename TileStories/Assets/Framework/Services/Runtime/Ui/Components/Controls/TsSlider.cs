@@ -1,12 +1,9 @@
+// The Slider: Unity's Slider on the theme's tokens, its words and value above, marks below.
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Slider: Unity's Slider on the theme's tokens, its words and value above, marks below.
-    // The Slider (the Lab's components/controls.js "slider"): a head (what it sets, its value in the accent: Its value Shown / Hidden),
-    // Unity's own Slider (0-1, its fill on) drawn as the track, the accent fill and a 28 pt knob in a 48 pt target, and the marks (F8):
-    // the answer's pin on the track and the ends' words under it. The time control's eras, bands, ticks and landed cards are WallTime's.
     [UxmlElement]
     public partial class TsSlider : VisualElement
     {
@@ -32,7 +29,6 @@ namespace TileStories.Services
             Add(head);
             _slider.AddToClassList(Block + "__track");
             _slider.fill = true;
-            // - the knob: a 28 pt disc centred in Unity's dragger, which spans the 48 pt target's height (Unity moves the dragger)
             var knob = new VisualElement { name = "knob", pickingMode = PickingMode.Ignore };
             knob.AddToClassList(Block + "__knob");
             knob.Add(TsParts.Frame());
@@ -40,7 +36,6 @@ namespace TileStories.Services
             _slider.Q(className: Slider.draggerUssClassName)?.Add(knob);
             var tracker = _slider.Q(className: Slider.trackerUssClassName);
             tracker?.Insert(0, TsParts.Frame());
-            // - the track's and the knob's relief (AT-132): TsVolume of --ts-track-* / --ts-knob-*, nothing drawn while the theme has none
             var trackVolume = new TsVolume { name = "track-volume" };
             trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
             tracker?.Insert(1, trackVolume);
@@ -56,10 +51,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Words { get => _label.text; set => _label.text = value ?? ""; }
         [UxmlAttribute] public float Value { get => _slider.value; set { _slider.SetValueWithoutNotify(Math.Max(0f, Math.Min(1f, value))); ShowValue(); } }
 
-        // Whether the value shows in words above the track's end
         [UxmlAttribute] public bool ValueHidden { get => ClassListContains(Block + "--value-hidden"); set => EnableInClassList(Block + "--value-hidden", value); }
 
-        // The marks (F8): the answer's pin at `pin` (0-1) with its words, and the ends' words under the track
         public void Marks(string from, string to, float pin, string pinWords)
         {
             AddToClassList(Block + "--marks");

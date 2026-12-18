@@ -60,7 +60,7 @@ namespace TileStories.Tests
         {
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC24", name + ".png"), tex.EncodeToPNG()); }
+            try { string png = TestEvidence.PathFor("U-DC24", name + ".png"); File.WriteAllBytes(png, tex.EncodeToPNG()); SurfaceCensus.Evidence(png); }
             finally { Object.Destroy(tex); }
         }
 
@@ -115,6 +115,45 @@ namespace TileStories.Tests
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
                 }
+            }
+        }
+
+        // U-CL PROPAGATE: every block kind the demo wall's cards carry, once each (the first place that has it), at Full, 4 looks, with
+        // its census and tree beside the print: TestEvidence/U-DC24/blk_<kind>_<style>_<mode>.png|.tsv|.tree.
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_EveryBlockKind([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
+        {
+            var parts = pair.Split('_');
+            string look = Look(parts[0], parts[1]);
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+                var seen = new System.Collections.Generic.HashSet<string>();
+                foreach (var poi in Session.Config.pois.ToList())
+                {
+                    SelectionEventBus.Select(poi.id);
+                    yield return CardTestInput.UntilSettled(Sheet);
+                    if (!Sheet.IsOpen || Card.ShownPoiId != poi.id) continue;
+                    Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return CardTestInput.EffectsDone();
+                    foreach (var view in Sheet.Stack.BoundViews.ToList())
+                    {
+                        string kind = view.GetType().Name.Replace("BlockView", "");
+                        if (!seen.Add(kind)) continue;
+                        var slot = Sheet.Stack.SlotOf(view);
+                        if (slot == null || slot.layout.height < 4f) continue;
+                        var scroll = Sheet.Stack.Scroll;
+                        float y = scroll.contentContainer.WorldToLocal(slot.worldBound.position).y;
+                        scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, y - 0.16f * scroll.contentViewport.layout.height));
+                        yield return CardTestInput.UntilStill(Sheet);
+                        yield return new WaitForSecondsRealtime(0.4f);
+                        yield return Print("blk_" + kind + "_" + look);
+                    }
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.UntilSettled(Sheet);
+                }
+                Debug.Log("[U-CL PROPAGATE] block kinds printed " + look + ": " + string.Join(",", seen));
             }
         }
 

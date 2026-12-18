@@ -1,3 +1,4 @@
+// The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of every token a screen draws with -- the shared values, the card-level
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,12 +7,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of every token a screen draws with -- the shared values, the card-level
-    // metrics, each mode's colours, the style catalogue (Glass, Balloons: own picks, face, palette, material), the Themes a visitor picks
-    // (Premium -> Glass), the materials and their options, every knob's options (the accents, the Reduced cut set, the sun state). Readers: the Editor generates the ONE theme USS from it (ThemeUssGenerator over ThemeAssetTable.ToTable ->
-    // Generated/Theme.<key>.uss, reached by every UI Toolkit panel through TileStoriesTheme.tss), and C# reads it through ThemeResolver
-    // (never from a stylesheet: a custom property is only in the customStyle of the element that declares it, R8 S1). Loaded at runtime
-    // by key from Resources/TileStories/Themes/Theme.<key> (ThemeController.Load). Values come from the Lab's theme.json (ThemeTableImport).
     [CreateAssetMenu(fileName = "Theme.default", menuName = "TileStories/Theme")]
     public sealed class ThemeAsset : ScriptableObject
     {
@@ -67,25 +62,17 @@ namespace TileStories.Services
         public IReadOnlyList<ThemeOfStyle> Themes => themes;
         public IReadOnlyList<ThemeMaterial> Materials => materials;
         public IReadOnlyList<ThemeHandLine> HandLines => handLines;
-        // The keys of the theme's modes, in the asset's order (what ProfileRule.Mode chooses among)
         public IReadOnlyList<string> ModeKeys => modes.ConvertAll(m => m.key);
 
-        // Built once per look on first use; an edit in the Inspector drops them (OnValidate)
         [NonSerialized] private Dictionary<string, ThemeResolver> _resolvers;
         [NonSerialized] private ThemeResolver _sharedResolver;
 
-        // The shared set alone (U-CL K9b): what a pure kit rule reads -- a value the same in every style, mode and knob (KitTheme)
         public ThemeResolver SharedResolver => _sharedResolver ??= new ThemeResolver(shared);
 
-        // The mode named `modeKey`, or null when the theme has none
         public ThemeMode Mode(string modeKey) => modes.Find(m => m.key == modeKey);
 
-        // The resolver of `modeKey` (a mode this theme has) with no knob laid, or null
         public ThemeResolver ResolverFor(string modeKey) => ResolverFor(modeKey, null);
 
-        // The resolver of `modeKey` with the options `picked` names ("style-glass", "accent-cobalt", "sun-bright": a root's classes less
-        // "ts-") laid over it in the Lab's order -- every palette, the shared values, the card, the mode, the style, the knobs, the light
-        // states, the style's derived glass (GlassRule) -- or null when the theme has no such mode
         public ThemeResolver ResolverFor(string modeKey, IEnumerable<string> picked)
         {
             if (string.IsNullOrEmpty(modeKey)) return null;
@@ -111,15 +98,12 @@ namespace TileStories.Services
                 sets.Add(o.shared);
                 sets.Add(o.modes.Find(m => m.key == modeKey)?.tokens);
             }
-            var glass = style != null ? GlassRule.At(this.ToTable(), style.key, modeKey) : null;
-            if (glass != null) sets.Add(GlassSet(on.Contains("sun-bright") ? glass.Bright : glass.Css));
             resolver = new ThemeResolver(sets.ToArray());
             _resolvers[cacheKey] = resolver;
             return resolver;
         }
 
 #if UNITY_EDITOR
-        // Replace every value at once (ThemeTableImport: the Lab's theme); the key, default mode and type stay
         public void ReplaceValues(ThemeTokenSet newShared, ThemeTokenSet newCard, List<ThemeMode> newModes, List<ThemeKnobOption> newKnobs,
             List<ThemeStyle> newStyles, List<ThemeOfStyle> newThemes, List<ThemeMaterial> newMaterials, List<ThemeHandLine> newHandLines)
         {
@@ -136,17 +120,6 @@ namespace TileStories.Services
         }
 #endif
 
-        // The derived glass as a set (--ts-glass-over, --ts-glass-read and --ts-glass-tab: the one density), from the Lab's "#RRGGBB@a"
-        private static ThemeTokenSet GlassSet(string css)
-        {
-            var colour = ColourOf(css);
-            var set = new ThemeTokenSet();
-            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Over, value = colour });
-            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Read, value = colour });
-            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Tab, value = colour });
-            return set;
-        }
-
         public static Color ColourOf(string css)
         {
             var c = ThemeTableRule.Rgba(css) ?? throw new System.ArgumentException("'" + css + "' is not a colour");
@@ -155,10 +128,8 @@ namespace TileStories.Services
 
         private void OnValidate() => ForgetResolvers();
 
-        // Forget the cached resolvers: a client that changed the asset's tokens in memory (the App tab's look study) reads them again
         public void ForgetResolvers() { _resolvers = null; _sharedResolver = null; }
 
-        // The Inspector's Reset: the formats the framework ships
         private void Reset()
         {
             formats = ScreenFormats.Defaults();
@@ -166,7 +137,6 @@ namespace TileStories.Services
         }
     }
 
-    // One set of values, by kind: each kind is written to USS its own way (ThemeUssGenerator) and read in C# as its own type
     [Serializable]
     public sealed class ThemeTokenSet
     {
@@ -175,7 +145,6 @@ namespace TileStories.Services
         public List<ThemeToken<float>> numbers = new();
         [Tooltip("In seconds")]
         public List<ThemeToken<float>> durations = new();
-        // - a closed list (UI Toolkit's own curves): a cubic-bezier() written in USS throws on every style update (_3.3 R8 S6)
         public List<ThemeToken<EasingMode>> easings = new();
         public List<ThemeToken<FontStyle>> fontStyles = new();
         [Tooltip("Shares (0-1) C# and USS read: a family's faint wash, the ring, the focus halo")]
@@ -187,13 +156,10 @@ namespace TileStories.Services
         [Tooltip("A gradient's colour pair as the Lab writes it: Unity draws it as a tinted sprite, never in USS")]
         public List<ThemeToken<string>> gradients = new();
 
-        // How many tokens the set holds, of every kind
         public int Count => colours.Count + lengths.Count + numbers.Count + durations.Count + easings.Count + fontStyles.Count + tints.Count +
             shadows.Count + fadeStops.Count + gradients.Count;
     }
 
-    // One token: its USS name (--ts-...), its value -- or a role, the name of the token it reads (written var(--x)) -- its standing
-    // against the approved theme, and an optional note the generated stylesheet carries above it
     [Serializable]
     public struct ThemeToken<T>
     {
@@ -205,16 +171,12 @@ namespace TileStories.Services
         public string note;
     }
 
-    // A shadow list, typed (U-CL K9b, D-26; was the Lab's text, parsed on every refresh): no layer = "none". ThemeShadowText reads and
-    // writes the Lab's text, byte for byte
     [Serializable]
     public struct ThemeShadow
     {
         public List<ThemeShadowLayer> layers;
     }
 
-    // One layer: inset or drop, its offset, blur and spread (px; `lengths` = how many the Lab wrote, 2-4), the spread a role when the Lab
-    // reads a token there (var(--ts-chosen-border)); its colour -- the value of a literal, the role of a var(), and the Lab's own spelling
     [Serializable]
     public struct ThemeShadowLayer
     {
@@ -227,14 +189,12 @@ namespace TileStories.Services
         public string colourText;
     }
 
-    // A fade's stops (U-CL K9b): each (x = share of the element's height, y = alpha), top to bottom
     [Serializable]
     public struct ThemeFadeStops
     {
         public List<Vector2> stops;
     }
 
-    // A size: px, a share of the element's own size (a radius of 50% = round), or em (letter spacing: the Lab's tracking)
     [Serializable]
     public struct ThemeLength
     {
@@ -242,10 +202,8 @@ namespace TileStories.Services
         public ThemeLengthUnit unit;
     }
 
-    // Deg (U-CL K9a, AT-186): an angle, a kit part's tilt (rotate: var(--ts-tilt-...)); appended, so the asset's stored units keep their meaning
     public enum ThemeLengthUnit { Px, Percent, Em, Deg }
 
-    // A mode (ts-mode-<key>): the values that change with it
     [Serializable]
     public sealed class ThemeMode
     {
@@ -253,15 +211,9 @@ namespace TileStories.Services
         public ThemeTokenSet tokens = new();
 
         public const string DarkKey = "dark";
-        // Whether this mode is the dark one (U-CL K10, C2-5: the one dark/light flag, from the theme, not from a colour's luminance)
         public bool IsDark => key == DarkKey;
     }
 
-    // The theme's two faces (_3.3 R12.3): each role is a KEY of a font library, whose entry holds the TextCore asset UI Toolkit draws with.
-    // Body is every panel's text (the app root inherits it); display is the text of the listed selectors (titles, headings, openers). The
-    // weights: USS knows only normal / bold, so a role's other weights are reached through its UI asset's weight table, which
-    // FontAtlasBuilder writes from these keys -- body: 400 regular, 500 medium, 700 bold; display: its one cut at its own weight AND at 700,
-    // so a bold display title draws the real face instead of a synthesized bold on top of it
     [Serializable]
     public sealed class ThemeType
     {
@@ -281,10 +233,6 @@ namespace TileStories.Services
         public List<string> displaySelectors = new();
     }
 
-    // One option of a knob (knob "roundness", option "round"; knob "style", option "playful"; the state "sun", option "bright"): the
-    // values it lays over the theme's, shared and per mode. A style option also names its own option of every other knob and may lay its
-    // own display face; the motion knob's Reduced option holds the cut set (Under Reduce Motion = Cuts); an option of one style only
-    // (the sun's bright for Playful) names that style
     [Serializable]
     public sealed class ThemeKnobOption
     {
@@ -303,7 +251,6 @@ namespace TileStories.Services
         public string displayFont = "";
     }
 
-    // One of a style's own picks: a knob and the option the style starts it on
     [Serializable]
     public struct ThemeKnobOwn
     {
@@ -311,7 +258,6 @@ namespace TileStories.Services
         public string option;
     }
 
-    // One style of the catalogue (Glass, Balloons): its values laid under ts-style-<key>, its own picks, face, palette and material
     [Serializable]
     public sealed class ThemeStyle
     {
@@ -334,7 +280,6 @@ namespace TileStories.Services
         public List<ThemeEffectRole> effects = new();
     }
 
-    // One effect role of a style and the library preset it plays (EffectRoles, EffectLibrary)
     [Serializable]
     public struct ThemeEffectRole
     {
@@ -342,7 +287,6 @@ namespace TileStories.Services
         public string preset;
     }
 
-    // One Theme a visitor picks (Premium) and the style it wears (glass)
     [Serializable]
     public struct ThemeOfStyle
     {
@@ -350,7 +294,6 @@ namespace TileStories.Services
         public string style;
     }
 
-    // One named surface and its options (App > 1.2.10 Materials)
     [Serializable]
     public sealed class ThemeMaterial
     {
@@ -363,7 +306,6 @@ namespace TileStories.Services
         public List<ThemeMaterialOption> options = new();
     }
 
-    // One option of a material: its closed values (none for a number) and its value
     [Serializable]
     public sealed class ThemeMaterialOption
     {

@@ -228,7 +228,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 6; i++) yield return null;
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
-            try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + ".png"), tex.EncodeToPNG()); }
+            try { string png = TestEvidence.PathFor(Folder, id + ".png"); File.WriteAllBytes(png, tex.EncodeToPNG()); SurfaceCensus.Evidence(png); }
             finally { Object.Destroy(tex); }
         }
 

@@ -1,12 +1,8 @@
-/* The Full balloon (FullBalloonView, App tab 1.2.4, AT-23/26/33): its line in the balloon's skin (OT-19/58: the balloon's face, a fine
-   edge in the outline ink; light a cream line edged navy, dark a blue line edged cream, as the OT5 prints), the pear on a button's
-   disc (an icon button in the balloon: 44 x 54, its icon 24) or round a body (the main balloon: the balloon material, volume), the tape's
-   words (caption size, bold). The pear is drawn by the hand generator in every look. */
+/* The Full balloon (FullBalloonView, App tab 1.2.4, AT-23/26/33): its line in the balloon's skin (OT-19/58: the balloon's face, a fine edge in the outline ink; light a cream line edged navy, dark a blue line edged cream, as the OT5 prints), the pear on a button's disc (an icon button in the balloon: 4 */
 .ts-full-balloon {
     --ts-full-balloon-line: var(--ts-mat-balloon);
     --ts-full-balloon-halo: var(--ts-outline);
 }
-/* the view and its line cover the box they are put in (the balloon placed inside by its centre) */
 .ts-full-balloon, .ts-full-balloon__line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-full-balloon__body > .ts-frame {
     display: flex;
@@ -15,14 +11,11 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-/* the main balloon (OT-108 A): volume (warm gradient, shine top left, rim shade) and the Balloon material's lip under it (OT-110: the wall's gold) */
 .ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; --hand-lip: "--ts-space-1"; --hand-lip-col: var(--ts-mat-balloon-lip); }
-/* (an icon button's disc wearing the pear: its face "balloon", Buttons.uss) */
 .ts-full-balloon__words {
     padding: 0;
     margin: 0;
 }
-/* the tape's words in the role's ink, else the ink (U-CL K10, KIT-20: was FullBalloonView's C# colour) */
 .ts-full-balloon__words.ts-full-balloon__words--ink { color: var(--ts-ink); }
 .ts-full-balloon__words.ts-full-balloon__words--role-story { color: var(--ts-role-story-ink); }
 .ts-full-balloon__words.ts-full-balloon__words--role-guide { color: var(--ts-role-guide-ink); }

@@ -1,11 +1,10 @@
+// The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Services
 {
-    // The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start;
-// Line (AT-214): the open hand line (a top bar's foot, C4's dividers), thin into both ends, the ink as the client gives it.
     public sealed class HandPen
     {
         public double CornerThin, Seam, InkShare = 1, Swell = 1;

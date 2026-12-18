@@ -1,9 +1,6 @@
+// What the Mini shows, whichever face draws it (App > 1.3.4 Mini, Detail Card > 4.1 Mini player; the Lab's mini-player.js).
 namespace TileStories.Services
 {
-    // What the Mini shows, whichever face draws it (App > 1.3.4 Mini, Detail Card > 4.1 Mini player; the Lab's mini-player.js). Pure.
-    // One Mini with two faces: the guide's while the guide speaks, else the card's. Row 2 (the caption) shows only while the guide speaks and
-    // the visitor's captions are on; the pause shows whenever the guide speaks; X asks "Stop the visit?" only while the guide speaks and
-    // the guide's Stop is Ask first.
     public enum MiniFace { None, Card, Guide }
 
     public static class MiniRule
@@ -23,7 +20,6 @@ namespace TileStories.Services
 
         public static bool StopButtonShown(string controls, bool guideSpeaks) => guideSpeaks && controls == ControlsPauseStop;
 
-        // The Mini takes the action bar's place (the default, and always when the card stands on the wall), unless the option puts it above
         public static bool ReplacesBar(string place, bool cardOnWall) => cardOnWall || place != "above";
     }
 }

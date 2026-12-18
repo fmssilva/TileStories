@@ -14,7 +14,7 @@ namespace TileStories.Tests
 {
     // U-MD2b's pieces on the Component Gallery's Media controls page, real taps on the real panel (Premium light).
     // The Field button takes one tap anywhere on it; the compact Segmented stands 40 pt on one row; the Sub-row's keys keep 2 pt between
-    // them and its dots are 22 pt; a tap in the pill's panel ends the pill; the animated icon rests on its still frame.
+    // them and its dots are 22 pt; the animated icon rests on its still frame.
     [Category("Services")]
     public class MediaControlsGalleryTests
     {
@@ -171,38 +171,6 @@ namespace TileStories.Tests
             Assert.AreEqual(("well", DisplayStyle.Flex), (volume.Kind, volume.resolvedStyle.display), "the When block: the raised well's own shadow (AT-108)");
             Assert.Greater(volume.LayerCount, 0, "its raised shadow drawn");
             yield return null;
-        }
-
-        [UnityTest]
-        public IEnumerator TheCountdownPill_ATapInItsPanel_EndsIt_KeepOpenToo()
-        {
-            var panel = Find<VisualElement>("md22-subrow");
-            var host = panel.parent;
-            var pill = new TsCountdownPill(8f);
-            host.Add(pill);
-            pill.Clock = () => 0;
-            TsCountdownPill.EndReason? why = null;
-            pill.Ended += r => why = r;
-            pill.Start(host);
-            yield return null;
-            yield return null;
-            Assert.AreEqual("Closes in 8", pill.Words.text, "precondition: counting");
-            var scroll = _root.Q<ScrollView>();
-            yield return CardTestInput.TapInView(scroll, pill.KeepOpen);
-            Assert.AreEqual(TsCountdownPill.EndReason.KeepOpen, why, "Keep open, not a panel tap");
-            Assert.IsNull(pill.parent, "gone");
-
-            var second = new TsCountdownPill(8f);
-            host.Add(second);
-            second.Clock = () => 0;
-            TsCountdownPill.EndReason? why2 = null;
-            second.Ended += r => why2 = r;
-            second.Start(host);
-            yield return null;
-            var sub = (SubRowView)panel;
-            yield return CardTestInput.TapInView(scroll, sub.PeriodKeys[0]);
-            Assert.AreEqual(TsCountdownPill.EndReason.PanelTap, why2, "any tap in its panel");
-            Assert.IsNull(second.parent);
         }
 
         [UnityTest]

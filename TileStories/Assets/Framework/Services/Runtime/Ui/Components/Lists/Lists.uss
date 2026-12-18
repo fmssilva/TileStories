@@ -1,7 +1,4 @@
-/* Lists: the list row, its icon, words, trailing part and divider.
-   Lists (the Lab's components/lists.css): TsListRow -- 56 pt (72 with a line), a leading icon, the words, the host's trailing part,
-   an inset divider under it. */
-
+/* Lists: the list row, its icon, words, trailing part and divider. */
 .ts-row {
     flex-direction: row;
     align-items: center;
@@ -22,102 +19,17 @@
 .ts-row__line { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-row__end { margin-left: var(--ts-space-3); flex-shrink: 0; }
 .ts-row__end.ts-icon, .ts-row__end > .ts-icon { color: var(--ts-ink-3); }
-/* MD-342, 393: a disc at the row's end sits 8 pt inside the content edge, whatever its size: one column down the list */
 .ts-row__end--disc { align-items: flex-end; margin-right: var(--ts-space-2); }
-/* expanded (MD-154): the About words under the line; the progress line of a playing row under the words */
 .ts-row__about { color: var(--ts-ink); padding: 0; margin: var(--ts-space-2) 0 0 0; white-space: normal; }
 .ts-row__progress { margin-top: var(--ts-space-2); }
-/* bare (U-CL A5): one line in a host's row -- no height, room, divider or press of its own; the end part at the line's end */
 .ts-row.ts-row--bare { flex-grow: 1; min-height: 0; padding: 0; border-bottom-width: 0; }
 .ts-row--bare > .ts-row__end--disc { margin-right: 0; }
 
-/* ----- Tile: a thumb, a name and a line on its card surface (TsSurface), the whole tile one button ----- */
-.ts-tile {
-    flex-direction: row;
-    align-items: center;
-    margin: 0;
-    padding: var(--ts-space-2);
-    transition-property: scale, translate;
-    transition-duration: var(--ts-duration-fast);
-}
-.ts-tile__pic {
-    width: var(--ts-thumb-size);
-    height: var(--ts-thumb-size);
-    margin-right: var(--ts-space-3);
-}
-.ts-tile__text { flex-grow: 1; flex-shrink: 1; }
-.ts-tile__name { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; -unity-text-align: upper-left; }
-.ts-tile__line { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; -unity-text-align: upper-left; }
-.ts-tile__line--none { display: none; }
-.ts-tile:active, .ts-tile.ts--pressed { scale: var(--ts-press-scale-tile) var(--ts-press-scale-tile); }
-.ts-motion-reduced .ts-tile:active, .ts-motion-reduced .ts-tile.ts--pressed { scale: 1 1; }
-.ts-style-balloons .ts-tile:active > .ts-frame, .ts-style-balloons .ts-tile.ts--pressed > .ts-frame { --hand-lip: "0"; }
-.ts-style-balloons .ts-tile:active, .ts-style-balloons .ts-tile.ts--pressed { scale: 1 1; translate: 0 var(--ts-lip-m); }
-.ts-style-balloons .ts-tile__pic { margin: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-2); }
-
-/* ----- Stamp: a square tile of the wall; collected the accent frame and the seal, not yet the slot and its symbol ----- */
-.ts-stamp {
-    --stamp-tilt: 0;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-width: var(--ts-outline-width);
-    border-color: var(--ts-hair);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface-2);
-    -unity-background-scale-mode: scale-and-crop;
-}
-.ts-stamp--m { width: 100%; }
-.ts-stamp__glyph { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink-3); }
-.ts-stamp--l > .ts-stamp__glyph { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); }
-.ts-stamp__glyph--hidden { display: none; }
-.ts-stamp--got { border-color: var(--ts-accent); }
-.ts-stamp--got > .ts-stamp__glyph { color: var(--ts-accent); }
-.ts-stamp__seal {
-    display: none;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    translate: 25% 25%;
-    padding: var(--ts-space-1);
-    border-width: var(--ts-outline-width);
-    border-color: var(--ts-sheet-open);
-    border-top-left-radius: var(--ts-radius-round);
-    border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round);
-    border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-accent);
-}
-.ts-stamp__seal > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-on-accent); }
-.ts-stamp--s > .ts-stamp__seal { padding: var(--ts-chosen-border); }
-.ts-stamp--got > .ts-stamp__seal { display: flex; }
-.ts-stamp--seal-frame > .ts-stamp__seal { display: none; }
-.ts-style-balloons .ts-stamp { border-color: var(--ts-clear); }
-.ts-style-balloons .ts-stamp > .ts-frame {
-    display: flex;
-    --hand: "box";
-    --hand-r: "--ts-radius-m";
-    --hand-face: var(--ts-clear);
-    --hand-ink: var(--ts-hair);
-    --hand-lip: "0";
-    --hand-breaks: 2;
-}
-.ts-style-balloons .ts-stamp--got > .ts-frame { --hand-ink: var(--ts-accent); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; }
-.ts-style-balloons .ts-stamp__seal { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; }
-.ts-style-balloons .ts-stamp--got { --stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
-.ts-style-glass .ts-stamp--got { border-width: var(--ts-chosen-border); }
-
-/* ----- List states: pressed (the shade), focus (the ring), chosen (the family's wash and its edge); the list's dividers; Playful a hand box ----- */
 .ts-row:active, .ts-row.ts--pressed { background-color: var(--ts-press-shade); }
 .ts-row--bare:active, .ts-row--bare.ts--pressed { background-color: var(--ts-clear); }
 .ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-chosen-border); border-left-color: var(--ts-accent); }
 .ts-list { flex-direction: column; }
 .ts-list > .ts-row--last { border-bottom-width: 0; }
-.ts-list--dividers-none > .ts-row { border-bottom-width: 0; }
 .ts-style-balloons .ts-list { border-width: var(--ts-outline-width); border-color: var(--ts-clear); padding: 0 var(--ts-space-3); }
 .ts-style-balloons .ts-list > .ts-frame {
     display: flex;
@@ -141,22 +53,15 @@
 }
 .ts-style-balloons .ts-row.ts--key-focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 
-/* Chosen on the plain face (ChosenPlain): the accent edge only, on the row's own face, in every look (MD-540; U-CL K6: from Path.uss) */
 .ts-row--chosen-plain.ts-row--chosen { background-color: var(--ts-surface); }
 
-/* ----- Divider (TsDivider, U-CL K6): the kit's one line; its form = its ink and weight, across (a height) or down (a width); its
-   length and place are the host's ----- */
-.ts-divider--hair { background-color: var(--ts-hair); }
 .ts-divider--track { background-color: var(--ts-progress-track); }
 .ts-divider--rail { background-color: var(--ts-line); }
-.ts-divider--across.ts-divider--hair { height: var(--ts-line-width); }
 .ts-divider--across.ts-divider--track { height: var(--ts-segment-height); }
 .ts-divider--across.ts-divider--rail { height: var(--ts-timeline-rail); }
-.ts-divider--down.ts-divider--hair { width: var(--ts-line-width); }
 .ts-divider--down.ts-divider--track { width: var(--ts-segment-height); }
 .ts-divider--down.ts-divider--rail { width: var(--ts-timeline-rail); }
 
-/* ----- Open Row (TsOpenRow, AT-48, U-CL K6 from the card): the words (TsText label) in the accent, then the Secondary chevron; one touch target ----- */
 .ts-open-row {
     --ts-open-row-shine: var(--ts-accent-shine);
     flex-direction: row;

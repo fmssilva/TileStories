@@ -1,12 +1,10 @@
+// The ComponentGallery's Timeline page: TsTimeline's looks with demo data.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Timeline page: TsTimeline's looks with demo data. The periods (AT-209: one TsMediaGrid of squares per period
-    // under its TsPeriodHead, 1755 lit as the CTA) in a scroll stage, md-11's lanes, the lanes with none open, the Stories events both ways.
-    // Dev only: the clients are MediaTimelineView and the card's TimelineBlockView.
     public static class ComponentGalleryTimeline
     {
         private const string Dot = ComponentGalleryMediaControls.Dot;

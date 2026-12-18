@@ -798,24 +798,6 @@
   "token": "--ts-navbar-edge-step"
  },
  {
-  "type": "TileStories.Services.TsPointer",
-  "member": "OddTilt",
-  "value": "-0.7",
-  "token": "--ts-pointer-odd-tilt"
- },
- {
-  "type": "TileStories.Services.TsPointer",
-  "member": "EvenTilt",
-  "value": "0.6",
-  "token": "--ts-pointer-even-tilt"
- },
- {
-  "type": "TileStories.Services.TsMediaFrame",
-  "member": "ArchRise",
-  "value": "0.5",
-  "token": "--ts-media-arch-rise-frame"
- },
- {
   "type": "TileStories.Services.TsIllustration",
   "member": "LoopS",
   "value": "6",
@@ -838,18 +820,6 @@
   "member": "Dot",
   "value": "0.09",
   "token": "--ts-illustration-dot-share"
- },
- {
-  "type": "TileStories.Services.TsStamp",
-  "member": "SmallThumbs",
-  "value": "1",
-  "token": "--ts-stamp-small-thumbs"
- },
- {
-  "type": "TileStories.Services.TsStamp",
-  "member": "LargeThumbs",
-  "value": "2",
-  "token": "--ts-stamp-large-thumbs"
  },
  {
   "type": "TileStories.Services.PathLineView",

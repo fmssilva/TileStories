@@ -5,12 +5,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The media tile (MD-141, 156, 353; AT-170): a picture cropped round its focus (none = the middle), the moving frames over it (Live),
-    // a kind chip (the Badge's tag: the light plate, or the dark glass as a mark) at its foot -- at its top in the Gallery form (md-01) --
-    // and a tag at its top ("Playing", the dark glass); the whole tile one tap. Shape: square, big, wide (the audio row: its cover, kind
-    // line, title and the accent Play) or tall; the Gallery form's parts (built on the first Form call): the video's Play disc in the
-    // middle, the big tile's Full disc at its corner, the gold dot (TsStatusDot wall). Stage: a 3D or 360 stands on the beige stage
-    // (MD-679). Size m (the large radius) or s (the medium radius: the card's tiles, md-25). Data-agnostic: Media's MediaTileView binds it.
     [UxmlElement]
     public partial class TsMediaTile : VisualElement
     {
@@ -19,7 +13,6 @@ namespace TileStories.Services
         public static readonly string[] Sizes = { "m", "s" };
 
         public VisualElement Picture { get; }
-        // The moving frames over the picture (a loop's video, a 3D or 360 rendered), hidden while none
         public VisualElement Live { get; }
         public TsBadge Chip { get; }
         public TsBadge Tag { get; }
@@ -31,7 +24,6 @@ namespace TileStories.Services
         public TsStatusDot WallDot { get; private set; }
 
         public event Action Tapped;
-        // The big tile's Full disc was tapped (the item's Full view)
         public event Action FullTapped;
 
         private string _shape = "square", _size = "m";
@@ -63,14 +55,11 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Stage { get => ClassListContains(Block + "--stage"); set => EnableInClassList(Block + "--stage", value); }
 
-        // The mark (4+ columns, the dock: the chip's glyph and a time on the dark glass at the foot, md-02)
         [UxmlAttribute] public bool Mark { get => ClassListContains(Block + "--mark"); set { EnableInClassList(Block + "--mark", value); Chip.Glass = value; } }
 
-        // The picture, cropped round its focus (0..1 each; null = the middle)
         public void SetPicture(Texture2D picture, Vector2? focus = null)
         {
             Picture.style.backgroundImage = picture != null ? new StyleBackground(picture) : new StyleBackground(StyleKeyword.None);
-            // - no picture: the wide row drops its cover slot (U-CL A5 defect 4: no empty hole before the words)
             EnableInClassList(Block + "--no-picture", picture == null);
             var f = focus ?? new Vector2(0.5f, 0.5f);
             Picture.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, Length.Percent(Mathf.Clamp01(f.x) * 100f));
@@ -91,7 +80,6 @@ namespace TileStories.Services
             Tag.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        // Draw `frames` over the picture (null: the picture again)
         public void ShowLive(Texture frames)
         {
             Live.style.backgroundImage = frames is RenderTexture rt ? new StyleBackground(Background.FromRenderTexture(rt))
@@ -100,7 +88,6 @@ namespace TileStories.Services
             Live.MarkDirtyRepaint();
         }
 
-        // The Gallery form (md-01): the chip at the top, the Play and Full discs, the wide row's words, the gold dot
         public void Gallery(bool play, bool full, bool wallDot, string wideLine = "", string wideTitle = "")
         {
             Parts();
@@ -146,8 +133,6 @@ namespace TileStories.Services
             Play.RegisterCallback<GeometryChangedEvent>(_ => PlacePlay());
         }
 
-        // The video's Play disc in the middle, but never on the chip at the top (U-CL A5 defect 3: nothing covers words): on a short tile
-        // it sits under the chip, as far below it as the chip is from the tile's top, and never past the foot by less than that
         private void PlacePlay()
         {
             if (Play == null || Play.resolvedStyle.display != DisplayStyle.Flex || float.IsNaN(layout.height) || Play.layout.height <= 0f) return;

@@ -1,10 +1,9 @@
+// The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the
 using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the
-    // eyebrow (what it tells), the title (the state now) and the close disc. Messages.uss draws it from --ts-statusrow-*.
     public class TsStatusRow : VisualElement
     {
         public const string Block = "ts-statusrow";

@@ -1,9 +1,5 @@
-/* The ComponentGallery's layout: four look columns or one look full screen.
-   The ComponentGallery's layout (dev only): four look columns side by side, or one look full screen; the entry screens' frames. Every
-   value a token; the kit's own looks are the family sheets'. */
-
+/* The ComponentGallery's layout: four look columns or one look full screen. */
 .cg-root { flex-grow: 1; }
-/* the demo stages' heights (U-CL K10, KIT-31): named for what they are, aliased to the layout sizes they borrowed, values unchanged */
 .cg-col { --ts-demo-stage-s: var(--ts-pill-min-width); --ts-demo-stage-m: var(--ts-media-height); --ts-demo-stage-l: var(--ts-drawer-max-width); }
 .cg-row { flex-direction: row; flex-grow: 1; }
 .cg-col { flex-grow: 1; flex-basis: 0; background-color: var(--ts-bg); overflow: hidden; }
@@ -15,7 +11,6 @@
 .cg-line { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
 .cg-line > * { margin-right: var(--ts-space-3); margin-bottom: var(--ts-space-2); }
 .cg-line--fill > * { flex-grow: 1; flex-basis: 0; }
-/* the r13 board's rows: four state cells on one line, as the mockup's columns (U-AT3a4) */
 .cg-line--board { flex-wrap: nowrap; }
 .cg-line--board > * { flex-grow: 1; flex-basis: 0; margin-right: 0; }
 .cg-cell { align-items: center; }
@@ -59,7 +54,6 @@
 .cg-wide { align-self: stretch; }
 .cg-offer { margin: var(--ts-space-3); }
 
-/* The Effects page: a row per role, five stages per row; the pieces each family plays on */
 .cg-fx-row { margin-bottom: var(--ts-space-3); }
 .cg-fx-row > .ts-type--caption { margin-bottom: var(--ts-space-1); }
 .cg-fx-strip { flex-direction: row; }
@@ -76,29 +70,24 @@
 .cg-col-gap > * { margin-bottom: var(--ts-space-2); }
 .cg-material { padding: var(--ts-space-2) var(--ts-space-4); }
 .cg-col-gap > .cg-shot { align-self: stretch; }
-/* The Recorder page: the guide's lit panel over the picture, tall enough for the recorder's veil */
 .cg-shot--rec { height: var(--ts-demo-stage-l); padding: var(--ts-space-6) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); justify-content: flex-end; }
 .cg-shot--rec-auto { height: auto; min-height: var(--ts-demo-stage-l); }
 .cg-rec-panel { flex-grow: 1; padding: var(--ts-space-3); }
 .cg-rec-panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
 .cg-rec-half { flex-grow: 1; flex-wrap: nowrap; align-items: stretch; }
 
-/* Read: the read-along (TsReadAlong) on a block of the card's sheet over the picture, and on the caption's dark glass */
 .cg-read-shot { height: auto; padding: var(--ts-space-6) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .cg-read-block { background-color: var(--ts-glass-sheet); padding: var(--ts-space-4); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-read-block > .ts-type--title { margin-top: var(--ts-space-1); margin-bottom: var(--ts-space-2); }
 .cg-read-cap { background-color: var(--ts-chrome-glass-hero); padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-read-cap .cg-read-cap__text { color: var(--ts-on-scrim); }
 
-/* Page bars and marks (U-MD6b-1): the Panel bar at the picture's foot, the Item bar on its own, the Point markers placed on the picture */
 .cg-shot--foot { justify-content: flex-end; padding: 0; }
 .cg-itembar { padding: var(--ts-space-2) 0; }
 .cg-marker { position: absolute; translate: -50% -50%; }
 .cg-marker--a { left: 20%; top: 30%; }
 .cg-marker--b { left: 50%; top: 55%; }
 .cg-marker--c { left: 80%; top: 35%; }
-/* U-MD2b: the md-10 head row (a bare row; on the kit's glass panel when shown alone, U-CL A5 KIT-30), the md-22 panel (the kit's glass
-   panel), the celebration stages */
 .cg-md-head { flex-direction: row; align-items: center; justify-content: space-between; }
 .cg-md-head > .ts-seg { margin-right: var(--ts-space-3); }
 .cg-md-plate { margin-bottom: var(--ts-space-2); }
@@ -106,68 +95,18 @@
 .cg-cell > .cg-fx-stage { flex-grow: 0; flex-basis: auto; width: var(--ts-demo-stage-s); height: var(--ts-demo-stage-s); }
 .cg-narrow { width: 50%; }
 
-/* Sheet page (U-MD3b): the stages the docks stand in, the grid's two pictures, the page's controls; the md-10 head row with no plate */
 .cg-sheet-stage { overflow: hidden; margin-bottom: var(--ts-space-3); }
 .cg-sheet-line { flex-shrink: 0; flex-direction: row; align-items: flex-start; }
 .cg-sheet-shot { flex-grow: 1; flex-basis: 0; height: var(--ts-demo-stage-m); overflow: hidden; margin-right: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-sheet-controls { flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; }
 .ts-sheet__row-layer > .cg-md-head, .ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; }
-/* the stages span the phone's whole width, as a dock does; only the titles keep the page's sides */
 .cg-sheet-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4) 0; }
 .cg-sheet-page .cg-section > .ts-type { margin-left: var(--ts-space-4); margin-right: var(--ts-space-4); }
-/* the Timeline page (TsTimeline): md-11's lanes in a scroll stage, three demo tiles in the now lane */
 .cg-tl-stage { height: var(--ts-demo-stage-l); overflow: hidden; }
 .cg-tl-scroll { flex-grow: 1; }
 .cg-tl-tiles { flex-direction: row; }
 .cg-tl-tile { flex-grow: 1; flex-basis: 0; height: var(--ts-thumb-size); margin: 0 var(--ts-space-1); background-color: var(--ts-surface-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-demo { flex-grow: 1; overflow: hidden; }
-/* the demo page (U-CL K10, D-27): a TsScreen (over) on the stage; its body holds the content column, the panels stack in it */
-.cg-demo__content { flex-grow: 1; flex-direction: column; padding-top: var(--ts-space-2); }
-.cg-demo__content > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__content > .cg-demo__grow { flex-grow: 1; flex-shrink: 1; margin-bottom: 0; }
-.cg-demo__row { flex-direction: row; align-items: center; justify-content: space-between; flex-grow: 1; flex-shrink: 1; min-width: 0; }
-.cg-demo__row > .ts-seg { margin-right: var(--ts-space-3); }
-.cg-demo__line { flex-grow: 0; margin: var(--ts-space-2) var(--ts-space-4); }
-.cg-demo__periods { margin: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4); }
-/* U-CL C3 phase 1 (ComponentGalleryC3Study): the world page's search row, top discs and zoom column as the main AR screen lays them; the options' glow, sheen and ring */
-.cg-demo__world-row { flex-direction: row; align-items: center; margin: var(--ts-space-3) var(--ts-space-3) 0 var(--ts-space-3); }
-.cg-demo__world-row > .search-bar { flex-grow: 1; flex-shrink: 1; width: auto; min-width: 0; }
-.cg-demo__world-trail { flex-direction: row; align-items: center; flex-shrink: 0; }
-.cg-demo__world-trail > * { margin-left: var(--ts-space-2); }
-.cg-demo__world-zoom { position: absolute; top: 44%; right: var(--ts-space-4); flex-direction: column; align-items: center; }
-.cg-demo__world-zoom > * { margin-bottom: var(--ts-space-2); }
-.cg-c3-glow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c3glow"; }
-.cg-c3-sheen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --vol: "c3sheen"; }
-.ts-style-balloons .cg-c3--sticker .cg-c3-world .ts-rough-frame { --hand-ring: var(--ts-c3-ring); }
-.cg-demo__grow { flex-grow: 1; }
-.cg-demo__panel { padding: var(--ts-space-3); }
-.cg-demo__panel > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__sub { padding: var(--ts-space-2) var(--ts-space-3); }
-.cg-demo__line { flex-direction: row; align-items: center; }
-.cg-demo__line > * { margin-right: var(--ts-space-2); }
-/* U-CL C6: an item plate as md-12 (the piece to the plate's edges, the kit's Command rows under it); the Commands page's plates a strip */
-.cg-demo__plate { padding: 0; overflow: hidden; margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__strip { height: var(--ts-demo-stage-s); }
-.ts-screen__foot.cg-demo__foot-wide { padding-left: var(--ts-media-side); padding-right: var(--ts-media-side); }
-.cg-demo__picture { height: var(--ts-demo-stage-m); }
-.cg-demo__point { position: absolute; left: 18%; top: 30%; }
-.cg-demo__point--two { left: 74%; top: 18%; }
-.cg-demo__corner { position: absolute; right: var(--ts-space-2); top: var(--ts-space-2); }
-/* the item text panel's head: the corner chevron's room at its right (md-12: the title wraps before the chevron) */
-.cg-demo__panel > .cg-demo__head { margin-bottom: 0; padding-right: var(--ts-icon-button-m); }
-.cg-demo__head > * { margin-bottom: var(--ts-space-2); }
-.cg-demo__guide { padding: var(--ts-space-3); }
-.cg-demo__guide > * { margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__filters { padding: var(--ts-space-2); margin-bottom: var(--ts-space-2); flex-shrink: 0; }
-.cg-demo__filters > * { flex-shrink: 0; }
-.ts-sheet__body > .cg-demo__picture { flex-shrink: 0; }
-.cg-demo__hint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.cg-demo__hero { padding: var(--ts-space-3); }
-.cg-demo__foot { position: absolute; left: var(--ts-space-3); right: var(--ts-space-3); bottom: var(--ts-space-3); }
 .cg-demo__nav { margin-bottom: 0; }
-/* U-CL C8: the Sub-row raised over the card's bar, its foot tucked behind the bar (r11, DC-26 Up) */
-.cg-demo__subrow { margin: 0 var(--ts-space-4) var(--ts-space-2) var(--ts-space-4); }
-/* the Marks page (U-CL K5): room over the time bar for its touched name */
 .cg-marks-bar { padding-top: var(--ts-space-6); }
-/* the Marks page's round dots over a picture (U-CL K5): at the picture's foot */
 .cg-marks-over { position: absolute; bottom: var(--ts-space-3); align-self: center; }

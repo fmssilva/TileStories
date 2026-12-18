@@ -80,7 +80,7 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(0.5f);
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
-            try { File.WriteAllBytes(TestEvidence.PathFor("St1", name + look + ".png"), tex.EncodeToPNG()); }
+            try { string png = TestEvidence.PathFor("St1", name + look + ".png"); File.WriteAllBytes(png, tex.EncodeToPNG()); SurfaceCensus.Evidence(png); }
             finally { Object.Destroy(tex); }
         }
 

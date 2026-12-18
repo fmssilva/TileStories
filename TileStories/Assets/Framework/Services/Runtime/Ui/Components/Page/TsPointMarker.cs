@@ -1,14 +1,10 @@
+// The Point marker: a numbered disc, a link badge, a ring when chosen.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Point marker: a numbered disc, a link badge, a ring when chosen.
-    // The App tab's Point marker (1.2.4, MD-405; the hotspot block's pin promoted): the numbered disc in the section's colour with a white
-    // ring, in a 44 pt target; a point that opens another place wears the link badge (the pin's arrow); the chosen point an accent ring.
-    // The same on a photo, a video (at its moment), a 360, a 3D model and the wall. A 360 point to another view of its group takes the
-    // path form: a glass pill with the view's name and an arrow, no disc (Path).
     [UxmlElement]
     public partial class TsPointMarker : Button
     {
@@ -50,7 +46,6 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
         public Color Colour => _disc.resolvedStyle.backgroundColor;
 
-        // The path form's words (the view it goes to; "" = the numbered disc)
         [UxmlAttribute]
         public string Path
         {

@@ -1,11 +1,8 @@
+// A button pair or stack: equal widths side by side, stacked when words overflow.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // A button pair or stack: equal widths side by side, stacked when words overflow.
-    // The App tab's button stack (U-CL K4, was the consent's Yes and No): its buttons share the row in equal widths, in the order they
-    // were added, --ts-space-2 apart; when any button's words and padding are wider than its share they stand one above the other (the
-    // Lab's flex-wrap), full width, the same gap between. It fits itself at each layout; a client calls Fit after changing the words.
     [UxmlElement]
     public partial class TsButtonStack : VisualElement
     {
@@ -19,10 +16,8 @@ namespace TileStories.Services
             RegisterCallback<GeometryChangedEvent>(_ => Fit());
         }
 
-        // One above the other now
         public bool Stacked => ClassListContains(StackedClass);
 
-        // Side by side while every button's words fit its share of the row; else stacked
         public void Fit()
         {
             for (int i = 0; i < childCount; i++) this[i].EnableInClassList(FirstClass, i == 0);
@@ -35,7 +30,6 @@ namespace TileStories.Services
             if (stack != Stacked) EnableInClassList(StackedClass, stack);
         }
 
-        // The button's words plus its side padding and border are wider than `room`
         private static bool Wider(TsButton b, float room)
         {
             var words = b.Q<Label>();

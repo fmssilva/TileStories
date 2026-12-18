@@ -1,3 +1,4 @@
+// The ComponentGallery's Marks page: progress, dots, status dots and word pills, every shape, kind and form.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,21 +6,16 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The ComponentGallery's Marks page: progress, dots, status dots and word pills, every shape, kind and form.
-    // The App tab's marks (U-CL K5): TsProgress (bar, thin, segments, ring), TsDots, TsStatusDot (on an icon button), TsBadge's forms and
-    // the kit parts that wear its pill geometry (recon, countdown, pointer), the time bar's touched name, the demo hand's path label.
-    // Dev only.
     public static class ComponentGalleryMarks
     {
         public static VisualElement Build(Texture2D backdrop)
         {
             var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             page.AddToClassList("cg-page");
-            page.Add(Section("Progress: bar, thin, segments, ring",
+            page.Add(Section("Progress: bar, thin, segments",
                 Cell("Bar", new TsProgress("bar", 0.62f) { name = "marks-bar" }),
                 Cell("Thin", new TsProgress("bar", 0.4f) { Thin = true, name = "marks-thin" }),
-                Cell("Segments", new TsProgress(2, 4, "2 of 4") { name = "marks-segments" }),
-                Line(Cell("Ring", new TsProgress("ring", 0.6f, "tour") { CountWords = "3 of 5", name = "marks-ring" }))));
+                Cell("Segments", new TsProgress(2, 4) { name = "marks-segments" })));
             page.Add(Section("Dots",
                 Cell("Steps", new TsDots(5, 2) { CountText = "3 of 5", name = "marks-dots" })));
             var statuses = Line();
@@ -33,18 +29,14 @@ namespace TileStories.DevTools
             var notice = new TsNotice("Getting the wall ready", "system", "info") { name = "marks-notice" };
             page.Add(Section("Status dots: on an icon button, a chip's family, a notice", statuses, Line(Cell("Family", family)), Cell("Notice", notice)));
             page.Add(Section("Word pills: the badge's forms",
-                Line(Cell("Accent", new TsBadge("Verified")), Cell("Soft", new TsBadge("Draft", "soft")), Cell("Correct", new TsBadge("Right", "correct")), Cell("Count", new TsBadge("3", "dot"))),
                 Line(Cell("Tag", new TsBadge("Then", "tag")), Cell("Glass tag", new TsBadge("3D", "tag") { Glass = true }), Cell("Soon", new TsBadge("Coming soon", "soon"))),
                 Cell("Caption", new TsBadge("Caption: the words being said, wrapping on the ink plate.", "caption"))));
-            page.Add(Section("Pills in the kit's parts: recon, countdown, pointer, the time bar's touched name, the demo hand's label",
-                Recon(backdrop), Line(Cell("Countdown", Countdown())), Line(Cell("Pointer", new TsPointer("Next stop", "40 m") { Kind = 0, name = "marks-pointer" })),
+            page.Add(Section("Pills in the kit's parts: the time bar's touched name, the demo hand's label",
                 Cell("Time bar, a segment touched", TimeBar()), DemoLabel(backdrop), new TsText("Demo hand: the skipped middle", "caption")));
             page.Add(Options(backdrop));
             return page;
         }
 
-        // The options U-CL K5 added: the bar's clocks, the listening line, round dots (a pill, up to the current one, over a picture),
-        // the status dot's kinds (wall m / s / xs, family, notice), the badge's wall and strong forms, a tight badge
         private static VisualElement Options(Texture2D backdrop)
         {
             var clocks = new TsProgress("bar", 0.35f) { name = "marks-clocks" };
@@ -53,8 +45,7 @@ namespace TileStories.DevTools
             var over = new TsDots(4, 1, "round") { name = "marks-dots-scrim", OnScrim = true };
             over.AddToClassList("cg-marks-over");
             scrim.Add(over);
-            var walls = Line(Cell("Wall", new TsStatusDot("wall") { name = "marks-wall-m" }), Cell("Wall s", new TsStatusDot("wall") { Size = "s", name = "marks-wall-s" }),
-                Cell("Wall xs", new TsStatusDot("wall") { Size = "xs", name = "marks-wall-xs" }));
+            var walls = Line(Cell("Wall", new TsStatusDot("wall") { name = "marks-wall-m" }), Cell("Wall s", new TsStatusDot("wall") { Size = "s", name = "marks-wall-s" }));
             var tones = Line();
             foreach (string f in TsStatusDot.Families) tones.Add(Cell(f, new TsStatusDot("family", f) { name = "marks-family-" + f }));
             var notices = Line();
@@ -65,23 +56,6 @@ namespace TileStories.DevTools
                 scrim, new TsText("Round dots over a picture", "caption"), walls, tones, notices,
                 Line(Cell("Wall", new TsBadge("In place", "wall") { name = "marks-badge-wall" }), Cell("Strong", new TsBadge("now", "strong") { name = "marks-badge-strong" }),
                     Cell("Strong, tight", new TsBadge("now · 1700", "strong") { Tight = true, name = "marks-badge-tight" })));
-        }
-
-        private static VisualElement Recon(Texture2D backdrop)
-        {
-            var shot = Picture(backdrop);
-            shot.Add(new TsRecon("Reconstruction", "AI") { name = "marks-recon" });
-            return shot;
-        }
-
-        private static VisualElement Countdown()
-        {
-            // - frozen at 3 of 8 s: the ring's arc and the words never move between prints
-            var pill = new TsCountdownPill(8f) { name = "marks-countdown" };
-            int reads = 0;
-            pill.Clock = () => reads++ == 0 ? 0 : 3;
-            pill.RegisterCallback<AttachToPanelEvent>(_ => pill.Start());
-            return pill;
         }
 
         private static VisualElement TimeBar()

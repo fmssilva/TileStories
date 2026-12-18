@@ -1,8 +1,8 @@
+// The screen's one marked line over its style's Highlight (Playful: a brush stroke).
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The screen's one marked line over its style's Highlight (Playful: a brush stroke).
     [UxmlElement]
     public partial class TsMark : VisualElement
     {

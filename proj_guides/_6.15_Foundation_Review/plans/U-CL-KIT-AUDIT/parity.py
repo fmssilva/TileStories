@@ -28,9 +28,12 @@ for lk in LOOK:
         else: st='differs'
         rows.append((k,lk,st,u,m))
 import csv
-with open("parity_before.tsv","w",newline="",encoding="utf-8") as f:
+OUTF="parity_after.tsv" if "--after" in sys.argv else "parity_before.tsv"
+if "--after" in sys.argv:
+    import decide; rows=decide.classify(rows)
+with open(OUTF,"w",newline="",encoding="utf-8") as f:
     w=csv.writer(f,delimiter="\t"); w.writerow(["token","look","state","unity","mock"]); w.writerows(rows)
 from collections import Counter
 print(Counter((r[2]) for r in rows))
 for r in rows:
-    if r[2]=='differs': print(r[1],r[0],'| U:',(r[3] or '')[:110],'| M:',(r[4] or '')[:110])
+    if r[2] in('differs','unity-missing'): print(r[2],r[1],r[0],'| U:',(r[3] or '')[:110],'| M:',(r[4] or '')[:110])

@@ -1,3 +1,4 @@
+// The Lab's theme.json read as a ThemeTable, plus the Lab's own resolve (the parity fixture).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,16 +9,11 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // The Lab's theme.json read as a ThemeTable, plus the Lab's own resolve (the parity fixture).
-    // Written by lab_src/tools/export_lab_theme.js into LabExport/ (never by hand): the table (tokens, knobs, the style catalogue with its
-    // palettes, the Themes, the materials' options, the type) is what ThemeTableImport lays into the ThemeAsset; `expected` holds the Lab's
-    // themeResolve of six looks, its applyTokens sheet, the cut set, the light states and each style's glass, read by the parity tests.
     public sealed class LabThemeJson
     {
         public const string Folder = "Assets/Framework/Services/Editor/Theme/LabExport";
         public const string ThemePath = Folder + "/theme.json";
 
-        // One look the Lab resolved: its name, mode, picks (knob -> option, and text) and every token's value in the Lab's order
         public sealed class Look
         {
             public string Name, Mode;
@@ -27,11 +23,9 @@ namespace TileStories.Editor
 
         public ThemeTable Table { get; private set; }
         public readonly List<Look> Looks = new List<Look>();
-        // applyTokens' rules: the selector, then "name:value" per declaration
         public readonly List<KeyValuePair<string, List<string>>> Sheet = new List<KeyValuePair<string, List<string>>>();
         public readonly List<string> CutSet = new List<string>();
         public readonly List<string> States = new List<string>();
-        // style -> mode -> (opacity drawn, css, bright)
         public readonly Dictionary<string, Dictionary<string, (double op, string css, string bright)>> Glass =
             new Dictionary<string, Dictionary<string, (double, string, string)>>();
         public double GlassBright { get; private set; }
@@ -39,7 +33,6 @@ namespace TileStories.Editor
         private static LabThemeJson _cached;
         private static DateTime _cachedAt;
 
-        // The project's theme.json, read once per change of the file
         public static LabThemeJson Load()
         {
             var at = File.GetLastWriteTimeUtc(ThemePath);
@@ -47,7 +40,6 @@ namespace TileStories.Editor
             return _cached;
         }
 
-        // A theme.json text read; a missing part or an unknown kind is refused, naming it
         public static LabThemeJson Parse(string text)
         {
             var root = Obj(JsonTree.Parse(text), "theme.json");
@@ -131,7 +123,6 @@ namespace TileStories.Editor
             ["easings"] = TokenKind.Easings, ["tints"] = TokenKind.Tints, ["shadows"] = TokenKind.Shadows, ["gradients"] = TokenKind.Gradients,
         };
 
-        // One token set ({kind: [tokens]}) into a table set, in the file's kind order
         private static void Set(TokenSet into, JsonNode node)
         {
             if (!(node is JsonObject o)) return;
@@ -157,7 +148,6 @@ namespace TileStories.Editor
 
         private static double Num(JsonObject o, string key) => o.Get(key) is JsonNumber n ? n.Value : 0;
 
-        // A value as text: a string as is, a number as JavaScript writes it, a bool as true / false; null and absent ""
         private static string Text(JsonNode n)
         {
             switch (n)
