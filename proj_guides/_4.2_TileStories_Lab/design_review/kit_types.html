@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Kit · os tipos base finais (U-CL KIT-TYPES)</title>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Kit da tab App · plano final e guia Unity (U-CL KIT-TYPES)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Study page: cells drawn with the V12 final / V11 recipes copied from at1/v12/v12_mock.html and the HEAD tokens of at1/v12/v12_tokens.js -->
 <style>
@@ -282,11 +282,13 @@ ul.b,ol.b{font-size:14px;margin:6px 0}
 .sf{position:absolute;box-sizing:border-box}
 .sf.rel{position:relative}
 .sf.up{background-image:linear-gradient(180deg,rgba(255,255,255,var(--dG)) 0%,rgba(255,255,255,0) 70%)}
-.sf.up.n1{background-color:var(--d1);box-shadow:var(--dr1);-webkit-backdrop-filter:blur(var(--dBl)) saturate(1.1);backdrop-filter:blur(var(--dBl)) saturate(1.1)}
-.sf.up.n2{background-color:var(--d2);box-shadow:var(--dr2)}
-.sf.up.n3{background-color:var(--d3);box-shadow:var(--dr3)}
-.sf.up.leve{background-color:var(--dLv)!important;box-shadow:var(--dr3)}
+.sf.up.n1{background-color:var(--d1);box-shadow:var(--dVol,0 0 0 transparent),var(--dr1);-webkit-backdrop-filter:blur(var(--dBl)) saturate(var(--dSat,1.1));backdrop-filter:blur(var(--dBl)) saturate(var(--dSat,1.1))}
+.sf.up.n2{background-color:var(--d2);box-shadow:var(--dVol,0 0 0 transparent),var(--dr2)}
+.sf.up.n3{background-color:var(--d3);box-shadow:var(--dVol,0 0 0 transparent),var(--dr3)}
+.sf.up.leve{background-color:var(--dLv)!important;box-shadow:var(--dVol,0 0 0 transparent),var(--dr3)}
 .sf.fl{background-color:var(--dFl)}
+.sf.topg{background:linear-gradient(180deg,rgba(var(--dTop),.90) 0%,rgba(var(--dTop),.70) 42%,rgba(var(--dTop),0) 100%);-webkit-backdrop-filter:blur(var(--dBlT,0px));backdrop-filter:blur(var(--dBlT,0px));-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.dm.lpl,.dm.lyl{--dTop:246,242,234}.dm.lpd{--dTop:21,19,15}.dm.lyd{--dTop:10,16,50}
 .sf.fade{background:linear-gradient(180deg,var(--dFade) 0%,var(--dFade) 35%,transparent 100%)}
 .sf.dn{background-color:var(--dk);box-shadow:inset 0 var(--dkY) var(--dkB) -3px var(--dkS),inset 0 1.5px 0 var(--dkE),inset 0 0 0 .75px var(--dkR),inset 0 -2px 0 var(--dkL),0 1.5px 0 var(--dkL2)}
 .sf.tc{background-color:var(--tcol)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
@@ -349,10 +351,21 @@ ul.b,ol.b{font-size:14px;margin:6px 0}
 .dm.lyl{--dW:#1A1F4D}
 .dm.cfB.lpl .live,.dm.cfB.lyl .live,.dm.cfC.lpl .live,.dm.cfC.lyl .live{--fLive:rgba(253,250,243,.82)}.dm.cfB.lpd .live,.dm.cfC.lpd .live{--fLive:rgba(12,11,10,.72)}.dm.cfB.lyd .live,.dm.cfC.lyd .live{--fLive:rgba(10,20,64,.72)}.dm .tw{color:var(--wInk)}.dm.lpl,.dm.lyl{--wInk:#F6F1E8;--wInk2:#D9D1C3}.dm.lpd,.dm.lyd{--wInk:#14110D;--wInk2:#3D362D}
 .figs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.figs figure{margin:0}.figs figcaption{font:600 13px system-ui;margin:3px 0 0;max-width:420px}
+
+/* round 3: chevron in the colour of its line (comment 7) */
+.dm .sf.chg{background-color:transparent!important;background-image:none!important;box-shadow:inset 0 0 0 1.25px var(--goldInk)!important;color:var(--goldInk)}
+.dm .sf.cha{color:var(--acc)}
+.e2 .sf.chg::before,.e2 .sf.chg::after{display:none!important}
+/* round 3: the outline carries its own light (comment 3): olA flat · olB lit top → dark bottom (D) · olC bevel */
+.dm.olA.lpl,.dm.olA.lyl{--cRim:rgba(20,17,13,.24)!important}.dm.olA.lpd{--cRim:rgba(255,255,255,.24)!important}.dm.olA.lyd{--cRim:rgba(214,226,255,.26)!important}
+.dm.olC{--cw:2.5px}.dm.olC.lpl,.dm.olC.lyl{--cRim:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 14%,rgba(255,255,255,0) 50%,rgba(20,17,13,.5) 100%)!important}
+.dm.olC.lpd{--cRim:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.4) 14%,rgba(255,255,255,0) 50%,rgba(0,0,0,.7) 100%)!important}
+.dm.olC.lyd{--cRim:linear-gradient(180deg,rgba(214,226,255,.85) 0%,rgba(214,226,255,.4) 14%,rgba(214,226,255,0) 50%,rgba(0,0,0,.65) 100%)!important}
+.hand.soft{filter:blur(.25px)}
 .rec{background:#1f6f43;color:#fff;font:700 11px system-ui;padding:2px 7px;border-radius:6px;margin-left:6px}
 .dec.ok{border-left-color:#3a3a3a;background:#f2f0ec}.dec.ok b.v{color:#3a3a3a}
 
-</style></head><body><script src="at1/v12/v12_tokens.js"></script><script src="kit_types/contrast.js"></script>
+</style></head><body><script src="at1/v12/v12_tokens.js"></script><script src="kit_types/contrast_r3.js"></script>
 <div id="root"></div>
 <script>
 const I={x:"M6 6l12 12M18 6L6 18",down:"M6 9l6 6 6-6",up:"M6 15l6-6 6 6",left:"M15 6l-6 6 6 6",chevR:"M9 6l6 6-6 6",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5",mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3",
@@ -660,7 +673,7 @@ function handPath(w,h,r,base,R){const AMP=1.3*Math.max(.35,Math.min(1,Math.min(w
   let wd=base*(1+0.4*Math.sin(6.28*t*2+f3))*(1-0.55*cf[i]);const e=Math.min(1,k/5,(T-k)/5);wd*=0.25+0.75*e;
   const cx=p[0]+p[2]*off,cy=p[1]+p[3]*off;Lp.push([cx+p[2]*wd/2,cy+p[3]*wd/2]);Rp.push([cx-p[2]*wd/2,cy-p[3]*wd/2])}
  return 'M'+Lp.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'L'+Rp.reverse().map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'}
-function handsBar(){for(const ph of document.querySelectorAll('.phone.play')){const cs=getComputedStyle(ph);const lo=parseFloat(cs.getPropertyValue('--ts-hand-lo'))||.62,hi=parseFloat(cs.getPropertyValue('--ts-hand-hi'))||1.32,amp=parseFloat(cs.getPropertyValue('--ts-hand-amp'))||1.3,hw=parseFloat(cs.getPropertyValue('--ts-hand-normal'))||2;
+function handsBar(){for(const ph of document.querySelectorAll('.phone.play')){const cs=getComputedStyle(ph);const lo=parseFloat(cs.getPropertyValue('--ts-hand-lo'))||.62,hi=parseFloat(cs.getPropertyValue('--ts-hand-hi'))||1.32,amp=parseFloat(cs.getPropertyValue('--ts-hand-amp'))||1.3,hw=(parseFloat(cs.getPropertyValue('--ts-hand-normal'))||2)*.8;
  for(const p of ph.querySelectorAll('path.nbp')){const L=p.getTotalLength(),st=2.5,n=Math.floor(L/st);const R=rng(31);let a=R(),b=R(),A=[],B=[];
   for(let i=0;i<=n;i++){const t=i*st,P=p.getPointAtLength(t),Q=p.getPointAtLength(Math.min(L,t+1)),dx=Q.x-P.x,dy=Q.y-P.y,m=Math.hypot(dx,dy)||1,nx=-dy/m,ny=dx/m;
    if(i%14==0){a=R();b=R()}const k=(i%14)/14,sm=.5-.5*Math.cos(Math.PI*k);const wv=hw*(lo+(hi-lo)*(a*(1-sm)+b*sm))/2;const off=amp*.45*Math.sin(t/23+a*6);
@@ -705,6 +718,42 @@ function colDisc(l,s=44){const c=ROLE[l][0];return `${blurUnder(c,s)}<div class=
 function scrop(l,html,top,h,ph_h,sel,pad){return `<div class="scrop" style="zoom:.74" data-sel="${sel||''}" data-pad="${pad||0}"><div style="width:390px;height:${h}px;overflow:hidden;position:relative;border-radius:10px"><div class="sin" style="position:absolute;left:0;top:-${top}px">${ph(l,html,'',ph_h)}</div></div></div>`}
 const dec=(t,opts)=>`<div class="dec"><b>Decisão:</b> ${t}<ul>${opts.map(o=>`<li>${o}</li>`).join('')}</ul></div>`;
 const tbl=(head,rows)=>`<table class="t"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i==r.length-1?` class="${/^fica|^novo|^mant/i.test(c)?'k':/^junta|^passa|^move|^renome/i.test(c)?'m':/^apaga/i.test(c)?'x':''}"`:''}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+/* ================= round 3 · config D (THE config, K1): glassmorphism; one object = the CSS and the token table of the guide ================= */
+const RELIEF_L='inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(20,17,13,.10)';
+const RELIEF_D='inset 0 1.5px 0 rgba(255,255,255,.26), inset 0 -1.5px 0 rgba(0,0,0,.35)';
+const RELIEF_Y='inset 0 1.5px 0 rgba(214,226,255,.40), inset 0 -1.5px 0 rgba(0,0,0,.35)';
+const LIGHT={d1:'rgba(244,240,232,.66)',d2:'rgba(255,255,255,.82)',d3:'rgba(255,255,255,.92)',dLv:'rgba(255,255,255,.42)',dFl:'rgba(251,250,247,.35)',dG:'.30',dBl:'22px',dBlT:'14px',dSat:'1.5',dVol:RELIEF_L,
+ dr1:'0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)',dr2:'0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)',dr3:'0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)',
+ dk:'rgba(20,17,13,.15)',dkY:'9px',dkB:'12px',dkS:'rgba(20,17,13,.40)',dkE:'rgba(20,17,13,.42)',dkR:'rgba(20,17,13,.16)',dkL:'rgba(255,255,255,.90)',dkL2:'rgba(255,255,255,.70)',
+ dW:'rgba(31,29,26,.94)',fLive:'rgba(253,250,243,.86)',cRim:'linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)',cRimF:'linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))',lux:'#fff'};
+const CFG_D={pl:LIGHT,yl:Object.assign({},LIGHT,{dW:'rgba(26,31,77,.94)'}),
+ pd:{d1:'rgba(18,19,22,.72)',d2:'rgba(84,85,93,.86)',d3:'rgba(84,85,92,.86)',dLv:'rgba(255,255,255,.12)',dFl:'rgba(26,27,30,.40)',dG:'.06',dBl:'22px',dBlT:'14px',dSat:'1.3',dVol:RELIEF_D,
+  dr1:'0 0 0 1px rgba(0,0,0,.45), 0 14px 26px -10px rgba(0,0,0,.65)',dr2:'0 0 0 1px rgba(0,0,0,.5), 0 12px 22px -8px rgba(0,0,0,.7)',dr3:'0 4px 8px -2px rgba(0,0,0,.75)',
+  dk:'rgba(0,0,0,.52)',dkY:'9px',dkB:'12px',dkS:'rgba(0,0,0,.95)',dkE:'rgba(0,0,0,.95)',dkR:'rgba(0,0,0,.5)',dkL:'rgba(255,255,255,.36)',dkL2:'rgba(255,255,255,.18)',
+  dW:'rgba(244,239,230,.96)',fLive:'rgba(12,11,10,.70)',cRim:'linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)',cRimF:'linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))',lux:'rgba(255,255,255,.80)'},
+ yd:{d1:'rgba(6,10,36,.84)',d2:'rgba(44,56,134,.88)',d3:'rgba(40,52,128,.88)',dLv:'rgba(214,226,255,.14)',dFl:'rgba(17,26,72,.40)',dG:'.07',dBl:'22px',dBlT:'14px',dSat:'1.3',dVol:RELIEF_Y,
+  dr1:'0 6px 14px -4px rgba(0,0,0,.55)',dr2:'0 12px 22px -8px rgba(0,0,0,.7)',dr3:'0 4px 8px -2px rgba(0,0,0,.75)',
+  dk:'rgba(2,5,26,.60)',dkY:'9px',dkB:'12px',dkS:'rgba(0,0,0,.85)',dkE:'rgba(0,0,0,.85)',dkR:'rgba(0,0,0,.4)',dkL:'rgba(214,226,255,.45)',dkL2:'rgba(214,226,255,.22)',
+  dW:'rgba(255,248,236,.96)',fLive:'rgba(10,20,64,.70)',cRim:'linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)',cRimF:'linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))',lux:'rgba(214,226,255,.85)'}};
+/* the Unity token each key becomes (guide §9) */
+const TN={d1:['--ts-surf-raised-n1-face','1','face elevada, nível 1 (sobre a parede)'],d2:['--ts-surf-raised-n2-face','1','face elevada, nível 2'],d3:['--ts-surf-raised-n3-face','1','face elevada, nível 3 (dentro do afundado)'],dLv:['--ts-surf-raised-light-face','1','disco leve'],dFl:['--ts-surf-flat-face','1','plano'],
+ dG:['--ts-surf-gradient','1','branco no topo da face (0 → 70 %)'],dBl:['--ts-surf-blur','1','desfoque das faces n1 e da barra de navegação'],dBlT:['--ts-surf-top-blur','1','desfoque da barra de topo'],dSat:['--ts-surf-saturate','1','saturação do desfoque'],dVol:['--ts-surf-raised-relief','1','relevo: luz em cima, sombra em baixo (dentro)'],
+ dr1:['--ts-surf-raised-n1-shadow','1','sombra n1'],dr2:['--ts-surf-raised-n2-shadow','1','sombra n2'],dr3:['--ts-surf-raised-n3-shadow','1','sombra n3 e discos'],
+ dk:['--ts-surf-sunk-face','1','fundo do afundado'],dkY:['--ts-surf-sunk-shadow-y','1','sombra interior: deslocamento'],dkB:['--ts-surf-sunk-shadow-blur','1','sombra interior: desfoque (spread −3 px)'],dkS:['--ts-surf-sunk-shadow','1','sombra interior: cor'],dkE:['--ts-surf-sunk-edge','1','aresta de cima (1,5 px)'],dkR:['--ts-surf-sunk-ring','1','anel interior 0,75 px'],dkL:['--ts-surf-sunk-lip','1','lábio de baixo (2 px, dentro)'],dkL2:['--ts-surf-sunk-lip-out','1','lábio de baixo (1,5 px, fora)'],
+ dW:['--ts-surf-tone-inverse','1','tom invertido (aviso)'],fLive:['--ts-surf-tone-cta-frost','1','tom CTA: vidro sobre as luzes do Guia'],
+ cRim:['--ts-line-outline','2','contorno normal (1,5 px, luz em cima → sombra em baixo)'],cRimF:['--ts-line-outline-fine','2','contorno fino (1 px; n2, n3)'],lux:['--ts-glint-line','2','linha de luz (esvanece nos cantos: 0 → 22 % → 78 % → 0)']};
+function cfgCss(name,C){return Object.entries(C).map(([l,v])=>`.dm.${name}.l${l}{${Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';')}}`).join('\n')+`\n.dm.${name} .live{--fLive:inherit}`}
+document.head.insertAdjacentHTML('beforeend',`<style>${cfgCss('cfD',CFG_D)}</style>`);
+/* the Playful brush (comment 5): fine, soft, irregular: thinner base, faster width and wobble variation, long tapered ends, a slight overshoot */
+function brushPath(w,h,r,base,R){const AMP=1.1*Math.max(.35,Math.min(1,Math.min(w,h)/110));r=Math.min(r,w/2,h/2);const P=[],st=2,PI=Math.PI;
+ const ln=(x0,y0,x1,y1,nx,ny)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(0,Math.round(L/st));for(let i=0;i<n;i++){const t=i/n;P.push([x0+(x1-x0)*t,y0+(y1-y0)*t,nx,ny,0])}};
+ const arc=(cx,cy,a0)=>{const n=Math.max(3,Math.round(PI/2*r/st));for(let i=0;i<n;i++){const a=a0+PI/2*i/n;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a),Math.cos(a),Math.sin(a),1])}};
+ ln(r,0,w-r,0,0,-1);arc(w-r,r,-PI/2);ln(w,r,w,h-r,1,0);arc(w-r,h-r,0);ln(w-r,h,r,h,0,1);arc(r,h-r,PI/2);ln(0,h-r,0,r,-1,0);arc(r,r,PI);
+ const N=P.length;const f1=R()*6.28,f2=R()*6.28,f3=R()*6.28,f4=R()*6.28,s0=Math.floor(R()*N),o=Math.round(10/st),T=N+o;const Lp=[],Rp=[];
+ for(let k=0;k<=T;k++){const i=(s0+k)%N,p=P[i],t=k/N;let off=AMP*(0.55*Math.sin(6.28*t*3+f1)+0.3*Math.sin(6.28*t*8+f2)+0.15*Math.sin(6.28*t*19+f4));if(k>N)off+=(k-N)/o*2.4;
+  let wd=base*(1+0.35*Math.sin(6.28*t*2+f3)+0.22*Math.sin(6.28*t*11+f1));const e=Math.min(1,k/9,(T-k)/9);wd*=0.12+0.88*e;
+  const cx=p[0]+p[2]*off,cy=p[1]+p[3]*off;Lp.push([cx+p[2]*wd/2,cy+p[3]*wd/2]);Rp.push([cx-p[2]*wd/2,cy-p[3]*wd/2])}
+ return 'M'+Lp.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'L'+Rp.reverse().map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'}
 /* ================= the reference demo screen: built by level (1 surfaces · 2 lines/light · 3 elements · 4 components) ================= */
 const sf=(cls,st,inner='',at='')=>`<div class="sf ${cls}" style="${st}" ${at}>${inner}</div>`;
 const i3=(k,s,c)=>`<span class="x3" style="display:contents">${ico(k,s,c)}</span>`;
@@ -723,12 +772,12 @@ function navDemo(l,lvl,o={}){const dkk=dk(l),play=l[0]=='y';const W=370,top=26,H
  const lux=dkk?(l=='yd'?'rgba(214,226,255,.85)':'rgba(255,255,255,.80)'):'#fff';
  const items=[['info','About'],['book','Stories'],['img','Media'],['star','Games'],['pin','Visit']];const grp=ROLE[l][ch];
  const y0=o.y==null?844-top-H-10:o.y;
- return `<div class="abs" style="left:10px;top:${y0}px;width:${W}px;height:${top+H+4}px">
+ return `<div class="abs" style="left:10px;top:${y0}px;width:${W}px;height:${top+H+4}px"><div style="position:absolute;left:0;top:0;width:${W}px;height:${top+H+4}px;clip-path:path('${d}');-webkit-backdrop-filter:blur(var(--dBl)) saturate(var(--dSat,1.1));backdrop-filter:blur(var(--dBl)) saturate(var(--dSat,1.1));box-shadow:inset 0 0 0 0 transparent"></div>
  <svg class="nb" style="left:0;top:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,${dkk?.5:.24}))" width="${W}" height="${top+H+4}" viewBox="0 0 ${W} ${top+H+4}">
  <defs><linearGradient id="rg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="rgba(255,255,255,.72)"/><stop offset="1" stop-color="rgba(20,17,13,.40)"/></linearGradient>
  <linearGradient id="fx${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lux}" stop-opacity="0"/><stop offset=".16" stop-color="${lux}" stop-opacity="1"/><stop offset=".84" stop-color="${lux}" stop-opacity="1"/><stop offset="1" stop-color="${lux}" stop-opacity="0"/></linearGradient>
  <clipPath id="cl${uid}"><path d="${d}"/></clipPath></defs>
- <path d="${d}" style="fill:var(--d1)"/>
+ <path d="${d}" style="fill:var(--d1);fill-opacity:var(--navFill,1)"/>
  ${lvl>=2?`<g clip-path="url(#cl${uid})">${play?'':`<path d="${d}" fill="none" stroke="${rim}" stroke-width="${dkk?2:3}"/>`}<path d="${tp}" fill="none" stroke="url(#fx${uid})" stroke-width="1.6" transform="translate(0 2.6)"/></g>${play?`<path class="nbp" d="${d}" fill="none" stroke="${ink}" stroke-width="2.1"/>`:''}`:''}</svg>
  <div class="abs flex" style="left:0;top:${top+2}px;width:${W}px;height:${H-4}px;padding:0 8px">
   <div class="col" style="align-items:center;gap:${gapL}px;width:52px">${sf('up n2 disc cta',`position:relative;width:38px;height:38px;${lvl>=4?`background:var(--d2) url(${AZX}) center 2px/34px no-repeat`:''}`)}${t3('Guide','color:var(--guideLbl)','bar Guide').replace('class="x3"','class="x3 lbl"')}</div>
@@ -743,11 +792,10 @@ function demo(l,lvl){const dkk=dk(l),play=l[0]=='y';const gold='#F2B544';
   return `<div class="pt0 ${o.cta&&lvl>=2?'':''}" style="left:calc(${x}% - ${s/2}px);top:${y-s/2}px;width:${s}px;height:${s}px;${face}box-shadow:${o.cta?(lvl>=2?`0 0 0 2.5px ${gold},0 0 10px 2px rgba(242,181,68,.55),`:''):''}${o.ch&&lvl>=2?'0 0 0 2px var(--d3),0 0 0 4px var(--acc),':''}var(--dr3)"></div>${t3(lab,`position:absolute;left:calc(${x}% - 30px);width:60px;text-align:center;top:${y+s/2+3}px;font-size:12.5px;${o.ch||o.cta?'font-weight:700;':''}${o.ch?'color:var(--acc)':''}`,'period')}`};
  const tline=(y)=>`<div class="dv" style="left:7%;right:7%;top:${y-1}px"></div>`;
  return `<div class="wallbg"></div>
- ${sf('fade','left:0;right:0;top:0;height:120px')}
- ${sf('up n1','left:10px;right:10px;top:12px;height:56px;border-radius:28px',`
-   ${dd(42,'',7,7,'x')}${t3('The Ribeira Palace','position:absolute;left:58px;top:15px;font-size:19px;white-space:nowrap','page title').replace('class="x3"','class="x3 ttl"')}${dd(42,'',264,7,'map')}${dd(42,'',313,7,'down')}`,'data-hl="1"')}
- ${sf('up n1','left:10px;top:78px;width:268px;height:46px;border-radius:23px',`${t3('Search or ask','position:absolute;left:42px;top:13px;font-size:15px','search')}<div class="abs" style="left:14px;top:14px">${i3('search',18)}</div><div class="abs" style="right:14px;top:14px">${i3('sliders',18)}</div>`)}
- ${dd(44,'',288,79,'gear',{n:1})}${dd(44,'',336,79,'ar',{n:1})}
+ ${sf('topg','left:0;right:0;top:0;height:132px')}
+ ${dd(42,'',12,14,'x')}${t3('The Ribeira Palace','position:absolute;left:66px;top:24px;font-size:20px;white-space:nowrap;z-index:3','page title').replace('class="x3"','class="x3 ttl"')}${dd(42,'',286,14,'map')}${dd(42,'',336,14,'down')}
+ ${sf('up n1','left:10px;top:72px;width:268px;height:46px;border-radius:23px',`${t3('Search or ask','position:absolute;left:42px;top:13px;font-size:15px','search')}<div class="abs" style="left:14px;top:14px">${i3('search',18)}</div><div class="abs" style="right:14px;top:14px">${i3('sliders',18)}</div>`)}
+ ${dd(44,'',288,73,'gear',{n:1})}${dd(44,'',336,73,'ar',{n:1})}
  ${sf('up n1','left:8px;right:8px;top:136px;height:432px;border-radius:24px',`
   ${t3('— Media','position:absolute;left:18px;top:13px','eyebrow').replace('class="x3"','class="x3 eyebrow"')}
   ${sf('up n2','left:8px;right:8px;top:40px;height:382px;border-radius:22px',`
@@ -759,7 +807,7 @@ function demo(l,lvl){const dkk=dk(l),play=l[0]=='y';const gold='#F2B544';
      <div class="abs flex" style="left:8px;right:8px;top:8px;gap:5px">${eras.map((e,i)=>sf('up n3 rel',`flex:${i==1?1.35:1};height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 10px/1 Atk;letter-spacing:.06em`,t3(e,'','era'),'data-hl="1"')).join('')}</div>
      ${tline(58)}${pt(8,58,'1128')}${pt(29,58,'1700')}${pt(50,58,'1755 ⌃',{cta:1,big:1,ch:1})}${pt(71,58,'1800')}${pt(92,58,'Today')}
      ${sf('up n3','left:8px;right:8px;top:104px;height:82px;border-radius:16px',`
-       ${sf('up leve disc',`left:calc(50% - 15px);top:-15px;width:30px;height:30px`,i3('up',16))}
+       ${sf('up leve disc chg',`left:calc(50% - 15px);top:-15px;width:30px;height:30px`,i3('up',16))}
        ${t3('1 November 1755 · 4','position:absolute;left:14px;top:8px;font-size:11px','eyebrow').replace('class="x3"','class="x3 eyebrow"')}
        ${tline(44)}${pt(9,44,'9:40')}${pt(37,44,'10:00',{big:1,ch:1})}${pt(65,44,'11:00')}${pt(92,44,'2 Nov')}`,'data-ct="Sub-painel (nível 3) vs poço" data-in="0.3,0.25" data-out="0.3,-8"')}`,'data-ct="Poço da linha do tempo vs painel de filtros" data-in="0.5,0.42" data-out="0.5,-7" data-edge="1"')}
    ${sf('up n3','left:10px;top:332px;width:136px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:6px',i3('sort',15)+t3('Story order','font-weight:700;font-size:14px','button'))}
@@ -772,24 +820,24 @@ function demo(l,lvl){const dkk=dk(l),play=l[0]=='y';const gold='#F2B544';
    <div class="flex" style="position:absolute;left:8px;right:12px;top:7px;gap:12px;z-index:3">${sf('up n2 disc cta rel',`width:52px;height:52px;${lvl>=4?`background:var(--d2) url(${AZX}) center 4px/46px no-repeat`:''}`)}
    <div style="flex:1">${t3('SHOWING YOU','display:block;color:var(--goldInk);font-size:11px;font-weight:700;letter-spacing:.08em','mini eyebrow')}${t3('The tall tower was its Torreão.','display:block;font-weight:700;font-size:14.5px','part')}</div>${dd(36,'',0,0,'up',{n:2,st:'position:relative;left:auto;top:auto'})}</div></div>
  ${navDemo(l,lvl,{ch:2})}`}
-function demoCell(l,lvl,cf='cfB',env='',h=844){return `<div class="phone tall dm ${PC(l)} ${cf} ${env} ${lvl>=2?'e2':''} ${lvl>=3?'e3':''} ${lvl>=4?'e4':''} still" data-look="${l}" data-lvl="${lvl}" data-cf="${cf}" data-env="${env}" style="height:${h}px">${demo(l,lvl)}</div>`}
-function demoRow(lvl,cf='cfB',env='',looks=LK){return `<div class="figs">${looks.map(l=>`<figure>${demoCell(l,lvl,cf,env)}<figcaption>${LOOK[l]}</figcaption></figure>`).join('')}</div>`}
+function demoCell(l,lvl,cf='cfD',env='',h=844){return `<div class="phone tall dm ${PC(l)} ${cf} ${env} ${lvl>=2?'e2':''} ${lvl>=3?'e3':''} ${lvl>=4?'e4':''} still" data-look="${l}" data-lvl="${lvl}" data-cf="${cf}" data-env="${env}" style="height:${h}px">${demo(l,lvl)}</div>`}
+function demoRow(lvl,cf='cfD',env='',looks=LK){return `<div class="figs">${looks.map(l=>`<figure>${demoCell(l,lvl,cf,env)}<figcaption>${LOOK[l]}</figcaption></figure>`).join('')}</div>`}
 function handsDemo(){for(const ph of document.querySelectorAll('.phone.play.dm.e2')){let seed=11;const cs=getComputedStyle(ph);
  for(const v of ph.querySelectorAll('.sf.up,.sf.dn,.sf.tw')){if(v.classList.contains('fade'))continue;const w=v.offsetWidth,h=v.offsetHeight;if(!w||!h)continue;const r=parseFloat(getComputedStyle(v).borderTopLeftRadius)||0;
   const fine=v.classList.contains('n3')||v.classList.contains('dn')||v.classList.contains('leve');const cta=v.classList.contains('cta');
   const ink=fine?cs.getPropertyValue('--handN'):cs.getPropertyValue('--hand');const tk=n=>parseFloat(cs.getPropertyValue(n))||0;const hn=tk('--ts-hand-normal')||2,hb=tk('--ts-hand-cta')||2.6,ht=tk('--ts-hand-corner-thin')||.65;
-  const base=cta?hb:fine?hn*Math.max(ht,.8):(w<60?hn*.9:hn);const d=handPath(w,h,r,base,rng(seed+=101));
+  const base=(cta?hb*.85:fine?hn*.55:(w<60?hn*.7:hn*.8));const d=brushPath(w,h,r,base,rng(seed+=101));
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','hand');svg.style.left='-8px';svg.style.top='-8px';svg.setAttribute('width',w+16);svg.setAttribute('height',h+16);svg.setAttribute('viewBox',`-8 -8 ${w+16} ${h+16}`);
-  svg.innerHTML=`<path d="${d}" fill="${ink}"/>`;v.appendChild(svg);
+  svg.classList.add('soft');svg.innerHTML=`<path d="${d}" fill="${ink}"/>`;v.appendChild(svg);
   if(cta){const b=document.createElementNS('http://www.w3.org/2000/svg','svg');b.setAttribute('class','cg');b.style.right='-12px';b.style.top='-14px';b.setAttribute('width',22);b.setAttribute('height',22);b.setAttribute('viewBox','0 0 22 22');b.innerHTML=`<path d="M4 18 L8 8 M11 19 L17 11 M3 11 L4 3" stroke="#F2B544" stroke-width="2.6" stroke-linecap="round"/>`;v.appendChild(b)}}}}
 const P=[];
 /* ---------------- helpers for this page ---------------- */
 const decR=(id,t,opts)=>`<div class="dec" id="${id}"><b>🔴 ${id} · Decisão:</b> ${t}<ul>${opts.map(o=>`<li>${o}</li>`).join('')}</ul></div>`;
-const dcrop=(l,top,h,lvl=4,cf='cfB',env='')=>`<div style="zoom:.74"><div style="width:390px;height:${h}px;overflow:hidden;position:relative;border-radius:10px"><div style="position:absolute;left:0;top:-${top}px">${demoCell(l,lvl,cf,env)}</div></div></div>`;
-const dmc=(l,inner,w,h,lvl=4,cf='cfB')=>`<div class="phone dm ${PC(l)} ${cf} ${lvl>=2?'e2':''} ${lvl>=3?'e3':''} ${lvl>=4?'e4':''} still" data-look="${l}" style="width:${w}px;height:${h}px;position:relative;overflow:hidden;border-radius:10px"><div class="wallbg"></div>${inner}</div>`;
+const dcrop=(l,top,h,lvl=4,cf='cfD',env='')=>`<div style="zoom:.74"><div style="width:390px;height:${h}px;overflow:hidden;position:relative;border-radius:10px"><div style="position:absolute;left:0;top:-${top}px">${demoCell(l,lvl,cf,env)}</div></div></div>`;
+const dmc=(l,inner,w,h,lvl=4,cf='cfD',x='')=>`<div class="phone dm ${PC(l)} ${cf} ${x} ${lvl>=2?'e2':''} ${lvl>=3?'e3':''} ${lvl>=4?'e4':''} still" data-look="${l}" style="width:${w}px;height:${h}px;position:relative;overflow:hidden;border-radius:10px"><div class="wallbg"></div>${inner}</div>`;
 const row4=(cap,fn)=>`<table class="kg"><tr><th></th>${LK.map(l=>`<th>${LOOK[l]}</th>`).join('')}</tr>${cap.map((c,i)=>`<tr><td class="rn">${c}</td>${LK.map(l=>`<td>${fn(l,i)}</td>`).join('')}</tr>`).join('')}</table>`;
 /* the command rows (comment 6): today vs compact */
-function cmdRows(l,c){const s=c?{w:50,d:40,p:46,r2:46,d2:40,cta:44,gap:10}:{w:62,d:52,p:56,r2:64,d2:50,cta:54,gap:22};
+function cmdRows(l,c){const s=c?{w:48,d:38,p:44,r2:44,d2:38,cta:42,gap:8}:{w:62,d:52,p:56,r2:64,d2:50,cta:54,gap:22};
  const r1=22,r2=r1+s.w+s.gap+(c?0:6);const H=r2+s.r2+10;const D2=(sz,cls,ic,extra='')=>sf(`up n2 disc rel ${cls}`,`width:${sz}px;height:${sz}px;flex:none;${extra}`,i3(ic,Math.round(sz*.43)));
  return sf('up n1',`left:10px;right:10px;top:10px;height:${H}px;border-radius:24px`,`
   <div class="abs" style="left:14px;right:14px;top:10px;height:4px;border-radius:2px;background:rgba(127,127,127,.35)"><i style="position:absolute;left:0;top:0;bottom:0;width:22%;border-radius:2px;background:var(--acc)"></i></div>
@@ -798,9 +846,9 @@ function cmdRows(l,c){const s=c?{w:50,d:40,p:46,r2:46,d2:40,cta:44,gap:10}:{w:62
   ${c?'':`<div class="dv" style="left:24px;right:24px;top:${r1+s.w+12}px"></div>`}
   <div class="abs flex" style="left:16px;right:16px;top:${r2}px;height:${s.r2}px;justify-content:space-between;padding:0 ${c?4:8}px">${D2(s.d2,'','film')}${D2(s.d2,'','wand')}${D2(s.cta,'cta','map')}${D2(s.d2,'','full')}</div>`)+`<div style="position:absolute;left:0;top:${H+14}px"></div>`}
 /* the sub-row (comment 7): keys = disc «leve» (glass + volume, no outline, bold icon), well deeper */
-function subNew(l){return sf('up n1','left:10px;right:10px;top:10px;height:170px;border-radius:24px 24px 18px 18px',`
- <div class="abs" style="left:14px;right:14px;top:8px;height:22px;border-top:2.5px solid var(--acc);border-radius:22px 22px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"></div>
- ${sf('up leve disc','right:20px;top:-2px;width:28px;height:28px',i3('down',16))}
+function subNew(l,v='a'){const lc=v=='g'?'var(--goldInk)':'var(--acc)';return sf('up n1','left:10px;right:10px;top:10px;height:170px;border-radius:24px 24px 18px 18px',`
+ <div class="abs" style="left:14px;right:14px;top:8px;height:22px;border-top:2.5px solid ${lc};border-radius:22px 22px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"></div>
+ ${sf(`up leve disc ${v=='g'?'chg':'cha'}`,'right:20px;top:-2px;width:28px;height:28px',`<span class="x3 bold" style="display:contents">${ico('down',16)}</span>`)}
  <div class="abs flex" style="left:18px;top:22px;gap:22px">${[['img','Gallery'],['split','Then & now'],['cube','3D'],['pano','360°']].map((a,i)=>`<div class="col" style="align-items:center;gap:2px">${sf(`up leve disc rel ${i==0?'acc':''}`,`width:38px;height:38px;${i==0?'color:var(--acc)':''}`,`<span class="x3 bold" style="display:contents">${ico(a[0],19)}</span>`)}${t3(a[1],`font-size:11.5px;font-weight:${i==0?700:600};${i==0?'color:var(--acc)':''}`,'sub key').replace('class="x3"','class="x3 lbl"')}</div>`).join('')}</div>
  ${sf('dn','left:12px;right:12px;top:90px;height:66px;border-radius:18px',`<div class="dv" style="left:24px;right:24px;top:24px"></div>
   ${[[12,0,'1128'],[50,1,'1755'],[88,0,'Today']].map(([p,c,t])=>`<div class="pt0" style="left:calc(${p}% - ${c?13:8}px);top:${c?12:17}px;width:${c?26:16}px;height:${c?26:16}px;background:${c?'var(--acc)':'var(--d3)'};box-shadow:var(--dr3)"></div>${t3(t,`position:absolute;left:calc(${p}% - 30px);width:60px;text-align:center;top:44px;font-size:12px;${c?'font-weight:700;color:var(--acc)':''}`,'period')}`).join('')}`,'data-ct="Poço da sub-linha vs painel" data-in="0.3,0.3" data-out="0.3,-6" data-edge="1"')}`)}
@@ -808,168 +856,157 @@ function subNew(l){return sf('up n1','left:10px;right:10px;top:10px;height:170px
 const gapStrip=(l,g)=>dmc(l,navDemo(l,4,{ch:0,gap:g,y:2}),390,96);
 
 /* ---------------- header ---------------- */
-P.push(`<h1>Kit · o plano final da tab App: 5 níveis, um ecrã de ensaio</h1>
-<p class="lead">O que se configura na tab App e como se vê. <b>Os nomes dizem o nível:</b> 1 Superfícies e 2 Linhas e luz são os únicos donos do aspeto; 3 Elementos, 4 Componentes e 5 Páginas só compõem. Um ecrã de demonstração (foto da parede ao fundo) mostra cada nível por cima do anterior: é o mesmo ecrã que o Editor abre em cada nó. Tudo desenhado com as receitas e tokens das maquetas finais (V12 final + V11 CTA). Marcas: <span class="k">fica</span> · <span class="nw">novo</span> · <span class="m">juntar/mudar</span> · <span class="x">apagar</span>; 🔴 = decisão a confirmar, com o Recomendado. ~10 min.</p>`);
+const decOK=(id,t,b)=>`<div class="dec ok" id="${id}"><b class="v">✔ ${id} · Decidido:</b> ${t}<ul><li>${b}</li></ul></div>`;
+const IMG=(f,w=1100)=>`<img src="kit_types/${f}" style="max-width:${w}px;width:100%;border:1px solid #ccc;display:block;margin:6px 0">`;
+const CT=f=>`<code>kit_types/${f}</code>`;
+P.push(`<h1>Kit da tab App · plano final e guia de implementação Unity</h1>
+<p class="lead">O plano final da tab App: o que se configura, como se vê e como se constrói no Unity, sem dúvidas em aberto. <b>Os nomes dizem o nível:</b> 1 Superfícies e 2 Linhas e luz são os únicos donos do aspeto; 3 Elementos, 4 Componentes e 5 Páginas só compõem. Um ecrã de ensaio (a parede ao fundo) mostra cada nível por cima do anterior; é o mesmo ecrã que o Editor abre em cada nó e o alvo de cada passo Unity (§9). Tudo desenhado com as receitas das maquetas finais (V12 final + V11 CTA), Azu explorador 3D. Todas as decisões estão tomadas (✔, cinzento) e têm a sua linha em <code>decisions/app-tab.md</code> (AT-263 … AT-277). ~10 min; o guia (§9) é para os agentes Unity.</p>`);
 
 /* ---------------- 0 ontology ---------------- */
-P.push(`<h2 id="s0">0. A ontologia em 5 níveis (resumo)</h2>
+P.push(`<h2 id="s0">0. A ontologia em 5 níveis (AT-272)</h2>
 <div class="sum"><div class="tree">${[
-['1 · Superfícies','traço base · 1 tipo',[['profundidade: elevado · plano · afundado',''],['tom: neutro · colorido · CTA · invertido (aviso)',''],['passo de aninhamento: n1 parede · n2 · n3','afina face, transparência, gradiente, desfoque, sombra']]],
-['2 · Linhas e luz','traço base · 5 tipos',[['contorno (fino · normal; neutro · escolhido · CTA)',''],['linha à mão (Playful: substitui o contorno)',''],['linha de luz (brilho) · halo (CTA · estado) · divisória','']]],
+['1 · Superfícies','traço base · 1 tipo',[['profundidade: elevado · plano · afundado',''],['tom: neutro · colorido · CTA · invertido (aviso)',''],['passo de aninhamento: n1 parede · n2 · n3','face, transparência, gradiente, desfoque, relevo, sombra']]],
+['2 · Linhas e luz','traço base · 5 tipos',[['contorno (fino · normal; neutro · escolhido · CTA), com luz em cima e sombra em baixo',''],['linha à mão (Playful: pincel fino, substitui o contorno)',''],['linha de luz (brilho) · halo (CTA · estado) · divisória','']]],
 ['3 · Elementos','só compõem 1+2 · 13',[['disco · botão com texto · ficha · campo · interruptor · deslizador · segmentado',''],['Azu (disco do Guia) · ponto · tecla de período · selo · progresso · ícone/rótulo','']]],
 ['4 · Componentes','só compõem 3 · 13',[['barra de topo · barra de pesquisa · painel de filtros · linha do tempo · sub-linha · linhas de comando',''],['barra do item · barra de navegação · aviso do sistema · painel do Guia · folha · cartão de escolha · balão','']]],
 ['5 · Páginas e modelos','só compõem 4',[['o ecrã de ensaio · página de item · Media · Início · Definições · Entrada …','']]],
 ].map(([g,n,items])=>`<div class="g"><b>${g}</b> <span class="cnt">${n}</span>${items.map(i=>`<div class="i">${i[0]} <span class="cnt">${i[1]}</span></div>`).join('')}</div>`).join('<div class="arrow">↓ usados por</div>')}</div>
 <div class="side">${tbl(['Contagem','hoje','depois'],[
-['Grupos de faces','2 («faces», «faces 2»)','1 superfície (profundidade × tom × nível)'],
-['Tokens de face (vidro, sólido, interna…)','≈ 32','≈ 12 por look'],
-['Tipos de aro + volume (--vol)','16 (6 na versão anterior desta página)','0: a sombra é da profundidade (nível 1), o aro é o contorno (nível 2)'],
+['Grupos de faces','2 («faces», «faces 2»)','1 superfície (profundidade × tom × passo)'],
+['Tokens de face (vidro, sólido, interna…)','≈ 32','16 de superfície por look (§9.2)'],
+['Tipos de aro + volume (--vol)','16','0: relevo e sombra são da profundidade (nível 1); o aro é o contorno (nível 2)'],
 ['«calha» · «aviso» como tipos','2','0: calha = afundado + elevado; aviso = tom invertido + halo de estado'],
-['Halos','3 formas (disco · cápsula · balão) + sparks/thin/soft','1 halo (CTA · estado); a forma segue o anfitrião'],
-['Linhas e luz','≈ 16 peças','5 tipos'],
-['Superfícies como tipos (painel, interna, poço, cartão, barra…)','10 → 5','1 tipo (os 5 são combinações)'],
-['Nós do Editor 1.2.x','11, números fora de ordem; barra de navegação em 2','10, um por nível, por ordem'],
+['Halos','3 formas + sparks/thin/soft','1 halo (CTA · estado); a forma segue o anfitrião'],
+['Linhas e luz','≈ 16 peças','5 tipos (3 tokens + pincel)'],
+['Superfícies como tipos (painel, interna, poço, cartão, barra…)','10','1 tipo (os outros são combinações)'],
+['Nós do Editor 1.2.x','11, fora de ordem; barra de navegação em 2','10, um por nível, por ordem'],
 ])}
 <p class="note2"><b>Regra dos nomes:</b> um nome diz o que é, nunca onde se usa: «halo_CTA», não «halo da cápsula»; «afundado», não «calha» nem «poço da sub-linha». Um aspeto só se afina nos níveis 1-2; um elemento escolhe superfície + linhas, nunca um valor próprio.</p></div></div>`);
 
 /* ---------------- 1 demo screen ---------------- */
 P.push(`<h2 id="s1">1. O ecrã de ensaio · cada nível por cima do anterior</h2>
-<p class="lead">Um só ecrã, com todos os casos difíceis: barra de topo sobre o esbatido do topo, barra de pesquisa, um painel de item com o painel de filtros da Media todo aberto (painel › placa › afundados › teclas › sub-painel dentro do afundado), um aviso do sistema, o painel do Guia (CTA) e a barra de navegação. No Editor, «Superfícies» mostra o nível 1, «Linhas e luz» o nível 2, e assim por diante: muda-se um valor e vê-se logo.</p>
-<h3 id="s1a">1a. Nível 1 · Superfícies (sem texto, sem ícones, sem linhas) · config B <span class="rec">RECOMENDADO</span></h3>
-<ul class="b"><li>Ver: cada nível de aninhamento destaca-se do pai (n1 sobre a parede, n2 dentro, n3 dentro do afundado); os afundados lêem-se como buracos, também a aresta de cima contra a barra de cima.</li>
-<li>Tons: <b>colorido</b> = o Escolhido (segmentado no Playful, ponto 1755) e a cor do grupo (disco da barra de navegação); <b>CTA</b> = o painel do Guia (vidro com as luzes douradas); <b>invertido</b> = o aviso (placa sólida, lê-se sobre qualquer câmara).</li>
-<li><b>«faces» e «faces 2» deixam de existir:</b> há um só grupo, a superfície; painel, placa interna, poço, sólida, escolhido e cores eram combinações de profundidade × tom × passo.</li>
-<li>O esbatido do topo é uma superfície <b>plana</b> com gradiente; as teclas «leves» (sub-linha) são <b>elevado</b> de vidro, sem contorno.</li></ul>
-<img src="kit_types/d1_superficies_4looks.jpg" style="max-width:1100px;width:100%;border:1px solid #ccc">
+<p class="lead">Um só ecrã com todos os casos difíceis: a barra de topo a toda a largura (o gradiente do topo da página), a barra de pesquisa, um painel de item com o painel de filtros da Media todo aberto (painel › placa › afundados › teclas › sub-painel dentro do afundado), um aviso do sistema, o painel do Guia (CTA) e a barra de navegação. No Editor, «Superfícies» mostra o nível 1, «Linhas e luz» o nível 2, e assim por diante.</p>
+<h3 id="s1a">1a. Nível 1 · Superfícies (sem texto, sem ícones, sem linhas) · config D <span class="rec">FINAL</span></h3>
+<ul class="b"><li><b>Barra de topo = toda a largura</b>, é o gradiente do topo da página: 90 % no topo → 70 % a 42 % → 0 em baixo, com desfoque 14 px que também esvanece; os botões e o título assentam nela (AT-273).</li>
+<li><b>Vidro (glassmorphism):</b> faces transparentes com desfoque 22 px e saturação 1,5 (claro) / 1,3 (escuro); vê-se a parede através do nível 1 e da barra de navegação. Cada face elevada tem <b>relevo</b> (luz de 1,5 px em cima, sombra em baixo) — também no Playful (AT-275).</li>
+<li>Cada passo destaca-se do pai (n1 sobre a parede, n2 dentro, n3 dentro do afundado); os afundados lêem-se como buracos, também a aresta de cima.</li>
+<li>Tons: <b>colorido</b> = o Escolhido e a cor do grupo; <b>CTA</b> = o painel do Guia (vidro sobre as luzes douradas); <b>invertido</b> = o aviso. «faces» e «faces 2» deixam de existir: eram combinações de profundidade × tom × passo.</li></ul>
+${IMG('r3_d1_superficies.jpg')}
 ${tbl(['Traço','valores','afina-se (por look)','hoje → depois'],[
-['Profundidade','<b>elevado</b> (painéis, barras, discos, teclas, sub-painéis) · <b>plano</b> (esbatido do topo, botão de texto) · <b>afundado</b> (segmentado, linha 1 dos comandos, linha do tempo, trilhos)','elevado: sombra por nível; afundado: fundo, sombra interior (comprimento), aresta de topo, lábio de baixo','junta vidro/interno/poço/stack/raised/track/commands-*'],
+['Profundidade','<b>elevado</b> (painéis, barras, discos, teclas, sub-painéis) · <b>plano</b> (barra de topo com gradiente, botão de texto) · <b>afundado</b> (segmentado, linha 1 dos comandos, linha do tempo, trilhos)','elevado: relevo + sombra por passo; afundado: fundo, sombra interior, aresta de topo, lábio de baixo','junta vidro/interno/poço/stack/raised/track/commands-*'],
 ['Tom','<b>neutro</b> · <b>colorido</b> (acento do Escolhido ou cor do grupo) · <b>CTA</b> (vidro + luzes douradas, só painéis do Guia) · <b>invertido</b> (aviso)','a face: cor, transparência, gradiente, desfoque','junta sel/strong/role, live, plate/solid/notice'],
-['Passo de aninhamento','n1 sobre a parede · n2 dentro de n1 · n3 dentro de n2 ou de um afundado','claro: face .92 → .97 → 1.0, sombra cada vez mais curta; escuro: cada passo +≈ 10 % de luz; um afundado é sempre mais escuro que o pai','junta glass/nested/lvP/lvS/stack-1/2'],
+['Passo de aninhamento','n1 sobre a parede · n2 dentro de n1 · n3 dentro de n2 ou de um afundado','cada passo mais opaco e mais claro (escuro) / mais branco (claro); um afundado é sempre mais escuro que o pai','junta glass/nested/lvP/lvS/stack-1/2'],
 ])}`);
 
-P.push(`<h3 id="s1b">1b. Configurações de superfície · A hoje · B recomendada · C mais vidro</h3>
-<ul class="b"><li><b>A</b> = os valores V12 de hoje. <b>B</b> = as mesmas faces, afundados mais fundos (fundo mais escuro, sombra interior mais longa, aresta de cima nítida, lábio claro), um passo claro por nível e um gradiente suave de cima para baixo. <b>C</b> = nível 1 transparente com desfoque (vê-se a parede), afundados como B.</li>
-<li>O que B muda além dos afundados: no claro a face do nível 1 fica um pouco mais quente e escura (233,228,217 a 94 %) para o nível 2 branco se destacar; o vidro do painel do Guia (tom CTA) fica mais denso (claro 58 → 82 %, escuro 66 → 72 %) porque o «SHOWING YOU» dourado falhava (4,2:1; 3,2:1 no interior) — <b>muda uma face decidida no V11, por isso está nesta decisão</b>.</li>
-<li>Contraste medido nos píxeis finais (WCAG, média 5×5 px): tabela abaixo. Alvo para formas: ≥ 1,25:1 entre um afundado e o pai, a aresta ≥ 1,6:1; texto ≥ 4,5:1.</li></ul>
-<img src="kit_types/d1_configs_ABC.jpg" style="max-width:900px;width:100%;border:1px solid #ccc">
+P.push(`<h3 id="s1b">1b. Config D (final) ao lado da B (ronda 2) · contraste medido</h3>
+<ul class="b"><li>D = B com muito mais transparência e desfoque, onde o contraste o permite: nível 1 a 66 % (claro) / 72 % (Premium escuro) / 84 % (Playful escuro, o fundo azul precisa de mais); n2 82-88 %; n3 86-92 %; disco leve 12-42 %; barra de topo 90 → 0 %.</li>
+<li>Onde <b>não</b> se pode tirar mais: o texto do nível 1 nos escuros e o tom CTA (vidro do Guia 86 % no claro) — abaixo disso o texto cai de 4,5:1 com a parede ao sol ou no interior. Medido: tabela abaixo (WCAG nos píxeis finais, média 5×5 px; texto = o pior ponto de cada letra).</li></ul>
+${IMG('r3_B_vs_D.jpg')}
 <div id="ctS"></div>
-${decR('K1','Configuração final das superfícies (nível 1).',[
-'<b>B · faces de hoje + afundados mais fundos + passo nítido por nível + gradiente suave</b> — <b>Recomendado</b>: responde aos comentários 6 e 7 (afundados bem visíveis, também a aresta de cima) sem mexer nas faces decididas; ver os números na tabela.',
-'A · ficar como hoje: medido, no claro o segmentado afundado fica em 1,20:1 e o painel de filtros em 1,16:1 contra o pai (abaixo de 1,25), e a aresta de cima do afundado no escuro em 1,6-1,7:1.',
-'C · mais vidro: bonito na parede calma, mas o texto do nível 1 depende da parede (ver 1c, sol) e o desfoque custa no telemóvel.'])}`);
+${decOK('K1 · AT-263','Configuração das superfícies = <b>D (vidro)</b>: valores em §9.2.','Responde a «está tudo muito opaco… mais glass morphism… gradiente 0-90 na barra de topo»; passa todas as medidas nos 4 looks e nas 3 paredes. B e A ficam no anexo (antes).')}`);
 
-P.push(`<h3 id="s1c">1c. Os ambientes prováveis · parede ao sol · interior escuro</h3>
-<ul class="b"><li>O mesmo ecrã completo (nível 4, config B) sobre a parede ao sol (mais clara, menos contraste) e num interior escuro. O contraste do texto está na tabela de 1b.</li>
-<li>No Editor, o ecrã de ensaio tem 3 fundos: parede normal (por omissão) · sol · interior. Assim cada valor é visto já nos casos difíceis.</li></ul>
-<img src="kit_types/d4_ambientes.jpg" style="max-width:1100px;width:100%;border:1px solid #ccc">
-${decR('K2','Fundos do ecrã de ensaio.',[
-'<b>A · parede normal por omissão + sol + interior, um botão no topo do ecrã de ensaio</b> — <b>Recomendado</b>: são os dois extremos reais (parede de azulejo ao sol, sala escura).',
-'B · só a parede normal: o sol só se vê no telemóvel, tarde.'])}`);
+P.push(`<h3 id="s1c">1c. Os ambientes prováveis · parede normal · sol · interior escuro</h3>
+<p class="note2">O mesmo ecrã completo (nível 4, D) nos 4 looks sobre as 3 paredes. O pior texto em cada uma está na tabela de 1b (todos ≥ 4,5:1).</p>
+${IMG('r3_ambientes.jpg')}
+${decOK('K2 · AT-264','Fundos do ecrã de ensaio: <b>parede normal (por omissão) + sol + interior</b>, um botão no topo do ecrã de ensaio.','São os dois extremos reais; cada valor é visto já nos casos difíceis.')}`);
 
 P.push(`<h3 id="s1d">1d. Nível 2 · Linhas e luz (por cima das mesmas superfícies)</h3>
-<ul class="b"><li>Premium: contorno com luz em cima, linha de luz no topo que <b>esvanece nos cantos</b> (também na barra de navegação), contorno dourado + halo no CTA, halo de estado por baixo do aviso, divisórias.</li>
-<li>Playful: a <b>linha à mão em todos os elementos</b> (comentário 6): normal nos painéis e discos, fina nos sub-painéis, afundados e teclas leves, CTA mais grossa + 3 riscos dourados.</li></ul>
-<img src="kit_types/d2_linhas_4looks.jpg" style="max-width:1100px;width:100%;border:1px solid #ccc">
+<ul class="b"><li><b>O contorno tem luz e sombra próprias</b> (comentário 3): mais claro em cima, mais escuro em baixo (B), em todos os looks, também nos escuros (hoje eram uma cor só). A linha de luz no topo esvanece nos cantos.</li>
+<li><b>Playful:</b> linha à mão em <b>todos os elementos</b>, pincel fino, traço suave e irregular: largura que varia devagar e depressa, ondulação em 3 frequências, pontas afiladas, um pequeno excesso no fecho, bordo suave (AT-262, AT-275). Mais o vidro e o relevo do nível 1.</li></ul>
+${IMG('r3_d2_linhas.jpg')}
+<div class="figs"><figure>${IMG('r3_contornos_ABC.jpg',1000)}<figcaption>Contorno · A cor única · <b>B luz em cima → sombra em baixo (final)</b> · C bisel forte</figcaption></figure>
+<figure>${IMG('r3_pincel_2x.jpg',760)}<figcaption>Pincel Playful a 2×: fino, suave, irregular, pontas afiladas</figcaption></figure></div>
 ${tbl(['Tipo','variantes','afina-se','hoje → depois'],[
-['<b>contorno</b>','fino (n2, n3) · normal (n1); cor neutro · escolhido (acento) · CTA (dourado)','largura, gradiente de cima para baixo, cor','junta aro de vidro/interno/CTA, anel do Escolhido, linha CTA'],
-['<b>linha à mão</b> (só Playful)','fina · normal · CTA (+ 3 riscos dourados)','pesos, caneta (lo, hi, amp), tinta','fica: 1 pintor; substitui o contorno no Playful'],
-['<b>linha de luz</b> (brilho)','banda no topo, esvanece nos cantos; nos discos curva às 10 h; Playful: 2 riscos','largura da banda, esvanecer, cor','junta brilho da placa + do disco + linha de luz da barra'],
-['<b>halo</b>','<b>halo_CTA</b> (dourado, contorna o anfitrião: disco, cápsula, balão, painel) · <b>halo_estado</b> (cor do estado, por baixo)','raio, força, cor; animado = cometa do Guia','junta halo disco/cápsula/balão, sparks, luz do aviso, topbar-glow'],
+['<b>contorno</b>','fino 1 px (n2, n3) · normal 1,5 px (n1); cor neutro · escolhido (acento, 2,5 px) · CTA (dourado, 2 px); gradiente luz → sombra','largura, as 3 paragens do gradiente','junta aro de vidro/interno/CTA, anel do Escolhido, linha CTA'],
+['<b>linha à mão</b> (só Playful)','fina · normal · CTA (+ 3 riscos dourados)','pesos, caneta (variação, ondulação, pontas, excesso, suavidade), tinta','fica 1 pintor (HandPenRule); substitui o contorno no Playful'],
+['<b>linha de luz</b> (brilho)','banda de 1,5 px no topo, esvanece nos cantos (0 → 22 % → 78 % → 0); nos discos curva às 10 h','cor, esvanecer','junta brilho da placa + do disco + linha de luz da barra'],
+['<b>halo</b>','<b>halo_CTA</b> (dourado, contorna o anfitrião) · <b>halo_estado</b> (cor do estado, por baixo)','raio, força, cor; animado = cometa do Guia','junta halo disco/cápsula/balão, sparks, luz do aviso, topbar-glow'],
 ['<b>divisória</b>','régua · linha do tempo','espessura, cor','junta rail + track'],
 ])}
-${decR('K3','Sombra e relevo: são do nível 1 ou do nível 2?',[
-'<b>A · do nível 1: a sombra (elevado) e o relevo interior (afundado) fazem parte da profundidade</b>; o nível 2 é só linhas e luz — <b>Recomendado</b>: sem a sombra, «elevado» e «afundado» não existem (vê-se no print do nível 1).',
-'B · tudo o que é luz e sombra no nível 2: o nível 1 fica só com faces planas e não se consegue julgar a profundidade.'])}`);
+${decOK('K3 · AT-265','<b>Relevo e sombra são do nível 1</b> (fazem parte da profundidade); o nível 2 é só linhas e luz — mas o contorno tem a sua própria luz (AT-274).','Sem relevo e sombra, «elevado» e «afundado» não existem no nível 1.')}`);
 
 P.push(`<h3 id="s1e">1e. Nível 3 · Elementos · 1f. Nível 4 · Componentes (o ecrã completo = maqueta final integrada)</h3>
-<div class="figs"><figure><img src="kit_types/d3_elementos_4looks.jpg" style="max-width:1100px;width:100%;border:1px solid #ccc"><figcaption>Nível 3 · elementos: ícones, rótulos, pontos, texto dos elementos</figcaption></figure>
-<figure><img src="kit_types/d4_componentes_4looks.jpg" style="max-width:1100px;width:100%;border:1px solid #ccc"><figcaption>Nível 4 · componentes completos (Azu explorador, títulos, aviso) <span class="rec">RECOMENDADO</span></figcaption></figure></div>`);
+${IMG('r3_d3_elementos.jpg')}
+${IMG('r3_d4_componentes.jpg')}
+<p class="note2">Em cima: nível 3 (ícones, rótulos, pontos). Em baixo: nível 4, o alvo final do ecrã de ensaio nos 4 looks.</p>`);
 
 /* ---------------- 2 elements ---------------- */
 P.push(`<h2 id="s2">2. Nível 3 · Elementos (só escolhem superfície + linhas)</h2>
-<p class="lead">Cada estado de um elemento é uma escolha dos níveis 1-2, nunca um valor próprio. O disco mostra-o melhor:</p>
 ${tbl(['Disco · estado','superfície (nível 1)','linhas e luz (nível 2)','uso'],[
 ['desativado','a do estado normal','as do normal; tudo a 42 %','indisponível'],
-['<b>leve</b> <span class="nw">novo aspeto</span>','elevado de vidro (face mais transparente) + sombra curta','sem contorno; Playful: linha à mão fina; ícone bold','teclas da sub-linha, chevrons ⌄ ⌃ (comentário 7)'],
-['normal','elevado n2 neutro','contorno + linha de luz às 10 h (Playful: linha à mão)','o disco de sempre'],
-['colorido','elevado n2 neutro; ícone e rótulo na cor do grupo','como o normal','barra de navegação por escolher'],
+['<b>leve</b>','elevado leve (face 12-42 %) + relevo + sombra curta','sem contorno; Playful: linha à mão fina; ícone bold (2,4)','teclas da sub-linha, chevrons'],
+['normal','elevado n2','contorno + linha de luz às 10 h (Playful: linha à mão)','o disco de sempre'],
+['colorido','elevado n2; ícone e rótulo na cor do grupo','como o normal','barra de navegação por escolher'],
 ['Escolhido','tom colorido (acento, ou a cor do grupo)','sem contorno','escolhido; disco da barra de navegação'],
-['CTA','elevado n2 neutro','contorno CTA + halo_CTA (Playful: linha CTA + riscos)','o mais importante do ecrã'],
+['CTA','elevado n2','contorno CTA + halo_CTA (Playful: linha CTA + riscos)','o mais importante do ecrã'],
 ['CTA + Escolhido','tom colorido','contorno CTA + halo_CTA','✦ do Guia aberto'],
+['<b>chevron</b>','leve; <b>a cor é a da linha de onde abre</b>: linha de acento → ícone de acento; linha dourada (CTA) → disco transparente, anel e ícone dourados','—','sub-linha, sub-painel da linha do tempo (AT-277)'],
 ])}
 ${grid([
-['leve · hoje (chevron mínimo)',l=>`${disc(38,'chev',ico('down',17))}${disc(38,'chev',ico('img',18))}`],
-['leve · novo (vidro + volume, sem contorno, ícone bold)',l=>dmc(l,sf('up n1','left:8px;right:8px;top:6px;bottom:6px;border-radius:20px',`<div class="flex" style="position:absolute;inset:0;justify-content:center;gap:14px">${sf('up leve disc rel','width:38px;height:38px',`<span class="x3 bold" style="display:contents">${ico('down',18)}</span>`)}${sf('up leve disc rel acc','width:38px;height:38px;color:var(--acc)',`<span class="x3 bold" style="display:contents">${ico('img',19)}</span>`)}${sf('up leve disc rel','width:38px;height:38px',`<span class="x3 bold" style="display:contents">${ico('cube',19)}</span>`)}</div>`),250,70),{raw:true}],
+['leve · novo (vidro + relevo, sem contorno, ícone bold)',l=>dmc(l,sf('up n1','left:8px;right:8px;top:6px;bottom:6px;border-radius:20px',`<div class="flex" style="position:absolute;inset:0;justify-content:center;gap:14px">${sf('up leve disc rel cha','width:38px;height:38px',`<span class="x3 bold" style="display:contents">${ico('down',18)}</span>`)}${sf('up leve disc rel acc','width:38px;height:38px;color:var(--acc)',`<span class="x3 bold" style="display:contents">${ico('img',19)}</span>`)}${sf('up leve disc rel','width:38px;height:38px',`<span class="x3 bold" style="display:contents">${ico('cube',19)}</span>`)}${sf('up leve disc rel chg','width:38px;height:38px',`<span class="x3 bold" style="display:contents">${ico('up',18)}</span>`)}</div>`),250,70),{raw:true}],
 ['normal · colorido · Escolhido · CTA',l=>dmc(l,sf('up n1','left:8px;right:8px;top:6px;bottom:6px;border-radius:20px',`<div class="flex" style="position:absolute;inset:0;justify-content:center;gap:12px">${sf('up n2 disc rel','width:44px;height:44px',i3('film',20))}${sf('up n2 disc rel','width:44px;height:44px',i3('book',20,ROLE[l][1]))}${sf('up n2 disc rel tc','width:44px;height:44px;--tcol:var(--acc);color:var(--onSel)',i3('play',20))}${sf('up n2 disc rel cta','width:44px;height:44px',i3('map',20))}</div>`),250,70),{raw:true}],
 ],250,70,'paper')}
 <style>.bold .ico{stroke-width:2.4}</style>
-${decR('K4','O botão «leve» (comentário 7: «vidro e volume, sem contornos, ícone mais bold… isto está no grupo dos botões?»).',[
-'<b>A · sim, é o estado «leve» do disco (grupo dos botões, nível 3): elevado de vidro + sombra curta, sem contorno, ícone bold; no Playful com linha à mão fina</b> — <b>Recomendado</b>: substitui o chevron mínimo de hoje e serve as teclas da sub-linha; no Playful todos os elementos têm linha (comentário 6).',
-'B · leve sem linha também no Playful: fica igual ao Premium, contra «linhas Playful em todos os elementos».'])}
 ${tbl(['Elemento','feito de','hoje → depois'],[
-['Botão com texto (TsButton)','principal = tom colorido · vidro = elevado n2 · tonal = elevado n2 opaco · texto = plano · positivo = tom colorido (verde) · + CTA / Escolhido como no disco','fica · 5 tipos (decidido)'],
+['Botão com texto (TsButton)','principal = tom colorido · vidro = elevado n2 · tonal = elevado n2 opaco · texto = plano · positivo = tom colorido (verde) · + CTA / Escolhido como no disco','fica · 5 tipos'],
 ['Ficha (TsChip)','elevado n2; on = Escolhido + ✓','fica'],
 ['Campo (TsField) · pesquisa','afundado (campo) ou elevado n1 (barra de pesquisa sobre a câmara)','fica'],
-['Interruptor · deslizador','afundado (trilho) + elevado n3 (botão); não há tipo «calha»','muda: apaga «calha»'],
+['Interruptor · deslizador','afundado (trilho) + elevado n3 (botão); não há tipo «calha»','apaga «calha»'],
 ['Segmentado','afundado + tecla escolhida elevada n3 (Playful: tom colorido + ✓)','fica'],
-['Azu (disco do Guia)','elevado n2 + contorno CTA + halo_CTA; 2 caras: Azu · ✦','fica (decidido)'],
+['Azu (disco do Guia)','elevado n2 + contorno CTA + halo_CTA; 2 caras: Azu · ✦','fica'],
 ['Ponto (estado · tempo) · tecla de período · selo · progresso','elevado n3 pequeno · elevado n3 · tom colorido · afundado + tom colorido','fica'],
 ])}
-<div class="dec ok"><b class="v">Visto (decidido, sem comentário = aprovado; «sim» no colorido):</b> colorido = ícone e rótulo na cor do grupo, o Escolhido enche com essa cor · tamanhos S 36 · M 44 · L 56 · tonal fica (face opaca) · Azu Playful com linha CTA + riscos · um disco do Guia com 2 caras · Escolhido é um estilo, ✓ só em cartões, fichas, segmentado · nomes do código de hoje · estados do disco = interruptores que se combinam (Cta, Strong, Role, Light). <b>Substituídos:</b> «cartão» deixou de ser uma superfície (= elevado n2 + contorno escolhido) · «placa de aviso dentro do Aviso» → tom invertido (K6).</div>`);
+${decOK('K4 · AT-266','O <b>leve</b> é um estado do disco (grupo dos botões, nível 3): vidro leve + relevo + sombra curta, sem contorno, ícone bold; Playful com linha à mão fina.','Substitui o chevron mínimo; serve as teclas da sub-linha e os chevrons.')}
+<div class="dec ok"><b class="v">✔ Decididos antes (ronda 2):</b> colorido = ícone e rótulo na cor do grupo, o Escolhido enche com essa cor · tamanhos do disco S 36 · M 44 · L 56 · tonal fica (face opaca) · Azu Playful com linha CTA + riscos · um disco do Guia com 2 caras · Escolhido é um estilo, ✓ só em cartões, fichas, segmentado · nomes do código de hoje · estados do disco = interruptores que se combinam (Cta, Strong, Role, Light). <b>Substituídos:</b> «cartão» deixou de ser uma superfície (= elevado n2 + contorno escolhido) · «placa de aviso dentro do Aviso» → tom invertido (K6).</div>`);
 
 /* ---------------- 3 components ---------------- */
-P.push(`<h2 id="s3">3. Nível 4 · Componentes (comentários 5-7 aplicados)</h2>
-<h3 id="c-nav">Barra de navegação · mais compacta, linha de luz que esvanece nos cantos</h3>
-<div class="parts">Feita de: elevado n1 com a forma NavBarShapeRule (berço −1) · disco Escolhido no tom da cor do grupo · Azu CTA · ícones coloridos com rótulo. Altura 66 → <b>56</b>; disco escolhido 54 → <b>50</b>; ícones 21 → 20.</div>
-${row4(['hoje (66)','compacta (56) <span class="rec">RECOMENDADO</span>'],(l,i)=>i==0?scrop(l,navToday(l,2),0,120,130):`<div style="zoom:.74">${dmc(l,navDemo(l,4,{ch:2,y:14}),390,120)}</div>`)}
-<p class="note2"><b>Espaço entre o botão e o rótulo</b> (comentário 5): a mesma barra com 0 · 2 · 4 px.</p>
-${row4(['0 px','2 px <span class="rec">RECOMENDADO</span>','4 px'],(l,i)=>`<div style="zoom:.74">${gapStrip(l,[0,2,4][i])}</div>`)}
-${decR('K5','Barra de navegação compacta.',[
-'<b>A · 56 de altura, disco escolhido 50, 2 px entre botão e rótulo, linha de luz esvanece nos cantos</b> — <b>Recomendado</b>: menos 10 px no ecrã, os rótulos continuam a ler-se (≥ 4,5:1 na tabela 1b).',
-'B · 52 de altura e 0 px: o rótulo cola ao ícone e o berço fica raso para o disco.'])}
-<h3 id="c-cmd">Linhas de comando · mais compactas, linha 1 mais funda</h3>
-<div class="parts">Feitas de: elevado n1 › linha 1 = afundado com discos normais + Escolhido (▶) › linha 2 = discos normais + CTA. Altura 182 → <b>136</b> (−46 px): discos 52 → 40, ▶ 56 → 46, sem a divisória.</div>
-${row4(['hoje','compacta <span class="rec">RECOMENDADO</span>'],(l,i)=>`<div style="zoom:.74">${dmc(l,cmdRows(l,i==1),390,i==1?160:206,4,i==1?'cfB':'cfA')}</div>`)}
-<h3 id="c-sub">Sub-linha · teclas «leves» com ícone bold, afundado mais visível</h3>
-<div class="parts">Feita de: elevado n1 + teclas = disco <b>leve</b> com rótulo (escolhida = contorno escolhido) + ⌄ leve + afundado com a linha do tempo.</div>
-${row4(['hoje','nova <span class="rec">RECOMENDADO</span>'],(l,i)=>i==0?scrop(l,subrow(l),0,200,200):`<div style="zoom:.74">${dmc(l,subNew(l),390,200)}</div>`)}
+P.push(`<h2 id="s3">3. Nível 4 · Componentes</h2>
+<h3 id="c-top">Barra de topo · a toda a largura, é o gradiente do topo (AT-273)</h3>
+<div class="parts">Feita de: superfície plana com gradiente 90 → 0 % (+ desfoque 14 px que esvanece) · discos normais 42 (✕ à esquerda, mapa e ⌄ à direita, a 14 px do topo) · título. Altura 132; a barra de pesquisa (elevado n1, 46) assenta na metade de baixo, a 72 px do topo.</div>
+${row4(['barra de topo + barra de pesquisa'],l=>dcrop(l,0,134))}
+<h3 id="c-nav">Barra de navegação · compacta, vidro, linha de luz que esvanece nos cantos</h3>
+<div class="parts">Feita de: elevado n1 (vidro com desfoque, como os painéis) com a forma NavBarShapeRule (berço −1) · disco Escolhido no tom da cor do grupo · Azu CTA · ícones coloridos com rótulo. Altura 66 → <b>56</b>; disco escolhido 54 → <b>50</b>; ícones 21 → <b>20</b>; Azu 40 → <b>38</b>; <b>2 px</b> entre botão e rótulo.</div>
+${IMG('r3_navbar.jpg')}
+<p class="note2">O espaço botão–rótulo foi escolhido a partir de 0 · 2 · 4 px (a mesma barra): <b>2 px</b>.</p>
+${row4(['0 px','2 px <span class="rec">FINAL</span>','4 px'],(l,i)=>`<div style="zoom:.74">${gapStrip(l,[0,2,4][i])}</div>`)}
+${decOK('K5 · AT-267','Barra de navegação: <b>56 de altura, disco escolhido 50, 2 px entre botão e rótulo, linha de luz esvanece nos cantos</b>.','Menos 10 px no ecrã; os rótulos lêem-se (≥ 4,5:1 nas 3 paredes).')}
+<h3 id="c-cmd">Linhas de comando · sem divisória, compactas (AT-276)</h3>
+<div class="parts">Feitas de: elevado n1 › linha 1 = afundado 48 de altura com discos 38 + Escolhido ▶ 44 › linha 2 (a 8 px) = discos 38 + CTA 42, sem rótulos e <b>sem linha de separação</b>. Altura total 132 (hoje 182).</div>
+${IMG('r3_comandos.jpg')}
+<h3 id="c-sub">Sub-linha · teclas leves, chevron na cor da linha de cima (AT-277)</h3>
+<div class="parts">Feita de: elevado n1 + linha de cima (acento, ou dourada quando é CTA) + teclas = disco <b>leve</b> com rótulo (escolhida = contorno escolhido) + chevron leve <b>na cor dessa linha</b> + afundado com a linha do tempo.</div>
+${IMG('r3_sublinha_chevron.jpg')}
 <h3 id="c-all">Os outros componentes do ecrã de ensaio</h3>
-${row4(['barra de topo + esbatido + barra de pesquisa','painel de filtros (2 níveis da linha do tempo)','aviso do sistema + painel do Guia'],(l,i)=>[dcrop(l,0,134),dcrop(l,132,446),dcrop(l,572,156)][i])}
+${row4(['painel de filtros (2 níveis da linha do tempo; o ⌃ sob o 1755 é dourado porque o 1755 é CTA)','aviso do sistema + painel do Guia'],(l,i)=>[dcrop(l,128,450),dcrop(l,572,156)][i])}
 ${tbl(['Componente','feito de (só nível 3)','hoje → depois'],[
-['Barra de topo (TsTopBar)','esbatido (plano + gradiente) + elevado n1 + discos normais + título','junta cápsula e barra fixa (D4)'],
+['Barra de topo (TsTopBar)','plano + gradiente 90 → 0 % a toda a largura + discos normais + título','junta cápsula, barra fixa e TsFade do topo (D4)'],
 ['Barra de pesquisa','elevado n1 + campo + 2 discos','fica'],
 ['Painel de filtros','elevado n2 › segmentado + ficha-campo «All · 12» (contorno escolhido) + sub-linha + linha do tempo (afundado › teclas + sub-painel n3)','fica (AT-250)'],
 ['Aviso do sistema (TsNotice)','tom invertido + disco de estado + halo_estado + botões','muda: K6'],
-['Painel do Guia','tom CTA (vidro + luzes) + contorno CTA + halo_CTA (cometa)','fica (V11)'],
+['Painel do Guia','tom CTA (vidro 86/70 % + luzes) + contorno CTA + halo_CTA (cometa)','muda: vidro mais denso no claro (contraste)'],
 ['Linhas de comando · sub-linha · barra de navegação','ver acima','muda: compactas'],
 ['Barra do item · folha · cartão de escolha · balão (On tap) · gravador','elevado n1/n2 + discos + Azu; balão = elevado com cor da categoria + linha à mão + halo_CTA','fica'],
 ])}
-${decR('K6','O aviso do sistema: tom próprio ou cor de estado na face?',[
-'<b>A · tom «invertido» (placa sólida, escura no claro e clara no escuro) + a cor do estado só no disco e no halo_estado</b> — <b>Recomendado</b>: lê-se sobre qualquer câmara (PR-27) e a cor diz o estado sem pintar a placa.',
-'B · face na cor do estado (laranja, verde…): texto fraco sobre laranja e verde ao sol.'])}
-<p class="note2">Os duplicados D1-D12 da versão anterior (barra de navegação pintada à parte, 3 caras do Guia, 2 teclas de período, 3 pintores de esbatido, brilhos dourados próprios…) continuam a juntar-se como estava; com os níveis, cada um passa a ler a superfície e as linhas dos níveis 1-2.</p>`);
+${decOK('K6 · AT-268','Aviso do sistema: <b>tom invertido</b> (placa sólida, escura no claro e clara no escuro) + a cor do estado só no disco e no halo_estado.','Lê-se sobre qualquer câmara (PR-27): 2,2-7,3:1 contra a parede.')}
+<p class="note2">Os duplicados D1-D12 encontrados na ronda 1 (barra de navegação pintada à parte, 3 caras do Guia, 2 teclas de período, 3 pintores de esbatido, brilhos dourados próprios…) juntam-se nos passos do §9; cada um passa a ler a superfície e as linhas dos níveis 1-2.</p>`);
 
 /* ---------------- 4 global colours ---------------- */
-P.push(`<h2 id="s4">4. As cores globais (comentário 4: «onde definir as cores dos grupos?»)</h2>
-<ul class="b"><li><b>Hoje há 4 cópias das cores dos grupos</b> (About, Stories, Media, Games, Visit): o Lab <code>lab_src/src/core/theme.js</code> (tons antigos), a lista em C# <code>ThemeTableImport.UnityKeeps</code> (vence o Lab), o tema gerado <code>Theme.default.asset/.uss</code> (<code>--ts-family-*</code>) e um literal na maqueta <code>v12_mock.html</code> (<code>ROLE</code>, mais fundo).</li>
-<li>O «colorido» do botão usa outra família, <code>--ts-role-*</code>, com os mesmos nomes e cores diferentes (role-story azul-céu, family-stories sépia).</li>
-<li>Categorias dos balões: dados da parede (<code>Apps/&lt;App&gt;/Data/markers.json › category_styles</code>) + sementes em C# com outra paleta (<code>DefaultCategoryStyles.cs</code>). Estado: <code>--ts-status-*</code>, <code>--ts-warning</code>… e cores de condição por parede. Dourado CTA <code>#F2B544</code> copiado em literais.</li></ul>
-${tbl(['Família','uma só casa (proposta)','quem pode mudar'],[
+P.push(`<h2 id="s4">4. As cores globais</h2>
+<ul class="b"><li><b>Hoje há 4 cópias das cores dos grupos</b> (About, Stories, Media, Games, Visit): o Lab <code>lab_src/src/core/theme.js</code> (tons antigos), a lista em C# <code>ThemeTableImport.UnityKeeps</code> (vence o Lab), o tema gerado <code>Theme.default.asset/.uss</code> (<code>--ts-family-*</code>) e um literal na maqueta <code>v12_mock.html</code> (<code>ROLE</code>).</li>
+<li>O «colorido» do botão usa outra família, <code>--ts-role-*</code>, com os mesmos nomes e cores diferentes. Categorias dos balões: <code>markers.json › category_styles</code> por parede + sementes em C# com outra paleta (<code>DefaultCategoryStyles.cs</code>). Dourado CTA <code>#F2B544</code> copiado em literais.</li></ul>
+${tbl(['Família','a única casa','quem pode mudar'],[
 ['Grupos (About, Stories, Media, Games, Visit, Guia…)','tema › <b>Cores globais › Grupos</b> (<code>--ts-family-*</code>, por look)','framework; a app escolhe outra cor por grupo em <code>card.json › nav_bar.items[].color</code> (já existe)'],
 ['Acento / Escolhido','tema › Cores globais › Acento (<code>--ts-accent</code>, <code>--ts-on-accent</code>)','framework (o estilo escolhe a variante)'],
-['CTA dourado','tema › Cores globais › CTA (<code>--ts-cta-gold</code> e derivados: tinta, halo, contorno)','framework'],
+['CTA dourado','tema › Cores globais › CTA (<code>--ts-cta-gold</code>; tinta <code>--ts-gold-ink</code>, halo, contorno)','framework'],
 ['Estado (info, aviso, ok, erro)','tema › Cores globais › Estado (<code>--ts-status-*</code>)','framework'],
-['Categorias dos balões','dados da parede (<code>markers.json</code>); a semente C# passa a ler a mesma paleta','parede'],
+['Categorias dos balões','dados da parede (<code>markers.json</code>); <code>DefaultCategoryStyles</code> passa a usar a mesma paleta','parede'],
 ])}
-${decR('K7','Uma só casa para as cores globais.',[
-'<b>A · o tema (Theme.default.asset), grupo «Cores globais», editado no Editor em 1.2.1 Base › Cores globais e visto no ecrã de ensaio; o Lab e a maqueta passam a ler o tema gerado (v12_tokens.js), UnityKeeps das cores sai; o «colorido» usa --ts-family-* e --ts-role-* sai</b> — <b>Recomendado</b>: uma cópia, um sítio para mudar, e o colorido = a cor do grupo (como já decidido).',
-'B · ficheiro de cores por app (<code>Apps/&lt;App&gt;/Data/app/colours.json</code>): útil para marcas diferentes, mas duplica o tema para 2 apps que usam as mesmas cores.'])}`);
+${decOK('K7 · AT-269','A única casa é o <b>tema</b> (Theme.default.asset), grupo «Cores globais», editado em 1.2.1 Base › Cores globais e visto no ecrã de ensaio.','O Lab e a maqueta passam a ler o tema gerado (<code>v12_tokens.js</code>); as cores saem de UnityKeeps; o «colorido» usa <code>--ts-family-*</code> e <code>--ts-role-*</code> sai.')}`);
 
 /* ---------------- 5 editor ---------------- */
 P.push(`<h2 id="s5">5. No Editor (tab App) · antes → depois</h2>
-<ul class="b"><li>Um nó por nível, por ordem; o nome diz o nível. Cada nó abre o <b>ecrã de ensaio</b> no seu nível (1 = só superfícies …), com o look e o fundo (normal · sol · interior) no topo: muda-se um valor e vê-se o efeito.</li>
-<li>Os valores só se afinam em 1.2.2 e 1.2.3; 1.2.4-1.2.6 só escolhem (que superfície e que linhas cada estado veste).</li>
-<li>Os números passam a seguir a ordem; os antigos vão para a lista de números retirados do índice.</li></ul>
+<ul class="b"><li>Um nó por nível, por ordem; o nome diz o nível. Cada nó abre o <b>ecrã de ensaio</b> no seu nível, com look e parede (normal · sol · interior) no topo: muda-se um valor e vê-se o efeito.</li>
+<li>Os valores só se afinam em 1.2.1-1.2.3; 1.2.4-1.2.6 só escolhem (que superfície e que linhas cada estado veste).</li></ul>
 <div class="figs"><div class="tree mono" style="flex:1;min-width:560px">HOJE (EditorIndex.json, 153 linhas)
 ▾ 1.2 Styles
    ▸ 1.2.1 Tokens            <span class="c">26 · estilos, acento, … + 7 vidros + Tokens (DEV)</span>
@@ -983,16 +1020,16 @@ P.push(`<h2 id="s5">5. No Editor (tab App) · antes → depois</h2>
    ▸ 1.2.11 In the world     <span class="c">17</span>
    ▸ 1.2.12 Media kit        <span class="c">28</span>
    ▸ 1.2.6 Lab tools         <span class="c">LAB</span></div>
-<div class="tree mono" style="flex:1;min-width:640px">DEPOIS
-▾ 1.2 Estilos            <span class="c">topo: ecrã de ensaio · look · fundo · nível</span>
+<div class="tree mono" style="flex:1;min-width:640px">DEPOIS (AT-270)
+▾ 1.2 Estilos            <span class="c">topo: ecrã de ensaio · look · parede · nível</span>
    ▾ <span class="chg">1.2.1 Base</span>          <span class="c">estilos, acento, arredondado, densidade, voz,</span>
          <span class="c">fontes, tipo, ícones, formas,</span> <span class="nwt">Cores globais</span> <span class="c">(grupos, acento, CTA, estado)</span>
    ▾ <span class="nwt">1.2.2 Nível 1 · Superfícies</span>   <span class="c">mostra o nível 1</span>
          Profundidade <span class="c">(elevado · plano · afundado)</span> · Tom <span class="c">(neutro · colorido · CTA · invertido)</span>
-         Passos n1 · n2 · n3 <span class="c">(face, transparência, gradiente, desfoque, sombra)</span> · Config A/B/C
+         Passos n1 · n2 · n3 <span class="c">(face, desfoque, saturação, gradiente, relevo, sombra)</span> · Barra de topo <span class="c">(gradiente)</span>
    ▾ <span class="nwt">1.2.3 Nível 2 · Linhas e luz</span> <span class="c">mostra o nível 2</span>
-         Contorno · Linha à mão <span class="c">(caneta)</span> · Linha de luz · Halo <span class="c">(CTA · estado)</span> · Divisória
-   ▾ <span class="chg">1.2.4 Nível 3 · Elementos</span>   <span class="c">disco (7 estados, S·M·L, espaço do rótulo) · botão · ficha ·</span>
+         Contorno <span class="c">(luz → sombra)</span> · Linha à mão <span class="c">(pincel)</span> · Linha de luz · Halo <span class="c">(CTA · estado)</span> · Divisória
+   ▾ <span class="chg">1.2.4 Nível 3 · Elementos</span>   <span class="c">disco (estados, S·M·L, espaço do rótulo, chevron) · botão · ficha ·</span>
          <span class="c">campo · interruptor · deslizador · segmentado · Azu · ponto · tecla · selo · progresso</span>
    ▾ <span class="chg">1.2.5 Nível 4 · Componentes</span> <span class="c">barra de topo · pesquisa · filtros · linha do tempo · sub-linha ·</span>
          <span class="c">comandos · barra do item · navegação (forma, destaque) · aviso · painel do Guia · folha · cartão · balão</span>
@@ -1003,81 +1040,134 @@ ${tbl(['Hoje','vai para','porquê','marca'],[
 ['1.2.1 Tokens › estilos, acento, arredondado, densidade, voz, motivo, cores dos botões, estilo de linha','1.2.1 Base','escolhas do estilo, não aspeto de uma peça','fica'],
 ['1.2.1 › 7 vidros (opacidade, painel, folha, empilhada, média, palco, tab)','1.2.2 Superfícies › passos n1-n3 + tom','7 nomes por sítio → 3 passos','juntar'],
 ['1.2.1 › arestas dos controlos · sombras','1.2.3 contorno · 1.2.2 profundidade','são traços base','mover'],
-['1.2.1 › tinta dourada · luz forte · formatos','1.2.1 Cores globais · 1.2.2 fundo «sol» · 1.2.6 Páginas','—','mover'],
-['1.2.3 Elements (fontes, tipo, ícones, formas)','1.2.1 Base','o nome «Elements» enganava: são base, não elementos','renomear'],
+['1.2.1 › tinta dourada · luz forte · formatos','1.2.1 Cores globais · 1.2.2 parede «sol» · 1.2.6 Páginas','—','mover'],
+['1.2.3 Elements (fontes, tipo, ícones, formas)','1.2.1 Base','o nome «Elements» enganava','renomear'],
 ['1.2.4 Components › botão, disco, ficha, escolha, progresso, pontos, ponto de estado, selo, Azu, campo, segmentado, chevron, marcador','1.2.4 Elementos','nível 3','mover'],
 ['1.2.4 › barra de navegação (×4 linhas), sub-linha (×2), barra do item, barra do painel, linha do tempo, aviso, gravador, moldura, mão, leitura, cartão, mapa, mini leitor, folha','1.2.5 Componentes','nível 4; a barra de navegação deixa de estar em 2 nós','mover'],
 ['1.2.4 › «The path», «States › Empty», contagem','1.2.6 Páginas','estados de página','mover'],
 ['1.2.7 Panels (estados, inset)','1.2.2 Superfícies + 1.2.5 folha','o painel é uma superfície','juntar'],
 ['1.2.10 Materials › Surfaces, Glass volume/cloud','1.2.2 Superfícies','—','juntar'],
-['1.2.10 › Balloon › contorno, linha normal/bold','1.2.3 Linhas e luz','sem linhas «do balão»: o balão usa as linhas base','juntar'],
+['1.2.10 › Balloon › contorno, linha normal/bold','1.2.3 Linhas e luz','o balão usa as linhas base','juntar'],
 ['1.2.10 › fita, ponto de categoria, placa · Aurora, luz viva','1.2.5 balão · 1.2.5 painel do Guia','são componentes','mover'],
 ['1.2.5 Effects + 1.2.9 Effect defaults','1.2.7 Efeitos e movimento','um nó','juntar'],
 ['Tokens (DEV) (tabela à mão)','1.2.1 Base › Tokens (DEV)','fica só leitura','fica'],
 ])}
-<p class="note2">Contagem: 11 nós → 10; ≈ 153 linhas → ≈ 135 (−7 vidros, −4 nav duplicadas, −3 linhas do balão, −2 efeitos, …). Achados: <code>_5.2_Editor_Hierarchy.md</code> ainda lista 1.2.1-1.2.6 antigos; comentários no código dizem «1.2.2 Tokens» e «1.2.3 Primitives»; 1.2.10 diz «construído» com 3 de 17 linhas vivas.</p>
-${decR('K8','Renumerar os nós 1.2.x pela ordem dos níveis.',[
-'<b>A · renumerar 1.2.1-1.2.10 (os números velhos vão para retiredNumbers)</b> — <b>Recomendado</b>: a ordem e o número dizem o nível; hoje 1.2.7 vem antes de 1.2.5.',
-'B · manter os números e só reordenar: menos mudanças no índice, mas «1.2.10» continua a vir antes de «1.2.5».'])}`);
+<p class="note2">Contagem: 11 nós → 10; ≈ 153 linhas → ≈ 135. Por corrigir no mesmo passo: <code>_5.2_Editor_Hierarchy.md</code> ainda lista 1.2.1-1.2.6 antigos; comentários no código dizem «1.2.2 Tokens» e «1.2.3 Primitives»; 1.2.10 diz «construído» com 3 de 17 linhas vivas; KitOptions Chevron/TitleWeight/ButtonShine já não existem mas AT-201/AT-230 ainda os citam.</p>
+${decOK('K8 · AT-270','<b>Renumerar 1.2.1-1.2.10 pela ordem dos níveis</b>; os números velhos vão para <code>retiredNumbers</code> do índice.','A ordem e o número dizem o nível.')}`);
 
 /* ---------------- 6 code ---------------- */
 P.push(`<h2 id="s6">6. Na estrutura do código</h2>
 <ul class="b"><li>Os níveis 1-2 são os únicos que pintam: <code>TsSurface</code> (profundidade, tom, passo) e os pintores de linhas e luz. Os elementos só chamam <code>TsSurface.Wear</code> + linhas; nenhum componente tem pintura própria.</li>
-<li>Pastas agrupadas por nível (mover com o <code>.meta</code>, os GUIDs ficam).</li></ul>
+<li>Pastas por nível (git mv com o <code>.meta</code>, os GUIDs ficam; os namespaces não mudam).</li></ul>
 <div class="tree mono">TileStories/Assets/Framework/Services/Runtime/Ui/
 ├─ Theme/ · Shared/ · Effects/ · Motion/ · Screens/ · Frames/ · Show/ …  (sem mudança)
 └─ Components/
-   ├─ <span class="nwt">1_Surfaces/</span>  TsSurface <span class="c">(depth · tone · nest)</span> · TsVolume+VolumeRule <span class="c">(a sombra/relevo da profundidade)</span> · TsFade · TsBackdrop · TsVeil · Light/ · Surfaces.uss
+   ├─ <span class="nwt">1_Surfaces/</span>  TsSurface <span class="c">(depth · tone · nest)</span> · TsVolume+VolumeRule <span class="c">(relevo + sombra da profundidade)</span> · TsFade · TsBackdrop · TsVeil · Light/ · Surfaces.uss
    │              <span class="del">TsPanel</span> · <span class="del">TsPanelBar</span> · <span class="del">TsMaterial</span> · <span class="del">TsTextPanel</span>
-   ├─ <span class="nwt">2_Lines/</span>     TsRoughFrame+HandShapeRule+HandPenRule · TsGlint+GlintRule <span class="c">(linha de luz, esvanece)</span> · TsHalo <span class="c">(CTA · estado)</span> · ChosenBlurRule · TsRing <span class="c">(contorno)</span> · Lines.uss <span class="c">(era Materials.uss)</span>
+   ├─ <span class="nwt">2_Lines/</span>     TsRoughFrame+HandShapeRule+HandPenRule <span class="c">(pincel)</span> · TsGlint+GlintRule <span class="c">(linha de luz)</span> · TsHalo <span class="c">(CTA · estado)</span> · ChosenBlurRule · TsRing <span class="c">(contorno)</span> · Lines.uss <span class="c">(era Materials.uss)</span>
    ├─ <span class="nwt">3_Elements/</span>  Buttons/ · <span class="chg">Chips/</span> · Controls/ · Fields/ · Icons/ · Type/ · Messages/ <span class="c">(TsBadge, TsDots, TsProgress)</span> · Timeline/TsPeriodKey
    ├─ <span class="nwt">4_Components/</span> Nav/ <span class="c">(TsNavBar, SubRowView…)</span> · Page/ <span class="c">(TsTopBar, TsItemBar, TsCommandRows…)</span> · TsNotice · Talk/ · Media/ · Balloon/ · Show/ · Mini/ · Edge/ · Lists/ · TsSheet
-   └─ KitOptions.cs · KitPaint.cs <span class="c">(KitPaint: só o que ainda não passou para 1-2; meta: vazio)</span></div>
+   └─ KitOptions.cs · KitPaint.cs <span class="c">(KitPaint esvazia-se à medida que os componentes leem 1-2)</span></div>
 ${tbl(['Hoje (no código)','Depois','marca'],[
-['TsSurface kinds glass · solid · ink · well · stage · card · nested · bar · sheet · stack','TsSurface(depth: Raised·Flat·Sunk, tone: Neutral·Colour·Cta·Inverse, nest: 1-3)','juntar'],
-['--vol glass/nested/well/control/raised/stack-*/track/commands-*/notice','a sombra da profundidade (TsVolume lê depth + nest)','juntar'],
-['TsGlint Panel/Button · TsHalo disc/capsule/balloon/sparks/thin/soft · notice-light','TsGlint (1 forma + disco) · TsHalo(Cta | State)','juntar'],
+['TsSurface kinds glass · solid · ink · well · stage · card · nested · bar · sheet · stack','TsSurface(depth: Raised·Flat·Sunk, tone: Neutral·Colour·Cta·Inverse, nest: 1-3) + Light (disco leve)','juntar'],
+['--vol glass/nested/well/control/raised/stack-*/track/commands-*/notice','relevo + sombra da profundidade (TsVolume lê depth + nest)','juntar'],
+['TsGlint Panel/Button · TsHalo disc/capsule/balloon/sparks/thin/soft · notice-light','TsGlint (banda + curva do disco) · TsHalo(Cta | State)','juntar'],
 ['Calha (track + track-floor)','afundado + elevado n3','apagar o tipo'],
-['TsChevron disco próprio','TsIconButton.Light (leve)','juntar'],
+['TsChevron disco próprio','TsIconButton.Light (leve) + cor da linha','juntar'],
 ])}
-${decR('K9','Pastas por nível.',[
-'<b>A · 4 pastas por nível dentro de Components/ (1_Surfaces, 2_Lines, 3_Elements, 4_Components), mover com git mv + .meta</b> — <b>Recomendado</b>: a ontologia vê-se no disco; os namespaces não mudam.',
-'B · manter as pastas de hoje e dizer o nível só no cabeçalho de cada ficheiro: zero risco, mas Surfaces/ continua a misturar pintores de linhas.'])}`);
+${decOK('K9 · AT-271','<b>4 pastas por nível dentro de Components/</b> (1_Surfaces, 2_Lines, 3_Elements, 4_Components), movidas com git mv + .meta.','A ontologia vê-se no disco.')}`);
 
 /* ---------------- 7 data ---------------- */
 P.push(`<h2 id="s7">7. Nos dados</h2>
-<ul class="b"><li>Tudo vive no tema <code>Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset</code> (por estilo × modo), com nomes que dizem o nível; a app só escolhe (<code>card.json</code> para as cores dos grupos); nada novo em paredes nem no visitante.</li>
-<li>O Editor escreve no tema só a partir dos nós 1.2.1-1.2.3; os nós 1.2.4-1.2.6 escrevem escolhas (que superfície/linha), nunca valores.</li></ul>
-${tbl(['Nível','tokens (prefixo)','exemplos'],[
-['Base · cores globais','<code>--ts-family-*</code> · <code>--ts-accent*</code> · <code>--ts-cta-gold*</code> · <code>--ts-status-*</code>','--ts-family-media · --ts-cta-gold-ink'],
-['1 Superfícies','<code>--ts-surf-&lt;depth&gt;-n&lt;1-3&gt;-*</code> · <code>--ts-surf-tone-*</code>','--ts-surf-raised-n1-face · --ts-surf-sunk-shadow · --ts-surf-sunk-edge · --ts-surf-tone-inverse'],
-['2 Linhas e luz','<code>--ts-line-*</code> · <code>--ts-hand-*</code> · <code>--ts-glint-*</code> · <code>--ts-halo-*</code>','--ts-line-outline-fine · --ts-glint-fade · --ts-halo-cta'],
-['3 Elementos','só tamanhos e escolhas: <code>--ts-disc-s/m/l</code> · <code>--ts-disc-label-gap</code>','--ts-disc-label-gap: 2px'],
-['4 Componentes','só medidas: <code>--ts-navbar-height</code> · <code>--ts-commands-*</code>','--ts-navbar-height: 56px'],
+<ul class="b"><li>Tudo vive no tema <code>Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset</code> (por estilo × modo), com nomes que dizem o nível (§9.2); a app só escolhe (<code>card.json</code> para as cores dos grupos); nada novo em paredes nem no visitante.</li>
+<li>O Editor escreve no tema só a partir dos nós 1.2.1-1.2.3; os nós 1.2.4-1.2.6 escrevem escolhas (que superfície/linha), nunca valores.</li>
+<li>Retirados: ≈ 25 aliases de face, os tipos de volume por sítio, <code>--ts-role-*</code>, <code>--ts-hand-bold</code>, as chaves de borda por sítio (period-key-edge, era-key-edge, subrow-key-edge); entram na lista de nomes retirados da ThemeTokenGuard (uso = vermelho). Migração: uma tabela velho → novo no <code>ThemeTableImport</code>, uma vez (§9.3).</li></ul>`);
+
+/* ---------------- 8 decisions ---------------- */
+P.push(`<h2 id="s8">8. Decisões (todas tomadas)</h2>${tbl(['ID','decisão'],[
+['AT-263 · K1','superfícies = config D (vidro), valores §9.2'],['AT-264 · K2','ecrã de ensaio com 3 paredes: normal · sol · interior'],['AT-265 · K3','relevo e sombra = nível 1 (profundidade)'],
+['AT-266 · K4','disco leve = estado do disco'],['AT-267 · K5','barra de navegação 56 / disco 50 / rótulo a 2 px / linha de luz esvanece'],['AT-268 · K6','aviso = tom invertido + halo_estado'],
+['AT-269 · K7','cores globais no tema, 1.2.1 › Cores globais'],['AT-270 · K8','Editor renumerado por nível'],['AT-271 · K9','pastas por nível'],
+['AT-272','ontologia em 5 níveis + um ecrã de ensaio'],['AT-273','barra de topo a toda a largura = gradiente 90 → 0 %'],['AT-274','o contorno tem luz (em cima) e sombra (em baixo)'],
+['AT-275','Playful: vidro + relevo + pincel fino em todos os elementos'],['AT-276','linhas de comando compactas, sem divisória'],['AT-277','chevron na cor da linha de onde abre'],
+])}`);
+
+/* ---------------- 9 Unity guide ---------------- */
+const tokRows=Object.keys(TN).map(k=>[`<code>${TN[k][0]}</code>`,TN[k][1],TN[k][2],...LK.map(l=>`<code style="font-size:11px">${CFG_D[l][k]}</code>`)]);
+P.push(`<h2 id="s9">9. Guia de implementação Unity</h2>
+<p class="lead">Para o agente Unity: seguir por esta ordem, um nível de cada vez, cada passo com a sua folha maqueta | Unity (4 looks × 3 paredes) e as medidas abaixo. A referência do aspeto é esta página e os prints <code>r3_*</code> (nunca o Lab). Não cabe → parar e perguntar com os dois prints (visual-check §1); nunca adaptar o aspeto.</p>
+<h3 id="s9-1">9.1 Ler primeiro</h3>
+<ul class="b"><li>Decisões: <code>decisions/app-tab.md</code> AT-263 … AT-277 (esta página), mais AT-250 (hierarquia do painel de filtros), AT-252 (teclas de período), AT-258 (brilho em banda), AT-262 (pincel, Azu 3D), PR-27 (aviso sólido), NB-101 (berço −1).</li>
+<li>Prints-alvo (todos em <code>design_review/kit_types/</code>): ${['r3_d1_superficies.jpg','r3_d2_linhas.jpg','r3_d3_elementos.jpg','r3_d4_componentes.jpg','r3_ambientes.jpg','r3_contornos_ABC.jpg (linha B)','r3_pincel_2x.jpg','r3_navbar.jpg','r3_comandos.jpg','r3_sublinha_chevron.jpg'].map(f=>`<code>${f}</code>`).join(' · ')}. O ecrã de ensaio vivo: abrir esta página com <code>?cap=r3d1</code> … <code>?cap=r3d4</code>, <code>?cap=r3env</code>.</li>
+<li>Contraste medido (o alvo numérico): <code>kit_types/contrast_r3.js</code>, linhas «D».</li></ul>
+<h3 id="s9-2">9.2 Tokens finais por look (níveis 1 e 2)</h3>
+<p class="note2">A mesma tabela gera o CSS desta página (<code>CFG_D</code>): o que se vê nos prints é exatamente isto. Nível 1 = superfícies, 2 = linhas e luz. Playful claro = Premium claro exceto o tom invertido. Nos escuros o n3 não é mais claro que o n2 de propósito: o n3 vive dentro do afundado (destaca-se 1,6-2,0:1) e leva texto de acento, que precisa de ≥ 4,5:1.</p>
+${tbl(['token Unity','nível','o que é',...LK.map(l=>LOOK[l])],tokRows)}
+${tbl(['Medida (token)','valor','onde'],[
+['--ts-surf-top-fade','90 % → 70 % a 42 % → 0 % em 132 px; desfoque esvanece com máscara 45 % → 0','barra de topo (a toda a largura)'],
+['--ts-surf-tone-cta-lights','as 3 luzes do Live (V11) por baixo do vidro CTA','painel do Guia'],
+['--ts-line-outline-width · -fine · -chosen · -cta','1,5 · 1 · 2,5 · 2 px','contorno'],
+['--ts-glint-fade','0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo','linha de luz'],
+['--ts-hand-normal · -fine · -cta','1,6 · 1,1 · 2,2 px (Playful; = 2 × 0,8 · 2 × 0,55 · 2,6 × 0,85)','pincel'],
+['--ts-hand-wobble · -taper · -overshoot · -soft','ondulação 1,1 px em 3 frequências (3, 8, 19 por volta); variação de largura ±35 % lenta + ±22 % rápida; pontas afiladas em 9 passos de 2 px até 12 %; excesso 10 px; desfoque 0,25 px','pincel (HandPenRule)'],
+['--ts-navbar-height · --ts-navbar-chosen · --ts-disc-label-gap · --ts-navbar-icon · --ts-navbar-guide','56 · 50 · 2 · 20 · 38 px','barra de navegação'],
+['--ts-commands-well · -disc · -play · -row2 · -cta · -gap','48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132','linhas de comando'],
+['--ts-disc-light-icon-stroke','2,4','disco leve (ícone bold)'],
+['--ts-disc-s · -m · -l','36 · 44 · 56','discos'],
 ])}
-<p class="note2">Retirados: ≈ 25 aliases de face, os tipos de volume por sítio, <code>--ts-role-*</code> (K7), <code>--ts-hand-bold</code>, as chaves de borda por sítio (period-key-edge, era-key-edge, subrow-key-edge); entram na lista de nomes retirados da ThemeTokenGuard (uso = vermelho). Migração: uma tabela velho → novo no <code>ThemeTableImport</code>, uma vez.</p>`);
+<h3 id="s9-3">9.3 Velho → novo (tokens, tipos, nós)</h3>
+${tbl(['Hoje','Novo'],[
+['--ts-glass-panel · --ts-navbar-glass · --ts-glass-bar · --ts-glass-narrow · glass-plate · app-glass','--ts-surf-raised-n1-face'],
+['--ts-glass-nested · --ts-chip-face · stack-1/2-face · --ts-button-glass · --ts-glass-over · chrome-glass · glass-read · glass-firm','--ts-surf-raised-n2-face'],
+['lvS (sub-painel) · --ts-period-key-face · subrow-key-face','--ts-surf-raised-n3-face'],
+['--ts-chevron-light-face/-alpha · TsChevron face','--ts-surf-raised-light-face'],
+['--ts-well-face · commands-item-face · stack-well-face · track-floor','--ts-surf-sunk-face (+ -shadow*, -edge, -ring, -lip*)'],
+['--ts-glass-volume · --ts-nested-volume · --ts-control-drop · --ts-glass-drop · --vol raised/stack-*/control/chosen','--ts-surf-raised-relief + --ts-surf-raised-n1/n2/n3-shadow'],
+['--ts-panel · --ts-solid-* · notice plate · chrome-band','--ts-surf-tone-inverse'],
+['Live frost (V11 --fLive)','--ts-surf-tone-cta-frost'],
+['--ts-outline (Premium rim) · --ts-nested-line · --ts-cta-line · --ts-chosen-border','--ts-line-outline · -fine · (cor CTA / escolhido nas larguras de 9.2)'],
+['--ts-glint-* (AT-258 banda)','--ts-glint-line + --ts-glint-fade'],
+['--ts-cta-halo · --ts-halo-rim · topbar-glow · notice-light-*','--ts-halo-cta · --ts-halo-state'],
+['--ts-hand-bold','--ts-hand-cta'],
+['--ts-role-*','--ts-family-* (colorido = cor do grupo)'],
+['TsPanel · TsPanelBar · TsMaterial · TsTextPanel','TsSurface (apagar os 4)'],
+['nós 1.2.1/.3/.4/.7/.9/.8/.10/.5/.11/.12/.6','1.2.1 … 1.2.10 (tabela §5)'],
+])}
+<h3 id="s9-4">9.4 Ordem de construção (um nível de cada vez; cada passo só arranca com o anterior aceite)</h3>
+${tbl(['Passo','o quê','alvo (print)','aceitação medida','prova (testes e guardas)'],[
+['<b>U1 · Nível 1</b>','tokens §9.2 (nível 1) no tema com a tabela velho → novo; <code>TsSurface</code>(depth, tone, nest, Light) + relevo/sombra em TsVolume; desfoque (UI Toolkit: o vidro desfocado do kit, igual à barra de navegação de hoje); <b>a página demo «Ecrã de ensaio» na tab App</b> com o layout de §1 em nível 1 e as 3 paredes; nó 1.2.2','<code>r3_d1_superficies.jpg</code> (4 looks)','em píxeis, por look: n1 vs parede ≥ 1,25 · n2 vs n1 ≥ 1,25 · afundado vs pai ≥ 1,25 · aresta de cima ≥ 1,6 · n3 vs afundado ≥ 1,25 (valores D em contrast_r3.js; Unity dentro de −10 %)','EditMode: <code>SurfaceRuleTests</code> (depth × tone × nest → nomes de tokens, 36 casos) · ThemeTokenGuard com os nomes retirados (plantar um uso = vermelho) · folha maqueta | Unity 4 looks × 3 paredes'],
+['<b>U2 · Nível 2</b>','contorno com gradiente luz → sombra (B) em todos os looks; linha de luz que esvanece; halo (CTA · estado); divisória; pincel Playful em todos os elementos (HandPenRule: larguras, ondulação, pontas, excesso, suavidade de 9.2); nó 1.2.3','<code>r3_d2_linhas.jpg</code> · <code>r3_contornos_ABC.jpg</code> (linha B) · <code>r3_pincel_2x.jpg</code>','contorno visível nos 4 looks (aresta de cima do n1 ≥ 1,6:1 contra a face); pincel: largura entre 0,05× e 1,57× da base, pontas afiladas visíveis a 2×','EditMode: <code>HandPenRuleTests</code> (limites de largura, afilamento nas pontas, excesso 10 px, semente estável) · <code>GlintRuleTests</code> (esvanecer 0/22/78/100 %) · folha 4 looks + recorte 2× Playful'],
+['<b>U3 · Nível 3</b>','estados do disco (incl. leve e chevron na cor da linha), botão, ficha, campo, interruptor, deslizador, segmentado, Azu, ponto, tecla; só escolhem 1+2 (nenhum valor próprio); nó 1.2.4','<code>r3_d3_elementos.jpg</code> · grelhas do §2','texto e ícones ≥ 4,5:1 nas 3 paredes; disco leve sem contorno no Premium, linha fina no Playful','EditMode: <code>ButtonStateRuleTests</code> (estado → superfície + linhas; chevron: acento → acento, CTA → dourado) · guarda «elementos só compõem» (nenhum <code>style.backgroundColor/opacity</code> fora de 1_Surfaces e 2_Lines)'],
+['<b>U4 · Nível 4</b>','barra de topo a toda a largura (gradiente), barra de pesquisa, painel de filtros, sub-linha, linhas de comando compactas, barra de navegação compacta (56/50/2/20), aviso invertido, painel do Guia; KitPaint esvazia-se; nó 1.2.5','<code>r3_d4_componentes.jpg</code> · <code>r3_ambientes.jpg</code> · <code>r3_navbar.jpg</code> · <code>r3_comandos.jpg</code> · <code>r3_sublinha_chevron.jpg</code>','o pior texto ≥ 4,5:1 em cada look × parede (D: 4,52-5,49); medidas exatas: nav 56 / disco 50 / rótulo 2 px; comandos 132 de altura, sem divisória','EditMode: <code>NavBarShapeRuleTests</code> (56/50/2) · <code>CommandRowsLayoutTests</code> (132, sem divisória) · teste de composição (componentes só usam elementos) · PlayMode: o ecrã de ensaio abre nos 3 fundos'],
+['<b>U5 · Editor</b>','renumerar 1.2.x (K8) com retiredNumbers; 1.2.1 Base › Cores globais (K7); cada nó abre o ecrã de ensaio no seu nível; <code>_5.2</code> e comentários corrigidos','árvore de §5','cada linha muda a app e o ecrã de ensaio; 0 linhas «planeadas» nos nós 1.2.2-1.2.5','<code>EditorIndexTests</code> (números por ordem, retiredNumbers, cada linha com dono) · um teste real por linha nova (editor-rows)'],
+['<b>U6 · Pastas e limpeza</b>','git mv para 1_Surfaces, 2_Lines, 3_Elements, 4_Components (K9); apagar TsPanel/TsPanelBar/TsMaterial/TsTextPanel, «calha», --ts-role-*, UnityKeeps das cores; Lab e maqueta leem v12_tokens.js','—','compila; 0 referências aos nomes retirados','compilação limpa · ThemeTokenGuard + guarda de nomes retirados nos ficheiros do kit e dos clientes'],
+])}
+<p class="note2">Fora deste guia: propagar a todas as páginas dos clientes (ronda PROPAGATE, depois de U4 aceite); FULL só por ordem do Arquiteto.</p>`);
 
-/* ---------------- 8 open decisions ---------------- */
-P.push(`<h2 id="s8">8. Decisões abertas (lista)</h2><ol class="b">
-<li>K1 superfícies → <b>Recomendado: B</b> (afundados mais fundos, passo nítido, gradiente suave).</li>
-<li>K2 fundos do ecrã de ensaio → <b>Recomendado: A</b> normal + sol + interior.</li>
-<li>K3 sombra e relevo → <b>Recomendado: A</b> nível 1 (da profundidade).</li>
-<li>K4 botão leve → <b>Recomendado: A</b> estado do disco; Playful com linha fina.</li>
-<li>K5 barra de navegação → <b>Recomendado: A</b> 56, disco 50, 2 px, linha de luz esvanece.</li>
-<li>K6 aviso → <b>Recomendado: A</b> tom invertido + halo de estado.</li>
-<li>K7 cores globais → <b>Recomendado: A</b> o tema, «Cores globais», editado em 1.2.1.</li>
-<li>K8 números do Editor → <b>Recomendado: A</b> renumerar por nível.</li>
-<li>K9 pastas → <b>Recomendado: A</b> 4 pastas por nível.</li></ol>`);
-
+/* ---------------- annex ---------------- */
+P.push(`<h2 id="s10">Anexo · antes (rondas 1 e 2, ficam para explicar as decisões)</h2>
+<ul class="b"><li>Ronda 2 (config B, barra de topo em cápsula): ${['d1_superficies_4looks.jpg','d1_configs_ABC.jpg','d2_linhas_4looks.jpg','d3_elementos_4looks.jpg','d4_componentes_4looks.jpg','d4_ambientes.jpg','page_v2_1x.jpg','contrast.js'].map(f=>`<a href="kit_types/${f}">${f}</a>`).join(' · ')}</li>
+<li>Ronda 1 (tipos por secção): ${['page_1x.jpg','s0.jpg','s1.jpg','s2.jpg','s3.jpg','s4.jpg','s5.jpg','s6.jpg','s7.jpg','s8.jpg'].map(f=>`<a href="kit_types/${f}">${f}</a>`).join(' · ')}</li></ul>`);
 /* capture mode (?cap=<name>): only one print sheet, for the headless capture */
 const CAP=new URLSearchParams(location.search).get('cap');
 const CAPS={d1:()=>demoRow(1),d2:()=>demoRow(2),d3:()=>demoRow(3),d4:()=>demoRow(4),
  abc:()=>['cfA','cfB','cfC'].map(c=>`<div class="kitcap">${{cfA:'A · hoje (V12)',cfB:'B · recomendada',cfC:'C · mais vidro'}[c]}</div>${demoRow(1,c,'',['pl','pd','yl','yd'])}`).join(''),
  env:()=>`<div class="figs">${[['pl','env-sun','Premium claro · sol'],['pl','env-dim','Premium claro · interior'],['pd','env-sun','Premium escuro · sol'],['pd','env-dim','Premium escuro · interior']].map(([l,e,c])=>`<figure>${demoCell(l,4,'cfB',e)}<figcaption>${c}</figcaption></figure>`).join('')}</div>`};
-if(CAP){P.length=0;P.push(`<div id="cap" style="display:inline-block;padding:8px;background:#f4f1ea">${CAPS[CAP]()}</div>`)}
+if(CAP&&!CAP.startsWith('r3')){P.length=0;P.push(`<div id="cap" style="display:inline-block;padding:8px;background:#f4f1ea">${CAPS[CAP]()}</div>`)}
+
+Object.assign(CAPS,{
+ r3d1:()=>demoRow(1),r3d2:()=>demoRow(2),r3d3:()=>demoRow(3),r3d4:()=>demoRow(4),
+ r3bd:()=>[['cfB','B · ronda 2'],['cfD','D · vidro (final)']].map(([c,t])=>`<div class="kitcap">${t}</div>${demoRow(1,c)}`).join(''),
+ r3env:()=>[['','parede normal'],['env-sun','sol'],['env-dim','interior']].map(([e,t])=>`<div class="kitcap">${t}</div>${demoRow(4,'cfD',e)}`).join(''),
+ r3ol:()=>`<table class="kg"><tr><th></th>${LK.map(l=>`<th>${LOOK[l]}</th>`).join('')}</tr>${[['olA','A · cor única'],['','B · luz em cima → sombra em baixo (final)'],['olC','C · bisel forte']].map(([o,t])=>`<tr><td class="rn">${t}</td>${LK.map(l=>`<td><div style="width:300px;height:150px;overflow:hidden;position:relative;border-radius:10px"><div style="position:absolute;left:-10px;top:-150px"><div class="phone tall dm ${PC(l)} cfD ${o} e2 still" data-look="${l}" style="height:844px">${demo(l,2)}</div></div></div></td>`).join('')}</tr>`).join('')}</table>`,
+ r3brush:()=>`<div class="figs">${['yl','yd'].map(l=>`<figure><div style="zoom:2"><div style="width:260px;height:150px;overflow:hidden;position:relative;border-radius:10px"><div style="position:absolute;left:-4px;top:-196px"><div class="phone tall dm ${PC(l)} cfD e2 e3 e4 still" data-look="${l}" style="height:844px">${demo(l,4)}</div></div></div></div><figcaption>${LOOK[l]} · 2×</figcaption></figure>`).join('')}</div>`,
+ r3sub:()=>`<table class="kg"><tr><th></th>${LK.map(l=>`<th>${LOOK[l]}</th>`).join('')}</tr>${[['a','linha de acento → chevron de acento'],['g','linha dourada (CTA) → chevron dourado, disco transparente']].map(([v,t])=>`<tr><td class="rn">${t}</td>${LK.map(l=>`<td>${dmc(l,subNew(l,v),390,196)}</td>`).join('')}</tr>`).join('')}</table>`,
+ r3cmd:()=>`<div class="figs">${LK.map(l=>`<figure>${dmc(l,cmdRows(l,true),390,150)}<figcaption>${LOOK[l]}</figcaption></figure>`).join('')}</div>`,
+ r3nav:()=>`<div class="figs">${LK.map(l=>`<figure>${dmc(l,navDemo(l,4,{ch:2,y:14}),390,110)}<figcaption>${LOOK[l]}</figcaption></figure>`).join('')}</div>`});
+if(CAP&&CAP.startsWith('r3')){P.length=0;P.push(`<div id="cap" style="display:inline-block;padding:8px;background:#f4f1ea">${CAPS[CAP]()}</div>`)}
 document.getElementById('root').innerHTML=P.join('');
 /* the measured contrast (kit_types/contrast.js, written by the capture script) */
-if(!CAP&&window.KT_CT){const el=document.getElementById('ctS');const C=window.KT_CT;el.innerHTML=tbl(['Par medido','alvo',...C.cols],C.rows.map(r=>[r[0],r[1],...r.slice(2).map(v=>v==null?'—':`<span style="color:${v>=r[1]?'#1f6f43':'#a11'};font-weight:700">${v.toFixed(2)}</span>`)]))}
+if(!CAP&&window.KT_CT3){const el=document.getElementById('ctS');const C=window.KT_CT3;el.innerHTML=tbl(['Par medido','alvo',...C.cols],C.rows.map(r=>[r[0],r[1],...r.slice(2).map(v=>v==null?'—':`<span style="color:${v>=r[1]?'#1f6f43':'#a11'};font-weight:700">${v.toFixed(2)}</span>`)]))}
 
 /* place screen crops on their target (e.g. the period keys) */
 function placeCrops(){for(const c of document.querySelectorAll('.scrop[data-sel]')){const s=c.dataset.sel;if(!s)continue;const t=c.querySelector(s);if(!t)continue;const pin=c.querySelector('.sin');const ph_=pin.firstElementChild;const r=t.getBoundingClientRect(),p=ph_.getBoundingClientRect();const z=r.height/t.offsetHeight||1;const y=(r.top-p.top)/z-(+c.dataset.pad||0);pin.style.top=(-Math.max(0,y))+'px'}}
