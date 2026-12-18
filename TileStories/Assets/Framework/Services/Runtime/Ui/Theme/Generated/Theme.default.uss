@@ -126,6 +126,8 @@
     --ts-size-lede: 19px;
     /* V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock's step */
     --ts-size-heading: 19px;
+    /* U-CL KIT-AUDIT (AT-261): the top bar's title in both styles, the mock's item title 19 (v12 t-title; its page title 20) */
+    --ts-size-page-title: 19px;
     /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
     --ts-size-hero: 40px;
     /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
@@ -785,8 +787,9 @@
     --ts-navbar-room: 26;
     /* U-CL K9a (AT-186): the raised bump's half width (NavBarShapeRule); was NavTokens.uss' own */
     --ts-navbar-bump-half: 50;
-    /* U-CL K9a (AT-186): the raised bar's corner; was NavTokens.uss' own */
-    --ts-navbar-raised-radius: 18;
+    /* U-CL K9a (AT-186): the raised bar's corner; was NavTokens.uss' own. AT-261 r3: half the 64 bar, a full capsule as the
+       V11 CTA mock */
+    --ts-navbar-raised-radius: 32;
     /* U-CL K9a (AT-186): the cradle's gap round the raised disc; was NavTokens.uss' own */
     --ts-navbar-cradle-gap: 4;
     /* U-CL K9a (AT-186): the filled chosen disc; was NavTokens.uss' own */
@@ -970,14 +973,10 @@
     --ts-readalong-head-dark: 0.28;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's tail alpha (both modes) */
     --ts-readalong-tail: 0.34;
-    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowSize */
-    --ts-recorder-glow-size: 3.4;
     /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowQuiet */
     --ts-recorder-glow-quiet: 0.6;
     /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowLoud */
     --ts-recorder-glow-loud: 1;
-    /* U-CL K9b (AT-198): was TsVoiceRecorder's GlowBand */
-    --ts-recorder-glow-band: 0.09;
     /* U-CL K9b (AT-198): was TsAvatarButton's TrackAlpha */
     --ts-avatar-track-alpha: 0.14;
     /* U-CL K9b (AT-198): was TsAvatarButton's RippleNearA */
@@ -1525,8 +1524,6 @@
     --ts-veil: rgba(28, 26, 23, 0.98);
     /* DC-173: the show frame's dark line under its gold corners (reads on light and dark pictures) */
     --ts-frame-under: rgba(20, 17, 13, 0.6);
-    /* DC-174: the show frame's soft close, dark glass 42 % */
-    --ts-frame-close: rgba(20, 17, 13, 0.42);
     /* DC-175, AT-261: the read-along head, the wall's gold; 73.5 % blended linear reads as the V11/V12 mockup's 58 % on the
        Guide bubble */
     --ts-read-head: rgba(242, 181, 68, 0.735);
@@ -1636,6 +1633,7 @@
     --ts-size-caption: 14px;
     --ts-size-lede: 19px;
     --ts-size-heading: 19px;
+    --ts-size-page-title: 19px;
     --ts-size-hero: 40px;
     --ts-size-hero-narrow: 34px;
     --ts-size-dropcap: 48px;
@@ -2015,7 +2013,7 @@
     --ts-navbar-float-gap: 20;
     --ts-navbar-room: 26;
     --ts-navbar-bump-half: 50;
-    --ts-navbar-raised-radius: 18;
+    --ts-navbar-raised-radius: 32;
     --ts-navbar-cradle-gap: 4;
     --ts-navbar-disc-filled: 32;
     --ts-navbar-stroke: 1.8;
@@ -2107,10 +2105,8 @@
     --ts-readalong-head-light: 0.46;
     --ts-readalong-head-dark: 0.28;
     --ts-readalong-tail: 0.34;
-    --ts-recorder-glow-size: 3.4;
     --ts-recorder-glow-quiet: 0.6;
     --ts-recorder-glow-loud: 1;
-    --ts-recorder-glow-band: 0.09;
     --ts-avatar-track-alpha: 0.14;
     --ts-avatar-ripple-near-alpha: 0.22;
     --ts-avatar-ripple-far-alpha: 0.1;
@@ -2467,7 +2463,6 @@
     --ts-glass-stack: var(--ts-sheet-open);
     --ts-veil: rgba(28, 26, 23, 0.98);
     --ts-frame-under: rgba(20, 17, 13, 0.6);
-    --ts-frame-close: rgba(20, 17, 13, 0.42);
     --ts-read-head: rgba(242, 181, 68, 0.24);
     --ts-read-tail: rgba(242, 181, 68, 0.18);
     --ts-role-saved: rgba(28, 26, 23, 0.94);
@@ -2887,10 +2882,10 @@
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 7;
     --ts-glow-drop-2-a: 0.42;
-    --ts-hand-lo: 0.5;
-    --ts-hand-hi: 1.5;
+    --ts-hand-lo: 0.6;
+    --ts-hand-hi: 1.4;
     --ts-hand-swell: 1.4;
-    --ts-hand-corner-thin: 0.65;
+    --ts-hand-corner-thin: 0.55;
     --ts-hand-seam: 8;
     --ts-hand-amp: 1.3;
     --ts-glint-line: 0.7;
@@ -3043,10 +3038,10 @@
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 7;
     --ts-glow-drop-2-a: 0;
-    --ts-hand-lo: 0.5;
-    --ts-hand-hi: 1.5;
+    --ts-hand-lo: 0.6;
+    --ts-hand-hi: 1.4;
     --ts-hand-swell: 1.4;
-    --ts-hand-corner-thin: 0.65;
+    --ts-hand-corner-thin: 0.55;
     --ts-hand-seam: 8;
     --ts-hand-amp: 1.3;
     --ts-hand-ink-share: 0.88;
@@ -3409,6 +3404,7 @@
     --ts-size-caption: 13px;
     --ts-size-lede: 17.1px;
     --ts-size-heading: 17.1px;
+    --ts-size-page-title: 17.1px;
     --ts-size-hero: 36px;
     --ts-size-hero-narrow: 30.6px;
     --ts-size-dropcap: 43.2px;
@@ -3455,6 +3451,7 @@
     --ts-size-caption: 15.1px;
     --ts-size-lede: 20.5px;
     --ts-size-heading: 21.4px;
+    --ts-size-page-title: 20.5px;
     --ts-size-hero: 45px;
     --ts-size-hero-narrow: 38.3px;
     --ts-size-dropcap: 54px;
@@ -3501,6 +3498,7 @@
     --ts-size-caption: 15.1px;
     --ts-size-lede: 20.5px;
     --ts-size-heading: 21.4px;
+    --ts-size-page-title: 20.5px;
     --ts-size-hero: 45px;
     --ts-size-hero-narrow: 38.3px;
     --ts-size-dropcap: 54px;
@@ -3551,6 +3549,7 @@
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
     --ts-size-heading: 23.8px;
+    --ts-size-page-title: 22.8px;
     --ts-size-hero: 50px;
     --ts-size-hero-narrow: 42.5px;
     --ts-size-dropcap: 60px;
@@ -3597,6 +3596,7 @@
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
     --ts-size-heading: 23.8px;
+    --ts-size-page-title: 22.8px;
     --ts-size-hero: 50px;
     --ts-size-hero-narrow: 42.5px;
     --ts-size-dropcap: 60px;
@@ -3644,6 +3644,7 @@
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
     --ts-size-heading: 22.8px;
+    --ts-size-page-title: 22.8px;
     --ts-size-hero: 48px;
     --ts-size-hero-narrow: 40.8px;
     --ts-size-dropcap: 57.6px;
@@ -3690,6 +3691,7 @@
     --ts-size-caption: 20.2px;
     --ts-size-lede: 27.4px;
     --ts-size-heading: 28.5px;
+    --ts-size-page-title: 27.4px;
     --ts-size-hero: 60px;
     --ts-size-hero-narrow: 51px;
     --ts-size-dropcap: 72px;
@@ -3736,6 +3738,7 @@
     --ts-size-caption: 20.2px;
     --ts-size-lede: 27.4px;
     --ts-size-heading: 28.5px;
+    --ts-size-page-title: 27.4px;
     --ts-size-hero: 60px;
     --ts-size-hero-narrow: 51px;
     --ts-size-dropcap: 72px;
@@ -3783,6 +3786,7 @@
     --ts-size-caption: 19px;
     --ts-size-lede: 25.8px;
     --ts-size-heading: 25.8px;
+    --ts-size-page-title: 25.8px;
     --ts-size-hero: 54.4px;
     --ts-size-hero-narrow: 46.2px;
     --ts-size-dropcap: 65.3px;
@@ -3829,6 +3833,7 @@
     --ts-size-caption: 22.8px;
     --ts-size-lede: 31px;
     --ts-size-heading: 32.3px;
+    --ts-size-page-title: 31px;
     --ts-size-hero: 68px;
     --ts-size-hero-narrow: 57.8px;
     --ts-size-dropcap: 81.6px;
@@ -3875,6 +3880,7 @@
     --ts-size-caption: 22.8px;
     --ts-size-lede: 31px;
     --ts-size-heading: 32.3px;
+    --ts-size-page-title: 31px;
     --ts-size-hero: 68px;
     --ts-size-hero-narrow: 57.8px;
     --ts-size-dropcap: 81.6px;

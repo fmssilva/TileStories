@@ -58,7 +58,7 @@ namespace TileStories.Editor.Tests
             var icon = opt.Q(className: TsChoice.Block + "__icon");
             Assert.IsInstanceOf<TsIconButton>(icon, "the icon disc is a kit icon button");
             Assert.AreEqual(PickingMode.Ignore, icon.pickingMode, "inert: the option takes the tap");
-            var guide = choice.AddOption("Guide me", "", "spark", Texture2D.whiteTexture);
+            var guide = choice.AddOption("Guide me", "", "spark", true);
             Assert.IsInstanceOf<TsAvatarButton>(guide.Q(className: TsChoice.Block + "__icon"), "a face = the Guide's avatar disc");
         }
 

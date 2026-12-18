@@ -260,6 +260,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: ' V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock''s step'
+    - name: --ts-size-page-title
+      value:
+        value: 19
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-CL KIT-AUDIT (AT-261): the top bar''s title in both styles, the mock''s item title 19 (v12 t-title; its page title 20)'
     - name: --ts-size-hero
       value:
         value: 40
@@ -2955,10 +2962,11 @@ MonoBehaviour:
       note: 'U-CL K9a (AT-186): the raised bump''s half width (NavBarShapeRule);
         was NavTokens.uss'' own'
     - name: --ts-navbar-raised-radius
-      value: 18
+      value: 32
       role: 
       state: 0
-      note: 'U-CL K9a (AT-186): the raised bar''s corner; was NavTokens.uss'' own'
+      note: 'U-CL K9a (AT-186): the raised bar''s corner; was NavTokens.uss'' own.
+        AT-261 r3: half the 64 bar, a full capsule as the V11 CTA mock'
     - name: --ts-navbar-cradle-gap
       value: 4
       role: 
@@ -3439,11 +3447,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was ReadAlongBandRule''s tail alpha (both modes)'
-    - name: --ts-recorder-glow-size
-      value: 3.4
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowSize'
     - name: --ts-recorder-glow-quiet
       value: 0.6
       role: 
@@ -3454,11 +3457,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowLoud'
-    - name: --ts-recorder-glow-band
-      value: 0.09
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TsVoiceRecorder''s GlowBand'
     - name: --ts-avatar-track-alpha
       value: 0.14
       role: 
@@ -5829,11 +5827,6 @@ MonoBehaviour:
         state: 3
         note: 'DC-173: the show frame''s dark line under its gold corners (reads
           on light and dark pictures)'
-      - name: --ts-frame-close
-        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
-        role: 
-        state: 3
-        note: 'DC-174: the show frame''s soft close, dark glass 42 %'
       - name: --ts-read-head
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.735}
         role: 
@@ -7531,11 +7524,6 @@ MonoBehaviour:
         state: 3
         note: 'DC-173: the show frame''s dark line under its gold corners (reads
           on light and dark pictures)'
-      - name: --ts-frame-close
-        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.42}
-        role: 
-        state: 3
-        note: 'DC-174: the show frame''s soft close, dark glass 42 %'
       - name: --ts-read-head
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.24}
         role: 
@@ -14443,13 +14431,13 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
             was GlowRule''s C# table'
         - name: --ts-hand-lo
-          value: 0.5
+          value: 0.6
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
         - name: --ts-hand-hi
-          value: 1.5
+          value: 1.4
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
@@ -14461,7 +14449,7 @@ MonoBehaviour:
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
         - name: --ts-hand-corner-thin
-          value: 0.65
+          value: 0.55
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
@@ -15712,13 +15700,13 @@ MonoBehaviour:
             was GlowRule''s C# table V12d (AT-255, G-A D28/D37): the dark looks''
             lit parts a crisp ring, no glow (the mock''s)'
         - name: --ts-hand-lo
-          value: 0.5
+          value: 0.6
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
         - name: --ts-hand-hi
-          value: 1.5
+          value: 1.4
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
@@ -15730,7 +15718,7 @@ MonoBehaviour:
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
         - name: --ts-hand-corner-thin
-          value: 0.65
+          value: 0.55
           role: 
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,

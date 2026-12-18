@@ -271,14 +271,17 @@ namespace TileStories.Services
             double per = 0;
             for (int i = 0; i < N; i++) { var a = P[i]; var b = P[(i + 1) % N]; per += Hyp(b.X - a.X, b.Y - a.Y); }
             double swell = s.Pen?.Swell ?? 1;
-            double k1 = Math.Max(2, Round(per / 170)), k2 = Math.Max(3, Round(per / 60)), k3 = Math.Max(2, Round(per * swell / 120));
+            bool pen = s.Pen != null;
+            // Playful's pen draws the mock's line (v12 handPath): a fixed 3 + 7 wobbles and 2 swells a loop.
+            double k1 = pen ? 3 : Math.Max(2, Round(per / 170)), k2 = pen ? 7 : Math.Max(3, Round(per / 60)), k3 = pen ? 2 : Math.Max(2, Round(per * swell / 120));
+            double m1 = pen ? 0.6 : 0.65, lw = pen && s.W < 60 ? s.Lw * 0.9 : s.Lw;
             var g = new HandCentreLine { C = new double[N][], W = new double[N], Open = new bool[N], Tip = new bool[N], Per = per };
             for (int i = 0; i < N; i++)
             {
                 var q = P[i]; var a = P[(i + N - 1) % N]; var b = P[(i + 1) % N];
                 double dx = b.X - a.X, dy = b.Y - a.Y, d = Hyp(dx, dy); if (d == 0) d = 1;
                 double nx = dy / d, ny = -dx / d, u = (double)i / N;
-                double w = q.Tip ? 0 : amp * (0.65 * Math.Sin(Tau * k1 * u + ph[0]) + 0.35 * Math.Sin(Tau * k2 * u + ph[1]));
+                double w = q.Tip ? 0 : amp * (m1 * Math.Sin(Tau * k1 * u + ph[0]) + (1 - m1) * Math.Sin(Tau * k2 * u + ph[1]));
                 g.C[i] = new[] { q.X + nx * w, q.Y + ny * w, nx, ny, u };
                 g.Open[i] = q.Open; g.Tip[i] = q.Tip;
             }
@@ -286,7 +289,7 @@ namespace TileStories.Services
             {
                 double u = g.C[i][4];
                 double a = 0.5 + 0.5 * Math.Sin(Tau * k3 * u + ph[2]), t = 0.5 + 0.5 * Math.Sin(Tau * (k3 * 2 + 1) * u + ph[3]);
-                g.W[i] = s.Lw * (s.Lo + (s.Hi - s.Lo) * (0.7 * a + 0.3 * t));
+                g.W[i] = lw * (s.Lo + (s.Hi - s.Lo) * (pen ? a : 0.7 * a + 0.3 * t));
             }
             g.Gaps = Gaps(s, g.C, g.Tip, per, R);
             return g;

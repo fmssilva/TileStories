@@ -64,10 +64,14 @@ namespace TileStories.Services
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Repaint; ThemeController.ModeChanged += Repaint; Show(); Repaint(); });
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Repaint);
             Size = size;
+            DressFace?.Invoke(Face);
             Show();
         }
 
         public VisualElement Face { get; }
+
+        // Every avatar's face: the Guide's mascot (AT-262), put on by the Guide (MascotProfile); a face set inline wins
+        public static Action<VisualElement> DressFace;
         public VisualElement Disc => _disc;
         public VisualElement Badge => _badge;
         public bool BadgeShown { get => !ClassListContains(Block + "--no-badge"); set => EnableInClassList(Block + "--no-badge", !value); }

@@ -61,7 +61,7 @@ namespace TileStories.Services
             public string ChosenToken;
             public string ChosenWordsToken;
             public string DiscInkToken;
-            public Texture2D Face;
+            public bool Guide;
         }
 
         public sealed class Item
@@ -213,9 +213,9 @@ namespace TileStories.Services
                 if (i == _items.Count) _items.Add(NewItem(i));
                 var item = _items[i];
                 item.Label.text = _looks[i].Words ?? "";
-                item.Button.EnableInClassList(Block + "__item--face", _looks[i].Face != null);
+                item.Button.EnableInClassList(Block + "__item--face", _looks[i].Guide);
                 var face = item.Button.Q(className: Block + "__face");
-                if (face != null) face.style.backgroundImage = _looks[i].Face != null ? new StyleBackground(_looks[i].Face) : new StyleBackground(StyleKeyword.Null);
+                if (face != null && _looks[i].Guide) TsAvatarButton.DressFace?.Invoke(face);
                 item.Button.tooltip = item.Label.text;
                 Row.Add(item.Button);
             }
@@ -257,11 +257,10 @@ namespace TileStories.Services
                 bool chosen = i == index;
                 item.Button.EnableInClassList(ChosenClass, chosen);
                 item.Label.Role = Shown.Labels == NavBarLookRule.LabelsText ? "caption" : "tab";
-                item.Label.Weight = "bold";
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
                 ((TsIcon)item.Icon).Key = key;
-                item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) && _looks[i].Face == null ? DisplayStyle.Flex : DisplayStyle.None;
+                item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) && !_looks[i].Guide ? DisplayStyle.Flex : DisplayStyle.None;
                 item.Icon.style.opacity = chosen && disc || i == HighlightIndex ? 0f : 1f;
                 item.Label.style.display = NavBarLookRule.ShowsWords(Shown.Labels, hasIcon, chosen) ? DisplayStyle.Flex : DisplayStyle.None;
             }
@@ -347,8 +346,8 @@ namespace TileStories.Services
                 Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
                 KitPaint.Ink(_items[i].Icon, chosen ? chosenColour : icon);
                 KitPaint.Ink(_items[i].Label, overImage ? white
-                    : Colour(NavBarLookRule.LabelToken(chosen, hi, item.IconToken, item.ChosenToken, item.ChosenWordsToken)));
-                _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi)
+                    : Colour(NavBarLookRule.LabelToken(chosen, hi || item.Guide, item.IconToken, item.ChosenToken, item.ChosenWordsToken)));
+                _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi || item.Guide || NavBarLookRule.Neutral(item.IconToken))
                     ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
             }
             string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";

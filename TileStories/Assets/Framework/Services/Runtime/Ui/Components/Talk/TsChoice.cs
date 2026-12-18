@@ -28,23 +28,18 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(Layouts, value) >= 0 ? value : "list"; TsParts.Modifier(this, Block, Layouts, _layout); } }
 
-        public Button AddOption(string words, string line = "", string icon = "") => AddOption(words, line, icon, null);
+        public Button AddOption(string words, string line = "", string icon = "") => AddOption(words, line, icon, false);
 
-        public Button AddOption(string words, string line, string icon, Texture2D face)
+        public Button AddOption(string words, string line, string icon, bool guide)
         {
             int index = _options.Count;
             var opt = new TsPressable(Block + "__opt", () => Select(index, true));
             TsParts.AddFrameAndRing(opt);
             TsSurface.Wear(opt, "nested", "m");
-            if (icon != "" || face != null)
+            if (icon != "" || guide)
             {
                 VisualElement disc;
-                if (face != null)
-                {
-                    var avatar = new TsAvatarButton(AvatarBadgeRule.S) { BadgeShown = false };
-                    avatar.Face.style.backgroundImage = face;
-                    disc = avatar;
-                }
+                if (guide) disc = new TsAvatarButton(AvatarBadgeRule.S) { BadgeShown = false };
                 else disc = new TsIconButton(icon, "glass", "m");
                 disc.name = "icon";
                 disc.AddToClassList(Block + "__icon");

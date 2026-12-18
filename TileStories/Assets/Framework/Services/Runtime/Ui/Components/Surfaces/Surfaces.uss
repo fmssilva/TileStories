@@ -52,7 +52,7 @@
 .ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-glass-sheet); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-glass-stack); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-face: var(--ts-glass-nested); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-glass-nested); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-nested-line); --hand-weight: "nested"; --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-surface--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 

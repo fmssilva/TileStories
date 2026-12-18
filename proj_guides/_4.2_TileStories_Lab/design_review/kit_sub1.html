@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Kit · Sub-domínio 1: botões, superfícies, linhas (o que o Unity tem hoje)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:20px 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}
+.lead{color:#5a5246}
+.el{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.el img{width:420px;border-radius:10px;display:block}
+.el .side{flex:1;min-width:420px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:5px 7px;vertical-align:top;text-align:left}th{background:#f4f1ea}
+.k{color:#1f6f43;font-weight:600}.m{color:#b5651d;font-weight:600}.x{color:#a11;font-weight:600}.bug{background:#a11;color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}
+.dec{background:#fff;border-left:4px solid #a11;border-radius:8px;padding:10px 14px;margin:10px 0}
+.pending{background:#fff;border:2px dashed #d9cfbd;border-radius:12px;padding:12px;color:#5a5246}
+</style></head><body><main>
+<h1>Kit · Sub-domínio 1: botões, superfícies, linhas</h1>
+<p class="lead">Só o que o Unity tem hoje (sem maquetes). Cada elemento: o print de todas as variantes nos 4 looks (Premium claro · Premium escuro · Playful claro · Playful escuro), a tabela das variantes e a recomendação: <span class="k">fica</span> · <span class="m">juntar</span> · <span class="x">apagar</span>. Comenta direto em cada bloco.</p>
+
+<h2>1. Botão-disco (TsIconButton)</h2>
+<div class="el"><img src="kit_sub1/icon_disc.png" alt="Botão-disco, todas as variantes, 4 looks">
+<div class="side"><table>
+<tr><th>Variante</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>glass</td><td>disco de vidro claro</td><td class="k">fica · «transparente»</td></tr>
+<tr><td>solid</td><td>quase igual ao glass no Premium</td><td class="m">juntar ao glass</td></tr>
+<tr><td>main</td><td>cor de destaque cheia</td><td class="k">fica · «principal»</td></tr>
+<tr><td>plain</td><td>só ícone, sem disco</td><td class="k">fica, só dentro de campos</td></tr>
+<tr><td>cta</td><td>anel dourado (Premium), riscos dourados (Playful)</td><td class="k">fica</td></tr>
+<tr><td>selected</td><td>igual ao glass: não se vê escolhido <span class="bug">erro</span></td><td class="m">corrigir: cor de destaque</td></tr>
+<tr><td>cta-selected</td><td>só anel dourado, sem cor de destaque <span class="bug">erro</span></td><td class="m">corrigir: destaque + anel</td></tr>
+<tr><td>strong</td><td>o aspeto que o escolhido devia ter</td><td class="m">juntar ao Escolhido</td></tr>
+<tr><td>fixed</td><td>disco da barra de navegação</td><td class="m">interno da barra</td></tr>
+<tr><td>pressed · focus · disabled</td><td>estados; foco no Playful claro laranja</td><td class="k">ficam</td></tr>
+<tr><td>role-story</td><td>cor da secção</td><td>decide tu</td></tr>
+<tr><td>tone-danger</td><td>ícone vermelho, 0 páginas</td><td class="x">apagar</td></tr>
+<tr><td>size-s · size-l</td><td>tamanhos</td><td><span class="k">s, m ficam</span> · <span class="x">l apagar</span></td></tr>
+<tr><td>label · status</td><td>etiqueta por baixo · ponto verde</td><td class="k">ficam</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> 4 estados — normal (transparente) · CTA · Escolhido (cor de destaque) · CTA + Escolhido (destaque + anel dourado). Recomendo que sim.</div>
+</div></div>
+
+<h2>2. Botão com texto (TsButton)</h2>
+<div class="el"><img src="kit_sub1/button.png" alt="Botão com texto, todas as variantes, 4 looks">
+<div class="side"><table>
+<tr><th>Variante</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>main (2 páginas)</td><td>cor de destaque cheia</td><td class="k">fica · «principal»</td></tr>
+<tr><td>tonal (2)</td><td>placa bege / cinza escuro</td><td class="k">fica · «secundário»</td></tr>
+<tr><td>glass (4)</td><td>vidro claro, igual ao outline</td><td class="m">juntar com outline</td></tr>
+<tr><td>outline (4)</td><td>quase igual ao glass</td><td class="m">juntar com glass</td></tr>
+<tr><td>outline-bold (0)</td><td>aro escuro grosso</td><td class="x">apagar</td></tr>
+<tr><td>text (2)</td><td>só palavras, sem placa</td><td class="k">fica</td></tr>
+<tr><td>positive (0)</td><td>verde</td><td class="x">apagar</td></tr>
+<tr><td>cta (tipo, 0)</td><td>Premium = cta-flag; Playful sem dourado <span class="bug">erro</span></td><td class="x">apagar (fica a bandeira CTA)</td></tr>
+<tr><td>Cta (bandeira)</td><td>anel dourado; Playful: palavras invisíveis <span class="bug">erro</span></td><td class="m">fica, corrigir tinta no Playful</td></tr>
+<tr><td>strong</td><td>igual ao main</td><td class="m">juntar ao Escolhido</td></tr>
+<tr><td>checked</td><td>✓; cinza no Premium, destaque no Playful <span class="bug">erro</span></td><td class="m">fica = Escolhido, mesma cor nos 4</td></tr>
+<tr><td>role-story · tone-danger · tone-system</td><td>iguais ao glass: não se vê nada</td><td class="x">apagar no botão (a cor de secção fica no disco)</td></tr>
+<tr><td>pressed · focus · disabled</td><td>estados; foco laranja no Playful claro</td><td class="k">ficam (foco: rever cor)</td></tr>
+<tr><td>size-s · full · icon</td><td>pequeno · largura toda · com ícone</td><td class="k">ficam</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> 3 tipos — principal · secundário (tonal) · vidro (glass+outline) — mais texto; estados normal · CTA · Escolhido (✓) · CTA+Escolhido; apagar outline-bold, positive, tipo cta, papéis e tons. Recomendo que sim.</div>
+</div></div>
+
+<h2>3. Superfícies (TsSurface / TsPanel)</h2>
+<div class="el"><img src="kit_sub1/surface.png" alt="Superfícies, os 10 tipos, 4 looks">
+<div class="side"><table>
+<tr><th>Variante (páginas reais)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>glass (11)</td><td>placa elevada com aro e volume</td><td class="k">fica · «painel»</td></tr>
+<tr><td>solid (4)</td><td>igual ao glass (só o fundo um pouco mais cheio)</td><td class="m">juntar ao painel</td></tr>
+<tr><td>stage (1)</td><td>igual ao glass</td><td class="m">juntar ao painel</td></tr>
+<tr><td>stack (1, gravador)</td><td>igual ao glass</td><td class="m">juntar ao painel</td></tr>
+<tr><td>ink (0)</td><td>placa escura invertida</td><td class="x">apagar</td></tr>
+<tr><td>well (3)</td><td>poço afundado</td><td class="k">fica · «poço»</td></tr>
+<tr><td>nested (2)</td><td>placa dentro do painel; Playful com linha fina cinza</td><td class="k">fica · «placa interna»</td></tr>
+<tr><td>card (5)</td><td>placa plana branca, linha fina</td><td class="k">fica · «cartão»</td></tr>
+<tr><td>bar (2)</td><td>plana, sem aro no Premium</td><td class="m">juntar com sheet</td></tr>
+<tr><td>sheet (1, barra de topo fixa)</td><td>igual à bar</td><td class="m">juntar com bar · «barra»</td></tr>
+</table>
+<p>Nota: em placas baixas (50 px) o raio vira cápsula; é o raio do token, não do tipo. TsSurface e TsPanel são dois nomes para o mesmo: fica um só.</p>
+<div class="dec"><b>Decisão:</b> 5 superfícies — painel · placa interna · poço · cartão · barra; apagar ink; um só tipo (TsPanel usa TsSurface). Recomendo que sim.</div>
+</div></div>
+
+<h2>4. Linhas, aros, brilhos, halo</h2>
+<div class="el"><img src="kit_sub1/line.png" alt="Divisórias, 4 looks">
+<div class="side"><table>
+<tr><th>Variante (páginas reais)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>TsDivider track (2)</td><td>linha dupla: clara em cima, escura em baixo</td><td class="k">fica · «divisória»</td></tr>
+<tr><td>TsDivider rail</td><td>igual à track</td><td class="m">juntar à track</td></tr>
+<tr><td>linha à mão (TsRoughFrame, 19 donos)</td><td>só no Playful, vem com a superfície: pesos normal · bold · nested · cta; formas pill · box · circle · line · balloon · hill · brush · none</td><td class="m">fica; pesos 4 → 3 (normal, fina, CTA): <i>bold</i> junta com cta</td></tr>
+<tr><td>aro + volume (TsVolume, 16)</td><td>aro claro e sombra de baixo (ver discos e superfícies)</td><td class="k">fica</td></tr>
+<tr><td>brilho (TsGlint, só dentro do TsVolume)</td><td>risco branco curvo no canto, Playful</td><td class="k">fica, sem uso direto</td></tr>
+</table></div></div>
+<div class="el"><img src="kit_sub1/halo.png" alt="Halo, as formas, 4 looks">
+<div class="side"><table>
+<tr><th>Variante</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>disc</td><td>brilho dourado; Playful + riscos dourados</td><td class="k">fica</td></tr>
+<tr><td>pill · box</td><td>bordas em polígono, não redondas <span class="bug">erro</span></td><td class="m">fica, corrigir a curva</td></tr>
+<tr><td>balloon</td><td>forma de balão</td><td class="k">fica</td></tr>
+<tr><td>sparks</td><td>igual ao disc no Playful; sem efeito no Premium</td><td class="m">juntar ao disc</td></tr>
+<tr><td>thin</td><td>quase igual ao disc</td><td class="m">juntar ao disc</td></tr>
+<tr><td>soft</td><td>sombra cinza, não dourada; nada no Playful</td><td class="x">apagar (é sombra, não halo)</td></tr>
+<tr><td>(todas) nos looks escuros</td><td>sozinho não se vê nada; só aparece dentro de um disco</td><td class="m">ver: o halo depende do dono</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> uma divisória; linha à mão com 3 pesos; halo com 3 formas (disco, cápsula, balão) e um só brilho; apagar rail, soft, sparks e thin. Recomendo que sim.</div>
+</div></div>
+
+<h3>4a. Linha à mão (Playful)</h3>
+<div class="el"><img src="kit_sub1/hand_line.png" alt="Linha à mão: cápsula, disco, placa, interna, CTA e zoom ×3, 4 looks">
+<div class="side"><table>
+<tr><th>Peça</th><th>O que faz / o que se vê</th><th>Recomendo</th></tr>
+<tr><td>TsRoughFrame (elemento)</td><td>o único que pinta; 3 donos o põem: TsParts.Frame (todas as peças: superfícies, botões, discos, chips), TsSurface faixa (linha do cartão), TsTopBar (linha do topo)</td><td class="k">fica · «linha à mão»</td></tr>
+<tr><td>HandShapeRule</td><td>a forma (cápsula, caixa, círculo, balão, colina, pincel, linha) e o traço simples</td><td class="k">fica (é a régua, não pinta à parte)</td></tr>
+<tr><td>HandPenRule</td><td>a caneta: largura que varia, mais fina nos cantos, pontas finas, a ponta passa o início (zoom ×3: o rabo no topo)</td><td class="k">fica (é o traço do Playful)</td></tr>
+<tr><td>«2 traços no topo»</td><td>não é a linha dupla: o 2.º traço é o brilho do vidro (linha clara dentro do topo, TsGlint) + o aro do volume</td><td class="m">decide: tirar a linha clara do topo no Playful?</td></tr>
+<tr><td>pesos normal · bold · nested · cta</td><td>nested = cinza fino; cta = mais grosso; bold quase = cta</td><td class="m">juntar bold ao cta</td></tr>
+</table></div></div>
+<h3>4b. Aro + volume (TsVolume)</h3>
+<div class="el"><img src="kit_sub1/rim.png" alt="Aro e volume por tipo, 4 looks">
+<div class="side"><table>
+<tr><th>Tipo (--vol, regras)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>glass (9)</td><td>aro claro + sombra em baixo</td><td class="k">fica</td></tr>
+<tr><td>solid (2)</td><td>igual ao glass</td><td class="m">juntar ao glass</td></tr>
+<tr><td>control (10)</td><td>igual ao glass (botões, discos)</td><td class="m">juntar ao glass</td></tr>
+<tr><td>raised (6)</td><td>chips de sugestão, campo elevado, discos do topo</td><td class="m">juntar ao glass</td></tr>
+<tr><td>nested (5)</td><td>aro mais fraco</td><td class="k">fica</td></tr>
+<tr><td>well (2)</td><td>afundado, sombra em cima</td><td class="k">fica</td></tr>
+<tr><td>cta (1)</td><td>anel dourado + brilho</td><td class="k">fica</td></tr>
+<tr><td>chosen (1)</td><td>segmento escolhido (Premium)</td><td class="m">juntar ao nested</td></tr>
+<tr><td>track · track-floor (1+1)</td><td>calha do interruptor / do cursor</td><td class="m">juntar · «calha»</td></tr>
+<tr><td>live · picture · notice (+3 luzes de aviso)</td><td>superfície viva, imagem, aviso: uso único</td><td class="m">rever: só ficam se se distinguem</td></tr>
+</table></div></div>
+<h3>4c. Brilho (TsGlint)</h3>
+<div class="el"><img src="kit_sub1/glint.png" alt="Brilho por forma, 4 looks">
+<div class="side"><table>
+<tr><th>Forma</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>Panel</td><td>Premium: linha clara no topo; Playful escuro: 2 riscos brancos no canto</td><td class="k">fica</td></tr>
+<tr><td>Button</td><td>igual ao Panel</td><td class="m">juntar ao Panel</td></tr>
+<tr><td>Disc</td><td>risco curvo às 10 h (Playful escuro), estrela (Premium)</td><td class="k">fica</td></tr>
+<tr><td>Disc escolhido (main)</td><td>sem brilho</td><td class="k">fica (escolhido = cheio, sem brilho)</td></tr>
+<tr><td>None (plain)</td><td>sem disco, sem brilho</td><td class="k">fica</td></tr>
+<tr><td>Playful claro</td><td>os riscos quase não se veem (branco sobre creme)</td><td class="m">decide: tirar no claro ou escurecer</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> linha à mão = 1 pintor (já é), 3 pesos; volume 16 → 6 (vidro · interno · poço · CTA · calha · aviso); brilho 2 formas (placa, disco). Recomendo que sim.</div>
+</div></div>
+
+<h2>5. Azu, ponto de estado, pilha de botões</h2>
+<div class="el"><img src="kit_sub1/avatar.png" alt="Azu (TsAvatarButton), 4 looks">
+<div class="side"><table>
+<tr><th>Variante (páginas reais: 15)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>s · m · l</td><td>Azu explorador 3D em todos; anel dourado + selo ▶</td><td class="k">ficam</td></tr>
+<tr><td>no-badge</td><td>sem selo ▶</td><td class="k">fica</td></tr>
+<tr><td>selected</td><td>fundo de destaque atrás do Azu</td><td class="k">fica · «Escolhido»</td></tr>
+<tr><td>out</td><td>Azu fora: estrela ✦ no lugar da cara</td><td class="k">fica</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> o Azu fica como está (3 tamanhos, selo, Escolhido, fora). Recomendo que sim.</div>
+</div></div>
+<div class="el"><img src="kit_sub1/status_dot.png" alt="Ponto de estado (TsStatusDot), 4 looks">
+<div class="side"><table>
+<tr><th>Variante (páginas reais: 12)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>status ok · gone · error · off · chosen</td><td>verde · ! · ✕ · vazio · ✓</td><td class="k">ficam</td></tr>
+<tr><td>status look · limited</td><td>iguais (meio laranja)</td><td class="m">juntar · «limitado»</td></tr>
+<tr><td>kind wall</td><td>disco dourado (está na parede)</td><td class="k">fica</td></tr>
+<tr><td>kind family · notice</td><td>pontos pequenos; a cor troca entre claro e escuro</td><td class="m">juntar · «ponto de cor»</td></tr>
+<tr><td>kind stop · moment</td><td>disco grande da linha do tempo; moment = + anel dourado</td><td class="k">ficam (pertencem à linha do tempo)</td></tr>
+<tr><td>kind event</td><td>anel vazio</td><td class="k">fica</td></tr>
+<tr><td>kind record</td><td>dourado, quase igual ao wall</td><td class="m">juntar ao wall</td></tr>
+<tr><td>size s</td><td>menor</td><td class="k">fica</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> 7 estados → 6 (look+limited); 7 tipos → 5 (family+notice, record+wall). Recomendo que sim.</div>
+</div></div>
+<div class="el"><img src="kit_sub1/button_stack.png" alt="Pilha de botões (TsButtonStack), 4 looks">
+<div class="side"><table>
+<tr><th>Variante (páginas reais: 1)</th><th>O que se vê</th><th>Recomendo</th></tr>
+<tr><td>row</td><td>2 botões lado a lado</td><td class="k">fica</td></tr>
+<tr><td>stacked</td><td>empilha sozinho quando as palavras não cabem</td><td class="k">fica</td></tr>
+</table>
+<div class="dec"><b>Decisão:</b> fica como está; usar em todos os pares Sim/Não (hoje só o consentimento). Recomendo que sim.</div>
+</div></div>
+</main></body></html>

@@ -46,6 +46,13 @@ namespace TileStories.Guide
 
         public static Mascot Default => Stock[0];
 
+        // Every kit avatar wears the current mascot's face (AT-262): TsAvatarButton asks this at birth
+#if UNITY_EDITOR
+        [UnityEditor.InitializeOnLoadMethod]
+#endif
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void DressKitAvatars() => TsAvatarButton.DressFace = face => Dress(face);
+
         public static Mascot Find(string id) => Stock.FirstOrDefault(m => m.Id == id);
 
         // The mascot an audience meets: the visitor's pick (when visitors may change it and it is in the stock), else the audience's own

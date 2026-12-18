@@ -13,7 +13,8 @@ namespace TileStories.Services
         private readonly VisualElement _field = new() { name = "live-ground-field", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _frost = new() { name = "live-ground-frost", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _blobs = new();
-        private readonly List<Texture2D> _pictures = new();
+        // Each blob picture is baked once per look and kept: the blur is a CPU pass, too slow for every card open (K3, AT-261)
+        private static readonly Dictionary<string, Texture2D> Baked = new();
         private string _painted = "";
 
         public int Form { get; private set; } = -1;
@@ -53,13 +54,14 @@ namespace TileStories.Services
                 colours.Add(c);
             }
             if (key.ToString() == _painted) return;
-            _painted = key.ToString();
             Free();
+            _painted = key.ToString();
             Form = form;
+            _field.style.display = DisplayStyle.None;
             for (int i = 0; i < blobs.Count; i++)
             {
-                var pic = Bake(blobs[i], colours[i], seen, light);
-                _pictures.Add(pic);
+                string bk = _painted + "#" + i;
+                if (!Baked.TryGetValue(bk, out var pic) || pic == null) Baked[bk] = pic = Bake(blobs[i], colours[i], seen, light);
                 var e = new VisualElement { name = "live-blob-" + i, pickingMode = PickingMode.Ignore };
                 e.AddToClassList(BlobClass);
                 e.style.position = Position.Absolute;
@@ -76,15 +78,13 @@ namespace TileStories.Services
         {
             foreach (var e in _blobs) e.RemoveFromHierarchy();
             _blobs.Clear();
-            foreach (var t in _pictures) if (t != null) Object.DestroyImmediate(t);
-            _pictures.Clear();
             _painted = "";
         }
 
         private void Place()
         {
             var r = layout;
-            if (float.IsNaN(r.width) || r.width <= 0f || Form < 0) return;
+            if (!(r.width > 0f) || !(r.height > 0f) || float.IsInfinity(r.width) || float.IsInfinity(r.height) || Form < 0) return;
             float o = LiveGroundRule.Outset(Form), gw = r.width + 2f * o, gh = r.height + 2f * o;
             _field.style.left = _field.style.top = -o;
             _field.style.width = gw;
@@ -100,6 +100,7 @@ namespace TileStories.Services
                 s.width = box.width + 2f * m;
                 s.height = box.height + 2f * m;
             }
+            _field.style.display = DisplayStyle.Flex;
         }
 
         public void Pose(float seconds)

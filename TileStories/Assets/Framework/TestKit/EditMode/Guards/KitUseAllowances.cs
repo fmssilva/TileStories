@@ -141,7 +141,7 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandPenRule.cs"] = new()
             {
-                ["CornerReach"] = "shape: how far along the path a corner's turn is measured (the pen's own geometry)",
+                ["BendFrom"] = "shape: how far the outline's own normal must turn to count as a rounded corner (the pen's own geometry)",
                 ["SeamLift"] = "shape: how far the seam's overrun lifts off the line, in line widths",
                 ["EndShare"] = "shape: how much of the open line's length its ends taper over (the pen's own geometry, AT-214)",
                 ["EndThin"] = "shape: the open line's width at its very ends, a share of its pressed width (AT-214)",

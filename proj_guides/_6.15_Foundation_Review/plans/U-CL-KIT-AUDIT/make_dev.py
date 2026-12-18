@@ -45,8 +45,14 @@ def crop(rid, lk, sfx):
         if alt: p = os.path.join(OUT, "crops", "map", f"{alt[0]['row']}_{lk}_{sfx}.png")
     return p if os.path.exists(p) else None
 
+# AT-261 r3: the rows a section shows, where the index's first rows crop a different element on one side (mock sheet text, a chip the
+# FitChipsRule hides, a sub-page the mock phone does not show); every pick shows the same element on both sides.
+PICK = {"TsChevron": ["item0-007", "controls0-004", "media0-006"], "TsChip": ["card0-024", "card0-026", "chat0-039"],
+        "TsChipRow": ["card0-054"], "TsGlint": ["bars2-027", "bars2-000"], "FullBalloonView": ["ontap0-043", "ontap0-044", "ontap0-046"],
+        "TsSlider": ["controls0-024", "controls0-022", "controls0-025"]}
+
 def strip(name, rids, sfx):
-    rids = [r for r in rids if r in rows][:3]
+    rids = [r for r in (PICK.get(name) or rids) if r in rows][:3]
     im = Image.new("RGB", (4 * (W + 4), max(1, len(rids)) * (H + 16)), "white"); d = ImageDraw.Draw(im)
     for i, rid in enumerate(rids):
         d.text((2, i * (H + 16)), f"{rid} · {rows[rid]['mock_key'][:20]} · {'mockup' if sfx == 'm' else 'Unity ' + rows[rid]['unity_page']}", fill="black")
@@ -164,7 +170,10 @@ with open(os.path.join(OUT, "ontology_dev.md"), "w", encoding="utf-8") as f:
     if left: f.write("Token families outside a group: " + ", ".join(left) + "\n\n")
     for tid, title, mi, ui, verdict, diffs, note, opts, how, folded in SECTIONS:
         f.write(f"## {tid} · {title}\n")
-        f.write(f"![mockup]({mi})\n\n![unity]({ui})\n\n")
+        if tid.startswith("tokgroup:"):
+            f.write("\n")
+            if verdict.startswith("✓"): verdict = "✓ por valor (parity_after.tsv)"
+        else: f.write(f"![mockup]({mi})\n\n![unity]({ui})\n\n")
         f.write(f"Verdict: {verdict}\n")
         if diffs: f.write(f"Diferenças: {diffs}\n")
         if opts: f.write(opts + "\n")

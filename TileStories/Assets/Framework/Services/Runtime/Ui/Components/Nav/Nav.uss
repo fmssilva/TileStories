@@ -157,7 +157,11 @@
 .ts-subrow__inner-title { margin: 0; padding: 0; color: var(--ts-accent-text); }
 .ts-subrow__inner > .ts-type.ts-subrow__inner-title { white-space: nowrap; }
 .ts-subrow__stop-mark { display: none; margin-left: var(--ts-space-1); width: var(--ts-size-caption); height: var(--ts-size-caption); color: var(--ts-accent-text); }
-.ts-subrow--inner .ts-subrow__stop--moment.ts-subrow__stop--on .ts-subrow__stop-mark { display: flex; }
+.ts-subrow__stop--moment.ts-subrow__stop--on .ts-subrow__stop-mark { display: flex; rotate: 180deg; }
+.ts-subrow--inner .ts-subrow__stop--moment.ts-subrow__stop--on .ts-subrow__stop-mark { display: flex; rotate: 0deg; }
+.ts-subrow__stop--moment .ts-status-dot--stop.ts-status-dot--on { background-color: var(--ts-glass-nested); }
+.ts-subrow--inner .ts-subrow__stop--moment .ts-status-dot--stop.ts-status-dot--on { background-color: var(--ts-accent); }
+.ts-subrow__inner .ts-status-dot--stop.ts-status-dot--on > .ts-ring { display: flex; color: var(--ts-accent); }
 .ts-subrow__inner > .ts-chevron { position: absolute; right: var(--ts-space-3); top: 0; translate: 0 -50%; }
 .ts-subrow--keys-header .ts-subrow__keys, .ts-subrow--keys-tabs .ts-subrow__keys { justify-content: flex-start; }
 .ts-subrow--keys-header .ts-subrow__key, .ts-subrow--keys-tabs .ts-subrow__key { flex-shrink: 1; flex-basis: 0; justify-content: center; }
@@ -204,3 +208,4 @@
 .ts-style-glass .ts-subrow__stop, .ts-style-balloons .ts-subrow__stop { width: var(--ts-subrow-stop-cell); }
 .ts-style-glass .ts-subrow__track, .ts-style-balloons .ts-subrow__track { left: var(--ts-subrow-stop-half); right: var(--ts-subrow-stop-half); }
 .ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-volume, .ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-glint { display: none; }
+.ts-style-balloons .ts-navbar__disc > .ts-ibtn__disc > .ts-glint { display: none; }

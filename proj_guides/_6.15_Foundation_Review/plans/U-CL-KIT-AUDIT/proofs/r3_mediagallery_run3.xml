@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="51" result="Failed(Child)" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 16:39:41Z" end-time="2026-12-18 16:49:37Z" duration="595.2883458">
+  <test-suite type="TestSuite" id="3106" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1791" result="Failed" site="Child" start-time="2026-12-18 16:39:41Z" end-time="2026-12-18 16:49:37Z" duration="595.288346" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1757" result="Failed" site="Child" start-time="2026-12-18 16:39:42Z" end-time="2026-12-18 16:49:37Z" duration="594.668809" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46940" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3101" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1757" result="Failed" site="Child" start-time="2026-12-18 16:39:42Z" end-time="2026-12-18 16:49:37Z" duration="594.636944" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3102" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1757" result="Failed" site="Child" start-time="2026-12-18 16:39:42Z" end-time="2026-12-18 16:49:37Z" duration="594.624458" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1260" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="51" result="Failed" site="Child" start-time="2026-12-18 16:39:42Z" end-time="2026-12-18 16:49:37Z" duration="594.611937" total="51" passed="49" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 3166ms.
+]]></output>
+            <test-case id="1273" name="AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" fullname="TileStories.Tests.MediaGallerySceneTests.AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" methodname="AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2132215266" result="Passed" start-time="2026-12-18 16:39:54Z" end-time="2026-12-18 16:40:00Z" duration="5.668907" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1277" name="APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" fullname="TileStories.Tests.MediaGallerySceneTests.APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" methodname="APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="529911751" result="Passed" start-time="2026-12-18 16:40:00Z" end-time="2026-12-18 16:40:09Z" duration="8.748495" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1272" name="ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" fullname="TileStories.Tests.MediaGallerySceneTests.ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" methodname="ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1423804047" result="Passed" start-time="2026-12-18 16:40:09Z" end-time="2026-12-18 16:40:13Z" duration="3.890533" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1264" name="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" fullname="TileStories.Tests.MediaGallerySceneTests.Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" methodname="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1368746213" result="Passed" start-time="2026-12-18 16:40:13Z" end-time="2026-12-18 16:40:16Z" duration="3.819002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1267" name="Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" fullname="TileStories.Tests.MediaGallerySceneTests.Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" methodname="Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1211137259" result="Passed" start-time="2026-12-18 16:40:16Z" end-time="2026-12-18 16:40:20Z" duration="3.047032" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1265" name="Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" fullname="TileStories.Tests.MediaGallerySceneTests.Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" methodname="Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="798259217" result="Passed" start-time="2026-12-18 16:40:20Z" end-time="2026-12-18 16:40:24Z" duration="4.177526" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1266" name="Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" fullname="TileStories.Tests.MediaGallerySceneTests.Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" methodname="Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1436919367" result="Passed" start-time="2026-12-18 16:40:24Z" end-time="2026-12-18 16:40:27Z" duration="2.837363" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1310" name="Prints_A5Gallery" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="12" result="Failed" site="Child" start-time="2026-12-18 16:40:27Z" end-time="2026-12-18 16:45:32Z" duration="305.147796" total="12" passed="11" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1298" name="Prints_A5Gallery(&quot;before&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="502905646" result="Passed" start-time="2026-12-18 16:40:27Z" end-time="2026-12-18 16:40:55Z" duration="28.288494" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_arch
+[U-CL A5] now line pl: line y NaN, now box top 133 (pad 0, card top 133), scroll 705 of 1121, lead NaN, viewport 77..844, content 1888, pad bottom 563
+[U-CL A5] Coming soon pl: kind model
+[U-CL A5] now line dock pl: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1299" name="Prints_A5Gallery(&quot;before&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1482428943" result="Passed" start-time="2026-12-18 16:40:55Z" end-time="2026-12-18 16:41:22Z" duration="27.419092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line pd: line y NaN, now box top 132 (pad 0, card top 132), scroll 705 of 1121, lead NaN, viewport 76..844, content 1889, pad bottom 564
+[U-CL A5] Coming soon pd: kind model
+[U-CL A5] now line dock pd: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1300" name="Prints_A5Gallery(&quot;before&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="978170396" result="Passed" start-time="2026-12-18 16:41:22Z" end-time="2026-12-18 16:41:50Z" duration="27.455042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line yl: line y NaN, now box top 133 (pad 0, card top 133), scroll 707 of 1123, lead NaN, viewport 77..844, content 1890, pad bottom 563
+[U-CL A5] Coming soon yl: kind model
+[U-CL A5] now line dock yl: line y NaN, now box top 388 (pad 0, card top 388), scroll 576 of 780, lead NaN, viewport 388..762, content 1154, pad bottom 210
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1301" name="Prints_A5Gallery(&quot;before&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2028978782" result="Failed" start-time="2026-12-18 16:41:50Z" end-time="2026-12-18 16:41:51Z" duration="1.250473" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  nav-bar-item-3: on the screen
+  Expected: greater than 0.0f
+  But was:  0.0f
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.MediaGallerySceneTests+<Tap>d__13.MoveNext () [0x00047] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\MediaGallerySceneTests.cs:76
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1302" name="Prints_A5Gallery(&quot;after&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1043908295" result="Passed" start-time="2026-12-18 16:41:51Z" end-time="2026-12-18 16:42:21Z" duration="29.616973" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 30ms.
+[Card] default media key not found: azulejo_arch
+[U-CL A5] now line pl: line y NaN, now box top 133 (pad 0, card top 133), scroll 705 of 1121, lead NaN, viewport 77..844, content 1888, pad bottom 563
+[U-CL A5] Coming soon pl: kind model
+[U-CL A5] now line dock pl: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1303" name="Prints_A5Gallery(&quot;after&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1209212243" result="Passed" start-time="2026-12-18 16:42:21Z" end-time="2026-12-18 16:42:48Z" duration="27.395126" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line pd: line y NaN, now box top 133 (pad 0, card top 133), scroll 705 of 1121, lead NaN, viewport 77..844, content 1888, pad bottom 563
+[U-CL A5] Coming soon pd: kind model
+[U-CL A5] now line dock pd: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1304" name="Prints_A5Gallery(&quot;after&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="315572408" result="Passed" start-time="2026-12-18 16:42:48Z" end-time="2026-12-18 16:43:15Z" duration="26.971905" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line yl: line y NaN, now box top 133 (pad 0, card top 133), scroll 707 of 1123, lead NaN, viewport 77..844, content 1890, pad bottom 563
+[U-CL A5] Coming soon yl: kind model
+[U-CL A5] now line dock yl: line y NaN, now box top 388 (pad 0, card top 388), scroll 576 of 780, lead NaN, viewport 388..762, content 1154, pad bottom 210
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1305" name="Prints_A5Gallery(&quot;after&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1855732198" result="Passed" start-time="2026-12-18 16:43:15Z" end-time="2026-12-18 16:43:42Z" duration="27.019928" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line yd: line y NaN, now box top 133 (pad 0, card top 133), scroll 707 of 1123, lead NaN, viewport 77..844, content 1890, pad bottom 563
+[U-CL A5] Coming soon yd: kind model
+[U-CL A5] now line dock yd: line y NaN, now box top 388 (pad 0, card top 388), scroll 576 of 780, lead NaN, viewport 388..762, content 1154, pad bottom 210
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1306" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1436505975" result="Passed" start-time="2026-12-18 16:43:42Z" end-time="2026-12-18 16:44:09Z" duration="27.168947" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line pl: line y NaN, now box top 133 (pad 0, card top 133), scroll 705 of 1121, lead NaN, viewport 77..844, content 1888, pad bottom 563
+[U-CL A5] Coming soon pl: kind model
+[U-CL A5] now line dock pl: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1307" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="330290291" result="Passed" start-time="2026-12-18 16:44:09Z" end-time="2026-12-18 16:44:37Z" duration="27.699342" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line pd: line y NaN, now box top 133 (pad 0, card top 133), scroll 705 of 1121, lead NaN, viewport 77..844, content 1888, pad bottom 563
+[U-CL A5] Coming soon pd: kind model
+[U-CL A5] now line dock pd: line y NaN, now box top 389 (pad 0, card top 389), scroll 576 of 780, lead NaN, viewport 389..762, content 1153, pad bottom 209
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1308" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1638472792" result="Passed" start-time="2026-12-18 16:44:37Z" end-time="2026-12-18 16:45:04Z" duration="27.346209" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line yl: line y NaN, now box top 133 (pad 0, card top 133), scroll 707 of 1123, lead NaN, viewport 77..844, content 1890, pad bottom 563
+[U-CL A5] Coming soon yl: kind model
+[U-CL A5] now line dock yl: line y NaN, now box top 388 (pad 0, card top 388), scroll 576 of 780, lead NaN, viewport 388..762, content 1154, pad bottom 210
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1309" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1907971673" result="Passed" start-time="2026-12-18 16:45:04Z" end-time="2026-12-18 16:45:32Z" duration="27.497570" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL A5] now line yd: line y NaN, now box top 133 (pad 0, card top 133), scroll 707 of 1123, lead NaN, viewport 77..844, content 1890, pad bottom 563
+[U-CL A5] Coming soon yd: kind model
+[U-CL A5] now line dock yd: line y NaN, now box top 388 (pad 0, card top 388), scroll 576 of 780, lead NaN, viewport 388..762, content 1154, pad bottom 210
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1297" name="Prints_CardsMediaSectionStart" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_CardsMediaSectionStart" methodname="Prints_CardsMediaSectionStart" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" seed="1033255825" result="Passed" start-time="2026-12-18 16:45:32Z" end-time="2026-12-18 16:45:34Z" duration="2.090436" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] media section: start (x:0.00, y:6453.00, width:390.00, height:24.00) Flex root (x:0.00, y:6452.00, width:390.00, height:3083.00)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1282" name="Prints_Dock" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-18 16:45:34Z" end-time="2026-12-18 16:46:12Z" duration="38.481501" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1278" name="Prints_Dock(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="141085300" result="Passed" start-time="2026-12-18 16:45:34Z" end-time="2026-12-18 16:45:45Z" duration="10.899446" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] opened pl: dock (x:0.00, y:573.00, width:390.00, height:189.00) target 188.9764 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:592.00, width:358.00, height:40.00) content (x:16.00, y:640.00, width:358.00, height:122.00) layout Strip 2 field (x:197.00, y:0.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:640.00, width:74.00, height:74.00)* Square:(x:98.00, y:640.00, width:74.00, height:74.00) Square:(x:180.00, y:640.00, width:74.00, height:74.00) Square:(x:262.00, y:640.00, width:74.00, height:74.00) Square:(x:344.00, y:640.00, width:74.00, height:74.00)* Square:(x:426.00, y:640.00, width:74.00, height:74.00) Square:(x:508.00, y:640.00, width:74.00, height:74.00)* Square:(x:590.00, y:640.00, width:74.00, height:74.00)
+[U-MD4b p2] 440 pl: dock (x:0.00, y:322.00, width:390.00, height:440.00) target 440 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:341.00, width:358.00, height:40.00) content (x:16.00, y:389.00, width:358.00, height:373.00) layout Grid 3 field (x:213.00, y:341.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:389.00, width:236.00, height:200.00)* Square:(x:260.00, y:389.00, width:114.00, height:96.00) Square:(x:260.00, y:493.00, width:114.00, height:96.00) Square:(x:16.00, y:597.00, width:114.00, height:96.00) Square:(x:138.00, y:597.00, width:114.00, height:96.00)* Square:(x:260.00, y:597.00, width:114.00, height:96.00) Square:(x:16.00, y:701.00, width:114.00, height:96.00)* Square:(x:138.00, y:701.00, width:114.00, height:96.00)
+[U-MD4b p2] 300 pl: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:481.00, width:358.00, height:40.00) content (x:16.00, y:529.00, width:358.00, height:233.00) layout Grid 4 field (x:213.00, y:481.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:529.00, width:84.00, height:71.00)* Square:(x:108.00, y:529.00, width:83.00, height:70.00) Square:(x:199.00, y:529.00, width:84.00, height:71.00) Square:(x:291.00, y:529.00, width:83.00, height:70.00) Square:(x:16.00, y:608.00, width:84.00, height:71.00)* Square:(x:108.00, y:608.00, width:83.00, height:70.00) Square:(x:199.00, y:608.00, width:84.00, height:71.00)* Square:(x:291.00, y:608.00, width:83.00, height:70.00)
+[U-MD4b p2] 260 pl: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:521.00, width:358.00, height:40.00) content (x:16.00, y:569.00, width:358.00, height:193.00) layout Strip 4 field (x:213.00, y:481.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:569.00, width:74.00, height:74.00)* Square:(x:98.00, y:569.00, width:74.00, height:74.00) Square:(x:180.00, y:569.00, width:74.00, height:74.00) Square:(x:262.00, y:569.00, width:74.00, height:74.00) Square:(x:344.00, y:569.00, width:74.00, height:74.00)* Square:(x:426.00, y:569.00, width:74.00, height:74.00) Square:(x:508.00, y:569.00, width:74.00, height:74.00)* Square:(x:590.00, y:569.00, width:74.00, height:74.00)
+[U-MD4b p2] landscape: dock (x:485.00, y:119.00, width:359.00, height:189.00) target 188.9764 stops 188.9764/188.9764/258 layer (x:485.00, y:50.00, width:359.00, height:258.00) row (x:501.00, y:138.00, width:327.00, height:40.00) content (x:501.00, y:186.00, width:327.00, height:122.00) layout Strip 3 field (x:166.00, y:0.00, width:161.00, height:40.00) 'All items (13)' slot (x:485.00, y:50.00, width:359.00, height:258.00) bar (x:495.00, y:282.00, width:339.00, height:88.00) tiles Square:(x:501.00, y:186.00, width:74.00, height:74.00)* Square:(x:583.00, y:186.00, width:74.00, height:74.00) Square:(x:665.00, y:186.00, width:74.00, height:74.00) Square:(x:747.00, y:186.00, width:74.00, height:74.00) Square:(x:829.00, y:186.00, width:74.00, height:74.00)* Square:(x:911.00, y:186.00, width:74.00, height:74.00) Square:(x:993.00, y:186.00, width:74.00, height:74.00)* Square:(x:1075.00, y:186.00, width:74.00, height:74.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1279" name="Prints_Dock(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1076110857" result="Passed" start-time="2026-12-18 16:45:45Z" end-time="2026-12-18 16:45:54Z" duration="9.150822" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] opened pd: dock (x:0.00, y:573.00, width:390.00, height:189.00) target 188.9764 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:592.00, width:358.00, height:40.00) content (x:16.00, y:640.00, width:358.00, height:122.00) layout Strip 2 field (x:197.00, y:0.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:640.00, width:74.00, height:74.00)* Square:(x:98.00, y:640.00, width:74.00, height:74.00) Square:(x:180.00, y:640.00, width:74.00, height:74.00) Square:(x:262.00, y:640.00, width:74.00, height:74.00) Square:(x:344.00, y:640.00, width:74.00, height:74.00)* Square:(x:426.00, y:640.00, width:74.00, height:74.00) Square:(x:508.00, y:640.00, width:74.00, height:74.00)* Square:(x:590.00, y:640.00, width:74.00, height:74.00)
+[U-MD4b p2] 440 pd: dock (x:0.00, y:322.00, width:390.00, height:440.00) target 440 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:341.00, width:358.00, height:40.00) content (x:16.00, y:389.00, width:358.00, height:373.00) layout Grid 3 field (x:213.00, y:341.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:389.00, width:236.00, height:200.00)* Square:(x:260.00, y:389.00, width:114.00, height:96.00) Square:(x:260.00, y:493.00, width:114.00, height:96.00) Square:(x:16.00, y:597.00, width:114.00, height:96.00) Square:(x:138.00, y:597.00, width:114.00, height:96.00)* Square:(x:260.00, y:597.00, width:114.00, height:96.00) Square:(x:16.00, y:701.00, width:114.00, height:96.00)* Square:(x:138.00, y:701.00, width:114.00, height:96.00)
+[U-MD4b p2] 300 pd: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:481.00, width:358.00, height:40.00) content (x:16.00, y:529.00, width:358.00, height:233.00) layout Grid 4 field (x:213.00, y:481.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:529.00, width:84.00, height:71.00)* Square:(x:108.00, y:529.00, width:83.00, height:70.00) Square:(x:199.00, y:529.00, width:84.00, height:71.00) Square:(x:291.00, y:529.00, width:83.00, height:70.00) Square:(x:16.00, y:608.00, width:84.00, height:71.00)* Square:(x:108.00, y:608.00, width:83.00, height:70.00) Square:(x:199.00, y:608.00, width:84.00, height:71.00)* Square:(x:291.00, y:608.00, width:83.00, height:70.00)
+[U-MD4b p2] 260 pd: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:521.00, width:358.00, height:40.00) content (x:16.00, y:569.00, width:358.00, height:193.00) layout Strip 4 field (x:213.00, y:481.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:569.00, width:74.00, height:74.00)* Square:(x:98.00, y:569.00, width:74.00, height:74.00) Square:(x:180.00, y:569.00, width:74.00, height:74.00) Square:(x:262.00, y:569.00, width:74.00, height:74.00) Square:(x:344.00, y:569.00, width:74.00, height:74.00)* Square:(x:426.00, y:569.00, width:74.00, height:74.00) Square:(x:508.00, y:569.00, width:74.00, height:74.00)* Square:(x:590.00, y:569.00, width:74.00, height:74.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1280" name="Prints_Dock(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1995526418" result="Passed" start-time="2026-12-18 16:45:54Z" end-time="2026-12-18 16:46:03Z" duration="9.225626" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] opened yl: dock (x:0.00, y:573.00, width:390.00, height:189.00) target 188.9764 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:591.00, width:358.00, height:40.00) content (x:16.00, y:639.00, width:358.00, height:123.00) layout Strip 3 field (x:193.00, y:0.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:639.00, width:74.00, height:74.00)* Square:(x:98.00, y:639.00, width:74.00, height:74.00) Square:(x:180.00, y:639.00, width:74.00, height:74.00) Square:(x:262.00, y:639.00, width:74.00, height:74.00) Square:(x:344.00, y:639.00, width:74.00, height:74.00)* Square:(x:426.00, y:639.00, width:74.00, height:74.00) Square:(x:508.00, y:639.00, width:74.00, height:74.00)* Square:(x:590.00, y:639.00, width:74.00, height:74.00)
+[U-MD4b p2] 440 yl: dock (x:0.00, y:322.00, width:390.00, height:440.00) target 440 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:340.00, width:358.00, height:40.00) content (x:16.00, y:388.00, width:358.00, height:374.00) layout Grid 3 field (x:209.00, y:340.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:388.00, width:236.00, height:200.00)* Square:(x:260.00, y:388.00, width:114.00, height:96.00) Square:(x:260.00, y:492.00, width:114.00, height:96.00) Square:(x:16.00, y:596.00, width:114.00, height:96.00) Square:(x:138.00, y:596.00, width:114.00, height:96.00)* Square:(x:260.00, y:596.00, width:114.00, height:96.00) Square:(x:16.00, y:700.00, width:114.00, height:96.00)* Square:(x:138.00, y:700.00, width:114.00, height:96.00)
+[U-MD4b p2] 300 yl: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:480.00, width:358.00, height:40.00) content (x:16.00, y:528.00, width:358.00, height:234.00) layout Grid 4 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:528.00, width:84.00, height:71.00)* Square:(x:108.00, y:528.00, width:83.00, height:70.00) Square:(x:199.00, y:528.00, width:84.00, height:71.00) Square:(x:291.00, y:528.00, width:83.00, height:70.00) Square:(x:16.00, y:607.00, width:84.00, height:71.00)* Square:(x:108.00, y:607.00, width:83.00, height:70.00) Square:(x:199.00, y:607.00, width:84.00, height:71.00)* Square:(x:291.00, y:607.00, width:83.00, height:70.00)
+[U-MD4b p2] 260 yl: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:520.00, width:358.00, height:40.00) content (x:16.00, y:568.00, width:358.00, height:194.00) layout Strip 4 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:568.00, width:74.00, height:74.00)* Square:(x:98.00, y:568.00, width:74.00, height:74.00) Square:(x:180.00, y:568.00, width:74.00, height:74.00) Square:(x:262.00, y:568.00, width:74.00, height:74.00) Square:(x:344.00, y:568.00, width:74.00, height:74.00)* Square:(x:426.00, y:568.00, width:74.00, height:74.00) Square:(x:508.00, y:568.00, width:74.00, height:74.00)* Square:(x:590.00, y:568.00, width:74.00, height:74.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1281" name="Prints_Dock(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="381831648" result="Passed" start-time="2026-12-18 16:46:03Z" end-time="2026-12-18 16:46:12Z" duration="9.187188" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] opened yd: dock (x:0.00, y:573.00, width:390.00, height:189.00) target 188.9764 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:591.00, width:358.00, height:40.00) content (x:16.00, y:639.00, width:358.00, height:123.00) layout Strip 3 field (x:193.00, y:0.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:639.00, width:74.00, height:74.00)* Square:(x:98.00, y:639.00, width:74.00, height:74.00) Square:(x:180.00, y:639.00, width:74.00, height:74.00) Square:(x:262.00, y:639.00, width:74.00, height:74.00) Square:(x:344.00, y:639.00, width:74.00, height:74.00)* Square:(x:426.00, y:639.00, width:74.00, height:74.00) Square:(x:508.00, y:639.00, width:74.00, height:74.00)* Square:(x:590.00, y:639.00, width:74.00, height:74.00)
+[U-MD4b p2] 440 yd: dock (x:0.00, y:322.00, width:390.00, height:440.00) target 440 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:340.00, width:358.00, height:40.00) content (x:16.00, y:388.00, width:358.00, height:374.00) layout Grid 3 field (x:209.00, y:340.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:388.00, width:236.00, height:200.00)* Square:(x:260.00, y:388.00, width:114.00, height:96.00) Square:(x:260.00, y:492.00, width:114.00, height:96.00) Square:(x:16.00, y:596.00, width:114.00, height:96.00) Square:(x:138.00, y:596.00, width:114.00, height:96.00)* Square:(x:260.00, y:596.00, width:114.00, height:96.00) Square:(x:16.00, y:700.00, width:114.00, height:96.00)* Square:(x:138.00, y:700.00, width:114.00, height:96.00)
+[U-MD4b p2] 300 yd: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:480.00, width:358.00, height:40.00) content (x:16.00, y:528.00, width:358.00, height:234.00) layout Grid 4 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:528.00, width:84.00, height:71.00)* Square:(x:108.00, y:528.00, width:83.00, height:70.00) Square:(x:199.00, y:528.00, width:84.00, height:71.00) Square:(x:291.00, y:528.00, width:83.00, height:70.00) Square:(x:16.00, y:607.00, width:84.00, height:71.00)* Square:(x:108.00, y:607.00, width:83.00, height:70.00) Square:(x:199.00, y:607.00, width:84.00, height:71.00)* Square:(x:291.00, y:607.00, width:83.00, height:70.00)
+[U-MD4b p2] 260 yd: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:520.00, width:358.00, height:40.00) content (x:16.00, y:568.00, width:358.00, height:194.00) layout Strip 4 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:568.00, width:74.00, height:74.00)* Square:(x:98.00, y:568.00, width:74.00, height:74.00) Square:(x:180.00, y:568.00, width:74.00, height:74.00) Square:(x:262.00, y:568.00, width:74.00, height:74.00) Square:(x:344.00, y:568.00, width:74.00, height:74.00)* Square:(x:426.00, y:568.00, width:74.00, height:74.00) Square:(x:508.00, y:568.00, width:74.00, height:74.00)* Square:(x:590.00, y:568.00, width:74.00, height:74.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1315" name="Prints_Filters" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-18 16:46:12Z" end-time="2026-12-18 16:46:38Z" duration="25.590046" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1311" name="Prints_Filters(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;pl&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="812293243" result="Passed" start-time="2026-12-18 16:46:12Z" end-time="2026-12-18 16:46:18Z" duration="6.198372" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] md-22 pl: panel (x:16.00, y:118.00, width:358.00, height:428.00) line (x:25.00, y:127.00, width:340.00, height:40.00) field (x:153.00, y:127.00, width:212.00, height:40.00) kinds ,model,panorama,animation,then_now,picture,video,audio
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1312" name="Prints_Filters(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;pd&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1407631084" result="Passed" start-time="2026-12-18 16:46:18Z" end-time="2026-12-18 16:46:25Z" duration="6.227919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] md-22 pd: panel (x:16.00, y:118.00, width:358.00, height:428.00) line (x:25.00, y:127.00, width:340.00, height:40.00) field (x:153.00, y:127.00, width:212.00, height:40.00) kinds ,model,panorama,animation,then_now,picture,video,audio
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1313" name="Prints_Filters(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;yl&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1729548691" result="Passed" start-time="2026-12-18 16:46:25Z" end-time="2026-12-18 16:46:32Z" duration="7.108161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] md-22 yl: panel (x:16.00, y:120.00, width:358.00, height:426.00) line (x:24.00, y:128.00, width:342.00, height:40.00) field (x:149.00, y:128.00, width:217.00, height:40.00) kinds ,model,panorama,animation,then_now,picture,video,audio
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1314" name="Prints_Filters(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;yd&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1918638138" result="Passed" start-time="2026-12-18 16:46:32Z" end-time="2026-12-18 16:46:38Z" duration="6.037421" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] md-22 yd: panel (x:16.00, y:120.00, width:358.00, height:426.00) line (x:24.00, y:128.00, width:342.00, height:40.00) field (x:149.00, y:128.00, width:217.00, height:40.00) kinds ,model,panorama,animation,then_now,picture,video,audio
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1316" name="Prints_Gallery" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Gallery" methodname="Prints_Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" seed="941643210" result="Passed" start-time="2026-12-18 16:46:38Z" end-time="2026-12-18 16:47:02Z" duration="24.452246" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] md-01: page (x:0.00, y:77.00, width:390.00, height:767.00) line (x:16.00, y:118.00, width:358.00, height:40.00) field (x:212.00, y:118.00, width:162.00, height:40.00) tiles Big:(x:16.00, y:170.00, width:358.00, height:201.00) Square:(x:16.00, y:379.00, width:175.00, height:96.00) Square:(x:199.00, y:379.00, width:175.00, height:96.00) Square:(x:16.00, y:483.00, width:175.00, height:96.00) Square:(x:199.00, y:483.00, width:175.00, height:96.00) Square:(x:16.00, y:587.00, width:175.00, height:96.00) Square:(x:199.00, y:587.00, width:175.00, height:96.00) Square:(x:16.00, y:691.00, width:175.00, height:96.00) Square:(x:199.00, y:691.00, width:175.00, height:96.00) Wide:(x:16.00, y:795.00, width:358.00, height:76.00)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1291" name="Prints_K5" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="8" result="Passed" start-time="2026-12-18 16:47:02Z" end-time="2026-12-18 16:47:51Z" duration="48.640840" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1283" name="Prints_K5(&quot;before&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;pl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1104967064" result="Passed" start-time="2026-12-18 16:47:02Z" end-time="2026-12-18 16:47:08Z" duration="6.013484" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1284" name="Prints_K5(&quot;before&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;pd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="396731132" result="Passed" start-time="2026-12-18 16:47:08Z" end-time="2026-12-18 16:47:14Z" duration="6.037294" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1285" name="Prints_K5(&quot;before&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;yl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="854838644" result="Passed" start-time="2026-12-18 16:47:14Z" end-time="2026-12-18 16:47:20Z" duration="6.133862" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1286" name="Prints_K5(&quot;before&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;yd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="918226962" result="Passed" start-time="2026-12-18 16:47:20Z" end-time="2026-12-18 16:47:27Z" duration="6.145155" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1287" name="Prints_K5(&quot;after&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;pl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1697718831" result="Passed" start-time="2026-12-18 16:47:27Z" end-time="2026-12-18 16:47:33Z" duration="6.035624" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1288" name="Prints_K5(&quot;after&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;pd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2134089081" result="Passed" start-time="2026-12-18 16:47:33Z" end-time="2026-12-18 16:47:39Z" duration="6.037008" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1289" name="Prints_K5(&quot;after&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;yl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="21707593" result="Passed" start-time="2026-12-18 16:47:39Z" end-time="2026-12-18 16:47:45Z" duration="6.111761" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1290" name="Prints_K5(&quot;after&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;yd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1001473685" result="Passed" start-time="2026-12-18 16:47:45Z" end-time="2026-12-18 16:47:51Z" duration="6.107970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1296" name="Prints_Round4c" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-18 16:47:51Z" end-time="2026-12-18 16:48:44Z" duration="53.577190" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1292" name="Prints_Round4c(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;pl&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="142341956" result="Passed" start-time="2026-12-18 16:47:51Z" end-time="2026-12-18 16:48:11Z" duration="20.195014" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] motion pl: leased 1 playing model,panorama,video*
+[U-MD4c] M2 screen kinds with 1755: ,model,panorama,animation,then_now,picture,video,audio
+[U-MD4c] M2 Timeline kinds with 1755: ,model,panorama,animation,then_now,picture,video,audio
+[U-MD4c] 300 pl: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:481.00, width:358.00, height:40.00) content (x:16.00, y:529.00, width:358.00, height:233.00) layout Grid 3 field (x:172.00, y:481.00, width:202.00, height:40.00) 'All items (3) · 1755' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:529.00, width:236.00, height:200.00) Square:(x:260.00, y:529.00, width:114.00, height:96.00) Square:(x:260.00, y:633.00, width:114.00, height:96.00)*
+[U-MD4c] low release pl: dock (x:0.00, y:605.00, width:390.00, height:157.00) target 157 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:624.00, width:358.00, height:40.00) content (x:16.00, y:672.00, width:358.00, height:90.00) layout Strip 3 field (x:172.00, y:501.00, width:202.00, height:40.00) 'All items (3) · 1755' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:672.00, width:74.00, height:74.00) Square:(x:98.00, y:672.00, width:74.00, height:74.00) Square:(x:180.00, y:672.00, width:74.00, height:74.00)* strip (x:16.00, y:672.00, width:358.00, height:74.00) view (x:16.00, y:672.00, width:358.00, height:90.00)
+[U-MD4c] M2 dock kinds with 1755: ,model,panorama,animation,then_now,picture,video,audio
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1293" name="Prints_Round4c(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;pd&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2123092744" result="Passed" start-time="2026-12-18 16:48:11Z" end-time="2026-12-18 16:48:22Z" duration="11.186044" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] motion pd: leased 1 playing model,panorama,video*
+[U-MD4c] 300 pd: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:481.00, width:358.00, height:40.00) content (x:16.00, y:529.00, width:358.00, height:233.00) layout Grid 3 field (x:213.00, y:481.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:529.00, width:236.00, height:200.00)* Square:(x:260.00, y:529.00, width:114.00, height:96.00) Square:(x:260.00, y:633.00, width:114.00, height:96.00) Square:(x:16.00, y:737.00, width:114.00, height:96.00) Square:(x:138.00, y:737.00, width:114.00, height:96.00)* Square:(x:260.00, y:737.00, width:114.00, height:96.00) Square:(x:16.00, y:841.00, width:114.00, height:96.00)* Square:(x:138.00, y:841.00, width:114.00, height:96.00)
+[U-MD4c] low release pd: dock (x:0.00, y:605.00, width:390.00, height:157.00) target 157 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:624.00, width:358.00, height:40.00) content (x:16.00, y:672.00, width:358.00, height:90.00) layout Strip 3 field (x:213.00, y:501.00, width:161.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:672.00, width:74.00, height:74.00)* Square:(x:98.00, y:672.00, width:74.00, height:74.00) Square:(x:180.00, y:672.00, width:74.00, height:74.00) Square:(x:262.00, y:672.00, width:74.00, height:74.00) Square:(x:344.00, y:672.00, width:74.00, height:74.00)* Square:(x:426.00, y:672.00, width:74.00, height:74.00) Square:(x:508.00, y:672.00, width:74.00, height:74.00)* Square:(x:590.00, y:672.00, width:74.00, height:74.00) strip (x:16.00, y:672.00, width:358.00, height:74.00) view (x:16.00, y:672.00, width:358.00, height:90.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1294" name="Prints_Round4c(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;yl&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="908447249" result="Passed" start-time="2026-12-18 16:48:22Z" end-time="2026-12-18 16:48:33Z" duration="11.082563" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] motion yl: leased 1 playing model,panorama,video*
+[U-MD4c] 300 yl: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:480.00, width:358.00, height:40.00) content (x:16.00, y:528.00, width:358.00, height:234.00) layout Grid 3 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:528.00, width:236.00, height:200.00)* Square:(x:260.00, y:528.00, width:114.00, height:96.00) Square:(x:260.00, y:632.00, width:114.00, height:96.00) Square:(x:16.00, y:736.00, width:114.00, height:96.00) Square:(x:138.00, y:736.00, width:114.00, height:96.00)* Square:(x:260.00, y:736.00, width:114.00, height:96.00) Square:(x:16.00, y:840.00, width:114.00, height:96.00)* Square:(x:138.00, y:840.00, width:114.00, height:96.00)
+[U-MD4c] low release yl: dock (x:0.00, y:606.00, width:390.00, height:156.00) target 156 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:624.00, width:358.00, height:40.00) content (x:16.00, y:672.00, width:358.00, height:90.00) layout Strip 3 field (x:209.00, y:500.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:672.00, width:74.00, height:74.00)* Square:(x:98.00, y:672.00, width:74.00, height:74.00) Square:(x:180.00, y:672.00, width:74.00, height:74.00) Square:(x:262.00, y:672.00, width:74.00, height:74.00) Square:(x:344.00, y:672.00, width:74.00, height:74.00)* Square:(x:426.00, y:672.00, width:74.00, height:74.00) Square:(x:508.00, y:672.00, width:74.00, height:74.00)* Square:(x:590.00, y:672.00, width:74.00, height:74.00) strip (x:16.00, y:672.00, width:358.00, height:74.00) view (x:16.00, y:672.00, width:358.00, height:90.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1295" name="Prints_Round4c(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;yd&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="106341543" result="Passed" start-time="2026-12-18 16:48:33Z" end-time="2026-12-18 16:48:44Z" duration="11.097816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4c] motion yd: leased 1 playing model,panorama,video*
+[U-MD4c] 300 yd: dock (x:0.00, y:462.00, width:390.00, height:300.00) target 300 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:480.00, width:358.00, height:40.00) content (x:16.00, y:528.00, width:358.00, height:234.00) layout Grid 3 field (x:209.00, y:480.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Big:(x:16.00, y:528.00, width:236.00, height:200.00)* Square:(x:260.00, y:528.00, width:114.00, height:96.00) Square:(x:260.00, y:632.00, width:114.00, height:96.00) Square:(x:16.00, y:736.00, width:114.00, height:96.00) Square:(x:138.00, y:736.00, width:114.00, height:96.00)* Square:(x:260.00, y:736.00, width:114.00, height:96.00) Square:(x:16.00, y:840.00, width:114.00, height:96.00)* Square:(x:138.00, y:840.00, width:114.00, height:96.00)
+[U-MD4c] low release yd: dock (x:0.00, y:606.00, width:390.00, height:156.00) target 156 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) row (x:16.00, y:624.00, width:358.00, height:40.00) content (x:16.00, y:672.00, width:358.00, height:90.00) layout Strip 3 field (x:209.00, y:500.00, width:165.00, height:40.00) 'All items (13)' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:672.00, width:74.00, height:74.00)* Square:(x:98.00, y:672.00, width:74.00, height:74.00) Square:(x:180.00, y:672.00, width:74.00, height:74.00) Square:(x:262.00, y:672.00, width:74.00, height:74.00) Square:(x:344.00, y:672.00, width:74.00, height:74.00)* Square:(x:426.00, y:672.00, width:74.00, height:74.00) Square:(x:508.00, y:672.00, width:74.00, height:74.00)* Square:(x:590.00, y:672.00, width:74.00, height:74.00) strip (x:16.00, y:672.00, width:358.00, height:74.00) view (x:16.00, y:672.00, width:358.00, height:90.00)
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1271" name="TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" fullname="TileStories.Tests.MediaGallerySceneTests.TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" methodname="TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1097003876" result="Passed" start-time="2026-12-18 16:48:44Z" end-time="2026-12-18 16:48:47Z" duration="2.328571" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1262" name="TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" fullname="TileStories.Tests.MediaGallerySceneTests.TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" methodname="TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="22533870" result="Failed" start-time="2026-12-18 16:48:47Z" end-time="2026-12-18 16:48:49Z" duration="1.882179" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the big tile first (MD-131)
+  Expected: Big
+  But was:  Square
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.MediaGallerySceneTests+<TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt>d__17.MoveNext () [0x000ef] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\MediaGallerySceneTests.cs:153
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1274" name="TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" fullname="TileStories.Tests.MediaGallerySceneTests.TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" methodname="TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1023733065" result="Passed" start-time="2026-12-18 16:48:49Z" end-time="2026-12-18 16:49:01Z" duration="11.921136" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 28ms.
+[Card] default media key not found: azulejo_arch
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1275" name="TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" fullname="TileStories.Tests.MediaGallerySceneTests.TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" methodname="TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1840354579" result="Passed" start-time="2026-12-18 16:49:01Z" end-time="2026-12-18 16:49:10Z" duration="9.514768" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] GridScaleRule measured: 440 -> Grid 3; 300 -> Grid 4; 260 -> Strip; 260 released -> 157 pt; Half 354.5 Full 709
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1268" name="TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" fullname="TileStories.Tests.MediaGallerySceneTests.TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" methodname="TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="423879481" result="Passed" start-time="2026-12-18 16:49:10Z" end-time="2026-12-18 16:49:15Z" duration="5.091914" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] period tap y1500: years 3 -> 1, tiles 1 of 10
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1263" name="TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" methodname="TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="291036709" result="Passed" start-time="2026-12-18 16:49:15Z" end-time="2026-12-18 16:49:19Z" duration="4.009546" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] in-card gallery: here 'poi:painting' rows 1 flow True
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1261" name="TheGalleryPage_PutsTheCardsHead_OnThePageSurface" fullname="TileStories.Tests.MediaGallerySceneTests.TheGalleryPage_PutsTheCardsHead_OnThePageSurface" methodname="TheGalleryPage_PutsTheCardsHead_OnThePageSurface" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="138415627" result="Passed" start-time="2026-12-18 16:49:19Z" end-time="2026-12-18 16:49:22Z" duration="2.861341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1270" name="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" fullname="TileStories.Tests.MediaGallerySceneTests.TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" methodname="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="938964123" result="Passed" start-time="2026-12-18 16:49:22Z" end-time="2026-12-18 16:49:26Z" duration="3.749342" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1269" name="TheRail_FollowsTheKitsKindsOrder_NotTheSets" fullname="TileStories.Tests.MediaGallerySceneTests.TheRail_FollowsTheKitsKindsOrder_NotTheSets" methodname="TheRail_FollowsTheKitsKindsOrder_NotTheSets" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2081964752" result="Passed" start-time="2026-12-18 16:49:26Z" end-time="2026-12-18 16:49:28Z" duration="2.385405" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1276" name="TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" fullname="TileStories.Tests.MediaGallerySceneTests.TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" methodname="TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1289382041" result="Passed" start-time="2026-12-18 16:49:28Z" end-time="2026-12-18 16:49:35Z" duration="6.376058" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] period tap in the dock: years 3 -> 1
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 30ms.
+[Waits] UntilSettled hit its cap 5 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery("before","yd") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;8.0,1184.0,374.0,227.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,797.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

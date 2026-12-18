@@ -16,8 +16,8 @@ namespace TileStories.Services
 
     public static class HandPenRule
     {
-        private const double CornerReach = 8;
-        private const double SeamLift = 0.9;
+        private const double BendFrom = 1e-6;
+        private const double SeamLift = 1.3, EndTip = 0.25;
         private const double EndShare = 0.14, EndThin = 0.3;
 
         public static void Ink(HandGeometry geo, HandSpec s, HandCentreLine g, List<double[]> gaps, Color ink)
@@ -65,8 +65,8 @@ namespace TileStories.Services
             for (int i = 0; i < n; i++)
             {
                 double u = g.C[i][4];
-                if (bend != null) w[i] *= (1 + 0.2 * pen.CornerThin) * (1 - pen.CornerThin * bend[i]);
-                if (from > 0 && u * per < from) w[i] *= 0.3 + 0.7 * Smooth(u * per / from);
+                if (bend != null) w[i] *= 1 - pen.CornerThin * bend[i];
+                if (from > 0 && u * per < from) w[i] *= EndTip + (1 - EndTip) * Smooth(u * per / from);
             }
             return w;
         }
@@ -84,19 +84,15 @@ namespace TileStories.Services
             for (int i = 0; i < n; i++)
             {
                 var a = g.C[(i + n - 1) % n];
-                var p = g.C[i];
                 var b = g.C[(i + 1) % n];
-                double a0 = Math.Atan2(p[1] - a[1], p[0] - a[0]), a1 = Math.Atan2(b[1] - p[1], b[0] - p[0]);
-                double turn = Math.Abs(Math.IEEERemainder(a1 - a0, 2 * Math.PI));
-                double len = (Hyp(p[0] - a[0], p[1] - a[1]) + Hyp(b[0] - p[0], b[1] - p[1])) / 2;
-                k[i] = len > 0 ? turn / len * CornerReach : 0;
+                k[i] = a[2] * b[2] + a[3] * b[3] < 1 - BendFrom ? 1 : 0;
             }
             var o = new double[n];
             for (int i = 0; i < n; i++)
             {
                 double sum = 0;
-                for (int j = -3; j <= 3; j++) sum += k[(i + j + n) % n];
-                o[i] = Math.Min(1, sum / 7);
+                for (int j = -4; j <= 4; j++) sum += k[(i + j + n) % n];
+                o[i] = sum / 9;
             }
             return o;
         }
@@ -111,7 +107,7 @@ namespace TileStories.Services
                 var c = g.C[i];
                 double t = g.C[i][4] * per / seam, lift = SeamLift * lw * t;
                 pts.Add(V(c[0] + c[2] * lift, c[1] + c[3] * lift));
-                ws.Add(w[w.Length - 1] * Math.Pow(1 - t, 0.7));
+                ws.Add(w[w.Length - 1] * (EndTip + (1 - EndTip) * Math.Pow(1 - t, 0.7)));
             }
             int last = g.C.Length - 1;
             if (pts.Count < 2 || last < 0) return;
@@ -139,8 +135,6 @@ namespace TileStories.Services
             left.AddRange(right);
             geo.Polys.Add(new HandPoly { Points = left.ToArray(), Fill = col });
         }
-
-        private static double Hyp(double x, double y) => Math.Sqrt(x * x + y * y);
 
         private static Vector2 V(double x, double y) => new((float)x, (float)y);
     }

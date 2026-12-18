@@ -10,6 +10,7 @@
 .ts-type--lead { font-size: var(--ts-size-lead); -unity-font-style: bold; }
 .ts-type--chip { font-size: var(--ts-size-chip); }
 .ts-btn > .ts-type--label { font-size: var(--ts-size-button); }
+.ts-topbar__title.ts-type--heading { font-size: var(--ts-size-page-title); }
 .ts-type--caption { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
 .ts-type--small { font-size: var(--ts-size-eyebrow); }
 .ts-type--tab { font-size: var(--ts-navbar-label); }

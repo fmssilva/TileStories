@@ -295,7 +295,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(Room, Samples(flat).Min(p => p.y), 1e-3f, "no point above the edge");
             float raised = Token("raised-radius");
             Assert.AreEqual(H * 0.5f, NavBarShapeRule.Radius(true, false, H, raised), "floating, no bump: a stadium");
-            Assert.AreEqual(raised, NavBarShapeRule.Radius(true, true, H, raised), "floating under Raised: v5's smaller corner");
+            Assert.AreEqual(Mathf.Min(raised, H * 0.5f), NavBarShapeRule.Radius(true, true, H, raised), "floating under Raised: the token's corner, at most a capsule (AT-261 r3, V11 CTA mock)");
             Assert.AreEqual(0f, NavBarShapeRule.Radius(false, true, H, raised), "full width: square");
             Assert.AreEqual(0f, NavBarShapeRule.Radius(false, false, H, raised));
         }

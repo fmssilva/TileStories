@@ -7,10 +7,10 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    border-top-left-radius: var(--ts-radius-round);
-    border-top-right-radius: var(--ts-radius-round);
-    border-bottom-left-radius: var(--ts-radius-round);
-    border-bottom-right-radius: var(--ts-radius-round);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
     border-width: var(--ts-outline-width);
     border-color: var(--ts-outline);
     background-color: var(--ts-hair);
@@ -137,7 +137,9 @@
 .ts-style-glass .ts-slider__knob > .ts-volume, .ts-style-balloons .ts-slider__knob > .ts-volume { display: flex; --vol: "control"; }
 .ts-style-glass .ts-seg__item--on > .ts-volume, .ts-style-balloons .ts-seg .ts-seg__item--on > .ts-volume { display: flex; --vol: "nested"; }
 .ts-style-glass .ts-switch > .unity-toggle__input, .ts-style-balloons .ts-switch > .unity-toggle__input { padding: 0 var(--ts-control-inset); border-width: 0; background-color: var(--ts-track-face); }
-.ts-style-glass .ts-switch:checked > .unity-toggle__input, .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-accent); }
+.ts-style-glass .ts-switch:checked > .unity-toggle__input, .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-track-face); }
+.ts-switch__fill { display: none; position: absolute; left: var(--ts-control-inset); top: var(--ts-control-inset); right: var(--ts-control-inset); bottom: var(--ts-control-inset); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); background-color: var(--ts-accent); }
+.ts-style-glass .ts-switch:checked .ts-switch__fill, .ts-style-balloons .ts-switch:checked .ts-switch__fill { display: flex; }
 .ts-style-balloons .ts-switch > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch__knob > .ts-frame { display: none; }
 .ts-style-glass .ts-switch__knob, .ts-style-balloons .ts-switch__knob,
 .ts-style-glass.ts-mode-dark .ts-switch__knob, .ts-style-glass .ts-switch:checked .ts-switch__knob, .ts-style-balloons .ts-switch:checked .ts-switch__knob,
@@ -160,7 +162,7 @@
     border-bottom-right-radius: var(--ts-pill-radius);
 }
 .ts-style-glass .ts-seg > .ts-seg__item--on { background-color: var(--ts-chosen-face); }
-.ts-style-balloons .ts-seg > .ts-frame { --hand: "pill"; --hand-face: var(--ts-well-face); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg > .ts-frame { --hand: "pill"; --hand-face: var(--ts-well-face); --hand-lip: "0"; --hand-lip-x: "0"; --hand-ink: var(--ts-clear); }
 .ts-style-balloons .ts-seg .ts-seg__item--on > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-seg > .ts-seg__item--on { background-color: var(--ts-accent); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand: "box"; }

@@ -14,7 +14,7 @@
     border-top-right-radius: var(--ts-chip-radius);
     border-bottom-left-radius: var(--ts-chip-radius);
     border-bottom-right-radius: var(--ts-chip-radius);
-    background-color: var(--ts-surface-2);
+    background-color: var(--ts-glass-nested);
     transition-property: background-color, translate, scale;
     transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
 }
@@ -50,7 +50,6 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-chip > .ts-ring { display: none; }
-.ts-style-balloons .ts-chip--filter > .ts-frame { --hand-ink: var(--ts-outline); }
 .ts-style-balloons .ts-chip > .ts-volume { display: flex; --vol: "nested"; }
 .ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-weight: "normal"; --hand-ink-swap: "off"; }
 .ts-chip--on > .ts-chip__words { color: var(--ts-on-accent); }

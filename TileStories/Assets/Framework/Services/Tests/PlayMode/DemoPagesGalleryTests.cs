@@ -46,12 +46,13 @@ namespace TileStories.Tests
 
         // AT-261 (U-CL KIT-AUDIT): every demo page x4 with its kit elements' rects, for the ontology's Unity crops
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_KitAudit([Values("before", "after")] string run)
+        public IEnumerator Prints_KitAudit([Values("before", "after", "demo")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "proj_guides", "_6.15_Foundation_Review", "plans", "U-CL-KIT-AUDIT", run == "before" ? "unity" : "unity_after");
             System.IO.Directory.CreateDirectory(to);
             var pages = (ComponentGalleryHarness.Page[])System.Enum.GetValues(typeof(ComponentGalleryHarness.Page));
+            if (run == "demo") pages = System.Array.FindAll(pages, p => p.ToString().StartsWith("Demo"));
             var codes = new[] { "pl", "pd", "yl", "yd" };
             string written = "";
             _harness.WriteRects = true;

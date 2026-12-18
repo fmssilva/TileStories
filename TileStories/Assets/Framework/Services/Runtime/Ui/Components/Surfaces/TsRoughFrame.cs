@@ -200,6 +200,7 @@ namespace TileStories.Services
             spec.Lo = Num(theme, "--ts-hand-lo", spec.Lo);
             spec.Hi = Num(theme, "--ts-hand-hi", spec.Hi);
             spec.Pen = Pen(theme);
+            if (spec.Pen != null && kind != HandShapeKind.Line) spec.Amp = amp * Mathf.Clamp(Mathf.Min(w, h) / 110f, 0.35f, 1f);
             if (Clean(_c.Outer) != "")
             {
                 float inset = Mathf.Max(0f, (float)spec.Lw * 0.5f + (float)spec.Amp - Px(theme, _c.Outer));

@@ -49,7 +49,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, shape.Strokes.Count);
             Assert.AreEqual(Mathf.Max(0.45f, 48f / 90f), shape.Strokes[0].Scale, 1e-4f);
             Assert.AreEqual(0, GlintRule.Place(GlintForm.Disc, 40f, 40f, 20f, PlayfulDark).Strokes.Count, "no strokes on a disc under 44 pt");
-            Assert.AreEqual(0, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, PlayfulDark).Strokes.Count, "never on a text button");
+            Assert.AreEqual(1, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, PlayfulDark).Strokes.Count, "AT-261 (v12 mock): a Playful text button wears the arc too");
+            Assert.AreEqual(0, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, new GlintSpec { Stroke = Color.white }).Strokes.Count, "never on a text button of a look without button glints");
             Assert.AreEqual(4, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, PlayfulDark).Blobs.Count, "but its glints, on buttons too");
         }
 

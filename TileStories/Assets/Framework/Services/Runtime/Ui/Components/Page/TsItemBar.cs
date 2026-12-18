@@ -46,13 +46,13 @@ namespace TileStories.Services
             Content = new VisualElement { name = "content", pickingMode = PickingMode.Position };
             Content.AddToClassList(Block + "__content");
             Bar.Add(Content);
-            Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = "guide", State = AvatarState.Cta };
+            Guide = new TsAvatarButton(AvatarBadgeRule.S) { name = "guide", State = AvatarState.Cta, BadgeShown = false };
             Guide.AddToClassList(Block + "__guide");
             Content.Add(Guide);
             Strip = new VisualElement { name = "thumbs", pickingMode = PickingMode.Ignore };
             Strip.AddToClassList(Block + "__thumbs");
             Content.Add(Strip);
-            Count = new TsText("", "body") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, enableRichText = true };
+            Count = new TsText("", "body") { UnityBox = true, name = "count", pickingMode = PickingMode.Ignore, Weight = "bold" };
             Count.AddToClassList(Block + "__count");
             Content.Add(Count);
             Content.RegisterCallback<PointerDownEvent>(e => { _down = true; _swiped = false; _downX = e.position.x; }, TrickleDown.TrickleDown);
@@ -112,7 +112,7 @@ namespace TileStories.Services
             Shown = ItemBarRule.Of(_thumbs.Count, _current, ThumbsThatFit);
             Strip.Clear();
             for (int i = Shown.First; i < Shown.First + Shown.Count; i++) Strip.Add(MakeThumb(i));
-            Count.text = Shown.Total > 0 ? string.Format(AppWords.Get("item_bar_count"), TsText.Strong(Shown.Position.ToString()), Shown.Total) : "";
+            Count.text = Shown.Total > 0 ? string.Format(AppWords.Get("item_bar_count"), Shown.Position, Shown.Total) : "";
         }
 
         private VisualElement MakeThumb(int index)

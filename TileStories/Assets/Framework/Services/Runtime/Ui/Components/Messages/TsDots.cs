@@ -47,6 +47,7 @@ namespace TileStories.Services
             set
             {
                 EnableInClassList(Block + "--pill", value);
+                _words.Weight = value ? "bold" : "role";
                 TsSurface.Wear(this, "glass", "s", value);
                 TsSurface.Off(this, !value);
             }

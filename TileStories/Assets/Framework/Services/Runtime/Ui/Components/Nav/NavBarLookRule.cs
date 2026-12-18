@@ -36,6 +36,9 @@ namespace TileStories.Services
 
         public static bool LabelBold(bool chosen, bool lit) => chosen || lit;
 
+        // A label not in a family's colour (the home bar's, the Guide's) is bold; a family's is regular until chosen (v12 mock .lbl 700, ROLE 400)
+        public static bool Neutral(string iconToken) => string.IsNullOrEmpty(iconToken) || iconToken == "--ts-ink-2";
+
         public static string InkOn(string colourToken) =>
             string.IsNullOrEmpty(colourToken) || colourToken == "--ts-accent" ? "--ts-on-accent" : colourToken + "-ink";
     }
