@@ -395,7 +395,8 @@
 .ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__disc > .ts-icon { color: var(--ts-role-media-ink); }
 .ts-ibtn.ts-ibtn--face-seal > .ts-ibtn__label { color: var(--ts-scroll-ink); }
 .ts-chevron.ts-chevron--on-paper .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
-.ts-style-balloons .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--face-round > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
+/* V12d (AT-251, AT-257; G-A D5): the sub-row's round kinds keep Playful's hand ring; the scroll's seals none */
+.ts-style-balloons .ts-ibtn--face-seal > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
 .ts-ibtn.ts-ibtn--face-round { background-color: var(--ts-clear); }
 .ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-tonal); }
 .ts-ibtn.ts-ibtn--face-round > .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); }

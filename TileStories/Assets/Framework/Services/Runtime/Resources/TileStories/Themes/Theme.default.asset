@@ -241,11 +241,11 @@ MonoBehaviour:
         on the open ground)
     - name: --ts-size-title
       value:
-        value: 24
+        value: 22
         unit: 0
       role: 
       state: 0
-      note: 
+      note: ' V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock''s step'
     - name: --ts-size-caption
       value:
         value: 14
@@ -262,11 +262,11 @@ MonoBehaviour:
       note: 
     - name: --ts-size-heading
       value:
-        value: 20
+        value: 19
         unit: 0
       role: 
       state: 0
-      note: 
+      note: ' V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock''s step'
     - name: --ts-size-hero
       value:
         value: 40
@@ -2617,6 +2617,184 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+    - name: --ts-seg-pad-x
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D2): a segment''s side padding, the mock''s'
+    - name: --ts-seg-check
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D2): the chosen segment''s check, the mock''s 12 pt'
+    - name: --ts-seg-check-gap
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D2): the check to its word'
+    - name: --ts-era-key-gap
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-252(2), G-A D15): the era keys 4 pt apart'
+    - name: --ts-era-key-gap-back
+      value:
+        value: -4
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D15): the era key row pulled back by one gap'
+    - name: --ts-textpanel-pad-top
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D24): the text panel''s top inset'
+    - name: --ts-textpanel-pad-x
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D24): the text panel''s side inset'
+    - name: --ts-textpanel-chevron-top
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D24): the chevron from the panel''s top'
+    - name: --ts-textpanel-chevron-in
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D24): the chevron from the panel''s right'
+    - name: --ts-textpanel-clear
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D24): the eyebrow and title keep clear of the chevron'
+    - name: --ts-textpanel-title-gap
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D24): the eyebrow to the title'
+    - name: --ts-textpanel-body-gap
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D24): the title to the body'
+    - name: --ts-era-key-height
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-252(2), G-A D15): the era key''s height in the When well, the
+        mock''s 28 pt'
+    - name: --ts-navbar-face
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D56): a face item''s disc in the bar (the card bar''s
+        Guide), the mock''s 40 pt'
+    - name: --ts-navbar-face-lift
+      value:
+        value: -18
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12 cycle 3, G-A D56): the card bar''s Guide face lifts
+        by its extra height over an icon, so its word sits on the other items'' line'
+    - name: --ts-size-key
+      value:
+        value: 10.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-252(2), G-A D15/D17): the key role, a small key''s capitals
+        (the era keys, the inner line''s title), the mock''s 10.5 pt'
+    - name: --ts-subrow-inner-gap
+      value:
+        value: 19
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-251, G-A D17): the dots'' words to the inner line, room for
+        the chevron centred on its top edge (the mock''s 19 pt)'
+    - name: --ts-subrow-head-disc
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D14): the filter panel''s kind disc, the mock''s 40
+        pt'
+    - name: --ts-subrow-head-gap
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D14): the filter panel''s kinds 18 pt apart'
+    - name: --ts-subrow-inner-up
+      value:
+        value: 32
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-251, G-A D17): the inner line''s up chevron disc, the mock''s
+        32 pt'
+    - name: --ts-statusrow-pad
+      value:
+        value: 0
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D42): the status row''s sides inside its panel (the
+        panel pads)'
+    - name: --ts-statusrow-gap
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D42): the status disc to its words, the mock''s 12 pt'
+    - name: --ts-subrow-stop-cell
+      value:
+        value: 60
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D9/D17): a period stop''s cell, its dot centred, the
+        mock''s 60 pt'
+    - name: --ts-subrow-stop-half
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 0
+      note: 'V12d (G-A D9): the track from the first dot to the last (half a stop
+        cell in)'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -2760,11 +2938,12 @@ MonoBehaviour:
       note: 'U-CL K9a (AT-186): the compact nav bar''s height (TsNavBar); was NavTokens.uss''
         own'
     - name: --ts-navbar-inset
-      value: 16
+      value: 10
       role: 
       state: 0
       note: 'U-CL K9a (AT-186): the floating bar''s side inset; was NavTokens.uss''
-        own'
+        own; V12d (AT-255, G-A D55): the mock''s 10 pt, the bar 10..380 in a 390
+        pt frame'
     - name: --ts-navbar-float-gap
       value: 20
       role: 
@@ -3538,6 +3717,22 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-balloon-tag-gap
+      value: 10
+      role: 
+      state: 0
+      note: 'V12d (AT-255, G-A D65): an action balloon''s tag, its gap right of the
+        balloon'
+    - name: --ts-balloon-tag-tilt
+      value: -6
+      role: 
+      state: 0
+      note: 'V12d (G-A D65): the tag''s tilt (deg), the mock''s paper tag'
+    - name: --ts-balloon-tag-drop
+      value: 6
+      role: 
+      state: 0
+      note: 'V12d (G-A D65): the tag''s centre below the balloon''s centre'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -4254,11 +4449,11 @@ MonoBehaviour:
       note: 
     - name: --ts-navbar-label
       value:
-        value: 13
+        value: 11.5
         unit: 0
       role: 
       state: 3
-      note: 
+      note: ' V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock''s step'
     - name: --ts-navbar-gap
       value:
         value: 8
@@ -11684,6 +11879,11 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-era-key-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12911,6 +13111,11 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-era-key-edge
+          value: {r: 1, g: 1, b: 1, a: 0.24}
+          role: 
+          state: 0
+          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12942,10 +13147,11 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glow-halo-a
-          value: 0.3
+          value: 0
           role: 
           state: 3
-          note: 
+          note: ' V12d (AT-255, G-A D28/D37): the dark looks'' lit parts a crisp
+            ring, no glow (the mock''s)'
         - name: --ts-glow-halo-blur
           value: 14
           role: 
@@ -13011,7 +13217,8 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
-            was GlowRule''s C# table'
+            was GlowRule''s C# table V12d (AT-255, G-A D28/D37): the dark looks''
+            lit parts a crisp ring, no glow (the mock''s)'
         - name: --ts-glint-line
           value: 0.3
           role: 
@@ -14940,6 +15147,11 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-era-key-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -16455,6 +16667,11 @@ MonoBehaviour:
           role: --ts-system-bg
           state: 0
           note: 'AT-255 (U-CL V12 cycle 2): the V12d notice plate'
+        - name: --ts-era-key-edge
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+          role: 
+          state: 0
+          note: 'V12d (AT-252(2), G-A D15): the era key''s edge line, the mock''s'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -16507,11 +16724,13 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-glow-halo-a
-          value: 0.4
+          value: 0
           role: 
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
-            b with a firmer title plate, dark = milk glass a a little more opaque'
+            b with a firmer title plate, dark = milk glass a a little more opaque
+            V12d (AT-255, G-A D28/D37): the dark looks'' lit parts a crisp ring,
+            no glow (the mock''s)'
         - name: --ts-glow-halo-blur
           value: 9
           role: 
@@ -16574,11 +16793,12 @@ MonoBehaviour:
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow radius,
             px; was GlowRule''s C# table'
         - name: --ts-glow-drop-2-a
-          value: 0.32
+          value: 0
           role: 
           state: 0
           note: 'U-CL K9b (AT-192, C2-1): Playful''s glow second drop glow alpha;
-            was GlowRule''s C# table'
+            was GlowRule''s C# table V12d (AT-255, G-A D28/D37): the dark looks''
+            lit parts a crisp ring, no glow (the mock''s)'
         - name: --ts-hand-lo
           value: 0.5
           role: 

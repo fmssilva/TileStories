@@ -61,6 +61,9 @@ namespace TileStories.Services
             public string ChosenToken;
             public string ChosenWordsToken;
             public string DiscInkToken;
+            // V12d (AT-255, G-A D56): an item that is a face (the card bar's Guide: the guide's picture on a glass disc in its gold
+            // ring) in place of its glyph
+            public Texture2D Face;
         }
 
         public sealed class Item
@@ -220,6 +223,9 @@ namespace TileStories.Services
                 if (i == _items.Count) _items.Add(NewItem(i));
                 var item = _items[i];
                 item.Label.text = _looks[i].Words ?? "";
+                item.Button.EnableInClassList(Block + "__item--face", _looks[i].Face != null);
+                var face = item.Button.Q(className: Block + "__face");
+                if (face != null) face.style.backgroundImage = _looks[i].Face != null ? new StyleBackground(_looks[i].Face) : new StyleBackground(StyleKeyword.Null);
                 item.Button.tooltip = item.Label.text;
                 Row.Add(item.Button);
             }
@@ -266,7 +272,7 @@ namespace TileStories.Services
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
                 ((TsIcon)item.Icon).Key = key;
-                item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
+                item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) && _looks[i].Face == null ? DisplayStyle.Flex : DisplayStyle.None;
                 item.Icon.style.opacity = chosen && disc || i == HighlightIndex ? 0f : 1f;
                 item.Label.style.display = NavBarLookRule.ShowsWords(Shown.Labels, hasIcon, chosen) ? DisplayStyle.Flex : DisplayStyle.None;
             }
@@ -279,6 +285,9 @@ namespace TileStories.Services
         private Item NewItem(int index)
         {
             var button = new TsPressable(ItemClass, () => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
+            var face = new VisualElement { name = "face", pickingMode = PickingMode.Ignore };
+            face.AddToClassList(Block + "__face");
+            button.Add(face);
             var icon = new TsIcon();
             icon.AddToClassList(Block + "__icon");
             button.Add(icon);

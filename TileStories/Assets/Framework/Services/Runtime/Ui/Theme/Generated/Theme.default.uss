@@ -122,10 +122,12 @@
     --ts-size-body: 16px;
     /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
     --ts-size-body-open: 17px;
-    --ts-size-title: 24px;
+    /* V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock's step */
+    --ts-size-title: 22px;
     --ts-size-caption: 14px;
     --ts-size-lede: 19px;
-    --ts-size-heading: 20px;
+    /* V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock's step */
+    --ts-size-heading: 19px;
     /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
     --ts-size-hero: 40px;
     /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
@@ -686,6 +688,57 @@
     --ts-subrow-v12-well-pad: 2px;
     /* AT-255 (U-CL V12 cycle 2): the V12d notice plate */
     --ts-notice-button-pad: 12px;
+    /* V12d (AT-255, G-A D2): a segment's side padding, the mock's */
+    --ts-seg-pad-x: 4px;
+    /* V12d (AT-255, G-A D2): the chosen segment's check, the mock's 12 pt */
+    --ts-seg-check: 12px;
+    /* V12d (AT-255, G-A D2): the check to its word */
+    --ts-seg-check-gap: 4px;
+    /* V12d (AT-252(2), G-A D15): the era keys 4 pt apart */
+    --ts-era-key-gap: 4px;
+    /* V12d (G-A D15): the era key row pulled back by one gap */
+    --ts-era-key-gap-back: -4px;
+    /* V12d (AT-255, G-A D24): the text panel's top inset */
+    --ts-textpanel-pad-top: 22px;
+    /* V12d (AT-255, G-A D24): the text panel's side inset */
+    --ts-textpanel-pad-x: 18px;
+    /* V12d (G-A D24): the chevron from the panel's top */
+    --ts-textpanel-chevron-top: 16px;
+    /* V12d (G-A D24): the chevron from the panel's right */
+    --ts-textpanel-chevron-in: 14px;
+    /* V12d (G-A D24): the eyebrow and title keep clear of the chevron */
+    --ts-textpanel-clear: 40px;
+    /* V12d (G-A D24): the eyebrow to the title */
+    --ts-textpanel-title-gap: 4px;
+    /* V12d (G-A D24): the title to the body */
+    --ts-textpanel-body-gap: 8px;
+    /* V12d (AT-252(2), G-A D15): the era key's height in the When well, the mock's 28 pt */
+    --ts-era-key-height: 28px;
+    /* V12d (AT-255, G-A D56): a face item's disc in the bar (the card bar's Guide), the mock's 40 pt */
+    --ts-navbar-face: 40px;
+    /* AT-255 (U-CL V12 cycle 3, G-A D56): the card bar's Guide face lifts by its extra height over an icon, so its word sits
+       on the other items' line */
+    --ts-navbar-face-lift: -18px;
+    /* V12d (AT-252(2), G-A D15/D17): the key role, a small key's capitals (the era keys, the inner line's title), the mock's
+       10.5 pt */
+    --ts-size-key: 10.5px;
+    /* V12d (AT-251, G-A D17): the dots' words to the inner line, room for the chevron centred on its top edge (the mock's 19
+       pt) */
+    --ts-subrow-inner-gap: 19px;
+    /* V12d (AT-255, G-A D14): the filter panel's kind disc, the mock's 40 pt */
+    --ts-subrow-head-disc: 40px;
+    /* V12d (G-A D14): the filter panel's kinds 18 pt apart */
+    --ts-subrow-head-gap: 18px;
+    /* V12d (AT-251, G-A D17): the inner line's up chevron disc, the mock's 32 pt */
+    --ts-subrow-inner-up: 32px;
+    /* V12d (AT-255, G-A D42): the status row's sides inside its panel (the panel pads) */
+    --ts-statusrow-pad: 0px;
+    /* V12d (G-A D42): the status disc to its words, the mock's 12 pt */
+    --ts-statusrow-gap: 12px;
+    /* V12d (AT-255, G-A D9/D17): a period stop's cell, its dot centred, the mock's 60 pt */
+    --ts-subrow-stop-cell: 60px;
+    /* V12d (G-A D9): the track from the first dot to the last (half a stop cell in) */
+    --ts-subrow-stop-half: 30px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -725,8 +778,9 @@
     --ts-subrow-arc-sweep: 90;
     /* U-CL K9a (AT-186): the compact nav bar's height (TsNavBar); was NavTokens.uss' own */
     --ts-navbar-height-compact: 52;
-    /* U-CL K9a (AT-186): the floating bar's side inset; was NavTokens.uss' own */
-    --ts-navbar-inset: 16;
+    /* U-CL K9a (AT-186): the floating bar's side inset; was NavTokens.uss' own; V12d (AT-255, G-A D55): the mock's 10 pt, the
+       bar 10..380 in a 390 pt frame */
+    --ts-navbar-inset: 10;
     /* U-CL K9a (AT-186): the floating bar's gap to the foot; was NavTokens.uss' own */
     --ts-navbar-float-gap: 20;
     /* U-CL K9a (AT-186): the bar's room for its raised disc; was NavTokens.uss' own */
@@ -1020,6 +1074,12 @@
     --ts-live-glow-blur: 24;
     /* AT-255 (U-CL V12): the V12d final mock */
     --ts-notice-light-pool-alpha: 0.55;
+    /* V12d (AT-255, G-A D65): an action balloon's tag, its gap right of the balloon */
+    --ts-balloon-tag-gap: 10;
+    /* V12d (G-A D65): the tag's tilt (deg), the mock's paper tag */
+    --ts-balloon-tag-tilt: -6;
+    /* V12d (G-A D65): the tag's centre below the balloon's centre */
+    --ts-balloon-tag-drop: 6;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1607,10 +1667,10 @@
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
-    --ts-size-title: 24px;
+    --ts-size-title: 22px;
     --ts-size-caption: 14px;
     --ts-size-lede: 19px;
-    --ts-size-heading: 20px;
+    --ts-size-heading: 19px;
     --ts-size-hero: 40px;
     --ts-size-hero-narrow: 34px;
     --ts-size-dropcap: 48px;
@@ -1935,6 +1995,30 @@
     --ts-subrow-v12-close-top: -11px;
     --ts-subrow-v12-well-pad: 2px;
     --ts-notice-button-pad: 12px;
+    --ts-seg-pad-x: 4px;
+    --ts-seg-check: 12px;
+    --ts-seg-check-gap: 4px;
+    --ts-era-key-gap: 4px;
+    --ts-era-key-gap-back: -4px;
+    --ts-textpanel-pad-top: 22px;
+    --ts-textpanel-pad-x: 18px;
+    --ts-textpanel-chevron-top: 16px;
+    --ts-textpanel-chevron-in: 14px;
+    --ts-textpanel-clear: 40px;
+    --ts-textpanel-title-gap: 4px;
+    --ts-textpanel-body-gap: 8px;
+    --ts-era-key-height: 28px;
+    --ts-navbar-face: 40px;
+    --ts-navbar-face-lift: -18px;
+    --ts-size-key: 10.5px;
+    --ts-subrow-inner-gap: 19px;
+    --ts-subrow-head-disc: 40px;
+    --ts-subrow-head-gap: 18px;
+    --ts-subrow-inner-up: 32px;
+    --ts-statusrow-pad: 0px;
+    --ts-statusrow-gap: 12px;
+    --ts-subrow-stop-cell: 60px;
+    --ts-subrow-stop-half: 30px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1962,7 +2046,7 @@
     --ts-subrow-arc-fade: 1;
     --ts-subrow-arc-sweep: 90;
     --ts-navbar-height-compact: 52;
-    --ts-navbar-inset: 16;
+    --ts-navbar-inset: 10;
     --ts-navbar-float-gap: 20;
     --ts-navbar-room: 26;
     --ts-navbar-bump-half: 50;
@@ -2108,6 +2192,9 @@
     --ts-live-ground: 0;
     --ts-live-glow-blur: 24;
     --ts-notice-light-pool-alpha: 0.55;
+    --ts-balloon-tag-gap: 10;
+    --ts-balloon-tag-tilt: -6;
+    --ts-balloon-tag-drop: 6;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -2510,7 +2597,8 @@
     --ts-media-height: 220px;
     --ts-grabber-width: 36px;
     --ts-grabber-height: 5px;
-    --ts-navbar-label: 13px;
+    /* V12d (Q-V12-4, AT-255; G-A D25/D26/D55): the mock's step */
+    --ts-navbar-label: 11.5px;
     --ts-navbar-gap: 8px;
     --ts-hero-eyebrow-size: 13px;
     --ts-open-eyebrow: 13px;
@@ -2590,6 +2678,7 @@
     --ts-track-face: rgba(20, 17, 13, 0.055);
     --ts-notice-main-face: var(--ts-system-ink);
     --ts-notice-main-ink: var(--ts-system-bg);
+    --ts-era-key-edge: rgba(20, 17, 13, 0.4);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2677,11 +2766,12 @@
     --ts-track-face: rgba(0, 0, 0, 0.3);
     --ts-notice-main-face: rgb(31, 29, 26);
     --ts-notice-main-ink: var(--ts-system-bg);
+    --ts-era-key-edge: rgba(255, 255, 255, 0.24);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
     --ts-glow-ring-a: 0;
-    --ts-glow-halo-a: 0.3;
+    --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 14;
     --ts-glow-halo-spread: 0;
     --ts-glow-edge-peak: 0.4;
@@ -2860,6 +2950,7 @@
     --ts-track-face: rgba(20, 17, 13, 0.055);
     --ts-notice-main-face: var(--ts-system-ink);
     --ts-notice-main-ink: var(--ts-system-bg);
+    --ts-era-key-edge: rgba(20, 17, 13, 0.4);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -3026,6 +3117,7 @@
     --ts-track-face: rgba(4, 8, 34, 0.4);
     --ts-notice-main-face: var(--ts-system-ink);
     --ts-notice-main-ink: var(--ts-system-bg);
+    --ts-era-key-edge: rgba(214, 226, 255, 0.85);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -3033,7 +3125,7 @@
     --ts-hand-cta: 2.4px;
     --ts-halo-rim: 1px;
     --ts-glow-ring-a: 0.75;
-    --ts-glow-halo-a: 0.4;
+    --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;
     --ts-glow-halo-spread: 0;
     --ts-glow-edge-peak: 0.38;
@@ -3045,7 +3137,7 @@
     --ts-glow-drop-1: 4;
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 7;
-    --ts-glow-drop-2-a: 0.32;
+    --ts-glow-drop-2-a: 0;
     --ts-hand-lo: 0.5;
     --ts-hand-hi: 1.5;
     --ts-hand-swell: 1.4;
@@ -3440,10 +3532,10 @@
     --ts-text-step: 0.9;
     --ts-size-body: 14.4px;
     --ts-size-body-open: 15.3px;
-    --ts-size-title: 21.6px;
+    --ts-size-title: 19.8px;
     --ts-size-caption: 13px;
     --ts-size-lede: 17.1px;
-    --ts-size-heading: 18px;
+    --ts-size-heading: 17.1px;
     --ts-size-hero: 36px;
     --ts-size-hero-narrow: 30.6px;
     --ts-size-dropcap: 43.2px;
@@ -3459,6 +3551,7 @@
     --ts-size-lead: 14px;
     --ts-size-button: 14.4px;
     --ts-size-field: 14.4px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-s {
@@ -3485,10 +3578,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-s {
     --ts-size-body: 17.3px;
     --ts-size-body-open: 18.4px;
-    --ts-size-title: 27px;
+    --ts-size-title: 24.8px;
     --ts-size-caption: 15.1px;
     --ts-size-lede: 20.5px;
-    --ts-size-heading: 22.5px;
+    --ts-size-heading: 21.4px;
     --ts-size-hero: 45px;
     --ts-size-hero-narrow: 38.3px;
     --ts-size-dropcap: 54px;
@@ -3504,6 +3597,7 @@
     --ts-size-lead: 16.7px;
     --ts-size-button: 17.3px;
     --ts-size-field: 17.3px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-s {
@@ -3530,10 +3624,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-s {
     --ts-size-body: 17.3px;
     --ts-size-body-open: 18.4px;
-    --ts-size-title: 27px;
+    --ts-size-title: 24.8px;
     --ts-size-caption: 15.1px;
     --ts-size-lede: 20.5px;
-    --ts-size-heading: 22.5px;
+    --ts-size-heading: 21.4px;
     --ts-size-hero: 45px;
     --ts-size-hero-narrow: 38.3px;
     --ts-size-dropcap: 54px;
@@ -3549,6 +3643,7 @@
     --ts-size-lead: 16.7px;
     --ts-size-button: 17.3px;
     --ts-size-field: 17.3px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-s {
@@ -3579,10 +3674,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-m {
     --ts-size-body: 19.2px;
     --ts-size-body-open: 20.4px;
-    --ts-size-title: 30px;
+    --ts-size-title: 27.5px;
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
-    --ts-size-heading: 25px;
+    --ts-size-heading: 23.8px;
     --ts-size-hero: 50px;
     --ts-size-hero-narrow: 42.5px;
     --ts-size-dropcap: 60px;
@@ -3598,6 +3693,7 @@
     --ts-size-lead: 18.6px;
     --ts-size-button: 19.2px;
     --ts-size-field: 19.2px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-m {
@@ -3624,10 +3720,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-m {
     --ts-size-body: 19.2px;
     --ts-size-body-open: 20.4px;
-    --ts-size-title: 30px;
+    --ts-size-title: 27.5px;
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
-    --ts-size-heading: 25px;
+    --ts-size-heading: 23.8px;
     --ts-size-hero: 50px;
     --ts-size-hero-narrow: 42.5px;
     --ts-size-dropcap: 60px;
@@ -3643,6 +3739,7 @@
     --ts-size-lead: 18.6px;
     --ts-size-button: 19.2px;
     --ts-size-field: 19.2px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-m {
@@ -3670,10 +3767,10 @@
     --ts-text-step: 1.2;
     --ts-size-body: 19.2px;
     --ts-size-body-open: 20.4px;
-    --ts-size-title: 28.8px;
+    --ts-size-title: 26.4px;
     --ts-size-caption: 16.8px;
     --ts-size-lede: 22.8px;
-    --ts-size-heading: 24px;
+    --ts-size-heading: 22.8px;
     --ts-size-hero: 48px;
     --ts-size-hero-narrow: 40.8px;
     --ts-size-dropcap: 57.6px;
@@ -3689,6 +3786,7 @@
     --ts-size-lead: 18.6px;
     --ts-size-button: 19.2px;
     --ts-size-field: 19.2px;
+    --ts-size-key: 13px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-l {
@@ -3715,10 +3813,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-l {
     --ts-size-body: 23px;
     --ts-size-body-open: 24.5px;
-    --ts-size-title: 36px;
+    --ts-size-title: 33px;
     --ts-size-caption: 20.2px;
     --ts-size-lede: 27.4px;
-    --ts-size-heading: 30px;
+    --ts-size-heading: 28.5px;
     --ts-size-hero: 60px;
     --ts-size-hero-narrow: 51px;
     --ts-size-dropcap: 72px;
@@ -3734,6 +3832,7 @@
     --ts-size-lead: 22.3px;
     --ts-size-button: 23px;
     --ts-size-field: 23px;
+    --ts-size-key: 15.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-l {
@@ -3760,10 +3859,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-l {
     --ts-size-body: 23px;
     --ts-size-body-open: 24.5px;
-    --ts-size-title: 36px;
+    --ts-size-title: 33px;
     --ts-size-caption: 20.2px;
     --ts-size-lede: 27.4px;
-    --ts-size-heading: 30px;
+    --ts-size-heading: 28.5px;
     --ts-size-hero: 60px;
     --ts-size-hero-narrow: 51px;
     --ts-size-dropcap: 72px;
@@ -3779,6 +3878,7 @@
     --ts-size-lead: 22.3px;
     --ts-size-button: 23px;
     --ts-size-field: 23px;
+    --ts-size-key: 15.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-l {
@@ -3806,10 +3906,10 @@
     --ts-text-step: 1.36;
     --ts-size-body: 21.8px;
     --ts-size-body-open: 23.1px;
-    --ts-size-title: 32.6px;
+    --ts-size-title: 29.9px;
     --ts-size-caption: 19px;
     --ts-size-lede: 25.8px;
-    --ts-size-heading: 27.2px;
+    --ts-size-heading: 25.8px;
     --ts-size-hero: 54.4px;
     --ts-size-hero-narrow: 46.2px;
     --ts-size-dropcap: 65.3px;
@@ -3825,6 +3925,7 @@
     --ts-size-lead: 21.1px;
     --ts-size-button: 21.8px;
     --ts-size-field: 21.8px;
+    --ts-size-key: 14.3px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-text-xl {
@@ -3851,10 +3952,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-xl {
     --ts-size-body: 26.1px;
     --ts-size-body-open: 27.7px;
-    --ts-size-title: 40.8px;
+    --ts-size-title: 37.4px;
     --ts-size-caption: 22.8px;
     --ts-size-lede: 31px;
-    --ts-size-heading: 34px;
+    --ts-size-heading: 32.3px;
     --ts-size-hero: 68px;
     --ts-size-hero-narrow: 57.8px;
     --ts-size-dropcap: 81.6px;
@@ -3870,6 +3971,7 @@
     --ts-size-lead: 25.3px;
     --ts-size-button: 26.1px;
     --ts-size-field: 26.1px;
+    --ts-size-key: 17.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-p.ts-text-xl {
@@ -3896,10 +3998,10 @@
 .ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-xl {
     --ts-size-body: 26.1px;
     --ts-size-body-open: 27.7px;
-    --ts-size-title: 40.8px;
+    --ts-size-title: 37.4px;
     --ts-size-caption: 22.8px;
     --ts-size-lede: 31px;
-    --ts-size-heading: 34px;
+    --ts-size-heading: 32.3px;
     --ts-size-hero: 68px;
     --ts-size-hero-narrow: 57.8px;
     --ts-size-dropcap: 81.6px;
@@ -3915,6 +4017,7 @@
     --ts-size-lead: 25.3px;
     --ts-size-button: 26.1px;
     --ts-size-field: 26.1px;
+    --ts-size-key: 17.1px;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-fmt-tablet-l.ts-text-xl {

@@ -22,6 +22,8 @@
 .ts-type--small { font-size: var(--ts-size-eyebrow); }
 /* tab: the bars' kind words (Navigation bar, Sub-row kinds), the theme's fixed bar size: it does not follow the text step */
 .ts-type--tab { font-size: var(--ts-navbar-label); }
+/* key: a small key's capitals (the When well's era keys and its inner line's title; V12d, AT-252(2), G-A D15): the theme's fixed key size */
+.ts-type--key { font-size: var(--ts-size-key); }
 .ts-type--eyebrow { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
 .ts-type--stat { font-size: var(--ts-size-stat); }
 .ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }

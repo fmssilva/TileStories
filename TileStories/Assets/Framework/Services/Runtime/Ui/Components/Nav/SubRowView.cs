@@ -56,6 +56,8 @@ namespace TileStories.Services
             Arc = new SubRowArc();
             _row.Add(Arc);
             TsParts.Volume(_row);
+            // - V12d (AT-251, AT-257; G-A D5): Playful draws the panel and its When well in its hand line (Nav.uss)
+            _row.Insert(0, TsParts.Frame());
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
             Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
@@ -117,7 +119,10 @@ namespace TileStories.Services
         {
             var key = new TsPressable(Block + "__key", clicked) { name = "period-key-" + _periodKeys.Count };
             key.Add(TsParts.Frame());
-            var label = new TsText(words, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
+            // - V12d (AT-252(2), G-A D15): the era key a solid raised key in the well, its relief a TsVolume (Nav.uss)
+            TsParts.Volume(key);
+            // - V12d (AT-252(2), G-A D15): the era key's words the key role, the mock's small capitals
+            var label = new TsText(words, "key") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__key-words");
             key.Add(label);
             _periodKeys.Add(key);
@@ -141,7 +146,8 @@ namespace TileStories.Services
             var inner = Part("inner");
             TsParts.Volume(inner);
             inner.Add(Part("inner-rule"));
-            var head = new TsText(title, "eyebrow") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true };
+            // - V12d (G-A D17): the inner line's title the key role, clear of the chevron under the moment
+            var head = new TsText(title, "key") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true, Weight = "bold" };
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
@@ -150,10 +156,24 @@ namespace TileStories.Services
             up.AddToClassList(Block + "__inner-close");
             up.Wear(TsChevron.OnTab, true);
             inner.Add(up);
+            // - AT-251 (G-A D17): the up chevron sits exactly under the chosen moment's dot, centred on the inner line's top edge
+            inner.RegisterCallback<GeometryChangedEvent>(_ => PlaceUp(inner, up));
             _periods.Add(inner);
             EnableInClassList(Block + "--periods", true);
             EnableInClassList(Block + "--inner", true);
             return body;
+        }
+
+        private void PlaceUp(VisualElement inner, VisualElement up)
+        {
+            int at = _momentDot >= 0 ? _momentDot : _chosenDot;
+            if (at < 0 || at >= _periodDots.Count || up.layout.width <= 0f) return;
+            var dot = _periodDots[at].Q(className: Block + "__dot-cell");
+            if (dot == null || dot.worldBound.width <= 0f) return;
+            float x = inner.WorldToLocal(dot.worldBound.center).x - up.layout.width * 0.5f;
+            if (Mathf.Abs(up.resolvedStyle.left - x) < 0.5f) return;
+            up.style.left = x;
+            up.style.right = StyleKeyword.Auto;
         }
 
         public Button AddInnerDot(VisualElement body, string words, bool on, Action clicked = null)
@@ -291,7 +311,8 @@ namespace TileStories.Services
             for (int i = 0; i < _kinds.Count; i++)
             {
                 _kinds[i].Strong = i == _chosenKind;
-                _kinds[i].LabelRole = Head ? "caption" : "tab";
+                // - V12d (AT-255, G-A D14): every sub-row's kind words the bars' kind size (tab), the mock's 12 pt
+                _kinds[i].LabelRole = "tab";
                 _kinds[i].LabelWeight = Head ? "regular" : "bold";
             }
         }

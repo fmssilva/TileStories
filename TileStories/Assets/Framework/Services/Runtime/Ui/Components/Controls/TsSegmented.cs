@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -120,10 +121,16 @@ namespace TileStories.Services
         }
 
         // A segment's words wrap only at a space; one word wider than its segment turns the group into a list of rows (measured on the
-        // panel only, 20 S1)
+        // panel only, 20 S1). V12d (AT-255, G-A D1/D2): every segment keeps at least its own width (its widest word, the check and the
+        // count when shown, its padding), so a group sized by its content (in a row, or placed with no width) never collapses below its
+        // words; only a group whose width is given by its host (a set width, or stretched in a column) turns into the list.
         private void Fit()
         {
-            if (panel == null || IsList || _size == "compact") return;
+            if (panel == null || IsList) return;
+            bool free = style.width.keyword == StyleKeyword.Null && (resolvedStyle.position == Position.Absolute
+                || (parent != null && parent.resolvedStyle.flexDirection == FlexDirection.Row));
+            if (free) { KeepWords(); return; }
+            if (_size == "compact") return;
             foreach (var item in _items)
             {
                 var label = item.Q<Label>("words");
@@ -135,6 +142,28 @@ namespace TileStories.Services
                     AddToClassList(Block + "--list");
                     return;
                 }
+            }
+        }
+
+        // Each segment's least width: its widest word, the check and the count when shown, its padding
+        private void KeepWords()
+        {
+            foreach (var item in _items)
+            {
+                var label = item.Q<Label>("words");
+                if (label == null) continue;
+                float need = 0f;
+                foreach (string word in label.text.Split(' '))
+                    need = Mathf.Max(need, label.MeasureTextSize(word, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x);
+                need += item.resolvedStyle.paddingLeft + item.resolvedStyle.paddingRight;
+                var check = item.Q("check");
+                if (check != null && check.resolvedStyle.display == DisplayStyle.Flex)
+                    need += check.resolvedStyle.width + check.resolvedStyle.marginLeft + check.resolvedStyle.marginRight;
+                var count = item.Q<Label>("count");
+                if (count != null && count.text != "" && count.resolvedStyle.display == DisplayStyle.Flex)
+                    need += count.MeasureTextSize(count.text, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x + count.resolvedStyle.marginLeft;
+                need = Mathf.Ceil(need);
+                if (item.style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(item.style.minWidth.value.value - need) > 0.5f) item.style.minWidth = need;
             }
         }
     }

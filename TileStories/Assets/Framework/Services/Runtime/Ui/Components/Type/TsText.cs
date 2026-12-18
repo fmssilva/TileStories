@@ -22,7 +22,7 @@ namespace TileStories.Services
     public partial class TsText : Label
     {
         public const string Block = "ts-type";
-        public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament" };
+        public static readonly string[] Roles = { "display-xl", "display", "title", "heading", "body", "open", "label", "lead", "chip", "caption", "small", "tab", "eyebrow", "stat", "ornament", "key" };
         public static readonly string[] Weights = { "role", "bold", "regular" };
         public static readonly string[] Aligns = { "", "start", "center", "end" };
         public static readonly string[] Ons = { "", "scrim", "picture" };

@@ -282,3 +282,12 @@
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
 .ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }
 .ts-style-balloons .ts-over-content { --ts-panel: var(--ts-glass-firm); --ts-glass-panel: var(--ts-glass-firm); --ts-app-glass: var(--ts-glass-firm); --ts-glass-over: var(--ts-glass-firm); --ts-glass-read: var(--ts-glass-firm); }
+
+/* ----- The text panel (TsTextPanel; V12d item page, AT-255, G-A D24): the mock's insets, the grab handle centred on the top edge, the
+   chevron in the top right corner; the eyebrow and the title keep clear of it ----- */
+.ts-textpanel { padding: var(--ts-textpanel-pad-top) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x); }
+.ts-textpanel > .ts-textpanel__grabber { position: absolute; top: 0; left: 50%; translate: -50% 0; }
+.ts-textpanel > .ts-textpanel__chevron { position: absolute; top: var(--ts-textpanel-chevron-top); right: var(--ts-textpanel-chevron-in); }
+.ts-textpanel > .ts-textpanel__eyebrow, .ts-textpanel > .ts-textpanel__title { padding-right: var(--ts-textpanel-clear); }
+.ts-textpanel > .ts-textpanel__title { margin-top: var(--ts-textpanel-title-gap); }
+.ts-textpanel > .ts-textpanel__body { margin-top: var(--ts-textpanel-body-gap); }

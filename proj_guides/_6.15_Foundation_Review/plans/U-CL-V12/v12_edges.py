@@ -28,6 +28,16 @@ ELEMENTS = [
     ('choice card', 'cards_0', 'v nested', 0, 'DemoV12Cards', 'part:ts-surface--nested', 0),
     ('item panel', 'item_0', 'v glass abs', 0, 'DemoV12Item', 'v12-item-panel', 0),
     ('item text panel', 'item_0', 'v glass abs', 1, 'DemoV12Item', 'v12-item-text', 0),
+    # - cycle 3 (G-A D70): the notice, the sub-row (panel, a kind, the well), the cards, the downloads card, the card bar and the item
+    #   bar; a part the mock draws without a box of its own (the notice plate, the well, the card bar's svg body) by its measured box
+    ('notice', 'alerts_0', {'pl': [14, 74, 362, 72.5], 'pd': [14, 74, 362, 122.5], 'yl': [14, 74, 362, 105.6], 'yd': [14, 74, 362, 55.6]}, 0, 'DemoV12Alerts', 'v12-alert', 0),
+    ('sub-row panel', 'bars_2', 'v glass abs', 0, 'DemoV12SubRow', 'part:ts-subrow__row', 0),
+    ('sub-row kind', 'bars_2', 'v disc ', 0, 'DemoV12SubRow', 'part:ts-ibtn__disc', 0),
+    ('sub-row well', 'bars_2', {'pl': [22, 108, 346, 66], 'pd': [22, 108, 346, 66], 'yl': [22, 108, 346, 66], 'yd': [22, 108, 346, 66]}, 0, 'DemoV12SubRow', 'part:ts-subrow__periods', 0),
+    ('Guide me card', 'cards_0', 'v nested abs flex', 0, 'DemoV12Cards', 'part:ts-surface--nested', 2),
+    ('downloads card', 'cards_1', 'v glass abs', 0, 'DemoV12Downloads', 'v12-downloads-0', 0),
+    ('card bar', 'bars_0', {'pl': [10, 48, 370, 66], 'pd': [10, 48, 370, 66], 'yl': [10, 48, 370, 66], 'yd': [10, 48, 370, 66]}, 0, 'DemoV12CardBar', 'part:ts-navbar__body', 0),
+    ('item bar', 'item_0', 'v bar abs flex', 1, 'DemoV12Item', 'v12-itembar', 0),
 ]
 
 
@@ -98,7 +108,7 @@ def main():
         ub = unity_boxes(li)
         tiles = []
         for label, mkey, mcls, mi, page, uname, ui in ELEMENTS:
-            mm = [p for p in boxes['%s_%s' % (mkey, key)]['parts'] if p[0] == mcls]
+            mm = [['box'] + mcls[key]] if isinstance(mcls, dict) else [p for p in boxes['%s_%s' % (mkey, key)]['parts'] if p[0] == mcls]
             uu = ub.get((page, uname), [])
             if mi >= len(mm) or ui >= len(uu):
                 report.append('%s | %s | missing (mock %d, Unity %d)' % (key, label, len(mm), len(uu)))

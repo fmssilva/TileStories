@@ -61,6 +61,7 @@ namespace TileStories.Tests
                 ["ts-seg__track-volume"] = "well", ["ts-switch__track-volume"] = "track", ["ts-slider__track-volume"] = "track-floor",
             };
             var seen = new HashSet<string>();
+            var fails = new List<string>();
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
@@ -92,25 +93,91 @@ namespace TileStories.Tests
                             Assert.IsTrue(opt.ClassListContains("ts-surface--nested"), look + " " + page + ": a choice card is the nested surface");
                             seen.Add("nested");
                         }
+                        var discs = phone.Query(className: "ts-ibtn__disc").ToList().Concat(phone.Query(className: "ts-btn").ToList())
+                            .Where(d => Shown(d, phone) && d.worldBound.width >= 1f).ToList();
                         foreach (var t in phone.Query<TextElement>().ToList())
                         {
-                            if (string.IsNullOrEmpty(t.text) || t.resolvedStyle.display == DisplayStyle.None || t.resolvedStyle.visibility == Visibility.Hidden || t.worldBound.width < 1f) continue;
-                            bool hidden = false;
-                            for (var e = t.parent; e != null && e != phone; e = e.parent) if (e.resolvedStyle.display == DisplayStyle.None) hidden = true;
-                            if (hidden) continue;
+                            if (string.IsNullOrEmpty(t.text.Trim()) || !Shown(t, phone)) continue;
                             var b = t.worldBound;
                             string where = look + " " + page + " '" + t.text + "'";
-                            Assert.IsTrue(b.xMin >= o.xMin - 0.5f && b.xMax <= o.xMax + 0.5f && b.yMin >= o.yMin - 0.5f && b.yMax <= o.yMax + 0.5f, where + " lies inside its phone");
+                            // - a shown word squeezed to no width is a collapsed control (its letters drawn stacked over its neighbours: D1)
+                            if (b.width < 1f) { fails.Add(where + " is squeezed to no width (a collapsed control)"); continue; }
+                            if (!(b.xMin >= o.xMin - 0.5f && b.xMax <= o.xMax + 0.5f && b.yMin >= o.yMin - 0.5f && b.yMax <= o.yMax + 0.5f)) fails.Add(where + " lies outside its phone");
                             if (t.resolvedStyle.whiteSpace == WhiteSpace.NoWrap && t.resolvedStyle.textOverflow != TextOverflow.Ellipsis)
                             {
                                 float need = t.MeasureTextSize(t.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
-                                Assert.LessOrEqual(need, t.contentRect.width + 1f, where + " fits its own box on one line");
+                                if (need > t.contentRect.width + 1f) fails.Add(where + " does not fit its own box on one line");
                             }
+                            // - G-A §1 (cycle 3): a control never collapses below its words -- every word fits its box on one line (a
+                            //   segmented squeezed in a row stacks its letters: D1, D2)
+                            foreach (string word in t.text.Split(' ', '\n'))
+                            {
+                                if (word.Length == 0 || t.resolvedStyle.textOverflow == TextOverflow.Ellipsis) continue;
+                                float w = t.MeasureTextSize(word, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
+                                if (w > t.contentRect.width + 1f) { fails.Add(where + ": the word '" + word + "' does not fit its box (a collapsed control)"); break; }
+                            }
+                            // - G-A §1 (cycle 3): the drawn words never run under a disc or a button that is not their own (D24: the title under
+                            //   the chevron), nor past a box that clips them (a cut word)
+                            var ink = Drawn(t);
+                            foreach (var d in discs)
+                            {
+                                if (d == t || Contains(d, t) || Contains(t, d) || SameControl(d, t)) continue;
+                                var r = d.worldBound;
+                                float ox = Mathf.Min(ink.xMax, r.xMax) - Mathf.Max(ink.xMin, r.xMin), oy = Mathf.Min(ink.yMax, r.yMax) - Mathf.Max(ink.yMin, r.yMin);
+                                if (ox > 2f && oy > 2f) fails.Add(where + " runs under " + Name(d) + " (" + ox.ToString("0.0") + " x " + oy.ToString("0.0") + " pt)");
+                            }
+                            for (var e = t.parent; e != null && e != phone; e = e.parent)
+                                if ((e.style.overflow == Overflow.Hidden || e.ClassListContains(ScrollView.viewportUssClassName)) && e.worldBound.width >= 1f)
+                                {
+                                    var c = e.worldBound;
+                                    if (!(ink.xMin >= c.xMin - 1f && ink.xMax <= c.xMax + 1f && ink.yMin >= c.yMin - 1f && ink.yMax <= c.yMax + 1f))
+                                        fails.Add(where + " is cut by " + Name(e));
+                                }
                         }
                     }
             }
+            Assert.IsEmpty(fails, "nothing clipped, collapsed or under another control:\n" + string.Join("\n", fails.Distinct()));
             foreach (string k in new[] { "ts-seg__track-volume", "ts-switch__track-volume", "ts-slider__track-volume", "control", "well-row", "nested" })
                 Assert.IsTrue(seen.Contains(k), "precondition: the frames show " + k);
+        }
+
+        private static string Name(VisualElement e)
+        {
+            for (var x = e; x != null; x = x.parent) if (!string.IsNullOrEmpty(x.name)) return x.name + (x == e ? "" : " (" + e.GetClasses().FirstOrDefault() + ")");
+            return e.GetType().Name;
+        }
+
+        private static bool Shown(VisualElement e, VisualElement phone)
+        {
+            for (var x = e; x != null && x != phone; x = x.parent)
+                if (x.resolvedStyle.display == DisplayStyle.None || x.resolvedStyle.visibility == Visibility.Hidden || x.resolvedStyle.opacity < 0.05f) return false;
+            return true;
+        }
+
+        private static bool Contains(VisualElement outer, VisualElement inner)
+        {
+            for (var x = inner.parent; x != null; x = x.parent) if (x == outer) return true;
+            return false;
+        }
+
+        // the disc and the words of one control (an icon button's label under its disc, a button's words on its face)
+        private static bool SameControl(VisualElement disc, VisualElement words)
+        {
+            var control = disc.ClassListContains("ts-ibtn__disc") ? disc.parent : disc;
+            return control != null && Contains(control, words);
+        }
+
+        // where a text element's words are drawn: its measured width (at most its content box) at its alignment, its content box's height
+        private static Rect Drawn(TextElement t)
+        {
+            var w = t.worldBound;
+            var r = t.resolvedStyle;
+            var b = new Rect(w.xMin + r.paddingLeft + r.borderLeftWidth, w.yMin + r.paddingTop + r.borderTopWidth, t.contentRect.width, t.contentRect.height);
+            float need = Mathf.Min(b.width, t.MeasureTextSize(t.text, b.width, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined).x);
+            var align = t.resolvedStyle.unityTextAlign;
+            float x = align == TextAnchor.UpperCenter || align == TextAnchor.MiddleCenter || align == TextAnchor.LowerCenter ? b.center.x - need * 0.5f
+                : align == TextAnchor.UpperRight || align == TextAnchor.MiddleRight || align == TextAnchor.LowerRight ? b.xMax - need : b.xMin;
+            return new Rect(x, b.yMin, need, b.height);
         }
 
         // The frames for the sheets: TestEvidence/U-CL/v12/<run>/ (+ bounds.txt: each named part's box and every volume part's kind)
@@ -152,6 +219,18 @@ namespace TileStories.Tests
                             string cls = host.GetClasses().FirstOrDefault(c => c.StartsWith("ts-") && c.Contains("--")) ?? host.GetClasses().FirstOrDefault() ?? host.name;
                             var hb = host.worldBound;
                             lines.AppendLine(look + " " + page + " part " + cls + " " + (hb.x - o.x) + " " + (hb.y - o.y) + " " + hb.width + " " + hb.height + " kind " + (v is TsVolume tv ? tv.Kind : "hand"));
+                        }
+                        // - a bar its surface paints with no body of its own (the card bar: the cradle shape on TsNavBar.Surface): that box for the
+                        //   edge sheet (G-A D70)
+                        foreach (var bar in phone.Query<TsNavBar>().ToList())
+                        {
+                            if (bar.resolvedStyle.display == DisplayStyle.None || bar.Body.worldBound.height >= 1f || bar.PaintedPath.Count == 0) continue;
+                            // (the painted path's ends: its top the bar's top beside the cradle, which dips below it)
+                            var ends = bar.PaintedPath.Where(c => c.Op != NavBarShapeRule.Op.Close)
+                                .Select(c => c.Op == NavBarShapeRule.Op.Quad ? c.P2 : c.Op == NavBarShapeRule.Op.Cubic ? c.P3 : c.P1).ToList();
+                            var s0 = bar.Surface.worldBound.position;
+                            float x0 = ends.Min(v => v.x), y0 = ends.Min(v => v.y), x1 = ends.Max(v => v.x), y1 = ends.Max(v => v.y);
+                            lines.AppendLine(look + " " + page + " part ts-navbar__body " + (s0.x + x0 - o.x) + " " + (s0.y + y0 - o.y) + " " + (x1 - x0) + " " + (y1 - y0) + " kind surface");
                         }
                     }
             }

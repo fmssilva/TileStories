@@ -319,3 +319,47 @@
 .ts-subrow--panel.ts-subrow--layout-row .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-v12-disc); height: var(--ts-subrow-v12-disc); }
 .ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-v12-close-top); right: var(--ts-subrow-v12-close-in); }
 .ts-subrow--panel.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__periods { margin: var(--ts-subrow-v12-well-gap) 0 var(--ts-subrow-v12-well-foot) 0; padding-top: var(--ts-subrow-v12-well-pad); padding-bottom: var(--ts-subrow-v12-well-pad); }
+
+/* ----- V12d When well (AT-252(2), AT-251, AT-255; G-A D10/D15/D17): the well a deep well in every look (the segmented track's face and
+   relief), its era keys solid raised keys across it (the glass face, the key's edge line, the glass relief; their row the well's width),
+   the inner line a nested plate (the nested face and relief, no accent rule), its words the eyebrow ink; the up chevron under the moment
+   (SubRowView.PlaceUp) ----- */
+.ts-style-glass .ts-subrow--well-raised .ts-subrow__periods, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__periods { background-color: var(--ts-well-face); border-width: 0; }
+.ts-style-glass .ts-subrow__keys, .ts-style-balloons .ts-subrow__keys { justify-content: flex-start; margin-left: var(--ts-era-key-gap-back); }
+/* a key's height (a raised key, not a strip: its own rule) */
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { height: var(--ts-era-key-height); }
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key { flex-grow: 1; flex-shrink: 1; flex-basis: auto; justify-content: center; padding: 0 var(--ts-space-1); margin: 0 0 0 var(--ts-era-key-gap); background-color: var(--ts-glass-panel); border-width: var(--ts-line-width); border-color: var(--ts-era-key-edge); }
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key > .ts-volume, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key > .ts-volume { display: flex; --vol: "glass"; }
+.ts-style-glass .ts-subrow--period-raised .ts-subrow__key-words, .ts-style-balloons .ts-subrow--period-raised .ts-subrow__key-words { white-space: nowrap; }
+.ts-style-glass .ts-subrow--well-raised .ts-subrow__inner, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__inner { background-color: var(--ts-glass-nested); border-width: var(--ts-line-width); border-color: var(--ts-era-key-edge); }
+.ts-style-glass .ts-subrow--well-raised .ts-subrow__inner > .ts-volume, .ts-style-balloons .ts-subrow--well-raised .ts-subrow__inner > .ts-volume { --vol: "nested"; }
+.ts-style-glass .ts-subrow__inner-rule, .ts-style-balloons .ts-subrow__inner-rule { display: none; }
+.ts-style-glass .ts-subrow__inner-title, .ts-style-balloons .ts-subrow__inner-title { color: var(--ts-ink-2); }
+
+/* ----- V12d face item (AT-255, G-A D56): the card bar's Guide is the guide's face on a glass disc in its gold ring, in its glyph's place ----- */
+.ts-navbar__face { display: none; flex-shrink: 0; width: var(--ts-navbar-face); height: var(--ts-navbar-face); margin-top: var(--ts-navbar-face-lift); margin-bottom: var(--ts-space-1); border-width: var(--ts-chosen-border); border-color: var(--ts-cta-line); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; background-color: var(--ts-glass-panel); -unity-background-scale-mode: scale-and-crop; }
+.ts-navbar__item--face > .ts-navbar__face { display: flex; }
+/* Premium: the face's ring the guide's gold (the V12d card bar's Guide disc, G-A D56) */
+.ts-style-glass .ts-navbar__face { border-color: var(--ts-guide-star); }
+
+/* ----- V12d Playful sub-row (AT-251, AT-257; G-A D5): the panel in the hand line, its face on the frame; the When well the sunk
+   well face with no hand line (the mock's) ----- */
+.ts-subrow__row > .ts-frame { display: none; }
+.ts-style-balloons .ts-subrow--panel > .ts-subrow__row { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-subrow--panel > .ts-subrow__row > .ts-frame { display: flex; --hand: "box"; --hand-r: "--ts-subrow-row-radius"; --hand-face: var(--ts-glass-bar); --hand-lip: "0"; --hand-volume: "off"; }
+
+/* the chosen round kind in Playful: its white face in the bold hand ring (the mock's), not the accent fill */
+.ts-style-balloons .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-glass-panel); --hand-weight: "bold"; }
+.ts-style-balloons .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
+.ts-style-glass .ts-subrow__inner, .ts-style-balloons .ts-subrow__inner { margin-top: var(--ts-subrow-inner-gap); }
+/* V12d filter panel kinds (AT-255, G-A D14/D17): 40 pt discs 18 pt apart, no check badge (the chosen told by its ring and words); the inner
+   line's up chevron the mock's 32 pt disc */
+.ts-style-glass .ts-subrow--head .ts-subrow__kind, .ts-style-balloons .ts-subrow--head .ts-subrow__kind { min-width: var(--ts-subrow-head-disc); margin: 0 var(--ts-subrow-head-gap) 0 0; padding-left: 0; padding-right: 0; }
+.ts-style-glass .ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc, .ts-style-balloons .ts-subrow--head .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-head-disc); height: var(--ts-subrow-head-disc); }
+.ts-style-glass .ts-subrow--head .ts-subrow__kind #dot, .ts-style-balloons .ts-subrow--head .ts-subrow__kind #dot { display: none; }
+.ts-style-glass .ts-subrow__inner-close .ts-ibtn__disc, .ts-style-balloons .ts-subrow__inner-close .ts-ibtn__disc { width: var(--ts-subrow-inner-up); height: var(--ts-subrow-inner-up); }
+/* V12d (AT-255, G-A D9/D17): each stop a 60 pt cell centred on its dot, the dots evenly spread (the mock's), the moment's chevron clear of the inner title */
+.ts-style-glass .ts-subrow__stop, .ts-style-balloons .ts-subrow__stop { width: var(--ts-subrow-stop-cell); }
+.ts-style-glass .ts-subrow__track, .ts-style-balloons .ts-subrow__track { left: var(--ts-subrow-stop-half); right: var(--ts-subrow-stop-half); }
+/* V12d (AT-255, G-A D12): the chosen round kind is its accent ring alone (the mock's 2.5 pt ring, no relief over it) */
+.ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-volume, .ts-style-glass .ts-subrow .ts-ibtn--face-round.ts-ibtn--checked > .ts-ibtn__disc > .ts-glint { display: none; }

@@ -182,6 +182,13 @@
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item { border-bottom-width: var(--ts-line-width); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item--on, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item--on { background-color: var(--ts-clear); }
 .ts-style-glass .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume, .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume { display: none; }
+/* V12d (AT-255, G-A D1/D2): the group never shrinks below its words (TsSegmented keeps each segment's least width); a short segment
+   holds the check and its word as the mock's (4 pt sides, the 12 pt check); the list keeps its full check */
+.ts-style-glass .ts-seg, .ts-style-balloons .ts-seg { flex-shrink: 0; }
+.ts-style-glass .ts-seg > .ts-seg__item, .ts-style-balloons .ts-seg > .ts-seg__item { padding-left: var(--ts-seg-pad-x); padding-right: var(--ts-seg-pad-x); }
+.ts-style-glass .ts-seg__item > .ts-icon, .ts-style-balloons .ts-seg__item > .ts-icon { width: var(--ts-seg-check); height: var(--ts-seg-check); margin-right: var(--ts-seg-check-gap); }
+.ts-style-glass .ts-seg.ts-seg--list .ts-seg__item > .ts-icon, .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
+.ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item { padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); }
 
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }

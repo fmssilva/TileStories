@@ -97,6 +97,13 @@ namespace TileStories.Services
         // The tape's words ("" for no tape) and the role whose ink they take (an icon button's own role by default)
         public string Tape { get => _words.text; set { _words.text = value ?? ""; Lay(); } }
         public string TapeRole { get; set; }
+        // V12d (AT-255, G-A D65): an action balloon's tag beside it (the mock's paper tag right of the balloon, slightly tilted), not on
+        // its line: the words never cross the balloons of a bunch
+        public bool TapeBeside { get => _beside; set { _beside = value; Lay(); } }
+        private bool _beside;
+        public static float TagGap => KitTheme.Number("--ts-balloon-tag-gap");
+        public static float TagTilt => KitTheme.Number("--ts-balloon-tag-tilt");
+        public static float TagDrop => KitTheme.Number("--ts-balloon-tag-drop");
 
         // This layout: the balloon's centre, its turn, its knot, the line's points, the tape's centre, tilt and width (parent px)
         public Vector2 Centre => _centre;
@@ -160,8 +167,8 @@ namespace TileStories.Services
             if (!tape) return;
             var wl = _words.layout;
             TapeWidth = FullBalloonRule.TapeWidth(float.IsNaN(wl.width) ? 0f : wl.width);
-            TapeAt = FullBalloonRule.Along(_pts, FullBalloonRule.TapeAlong);
-            TapeTilt = FullBalloonRule.TapeTilt(TurnDeg);
+            TapeAt = _beside ? _centre + new Vector2(fl.width / 2f + TagGap + TapeWidth / 2f, TagDrop) : FullBalloonRule.Along(_pts, FullBalloonRule.TapeAlong);
+            TapeTilt = _beside ? TagTilt : FullBalloonRule.TapeTilt(TurnDeg);
             _tape.style.width = TapeWidth;
             _tape.style.left = TapeAt.x - TapeWidth / 2f;
             _tape.style.top = TapeAt.y - FullBalloonRule.TapeH / 2f;

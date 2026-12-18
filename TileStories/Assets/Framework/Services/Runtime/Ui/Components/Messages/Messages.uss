@@ -434,3 +434,11 @@
 .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--text { padding-left: 0; padding-right: 0; }
 .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn > .ts-volume { display: none; }
 .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--main, .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--outline, .ts-message--system.ts-message--notice-disc > .ts-message__acts > .ts-btn--positive { padding-left: var(--ts-notice-button-pad); padding-right: var(--ts-notice-button-pad); }
+
+/* ----- The status row (TsStatusRow; V12d settings, AT-255, G-A D42): the state's disc with its badge, the eyebrow over the title, the
+   close disc at the end ----- */
+.ts-statusrow { flex-direction: row; align-items: center; padding: 0 var(--ts-statusrow-pad); }
+.ts-statusrow__words { flex-grow: 1; flex-shrink: 1; margin-left: var(--ts-statusrow-gap); }
+/* its eyebrow in capitals where the look's eyebrows are (Premium «AR STATUS», Playful «AR status»: the mock's) */
+.ts-statusrow__eyebrow { margin: 0; padding: 0; color: var(--ts-ink-2); --type-caps: var(--ts-eyebrow-caps); }
+.ts-statusrow__title { margin: 0; padding: 0; color: var(--ts-ink); }
