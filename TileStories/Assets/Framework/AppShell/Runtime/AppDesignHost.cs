@@ -66,7 +66,6 @@ namespace TileStories.AppShell
             var o = new Dictionary<string, string>();
             if (c == null) return o;
             o[KitOptions.Notice.Name] = c.notice;
-            o[KitOptions.SubRowLines.Name] = c.subRow;
             o[KitOptions.SubRowWell.Name] = c.wellLook;
             o[KitOptions.SubRowPeriod.Name] = c.periodLook;
             o[KitOptions.NavHighlight.Name] = c.navHighlight;

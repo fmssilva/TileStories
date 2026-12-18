@@ -271,6 +271,7 @@ namespace TileStories.Services
             var tool = new TsIconButton(icon, "glass", "s", clicked) { tooltip = aria };
             tool.Context = "field";
             tool.AddToClassList(Block + "__tool");
+            _box.AddToClassList(Block + "--tools");
             _tools.Add(tool);
             _tools.pickingMode = PickingMode.Ignore;
             return tool;

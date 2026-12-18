@@ -130,6 +130,13 @@ namespace TileStories.Editor.Tests
                 ["FloorCm"] = "behaviour: the dock's floor in cm (a finger, not a look)",
                 ["PtPerCm"] = "behaviour: points per cm (a conversion)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/GlintRule.cs"] = new()
+            {
+                ["StreakStops"] = "shape: the V8 mock's streak gradient stops (glints(), AT-236)",
+                ["StarStops"] = "shape: the V8 mock's corner-star gradient stops (glints(), AT-236)",
+                ["DiagonalStops"] = "shape: the V8 mock's diagonal streak stops (glints(), AT-236)",
+                ["Root2"] = "geometry: the square root of 2",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = new()
             {
                 ["Tau"] = "shape: a turn in radians",
@@ -175,6 +182,11 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsBackdrop.cs"] = new()
             {
                 ["FirstLegAfterMs"] = "behaviour: the drift waits for the picture's first layout",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = new()
+            {
+                ["Segments"] = "shape: the glint blob's tessellation steps",
+                ["StrokeWidth"] = "shape: the V8 mock's hands() shine stroke (3 in its 32 pt box, scaled with it)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = new()
             {

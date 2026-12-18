@@ -1,0 +1,290 @@
+== phone 0 pl phone lpl c3 paper tk
+  [dots] div.v.nested.chip @16.0,22.0 109.8x32.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="● ○ ○ ○  1 of 4" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  div.trk.well.deep.sg @278.0,16.0 96.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+   [seg chosen] div.v.nested @281.0,19.0 43.5x38.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=19px op=1 txt="EN" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [seg] div. @327.5,19.0 43.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="PT" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,74.0 256.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Welcome to the Grande Panorama" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+ [title] div.t-title.abs @20.0,94.0 180.2x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Make it yours" 28px 600 Fra col=rgb(20, 17, 13) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,150.0 86.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Pick a look" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+  div.v.nested @16.0,172.0 173.0x128.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=20px op=1
+   div.v.disc @30.0,186.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @40.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @30.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Premium" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @30.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Calm and elegant" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+   div.abs.disc @153.0,182.0 26.0x26.0 bg=rgb(30, 58, 138) r=50% op=1
+    svg. @158.5,187.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.nested @201.0,172.0 173.0x128.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=20px op=1
+   div.v.disc @215.0,186.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @225.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @215.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Playful" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @215.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Hand-drawn and fun" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,318.0 104.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light or dark" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+ div.trk.well.deep.sg @16.0,340.0 358.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+  [seg chosen] div.v.nested @19.0,343.0 174.5x38.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=19px op=1 txt="Light" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg] div. @196.5,343.0 174.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Dark" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,398.0 69.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Text size" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+ div.trk.well.deep.sg @16.0,420.0 358.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="S" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg chosen] div.v.nested @107.8,423.0 85.8x38.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=19px op=1 txt="M" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg] div. @196.5,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="L" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg] div. @285.3,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="XL" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,480.0 138.8x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Shall I guide you?" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+ div.v.nested.abs.flex @16.0,502.0 358.0x72.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=20px op=1
+  div.v.disc.ctaA @30.0,516.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   [card title] div. @86.0,519.0 236.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide me" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @86.0,540.0 236.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="A tour of the wall, about 1 min" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  div.disc @334.0,525.0 26.0x26.0 bg=rgb(30, 58, 138) r=50% op=1
+   svg. @339.5,530.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.nested.abs.flex @16.0,586.0 358.0x72.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=20px op=1
+  div.v.disc @30.0,600.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @42.0,612.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,602.5 274.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="On my own" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @86.0,623.5 274.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The wall is yours. Tap ✦ for help anytim" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ [button] div.v.sel.abs.flex @16.0,672.0 358.0x44.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1 txt="Let's go" 16px 700 Atk col=rgb(255, 255, 255) ls=normal lh=normal
+== phone 1 pl phone lpl c3 paper tk
+ [eyebrow] div.eyebrow.abs @20.0,22.0 159.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Settings › Your visit" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+ div.v.glass.abs @14.0,48.0 362.0x158.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1
+   svg. @30.0,66.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,64.0 102.1x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 600 Fra col=rgb(20, 17, 13) ls=normal lh=normal
+    [row] div. @30.0,100.0 227.9x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    [row line] div. @30.0,120.0 227.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Not on your phone yet" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+   [button] div.v.nested.chip @267.9,100.5 92.1x36.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="Download" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  div.rule @30.0,148.0 330.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(61, 54, 45) 20%, rgb(61, 54, 45) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+  [row line] div.abs @30.0,162.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ div.v.glass.abs @14.0,220.0 362.0x158.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1
+   svg. @30.0,238.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,236.0 102.1x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 600 Fra col=rgb(20, 17, 13) ls=normal lh=normal
+    [row] div. @30.0,272.0 330.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    [row line] div. @30.0,292.0 330.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloading… 40 %" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  div.trk.well @30.0,316.0 330.0x10.0 bg=rgba(20, 17, 13, 0.055) sh=rgba(20, 17, 13, 0.16) 0px 1.5px 2px 0px inset, rgba(20, 17, 13, 0.1) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.75) 0px 1px 0px 0px r=5px op=1
+   i.fill @32.0,318.0 132.0x6.0 bg=rgb(30, 58, 138) r=4px op=1
+  [row line] div.abs @30.0,334.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+== phone 2 pd phone lpd c3 paper tk
+  [dots] div.v.nested.chip @16.0,22.0 109.8x32.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=18px op=1 txt="● ○ ○ ○  1 of 4" 13px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  div.trk.well.deep.sg @278.0,16.0 96.0x44.0 bg=rgba(0, 0, 0, 0.4) sh=rgba(0, 0, 0, 0.75) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.65) 0px 1.5px 0px 0px inset, rgba(255, 255, 255, 0.42) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.18) 0px 1.5px 0px 0px r=22px op=1
+   [seg chosen] div.v.nested @281.0,19.0 43.5x38.0 bg=rgb(72, 72, 78) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=19px op=1 txt="EN" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [seg] div. @327.5,19.0 43.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="PT" 14px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,74.0 256.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Welcome to the Grande Panorama" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+ [title] div.t-title.abs @20.0,94.0 180.2x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Make it yours" 28px 600 Fra col=rgb(246, 241, 232) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,150.0 86.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Pick a look" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+  div.v.nested @16.0,172.0 173.0x128.0 bg=rgba(12, 11, 10, 0.94) sh=rgb(226, 216, 198) 0px 0px 0px 2.5px r=20px op=1
+   div.v.disc @30.0,186.0 40.0x40.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @40.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @30.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Premium" 16px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [card line] div. @30.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Calm and elegant" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+   div.abs.disc @153.0,182.0 26.0x26.0 bg=rgb(226, 216, 198) r=50% op=1
+    svg. @158.5,187.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.nested @201.0,172.0 173.0x128.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=20px op=1
+   div.v.disc @215.0,186.0 40.0x40.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @225.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @215.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Playful" 16px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [card line] div. @215.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Hand-drawn and fun" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,318.0 104.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light or dark" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+ div.trk.well.deep.sg @16.0,340.0 358.0x44.0 bg=rgba(0, 0, 0, 0.4) sh=rgba(0, 0, 0, 0.75) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.65) 0px 1.5px 0px 0px inset, rgba(255, 255, 255, 0.42) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.18) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,343.0 174.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light" 14px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  [seg chosen] div.v.nested @196.5,343.0 174.5x38.0 bg=rgb(72, 72, 78) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=19px op=1 txt="Dark" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,398.0 69.1x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Text size" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+ div.trk.well.deep.sg @16.0,420.0 358.0x44.0 bg=rgba(0, 0, 0, 0.4) sh=rgba(0, 0, 0, 0.75) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.65) 0px 1.5px 0px 0px inset, rgba(255, 255, 255, 0.42) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.18) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="S" 14px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  [seg chosen] div.v.nested @107.8,423.0 85.8x38.0 bg=rgb(72, 72, 78) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=19px op=1 txt="M" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  [seg] div. @196.5,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="L" 14px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  [seg] div. @285.3,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="XL" 14px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,480.0 138.8x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Shall I guide you?" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+ div.v.nested.abs.flex @16.0,502.0 358.0x72.0 bg=rgba(12, 11, 10, 0.94) sh=rgb(226, 216, 198) 0px 0px 0px 2.5px r=20px op=1
+  div.v.disc.ctaA @30.0,516.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   [card title] div. @86.0,519.0 236.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide me" 16px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [card line] div. @86.0,540.0 236.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="A tour of the wall, about 1 min" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+  div.disc @334.0,525.0 26.0x26.0 bg=rgb(226, 216, 198) r=50% op=1
+   svg. @339.5,530.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.nested.abs.flex @16.0,586.0 358.0x72.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=20px op=1
+  div.v.disc @30.0,600.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @42.0,612.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,602.5 274.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="On my own" 16px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [card line] div. @86.0,623.5 274.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The wall is yours. Tap ✦ for help anytim" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+ [button] div.v.sel.abs.flex @16.0,672.0 358.0x44.0 bg=rgb(226, 216, 198) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=22px op=1 txt="Let's go" 16px 700 Atk col=rgb(26, 18, 6) ls=normal lh=normal
+== phone 3 pd phone lpd c3 paper tk
+ [eyebrow] div.eyebrow.abs @20.0,22.0 159.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Settings › Your visit" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+ div.v.glass.abs @14.0,48.0 362.0x158.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=22px op=1
+   svg. @30.0,66.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,64.0 102.1x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 600 Fra col=rgb(246, 241, 232) ls=normal lh=normal
+    [row] div. @30.0,100.0 227.9x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+    [row line] div. @30.0,120.0 227.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Not on your phone yet" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+   [button] div.v.nested.chip @267.9,100.5 92.1x36.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=18px op=1 txt="Download" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  div.rule @30.0,148.0 330.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(217, 209, 195) 20%, rgb(217, 209, 195) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+  [row line] div.abs @30.0,162.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+ div.v.glass.abs @14.0,220.0 362.0x158.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=22px op=1
+   svg. @30.0,238.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,236.0 102.1x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 600 Fra col=rgb(246, 241, 232) ls=normal lh=normal
+    [row] div. @30.0,272.0 330.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+    [row line] div. @30.0,292.0 330.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloading… 40 %" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+  div.trk.well @30.0,316.0 330.0x10.0 bg=rgba(0, 0, 0, 0.3) sh=rgba(0, 0, 0, 0.55) 0px 1.5px 2px 0px inset, rgba(0, 0, 0, 0.45) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.16) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px r=5px op=1
+   i.fill @32.0,318.0 132.0x6.0 bg=rgb(226, 216, 198) r=4px op=1
+  [row line] div.abs @30.0,334.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=normal
+== phone 4 yl phone lyl c3 play paper tk
+  [dots] div.v.nested.chip @16.0,22.0 109.8x32.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="● ○ ○ ○  1 of 4" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   svg. @8.0,14.0 126.0x48.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.trk.well.deep.sg.hl @278.0,16.0 96.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+   [seg chosen] div.v.sel @281.0,19.0 43.5x38.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=19px op=1 txt="EN" 14px 700 Atk col=rgb(255, 255, 255) ls=normal lh=normal
+    svg. @284.5,31.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [seg] div. @327.5,19.0 43.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="PT" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   svg. @270.0,8.0 112.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,74.0 207.5x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Welcome to the Grande Panorama" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ [title] div.t-title.abs @20.0,94.0 167.4x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Make it yours" 28px 500 Fred col=rgb(20, 17, 13) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,150.0 67.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Pick a look" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  div.v.nested @16.0,172.0 173.0x128.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=20px op=1
+   div.v.disc @30.0,186.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @40.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @22.0,178.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @30.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Premium" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @30.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Calm and elegant" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+   div.abs.disc @153.0,182.0 26.0x26.0 bg=rgb(30, 58, 138) r=50% op=1
+    svg. @158.5,187.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @8.0,164.0 189.0x144.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.nested @201.0,172.0 173.0x128.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=20px op=1
+   div.v.disc @215.0,186.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @225.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @207.0,178.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @215.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Playful" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @215.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Hand-drawn and fun" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+   svg. @193.0,164.0 189.0x144.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,318.0 78.2x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light or dark" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ div.trk.well.deep.sg.hl @16.0,340.0 358.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+  [seg chosen] div.v.sel @19.0,343.0 174.5x38.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=19px op=1 txt="Light" 14px 700 Atk col=rgb(255, 255, 255) ls=normal lh=normal
+   svg. @80.7,355.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [seg] div. @196.5,343.0 174.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Dark" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @8.0,332.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,398.0 54.3x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Text size" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ div.trk.well.deep.sg.hl @16.0,420.0 358.0x44.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="S" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg chosen] div.v.sel @107.8,423.0 85.8x38.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=19px op=1 txt="M" 14px 700 Atk col=rgb(255, 255, 255) ls=normal lh=normal
+   svg. @135.6,435.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [seg] div. @196.5,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="L" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  [seg] div. @285.3,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="XL" 14px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @8.0,412.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,480.0 110.7x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Shall I guide you?" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ div.v.nested.abs.flex @16.0,502.0 358.0x72.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=20px op=1
+  div.v.disc.ctaA @30.0,516.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @22.0,508.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @64.0,502.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,519.0 236.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide me" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @86.0,540.0 236.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="A tour of the wall, about 1 min" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  div.disc @334.0,525.0 26.0x26.0 bg=rgb(30, 58, 138) r=50% op=1
+   svg. @339.5,530.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @8.0,494.0 374.0x88.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.nested.abs.flex @16.0,586.0 358.0x72.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=20px op=1
+  div.v.disc @30.0,600.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @42.0,612.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @22.0,592.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @37.5,606.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,602.5 274.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="On my own" 16px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [card line] div. @86.0,623.5 274.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The wall is yours. Tap ✦ for help anytim" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  svg. @8.0,578.0 374.0x88.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [button] div.v.sel.abs.flex @16.0,672.0 358.0x44.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1 txt="Let's go" 16px 700 Atk col=rgb(255, 255, 255) ls=normal lh=normal
+  svg. @8.0,664.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 5 yl phone lyl c3 play paper tk
+ [eyebrow] div.eyebrow.abs @20.0,22.0 120.6x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Settings › Your visit" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+ div.v.glass.abs @14.0,48.0 362.0x158.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1
+   svg. @30.0,66.0 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,64.0 94.8x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 500 Fred col=rgb(20, 17, 13) ls=normal lh=normal
+    [row] div. @30.0,99.0 227.9x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    [row line] div. @30.0,119.0 227.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Not on your phone yet" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+   [button] div.v.nested.chip @267.9,99.5 92.1x36.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="Download" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    svg. @259.9,91.5 108.0x52.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @30.0,148.0 330.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(61, 54, 45) 20%, rgb(61, 54, 45) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+  [row line] div.abs @30.0,162.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  svg. @6.0,40.0 378.0x174.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,52.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @14.0,220.0 362.0x158.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px op=1
+   svg. @30.0,238.0 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,236.0 94.8x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 500 Fred col=rgb(20, 17, 13) ls=normal lh=normal
+    [row] div. @30.0,271.0 330.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    [row line] div. @30.0,291.0 330.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloading… 40 %" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  div.trk.well @30.0,316.0 330.0x10.0 bg=rgba(20, 17, 13, 0.055) sh=rgba(20, 17, 13, 0.16) 0px 1.5px 2px 0px inset, rgba(20, 17, 13, 0.1) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.75) 0px 1px 0px 0px r=5px op=1
+   i.fill @32.0,318.0 132.0x6.0 bg=rgb(30, 58, 138) r=4px op=1
+  [row line] div.abs @30.0,334.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  svg. @6.0,212.0 378.0x174.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,224.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 6 yd phone lyd c3 navy play paper tk
+  [dots] div.v.nested.chip @16.0,22.0 109.8x32.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=18px op=1 txt="● ○ ○ ○  1 of 4" 13px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   svg. @8.0,14.0 126.0x48.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.trk.well.deep.sg.hl @278.0,16.0 96.0x44.0 bg=rgba(4, 8, 34, 0.55) sh=rgba(0, 0, 0, 0.7) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.55) 0px 1.5px 0px 0px inset, rgba(214, 226, 255, 0.55) 0px -2px 0px 0px inset, rgba(214, 226, 255, 0.22) 0px 1.5px 0px 0px r=22px op=1
+   [seg chosen] div.v.sel @281.0,19.0 43.5x38.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=19px op=1 txt="EN" 14px 700 Atk col=rgb(16, 23, 58) ls=normal lh=normal
+    svg. @284.5,31.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [seg] div. @327.5,19.0 43.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="PT" 14px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   svg. @270.0,8.0 112.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,74.0 207.5x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Welcome to the Grande Panorama" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+ [title] div.t-title.abs @20.0,94.0 167.4x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Make it yours" 28px 500 Fred col=rgb(255, 248, 236) ls=normal lh=normal
+ [eyebrow] div.eyebrow.abs @20.0,150.0 67.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Pick a look" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  div.v.nested @16.0,172.0 173.0x128.0 bg=rgba(10, 16, 50, 0.94) sh=rgb(147, 181, 238) 0px 0px 0px 2.5px r=20px op=1
+   div.v.disc @30.0,186.0 40.0x40.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @40.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @22.0,178.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @30.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Premium" 16px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   [card line] div. @30.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Calm and elegant" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+   div.abs.disc @153.0,182.0 26.0x26.0 bg=rgb(147, 181, 238) r=50% op=1
+    svg. @158.5,187.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @8.0,164.0 189.0x144.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.nested @201.0,172.0 173.0x128.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+   div.v.disc @215.0,186.0 40.0x40.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @225.0,196.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @207.0,178.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @215.0,238.0 145.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Playful" 16px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   [card line] div. @215.0,259.0 145.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Hand-drawn and fun" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+   svg. @193.0,164.0 189.0x144.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,318.0 78.2x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light or dark" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+ div.trk.well.deep.sg.hl @16.0,340.0 358.0x44.0 bg=rgba(4, 8, 34, 0.55) sh=rgba(0, 0, 0, 0.7) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.55) 0px 1.5px 0px 0px inset, rgba(214, 226, 255, 0.55) 0px -2px 0px 0px inset, rgba(214, 226, 255, 0.22) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,343.0 174.5x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Light" 14px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  [seg chosen] div.v.sel @196.5,343.0 174.5x38.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=19px op=1 txt="Dark" 14px 700 Atk col=rgb(16, 23, 58) ls=normal lh=normal
+   svg. @259.5,355.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @8.0,332.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,398.0 54.3x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Text size" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+ div.trk.well.deep.sg.hl @16.0,420.0 358.0x44.0 bg=rgba(4, 8, 34, 0.55) sh=rgba(0, 0, 0, 0.7) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.55) 0px 1.5px 0px 0px inset, rgba(214, 226, 255, 0.55) 0px -2px 0px 0px inset, rgba(214, 226, 255, 0.22) 0px 1.5px 0px 0px r=22px op=1
+  [seg] div. @19.0,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="S" 14px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  [seg chosen] div.v.sel @107.8,423.0 85.8x38.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=19px op=1 txt="M" 14px 700 Atk col=rgb(16, 23, 58) ls=normal lh=normal
+   svg. @135.6,435.0 14.0x14.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [seg] div. @196.5,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="L" 14px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  [seg] div. @285.3,423.0 85.8x38.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="XL" 14px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @8.0,412.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [eyebrow] div.eyebrow.abs @20.0,480.0 110.7x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Shall I guide you?" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+ div.v.nested.abs.flex @16.0,502.0 358.0x72.0 bg=rgba(10, 16, 50, 0.94) sh=rgb(147, 181, 238) 0px 0px 0px 2.5px r=20px op=1
+  div.v.disc.ctaA @30.0,516.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @22.0,508.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @64.0,502.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,519.0 236.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide me" 16px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   [card line] div. @86.0,540.0 236.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="A tour of the wall, about 1 min" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  div.disc @334.0,525.0 26.0x26.0 bg=rgb(147, 181, 238) r=50% op=1
+   svg. @339.5,530.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @8.0,494.0 374.0x88.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.nested.abs.flex @16.0,586.0 358.0x72.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+  div.v.disc @30.0,600.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @42.0,612.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @22.0,592.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @37.5,606.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] div. @86.0,602.5 274.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="On my own" 16px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   [card line] div. @86.0,623.5 274.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The wall is yours. Tap ✦ for help anytim" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  svg. @8.0,578.0 374.0x88.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [button] div.v.sel.abs.flex @16.0,672.0 358.0x44.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=22px op=1 txt="Let's go" 16px 700 Atk col=rgb(16, 23, 58) ls=normal lh=normal
+  svg. @8.0,664.0 374.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 7 yd phone lyd c3 navy play paper tk
+ [eyebrow] div.eyebrow.abs @20.0,22.0 120.6x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Settings › Your visit" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+ div.v.glass.abs @14.0,48.0 362.0x158.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=22px op=1
+   svg. @30.0,66.0 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,64.0 94.8x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 500 Fred col=rgb(255, 248, 236) ls=normal lh=normal
+    [row] div. @30.0,99.0 227.9x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+    [row line] div. @30.0,119.0 227.9x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Not on your phone yet" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+   [button] div.v.nested.chip @267.9,99.5 92.1x36.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=18px op=1 txt="Download" 14px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+    svg. @259.9,91.5 108.0x52.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @30.0,148.0 330.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(220, 214, 245) 20%, rgb(220, 214, 245) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+  [row line] div.abs @30.0,162.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  svg. @6.0,40.0 378.0x174.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,52.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @14.0,220.0 362.0x158.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=22px op=1
+   svg. @30.0,238.0 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [card title] span.t-title @57.0,236.0 94.8x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloads" 19px 500 Fred col=rgb(255, 248, 236) ls=normal lh=normal
+    [row] div. @30.0,271.0 330.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The visit · 50 MB" 15px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+    [row line] div. @30.0,291.0 330.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Downloading… 40 %" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  div.trk.well @30.0,316.0 330.0x10.0 bg=rgba(4, 8, 34, 0.4) sh=rgba(0, 0, 0, 0.5) 0px 1.5px 2px 0px inset, rgba(0, 0, 0, 0.35) 0px 0px 0px 0.75px inset, rgba(214, 226, 255, 0.28) 0px -1px 0px 0px inset, rgba(214, 226, 255, 0.14) 0px 1px 0px 0px r=5px op=1
+   i.fill @32.0,318.0 132.0x6.0 bg=rgb(147, 181, 238) r=4px op=1
+  [row line] div.abs @30.0,334.0 330.0x34.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Every picture, 3D and sound, so the visi" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  svg. @6.0,212.0 378.0x174.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,224.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1

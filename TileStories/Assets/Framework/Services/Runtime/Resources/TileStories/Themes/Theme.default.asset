@@ -196,6 +196,21 @@ MonoBehaviour:
       role: 
       state: 0
       note: 
+    - name: --ts-notice-light-info
+      value: {r: 0.49803922, g: 0.6509804, b: 0.93333334, a: 1}
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-warn
+      value: {r: 0.9411765, g: 0.5372549, b: 0.2901961, a: 1}
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-ok
+      value: {r: 0.37254903, g: 0.79607844, b: 0.49411765, a: 1}
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
     lengths:
     - name: --ts-line-width
       value:
@@ -2093,12 +2108,11 @@ MonoBehaviour:
         dark horizon line, Playful dark hand line)'
     - name: --ts-commands-item-inset
       value:
-        value: 0
+        value: 12
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C6 (AT-208): row 1''s floor inset from the plate''s sides; 0 until
-        C6''s pick'
+      note: 'AT-255 (U-CL V12): the V12d well (well.big: 12 pt in, r 31)'
     - name: --ts-commands-all-inset
       value:
         value: 0
@@ -2109,11 +2123,11 @@ MonoBehaviour:
         0 until C6''s pick'
     - name: --ts-commands-item-radius
       value:
-        value: 0
+        value: 31
         unit: 0
       role: 
       state: 0
-      note: 'U-CL C6 (AT-208): row 1''s floor corner radius; 0 until C6''s pick'
+      note: 'AT-255 (U-CL V12): the V12d well (well.big: 12 pt in, r 31)'
     - name: --ts-commands-all-radius
       value:
         value: 0
@@ -2186,7 +2200,7 @@ MonoBehaviour:
       note: 'U-CL C7 (AT-209, M19): the period''s date key, its height (the lit pill)'
     - name: --ts-period-rule-width
       value:
-        value: 0
+        value: 1
         unit: 0
       role: 
       state: 0
@@ -2220,6 +2234,69 @@ MonoBehaviour:
       role: 
       state: 0
       note: 
+    - name: --ts-notice-light-width
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-inset
+      value:
+        value: 14
+        unit: 1
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-glow
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-spread
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-notice-light-pool
+      value:
+        value: 26
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-control-inset
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-seg-height
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-track-floor-height
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
+    - name: --ts-choice-disc
+      value:
+        value: 40
+        unit: 0
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -3136,6 +3213,11 @@ MonoBehaviour:
       role: 
       state: 0
       note: 
+    - name: --ts-notice-light-pool-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'AT-255 (U-CL V12): the V12d final mock'
     durations:
     - name: --ts-duration
       value: 0.22
@@ -5336,7 +5418,7 @@ MonoBehaviour:
           glass until C6''s pick'
       - name: --ts-commands-item-face
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
+        role: --ts-well-face
         state: 0
         note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
           item''s commands); clear until C6''s pick'
@@ -5439,6 +5521,16 @@ MonoBehaviour:
         role: 
         state: 2
         note: 
+      - name: --ts-chevron-light-face
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
+      - name: --ts-chevron-light-edge
+        value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
       lengths:
       - name: --ts-rim-band
         value:
@@ -5480,6 +5572,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
+      - name: --ts-chevron-light-alpha
+        value: 0.3
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
       durations: []
       easings: []
       fontStyles: []
@@ -7094,7 +7191,7 @@ MonoBehaviour:
           glass until C6''s pick'
       - name: --ts-commands-item-face
         value: {r: 0, g: 0, b: 0, a: 0}
-        role: --ts-clear
+        role: --ts-well-face
         state: 0
         note: 'U-CL C6 (AT-208, MD-475/476): the Command rows'' row 1 face (this
           item''s commands); clear until C6''s pick'
@@ -7197,6 +7294,16 @@ MonoBehaviour:
         role: 
         state: 2
         note: 
+      - name: --ts-chevron-light-face
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
+      - name: --ts-chevron-light-edge
+        value: {r: 1, g: 1, b: 1, a: 0.38}
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
       lengths:
       - name: --ts-rim-band
         value:
@@ -7248,6 +7355,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
+      - name: --ts-chevron-light-alpha
+        value: 0.07
+        role: 
+        state: 0
+        note: 'AT-255 (U-CL V12): the V12d final mock'
       durations: []
       easings: []
       fontStyles: []
@@ -7898,8 +8010,8 @@ MonoBehaviour:
           state: 0
           note: 'AT-217/221 (U-CL C5 p2): the accent''s words on the navy'
         - name: --ts-on-accent
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-800
+          value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
+          role: 
           state: 0
           note: 
         lengths: []
@@ -10976,7 +11088,7 @@ MonoBehaviour:
             ink'
         - name: --ts-navbar-glass
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          role: --ts-glass-panel
           state: 3
           note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
             v5''s light glass in light mode; in dark, smoked glass dense enough that
@@ -11124,6 +11236,76 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.085}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.46}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-face
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-face
+          value: {r: 1, g: 1, b: 1, a: 0.985}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-face
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-accent
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-well-face
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-info
+          value: {r: 0.56078434, g: 0.7137255, b: 0.9411765, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-warn
+          value: {r: 0.9411765, g: 0.5372549, b: 0.2901961, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-ok
+          value: {r: 0.4862745, g: 0.79607844, b: 0.5568628, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-bg
+          value: {r: 0.12156863, g: 0.11372549, b: 0.101960786, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-period-rule
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.055}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -11556,42 +11738,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-223 (U-CL C5 p2): Premium light controls'' relief: a grey glow
             on the outline fading toward the top, no blob, no inner shadow'
-        - name: --ts-knob-drop
-          value:
-            layers:
-            - inset: 0
-              x: 0
-              y: 0
-              blur: 0
-              spread: 0.5
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
-              colourRole: 
-              colourText: rgba(20,17,13,.10)
-            - inset: 0
-              x: 0
-              y: 1
-              blur: 2
-              spread: 0
-              lengths: 3
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
-              colourRole: 
-              colourText: rgba(20,17,13,.20)
-            - inset: 0
-              x: 0
-              y: 3
-              blur: 6
-              spread: -2
-              lengths: 4
-              spreadRole: 
-              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
-              colourRole: 
-              colourText: rgba(20,17,13,.22)
-          role: 
-          state: 0
-          note: 'AT-223: the switch and slider knobs wear the controls'' relief'
         - name: --ts-nested-volume
           value:
             layers:
@@ -11768,6 +11914,330 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colourRole: 
+              colourText: rgba(20,17,13,.26)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
+              colourRole: 
+              colourText: rgba(20,17,13,.35)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colourRole: 
+              colourText: rgba(255,255,255,.9)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
+              colourRole: 
+              colourText: rgba(20,17,13,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.45}
+              colourRole: 
+              colourText: rgba(20,17,13,.45)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
+              colourRole: 
+              colourText: rgba(20,17,13,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
+              colourRole: 
+              colourText: rgba(20,17,13,.35)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colourRole: 
+              colourText: rgba(20,17,13,.26)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-volume
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.5)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.55}
+              colourRole: 
+              colourText: rgba(255,255,255,.55)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.25
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.18}
+              colourRole: 
+              colourText: rgba(255,255,255,.18)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+              colourRole: 
+              colourText: rgba(20,17,13,.16)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+            - inset: 1
+              x: 0
+              y: -1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.75}
+              colourRole: 
+              colourText: rgba(255,255,255,.75)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         fadeStops: []
         gradients: []
     - key: dark
@@ -11797,7 +12267,7 @@ MonoBehaviour:
             ink'
         - name: --ts-navbar-glass
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-glass-over
+          role: --ts-glass-panel
           state: 3
           note: 'A Glass Navigation Bar once the hero is read (_3.3 S4 third round):
             v5''s light glass in light mode; in dark, smoked glass dense enough that
@@ -11964,10 +12434,11 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-button-glass
-          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.96}
+          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.92}
           role: 
           state: 0
-          note: 
+          note: 'AT-255 (U-CL V12): the V12d disc face (--fDisc), a touch lighter
+            than the bar (morning list U7)'
         - name: --ts-glass-nested
           value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.965}
           role: 
@@ -11998,6 +12469,71 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-system-info
+          value: {r: 0.18431373, g: 0.37254903, b: 0.72156864, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-warn
+          value: {r: 0.7607843, g: 0.34117648, b: 0.101960786, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-system-ok
+          value: {r: 0.12156863, g: 0.47843137, b: 0.22745098, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-well-face
+          value: {r: 0, g: 0, b: 0, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor
+          value: {r: 1, g: 1, b: 1, a: 0.42}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-face
+          value: {r: 0.11764706, g: 0.12156863, b: 0.13725491, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-edge
+          value: {r: 1, g: 1, b: 1, a: 0.24}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-face
+          value: {r: 0.22745098, g: 0.23137255, b: 0.2509804, a: 0.97}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-face
+          value: {r: 0.28235295, g: 0.28627452, b: 0.30980393, a: 0.98}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-accent
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-face
+          value: {r: 0, g: 0, b: 0, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-period-rule
+          value: {r: 1, g: 1, b: 1, a: 0.18}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-face
+          value: {r: 0, g: 0, b: 0, a: 0.3}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12620,6 +13156,340 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.75}
+              colourRole: 
+              colourText: rgba(0,0,0,.75)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.42}
+              colourRole: 
+              colourText: rgba(255,255,255,.42)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.18}
+              colourRole: 
+              colourText: rgba(255,255,255,.18)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.65}
+              colourRole: 
+              colourText: rgba(0,0,0,.65)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.22}
+              colourRole: 
+              colourText: rgba(255,255,255,.22)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.55}
+              colourRole: 
+              colourText: rgba(255,255,255,.55)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.3}
+              colourRole: 
+              colourText: rgba(255,255,255,.30)
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.75}
+              colourRole: 
+              colourText: rgba(0,0,0,.75)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.3}
+              colourRole: 
+              colourText: rgba(255,255,255,.3)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 4
+              blur: 8
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.8}
+              colourRole: 
+              colourText: rgba(0,0,0,.8)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.8}
+              colourRole: 
+              colourText: rgba(0,0,0,.8)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(255,255,255,.6)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.22}
+              colourRole: 
+              colourText: rgba(255,255,255,.22)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-volume
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: rgba(255,255,255,1)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.18}
+              colourRole: 
+              colourText: rgba(20,17,13,.18)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.55}
+              colourRole: 
+              colourText: rgba(0,0,0,.55)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.45}
+              colourRole: 
+              colourText: rgba(0,0,0,.45)
+            - inset: 1
+              x: 0
+              y: -1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.16}
+              colourRole: 
+              colourText: rgba(255,255,255,.16)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.1}
+              colourRole: 
+              colourText: rgba(255,255,255,.10)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         fadeStops: []
         gradients: []
     effects:
@@ -13126,8 +13996,8 @@ MonoBehaviour:
             no block text reads through it (no backdrop blur in UI Toolkit) and the
             marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
         - name: --ts-navbar-glass
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 0.7}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-glass-panel
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
@@ -13399,8 +14269,8 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-system-bg
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-blue-800
+          value: {r: 0.101960786, g: 0.12156863, b: 0.3019608, a: 1}
+          role: 
           state: 0
           note: 
         - name: --ts-system-ink
@@ -13414,17 +14284,17 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-system-info
-          value: {r: 0.6862745, g: 0.7529412, b: 1, a: 1}
+          value: {r: 0.56078434, g: 0.7137255, b: 0.9411765, a: 1}
           role: 
           state: 0
           note: 
         - name: --ts-system-warn
-          value: {r: 1, g: 0.7058824, b: 0.36078432, a: 1}
+          value: {r: 0.9411765, g: 0.5372549, b: 0.2901961, a: 1}
           role: 
           state: 0
           note: 
         - name: --ts-system-ok
-          value: {r: 0.56078434, g: 0.8509804, b: 0.6039216, a: 1}
+          value: {r: 0.4862745, g: 0.79607844, b: 0.5568628, a: 1}
           role: 
           state: 0
           note: 
@@ -13624,6 +14494,66 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.085}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.46}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-face
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-edge
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-face
+          value: {r: 1, g: 1, b: 1, a: 0.985}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-face
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-accent
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-accent
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-well-face
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-balloon-tape-face
+          value: {r: 0.9843137, g: 0.9647059, b: 0.9254902, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-balloon-tape-ink
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-period-rule
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 0.25}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-face
+          value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.055}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -14145,6 +15075,330 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colourRole: 
+              colourText: rgba(20,17,13,.26)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
+              colourRole: 
+              colourText: rgba(20,17,13,.35)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.9}
+              colourRole: 
+              colourText: rgba(255,255,255,.9)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
+              colourRole: 
+              colourText: rgba(20,17,13,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.45}
+              colourRole: 
+              colourText: rgba(20,17,13,.45)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.55}
+              colourRole: 
+              colourText: rgba(20,17,13,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 3
+              blur: 6
+              spread: -1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.35}
+              colourRole: 
+              colourText: rgba(20,17,13,.35)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.26}
+              colourRole: 
+              colourText: rgba(20,17,13,.26)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.2}
+              colourRole: 
+              colourText: rgba(20,17,13,.20)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.14}
+              colourRole: 
+              colourText: rgba(20,17,13,.14)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.85}
+              colourRole: 
+              colourText: rgba(255,255,255,.85)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-volume
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.039215688, g: 0.039215688, b: 0.15686275, a: 0.5}
+              colourRole: 
+              colourText: rgba(10,10,40,.5)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(214,226,255,.6)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1.25
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.2}
+              colourRole: 
+              colourText: rgba(214,226,255,.2)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.6)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.16}
+              colourRole: 
+              colourText: rgba(20,17,13,.16)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.1}
+              colourRole: 
+              colourText: rgba(20,17,13,.10)
+            - inset: 1
+              x: 0
+              y: -1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.95}
+              colourRole: 
+              colourText: rgba(255,255,255,.95)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 0.75}
+              colourRole: 
+              colourText: rgba(255,255,255,.75)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         fadeStops: []
         gradients: []
     - key: dark
@@ -14217,8 +15471,8 @@ MonoBehaviour:
             no block text reads through it (no backdrop blur in UI Toolkit) and the
             marks and the title keep 7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests)'
         - name: --ts-navbar-glass
-          value: {r: 0.14901961, g: 0.18039216, b: 0.41960785, a: 0.9}
-          role: 
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-glass-panel
           state: 3
           note: 'AT-211 (U-CL C1, dev 16 Dec): Playful glass, light = clear tint
             b with a firmer title plate, dark = milk glass a a little more opaque'
@@ -14464,17 +15718,17 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-system-info
-          value: {r: 0.14509805, g: 0.27450982, b: 0.78431374, a: 1}
+          value: {r: 0.18431373, g: 0.37254903, b: 0.72156864, a: 1}
           role: 
           state: 0
           note: 
         - name: --ts-system-warn
-          value: {r: 0.6392157, g: 0.32941177, b: 0, a: 1}
+          value: {r: 0.7607843, g: 0.34117648, b: 0.101960786, a: 1}
           role: 
           state: 0
           note: 
         - name: --ts-system-ok
-          value: {r: 0.18039216, g: 0.49019608, b: 0.19607843, a: 1}
+          value: {r: 0.12156863, g: 0.47843137, b: 0.22745098, a: 1}
           role: 
           state: 0
           note: 
@@ -14756,6 +16010,66 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-face
+          value: {r: 0.015686275, g: 0.03137255, b: 0.13333334, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor
+          value: {r: 0.76862746, g: 0.83137256, b: 1, a: 0.5}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-face
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-subrow-key-edge
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.85}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-face
+          value: {r: 0.14117648, g: 0.1882353, b: 0.4627451, a: 0.97}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-face
+          value: {r: 0.20392157, g: 0.25882354, b: 0.57254905, a: 0.98}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-accent
+          value: {r: 0.7490196, g: 0.8352941, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-face
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-well-face
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-balloon-tape-face
+          value: {r: 0.06666667, g: 0.101960786, b: 0.28235295, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-balloon-tape-ink
+          value: {r: 1, g: 0.972549, b: 0.9254902, a: 1}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-period-rule
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.32}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-face
+          value: {r: 0.015686275, g: 0.03137255, b: 0.13333334, a: 0.4}
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -15224,6 +16538,330 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.70)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.55}
+              colourRole: 
+              colourText: rgba(0,0,0,.55)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.55}
+              colourRole: 
+              colourText: rgba(214,226,255,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.22}
+              colourRole: 
+              colourText: rgba(214,226,255,.22)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.6}
+              colourRole: 
+              colourText: rgba(0,0,0,.60)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-floor-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.26}
+              colourRole: 
+              colourText: rgba(214,226,255,.26)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.6}
+              colourRole: 
+              colourText: rgba(214,226,255,.6)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.32}
+              colourRole: 
+              colourText: rgba(214,226,255,.32)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-1-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 22
+              spread: -8
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.65}
+              colourRole: 
+              colourText: rgba(214,226,255,.65)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 1
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.35}
+              colourRole: 
+              colourText: rgba(214,226,255,.35)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-2-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 4
+              blur: 8
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.75}
+              colourRole: 
+              colourText: rgba(0,0,0,.75)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 6
+              blur: 9
+              spread: -2
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.70)
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.55}
+              colourRole: 
+              colourText: rgba(0,0,0,.55)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.55}
+              colourRole: 
+              colourText: rgba(214,226,255,.55)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-stack-well-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1.5
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.22}
+              colourRole: 
+              colourText: rgba(214,226,255,.22)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-volume
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.3}
+              colourRole: 
+              colourText: rgba(20,17,13,.30)
+            - inset: 1
+              x: 0
+              y: 2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 1, g: 1, b: 1, a: 1}
+              colourRole: 
+              colourText: rgba(255,255,255,1)
+            - inset: 1
+              x: 0
+              y: -2
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 0.18}
+              colourRole: 
+              colourText: rgba(16,23,58,.18)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-notice-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 12
+              blur: 24
+              spread: -10
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.7}
+              colourRole: 
+              colourText: rgba(0,0,0,.7)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-volume
+          value:
+            layers:
+            - inset: 1
+              x: 0
+              y: 1.5
+              blur: 2
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.5}
+              colourRole: 
+              colourText: rgba(0,0,0,.50)
+            - inset: 1
+              x: 0
+              y: 0
+              blur: 0
+              spread: 0.75
+              lengths: 4
+              spreadRole: 
+              colour: {r: 0, g: 0, b: 0, a: 0.35}
+              colourRole: 
+              colourText: rgba(0,0,0,.35)
+            - inset: 1
+              x: 0
+              y: -1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.28}
+              colourRole: 
+              colourText: rgba(214,226,255,.28)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
+        - name: --ts-track-drop
+          value:
+            layers:
+            - inset: 0
+              x: 0
+              y: 1
+              blur: 0
+              spread: 0
+              lengths: 3
+              spreadRole: 
+              colour: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.14}
+              colourRole: 
+              colourText: rgba(214,226,255,.14)
+          role: 
+          state: 0
+          note: 'AT-255 (U-CL V12): the V12d final mock'
         fadeStops: []
         gradients: []
     effects:

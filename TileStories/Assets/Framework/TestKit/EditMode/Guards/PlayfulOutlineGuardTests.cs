@@ -36,6 +36,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = "the demo hand's arc",
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoHand.cs"] = "the demo hand",
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsShowFrame.cs"] = "camera corners",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = "glints (Playful's two shine strokes, AT-236)",
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = "glow",
             ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceWave.cs"] = "voice wave",
             ["Assets/Framework/Services/Runtime/Ui/Components/TsRing.cs"] = "focus ring",

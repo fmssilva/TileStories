@@ -10,7 +10,7 @@ namespace TileStories.Services
     public static class TsSurface
     {
         public const string Block = "ts-surface";
-        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage", "plate", "card" };
+        public static readonly string[] Kinds = { "glass", "solid", "ink", "raised", "stage", "plate", "card", "nested" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public const string HandClass = Block + "--hand", OpenTopClass = Block + "--open-top";
         public const string OverContentClass = "ts-over-content";

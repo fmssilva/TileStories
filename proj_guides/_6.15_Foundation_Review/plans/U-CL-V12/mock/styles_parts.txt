@@ -1,0 +1,198 @@
+== phone 0 pl phone lpl c3 tk
+ svg. @20.0,14.0 120.0x190.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @58.0,56.0 36.0x36.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @16.0,8.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="1" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @380.0,24.0 10.0x150.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(242, 181, 68, 0), rgba(242, 181, 68, 0.75)) r=6px 0px 0px 6px op=1
+ div.abs.disc @338.0,82.0 36.0x36.0 bg=rgb(242, 181, 68) sh=rgba(242, 181, 68, 0.55) 0px 0px 12px 3px r=50% op=1
+  svg. @346.0,90.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [part] div.v.nested.abs.chip @187.6,84.0 142.4x32.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="The Domed church" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+ div.numb @350.0,30.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="2" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+  div.v.disc @150.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @160.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @204.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @214.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @258.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @268.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @140.0,140.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="3" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.nested.abs @14.0,226.0 362.0x104.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1
+  [part] div. @28.0,238.0 334.0x39.1 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal library held about 70,000 volu" 14.5px 400 Atk col=rgb(20, 17, 13) ls=normal lh=19.575px
+   [part] span. @28.0,293.0 148.1x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Read the whole story" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc @332.0,286.0 34.0x34.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @340.5,294.5 17.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,220.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="4" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @24.0,352.0 140.0x140.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") sh=rgba(0, 0, 0, 0.5) 0px 6px 14px -6px r=16px op=1
+ svg. @14.0,340.0 170.0x170.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @146.0,442.0 40.0x40.0 bg=rgba(255, 255, 255, 0.18) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+ div.numb @8.0,346.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="5" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @216.0,360.0 140.0x110.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=6px op=0
+ svg. @204.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @204.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @206.0,340.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="6" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.glass.abs.flex @10.0,520.0 370.0x88.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px 22px 18px 18px op=1
+  div.v.disc.ctaA @22.0,536.0 56.0x56.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   [mini eyebrow] div.eyebrow.caps @90.0,537.3 170.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Showing you" 12px 700 Atk col=rgb(122, 90, 30) ls=0.96px lh=normal
+   [part] div. @90.0,553.3 170.0x37.5 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The tall tower on the right was its Torr" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=18.75px
+  div.v.disc @272.0,544.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @283.0,555.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @324.0,542.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @336.0,554.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @6.0,512.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="7" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+== phone 1 pd phone lpd c3 tk
+ svg. @20.0,14.0 120.0x190.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @58.0,56.0 36.0x36.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @16.0,8.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="1" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @380.0,24.0 10.0x150.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(242, 181, 68, 0), rgba(242, 181, 68, 0.75)) r=6px 0px 0px 6px op=1
+ div.abs.disc @338.0,82.0 36.0x36.0 bg=rgb(242, 181, 68) sh=rgba(242, 181, 68, 0.55) 0px 0px 12px 3px r=50% op=1
+  svg. @346.0,90.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [part] div.v.nested.abs.chip @187.6,84.0 142.4x32.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=18px op=1 txt="The Domed church" 13px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+ div.numb @350.0,30.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="2" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+  div.v.disc @150.0,150.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @160.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @204.0,150.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @214.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @258.0,150.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @268.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @140.0,140.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="3" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.nested.abs @14.0,226.0 362.0x104.0 bg=rgba(12, 11, 10, 0.94) sh=rgba(255, 255, 255, 0.7) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.2) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 10px 20px -10px r=18px op=1
+  [part] div. @28.0,238.0 334.0x39.1 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal library held about 70,000 volu" 14.5px 400 Atk col=rgb(246, 241, 232) ls=normal lh=19.575px
+   [part] span. @28.0,293.0 148.1x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Read the whole story" 15px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   div.v.disc @332.0,286.0 34.0x34.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @340.5,294.5 17.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,220.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="4" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @24.0,352.0 140.0x140.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") sh=rgba(0, 0, 0, 0.5) 0px 6px 14px -6px r=16px op=1
+ svg. @14.0,340.0 170.0x170.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @146.0,442.0 40.0x40.0 bg=rgba(255, 255, 255, 0.18) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+ div.numb @8.0,346.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="5" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @216.0,360.0 140.0x110.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=6px op=0
+ svg. @204.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @204.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @206.0,340.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="6" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.glass.abs.flex @10.0,520.0 370.0x88.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=22px 22px 18px 18px op=1
+  div.v.disc.ctaA @22.0,536.0 56.0x56.0 bg=rgba(30, 31, 35, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   [mini eyebrow] div.eyebrow.caps @90.0,537.3 170.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Showing you" 12px 700 Atk col=rgb(242, 181, 68) ls=0.96px lh=normal
+   [part] div. @90.0,553.3 170.0x37.5 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The tall tower on the right was its Torr" 15px 700 Atk col=rgb(246, 241, 232) ls=normal lh=18.75px
+  div.v.disc @272.0,544.0 40.0x40.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @283.0,555.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @324.0,542.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @336.0,554.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @6.0,512.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="7" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+== phone 2 yl phone lyl c3 play tk
+ svg. @20.0,14.0 120.0x190.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @58.0,56.0 36.0x36.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @16.0,8.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="1" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @380.0,24.0 10.0x150.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(242, 181, 68, 0), rgba(242, 181, 68, 0.75)) r=6px 0px 0px 6px op=1
+ div.abs.disc @338.0,82.0 36.0x36.0 bg=rgb(242, 181, 68) sh=rgba(242, 181, 68, 0.55) 0px 0px 12px 3px r=50% op=1
+  svg. @346.0,90.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [part] div.v.nested.abs.chip @187.6,84.0 142.4x32.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1 txt="The Domed church" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @179.6,76.0 158.0x48.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @350.0,30.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="2" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+  div.v.disc @150.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @160.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @142.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @157.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @204.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @214.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @196.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @211.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @258.0,150.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @268.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @250.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @265.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @140.0,140.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="3" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.nested.abs @14.0,226.0 362.0x104.0 bg=rgba(255, 254, 251, 0.96) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.3) 0px 6px 12px -8px r=18px op=1
+  [part] div. @28.0,238.0 334.0x39.1 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal library held about 70,000 volu" 14.5px 400 Atk col=rgb(20, 17, 13) ls=normal lh=19.575px
+   [part] span. @28.0,293.0 148.1x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Read the whole story" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc @332.0,286.0 34.0x34.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @340.5,294.5 17.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @324.0,278.0 50.0x50.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,218.0 378.0x120.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,220.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="4" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @24.0,352.0 140.0x140.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") sh=rgba(0, 0, 0, 0.5) 0px 6px 14px -6px r=16px op=1
+ svg. @14.0,340.0 170.0x170.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @146.0,442.0 40.0x40.0 bg=rgba(255, 255, 255, 0.18) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @138.0,434.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,346.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="5" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @216.0,360.0 140.0x110.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=6px op=0
+ svg. @204.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @204.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @206.0,340.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="6" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.glass.abs.flex @10.0,520.0 370.0x88.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=22px 22px 18px 18px op=1
+  div.v.disc.ctaA @22.0,536.0 56.0x56.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @14.0,528.0 72.0x72.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @68.0,522.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [mini eyebrow] div.eyebrow.caps @90.0,537.3 170.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Showing you" 12px 700 Atk col=rgb(122, 90, 30) ls=0.96px lh=normal
+   [part] div. @90.0,553.3 170.0x37.5 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The tall tower on the right was its Torr" 15px 700 Atk col=rgb(20, 17, 13) ls=normal lh=18.75px
+  div.v.disc @272.0,544.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @283.0,555.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @264.0,536.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @324.0,542.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @336.0,554.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @316.0,534.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @331.5,548.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,512.0 386.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,524.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @6.0,512.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="7" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+== phone 3 yd phone lyd c3 navy play tk
+ svg. @20.0,14.0 120.0x190.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @58.0,56.0 36.0x36.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @16.0,8.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="1" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @380.0,24.0 10.0x150.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(242, 181, 68, 0), rgba(242, 181, 68, 0.75)) r=6px 0px 0px 6px op=1
+ div.abs.disc @338.0,82.0 36.0x36.0 bg=rgb(242, 181, 68) sh=rgba(242, 181, 68, 0.55) 0px 0px 12px 3px r=50% op=1
+  svg. @346.0,90.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [part] div.v.nested.abs.chip @187.6,84.0 142.4x32.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=18px op=1 txt="The Domed church" 13px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @179.6,76.0 158.0x48.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @350.0,30.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="2" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+  div.v.disc @150.0,150.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @160.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @142.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @157.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @204.0,150.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @214.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @196.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @211.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @258.0,150.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @268.0,160.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @250.0,142.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @265.5,156.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @140.0,140.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="3" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.nested.abs @14.0,226.0 362.0x104.0 bg=rgba(10, 16, 50, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=18px op=1
+  [part] div. @28.0,238.0 334.0x39.1 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal library held about 70,000 volu" 14.5px 400 Atk col=rgb(255, 248, 236) ls=normal lh=19.575px
+   [part] span. @28.0,293.0 148.1x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Read the whole story" 15px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   div.v.disc @332.0,286.0 34.0x34.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @340.5,294.5 17.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @324.0,278.0 50.0x50.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,218.0 378.0x120.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,220.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="4" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @24.0,352.0 140.0x140.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") sh=rgba(0, 0, 0, 0.5) 0px 6px 14px -6px r=16px op=1
+ svg. @14.0,340.0 170.0x170.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @146.0,442.0 40.0x40.0 bg=rgba(255, 255, 255, 0.18) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @138.0,434.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @8.0,346.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="5" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.abs @216.0,360.0 140.0x110.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=6px op=0
+ svg. @204.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,348.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @344.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @204.0,458.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @206.0,340.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="6" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px
+ div.v.glass.abs.flex @10.0,520.0 370.0x88.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=22px 22px 18px 18px op=1
+  div.v.disc.ctaA @22.0,536.0 56.0x56.0 bg=rgba(17, 26, 72, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @14.0,528.0 72.0x72.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @68.0,522.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [mini eyebrow] div.eyebrow.caps @90.0,537.3 170.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Showing you" 12px 700 Atk col=rgb(242, 181, 68) ls=0.96px lh=normal
+   [part] div. @90.0,553.3 170.0x37.5 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The tall tower on the right was its Torr" 15px 700 Atk col=rgb(255, 248, 236) ls=normal lh=18.75px
+  div.v.disc @272.0,544.0 40.0x40.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @283.0,555.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @264.0,536.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @324.0,542.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @336.0,554.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @316.0,534.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @331.5,548.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,512.0 386.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,524.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.numb @6.0,512.0 20.0x20.0 bg=rgb(20, 17, 13) r=50% op=1 txt="7" 11px 700 system-ui col=rgb(255, 255, 255) ls=normal lh=20px

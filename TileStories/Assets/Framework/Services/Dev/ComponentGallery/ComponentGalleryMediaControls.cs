@@ -69,7 +69,7 @@ namespace TileStories.DevTools
         {
             var head = El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
                 new TsField("button") { name = "md22-field", Lead = "All" + Dot + "12", Size = "compact", Open = true });
-            var sub = new SubRowView { Alone = true, Shown = true, Head = true, name = "md22-subrow" };
+            var sub = new SubRowView { Shown = true, Head = true, name = "md22-subrow" };
             foreach (var (words, icon) in new[] { ("All", "grid"), ("3D", "model3d"), ("360\u00b0", "compass"), ("Animations", "animate"), ("Then & now", "compare"), ("Photos", "image") })
                 sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;
@@ -89,7 +89,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Well(string look)
         {
-            var sub = new SubRowView { Alone = true, Shown = true, WellLook = look, name = "well-" + look };
+            var sub = new SubRowView { Shown = true, WellLook = look, name = "well-" + look };
             sub.AddKind("All", "grid");
             sub.AddKind("360\u00b0", "compass");
             foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
@@ -99,7 +99,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Keys(string look)
         {
-            var sub = new SubRowView { Alone = true, Shown = true, PeriodLook = look, name = "period-" + look };
+            var sub = new SubRowView { Shown = true, PeriodLook = look, name = "period-" + look };
             foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) sub.AddPeriodKey(era);
             foreach (string year in new[] { "1128", "1755", "Today" }) sub.AddPeriodDot(year);
             sub.ChosenKey = 1;

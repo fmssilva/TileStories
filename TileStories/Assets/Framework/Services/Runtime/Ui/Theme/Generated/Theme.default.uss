@@ -85,8 +85,6 @@
     --ts-button-glass-edge: var(--ts-app-glass-edge);
     /* U-CL K9a (AT-186): the chevron's face (TsChevron, MD-483); was PageTokens.uss' own */
     --ts-chevron-face: var(--ts-glass-bar);
-    /* U-CL K9a (AT-186): the light bold chevron's face; was PageTokens.uss' own */
-    --ts-chevron-light-face: var(--ts-glass-over);
     /* U-CL K9a (AT-186): the avatar button's icon ink (KIT-13); was Buttons.uss' own */
     --ts-avatar-icon-ink: var(--ts-pal-glass-stone-950);
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-line) */
@@ -111,6 +109,12 @@
     --ts-media-part-fade: var(--ts-hair);
     --ts-link-line: rgba(242, 181, 68, 0.6);
     --ts-chip-disc-face: rgba(127, 127, 127, 0.14);
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-info: rgb(127, 166, 238);
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-warn: rgb(240, 137, 74);
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-ok: rgb(95, 203, 126);
     --ts-line-width: 1px;
     /* Type */
     --ts-size-body: 16px;
@@ -542,12 +546,12 @@
     --ts-topbar-gradient-ramp: 32px;
     /* U-CL C2 phase 2 (AT-214): the top bar's foot line (look B: Premium dark horizon line, Playful dark hand line) */
     --ts-topbar-line-width: 2px;
-    /* U-CL C6 (AT-208): row 1's floor inset from the plate's sides; 0 until C6's pick */
-    --ts-commands-item-inset: 0px;
+    /* AT-255 (U-CL V12): the V12d well (well.big: 12 pt in, r 31) */
+    --ts-commands-item-inset: 12px;
     /* U-CL C6 (AT-208): row 2's floor inset from the plate's sides and foot; 0 until C6's pick */
     --ts-commands-all-inset: 0px;
-    /* U-CL C6 (AT-208): row 1's floor corner radius; 0 until C6's pick */
-    --ts-commands-item-radius: 0px;
+    /* AT-255 (U-CL V12): the V12d well (well.big: 12 pt in, r 31) */
+    --ts-commands-item-radius: 31px;
     /* U-CL C6 (AT-208): row 2's floor corner radius; 0 until C6's pick */
     --ts-commands-all-radius: 0px;
     /* U-CL C6 (AT-208, MD-476): the rule's lit line, its width; 0 until C6's pick */
@@ -567,11 +571,29 @@
     /* U-CL C7 (AT-209, M19): the period's date key, its height (the lit pill) */
     --ts-period-key-height: 36px;
     /* U-CL C7 (AT-209, M19): the period header's rule after its words, its width; 0 until C7's pick */
-    --ts-period-rule-width: 0px;
+    --ts-period-rule-width: 1px;
     --ts-size-lead: 15.5px;
     --ts-size-button: 16px;
     --ts-size-field: 16px;
     --ts-live-comet-reach: 10px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-width: 2px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-inset: 14%;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-glow: 10px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-spread: 2px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-pool: 26px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-control-inset: 3px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-seg-height: 44px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-track-floor-height: 10px;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-choice-disc: 40px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -643,8 +665,6 @@
     --ts-chevron-breath: 1.6;
     /* U-CL K9a (AT-186): the bold chevron's line; was PageTokens.uss' own */
     --ts-chevron-stroke-bold: 2.6;
-    /* U-CL K9a (AT-186): the light bold chevron's face alpha; was PageTokens.uss' own */
-    --ts-chevron-light-alpha: 0.75;
     /* U-CL K9a (AT-186): the glide to a lane, ms (TsTimeline); was TimelineTokens.uss' own */
     --ts-timeline-glide-ms: 360;
     /* U-CL K9a (AT-186): the now line's dash; was TimelineTokens.uss' own */
@@ -906,6 +926,8 @@
     --ts-media-model-aspect: 1.3333;
     --ts-live-ground: 0;
     --ts-live-glow-blur: 24;
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-notice-light-pool-alpha: 0.55;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1404,7 +1426,7 @@
        tall panels; the panel glass until C6's pick */
     --ts-glass-narrow: var(--ts-glass-panel);
     /* U-CL C6 (AT-208, MD-475/476): the Command rows' row 1 face (this item's commands); clear until C6's pick */
-    --ts-commands-item-face: var(--ts-clear);
+    --ts-commands-item-face: var(--ts-well-face);
     /* U-CL C6 (AT-208, MD-475/476): the Command rows' row 2 face (every item's commands); clear until C6's pick */
     --ts-commands-all-face: var(--ts-clear);
     /* U-CL C6 (AT-208, MD-475): the rule between the two command rows, its ink */
@@ -1433,6 +1455,10 @@
     --ts-guide-star: rgb(178, 124, 22);
     --ts-dot-ok: rgb(46, 158, 79);
     --ts-dot-ring: rgb(255, 255, 255);
+    /* U-CL K9a (AT-186): the light bold chevron's face; was PageTokens.uss' own */
+    --ts-chevron-light-face: rgb(255, 255, 255);
+    /* AT-255 (U-CL V12): the V12d final mock */
+    --ts-chevron-light-edge: rgba(20, 17, 13, 0.3);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* DC-151: the Live comet head, Premium 2 (Playful 3) */
@@ -1443,6 +1469,8 @@
     --ts-rim-sweep-arc: 62;
     --ts-app-glass-blur: 28;
     --ts-live-seen: 1.52;
+    /* U-CL K9a (AT-186): the light bold chevron's face alpha; was PageTokens.uss' own */
+    --ts-chevron-light-alpha: 0.3;
 }
 
 .ts-app.ts-theme-default.ts-mode-dark {
@@ -1467,7 +1495,6 @@
     --ts-button-glass: var(--ts-glass-bar);
     --ts-button-glass-edge: var(--ts-app-glass-edge);
     --ts-chevron-face: var(--ts-glass-bar);
-    --ts-chevron-light-face: var(--ts-glass-over);
     --ts-avatar-icon-ink: var(--ts-pal-glass-stone-950);
     --ts-media-plan-line: var(--ts-accent);
     --ts-media-plan-cone: var(--ts-accent);
@@ -1481,6 +1508,9 @@
     --ts-media-part-fade: var(--ts-hair);
     --ts-link-line: rgba(242, 181, 68, 0.6);
     --ts-chip-disc-face: rgba(127, 127, 127, 0.14);
+    --ts-notice-light-info: rgb(127, 166, 238);
+    --ts-notice-light-warn: rgb(240, 137, 74);
+    --ts-notice-light-ok: rgb(95, 203, 126);
     --ts-line-width: 1px;
     --ts-size-body: 16px;
     --ts-size-body-open: 17px;
@@ -1741,9 +1771,9 @@
     --ts-media-plan-dot-size: 8px;
     --ts-topbar-gradient-ramp: 32px;
     --ts-topbar-line-width: 2px;
-    --ts-commands-item-inset: 0px;
+    --ts-commands-item-inset: 12px;
     --ts-commands-all-inset: 0px;
-    --ts-commands-item-radius: 0px;
+    --ts-commands-item-radius: 31px;
     --ts-commands-all-radius: 0px;
     --ts-commands-rule-lit-width: 0px;
     --ts-commands-gap: 0px;
@@ -1753,11 +1783,20 @@
     --ts-period-key-pad: 12px;
     --ts-period-key-shift: -12px;
     --ts-period-key-height: 36px;
-    --ts-period-rule-width: 0px;
+    --ts-period-rule-width: 1px;
     --ts-size-lead: 15.5px;
     --ts-size-button: 16px;
     --ts-size-field: 16px;
     --ts-live-comet-reach: 10px;
+    --ts-notice-light-width: 2px;
+    --ts-notice-light-inset: 14%;
+    --ts-notice-light-glow: 10px;
+    --ts-notice-light-spread: 2px;
+    --ts-notice-light-pool: 26px;
+    --ts-control-inset: 3px;
+    --ts-seg-height: 44px;
+    --ts-track-floor-height: 10px;
+    --ts-choice-disc: 40px;
     --ts-arch-rise: 0.32;
     --ts-scrim-start: 40;
     --ts-scrim-alpha: 0.78;
@@ -1801,7 +1840,6 @@
     --ts-chevron-secondary-alpha: 0.4;
     --ts-chevron-breath: 1.6;
     --ts-chevron-stroke-bold: 2.6;
-    --ts-chevron-light-alpha: 0.75;
     --ts-timeline-glide-ms: 360;
     --ts-timeline-dash-step: 6;
     --ts-timeline-dash-gap-step: 3;
@@ -1931,6 +1969,7 @@
     --ts-media-model-aspect: 1.3333;
     --ts-live-ground: 0;
     --ts-live-glow-blur: 24;
+    --ts-notice-light-pool-alpha: 0.55;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
@@ -2263,7 +2302,7 @@
     --ts-glass-plate: var(--ts-glass-panel);
     --ts-subrow-line: var(--ts-accent);
     --ts-glass-narrow: var(--ts-glass-panel);
-    --ts-commands-item-face: var(--ts-clear);
+    --ts-commands-item-face: var(--ts-well-face);
     --ts-commands-all-face: var(--ts-clear);
     --ts-commands-rule: var(--ts-hair);
     --ts-commands-rule-lit: var(--ts-clear);
@@ -2282,6 +2321,8 @@
     --ts-guide-star: rgb(242, 181, 68);
     --ts-dot-ok: rgb(46, 158, 79);
     --ts-dot-ring: rgb(255, 255, 255);
+    --ts-chevron-light-face: rgb(255, 255, 255);
+    --ts-chevron-light-edge: rgba(255, 255, 255, 0.38);
     --ts-rim-band: 1px;
     --ts-live-comet-width: 3px;
     --ts-hand-cta: 3.4px;
@@ -2290,6 +2331,7 @@
     --ts-state-strong-lightness: 0.44;
     --ts-state-strong-saturation: 0.72;
     --ts-live-seen: 1.86;
+    --ts-chevron-light-alpha: 0.07;
 }
 
 .ts-app.ts-theme-default {
@@ -2367,7 +2409,7 @@
     --ts-glass-tint: rgb(251, 250, 247);
     --ts-app-glass: rgba(251, 250, 247, 0.845);
     --ts-chrome-glass: var(--ts-glass-over);
-    --ts-navbar-glass: var(--ts-glass-over);
+    --ts-navbar-glass: var(--ts-glass-panel);
     --ts-tag: var(--ts-glass-over);
     --ts-wall-label: var(--ts-glass-over);
     --ts-positive: rgb(31, 96, 56);
@@ -2394,6 +2436,20 @@
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(20, 17, 13, 0.3);
     --ts-glint-stroke: rgba(0, 0, 0, 0);
+    --ts-well-face: rgba(20, 17, 13, 0.085);
+    --ts-track-floor: rgba(20, 17, 13, 0.46);
+    --ts-subrow-key-face: rgba(251, 250, 247, 0.92);
+    --ts-subrow-key-edge: rgba(20, 17, 13, 0.4);
+    --ts-stack-1-face: rgba(255, 255, 255, 0.985);
+    --ts-stack-2-face: rgb(255, 255, 255);
+    --ts-stack-2-accent: var(--ts-accent);
+    --ts-stack-well-face: var(--ts-well-face);
+    --ts-system-info: rgb(143, 182, 240);
+    --ts-system-warn: rgb(240, 137, 74);
+    --ts-system-ok: rgb(124, 203, 142);
+    --ts-system-bg: rgb(31, 29, 26);
+    --ts-period-rule: rgba(20, 17, 13, 0.2);
+    --ts-track-face: rgba(20, 17, 13, 0.055);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2429,7 +2485,7 @@
     --ts-chosen-face: rgb(72, 72, 78);
     --ts-app-glass: rgba(26, 27, 30, 0.975);
     --ts-chrome-glass: var(--ts-glass-over);
-    --ts-navbar-glass: var(--ts-glass-over);
+    --ts-navbar-glass: var(--ts-glass-panel);
     --ts-tag: var(--ts-glass-over);
     --ts-wall-label: var(--ts-glass-over);
     --ts-glass-over-ink: var(--ts-pal-glass-stone-25);
@@ -2459,13 +2515,26 @@
     --ts-live-light-2: rgb(214, 150, 60);
     --ts-live-light-3: rgba(140, 90, 30, 0.9);
     --ts-app-glass-edge: rgba(0, 0, 0, 0);
-    --ts-button-glass: rgba(26, 27, 30, 0.96);
+    --ts-button-glass: rgba(30, 31, 35, 0.92);
     --ts-glass-nested: rgba(12, 11, 10, 0.965);
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(0, 0, 0, 0);
     --ts-glint-stroke: rgba(0, 0, 0, 0);
     --ts-live-frost: rgba(12, 11, 10, 0.875);
     --ts-live-glow: rgba(242, 181, 68, 0.3);
+    --ts-system-info: rgb(47, 95, 184);
+    --ts-system-warn: rgb(194, 87, 26);
+    --ts-system-ok: rgb(31, 122, 58);
+    --ts-well-face: rgba(0, 0, 0, 0.4);
+    --ts-track-floor: rgba(255, 255, 255, 0.42);
+    --ts-subrow-key-face: rgba(30, 31, 35, 0.92);
+    --ts-subrow-key-edge: rgba(255, 255, 255, 0.24);
+    --ts-stack-1-face: rgba(58, 59, 64, 0.97);
+    --ts-stack-2-face: rgba(72, 73, 79, 0.98);
+    --ts-stack-2-accent: var(--ts-accent);
+    --ts-stack-well-face: rgba(0, 0, 0, 0.55);
+    --ts-period-rule: rgba(255, 255, 255, 0.18);
+    --ts-track-face: rgba(0, 0, 0, 0.3);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2542,7 +2611,7 @@
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-glass: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-band: var(--ts-pal-balloons-stone-50-e);
-    --ts-navbar-glass: rgba(255, 248, 236, 0.7);
+    --ts-navbar-glass: var(--ts-glass-panel);
     --ts-glass-ground: var(--ts-pal-balloons-stone-50-e);
     --ts-tag: var(--ts-pal-balloons-grey-50);
     --ts-locate-chip: var(--ts-pal-balloons-grey-50);
@@ -2594,12 +2663,12 @@
     --ts-mat-brass: rgb(241, 220, 156);
     --ts-mat-brass-2: rgb(138, 100, 32);
     --ts-ontap-disc-rim: rgba(0, 0, 0, 0);
-    --ts-system-bg: var(--ts-pal-balloons-blue-800);
+    --ts-system-bg: rgb(26, 31, 77);
     --ts-system-ink: var(--ts-pal-balloons-stone-50-e);
     --ts-system-ink-2: var(--ts-pal-balloons-slate-100);
-    --ts-system-info: rgb(175, 192, 255);
-    --ts-system-warn: rgb(255, 180, 92);
-    --ts-system-ok: rgb(143, 217, 154);
+    --ts-system-info: rgb(143, 182, 240);
+    --ts-system-warn: rgb(240, 137, 74);
+    --ts-system-ok: rgb(124, 203, 142);
     --ts-positive: rgb(30, 125, 69);
     --ts-on-positive: var(--ts-pal-balloons-grey-50);
     --ts-warning: rgb(168, 79, 0);
@@ -2635,6 +2704,18 @@
     --ts-glint-stroke: rgba(255, 255, 255, 0.9);
     --ts-guide-star: rgb(242, 181, 68);
     --ts-glass-bar: rgba(251, 250, 247, 0.88);
+    --ts-well-face: rgba(20, 17, 13, 0.085);
+    --ts-track-floor: rgba(20, 17, 13, 0.46);
+    --ts-subrow-key-face: rgba(251, 250, 247, 0.92);
+    --ts-subrow-key-edge: rgba(20, 17, 13, 0.4);
+    --ts-stack-1-face: rgba(255, 255, 255, 0.985);
+    --ts-stack-2-face: rgb(255, 255, 255);
+    --ts-stack-2-accent: var(--ts-accent);
+    --ts-stack-well-face: var(--ts-well-face);
+    --ts-balloon-tape-face: rgb(251, 246, 236);
+    --ts-balloon-tape-ink: rgb(20, 17, 13);
+    --ts-period-rule: rgba(27, 20, 70, 0.25);
+    --ts-track-face: rgba(20, 17, 13, 0.055);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -2685,7 +2766,7 @@
     --ts-app-glass: rgba(17, 26, 72, 0.975);
     --ts-chrome-glass: var(--ts-pal-balloons-blue-700-c);
     --ts-chrome-band: var(--ts-pal-balloons-blue-700-c);
-    --ts-navbar-glass: rgba(38, 46, 107, 0.9);
+    --ts-navbar-glass: var(--ts-glass-panel);
     --ts-glass-ground: var(--ts-pal-balloons-blue-700-c);
     --ts-shine: rgba(255, 255, 255, 0.55);
     --ts-app-glass-edge: var(--ts-pal-balloons-slate-900);
@@ -2733,9 +2814,9 @@
     --ts-system-bg: var(--ts-pal-balloons-stone-50-e);
     --ts-system-ink: var(--ts-pal-balloons-blue-800);
     --ts-system-ink-2: var(--ts-pal-balloons-blue-700-b);
-    --ts-system-info: rgb(37, 70, 200);
-    --ts-system-warn: rgb(163, 84, 0);
-    --ts-system-ok: rgb(46, 125, 50);
+    --ts-system-info: rgb(47, 95, 184);
+    --ts-system-warn: rgb(194, 87, 26);
+    --ts-system-ok: rgb(31, 122, 58);
     --ts-positive: rgb(111, 219, 152);
     --ts-on-positive: rgb(15, 36, 24);
     --ts-warning: rgb(245, 180, 81);
@@ -2787,6 +2868,18 @@
     --ts-live-cloud-5: rgba(255, 214, 140, 0.8);
     --ts-live-glow: rgba(240, 178, 72, 0.3);
     --ts-talk-guide: rgba(34, 46, 104, 0.96);
+    --ts-well-face: rgba(4, 8, 34, 0.55);
+    --ts-track-floor: rgba(196, 212, 255, 0.5);
+    --ts-subrow-key-face: rgba(17, 26, 72, 0.92);
+    --ts-subrow-key-edge: rgba(214, 226, 255, 0.85);
+    --ts-stack-1-face: rgba(36, 48, 118, 0.97);
+    --ts-stack-2-face: rgba(52, 66, 146, 0.98);
+    --ts-stack-2-accent: rgb(191, 213, 255);
+    --ts-stack-well-face: var(--ts-well-face);
+    --ts-balloon-tape-face: rgb(17, 26, 72);
+    --ts-balloon-tape-ink: rgb(255, 248, 236);
+    --ts-period-rule: rgba(214, 226, 255, 0.32);
+    --ts-track-face: rgba(4, 8, 34, 0.4);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 2px;
     --ts-hand-nested: 1.3px;
@@ -2905,7 +2998,7 @@
 .ts-app.ts-theme-default.ts-accent-marigold.ts-mode-dark {
     --ts-accent: rgb(147, 181, 238);
     --ts-accent-text: rgb(169, 197, 244);
-    --ts-on-accent: var(--ts-pal-balloons-blue-800);
+    --ts-on-accent: rgb(16, 23, 58);
 }
 
 .ts-app.ts-theme-default.ts-roundness-sharp {

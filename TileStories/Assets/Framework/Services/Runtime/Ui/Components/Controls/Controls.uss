@@ -138,14 +138,50 @@
 .ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-seg--compact .ts-seg__item--on > .ts-icon { display: none; }
 
-/* ----- Relief of the controls (AT-132, AT-133): TsVolume of --ts-track-* on the switch, slider and segmented tracks, --ts-knob-* on the
-   knobs, --ts-chosen-* on Playful's chosen segment; none of these is in the theme by default, so nothing is drawn until a look sets one ----- */
-.ts-style-glass .ts-switch .ts-switch__track-volume, .ts-style-balloons .ts-switch .ts-switch__track-volume,
-.ts-style-glass .ts-slider .ts-slider__track-volume, .ts-style-balloons .ts-slider .ts-slider__track-volume,
-.ts-style-glass .ts-seg > .ts-seg__track-volume, .ts-style-balloons .ts-seg > .ts-seg__track-volume { display: flex; --vol: "track"; }
+/* ----- Relief of the controls (AT-132, AT-133; AT-255 V12d): every look the same wells and glass discs -- the segmented track in the deep
+   well (--ts-well-*, 44 pt pill, the chosen thumb 3 pt in), the switch in the shallow well (--ts-track-*), the slider on the track floor
+   (--ts-track-floor-*, 10 pt), the knobs glass discs (--ts-control-*); Playful keeps its hand line on the segmented track only ----- */
+.ts-style-glass .ts-switch .ts-switch__track-volume, .ts-style-balloons .ts-switch .ts-switch__track-volume { display: flex; --vol: "track"; }
+.ts-style-glass .ts-slider .ts-slider__track-volume, .ts-style-balloons .ts-slider .ts-slider__track-volume { display: flex; --vol: "track-floor"; }
+.ts-style-glass .ts-seg > .ts-seg__track-volume, .ts-style-balloons .ts-seg > .ts-seg__track-volume { display: flex; --vol: "well"; }
+.ts-style-glass .ts-seg--list > .ts-seg__track-volume, .ts-style-balloons .ts-seg--list > .ts-seg__track-volume { display: none; }
 .ts-style-glass .ts-switch__knob > .ts-volume, .ts-style-balloons .ts-switch__knob > .ts-volume,
-.ts-style-glass .ts-slider__knob > .ts-volume, .ts-style-balloons .ts-slider__knob > .ts-volume { display: flex; --vol: "knob"; }
-.ts-style-balloons .ts-seg .ts-seg__item--on > .ts-volume { display: flex; --vol: "chosen"; }
+.ts-style-glass .ts-slider__knob > .ts-volume, .ts-style-balloons .ts-slider__knob > .ts-volume { display: flex; --vol: "control"; }
+.ts-style-glass .ts-seg__item--on > .ts-volume, .ts-style-balloons .ts-seg .ts-seg__item--on > .ts-volume { display: flex; --vol: "nested"; }
+.ts-style-glass .ts-switch > .unity-toggle__input, .ts-style-balloons .ts-switch > .unity-toggle__input { padding: 0 var(--ts-control-inset); border-width: 0; background-color: var(--ts-track-face); }
+.ts-style-glass .ts-switch:checked > .unity-toggle__input, .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-accent); }
+.ts-style-balloons .ts-switch > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch__knob > .ts-frame { display: none; }
+.ts-style-glass .ts-switch__knob, .ts-style-balloons .ts-switch__knob,
+.ts-style-glass.ts-mode-dark .ts-switch__knob, .ts-style-glass .ts-switch:checked .ts-switch__knob, .ts-style-balloons .ts-switch:checked .ts-switch__knob,
+.ts-style-glass.ts-mode-dark .ts-switch:checked .ts-switch__knob { background-color: var(--ts-glass-panel); }
+.ts-style-glass .ts-seg, .ts-style-balloons .ts-seg {
+    min-height: var(--ts-seg-height);
+    padding: var(--ts-control-inset);
+    border-width: 0;
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-well-face);
+}
+.ts-style-glass .ts-seg > .ts-seg__item, .ts-style-balloons .ts-seg > .ts-seg__item {
+    border-width: 0;
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+}
+.ts-style-glass .ts-seg > .ts-seg__item--on { background-color: var(--ts-chosen-face); }
+.ts-style-balloons .ts-seg > .ts-frame { --hand: "pill"; --hand-face: var(--ts-well-face); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-seg .ts-seg__item--on > .ts-frame { --hand: "none"; }
+.ts-style-balloons .ts-seg > .ts-seg__item--on { background-color: var(--ts-accent); }
+/* the list of rows keeps its flat rows; size compact its 40 pt row with the thumb flush */
+.ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand: "box"; }
+.ts-style-glass .ts-seg.ts-seg--compact, .ts-style-balloons .ts-seg.ts-seg--compact { min-height: var(--ts-button-height-s); padding: 0; }
+.ts-style-glass .ts-seg.ts-seg--list, .ts-style-balloons .ts-seg.ts-seg--list { min-height: 0; padding: 0; background-color: var(--ts-clear); }
+.ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item { border-bottom-width: var(--ts-line-width); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item--on, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item--on { background-color: var(--ts-clear); }
+.ts-style-glass .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume, .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-volume { display: none; }
 
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }
@@ -203,6 +239,18 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-slider.ts--key-focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+/* V12d (AT-255): the track floor, 10 pt, its fill the accent 2 pt in; the knob a glass disc, Playful too */
+.ts-style-glass .ts-slider__track .unity-base-slider__tracker, .ts-style-balloons .ts-slider__track .unity-base-slider__tracker {
+    height: var(--ts-track-floor-height);
+    border-width: 0;
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-track-floor);
+}
+.ts-style-balloons .ts-slider__track .unity-base-slider__tracker > .ts-frame, .ts-style-balloons .ts-slider__knob > .ts-frame { display: none; }
+.ts-style-glass .ts-slider__knob, .ts-style-balloons .ts-slider__knob { border-width: 0; background-color: var(--ts-glass-panel); }
 /* the marks (F8): the answer's pin across the track, its words above it; the ends' words under the track */
 .ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
 .ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }

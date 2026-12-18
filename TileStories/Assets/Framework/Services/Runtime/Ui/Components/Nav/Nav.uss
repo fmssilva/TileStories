@@ -96,7 +96,6 @@
 .ts-glass-vol .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
 .ts-style-balloons .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-navbar--fill-solid > .ts-navbar__body > .ts-volume, .ts-style-balloons .ts-navbar--fill-solid > .ts-navbar__body > .ts-volume { display: flex; --vol: "solid"; }
-.ts-over-world .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "world"; }
 .ts-navbar--over-hero > .ts-navbar__body, .ts-navbar__body--off { display: none; }
 .ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
 .ts-navbar__item {
@@ -117,6 +116,7 @@
 /* the bar's icon line (AT-87, U-AT3a4): on the kit icon itself, every glyph of the bar (a card bar's family icon too) at the bar's stroke */
 .ts-navbar__icon.ts-icon, .ts-navbar__icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke); }
 .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon.ts-icon, .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon .ts-icon, .ts-navbar--bold .ts-navbar__disc-icon.ts-icon, .ts-navbar--bold .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke-bold); }
+/* the bar labels bold (V12d, AT-255) */
 .ts-navbar__label { white-space: nowrap; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .ts-navbar--labels-text .ts-navbar__label { margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
@@ -157,7 +157,8 @@
 .ts-style-balloons .ts-navbar__hi-face > .ts-frame {
     display: flex;
     --hand: "circle";
-    --hand-face: var(--ts-mat-balloon);
+    /* V12d (AT-255, morning list 9): the lit item's disc wears the glass disc face (--fDisc), never the balloon colour */
+    --hand-face: var(--ts-button-glass);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);

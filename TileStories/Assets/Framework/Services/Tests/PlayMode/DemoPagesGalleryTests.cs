@@ -227,6 +227,39 @@ namespace TileStories.Tests
             }
         }
 
+        // U-CL C8 p2 (AT-225): the Sub-row pages in the four looks + each row's height and the ⌄'s line, before | after
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_C8Demo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "c8", "p2_" + run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoSubRow, ComponentGalleryHarness.Page.DemoGallery, ComponentGalleryHarness.Page.DemoSettings };
+            string written = "";
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            var log = new System.Text.StringBuilder();
+            foreach (var (page, names) in new[] { (ComponentGalleryHarness.Page.DemoSubRow, new[] { "demo-media-subrow", "demo-when-subrow" }),
+                         (ComponentGalleryHarness.Page.DemoGallery, new[] { "demo-filter-subrow" }), (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-subrow" }) })
+                for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+                {
+                    _harness.Show(page, look);
+                    for (int f = 0; f < 6; f++) yield return null;
+                    foreach (string name in names)
+                    {
+                        var row = root.Q<SubRowView>(name);
+                        var glyph = row?.Chevron.Q<TsIcon>();
+                        var kind = row != null && row.Kinds.Count > 0 ? row.Kinds[0].worldBound : default;
+                        log.AppendLine($"{name} look{look} row={row?.SecondRow.layout.height:0.0} kindsTop={kind.yMin - (row?.SecondRow.worldBound.yMin ?? 0f):0.0} kindsBottom={(row?.SecondRow.worldBound.yMax ?? 0f) - kind.yMax:0.0} kindH={kind.height:0.0} closeStroke={glyph?.Stroke:0.00} closeIcon={glyph?.layout.width:0.0}");
+                    }
+                }
+            System.IO.File.WriteAllText(System.IO.Path.Combine(to, "measures.txt"), log.ToString());
+            Debug.Log("[U-CL C8 p2] " + run + "\n" + log);
+            Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_C8Options()
         {
@@ -403,6 +436,90 @@ namespace TileStories.Tests
             for (int f = 0; f < 3; f++) yield return null;
             Debug.Log("[U-CL C5] options: " + _harness.Study.Done);
             Assert.AreEqual(plan.Sum(p => p.variant.Looks.Length), _harness.Study.Done.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every option printed in its looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_VolDemo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "vol", run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[] { ComponentGalleryHarness.Page.DemoItem, ComponentGalleryHarness.Page.DemoSettings, ComponentGalleryHarness.Page.DemoGuide, ComponentGalleryHarness.Page.DemoWorld };
+            string written = "";
+            yield return _harness.Capture(pages, w => written = w, null, new[] { "phone" });
+            foreach (string f in written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries))
+                System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(pages.Length * ComponentGalleryHarness.Looks.Length, written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries).Length, "every page in the four looks");
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_V8Demo([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "vol", "v8", run);
+            System.IO.Directory.CreateDirectory(to);
+            Assert.IsNotNull(ComponentGalleryV8Page.Wall(), "precondition: the V8 page's wall photo");
+            string written = "";
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.DemoV8 }, w => written = w, null, new[] { "phone" });
+            var files = written.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+            foreach (string f in files) System.IO.File.Copy(System.IO.Path.Combine(from, f), System.IO.Path.Combine(to, f), true);
+            Assert.AreEqual(ComponentGalleryHarness.Looks.Length, files.Length, "the V8 frame in the four looks");
+            var lines = new System.Text.StringBuilder();
+            string[] names = { "v8-panel", "v8-nested", "v8-nested-disc", "v8-chevron", "v8-row", "v8-key-eye", "v8-key-map", "v8-main", "v8-secondary", "v8-back" };
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+                for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+                {
+                    _harness.Show(ComponentGalleryHarness.Page.DemoV8, look);
+                    for (int f = 0; f < 10; f++) yield return null;
+                    var o = root.Q("v8-phone").worldBound;
+                    foreach (string n in names)
+                    {
+                        var e = root.Q(n);
+                        Assert.IsNotNull(e, n);
+                        var b = e is TsIconButton ib ? ib.Q(className: "ts-ibtn__disc").worldBound : e is TsChevron ? e.Q(className: "ts-ibtn__disc")?.worldBound ?? e.worldBound : e.worldBound;
+                        var host = e is TsIconButton || e is TsChevron ? e.Q(className: "ts-ibtn__disc") : e;
+                        var glint = host?.hierarchy.Children().OfType<TsGlint>().FirstOrDefault();
+                        var volume = host?.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+                        lines.AppendLine(look + " " + n + " " + (b.x - o.x) + " " + (b.y - o.y) + " " + b.width + " " + b.height
+                            + " kind " + (volume?.Kind ?? "-") + " layers " + (volume?.LayerCount ?? 0) + " glint " + (glint?.Form().ToString() ?? "-")
+                            + " shape " + (glint == null ? "-" : glint.Shape().Lines.Count + "/" + glint.Shape().Blobs.Count + "/" + glint.Shape().Strokes.Count));
+                    }
+                }
+            }
+            System.IO.File.WriteAllText(System.IO.Path.Combine(to, "bounds.txt"), lines.ToString());
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_VolBounds()
+        {
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "U-CL", "vol");
+            System.IO.Directory.CreateDirectory(to);
+            var lines = new System.Text.StringBuilder();
+            var parts = new[] { (ComponentGalleryHarness.Page.DemoItem, new[] { "demo-item-panel", "demo-item-row", "demo-see-through", "demo-action-onWall" }), (ComponentGalleryHarness.Page.DemoSettings, new[] { "demo-settings-panel", "demo-settings-sub" }) };
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+                foreach (var (page, names) in parts)
+                for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
+                {
+                    _harness.Show(page, look);
+                    for (int f = 0; f < 10; f++) yield return null;
+                    var screen = root.Q<TsScreen>();
+                    Assert.IsNotNull(screen, page + ": the page");
+                    foreach (string n in names)
+                    {
+                        var e = root.Q(n);
+                        Assert.IsNotNull(e, page + " " + n);
+                        var b = e is TsIconButton ib ? ib.Q(className: "ts-ibtn__disc").worldBound : e.worldBound;
+                        var o = root.worldBound;
+                        lines.AppendLine(page + " " + look + " " + n + " " + (b.x - o.x) + " " + (b.y - o.y) + " " + b.width + " " + b.height + " root " + o.width + "x" + o.height);
+                    }
+                }
+            }
+            System.IO.File.WriteAllText(System.IO.Path.Combine(to, "bounds.txt"), lines.ToString());
+            Assert.Greater(lines.Length, 0);
         }
     }
 }

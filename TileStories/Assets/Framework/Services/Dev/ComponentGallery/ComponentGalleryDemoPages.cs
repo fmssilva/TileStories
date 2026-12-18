@@ -192,7 +192,7 @@ namespace TileStories.DevTools
             var picture = new TsMediaFrame(backdrop) { name = "demo-subrow-picture" };
             picture.AddToClassList(Block + "__picture");
             body.Add(picture);
-            var when = new SubRowView { Alone = true, Shown = true, EdgeLook = Opt(study, "subrow", "rule"), name = "demo-when-subrow" };
+            var when = new SubRowView { Shown = true, name = "demo-when-subrow" };
             foreach (string year in new[] { "1128", "1700", "1755", "Today" }) when.AddPeriodDot(year);
             when.ChosenDot = 2;
             when.MomentDot = 2;
@@ -200,7 +200,7 @@ namespace TileStories.DevTools
             foreach (var (hour, on) in new[] { ("9:40", true), ("10:00", false), ("11:00", false) }) when.AddInnerDot(inner, hour, on);
             body.Add(when);
             body.Add(El(Block + "__grow"));
-            var kinds = new SubRowView { Alone = true, Shown = true, EdgeLook = Opt(study, "subrow", "rule"), name = "demo-media-subrow" };
+            var kinds = new SubRowView { Shown = true, name = "demo-media-subrow" };
             foreach (var (words, icon) in new[] { ("Gallery", "image"), ("Then & now", "compare"), ("3D", "model3d"), ("360°", "compass") })
                 kinds.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             kinds.ChosenKind = 0;
@@ -277,7 +277,7 @@ namespace TileStories.DevTools
 
         private static SubRowView SubRow(ComponentGalleryStudy.State study)
         {
-            var sub = new SubRowView { Alone = true, Shown = true, EdgeLook = Opt(study, "subrow", "rule"), name = "demo-subrow" };
+            var sub = new SubRowView { Shown = true, name = "demo-subrow" };
             foreach (var (words, icon) in new[] { ("Gallery", "image"), ("Then & now", "compare"), ("3D", "model3d"), ("360°", "compass") })
                 sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;
@@ -288,7 +288,7 @@ namespace TileStories.DevTools
 
         private static SubRowView Filters()
         {
-            var sub = new SubRowView { Alone = true, Shown = true, Head = true, name = "demo-filter-subrow" };
+            var sub = new SubRowView { Shown = true, Head = true, name = "demo-filter-subrow" };
             foreach (var (words, icon) in new[] { ("All", "grid"), ("3D", "model3d"), ("360°", "compass"), ("Animations", "animate"), ("Then & now", "compare") })
                 sub.AddKind(words, UiIcons.Of(icon) != "" ? icon : "sparkles");
             sub.ChosenKind = 0;

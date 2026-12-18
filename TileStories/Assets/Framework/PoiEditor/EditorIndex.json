@@ -2420,31 +2420,6 @@
          "data": "D.app.components.card"
         },
         {
-         "id": "app.design-system.ui-components.components-sub-row",
-         "name": "Sub-row",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7i)",
-         "data": "D.app.components.subRow",
-         "field": "app.design:components.subRow",
-         "cell": "none",
-         "help": "A row of buttons whose open one shows its sub-buttons in a second row: a short line under the open button and a long line across the row, the open button raised above the rest; About stays selectable. Lines: Both (the default) · Long only.",
-         "note": "Built in the Lab (V7i): components/nav.js, nav.css. Unity: SubRowView.",
-         "options": [
-          {
-           "key": "both",
-           "name": "Both"
-          },
-          {
-           "key": "long",
-           "name": "Long only"
-          }
-         ],
-         "default": "both"
-        },
-        {
          "id": "app.design-system.ui-components.sub-row-well-look",
          "name": "Sub-row › Well",
          "kind": "row",
@@ -20539,9 +20514,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 106,
-  "rows": 977,
+  "rows": 976,
   "rowsAddedFromLog": 96,
-  "decided": 874,
+  "decided": 873,
   "unityOnly": 38,
   "later": 65,
   "itemLists": 17,

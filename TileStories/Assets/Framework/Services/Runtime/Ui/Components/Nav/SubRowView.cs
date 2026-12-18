@@ -6,16 +6,13 @@ using TileStories.LookKit;
 
 namespace TileStories.Services
 {
-    // The Sub-row: a row of buttons whose open one shows its second row under it.
-    // The App tab's Sub-row (1.2.4; OT-44..51, OT-57, OT-64, OT-66, OT-71, OT-76, OT-77): its own row of pills, or Alone (OT-49): only the
-    // second row, for a client that draws its own buttons (On tap) and puts Tab under its open one. Kinds (AddKind) are the compact size:
+    // The Sub-row: the second row a client's open button shows (OT-44/49), its kinds (AddKind) at the compact size (OT-57/64).
+    // The App tab's Sub-row (1.2.4; DC-82/94, OT-71/77, AT-219/225): the raised row on its top line that runs round the corners and fades
+    // (SubRowArc), lifted by its relief (--ts-subrow-volume/-drop) over the sunk well of its sub-sub-row; the light ⌄ on the line closes it.
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
         public const string Block = "ts-subrow";
-        public const string LinesOption = "lines";
-        public static readonly string[] LinesValues = { "both", "long" };
-
         public const string LayoutOption = "layout";
         public static readonly string[] LayoutValues = { "row", "scroll" };
 
@@ -23,9 +20,6 @@ namespace TileStories.Services
         public static readonly string[] WellLooks = { "raised", "sunk", "glow" };
         public const string PeriodOption = "period";
         public static readonly string[] PeriodLooks = { "raised", "glow_underline", "outline" };
-        public const string EdgeOption = "edge";
-        public static readonly string[] EdgeLooks = { "rule", "arc", "arc-relief" };
-        private string _edgeLook = "";
 
         private string _wellLook = "", _periodLook = "";
         private readonly VisualElement _periods = Part("periods");
@@ -35,15 +29,11 @@ namespace TileStories.Services
         private readonly List<Button> _periodDots = new();
         private int _chosenKey = -1, _chosenDot = -1, _momentDot = -1, _chosenKind = -1;
 
-        private readonly VisualElement _main = Part("main");
         private readonly VisualElement _row = Part("row");
         private readonly VisualElement _subs = Part("subs");
-        private readonly List<VisualElement> _cells = new();
-        private readonly List<TsButton> _buttons = new();
         private readonly List<TsIconButton> _kinds = new();
-        private int _open = -1;
-        private string _lines = "", _layout = "row";
-        private bool _alone, _shown;
+        private string _layout = "row";
+        private bool _shown;
         private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
         public static float MistW => KitTheme.Number("--ts-subrow-mist");
         public static float MistPeak => KitTheme.Number("--ts-subrow-mist-peak");
@@ -53,7 +43,6 @@ namespace TileStories.Services
         public bool Over => ClassListContains(Block + "--over");
         public bool AtEnd => ClassListContains(Block + "--end");
 
-        public event Action<int> OpenChanged;
         public event Action Closed;
 
         public SubRowView()
@@ -61,12 +50,8 @@ namespace TileStories.Services
             AddToClassList(Block);
             Tab = Part("tab");
             Tab.Add(TsParts.Frame());
-            Rule = Part("rule");
-            Rule.Add(TsParts.Frame());
-            Add(_main);
             Paper = new ScrollPaper();
             _row.Add(Paper);
-            _row.Add(Rule);
             Arc = new SubRowArc();
             _row.Add(Arc);
             TsParts.Volume(_row);
@@ -92,46 +77,31 @@ namespace TileStories.Services
             Chevron.Wear(TsChevron.RowClose, true);
             _row.Add(Chevron);
             Add(_row);
-            RegisterCallback<AttachToPanelEvent>(_ => ShowLines());
-            ShowLines();
+            RegisterCallback<AttachToPanelEvent>(_ => ShowLooks());
+            ShowLooks();
             Layout = "row";
             Show();
         }
 
+        // the short line a client puts under its open button (On tap's Media, OT-45/127), the long line's ink and width
         public VisualElement Tab { get; }
-        public VisualElement Rule { get; }
         public SubRowArc Arc { get; }
         public VisualElement SecondRow => _row;
         public ScrollPaper Paper { get; }
         public ScrollView Slide { get; }
         public TsChevron Chevron { get; }
         public IReadOnlyList<TsIconButton> Kinds => _kinds;
-        public IReadOnlyList<TsButton> Buttons => _buttons;
-        public IReadOnlyList<VisualElement> Cells => _cells;
-
-        public int Open
-        {
-            get => _open;
-            set { _open = value >= 0 && value < _buttons.Count ? value : -1; Show(); }
-        }
 
         [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); ShowFaces(); } }
 
         [UxmlAttribute] public bool Head { get => ClassListContains(Block + "--head"); set { EnableInClassList(Block + "--head", value); ShowKinds(); } }
 
-        [UxmlAttribute] public bool Alone { get => _alone; set { _alone = value; Show(); } }
-        public bool Shown { get => _alone ? _shown : _open >= 0; set { _shown = value; Show(); } }
-
-        [UxmlAttribute] public string Lines { get => _lines; set { _lines = Array.IndexOf(LinesValues, value) >= 0 ? value : ""; ShowLines(); } }
-
-        public string ShownLines => _lines != "" ? _lines : KitOptions.SubRowLines.Of(this);
+        public bool Shown { get => _shown; set { _shown = value; Show(); } }
 
         [UxmlAttribute] public string WellLook { get => _wellLook; set { _wellLook = Array.IndexOf(WellLooks, value) >= 0 ? value : ""; ShowLooks(); } }
         [UxmlAttribute] public string PeriodLook { get => _periodLook; set { _periodLook = Array.IndexOf(PeriodLooks, value) >= 0 ? value : ""; ShowLooks(); } }
         public string ShownWellLook => _wellLook != "" ? _wellLook : KitOptions.SubRowWell.Of(this);
         public string ShownPeriodLook => _periodLook != "" ? _periodLook : KitOptions.SubRowPeriod.Of(this);
-        [UxmlAttribute] public string EdgeLook { get => _edgeLook; set { _edgeLook = Array.IndexOf(EdgeLooks, value) >= 0 ? value : ""; ShowLooks(); } }
-        public string ShownEdgeLook => _edgeLook != "" ? _edgeLook : KitOptions.SubRowEdge.Of(this);
 
         public VisualElement Periods => _periods;
         public IReadOnlyList<Button> PeriodKeys => _periodKeys;
@@ -233,27 +203,6 @@ namespace TileStories.Services
             if (index >= 0 && index < _periodKeys.Count) _periodKeys[index].style.flexGrow = points < 1 ? 1 : points;
         }
 
-        public TsButton AddButton(string words, string icon = "", string role = "")
-        {
-            int index = _buttons.Count;
-            var button = new TsButton(words, "tonal", "s", () => Toggle(index)) { Icon = icon };
-            if (role != "") button.Role = role;
-            var cell = Part("cell");
-            cell.Add(button);
-            _cells.Add(cell);
-            _buttons.Add(button);
-            _main.Add(cell);
-            Show();
-            return button;
-        }
-
-        public TsButton AddSub(string words, Action clicked = null)
-        {
-            var button = new TsButton(words, "tonal", "s", clicked);
-            _subs.Add(button);
-            return button;
-        }
-
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
             var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words, Form = ButtonStateRule.FormChecked };
@@ -266,16 +215,8 @@ namespace TileStories.Services
 
         private void Close()
         {
-            if (_alone) { Shown = false; Closed?.Invoke(); return; }
-            Open = -1;
-            OpenChanged?.Invoke(_open);
+            Shown = false;
             Closed?.Invoke();
-        }
-
-        private void Toggle(int index)
-        {
-            Open = _open == index ? -1 : index;
-            OpenChanged?.Invoke(_open);
         }
 
         private void Measure()
@@ -304,18 +245,10 @@ namespace TileStories.Services
             _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW, soft) }, true);
         }
 
-        private void ShowLines()
-        {
-            TsParts.Option(this, Block, LinesOption, LinesValues, ShownLines);
-            ShowLooks();
-        }
-
         private void ShowLooks()
         {
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
-            TsParts.Option(this, Block, EdgeOption, EdgeLooks, ShownEdgeLook);
-            if (Arc != null) Arc.Straight = ShownEdgeLook == EdgeLooks[0];
             ShowFaces();
         }
 
@@ -363,19 +296,8 @@ namespace TileStories.Services
 
         private void Show()
         {
-            for (int i = 0; i < _cells.Count; i++)
-            {
-                _cells[i].EnableInClassList(Block + "__cell--open", i == _open);
-                _buttons[i].Selected = i == _open;
-            }
-            if (!_alone)
-            {
-                Tab.RemoveFromHierarchy();
-                if (_open >= 0) _cells[_open].Add(Tab);
-            }
-            EnableInClassList(Block + "--alone", _alone);
             ShowFaces();
-            EnableInClassList(Block + "--open", _alone ? _shown : _open >= 0);
+            EnableInClassList(Block + "--open", _shown);
         }
 
         private static VisualElement Part(string name)

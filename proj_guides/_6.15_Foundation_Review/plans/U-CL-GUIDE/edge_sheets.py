@@ -28,7 +28,7 @@ ELEMENTS = [
     ('gear disc', 'chat', 'v disc abs', 0, 'v11-chat', 'ts-ibtn__disc', 2),
     ('AR disc', 'chat', 'v disc abs', 1, 'v11-chat', 'ts-ibtn__disc', 3),
     ('chat ask bar', 'chat', 'v nested abs flex', 0, 'v11-chat', 'ts-field--search', 1),
-    ('chat ask mic disc', 'chat', 'v disc', 4, 'v11-chat', 'ts-ibtn__disc', 5),
+    ('chat ask mic disc', 'chat', 'v disc', 4, 'v11-chat', 'ts-ibtn__disc', 6),
     ('main bar', 'chat', 'v bar abs flex', 1, 'v11-chat', 'ts-navbar--floating', 0),
 ]
 

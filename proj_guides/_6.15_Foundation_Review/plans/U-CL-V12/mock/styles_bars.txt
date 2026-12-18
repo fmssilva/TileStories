@@ -1,0 +1,306 @@
+== phone 0 pl phone lpl c3 tk
+ svg. @10.0,12.0 370.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @26.0,51.5 40.0x40.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   [bar Guide] div.lbl @30.2,93.5 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(78, 56, 12) ls=normal lh=normal
+   [bar label] div.lbl @82.9,93.5 32.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="About" 11.5px 700 Atk col=rgb(8, 74, 71) ls=normal lh=normal
+    svg. @142.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @135.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Stories" 11.5px 400 Atk col=rgb(90, 58, 24) ls=normal lh=normal
+    svg. @196.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @191.5,93.5 31.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Media" 11.5px 400 Atk col=rgb(19, 64, 128) ls=normal lh=normal
+    svg. @250.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @243.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Games" 11.5px 400 Atk col=rgb(126, 31, 23) ls=normal lh=normal
+    svg. @304.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @304.0,93.5 22.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Visit" 11.5px 400 Atk col=rgb(15, 74, 36) ls=normal lh=normal
+ div.nbblur @72.0,22.0 54.0x54.0 bg=rgb(8, 74, 71) r=50% op=0.45
+ div.v.disc @72.0,19.0 54.0x54.0 bg=rgb(8, 74, 71) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @87.0,34.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 1 pl phone lpl c3 tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(251, 250, 247, 0.92) 0px 0px 0px 2px r=50% op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(78, 56, 12) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+== phone 2 pl phone lpl c3 tk
+ div.v.glass.abs @10.0,12.0 370.0x176.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px 24px 18px 18px op=1
+  div.v.disc.chev.abs @334.0,12.0 26.0x26.0 bg=rgba(255, 255, 255, 0.3) sh=rgba(20, 17, 13, 0.3) 0px 0px 0px 1px inset r=50% op=1
+   svg. @339.5,17.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    div.v.disc @28.3,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=50% op=1
+     svg. @38.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @28.0,77.0 38.5x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Gallery" 11.5px 700 Atk col=rgb(30, 58, 138) ls=normal lh=normal
+    div.v.disc @101.3,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @111.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @88.5,77.0 63.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Then & now" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    div.v.disc @174.1,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @184.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @185.7,77.0 14.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="3D" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    div.v.disc @234.1,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @244.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @240.0,77.0 26.2x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="360°" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  div.well.abs @22.0,108.0 346.0x66.0 bg=rgba(20, 17, 13, 0.055) sh=rgba(20, 17, 13, 0.16) 0px 1.5px 2px 0px inset, rgba(20, 17, 13, 0.1) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.75) 0px 1px 0px 0px r=18px op=1
+   div.abs @46.0,130.0 298.0x2.0 bg=rgb(61, 54, 45) r=0px op=0.35
+   div.abs.disc @99.0,122.0 18.0x18.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(61, 54, 45) 0px 0px 0px 1.5px inset r=50% op=1
+   div.abs.disc.v.sel @181.0,117.0 28.0x28.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   div.abs.disc @324.0,122.0 18.0x18.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(61, 54, 45) 0px 0px 0px 1.5px inset r=50% op=1
+   [period] div.abs @38.0,150.0 23.6x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1128" 12px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [period] div.abs @181.0,150.0 26.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1755" 12px 700 Atk col=rgb(30, 58, 138) ls=normal lh=normal
+   [period] div.abs @321.3,150.0 30.7x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Today" 12px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+== phone 3 pd phone lpd c3 tk
+ svg. @10.0,12.0 370.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @26.0,51.5 40.0x40.0 bg=rgba(30, 31, 35, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   [bar Guide] div.lbl @30.2,93.5 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(246, 199, 102) ls=normal lh=normal
+   [bar label] div.lbl @82.9,93.5 32.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="About" 11.5px 700 Atk col=rgb(127, 220, 212) ls=normal lh=normal
+    svg. @142.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @135.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Stories" 11.5px 400 Atk col=rgb(230, 201, 163) ls=normal lh=normal
+    svg. @196.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @191.5,93.5 31.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Media" 11.5px 400 Atk col=rgb(166, 198, 244) ls=normal lh=normal
+    svg. @250.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @243.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Games" 11.5px 400 Atk col=rgb(246, 166, 158) ls=normal lh=normal
+    svg. @304.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @304.0,93.5 22.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Visit" 11.5px 400 Atk col=rgb(146, 216, 162) ls=normal lh=normal
+ div.nbblur @72.0,22.0 54.0x54.0 bg=rgb(127, 220, 212) r=50% op=0.45
+ div.v.disc @72.0,19.0 54.0x54.0 bg=rgb(127, 220, 212) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+  svg. @87.0,34.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 4 pd phone lpd c3 tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(30, 31, 35, 0.92) 0px 0px 0px 2px r=50% op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(246, 199, 102) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+== phone 5 pd phone lpd c3 tk
+ div.v.glass.abs @10.0,12.0 370.0x176.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=24px 24px 18px 18px op=1
+  div.v.disc.chev.abs @334.0,12.0 26.0x26.0 bg=rgba(255, 255, 255, 0.07) sh=rgba(255, 255, 255, 0.38) 0px 0px 0px 1px inset r=50% op=1
+   svg. @339.5,17.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    div.v.disc @28.3,36.0 38.0x38.0 bg=rgba(30, 31, 35, 0.92) sh=rgb(226, 216, 198) 0px 0px 0px 2.5px r=50% op=1
+     svg. @38.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @28.0,77.0 38.5x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Gallery" 11.5px 700 Atk col=rgb(226, 216, 198) ls=normal lh=normal
+    div.v.disc @101.3,36.0 38.0x38.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+     svg. @111.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @88.5,77.0 63.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Then & now" 11.5px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+    div.v.disc @174.1,36.0 38.0x38.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+     svg. @184.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @185.7,77.0 14.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="3D" 11.5px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+    div.v.disc @234.1,36.0 38.0x38.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+     svg. @244.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @240.0,77.0 26.2x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="360°" 11.5px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+  div.well.abs @22.0,108.0 346.0x66.0 bg=rgba(0, 0, 0, 0.3) sh=rgba(0, 0, 0, 0.55) 0px 1.5px 2px 0px inset, rgba(0, 0, 0, 0.45) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.16) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px r=18px op=1
+   div.abs @46.0,130.0 298.0x2.0 bg=rgb(217, 209, 195) r=0px op=0.35
+   div.abs.disc @99.0,122.0 18.0x18.0 bg=rgba(12, 11, 10, 0.94) sh=rgb(217, 209, 195) 0px 0px 0px 1.5px inset r=50% op=1
+   div.abs.disc.v.sel @181.0,117.0 28.0x28.0 bg=rgb(226, 216, 198) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   div.abs.disc @324.0,122.0 18.0x18.0 bg=rgba(12, 11, 10, 0.94) sh=rgb(217, 209, 195) 0px 0px 0px 1.5px inset r=50% op=1
+   [period] div.abs @38.0,150.0 23.6x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1128" 12px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   [period] div.abs @181.0,150.0 26.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1755" 12px 700 Atk col=rgb(226, 216, 198) ls=normal lh=normal
+   [period] div.abs @321.3,150.0 30.7x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Today" 12px 400 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+== phone 6 yl phone lyl c3 play tk
+ svg. @10.0,12.0 370.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @26.0,51.5 40.0x40.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @18.0,43.5 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @56.0,37.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @30.2,93.5 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(78, 56, 12) ls=normal lh=normal
+   [bar label] div.lbl @82.9,93.5 32.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="About" 11.5px 700 Atk col=rgb(8, 74, 71) ls=normal lh=normal
+    svg. @142.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @135.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Stories" 11.5px 400 Atk col=rgb(90, 58, 24) ls=normal lh=normal
+    svg. @196.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @191.5,93.5 31.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Media" 11.5px 400 Atk col=rgb(19, 64, 128) ls=normal lh=normal
+    svg. @250.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @243.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Games" 11.5px 400 Atk col=rgb(126, 31, 23) ls=normal lh=normal
+    svg. @304.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @304.0,93.5 22.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Visit" 11.5px 400 Atk col=rgb(15, 74, 36) ls=normal lh=normal
+ div.nbblur @72.0,22.0 54.0x54.0 bg=rgb(8, 74, 71) r=50% op=0.45
+ div.v.disc @72.0,19.0 54.0x54.0 bg=rgb(8, 74, 71) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @87.0,34.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @64.0,11.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @81.2,27.1 20.4x14.4 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 7 yl phone lyl c3 play tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,6.0 272.0x64.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,18.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @272.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @287.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(251, 250, 247, 0.92) 0px 0px 0px 2px r=50% op=1
+  svg. @324.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @339.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @6.0,584.0 153.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @309.5,584.0 75.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @323.5,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @170.3,622.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @220.3,616.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(78, 56, 12) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @32.0,640.0 326.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @46.8,653.6 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 8 yl phone lyl c3 play tk
+ div.v.glass.abs @10.0,12.0 370.0x176.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px 24px 18px 18px op=1
+  div.v.disc.chev.abs @334.0,12.0 26.0x26.0 bg=rgba(255, 255, 255, 0.3) sh=rgba(20, 17, 13, 0.3) 0px 0px 0px 1px inset r=50% op=1
+   svg. @339.5,17.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @326.0,4.0 42.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    div.v.disc @28.3,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgb(30, 58, 138) 0px 0px 0px 2.5px r=50% op=1
+     svg. @38.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @20.3,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @28.0,77.0 38.5x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Gallery" 11.5px 700 Atk col=rgb(30, 58, 138) ls=normal lh=normal
+    div.v.disc @101.3,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @111.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @93.3,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @88.5,77.0 63.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Then & now" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    div.v.disc @174.1,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @184.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @166.1,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @185.7,77.0 14.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="3D" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+    div.v.disc @234.1,36.0 38.0x38.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+     svg. @244.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @226.1,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @240.0,77.0 26.2x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="360°" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  div.well.abs @22.0,108.0 346.0x66.0 bg=rgba(20, 17, 13, 0.055) sh=rgba(20, 17, 13, 0.16) 0px 1.5px 2px 0px inset, rgba(20, 17, 13, 0.1) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -1px 0px 0px inset, rgba(255, 255, 255, 0.75) 0px 1px 0px 0px r=18px op=1
+   div.abs @46.0,130.0 298.0x2.0 bg=rgb(61, 54, 45) r=0px op=0.35
+   div.abs.disc @99.0,122.0 18.0x18.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(61, 54, 45) 0px 0px 0px 1.5px inset r=50% op=1
+   div.abs.disc.v.sel @181.0,117.0 28.0x28.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   div.abs.disc @324.0,122.0 18.0x18.0 bg=rgba(255, 254, 251, 0.96) sh=rgb(61, 54, 45) 0px 0px 0px 1.5px inset r=50% op=1
+   [period] div.abs @38.0,150.0 23.6x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1128" 12px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   [period] div.abs @181.0,150.0 26.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1755" 12px 700 Atk col=rgb(30, 58, 138) ls=normal lh=normal
+   [period] div.abs @321.3,150.0 30.7x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Today" 12px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @2.0,4.0 386.0x192.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,16.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 9 yd phone lyd c3 navy play tk
+ svg. @10.0,12.0 370.0x104.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @26.0,51.5 40.0x40.0 bg=rgba(17, 26, 72, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @18.0,43.5 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @56.0,37.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @30.2,93.5 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(246, 199, 102) ls=normal lh=normal
+   [bar label] div.lbl @82.9,93.5 32.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="About" 11.5px 700 Atk col=rgb(127, 220, 212) ls=normal lh=normal
+    svg. @142.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @135.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Stories" 11.5px 400 Atk col=rgb(236, 208, 168) ls=normal lh=normal
+    svg. @196.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @191.5,93.5 31.1x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Media" 11.5px 400 Atk col=rgb(169, 201, 246) ls=normal lh=normal
+    svg. @250.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @243.3,93.5 35.3x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Games" 11.5px 400 Atk col=rgb(248, 170, 159) ls=normal lh=normal
+    svg. @304.5,61.0 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @304.0,93.5 22.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Visit" 11.5px 400 Atk col=rgb(154, 221, 170) ls=normal lh=normal
+ div.nbblur @72.0,22.0 54.0x54.0 bg=rgb(127, 220, 212) r=50% op=0.45
+ div.v.disc @72.0,19.0 54.0x54.0 bg=rgb(127, 220, 212) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @87.0,34.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @64.0,11.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @81.2,27.1 20.4x14.4 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 10 yd phone lyd c3 navy play tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,6.0 272.0x64.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,18.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @272.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @287.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(17, 26, 72, 0.92) 0px 0px 0px 2px r=50% op=1
+  svg. @324.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @339.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @6.0,584.0 153.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @309.5,584.0 75.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @323.5,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @170.3,622.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @220.3,616.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(246, 199, 102) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @32.0,640.0 326.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @46.8,653.6 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 11 yd phone lyd c3 navy play tk
+ div.v.glass.abs @10.0,12.0 370.0x176.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=24px 24px 18px 18px op=1
+  div.v.disc.chev.abs @334.0,12.0 26.0x26.0 bg=rgba(255, 255, 255, 0.07) sh=rgba(255, 255, 255, 0.38) 0px 0px 0px 1px inset r=50% op=1
+   svg. @339.5,17.5 15.0x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @326.0,4.0 42.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    div.v.disc @28.3,36.0 38.0x38.0 bg=rgba(17, 26, 72, 0.92) sh=rgb(147, 181, 238) 0px 0px 0px 2.5px r=50% op=1
+     svg. @38.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @20.3,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @28.0,77.0 38.5x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Gallery" 11.5px 700 Atk col=rgb(147, 181, 238) ls=normal lh=normal
+    div.v.disc @101.3,36.0 38.0x38.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+     svg. @111.3,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @93.3,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @88.5,77.0 63.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Then & now" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+    div.v.disc @174.1,36.0 38.0x38.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+     svg. @184.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @166.1,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @185.7,77.0 14.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="3D" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+    div.v.disc @234.1,36.0 38.0x38.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+     svg. @244.1,46.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+     svg. @226.1,28.0 54.0x54.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    [sub key] div.lbl @240.0,77.0 26.2x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="360°" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  div.well.abs @22.0,108.0 346.0x66.0 bg=rgba(4, 8, 34, 0.4) sh=rgba(0, 0, 0, 0.5) 0px 1.5px 2px 0px inset, rgba(0, 0, 0, 0.35) 0px 0px 0px 0.75px inset, rgba(214, 226, 255, 0.28) 0px -1px 0px 0px inset, rgba(214, 226, 255, 0.14) 0px 1px 0px 0px r=18px op=1
+   div.abs @46.0,130.0 298.0x2.0 bg=rgb(220, 214, 245) r=0px op=0.35
+   div.abs.disc @99.0,122.0 18.0x18.0 bg=rgba(10, 16, 50, 0.94) sh=rgb(220, 214, 245) 0px 0px 0px 1.5px inset r=50% op=1
+   div.abs.disc.v.sel @181.0,117.0 28.0x28.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   div.abs.disc @324.0,122.0 18.0x18.0 bg=rgba(10, 16, 50, 0.94) sh=rgb(220, 214, 245) 0px 0px 0px 1.5px inset r=50% op=1
+   [period] div.abs @38.0,150.0 23.6x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1128" 12px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   [period] div.abs @181.0,150.0 26.3x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1755" 12px 700 Atk col=rgb(147, 181, 238) ls=normal lh=normal
+   [period] div.abs @321.3,150.0 30.7x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Today" 12px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @2.0,4.0 386.0x192.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,16.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1

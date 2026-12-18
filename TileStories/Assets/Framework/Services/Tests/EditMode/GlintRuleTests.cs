@@ -6,6 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("Services")]
     public class GlintRuleTests
     {
         private static GlintSpec PlayfulLight => new() { Line = 1f, LineInset = 0.14f, LineY = 3.5f, Points = 1.7f, Streak = 4f, Star = 15f, Buttons = true, LowOnTop = true, Glint = Color.white };

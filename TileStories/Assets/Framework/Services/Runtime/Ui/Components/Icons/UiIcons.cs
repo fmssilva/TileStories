@@ -5,9 +5,10 @@
 // On the wall (a 45° arrow to a folded map, AT-120), Compose (the mockup's lymd.js) and Animate (the el-anim mockup's film frame, AT-121), their animated frames <key>_0..5 (TsAnimatedIcon;
 // MD-137, 341, 626), To the screen, the pair of On the wall (md-28's head; MD-625), and Order (md-22's foot: down and up arrows).
 // Turn with the phone: a phone in a circling arrow (icons_ref/turn_phone_ref.png, AT-119). Drawn to the AT2 bar print (at2_bar_colours, U-AT3a4; keep them when re-exporting): Image (a landscape frame, the sun top left, one
-// slope), Book open (two square pages on a notched spine), Pin (the wider ring), List (Explore: three dots and three lines), User.
+// slope), Book open (two square pages on a notched spine), Pin (the wider ring), User.
 // Ahead of the Lab, drawn to the el-icons line weight (U-CL K8, D-25 / AT-178; keep them when re-exporting): Video, Panorama, Timeline,
 // Chart, Sources, Die, Azulejo, Quote (filled), Hand (the guide's demo finger, read by TsDemoHand) and Jump to (an arrow down to a line). One sign for the guide: Sparkles (AT-181).
+// Drawn to the V12d final mock (AT-255; keep them when re-exporting): Search, Mic and Gear (the mock's sizes, morning list 6), Sliders (the filter's tick slider), List (Explore's three lines, the menu), Film, CC, Wand, Offline (a struck cloud), Download, Motion.
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -17,12 +18,12 @@ namespace TileStories.Services
         // Every key and its drawing, in the Lab's order
         public static readonly IReadOnlyDictionary<string, string> All = new Dictionary<string, string>
         {
-            ["search"] = "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>",
+            ["search"] = "<path d=\"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5\"/>",
             ["minus"] = "<path d=\"M6 12h12\"/>",
             ["compare"] = "<path d=\"M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4\"/>",
             ["expand"] = "<path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/>",
             ["gallery"] = "<rect x=\"3\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M7 3h12a2 2 0 0 1 2 2v10M3 15l4-4 4 4 3-3 3 3\"/>",
-            ["gear"] = "<path d=\"M10.3 4.8L10.8 2.6L13.2 2.6L13.7 4.8L15.9 5.7L17.8 4.5L19.5 6.2L18.3 8.1L19.2 10.3L21.4 10.8L21.4 13.2L19.2 13.7L18.3 15.9L19.5 17.8L17.8 19.5L15.9 18.3L13.7 19.2L13.2 21.4L10.8 21.4L10.3 19.2L8.1 18.3L6.2 19.5L4.5 17.8L5.7 15.9L4.8 13.7L2.6 13.2L2.6 10.8L4.8 10.3L5.7 8.1L4.5 6.2L6.2 4.5L8.1 5.7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+            ["gear"] = "<path d=\"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/>",
             ["scan"] = "<path d=\"M4 9V5.5A1.5 1.5 0 015.5 4H9M15 4h3.5A1.5 1.5 0 0120 5.5V9M20 15v3.5a1.5 1.5 0 01-1.5 1.5H15M9 20H5.5A1.5 1.5 0 014 18.5V15\"/><path d=\"M4 12h16\"/>",
             ["check"] = "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>",
             ["close"] = "<path d=\"M6 6l12 12M18 6L6 18\"/>",
@@ -35,10 +36,10 @@ namespace TileStories.Services
             ["cloud"] = "<path d=\"M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z\"/>",
             ["tour"] = "<path d=\"M5 19c4-1 3-7 7-8s4-6 7-6\"/><circle cx=\"5\" cy=\"19\" r=\"1.6\"/><circle cx=\"19\" cy=\"5\" r=\"1.6\"/>",
             ["sound"] = "<path d=\"M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7\"/>",
-            ["mic"] = "<path d=\"M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3\"/>",
-            ["sliders"] = "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>",
+            ["mic"] = "<path d=\"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3\"/>",
+            ["sliders"] = "<path d=\"M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4\"/>",
             ["up"] = "<path d=\"M5 15l7-7 7 7\"/>",
-            ["list"] = "<path d=\"M3.5 6h.01M3.5 12h.01M3.5 18h.01M8 6h12.5M8 12h12.5M8 18h12.5\"/>",
+            ["list"] = "<path d=\"M4 7h16M4 12h16M4 17h16\"/>",
             ["frame"] = "<path d=\"M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4\"/>",
             ["compass"] = "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>",
             ["expert"] = "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5M10.5 8v5M8 10.5h5\"/>",
@@ -127,6 +128,12 @@ namespace TileStories.Services
             ["azulejo"] = "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\"/><path d=\"M12 5.16C14.16 8.76 15.24 9.84 18.84 12C15.24 14.16 14.16 15.24 12 18.84C9.84 15.24 8.76 14.16 5.16 12C8.76 9.84 9.84 8.76 12 5.16Z\"/><circle cx=\"12\" cy=\"12\" r=\"1.1\"/>",
             ["quote"] = "<circle cx=\"7.5\" cy=\"15\" r=\"3\"/><path d=\"M4.6 14.4C4.6 10 6.6 7.2 10 5.6l.9 1.4C8.6 8.4 7.6 10.4 7.6 13z\"/><circle cx=\"16.5\" cy=\"15\" r=\"3\"/><path d=\"M13.6 14.4C13.6 10 15.6 7.2 19 5.6l.9 1.4C17.6 8.4 16.6 10.4 16.6 13z\"/>",
             ["hand"] = "<path d=\"M9.36 2.32C10.592 2.32 11.384 3.2 11.384 4.432L11.384 10.856L12.088 10.768C12.704 9.8 14.2 9.888 14.64 11.032C15.344 10.328 16.752 10.636 17.016 11.736C17.808 11.296 19.04 11.824 19.04 13.056L19.04 17.28C19.04 20.624 16.488 22.824 13.32 22.824C10.944 22.824 9.536 21.68 8.304 19.656L5.4 15.344C4.784 14.288 5.664 13.144 6.808 13.496L7.688 14.2L7.688 4.432C7.688 3.2 8.304 2.32 9.36 2.32Z\"/>",
+            ["film"] = "<path d=\"M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4\"/>",
+            ["cc"] = "<path d=\"M3 6h18v12H3zM10.5 10.2a2 2 0 1 0 0 3.6M17.5 10.2a2 2 0 1 0 0 3.6\"/>",
+            ["wand"] = "<path d=\"M4 20L16 8M14 4v3M19 9h-3M18 5l-2 2M8 4l.5 2M20 15l-2 .5\"/>",
+            ["offline"] = "<path d=\"M3 3l18 18M8 18h9a4 4 0 0 0 1.7-7.6A6 6 0 0 0 9 7.6M6 10.6A4 4 0 0 0 8 18\"/>",
+            ["download"] = "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>",
+            ["motion"] = "<path d=\"M4 8h10M4 16h10M17 5l3 3-3 3M17 13l3 3-3 3\"/>",
             ["jumpTo"] = "<path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14\"/>",
         };
 

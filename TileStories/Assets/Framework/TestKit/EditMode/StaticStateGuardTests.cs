@@ -37,6 +37,8 @@ namespace TileStories.Editor.Tests
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at the app's files",
             ["DeviceStateStore._app"] = "the app's store, composed at boot and at the Editor's load (AppSaveSlices.ComposeStore); a reset would leave the app with none",
             ["DeviceStateStore._root"] = "the device folder seam: a test run points it at a temp folder (IsolatedVisitorState); null is persistentDataPath",
+            ["ComponentGalleryV8Page._wall"] = "the V8 demo page's cached wall picture (loaded once, read-only after): the dev gallery only, not visit state",
+            ["ComponentGalleryV12Page.Pictures"] = "the V12 demo pages' cached pictures (each loaded once, read-only after): the dev gallery only, not visit state",
             ["ComponentGalleryV11Page.Seconds"] = "the V11 demo page's print knob (the light's pinned time, U-CL GUIDE): GuideV11GalleryTests sets it per print and its TearDown puts it back; the dev gallery only, not visit state",
             ["ComponentGalleryV11Page.CardMood"] = "the V11 demo page's print knob (the card panel's mood, U-CL GUIDE): GuideV11GalleryTests sets it for the thinking print and its TearDown puts it back; the dev gallery only, not visit state",
             ["DevLog.Enabled"] = "the developer's per-machine switch (TileStories > Detail Logs), not visit state",

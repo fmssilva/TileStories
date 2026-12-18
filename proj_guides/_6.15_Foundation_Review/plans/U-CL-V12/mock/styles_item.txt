@@ -1,0 +1,252 @@
+== phone 0 pl phone lpl c3 tk
+ div.v.bar.abs.flex @10.0,10.0 370.0x60.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=30px op=1
+  div.v.disc @18.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @30.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [item title] div.t-title @72.0,21.6 192.0x21.8 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession" 19px 600 Fra col=rgb(20, 17, 13) ls=normal lh=21.85px
+   [item sub] div. @72.0,43.5 192.0x14.9 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Video · 0:55" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=14.95px
+  div.v.disc @274.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @286.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @328.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @340.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,80.0 370.0x420.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  div.abs @10.0,80.0 370.0x220.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") r=24px 24px 0px 0px op=1
+  div.abs @22.0,288.0 346.0x4.0 bg=rgba(255, 255, 255, 0.45) r=2px op=1
+   i. @22.0,288.0 76.1x4.0 bg=rgb(30, 58, 138) r=2px op=1
+  div.well.big.deep.abs.flex.hl @22.0,320.0 346.0x62.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=31px op=1
+   div.v.disc @27.0,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @42.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.sel @93.3,323.0 56.0x56.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @109.8,339.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @163.5,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @179.0,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [time] div. @229.7,342.5 67.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="0:12 / 0:55" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc @311.0,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @326.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @34.0,402.0 322.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(61, 54, 45) 20%, rgb(61, 54, 45) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+   div.v.disc @34.0,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @48.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @123.3,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @137.3,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @212.7,423.0 54.0x54.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @228.2,438.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @306.0,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @320.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,512.0 370.0x200.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  div.abs @177.0,520.0 36.0x4.0 bg=rgb(61, 54, 45) r=2px op=0.45
+  div.v.disc.abs @326.0,528.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @336.5,538.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [desc eyebrow] div.eyebrow @28.0,534.0 334.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1662 · A print" 12px 700 Atk col=rgb(61, 54, 45) ls=0.96px lh=normal
+  [desc title] div.t-title @28.0,554.0 334.0x50.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession crosses the square" 22px 600 Fra col=rgb(20, 17, 13) ls=normal lh=25.3px
+  [desc body] div. @28.0,612.6 334.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The painter stood where the square opens" 15px 400 Atk col=rgb(20, 17, 13) ls=normal lh=21px
+ div.v.bar.abs.flex @10.0,756.0 370.0x76.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=26px op=1
+  div.v.disc.ctaA @20.0,767.0 54.0x54.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(20, 17, 13, 0.2) 0px 0px 0px 0.75px, rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.16) 0px 0px 0px 0.75px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  div. @83.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(30, 58, 138) 0px 0px 0px 2.5px, rgba(251, 250, 247, 0.92) 0px 0px 0px 4px r=12px op=1
+  div. @142.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") r=12px op=1
+  div. @201.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=12px op=1
+  div. @260.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/lebas_1757_patriarchal_square.jpg") r=12px op=1
+  [n of N] div. @319.0,785.0 51.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1 of 12" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+== phone 1 pd phone lpd c3 tk
+ div.v.bar.abs.flex @10.0,10.0 370.0x60.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=30px op=1
+  div.v.disc @18.0,18.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @30.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [item title] div.t-title @72.0,21.6 192.0x21.8 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession" 19px 600 Fra col=rgb(246, 241, 232) ls=normal lh=21.85px
+   [item sub] div. @72.0,43.5 192.0x14.9 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Video · 0:55" 13px 400 Atk col=rgb(217, 209, 195) ls=normal lh=14.95px
+  div.v.disc @274.0,18.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @286.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @328.0,18.0 44.0x44.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @340.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,80.0 370.0x420.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=24px op=1
+  div.abs @10.0,80.0 370.0x220.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") r=24px 24px 0px 0px op=1
+  div.abs @22.0,288.0 346.0x4.0 bg=rgba(255, 255, 255, 0.45) r=2px op=1
+   i. @22.0,288.0 76.1x4.0 bg=rgb(226, 216, 198) r=2px op=1
+  div.well.big.deep.abs.flex.hl @22.0,320.0 346.0x62.0 bg=rgba(0, 0, 0, 0.4) sh=rgba(0, 0, 0, 0.75) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.65) 0px 1.5px 0px 0px inset, rgba(255, 255, 255, 0.42) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.18) 0px 1.5px 0px 0px r=31px op=1
+   div.v.disc @27.0,325.0 52.0x52.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @42.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.sel @93.3,323.0 56.0x56.0 bg=rgb(226, 216, 198) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @109.8,339.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @163.5,325.0 52.0x52.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @179.0,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [time] div. @229.7,342.5 67.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="0:12 / 0:55" 13px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+   div.v.disc @311.0,325.0 52.0x52.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @326.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @34.0,402.0 322.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(217, 209, 195) 20%, rgb(217, 209, 195) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+   div.v.disc @34.0,425.0 50.0x50.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @48.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @123.3,425.0 50.0x50.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @137.3,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @212.7,423.0 54.0x54.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @228.2,438.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @306.0,425.0 50.0x50.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+    svg. @320.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,512.0 370.0x200.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=24px op=1
+  div.abs @177.0,520.0 36.0x4.0 bg=rgb(217, 209, 195) r=2px op=0.45
+  div.v.disc.abs @326.0,528.0 40.0x40.0 bg=rgba(30, 31, 35, 0.92) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+   svg. @336.5,538.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [desc eyebrow] div.eyebrow @28.0,534.0 334.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1662 · A print" 12px 700 Atk col=rgb(217, 209, 195) ls=0.96px lh=normal
+  [desc title] div.t-title @28.0,554.0 334.0x50.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession crosses the square" 22px 600 Fra col=rgb(246, 241, 232) ls=normal lh=25.3px
+  [desc body] div. @28.0,612.6 334.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The painter stood where the square opens" 15px 400 Atk col=rgb(246, 241, 232) ls=normal lh=21px
+ div.v.bar.abs.flex @10.0,756.0 370.0x76.0 bg=rgba(26, 27, 30, 0.94) sh=rgba(255, 255, 255, 0.85) 0px 2px 0px 0px inset, rgba(255, 255, 255, 0.24) 0px 0px 0px 1.5px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=26px op=1
+  div.v.disc.ctaA @20.0,767.0 54.0x54.0 bg=rgba(30, 31, 35, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(0, 0, 0, 0.5) 0px 0px 0px 1px, rgba(242, 181, 68, 0.3) 0px 0px 14px 0px, rgba(0, 0, 0, 0.65) 0px 12px 24px -10px r=50% op=1
+  div. @83.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(226, 216, 198) 0px 0px 0px 2.5px, rgba(26, 27, 30, 0.94) 0px 0px 0px 4px r=12px op=1
+  div. @142.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") r=12px op=1
+  div. @201.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=12px op=1
+  div. @260.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/lebas_1757_patriarchal_square.jpg") r=12px op=1
+  [n of N] div. @319.0,785.0 51.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1 of 12" 14px 700 Atk col=rgb(246, 241, 232) ls=normal lh=normal
+== phone 2 yl phone lyl c3 play tk
+ div.v.bar.abs.flex @10.0,10.0 370.0x60.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=30px op=1
+  div.v.disc @18.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @30.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @10.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @25.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [item title] div.t-title @72.0,21.6 192.0x21.8 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession" 19px 500 Fred col=rgb(20, 17, 13) ls=normal lh=21.85px
+   [item sub] div. @72.0,43.5 192.0x14.9 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Video · 0:55" 13px 400 Atk col=rgb(61, 54, 45) ls=normal lh=14.95px
+  div.v.disc @274.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @286.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @266.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @281.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @328.0,18.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @340.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @320.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @335.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,2.0 386.0x76.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.6,15.4 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,80.0 370.0x420.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  div.abs @10.0,80.0 370.0x220.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") r=24px 24px 0px 0px op=1
+  div.abs @22.0,288.0 346.0x4.0 bg=rgba(255, 255, 255, 0.45) r=2px op=1
+   i. @22.0,288.0 76.1x4.0 bg=rgb(30, 58, 138) r=2px op=1
+  div.well.big.deep.abs.flex.hl @22.0,320.0 346.0x62.0 bg=rgba(20, 17, 13, 0.086) sh=rgba(20, 17, 13, 0.26) 0px 6px 9px -2px inset, rgba(20, 17, 13, 0.2) 0px 1.5px 0px 0px inset, rgba(20, 17, 13, 0.14) 0px 0px 0px 0.75px inset, rgba(255, 255, 255, 0.95) 0px -2px 0px 0px inset, rgba(255, 255, 255, 0.85) 0px 1.5px 0px 0px r=31px op=1
+   div.v.disc @27.0,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @42.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @19.0,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @35.8,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.sel @93.3,323.0 56.0x56.0 bg=rgb(30, 58, 138) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @109.8,339.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @163.5,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @179.0,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @155.5,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @172.3,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [time] div. @229.7,342.5 67.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="0:12 / 0:55" 13px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc @311.0,325.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @326.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @303.0,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @319.8,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @14.0,312.0 362.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @34.0,402.0 322.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(61, 54, 45) 20%, rgb(61, 54, 45) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+   div.v.disc @34.0,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @48.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @26.0,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @42.5,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @123.3,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @137.3,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @115.3,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @131.8,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @212.7,423.0 54.0x54.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @228.2,438.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @204.7,415.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @256.7,409.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @306.0,425.0 50.0x50.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @320.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @298.0,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @314.5,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,72.0 386.0x436.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,84.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,512.0 370.0x200.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  div.abs @177.0,520.0 36.0x4.0 bg=rgb(61, 54, 45) r=2px op=0.45
+  div.v.disc.abs @326.0,528.0 40.0x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @336.5,538.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @318.0,520.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [desc eyebrow] div.eyebrow @28.0,534.0 334.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1662 · A print" 13px 700 Atk col=rgb(61, 54, 45) ls=normal lh=normal
+  [desc title] div.t-title @28.0,555.0 334.0x50.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession crosses the square" 22px 500 Fred col=rgb(20, 17, 13) ls=normal lh=25.3px
+  [desc body] div. @28.0,613.6 334.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The painter stood where the square opens" 15px 400 Atk col=rgb(20, 17, 13) ls=normal lh=21px
+  svg. @2.0,504.0 386.0x216.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,516.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @10.0,756.0 370.0x76.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=26px op=1
+  div.v.disc.ctaA @20.0,767.0 54.0x54.0 bg=rgba(251, 250, 247, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+   svg. @12.0,759.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @64.0,753.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div. @83.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(30, 58, 138) 0px 0px 0px 2.5px, rgba(251, 250, 247, 0.92) 0px 0px 0px 4px r=12px op=1
+  div. @142.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") r=12px op=1
+  div. @201.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=12px op=1
+  div. @260.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/lebas_1757_patriarchal_square.jpg") r=12px op=1
+  [n of N] div. @319.0,785.0 51.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1 of 12" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @2.0,748.0 386.0x92.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,760.7 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 3 yd phone lyd c3 navy play tk
+ div.v.bar.abs.flex @10.0,10.0 370.0x60.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=30px op=1
+  div.v.disc @18.0,18.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @30.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @10.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @25.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [item title] div.t-title @72.0,21.6 192.0x21.8 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession" 19px 500 Fred col=rgb(255, 248, 236) ls=normal lh=21.85px
+   [item sub] div. @72.0,43.5 192.0x14.9 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Video · 0:55" 13px 400 Atk col=rgb(220, 214, 245) ls=normal lh=14.95px
+  div.v.disc @274.0,18.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @286.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @266.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @281.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.v.disc @328.0,18.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @340.0,30.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @320.0,10.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @335.5,24.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,2.0 386.0x76.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.6,15.4 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,80.0 370.0x420.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=24px op=1
+  div.abs @10.0,80.0 370.0x220.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") r=24px 24px 0px 0px op=1
+  div.abs @22.0,288.0 346.0x4.0 bg=rgba(255, 255, 255, 0.45) r=2px op=1
+   i. @22.0,288.0 76.1x4.0 bg=rgb(147, 181, 238) r=2px op=1
+  div.well.big.deep.abs.flex.hl @22.0,320.0 346.0x62.0 bg=rgba(4, 8, 34, 0.55) sh=rgba(0, 0, 0, 0.7) 0px 6px 9px -2px inset, rgba(0, 0, 0, 0.55) 0px 1.5px 0px 0px inset, rgba(214, 226, 255, 0.55) 0px -2px 0px 0px inset, rgba(214, 226, 255, 0.22) 0px 1.5px 0px 0px r=31px op=1
+   div.v.disc @27.0,325.0 52.0x52.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @42.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @19.0,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @35.8,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.sel @93.3,323.0 56.0x56.0 bg=rgb(147, 181, 238) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @109.8,339.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @163.5,325.0 52.0x52.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @179.0,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @155.5,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @172.3,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [time] div. @229.7,342.5 67.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="0:12 / 0:55" 13px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   div.v.disc @311.0,325.0 52.0x52.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @326.5,340.5 21.0x21.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @303.0,317.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @319.8,332.8 19.6x13.9 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @14.0,312.0 362.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div.rule @34.0,402.0 322.0x1.0 bg=rgba(0, 0, 0, 0) img=linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(220, 214, 245) 20%, rgb(220, 214, 245) 80%, rgba(0, 0, 0, 0)) r=0px op=0.35
+   div.v.disc @34.0,425.0 50.0x50.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @48.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @26.0,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @42.5,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @123.3,425.0 50.0x50.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @137.3,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @115.3,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @131.8,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc.ctaA @212.7,423.0 54.0x54.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @228.2,438.5 23.0x23.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @204.7,415.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @256.7,409.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   div.v.disc @306.0,425.0 50.0x50.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @320.0,439.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @298.0,417.0 66.0x66.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @314.5,432.5 18.9x13.3 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @2.0,72.0 386.0x436.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,84.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.glass.abs @10.0,512.0 370.0x200.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=24px op=1
+  div.abs @177.0,520.0 36.0x4.0 bg=rgb(220, 214, 245) r=2px op=0.45
+  div.v.disc.abs @326.0,528.0 40.0x40.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @336.5,538.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @318.0,520.0 56.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [desc eyebrow] div.eyebrow @28.0,534.0 334.0x17.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1662 · A print" 13px 700 Atk col=rgb(220, 214, 245) ls=normal lh=normal
+  [desc title] div.t-title @28.0,555.0 334.0x50.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The royal procession crosses the square" 22px 500 Fred col=rgb(255, 248, 236) ls=normal lh=25.3px
+  [desc body] div. @28.0,613.6 334.0x42.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="The painter stood where the square opens" 15px 400 Atk col=rgb(255, 248, 236) ls=normal lh=21px
+  svg. @2.0,504.0 386.0x216.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,516.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @10.0,756.0 370.0x76.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=26px op=1
+  div.v.disc.ctaA @20.0,767.0 54.0x54.0 bg=rgba(17, 26, 72, 0.92) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+   svg. @12.0,759.0 70.0x70.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   svg. @64.0,753.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  div. @83.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(147, 181, 238) 0px 0px 0px 2.5px, rgba(17, 26, 72, 0.94) 0px 0px 0px 4px r=12px op=1
+  div. @142.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_1.jpg") r=12px op=1
+  div. @201.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_gallery_2.jpg") r=12px op=1
+  div. @260.0,769.0 50.0x50.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/lebas_1757_patriarchal_square.jpg") r=12px op=1
+  [n of N] div. @319.0,785.0 51.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="1 of 12" 14px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @2.0,748.0 386.0x92.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @16.0,760.7 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1

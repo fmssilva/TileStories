@@ -38,10 +38,8 @@ namespace TileStories.Services
     public static class KitOptions
     {
         public static readonly KitOption Notice = new("notice", TsNotice.Looks);
-        public static readonly KitOption SubRowLines = new("subrow-lines", SubRowView.LinesValues);
         public static readonly KitOption SubRowWell = new("subrow-well", SubRowView.WellLooks);
         public static readonly KitOption SubRowPeriod = new("subrow-period", SubRowView.PeriodLooks);
-        public static readonly KitOption SubRowEdge = new("subrow-edge", SubRowView.EdgeLooks);
         public static readonly KitOption NavHighlight = new("nav-highlight", TsNavBar.HighlightValues);
         public static readonly KitOption NavHiLook = new("nav-hilook", TsNavBar.HiLooks);
         public static readonly KitOption NavDepth = new("nav-depth", null, KitOption.Text(TsNavBar.DepthDefault));
@@ -52,7 +50,7 @@ namespace TileStories.Services
         public static readonly KitOption ButtonShine = new("button-shine", new[] { "off", "on" });
 
         public static readonly IReadOnlyList<KitOption> All =
-            new[] { Notice, SubRowLines, SubRowWell, SubRowPeriod, SubRowEdge, NavHighlight, NavHiLook, NavDepth, Chevron, TitleWeight, LiveLight, Aurora, ButtonShine };
+            new[] { Notice, SubRowWell, SubRowPeriod, NavHighlight, NavHiLook, NavDepth, Chevron, TitleWeight, LiveLight, Aurora, ButtonShine };
 
         public static Dictionary<string, string> Valid(IEnumerable<KeyValuePair<string, string>> options)
         {

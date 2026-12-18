@@ -13,22 +13,18 @@ namespace TileStories.Editor.Tests
     public class KitFormsTests
     {
         [Test]
-        public void TheSubRow_DressesItsKindsAndItsChevron_ByLayoutHeadAndEdge()
+        public void TheSubRow_DressesItsKindsAndItsChevron_ByLayoutAndHead()
         {
             var row = new SubRowView();
             var kind = row.AddKind("Photos", "photo");
             Assert.AreEqual("round", kind.Face, "row: the kinds are r11's round discs (AT-219)");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.RowClose), "its ⌄ is the row's close");
             Assert.IsFalse(row.Chevron.Wearing(TsChevron.OnPaper), "off the roller: the light disc");
-            Assert.IsTrue(row.Arc.Straight, "the rule edge: the line straight between the corners");
             row.Layout = "scroll";
             Assert.AreEqual("seal", kind.Face, "scroll: the kinds are seals");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.OnPaper), "on the roller");
             row.Layout = "row";
-            row.Alone = true;
-            row.EdgeLook = "arc";
-            Assert.IsFalse(row.Arc.Straight, "the arc edge: the line runs to the tips");
-            Assert.AreEqual(new[] { TsChevron.RowClose }, TsChevron.Wears.Where(row.Chevron.Wearing).ToArray(), "the arc edge: the same light ⌄, nothing bolder (dev 17 Dec)");
+            Assert.AreEqual(new[] { TsChevron.RowClose }, TsChevron.Wears.Where(row.Chevron.Wearing).ToArray(), "back on the row: only the row's close");
             Assert.AreEqual(TsChevron.Secondary, row.Chevron.Form, "the Secondary chevron (AT-75)");
             row.Head = true;
             Assert.AreEqual("round", kind.Face, "in a panel's head: round discs");

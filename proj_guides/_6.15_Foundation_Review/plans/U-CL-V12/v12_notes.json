@@ -1,0 +1,72 @@
+{
+  "item": {
+    "all": [
+      "!head band: TsPanelBar's glass band has square corners; the mock's head is a 30 pt pill bar -- open",
+      "!head: the kit's Where disc is the gold On-the-wall glyph (TsTopBar, AT-120); the mock's is a plain map disc -- Q-V12-1",
+      "!picture: inset in a frame, no progress line; the mock's runs to the panel's edges with its line (TsMediaFrame) -- open",
+      "!row 1 transport: the 10 s keys carry their '10'; the mock's are plain turn arrows (TsTransport.Key) -- open",
+      "!text panel: no grabber; title one type step larger than the mock's -- open",
+      "!item bar: Azu's avatar and '1 of 12' are the demo's data (avatar picture not set) -- demo, open"
+    ]
+  },
+  "alerts": {
+    "all": [
+      "!notice: no close X glyph, the actions sit beside the words (the mock: under them, link left, button right), no light line under the plate (--ts-notice-light-* tokens are in, TsNotice has no part for it yet) -- open",
+      "!search row: the Find overlay adds a mic disc and a filter disc; the V12d mock shows the filter as a bare glyph and no mic (the V11 mock has both) -- Q-V12-2"
+    ]
+  },
+  "controls": {
+    "all": [
+      "!head band: TsPanelBar's glass band has square corners; the mock's head is a 30 pt pill bar -- open",
+      "!AR status row: the demo's list row, not the mock's disc + badge + eyebrow + close (A2/A13 parts) -- open",
+      "!segmented: the unchosen words bold (TsSegmented sets bold on every segment); the mock's unchosen are regular -- open"
+    ]
+  },
+  "cards": {
+    "all": [
+      "!steps pill: the mock's dots + '1 of 4' pill; Unity shows the words only -- open",
+      "!Guide me: Azu's avatar in the mock, the spark glyph in Unity -- demo, open"
+    ]
+  },
+  "downloads": {
+    "all": [
+      "!head: the mock's download glyph + 19 pt title; Unity's title one step larger, no glyph -- open"
+    ]
+  },
+  "cardbar": {
+    "all": [
+      "!Guide item: the mock's Azu avatar disc; Unity's spark disc (the card bar's Guide face) -- open"
+    ]
+  },
+  "subrow": {
+    "all": [
+      "!the sub-row: the mock's keys and period line sit in one raised panel with a ruled head; Unity's keys float over the wall above a separate period panel (SubRowView) -- open"
+    ]
+  },
+  "ontap": {
+    "all": [
+      "!the tapped place's balloon: the mock's big place balloon (its words inside, the thumbnail, the pin under it); Unity's FullBalloonView is the kind balloon with a tape -- open",
+      "!the four kinds' balloons and tapes: placed and tied, sizes and tape tilt not yet the mock's -- open"
+    ]
+  },
+  "parts": {
+    "all": [
+      "!only the balloon of the 7 parts is composed (edge indicator, animated icon, open row, demo arc, show frame, Mini to come) -- open"
+    ]
+  },
+  "media1": {
+    "all": [
+      "!not yet compared part by part in this cycle -- open"
+    ]
+  },
+  "media2": {
+    "all": [
+      "!not yet compared part by part in this cycle -- open"
+    ]
+  },
+  "homebar": {
+    "all": [
+      "main bar labels bold, Explore the three-line menu, Guide disc the glass disc face (morning list U5, 6, 9)"
+    ]
+  }
+}

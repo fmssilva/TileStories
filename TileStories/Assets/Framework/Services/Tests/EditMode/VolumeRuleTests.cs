@@ -32,6 +32,17 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void ACurvedEdge_RunsStraightFromRowToRow_NoSteps()
+        {
+            // morning list 10: a disc's ring is rows of trapezoids, each row's foot where the next row's top starts
+            var disc = new RRect(0, 0, 40, 40, 20, 20, 20, 20);
+            var ring = VolumeRule.Bands(VolumeRule.Parse("0 0 0 1.5px #000000")[0], disc).Where(q => q.X0 < 20f).OrderBy(q => q.Y0).ToList();
+            Assert.Greater(ring.Count(q => Mathf.Abs(q.X0 - q.X0b) > 0.2f), 4, "the rows slant along the curve");
+            for (int i = 1; i < ring.Count; i++)
+                if (Mathf.Abs(ring[i].Y0 - ring[i - 1].Y1) < 0.01f) Assert.AreEqual(ring[i - 1].X0b, ring[i].X0, 0.01f, "row " + i + " starts where the last one ends");
+        }
+
+        [Test]
         public void TheTopLine_FillsOnlyTheFirstRows_AndTheRim_TheEdgeAllRound()
         {
             var line = VolumeRule.Bands(VolumeRule.Parse("inset 0 2px 0 #FFFFFF")[0], Face);

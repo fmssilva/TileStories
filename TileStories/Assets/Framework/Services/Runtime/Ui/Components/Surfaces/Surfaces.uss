@@ -1,4 +1,4 @@
-/* Surfaces (the Lab's components/surfaces.css): the App tab's one surface kind set (TsSurface: glass, solid, ink, raised, stage, card)
+/* Surfaces (the Lab's components/surfaces.css): the App tab's one surface kind set (TsSurface: glass, solid, ink, raised, stage, plate, card, nested)
    and TsPanel, the container that wears it. Premium: the face on its radius (size s | m | l = radius m | l | xl), glass = the dense
    tint (no backdrop blur in UI Toolkit), solid on --ts-panel with a hairline, ink = the inverse plate, card = a compact card on the
    surface. Playful: the hand generator's box (TsRoughFrame, one step rounder): the face with its lip and volume, ink its own plate. */
@@ -26,6 +26,9 @@
 .ts-surface--raised { background-color: var(--ts-sheet-open); border-color: var(--ts-glass-over-edge); }
 .ts-surface--raised > .ts-volume { display: flex; --vol: "well"; }
 .ts-surface--card { background-color: var(--ts-surface); }
+/* nested (V12d, AT-255): a card inside a page or panel -- the nested glass face, no line, the nested relief (choice cards) */
+.ts-surface.ts-surface--nested { background-color: var(--ts-glass-nested); border-width: 0; }
+.ts-surface--nested > .ts-volume { display: flex; --vol: "nested"; }
 .ts-surface--open-top { border-top-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 /* a flat strip (TsSurface.Strip): the card face ruled at its foot, or at its top -- Premium's hairline, Playful's open hand line (its rule);
    off = a host that paints nothing (a part draws its own face) */
@@ -54,6 +57,7 @@
 .ts-style-balloons .ts-surface--plate > .ts-frame { --hand-face: var(--ts-glass-plate); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--raised > .ts-frame { --hand-face: var(--ts-sheet-open); }
 .ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-face: var(--ts-glass-nested); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-surface--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 

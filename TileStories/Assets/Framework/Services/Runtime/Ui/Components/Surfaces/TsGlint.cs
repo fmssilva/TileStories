@@ -10,6 +10,7 @@ namespace TileStories.Services
     {
         public const string Block = "ts-glint";
         private const int Segments = 28;
+        private const float StrokeWidth = 3f;
 
         private GlintSpec _spec;
 
@@ -173,7 +174,7 @@ namespace TileStories.Services
             var p = mgc.painter2D;
             Vector2 P(float x, float y) => o + s.At + new Vector2(x, y) * s.Scale;
             p.strokeColor = _spec.Stroke;
-            p.lineWidth = 3f * s.Scale;
+            p.lineWidth = StrokeWidth * s.Scale;
             p.lineCap = LineCap.Round;
             p.BeginPath();
             p.MoveTo(P(3f, 21f));

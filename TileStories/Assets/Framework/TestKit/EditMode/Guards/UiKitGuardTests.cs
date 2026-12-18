@@ -24,7 +24,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 5,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6, // + the graded rim's per-row tint (U-CL VOL, AT-238)
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = 1, // a missing glint token draws no glint (Color.clear), AT-236
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,

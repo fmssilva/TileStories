@@ -29,7 +29,6 @@ namespace TileStories.Tests
             public VisualElement Root;
             public TsIconButton[] Media;
             public TsButton Guide, GuideCta;
-            public SubRowView SubRow;
             public TsNavBar Bar, BarChosen;
             public bool Playful => Style == "playful";
             public bool Dark => Mode == "dark";
@@ -91,11 +90,6 @@ namespace TileStories.Tests
             l.GuideCta = new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Cta = true };
             root.Add(l.Guide);
             root.Add(l.GuideCta);
-            l.SubRow = new SubRowView();
-            l.SubRow.AddButton("Guide", "sparkles", "guide");
-            l.SubRow.AddButton("Media", "image", "media");
-            l.SubRow.Open = 1;
-            root.Add(l.SubRow);
             l.Bar = MainBar(0, 1);
             l.BarChosen = MainBar(1, 1);
             root.Add(l.Bar);
@@ -194,16 +188,6 @@ namespace TileStories.Tests
                 }
                 Assert.Greater(Distance(normal, selected), 0.2f, $"{l}: Selected never the Normal face");
                 Assert.IsTrue(l.Media[2].ClassListContains(TsIconButton.Block + "--strong") && !l.Media[0].ClassListContains(TsIconButton.Block + "--strong"), $"{l}: the state class");
-            }
-        }
-
-        [Test]
-        public void SubRow_TheOpenButtonIsSelected()
-        {
-            foreach (var l in _looks)
-            {
-                Assert.IsTrue(l.SubRow.Buttons[1].Selected && !l.SubRow.Buttons[0].Selected, $"{l}: Media open = Selected, Guide not");
-                Assert.AreEqual(ButtonStateRule.State.Selected, l.SubRow.Buttons[1].State, $"{l}: the App tab's Selected state");
             }
         }
 

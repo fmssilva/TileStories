@@ -1,0 +1,56 @@
+pl | head bar | mock T 1.6 B 2.9 L 3.2 R 1.8 | Unity T 1.2 B 2.1 L 2.9 R 1.1  < 3:1
+pl | settings panel | mock T 2.7 B 1.9 L 4.3 R 3.0 | Unity T 2.1 B 2.1 L 4.2 R 2.8  < 3:1
+pl | switch knob on | mock T 10.5 B 11.4 L 8.7 R 11.1 | Unity T 9.3 B 9.6 L 10.3 R 9.5
+pl | slider knob | mock T 1.4 B 2.4 L 8.7 R 2.8 | Unity T 5.5 B 5.5 L 5.6 R 5.5
+pl | nested panel | mock T 1.4 B 2.2 L 1.5 R 1.5 | Unity T 1.9 B 2.2 L 1.5 R 1.5  < 3:1
+pl | seg chosen | mock T 2.7 B 2.3 L 1.9 R 1.4 | Unity T 5.0 B 5.2 L 5.1 R 5.0
+pl | search bar | mock T 1.4 B 4.2 L 3.0 R 1.5 | Unity T 1.4 B 2.8 L 2.2 R 1.7  < 3:1
+pl | gear disc | mock T 4.7 B 1.7 L 1.5 R 4.9 | Unity T 5.0 B 1.8 L 1.5 R 2.1  < 3:1
+pl | Through time | mock T 3.8 B 7.6 L 6.3 R 2.5 | Unity T 4.0 B 5.9 L 6.6 R 4.4
+pl | main bar | mock T 3.9 B 6.8 L 1.5 R 11.5 | Unity T 1.9 B 3.8 L 3.0 R 1.8  < 3:1
+pl | main bar Guide disc | mock T 2.5 B 2.5 L 2.3 R 2.3 | Unity T 2.2 B 2.4 L 1.8 R 1.8  < 3:1
+pl | choice card | mock T 9.3 B 9.3 L 9.3 R 9.3 | Unity T 1.3 B 1.0 L 9.1 R 1.3  < 3:1
+pl | item panel | mock T 2.6 B 2.2 L 3.6 R 4.2 | Unity T 1.6 B 5.1 L 3.0 R 1.6  < 3:1
+pl | item text panel | mock T 1.6 B 7.6 L 3.7 R 4.5 | Unity T 5.4 B 4.2 L 2.5 R 1.5  < 3:1
+pd | head bar | mock T 10.5 B 4.2 L 11.4 R 10.1 | Unity T 1.2 B 2.1 L 2.9 R 1.1  < 3:1
+pd | settings panel | mock T 4.9 B 6.9 L 3.4 R 5.2 | Unity T 3.3 B 9.6 L 3.9 R 5.9
+pd | switch knob on | mock T 13.0 B 3.5 L 9.5 R 5.5 | Unity T 11.2 B 10.5 L 13.2 R 10.7
+pd | slider knob | mock T 15.5 B 2.6 L 9.4 R 3.1 | Unity T 6.2 B 6.2 L 6.3 R 5.1
+pd | nested panel | mock T 9.0 B 1.5 L 1.5 R 1.5 | Unity T 8.4 B 1.5 L 1.5 R 1.4  < 3:1
+pd | seg chosen | mock T 10.6 B 3.1 L 4.7 R 5.5 | Unity T 9.3 B 5.7 L 6.0 R 6.1
+pd | search bar | mock T 10.9 B 2.6 L 4.7 R 10.8 | Unity T 4.2 B 3.5 L 5.0 R 12.0
+pd | gear disc | mock T 4.8 B 7.3 L 9.5 R 3.8 | Unity T 4.6 B 4.2 L 8.0 R 5.2
+pd | Through time | mock T 7.9 B 2.1 L 2.5 R 5.7 | Unity T 4.3 B 2.5 L 2.5 R 6.6  < 3:1
+pd | main bar | mock T 4.1 B 1.9 L 9.5 R 2.4 | Unity T 2.4 B 3.5 L 4.9 R 7.3  < 3:1
+pd | main bar Guide disc | mock T 6.2 B 4.7 L 7.5 R 7.7 | Unity T 7.2 B 2.9 L 4.4 R 4.5  < 3:1
+pd | choice card | mock T 13.1 B 13.1 L 13.1 R 13.1 | Unity T 1.7 B 1.0 L 13.6 R 1.7  < 3:1
+pd | item panel | mock T 2.6 B 6.6 L 4.0 R 3.9 | Unity T 3.7 B 2.8 L 5.9 R 10.1  < 3:1
+pd | item text panel | mock T 7.1 B 1.8 L 4.0 R 3.1 | Unity T 4.6 B 3.2 L 7.3 R 12.0
+yl | head bar | mock T 12.1 B 6.4 L 13.5 R 11.3 | Unity T 1.2 B 2.1 L 2.9 R 1.1  < 3:1
+yl | settings panel | mock T 6.3 B 11.2 L 7.2 R 7.5 | Unity T 7.9 B 12.5 L 7.3 R 7.7
+yl | switch knob on | mock T 9.2 B 10.2 L 8.7 R 9.9 | Unity T 15.3 B 15.7 L 10.3 R 15.6
+yl | slider knob | mock T 1.0 B 2.4 L 8.7 R 2.8 | Unity T 16.7 B 16.7 L 16.7 R 16.7
+yl | nested panel | mock T 2.2 B 4.2 L 2.3 R 2.2 | Unity T 2.9 B 5.1 L 2.3 R 2.8  < 3:1
+yl | seg chosen | mock T 9.2 B 10.1 L 9.4 R 7.8 | Unity T 8.5 B 13.3 L 15.5 R 13.3
+yl | search bar | mock T 12.3 B 5.0 L 5.4 R 12.5 | Unity T 13.0 B 5.6 L 5.8 R 14.1
+yl | gear disc | mock T 5.5 B 10.9 L 5.7 R 5.4 | Unity T 4.6 B 9.4 L 14.4 R 6.2
+yl | Through time | mock T 7.8 B 7.6 L 6.4 R 6.3 | Unity T 7.6 B 6.0 L 6.9 R 8.8
+yl | main bar | mock T 9.2 B 6.8 L 5.3 R 11.5 | Unity T 3.2 B 4.5 L 4.7 R 8.9
+yl | main bar Guide disc | mock T 6.8 B 9.7 L 13.9 R 13.4 | Unity T 3.3 B 12.0 L 14.1 R 14.1
+yl | choice card | mock T 10.6 B 11.7 L 11.7 R 11.4 | Unity T 15.0 B 1.0 L 15.0 R 15.0  < 3:1
+yl | item panel | mock T 8.3 B 10.2 L 7.5 R 8.3 | Unity T 10.6 B 6.2 L 6.5 R 11.3
+yl | item text panel | mock T 10.8 B 7.8 L 6.1 R 5.3 | Unity T 6.5 B 6.4 L 8.5 R 12.1
+yd | head bar | mock T 10.5 B 5.8 L 11.6 R 10.0 | Unity T 1.2 B 2.1 L 2.9 R 1.1  < 3:1
+yd | settings panel | mock T 5.7 B 8.7 L 6.9 R 7.4 | Unity T 3.4 B 10.1 L 6.3 R 6.8
+yd | switch knob on | mock T 9.0 B 4.7 L 6.7 R 6.5 | Unity T 13.0 B 11.5 L 5.8 R 12.3
+yd | slider knob | mock T 10.5 B 1.1 L 6.7 R 3.2 | Unity T 15.0 B 13.8 L 9.0 R 9.1
+yd | nested panel | mock T 9.5 B 3.4 L 3.4 R 3.1 | Unity T 10.3 B 7.7 L 8.0 R 7.5
+yd | seg chosen | mock T 11.1 B 7.5 L 7.4 R 8.8 | Unity T 5.6 B 9.5 L 11.8 R 10.5
+yd | search bar | mock T 10.6 B 4.8 L 4.6 R 10.6 | Unity T 4.0 B 4.1 L 4.8 R 11.9
+yd | gear disc | mock T 5.0 B 7.8 L 10.0 R 5.2 | Unity T 4.4 B 4.0 L 8.3 R 5.3
+yd | Through time | mock T 7.6 B 8.9 L 7.3 R 5.5 | Unity T 4.2 B 5.3 L 5.8 R 8.3
+yd | main bar | mock T 8.8 B 7.6 L 9.4 R 9.8 | Unity T 3.5 B 4.9 L 6.0 R 6.8
+yd | main bar Guide disc | mock T 6.3 B 10.0 L 13.1 R 13.9 | Unity T 4.1 B 6.4 L 6.3 R 6.3
+yd | choice card | mock T 9.3 B 10.4 L 10.4 R 10.0 | Unity T 13.0 B 1.0 L 13.3 R 13.0  < 3:1
+yd | item panel | mock T 2.5 B 8.3 L 5.5 R 4.8 | Unity T 5.0 B 5.5 L 5.9 R 9.8
+yd | item text panel | mock T 8.9 B 9.2 L 6.0 R 5.3 | Unity T 5.0 B 5.7 L 7.4 R 11.5

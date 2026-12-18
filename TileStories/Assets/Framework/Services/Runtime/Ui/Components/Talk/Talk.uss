@@ -217,3 +217,27 @@
 .ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }
 .ts-bubble__picture { width: var(--ts-space-6); height: var(--ts-space-6); margin-left: var(--ts-space-2); }
+
+/* V12d (AT-255): the option a nested card (TsSurface nested), its sign in a raised glass disc, a grid option's words from the left;
+   chosen = the accent ring */
+.ts-choice .ts-choice__opt.ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-accent); }
+.ts-choice__icon {
+    width: var(--ts-choice-disc);
+    height: var(--ts-choice-disc);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-button-glass);
+}
+.ts-choice__icon > .ts-volume { display: flex; --vol: "control"; }
+.ts-choice__icon > .ts-icon { color: var(--ts-ink); }
+.ts-choice--grid .ts-choice__text { align-items: flex-start; }
+.ts-choice--grid .ts-choice__words, .ts-choice--grid .ts-choice__sub { -unity-text-align: upper-left; }
+.ts-choice--grid > .ts-choice__opt { align-items: flex-start; }
+.ts-style-balloons .ts-choice .ts-choice__opt > .ts-frame, .ts-style-balloons .ts-choice .ts-choice__opt--on > .ts-frame { --hand-face: var(--ts-glass-nested); --hand-lip: "0"; }
+/* Playful: the chosen card's accent ring is the hand painter's, never a CSS outline */
+.ts-style-balloons .ts-choice .ts-choice__opt--on { border-width: 0; }
+.ts-style-balloons .ts-choice .ts-choice__opt--on > .ts-frame { --hand-ring: var(--ts-accent); }
+.ts-style-balloons .ts-choice .ts-choice__opt--on .ts-choice__words { color: var(--ts-ink); }
+.ts-style-balloons .ts-choice .ts-choice__opt--on .ts-choice__sub { color: var(--ts-ink-2); }

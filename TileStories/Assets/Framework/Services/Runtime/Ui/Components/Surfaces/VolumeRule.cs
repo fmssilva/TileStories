@@ -50,9 +50,11 @@ namespace TileStories.Services
         }
     }
 
+    // One row of a layer: a trapezoid from X0..X1 at its top (Y0) to X0b..X1b at its foot (Y1), so a curve's edge runs straight between
+    // rows instead of in steps (morning list 10: no jagged curves)
     public struct VolumeQuad
     {
-        public float X0, X1, Y0, Y1;
+        public float X0, X1, X0b, X1b, Y0, Y1;
         public Color Top, Bottom;
     }
 
@@ -149,17 +151,31 @@ namespace TileStories.Services
                 float y1 = Mathf.Min(y + step, yTo), mid = (y + y1) / 2f;
                 if (!shape.Span(mid, out float a0, out float a1)) continue;
                 Color c0 = at != null ? at(y) : top, c1 = at != null ? at(y1) : bottom;
+                // - the edges at the row's top and foot (the mid's where the shape has no span there)
+                if (!shape.Span(y, out float t0, out float t1)) { t0 = a0; t1 = a1; }
+                if (!shape.Span(y1, out float b0, out float b1)) { b0 = a0; b1 = a1; }
                 if (hole.Span(mid, out float h0, out float h1))
                 {
-                    if (h0 > a0) quads.Add(Quad(a0, Mathf.Min(h0, a1), y, y1, c0, c1));
-                    if (h1 < a1) quads.Add(Quad(Mathf.Max(h1, a0), a1, y, y1, c0, c1));
+                    if (!hole.Span(y, out float ht0, out float ht1)) { ht0 = h0; ht1 = h1; }
+                    if (!hole.Span(y1, out float hb0, out float hb1)) { hb0 = h0; hb1 = h1; }
+                    if (h0 > a0)
+                    {
+                        // - never past the hole's edge: where the shape starts inside it, the piece closes to a point on that edge
+                        float it = Mathf.Min(ht0, t1), ib = Mathf.Min(hb0, b1);
+                        quads.Add(Quad(Mathf.Min(t0, it), it, Mathf.Min(b0, ib), ib, y, y1, c0, c1));
+                    }
+                    if (h1 < a1)
+                    {
+                        float it = Mathf.Max(ht1, t0), ib = Mathf.Max(hb1, b0);
+                        quads.Add(Quad(it, Mathf.Max(t1, it), ib, Mathf.Max(b1, ib), y, y1, c0, c1));
+                    }
                 }
-                else quads.Add(Quad(a0, a1, y, y1, c0, c1));
+                else quads.Add(Quad(t0, t1, b0, b1, y, y1, c0, c1));
             }
         }
 
-        private static VolumeQuad Quad(float x0, float x1, float y0, float y1, Color top, Color bottom) =>
-            new() { X0 = x0, X1 = x1, Y0 = y0, Y1 = y1, Top = top, Bottom = bottom };
+        private static VolumeQuad Quad(float x0, float x1, float x0b, float x1b, float y0, float y1, Color top, Color bottom) =>
+            new() { X0 = x0, X1 = x1, X0b = x0b, X1b = x1b, Y0 = y0, Y1 = y1, Top = top, Bottom = bottom };
 
         public static bool TryGradient(string text, out Color top, out Color bottom) => TryGradient(text, out top, out _, out _, out bottom);
 

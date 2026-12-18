@@ -73,7 +73,7 @@ namespace TileStories.Wall
             AddToClassList(Block);
             AddToClassList(Block + (balloon ? "--bunch" : "--panel"));
             pickingMode = PickingMode.Ignore;
-            Kinds = new SubRowView { Alone = true, Layout = balloon ? "scroll" : "row", name = "ontap-kinds" };
+            Kinds = new SubRowView { Layout = balloon ? "scroll" : "row", name = "ontap-kinds" };
             foreach (var k in kinds ?? new TapButton[0])
             {
                 string action = k.Action;

@@ -35,7 +35,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void PeriodKeysAndDots_TheChosenInAccent_TheMomentInGold()
         {
-            var row = new SubRowView { Alone = true, Shown = true };
+            var row = new SubRowView { Shown = true };
             Assert.IsFalse(row.ClassListContains("ts-subrow--periods"), "no keys: no periods part");
             foreach (string era in new[] { "MEDIEVAL", "THE PALACE", "POMBALINE" }) row.AddPeriodKey(era);
             foreach (string year in new[] { "1128", "1755", "Today" }) row.AddPeriodDot(year);
@@ -53,7 +53,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheRowsClose_IsTheSecondaryChevron_PointingDown()
         {
-            var row = new SubRowView { Alone = true, Shown = true };
+            var row = new SubRowView { Shown = true };
             Assert.AreEqual((TsChevron.Down, TsChevron.Secondary), (row.Chevron.Direction, row.Chevron.Form), "DC-94/MD-649/AT-61: one close, the Secondary chevron, down (Q4)");
             Assert.IsTrue(row.Chevron.ClassListContains("ts-subrow__close"), "placed by the Sub-row's own close rule");
             Assert.IsNull(row.Q<TsIconButton>("subrow-close"), "no second close drawn beside it");
@@ -62,7 +62,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheInnerLine_ItsAccentTopLine_AndASecondaryUpChevron()
         {
-            var row = new SubRowView { Alone = true, Shown = true };
+            var row = new SubRowView { Shown = true };
             int closed = 0;
             var body = row.AddInner("1 NOVEMBER 1755", () => closed++);
             Assert.AreEqual(0, closed);
@@ -76,7 +76,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheHeadForm_TheChosenKindCarriesTheAccentAndItsCheck_OneAtATime()
         {
-            var row = new SubRowView { Alone = true, Shown = true, Head = true };
+            var row = new SubRowView { Shown = true, Head = true };
             Assert.IsTrue(row.ClassListContains("ts-subrow--head"), "md-22: the panel head form");
             var all = row.AddKind("All", "grid");
             var cube = row.AddKind("3D", "sparkles");

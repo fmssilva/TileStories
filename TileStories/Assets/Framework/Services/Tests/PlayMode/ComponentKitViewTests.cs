@@ -301,13 +301,9 @@ namespace TileStories.Tests
             ("tile", l.Tile, HandShapeKind.Box, "--ts-surface"),
             ("stamp", l.StampL, HandShapeKind.Box, ""),
             ("stamp seal", Part(l.StampL, "ts-stamp__seal"), HandShapeKind.Circle, "--ts-accent"),
-            ("switch off", Part(l.SwitchOff, "unity-toggle__input"), HandShapeKind.Pill, "--ts-line"),
-            ("switch on", Part(l.SwitchOn, "unity-toggle__input"), HandShapeKind.Pill, "--ts-accent"),
-            ("switch knob", Part(l.SwitchOn, "ts-switch__knob"), HandShapeKind.Circle, "--ts-surface"),
-            ("slider track", Part(l.Slider, "unity-base-slider__tracker"), HandShapeKind.Pill, "--ts-surface-2"),
-            ("slider thumb", Part(l.Slider, "ts-slider__knob"), HandShapeKind.Circle, "--ts-surface"),
-            ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, "--ts-role-story"),
-            ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, "--ts-tonal"),
+            // - V12d (AT-255): the switch and the slider are the same wells and glass knobs in every look, no hand line (the mock's controls_0)
+            ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, "--ts-glass-nested"),
+            ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, "--ts-glass-nested"),
             ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
             ("badge", l.Correct, HandShapeKind.Pill, "--ts-correct-fill"),
             ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
@@ -717,7 +713,7 @@ namespace TileStories.Tests
                     AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
                     AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
                     Assert.AreEqual(Token(l, "--ts-outline").a, HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: AT-112 the track wears the hand line (md-02 yl) in the look's outline ink (Playful dark .88, G-A)");
-                    Assert.AreEqual(Token(l, "--ts-outline").a, HandShapeRule.Ink(Hand(on)).a, 0.01f, $"{l}: AT-112 the chosen pill wears the hand line in the look's outline ink");
+                    Assert.IsNull(Hand(on), $"{l}: V12d (AT-255): the chosen pill is the accent face with no hand line of its own, the track's line round it");
                 }
                 else
                     Assert.AreNotEqual(Ground(on), Ground(l.SegPlain.Items[1]), $"{l}: the chosen segment lays its own ground");

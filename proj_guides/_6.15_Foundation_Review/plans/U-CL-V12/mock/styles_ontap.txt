@@ -1,0 +1,118 @@
+== phone 0 yl phone lyl c3 play tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,6.0 272.0x64.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,18.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @272.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @287.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(251, 250, 247, 0.92) 0px 0px 0px 2px r=50% op=1
+  svg. @324.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @339.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @6.0,584.0 153.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @309.5,584.0 75.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @323.5,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(251, 250, 247, 0.92) sh=rgba(242, 181, 68, 0.42) 0px 0px 14px 1px, rgba(20, 17, 13, 0.38) 0px 10px 20px -10px, rgba(20, 17, 13, 0.14) 0px 2px 4px -1px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @170.3,622.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @220.3,616.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(78, 56, 12) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(20, 17, 13) ls=normal lh=normal
+  svg. @32.0,640.0 326.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @46.8,653.6 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @0.0,0.0 390.0x720.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @52.0,136.0 52.0x52.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(27, 20, 70) 0px 0px 0px 2px, rgba(0, 0, 0, 0.35) 0px 4px 8px 0px r=50% op=1
+  [balloon eyebrow] div. @70.0,196.0 176.0x13.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="LISBON" 10.5px 700 Atk col=rgb(26, 18, 6) ls=0.84px lh=12.6px
+   svg. @127.6,196.0 13.0x13.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [balloon eyebrow] div. @70.0,211.0 176.0x12.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="C. 1500 TO 1755" 10.5px 700 Atk col=rgb(26, 18, 6) ls=0.84px lh=12.6px
+   svg. @115.5,228.6 118.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [title] div.t-title @123.5,231.6 69.1x46.2 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="RibeiraPalace" 22px 800 Fred col=rgb(26, 18, 6) ls=normal lh=23.1px
+ div.abs.disc @100.0,476.0 40.0x40.0 bg=rgb(217, 119, 6) sh=rgb(27, 20, 70) 0px 0px 0px 2.5px, rgba(0, 0, 0, 0.4) 0px 4px 8px 0px r=50% op=1
+  svg. @110.0,486.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @280.0,175.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @308.8,188.7 50.6x27.5 bg=rgb(251, 246, 236) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Guide" 11px 700 Atk col=rgb(20, 17, 13) ls=normal lh=11px
+  svg. @299.7,179.7 68.5x45.5 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @296.0,231.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @324.8,244.7 51.2x27.6 bg=rgb(251, 246, 236) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="About" 11px 700 Atk col=rgb(20, 17, 13) ls=normal lh=11px
+  svg. @315.7,235.6 69.5x45.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @300.0,287.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @328.8,300.7 52.0x27.7 bg=rgb(251, 246, 236) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Media" 11px 700 Atk col=rgb(20, 17, 13) ls=normal lh=11px
+  svg. @319.7,291.6 70.5x45.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @288.0,343.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @316.7,357.2 44.9x26.7 bg=rgb(251, 246, 236) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Save" 11px 700 Atk col=rgb(20, 17, 13) ls=normal lh=11px
+  svg. @307.7,348.2 62.6x44.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+== phone 1 yd phone lyd c3 navy play tk
+ div.v.bar.abs.flex @14.0,14.0 256.0x48.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=24px op=1
+  svg. @28.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [search] span. @57.0,28.0 180.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Search or ask" 15.5px 400 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @237.0,28.5 19.0x19.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @6.0,6.0 272.0x64.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,18.3 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @280.0,16.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @292.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @272.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @287.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.disc.abs @332.0,16.0 44.0x44.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+  svg. @344.0,28.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  i.abs @364.0,15.0 13.0x13.0 bg=rgb(47, 163, 90) sh=rgba(17, 26, 72, 0.92) 0px 0px 0px 2px r=50% op=1
+  svg. @324.0,8.0 60.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @339.5,22.6 16.6x11.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @14.0,372.0 70.0x92.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/mascot/thumbs/azu.png") r=0px op=1
+ div.v.bar.abs.flex @14.0,592.0 136.9x40.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+  svg. @24.0,603.0 18.0x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [through time] span. @49.0,603.0 87.9x18.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Through time" 14px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @6.0,584.0 153.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @20.0,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @317.5,592.0 58.5x40.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=20px op=1
+  svg. @329.5,604.0 16.0x16.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @309.5,584.0 75.0x56.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @323.5,596.0 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.v.bar.abs.flex @40.0,648.0 310.0x62.0 bg=rgba(17, 26, 72, 0.94) sh=rgba(214, 226, 255, 0.85) 0px 2px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=31px op=1
+   svg. @83.3,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @74.0,683.5 40.7x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Explore" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+   div.v.disc.ctaA @178.3,630.0 52.0x52.0 bg=rgba(17, 26, 72, 0.92) sh=rgba(240, 178, 72, 0.32) 0px 0px 14px 1px, rgba(0, 0, 0, 0.5) 0px 6px 12px -4px r=50% op=1
+    svg. @192.3,644.0 24.0x24.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @170.3,622.0 68.0x68.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+    svg. @220.3,616.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar Guide] div.lbl @188.6,683.0 31.6x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="Guide" 11.5px 700 Atk col=rgb(246, 199, 102) ls=normal lh=normal
+   svg. @294.0,659.5 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [bar label] div.lbl @295.1,683.5 19.8x15.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="You" 11.5px 700 Atk col=rgb(255, 248, 236) ls=normal lh=normal
+  svg. @32.0,640.0 326.0x78.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @46.8,653.6 23.8x16.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+ svg. @0.0,0.0 390.0x720.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ div.abs @52.0,136.0 52.0x52.0 bg=rgba(0, 0, 0, 0) img=url("file:///C:/Users/franc/Desktop/TileStories/proj_guides/_4.2_TileStories_Lab/lab_src/assets/paco_before_1755.jpg") sh=rgb(244, 239, 230) 0px 0px 0px 2px, rgba(0, 0, 0, 0.35) 0px 4px 8px 0px r=50% op=1
+  [balloon eyebrow] div. @70.0,196.0 176.0x13.0 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="LISBON" 10.5px 700 Atk col=rgb(26, 18, 6) ls=0.84px lh=12.6px
+   svg. @127.6,196.0 13.0x13.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  [balloon eyebrow] div. @70.0,211.0 176.0x12.6 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="C. 1500 TO 1755" 10.5px 700 Atk col=rgb(26, 18, 6) ls=0.84px lh=12.6px
+   svg. @115.5,228.6 118.0x60.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+   [title] div.t-title @123.5,231.6 69.1x46.2 bg=rgba(0, 0, 0, 0) r=0px op=1 txt="RibeiraPalace" 22px 800 Fred col=rgb(26, 18, 6) ls=normal lh=23.1px
+ div.abs.disc @100.0,476.0 40.0x40.0 bg=rgb(217, 119, 6) sh=rgb(244, 239, 230) 0px 0px 0px 2.5px, rgba(0, 0, 0, 0.4) 0px 4px 8px 0px r=50% op=1
+  svg. @110.0,486.0 20.0x20.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @280.0,175.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @308.8,188.7 50.6x27.5 bg=rgb(17, 26, 72) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Guide" 11px 700 Atk col=rgb(255, 248, 236) ls=normal lh=11px
+  svg. @299.7,179.7 68.5x45.5 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @296.0,231.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @324.8,244.7 51.2x27.6 bg=rgb(17, 26, 72) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="About" 11px 700 Atk col=rgb(255, 248, 236) ls=normal lh=11px
+  svg. @315.7,235.6 69.5x45.7 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @300.0,287.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @328.8,300.7 52.0x27.7 bg=rgb(17, 26, 72) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Media" 11px 700 Atk col=rgb(255, 248, 236) ls=normal lh=11px
+  svg. @319.7,291.6 70.5x45.8 bg=rgba(0, 0, 0, 0) r=0px op=1
+  svg. @288.0,343.0 22.0x22.0 bg=rgba(0, 0, 0, 0) r=0px op=1
+ [ribbon] div.abs.hl @316.7,357.2 44.9x26.7 bg=rgb(17, 26, 72) sh=rgba(0, 0, 0, 0.3) 0px 2px 4px 0px r=3px op=1 txt="Save" 11px 700 Atk col=rgb(255, 248, 236) ls=normal lh=11px
+  svg. @307.7,348.2 62.6x44.7 bg=rgba(0, 0, 0, 0) r=0px op=1

@@ -286,8 +286,8 @@ namespace TileStories.Editor.Tests
             @"\.(Chevron|Arc|SecondRow|Tab|Rule|Kinds\[[^\]]*\])\.style\.(opacity|backgroundColor|borderTopColor|borderBottomColor|borderLeftColor|borderRightColor|color|unityBackgroundImageTintColor)\s*=");
         private static readonly Dictionary<string, string> SubRowStrips = new()
         {
-            ["tab"] = "the chosen kind's tab in the main-row mode (Nav.uss; retired with that mode, C8 phase 2)",
-            ["rule"] = "the main-row and Playful hand rule (Nav.uss; the Premium rule edge is SubRowArc since C8)",
+            ["tab"] = "the short line a client puts under its open button (SubRowView.Tab; On tap's Media, OT-45/127)",
+            ["rule"] = "the main-row and Playful hand rule: SubRowView no longer builds it (C8 p2); its Nav.uss rules go in the C8 p2 sheet step",
             ["inner-rule"] = "the inner row's top line (Nav.uss; to SubRowArc in C8 phase 2)",
         };
 

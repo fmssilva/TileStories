@@ -149,7 +149,7 @@ namespace TileStories.Tests
         public IEnumerator TheFiltersPanelHead_NoLineNorChevron_RoundKinds_ThePrintsWordSizes_ARaisedWhen()
         {
             var row = Find<SubRowView>("md22-subrow");
-            Assert.AreEqual(DisplayStyle.None, row.Rule.resolvedStyle.display, "MD-481: no long line");
+            Assert.AreEqual(DisplayStyle.None, row.Arc.resolvedStyle.display, "MD-481: no long line");
             Assert.AreEqual(DisplayStyle.None, row.Chevron.resolvedStyle.display, "no close chevron: the field closes it");
             float disc = CardTestInput.TokenPx("--ts-chrome-disc");
             var all = row.Kinds[0].Q(className: "ts-ibtn__disc");

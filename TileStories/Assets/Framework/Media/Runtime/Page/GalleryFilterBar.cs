@@ -85,7 +85,7 @@ namespace TileStories.Media
             _eras.Clear();
             _points.Clear();
             _momentStops.Clear();
-            Rows = new SubRowView { Alone = true, Shown = true, Head = true, name = "rows" };
+            Rows = new SubRowView { Shown = true, Head = true, name = "rows" };
             Rows.AddToClassList(Block + "__rows");
             Root.Insert(0, Rows);
             string lang = AppWords.Language, audience = AppWords.Audience;

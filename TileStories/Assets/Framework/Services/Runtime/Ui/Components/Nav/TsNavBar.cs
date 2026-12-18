@@ -261,7 +261,8 @@ namespace TileStories.Services
                 bool chosen = i == index;
                 item.Button.EnableInClassList(ChosenClass, chosen);
                 item.Label.Role = Shown.Labels == NavBarLookRule.LabelsText ? "caption" : "tab";
-                item.Label.Weight = chosen ? "bold" : "role";
+                // - every label bold, the chosen one told by its ink (V12d, AT-255: morning list U5)
+                item.Label.Weight = "bold";
                 string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
                 bool hasIcon = !string.IsNullOrEmpty(key);
                 ((TsIcon)item.Icon).Key = key;

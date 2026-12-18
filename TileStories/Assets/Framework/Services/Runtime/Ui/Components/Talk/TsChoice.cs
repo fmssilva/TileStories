@@ -36,11 +36,12 @@ namespace TileStories.Services
             int index = _options.Count;
             var opt = new TsPressable(Block + "__opt", () => Select(index, true));
             TsParts.AddFrameAndRing(opt);
-            TsSurface.Wear(opt, "card", "s");
+            TsSurface.Wear(opt, "nested", "m");
             if (icon != "")
             {
                 var disc = new VisualElement { pickingMode = PickingMode.Ignore };
                 disc.AddToClassList(Block + "__icon");
+                disc.Add(new TsVolume { name = "volume" });
                 disc.Add(new TsIcon(icon));
                 opt.Add(disc);
             }

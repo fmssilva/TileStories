@@ -117,8 +117,8 @@ namespace TileStories.Services
                 int v = i * 4;
                 verts[v] = new Vertex { position = new Vector3(q.X0, q.Y0, Vertex.nearZ), tint = t };
                 verts[v + 1] = new Vertex { position = new Vector3(q.X1, q.Y0, Vertex.nearZ), tint = t };
-                verts[v + 2] = new Vertex { position = new Vector3(q.X1, q.Y1, Vertex.nearZ), tint = bt };
-                verts[v + 3] = new Vertex { position = new Vector3(q.X0, q.Y1, Vertex.nearZ), tint = bt };
+                verts[v + 2] = new Vertex { position = new Vector3(q.X1b, q.Y1, Vertex.nearZ), tint = bt };
+                verts[v + 3] = new Vertex { position = new Vector3(q.X0b, q.Y1, Vertex.nearZ), tint = bt };
                 int k = i * 6;
                 idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 1); idx[k + 2] = (ushort)(v + 2);
                 idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 2); idx[k + 5] = (ushort)(v + 3);

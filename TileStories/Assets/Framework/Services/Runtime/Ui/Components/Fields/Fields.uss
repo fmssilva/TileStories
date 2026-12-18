@@ -52,13 +52,18 @@
 /* NB-57: the glass search row wears Premium glass's volume (the Lab's .ts-glass-vol .ts-field--chrome.ts-mat-glass) */
 .ts-glass-vol .ts-field--chrome > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
-/* over the world (TsSurface.OverWorldClass, AT-216/217): the search row's glass in its soft neutral glow, every style; Premium's neutral
-   edge (never gold), Playful keeps its hand ink */
+/* over the world (TsSurface.OverWorldClass, AT-216/217): Premium's neutral edge (never gold), Playful keeps its hand ink */
 .ts-style-glass .ts-over-world .ts-field--chrome { border-color: var(--ts-world-edge); }
-.ts-over-world .ts-field--chrome > .ts-volume { display: flex; --vol: "world"; }
+/* V12d (AT-255, morning list 13): over the world too, the mock's tight glass drop, no wide glow */
+.ts-over-world .ts-field--chrome > .ts-volume { display: flex; --vol: "control"; }
 .ts-over-world .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
 .ts-field--chrome > .ts-field__glass, .ts-field--chrome .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
+/* morning list 4-5 (AT-255, V12d / V11 mocks): the words centred in the field at the mock's ink; a field's tool discs at its end
+   (the mock's 6 pt), the 44 pt target's own slack the inset */
+.ts-field__input > .unity-text-field__input, .ts-field__input .unity-base-text-field__input { justify-content: center; }
+.ts-field--chrome .ts-field__input .unity-text-element--placeholder, .ts-field--chrome .ts-field__input .unity-base-text-field__input--placeholder { color: var(--ts-glass-over-ink); }
+.ts-field.ts-field--tools { padding-right: 0; }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }
 
 /* The Field button (MD-168, 184, 264, 480): sized to its words, one target; the words fade by their own alpha under the filter icon */

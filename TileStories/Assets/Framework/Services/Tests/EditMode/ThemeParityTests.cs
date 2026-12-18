@@ -78,12 +78,13 @@ namespace TileStories.Editor.Tests
                 string text = look.Picks.TryGetValue("text", out var t) ? t : TextStepRule.Medium;
                 var mine = ThemeTableRule.Resolve(table, look.Mode, look.Picks, text);
                 var held = ThemeTableRule.Resolve(lab, look.Mode, look.Picks, text);
+                var ahead = new HashSet<string>(look.Values.Select(kv => kv.Key).Where(n => UnityAhead.Contains(n) || AheadHere(look, n)));
                 foreach (var kv in look.Values)
                 {
                     string name = kv.Key, want = kv.Value;
                     if (!string.Equals(held[name], want, System.StringComparison.OrdinalIgnoreCase)) { labOnly++; continue; }
                     string got = mine[name];
-                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || ThemeTableImport.AheadAt("style:" + look.Picks.GetValueOrDefault("style", "") + "/mode:" + look.Mode, name) || FollowsUnityAhead(look.Values, mine, want, got) || PickedByUnity(table, name, got)) { kept++; continue; }
+                    if (Named(name, look.Mode, got) || ahead.Contains(name) || FollowsUnityAhead(look.Values, ahead, mine, want, got) || PickedByUnity(table, name, got)) { kept++; continue; }
                     if (got != null && string.Equals(got, want, System.StringComparison.OrdinalIgnoreCase)) matched++;
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
@@ -94,8 +95,13 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
         }
 
-        private static bool FollowsUnityAhead(List<KeyValuePair<string, string>> lab, ResolvedTheme mine, string want, string got) =>
-            got != null && lab.Any(kv => UnityAhead.Contains(kv.Key) && mine[kv.Key] != null
+        // Unity-ahead at the look's places: its style's mode and each knob option it picks (knob:accent/marigold/mode:light)
+        private static bool AheadHere(LabThemeJson.Look look, string name) =>
+            ThemeTableImport.AheadAt("style:" + look.Picks.GetValueOrDefault("style", "") + "/mode:" + look.Mode, name)
+            || look.Picks.Any(p => p.Key != "style" && ThemeTableImport.AheadAt("knob:" + p.Key + "/" + p.Value + "/mode:" + look.Mode, name));
+
+        private static bool FollowsUnityAhead(List<KeyValuePair<string, string>> lab, HashSet<string> ahead, ResolvedTheme mine, string want, string got) =>
+            got != null && lab.Any(kv => ahead.Contains(kv.Key) && mine[kv.Key] != null
                 && string.Equals(kv.Value, want, System.StringComparison.OrdinalIgnoreCase) && string.Equals(mine[kv.Key], got, System.StringComparison.OrdinalIgnoreCase));
 
         [Test]
