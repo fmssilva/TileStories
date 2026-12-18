@@ -1,8 +1,8 @@
 # U-CL-KIT-U2 · App tab · level 2, lines and light
 Size: L
-Stage: plan
+Stage: build
 Base: b550239
-Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*
+Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md
 Model: opus, medium
 
 Goal: the demo screen of the App tab shows level 2 (lines and light over the U1 surfaces) in the 4 looks over the 3 walls: outline lit on top and shaded below, light line fading at the ends, halo only on CTA and notice state, divider; in Playful a fine, soft, irregular hand brush on every element.
@@ -21,14 +21,14 @@ Look: `domains/app-tab/_app-tab.md` §2 and «Regras de todos os ecrãs»
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | demo screen at level 2, 4 looks, normal wall, beside the mockup | img: TestEvidence/rounds/U-CL-KIT-U2/normal.jpg | same hierarchy, material, light | open |
-| 2 | design | the same over the sun wall and the dark wall | img: TestEvidence/rounds/U-CL-KIT-U2/sun.jpg, TestEvidence/rounds/U-CL-KIT-U2/dark.jpg | outline reads on every face | open |
-| 3 | design | Playful brush at 2x beside `pincel.jpg` | img: TestEvidence/rounds/U-CL-KIT-U2/brush_2x.jpg | variable width, wobble, tapered ends, overshoot, one line | open |
-| 4 | design | per line/light part: what Unity has today, its print, and the call (mockup · Unity · merge) with the reason | file: TestEvidence/rounds/U-CL-KIT-U2/today_vs_mock.md | every level-2 part in `valores.md` has a row | open |
-| 5 | code | brush rule: width limits, taper, overshoot, stable seed | test: HandPenRuleTests | all pass | open |
-| 6 | code | light line fades 0/22/78/100 % | test: GlintRuleTests | all pass | open |
-| 7 | code | no line, rim, glint or halo literal in kit or demo code | test: KitUseGuardTests | red with a planted literal, green without | open |
-| 8 | editor | node 1.2.3 edits outline, brush, light line, halo, divider and the demo screen follows | test: LinesEditorNodeTests | one real click per row | open |
-| 9 | data | theme level-2 values equal `valores.md` in the 4 looks | test: ThemeValuesMatchTests | 0 differences | open |
+| 1 | design | demo screen at level 2, 4 looks, normal wall, beside the mockup | img: TestEvidence/rounds/U-CL-KIT-U2/normal.jpg | same hierarchy, material, light | open: missing TestEvidence/rounds/U-CL-KIT-U2/normal.jpg |
+| 2 | design | the same over the sun wall and the dark wall | img: TestEvidence/rounds/U-CL-KIT-U2/sun.jpg, TestEvidence/rounds/U-CL-KIT-U2/dark.jpg | outline reads on every face | open: missing TestEvidence/rounds/U-CL-KIT-U2/sun.jpg |
+| 3 | design | Playful brush at 2x beside `pincel.jpg` | img: TestEvidence/rounds/U-CL-KIT-U2/brush_2x.jpg | variable width, wobble, tapered ends, overshoot, one line | open: missing TestEvidence/rounds/U-CL-KIT-U2/brush_2x.jpg |
+| 4 | design | per line/light part: what Unity has today, its print, and the call (mockup · Unity · merge) with the reason | file: TestEvidence/rounds/U-CL-KIT-U2/today_vs_mock.md | every level-2 part in `valores.md` has a row | open: missing TestEvidence/rounds/U-CL-KIT-U2/today_vs_mock.md |
+| 5 | code | brush rule: width limits, taper, overshoot, stable seed | test: HandPenRuleTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-KIT-U2 |
+| 6 | code | light line fades 0/22/78/100 % | test: GlintRuleTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-KIT-U2 |
+| 7 | code | no line, rim, glint or halo literal in kit or demo code | test: KitUseGuardTests | red with a planted literal, green without | open: no results newer than the code in TestEvidence/rounds/U-CL-KIT-U2 |
+| 8 | editor | the Lines and light node (1.2.13 until U5) edits outline, brush, light line, halo, divider and the demo screen follows | test: LinesEditorNodeTests | one real click per row | open: no results newer than the code in TestEvidence/rounds/U-CL-KIT-U2 |
+| 9 | data | theme level-2 values equal `valores.md` in the 4 looks | test: ThemeValuesMatchTests | 0 differences | open: no results newer than the code in TestEvidence/rounds/U-CL-KIT-U2 |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
