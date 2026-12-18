@@ -62,3 +62,19 @@ Output: numbered defects with crop coordinates; «0 defects» only if every item
 
 ## 4. Morning report (Architect → developer)
 Per round: the gate table (item · measured · pass), the sheets, the reviewers' lists and their fixes, anything stopped after 2 cycles, open picks with a recommendation.
+
+## 5. AT-260 re-plan (night, after U-CL V12 review 2): this section replaces §1 R1/R2 and the G-A/G-B pixel items
+- Structure and function of every client page stay as they are. Only the look moves to global tokens + kit. No element is added or removed from a client page except kit parts that replace a local look one-for-one.
+- The mockups are the design reference, not a pixel target. Sizes and spacing are the agent's call, always through global tokens. Pixel items are dropped: boxes ≤ 2 pt, faces ≤ 6/255, a diff line per mock part.
+- The V12 kit as committed (872a8fc) is the base. Do not build world parts that no client page uses (parts 2-7, the big place balloon).
+- **Round A · builder (one Opus, Unity owner).** Do all client groups (Media → world/card/On tap → Guide → Settings+You → Onboarding/entry → AR/Explore), and Guide is no longer held. Fix the real look defects in the kit on the way: contrast, clipping/overlap, the review_GA2 regressions, Playful lines and glints all round (AT-257). Return ONLY when every page, in the builder's own judgement, looks good in 4 looks and the floors below are green. A half-done return is not accepted.
+- **Round B · auditor (a fresh Opus, Unity owner after the builder).** For each page ×4, answer one question: does it look good and agree with the mockup's design? If not, the auditor fixes it at the token/kit owner, re-prints and re-tests. Its report is the morning evidence. There is no round C.
+- **Floors (measured, both rounds):**
+  - text ≥ 4.5, and 7 for Guide main text and bar labels;
+  - edges ≥ 3:1 on 4 sides, or equal to the mock;
+  - the strengthened no-clipping/overlap assertion green on the demo pages, plus a print check on each client page;
+  - SurfaceCensus 0 off, and no look value in a domain page;
+  - guards green, plus a planted red;
+  - each page's PlayMode fixtures green;
+  - a structure check: the client page's element tree is unchanged except kit swaps.
+- **Then G-C:** FULL alone, code-health AUDIT→FIX of tonight's files (including the GlobalSkinGuard sub-row-line heuristic), comments_check 0, key scan 0, and the morning contact sheet.
