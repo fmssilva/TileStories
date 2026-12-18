@@ -7,7 +7,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 **Goal:** agents do the work right the first time with the fewest tokens and calls. Rules say only what an agent needs; nothing else.
 
 ## The doc hierarchy (one home per thing)
-1. `proj_guides/__Architect_Refresh.md`: the top scheme. Summary of the whole way of working (process, order, limits) + the live board (§10).
+1. `proj_guides/__Architect_Refresh.md`: the Architect's summary of the way of working; `proj_guides/BOARD.md`: the live board; `proj_guides/rounds/`: one order per open round.
 2. Roles: `__AI_Architect.md` (orchestrate, brief, check, talk to the developer) · `__AI_worker.md` (plan, build, prove).
 3. Guidelines: `.clinerules/` (process, structure, code, UI, Unity, safety): the "how", one topic per file.
 4. Skills: `.claude/skills/`: one recipe per kind of round.
@@ -17,8 +17,8 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 - Memory = the Architect's notes; workers never see it.
 
 ## What every rule set must force
-- Read before planning: the Refresh, the role, the domain's whole decision history, the structure docs of the folders touched.
-- Look reference = decision doc + mockup prints, never the Lab; skin = mockup gate (`visual-check` §1).
+- Read before planning: the role, the round file, its pack (decisions in force, mockup prints, owners). Only the domain lead reads the history.
+- Look reference = decision doc + mockup prints, never the Lab; skin = the mockup's language, gate (`visual-check` §1).
 - Base first: what exists (code, Editor rows, data, pages) with paths; duplicates → merge or delete step.
 - Plan to the Architect with every decision ID ticked; nothing built before the go (skins/pages: the developer's OK).
 - Structure grows simpler: domain-centric; templates, skeletons and general configs in one known place, instances apply them; no second copy of a look, rule, row or datum.
@@ -26,6 +26,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 - Fewest tokens and calls; reports short.
 
 ## Checks (each finding → fix in place)
+- **Every rule gets one fate:** test or guard · hook · script · skill · stays · out. A line that changes nothing an agent does goes out. The total never grows: `ctx.py --budget` before and after.
 - Too long or vague: cut to bullets; one idea per line; no prose, no examples unless one prevents a known error; **use minimal tokens to say what an agent must do**.
 - History anywhere (dates of who said what, "changed from", "was"): delete. Keep only "don't do X: it caused Y" where needed.
 - One rule in two homes or contradicting: keep the newest decided rule at the lowest right home, point the other to it.
@@ -34,7 +35,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 - Invented work: extra security, data-protection, licence or review steps nobody asked for → delete (the real ones live in `.clinerules/50` and stay).
 - Stale facts (retired docs, done rounds, old values): fix or delete.
 - Structures vs the repo (folders, Editor tab tree, data layers): match them.
-- Working files: no shared tracker, no diary; each agent keeps its plan in its report and its own scratch; the one tracking doc is Refresh §10; domain pending tasks in `domains/<domain>/_todo.md`.
+- Working files: no shared tracker, no diary; each agent keeps its plan in its report and its own scratch; the one tracking doc is `BOARD.md`; domain pending tasks in `domains/<domain>/_todo.md`.
 
 ## Output
 - Edit in place, v1. Report: files changed, one line each; real choices as questions with a recommendation. No audit files left behind.

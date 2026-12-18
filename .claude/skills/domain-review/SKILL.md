@@ -21,7 +21,7 @@ Run skill domain-review. SOURCES: <paths>. FOCUS/SKIP: <...>. FIX LIST: <chunk>.
 - **FIX:** only the named chunk, with tests + captures.
 
 ## 2. CLOSE (docs only)
-1. **Plan doc** `proj_guides/domains/<domain>/_<domain>.md`, v1, concise: features, design, decided options + defaults, Editor rows, data layers, code paths, key learnings + risks. One mention per idea.
+1. **The doc** `proj_guides/domains/<domain>/_<domain>.md`: confirm it against the code and his last OK, `Estado: pronto`, `python tools/doc_check.py` clean.
 2. **Archive** into the same folder, names without `_`: the decisions file, the decision page(s), their images. Fix every path that pointed to them (Lab README, `_index.md`, Refresh, plans).
 3. **`_todo.md`:** the domain's pending tasks (LATER items, small visual fixes), one line each.
 4. **Delete the domain's info from old sources:** `_3.x` guides, `detail_card/`, `_6.15/plans/<block>`, other study docs; `DOMAINS.md` Guide column → the plan doc. Nothing duplicated; a source covering several domains keeps only the others' parts.

@@ -38,7 +38,7 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 - Big pictures behind; pieces over them with volume: glass / translucency, a thin light rim, a soft shadow fitted to the piece.
 - One focal point per screen; few solid buttons; every element earns its place; no generic template layouts.
 - **Premium (Glass)** = one calm piece, restrained colour, the picture leads; dense glass with volume (rim, inner shadow, drop shadow).
-- **Playful (Balloons)** = solid and opaque, hand-drawn: irregular wobbly panels, a brush-like line of varying width, a few pieces slightly rotated, depth and volume (lip, hard shadow, shine), still minimal. More colour, with meaning (a colour per action or role). Occasional fun touches (balloon, sign post, tape, the little drops), never everywhere; no small dots that read as status badges.
+- **Playful (Balloons)** = the same glass and relief as Premium, plus a fine, soft, uneven brush line on every element (AT-275): irregular wobbly panels, a brush-like line of varying width, a few pieces slightly rotated, depth and volume (lip, hard shadow, shine), still minimal. More colour, with meaning (a colour per action or role). Occasional fun touches (balloon, sign post, tape, the little drops), never everywhere; no small dots that read as status badges.
 - **Style is a skin over one structure:** layout, reading order and reading sizes stay; Playful dresses them (e.g. a card shown on the wall: Premium = a clean glass panel; Playful = the same panel as a signpost or a pinned note).
 - Progressive disclosure: marker/label first, card on request.
 
@@ -63,7 +63,7 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 - A container needs its own 3:1 edge only when its shape is the only cue (an input field, a toggle's state); a labelled button does not.
 - Measure on the worst pixels behind (sunlit white tile under light text, dark blue under dark text), not the average.
 - The rule per letter (WCAG F83 "behind each letter"): in each letter ≥ 95 % of its stroke pixels at the threshold, none under 3:1; the worst-pixel check is the quick first pass (passes = done).
-- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (Glass: light 82 %, dark 92 % linear; 1.2 Styles › Glass › Tokens, with the measured per-letter floor as a warning). One density: every piece on it (bar, top buttons, labels, chips, Mini) reads the same token.
+- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (values only in the theme; the per-letter floor is a warning). One ladder (AT-263): n1 on the wall, n2 on n1, n3 inside a sunk part; the same step reads the same token everywhere.
 - The lightest tint that keeps it; blur and soft text shadow help but are not counted; Bright light may raise the tint.
 - Unity path: tint + rim + shadow native; backdrop blur = a downsampled camera texture (Build, mobile cost).
 

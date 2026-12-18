@@ -19,10 +19,11 @@ Rules: `40` §1, §5.
   - UX along the flow: can the visitor see the state, find the action, leave, go back, stop, undo? Pieces over pictures light (glass), not black boxes.
 - **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.
 - **Report table (no table = round sent back):** action or row | variant | format | print | verdict | fixed or open.
-- **Unity skin = the mockup, pixel for pixel in layout** (the one home of this gate): the reference is the decision doc + its approved mockup prints (+ validated looks/formats prints), never the Lab, never your idea.
-  - Report a **side-by-side sheet per screen: mockup print | Unity print**, and a diff list where every difference is (a) same, (b) not built yet → which block, or (c) wrong → fixed before commit.
-  - **No look adaptation by a worker or the Architect.** A layout that cannot match (missing piece, conflict) → stop, both prints side by side, a question to the developer (via the Architect); never «adapt and report».
-  - The Architect checks the sheet before anything is shown or committed.
+- **Unity skin speaks the mockup's language** (the one home of this gate): the reference is the decided mockup prints (+ validated looks/formats prints), never the Lab, never your idea.
+  - **Side-by-side sheet per screen: mockup print | Unity print.** Judge hierarchy, material, colour, light. Each difference is (a) not built yet → which block, or (b) wrong → fixed at its kit owner before commit. Sizes and spacing are not differences; they go through tokens.
+  - **Floors, measured:** text ≥ 4.5:1 (7:1 for Guide main text and bar labels); edges ≥ 3:1 or equal to the mockup; nothing clipped or overlapping; page structure and function unchanged.
+  - The language can't match (missing piece, conflict) → stop, both prints side by side, a question via the Architect.
+  - The Architect opens the sheet before anything is shown or committed.
 - Only then tests: they pin the accepted look and add the edge cases; tag core / full (`40` §2).
 
 ## 2. Checklist

@@ -39,7 +39,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 | Tier | When | What | Cap |
 |---|---|---|---|
 | Feature | every round, each change | compile; EditMode half (no Live; full EditMode only if the TEST PLAN names it, e.g. an Editor live push); PlayMode fixtures of the changed code, named (own + every fixture a grep for the changed type/method/key finds) | ≤ 10 min |
-| CORE | every 4-5 rounds; a SHARED GROUND round (Architect orders) | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | ~9 min (PlayMode ~3, EditMode ~6); **≤ 15 min** |
+| CORE | every 4-5 rounds; a SHARED GROUND round (Architect orders) | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | **≤ 15 min** (times: `unity-test-run` §5) |
 | FULL | after merged blocks (night/away); every 12-15 rounds; before close-out, device session, build | everything | **≤ 60 min** |
 
 - **Caps are hard.** Past a cap → fixed in the same round: faster fixtures (scene once per fixture, condition waits), shared scenes, or a check moved to a cheaper tier with one owner. Never by dropping a regression or contract guard.

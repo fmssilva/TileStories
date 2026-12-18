@@ -12,9 +12,9 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - **Two stages**:
   - **Stage 1 · Base** = phone portrait · Premium + Playful · light · EN · text M. Build the whole feature (every panel, page, state, Editor row) only here. Propose the design options the framework should offer (Editor options) + the recommended default; the Unity path named. Walk, prints and page in Base only; tests = the logic + the critical path. The developer validates function, flow, panels, placement and look here. Commit.
   - **Stage 2 · Variants** (only after he approves Base): only layouts that change (tablet, landscape) and new surfaces in dark. Text S/L, PT, Fun: checked automatically (cuts, contrast), no prints for him (Unity walks every variant). Page = only what changes and what broke. Commit.
-  - **Fidelity:** the table in the Refresh §10.2 (when the Lab is done for a domain).
+  - **Fidelity:** the table in the `BOARD.md` §10.2 (when the Lab is done for a domain).
   - Never prints of other formats/looks in Stage 1; never re-decide Base in Stage 2.
-- **Plan first** (`__AI_worker.md` §3.2: existing behaviour + duplication audit, "existing: …" / "none found: …" per step).
+- **Plan first** (`__AI_worker.md` §3: existing behaviour + duplication audit, "existing: …" / "none found: …" per step).
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
 1. **Build:** `python build.py`, checks at 0.
 2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, the stage's matrix (above); judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).

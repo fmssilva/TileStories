@@ -14,7 +14,7 @@ description: TileStories maintenance code-health review every 12-15 rounds and b
 - **No speculation:** no "maybe" options, one-implementation interfaces, one-case layers.
 - **No over-engineering:** abstraction must remove more than it adds.
 - **Readable:** names, small methods, files split by job (not length).
-- **Comments:** why only; header line per file (`20` §3); no history.
+- **Comments:** the file header and `EXTERNAL:` lines only (`20` §3).
 - **Project rules:** no literals/visitor words; complete rows; no shims; guards green, allow-lists shrinking.
 - **Tests are code:** shared helpers; names say what's proven.
 - **Result:** `_Code_Health_<n>.md` (findings + chunks, value first). FIX: behaviour unchanged, suites green, docs updated.

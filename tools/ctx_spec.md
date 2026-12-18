@@ -1,4 +1,4 @@
-# `tools/ctx.py` · spec (not implemented)
+# `tools/ctx.py` · spec
 Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.md` in full". Python 3 stdlib only, < 5 s, ASCII markdown out.
 
 ## Modes

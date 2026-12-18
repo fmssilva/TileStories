@@ -13,7 +13,7 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 
 ## 2. Prototype (per feature group, in the Lab)
 - List features + options; group by what's configured together. Per group: Editor node + rows, authoring Unity tool, fixed rules + reasons.
-- Spec the group, then a mockup study on the domain's living page (`design-study`); a Lab round (`lab-round`) only to the fidelity table (Refresh §10.2). Lifecycle: `00` §6.
+- Spec the group, then a mockup study on the domain's living page (`design-study`); a Lab round (`lab-round`) only to the fidelity table (`BOARD.md` §10.2). Lifecycle: `00` §6.
 - **80 %, foundations first:** main path, design + wow in every look, Unity path named. Shared foundations before features.
 - **Design, not polish:** no repair-only rounds (fold fixes into the next); no size/performance work (Unity's); media = drafts.
 
