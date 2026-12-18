@@ -16,7 +16,8 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 4. **End with the final integrated mockup** (all recommendations together), plus the Lab build list and the Unity path per piece.
 
 ## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
-- **One living page per domain:** if the domain has a page, edit that file (new round = new section on top, new prints new names; old prints stay). Marks: green outline = decide now · dark-grey outline + «Visto» = decided · dark-grey + «Substituído por …» = overridden, kept. Sibling page merged in only after the main one is consolidated.
+- **One living page per domain:** if the domain has a page, edit that file in place (new prints new names). Marks: green outline = decide now · dark-grey outline + «Visto» = decided · dark-grey + «Substituído por …» = overridden, kept. Sibling page merged in only after the main one is consolidated.
+- **The developer's comments are applied IN the page (dev 18 Dec):** the page is rewritten in place to stay the final plan (final images, decisions, structure); a correction is never a new section or a new round. Decided items lose their red block.
 - **Doc final** (from the living page + `decisions/<d>.md`): the whole flow in Premium light, the decisions in the 4 dimensions, the Unity plan by blocks (`00` §6); the developer validates it.
 ```
 # <Título do estudo>   (one line: what is decided, ~N min to read)
